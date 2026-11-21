@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f095e46a89016d1c3e25f9b54fac16379dcd14b5",
+  "sha": "08928cc89ba8e275355b16339372da81b26e3649",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-11-21 14:42 UTC",
+  "generated_at": "2026-11-21 18:19 UTC",
   "files_total": 1508,
   "code_files": 1405,
   "code_lines": 255323
  },
  "version": "1.3.2",
- "facts_hash": "6ac04cae4b916f55",
+ "facts_hash": "f0d57b0604f6044f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -43849,15 +43849,15 @@
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [],
     "env": [
-     "LOVABLE_API_KEY"
+     "OPENROUTER_API_KEY"
     ],
     "external": [
-     "https://ai.gateway.lovable.dev/v1/chat/…"
+     "https://openrouter.ai/api/v1/chat/…"
     ],
     "invokes": [],
     "doc": "",
     "errors": [
-     "LOVABLE_API_KEY is not configured"
+     "OPENROUTER_API_KEY is not configured"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -43878,18 +43878,18 @@
      "trail_modules"
     ],
     "env": [
-     "LOVABLE_API_KEY",
+     "OPENROUTER_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
     "external": [
-     "https://ai.gateway.lovable.dev/v1/chat/…"
+     "https://openrouter.ai/api/v1/chat/…"
     ],
     "invokes": [],
     "doc": "",
     "errors": [
-     "Créditos da Lovable AI esgotados. Adicione créditos no workspace.",
+     "Créditos da OpenRouter esgotados. Adicione créditos na sua conta OpenRouter.",
      "Falha ao baixar arquivo: ${dlErr?.message}",
      "Falha ao criar módulos: ${modErr.message}",
      "Falha ao criar trilha: ${trailErr?.message}",
@@ -43919,19 +43919,19 @@
      "user_roles"
     ],
     "env": [
-     "LOVABLE_API_KEY",
+     "OPENROUTER_API_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
     "external": [
-     "https://ai.gateway.lovable.dev/v1/chat/…"
+     "https://openrouter.ai/api/v1/chat/…"
     ],
     "invokes": [],
     "doc": "",
     "errors": [
      "AI gateway error: ${aiResponse.status}",
-     "LOVABLE_API_KEY is not configured",
-     "No tool call in AI response"
+     "No tool call in AI response",
+     "OPENROUTER_API_KEY is not configured"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -44003,12 +44003,12 @@
      "trail_modules"
     ],
     "env": [
-     "LOVABLE_API_KEY",
+     "OPENROUTER_API_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
     "external": [
-     "https://ai.gateway.lovable.dev/v1/chat/…"
+     "https://openrouter.ai/api/v1/chat/…"
     ],
     "invokes": [],
     "doc": "",
@@ -44132,13 +44132,13 @@
      "user_roles"
     ],
     "env": [
-     "LOVABLE_API_KEY",
+     "OPENROUTER_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
     "external": [
-     "https://ai.gateway.lovable.dev/v1/chat/…"
+     "https://openrouter.ai/api/v1/chat/…"
     ],
     "invokes": [],
     "doc": "",
@@ -44192,19 +44192,19 @@
      "user_roles"
     ],
     "env": [
-     "LOVABLE_API_KEY",
+     "OPENROUTER_API_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
     "external": [
-     "https://ai.gateway.lovable.dev/v1/chat/…"
+     "https://openrouter.ai/api/v1/chat/…"
     ],
     "invokes": [],
     "doc": "",
     "errors": [
      "AI gateway error",
-     "LOVABLE_API_KEY is not configured",
-     "No content in AI response"
+     "No content in AI response",
+     "OPENROUTER_API_KEY is not configured"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -52313,14 +52313,6 @@
    "INTERNAL_FUNCTION_SECRET": [
     "supabase/functions/_shared/security.ts"
    ],
-   "LOVABLE_API_KEY": [
-    "supabase/functions/ai-coach/index.ts",
-    "supabase/functions/ai-course-builder/index.ts",
-    "supabase/functions/churn-prediction/index.ts",
-    "supabase/functions/generate-quiz-questions/index.ts",
-    "supabase/functions/reward-approval-review/index.ts",
-    "supabase/functions/trail-recommendations/index.ts"
-   ],
    "MAINTENANCE_TEST_": [
     "scripts/maintenance/maintenance.unit.mjs"
    ],
@@ -52340,6 +52332,14 @@
     "scripts/ai-context/cenarios.mjs",
     "scripts/maintenance/maintenance.unit.mjs",
     "src/components/ErrorBoundary.tsx"
+   ],
+   "OPENROUTER_API_KEY": [
+    "supabase/functions/ai-coach/index.ts",
+    "supabase/functions/ai-course-builder/index.ts",
+    "supabase/functions/churn-prediction/index.ts",
+    "supabase/functions/generate-quiz-questions/index.ts",
+    "supabase/functions/reward-approval-review/index.ts",
+    "supabase/functions/trail-recommendations/index.ts"
    ],
    "PATH": [
     "scripts/ci/contexto-publicacao.unit.mjs",
@@ -53151,14 +53151,6 @@
    "http://192.0.2.1:9": [
     "scripts/maintenance/maintenance.unit.mjs"
    ],
-   "https://ai.gateway.lovable.dev": [
-    "supabase/functions/ai-coach/index.ts",
-    "supabase/functions/ai-course-builder/index.ts",
-    "supabase/functions/churn-prediction/index.ts",
-    "supabase/functions/generate-quiz-questions/index.ts",
-    "supabase/functions/reward-approval-review/index.ts",
-    "supabase/functions/trail-recommendations/index.ts"
-   ],
    "https://api.pwnedpasswords.com": [
     "src/lib/authValidations.ts"
    ],
@@ -53168,6 +53160,14 @@
    ],
    "https://api.x.com": [
     "scripts/ai-context/cenarios.mjs"
+   ],
+   "https://openrouter.ai": [
+    "supabase/functions/ai-coach/index.ts",
+    "supabase/functions/ai-course-builder/index.ts",
+    "supabase/functions/churn-prediction/index.ts",
+    "supabase/functions/generate-quiz-questions/index.ts",
+    "supabase/functions/reward-approval-review/index.ts",
+    "supabase/functions/trail-recommendations/index.ts"
    ]
   },
   "dynamic_from": [
@@ -56884,11 +56884,11 @@
    },
    {
     "file": "supabase/functions/ai-coach/index.ts",
-    "msg": "LOVABLE_API_KEY is not configured"
+    "msg": "OPENROUTER_API_KEY is not configured"
    },
    {
     "file": "supabase/functions/ai-course-builder/index.ts",
-    "msg": "Créditos da Lovable AI esgotados. Adicione créditos no workspace."
+    "msg": "Créditos da OpenRouter esgotados. Adicione créditos na sua conta OpenRouter."
    },
    {
     "file": "supabase/functions/ai-course-builder/index.ts",
@@ -56936,11 +56936,11 @@
    },
    {
     "file": "supabase/functions/churn-prediction/index.ts",
-    "msg": "LOVABLE_API_KEY is not configured"
+    "msg": "No tool call in AI response"
    },
    {
     "file": "supabase/functions/churn-prediction/index.ts",
-    "msg": "No tool call in AI response"
+    "msg": "OPENROUTER_API_KEY is not configured"
    },
    {
     "file": "supabase/functions/migrate-helper/index.ts",
@@ -56956,11 +56956,11 @@
    },
    {
     "file": "supabase/functions/trail-recommendations/index.ts",
-    "msg": "LOVABLE_API_KEY is not configured"
+    "msg": "No content in AI response"
    },
    {
     "file": "supabase/functions/trail-recommendations/index.ts",
-    "msg": "No content in AI response"
+    "msg": "OPENROUTER_API_KEY is not configured"
    },
    {
     "file": "supabase/migrations/20260712203400_c0990109-c9a3-4d2f-90e9-0a48ff66a5ed.sql",
@@ -145863,13 +145863,13 @@
    "path": "supabase/functions/ai-coach/index.ts",
    "lines": 201,
    "external_urls": [
-    "https://ai.gateway.lovable.dev/v1/chat/…"
+    "https://openrouter.ai/api/v1/chat/…"
    ],
    "env": [
-    "LOVABLE_API_KEY"
+    "OPENROUTER_API_KEY"
    ],
    "errors": [
-    "LOVABLE_API_KEY is not configured"
+    "OPENROUTER_API_KEY is not configured"
    ],
    "status_values": [
     {
@@ -145937,16 +145937,16 @@
     "course-uploads"
    ],
    "external_urls": [
-    "https://ai.gateway.lovable.dev/v1/chat/…"
+    "https://openrouter.ai/api/v1/chat/…"
    ],
    "env": [
-    "LOVABLE_API_KEY",
+    "OPENROUTER_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "errors": [
-    "Créditos da Lovable AI esgotados. Adicione créditos no workspace.",
+    "Créditos da OpenRouter esgotados. Adicione créditos na sua conta OpenRouter.",
     "Falha ao baixar arquivo: ${dlErr?.message}",
     "Falha ao criar módulos: ${modErr.message}",
     "Falha ao criar trilha: ${trailErr?.message}",
@@ -146199,17 +146199,17 @@
     ]
    },
    "external_urls": [
-    "https://ai.gateway.lovable.dev/v1/chat/…"
+    "https://openrouter.ai/api/v1/chat/…"
    ],
    "env": [
-    "LOVABLE_API_KEY",
+    "OPENROUTER_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "errors": [
     "AI gateway error: ${aiResponse.status}",
-    "LOVABLE_API_KEY is not configured",
-    "No tool call in AI response"
+    "No tool call in AI response",
+    "OPENROUTER_API_KEY is not configured"
    ],
    "status_values": [
     {
@@ -146553,10 +146553,10 @@
     ]
    },
    "external_urls": [
-    "https://ai.gateway.lovable.dev/v1/chat/…"
+    "https://openrouter.ai/api/v1/chat/…"
    ],
    "env": [
-    "LOVABLE_API_KEY",
+    "OPENROUTER_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -146838,10 +146838,10 @@
     ]
    },
    "external_urls": [
-    "https://ai.gateway.lovable.dev/v1/chat/…"
+    "https://openrouter.ai/api/v1/chat/…"
    ],
    "env": [
-    "LOVABLE_API_KEY",
+    "OPENROUTER_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -147182,17 +147182,17 @@
     ]
    },
    "external_urls": [
-    "https://ai.gateway.lovable.dev/v1/chat/…"
+    "https://openrouter.ai/api/v1/chat/…"
    ],
    "env": [
-    "LOVABLE_API_KEY",
+    "OPENROUTER_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "errors": [
     "AI gateway error",
-    "LOVABLE_API_KEY is not configured",
-    "No content in AI response"
+    "No content in AI response",
+    "OPENROUTER_API_KEY is not configured"
    ],
    "status_values": [
     {
@@ -148724,10 +148724,27 @@
   }
  },
  "git": {
-  "sha": "f095e46a89016d1c3e25f9b54fac16379dcd14b5",
+  "sha": "08928cc89ba8e275355b16339372da81b26e3649",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "08928cc",
+    "date": "2026-11-21",
+    "author": "adm01-debug",
+    "subject": "feat(edge): move API de IA de Lovable para OpenRouter nas 6 edge functions",
+    "files": [
+     "docs/estado/03-hooks-services-lib.md",
+     "docs/estado/05-edge-functions.md",
+     "docs/estado/06-integracoes.md",
+     "supabase/functions/ai-coach/index.ts",
+     "supabase/functions/ai-course-builder/index.ts",
+     "supabase/functions/churn-prediction/index.ts",
+     "supabase/functions/generate-quiz-questions/index.ts",
+     "supabase/functions/reward-approval-review/index.ts",
+     "supabase/functions/trail-recommendations/index.ts"
+    ]
+   },
    {
     "sha": "f095e46",
     "date": "2026-11-21",
@@ -149023,15 +149040,6 @@
     "files": [
      "supabase/migrations/20261114110500_fix_cron_campaigns_alert_check.sql"
     ]
-   },
-   {
-    "sha": "c86726f",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "fix: adiciona flag --yes ao deploy de edge functions (#57)",
-    "files": [
-     ".github/workflows/deploy-edge-functions.yml"
-    ]
    }
   ],
   "hot_files": [
@@ -149050,6 +149058,10 @@
    [
     ".github/workflows/ci.yml",
     3
+   ],
+   [
+    "docs/estado/05-edge-functions.md",
+    2
    ],
    [
     "supabase/functions/verify-ip/index.ts",
@@ -149072,11 +149084,35 @@
     2
    ],
    [
-    ".github/workflows/deploy-edge-functions.yml",
-    2
+    "docs/estado/03-hooks-services-lib.md",
+    1
    ],
    [
-    "docs/estado/05-edge-functions.md",
+    "docs/estado/06-integracoes.md",
+    1
+   ],
+   [
+    "supabase/functions/ai-coach/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/ai-course-builder/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/churn-prediction/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/generate-quiz-questions/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/reward-approval-review/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/trail-recommendations/index.ts",
     1
    ],
    [
@@ -149085,34 +149121,6 @@
    ],
    [
     "package-lock.json",
-    1
-   ],
-   [
-    ".github/dependabot.yml",
-    1
-   ],
-   [
-    "src/services/achievementsService.ts",
-    1
-   ],
-   [
-    "src/services/avatarService.ts",
-    1
-   ],
-   [
-    "src/services/onboardingService.ts",
-    1
-   ],
-   [
-    "src/services/profilesService.ts",
-    1
-   ],
-   [
-    "src/services/seasonalEventsService.ts",
-    1
-   ],
-   [
-    "src/services/shopService.ts",
     1
    ]
   ]

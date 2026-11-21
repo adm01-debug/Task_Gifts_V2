@@ -462,7 +462,7 @@
    "ALLOWED_ORIGINS",
    "CRON_SECRET",
    "INTERNAL_FUNCTION_SECRET",
-   "LOVABLE_API_KEY",
+   "OPENROUTER_API_KEY",
    "RESEND_API_KEY",
    "SENTRY_DSN",
    "SENTRY_ENV",
@@ -553,7 +553,7 @@
   ],
   "hosts_externos": [
    {
-    "host": "ai.gateway.lovable.dev",
+    "host": "openrouter.ai",
     "arquivos": 6
    },
    {
@@ -636,7 +636,7 @@
   "env_de_integracao": [
    "CRON_SECRET",
    "INTERNAL_FUNCTION_SECRET",
-   "LOVABLE_API_KEY",
+   "OPENROUTER_API_KEY",
    "RESEND_API_KEY",
    "SENTRY_DSN",
    "SENTRY_ENV",

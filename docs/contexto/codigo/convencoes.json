@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(edge): move API de IA de Lovable para OpenRouter nas 6 edge functions",
    "fix: checa admin via rpc has_role em competency-alerts (e atualiza doc 05) (#88)",
    "fix: corrige typo de tipo no catch do log de ip_access_logs (#89)",
    "fix: desbloqueia video do LMS (media-src/frame-src na CSP) (#87)",
-   "fix: verify-ip fail-closed quando a whitelist nao pode ser checada (#86)",
-   "fix: remove 29 vulnerabilidades do bun.lock (audit fix) (#85)"
+   "fix: verify-ip fail-closed quando a whitelist nao pode ser checada (#86)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
