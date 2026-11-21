@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "08928cc89ba8e275355b16339372da81b26e3649",
+  "sha": "4ce5f92ead12a1dc750d1df773fd61ef2f8b9851",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-11-21 18:19 UTC",
+  "generated_at": "2026-11-21 19:11 UTC",
   "files_total": 1508,
   "code_files": 1405,
   "code_lines": 255323
@@ -148724,10 +148724,19 @@
   }
  },
  "git": {
-  "sha": "08928cc89ba8e275355b16339372da81b26e3649",
+  "sha": "4ce5f92ead12a1dc750d1df773fd61ef2f8b9851",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "4ce5f92",
+    "date": "2026-11-21",
+    "author": "adm01-debug",
+    "subject": "chore(docs): documenta validacao do swap OpenRouter e deploys integros (#91)",
+    "files": [
+     "docs/estado/05-edge-functions.md"
+    ]
+   },
    {
     "sha": "08928cc",
     "date": "2026-11-21",
@@ -149031,21 +149040,16 @@
     "files": [
      "supabase/migrations/20261114095829_revoke_vistas_diagnostico.sql"
     ]
-   },
-   {
-    "sha": "9759f35",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "fix: corrige cron de campanhas e allowlist de alertas de segurança (#59)",
-    "files": [
-     "supabase/migrations/20261114110500_fix_cron_campaigns_alert_check.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "package.json",
     4
+   ],
+   [
+    "docs/estado/05-edge-functions.md",
+    3
    ],
    [
     "vercel.json",
@@ -149058,10 +149062,6 @@
    [
     ".github/workflows/ci.yml",
     3
-   ],
-   [
-    "docs/estado/05-edge-functions.md",
-    2
    ],
    [
     "supabase/functions/verify-ip/index.ts",

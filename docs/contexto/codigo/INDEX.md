@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `08928cc89ba8e275355b16339372da81b26e3649` (2026-11-21T15:18:44-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4ce5f92ead12a1dc750d1df773fd61ef2f8b9851` (2026-11-21T16:00:54-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -265,7 +265,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 9852 nós · 27420 arestas · 620 comunidades · grafo do commit `08928cc8`
+- 9852 nós · 27420 arestas · 620 comunidades · grafo do commit `4ce5f92e`
 - comunidades maiores: lucide-react (329), react (230), DevelopmentPlanManager.tsx (132), AdminPanel.tsx (111), client.ts (109), cn (107), profilesService.ts (105), date-fns (103), QuizAdmin.tsx (99), navigation/index.ts (90), Shop.tsx (86), react-router-dom (84)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), useToast() (src/hooks/use-toast.ts), useRBAC() (src/hooks/useRBAC.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useSoundEffects() (src/hooks/useSoundEffects.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -350,6 +350,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-21 `4ce5f92` chore(docs): documenta validacao do swap OpenRouter e deploys integros (#91)
 - 2026-11-21 `08928cc` feat(edge): move API de IA de Lovable para OpenRouter nas 6 edge functions
 - 2026-11-21 `f095e46` fix: checa admin via rpc has_role em competency-alerts (e atualiza doc 05) (#88)
 - 2026-11-21 `f76c9b7` fix: corrige typo de tipo no catch do log de ip_access_logs (#89)
@@ -364,7 +365,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-21 `34453e2` chore(deps): aponta Dependabot para lockfile bun eliminando CVEs falsos do npm (#79)
 - 2026-11-21 `3d1ee90` fix: protege economia de perfis via RPCs SECURITY DEFINER (pendencia 02) (#78)
 - 2026-11-20 `e58c5c0` fix(ci): expoe VITE_DEPLOYED_EDGE_FUNCTIONS para o build e corrige doc da allowlist (#77)
-- 2026-11-20 `d3d388e` fix: excludes assets/ do rewrite SPA para expor 404 real de chunks obsoletos (#76)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
