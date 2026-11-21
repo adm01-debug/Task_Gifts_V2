@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "4ce5f92ead12a1dc750d1df773fd61ef2f8b9851",
+  "sha": "2eace82d848c4fb817d4cdf4b5c8aae02986e8b8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-11-21 19:11 UTC",
+  "generated_at": "2026-11-21 19:48 UTC",
   "files_total": 1508,
   "code_files": 1405,
   "code_lines": 255323
@@ -148724,10 +148724,20 @@
   }
  },
  "git": {
-  "sha": "4ce5f92ead12a1dc750d1df773fd61ef2f8b9851",
+  "sha": "2eace82d848c4fb817d4cdf4b5c8aae02986e8b8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "2eace82",
+    "date": "2026-11-21",
+    "author": "adm01-debug",
+    "subject": "fix(deps): fecha CVEs moderados uuid/glob/postcss-selector-parser via overrides (#92)",
+    "files": [
+     "bun.lock",
+     "package.json"
+    ]
+   },
    {
     "sha": "4ce5f92",
     "date": "2026-11-21",
@@ -149031,20 +149041,15 @@
     "files": [
      "docs/prod-readiness.md"
     ]
-   },
-   {
-    "sha": "696dd2d",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "fix: revoga acesso anonimo/authenticated das views de diagnostico (#58)",
-    "files": [
-     "supabase/migrations/20261114095829_revoke_vistas_diagnostico.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "package.json",
+    5
+   ],
+   [
+    "bun.lock",
     4
    ],
    [
@@ -149053,10 +149058,6 @@
    ],
    [
     "vercel.json",
-    3
-   ],
-   [
-    "bun.lock",
     3
    ],
    [

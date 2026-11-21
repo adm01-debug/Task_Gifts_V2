@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4ce5f92ead12a1dc750d1df773fd61ef2f8b9851",
+  "commit": "2eace82d848c4fb817d4cdf4b5c8aae02986e8b8",
   "branch": "main",
-  "data_commit": "2026-11-21T16:00:54-03:00",
+  "data_commit": "2026-11-21T16:47:43-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "2eace82",
+    "data": "2026-11-21",
+    "assunto": "fix(deps): fecha CVEs moderados uuid/glob/postcss-selector-parser via overrides (#92)"
+   },
    {
     "sha": "4ce5f92",
     "data": "2026-11-21",
@@ -126,18 +131,13 @@
     "sha": "d7ab23c",
     "data": "2026-11-19",
     "assunto": "fix(functions): corrige bugs de runtime + checagem Deno e dependency review das edge functions (#67)"
-   },
-   {
-    "sha": "94dc2c7",
-    "data": "2026-11-14",
-    "assunto": "infra: guarda envs Supabase no build para evitar redeploy com URL vazia (#61)"
    }
   ],
   "arquivos_mudados_7d": 49,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "package.json",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "pasta": ".github/workflows/ci.yml",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "bun.lock",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "pasta": ".gitignore",
@@ -199,14 +199,14 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "package.json",
-    "mudancas": 18
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 11
+    "mudancas": 19
    },
    {
     "arquivo": "bun.lock",
+    "mudancas": 12
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 11
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 61
+    "commits": 62
    },
    {
     "autor": "dependabot[bot]",
