@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "2eace82d848c4fb817d4cdf4b5c8aae02986e8b8",
+  "sha": "d50f0a1eedc685539e50f20d989f3381bd26faa9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-11-21 19:48 UTC",
+  "generated_at": "2026-11-21 20:12 UTC",
   "files_total": 1508,
   "code_files": 1405,
   "code_lines": 255323
@@ -148724,10 +148724,19 @@
   }
  },
  "git": {
-  "sha": "2eace82d848c4fb817d4cdf4b5c8aae02986e8b8",
+  "sha": "d50f0a1eedc685539e50f20d989f3381bd26faa9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "d50f0a1",
+    "date": "2026-11-21",
+    "author": "adm01-debug",
+    "subject": "chore(docs): evidencia validacao HIBP range API (pendencia 03) (#93)",
+    "files": [
+     "docs/pendencias/03-csp-hibp-pwnedpasswords.md"
+    ]
+   },
    {
     "sha": "2eace82",
     "date": "2026-11-21",
@@ -149032,15 +149041,6 @@
     "files": [
      ".github/workflows/contexto.yml"
     ]
-   },
-   {
-    "sha": "ba823e4",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "docs: prod-readiness refletido ao main c86726f2 (deploy edge functions, advisors 5 ERROR, 48 erros postgres, PRs #58/#59) (#60)",
-    "files": [
-     "docs/prod-readiness.md"
-    ]
    }
   ],
   "hot_files": [
@@ -149051,6 +149051,10 @@
    [
     "bun.lock",
     4
+   ],
+   [
+    "docs/pendencias/03-csp-hibp-pwnedpasswords.md",
+    3
    ],
    [
     "docs/estado/05-edge-functions.md",
@@ -149070,10 +149074,6 @@
    ],
    [
     ".github/workflows/dependency-review.yml",
-    2
-   ],
-   [
-    "docs/pendencias/03-csp-hibp-pwnedpasswords.md",
     2
    ],
    [

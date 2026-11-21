@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2eace82d848c4fb817d4cdf4b5c8aae02986e8b8",
+  "commit": "d50f0a1eedc685539e50f20d989f3381bd26faa9",
   "branch": "main",
-  "data_commit": "2026-11-21T16:47:43-03:00",
+  "data_commit": "2026-11-21T17:04:40-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "d50f0a1",
+    "data": "2026-11-21",
+    "assunto": "chore(docs): evidencia validacao HIBP range API (pendencia 03) (#93)"
+   },
    {
     "sha": "2eace82",
     "data": "2026-11-21",
@@ -126,11 +131,6 @@
     "sha": "96fa87c",
     "data": "2026-11-19",
     "assunto": "infra(workflow): sobe actions de checkout e setup-cli no deploy de edge functions (#68)"
-   },
-   {
-    "sha": "d7ab23c",
-    "data": "2026-11-19",
-    "assunto": "fix(functions): corrige bugs de runtime + checagem Deno e dependency review das edge functions (#67)"
    }
   ],
   "arquivos_mudados_7d": 49,
@@ -262,6 +262,10 @@
     "mudancas": 3
    },
    {
+    "arquivo": "docs/pendencias/03-csp-hibp-pwnedpasswords.md",
+    "mudancas": 3
+   },
+   {
     "arquivo": "scripts/graphify-local.mjs",
     "mudancas": 3
    },
@@ -292,16 +296,12 @@
    {
     "arquivo": "docs/pendencias/02-profiles-update-sem-restricao-de-coluna.md",
     "mudancas": 2
-   },
-   {
-    "arquivo": "docs/pendencias/03-csp-hibp-pwnedpasswords.md",
-    "mudancas": 2
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 62
+    "commits": 63
    },
    {
     "autor": "dependabot[bot]",

@@ -4,11 +4,11 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "2eace82d848c4fb817d4cdf4b5c8aae02986e8b8",
+ "commit_do_grafo": "d50f0a1eedc685539e50f20d989f3381bd26faa9",
  "grafo_atual": true,
  "nos": 9860,
- "arestas": 27428,
- "comunidades_total": 653,
+ "arestas": 27429,
+ "comunidades_total": 652,
  "relacoes": {
   "calls": 3439,
   "cites": 9,
@@ -24,12 +24,12 @@
   "rationale_for": 23,
   "re_exports": 238,
   "reads_from": 307,
-  "references": 517,
+  "references": 518,
   "triggers": 101
  },
  "origem": {
   "EXTRACTED": 27308,
-  "INFERRED": 120
+  "INFERRED": 121
  },
  "comunidades": [
   {
@@ -1072,23 +1072,6 @@
   },
   {
    "id": 68,
-   "nome": "requestId.ts",
-   "nos": 32,
-   "callables": 25,
-   "arquivos": 8,
-   "exemplos_arquivos": [
-    "src/hooks/useAdminAlerts.ts",
-    "src/lib/edgeErrors.ts",
-    "src/lib/requestId.ts",
-    "src/pages/WebhookSubscriptionDetail.tsx",
-    "src/pages/WebhooksAdmin.tsx",
-    "src/services/aiCourseBuilderService.ts",
-    "src/test/edgeErrors.simulation.test.ts",
-    "src/test/invokeEdgeSafe.simulation.test.ts"
-   ]
-  },
-  {
-   "id": 69,
    "nome": "useCampaignTeamsDashboard.ts",
    "nos": 32,
    "callables": 24,
@@ -1103,7 +1086,7 @@
    ]
   },
   {
-   "id": 70,
+   "id": 69,
    "nome": "scripts",
    "nos": 31,
    "callables": 0,
@@ -1113,7 +1096,7 @@
    ]
   },
   {
-   "id": 71,
+   "id": 70,
    "nome": "ModuleViewer.tsx",
    "nos": 31,
    "callables": 25,
@@ -1128,7 +1111,7 @@
    ]
   },
   {
-   "id": 72,
+   "id": 71,
    "nome": "useRBAC",
    "nos": 31,
    "callables": 24,
@@ -1144,6 +1127,23 @@
    ]
   },
   {
+   "id": 72,
+   "nome": "requestId.ts",
+   "nos": 31,
+   "callables": 26,
+   "arquivos": 8,
+   "exemplos_arquivos": [
+    "src/components/IpAccessGuard.tsx",
+    "src/hooks/useAdminAlerts.ts",
+    "src/lib/edgeAvailability.ts",
+    "src/lib/edgeErrors.ts",
+    "src/lib/requestId.ts",
+    "src/pages/WebhookSubscriptionDetail.tsx",
+    "src/pages/WebhooksAdmin.tsx",
+    "src/services/aiCourseBuilderService.ts"
+   ]
+  },
+  {
    "id": 73,
    "nome": "public.bingo_metric_value",
    "nos": 31,
@@ -1155,23 +1155,6 @@
   },
   {
    "id": 74,
-   "nome": "Auth.tsx",
-   "nos": 30,
-   "callables": 15,
-   "arquivos": 9,
-   "exemplos_arquivos": [
-    "package.json",
-    "src/components/auth/AuthBranding.tsx",
-    "src/components/auth/AuthScreens.tsx",
-    "src/components/auth/GoogleOAuthButton.tsx",
-    "src/hooks/useLoginLockout.ts",
-    "src/integrations/lovable/index.ts",
-    "src/lib/authValidations.ts",
-    "src/pages/Auth.tsx"
-   ]
-  },
-  {
-   "id": 75,
    "nome": "useLuckyWheel.ts",
    "nos": 30,
    "callables": 21,
@@ -1186,7 +1169,7 @@
    ]
   },
   {
-   "id": 76,
+   "id": 75,
    "nome": "luckyWheelAudit.ts",
    "nos": 30,
    "callables": 24,
@@ -1199,7 +1182,7 @@
    ]
   },
   {
-   "id": 77,
+   "id": 76,
    "nome": "📝 DETALHAMENTO TÉCNICO COMPLETO",
    "nos": 29,
    "callables": 0,
@@ -1209,7 +1192,7 @@
    ]
   },
   {
-   "id": 78,
+   "id": 77,
    "nome": "CampaignProgressChart.tsx",
    "nos": 29,
    "callables": 5,
@@ -1224,7 +1207,7 @@
    ]
   },
   {
-   "id": 79,
+   "id": 78,
    "nome": "hooks/use-toast.ts",
    "nos": 29,
    "callables": 12,
@@ -1235,6 +1218,17 @@
     "src/components/ui/toaster.tsx",
     "src/components/ui/use-toast.ts",
     "src/hooks/use-toast.ts"
+   ]
+  },
+  {
+   "id": 79,
+   "nome": "check-migration-drift.mjs",
+   "nos": 29,
+   "callables": 23,
+   "arquivos": 2,
+   "exemplos_arquivos": [
+    "scripts/ci/check-migration-drift.unit.mjs",
+    "scripts/db-audit/check-migration-drift.mjs"
    ]
   }
  ],
@@ -2097,13 +2091,13 @@
   "docs/agentes/edge-functions.md": "Edge Functions (Supabase) — referência para agentes",
   "docs/agentes/github-ci.md": "GitHub (perímetro, CI, workflows) — referência para agentes",
   "docs/agentes/mapa-repo.md": "Mapa do repositório — referência para agentes",
-  "docs/agentes/regras-dominio.md": "Regras de domínio que o código não deixa óbvio — referência para agentes",
+  "docs/agentes/regras-dominio.md": "PurchaseGovernanceDialog.tsx",
   "docs/agentes/vercel-deploy.md": "Vercel e deploy — referência para agentes",
   "docs/contexto/regras/manual/README.md": "manual/README.md",
   "docs/contexto/regras/manual/TEMPLATE-regras-de-negocio.md": "Regras de negócio — preencha o que o código não diz",
   "docs/pendencias/01-mcp-json-com-segredo.md": "01-mcp-json-com-segredo.md",
   "docs/pendencias/02-profiles-update-sem-restricao-de-coluna.md": "02-profiles-update-sem-restricao-de-coluna.md",
-  "docs/pendencias/03-csp-hibp-pwnedpasswords.md": "03-csp-hibp-pwnedpasswords.md",
+  "docs/pendencias/03-csp-hibp-pwnedpasswords.md": "AuthFormContent.tsx",
   "docs/pendencias/04-navegacao-rotas-sem-entrada-rota-fantasma.md": "04-navegacao-rotas-sem-entrada-rota-fantasma.md",
   "docs/pendencias/05-lockfiles-triplos-package-manager.md": "05-lockfiles-triplos-package-manager.md",
   "docs/pendencias/_linha-de-base.md": "_linha-de-base.md",
@@ -2631,14 +2625,14 @@
   "src/components/webhooks/EditWebhookDialog.tsx": "sonner",
   "src/components/weekly/WeeklyMetricCards.tsx": "WeeklyMetricCards.tsx",
   "src/constants/texts.ts": "texts.ts",
-  "src/contexts/AchievementNotificationContext.tsx": "useAchievements.ts",
+  "src/contexts/AchievementNotificationContext.tsx": "useHaptics",
   "src/contexts/GamificationContext.tsx": "gamified-toast.tsx",
   "src/contexts/OnboardingTourContext.tsx": "TourSpotlight.tsx",
   "src/contexts/SoundSettingsContext.tsx": "SoundSettingsContext.tsx",
   "src/hooks/use-mobile.tsx": "Index.tsx",
   "src/hooks/use-toast.ts": "hooks/use-toast.ts",
   "src/hooks/useAICoach.ts": "useTrails.ts",
-  "src/hooks/useAchievements.ts": "useAchievements.ts",
+  "src/hooks/useAchievements.ts": "useSoundEffects",
   "src/hooks/useActionPlanGenerator.ts": "ClimateDiagnostics.tsx",
   "src/hooks/useActionPlans.ts": "ActionPlans.tsx",
   "src/hooks/useActivityComments.ts": "useActivityComments.ts",
@@ -2652,7 +2646,7 @@
   "src/hooks/useAuth.tsx": "useAuth.tsx",
   "src/hooks/useAutoChallenges.ts": "DashboardLeftColumn.tsx",
   "src/hooks/useAvatar.ts": "AvatarCustomizer.tsx",
-  "src/hooks/useBehavioralBadges.ts": "useAchievements.ts",
+  "src/hooks/useBehavioralBadges.ts": "useSoundEffects",
   "src/hooks/useBingo.ts": "bingoService.ts",
   "src/hooks/useBoardTrail.ts": "BoardTrailAdminPage.tsx",
   "src/hooks/useBossBattles.ts": "useAuth",
@@ -2674,7 +2668,7 @@
   "src/hooks/useDebounce.ts": "GlobalSearch.tsx",
   "src/hooks/useDepartmentWars.ts": "useDepartmentWars.ts",
   "src/hooks/useDepartments.ts": "useDepartments.ts",
-  "src/hooks/useDevelopmentPlans.ts": "PlanDetailView.tsx",
+  "src/hooks/useDevelopmentPlans.ts": "ManagerDashboard.tsx",
   "src/hooks/useDeviceDetection.ts": "useDeviceDetection.ts",
   "src/hooks/useDuels.ts": "Duels.tsx",
   "src/hooks/useENPS.ts": "ENPSSubComponents.tsx",
@@ -2722,7 +2716,7 @@
   "src/hooks/usePermissions.ts": "AdminPanel.tsx",
   "src/hooks/usePositions.ts": "PositionsManager.tsx",
   "src/hooks/usePredictionMarkets.ts": "OddsHistoryChart.tsx",
-  "src/hooks/useProfiles.ts": "ManagerDashboard.tsx",
+  "src/hooks/useProfiles.ts": "useSoundEffects",
   "src/hooks/usePullToRefresh.ts": "MobilePullToRefresh.tsx",
   "src/hooks/usePulseSurveys.ts": "button.tsx",
   "src/hooks/usePurchaseGovernance.ts": "PurchaseGovernanceDialog.tsx",
@@ -2737,7 +2731,7 @@
   "src/hooks/useRBAC.ts": "UserRow.tsx",
   "src/hooks/useReducedMotion.ts": "components/PageTransition.tsx",
   "src/hooks/useSEO.ts": "react",
-  "src/hooks/useSalesCampaigns.ts": "useHaptics",
+  "src/hooks/useSalesCampaigns.ts": "GoalBetDialog.tsx",
   "src/hooks/useScratchCards.ts": "scratchCardService.ts",
   "src/hooks/useScrollDirection.ts": "DashboardHeader.tsx",
   "src/hooks/useScrollHeader.ts": "DashboardHeader.tsx",
@@ -2770,7 +2764,7 @@
   "src/integrations/supabase/types.ts": "questsService.ts",
   "src/lib/auctionAdmin.ts": "auctionAdmin.ts",
   "src/lib/auctionEngine.ts": "auctionEngine.ts",
-  "src/lib/authValidations.ts": "Auth.tsx",
+  "src/lib/authValidations.ts": "AuthFormContent.tsx",
   "src/lib/bingoEngine.ts": "bingoEngine.ts",
   "src/lib/boardChallenge.ts": "boardTrailService.ts",
   "src/lib/boardStats.ts": "boardTrailService.ts",
@@ -2808,8 +2802,8 @@
   "src/lib/departmentWarConfig.ts": "departmentWarConfig.ts",
   "src/lib/deviceFingerprint.ts": "useDeviceDetection.ts",
   "src/lib/deviceLabel.ts": "deviceLabel.ts",
-  "src/lib/edgeAvailability.ts": "edgeAvailability.ts",
-  "src/lib/edgeErrors.ts": "requestId.ts",
+  "src/lib/edgeAvailability.ts": "requestId.ts",
+  "src/lib/edgeErrors.ts": "edgeErrors.ts",
   "src/lib/engagementInsights.ts": "engagementInsights.ts",
   "src/lib/errorMessages.ts": "BoardTrailAdminPage.tsx",
   "src/lib/exportReports.ts": "exportReports.ts",
@@ -2895,7 +2889,7 @@
   "src/pages/BossBattlePage.tsx": "react",
   "src/pages/BurnRate.tsx": "SecurityRunbook.tsx",
   "src/pages/CampaignHistory.tsx": "CampaignHistory.tsx",
-  "src/pages/CampaignTeamRanking.tsx": "campaignTeamSplit.ts",
+  "src/pages/CampaignTeamRanking.tsx": "useSalesCampaign",
   "src/pages/CampaignTeamsDashboard.tsx": "@tanstack/react-query",
   "src/pages/CardAlbumPage.tsx": "CardAlbumPage.tsx",
   "src/pages/CertificateVerify.tsx": "card.tsx",
@@ -2939,7 +2933,7 @@
   "src/pages/ReliabilitySLO.tsx": "SecurityRunbook.tsx",
   "src/pages/ResetPassword.tsx": "ResetPassword.tsx",
   "src/pages/Runbook.tsx": "card.tsx",
-  "src/pages/SalesCampaignDetail.tsx": "useHaptics",
+  "src/pages/SalesCampaignDetail.tsx": "useSalesCampaign",
   "src/pages/SalesCampaigns.tsx": "GoalBetDialog.tsx",
   "src/pages/ScratchCardPage.tsx": "scratchCardService.ts",
   "src/pages/SeasonalEventDetail.tsx": "useAuth",
@@ -2962,7 +2956,7 @@
   "src/pages/admin/Admin": "ref_node_fs",
   "src/services/achievementsService.ts": "kudosService.ts",
   "src/services/actionPlanGeneratorService.ts": "useAuth.tsx",
-  "src/services/actionPlansService.ts": "ActionPlans.tsx",
+  "src/services/actionPlansService.ts": "continuousEngagementService.ts",
   "src/services/activityCommentsService.ts": "useActivityComments.ts",
   "src/services/activityReactionsService.ts": "useActivityComments.ts",
   "src/services/adminService.ts": "AdminMetricsDashboard.tsx",
@@ -3131,7 +3125,7 @@
   "src/test/departmentWar.simulation.test.ts": "departmentWar.ts",
   "src/test/departmentWarConfig.simulation.test.ts": "departmentWarConfig.ts",
   "src/test/deviceLabel.simulation.test.ts": "deviceLabel.ts",
-  "src/test/edgeErrors.simulation.test.ts": "requestId.ts",
+  "src/test/edgeErrors.simulation.test.ts": "edgeErrors.ts",
   "src/test/engagementDiagnostics.simulation.test.ts": "engagementDiagnosticsService.ts",
   "src/test/engagementInsights.simulation.test.ts": "engagementInsights.ts",
   "src/test/external-db-bridge.test.ts": "external-db-bridge.test.ts",
@@ -3149,7 +3143,7 @@
   "src/test/goalBetUrlState.test.ts": "PredictionMarketsPage.tsx",
   "src/test/goalBetting.test.ts": "PredictionAdminPage.tsx",
   "src/test/i18n.test.ts": "LanguageSelector.tsx",
-  "src/test/invokeEdgeSafe.simulation.test.ts": "requestId.ts",
+  "src/test/invokeEdgeSafe.simulation.test.ts": "edgeErrors.ts",
   "src/test/lightningQuiz.simulation.test.ts": "lightningQuizScoring.ts",
   "src/test/luckyWheelAudit.simulation.test.ts": "luckyWheelAudit.ts",
   "src/test/luckyWheelBudget.simulation.test.ts": "luckyWheelBudgetWhatIf.ts",
