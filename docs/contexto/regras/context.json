@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "16748b96579e46333c123eb9253993ec0ce64790",
+  "sha": "692577172f95820adcc845870100a360d5be99b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-11-22 11:39 UTC",
+  "generated_at": "2026-11-22 12:16 UTC",
   "files_total": 1508,
   "code_files": 1405,
-  "code_lines": 255390
+  "code_lines": 255430
  },
  "version": "1.3.2",
- "facts_hash": "0f09eef9a65f88ea",
+ "facts_hash": "0ba383879b2def5e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -48207,7 +48207,7 @@
   {
    "module": "src/lib",
    "files": 106,
-   "lines": 22040,
+   "lines": 22068,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -48362,7 +48362,7 @@
   {
    "module": "src/pages",
    "files": 82,
-   "lines": 22335,
+   "lines": 22347,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -68942,6 +68942,11 @@
     "value": "24"
    },
    {
+    "file": "src/lib/authValidations.ts",
+    "name": "LEAKED_CACHE_MAX",
+    "value": "64"
+   },
+   {
     "file": "src/lib/bingoEngine.ts",
     "name": "BINGO_SIZE",
     "value": "5"
@@ -77479,6 +77484,10 @@
    {
     "file": "src/lib/auctionAdmin.ts",
     "line": "export const MIN_WINDOW_MS = 10 * 60 * 1000;"
+   },
+   {
+    "file": "src/lib/authValidations.ts",
+    "line": "const timeoutId = setTimeout(() => controller.abort(), 4000);"
    },
    {
     "file": "src/lib/certificatePdf.ts",
@@ -127203,7 +127212,7 @@
   },
   "src/lib/authValidations.ts": {
    "path": "src/lib/authValidations.ts",
-   "lines": 121,
+   "lines": 149,
    "exports": [
     "const passwordSchema",
     "const emailSchema",
@@ -127257,8 +127266,17 @@
      "chain": []
     }
    ],
+   "params": [
+    {
+     "name": "LEAKED_CACHE_MAX",
+     "value": "64"
+    }
+   ],
    "rule_comments": [
     "Password strength validation"
+   ],
+   "temporal": [
+    "const timeoutId = setTimeout(() => controller.abort(), 4000);"
    ]
   },
   "src/lib/bingoEngine.ts": {
@@ -132102,7 +132120,7 @@
   },
   "src/pages/Auth.tsx": {
    "path": "src/pages/Auth.tsx",
-   "lines": 322,
+   "lines": 334,
    "exports": [
     "default Auth"
    ],
@@ -148759,10 +148777,20 @@
   }
  },
  "git": {
-  "sha": "16748b96579e46333c123eb9253993ec0ce64790",
+  "sha": "692577172f95820adcc845870100a360d5be99b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "6925771",
+    "date": "2026-11-22",
+    "author": "adm01-debug",
+    "subject": "fix(auth): bloqueia senha vazada (HIBP) no cadastro (#95)",
+    "files": [
+     "src/lib/authValidations.ts",
+     "src/pages/Auth.tsx"
+    ]
+   },
    {
     "sha": "16748b9",
     "date": "2026-11-22",
@@ -149069,15 +149097,6 @@
     "files": [
      "src/test/setup.ts"
     ]
-   },
-   {
-    "sha": "2e58f57",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "fix: guarda robusta nas RPCs 2FA/validacao (drift GUC NULL em producao) (#63)",
-    "files": [
-     "supabase/migrations/20261114134238_9b119528-da6f-4f43-b6cb-dcdcd7aa7ab1.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -149122,6 +149141,14 @@
     2
    ],
    [
+    "src/lib/authValidations.ts",
+    1
+   ],
+   [
+    "src/pages/Auth.tsx",
+    1
+   ],
+   [
     "docs/agentes/github-ci.md",
     1
    ],
@@ -149151,14 +149178,6 @@
    ],
    [
     "supabase/functions/generate-quiz-questions/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/reward-approval-review/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/trail-recommendations/index.ts",
     1
    ]
   ]

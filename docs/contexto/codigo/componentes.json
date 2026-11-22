@@ -7510,7 +7510,7 @@
     "Auth"
    ],
    "export_default": "Auth",
-   "linhas": 322,
+   "linhas": 334,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

@@ -6407,7 +6407,7 @@
    "modulo": "lib",
    "arquivos": 106,
    "testes": 0,
-   "linhas": 22040,
+   "linhas": 22068,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6538,7 +6538,7 @@
    "modulo": "pages",
    "arquivos": 82,
    "testes": 0,
-   "linhas": 22335,
+   "linhas": 22347,
    "itens_menu": [
     "Admin Loja",
     "Admin Quiz",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `16748b9657` · branch `main` · 2026-11-22 11:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `692577172f` · branch `main` · 2026-11-22 12:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2575,6 +2575,7 @@ _nenhum item encontrado_
 | `MAX_TITLE_LENGTH` | `120` | `src/lib/auctionAdmin.ts` |
 | `MAX_DESCRIPTION_LENGTH` | `800` | `src/lib/auctionAdmin.ts` |
 | `ENDING_SOON_MS` | `24` | `src/lib/auctionAdmin.ts` |
+| `LEAKED_CACHE_MAX` | `64` | `src/lib/authValidations.ts` |
 | `BINGO_SIZE` | `5` | `src/lib/bingoEngine.ts` |
 | `BINGO_FREE_POSITION` | `12` | `src/lib/bingoEngine.ts` |
 | `BINGO_TOTAL_LINES` | `12` | `src/lib/bingoEngine.ts` |
@@ -2848,6 +2849,7 @@ _nenhum item encontrado_
 | `export const ENDING_SOON_MS = 24 * 60 * 60 * 1000;` | `src/lib/auctionAdmin.ts` |
 | `export const MAX_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;` | `src/lib/auctionAdmin.ts` |
 | `export const MIN_WINDOW_MS = 10 * 60 * 1000;` | `src/lib/auctionAdmin.ts` |
+| `const timeoutId = setTimeout(() => controller.abort(), 4000);` | `src/lib/authValidations.ts` |
 | `setTimeout(() => URL.revokeObjectURL(url), 4000);` | `src/lib/certificatePdf.ts` |
 | `MAX_DURATION_MS: 365 * 24 * 60 * 60 * 1000, // 1 ano` | `src/lib/departmentWarConfig.ts` |
 | `MIN_DURATION_MS: 60 * 60 * 1000, // 1 hora` | `src/lib/departmentWarConfig.ts` |

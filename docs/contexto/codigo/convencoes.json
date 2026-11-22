@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(auth): bloqueia senha vazada (HIBP) no cadastro (#95)",
    "fix(e2e): happy-paths com rotas/UI reais e credenciais de teste por env (#94)",
    "chore(docs): evidencia validacao HIBP range API (pendencia 03) (#93)",
    "fix(deps): fecha CVEs moderados uuid/glob/postcss-selector-parser via overrides (#92)",
-   "chore(docs): documenta validacao do swap OpenRouter e deploys integros (#91)",
-   "feat(edge): move API de IA de Lovable para OpenRouter nas 6 edge functions"
+   "chore(docs): documenta validacao do swap OpenRouter e deploys integros (#91)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

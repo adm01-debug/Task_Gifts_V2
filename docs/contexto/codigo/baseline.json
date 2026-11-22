@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "16748b96579e46333c123eb9253993ec0ce64790",
+  "commit": "692577172f95820adcc845870100a360d5be99b5",
   "branch": "main",
-  "data_commit": "2026-11-22T08:38:48-03:00",
+  "data_commit": "2026-11-22T09:16:08-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "6925771",
+    "data": "2026-11-22",
+    "assunto": "fix(auth): bloqueia senha vazada (HIBP) no cadastro (#95)"
+   },
    {
     "sha": "16748b9",
     "data": "2026-11-22",
@@ -126,14 +131,9 @@
     "sha": "6d9a446",
     "data": "2026-11-20",
     "assunto": "fix: expoe rotas de gamificacao na navegacao e remove rota-fantasma (#72)"
-   },
-   {
-    "sha": "b30f52b",
-    "data": "2026-11-19",
-    "assunto": "chore: CI roda testes de seguranca RPC com env real (#69)"
    }
   ],
-  "arquivos_mudados_7d": 51,
+  "arquivos_mudados_7d": 53,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "package.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 64
+    "commits": 65
    },
    {
     "autor": "dependabot[bot]",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1498,
   "arquivos_codigo": 1128,
-  "linhas_codigo": 224227,
+  "linhas_codigo": 224267,
   "rotas": 83,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -424,7 +424,7 @@
   },
   "src/lib": {
    "arquivos": 106,
-   "linhas": 22040
+   "linhas": 22068
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -432,7 +432,7 @@
   },
   "src/pages": {
    "arquivos": 82,
-   "linhas": 22335
+   "linhas": 22347
   },
   "src/services": {
    "arquivos": 99,
