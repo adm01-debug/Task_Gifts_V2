@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0134cf0ce4` · branch `main` · 2026-11-22 12:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b042057d54` · branch `main` · 2026-11-22 14:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3147,6 +3147,7 @@ _nenhum item encontrado_
 | useGamification must be used within GamificationProvider | `src/contexts/GamificationContext.tsx` |
 | useOnboardingTour must be used within OnboardingTourProvider | `src/contexts/OnboardingTourContext.tsx` |
 | useSoundSettings must be used within a SoundSettingsProvider | `src/contexts/SoundSettingsContext.tsx` |
+| Coach nao retornou resposta | `src/hooks/useAICoach.ts` |
 | Sem resposta do servidor | `src/hooks/useAICoach.ts` |
 | Não foi possível gerar o plano | `src/hooks/useActionPlanGenerator.ts` |
 | Failed to assign department | `src/hooks/useAdminUsers.ts` |
@@ -3299,8 +3300,7 @@ _nenhum item encontrado_
 | ; import { Badge } from  | `src/pages/LuckyWheelAdmin.tsx` |
 | Corrija os erros de configuração antes de salvar. | `src/pages/LuckyWheelAdmin.tsx` |
 | Não foi possível criar o prêmio. | `src/pages/LuckyWheelAdmin.tsx` |
-| Não foi possível remover o prêmio. | `src/pages/LuckyWheelAdmin.tsx` |
-| … +154 linhas — lista completa em `context.json` | |
+| … +155 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

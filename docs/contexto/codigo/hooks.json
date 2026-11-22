@@ -890,7 +890,7 @@
    "hooks_exportados": [
     "useAICoach"
    ],
-   "linhas": 243,
+   "linhas": 283,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -904,6 +904,7 @@
     "useCurrentProfile",
     "useEffect",
     "usePublishedTrails",
+    "useRef",
     "useState",
     "useUserEnrollments"
    ],

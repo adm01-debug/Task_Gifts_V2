@@ -973,7 +973,7 @@
     "AICoachDialog"
    ],
    "export_default": null,
-   "linhas": 483,
+   "linhas": 484,
    "dominio": "components",
    "hooks_locais": [
     "useAICoach",

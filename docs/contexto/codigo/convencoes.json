@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: usa JWT de sessao no AI coach em vez do publishable key (#98)",
    "fix(deps): corrige CVE alto zod transitivo via override chromium-bidi (#97)",
    "docs(edge-functions): encerra pendencia 03 com validacao em producao (#96)",
    "fix(auth): bloqueia senha vazada (HIBP) no cadastro (#95)",
-   "fix(e2e): happy-paths com rotas/UI reais e credenciais de teste por env (#94)",
-   "chore(docs): evidencia validacao HIBP range API (pendencia 03) (#93)"
+   "fix(e2e): happy-paths com rotas/UI reais e credenciais de teste por env (#94)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

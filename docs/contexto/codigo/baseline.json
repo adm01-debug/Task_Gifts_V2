@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0134cf0ce4194b2fdcef4c6d7212eb1bac35722f",
+  "commit": "b042057d54aadb0e5caad9241f54c3868bf26837",
   "branch": "main",
-  "data_commit": "2026-11-22T09:58:12-03:00",
+  "data_commit": "2026-11-22T11:00:13-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b042057",
+    "data": "2026-11-22",
+    "assunto": "fix: usa JWT de sessao no AI coach em vez do publishable key (#98)"
+   },
    {
     "sha": "0134cf0",
     "data": "2026-11-22",
@@ -126,14 +131,9 @@
     "sha": "18c24c9",
     "data": "2026-11-20",
     "assunto": "test(e2e): garante que a rota /previsoes e protegida e redireciona para /auth (#74)"
-   },
-   {
-    "sha": "7f53418",
-    "data": "2026-11-20",
-    "assunto": "docs: linha de base e pendencias do goal (seguranca, economia, nav, infra) (#73)"
    }
   ],
-  "arquivos_mudados_7d": 53,
+  "arquivos_mudados_7d": 55,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "package.json",
@@ -153,6 +153,10 @@
    },
    {
     "pasta": "AGENTS.md",
+    "mudancas": 5
+   },
+   {
+    "pasta": "docs/estado/05-edge-functions.md",
     "mudancas": 5
    },
    {
@@ -177,10 +181,6 @@
    },
    {
     "pasta": "docs/agentes/mapa-repo.md",
-    "mudancas": 4
-   },
-   {
-    "pasta": "docs/estado/05-edge-functions.md",
     "mudancas": 4
    },
    {
@@ -214,6 +214,10 @@
     "mudancas": 5
    },
    {
+    "arquivo": "docs/estado/05-edge-functions.md",
+    "mudancas": 5
+   },
+   {
     "arquivo": "docs/prod-readiness.md",
     "mudancas": 5
    },
@@ -235,10 +239,6 @@
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
-    "mudancas": 4
-   },
-   {
-    "arquivo": "docs/estado/05-edge-functions.md",
     "mudancas": 4
    },
    {
@@ -278,6 +278,10 @@
     "mudancas": 3
    },
    {
+    "arquivo": ".env.example",
+    "mudancas": 2
+   },
+   {
     "arquivo": ".github/dependabot.yml",
     "mudancas": 2
    },
@@ -292,16 +296,12 @@
    {
     "arquivo": "docs/agentes/contexto-autonomo.md",
     "mudancas": 2
-   },
-   {
-    "arquivo": "docs/pendencias/02-profiles-update-sem-restricao-de-coluna.md",
-    "mudancas": 2
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 67
+    "commits": 68
    },
    {
     "autor": "dependabot[bot]",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1498,
   "arquivos_codigo": 1128,
-  "linhas_codigo": 224267,
+  "linhas_codigo": 224308,
   "rotas": 83,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -400,7 +400,7 @@
   },
   "src/components": {
    "arquivos": 461,
-   "linhas": 77761
+   "linhas": 77762
   },
   "src/constants": {
    "arquivos": 1,
@@ -412,7 +412,7 @@
   },
   "src/hooks": {
    "arquivos": 129,
-   "linhas": 14447
+   "linhas": 14487
   },
   "src/i18n": {
    "arquivos": 1,

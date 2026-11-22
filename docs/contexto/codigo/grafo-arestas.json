@@ -3370,6 +3370,7 @@
    "src/hooks/useCompetencies.ts",
    "src/hooks/useProfiles.ts",
    "src/hooks/useTrails.ts",
+   "src/lib/edgeAvailability.ts",
    "src/lib/requestId.ts",
    "src/services/aiCoachService.ts",
    "src/services/loggingService.ts"

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0134cf0ce4194b2fdcef4c6d7212eb1bac35722f",
+  "sha": "b042057d54aadb0e5caad9241f54c3868bf26837",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-11-22 12:58 UTC",
+  "generated_at": "2026-11-22 14:01 UTC",
   "files_total": 1508,
   "code_files": 1405,
-  "code_lines": 255430
+  "code_lines": 255471
  },
  "version": "1.3.2",
- "facts_hash": "0ba383879b2def5e",
+ "facts_hash": "d5788ba72bb13e33",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -47767,7 +47767,7 @@
   {
    "module": "src/components",
    "files": 461,
-   "lines": 77761,
+   "lines": 77762,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -47999,7 +47999,7 @@
   {
    "module": "src/hooks",
    "files": 129,
-   "lines": 14447,
+   "lines": 14487,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -52516,7 +52516,6 @@
    "VITE_SUPABASE_PUBLISHABLE_KEY": [
     "scripts/maintenance/maintenance.unit.mjs",
     "src/components/manager/TeamCompetencyDashboard.tsx",
-    "src/hooks/useAICoach.ts",
     "src/integrations/supabase/client.ts",
     "src/test/setup.ts"
    ],
@@ -55757,6 +55756,10 @@
    {
     "file": "src/contexts/SoundSettingsContext.tsx",
     "msg": "useSoundSettings must be used within a SoundSettingsProvider"
+   },
+   {
+    "file": "src/hooks/useAICoach.ts",
+    "msg": "Coach nao retornou resposta"
    },
    {
     "file": "src/hooks/useAICoach.ts",
@@ -116317,7 +116320,7 @@
   },
   "src/components/AICoachDialog.tsx": {
    "path": "src/components/AICoachDialog.tsx",
-   "lines": 483,
+   "lines": 484,
    "exports": [
     "function AICoachDialog"
    ],
@@ -123893,15 +123896,15 @@
   },
   "src/hooks/useAICoach.ts": {
    "path": "src/hooks/useAICoach.ts",
-   "lines": 243,
+   "lines": 283,
    "exports": [
     "function useAICoach"
    ],
    "env": [
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "errors": [
+    "Coach nao retornou resposta",
     "Sem resposta do servidor"
    ],
    "status_values": [
@@ -148777,10 +148780,22 @@
   }
  },
  "git": {
-  "sha": "0134cf0ce4194b2fdcef4c6d7212eb1bac35722f",
+  "sha": "b042057d54aadb0e5caad9241f54c3868bf26837",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "b042057",
+    "date": "2026-11-22",
+    "author": "adm01-debug",
+    "subject": "fix: usa JWT de sessao no AI coach em vez do publishable key (#98)",
+    "files": [
+     ".env.example",
+     "docs/estado/05-edge-functions.md",
+     "src/components/AICoachDialog.tsx",
+     "src/hooks/useAICoach.ts"
+    ]
+   },
    {
     "sha": "0134cf0",
     "date": "2026-11-22",
@@ -149080,23 +149095,13 @@
     "files": [
      ".github/workflows/deploy-edge-functions.yml"
     ]
-   },
-   {
-    "sha": "d7ab23c",
-    "date": "2026-11-19",
-    "author": "adm01-debug",
-    "subject": "fix(functions): corrige bugs de runtime + checagem Deno e dependency review das edge functions (#67)",
-    "files": [
-     ".github/workflows/deno.yml",
-     ".github/workflows/dependency-review.yml",
-     "supabase/functions/_shared/validation.ts",
-     "supabase/functions/_shared/validation_test.ts",
-     "supabase/functions/push-outbox-dispatcher/index.ts",
-     "supabase/functions/send-campaign-push/index.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/estado/05-edge-functions.md",
+    5
+   ],
    [
     "bun.lock",
     5
@@ -149104,10 +149109,6 @@
    [
     "package.json",
     5
-   ],
-   [
-    "docs/estado/05-edge-functions.md",
-    4
    ],
    [
     ".github/workflows/ci.yml",
@@ -149122,11 +149123,11 @@
     3
    ],
    [
-    "supabase/functions/verify-ip/index.ts",
+    ".env.example",
     2
    ],
    [
-    ".github/workflows/dependency-review.yml",
+    "supabase/functions/verify-ip/index.ts",
     2
    ],
    [
@@ -149136,6 +149137,14 @@
    [
     "docs/pendencias/02-profiles-update-sem-restricao-de-coluna.md",
     2
+   ],
+   [
+    "src/components/AICoachDialog.tsx",
+    1
+   ],
+   [
+    "src/hooks/useAICoach.ts",
+    1
    ],
    [
     "src/lib/authValidations.ts",
@@ -149167,14 +149176,6 @@
    ],
    [
     "supabase/functions/ai-course-builder/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/churn-prediction/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/generate-quiz-questions/index.ts",
     1
    ]
   ]
