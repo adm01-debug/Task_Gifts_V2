@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d50f0a1eedc685539e50f20d989f3381bd26faa9",
+  "sha": "16748b96579e46333c123eb9253993ec0ce64790",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-11-21 20:12 UTC",
+  "generated_at": "2026-11-22 11:39 UTC",
   "files_total": 1508,
   "code_files": 1405,
-  "code_lines": 255323
+  "code_lines": 255390
  },
  "version": "1.3.2",
- "facts_hash": "f0d57b0604f6044f",
+ "facts_hash": "0f09eef9a65f88ea",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -49306,7 +49306,7 @@
   {
    "module": "tests",
    "files": 3,
-   "lines": 196,
+   "lines": 263,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -52297,6 +52297,18 @@
     "src/hooks/usePerformanceTrack.ts",
     "src/pages/NotFound.tsx",
     "src/services/loggingService.ts"
+   ],
+   "E2E_EMAIL": [
+    "tests/e2e/happy-paths.spec.ts"
+   ],
+   "E2E_PASSWORD": [
+    "tests/e2e/happy-paths.spec.ts"
+   ],
+   "E2E_SUPABASE_ANON_KEY": [
+    "tests/e2e/happy-paths.spec.ts"
+   ],
+   "E2E_SUPABASE_URL": [
+    "tests/e2e/happy-paths.spec.ts"
    ],
    "FIXTURE_GRAPH_EXIT": [
     "scripts/automation.unit.mjs"
@@ -86402,27 +86414,31 @@
    },
    {
     "file": "tests/e2e/happy-paths.spec.ts",
-    "name": "Happy Paths - Dashboard Elite"
+    "name": "Happy Paths - Task Gifts"
    },
    {
     "file": "tests/e2e/happy-paths.spec.ts",
-    "name": "1. Login Flow"
+    "name": "1. Fluxo de login redireciona para a dashboard"
    },
    {
     "file": "tests/e2e/happy-paths.spec.ts",
-    "name": "2. Quest System"
+    "name": "2. Rota protegida /profile redireciona para /auth sem sessao"
    },
    {
     "file": "tests/e2e/happy-paths.spec.ts",
-    "name": "3. Kudos/Rewards Flow"
+    "name": "3. Rota protegida /trails redireciona para /auth sem sessao"
    },
    {
     "file": "tests/e2e/happy-paths.spec.ts",
-    "name": "4. Shop Experience"
+    "name": "4. Rota protegida /loja redireciona para /auth sem sessao"
    },
    {
     "file": "tests/e2e/happy-paths.spec.ts",
-    "name": "5. User Profile & Settings"
+    "name": "5. Rota protegida /conquistas redireciona para /auth sem sessao"
+   },
+   {
+    "file": "tests/e2e/happy-paths.spec.ts",
+    "name": "6. Login falho mostra erro e permanece em /auth"
    },
    {
     "file": "tests/e2e/smoke.spec.ts",
@@ -148685,15 +148701,34 @@
   },
   "tests/e2e/happy-paths.spec.ts": {
    "path": "tests/e2e/happy-paths.spec.ts",
-   "lines": 57,
+   "lines": 124,
    "is_test": true,
+   "env": [
+    "E2E_EMAIL",
+    "E2E_PASSWORD",
+    "E2E_SUPABASE_ANON_KEY",
+    "E2E_SUPABASE_URL"
+   ],
+   "errors": [
+    "signOutFromServer: falta access_token ou credenciais E2E_SUPABASE_URL/ANON_KEY",
+    "signOutFromServer: logout respondeu HTTP ${res.status}"
+   ],
+   "rule_comments": [
+    "Sem elas, apenas os guards de auth (redirecionamento para /auth) são cobertos,"
+   ],
+   "temporal": [
+    "await expect(page.locator('body')).toContainText(/incorretos|Credenciais incorretas|Conta bloqueada|bloqueada/i, { timeout: 15000 });",
+    "await page.waitForURL(/\\/$/, { timeout: 20000 });",
+    "await page.waitForURL(/\\/auth/, { timeout: 8000 });"
+   ],
    "tests": [
-    "Happy Paths - Dashboard Elite",
-    "1. Login Flow",
-    "2. Quest System",
-    "3. Kudos/Rewards Flow",
-    "4. Shop Experience",
-    "5. User Profile & Settings"
+    "Happy Paths - Task Gifts",
+    "1. Fluxo de login redireciona para a dashboard",
+    "2. Rota protegida /profile redireciona para /auth sem sessao",
+    "3. Rota protegida /trails redireciona para /auth sem sessao",
+    "4. Rota protegida /loja redireciona para /auth sem sessao",
+    "5. Rota protegida /conquistas redireciona para /auth sem sessao",
+    "6. Login falho mostra erro e permanece em /auth"
    ]
   },
   "tests/e2e/smoke.spec.ts": {
@@ -148724,10 +148759,21 @@
   }
  },
  "git": {
-  "sha": "d50f0a1eedc685539e50f20d989f3381bd26faa9",
+  "sha": "16748b96579e46333c123eb9253993ec0ce64790",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "16748b9",
+    "date": "2026-11-22",
+    "author": "adm01-debug",
+    "subject": "fix(e2e): happy-paths com rotas/UI reais e credenciais de teste por env (#94)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/agentes/github-ci.md",
+     "tests/e2e/happy-paths.spec.ts"
+    ]
+   },
    {
     "sha": "d50f0a1",
     "date": "2026-11-21",
@@ -149032,21 +149078,16 @@
     "files": [
      "supabase/migrations/20261114134238_9b119528-da6f-4f43-b6cb-dcdcd7aa7ab1.sql"
     ]
-   },
-   {
-    "sha": "c4d21f5",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "chore: contexto agendado de 10 min para 1x/hora (#64)",
-    "files": [
-     ".github/workflows/contexto.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "package.json",
     5
+   ],
+   [
+    ".github/workflows/ci.yml",
+    4
    ],
    [
     "bun.lock",
@@ -149065,10 +149106,6 @@
     3
    ],
    [
-    ".github/workflows/ci.yml",
-    3
-   ],
-   [
     "supabase/functions/verify-ip/index.ts",
     2
    ],
@@ -149083,6 +149120,14 @@
    [
     "docs/pendencias/02-profiles-update-sem-restricao-de-coluna.md",
     2
+   ],
+   [
+    "docs/agentes/github-ci.md",
+    1
+   ],
+   [
+    "tests/e2e/happy-paths.spec.ts",
+    1
    ],
    [
     "docs/estado/03-hooks-services-lib.md",
@@ -149114,14 +149159,6 @@
    ],
    [
     "supabase/functions/trail-recommendations/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/competency-alerts/index.ts",
-    1
-   ],
-   [
-    "package-lock.json",
     1
    ]
   ]

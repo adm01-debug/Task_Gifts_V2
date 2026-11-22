@@ -1499,9 +1499,9 @@
   {
    "arquivo": "tests/e2e/happy-paths.spec.ts",
    "tipo": "e2e",
-   "linhas": 57,
+   "linhas": 124,
    "testa": [],
-   "casos": 5
+   "casos": 8
   },
   {
    "arquivo": "tests/e2e/smoke.spec.ts",

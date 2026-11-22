@@ -179,6 +179,8 @@
     "typecheck"
    ],
    "secrets": [
+    "E2E_EMAIL",
+    "E2E_PASSWORD",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_ANON_KEY",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -504,6 +506,8 @@
    "VITE_SUPABASE_PUBLISHABLE_KEY"
   ],
   "secrets_em_workflows": [
+   "E2E_EMAIL",
+   "E2E_PASSWORD",
    "SUPABASE_ACCESS_TOKEN",
    "SUPABASE_DB_URL",
    "VITE_DEPLOYED_EDGE_FUNCTIONS",

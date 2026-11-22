@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d50f0a1eedc685539e50f20d989f3381bd26faa9",
+  "commit": "16748b96579e46333c123eb9253993ec0ce64790",
   "branch": "main",
-  "data_commit": "2026-11-21T17:04:40-03:00",
+  "data_commit": "2026-11-22T08:38:48-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "16748b9",
+    "data": "2026-11-22",
+    "assunto": "fix(e2e): happy-paths com rotas/UI reais e credenciais de teste por env (#94)"
+   },
    {
     "sha": "d50f0a1",
     "data": "2026-11-21",
@@ -126,14 +131,9 @@
     "sha": "b30f52b",
     "data": "2026-11-19",
     "assunto": "chore: CI roda testes de seguranca RPC com env real (#69)"
-   },
-   {
-    "sha": "96fa87c",
-    "data": "2026-11-19",
-    "assunto": "infra(workflow): sobe actions de checkout e setup-cli no deploy de edge functions (#68)"
    }
   ],
-  "arquivos_mudados_7d": 49,
+  "arquivos_mudados_7d": 51,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "package.json",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": ".github/workflows/ci.yml",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "pasta": "bun.lock",
@@ -172,6 +172,10 @@
     "mudancas": 4
    },
    {
+    "pasta": "docs/agentes/github-ci.md",
+    "mudancas": 4
+   },
+   {
     "pasta": "docs/agentes/mapa-repo.md",
     "mudancas": 4
    },
@@ -190,10 +194,6 @@
    {
     "pasta": ".github/workflows/automation-local.yml",
     "mudancas": 3
-   },
-   {
-    "pasta": ".github/workflows/deploy-edge-functions.yml",
-    "mudancas": 3
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -202,12 +202,12 @@
     "mudancas": 19
    },
    {
-    "arquivo": "bun.lock",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 11
+    "arquivo": "bun.lock",
+    "mudancas": 12
    },
    {
     "arquivo": "AGENTS.md",
@@ -227,6 +227,10 @@
    },
    {
     "arquivo": "RELATORIO_CI.md",
+    "mudancas": 4
+   },
+   {
+    "arquivo": "docs/agentes/github-ci.md",
     "mudancas": 4
    },
    {
@@ -251,10 +255,6 @@
    },
    {
     "arquivo": "docs/agentes/banco.md",
-    "mudancas": 3
-   },
-   {
-    "arquivo": "docs/agentes/github-ci.md",
     "mudancas": 3
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 63
+    "commits": 64
    },
    {
     "autor": "dependabot[bot]",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1498,
   "arquivos_codigo": 1128,
-  "linhas_codigo": 224160,
+  "linhas_codigo": 224227,
   "rotas": 83,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -472,7 +472,7 @@
   },
   "tests/e2e": {
    "arquivos": 2,
-   "linhas": 162
+   "linhas": 229
   },
   "vite.config.ts": {
    "arquivos": 1,
