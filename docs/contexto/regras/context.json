@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "692577172f95820adcc845870100a360d5be99b5",
+  "sha": "0134cf0ce4194b2fdcef4c6d7212eb1bac35722f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-11-22 12:18 UTC",
+  "generated_at": "2026-11-22 12:58 UTC",
   "files_total": 1508,
   "code_files": 1405,
   "code_lines": 255430
@@ -148777,10 +148777,29 @@
   }
  },
  "git": {
-  "sha": "692577172f95820adcc845870100a360d5be99b5",
+  "sha": "0134cf0ce4194b2fdcef4c6d7212eb1bac35722f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "0134cf0",
+    "date": "2026-11-22",
+    "author": "adm01-debug",
+    "subject": "fix(deps): corrige CVE alto zod transitivo via override chromium-bidi (#97)",
+    "files": [
+     "bun.lock",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "6fd6436",
+    "date": "2026-11-22",
+    "author": "adm01-debug",
+    "subject": "docs(edge-functions): encerra pendencia 03 com validacao em producao (#96)",
+    "files": [
+     "docs/estado/05-edge-functions.md"
+    ]
+   },
    {
     "sha": "6925771",
     "date": "2026-11-22",
@@ -149075,49 +149094,27 @@
      "supabase/functions/push-outbox-dispatcher/index.ts",
      "supabase/functions/send-campaign-push/index.ts"
     ]
-   },
-   {
-    "sha": "94dc2c7",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "infra: guarda envs Supabase no build para evitar redeploy com URL vazia (#61)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "package.json",
-     "scripts/automation.config.json",
-     "scripts/ci/check-supabase-env.mjs",
-     "scripts/ci/check-supabase-env.unit.mjs"
-    ]
-   },
-   {
-    "sha": "15656ee",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "fix: setup.ts preserva env real do Supabase nos testes de seguranca (#62)",
-    "files": [
-     "src/test/setup.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "bun.lock",
+    5
+   ],
    [
     "package.json",
     5
    ],
    [
+    "docs/estado/05-edge-functions.md",
+    4
+   ],
+   [
     ".github/workflows/ci.yml",
-    4
-   ],
-   [
-    "bun.lock",
-    4
-   ],
-   [
-    "docs/pendencias/03-csp-hibp-pwnedpasswords.md",
     3
    ],
    [
-    "docs/estado/05-edge-functions.md",
+    "docs/pendencias/03-csp-hibp-pwnedpasswords.md",
     3
    ],
    [

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "692577172f95820adcc845870100a360d5be99b5",
+  "commit": "0134cf0ce4194b2fdcef4c6d7212eb1bac35722f",
   "branch": "main",
-  "data_commit": "2026-11-22T09:16:08-03:00",
+  "data_commit": "2026-11-22T09:58:12-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "0134cf0",
+    "data": "2026-11-22",
+    "assunto": "fix(deps): corrige CVE alto zod transitivo via override chromium-bidi (#97)"
+   },
+   {
+    "sha": "6fd6436",
+    "data": "2026-11-22",
+    "assunto": "docs(edge-functions): encerra pendencia 03 com validacao em producao (#96)"
+   },
    {
     "sha": "6925771",
     "data": "2026-11-22",
@@ -121,23 +131,13 @@
     "sha": "7f53418",
     "data": "2026-11-20",
     "assunto": "docs: linha de base e pendencias do goal (seguranca, economia, nav, infra) (#73)"
-   },
-   {
-    "sha": "6f39f2e",
-    "data": "2026-11-20",
-    "assunto": "fix: permite api.pwnedpasswords.com no connect-src da CSP (#71)"
-   },
-   {
-    "sha": "6d9a446",
-    "data": "2026-11-20",
-    "assunto": "fix: expoe rotas de gamificacao na navegacao e remove rota-fantasma (#72)"
    }
   ],
   "arquivos_mudados_7d": 53,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "package.json",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "pasta": ".github/workflows/ci.yml",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "bun.lock",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "pasta": ".gitignore",
@@ -180,6 +180,10 @@
     "mudancas": 4
    },
    {
+    "pasta": "docs/estado/05-edge-functions.md",
+    "mudancas": 4
+   },
+   {
     "pasta": "scripts/automation.mjs",
     "mudancas": 4
    },
@@ -190,23 +194,19 @@
    {
     "pasta": "vercel.json",
     "mudancas": 4
-   },
-   {
-    "pasta": ".github/workflows/automation-local.yml",
-    "mudancas": 3
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "package.json",
-    "mudancas": 19
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 12
+    "mudancas": 20
    },
    {
     "arquivo": "bun.lock",
+    "mudancas": 13
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 12
    },
    {
@@ -238,6 +238,10 @@
     "mudancas": 4
    },
    {
+    "arquivo": "docs/estado/05-edge-functions.md",
+    "mudancas": 4
+   },
+   {
     "arquivo": "scripts/automation.mjs",
     "mudancas": 4
    },
@@ -255,10 +259,6 @@
    },
    {
     "arquivo": "docs/agentes/banco.md",
-    "mudancas": 3
-   },
-   {
-    "arquivo": "docs/estado/05-edge-functions.md",
     "mudancas": 3
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 65
+    "commits": 67
    },
    {
     "autor": "dependabot[bot]",

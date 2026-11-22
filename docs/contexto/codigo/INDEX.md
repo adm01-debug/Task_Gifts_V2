@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `692577172f95820adcc845870100a360d5be99b5` (2026-11-22T09:16:08-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0134cf0ce4194b2fdcef4c6d7212eb1bac35722f` (2026-11-22T09:58:12-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -265,15 +265,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 9865 nós · 27437 arestas · 637 comunidades · grafo do commit `69257717`
-- comunidades maiores: lucide-react (302), react (244), App.tsx (196), @tanstack/react-query (120), cn (120), QuizAdmin.tsx (116), supabase (106), CardAlbumPage.tsx (100), AdminPanel.tsx (92), DashboardRightColumn.tsx (88), mobile/index.ts (83), gerar.mjs (79)
+- 9867 nós · 27439 arestas · 645 comunidades · grafo do commit `0134cf0c`
+- comunidades maiores: lucide-react (276), react (251), App.tsx (230), badge.tsx (149), Skeleton (148), cn (130), useToast (93), utils.ts (87), mobile/index.ts (87), supabase (86), gerar.mjs (79), useAuth (77)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), useToast() (src/hooks/use-toast.ts), useRBAC() (src/hooks/useRBAC.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useSoundEffects() (src/hooks/useSoundEffects.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- package.json (19)
+- package.json (20)
+- bun.lock (13)
 - .github/workflows/ci.yml (12)
-- bun.lock (12)
 - AGENTS.md (5)
 - docs/prod-readiness.md (5)
 - vercel.json (5)
@@ -281,11 +281,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - RELATORIO_CI.md (4)
 - docs/agentes/github-ci.md (4)
 - docs/agentes/mapa-repo.md (4)
+- docs/estado/05-edge-functions.md (4)
 - scripts/automation.mjs (4)
 - .github/workflows/automation-local.yml (3)
 - .github/workflows/deploy-edge-functions.yml (3)
 - PENDENCIAS.md (3)
-- docs/agentes/banco.md (3)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -350,6 +350,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-22 `0134cf0` fix(deps): corrige CVE alto zod transitivo via override chromium-bidi (#97)
+- 2026-11-22 `6fd6436` docs(edge-functions): encerra pendencia 03 com validacao em producao (#96)
 - 2026-11-22 `6925771` fix(auth): bloqueia senha vazada (HIBP) no cadastro (#95)
 - 2026-11-22 `16748b9` fix(e2e): happy-paths com rotas/UI reais e credenciais de teste por env (#94)
 - 2026-11-21 `d50f0a1` chore(docs): evidencia validacao HIBP range API (pendencia 03) (#93)
@@ -363,8 +365,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-21 `dadc093` fix: remove 29 vulnerabilidades do bun.lock (audit fix) (#85)
 - 2026-11-21 `07aa1ce` build(deps): bump actions/dependency-review-action from 5.0.0 to 5.0.1 (#80)
 - 2026-11-21 `85b4094` docs: fecha pendencias 05 (lockfiles) e atualiza 03 (HIBP) com evidencia de deploy (#84)
-- 2026-11-21 `cb42df7` build(deps-dev): bump jsdom from 30.1.3 to 31.0.1 (#83)
-- 2026-11-21 `0132b7c` build(deps): bump the dependencies group with 30 updates (#82)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
