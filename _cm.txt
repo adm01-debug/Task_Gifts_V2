@@ -1,0 +1,24 @@
+feat(mentoria): monta o guard de alteracoes nao salvas no formulario de missoes
+
+O hook `useUnsavedChanges` existia desde antes mas nunca era montado em
+nenhum formulario: quem digitava uma missao e atualizava a aba perdia o
+rascunho sem aviso.
+
+- `AdminMissionsTab` (src/pages/Mentoria.tsx) passa a chamar
+  `useUnsavedChanges` com a sujidade derivada do proprio estado do
+  formulario (titulo, descricao, icone, XP e moedas). O reset de sucesso
+  zera esses campos e desarma o guard automaticamente, sem markClean.
+- Nao inclui tipo/dificuldade de proposito: o `onSuccess` atual nao os
+  reseta, entao conta-los deixaria o formulario permanentemente "sujo".
+- A guarda cobre refresh/fechar aba (`beforeunload`). Nao bloqueia
+  navegacao SPA porque `App.tsx` usa `BrowserRouter` declarativo e
+  `useBlocker` exigiria data router.
+- Teste novo `src/test/useUnsavedChanges.test.tsx` (4 casos): sujo
+  bloqueia, limpo libera, desmontar remove o listener, markDirty/markClean.
+- docs/estado/03-hooks-services-lib.md deixa de listar o hook como
+  MORTO_OU_ABANDONADO e aponta o consumidor real.
+
+Verificado: tsc app (exit 0), eslint dos 2 arquivos (exit 0),
+vitest do arquivo novo (4/4), vite build (exit 0).
+
+Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>
