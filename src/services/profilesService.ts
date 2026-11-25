@@ -106,15 +106,15 @@ export const profilesService = {
      return (data ?? []) as unknown as Profile[];
    },
 
-   getTopByLevel: async (limit = 20): Promise<Array<Pick<Profile, "id" | "display_name" | "email" | "level" | "xp">>> => {
-     try {
-       const { data, error } = await supabase
-         .from("profiles")
-         .select("id, display_name, email, level, xp")
-         .order("level", { ascending: false })
-         .limit(limit);
-       if (error) throw error;
-       return (data ?? []) as Array<Pick<Profile, "id" | "display_name" | "email" | "level" | "xp">>;
+  getTopByLevel: async (limit = 20): Promise<Array<Pick<Profile, "id" | "display_name" | "level" | "xp">>> => {
+    try {
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("id, display_name, level, xp")
+        .order("level", { ascending: false })
+        .limit(limit);
+      if (error) throw error;
+      return (data ?? []) as Array<Pick<Profile, "id" | "display_name" | "level" | "xp">>;
      } catch (error) {
        logger.apiError("getTopByLevel", error, "ProfilesService");
        return [];
@@ -123,9 +123,16 @@ export const profilesService = {
 
   async update(id: string, updates: ProfileUpdate): Promise<Profile> {
     try {
-      const { data, error } = await supabase.from("profiles").update(updates).eq("id", id).select().single();
+      // `.select()` sem colunas pediria o registro inteiro e falharia: o GRANT de
+      // `profiles` é por coluna (LGPD). Devolve o recorte legível.
+      const { data, error } = await supabase
+        .from("profiles")
+        .update(updates)
+        .eq("id", id)
+        .select(PROFILE_SAFE_COLUMNS)
+        .single();
       if (error) throw error;
-      return data;
+      return data as unknown as Profile;
     } catch (error) {
       logger.apiError("updateProfile", error, "ProfilesService");
       throw error;
