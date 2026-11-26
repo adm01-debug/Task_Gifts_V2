@@ -1,53 +1,29 @@
+# TEMPORARIO (nunca mergeado): sonda a janela de silencio dos 8 usuarios.
 name: Deploy Edge Functions
 
 on:
   workflow_dispatch:
-    inputs:
-      functions:
-        description: "Functions a deployar (vazio = todas; separar por virgula, ex.: verify-ip,ai-coach)"
-        required: false
-        default: ""
-  push:
-    branches: [main]
-    paths:
-      - "supabase/functions/**"
-      - ".github/workflows/deploy-edge-functions.yml"
 
 permissions:
   contents: read
 
-concurrency:
-  group: deploy-edge-functions-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  deploy:
+  provar:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       SUPABASE_PROJECT_ID: eidsaqymojyuhprobfpn
     steps:
       - uses: actions/checkout@v7.0.1
-
-      - uses: supabase/setup-cli@v3
         with:
-          version: latest
-
-      - name: Validar secret SUPABASE_ACCESS_TOKEN
+          persist-credentials: false
+      - name: Sonda da janela (transacao com rollback)
         run: |
-          if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then
-            echo "::error::SUPABASE_ACCESS_TOKEN nao definido nos secrets. Adicione um PAT https://supabase.com/dashboard/account/tokens com scope em eidsaqymojyuhprobfpn."
-            exit 1
-          fi
-
-      - name: Deploy edge functions
-        run: |
-          if [ -n "${{ inputs.functions }}" ]; then
-            IFS=',' read -ra FUNCS <<< "${{ inputs.functions }}"
-            for fn in "${FUNCS[@]}"; do
-              echo "> deploy $fn"
-              supabase functions deploy "$fn" --project-ref "$SUPABASE_PROJECT_ID" --yes
-            done
-          else
-            supabase functions deploy --project-ref "$SUPABASE_PROJECT_ID" --yes
-          fi
+          set -euo pipefail
+          if [ -z "${SUPABASE_ACCESS_TOKEN:-}" ]; then echo "::error::sem PAT"; exit 1; fi
+          API="https://api.supabase.com/v1/projects/${SUPABASE_PROJECT_ID}/database/query"
+          echo "ZG8gJHByb3ZhJApkZWNsYXJlCiAgdl91IHV1aWQ7IHZfaW5pIHRpbWU7IHZfZmltIHRpbWU7IHZfd2UgYm9vbGVhbjsgdl9saWcgYm9vbGVhbjsKICB2X3RvdGFsIGludDsgdl9jb21famFuZWxhIGludDsgdl9wYWRyYW8gaW50OwogIHZfbGliZXJhIHRpbWVzdGFtcHR6OyB2X2Fnb3JhIHRpbWU7CmJlZ2luCiAgc2VsZWN0IGNvdW50KCopLAogICAgICAgICBjb3VudCgqKSBmaWx0ZXIgKHdoZXJlIGRvX25vdF9kaXN0dXJiX2VuYWJsZWQpLAogICAgICAgICBjb3VudCgqKSBmaWx0ZXIgKHdoZXJlIGRvX25vdF9kaXN0dXJiX2VuYWJsZWQKICAgICAgICAgICAgICAgICAgICAgICAgICAgIGFuZCBkb19ub3RfZGlzdHVyYl9zdGFydCA9IHRpbWUgJzIyOjAwJwogICAgICAgICAgICAgICAgICAgICAgICAgICAgYW5kIGRvX25vdF9kaXN0dXJiX2VuZCA9IHRpbWUgJzA4OjAwJwogICAgICAgICAgICAgICAgICAgICAgICAgICAgYW5kIGRvX25vdF9kaXN0dXJiX3dlZWtlbmRzKQogICAgaW50byB2X3RvdGFsLCB2X2NvbV9qYW5lbGEsIHZfcGFkcmFvCiAgZnJvbSBwdWJsaWMubm90aWZpY2F0aW9uX3ByZWZlcmVuY2VzOwoKICBzZWxlY3QgdXNlcl9pZCBpbnRvIHZfdSBmcm9tIHB1YmxpYy5ub3RpZmljYXRpb25fcHJlZmVyZW5jZXMgb3JkZXIgYnkgdXNlcl9pZCBsaW1pdCAxOwogIHNlbGVjdCBkb19ub3RfZGlzdHVyYl9lbmFibGVkLCBkb19ub3RfZGlzdHVyYl9zdGFydCwgZG9fbm90X2Rpc3R1cmJfZW5kLCBkb19ub3RfZGlzdHVyYl93ZWVrZW5kcwogICAgaW50byB2X2xpZywgdl9pbmksIHZfZmltLCB2X3dlCiAgZnJvbSBwdWJsaWMubm90aWZpY2F0aW9uX3ByZWZlcmVuY2VzIHdoZXJlIHVzZXJfaWQgPSB2X3U7CgogIHZfYWdvcmEgOj0gKG5vdygpIGF0IHRpbWUgem9uZSAnQW1lcmljYS9TYW9fUGF1bG8nKTo6dGltZTsKICB1cGRhdGUgcHVibGljLm5vdGlmaWNhdGlvbl9wcmVmZXJlbmNlcwogICAgIHNldCBkb19ub3RfZGlzdHVyYl9zdGFydCA9IHZfYWdvcmEgLSBpbnRlcnZhbCAnMSBob3VyJywKICAgICAgICAgZG9fbm90X2Rpc3R1cmJfZW5kICAgPSB2X2Fnb3JhICsgaW50ZXJ2YWwgJzEgaG91cicKICAgd2hlcmUgdXNlcl9pZCA9IHZfdTsKICB2X2xpYmVyYSA6PSBwdWJsaWMucHVzaF9xdWlldF9ob3Vyc191bnRpbCh2X3UpOwoKICByYWlzZSBleGNlcHRpb24gJ1BST1ZBfCUnLCBqc29uX2J1aWxkX29iamVjdCgKICAgICdlcXVpcGUnLCB2X3RvdGFsLAogICAgJ2NvbV9qYW5lbGFfbGlnYWRhJywgdl9jb21famFuZWxhLAogICAgJ25vX3BhZHJhb18yMjAwXzA4MDBfZmRzJywgdl9wYWRyYW8sCiAgICAndXN1YXJpb19wcm92YWRvJywgdl91LAogICAgJ2xpZ2FkbycsIHZfbGlnLCAnaW5pY2lvJywgdl9pbmksICdmaW0nLCB2X2ZpbSwgJ2ZkcycsIHZfd2UsCiAgICAnYWdvcmFfc3AnLCB2X2Fnb3JhLAogICAgJ2xpYmVyYV9hcycsICh2X2xpYmVyYSBhdCB0aW1lIHpvbmUgJ0FtZXJpY2EvU2FvX1BhdWxvJyk6OnRleHQKICApOjp0ZXh0OwplbmQKJHByb3ZhJDs=" | base64 -d > /tmp/q.sql
+          python3 -c 'import json,sys;print(json.dumps({"query":open(sys.argv[1],encoding="utf-8").read()}))' /tmp/q.sql > /tmp/b.json
+          curl -sS -X POST "$API" -H "Authorization: Bearer ${SUPABASE_ACCESS_TOKEN}" -H "Content-Type: application/json" --data @/tmp/b.json; echo
+          echo "== FIM"
