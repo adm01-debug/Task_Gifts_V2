@@ -67,6 +67,10 @@ tabelas nesse estado, com **prova de vida nos dois sentidos**:
 Portanto a lista **só encolhe**: sai na mesma PR que aplica a migration. Env: `MIGRATION_PENDENTES`.
 Registre ali a branch/PR no motivo, para quem aplicar saber que precisa remover a linha.
 
+**Quem declara a pendência é a PR que cria a tabela**, não a `main`. A entrada vive na branch que tem o
+`CREATE TABLE`; a guarda de outra branch não vê a migration e acusaria entrada órfã (foi o que aconteceu
+com a #243). Ao mergear a PR da tabela, a entrada viaja junto e permanece até a migration ser aplicada.
+
 ### `DELETE` que desfaz a própria reserva
 
 Funções de trava de idempotência fazem `INSERT … ON CONFLICT DO NOTHING` e, sem o fato de origem,
