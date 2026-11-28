@@ -1,9 +1,13 @@
 -- nome: diag_grants
-SELECT table_schema AS schema, table_name AS "table", grantee,
-               string_agg(privilege_type, ', ' ORDER BY privilege_type) AS privileges
-        FROM information_schema.role_table_grants
-        WHERE grantee NOT IN ('dashboard_user', 'pgbouncer', 'pgsodium_keyholder', 'pgsodium_keyiduser', 'pgsodium_keymaker', 'pgtle_admin', 'postgres', 'supabase_admin', 'supabase_auth_admin', 'supabase_etl_admin', 'supabase_functions_admin', 'supabase_read_only_user', 'supabase_realtime_admin', 'supabase_replication_admin', 'supabase_storage_admin') AND (table_schema NOT IN ('_analytics', '_realtime', '_supavisor', 'auth', 'cron', 'extensions', 'graphql', 'graphql_public', 'information_schema', 'net', 'pg_catalog', 'pg_stat_statements', 'pg_toast', 'pgbouncer', 'pgmq', 'pgsodium', 'pgsodium_masks', 'pgtle', 'realtime', 'repack', 'storage', 'supabase_functions', 'supabase_migrations', 'vault') OR table_schema IN ('storage'))
-        GROUP BY 1, 2, 3 ORDER BY 1, 2, 3
+SELECT cp.table_schema AS schema, cp.table_name AS "table", cp.column_name AS "column", cp.grantee,
+       string_agg(cp.privilege_type, ', ' ORDER BY cp.privilege_type) AS privileges
+FROM information_schema.column_privileges cp
+WHERE cp.grantee NOT IN ('dashboard_user', 'pgbouncer', 'pgsodium_keyholder', 'pgsodium_keyiduser', 'pgsodium_keymaker', 'pgtle_admin', 'postgres', 'supabase_admin', 'supabase_auth_admin', 'supabase_etl_admin', 'supabase_functions_admin', 'supabase_read_only_user', 'supabase_realtime_admin', 'supabase_replication_admin', 'supabase_storage_admin')
+  AND cp.table_schema NOT IN ('_analytics', '_realtime', '_supavisor', 'auth', 'cron', 'extensions', 'graphql', 'graphql_public', 'information_schema', 'net', 'pg_catalog', 'pg_stat_statements', 'pg_toast', 'pgbouncer', 'pgmq', 'pgsodium', 'pgsodium_masks', 'pgtle', 'realtime', 'repack', 'storage', 'supabase_functions', 'supabase_migrations', 'vault')
+  AND (cp.table_schema, cp.table_name, cp.grantee, cp.privilege_type) NOT IN (
+        SELECT g.table_schema, g.table_name, g.grantee, g.privilege_type
+        FROM information_schema.role_table_grants g)
+GROUP BY 1, 2, 3, 4 ORDER BY 1, 2, 3, 4
 
 -- Catalogo de consultas de leitura no banco vivo, usado por
 -- .github/workflows/db-migrate.yml (modo consulta -> scripts/db-audit/consultar-sql.mjs).
