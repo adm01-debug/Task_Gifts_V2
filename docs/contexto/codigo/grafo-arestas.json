@@ -5885,7 +5885,8 @@
    "src/services/loggingService.ts"
   ],
   "src/services/seasonalEventsService.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/services/profilesService.ts"
   ],
   "src/services/securityService.ts": [
    "src/integrations/supabase/client.ts",

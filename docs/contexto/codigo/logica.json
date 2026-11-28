@@ -4005,7 +4005,7 @@
     "achievementsService"
    ],
    "export_default": null,
-   "linhas": 294,
+   "linhas": 295,
    "tabelas": [
     "achievements",
     "kudos",
@@ -6079,7 +6079,7 @@
     "onboardingService"
    ],
    "export_default": null,
-   "linhas": 245,
+   "linhas": 246,
    "tabelas": [
     "onboarding_progress"
    ],
@@ -6446,6 +6446,7 @@
    "arquivo": "src/services/profilesService.ts",
    "camada": "services",
    "exports": [
+    "EconomyEvent",
     "PROFILE_SAFE_COLUMNS",
     "PrivateProfile",
     "Profile",
@@ -6455,7 +6456,7 @@
     "profilesService"
    ],
    "export_default": null,
-   "linhas": 192,
+   "linhas": 256,
    "tabelas": [
     "profiles",
     "profiles_public"
@@ -6463,6 +6464,8 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_seasonal_reward",
+    "complete_quest_assignment",
     "get_my_profile_private",
     "increment_quests_completed",
     "increment_streak"
@@ -6473,7 +6476,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "usado_por_modulos": [
     "components/manager",
     "hooks",
@@ -6630,7 +6633,7 @@
     "questsService"
    ],
    "export_default": null,
-   "linhas": 314,
+   "linhas": 311,
    "tabelas": [
     "custom_quests",
     "quest_assignments",
@@ -6906,16 +6909,13 @@
     "seasonalEventsService"
    ],
    "export_default": null,
-   "linhas": 228,
+   "linhas": 194,
    "tabelas": [
     "seasonal_challenges",
     "seasonal_events",
     "user_seasonal_progress"
    ],
-   "rpcs": [
-    "add_coins",
-    "add_xp"
-   ],
+   "rpcs": [],
    "edges": [],
    "env": [],
    "externos": [],

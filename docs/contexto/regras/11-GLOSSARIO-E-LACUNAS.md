@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8c70166c18` · branch `main` · 2026-11-28 20:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `48bc58d357` · branch `main` · 2026-11-28 20:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -85,6 +85,7 @@
 | `development_plan_actions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `development_plans` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `direct_duels` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
+| `economy_grants` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `engagement_action_playbooks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `engagement_answers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `engagement_cycles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
@@ -306,8 +307,7 @@
 | `PeriodPreset` (TS) | all \| 30d \| 90d \| 180d \| 365d \| year |  | `src/lib/campaignTeamMetrics.ts` |
 | `TeamShareMode` (TS) | proportional \| equal |  | `src/lib/campaignTeamSplit.ts` |
 | `RevertFailure` (TS) | batch_not_found \| already_reverted \| nothing_to_revert |  | `src/lib/campaignTeamSplitRevert.ts` |
-| `CardPackSource` (TS) | task \| training \| quest \| campaign \| manual \| streak |  | `src/lib/cardPackTriggers.ts` |
-| … +110 linhas — lista completa em `context.json` | | | |
+| … +111 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -421,7 +421,7 @@ _nenhum item encontrado_
 - `wager_integrity_review_events.previous_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 238/241 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
+- 239/242 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

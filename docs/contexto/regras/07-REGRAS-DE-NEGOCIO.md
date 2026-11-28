@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8c70166c18` · branch `main` · 2026-11-28 20:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `48bc58d357` · branch `main` · 2026-11-28 20:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `mentorship_requests` | Users can view their requests | SELECT | public | permissive | `((auth.uid() = requester_id) OR (auth.uid() = target_id))` |  |
 | `module_progress` | Users can insert own progress | INSERT | public | permissive |  | `(user_id = auth.uid())` |
 | `module_progress` | Users can update own progress | UPDATE | public | permissive | `(user_id = auth.uid())` |  |
-| … +262 linhas — lista completa em `context.json` | | | | | | |
+| … +263 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_seasonal_progress` | `claimed` | default false |
 | `user_seasonal_progress` | `created_at` | default now() |
 | `user_seasonal_progress` | `updated_at` | default now() |
-| … +1844 linhas — lista completa em `context.json` | | |
+| … +1852 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -914,10 +914,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `climate_submit_response` | survey already answered | `supabase/migrations/20261123180000_climate_survey_engine.sql` |
 | `climate_submit_response` | invalid answers | `supabase/migrations/20261123180000_climate_survey_engine.sql` |
 | `climate_submit_response` | required question missing | `supabase/migrations/20261123180000_climate_survey_engine.sql` |
-| `add_xp` | p_amount deve ser positivo | `supabase/migrations/20261218000000_profiles_economia_rpcs.sql` |
-| `add_xp` | perfil não encontrado | `supabase/migrations/20261218000000_profiles_economia_rpcs.sql` |
-| `add_coins` | p_amount deve ser positivo | `supabase/migrations/20261218000000_profiles_economia_rpcs.sql` |
-| `add_coins` | perfil não encontrado | `supabase/migrations/20261218000000_profiles_economia_rpcs.sql` |
 | `spend_coins` | p_amount deve ser positivo | `supabase/migrations/20261218000000_profiles_economia_rpcs.sql` |
 | `spend_coins` | coins insuficientes | `supabase/migrations/20261218000000_profiles_economia_rpcs.sql` |
 | `increment_streak` | perfil não encontrado | `supabase/migrations/20261218000000_profiles_economia_rpcs.sql` |
@@ -957,6 +953,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `review_purchase` | Somente pedidos pendentes podem ser aprovados | `supabase/migrations/20261228290000_paridade_de_triggers_e_retextos_funcionais.sql` |
 | `review_purchase` | Pedido de risco elevado exige um segundo aprovador distinto | `supabase/migrations/20261228290000_paridade_de_triggers_e_retextos_funcionais.sql` |
 | `review_purchase` | Somente pedidos aprovados podem ser entregues | `supabase/migrations/20261228290000_paridade_de_triggers_e_retextos_funcionais.sql` |
+| `economy_reward_source` | evento de economia desconhecido: % | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
+| `economy_credit` | credito invalido: % | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
+| `economy_credit` | perfil nao encontrado | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
+| `add_xp` | add_xp so credita na propria economia | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
+| `add_coins` | add_coins so credita na propria economia | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
+| `complete_quest_assignment` | atribuicao de quest nao encontrada | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
+| `claim_seasonal_reward` | progresso do desafio nao encontrado | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -3645,7 +3648,7 @@ _nenhum item encontrado_
 | Erro ao coletar recompensa | `src/hooks/useSeasonalEvents.ts` |
 | User not authenticated | `src/hooks/useSeasonalEvents.ts` |
 | ,          alertId: alert.id,         url:  | `src/hooks/useSecurityPushNotifications.ts` |
-| … +238 linhas — lista completa em `context.json` | |
+| … +239 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4198,6 +4201,7 @@ _nenhum item encontrado_
 | * Prazo (em dias) efetivamente aplicado ao plano de tratativa gerado pelo banco. */ | `src/services/nr1RiskService.ts` |
 | * Recorte mínimo exibível em rankings — apenas identidade visual. */ | `src/services/profilesService.ts` |
 | agora falha com `permission denied`. Use `getMyPrivate()` para os próprios | `src/services/profilesService.ts` |
+| banco resolve o quanto creditar (20261230000000). `xpAmount` fica apenas | `src/services/profilesService.ts` |
 | * Executa uma decisão de governança. Toda a validação (papel, máquina de | `src/services/purchaseGovernanceService.ts` |
 | estados, dupla aprovação, estorno de moedas/estoque) acontece no banco. | `src/services/purchaseGovernanceService.ts` |
 | telemetria de apoio e não pode derrubar o fluxo de inscrição. | `src/services/pushSubscriptionService.ts` |
@@ -4248,5 +4252,4 @@ _nenhum item encontrado_
 | Dispara apenas quando AMBAS as janelas (curta e longa) cruzam o limite (menos ruído). | `supabase/functions/burn-rate-monitor/index.ts` |
 | volume mínimo para evitar falso positivo | `supabase/functions/burn-rate-monitor/index.ts` |
 | * Falha de validação no formato único das edge functions (HTTP 422, ver | `supabase/functions/passkey-auth/index.ts` |
-| `Content-Length` declarado corta o caso comum e o leitor aborta no limite | `supabase/functions/passkey-auth/index.ts` |
-| … +18 linhas — lista completa em `context.json` | |
+| … +19 linhas — lista completa em `context.json` | |

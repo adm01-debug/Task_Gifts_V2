@@ -1102,7 +1102,7 @@
    "hooks_exportados": [
     "useAutoChallenges"
    ],
-   "linhas": 77,
+   "linhas": 78,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

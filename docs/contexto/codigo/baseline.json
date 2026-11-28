@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8c70166c186f116274464188f88e4e2a8ca6ec8e",
+  "commit": "48bc58d357af0f9d2ddae2b07f0a72d31418015c",
   "branch": "main",
-  "data_commit": "2026-11-28T16:54:49-03:00",
+  "data_commit": "2026-11-28T17:24:31-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "48bc58d",
+    "data": "2026-11-28",
+    "assunto": "fix(economia): valor de XP e moedas decidido no servidor (#241)"
+   },
    {
     "sha": "8c70166",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "4c6f12a",
     "data": "2026-11-27",
     "assunto": "fix(auditoria): prova do vigia cabe numa unica instrucao (#225)"
-   },
-   {
-    "sha": "93630c6",
-    "data": "2026-11-27",
-    "assunto": "fix(auditoria): ensaio aceita varios SELECTs, sem regex que trava (#224)"
    }
   ],
-  "arquivos_mudados_7d": 293,
+  "arquivos_mudados_7d": 309,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -176,6 +176,10 @@
     "mudancas": 11
    },
    {
+    "pasta": "src/tests/unit",
+    "mudancas": 11
+   },
+   {
     "pasta": "docs/prod-readiness.md",
     "mudancas": 10
    },
@@ -189,10 +193,6 @@
    },
    {
     "pasta": ".github/workflows/contexto.yml",
-    "mudancas": 8
-   },
-   {
-    "pasta": "docs/estado/03-hooks-services-lib.md",
     "mudancas": 8
    }
   ],
@@ -266,6 +266,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "scripts/db-audit/migration-baseline.json",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/Profile.tsx",
     "mudancas": 7
    },
@@ -275,10 +279,6 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/db-audit/migration-baseline.json",
     "mudancas": 6
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 208
+    "commits": 209
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1646,
+  "arquivos_total": 1647,
   "arquivos_codigo": 1219,
-  "linhas_codigo": 242265,
+  "linhas_codigo": 242310,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -325,8 +325,8 @@
   "componentes": 538,
   "hooks": 157,
   "edge_functions": 23,
-  "tabelas": 240,
-  "migrations": 320,
+  "tabelas": 241,
+  "migrations": 321,
   "cron_jobs": 41,
   "testes": 184,
   "workflows": 7,
@@ -416,7 +416,7 @@
   },
   "src/hooks": {
    "arquivos": 131,
-   "linhas": 14994
+   "linhas": 14995
   },
   "src/i18n": {
    "arquivos": 1,
@@ -440,7 +440,7 @@
   },
   "src/services": {
    "arquivos": 101,
-   "linhas": 22822
+   "linhas": 22851
   },
   "src/stories": {
    "arquivos": 29,
@@ -448,11 +448,11 @@
   },
   "src/test": {
    "arquivos": 145,
-   "linhas": 25636
+   "linhas": 25642
   },
   "src/tests": {
    "arquivos": 17,
-   "linhas": 1453
+   "linhas": 1462
   },
   "src/types": {
    "arquivos": 2,

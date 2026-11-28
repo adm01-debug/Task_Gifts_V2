@@ -954,7 +954,7 @@
   {
    "arquivo": "src/test/mentorshipService.test.ts",
    "tipo": "unit",
-   "linhas": 294,
+   "linhas": 300,
    "testa": [
     "src/services/mentorshipService.ts"
    ],
@@ -1529,7 +1529,7 @@
   {
    "arquivo": "src/tests/unit/achievements.test.ts",
    "tipo": "unit",
-   "linhas": 70,
+   "linhas": 71,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/achievementsService.ts"
@@ -1597,7 +1597,7 @@
   {
    "arquivo": "src/tests/unit/kudos.test.ts",
    "tipo": "unit",
-   "linhas": 90,
+   "linhas": 93,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/comboService.ts",
@@ -1648,7 +1648,7 @@
   {
    "arquivo": "src/tests/unit/profiles.test.ts",
    "tipo": "unit",
-   "linhas": 118,
+   "linhas": 120,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/profilesService.ts"
@@ -1669,7 +1669,7 @@
   {
    "arquivo": "src/tests/unit/trails.test.ts",
    "tipo": "unit",
-   "linhas": 75,
+   "linhas": 78,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/comboService.ts",

@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 320,
+ "migrations": 321,
  "seeds": [],
  "avisos": [
   "17 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -229,6 +229,7 @@
   "chi_square_critical",
   "claim_card_set_reward",
   "claim_push_outbox",
+  "claim_seasonal_reward",
   "cleanup_expired_challenges",
   "cleanup_expired_idempotency_keys",
   "cleanup_old_security_logs",
@@ -239,6 +240,7 @@
   "close_expired_auctions",
   "close_expired_sales_campaigns",
   "complete_external_task",
+  "complete_quest_assignment",
   "complete_task_score",
   "create_auction_draft",
   "create_external_api_key",
@@ -248,6 +250,8 @@
   "delete_board_trail",
   "delete_external_api_key",
   "detect_long_running_queries",
+  "economy_credit",
+  "economy_reward_source",
   "enforce_campaign_team_consistency",
   "engagement_min_respondents",
   "enqueue_push",
@@ -360,6 +364,7 @@
   "log_runbook_step",
   "log_wager_integrity_review_event",
   "notify_admins_of_monthly_report",
+  "onboarding_step_rewards",
   "open_card_pack",
   "place_auction_bid",
   "place_prediction_stake",
@@ -12104,6 +12109,76 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "economy_grants": {
+   "colunas": {
+    "amount": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "credit": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "kind": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "source_id": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "economy_grants_select_own",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261230000000_economia_valor_no_servidor.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "engagement_action_playbooks": {
    "colunas": {
@@ -33413,12 +33488,12 @@
   {
    "nome": "add_coins",
    "definida": true,
-   "usada_em": 4
+   "usada_em": 3
   },
   {
    "nome": "add_xp",
    "definida": true,
-   "usada_em": 4
+   "usada_em": 3
   },
   {
    "nome": "admin_profile_directory",
@@ -33496,6 +33571,11 @@
    "usada_em": 1
   },
   {
+   "nome": "claim_seasonal_reward",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "cleanup_old_security_logs",
    "definida": true,
    "usada_em": 2
@@ -33517,6 +33597,11 @@
   },
   {
    "nome": "close_auction",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "complete_quest_assignment",
    "definida": true,
    "usada_em": 1
   },
