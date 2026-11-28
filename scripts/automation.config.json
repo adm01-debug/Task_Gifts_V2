@@ -143,7 +143,11 @@
     {
       "id": "legacy-7fd12cc0ad0265ed",
       "kind": "legacy",
-      "files": ["scripts/ci/check-migration-drift.unit.mjs"],
+      "files": [
+        "scripts/ci/check-migration-drift.unit.mjs",
+        "scripts/db-audit/check-migration-drift.mjs",
+        "scripts/db-audit/migration-pendentes.json"
+      ],
       "manual": ["node", "--test", "scripts/ci/check-migration-drift.unit.mjs"],
       "triggers": ["manual"],
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/ci.yml, .github/workflows/contexto.yml. O dispatcher não executa esta operação."

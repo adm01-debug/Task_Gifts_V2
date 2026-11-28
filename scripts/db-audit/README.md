@@ -50,6 +50,30 @@ ambiente** (diretório ausente/vazio, baseline ilegível, `db.tables` inválido,
 `--permitir-crescer`). Nunca sai `0` por não ter encontrado o que analisar.
 Env de teste: `MIGRATIONS_DIR`, `MIGRATION_BASELINE`.
 
+### Pendência declarada (`migration-pendentes.json`)
+
+A fase 2 compara o ledger das migrations com o catálogo do banco. Toda PR que **cria tabela** ficava
+vermelha até a migration rodar em produção — e DDL de produção (regra 8) só é aplicado com autorização do
+dono, então o vermelho deixava de significar algo. `scripts/db-audit/migration-pendentes.json` lista as
+tabelas nesse estado, com **prova de vida nos dois sentidos**:
+
+| situação | resultado |
+| --- | --- |
+| declarada em migration, ausente do banco, listada | ignora e imprime `pendente: …` |
+| ausente do banco e **não** listada | falha (drift de verdade) |
+| já existe no banco e ainda listada | **falha** — remova a linha (a pendência morreu) |
+| nenhuma migration declara e ainda listada | **falha** — entrada órfã (erro de digitação?) |
+
+Portanto a lista **só encolhe**: sai na mesma PR que aplica a migration. Env: `MIGRATION_PENDENTES`.
+Registre ali a branch/PR no motivo, para quem aplicar saber que precisa remover a linha.
+
+### `DELETE` que desfaz a própria reserva
+
+Funções de trava de idempotência fazem `INSERT … ON CONFLICT DO NOTHING` e, sem o fato de origem,
+`DELETE` da **mesma linha** para liberar a trava na mesma transação. O guarda dispensa esse `DELETE` só
+quando, no **mesmo corpo `$$`**: existe `INSERT INTO` na mesma tabela e existe **exatamente um** `DELETE`
+nela. Qualquer outra combinação continua sendo `ddl_destrutivo`.
+
 ### Estado medido em 2026-11-08 (266 arquivos)
 
 **1.101 statements** em **333 chaves** (`arquivo :: rótulo`):
