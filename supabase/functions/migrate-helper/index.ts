@@ -3,7 +3,7 @@
 // Após a migração, remova esta função.
 import { validateQuery } from "../_shared/validation.ts";
 import { MigrateHelperQuerySchema } from "../_shared/contracts/migrate-helper.ts";
-import postgres from "https://deno.land/x/postgres@v0.19.3/mod.ts";
+import { Client } from "https://deno.land/x/postgres@v0.19.3/mod.ts";
 
 // Chave vem de secret do Supabase (MIGRATE_HELPER_KEY), nunca do repositório.
 const ACCESS_KEY = Deno.env.get("MIGRATE_HELPER_KEY") ?? "";
@@ -40,7 +40,7 @@ Deno.serve(async (req) => {
       const dbUrl = Deno.env.get("SUPABASE_DB_URL");
       if (!dbUrl) return new Response(JSON.stringify({ error: "sem_db_url" }), { status: 500, headers: { ...cors, "Content-Type": "application/json" } });
 
-      const client = postgres.createClient({ connection: { connectionString: dbUrl } });
+      const client = new Client(dbUrl);
       try {
         await client.connect();
         // simpleQuery aceita varios comandos (uma migration inteira) e devolve um resultado por comando.
