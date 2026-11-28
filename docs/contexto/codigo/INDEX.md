@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `48bc58d357af0f9d2ddae2b07f0a72d31418015c` (2026-11-28T17:24:31-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `163f45926813cc8cbbe50e96800bad3dfc63f341` (2026-11-28T17:39:55-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -296,7 +296,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11292 nós · 30383 arestas · 865 comunidades · grafo do commit `48bc58d3`
+- 11292 nós · 30383 arestas · 865 comunidades · grafo do commit `163f4592`
 - comunidades maiores: lucide-react (311), button.tsx (240), AdminPanel.tsx (180), skeleton.tsx (131), cn (128), client.ts (114), pushDevices.ts (100), DepartmentWarPage.tsx (95), contracts/index.ts (89), date-fns (88), useToast (84), profilesService.ts (82)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), useRBAC() (src/hooks/useRBAC.ts), useProfiles() (src/hooks/useProfiles.ts), useToast() (src/hooks/use-toast.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -384,6 +384,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-28 `163f459` fix: checkin da economia lia department_id inexistente em profiles (#250)
 - 2026-11-28 `48bc58d` fix(economia): valor de XP e moedas decidido no servidor (#241)
 - 2026-11-28 `8c70166` docs(readiness): reteste do token do Supabase as 19:47Z segue 401 (#248)
 - 2026-11-28 `9a3a293` docs(readiness): mede os happy paths E2E e registra o banco herdado (#247)
@@ -398,7 +399,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `93847fb` chore: diagnostico temporario (reverter)
 - 2026-11-28 `c0f126e` fix(contexto): guard de segredo nao acusa mais a propria redacao (#237)
 - 2026-11-28 `de79f20` fix(contexto): snapshot da Management API passa pelo redact antes de serializar (#236)
-- 2026-11-28 `bc7214e` fix(contexto): guard de segredo diz o arquivo e grants nao estoura timeout (#235)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

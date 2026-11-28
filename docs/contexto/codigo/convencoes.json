@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: checkin da economia lia department_id inexistente em profiles (#250)",
    "fix(economia): valor de XP e moedas decidido no servidor (#241)",
    "docs(readiness): reteste do token do Supabase as 19:47Z segue 401 (#248)",
    "docs(readiness): mede os happy paths E2E e registra o banco herdado (#247)",
-   "docs(readiness): SECURITY DEFINER nas views e proposital, nao pendencia (#246)",
-   "docs(readiness): registra bloqueio do token do Supabase (#245)"
+   "docs(readiness): SECURITY DEFINER nas views e proposital, nao pendencia (#246)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

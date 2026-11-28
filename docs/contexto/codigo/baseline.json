@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "48bc58d357af0f9d2ddae2b07f0a72d31418015c",
+  "commit": "163f45926813cc8cbbe50e96800bad3dfc63f341",
   "branch": "main",
-  "data_commit": "2026-11-28T17:24:31-03:00",
+  "data_commit": "2026-11-28T17:39:55-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "163f459",
+    "data": "2026-11-28",
+    "assunto": "fix: checkin da economia lia department_id inexistente em profiles (#250)"
+   },
    {
     "sha": "48bc58d",
     "data": "2026-11-28",
@@ -126,11 +131,6 @@
     "sha": "d2f6fd4",
     "data": "2026-11-27",
     "assunto": "feat(auditoria): mostra quem e' o dono do vigia e se ele pode gravar (#226)"
-   },
-   {
-    "sha": "4c6f12a",
-    "data": "2026-11-27",
-    "assunto": "fix(auditoria): prova do vigia cabe numa unica instrucao (#225)"
    }
   ],
   "arquivos_mudados_7d": 309,
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 209
+    "commits": 210
    },
    {
     "autor": "dependabot[bot]",

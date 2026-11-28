@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "48bc58d357af0f9d2ddae2b07f0a72d31418015c",
+  "sha": "163f45926813cc8cbbe50e96800bad3dfc63f341",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-11-28 20:27 UTC",
+  "generated_at": "2026-11-28 20:44 UTC",
   "files_total": 1658,
   "code_files": 1549,
   "code_lines": 287789
  },
  "version": "1.3.2",
- "facts_hash": "b9182e605136af0d",
+ "facts_hash": "e9c1efdc777c4db3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -31899,10 +31899,10 @@
      "module_progress",
      "onboarding_progress",
      "onboarding_step_rewards",
-     "profiles",
      "quest_assignments",
      "sales_campaigns",
      "seasonal_challenges",
+     "team_members",
      "trail_modules",
      "user_achievements",
      "user_challenges",
@@ -108532,10 +108532,10 @@
      "module_progress",
      "onboarding_progress",
      "onboarding_step_rewards",
-     "profiles",
      "quest_assignments",
      "sales_campaigns",
      "seasonal_challenges",
+     "team_members",
      "trail_modules",
      "user_achievements",
      "user_challenges",
@@ -166886,10 +166886,19 @@
   }
  },
  "git": {
-  "sha": "48bc58d357af0f9d2ddae2b07f0a72d31418015c",
+  "sha": "163f45926813cc8cbbe50e96800bad3dfc63f341",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "163f459",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: checkin da economia lia department_id inexistente em profiles (#250)",
+    "files": [
+     "supabase/migrations/20261230000000_economia_valor_no_servidor.sql"
+    ]
+   },
    {
     "sha": "48bc58d",
     "date": "2026-11-28",
@@ -167188,15 +167197,6 @@
     "files": [
      "scripts/db-audit/consultas.sql"
     ]
-   },
-   {
-    "sha": "85f9abf",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "fix(cron): ON CONFLICT por constraint no marco zero do vigia (#220)",
-    "files": [
-     "supabase/migrations/20261231100000_vigia_dos_jobs_do_cron.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -167217,15 +167217,15 @@
     4
    ],
    [
+    "supabase/migrations/20261230000000_economia_valor_no_servidor.sql",
+    2
+   ],
+   [
     "scripts/db-audit/migration-baseline.json",
     2
    ],
    [
     "scripts/supabase_snapshot/test_snapshot.py",
-    2
-   ],
-   [
-    "supabase/migrations/20261231100000_vigia_dos_jobs_do_cron.sql",
     2
    ],
    [

@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `48bc58d3`
+- Built from commit: `163f4592`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2040,7 +2040,7 @@ Nodes (8): public.approve_password_reset(), public.get_pending_password_reset_re
 
 ### Community 315 - "20261230000000_economia_valor_no_servidor.sql"
 Cohesion: 0.20
-Nodes (3): public.economy_grants, public.economy_reward_source(), public.profiles
+Nodes (3): public.economy_grants, public.economy_reward_source(), public.team_members
 
 ### Community 316 - "Contexto autônomo para agentes de IA"
 Cohesion: 0.22
