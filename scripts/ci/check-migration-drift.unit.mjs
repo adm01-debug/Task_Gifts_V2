@@ -18,6 +18,7 @@ import {
   faixaDe,
   ledgerDeTabelas,
   lerMigrations,
+  lerPendentes,
   limparCorpo,
   nomeObjeto,
   registrar,
@@ -342,4 +343,126 @@ test('REGRESSAO: schema que o snapshot nao cobre nao vira drift, e sim aviso', (
   const r = compararComSnapshot(new Set(['public.a', 'storage.objects']), dir);
   assert.deepEqual(r.semNoBanco, []);
   assert.deepEqual(r.foraDoSnapshot, ['storage.objects']);
+});
+
+// ───────── pendencia declarada (migration-pendentes.json) ─────────
+// O caso real: PR com CREATE TABLE nova e DDL de producao ainda nao aplicado.
+// Sem este mecanismo a guarda fica vermelha em toda PR que cria tabela.
+
+test('pendencia declarada dispensa o drift e aparece como viva', (t) => {
+  const dir = snap(t, { tables: [{ schema: 'public', name: 'a', kind: 'table' }] });
+  const pend = new Map([['public.economy_grants', 'branch x, aguardando apply']]);
+  const r = compararComSnapshot(new Set(['public.a', 'public.economy_grants']), dir, pend);
+  assert.deepEqual(r.semNoBanco, [], 'a pendente declarada nao vira drift');
+  assert.deepEqual(r.pendentesVivas, ['public.economy_grants']);
+  assert.deepEqual(r.pendentesJaAplicadas, []);
+  assert.deepEqual(r.pendentesOrfas, []);
+});
+
+test('REGRESSAO: pendencia que nao dispensa nada de verdade nao esconde drift alheio', (t) => {
+  const dir = snap(t, { tables: [{ schema: 'public', name: 'a', kind: 'table' }] });
+  const pend = new Map([['public.economy_grants', 'x']]);
+  const r = compararComSnapshot(new Set(['public.a', 'public.economy_grants', 'public.outra']), dir, pend);
+  assert.deepEqual(r.semNoBanco, ['public.outra'], 'declarada fora da lista continua acusada');
+});
+
+test('PROVA DE VIDA: pendencia ja existente no banco tem de sair da lista', (t) => {
+  const dir = snap(t, { tables: [
+    { schema: 'public', name: 'a', kind: 'table' },
+    { schema: 'public', name: 'economy_grants', kind: 'table' },
+  ] });
+  const pend = new Map([['public.economy_grants', 'x']]);
+  const r = compararComSnapshot(new Set(['public.a', 'public.economy_grants']), dir, pend);
+  assert.deepEqual(r.pendentesVivas, []);
+  assert.deepEqual(r.pendentesJaAplicadas, ['public.economy_grants']);
+});
+
+test('PROVA DE VIDA: pendencia que nenhuma migration declara e orfa', (t) => {
+  const dir = snap(t, { tables: [{ schema: 'public', name: 'a', kind: 'table' }] });
+  const pend = new Map([['public.typo_qualquer', 'x']]);
+  const r = compararComSnapshot(new Set(['public.a']), dir, pend);
+  assert.deepEqual(r.pendentesOrfas, ['public.typo_qualquer']);
+  assert.deepEqual(r.pendentesVivas, []);
+});
+
+test('lerPendentes: ausente e vazio dao lista vazia, com tabelas invalido estoura', (t) => {
+  const dir = raiz(t, {});
+  assert.equal(lerPendentes(path.join(dir, 'nao-existe.json')).size, 0);
+  fs.writeFileSync(path.join(dir, 'vazio.json'), JSON.stringify({ tabelas: {} }));
+  assert.equal(lerPendentes(path.join(dir, 'vazio.json')).size, 0);
+  fs.writeFileSync(path.join(dir, 'quebrado.json'), '{ nao e json');
+  assert.throws(() => lerPendentes(path.join(dir, 'quebrado.json')), /ilegivel/);
+  fs.writeFileSync(path.join(dir, 'sem-tabelas.json'), JSON.stringify({ aviso: 'x' }));
+  assert.throws(() => lerPendentes(path.join(dir, 'sem-tabelas.json')), /tabelas/);
+});
+
+test('lerPendentes normaliza a chave para minusculo (catalogo do banco e minusculo)', (t) => {
+  const dir = raiz(t, { 'p.json': JSON.stringify({ tabelas: { 'Public.Economy_Grants': 'x' } }) });
+  const pend = lerPendentes(path.join(dir, 'p.json'));
+  assert.deepEqual([...pend.keys()], ['public.economy_grants']);
+});
+
+// ───────── DELETE que desfaz a propria reserva ─────────
+// Caso real: funcao que INSERT ... ON CONFLICT (trava) e, sem fato previo,
+// DELETE dessa mesma linha para liberar a trava na mesma transacao.
+
+const COM_RESERVA = `
+CREATE OR REPLACE FUNCTION public.f() RETURNS void LANGUAGE plpgsql AS $$
+BEGIN
+  INSERT INTO public.trava (id) VALUES (1) ON CONFLICT DO NOTHING;
+  IF NOT EXISTS (SELECT 1 FROM public.fato) THEN
+    DELETE FROM public.trava WHERE id = 1;
+    RETURN;
+  END IF;
+END;
+$$;
+`;
+
+test('REGRESSAO: delete da propria reserva nao vira ddl_destrutivo', () => {
+  assert.deepEqual(destrut(mig(COM_RESERVA)), []);
+});
+
+test('SEGURANCA: delete de tabela SEM insert no mesmo corpo continua acusado', () => {
+  const a = mig(`
+CREATE OR REPLACE FUNCTION public.f() RETURNS void LANGUAGE plpgsql AS $$
+BEGIN
+  DELETE FROM public.clientes WHERE x = 1;
+  INSERT INTO public.outra_coisa (id) VALUES (1);
+END;
+$$;
+`);
+  assert.equal(destrut(a).filter((x) => x.rotulo === 'delete from').length, 1);
+});
+
+test('SEGURANCA: delete no corpo de funcao que NAO insere na mesma tabela continua acusado', () => {
+  const a = mig(`
+CREATE OR REPLACE FUNCTION public.f() RETURNS void LANGUAGE plpgsql AS $$
+BEGIN
+  INSERT INTO public.outra_coisa (id) VALUES (1);
+  DELETE FROM public.clientes WHERE x = 1;
+END;
+$$;
+`);
+  assert.equal(destrut(a).filter((x) => x.rotulo === 'delete from').length, 1);
+});
+
+test('dois deletes no mesmo corpo nao sao dispensa (sinal de limpeza em massa)', () => {
+  const a = mig(`
+CREATE OR REPLACE FUNCTION public.f() RETURNS void LANGUAGE plpgsql AS $$
+BEGIN
+  INSERT INTO public.trava (id) VALUES (1) ON CONFLICT DO NOTHING;
+  DELETE FROM public.trava WHERE id = 1;
+  DELETE FROM public.trava WHERE id = 2;
+END;
+$$;
+`);
+  // achado e' agregado por rotulo (n = ocorrencias), nao um item por delete
+  const del = destrut(a).filter((x) => x.rotulo === 'delete from');
+  assert.equal(del.length, 1);
+  assert.equal(del[0].n, 2);
+});
+
+test('delete FORA de corpo de funcao nunca e dispensado', () => {
+  const a = mig('delete from public.clientes where x = 1;\n');
+  assert.equal(destrut(a).filter((x) => x.rotulo === 'delete from').length, 1);
 });
