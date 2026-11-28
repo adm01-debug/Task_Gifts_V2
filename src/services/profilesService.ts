@@ -173,7 +173,9 @@ export const profilesService = {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data, error } = await (supabase as any).rpc("add_xp", {
       p_user_id: id,
-      p_kind: event?.kind ?? "legacy",
+      // "legacy" não existe em economy_reward_source e a RPC recusa a chamada;
+      // "quest" é o kind genérico válido para crédito sem evento explícito.
+      p_kind: event?.kind ?? "quest",
       p_source_id: event?.sourceId ?? source ?? "sem_evento",
       p_bonus: event?.bonus ?? 0,
     });
@@ -202,7 +204,7 @@ export const profilesService = {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data, error } = await (supabase as any).rpc("add_coins", {
       p_user_id: id,
-      p_kind: event?.kind ?? "legacy",
+      p_kind: event?.kind ?? "quest",
       p_source_id: event?.sourceId ?? "sem_evento",
     });
     if (error) throw error;
