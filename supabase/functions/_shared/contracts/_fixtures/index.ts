@@ -70,7 +70,6 @@ const FIXTURES: Record<string, ContractFixtures> = {
   "security-weekly-digest": emptyBodyFixtures(),
   "verify-ip": emptyBodyFixtures(),
   "webhook-health-monitor": emptyBodyFixtures(),
-  "migrate-helper": emptyBodyFixtures(),
 
   // passkey-auth/index.ts → action:options devolve challenge+rpId; action:verify devolve tokenHash
   "passkey-auth": {

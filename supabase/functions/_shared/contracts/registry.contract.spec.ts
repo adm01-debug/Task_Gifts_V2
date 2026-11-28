@@ -29,7 +29,7 @@ describe("registro de contratos cobre TODAS as edge functions", () => {
     for (const [name, contract] of Object.entries(CONTRACTS) as [string, EdgeContract][]) {
       expect(contract.name).toBe(name);
       expect(contract.methods.length).toBeGreaterThan(0);
-      expect(["user", "service", "access-key", "none"]).toContain(contract.auth);
+      expect(["user", "service", "none"]).toContain(contract.auth);
       expect(typeof contract.request.safeParse).toBe("function");
       if (contract.response) expect(typeof contract.response.safeParse).toBe("function");
       if (contract.versions) expect(contract.versions.length).toBeGreaterThan(0);
