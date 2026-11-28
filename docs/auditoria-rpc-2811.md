@@ -39,3 +39,19 @@ Sem default no banco e sempre enviados pelo front: `place_auction_bid.p_auction_
 Ele compara **forma**, nao **conteudo**. Um argumento com nome valido e valor recusado pela
 funcao (como `legacy`) passa. Para cobrir isso seria preciso executar cada RPC contra o banco
 com dado real - nao feito nesta rodada.
+## Cobertura ampliada (28/11, rodada seguinte)
+
+Mesmo metodo aplicado a tabelas, colunas e ao backend:
+
+| Verificacao | Escopo | Inexistentes |
+|---|---|---|
+| Tabelas chamadas pelo front | 180 | **0** |
+| Colunas lidas pelo front (`select`) | 393 selects, sem relacionamento aninhado | **0** |
+| Tabelas chamadas pelas Edge Functions | 32 | **0** |
+| RPCs chamadas pelas Edge Functions | 12 | **0** |
+
+Ambos os detectores (argumentos e colunas) foram validados com entrada falsa injetada.
+
+Fonte do contrato: `information_schema.columns` (244 tabelas) e `pg_proc` no banco vivo.
+Selects com relacionamento aninhado (`select("*, tabela(...)")`) foram ignorados pelo
+extrator e **nao** estao cobertos por esta checagem.
