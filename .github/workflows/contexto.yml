@@ -250,6 +250,23 @@ jobs:
             if [ "$EVENTO" = "workflow_dispatch" ]; then exit 1; fi
             exit 0
           fi
+          # O runner do GitHub não tem rota IPv6. Se a URL resolver para IPv6 (pooler Supabase
+          # responde A+AAAA e o glibc prefere IPv6), a coleta morre com "Network is unreachable".
+          # Fixamos o IPv4 resolvido do hostname em hostaddr, preservando o host para TLS/SNI.
+          if [ -n "${SUPABASE_DB_URL:-}" ]; then
+            host="$(python3 -c 'import sys,urllib.parse as u; print(u.urlparse(sys.argv[1]).hostname or "")' "$SUPABASE_DB_URL")"
+            if [ -n "$host" ]; then
+              ip4="$(getent ahostsv4 "$host" | awk 'NR==1{print $1}')"
+              if [ -z "$ip4" ]; then
+                echo "::error::Nenhum IPv4 para $host — o runner não alcança IPv6"
+                exit 1
+              fi
+              echo "$host resolve para $ip4; fixando hostaddr para evitar IPv6"
+              sep="?"
+              case "$SUPABASE_DB_URL" in *\?*) sep="&" ;; esac
+              echo "SUPABASE_DB_URL=${SUPABASE_DB_URL}${sep}hostaddr=${ip4}" >> "$GITHUB_ENV"
+            fi
+          fi
           python3 scripts/supabase_snapshot/snapshot.py
 
       - name: Guard — nenhum segredo na saída
