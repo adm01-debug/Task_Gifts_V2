@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c087d7773925b17b94f2756509011d83d874e87f` (2026-11-28T15:58:30-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8c70166c186f116274464188f88e4e2a8ca6ec8e` (2026-11-28T16:54:49-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -296,8 +296,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11281 nós · 30369 arestas · 865 comunidades · grafo do commit `c087d777`
-- comunidades maiores: lucide-react (382), react (265), ManagerDashboard.tsx (193), Skeleton (157), AdminPanel.tsx (145), cn (134), client.ts (130), contracts/index.ts (127), useAuth (101), useToast (94), App.tsx (92), PersonalStats.tsx (86)
+- 11281 nós · 30370 arestas · 864 comunidades · grafo do commit `8c70166c`
+- comunidades maiores: lucide-react (382), react (265), ManagerDashboard.tsx (193), Skeleton (157), AdminPanel.tsx (145), cn (134), client.ts (130), contracts/index.ts (124), useAuth (101), useToast (94), App.tsx (92), PersonalStats.tsx (86)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), useRBAC() (src/hooks/useRBAC.ts), useProfiles() (src/hooks/useProfiles.ts), useToast() (src/hooks/use-toast.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -311,12 +311,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/ci.yml (13)
 - scripts/db-audit/README.md (12)
 - AGENTS.md (11)
+- docs/prod-readiness.md (10)
 - scripts/supabase_snapshot/snapshot.py (10)
 - .github/workflows/contexto.yml (8)
 - docs/estado/03-hooks-services-lib.md (8)
 - scripts/db-audit/consultar-sql.mjs (8)
 - src/App.tsx (8)
-- scripts/db-audit/apply-migrations.mjs (7)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -379,11 +379,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `SYSTEM_RELIABILITY_AUDIT.md` — 🛡️ Relatório de Auditoria de Confiabilidade e Robustez (Versão 10/10) (49 linhas)
 - `audit_report.md` — 📊 Relatório de Auditoria Enterprise & Inventário Minucioso do Sistema (81 linhas)
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Task_Gifts_V2 (82 linhas)
-- `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (171 linhas)
+- `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (176 linhas)
 - subpastas de docs/: docs/estado (11), docs/pendencias (8), docs/agentes (7), docs/contexto (2)
 
 
 ## Últimos commits
+- 2026-11-28 `8c70166` docs(readiness): reteste do token do Supabase as 19:47Z segue 401 (#248)
+- 2026-11-28 `9a3a293` docs(readiness): mede os happy paths E2E e registra o banco herdado (#247)
+- 2026-11-28 `a4de7ed` docs(readiness): SECURITY DEFINER nas views e proposital, nao pendencia (#246)
+- 2026-11-28 `a86f2b0` docs(readiness): registra bloqueio do token do Supabase (#245)
 - 2026-11-28 `c087d77` fix(contexto): falha quando a credencial nao le mais o banco (#244)
 - 2026-11-28 `bbe59f4` fix(seguranca): tira .mcp.json do Git e barra o retorno do token (#240)
 - 2026-11-28 `e79891f` chore(docs): prod-readiness medido no main de 28/11 (#242)
@@ -395,10 +399,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `de79f20` fix(contexto): snapshot da Management API passa pelo redact antes de serializar (#236)
 - 2026-11-28 `bc7214e` fix(contexto): guard de segredo diz o arquivo e grants nao estoura timeout (#235)
 - 2026-11-28 `6f2c9d6` feat(auditoria): estado de entrega dos avisos do vigia (#234)
-- 2026-11-28 `485698a` feat(contexto): mapa do banco sem depender de SUPABASE_DB_URL (#230)
-- 2026-11-27 `7917a72` feat(auditoria): avisos do vigia no outbox certo (#233)
-- 2026-11-27 `822c3a7` feat(auditoria): preferencia dos admins para o aviso do vigia (#232)
-- 2026-11-27 `94d7864` feat(auditoria): dispara o vigia de verdade e mostra o resultado (#231)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

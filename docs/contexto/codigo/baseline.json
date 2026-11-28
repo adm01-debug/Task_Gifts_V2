@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c087d7773925b17b94f2756509011d83d874e87f",
+  "commit": "8c70166c186f116274464188f88e4e2a8ca6ec8e",
   "branch": "main",
-  "data_commit": "2026-11-28T15:58:30-03:00",
+  "data_commit": "2026-11-28T16:54:49-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8c70166",
+    "data": "2026-11-28",
+    "assunto": "docs(readiness): reteste do token do Supabase as 19:47Z segue 401 (#248)"
+   },
+   {
+    "sha": "9a3a293",
+    "data": "2026-11-28",
+    "assunto": "docs(readiness): mede os happy paths E2E e registra o banco herdado (#247)"
+   },
+   {
+    "sha": "a4de7ed",
+    "data": "2026-11-28",
+    "assunto": "docs(readiness): SECURITY DEFINER nas views e proposital, nao pendencia (#246)"
+   },
+   {
+    "sha": "a86f2b0",
+    "data": "2026-11-28",
+    "assunto": "docs(readiness): registra bloqueio do token do Supabase (#245)"
+   },
    {
     "sha": "c087d77",
     "data": "2026-11-28",
@@ -111,29 +131,9 @@
     "sha": "93630c6",
     "data": "2026-11-27",
     "assunto": "fix(auditoria): ensaio aceita varios SELECTs, sem regex que trava (#224)"
-   },
-   {
-    "sha": "3001a86",
-    "data": "2026-11-27",
-    "assunto": "feat(auditoria): prova se o ROLLBACK do ensaio e' respeitado (#223)"
-   },
-   {
-    "sha": "09b23f1",
-    "data": "2026-11-27",
-    "assunto": "fix(cron): vigia contra o schema real do pg_cron (#222)"
-   },
-   {
-    "sha": "7f78676",
-    "data": "2026-11-27",
-    "assunto": "feat(auditoria): colunas reais de cron.job e job_run_details (#221)"
-   },
-   {
-    "sha": "85f9abf",
-    "data": "2026-11-27",
-    "assunto": "fix(cron): ON CONFLICT por constraint no marco zero do vigia (#220)"
    }
   ],
-  "arquivos_mudados_7d": 294,
+  "arquivos_mudados_7d": 293,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -176,6 +176,10 @@
     "mudancas": 11
    },
    {
+    "pasta": "docs/prod-readiness.md",
+    "mudancas": 10
+   },
+   {
     "pasta": "scripts/supabase_snapshot/snapshot.py",
     "mudancas": 10
    },
@@ -189,10 +193,6 @@
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 8
-   },
-   {
-    "pasta": "scripts/db-audit/consultar-sql.mjs",
     "mudancas": 8
    }
   ],
@@ -234,6 +234,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "docs/prod-readiness.md",
+    "mudancas": 10
+   },
+   {
     "arquivo": "scripts/supabase_snapshot/snapshot.py",
     "mudancas": 10
    },
@@ -270,10 +274,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/prod-readiness.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 6
    },
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 204
+    "commits": 208
    },
    {
     "autor": "dependabot[bot]",

@@ -4,11 +4,11 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "c087d7773925b17b94f2756509011d83d874e87f",
+ "commit_do_grafo": "8c70166c186f116274464188f88e4e2a8ca6ec8e",
  "grafo_atual": true,
  "nos": 11281,
- "arestas": 30369,
- "comunidades_total": 865,
+ "arestas": 30370,
+ "comunidades_total": 864,
  "relacoes": {
   "calls": 3675,
   "cites": 12,
@@ -24,12 +24,12 @@
   "rationale_for": 31,
   "re_exports": 262,
   "reads_from": 406,
-  "references": 564,
+  "references": 565,
   "triggers": 133
  },
  "origem": {
   "EXTRACTED": 30215,
-  "INFERRED": 154
+  "INFERRED": 155
  },
  "comunidades": [
   {
@@ -154,9 +154,9 @@
   {
    "id": 7,
    "nome": "contracts/index.ts",
-   "nos": 127,
-   "callables": 17,
-   "arquivos": 26,
+   "nos": 124,
+   "callables": 16,
+   "arquivos": 25,
    "exemplos_arquivos": [
     "supabase/functions/_shared/contracts/admin-alerts.ts",
     "supabase/functions/_shared/contracts/ai-coach.ts",
@@ -255,6 +255,23 @@
   },
   {
    "id": 13,
+   "nome": "ref_https",
+   "nos": 80,
+   "callables": 49,
+   "arquivos": 21,
+   "exemplos_arquivos": [
+    "https://deno.land/x/sentry/index.ts",
+    "supabase/functions/_shared/clientIp.ts",
+    "supabase/functions/_shared/rate-limiter.ts",
+    "supabase/functions/_shared/security.ts",
+    "supabase/functions/_shared/sentry.ts",
+    "supabase/functions/_shared/sentry_test.ts",
+    "supabase/functions/_shared/validation_test.ts",
+    "supabase/functions/admin-alerts/index.ts"
+   ]
+  },
+  {
+   "id": 14,
    "nome": "gerar.mjs",
    "nos": 79,
    "callables": 13,
@@ -264,7 +281,7 @@
    ]
   },
   {
-   "id": 14,
+   "id": 15,
    "nome": "StatsGrid.tsx",
    "nos": 79,
    "callables": 46,
@@ -281,7 +298,7 @@
    ]
   },
   {
-   "id": 15,
+   "id": 16,
    "nome": "loggingService.ts",
    "nos": 78,
    "callables": 45,
@@ -298,7 +315,7 @@
    ]
   },
   {
-   "id": 16,
+   "id": 17,
    "nome": "mobile/index.ts",
    "nos": 78,
    "callables": 40,
@@ -315,7 +332,7 @@
    ]
   },
   {
-   "id": 17,
+   "id": 18,
    "nome": "generate.py",
    "nos": 75,
    "callables": 64,
@@ -325,7 +342,7 @@
    ]
   },
   {
-   "id": 18,
+   "id": 19,
    "nome": "vitest",
    "nos": 73,
    "callables": 31,
@@ -342,7 +359,7 @@
    ]
   },
   {
-   "id": 19,
+   "id": 20,
    "nome": "requestId.ts",
    "nos": 67,
    "callables": 50,
@@ -359,7 +376,7 @@
    ]
   },
   {
-   "id": 20,
+   "id": 21,
    "nome": "dependencies",
    "nos": 64,
    "callables": 0,
@@ -369,7 +386,7 @@
    ]
   },
   {
-   "id": 21,
+   "id": 22,
    "nome": "ref_node_fs",
    "nos": 63,
    "callables": 16,
@@ -386,34 +403,16 @@
    ]
   },
   {
-   "id": 22,
+   "id": 23,
    "nome": "package.json",
    "nos": 61,
    "callables": 0,
-   "arquivos": 5,
+   "arquivos": 4,
    "exemplos_arquivos": [
-    ".storybook/main.ts",
     "eslint.config.js",
     "package.json",
     "src/components/ui/aspect-ratio.tsx",
     "tailwind.config.ts"
-   ]
-  },
-  {
-   "id": 23,
-   "nome": "ref_https",
-   "nos": 61,
-   "callables": 37,
-   "arquivos": 18,
-   "exemplos_arquivos": [
-    "https://deno.land/x/sentry/index.ts",
-    "supabase/functions/_shared/clientIp.ts",
-    "supabase/functions/_shared/rate-limiter.ts",
-    "supabase/functions/_shared/security.ts",
-    "supabase/functions/_shared/sentry.ts",
-    "supabase/functions/_shared/sentry_test.ts",
-    "supabase/functions/_shared/validation_test.ts",
-    "supabase/functions/admin-alerts/index.ts"
    ]
   },
   {
@@ -542,23 +541,6 @@
   },
   {
    "id": 32,
-   "nome": "send-campaign-push/index.ts",
-   "nos": 52,
-   "callables": 33,
-   "arquivos": 12,
-   "exemplos_arquivos": [
-    "supabase/functions/_shared/campaignPush.ts",
-    "supabase/functions/_shared/campaignPush_test.ts",
-    "supabase/functions/_shared/contracts/ai-course-builder.ts",
-    "supabase/functions/_shared/contracts/push-device-revoked.ts",
-    "supabase/functions/ai-course-builder/index.ts",
-    "supabase/functions/burn-rate-monitor/index.ts",
-    "supabase/functions/error-budget-monitor/index.ts",
-    "supabase/functions/push-device-revoked/index.ts"
-   ]
-  },
-  {
-   "id": 33,
    "nome": "AdminTelemetria.tsx",
    "nos": 50,
    "callables": 30,
@@ -575,7 +557,7 @@
    ]
   },
   {
-   "id": 34,
+   "id": 33,
    "nome": "react-router-dom",
    "nos": 49,
    "callables": 34,
@@ -592,7 +574,7 @@
    ]
   },
   {
-   "id": 35,
+   "id": 34,
    "nome": "cardPackTriggers.ts",
    "nos": 49,
    "callables": 19,
@@ -606,7 +588,7 @@
    ]
   },
   {
-   "id": 36,
+   "id": 35,
    "nome": "snapshot.py",
    "nos": 47,
    "callables": 37,
@@ -616,24 +598,24 @@
    ]
   },
   {
-   "id": 37,
-   "nome": "nr1RiskService.ts",
+   "id": 36,
+   "nome": "validation.ts",
    "nos": 47,
-   "callables": 29,
-   "arquivos": 13,
+   "callables": 21,
+   "arquivos": 10,
    "exemplos_arquivos": [
-    "jspdf-autotable",
-    "package.json",
-    "src/components/engagement/nr1/Nr1RiskMatrix.tsx",
-    "src/components/engagement/nr1/RiskLevelBadge.tsx",
-    "src/hooks/useNr1Risk.ts",
-    "src/lib/boardStatsPdf.ts",
-    "src/lib/nr1Export.ts",
-    "src/pages/Nr1Risks.tsx"
+    "docs/agentes/edge-functions.md",
+    "supabase/functions/_shared/contracts/README.md",
+    "supabase/functions/_shared/contracts/_testkit.ts",
+    "supabase/functions/_shared/contracts/common.ts",
+    "supabase/functions/_shared/contracts/migrate-helper.ts",
+    "supabase/functions/_shared/contracts/passkey-auth.ts",
+    "supabase/functions/_shared/contracts/validation.contract.spec.ts",
+    "supabase/functions/_shared/validation.ts"
    ]
   },
   {
-   "id": 38,
+   "id": 37,
    "nome": "graphify-local.mjs",
    "nos": 47,
    "callables": 38,
@@ -645,7 +627,7 @@
    ]
   },
   {
-   "id": 39,
+   "id": 38,
    "nome": "@tanstack/react-query",
    "nos": 46,
    "callables": 30,
@@ -662,7 +644,7 @@
    ]
   },
   {
-   "id": 40,
+   "id": 39,
    "nome": "automation.mjs",
    "nos": 46,
    "callables": 35,
@@ -674,7 +656,7 @@
    ]
   },
   {
-   "id": 41,
+   "id": 40,
    "nome": "LuckyWheelWindowComparison.tsx",
    "nos": 46,
    "callables": 32,
@@ -691,24 +673,24 @@
    ]
   },
   {
-   "id": 42,
-   "nome": "validation.ts",
+   "id": 41,
+   "nome": "boardStats.ts",
    "nos": 45,
-   "callables": 19,
+   "callables": 29,
    "arquivos": 9,
    "exemplos_arquivos": [
-    "docs/agentes/edge-functions.md",
-    "supabase/functions/_shared/contracts/README.md",
-    "supabase/functions/_shared/contracts/_testkit.ts",
-    "supabase/functions/_shared/contracts/migrate-helper.ts",
-    "supabase/functions/_shared/contracts/passkey-auth.ts",
-    "supabase/functions/_shared/contracts/validation.contract.spec.ts",
-    "supabase/functions/_shared/validation.ts",
-    "supabase/functions/_shared/validation_test.ts"
+    "package.json",
+    "src/components/board/BoardChallengeReport.tsx",
+    "src/components/board/BoardLeaderboard.tsx",
+    "src/lib/boardStats.ts",
+    "src/lib/boardStatsExport.ts",
+    "src/lib/boardStatsPdf.ts",
+    "src/test/boardStats.simulation.test.ts",
+    "src/test/boardStatsExport.simulation.test.ts"
    ]
   },
   {
-   "id": 43,
+   "id": 42,
    "nome": "Auth.tsx",
    "nos": 45,
    "callables": 34,
@@ -725,7 +707,7 @@
    ]
   },
   {
-   "id": 44,
+   "id": 43,
    "nome": "20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql",
    "nos": 45,
    "callables": 0,
@@ -735,7 +717,7 @@
    ]
   },
   {
-   "id": 45,
+   "id": 44,
    "nome": "SectionErrorBoundary.tsx",
    "nos": 44,
    "callables": 33,
@@ -752,7 +734,7 @@
    ]
   },
   {
-   "id": 46,
+   "id": 45,
    "nome": "demographicsService.ts",
    "nos": 44,
    "callables": 34,
@@ -767,24 +749,24 @@
    ]
   },
   {
-   "id": 47,
-   "nome": "boardStats.ts",
+   "id": 46,
+   "nome": "nr1RiskService.ts",
    "nos": 44,
    "callables": 29,
-   "arquivos": 9,
+   "arquivos": 10,
    "exemplos_arquivos": [
-    "src/components/board/BoardChallengeReport.tsx",
-    "src/components/board/BoardLeaderboard.tsx",
-    "src/hooks/useBoardTrail.ts",
-    "src/lib/boardStats.ts",
-    "src/lib/boardStatsExport.ts",
-    "src/lib/boardStatsPdf.ts",
-    "src/test/boardStats.simulation.test.ts",
-    "src/test/boardStatsExport.simulation.test.ts"
+    "src/components/engagement/nr1/Nr1RiskMatrix.tsx",
+    "src/components/engagement/nr1/RiskLevelBadge.tsx",
+    "src/hooks/useNr1Risk.ts",
+    "src/lib/nr1Export.ts",
+    "src/pages/Nr1Risks.tsx",
+    "src/services/engagementDiagnosticsService.ts",
+    "src/services/nr1RiskService.ts",
+    "src/test/nr1ActionPlan.simulation.test.ts"
    ]
   },
   {
-   "id": 48,
+   "id": 47,
    "nome": "TournamentsPage.tsx",
    "nos": 43,
    "callables": 23,
@@ -801,21 +783,7 @@
    ]
   },
   {
-   "id": 49,
-   "nome": "boardTrailAuthoring.ts",
-   "nos": 43,
-   "callables": 28,
-   "arquivos": 5,
-   "exemplos_arquivos": [
-    "src/components/board/BoardTileRow.tsx",
-    "src/lib/boardTrail.ts",
-    "src/lib/boardTrailAuthoring.ts",
-    "src/test/boardTrail.simulation.test.ts",
-    "src/test/boardTrailAuthoring.test.ts"
-   ]
-  },
-  {
-   "id": 50,
+   "id": 48,
    "nome": "MillionaireQuiz.tsx",
    "nos": 43,
    "callables": 30,
@@ -832,7 +800,7 @@
    ]
   },
   {
-   "id": 51,
+   "id": 49,
    "nome": "LightningQuizPage.tsx",
    "nos": 42,
    "callables": 23,
@@ -847,7 +815,7 @@
    ]
   },
   {
-   "id": 52,
+   "id": 50,
    "nome": "departmentWarService.ts",
    "nos": 42,
    "callables": 34,
@@ -863,7 +831,7 @@
    ]
   },
   {
-   "id": 53,
+   "id": 51,
    "nome": ".collect",
    "nos": 41,
    "callables": 39,
@@ -873,7 +841,7 @@
    ]
   },
   {
-   "id": 54,
+   "id": 52,
    "nome": "useAvatar.ts",
    "nos": 41,
    "callables": 20,
@@ -890,7 +858,24 @@
    ]
   },
   {
-   "id": 55,
+   "id": 53,
+   "nome": "send-campaign-push/index.ts",
+   "nos": 40,
+   "callables": 26,
+   "arquivos": 9,
+   "exemplos_arquivos": [
+    "supabase/functions/_shared/campaignPush.ts",
+    "supabase/functions/_shared/campaignPush_test.ts",
+    "supabase/functions/_shared/contracts/push-device-revoked.ts",
+    "supabase/functions/ai-course-builder/index.ts",
+    "supabase/functions/push-device-revoked/index.ts",
+    "supabase/functions/push-outbox-dispatcher/index.ts",
+    "supabase/functions/push-public-key/index.ts",
+    "supabase/functions/security-weekly-digest/index.ts"
+   ]
+  },
+  {
+   "id": 54,
    "nome": "devDependencies",
    "nos": 39,
    "callables": 0,
@@ -900,7 +885,7 @@
    ]
   },
   {
-   "id": 56,
+   "id": 55,
    "nome": "Containers.stories.tsx",
    "nos": 39,
    "callables": 16,
@@ -916,7 +901,7 @@
    ]
   },
   {
-   "id": 57,
+   "id": 56,
    "nome": "Index.tsx",
    "nos": 39,
    "callables": 19,
@@ -933,22 +918,7 @@
    ]
   },
   {
-   "id": 58,
-   "nome": "useCampaignTeamsDashboard.ts",
-   "nos": 39,
-   "callables": 33,
-   "arquivos": 6,
-   "exemplos_arquivos": [
-    "src/hooks/useCampaignTeamsDashboard.ts",
-    "src/lib/campaignTeamMetrics.ts",
-    "src/lib/campaignTeamSplit.ts",
-    "src/pages/CampaignTeamsDashboard.tsx",
-    "src/test/campaignTeamMetrics.test.ts",
-    "src/test/campaignTeamSplit.simulation.test.ts"
-   ]
-  },
-  {
-   "id": 59,
+   "id": 57,
    "nome": "purchaseRisk.ts",
    "nos": 38,
    "callables": 21,
@@ -964,7 +934,24 @@
    ]
   },
   {
-   "id": 60,
+   "id": 58,
+   "nome": "bossReport.ts",
+   "nos": 38,
+   "callables": 25,
+   "arquivos": 11,
+   "exemplos_arquivos": [
+    "jspdf-autotable",
+    "package.json",
+    "src/components/boss/BossConsolidatedReportCard.tsx",
+    "src/lib/bossDepartmentComparison.ts",
+    "src/lib/bossHistory.ts",
+    "src/lib/bossHistoryTrend.ts",
+    "src/lib/bossReport.ts",
+    "src/lib/bossReportPdf.ts"
+   ]
+  },
+  {
+   "id": 59,
    "nome": "useIsMobile",
    "nos": 38,
    "callables": 25,
@@ -980,7 +967,7 @@
    ]
   },
   {
-   "id": 61,
+   "id": 60,
    "nome": "Duels.tsx",
    "nos": 38,
    "callables": 20,
@@ -997,7 +984,7 @@
    ]
   },
   {
-   "id": 62,
+   "id": 61,
    "nome": "engagementInsights.ts",
    "nos": 38,
    "callables": 28,
@@ -1010,7 +997,7 @@
    ]
   },
   {
-   "id": 63,
+   "id": 62,
    "nome": "climateBenchmark.ts",
    "nos": 38,
    "callables": 25,
@@ -1025,7 +1012,7 @@
    ]
   },
   {
-   "id": 64,
+   "id": 63,
    "nome": "luckyWheelPayout.ts",
    "nos": 38,
    "callables": 31,
@@ -1038,7 +1025,7 @@
    ]
   },
   {
-   "id": 65,
+   "id": 64,
    "nome": "usePositions.ts",
    "nos": 37,
    "callables": 34,
@@ -1051,7 +1038,7 @@
    ]
   },
   {
-   "id": 66,
+   "id": 65,
    "nome": "oneOnOnePreparationService.ts",
    "nos": 37,
    "callables": 26,
@@ -1068,7 +1055,7 @@
    ]
   },
   {
-   "id": 67,
+   "id": 66,
    "nome": "luckyWheelPayoutHistory.ts",
    "nos": 36,
    "callables": 30,
@@ -1080,7 +1067,7 @@
    ]
   },
   {
-   "id": 68,
+   "id": 67,
    "nome": "webauthn.ts",
    "nos": 36,
    "callables": 31,
@@ -1091,7 +1078,7 @@
    ]
   },
   {
-   "id": 69,
+   "id": 68,
    "nome": "useCertifications.ts",
    "nos": 35,
    "callables": 24,
@@ -1108,7 +1095,7 @@
    ]
   },
   {
-   "id": 70,
+   "id": 69,
    "nome": "20261228230000_reaproveita_indices_de_producao.sql",
    "nos": 35,
    "callables": 0,
@@ -1118,7 +1105,7 @@
    ]
   },
   {
-   "id": 71,
+   "id": 70,
    "nome": "luckyWheelOdds.ts",
    "nos": 35,
    "callables": 28,
@@ -1134,7 +1121,7 @@
    ]
   },
   {
-   "id": 72,
+   "id": 71,
    "nome": "auctionAdmin.ts",
    "nos": 35,
    "callables": 25,
@@ -1147,7 +1134,7 @@
    ]
   },
   {
-   "id": 73,
+   "id": 72,
    "nome": "📊 Relatório de Auditoria Enterprise & Inventário Minucioso do Sistema",
    "nos": 34,
    "callables": 0,
@@ -1159,7 +1146,7 @@
    ]
   },
   {
-   "id": 74,
+   "id": 73,
    "nome": "PredictionMarketRow",
    "nos": 34,
    "callables": 18,
@@ -1176,7 +1163,7 @@
    ]
   },
   {
-   "id": 75,
+   "id": 74,
    "nome": "Mentoria.tsx",
    "nos": 34,
    "callables": 26,
@@ -1189,7 +1176,7 @@
    ]
   },
   {
-   "id": 76,
+   "id": 75,
    "nome": "DashboardHeader.tsx",
    "nos": 34,
    "callables": 22,
@@ -1206,7 +1193,7 @@
    ]
   },
   {
-   "id": 77,
+   "id": 76,
    "nome": "engagementDiagnosticsService.ts",
    "nos": 34,
    "callables": 23,
@@ -1221,7 +1208,7 @@
    ]
   },
   {
-   "id": 78,
+   "id": 77,
    "nome": "validations.ts",
    "nos": 34,
    "callables": 12,
@@ -1231,7 +1218,7 @@
    ]
   },
   {
-   "id": 79,
+   "id": 78,
    "nome": "test_snapshot.py",
    "nos": 33,
    "callables": 9,
@@ -1240,6 +1227,16 @@
     "scripts/regras_negocio/indice.py",
     "scripts/regras_negocio/test_generate.py",
     "scripts/supabase_snapshot/test_snapshot.py"
+   ]
+  },
+  {
+   "id": 79,
+   "nome": "scripts",
+   "nos": 33,
+   "callables": 0,
+   "arquivos": 1,
+   "exemplos_arquivos": [
+    "package.json"
    ]
   }
  ],
@@ -2080,7 +2077,7 @@
   ".husky/commit-msg": "commit-msg",
   ".husky/pre-commit": "pre-commit",
   ".lovable/plan.md": "CampaignImportDialog",
-  ".storybook/main.ts": "package.json",
+  ".storybook/main.ts": "@storybook/react-vite",
   ".storybook/preview.ts": "@storybook/react",
   "AGENTS.md": "AGENTS.md — Task Gifts V2",
   "AUDIT_INVENTORY_CHECKLIST.md": "✅ Checklist de Inventário Auditável",
@@ -2098,7 +2095,7 @@
   "docs/AUTOMACAO_LOCAL.md": "Automação local — Task_Gifts_V2",
   "docs/agentes/banco.md": "Banco de dados — referência para agentes",
   "docs/agentes/contexto-autonomo.md": "Contexto autônomo para agentes de IA",
-  "docs/agentes/edge-functions.md": "Edge Functions (Supabase) — referência para agentes",
+  "docs/agentes/edge-functions.md": "validation.ts",
   "docs/agentes/github-ci.md": "GitHub (perímetro, CI, workflows) — referência para agentes",
   "docs/agentes/mapa-repo.md": "Mapa do repositório — referência para agentes",
   "docs/agentes/regras-dominio.md": "loggingService.ts",
@@ -2118,12 +2115,12 @@
   "exceljs": "campaignImport.ts",
   "https://deno.land/x/sentry/index.ts": "ref_https",
   "jspdf": "useCertifications.ts",
-  "jspdf-autotable": "nr1RiskService.ts",
+  "jspdf-autotable": "bossReport.ts",
   "node:fs": "ref_node_fs",
   "node:fs/promises": "graphify-local.mjs",
   "package.json": "lucide-react",
   "papaparse": "campaignImport.ts",
-  "playwright.config.ts": "@playwright/test",
+  "playwright.config.ts": "Prod Readiness — TaskGifts (Task_Gifts_V2)",
   "postcss.config.js": "postcss.config.js",
   "public/push-sw.js": "push-sw.js",
   "public/sw-push.js": "sw-push.js",
@@ -2810,7 +2807,7 @@
   "src/lib/bossAutoHooks.ts": "bossAutoHooks.ts",
   "src/lib/bossBattle.ts": "bossBattle.ts",
   "src/lib/bossBattlePlanner.ts": "bossBattlePlanner.ts",
-  "src/lib/bossDepartmentComparison.ts": "bossDepartmentComparison.ts",
+  "src/lib/bossDepartmentComparison.ts": "bossReport.ts",
   "src/lib/bossDepartmentComparisonExport.ts": "bossDepartmentComparison.ts",
   "src/lib/bossExecutiveSummary.ts": "bossExecutiveSummary.ts",
   "src/lib/bossHistory.ts": "BossHistoryInput",
@@ -2823,7 +2820,7 @@
   "src/lib/campaignImport.ts": "campaignImport.ts",
   "src/lib/campaignTeamHealth.ts": "campaignTeamHealth.ts",
   "src/lib/campaignTeamMetrics.ts": "useCampaignTeamsDashboard.ts",
-  "src/lib/campaignTeamSplit.ts": "useCampaignTeamsDashboard.ts",
+  "src/lib/campaignTeamSplit.ts": "campaignTeamSplit.ts",
   "src/lib/campaignTeamSplitRevert.ts": "campaignTeamSplitRevert.ts",
   "src/lib/cardPackNotifications.ts": "cardPackTriggers.ts",
   "src/lib/cardPackTriggers.ts": "cardPackTriggers.ts",
@@ -3015,7 +3012,7 @@
   "src/services/behavioralBadgesService.ts": "behavioralBadges/index.ts",
   "src/services/bingoService.ts": "loggingService.ts",
   "src/services/boardTrailService.ts": "boardTrailService.ts",
-  "src/services/bossBattleService.ts": "loggingService.ts",
+  "src/services/bossBattleService.ts": "BossBattlePage.tsx",
   "src/services/bossWinRateGoalService.ts": "loggingService.ts",
   "src/services/campaignImportService.ts": "useToast",
   "src/services/campaignTeamsService.ts": "useToast",
@@ -3135,7 +3132,7 @@
   "src/test/boardStats.simulation.test.ts": "boardStats.ts",
   "src/test/boardStatsExport.simulation.test.ts": "boardStats.ts",
   "src/test/boardStatsPdf.simulation.test.ts": "boardStats.ts",
-  "src/test/boardTrail.simulation.test.ts": "boardTrailAuthoring.ts",
+  "src/test/boardTrail.simulation.test.ts": "boardTrail.ts",
   "src/test/boardTrailAuthoring.test.ts": "boardTrailAuthoring.ts",
   "src/test/bossAlerts.simulation.test.ts": "bossAlerts.ts",
   "src/test/bossAutoHooks.simulation.test.ts": "bossAutoHooks.ts",
@@ -3148,12 +3145,12 @@
   "src/test/bossHistoryTrend.simulation.test.ts": "BossHistoryInput",
   "src/test/bossLeaderboard.simulation.test.ts": "bossLeaderboard.ts",
   "src/test/bossReport.edgecases.test.ts": "bossReport.ts",
-  "src/test/bossReport.simulation.test.ts": "bossReport.simulation.test.ts",
-  "src/test/bossWinRateGoals.simulation.test.ts": "bossWinRateGoals.simulation.test.ts",
+  "src/test/bossReport.simulation.test.ts": "bossReport.ts",
+  "src/test/bossWinRateGoals.simulation.test.ts": "bossExecutiveSummary.ts",
   "src/test/campaignImport.simulation.test.ts": "campaignImport.simulation.test.ts",
   "src/test/campaignTeamHealth.simulation.test.ts": "campaignTeamHealth.ts",
   "src/test/campaignTeamMetrics.test.ts": "useCampaignTeamsDashboard.ts",
-  "src/test/campaignTeamSplit.simulation.test.ts": "useCampaignTeamsDashboard.ts",
+  "src/test/campaignTeamSplit.simulation.test.ts": "campaignTeamSplit.ts",
   "src/test/campaignTeamSplitRevert.simulation.test.ts": "campaignTeamSplitRevert.ts",
   "src/test/cardPackNotifications.simulation.test.ts": "cardPackTriggers.ts",
   "src/test/cardPackTriggers.simulation.test.ts": "cardPackTriggers.ts",
@@ -3305,10 +3302,10 @@
   "supabase/functions/_shared/contracts/_testkit.ts": "validation.ts",
   "supabase/functions/_shared/contracts/admin-alerts.ts": "contracts/index.ts",
   "supabase/functions/_shared/contracts/ai-coach.ts": "contracts/index.ts",
-  "supabase/functions/_shared/contracts/ai-course-builder.ts": "send-campaign-push/index.ts",
+  "supabase/functions/_shared/contracts/ai-course-builder.ts": "contracts/index.ts",
   "supabase/functions/_shared/contracts/burn-rate-monitor.ts": "contracts/index.ts",
   "supabase/functions/_shared/contracts/churn-prediction.ts": "contracts/index.ts",
-  "supabase/functions/_shared/contracts/common.ts": "registry.contract.spec.ts",
+  "supabase/functions/_shared/contracts/common.ts": "validation.ts",
   "supabase/functions/_shared/contracts/competency-alerts.ts": "contracts/index.ts",
   "supabase/functions/_shared/contracts/contracts_test.ts": "contracts/index.ts",
   "supabase/functions/_shared/contracts/detect-new-device.ts": "contracts/index.ts",
@@ -3346,12 +3343,12 @@
   "supabase/functions/admin-alerts/index.ts": "ref_https",
   "supabase/functions/ai-coach/index.ts": "ref_https",
   "supabase/functions/ai-course-builder/index.ts": "send-campaign-push/index.ts",
-  "supabase/functions/burn-rate-monitor/index.ts": "send-campaign-push/index.ts",
+  "supabase/functions/burn-rate-monitor/index.ts": "ref_https",
   "supabase/functions/churn-prediction/index.ts": "ref_https",
   "supabase/functions/competency-alerts/index.ts": "ref_https",
   "supabase/functions/detect-new-device/index.ts": "ref_https",
-  "supabase/functions/dispatch-critical-alert/index.ts": "contracts/index.ts",
-  "supabase/functions/error-budget-monitor/index.ts": "send-campaign-push/index.ts",
+  "supabase/functions/dispatch-critical-alert/index.ts": "ref_https",
+  "supabase/functions/error-budget-monitor/index.ts": "ref_https",
   "supabase/functions/generate-quiz-questions/index.ts": "ref_https",
   "supabase/functions/migrate-helper/index.ts": "validation.ts",
   "supabase/functions/passkey-auth/index.ts": "passkey-auth/index.ts",
@@ -3690,9 +3687,9 @@
   "supabase/tests/climate/assertions.sql": "assertions.sql",
   "supabase/tests/climate/stubs.sql": "stubs.sql",
   "tailwind.config.ts": "package.json",
-  "tests/auth-flow.spec.ts": "@playwright/test",
-  "tests/e2e/happy-paths.spec.ts": "@playwright/test",
-  "tests/e2e/smoke.spec.ts": "@playwright/test",
+  "tests/auth-flow.spec.ts": "Prod Readiness — TaskGifts (Task_Gifts_V2)",
+  "tests/e2e/happy-paths.spec.ts": "Prod Readiness — TaskGifts (Task_Gifts_V2)",
+  "tests/e2e/smoke.spec.ts": "Prod Readiness — TaskGifts (Task_Gifts_V2)",
   "tsconfig.app.json": "compilerOptions",
   "tsconfig.json": "compilerOptions",
   "tsconfig.node.json": "compilerOptions",

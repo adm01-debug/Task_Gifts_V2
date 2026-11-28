@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "c087d7773925b17b94f2756509011d83d874e87f",
+  "sha": "8c70166c186f116274464188f88e4e2a8ca6ec8e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-11-28 19:01 UTC",
+  "generated_at": "2026-11-28 20:16 UTC",
   "files_total": 1657,
   "code_files": 1548,
   "code_lines": 287294
@@ -166193,10 +166193,46 @@
   }
  },
  "git": {
-  "sha": "c087d7773925b17b94f2756509011d83d874e87f",
+  "sha": "8c70166c186f116274464188f88e4e2a8ca6ec8e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "8c70166",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "docs(readiness): reteste do token do Supabase as 19:47Z segue 401 (#248)",
+    "files": [
+     "docs/prod-readiness.md"
+    ]
+   },
+   {
+    "sha": "9a3a293",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "docs(readiness): mede os happy paths E2E e registra o banco herdado (#247)",
+    "files": [
+     "docs/prod-readiness.md"
+    ]
+   },
+   {
+    "sha": "a4de7ed",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "docs(readiness): SECURITY DEFINER nas views e proposital, nao pendencia (#246)",
+    "files": [
+     "docs/prod-readiness.md"
+    ]
+   },
+   {
+    "sha": "a86f2b0",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "docs(readiness): registra bloqueio do token do Supabase (#245)",
+    "files": [
+     "docs/prod-readiness.md"
+    ]
+   },
    {
     "sha": "c087d77",
     "date": "2026-11-28",
@@ -166447,76 +166483,35 @@
     "files": [
      "scripts/db-audit/apply-migrations.mjs"
     ]
-   },
-   {
-    "sha": "f5454f8",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "fix(cron): marco zero do vigia sem coluna ambigua (#218)",
-    "files": [
-     "supabase/migrations/20261231100000_vigia_dos_jobs_do_cron.sql"
-    ]
-   },
-   {
-    "sha": "12beb0d",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "feat(auditoria): lista todas as versoes instaladas do vigia (#217)",
-    "files": [
-     "scripts/db-audit/consultas.sql"
-    ]
-   },
-   {
-    "sha": "14c962d",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "feat(auditoria): mostra se o corpo do vigia no banco e' o do repo (#216)",
-    "files": [
-     "scripts/db-audit/consultas.sql"
-    ]
-   },
-   {
-    "sha": "09d837b",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "feat(auditoria): ensaio do vigia com argumento e leitura pura (#215)",
-    "files": [
-     "scripts/db-audit/consultar-sql.mjs",
-     "scripts/db-audit/consultas.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db-audit/consultas.sql",
-    14
+    11
    ],
    [
     "scripts/supabase_snapshot/snapshot.py",
     8
    ],
    [
-    ".github/workflows/contexto.yml",
-    4
+    "docs/prod-readiness.md",
+    5
    ],
    [
-    "supabase/migrations/20261231100000_vigia_dos_jobs_do_cron.sql",
-    3
+    ".github/workflows/contexto.yml",
+    4
    ],
    [
     "scripts/supabase_snapshot/test_snapshot.py",
     2
    ],
    [
-    "scripts/db-audit/consultar-sql.mjs",
+    "supabase/migrations/20261231100000_vigia_dos_jobs_do_cron.sql",
     2
    ],
    [
     "scripts/supabase_snapshot/README.md",
-    1
-   ],
-   [
-    "docs/prod-readiness.md",
     1
    ],
    [
@@ -166565,6 +166560,10 @@
    ],
    [
     "scripts/db-audit/migration-baseline.json",
+    1
+   ],
+   [
+    "scripts/db-audit/migration-pendentes.json",
     1
    ]
   ]
