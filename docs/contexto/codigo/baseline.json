@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6ff726dceda7e6c6fac1a84aeae6272a84d60f30",
+  "commit": "5d8447f5a7fa65350a4afda1d73e869c090b4b20",
   "branch": "main",
-  "data_commit": "2026-11-28T10:59:26-03:00",
+  "data_commit": "2026-11-28T15:17:53-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "5d8447f",
+    "data": "2026-11-28",
+    "assunto": "fix(ci): guarda de drift aceita tabela declarada aguardando aplicacao (#243)"
+   },
    {
     "sha": "6ff726d",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "12beb0d",
     "data": "2026-11-27",
     "assunto": "feat(auditoria): lista todas as versoes instaladas do vigia (#217)"
-   },
-   {
-    "sha": "14c962d",
-    "data": "2026-11-27",
-    "assunto": "feat(auditoria): mostra se o corpo do vigia no banco e' o do repo (#216)"
    }
   ],
-  "arquivos_mudados_7d": 289,
+  "arquivos_mudados_7d": 292,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -148,11 +148,11 @@
     "mudancas": 20
    },
    {
-    "pasta": "package.json",
-    "mudancas": 20
+    "pasta": "docs/agentes/mapa-repo.md",
+    "mudancas": 17
    },
    {
-    "pasta": "docs/agentes/mapa-repo.md",
+    "pasta": "package.json",
     "mudancas": 17
    },
    {
@@ -164,7 +164,7 @@
     "mudancas": 14
    },
    {
-    "pasta": "bun.lock",
+    "pasta": "scripts/db-audit/README.md",
     "mudancas": 12
    },
    {
@@ -176,8 +176,8 @@
     "mudancas": 11
    },
    {
-    "pasta": "scripts/db-audit/README.md",
-    "mudancas": 11
+    "pasta": "bun.lock",
+    "mudancas": 9
    },
    {
     "pasta": "scripts/supabase_snapshot/snapshot.py",
@@ -223,14 +223,14 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "scripts/db-audit/README.md",
     "mudancas": 12
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "scripts/db-audit/README.md",
     "mudancas": 11
    },
    {
@@ -258,6 +258,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "scripts/db-audit/check-migration-drift.mjs",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/Profile.tsx",
     "mudancas": 7
    },
@@ -266,7 +270,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/db-audit/check-migration-drift.mjs",
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/db-audit/migration-baseline.json",
     "mudancas": 6
    },
    {
@@ -286,14 +294,6 @@
     "mudancas": 5
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "scripts/db-audit/migration-baseline.json",
-    "mudancas": 5
-   },
-   {
     "arquivo": "supabase/functions/_shared/contracts/_fixtures/responses.ts",
     "mudancas": 5
    }
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 204
+    "commits": 203
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 15
+    "commits": 8
    },
    {
     "autor": "diag",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1643,
-  "arquivos_codigo": 1217,
-  "linhas_codigo": 241932,
+  "arquivos_total": 1646,
+  "arquivos_codigo": 1219,
+  "linhas_codigo": 242217,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,9 +328,9 @@
   "tabelas": 240,
   "migrations": 320,
   "cron_jobs": 41,
-  "testes": 183,
+  "testes": 184,
   "workflows": 7,
-  "scripts": 20,
+  "scripts": 21,
   "docs_md": 56
  },
  "por_pasta": {
@@ -367,12 +367,12 @@
    "linhas": 710
   },
   "scripts/ci": {
-   "arquivos": 9,
-   "linhas": 1572
+   "arquivos": 11,
+   "linhas": 1777
   },
   "scripts/db-audit": {
    "arquivos": 3,
-   "linhas": 1021
+   "linhas": 1101
   },
   "scripts/graphify-local.mjs": {
    "arquivos": 1,
@@ -549,6 +549,10 @@
    "linhas": 705
   },
   {
+   "arquivo": "scripts/db-audit/check-migration-drift.mjs",
+   "linhas": 704
+  },
+  {
    "arquivo": "src/components/ui/skeleton.tsx",
    "linhas": 701
   },
@@ -559,10 +563,6 @@
   {
    "arquivo": "src/components/ui/sidebar.tsx",
    "linhas": 644
-  },
-  {
-   "arquivo": "scripts/db-audit/check-migration-drift.mjs",
-   "linhas": 624
   },
   {
    "arquivo": "src/components/admin/DemographicAttributesManager.tsx",
@@ -591,7 +591,7 @@
  ],
  "qualidade": {
   "any": 81,
-  "console_log": 98,
+  "console_log": 101,
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 1,

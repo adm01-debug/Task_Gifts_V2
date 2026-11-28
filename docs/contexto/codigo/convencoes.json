@@ -23,15 +23,15 @@
   ],
   "testes": [
    "co-localizado (*.test) (164)",
-   "outro (12)",
+   "outro (13)",
    "tests/ (3)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
+   "scripts/ci (4)",
    "scripts/db-audit (4)",
-   "scripts/maintenance (4)",
-   "scripts/ci (3)"
+   "scripts/maintenance (4)"
   ],
   "docs": [
    "(raiz) (15)",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ci): guarda de drift aceita tabela declarada aguardando aplicacao (#243)",
    "fix(contexto): grants.columns sem timeout e custom_hostname sem falso erro (#239)",
    "Revert \"chore: diagnostico temporario (reverter)\" (#238)",
    "chore: diagnostico temporario (reverter)",
-   "fix(contexto): guard de segredo nao acusa mais a propria redacao (#237)",
-   "fix(contexto): snapshot da Management API passa pelo redact antes de serializar (#236)"
+   "fix(contexto): guard de segredo nao acusa mais a propria redacao (#237)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

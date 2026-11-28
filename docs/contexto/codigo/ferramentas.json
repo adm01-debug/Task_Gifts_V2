@@ -6,8 +6,8 @@
    "TypeScript (1187)",
    "SQL (323)",
    "Markdown (56)",
-   "JavaScript (26)",
-   "JSON (14)",
+   "JavaScript (28)",
+   "JSON (15)",
    "YAML (10)",
    "Python (5)",
    "Shell (5)"
@@ -172,6 +172,7 @@
    "permissoes": [],
    "scripts_usados": [
     "scripts/ci/check-claude-md-integrity.mjs",
+    "scripts/ci/check-mcp-secret.mjs",
     "scripts/db-audit/check-migration-drift.mjs"
    ],
    "npm_scripts": [
@@ -709,6 +710,10 @@
    },
    {
     "host": "upstash.exemplo.com",
+    "arquivos": 1
+   },
+   {
+    "host": "x-mcp.adm01.workers.dev",
     "arquivos": 1
    }
   ],

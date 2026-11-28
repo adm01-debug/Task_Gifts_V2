@@ -1,8 +1,202 @@
 {
-  "carried": [],
+  "carried": [
+    "server",
+    "schemas",
+    "tables",
+    "columns",
+    "constraints",
+    "indexes",
+    "views",
+    "functions",
+    "triggers",
+    "policies",
+    "types",
+    "extensions",
+    "sequences",
+    "grants",
+    "roles",
+    "realtime",
+    "cron",
+    "queues",
+    "migrations",
+    "storage",
+    "vault",
+    "foreign_servers",
+    "webhooks",
+    "lints"
+  ],
   "entrada": "README.md",
-  "erros": [],
-  "gerado_em": "2026-11-28T18:15:05Z",
+  "erros": [
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "server"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "schemas"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "tables"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "columns"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "constraints"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "indexes"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "views"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "functions"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "triggers"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "policies"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "types"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "extensions"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "sequences"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "grants"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "roles"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "realtime"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "cron"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "queues"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "migrations"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "storage"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "vault"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "foreign_servers"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "webhooks"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "lints"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "cron_runs"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "table_stats"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "index_stats"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "section": "db_stats"
+    },
+    {
+      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn",
+      "section": "api.project"
+    },
+    {
+      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/functions",
+      "section": "api.edge_functions"
+    },
+    {
+      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/secrets",
+      "section": "api.secrets"
+    },
+    {
+      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/config/auth",
+      "section": "api.auth_config"
+    },
+    {
+      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/postgrest",
+      "section": "api.postgrest_config"
+    },
+    {
+      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/config/database/postgres",
+      "section": "api.postgres_config"
+    },
+    {
+      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/config/database/pooler",
+      "section": "api.pooler_config"
+    },
+    {
+      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/config/storage",
+      "section": "api.storage_config"
+    },
+    {
+      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/network-restrictions",
+      "section": "api.network_restrictions"
+    },
+    {
+      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/ssl-enforcement",
+      "section": "api.ssl_enforcement"
+    },
+    {
+      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/custom-hostname",
+      "section": "api.custom_hostname"
+    },
+    {
+      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/branches",
+      "section": "api.branches"
+    },
+    {
+      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/database/backups",
+      "section": "api.backups"
+    },
+    {
+      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/health?services=auth,db,pooler,realtime,rest,storage",
+      "section": "api.health"
+    }
+  ],
+  "gerado_em": "2026-11-28T18:20:37Z",
   "gerador": "scripts/supabase_snapshot/snapshot.py",
   "produtor": "supabase-snapshot"
 }

@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 183,
+ "total": 184,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 174
+  "unit": 175
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 12
+   "arquivos": 13
   },
   {
    "padrao": "tests/",
@@ -41,13 +41,22 @@
    "casos": 34
   },
   {
+   "arquivo": "scripts/ci/check-mcp-secret.unit.mjs",
+   "tipo": "unit",
+   "linhas": 35,
+   "testa": [
+    "scripts/ci/check-mcp-secret.mjs"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "scripts/ci/check-migration-drift.unit.mjs",
    "tipo": "unit",
-   "linhas": 346,
+   "linhas": 469,
    "testa": [
     "scripts/db-audit/check-migration-drift.mjs"
    ],
-   "casos": 42
+   "casos": 53
   },
   {
    "arquivo": "scripts/ci/check-supabase-env.unit.mjs",
@@ -1743,6 +1752,7 @@
  ],
  "cobertura_por_arquivo": {
   "scripts/automation.mjs": 1,
+  "scripts/ci/check-mcp-secret.mjs": 1,
   "scripts/ci/check-supabase-env.mjs": 1,
   "scripts/db-audit/check-migration-drift.mjs": 1,
   "scripts/graphify-local.mjs": 1,

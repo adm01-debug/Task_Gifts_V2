@@ -5,198 +5,112 @@
 
 ## 1 · cleanup-expired-challenges
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 18:00:00 | succeeded | 0.03 | 1 row |
-| 2026-11-28 17:00:00 | succeeded | 0.03 | 1 row |
-| 2026-11-28 16:00:00 | succeeded | 0.02 | 1 row |
+_nenhum_
 
 
 ## 2 · cleanup-idempotency-keys
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 18:00:00 | succeeded | 0.03 | 1 row |
-| 2026-11-28 16:00:00 | succeeded | 0.01 | 1 row |
-| 2026-11-28 14:00:00 | succeeded | 0.02 | 1 row |
+_nenhum_
 
 
 ## 3 · cleanup-old-security-logs
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 03:00:00 | succeeded | 0.11 | 1 row |
-| 2026-11-27 03:00:00 | succeeded | 0.09 | 1 row |
-| 2026-11-26 03:00:00 | succeeded | 0.10 | 1 row |
+_nenhum_
 
 
 ## 4 · update-certification-statuses
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 06:00:00 | succeeded | 0.07 | 1 row |
-| 2026-11-27 06:00:00 | succeeded | 0.03 | 1 row |
-| 2026-11-26 06:00:00 | succeeded | 0.03 | 1 row |
+_nenhum_
 
 
 ## 5 · close-expired-campaigns
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 17:30:00 | succeeded | 0.04 | 0 rows |
-| 2026-11-28 16:30:00 | succeeded | 0.08 | 0 rows |
-| 2026-11-28 15:30:00 | succeeded | 0.07 | 0 rows |
+_nenhum_
 
 
 ## 6 · check-overdue-postmortems
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 09:00:00 | succeeded | 0.05 | 1 row |
-| 2026-11-27 09:00:00 | succeeded | 0.08 | 1 row |
-| 2026-11-26 09:00:00 | succeeded | 0.09 | 1 row |
+_nenhum_
 
 
 ## 8 · weekly-analyze
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-22 02:00:00 | succeeded | 2.75 | ANALYZE |
+_nenhum_
 
 
 ## 9 · cleanup-webhook-logs
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 04:00:00 | succeeded | 0.01 | DELETE 0 |
-| 2026-11-27 04:00:00 | succeeded | 0.02 | DELETE 0 |
-| 2026-11-26 04:00:00 | succeeded | 0.01 | DELETE 0 |
+_nenhum_
 
 
 ## 10 · cleanup-query-telemetry
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 01:00:00 | succeeded | 0.07 | DELETE 0 |
-| 2026-11-27 01:00:00 | succeeded | 0.02 | DELETE 0 |
-| 2026-11-26 01:00:00 | succeeded | 0.05 | DELETE 0 |
+_nenhum_
 
 
 ## 11 · refresh-leaderboard-cache
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 18:10:00 | succeeded | 0.08 | REFRESH MATERIALIZED VIEW |
-| 2026-11-28 18:05:00 | succeeded | 0.13 | REFRESH MATERIALIZED VIEW |
-| 2026-11-28 18:00:00 | succeeded | 0.13 | REFRESH MATERIALIZED VIEW |
+_nenhum_
 
 
 ## 13 · auto-lock-prediction-markets
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 18:10:00 | succeeded | 0.01 | 1 row |
-| 2026-11-28 18:05:00 | succeeded | 0.02 | 1 row |
-| 2026-11-28 18:00:00 | succeeded | 0.04 | 1 row |
+_nenhum_
 
 
 ## 14 · close-expired-auctions
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 18:10:00 | succeeded | 0.02 | 1 row |
-| 2026-11-28 18:05:00 | succeeded | 0.02 | 1 row |
-| 2026-11-28 18:00:00 | succeeded | 0.03 | 1 row |
+_nenhum_
 
 
 ## 15 · push-outbox-health-snapshot
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 18:00:00 | succeeded | 0.09 | 1 row |
-| 2026-11-28 17:45:00 | succeeded | 0.09 | 1 row |
-| 2026-11-28 17:30:00 | succeeded | 0.08 | 1 row |
+_nenhum_
 
 
 ## 16 · check-prediction-markets-health
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 18:00:00 | succeeded | 0.03 | 1 row |
-| 2026-11-28 17:45:00 | succeeded | 0.04 | 1 row |
-| 2026-11-28 17:30:00 | succeeded | 0.02 | 1 row |
+_nenhum_
 
 
 ## 17 · lucky-wheel-payout-snapshot
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 07:00:00 | succeeded | 0.11 | 1 row |
-| 2026-11-27 07:00:00 | succeeded | 0.10 | 1 row |
-| 2026-11-26 07:00:00 | succeeded | 0.09 | 1 row |
+_nenhum_
 
 
 ## 18 · lucky-wheel-window-alerts
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 06:05:00 | succeeded | 0.07 | 1 row |
-| 2026-11-27 06:05:00 | succeeded | 0.08 | 1 row |
-| 2026-11-26 06:05:00 | succeeded | 0.08 | 1 row |
+_nenhum_
 
 
 ## 19 · expire-card-trades-daily
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 03:10:00 | succeeded | 0.02 | 1 row |
-| 2026-11-27 03:10:00 | succeeded | 0.03 | 1 row |
-| 2026-11-26 03:10:00 | succeeded | 0.02 | 1 row |
+_nenhum_
 
 
 ## 20 · auto-promote-webhook-secrets
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 03:00:00 | succeeded | 0.06 | 1 row |
-| 2026-11-27 03:00:00 | succeeded | 0.04 | 1 row |
-| 2026-11-26 03:00:00 | succeeded | 0.04 | 1 row |
+_nenhum_
 
 
 ## 21 · daily-cleanup-security-logs-30d
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 03:20:00 | succeeded | 0.10 | 1 row |
-| 2026-11-27 03:20:00 | succeeded | 0.07 | 1 row |
-| 2026-11-26 03:20:00 | succeeded | 0.06 | 1 row |
+_nenhum_
 
 
 ## 22 · board-auto-unblock-daily
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 04:00:00 | succeeded | 0.15 | 1 row |
-| 2026-11-27 04:00:00 | succeeded | 0.11 | 1 row |
-| 2026-11-26 04:00:00 | succeeded | 0.13 | 1 row |
+_nenhum_
 
 
 ## 23 · webhook-sla-daily-check
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 04:05:00 | succeeded | 0.02 | 1 row |
-| 2026-11-27 04:05:00 | succeeded | 0.01 | 1 row |
-| 2026-11-26 04:05:00 | succeeded | 0.04 | 1 row |
+_nenhum_
 
 
 ## 24 · cleanup-job-run-details-7d
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 04:30:00 | succeeded | 0.72 | DELETE 2955 |
-| 2026-11-27 04:30:00 | succeeded | 1.18 | DELETE 2955 |
-| 2026-11-26 04:30:00 | succeeded | 0.95 | DELETE 2955 |
+_nenhum_
 
 
 ## 25 · exec-monthly-report-generation
@@ -206,86 +120,52 @@ _nenhum_
 
 ## 26 · boss-win-rate-critical-alerts
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 12:00:00 | succeeded | 0.09 | 1 row |
-| 2026-11-27 12:00:00 | succeeded | 0.13 | 1 row |
-| 2026-11-26 12:00:00 | succeeded | 0.16 | 1 row |
+_nenhum_
 
 
 ## 27 · sla-breach-weekly-check
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-23 08:00:00 | succeeded | 0.06 | 1 row |
+_nenhum_
 
 
 ## 28 · api-key-rotation-overdue-weekly
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-23 09:00:00 | succeeded | 0.03 | 1 row |
+_nenhum_
 
 
 ## 30 · push-outbox-dispatcher
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 18:14:00 | succeeded | 0.02 | 1 row |
-| 2026-11-28 18:13:00 | succeeded | 0.06 | 1 row |
-| 2026-11-28 18:12:00 | succeeded | 0.02 | 1 row |
+_nenhum_
 
 
 ## 31 · burn-rate-monitor-5min
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 18:10:00 | succeeded | 0.01 | 1 row |
-| 2026-11-28 18:05:00 | succeeded | 0.02 | 1 row |
-| 2026-11-28 18:00:00 | succeeded | 0.05 | 1 row |
+_nenhum_
 
 
 ## 32 · error-budget-monitor-daily
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 12:00:00 | succeeded | 0.03 | 1 row |
-| 2026-11-27 12:00:00 | succeeded | 0.06 | 1 row |
-| 2026-11-26 12:00:00 | succeeded | 0.03 | 1 row |
+_nenhum_
 
 
 ## 33 · security-weekly-digest
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-23 13:00:00 | succeeded | 0.04 | 1 row |
+_nenhum_
 
 
 ## 34 · webhook-health-monitor-every-15min
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 18:00:00 | succeeded | 0.03 | 1 row |
-| 2026-11-28 17:45:00 | succeeded | 0.04 | 1 row |
-| 2026-11-28 17:30:00 | succeeded | 0.04 | 1 row |
+_nenhum_
 
 
 ## 35 · expire-climate-surveys
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 18:00:00 | succeeded | 0.07 | 1 row |
-| 2026-11-28 17:45:00 | succeeded | 0.05 | 1 row |
-| 2026-11-28 17:30:00 | succeeded | 0.03 | 1 row |
+_nenhum_
 
 
 ## 36 · climate-survey-reminders
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 12:00:00 | succeeded | 0.14 | 1 row |
-| 2026-11-27 12:00:00 | succeeded | 0.23 | 1 row |
-| 2026-11-26 12:00:00 | succeeded | 0.12 | 1 row |
+_nenhum_
 
 
 ## 65 · engagement-reminders
@@ -295,8 +175,4 @@ _nenhum_
 
 ## 66 · cron-jobs-parados
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-28 12:20:00 | succeeded | 0.79 | 0 rows |
-| 2026-11-28 06:20:00 | succeeded | 0.80 | 0 rows |
-| 2026-11-28 00:20:00 | succeeded | 0.89 | 0 rows |
+_nenhum_

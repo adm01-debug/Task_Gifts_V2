@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 20,
+ "total": 21,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -33,6 +33,17 @@
    "env": [
     "CLAUDE_MD_BASE"
    ],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-mcp-secret.mjs",
+   "descricao": "Guarda: impede que o canal MCP de administracao volte a ser versionado. Origem: .mcp.json entrou no repo no primeiro commit (df2d2d5d) carregando um",
+   "linhas": 47,
+   "env": [],
    "npm_scripts": [],
    "workflows": [
     "ci.yml"
@@ -90,10 +101,11 @@
   {
    "arquivo": "scripts/db-audit/check-migration-drift.mjs",
    "descricao": "* Guarda das migrations de supabase/migrations/.",
-   "linhas": 624,
+   "linhas": 704,
    "env": [
     "MIGRATIONS_DIR",
-    "MIGRATION_BASELINE"
+    "MIGRATION_BASELINE",
+    "MIGRATION_PENDENTES"
    ],
    "npm_scripts": [
     "db:guard"

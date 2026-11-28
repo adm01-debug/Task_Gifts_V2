@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6ff726dceda7e6c6fac1a84aeae6272a84d60f30",
+  "sha": "5d8447f5a7fa65350a4afda1d73e869c090b4b20",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-11-28 14:00 UTC",
-  "files_total": 1654,
-  "code_files": 1546,
-  "code_lines": 286961
+  "generated_at": "2026-11-28 18:20 UTC",
+  "files_total": 1657,
+  "code_files": 1548,
+  "code_lines": 287246
  },
  "version": "1.3.2",
- "facts_hash": "ade2e83ffd6d9eda",
+ "facts_hash": "51a861418d950abe",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
    ".ts": 595,
    ".tsx": 594,
    ".sql": 323,
-   ".mjs": 23,
+   ".mjs": 25,
    ".js": 5,
    ".py": 5,
    ".cjs": 1
@@ -54229,8 +54229,8 @@
   },
   {
    "module": "scripts",
-   "files": 30,
-   "lines": 16679,
+   "files": 32,
+   "lines": 16964,
    "tables": [
     "a",
     "contacts",
@@ -54251,6 +54251,7 @@
     "automation.mjs: parseArgs, validateConfig, execute, appendExclude, removeExclude, main",
     "graphify-local.mjs: GraphError, run, acquire, validateConfig, fingerprint, validateGraph",
     "gerar.unit.mjs: AppRoutes, useContacts",
+    "check-mcp-secret.mjs: arquivosRastreados, auditar",
     "check-supabase-env.mjs: checar",
     "commit-msg-lint.mjs: TIPOS, SUBJECT_MIN_LENGTH, cabecalhoDaMensagem, validarMensagem, main",
     "apply-migrations.mjs: consultar, main",
@@ -54319,6 +54320,8 @@
     "scripts/ai-context/gerar.mjs",
     "scripts/ai-context/gerar.unit.mjs",
     "scripts/ci/check-claude-md-integrity.mjs",
+    "scripts/ci/check-mcp-secret.mjs",
+    "scripts/ci/check-mcp-secret.unit.mjs",
     "scripts/ci/check-migration-drift.unit.mjs",
     "scripts/ci/check-supabase-env.mjs",
     "scripts/ci/check-supabase-env.unit.mjs",
@@ -59202,6 +59205,9 @@
    "MIGRATION_BASELINE": [
     "scripts/db-audit/check-migration-drift.mjs"
    ],
+   "MIGRATION_PENDENTES": [
+    "scripts/db-audit/check-migration-drift.mjs"
+   ],
    "MODE": [
     "src/main.tsx"
    ],
@@ -62587,6 +62593,10 @@
     "msg": "${msg}: esperado ${JSON.stringify(b)} obtido ${JSON.stringify(a)}"
    },
    {
+    "file": "scripts/ci/check-mcp-secret.unit.mjs",
+    "msg": "ENOENT"
+   },
+   {
     "file": "scripts/ci/contexto-publicacao.unit.mjs",
     "msg": "Artifact-id sem arquivo correspondente"
    },
@@ -62641,6 +62651,14 @@
    {
     "file": "scripts/db-audit/apply-migrations.mjs",
     "msg": "nome fora do padrao AAAAAMMDDHHMMSS_slug.sql: ${nome}"
+   },
+   {
+    "file": "scripts/db-audit/check-migration-drift.mjs",
+    "msg": "${arquivo} ilegivel: ${erro.message}"
+   },
+   {
+    "file": "scripts/db-audit/check-migration-drift.mjs",
+    "msg": "${arquivo}: campo "
    },
    {
     "file": "scripts/db-audit/consultar-sql.mjs",
@@ -128981,9 +128999,26 @@
     "// com >= 50% do tamanho de la. CLAUDE.md fica de fora: e so `@AGENTS.md` por design."
    ]
   },
+  "scripts/ci/check-mcp-secret.mjs": {
+   "path": "scripts/ci/check-mcp-secret.mjs",
+   "lines": 47,
+   "exports": [
+    "function arquivosRastreados",
+    "function auditar"
+   ],
+   "doc": "Guarda: impede que o canal MCP de administracao volte a ser versionado. Origem: .mcp.json entrou no repo no primeiro commit (df2d2d5d) carregando um token de 32 hex que da acesso total ao Supabase, fora da RLS. Qualquer pessoa com acesso ao repositorio tinha a chave de administracao do banco. Detalh …"
+  },
+  "scripts/ci/check-mcp-secret.unit.mjs": {
+   "path": "scripts/ci/check-mcp-secret.unit.mjs",
+   "lines": 35,
+   "errors": [
+    "ENOENT"
+   ],
+   "doc": "Guarda do segredo MCP: fixtures sinteticas, zero rede/banco. Cobre o achado real: .mcp.json versionado em df2d2d5d com token de 32 hex."
+  },
   "scripts/ci/check-migration-drift.unit.mjs": {
    "path": "scripts/ci/check-migration-drift.unit.mjs",
-   "lines": 346,
+   "lines": 469,
    "rule_comments": [
     "Consertar METADE do problema nao pode reprovar (era o bug: a chave tinha (Nx))."
    ],
@@ -129121,7 +129156,7 @@
   },
   "scripts/db-audit/check-migration-drift.mjs": {
    "path": "scripts/db-audit/check-migration-drift.mjs",
-   "lines": 624,
+   "lines": 704,
    "exports": [
     "const TIPOS",
     "function limparCorpo",
@@ -129132,6 +129167,7 @@
     "function ledgerDeTabelas",
     "function lerMigrations",
     "function auditar",
+    "function lerPendentes",
     "function compararComSnapshot",
     "function contar",
     "const chave",
@@ -129140,7 +129176,12 @@
    ],
    "env": [
     "MIGRATIONS_DIR",
-    "MIGRATION_BASELINE"
+    "MIGRATION_BASELINE",
+    "MIGRATION_PENDENTES"
+   ],
+   "errors": [
+    "${arquivo} ilegivel: ${erro.message}",
+    "${arquivo}: campo "
    ],
    "params": [
     {
@@ -166150,10 +166191,31 @@
   }
  },
  "git": {
-  "sha": "6ff726dceda7e6c6fac1a84aeae6272a84d60f30",
+  "sha": "5d8447f5a7fa65350a4afda1d73e869c090b4b20",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "5d8447f",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix(ci): guarda de drift aceita tabela declarada aguardando aplicacao (#243)",
+    "files": [
+     ".github/workflows/ci.yml",
+     ".gitignore",
+     ".mcp.example.json",
+     ".mcp.json",
+     "docs/pendencias/01-mcp-json-com-segredo.md",
+     "scripts/automation.config.json",
+     "scripts/ci/check-mcp-secret.mjs",
+     "scripts/ci/check-mcp-secret.unit.mjs",
+     "scripts/ci/check-migration-drift.unit.mjs",
+     "scripts/db-audit/README.md",
+     "scripts/db-audit/check-migration-drift.mjs",
+     "scripts/db-audit/migration-baseline.json",
+     "scripts/db-audit/migration-pendentes.json"
+    ]
+   },
    {
     "sha": "6ff726d",
     "date": "2026-11-28",
@@ -166421,15 +166483,6 @@
      ".github/workflows/db-migrate.yml",
      "scripts/db-audit/apply-migrations.mjs"
     ]
-   },
-   {
-    "sha": "d28797c",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "fix(cron): vigia sem referencia ambigua de coluna (#211)",
-    "files": [
-     "supabase/migrations/20261231100000_vigia_dos_jobs_do_cron.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -166447,7 +166500,7 @@
    ],
    [
     "supabase/migrations/20261231100000_vigia_dos_jobs_do_cron.sql",
-    4
+    3
    ],
    [
     "scripts/db-audit/apply-migrations.mjs",
@@ -166458,11 +166511,59 @@
     2
    ],
    [
-    "scripts/supabase_snapshot/test_snapshot.py",
+    ".github/workflows/ci.yml",
     1
    ],
    [
-    ".github/workflows/db-migrate.yml",
+    ".gitignore",
+    1
+   ],
+   [
+    ".mcp.example.json",
+    1
+   ],
+   [
+    ".mcp.json",
+    1
+   ],
+   [
+    "docs/pendencias/01-mcp-json-com-segredo.md",
+    1
+   ],
+   [
+    "scripts/automation.config.json",
+    1
+   ],
+   [
+    "scripts/ci/check-mcp-secret.mjs",
+    1
+   ],
+   [
+    "scripts/ci/check-mcp-secret.unit.mjs",
+    1
+   ],
+   [
+    "scripts/ci/check-migration-drift.unit.mjs",
+    1
+   ],
+   [
+    "scripts/db-audit/README.md",
+    1
+   ],
+   [
+    "scripts/db-audit/check-migration-drift.mjs",
+    1
+   ],
+   [
+    "scripts/db-audit/migration-baseline.json",
+    1
+   ],
+   [
+    "scripts/db-audit/migration-pendentes.json",
+    1
+   ],
+   [
+    "scripts/supabase_snapshot/test_snapshot.py",
     1
    ]
   ]

@@ -1,5 +1,7 @@
 # Tabelas
 
+> ⚠️ Seção `tables` não pôde ser atualizada nesta coleta (ver errors.md); mostrando a versão anterior.
+
 Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, índices, RLS/policies, triggers, grants). Métricas de volume em `stats.md`.
 
 | tabela | tipo | RLS | policies | colunas | realtime | comentário |

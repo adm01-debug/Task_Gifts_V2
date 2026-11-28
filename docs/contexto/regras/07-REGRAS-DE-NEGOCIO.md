@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6ff726dced` · branch `main` · 2026-11-28 14:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5d8447f5a7` · branch `main` · 2026-11-28 18:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3349,6 +3349,7 @@ _nenhum item encontrado_
 | :     case  | `public/sw.js` |
 | falha fixture | `scripts/automation.unit.mjs` |
 | ${msg}: esperado ${JSON.stringify(b)} obtido ${JSON.stringify(a)} | `scripts/ai-context/cenarios.mjs` |
+| ENOENT | `scripts/ci/check-mcp-secret.unit.mjs` |
 | Artifact-id sem arquivo correspondente | `scripts/ci/contexto-publicacao.unit.mjs` |
 | Download simulado falhou: ${failDownload} | `scripts/ci/contexto-publicacao.unit.mjs` |
 | --dir exige um caminho\n${USO} | `scripts/db-audit/apply-migrations.mjs` |
@@ -3363,6 +3364,8 @@ _nenhum item encontrado_
 | diretorio de migrations ilegivel: ${dir} | `scripts/db-audit/apply-migrations.mjs` |
 | nenhuma migration em ${dir} | `scripts/db-audit/apply-migrations.mjs` |
 | nome fora do padrao AAAAAMMDDHHMMSS_slug.sql: ${nome} | `scripts/db-audit/apply-migrations.mjs` |
+| ${arquivo} ilegivel: ${erro.message} | `scripts/db-audit/check-migration-drift.mjs` |
+| ${arquivo}: campo  | `scripts/db-audit/check-migration-drift.mjs` |
 | SQL_FILE vazio | `scripts/db-audit/consultar-sql.mjs` |
 | consulta  | `scripts/db-audit/consultar-sql.mjs` |
 | ensaio aceita apenas SELECT entre BEGIN e ROLLBACK | `scripts/db-audit/consultar-sql.mjs` |
@@ -3642,10 +3645,7 @@ _nenhum item encontrado_
 | Erro ao coletar recompensa | `src/hooks/useSeasonalEvents.ts` |
 | User not authenticated | `src/hooks/useSeasonalEvents.ts` |
 | ,          alertId: alert.id,         url:  | `src/hooks/useSecurityPushNotifications.ts` |
-| useTheme must be used within a ThemeProvider | `src/hooks/useTheme.tsx` |
-| Erro ao adicionar pré-requisito | `src/hooks/useTrails.ts` |
-| Erro ao completar módulo | `src/hooks/useTrails.ts` |
-| … +235 linhas — lista completa em `context.json` | |
+| … +238 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
