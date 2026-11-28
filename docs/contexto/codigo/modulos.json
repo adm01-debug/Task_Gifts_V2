@@ -8114,7 +8114,7 @@
    "modulo": "services",
    "arquivos": 98,
    "testes": 0,
-   "linhas": 22272,
+   "linhas": 22274,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8934,7 +8934,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 145,
+   "testes": 146,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

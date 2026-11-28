@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ab81b07a8fab7d39bba845aae5e92f1586e8376d",
+  "commit": "247abc261beb483131f3f925817f216a319e5646",
   "branch": "main",
-  "data_commit": "2026-11-28T18:10:11-03:00",
+  "data_commit": "2026-11-28T18:32:15-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "247abc2",
+    "data": "2026-11-28",
+    "assunto": "fix(economia): fallback de addXp/addCoins usa kind valido (#253)"
+   },
    {
     "sha": "ab81b07",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "69f62e9",
     "data": "2026-11-27",
     "assunto": "fix(auditoria): privilegio do dono via aclexplode (#229)"
-   },
-   {
-    "sha": "e78bde3",
-    "data": "2026-11-27",
-    "assunto": "fix(auditoria): cast texto no privilegio do dono do vigia (#228)"
    }
   ],
-  "arquivos_mudados_7d": 310,
+  "arquivos_mudados_7d": 311,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -294,14 +294,14 @@
     "mudancas": 5
    },
    {
-    "arquivo": "supabase/functions/_shared/contracts/_fixtures/responses.ts",
+    "arquivo": "src/services/profilesService.ts",
     "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 212
+    "commits": 213
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1648,
-  "arquivos_codigo": 1219,
-  "linhas_codigo": 242310,
+  "arquivos_total": 1649,
+  "arquivos_codigo": 1220,
+  "linhas_codigo": 242363,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 321,
   "cron_jobs": 41,
-  "testes": 184,
+  "testes": 185,
   "workflows": 7,
   "scripts": 21,
   "docs_md": 57
@@ -440,15 +440,15 @@
   },
   "src/services": {
    "arquivos": 101,
-   "linhas": 22851
+   "linhas": 22853
   },
   "src/stories": {
    "arquivos": 29,
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 145,
-   "linhas": 25642
+   "arquivos": 146,
+   "linhas": 25693
   },
   "src/tests": {
    "arquivos": 17,

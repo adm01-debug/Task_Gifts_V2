@@ -145,15 +145,15 @@
    "importado_por": 19
   },
   {
+   "arquivo": "src/services/profilesService.ts",
+   "importado_por": 19
+  },
+  {
    "arquivo": "src/components/ui/tooltip.tsx",
    "importado_por": 18
   },
   {
    "arquivo": "src/lib/requestId.ts",
-   "importado_por": 18
-  },
-  {
-   "arquivo": "src/services/profilesService.ts",
    "importado_por": 18
   },
   {

@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (164)",
+   "co-localizado (*.test) (165)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(economia): fallback de addXp/addCoins usa kind valido (#253)",
    "infra: registra incidente do migrate-helper vazando credenciais (#252)",
    "docs: registra medicao direta do banco vivo (#251)",
    "fix: checkin da economia lia department_id inexistente em profiles (#250)",
-   "fix(economia): valor de XP e moedas decidido no servidor (#241)",
-   "docs(readiness): reteste do token do Supabase as 19:47Z segue 401 (#248)"
+   "fix(economia): valor de XP e moedas decidido no servidor (#241)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

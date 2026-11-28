@@ -6456,7 +6456,7 @@
     "profilesService"
    ],
    "export_default": null,
-   "linhas": 256,
+   "linhas": 258,
    "tabelas": [
     "profiles",
     "profiles_public"
@@ -6483,7 +6483,7 @@
     "pages",
     "services"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
