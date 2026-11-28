@@ -6,9 +6,9 @@ pasta ficar sem contrato ou sem fixtures). Cada contrato (`<nome>.ts`) declara:
 | Campo | Significado |
 |---|---|
 | `request` | schema zod do corpo JSON. `EmptyBodySchema` quando a função ignora o corpo (GET/cron). |
-| `query` | schema dos query params, só quando a função os lê (`migrate-helper`). |
+| `query` | schema dos query params, só quando a função os lê. |
 | `response` | forma da resposta 2xx (documentação + teste de forma). |
-| `methods` / `auth` | métodos aceitos além de OPTIONS e modo de autenticação (`user`, `service`, `access-key`, `none`). |
+| `methods` / `auth` | métodos aceitos além de OPTIONS e modo de autenticação (`user`, `service`, `none`). |
 | `versions` / `validate` | só em contratos versionados (`webhook-dispatcher`): versões aceitas e validador próprio. |
 | `bodyRequired` | se a função devolve 422 sem corpo útil. |
 

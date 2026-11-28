@@ -9,9 +9,6 @@ major_version = 17
 [functions.passkey-auth]
 verify_jwt = false
 
-[functions.migrate-helper]
-verify_jwt = false
-
 [functions.push-public-key]
 verify_jwt = false
 
