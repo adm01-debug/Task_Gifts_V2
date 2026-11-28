@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "247abc261beb483131f3f925817f216a319e5646",
+  "sha": "15c3313acf51f6cb21d679fbc214c3c0c0996c0a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-11-28 21:33 UTC",
-  "files_total": 1660,
+  "generated_at": "2026-11-28 22:14 UTC",
+  "files_total": 1661,
   "code_files": 1550,
   "code_lines": 287842
  },
@@ -166913,10 +166913,37 @@
   }
  },
  "git": {
-  "sha": "247abc261beb483131f3f925817f216a319e5646",
+  "sha": "15c3313acf51f6cb21d679fbc214c3c0c0996c0a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "15c3313",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): 22 relacionamentos aninhados testados contra o PostgREST (#256)",
+    "files": [
+     "docs/auditoria-rpc-2811.md"
+    ]
+   },
+   {
+    "sha": "57f722e",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): amplia a conferencia para tabelas, colunas e Edge Functions (#255)",
+    "files": [
+     "docs/auditoria-rpc-2811.md"
+    ]
+   },
+   {
+    "sha": "f30a0bb",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): 152 RPCs do front conferidas contra o banco vivo (#254)",
+    "files": [
+     "docs/auditoria-rpc-2811.md"
+    ]
+   },
    {
     "sha": "247abc2",
     "date": "2026-11-28",
@@ -167199,40 +167226,9 @@
     "files": [
      "scripts/db-audit/consultas.sql"
     ]
-   },
-   {
-    "sha": "d2f6fd4",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "feat(auditoria): mostra quem e' o dono do vigia e se ele pode gravar (#226)",
-    "files": [
-     "scripts/db-audit/consultas.sql"
-    ]
-   },
-   {
-    "sha": "4c6f12a",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "fix(auditoria): prova do vigia cabe numa unica instrucao (#225)",
-    "files": [
-     "scripts/db-audit/consultas.sql"
-    ]
-   },
-   {
-    "sha": "93630c6",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "fix(auditoria): ensaio aceita varios SELECTs, sem regex que trava (#224)",
-    "files": [
-     "scripts/db-audit/consultar-sql.mjs"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "scripts/db-audit/consultas.sql",
-    9
-   ],
    [
     "scripts/supabase_snapshot/snapshot.py",
     8
@@ -167242,8 +167238,16 @@
     7
    ],
    [
+    "scripts/db-audit/consultas.sql",
+    7
+   ],
+   [
     ".github/workflows/contexto.yml",
     4
+   ],
+   [
+    "docs/auditoria-rpc-2811.md",
+    3
    ],
    [
     "src/services/profilesService.ts",
@@ -167303,10 +167307,6 @@
    ],
    [
     "src/services/onboardingService.ts",
-    1
-   ],
-   [
-    "src/services/questsService.ts",
     1
    ]
   ]

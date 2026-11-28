@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (1188)",
    "SQL (324)",
-   "Markdown (57)",
+   "Markdown (58)",
    "JavaScript (28)",
    "JSON (15)",
    "YAML (10)",
@@ -441,6 +441,11 @@
   {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Task_Gifts_V2",
+   "linhas": 82
+  },
+  {
+   "arquivo": "docs/auditoria-rpc-2811.md",
+   "titulo": "Auditoria das RPCs do front contra o banco vivo",
    "linhas": 82
   },
   {

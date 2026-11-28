@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "247abc261beb483131f3f925817f216a319e5646",
+  "commit": "15c3313acf51f6cb21d679fbc214c3c0c0996c0a",
   "branch": "main",
-  "data_commit": "2026-11-28T18:32:15-03:00",
+  "data_commit": "2026-11-28T19:11:14-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "15c3313",
+    "data": "2026-11-28",
+    "assunto": "docs(auditoria): 22 relacionamentos aninhados testados contra o PostgREST (#256)"
+   },
+   {
+    "sha": "57f722e",
+    "data": "2026-11-28",
+    "assunto": "docs(auditoria): amplia a conferencia para tabelas, colunas e Edge Functions (#255)"
+   },
+   {
+    "sha": "f30a0bb",
+    "data": "2026-11-28",
+    "assunto": "docs(auditoria): 152 RPCs do front conferidas contra o banco vivo (#254)"
+   },
    {
     "sha": "247abc2",
     "data": "2026-11-28",
@@ -116,24 +131,9 @@
     "sha": "7917a72",
     "data": "2026-11-27",
     "assunto": "feat(auditoria): avisos do vigia no outbox certo (#233)"
-   },
-   {
-    "sha": "822c3a7",
-    "data": "2026-11-27",
-    "assunto": "feat(auditoria): preferencia dos admins para o aviso do vigia (#232)"
-   },
-   {
-    "sha": "94d7864",
-    "data": "2026-11-27",
-    "assunto": "feat(auditoria): dispara o vigia de verdade e mostra o resultado (#231)"
-   },
-   {
-    "sha": "69f62e9",
-    "data": "2026-11-27",
-    "assunto": "fix(auditoria): privilegio do dono via aclexplode (#229)"
    }
   ],
-  "arquivos_mudados_7d": 311,
+  "arquivos_mudados_7d": 312,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 213
+    "commits": 216
    },
    {
     "autor": "dependabot[bot]",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1649,
+  "arquivos_total": 1650,
   "arquivos_codigo": 1220,
   "linhas_codigo": 242363,
   "rotas": 88,
@@ -331,7 +331,7 @@
   "testes": 185,
   "workflows": 7,
   "scripts": 21,
-  "docs_md": 57
+  "docs_md": 58
  },
  "por_pasta": {
   "eslint.config.js": {

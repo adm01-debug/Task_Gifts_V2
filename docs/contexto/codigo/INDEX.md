@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `247abc261beb483131f3f925817f216a319e5646` (2026-11-28T18:32:15-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `15c3313acf51f6cb21d679fbc214c3c0c0996c0a` (2026-11-28T19:11:14-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1188), SQL (324), Markdown (57), JavaScript (28), JSON (15), YAML (10), Python (5), Shell (5)
+- linguagens: TypeScript (1188), SQL (324), Markdown (58), JavaScript (28), JSON (15), YAML (10), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1649 |
+| arquivos_total | 1650 |
 | arquivos_codigo | 1220 |
 | linhas_codigo | 242363 |
 | rotas | 88 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 185 |
 | workflows | 7 |
 | scripts | 21 |
-| docs_md | 57 |
+| docs_md | 58 |
 
 ## Onde ficam as coisas
 - telas: src/pages (86), src/components (1)
@@ -62,7 +62,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (4), scripts/db-audit (4), scripts/maintenance (4)
-- docs: (raiz) (15), docs (3), .github (1)
+- docs: (raiz) (15), docs (4), .github (1)
 - nomenclatura: {"componentes":"PascalCase (88%)","hooks":"use + PascalCase","servicos":"camelCase (100%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (91%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
@@ -296,8 +296,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11303 nós · 30398 arestas · 877 comunidades · grafo do commit `247abc26`
-- comunidades maiores: lucide-react (388), react (290), cn (132), client.ts (120), date-fns (117), useAuth (105), AdminPanel.tsx (94), Mentoria.tsx (94), contracts/index.ts (86), questsService.ts (84), mobile/index.ts (84), @tanstack/react-query (83)
+- 11312 nós · 30406 arestas · 877 comunidades · grafo do commit `15c3313a`
+- comunidades maiores: react (331), card.tsx (304), App.tsx (252), framer-motion (235), cn (129), lucide-react (111), useToast (94), contracts/index.ts (85), mobile/index.ts (83), DashboardRightColumn.tsx (82), gerar.mjs (79), questsService.ts (75)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), useRBAC() (src/hooks/useRBAC.ts), useProfiles() (src/hooks/useProfiles.ts), useToast() (src/hooks/use-toast.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -379,12 +379,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `SYSTEM_RELIABILITY_AUDIT.md` — 🛡️ Relatório de Auditoria de Confiabilidade e Robustez (Versão 10/10) (49 linhas)
 - `audit_report.md` — 📊 Relatório de Auditoria Enterprise & Inventário Minucioso do Sistema (81 linhas)
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Task_Gifts_V2 (82 linhas)
+- `docs/auditoria-rpc-2811.md` — Auditoria das RPCs do front contra o banco vivo (82 linhas)
 - `docs/incidente-migrate-helper.md` — Incidente: `migrate-helper` vaza credenciais administrativas (66 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (199 linhas)
 - subpastas de docs/: docs/estado (11), docs/pendencias (8), docs/agentes (7), docs/contexto (2)
 
 
 ## Últimos commits
+- 2026-11-28 `15c3313` docs(auditoria): 22 relacionamentos aninhados testados contra o PostgREST (#256)
+- 2026-11-28 `57f722e` docs(auditoria): amplia a conferencia para tabelas, colunas e Edge Functions (#255)
+- 2026-11-28 `f30a0bb` docs(auditoria): 152 RPCs do front conferidas contra o banco vivo (#254)
 - 2026-11-28 `247abc2` fix(economia): fallback de addXp/addCoins usa kind valido (#253)
 - 2026-11-28 `ab81b07` infra: registra incidente do migrate-helper vazando credenciais (#252)
 - 2026-11-28 `373d0c2` docs: registra medicao direta do banco vivo (#251)
@@ -397,9 +401,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `c087d77` fix(contexto): falha quando a credencial nao le mais o banco (#244)
 - 2026-11-28 `bbe59f4` fix(seguranca): tira .mcp.json do Git e barra o retorno do token (#240)
 - 2026-11-28 `e79891f` chore(docs): prod-readiness medido no main de 28/11 (#242)
-- 2026-11-28 `5d8447f` fix(ci): guarda de drift aceita tabela declarada aguardando aplicacao (#243)
-- 2026-11-28 `6ff726d` fix(contexto): grants.columns sem timeout e custom_hostname sem falso erro (#239)
-- 2026-11-28 `7aae1bc` Revert "chore: diagnostico temporario (reverter)" (#238)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

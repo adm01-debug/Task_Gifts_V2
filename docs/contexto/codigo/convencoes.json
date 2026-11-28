@@ -35,7 +35,7 @@
   ],
   "docs": [
    "(raiz) (15)",
-   "docs (3)",
+   "docs (4)",
    ".github (1)"
   ]
  },
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(auditoria): 22 relacionamentos aninhados testados contra o PostgREST (#256)",
+   "docs(auditoria): amplia a conferencia para tabelas, colunas e Edge Functions (#255)",
+   "docs(auditoria): 152 RPCs do front conferidas contra o banco vivo (#254)",
    "fix(economia): fallback de addXp/addCoins usa kind valido (#253)",
-   "infra: registra incidente do migrate-helper vazando credenciais (#252)",
-   "docs: registra medicao direta do banco vivo (#251)",
-   "fix: checkin da economia lia department_id inexistente em profiles (#250)",
-   "fix(economia): valor de XP e moedas decidido no servidor (#241)"
+   "infra: registra incidente do migrate-helper vazando credenciais (#252)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
