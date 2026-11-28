@@ -47,11 +47,11 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_push_outbox_pending | btree | {created_at} | não | sim | `(status = 'pending'::text)` | `CREATE INDEX idx_push_outbox_pending ON public.push_outbox USING btree (created_at) WHERE (status = 'pending'::text)` |
-| idx_push_outbox_status | btree | {status,created_at} | não | sim | `(status = ANY (ARRAY['pending'::text, 'processing'::text]))` | `CREATE INDEX idx_push_outbox_status ON public.push_outbox USING btree (status, created_at) WHERE (status = ANY (ARRAY['pending'::text, 'processing'::text]))` |
-| idx_push_outbox_user | btree | {user_id} | não | sim |  | `CREATE INDEX idx_push_outbox_user ON public.push_outbox USING btree (user_id)` |
-| push_outbox_dedupe_key_unique | btree | {dedupe_key} | sim | sim |  | `CREATE UNIQUE INDEX push_outbox_dedupe_key_unique ON public.push_outbox USING btree (dedupe_key)` |
-| push_outbox_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX push_outbox_pkey ON public.push_outbox USING btree (id)` |
+| idx_push_outbox_pending | btree | created_at | não | sim | `(status = 'pending'::text)` | `CREATE INDEX idx_push_outbox_pending ON public.push_outbox USING btree (created_at) WHERE (status = 'pending'::text)` |
+| idx_push_outbox_status | btree | status, created_at | não | sim | `(status = ANY (ARRAY['pending'::text, 'processing'::text]))` | `CREATE INDEX idx_push_outbox_status ON public.push_outbox USING btree (status, created_at) WHERE (status = ANY (ARRAY['pending'::text, 'processing'::text]))` |
+| idx_push_outbox_user | btree | user_id | não | sim |  | `CREATE INDEX idx_push_outbox_user ON public.push_outbox USING btree (user_id)` |
+| push_outbox_dedupe_key_unique | btree | dedupe_key | sim | sim |  | `CREATE UNIQUE INDEX push_outbox_dedupe_key_unique ON public.push_outbox USING btree (dedupe_key)` |
+| push_outbox_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX push_outbox_pkey ON public.push_outbox USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -62,7 +62,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -72,7 +72,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK |  |
 

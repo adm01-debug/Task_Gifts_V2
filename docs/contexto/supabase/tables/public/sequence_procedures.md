@@ -39,15 +39,15 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.sequence_attempts | sequence_attempts_procedure_id_fkey | {procedure_id} | CASCADE |
-| public.sequence_steps | sequence_steps_procedure_id_fkey | {procedure_id} | CASCADE |
+| public.sequence_attempts | sequence_attempts_procedure_id_fkey | procedure_id | CASCADE |
+| public.sequence_steps | sequence_steps_procedure_id_fkey | procedure_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| sequence_procedures_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX sequence_procedures_pkey ON public.sequence_procedures USING btree (id)` |
+| sequence_procedures_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX sequence_procedures_pkey ON public.sequence_procedures USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -58,7 +58,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -68,7 +68,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(is_active OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

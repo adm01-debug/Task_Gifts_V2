@@ -38,8 +38,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| attendance_records_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX attendance_records_pkey ON public.attendance_records USING btree (id)` |
-| idx_attendance_user_checkin | btree | {user_id,check_in} | não | sim |  | `CREATE INDEX idx_attendance_user_checkin ON public.attendance_records USING btree (user_id, check_in DESC)` |
+| attendance_records_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX attendance_records_pkey ON public.attendance_records USING btree (id)` |
+| idx_attendance_user_checkin | btree | user_id, check_in | não | sim |  | `CREATE INDEX idx_attendance_user_checkin ON public.attendance_records USING btree (user_id, check_in DESC)` |
 
 
 ## Policies (RLS)
@@ -50,7 +50,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 
@@ -60,7 +60,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(auth.uid() = user_id)` |
 
@@ -70,7 +70,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 

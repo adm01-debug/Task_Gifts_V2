@@ -50,11 +50,11 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| campaign_team_split_entries_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX campaign_team_split_entries_pkey ON public.campaign_team_split_entries USING btree (id)` |
-| idx_campaign_team_split_entries | btree | {batch_id,user_id} | não | sim |  | `CREATE INDEX idx_campaign_team_split_entries ON public.campaign_team_split_entries USING btree (batch_id, user_id)` |
-| idx_team_split_entries_batch | btree | {batch_id} | não | sim |  | `CREATE INDEX idx_team_split_entries_batch ON public.campaign_team_split_entries USING btree (batch_id)` |
-| idx_team_split_entries_campaign | btree | {campaign_id,created_at} | não | sim |  | `CREATE INDEX idx_team_split_entries_campaign ON public.campaign_team_split_entries USING btree (campaign_id, created_at DESC)` |
-| idx_team_split_entries_user | btree | {user_id,created_at} | não | sim |  | `CREATE INDEX idx_team_split_entries_user ON public.campaign_team_split_entries USING btree (user_id, created_at DESC)` |
+| campaign_team_split_entries_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX campaign_team_split_entries_pkey ON public.campaign_team_split_entries USING btree (id)` |
+| idx_campaign_team_split_entries | btree | batch_id, user_id | não | sim |  | `CREATE INDEX idx_campaign_team_split_entries ON public.campaign_team_split_entries USING btree (batch_id, user_id)` |
+| idx_team_split_entries_batch | btree | batch_id | não | sim |  | `CREATE INDEX idx_team_split_entries_batch ON public.campaign_team_split_entries USING btree (batch_id)` |
+| idx_team_split_entries_campaign | btree | campaign_id, created_at | não | sim |  | `CREATE INDEX idx_team_split_entries_campaign ON public.campaign_team_split_entries USING btree (campaign_id, created_at DESC)` |
+| idx_team_split_entries_user | btree | user_id, created_at | não | sim |  | `CREATE INDEX idx_team_split_entries_user ON public.campaign_team_split_entries USING btree (user_id, created_at DESC)` |
 
 
 ## Policies (RLS)
@@ -65,7 +65,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 

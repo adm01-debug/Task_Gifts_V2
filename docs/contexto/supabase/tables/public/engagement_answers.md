@@ -46,14 +46,14 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| engagement_answers_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX engagement_answers_pkey ON public.engagement_answers USING btree (id)` |
-| engagement_answers_unique | btree | {cycle_id,question_id,user_id} | sim | sim |  | `CREATE UNIQUE INDEX engagement_answers_unique ON public.engagement_answers USING btree (cycle_id, question_id, user_id)` |
-| idx_eanswers_answered_at | btree | {answered_at} | não | sim |  | `CREATE INDEX idx_eanswers_answered_at ON public.engagement_answers USING btree (answered_at DESC)` |
-| idx_eanswers_cycle | btree | {cycle_id} | não | sim |  | `CREATE INDEX idx_eanswers_cycle ON public.engagement_answers USING btree (cycle_id)` |
-| idx_eanswers_dept_date | btree | {department_id,answered_at} | não | sim |  | `CREATE INDEX idx_eanswers_dept_date ON public.engagement_answers USING btree (department_id, answered_at DESC)` |
-| idx_eanswers_question | btree | {question_id} | não | sim |  | `CREATE INDEX idx_eanswers_question ON public.engagement_answers USING btree (question_id)` |
-| idx_eanswers_user_question | btree | {user_id,question_id} | não | sim |  | `CREATE INDEX idx_eanswers_user_question ON public.engagement_answers USING btree (user_id, question_id)` |
-| idx_engagement_answers_cycle | btree | {cycle_id,department_id} | não | sim |  | `CREATE INDEX idx_engagement_answers_cycle ON public.engagement_answers USING btree (cycle_id, department_id)` |
+| engagement_answers_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX engagement_answers_pkey ON public.engagement_answers USING btree (id)` |
+| engagement_answers_unique | btree | cycle_id, question_id, user_id | sim | sim |  | `CREATE UNIQUE INDEX engagement_answers_unique ON public.engagement_answers USING btree (cycle_id, question_id, user_id)` |
+| idx_eanswers_answered_at | btree | answered_at | não | sim |  | `CREATE INDEX idx_eanswers_answered_at ON public.engagement_answers USING btree (answered_at DESC)` |
+| idx_eanswers_cycle | btree | cycle_id | não | sim |  | `CREATE INDEX idx_eanswers_cycle ON public.engagement_answers USING btree (cycle_id)` |
+| idx_eanswers_dept_date | btree | department_id, answered_at | não | sim |  | `CREATE INDEX idx_eanswers_dept_date ON public.engagement_answers USING btree (department_id, answered_at DESC)` |
+| idx_eanswers_question | btree | question_id | não | sim |  | `CREATE INDEX idx_eanswers_question ON public.engagement_answers USING btree (question_id)` |
+| idx_eanswers_user_question | btree | user_id, question_id | não | sim |  | `CREATE INDEX idx_eanswers_user_question ON public.engagement_answers USING btree (user_id, question_id)` |
+| idx_engagement_answers_cycle | btree | cycle_id, department_id | não | sim |  | `CREATE INDEX idx_engagement_answers_cycle ON public.engagement_answers USING btree (cycle_id, department_id)` |
 
 
 ## Policies (RLS)
@@ -64,7 +64,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -74,7 +74,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'manager'::app_role)` |
 | WITH CHECK |  |
 
@@ -84,7 +84,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `(user_id = auth.uid())` |
 
@@ -94,7 +94,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((user_id = auth.uid()) AND (NOT is_anonymous))` |
 | WITH CHECK |  |
 

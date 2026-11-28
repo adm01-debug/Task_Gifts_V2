@@ -38,9 +38,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_user_achievements_achievement_id | btree | {achievement_id} | não | sim |  | `CREATE INDEX idx_user_achievements_achievement_id ON public.user_achievements USING btree (achievement_id)` |
-| user_achievements_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX user_achievements_pkey ON public.user_achievements USING btree (id)` |
-| user_achievements_user_id_achievement_id_key | btree | {user_id,achievement_id} | sim | sim |  | `CREATE UNIQUE INDEX user_achievements_user_id_achievement_id_key ON public.user_achievements USING btree (user_id, achievement_id)` |
+| idx_user_achievements_achievement_id | btree | achievement_id | não | sim |  | `CREATE INDEX idx_user_achievements_achievement_id ON public.user_achievements USING btree (achievement_id)` |
+| user_achievements_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX user_achievements_pkey ON public.user_achievements USING btree (id)` |
+| user_achievements_user_id_achievement_id_key | btree | user_id, achievement_id | sim | sim |  | `CREATE UNIQUE INDEX user_achievements_user_id_achievement_id_key ON public.user_achievements USING btree (user_id, achievement_id)` |
 
 
 ## Policies (RLS)
@@ -51,7 +51,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 
@@ -61,7 +61,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(auth.uid() = user_id)` |
 
@@ -71,7 +71,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 

@@ -1,7 +1,5 @@
 # Migrations aplicadas (supabase_migrations.schema_migrations)
 
-> ⚠️ Seção `migrations` não pôde ser atualizada nesta coleta (ver errors.md); mostrando a versão anterior.
-
 SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Editor **não** aparecem aqui — compare com `schema.sql` para ver o estado real.
 
 | versão | nome | statements |
@@ -324,5 +322,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261228310000 | [dedup_indices_redundantes](migrations/20261228310000_dedup_indices_redundantes.sql) | 0 |
 | 20261229000000 | [janela_de_silencio_dos_avisos](migrations/20261229000000_janela_de_silencio_dos_avisos.sql) | 12 |
 | 20261229010000 | [painel_de_valores_demograficos](migrations/20261229010000_painel_de_valores_demograficos.sql) | 7 |
+| 20261230000000 | [economia_valor_no_servidor](migrations/20261230000000_economia_valor_no_servidor.sql) | 0 |
 | 20261230090000 | [backfill_janela_de_silencio_dos_avisos](migrations/20261230090000_backfill_janela_de_silencio_dos_avisos.sql) | 0 |
 | 20261231100000 | [vigia_dos_jobs_do_cron](migrations/20261231100000_vigia_dos_jobs_do_cron.sql) | 0 |

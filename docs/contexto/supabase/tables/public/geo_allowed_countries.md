@@ -38,10 +38,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| geo_allowed_countries_country_code_key | btree | {country_code} | sim | sim |  | `CREATE UNIQUE INDEX geo_allowed_countries_country_code_key ON public.geo_allowed_countries USING btree (country_code)` |
-| geo_allowed_countries_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX geo_allowed_countries_pkey ON public.geo_allowed_countries USING btree (id)` |
-| idx_geo_allowed_countries_active | btree | {is_active} | não | sim |  | `CREATE INDEX idx_geo_allowed_countries_active ON public.geo_allowed_countries USING btree (is_active)` |
-| idx_geo_allowed_countries_created_by | btree | {created_by} | não | sim |  | `CREATE INDEX idx_geo_allowed_countries_created_by ON public.geo_allowed_countries USING btree (created_by)` |
+| geo_allowed_countries_country_code_key | btree | country_code | sim | sim |  | `CREATE UNIQUE INDEX geo_allowed_countries_country_code_key ON public.geo_allowed_countries USING btree (country_code)` |
+| geo_allowed_countries_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX geo_allowed_countries_pkey ON public.geo_allowed_countries USING btree (id)` |
+| idx_geo_allowed_countries_active | btree | is_active | não | sim |  | `CREATE INDEX idx_geo_allowed_countries_active ON public.geo_allowed_countries USING btree (is_active)` |
+| idx_geo_allowed_countries_created_by | btree | created_by | não | sim |  | `CREATE INDEX idx_geo_allowed_countries_created_by ON public.geo_allowed_countries USING btree (created_by)` |
 
 
 ## Policies (RLS)
@@ -52,7 +52,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM user_roles ur   WHERE ((ur.user_id = auth.uid()) AND (ur.role = 'admin'::app_role))))` |
 | WITH CHECK |  |
 
@@ -62,7 +62,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 

@@ -46,10 +46,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| campaign_participants_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX campaign_participants_pkey ON public.campaign_participants USING btree (id)` |
-| campaign_participants_unique | btree | {campaign_id,user_id} | sim | sim |  | `CREATE UNIQUE INDEX campaign_participants_unique ON public.campaign_participants USING btree (campaign_id, user_id)` |
-| idx_campaign_participants_campaign | btree | {campaign_id,rank_position} | não | sim |  | `CREATE INDEX idx_campaign_participants_campaign ON public.campaign_participants USING btree (campaign_id, rank_position)` |
-| idx_campaign_participants_user | btree | {user_id} | não | sim |  | `CREATE INDEX idx_campaign_participants_user ON public.campaign_participants USING btree (user_id)` |
+| campaign_participants_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX campaign_participants_pkey ON public.campaign_participants USING btree (id)` |
+| campaign_participants_unique | btree | campaign_id, user_id | sim | sim |  | `CREATE UNIQUE INDEX campaign_participants_unique ON public.campaign_participants USING btree (campaign_id, user_id)` |
+| idx_campaign_participants_campaign | btree | campaign_id, rank_position | não | sim |  | `CREATE INDEX idx_campaign_participants_campaign ON public.campaign_participants USING btree (campaign_id, rank_position)` |
+| idx_campaign_participants_user | btree | user_id | não | sim |  | `CREATE INDEX idx_campaign_participants_user ON public.campaign_participants USING btree (user_id)` |
 
 
 ## Policies (RLS)
@@ -60,7 +60,7 @@
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -70,7 +70,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 
@@ -80,7 +80,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `true` |
 | WITH CHECK |  |
 
@@ -90,7 +90,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK | `((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 

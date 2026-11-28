@@ -42,10 +42,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| engagement_action_playbooks_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX engagement_action_playbooks_pkey ON public.engagement_action_playbooks USING btree (id)` |
-| idx_engagement_action_playbooks_pillar | btree | {pillar,is_active} | não | sim |  | `CREATE INDEX idx_engagement_action_playbooks_pillar ON public.engagement_action_playbooks USING btree (pillar, is_active)` |
-| idx_playbooks_pillar | btree | {pillar,order_index} | não | sim |  | `CREATE INDEX idx_playbooks_pillar ON public.engagement_action_playbooks USING btree (pillar, order_index)` |
-| uq_playbooks_pillar_title | btree | {pillar,title} | sim | sim |  | `CREATE UNIQUE INDEX uq_playbooks_pillar_title ON public.engagement_action_playbooks USING btree (pillar, title)` |
+| engagement_action_playbooks_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX engagement_action_playbooks_pkey ON public.engagement_action_playbooks USING btree (id)` |
+| idx_engagement_action_playbooks_pillar | btree | pillar, is_active | não | sim |  | `CREATE INDEX idx_engagement_action_playbooks_pillar ON public.engagement_action_playbooks USING btree (pillar, is_active)` |
+| idx_playbooks_pillar | btree | pillar, order_index | não | sim |  | `CREATE INDEX idx_playbooks_pillar ON public.engagement_action_playbooks USING btree (pillar, order_index)` |
+| uq_playbooks_pillar_title | btree | pillar, title | sim | sim |  | `CREATE UNIQUE INDEX uq_playbooks_pillar_title ON public.engagement_action_playbooks USING btree (pillar, title)` |
 
 
 ## Policies (RLS)
@@ -56,7 +56,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -66,7 +66,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(is_active OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

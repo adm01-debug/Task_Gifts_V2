@@ -1,7 +1,5 @@
 # Extensões
 
-> ⚠️ Seção `extensions` não pôde ser atualizada nesta coleta (ver errors.md); mostrando a versão anterior.
-
 | extensão | versão instalada | versão disponível | schema |
 |---|---|---|---|
 | pg_cron | 1.6.4 | 1.6.4 | pg_catalog |

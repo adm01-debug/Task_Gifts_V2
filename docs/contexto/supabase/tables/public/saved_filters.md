@@ -41,12 +41,12 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_saved_filters_default | btree | {user_id,entity_type,is_default} | não | sim | `(is_default = true)` | `CREATE INDEX idx_saved_filters_default ON public.saved_filters USING btree (user_id, entity_type, is_default) WHERE (is_default = true)` |
-| idx_saved_filters_entity_type | btree | {entity_type} | não | sim |  | `CREATE INDEX idx_saved_filters_entity_type ON public.saved_filters USING btree (entity_type)` |
-| idx_saved_filters_user_entity | btree | {user_id,entity_type} | não | sim |  | `CREATE INDEX idx_saved_filters_user_entity ON public.saved_filters USING btree (user_id, entity_type)` |
-| idx_saved_filters_user_id | btree | {user_id} | não | sim |  | `CREATE INDEX idx_saved_filters_user_id ON public.saved_filters USING btree (user_id)` |
-| saved_filters_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX saved_filters_pkey ON public.saved_filters USING btree (id)` |
-| unique_filter_name_per_user_entity | btree | {user_id,entity_type,name} | sim | sim |  | `CREATE UNIQUE INDEX unique_filter_name_per_user_entity ON public.saved_filters USING btree (user_id, entity_type, name)` |
+| idx_saved_filters_default | btree | user_id, entity_type, is_default | não | sim | `(is_default = true)` | `CREATE INDEX idx_saved_filters_default ON public.saved_filters USING btree (user_id, entity_type, is_default) WHERE (is_default = true)` |
+| idx_saved_filters_entity_type | btree | entity_type | não | sim |  | `CREATE INDEX idx_saved_filters_entity_type ON public.saved_filters USING btree (entity_type)` |
+| idx_saved_filters_user_entity | btree | user_id, entity_type | não | sim |  | `CREATE INDEX idx_saved_filters_user_entity ON public.saved_filters USING btree (user_id, entity_type)` |
+| idx_saved_filters_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_saved_filters_user_id ON public.saved_filters USING btree (user_id)` |
+| saved_filters_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX saved_filters_pkey ON public.saved_filters USING btree (id)` |
+| unique_filter_name_per_user_entity | btree | user_id, entity_type, name | sim | sim |  | `CREATE UNIQUE INDEX unique_filter_name_per_user_entity ON public.saved_filters USING btree (user_id, entity_type, name)` |
 
 
 ## Policies (RLS)
@@ -57,7 +57,7 @@
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 
@@ -67,7 +67,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(auth.uid() = user_id)` |
 
@@ -77,7 +77,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK | `(auth.uid() = user_id)` |
 
@@ -87,7 +87,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 

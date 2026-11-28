@@ -44,16 +44,16 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.user_certifications | user_certifications_certification_id_fkey | {certification_id} | CASCADE |
+| public.user_certifications | user_certifications_certification_id_fkey | certification_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| certifications_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX certifications_pkey ON public.certifications USING btree (id)` |
-| idx_certifications_department_id | btree | {department_id} | não | sim |  | `CREATE INDEX idx_certifications_department_id ON public.certifications USING btree (department_id)` |
-| idx_certifications_trail_id | btree | {trail_id} | não | sim |  | `CREATE INDEX idx_certifications_trail_id ON public.certifications USING btree (trail_id)` |
+| certifications_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX certifications_pkey ON public.certifications USING btree (id)` |
+| idx_certifications_department_id | btree | department_id | não | sim |  | `CREATE INDEX idx_certifications_department_id ON public.certifications USING btree (department_id)` |
+| idx_certifications_trail_id | btree | trail_id | não | sim |  | `CREATE INDEX idx_certifications_trail_id ON public.certifications USING btree (trail_id)` |
 
 
 ## Policies (RLS)
@@ -64,7 +64,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -74,7 +74,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 

@@ -57,17 +57,17 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.lightning_quiz_answers | lightning_quiz_answers_session_id_fkey | {session_id} | CASCADE |
+| public.lightning_quiz_answers | lightning_quiz_answers_session_id_fkey | session_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_lightning_quiz_sessions_user | btree | {user_id,created_at} | não | sim |  | `CREATE INDEX idx_lightning_quiz_sessions_user ON public.lightning_quiz_sessions USING btree (user_id, created_at DESC)` |
-| lightning_quiz_sessions_dedupe | btree | {dedupe_key} | sim | sim |  | `CREATE UNIQUE INDEX lightning_quiz_sessions_dedupe ON public.lightning_quiz_sessions USING btree (dedupe_key)` |
-| lightning_quiz_sessions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX lightning_quiz_sessions_pkey ON public.lightning_quiz_sessions USING btree (id)` |
-| lightning_sessions_user_dedupe_uidx | btree | {user_id,dedupe_key} | sim | sim |  | `CREATE UNIQUE INDEX lightning_sessions_user_dedupe_uidx ON public.lightning_quiz_sessions USING btree (user_id, dedupe_key)` |
+| idx_lightning_quiz_sessions_user | btree | user_id, created_at | não | sim |  | `CREATE INDEX idx_lightning_quiz_sessions_user ON public.lightning_quiz_sessions USING btree (user_id, created_at DESC)` |
+| lightning_quiz_sessions_dedupe | btree | dedupe_key | sim | sim |  | `CREATE UNIQUE INDEX lightning_quiz_sessions_dedupe ON public.lightning_quiz_sessions USING btree (dedupe_key)` |
+| lightning_quiz_sessions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX lightning_quiz_sessions_pkey ON public.lightning_quiz_sessions USING btree (id)` |
+| lightning_sessions_user_dedupe_uidx | btree | user_id, dedupe_key | sim | sim |  | `CREATE UNIQUE INDEX lightning_sessions_user_dedupe_uidx ON public.lightning_quiz_sessions USING btree (user_id, dedupe_key)` |
 
 
 ## Policies (RLS)
@@ -78,7 +78,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -88,7 +88,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK | `(user_id = auth.uid())` |
 

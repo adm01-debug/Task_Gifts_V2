@@ -38,8 +38,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_prediction_admin_events_market | btree | {market_id,created_at} | não | sim |  | `CREATE INDEX idx_prediction_admin_events_market ON public.prediction_admin_events USING btree (market_id, created_at DESC)` |
-| prediction_admin_events_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX prediction_admin_events_pkey ON public.prediction_admin_events USING btree (id)` |
+| idx_prediction_admin_events_market | btree | market_id, created_at | não | sim |  | `CREATE INDEX idx_prediction_admin_events_market ON public.prediction_admin_events USING btree (market_id, created_at DESC)` |
+| prediction_admin_events_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX prediction_admin_events_pkey ON public.prediction_admin_events USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -50,7 +50,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 

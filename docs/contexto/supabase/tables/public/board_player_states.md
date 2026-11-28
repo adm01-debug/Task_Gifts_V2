@@ -51,12 +51,12 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| board_player_states_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX board_player_states_pkey ON public.board_player_states USING btree (id)` |
-| board_player_states_unique | btree | {trail_id,user_id} | sim | sim |  | `CREATE UNIQUE INDEX board_player_states_unique ON public.board_player_states USING btree (trail_id, user_id)` |
-| idx_board_player_states | btree | {trail_id,position} | não | sim |  | `CREATE INDEX idx_board_player_states ON public.board_player_states USING btree (trail_id, "position" DESC)` |
-| idx_board_player_states_blocked | btree | {blocked_at} | não | sim | `(blocked_challenge_id IS NOT NULL)` | `CREATE INDEX idx_board_player_states_blocked ON public.board_player_states USING btree (blocked_at) WHERE (blocked_challenge_id IS NOT NULL)` |
-| idx_board_player_states_trail_rank | btree | {trail_id,position,xp,coins} | não | sim |  | `CREATE INDEX idx_board_player_states_trail_rank ON public.board_player_states USING btree (trail_id, "position" DESC, xp DESC, coins DESC)` |
-| idx_board_player_states_user | btree | {user_id} | não | sim |  | `CREATE INDEX idx_board_player_states_user ON public.board_player_states USING btree (user_id)` |
+| board_player_states_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX board_player_states_pkey ON public.board_player_states USING btree (id)` |
+| board_player_states_unique | btree | trail_id, user_id | sim | sim |  | `CREATE UNIQUE INDEX board_player_states_unique ON public.board_player_states USING btree (trail_id, user_id)` |
+| idx_board_player_states | btree | trail_id, position | não | sim |  | `CREATE INDEX idx_board_player_states ON public.board_player_states USING btree (trail_id, "position" DESC)` |
+| idx_board_player_states_blocked | btree | blocked_at | não | sim | `(blocked_challenge_id IS NOT NULL)` | `CREATE INDEX idx_board_player_states_blocked ON public.board_player_states USING btree (blocked_at) WHERE (blocked_challenge_id IS NOT NULL)` |
+| idx_board_player_states_trail_rank | btree | trail_id, position, xp, coins | não | sim |  | `CREATE INDEX idx_board_player_states_trail_rank ON public.board_player_states USING btree (trail_id, "position" DESC, xp DESC, coins DESC)` |
+| idx_board_player_states_user | btree | user_id | não | sim |  | `CREATE INDEX idx_board_player_states_user ON public.board_player_states USING btree (user_id)` |
 
 
 ## Policies (RLS)
@@ -67,7 +67,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -77,7 +77,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'manager'::app_role)` |
 | WITH CHECK |  |
 
@@ -87,7 +87,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK | `(user_id = auth.uid())` |
 

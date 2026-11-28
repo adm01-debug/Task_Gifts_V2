@@ -39,8 +39,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| sla_targets_alert_type_key | btree | {alert_type} | sim | sim |  | `CREATE UNIQUE INDEX sla_targets_alert_type_key ON public.sla_targets USING btree (alert_type)` |
-| sla_targets_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX sla_targets_pkey ON public.sla_targets USING btree (id)` |
+| sla_targets_alert_type_key | btree | alert_type | sim | sim |  | `CREATE UNIQUE INDEX sla_targets_alert_type_key ON public.sla_targets USING btree (alert_type)` |
+| sla_targets_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX sla_targets_pkey ON public.sla_targets USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -51,7 +51,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 

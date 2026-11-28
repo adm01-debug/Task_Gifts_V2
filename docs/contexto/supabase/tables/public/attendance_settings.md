@@ -40,8 +40,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| attendance_settings_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX attendance_settings_pkey ON public.attendance_settings USING btree (id)` |
-| idx_attendance_settings_department_id | btree | {department_id} | não | sim |  | `CREATE INDEX idx_attendance_settings_department_id ON public.attendance_settings USING btree (department_id)` |
+| attendance_settings_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX attendance_settings_pkey ON public.attendance_settings USING btree (id)` |
+| idx_attendance_settings_department_id | btree | department_id | não | sim |  | `CREATE INDEX idx_attendance_settings_department_id ON public.attendance_settings USING btree (department_id)` |
 
 
 ## Policies (RLS)
@@ -52,7 +52,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -62,7 +62,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 

@@ -54,25 +54,25 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.postmortems | postmortems_alert_id_fkey | {alert_id} | SET NULL |
-| public.runbook_executions | runbook_executions_alert_id_fkey | {alert_id} | CASCADE |
+| public.postmortems | postmortems_alert_id_fkey | alert_id | SET NULL |
+| public.runbook_executions | runbook_executions_alert_id_fkey | alert_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_security_alerts_ack | btree | {acknowledged_at} | não | sim | `(acknowledged_at IS NULL)` | `CREATE INDEX idx_security_alerts_ack ON public.security_alerts USING btree (acknowledged_at) WHERE (acknowledged_at IS NULL)` |
-| idx_security_alerts_acknowledged_by | btree | {acknowledged_by} | não | sim |  | `CREATE INDEX idx_security_alerts_acknowledged_by ON public.security_alerts USING btree (acknowledged_by)` |
-| idx_security_alerts_resolved_by | btree | {resolved_by} | não | sim |  | `CREATE INDEX idx_security_alerts_resolved_by ON public.security_alerts USING btree (resolved_by)` |
-| idx_security_alerts_severity | btree | {severity} | não | sim |  | `CREATE INDEX idx_security_alerts_severity ON public.security_alerts USING btree (severity)` |
-| idx_security_alerts_type | btree | {alert_type} | não | sim |  | `CREATE INDEX idx_security_alerts_type ON public.security_alerts USING btree (alert_type)` |
-| idx_security_alerts_type_date | btree | {alert_type,created_at} | não | sim |  | `CREATE INDEX idx_security_alerts_type_date ON public.security_alerts USING btree (alert_type, created_at DESC)` |
-| idx_security_alerts_unresolved | btree | {is_resolved} | não | sim | `(is_resolved = false)` | `CREATE INDEX idx_security_alerts_unresolved ON public.security_alerts USING btree (is_resolved) WHERE (is_resolved = false)` |
-| idx_security_alerts_user_id | btree | {user_id} | não | sim |  | `CREATE INDEX idx_security_alerts_user_id ON public.security_alerts USING btree (user_id)` |
-| security_alerts_lucky_wheel_dedupe_idx | btree | {alert_type} | sim | sim | `(alert_type ~~ 'lucky_wheel_%'::text)` | `CREATE UNIQUE INDEX security_alerts_lucky_wheel_dedupe_idx ON public.security_alerts USING btree (alert_type, ((metadata ->> 'ref_date'::text))) WHERE (alert_type ~~ 'lucky_wheel_%'::text)` |
-| security_alerts_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX security_alerts_pkey ON public.security_alerts USING btree (id)` |
-| security_alerts_prediction_dedupe_idx | btree | {alert_type} | sim | sim | `(alert_type ~~ 'prediction_%'::text)` | `CREATE UNIQUE INDEX security_alerts_prediction_dedupe_idx ON public.security_alerts USING btree (alert_type, ((metadata ->> 'dedupe_key'::text))) WHERE (alert_type ~~ 'prediction_%'::text)` |
+| idx_security_alerts_ack | btree | acknowledged_at | não | sim | `(acknowledged_at IS NULL)` | `CREATE INDEX idx_security_alerts_ack ON public.security_alerts USING btree (acknowledged_at) WHERE (acknowledged_at IS NULL)` |
+| idx_security_alerts_acknowledged_by | btree | acknowledged_by | não | sim |  | `CREATE INDEX idx_security_alerts_acknowledged_by ON public.security_alerts USING btree (acknowledged_by)` |
+| idx_security_alerts_resolved_by | btree | resolved_by | não | sim |  | `CREATE INDEX idx_security_alerts_resolved_by ON public.security_alerts USING btree (resolved_by)` |
+| idx_security_alerts_severity | btree | severity | não | sim |  | `CREATE INDEX idx_security_alerts_severity ON public.security_alerts USING btree (severity)` |
+| idx_security_alerts_type | btree | alert_type | não | sim |  | `CREATE INDEX idx_security_alerts_type ON public.security_alerts USING btree (alert_type)` |
+| idx_security_alerts_type_date | btree | alert_type, created_at | não | sim |  | `CREATE INDEX idx_security_alerts_type_date ON public.security_alerts USING btree (alert_type, created_at DESC)` |
+| idx_security_alerts_unresolved | btree | is_resolved | não | sim | `(is_resolved = false)` | `CREATE INDEX idx_security_alerts_unresolved ON public.security_alerts USING btree (is_resolved) WHERE (is_resolved = false)` |
+| idx_security_alerts_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_security_alerts_user_id ON public.security_alerts USING btree (user_id)` |
+| security_alerts_lucky_wheel_dedupe_idx | btree | alert_type | sim | sim | `(alert_type ~~ 'lucky_wheel_%'::text)` | `CREATE UNIQUE INDEX security_alerts_lucky_wheel_dedupe_idx ON public.security_alerts USING btree (alert_type, ((metadata ->> 'ref_date'::text))) WHERE (alert_type ~~ 'lucky_wheel_%'::text)` |
+| security_alerts_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX security_alerts_pkey ON public.security_alerts USING btree (id)` |
+| security_alerts_prediction_dedupe_idx | btree | alert_type | sim | sim | `(alert_type ~~ 'prediction_%'::text)` | `CREATE UNIQUE INDEX security_alerts_prediction_dedupe_idx ON public.security_alerts USING btree (alert_type, ((metadata ->> 'dedupe_key'::text))) WHERE (alert_type ~~ 'prediction_%'::text)` |
 
 
 ## Policies (RLS)
@@ -83,7 +83,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 

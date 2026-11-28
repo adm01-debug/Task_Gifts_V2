@@ -40,8 +40,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| user_combos_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX user_combos_pkey ON public.user_combos USING btree (id)` |
-| user_combos_user_id_combo_date_key | btree | {user_id,combo_date} | sim | sim |  | `CREATE UNIQUE INDEX user_combos_user_id_combo_date_key ON public.user_combos USING btree (user_id, combo_date)` |
+| user_combos_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX user_combos_pkey ON public.user_combos USING btree (id)` |
+| user_combos_user_id_combo_date_key | btree | user_id, combo_date | sim | sim |  | `CREATE UNIQUE INDEX user_combos_user_id_combo_date_key ON public.user_combos USING btree (user_id, combo_date)` |
 
 
 ## Policies (RLS)
@@ -52,7 +52,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 
@@ -62,7 +62,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(auth.uid() = user_id)` |
 
@@ -72,7 +72,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 
@@ -82,7 +82,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 

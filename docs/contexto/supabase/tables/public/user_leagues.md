@@ -42,9 +42,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_user_leagues_league_id | btree | {league_id} | não | sim |  | `CREATE INDEX idx_user_leagues_league_id ON public.user_leagues USING btree (league_id)` |
-| user_leagues_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX user_leagues_pkey ON public.user_leagues USING btree (id)` |
-| user_leagues_user_id_key | btree | {user_id} | sim | sim |  | `CREATE UNIQUE INDEX user_leagues_user_id_key ON public.user_leagues USING btree (user_id)` |
+| idx_user_leagues_league_id | btree | league_id | não | sim |  | `CREATE INDEX idx_user_leagues_league_id ON public.user_leagues USING btree (league_id)` |
+| user_leagues_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX user_leagues_pkey ON public.user_leagues USING btree (id)` |
+| user_leagues_user_id_key | btree | user_id | sim | sim |  | `CREATE UNIQUE INDEX user_leagues_user_id_key ON public.user_leagues USING btree (user_id)` |
 
 
 ## Policies (RLS)
@@ -55,7 +55,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 
@@ -65,7 +65,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -75,7 +75,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(user_id = auth.uid())` |
 

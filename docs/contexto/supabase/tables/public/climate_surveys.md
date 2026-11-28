@@ -49,20 +49,20 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.action_plans | action_plans_related_survey_id_fkey | {related_survey_id} | SET NULL |
-| public.climate_pillar_scores | climate_pillar_scores_survey_id_fkey | {survey_id} | CASCADE |
-| public.climate_survey_questions | climate_survey_questions_survey_id_fkey | {survey_id} | CASCADE |
-| public.climate_survey_responses | climate_survey_responses_survey_id_fkey | {survey_id} | CASCADE |
+| public.action_plans | action_plans_related_survey_id_fkey | related_survey_id | SET NULL |
+| public.climate_pillar_scores | climate_pillar_scores_survey_id_fkey | survey_id | CASCADE |
+| public.climate_survey_questions | climate_survey_questions_survey_id_fkey | survey_id | CASCADE |
+| public.climate_survey_responses | climate_survey_responses_survey_id_fkey | survey_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| climate_surveys_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX climate_surveys_pkey ON public.climate_surveys USING btree (id)` |
-| idx_climate_surveys_dates | btree | {starts_at,ends_at} | não | sim |  | `CREATE INDEX idx_climate_surveys_dates ON public.climate_surveys USING btree (starts_at, ends_at)` |
-| idx_climate_surveys_department_id | btree | {department_id} | não | sim |  | `CREATE INDEX idx_climate_surveys_department_id ON public.climate_surveys USING btree (department_id)` |
-| idx_climate_surveys_status | btree | {status} | não | sim |  | `CREATE INDEX idx_climate_surveys_status ON public.climate_surveys USING btree (status)` |
+| climate_surveys_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX climate_surveys_pkey ON public.climate_surveys USING btree (id)` |
+| idx_climate_surveys_dates | btree | starts_at, ends_at | não | sim |  | `CREATE INDEX idx_climate_surveys_dates ON public.climate_surveys USING btree (starts_at, ends_at)` |
+| idx_climate_surveys_department_id | btree | department_id | não | sim |  | `CREATE INDEX idx_climate_surveys_department_id ON public.climate_surveys USING btree (department_id)` |
+| idx_climate_surveys_status | btree | status | não | sim |  | `CREATE INDEX idx_climate_surveys_status ON public.climate_surveys USING btree (status)` |
 
 
 ## Policies (RLS)
@@ -73,7 +73,7 @@
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -83,7 +83,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 
@@ -93,7 +93,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((status = ANY (ARRAY['active'::text, 'completed'::text])) OR (created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 
@@ -103,7 +103,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 

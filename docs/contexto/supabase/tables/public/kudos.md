@@ -38,11 +38,11 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_kudos_badge_id | btree | {badge_id} | não | sim |  | `CREATE INDEX idx_kudos_badge_id ON public.kudos USING btree (badge_id)` |
-| idx_kudos_created_at | btree | {created_at} | não | sim |  | `CREATE INDEX idx_kudos_created_at ON public.kudos USING btree (created_at DESC)` |
-| idx_kudos_from_user | btree | {from_user_id} | não | sim |  | `CREATE INDEX idx_kudos_from_user ON public.kudos USING btree (from_user_id)` |
-| idx_kudos_to_user | btree | {to_user_id} | não | sim |  | `CREATE INDEX idx_kudos_to_user ON public.kudos USING btree (to_user_id)` |
-| kudos_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX kudos_pkey ON public.kudos USING btree (id)` |
+| idx_kudos_badge_id | btree | badge_id | não | sim |  | `CREATE INDEX idx_kudos_badge_id ON public.kudos USING btree (badge_id)` |
+| idx_kudos_created_at | btree | created_at | não | sim |  | `CREATE INDEX idx_kudos_created_at ON public.kudos USING btree (created_at DESC)` |
+| idx_kudos_from_user | btree | from_user_id | não | sim |  | `CREATE INDEX idx_kudos_from_user ON public.kudos USING btree (from_user_id)` |
+| idx_kudos_to_user | btree | to_user_id | não | sim |  | `CREATE INDEX idx_kudos_to_user ON public.kudos USING btree (to_user_id)` |
+| kudos_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX kudos_pkey ON public.kudos USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -53,7 +53,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(auth.uid() = from_user_id)` |
 
@@ -63,7 +63,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((is_public = true) OR (from_user_id = auth.uid()) OR (to_user_id = auth.uid()))` |
 | WITH CHECK |  |
 
@@ -73,7 +73,7 @@
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = from_user_id)` |
 | WITH CHECK |  |
 

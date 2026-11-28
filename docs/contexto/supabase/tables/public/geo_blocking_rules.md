@@ -38,10 +38,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| geo_blocking_rules_country_code_key | btree | {country_code} | sim | sim |  | `CREATE UNIQUE INDEX geo_blocking_rules_country_code_key ON public.geo_blocking_rules USING btree (country_code)` |
-| geo_blocking_rules_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX geo_blocking_rules_pkey ON public.geo_blocking_rules USING btree (id)` |
-| idx_geo_blocking_rules_allowed | btree | {is_allowed} | não | sim |  | `CREATE INDEX idx_geo_blocking_rules_allowed ON public.geo_blocking_rules USING btree (is_allowed)` |
-| idx_geo_blocking_rules_created_by | btree | {created_by} | não | sim |  | `CREATE INDEX idx_geo_blocking_rules_created_by ON public.geo_blocking_rules USING btree (created_by)` |
+| geo_blocking_rules_country_code_key | btree | country_code | sim | sim |  | `CREATE UNIQUE INDEX geo_blocking_rules_country_code_key ON public.geo_blocking_rules USING btree (country_code)` |
+| geo_blocking_rules_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX geo_blocking_rules_pkey ON public.geo_blocking_rules USING btree (id)` |
+| idx_geo_blocking_rules_allowed | btree | is_allowed | não | sim |  | `CREATE INDEX idx_geo_blocking_rules_allowed ON public.geo_blocking_rules USING btree (is_allowed)` |
+| idx_geo_blocking_rules_created_by | btree | created_by | não | sim |  | `CREATE INDEX idx_geo_blocking_rules_created_by ON public.geo_blocking_rules USING btree (created_by)` |
 
 
 ## Policies (RLS)
@@ -52,7 +52,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -62,7 +62,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 

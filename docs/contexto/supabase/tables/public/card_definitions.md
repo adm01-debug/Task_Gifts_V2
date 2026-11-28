@@ -41,19 +41,19 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.card_trades | card_trades_offered_card_id_fkey | {offered_card_id} | CASCADE |
-| public.card_trades | card_trades_requested_card_id_fkey | {requested_card_id} | CASCADE |
-| public.user_cards | user_cards_card_id_fkey | {card_id} | CASCADE |
+| public.card_trades | card_trades_offered_card_id_fkey | offered_card_id | CASCADE |
+| public.card_trades | card_trades_requested_card_id_fkey | requested_card_id | CASCADE |
+| public.user_cards | user_cards_card_id_fkey | card_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| card_definitions_code_key | btree | {code} | sim | sim |  | `CREATE UNIQUE INDEX card_definitions_code_key ON public.card_definitions USING btree (code)` |
-| card_definitions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX card_definitions_pkey ON public.card_definitions USING btree (id)` |
-| idx_card_definitions_active | btree | {is_active,rarity} | não | sim |  | `CREATE INDEX idx_card_definitions_active ON public.card_definitions USING btree (is_active, rarity)` |
-| idx_card_definitions_set_code | btree | {set_code,rarity} | não | sim |  | `CREATE INDEX idx_card_definitions_set_code ON public.card_definitions USING btree (set_code, rarity)` |
+| card_definitions_code_key | btree | code | sim | sim |  | `CREATE UNIQUE INDEX card_definitions_code_key ON public.card_definitions USING btree (code)` |
+| card_definitions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX card_definitions_pkey ON public.card_definitions USING btree (id)` |
+| idx_card_definitions_active | btree | is_active, rarity | não | sim |  | `CREATE INDEX idx_card_definitions_active ON public.card_definitions USING btree (is_active, rarity)` |
+| idx_card_definitions_set_code | btree | set_code, rarity | não | sim |  | `CREATE INDEX idx_card_definitions_set_code ON public.card_definitions USING btree (set_code, rarity)` |
 
 
 ## Policies (RLS)
@@ -64,7 +64,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -74,7 +74,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((is_active = true) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

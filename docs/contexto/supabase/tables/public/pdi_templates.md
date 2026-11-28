@@ -41,7 +41,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| pdi_templates_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX pdi_templates_pkey ON public.pdi_templates USING btree (id)` |
+| pdi_templates_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX pdi_templates_pkey ON public.pdi_templates USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -52,7 +52,7 @@
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -62,7 +62,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -72,7 +72,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(is_active = true)` |
 | WITH CHECK |  |
 
@@ -82,7 +82,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 

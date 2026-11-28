@@ -44,17 +44,17 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.enps_responses | enps_responses_survey_id_fkey | {survey_id} | CASCADE |
+| public.enps_responses | enps_responses_survey_id_fkey | survey_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| enps_surveys_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX enps_surveys_pkey ON public.enps_surveys USING btree (id)` |
-| idx_enps_surveys_created_by | btree | {created_by} | não | sim |  | `CREATE INDEX idx_enps_surveys_created_by ON public.enps_surveys USING btree (created_by)` |
-| idx_enps_surveys_department_id | btree | {department_id} | não | sim |  | `CREATE INDEX idx_enps_surveys_department_id ON public.enps_surveys USING btree (department_id)` |
-| idx_enps_surveys_status | btree | {status} | não | sim |  | `CREATE INDEX idx_enps_surveys_status ON public.enps_surveys USING btree (status)` |
+| enps_surveys_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX enps_surveys_pkey ON public.enps_surveys USING btree (id)` |
+| idx_enps_surveys_created_by | btree | created_by | não | sim |  | `CREATE INDEX idx_enps_surveys_created_by ON public.enps_surveys USING btree (created_by)` |
+| idx_enps_surveys_department_id | btree | department_id | não | sim |  | `CREATE INDEX idx_enps_surveys_department_id ON public.enps_surveys USING btree (department_id)` |
+| idx_enps_surveys_status | btree | status | não | sim |  | `CREATE INDEX idx_enps_surveys_status ON public.enps_surveys USING btree (status)` |
 
 
 ## Policies (RLS)
@@ -65,7 +65,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -75,7 +75,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((status = 'active'::text) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

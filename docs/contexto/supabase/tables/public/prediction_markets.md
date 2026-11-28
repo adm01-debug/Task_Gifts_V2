@@ -55,17 +55,17 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.prediction_admin_events | prediction_admin_events_market_id_fkey | {market_id} | CASCADE |
-| public.prediction_options | prediction_options_market_id_fkey | {market_id} | CASCADE |
-| public.prediction_stakes | prediction_stakes_market_id_fkey | {market_id} | CASCADE |
+| public.prediction_admin_events | prediction_admin_events_market_id_fkey | market_id | CASCADE |
+| public.prediction_options | prediction_options_market_id_fkey | market_id | CASCADE |
+| public.prediction_stakes | prediction_stakes_market_id_fkey | market_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_prediction_markets_status | btree | {status,locks_at} | não | sim |  | `CREATE INDEX idx_prediction_markets_status ON public.prediction_markets USING btree (status, locks_at DESC)` |
-| prediction_markets_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX prediction_markets_pkey ON public.prediction_markets USING btree (id)` |
+| idx_prediction_markets_status | btree | status, locks_at | não | sim |  | `CREATE INDEX idx_prediction_markets_status ON public.prediction_markets USING btree (status, locks_at DESC)` |
+| prediction_markets_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX prediction_markets_pkey ON public.prediction_markets USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -76,7 +76,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -86,7 +86,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((status <> 'draft'::text) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

@@ -40,8 +40,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_push_sync_events_user | btree | {user_id,created_at} | não | sim |  | `CREATE INDEX idx_push_sync_events_user ON public.push_sync_events USING btree (user_id, created_at DESC)` |
-| push_sync_events_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX push_sync_events_pkey ON public.push_sync_events USING btree (id)` |
+| idx_push_sync_events_user | btree | user_id, created_at | não | sim |  | `CREATE INDEX idx_push_sync_events_user ON public.push_sync_events USING btree (user_id, created_at DESC)` |
+| push_sync_events_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX push_sync_events_pkey ON public.push_sync_events USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -52,7 +52,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -62,7 +62,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `(user_id = auth.uid())` |
 
@@ -72,7 +72,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK |  |
 

@@ -53,9 +53,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| executive_monthly_reports_period_year_period_month_key | btree | {period_year,period_month} | sim | sim |  | `CREATE UNIQUE INDEX executive_monthly_reports_period_year_period_month_key ON public.executive_monthly_reports USING btree (period_year, period_month)` |
-| executive_monthly_reports_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX executive_monthly_reports_pkey ON public.executive_monthly_reports USING btree (id)` |
-| idx_exec_reports_period | btree | {period_year,period_month} | não | sim |  | `CREATE INDEX idx_exec_reports_period ON public.executive_monthly_reports USING btree (period_year DESC, period_month DESC)` |
+| executive_monthly_reports_period_year_period_month_key | btree | period_year, period_month | sim | sim |  | `CREATE UNIQUE INDEX executive_monthly_reports_period_year_period_month_key ON public.executive_monthly_reports USING btree (period_year, period_month)` |
+| executive_monthly_reports_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX executive_monthly_reports_pkey ON public.executive_monthly_reports USING btree (id)` |
+| idx_exec_reports_period | btree | period_year, period_month | não | sim |  | `CREATE INDEX idx_exec_reports_period ON public.executive_monthly_reports USING btree (period_year DESC, period_month DESC)` |
 
 
 ## Policies (RLS)
@@ -66,7 +66,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -76,7 +76,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 

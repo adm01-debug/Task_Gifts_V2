@@ -38,17 +38,17 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.climate_question_answers | climate_question_answers_response_id_fkey | {response_id} | CASCADE |
+| public.climate_question_answers | climate_question_answers_response_id_fkey | response_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| climate_survey_responses_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX climate_survey_responses_pkey ON public.climate_survey_responses USING btree (id)` |
-| climate_survey_responses_survey_user_key | btree | {survey_id,user_id} | sim | sim |  | `CREATE UNIQUE INDEX climate_survey_responses_survey_user_key ON public.climate_survey_responses USING btree (survey_id, user_id)` |
-| idx_climate_survey_responses_survey | btree | {survey_id} | não | sim |  | `CREATE INDEX idx_climate_survey_responses_survey ON public.climate_survey_responses USING btree (survey_id)` |
-| idx_climate_survey_responses_user | btree | {user_id} | não | sim |  | `CREATE INDEX idx_climate_survey_responses_user ON public.climate_survey_responses USING btree (user_id)` |
+| climate_survey_responses_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX climate_survey_responses_pkey ON public.climate_survey_responses USING btree (id)` |
+| climate_survey_responses_survey_user_key | btree | survey_id, user_id | sim | sim |  | `CREATE UNIQUE INDEX climate_survey_responses_survey_user_key ON public.climate_survey_responses USING btree (survey_id, user_id)` |
+| idx_climate_survey_responses_survey | btree | survey_id | não | sim |  | `CREATE INDEX idx_climate_survey_responses_survey ON public.climate_survey_responses USING btree (survey_id)` |
+| idx_climate_survey_responses_user | btree | user_id | não | sim |  | `CREATE INDEX idx_climate_survey_responses_user ON public.climate_survey_responses USING btree (user_id)` |
 
 
 ## Policies (RLS)
@@ -59,7 +59,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK |  |
 

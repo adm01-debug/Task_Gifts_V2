@@ -41,8 +41,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| feedback_evaluations_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX feedback_evaluations_pkey ON public.feedback_evaluations USING btree (id)` |
-| idx_feedback_evaluations_cycle_id | btree | {cycle_id} | não | sim |  | `CREATE INDEX idx_feedback_evaluations_cycle_id ON public.feedback_evaluations USING btree (cycle_id)` |
+| feedback_evaluations_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX feedback_evaluations_pkey ON public.feedback_evaluations USING btree (id)` |
+| idx_feedback_evaluations_cycle_id | btree | cycle_id | não | sim |  | `CREATE INDEX idx_feedback_evaluations_cycle_id ON public.feedback_evaluations USING btree (cycle_id)` |
 
 
 ## Policies (RLS)
@@ -53,7 +53,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `(evaluator_id = auth.uid())` |
 
@@ -63,7 +63,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((auth.uid() = evaluator_id) OR (auth.uid() = evaluatee_id))` |
 | WITH CHECK |  |
 
@@ -73,7 +73,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = evaluator_id)` |
 | WITH CHECK |  |
 

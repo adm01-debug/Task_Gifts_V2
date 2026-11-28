@@ -37,10 +37,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_trail_prerequisites_prerequisite_id | btree | {prerequisite_trail_id} | não | sim |  | `CREATE INDEX idx_trail_prerequisites_prerequisite_id ON public.trail_prerequisites USING btree (prerequisite_trail_id)` |
-| idx_trail_prerequisites_trail_id | btree | {trail_id} | não | sim |  | `CREATE INDEX idx_trail_prerequisites_trail_id ON public.trail_prerequisites USING btree (trail_id)` |
-| trail_prerequisites_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX trail_prerequisites_pkey ON public.trail_prerequisites USING btree (id)` |
-| trail_prerequisites_trail_id_prerequisite_trail_id_key | btree | {trail_id,prerequisite_trail_id} | sim | sim |  | `CREATE UNIQUE INDEX trail_prerequisites_trail_id_prerequisite_trail_id_key ON public.trail_prerequisites USING btree (trail_id, prerequisite_trail_id)` |
+| idx_trail_prerequisites_prerequisite_id | btree | prerequisite_trail_id | não | sim |  | `CREATE INDEX idx_trail_prerequisites_prerequisite_id ON public.trail_prerequisites USING btree (prerequisite_trail_id)` |
+| idx_trail_prerequisites_trail_id | btree | trail_id | não | sim |  | `CREATE INDEX idx_trail_prerequisites_trail_id ON public.trail_prerequisites USING btree (trail_id)` |
+| trail_prerequisites_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX trail_prerequisites_pkey ON public.trail_prerequisites USING btree (id)` |
+| trail_prerequisites_trail_id_prerequisite_trail_id_key | btree | trail_id, prerequisite_trail_id | sim | sim |  | `CREATE UNIQUE INDEX trail_prerequisites_trail_id_prerequisite_trail_id_key ON public.trail_prerequisites USING btree (trail_id, prerequisite_trail_id)` |
 
 
 ## Policies (RLS)
@@ -51,7 +51,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 
@@ -61,7 +61,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 

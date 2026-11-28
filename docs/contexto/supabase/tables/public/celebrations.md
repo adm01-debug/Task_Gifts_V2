@@ -43,8 +43,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| celebrations_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX celebrations_pkey ON public.celebrations USING btree (id)` |
-| idx_celebrations_user_id | btree | {user_id} | não | sim |  | `CREATE INDEX idx_celebrations_user_id ON public.celebrations USING btree (user_id)` |
+| celebrations_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX celebrations_pkey ON public.celebrations USING btree (id)` |
+| idx_celebrations_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_celebrations_user_id ON public.celebrations USING btree (user_id)` |
 
 
 ## Policies (RLS)
@@ -55,7 +55,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
 
@@ -65,7 +65,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK |  |
 
@@ -75,7 +75,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((is_public = true) OR (user_id = auth.uid()))` |
 | WITH CHECK |  |
 

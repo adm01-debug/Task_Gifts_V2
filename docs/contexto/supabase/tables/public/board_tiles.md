@@ -47,9 +47,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| board_tiles_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX board_tiles_pkey ON public.board_tiles USING btree (id)` |
-| board_tiles_unique | btree | {trail_id,position} | sim | sim |  | `CREATE UNIQUE INDEX board_tiles_unique ON public.board_tiles USING btree (trail_id, "position")` |
-| idx_board_tiles | btree | {trail_id,position} | não | sim |  | `CREATE INDEX idx_board_tiles ON public.board_tiles USING btree (trail_id, "position")` |
+| board_tiles_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX board_tiles_pkey ON public.board_tiles USING btree (id)` |
+| board_tiles_unique | btree | trail_id, position | sim | sim |  | `CREATE UNIQUE INDEX board_tiles_unique ON public.board_tiles USING btree (trail_id, "position")` |
+| idx_board_tiles | btree | trail_id, position | não | sim |  | `CREATE INDEX idx_board_tiles ON public.board_tiles USING btree (trail_id, "position")` |
 
 
 ## Policies (RLS)
@@ -60,7 +60,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -70,7 +70,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `true` |
 | WITH CHECK |  |
 

@@ -39,9 +39,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_user_seasonal_progress_challenge_id | btree | {challenge_id} | não | sim |  | `CREATE INDEX idx_user_seasonal_progress_challenge_id ON public.user_seasonal_progress USING btree (challenge_id)` |
-| user_seasonal_progress_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX user_seasonal_progress_pkey ON public.user_seasonal_progress USING btree (id)` |
-| user_seasonal_progress_user_id_challenge_id_key | btree | {user_id,challenge_id} | sim | sim |  | `CREATE UNIQUE INDEX user_seasonal_progress_user_id_challenge_id_key ON public.user_seasonal_progress USING btree (user_id, challenge_id)` |
+| idx_user_seasonal_progress_challenge_id | btree | challenge_id | não | sim |  | `CREATE INDEX idx_user_seasonal_progress_challenge_id ON public.user_seasonal_progress USING btree (challenge_id)` |
+| user_seasonal_progress_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX user_seasonal_progress_pkey ON public.user_seasonal_progress USING btree (id)` |
+| user_seasonal_progress_user_id_challenge_id_key | btree | user_id, challenge_id | sim | sim |  | `CREATE UNIQUE INDEX user_seasonal_progress_user_id_challenge_id_key ON public.user_seasonal_progress USING btree (user_id, challenge_id)` |
 
 
 ## Policies (RLS)
@@ -52,7 +52,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 
@@ -62,7 +62,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(auth.uid() = user_id)` |
 
@@ -72,7 +72,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 
@@ -82,7 +82,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 

@@ -43,12 +43,12 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| department_war_contributions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX department_war_contributions_pkey ON public.department_war_contributions USING btree (id)` |
-| department_war_contributions_war_id_dedupe_key_key | btree | {war_id,dedupe_key} | sim | sim |  | `CREATE UNIQUE INDEX department_war_contributions_war_id_dedupe_key_key ON public.department_war_contributions USING btree (war_id, dedupe_key)` |
-| dept_war_contributions_dedupe | btree | {dedupe_key} | sim | sim |  | `CREATE UNIQUE INDEX dept_war_contributions_dedupe ON public.department_war_contributions USING btree (dedupe_key)` |
-| idx_dept_war_contributions_war | btree | {war_id,department_id} | não | sim |  | `CREATE INDEX idx_dept_war_contributions_war ON public.department_war_contributions USING btree (war_id, department_id)` |
-| idx_war_contrib_feed | btree | {war_id,created_at} | não | sim |  | `CREATE INDEX idx_war_contrib_feed ON public.department_war_contributions USING btree (war_id, created_at DESC)` |
-| idx_war_contrib_user | btree | {war_id,user_id} | não | sim |  | `CREATE INDEX idx_war_contrib_user ON public.department_war_contributions USING btree (war_id, user_id)` |
+| department_war_contributions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX department_war_contributions_pkey ON public.department_war_contributions USING btree (id)` |
+| department_war_contributions_war_id_dedupe_key_key | btree | war_id, dedupe_key | sim | sim |  | `CREATE UNIQUE INDEX department_war_contributions_war_id_dedupe_key_key ON public.department_war_contributions USING btree (war_id, dedupe_key)` |
+| dept_war_contributions_dedupe | btree | dedupe_key | sim | sim |  | `CREATE UNIQUE INDEX dept_war_contributions_dedupe ON public.department_war_contributions USING btree (dedupe_key)` |
+| idx_dept_war_contributions_war | btree | war_id, department_id | não | sim |  | `CREATE INDEX idx_dept_war_contributions_war ON public.department_war_contributions USING btree (war_id, department_id)` |
+| idx_war_contrib_feed | btree | war_id, created_at | não | sim |  | `CREATE INDEX idx_war_contrib_feed ON public.department_war_contributions USING btree (war_id, created_at DESC)` |
+| idx_war_contrib_user | btree | war_id, user_id | não | sim |  | `CREATE INDEX idx_war_contrib_user ON public.department_war_contributions USING btree (war_id, user_id)` |
 
 
 ## Policies (RLS)
@@ -59,7 +59,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -69,7 +69,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 

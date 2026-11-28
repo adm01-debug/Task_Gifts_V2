@@ -46,17 +46,17 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.api_request_logs | api_request_logs_api_key_id_fkey | {api_key_id} | SET NULL |
-| public.external_tasks | external_tasks_api_key_id_fkey | {api_key_id} | SET NULL |
-| public.webhook_subscriptions | webhook_subscriptions_api_key_id_fkey | {api_key_id} | CASCADE |
+| public.api_request_logs | api_request_logs_api_key_id_fkey | api_key_id | SET NULL |
+| public.external_tasks | external_tasks_api_key_id_fkey | api_key_id | SET NULL |
+| public.webhook_subscriptions | webhook_subscriptions_api_key_id_fkey | api_key_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| external_api_keys_api_key_key | btree | {api_key} | sim | sim |  | `CREATE UNIQUE INDEX external_api_keys_api_key_key ON public.external_api_keys USING btree (api_key)` |
-| external_api_keys_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX external_api_keys_pkey ON public.external_api_keys USING btree (id)` |
+| external_api_keys_api_key_key | btree | api_key | sim | sim |  | `CREATE UNIQUE INDEX external_api_keys_api_key_key ON public.external_api_keys USING btree (api_key)` |
+| external_api_keys_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX external_api_keys_pkey ON public.external_api_keys USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -67,7 +67,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 

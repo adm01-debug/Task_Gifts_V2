@@ -52,10 +52,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| external_tasks_external_system_external_id_key | btree | {external_system,external_id} | sim | sim |  | `CREATE UNIQUE INDEX external_tasks_external_system_external_id_key ON public.external_tasks USING btree (external_system, external_id)` |
-| external_tasks_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX external_tasks_pkey ON public.external_tasks USING btree (id)` |
-| idx_external_tasks_api_key_id | btree | {api_key_id} | não | sim |  | `CREATE INDEX idx_external_tasks_api_key_id ON public.external_tasks USING btree (api_key_id)` |
-| idx_external_tasks_status | btree | {status} | não | sim |  | `CREATE INDEX idx_external_tasks_status ON public.external_tasks USING btree (status)` |
+| external_tasks_external_system_external_id_key | btree | external_system, external_id | sim | sim |  | `CREATE UNIQUE INDEX external_tasks_external_system_external_id_key ON public.external_tasks USING btree (external_system, external_id)` |
+| external_tasks_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX external_tasks_pkey ON public.external_tasks USING btree (id)` |
+| idx_external_tasks_api_key_id | btree | api_key_id | não | sim |  | `CREATE INDEX idx_external_tasks_api_key_id ON public.external_tasks USING btree (api_key_id)` |
+| idx_external_tasks_status | btree | status | não | sim |  | `CREATE INDEX idx_external_tasks_status ON public.external_tasks USING btree (status)` |
 
 
 ## Policies (RLS)
@@ -66,7 +66,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -76,7 +76,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK |  |
 

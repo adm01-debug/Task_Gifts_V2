@@ -41,8 +41,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_purchase_approvals_purchase | btree | {purchase_id,created_at} | não | sim |  | `CREATE INDEX idx_purchase_approvals_purchase ON public.purchase_approvals USING btree (purchase_id, created_at DESC)` |
-| purchase_approvals_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX purchase_approvals_pkey ON public.purchase_approvals USING btree (id)` |
+| idx_purchase_approvals_purchase | btree | purchase_id, created_at | não | sim |  | `CREATE INDEX idx_purchase_approvals_purchase ON public.purchase_approvals USING btree (purchase_id, created_at DESC)` |
+| purchase_approvals_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX purchase_approvals_pkey ON public.purchase_approvals USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -53,7 +53,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 
@@ -63,7 +63,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(EXISTS ( SELECT 1    FROM shop_purchases sp   WHERE ((sp.id = purchase_approvals.purchase_id) AND (sp.user_id = auth.uid()))))` |
 | WITH CHECK |  |
 

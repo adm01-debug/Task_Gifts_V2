@@ -43,13 +43,13 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_prediction_stakes_dedupe | btree | {market_id,user_id,dedupe_key} | sim | sim | `(dedupe_key IS NOT NULL)` | `CREATE UNIQUE INDEX idx_prediction_stakes_dedupe ON public.prediction_stakes USING btree (market_id, user_id, dedupe_key) WHERE (dedupe_key IS NOT NULL)` |
-| idx_prediction_stakes_market | btree | {market_id,option_id} | não | sim |  | `CREATE INDEX idx_prediction_stakes_market ON public.prediction_stakes USING btree (market_id, option_id)` |
-| idx_prediction_stakes_market_created | btree | {market_id,created_at} | não | sim |  | `CREATE INDEX idx_prediction_stakes_market_created ON public.prediction_stakes USING btree (market_id, created_at)` |
-| idx_prediction_stakes_user | btree | {user_id,created_at} | não | sim |  | `CREATE INDEX idx_prediction_stakes_user ON public.prediction_stakes USING btree (user_id, created_at DESC)` |
-| prediction_stakes_dedupe_key_key | btree | {dedupe_key} | sim | sim |  | `CREATE UNIQUE INDEX prediction_stakes_dedupe_key_key ON public.prediction_stakes USING btree (dedupe_key)` |
-| prediction_stakes_one_option_per_user | btree | {market_id,user_id} | sim | sim |  | `CREATE UNIQUE INDEX prediction_stakes_one_option_per_user ON public.prediction_stakes USING btree (market_id, user_id)` |
-| prediction_stakes_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX prediction_stakes_pkey ON public.prediction_stakes USING btree (id)` |
+| idx_prediction_stakes_dedupe | btree | market_id, user_id, dedupe_key | sim | sim | `(dedupe_key IS NOT NULL)` | `CREATE UNIQUE INDEX idx_prediction_stakes_dedupe ON public.prediction_stakes USING btree (market_id, user_id, dedupe_key) WHERE (dedupe_key IS NOT NULL)` |
+| idx_prediction_stakes_market | btree | market_id, option_id | não | sim |  | `CREATE INDEX idx_prediction_stakes_market ON public.prediction_stakes USING btree (market_id, option_id)` |
+| idx_prediction_stakes_market_created | btree | market_id, created_at | não | sim |  | `CREATE INDEX idx_prediction_stakes_market_created ON public.prediction_stakes USING btree (market_id, created_at)` |
+| idx_prediction_stakes_user | btree | user_id, created_at | não | sim |  | `CREATE INDEX idx_prediction_stakes_user ON public.prediction_stakes USING btree (user_id, created_at DESC)` |
+| prediction_stakes_dedupe_key_key | btree | dedupe_key | sim | sim |  | `CREATE UNIQUE INDEX prediction_stakes_dedupe_key_key ON public.prediction_stakes USING btree (dedupe_key)` |
+| prediction_stakes_one_option_per_user | btree | market_id, user_id | sim | sim |  | `CREATE UNIQUE INDEX prediction_stakes_one_option_per_user ON public.prediction_stakes USING btree (market_id, user_id)` |
+| prediction_stakes_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX prediction_stakes_pkey ON public.prediction_stakes USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -60,7 +60,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -70,7 +70,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK | `(user_id = auth.uid())` |
 

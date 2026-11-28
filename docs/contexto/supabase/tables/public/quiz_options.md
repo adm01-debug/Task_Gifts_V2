@@ -36,15 +36,15 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.quiz_answers | quiz_answers_selected_option_id_fkey | {selected_option_id} | SET NULL |
+| public.quiz_answers | quiz_answers_selected_option_id_fkey | selected_option_id | SET NULL |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_quiz_options_question | btree | {question_id} | não | sim |  | `CREATE INDEX idx_quiz_options_question ON public.quiz_options USING btree (question_id)` |
-| quiz_options_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX quiz_options_pkey ON public.quiz_options USING btree (id)` |
+| idx_quiz_options_question | btree | question_id | não | sim |  | `CREATE INDEX idx_quiz_options_question ON public.quiz_options USING btree (question_id)` |
+| quiz_options_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX quiz_options_pkey ON public.quiz_options USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -55,7 +55,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM quiz_questions q   WHERE ((q.id = quiz_options.question_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)))))` |
 | WITH CHECK |  |
 
@@ -65,7 +65,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM quiz_questions q   WHERE ((q.id = quiz_options.question_id) AND ((q.is_active = true) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)))))` |
 | WITH CHECK |  |
 

@@ -36,9 +36,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_quest_assignments_quest | btree | {quest_id} | não | sim |  | `CREATE INDEX idx_quest_assignments_quest ON public.quest_assignments USING btree (quest_id)` |
-| idx_quest_assignments_user_id | btree | {user_id} | não | sim |  | `CREATE INDEX idx_quest_assignments_user_id ON public.quest_assignments USING btree (user_id)` |
-| quest_assignments_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX quest_assignments_pkey ON public.quest_assignments USING btree (id)` |
+| idx_quest_assignments_quest | btree | quest_id | não | sim |  | `CREATE INDEX idx_quest_assignments_quest ON public.quest_assignments USING btree (quest_id)` |
+| idx_quest_assignments_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_quest_assignments_user_id ON public.quest_assignments USING btree (user_id)` |
+| quest_assignments_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX quest_assignments_pkey ON public.quest_assignments USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -49,7 +49,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 
@@ -59,7 +59,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 
@@ -69,7 +69,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK |  |
 
@@ -79,7 +79,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK |  |
 

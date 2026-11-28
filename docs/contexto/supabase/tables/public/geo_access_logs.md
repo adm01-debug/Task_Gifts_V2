@@ -40,11 +40,11 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| geo_access_logs_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX geo_access_logs_pkey ON public.geo_access_logs USING btree (id)` |
-| idx_geo_access_logs_allowed | btree | {was_allowed} | não | sim |  | `CREATE INDEX idx_geo_access_logs_allowed ON public.geo_access_logs USING btree (was_allowed)` |
-| idx_geo_access_logs_country | btree | {country_code} | não | sim |  | `CREATE INDEX idx_geo_access_logs_country ON public.geo_access_logs USING btree (country_code)` |
-| idx_geo_access_logs_created | btree | {created_at} | não | sim |  | `CREATE INDEX idx_geo_access_logs_created ON public.geo_access_logs USING btree (created_at DESC)` |
-| idx_geo_access_logs_user_id | btree | {user_id} | não | sim |  | `CREATE INDEX idx_geo_access_logs_user_id ON public.geo_access_logs USING btree (user_id)` |
+| geo_access_logs_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX geo_access_logs_pkey ON public.geo_access_logs USING btree (id)` |
+| idx_geo_access_logs_allowed | btree | was_allowed | não | sim |  | `CREATE INDEX idx_geo_access_logs_allowed ON public.geo_access_logs USING btree (was_allowed)` |
+| idx_geo_access_logs_country | btree | country_code | não | sim |  | `CREATE INDEX idx_geo_access_logs_country ON public.geo_access_logs USING btree (country_code)` |
+| idx_geo_access_logs_created | btree | created_at | não | sim |  | `CREATE INDEX idx_geo_access_logs_created ON public.geo_access_logs USING btree (created_at DESC)` |
+| idx_geo_access_logs_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_geo_access_logs_user_id ON public.geo_access_logs USING btree (user_id)` |
 
 
 ## Policies (RLS)
@@ -55,7 +55,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -65,7 +65,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `(auth.uid() IS NOT NULL)` |
 

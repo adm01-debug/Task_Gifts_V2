@@ -42,12 +42,12 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_rate_limit_logs_blocked | btree | {was_blocked} | não | sim | `(was_blocked = true)` | `CREATE INDEX idx_rate_limit_logs_blocked ON public.rate_limit_logs USING btree (was_blocked) WHERE (was_blocked = true)` |
-| idx_rate_limit_logs_created | btree | {created_at} | não | sim |  | `CREATE INDEX idx_rate_limit_logs_created ON public.rate_limit_logs USING btree (created_at DESC)` |
-| idx_rate_limit_logs_endpoint | btree | {endpoint} | não | sim |  | `CREATE INDEX idx_rate_limit_logs_endpoint ON public.rate_limit_logs USING btree (endpoint)` |
-| idx_rate_limit_logs_ip | btree | {ip_address} | não | sim |  | `CREATE INDEX idx_rate_limit_logs_ip ON public.rate_limit_logs USING btree (ip_address)` |
-| idx_rate_limit_logs_user_id | btree | {user_id} | não | sim |  | `CREATE INDEX idx_rate_limit_logs_user_id ON public.rate_limit_logs USING btree (user_id)` |
-| rate_limit_logs_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX rate_limit_logs_pkey ON public.rate_limit_logs USING btree (id)` |
+| idx_rate_limit_logs_blocked | btree | was_blocked | não | sim | `(was_blocked = true)` | `CREATE INDEX idx_rate_limit_logs_blocked ON public.rate_limit_logs USING btree (was_blocked) WHERE (was_blocked = true)` |
+| idx_rate_limit_logs_created | btree | created_at | não | sim |  | `CREATE INDEX idx_rate_limit_logs_created ON public.rate_limit_logs USING btree (created_at DESC)` |
+| idx_rate_limit_logs_endpoint | btree | endpoint | não | sim |  | `CREATE INDEX idx_rate_limit_logs_endpoint ON public.rate_limit_logs USING btree (endpoint)` |
+| idx_rate_limit_logs_ip | btree | ip_address | não | sim |  | `CREATE INDEX idx_rate_limit_logs_ip ON public.rate_limit_logs USING btree (ip_address)` |
+| idx_rate_limit_logs_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_rate_limit_logs_user_id ON public.rate_limit_logs USING btree (user_id)` |
+| rate_limit_logs_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX rate_limit_logs_pkey ON public.rate_limit_logs USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -58,7 +58,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 

@@ -39,7 +39,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| wager_budget_settings_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX wager_budget_settings_pkey ON public.wager_budget_settings USING btree (id)` |
+| wager_budget_settings_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX wager_budget_settings_pkey ON public.wager_budget_settings USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -50,7 +50,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -60,7 +60,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'manager'::app_role)` |
 | WITH CHECK |  |
 

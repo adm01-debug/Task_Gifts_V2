@@ -44,9 +44,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_shop_promotions_active | btree | {is_active,starts_at,ends_at} | não | sim |  | `CREATE INDEX idx_shop_promotions_active ON public.shop_promotions USING btree (is_active, starts_at, ends_at)` |
-| idx_shop_promotions_reward | btree | {reward_id} | não | sim |  | `CREATE INDEX idx_shop_promotions_reward ON public.shop_promotions USING btree (reward_id)` |
-| shop_promotions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX shop_promotions_pkey ON public.shop_promotions USING btree (id)` |
+| idx_shop_promotions_active | btree | is_active, starts_at, ends_at | não | sim |  | `CREATE INDEX idx_shop_promotions_active ON public.shop_promotions USING btree (is_active, starts_at, ends_at)` |
+| idx_shop_promotions_reward | btree | reward_id | não | sim |  | `CREATE INDEX idx_shop_promotions_reward ON public.shop_promotions USING btree (reward_id)` |
+| shop_promotions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX shop_promotions_pkey ON public.shop_promotions USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -57,7 +57,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -67,7 +67,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -77,7 +77,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((is_active = true) AND (starts_at <= now()) AND (ends_at > now()))` |
 | WITH CHECK |  |
 

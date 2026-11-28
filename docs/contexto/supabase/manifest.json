@@ -1,144 +1,7 @@
 {
-  "carried": [
-    "server",
-    "schemas",
-    "tables",
-    "columns",
-    "constraints",
-    "indexes",
-    "views",
-    "functions",
-    "triggers",
-    "policies",
-    "types",
-    "extensions",
-    "sequences",
-    "grants",
-    "roles",
-    "realtime",
-    "cron",
-    "queues",
-    "migrations",
-    "storage",
-    "vault",
-    "foreign_servers",
-    "webhooks",
-    "lints"
-  ],
+  "carried": [],
   "entrada": "README.md",
   "erros": [
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "server"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "schemas"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "tables"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "columns"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "constraints"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "indexes"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "views"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "functions"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "triggers"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "policies"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "types"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "extensions"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "sequences"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "grants"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "roles"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "realtime"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "cron"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "queues"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "migrations"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "storage"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "vault"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "foreign_servers"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "webhooks"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "lints"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "cron_runs"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "table_stats"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "index_stats"
-    },
-    {
-      "error": "HTTP Error 401: Unauthorized",
-      "section": "db_stats"
-    },
     {
       "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn",
       "section": "api.project"
@@ -196,7 +59,7 @@
       "section": "api.health"
     }
   ],
-  "gerado_em": "2026-11-28T19:01:29Z",
+  "gerado_em": "2026-11-28T22:34:23Z",
   "gerador": "scripts/supabase_snapshot/snapshot.py",
   "produtor": "supabase-snapshot"
 }

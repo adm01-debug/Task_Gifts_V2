@@ -62,22 +62,22 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.action_plan_items | action_plan_items_plan_id_fkey | {plan_id} | CASCADE |
-| public.action_plan_updates | action_plan_updates_plan_id_fkey | {plan_id} | CASCADE |
+| public.action_plan_items | action_plan_items_plan_id_fkey | plan_id | CASCADE |
+| public.action_plan_updates | action_plan_updates_plan_id_fkey | plan_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| action_plans_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX action_plans_pkey ON public.action_plans USING btree (id)` |
-| idx_action_plans_department_id | btree | {department_id} | não | sim |  | `CREATE INDEX idx_action_plans_department_id ON public.action_plans USING btree (department_id)` |
-| idx_action_plans_factor | btree | {engagement_factor_id} | não | sim | `(engagement_factor_id IS NOT NULL)` | `CREATE INDEX idx_action_plans_factor ON public.action_plans USING btree (engagement_factor_id) WHERE (engagement_factor_id IS NOT NULL)` |
-| idx_action_plans_nr1_category | btree | {nr1_category_id} | não | sim | `(nr1_category_id IS NOT NULL)` | `CREATE INDEX idx_action_plans_nr1_category ON public.action_plans USING btree (nr1_category_id) WHERE (nr1_category_id IS NOT NULL)` |
-| idx_action_plans_opinion_unique | btree | {opinion_id} | sim | sim | `(opinion_id IS NOT NULL)` | `CREATE UNIQUE INDEX idx_action_plans_opinion_unique ON public.action_plans USING btree (opinion_id) WHERE (opinion_id IS NOT NULL)` |
-| idx_action_plans_owner | btree | {owner_id} | não | sim |  | `CREATE INDEX idx_action_plans_owner ON public.action_plans USING btree (owner_id)` |
-| idx_action_plans_related_survey_id | btree | {related_survey_id} | não | sim |  | `CREATE INDEX idx_action_plans_related_survey_id ON public.action_plans USING btree (related_survey_id)` |
-| idx_action_plans_status | btree | {status} | não | sim |  | `CREATE INDEX idx_action_plans_status ON public.action_plans USING btree (status)` |
+| action_plans_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX action_plans_pkey ON public.action_plans USING btree (id)` |
+| idx_action_plans_department_id | btree | department_id | não | sim |  | `CREATE INDEX idx_action_plans_department_id ON public.action_plans USING btree (department_id)` |
+| idx_action_plans_factor | btree | engagement_factor_id | não | sim | `(engagement_factor_id IS NOT NULL)` | `CREATE INDEX idx_action_plans_factor ON public.action_plans USING btree (engagement_factor_id) WHERE (engagement_factor_id IS NOT NULL)` |
+| idx_action_plans_nr1_category | btree | nr1_category_id | não | sim | `(nr1_category_id IS NOT NULL)` | `CREATE INDEX idx_action_plans_nr1_category ON public.action_plans USING btree (nr1_category_id) WHERE (nr1_category_id IS NOT NULL)` |
+| idx_action_plans_opinion_unique | btree | opinion_id | sim | sim | `(opinion_id IS NOT NULL)` | `CREATE UNIQUE INDEX idx_action_plans_opinion_unique ON public.action_plans USING btree (opinion_id) WHERE (opinion_id IS NOT NULL)` |
+| idx_action_plans_owner | btree | owner_id | não | sim |  | `CREATE INDEX idx_action_plans_owner ON public.action_plans USING btree (owner_id)` |
+| idx_action_plans_related_survey_id | btree | related_survey_id | não | sim |  | `CREATE INDEX idx_action_plans_related_survey_id ON public.action_plans USING btree (related_survey_id)` |
+| idx_action_plans_status | btree | status | não | sim |  | `CREATE INDEX idx_action_plans_status ON public.action_plans USING btree (status)` |
 
 
 ## Policies (RLS)
@@ -88,7 +88,7 @@
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR (owner_id = auth.uid()))` |
 | WITH CHECK |  |
 
@@ -98,7 +98,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 
@@ -108,7 +108,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((owner_id = auth.uid()) OR (reviewer_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 
@@ -118,7 +118,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((owner_id = auth.uid()) OR (reviewer_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 

@@ -43,18 +43,18 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.org_members | org_members_org_id_fkey | {org_id} | CASCADE |
-| public.org_theme_history | org_theme_history_org_id_fkey | {org_id} | CASCADE |
-| public.sales_campaigns | sales_campaigns_org_id_fkey | {org_id} | CASCADE |
+| public.org_members | org_members_org_id_fkey | org_id | CASCADE |
+| public.org_theme_history | org_theme_history_org_id_fkey | org_id | CASCADE |
+| public.sales_campaigns | sales_campaigns_org_id_fkey | org_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| organizations_custom_domain_key | btree | {custom_domain} | sim | sim |  | `CREATE UNIQUE INDEX organizations_custom_domain_key ON public.organizations USING btree (custom_domain)` |
-| organizations_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX organizations_pkey ON public.organizations USING btree (id)` |
-| organizations_slug_key | btree | {slug} | sim | sim |  | `CREATE UNIQUE INDEX organizations_slug_key ON public.organizations USING btree (slug)` |
+| organizations_custom_domain_key | btree | custom_domain | sim | sim |  | `CREATE UNIQUE INDEX organizations_custom_domain_key ON public.organizations USING btree (custom_domain)` |
+| organizations_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX organizations_pkey ON public.organizations USING btree (id)` |
+| organizations_slug_key | btree | slug | sim | sim |  | `CREATE UNIQUE INDEX organizations_slug_key ON public.organizations USING btree (slug)` |
 
 
 ## Policies (RLS)
@@ -65,7 +65,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `is_org_admin(auth.uid(), id)` |
 | WITH CHECK | `is_org_admin(auth.uid(), id)` |
 
@@ -75,7 +75,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 

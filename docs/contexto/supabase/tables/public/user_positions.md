@@ -39,9 +39,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_user_positions_position_id | btree | {position_id} | não | sim |  | `CREATE INDEX idx_user_positions_position_id ON public.user_positions USING btree (position_id)` |
-| user_positions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX user_positions_pkey ON public.user_positions USING btree (id)` |
-| user_positions_user_id_position_id_key | btree | {user_id,position_id} | sim | sim |  | `CREATE UNIQUE INDEX user_positions_user_id_position_id_key ON public.user_positions USING btree (user_id, position_id)` |
+| idx_user_positions_position_id | btree | position_id | não | sim |  | `CREATE INDEX idx_user_positions_position_id ON public.user_positions USING btree (position_id)` |
+| user_positions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX user_positions_pkey ON public.user_positions USING btree (id)` |
+| user_positions_user_id_position_id_key | btree | user_id, position_id | sim | sim |  | `CREATE UNIQUE INDEX user_positions_user_id_position_id_key ON public.user_positions USING btree (user_id, position_id)` |
 
 
 ## Policies (RLS)
@@ -52,7 +52,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -62,7 +62,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 
@@ -72,7 +72,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 

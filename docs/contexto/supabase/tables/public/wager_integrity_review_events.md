@@ -43,9 +43,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_wager_integrity_review_events | btree | {review_id,created_at} | não | sim |  | `CREATE INDEX idx_wager_integrity_review_events ON public.wager_integrity_review_events USING btree (review_id, created_at DESC)` |
-| idx_wager_review_events_lookup | btree | {window_days,target_user_id,anomaly_code,created_at} | não | sim |  | `CREATE INDEX idx_wager_review_events_lookup ON public.wager_integrity_review_events USING btree (window_days, target_user_id, anomaly_code, created_at DESC)` |
-| wager_integrity_review_events_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX wager_integrity_review_events_pkey ON public.wager_integrity_review_events USING btree (id)` |
+| idx_wager_integrity_review_events | btree | review_id, created_at | não | sim |  | `CREATE INDEX idx_wager_integrity_review_events ON public.wager_integrity_review_events USING btree (review_id, created_at DESC)` |
+| idx_wager_review_events_lookup | btree | window_days, target_user_id, anomaly_code, created_at | não | sim |  | `CREATE INDEX idx_wager_review_events_lookup ON public.wager_integrity_review_events USING btree (window_days, target_user_id, anomaly_code, created_at DESC)` |
+| wager_integrity_review_events_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX wager_integrity_review_events_pkey ON public.wager_integrity_review_events USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -56,7 +56,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 

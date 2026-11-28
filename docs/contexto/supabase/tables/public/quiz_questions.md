@@ -42,17 +42,17 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.quiz_answers | quiz_answers_question_id_fkey | {question_id} | CASCADE |
-| public.quiz_options | quiz_options_question_id_fkey | {question_id} | CASCADE |
+| public.quiz_answers | quiz_answers_question_id_fkey | question_id | CASCADE |
+| public.quiz_options | quiz_options_question_id_fkey | question_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_quiz_questions_department | btree | {department_id} | não | sim |  | `CREATE INDEX idx_quiz_questions_department ON public.quiz_questions USING btree (department_id)` |
-| idx_quiz_questions_type | btree | {quiz_type} | não | sim |  | `CREATE INDEX idx_quiz_questions_type ON public.quiz_questions USING btree (quiz_type)` |
-| quiz_questions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX quiz_questions_pkey ON public.quiz_questions USING btree (id)` |
+| idx_quiz_questions_department | btree | department_id | não | sim |  | `CREATE INDEX idx_quiz_questions_department ON public.quiz_questions USING btree (department_id)` |
+| idx_quiz_questions_type | btree | quiz_type | não | sim |  | `CREATE INDEX idx_quiz_questions_type ON public.quiz_questions USING btree (quiz_type)` |
+| quiz_questions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX quiz_questions_pkey ON public.quiz_questions USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -63,7 +63,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 
@@ -73,7 +73,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((is_active = true) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 

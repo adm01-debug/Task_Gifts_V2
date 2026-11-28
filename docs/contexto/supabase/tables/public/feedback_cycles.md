@@ -51,19 +51,19 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.feedback_evaluations | feedback_evaluations_cycle_id_fkey | {cycle_id} | CASCADE |
-| public.feedback_questions | feedback_questions_cycle_id_fkey | {cycle_id} | CASCADE |
-| public.feedback_requests | feedback_requests_cycle_id_fkey | {cycle_id} | CASCADE |
-| public.feedback_results | feedback_results_cycle_id_fkey | {cycle_id} | CASCADE |
-| public.user_competency_assessments | user_competency_assessments_feedback_cycle_id_fkey | {feedback_cycle_id} | RESTRICT |
+| public.feedback_evaluations | feedback_evaluations_cycle_id_fkey | cycle_id | CASCADE |
+| public.feedback_questions | feedback_questions_cycle_id_fkey | cycle_id | CASCADE |
+| public.feedback_requests | feedback_requests_cycle_id_fkey | cycle_id | CASCADE |
+| public.feedback_results | feedback_results_cycle_id_fkey | cycle_id | CASCADE |
+| public.user_competency_assessments | user_competency_assessments_feedback_cycle_id_fkey | feedback_cycle_id | RESTRICT |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| feedback_cycles_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX feedback_cycles_pkey ON public.feedback_cycles USING btree (id)` |
-| idx_feedback_cycles_department_id | btree | {department_id} | não | sim |  | `CREATE INDEX idx_feedback_cycles_department_id ON public.feedback_cycles USING btree (department_id)` |
+| feedback_cycles_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX feedback_cycles_pkey ON public.feedback_cycles USING btree (id)` |
+| idx_feedback_cycles_department_id | btree | department_id | não | sim |  | `CREATE INDEX idx_feedback_cycles_department_id ON public.feedback_cycles USING btree (department_id)` |
 
 
 ## Policies (RLS)
@@ -74,7 +74,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((status = ANY (ARRAY['active'::text, 'review'::text, 'completed'::text])) OR (created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 
@@ -84,7 +84,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 

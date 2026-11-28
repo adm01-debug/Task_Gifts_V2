@@ -47,9 +47,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| card_trades_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX card_trades_pkey ON public.card_trades USING btree (id)` |
-| idx_card_trades_proposer | btree | {proposer_id,status,created_at} | não | sim |  | `CREATE INDEX idx_card_trades_proposer ON public.card_trades USING btree (proposer_id, status, created_at DESC)` |
-| idx_card_trades_responder | btree | {responder_id,status,created_at} | não | sim |  | `CREATE INDEX idx_card_trades_responder ON public.card_trades USING btree (responder_id, status, created_at DESC)` |
+| card_trades_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX card_trades_pkey ON public.card_trades USING btree (id)` |
+| idx_card_trades_proposer | btree | proposer_id, status, created_at | não | sim |  | `CREATE INDEX idx_card_trades_proposer ON public.card_trades USING btree (proposer_id, status, created_at DESC)` |
+| idx_card_trades_responder | btree | responder_id, status, created_at | não | sim |  | `CREATE INDEX idx_card_trades_responder ON public.card_trades USING btree (responder_id, status, created_at DESC)` |
 
 
 ## Policies (RLS)
@@ -60,7 +60,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -70,7 +70,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((proposer_id = auth.uid()) OR (responder_id = auth.uid()))` |
 | WITH CHECK |  |
 
@@ -80,7 +80,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((proposer_id = auth.uid()) OR (responder_id = auth.uid()))` |
 | WITH CHECK |  |
 
@@ -90,7 +90,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `(proposer_id = auth.uid())` |
 

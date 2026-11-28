@@ -38,10 +38,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_nr1_map_category | btree | {category_id} | não | sim |  | `CREATE INDEX idx_nr1_map_category ON public.nr1_factor_mappings USING btree (category_id)` |
-| idx_nr1_map_factor | btree | {factor_id} | não | sim |  | `CREATE INDEX idx_nr1_map_factor ON public.nr1_factor_mappings USING btree (factor_id)` |
-| nr1_factor_mappings_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX nr1_factor_mappings_pkey ON public.nr1_factor_mappings USING btree (id)` |
-| nr1_factor_mappings_unique | btree | {category_id,factor_id} | sim | sim |  | `CREATE UNIQUE INDEX nr1_factor_mappings_unique ON public.nr1_factor_mappings USING btree (category_id, factor_id)` |
+| idx_nr1_map_category | btree | category_id | não | sim |  | `CREATE INDEX idx_nr1_map_category ON public.nr1_factor_mappings USING btree (category_id)` |
+| idx_nr1_map_factor | btree | factor_id | não | sim |  | `CREATE INDEX idx_nr1_map_factor ON public.nr1_factor_mappings USING btree (factor_id)` |
+| nr1_factor_mappings_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX nr1_factor_mappings_pkey ON public.nr1_factor_mappings USING btree (id)` |
+| nr1_factor_mappings_unique | btree | category_id, factor_id | sim | sim |  | `CREATE UNIQUE INDEX nr1_factor_mappings_unique ON public.nr1_factor_mappings USING btree (category_id, factor_id)` |
 
 
 ## Policies (RLS)
@@ -52,7 +52,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -62,7 +62,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `true` |
 | WITH CHECK |  |
 

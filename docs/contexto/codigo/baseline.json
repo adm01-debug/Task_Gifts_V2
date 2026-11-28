@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "15c3313acf51f6cb21d679fbc214c3c0c0996c0a",
+  "commit": "9dc5976d6a299250c1ce399801df3d7fb771cf14",
   "branch": "main",
-  "data_commit": "2026-11-28T19:11:14-03:00",
+  "data_commit": "2026-11-28T19:30:58-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "9dc5976",
+    "data": "2026-11-28",
+    "assunto": "fix: contexto.yml fixa IPv4 do banco para o runner alcancar o Postgres (#257)"
+   },
    {
     "sha": "15c3313",
     "data": "2026-11-28",
@@ -126,11 +131,6 @@
     "sha": "485698a",
     "data": "2026-11-28",
     "assunto": "feat(contexto): mapa do banco sem depender de SUPABASE_DB_URL (#230)"
-   },
-   {
-    "sha": "7917a72",
-    "data": "2026-11-27",
-    "assunto": "feat(auditoria): avisos do vigia no outbox certo (#233)"
    }
   ],
   "arquivos_mudados_7d": 312,
@@ -188,12 +188,12 @@
     "mudancas": 10
    },
    {
-    "pasta": "bun.lock",
+    "pasta": ".github/workflows/contexto.yml",
     "mudancas": 9
    },
    {
-    "pasta": ".github/workflows/contexto.yml",
-    "mudancas": 8
+    "pasta": "bun.lock",
+    "mudancas": 9
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -243,7 +243,7 @@
    },
    {
     "arquivo": ".github/workflows/contexto.yml",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 216
+    "commits": 217
    },
    {
     "autor": "dependabot[bot]",

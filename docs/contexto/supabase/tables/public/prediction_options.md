@@ -37,16 +37,16 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.prediction_markets | prediction_markets_winning_option_fk | {winning_option_id} | SET NULL |
-| public.prediction_stakes | prediction_stakes_option_id_fkey | {option_id} | CASCADE |
+| public.prediction_markets | prediction_markets_winning_option_fk | winning_option_id | SET NULL |
+| public.prediction_stakes | prediction_stakes_option_id_fkey | option_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_prediction_options_market | btree | {market_id,sort_order} | não | sim |  | `CREATE INDEX idx_prediction_options_market ON public.prediction_options USING btree (market_id, sort_order)` |
-| prediction_options_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX prediction_options_pkey ON public.prediction_options USING btree (id)` |
+| idx_prediction_options_market | btree | market_id, sort_order | não | sim |  | `CREATE INDEX idx_prediction_options_market ON public.prediction_options USING btree (market_id, sort_order)` |
+| prediction_options_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX prediction_options_pkey ON public.prediction_options USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -57,7 +57,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -67,7 +67,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(EXISTS ( SELECT 1    FROM prediction_markets pm   WHERE ((pm.id = prediction_options.market_id) AND ((pm.status <> 'draft'::text) OR has_role(auth.uid(), 'admin'::app_role)))))` |
 | WITH CHECK |  |
 

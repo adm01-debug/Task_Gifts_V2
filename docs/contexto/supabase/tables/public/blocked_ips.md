@@ -44,11 +44,11 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| blocked_ips_ip_address_key | btree | {ip_address} | sim | sim |  | `CREATE UNIQUE INDEX blocked_ips_ip_address_key ON public.blocked_ips USING btree (ip_address)` |
-| blocked_ips_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX blocked_ips_pkey ON public.blocked_ips USING btree (id)` |
-| idx_blocked_ips_blocked_by | btree | {blocked_by} | não | sim |  | `CREATE INDEX idx_blocked_ips_blocked_by ON public.blocked_ips USING btree (blocked_by)` |
-| idx_blocked_ips_expires | btree | {expires_at} | não | sim | `(expires_at IS NOT NULL)` | `CREATE INDEX idx_blocked_ips_expires ON public.blocked_ips USING btree (expires_at) WHERE (expires_at IS NOT NULL)` |
-| idx_blocked_ips_ip_expires | btree | {ip_address,expires_at} | não | sim |  | `CREATE INDEX idx_blocked_ips_ip_expires ON public.blocked_ips USING btree (ip_address, expires_at)` |
+| blocked_ips_ip_address_key | btree | ip_address | sim | sim |  | `CREATE UNIQUE INDEX blocked_ips_ip_address_key ON public.blocked_ips USING btree (ip_address)` |
+| blocked_ips_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX blocked_ips_pkey ON public.blocked_ips USING btree (id)` |
+| idx_blocked_ips_blocked_by | btree | blocked_by | não | sim |  | `CREATE INDEX idx_blocked_ips_blocked_by ON public.blocked_ips USING btree (blocked_by)` |
+| idx_blocked_ips_expires | btree | expires_at | não | sim | `(expires_at IS NOT NULL)` | `CREATE INDEX idx_blocked_ips_expires ON public.blocked_ips USING btree (expires_at) WHERE (expires_at IS NOT NULL)` |
+| idx_blocked_ips_ip_expires | btree | ip_address, expires_at | não | sim |  | `CREATE INDEX idx_blocked_ips_ip_expires ON public.blocked_ips USING btree (ip_address, expires_at)` |
 
 
 ## Policies (RLS)
@@ -59,7 +59,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 

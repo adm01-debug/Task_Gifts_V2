@@ -48,10 +48,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_lucky_wheel_whatif_snapshots | btree | {current_window_start} | não | sim |  | `CREATE INDEX idx_lucky_wheel_whatif_snapshots ON public.lucky_wheel_whatif_snapshots USING btree (current_window_start DESC)` |
-| idx_lucky_wheel_whatif_window | btree | {current_window_end,created_at} | não | sim |  | `CREATE INDEX idx_lucky_wheel_whatif_window ON public.lucky_wheel_whatif_snapshots USING btree (current_window_end DESC, created_at DESC)` |
-| lucky_wheel_whatif_signature_key | btree | {signature} | sim | sim |  | `CREATE UNIQUE INDEX lucky_wheel_whatif_signature_key ON public.lucky_wheel_whatif_snapshots USING btree (signature)` |
-| lucky_wheel_whatif_snapshots_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX lucky_wheel_whatif_snapshots_pkey ON public.lucky_wheel_whatif_snapshots USING btree (id)` |
+| idx_lucky_wheel_whatif_snapshots | btree | current_window_start | não | sim |  | `CREATE INDEX idx_lucky_wheel_whatif_snapshots ON public.lucky_wheel_whatif_snapshots USING btree (current_window_start DESC)` |
+| idx_lucky_wheel_whatif_window | btree | current_window_end, created_at | não | sim |  | `CREATE INDEX idx_lucky_wheel_whatif_window ON public.lucky_wheel_whatif_snapshots USING btree (current_window_end DESC, created_at DESC)` |
+| lucky_wheel_whatif_signature_key | btree | signature | sim | sim |  | `CREATE UNIQUE INDEX lucky_wheel_whatif_signature_key ON public.lucky_wheel_whatif_snapshots USING btree (signature)` |
+| lucky_wheel_whatif_snapshots_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX lucky_wheel_whatif_snapshots_pkey ON public.lucky_wheel_whatif_snapshots USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -62,7 +62,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 

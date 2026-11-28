@@ -39,8 +39,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| user_two_factor_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX user_two_factor_pkey ON public.user_two_factor USING btree (id)` |
-| user_two_factor_user_id_key | btree | {user_id} | sim | sim |  | `CREATE UNIQUE INDEX user_two_factor_user_id_key ON public.user_two_factor USING btree (user_id)` |
+| user_two_factor_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX user_two_factor_pkey ON public.user_two_factor USING btree (id)` |
+| user_two_factor_user_id_key | btree | user_id | sim | sim |  | `CREATE UNIQUE INDEX user_two_factor_user_id_key ON public.user_two_factor USING btree (user_id)` |
 
 
 ## Policies (RLS)
@@ -51,7 +51,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `(auth.uid() = user_id)` |
 
@@ -61,7 +61,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 
@@ -71,7 +71,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 

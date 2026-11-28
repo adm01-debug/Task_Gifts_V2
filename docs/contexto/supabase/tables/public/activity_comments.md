@@ -35,7 +35,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| activity_comments_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX activity_comments_pkey ON public.activity_comments USING btree (id)` |
+| activity_comments_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX activity_comments_pkey ON public.activity_comments USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -46,7 +46,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(auth.uid() = user_id)` |
 
@@ -56,7 +56,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 
@@ -66,7 +66,7 @@
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 
@@ -76,7 +76,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 

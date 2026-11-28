@@ -45,12 +45,12 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| auction_bids_auction_id_user_id_key | btree | {auction_id,user_id} | sim | sim |  | `CREATE UNIQUE INDEX auction_bids_auction_id_user_id_key ON public.auction_bids USING btree (auction_id, user_id)` |
-| auction_bids_dedupe_key_key | btree | {dedupe_key} | sim | sim |  | `CREATE UNIQUE INDEX auction_bids_dedupe_key_key ON public.auction_bids USING btree (dedupe_key)` |
-| auction_bids_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX auction_bids_pkey ON public.auction_bids USING btree (id)` |
-| idx_auction_bids_auction | btree | {auction_id,created_at} | não | sim |  | `CREATE INDEX idx_auction_bids_auction ON public.auction_bids USING btree (auction_id, created_at DESC)` |
-| idx_auction_bids_auction_amount | btree | {auction_id,amount,created_at} | não | sim |  | `CREATE INDEX idx_auction_bids_auction_amount ON public.auction_bids USING btree (auction_id, amount DESC, created_at)` |
-| idx_auction_bids_dedupe | btree | {auction_id,user_id,dedupe_key} | sim | sim | `(dedupe_key IS NOT NULL)` | `CREATE UNIQUE INDEX idx_auction_bids_dedupe ON public.auction_bids USING btree (auction_id, user_id, dedupe_key) WHERE (dedupe_key IS NOT NULL)` |
+| auction_bids_auction_id_user_id_key | btree | auction_id, user_id | sim | sim |  | `CREATE UNIQUE INDEX auction_bids_auction_id_user_id_key ON public.auction_bids USING btree (auction_id, user_id)` |
+| auction_bids_dedupe_key_key | btree | dedupe_key | sim | sim |  | `CREATE UNIQUE INDEX auction_bids_dedupe_key_key ON public.auction_bids USING btree (dedupe_key)` |
+| auction_bids_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX auction_bids_pkey ON public.auction_bids USING btree (id)` |
+| idx_auction_bids_auction | btree | auction_id, created_at | não | sim |  | `CREATE INDEX idx_auction_bids_auction ON public.auction_bids USING btree (auction_id, created_at DESC)` |
+| idx_auction_bids_auction_amount | btree | auction_id, amount, created_at | não | sim |  | `CREATE INDEX idx_auction_bids_auction_amount ON public.auction_bids USING btree (auction_id, amount DESC, created_at)` |
+| idx_auction_bids_dedupe | btree | auction_id, user_id, dedupe_key | sim | sim | `(dedupe_key IS NOT NULL)` | `CREATE UNIQUE INDEX idx_auction_bids_dedupe ON public.auction_bids USING btree (auction_id, user_id, dedupe_key) WHERE (dedupe_key IS NOT NULL)` |
 
 
 ## Policies (RLS)
@@ -61,7 +61,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -71,7 +71,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK | `(user_id = auth.uid())` |
 

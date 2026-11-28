@@ -59,17 +59,17 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.boss_battle_damage | boss_battle_damage_battle_id_fkey | {battle_id} | CASCADE |
-| public.boss_battle_rewards | boss_battle_rewards_battle_id_fkey | {battle_id} | CASCADE |
+| public.boss_battle_damage | boss_battle_damage_battle_id_fkey | battle_id | CASCADE |
+| public.boss_battle_rewards | boss_battle_rewards_battle_id_fkey | battle_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| boss_battles_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX boss_battles_pkey ON public.boss_battles USING btree (id)` |
-| idx_boss_battles_department | btree | {department_id,status} | não | sim |  | `CREATE INDEX idx_boss_battles_department ON public.boss_battles USING btree (department_id, status)` |
-| idx_boss_battles_status | btree | {status,ends_at} | não | sim |  | `CREATE INDEX idx_boss_battles_status ON public.boss_battles USING btree (status, ends_at DESC)` |
+| boss_battles_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX boss_battles_pkey ON public.boss_battles USING btree (id)` |
+| idx_boss_battles_department | btree | department_id, status | não | sim |  | `CREATE INDEX idx_boss_battles_department ON public.boss_battles USING btree (department_id, status)` |
+| idx_boss_battles_status | btree | status, ends_at | não | sim |  | `CREATE INDEX idx_boss_battles_status ON public.boss_battles USING btree (status, ends_at DESC)` |
 
 
 ## Policies (RLS)
@@ -80,7 +80,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -90,7 +90,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((status <> 'draft'::text) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

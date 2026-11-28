@@ -47,10 +47,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| ai_course_jobs_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX ai_course_jobs_pkey ON public.ai_course_jobs USING btree (id)` |
-| idx_ai_course_jobs_generated_trail_id | btree | {generated_trail_id} | não | sim |  | `CREATE INDEX idx_ai_course_jobs_generated_trail_id ON public.ai_course_jobs USING btree (generated_trail_id)` |
-| idx_ai_course_jobs_status | btree | {status} | não | sim | `(status = ANY (ARRAY['pending'::text, 'processing'::text]))` | `CREATE INDEX idx_ai_course_jobs_status ON public.ai_course_jobs USING btree (status) WHERE (status = ANY (ARRAY['pending'::text, 'processing'::text]))` |
-| idx_ai_course_jobs_user | btree | {user_id,created_at} | não | sim |  | `CREATE INDEX idx_ai_course_jobs_user ON public.ai_course_jobs USING btree (user_id, created_at DESC)` |
+| ai_course_jobs_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX ai_course_jobs_pkey ON public.ai_course_jobs USING btree (id)` |
+| idx_ai_course_jobs_generated_trail_id | btree | generated_trail_id | não | sim |  | `CREATE INDEX idx_ai_course_jobs_generated_trail_id ON public.ai_course_jobs USING btree (generated_trail_id)` |
+| idx_ai_course_jobs_status | btree | status | não | sim | `(status = ANY (ARRAY['pending'::text, 'processing'::text]))` | `CREATE INDEX idx_ai_course_jobs_status ON public.ai_course_jobs USING btree (status) WHERE (status = ANY (ARRAY['pending'::text, 'processing'::text]))` |
+| idx_ai_course_jobs_user | btree | user_id, created_at | não | sim |  | `CREATE INDEX idx_ai_course_jobs_user ON public.ai_course_jobs USING btree (user_id, created_at DESC)` |
 
 
 ## Policies (RLS)
@@ -61,7 +61,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `(auth.uid() = user_id)` |
 
@@ -71,7 +71,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK | `((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role))` |
 
@@ -81,7 +81,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

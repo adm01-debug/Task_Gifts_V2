@@ -46,20 +46,20 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.engagement_answers | engagement_answers_question_id_fkey | {question_id} | CASCADE |
-| public.engagement_question_assignments | engagement_question_assignments_question_id_fkey | {question_id} | CASCADE |
+| public.engagement_answers | engagement_answers_question_id_fkey | question_id | CASCADE |
+| public.engagement_question_assignments | engagement_question_assignments_question_id_fkey | question_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| engagement_question_pool_code_key | btree | {code} | sim | sim |  | `CREATE UNIQUE INDEX engagement_question_pool_code_key ON public.engagement_question_pool USING btree (code)` |
-| engagement_question_pool_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX engagement_question_pool_pkey ON public.engagement_question_pool USING btree (id)` |
-| idx_engagement_question_pool_pillar | btree | {pillar,is_active} | não | sim |  | `CREATE INDEX idx_engagement_question_pool_pillar ON public.engagement_question_pool USING btree (pillar, is_active)` |
-| idx_eqp_active | btree | {is_active} | não | sim | `is_active` | `CREATE INDEX idx_eqp_active ON public.engagement_question_pool USING btree (is_active) WHERE is_active` |
-| idx_eqp_factor | btree | {factor_id} | não | sim |  | `CREATE INDEX idx_eqp_factor ON public.engagement_question_pool USING btree (factor_id)` |
-| idx_eqp_pillar | btree | {pillar} | não | sim |  | `CREATE INDEX idx_eqp_pillar ON public.engagement_question_pool USING btree (pillar)` |
+| engagement_question_pool_code_key | btree | code | sim | sim |  | `CREATE UNIQUE INDEX engagement_question_pool_code_key ON public.engagement_question_pool USING btree (code)` |
+| engagement_question_pool_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX engagement_question_pool_pkey ON public.engagement_question_pool USING btree (id)` |
+| idx_engagement_question_pool_pillar | btree | pillar, is_active | não | sim |  | `CREATE INDEX idx_engagement_question_pool_pillar ON public.engagement_question_pool USING btree (pillar, is_active)` |
+| idx_eqp_active | btree | is_active | não | sim | `is_active` | `CREATE INDEX idx_eqp_active ON public.engagement_question_pool USING btree (is_active) WHERE is_active` |
+| idx_eqp_factor | btree | factor_id | não | sim |  | `CREATE INDEX idx_eqp_factor ON public.engagement_question_pool USING btree (factor_id)` |
+| idx_eqp_pillar | btree | pillar | não | sim |  | `CREATE INDEX idx_eqp_pillar ON public.engagement_question_pool USING btree (pillar)` |
 
 
 ## Policies (RLS)
@@ -70,7 +70,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -80,7 +80,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `true` |
 | WITH CHECK |  |
 

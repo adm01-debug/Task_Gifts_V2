@@ -41,9 +41,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_user_demographic_values_attribute_id | btree | {attribute_id} | não | sim |  | `CREATE INDEX idx_user_demographic_values_attribute_id ON public.user_demographic_values USING btree (attribute_id)` |
-| unique_user_demographic_value | btree | {user_id,attribute_id} | sim | sim |  | `CREATE UNIQUE INDEX unique_user_demographic_value ON public.user_demographic_values USING btree (user_id, attribute_id)` |
-| user_demographic_values_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX user_demographic_values_pkey ON public.user_demographic_values USING btree (id)` |
+| idx_user_demographic_values_attribute_id | btree | attribute_id | não | sim |  | `CREATE INDEX idx_user_demographic_values_attribute_id ON public.user_demographic_values USING btree (attribute_id)` |
+| unique_user_demographic_value | btree | user_id, attribute_id | sim | sim |  | `CREATE UNIQUE INDEX unique_user_demographic_value ON public.user_demographic_values USING btree (user_id, attribute_id)` |
+| user_demographic_values_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX user_demographic_values_pkey ON public.user_demographic_values USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -54,7 +54,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -64,7 +64,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK | `(auth.uid() = user_id)` |
 

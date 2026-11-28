@@ -51,10 +51,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| development_plan_actions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX development_plan_actions_pkey ON public.development_plan_actions USING btree (id)` |
-| idx_development_plan_actions_competency_id | btree | {competency_id} | não | sim |  | `CREATE INDEX idx_development_plan_actions_competency_id ON public.development_plan_actions USING btree (competency_id)` |
-| idx_plan_actions_plan | btree | {plan_id} | não | sim |  | `CREATE INDEX idx_plan_actions_plan ON public.development_plan_actions USING btree (plan_id)` |
-| idx_plan_actions_status | btree | {status} | não | sim |  | `CREATE INDEX idx_plan_actions_status ON public.development_plan_actions USING btree (status)` |
+| development_plan_actions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX development_plan_actions_pkey ON public.development_plan_actions USING btree (id)` |
+| idx_development_plan_actions_competency_id | btree | competency_id | não | sim |  | `CREATE INDEX idx_development_plan_actions_competency_id ON public.development_plan_actions USING btree (competency_id)` |
+| idx_plan_actions_plan | btree | plan_id | não | sim |  | `CREATE INDEX idx_plan_actions_plan ON public.development_plan_actions USING btree (plan_id)` |
+| idx_plan_actions_status | btree | status | não | sim |  | `CREATE INDEX idx_plan_actions_status ON public.development_plan_actions USING btree (status)` |
 
 
 ## Policies (RLS)
@@ -65,7 +65,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -75,7 +75,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(EXISTS ( SELECT 1    FROM development_plans dp   WHERE ((dp.id = development_plan_actions.plan_id) AND ((dp.user_id = auth.uid()) OR (dp.created_by = auth.uid())))))` |
 
@@ -85,7 +85,7 @@
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((EXISTS ( SELECT 1    FROM development_plans dp   WHERE ((dp.id = development_plan_actions.plan_id) AND ((dp.user_id = auth.uid()) OR (dp.created_by = auth.uid()))))) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 
@@ -95,7 +95,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((EXISTS ( SELECT 1    FROM development_plans dp   WHERE ((dp.id = development_plan_actions.plan_id) AND ((dp.user_id = auth.uid()) OR (dp.created_by = auth.uid()))))) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 
@@ -105,7 +105,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM development_plans dp   WHERE ((dp.id = development_plan_actions.plan_id) AND ((dp.user_id = auth.uid()) OR (dp.created_by = auth.uid())))))` |
 | WITH CHECK |  |
 

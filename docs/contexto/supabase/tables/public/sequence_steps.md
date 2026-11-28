@@ -39,9 +39,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_sequence_steps_procedure | btree | {procedure_id,position} | não | sim |  | `CREATE INDEX idx_sequence_steps_procedure ON public.sequence_steps USING btree (procedure_id, "position")` |
-| sequence_steps_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX sequence_steps_pkey ON public.sequence_steps USING btree (id)` |
-| sequence_steps_procedure_id_position_key | btree | {procedure_id,position} | sim | sim |  | `CREATE UNIQUE INDEX sequence_steps_procedure_id_position_key ON public.sequence_steps USING btree (procedure_id, "position")` |
+| idx_sequence_steps_procedure | btree | procedure_id, position | não | sim |  | `CREATE INDEX idx_sequence_steps_procedure ON public.sequence_steps USING btree (procedure_id, "position")` |
+| sequence_steps_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX sequence_steps_pkey ON public.sequence_steps USING btree (id)` |
+| sequence_steps_procedure_id_position_key | btree | procedure_id, position | sim | sim |  | `CREATE UNIQUE INDEX sequence_steps_procedure_id_position_key ON public.sequence_steps USING btree (procedure_id, "position")` |
 
 
 ## Policies (RLS)
@@ -52,7 +52,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -62,7 +62,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `true` |
 | WITH CHECK |  |
 

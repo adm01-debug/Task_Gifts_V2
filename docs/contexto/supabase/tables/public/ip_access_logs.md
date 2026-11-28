@@ -38,8 +38,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_ip_access_logs_user_id | btree | {user_id} | não | sim |  | `CREATE INDEX idx_ip_access_logs_user_id ON public.ip_access_logs USING btree (user_id)` |
-| ip_access_logs_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX ip_access_logs_pkey ON public.ip_access_logs USING btree (id)` |
+| idx_ip_access_logs_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_ip_access_logs_user_id ON public.ip_access_logs USING btree (user_id)` |
+| ip_access_logs_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX ip_access_logs_pkey ON public.ip_access_logs USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -50,7 +50,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 

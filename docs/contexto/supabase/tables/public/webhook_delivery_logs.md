@@ -42,8 +42,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_webhook_delivery_logs_subscription_created | btree | {subscription_id,created_at} | não | sim |  | `CREATE INDEX idx_webhook_delivery_logs_subscription_created ON public.webhook_delivery_logs USING btree (subscription_id, created_at DESC)` |
-| webhook_delivery_logs_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX webhook_delivery_logs_pkey ON public.webhook_delivery_logs USING btree (id)` |
+| idx_webhook_delivery_logs_subscription_created | btree | subscription_id, created_at | não | sim |  | `CREATE INDEX idx_webhook_delivery_logs_subscription_created ON public.webhook_delivery_logs USING btree (subscription_id, created_at DESC)` |
+| webhook_delivery_logs_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX webhook_delivery_logs_pkey ON public.webhook_delivery_logs USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -54,7 +54,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 

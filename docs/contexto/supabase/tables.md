@@ -1,7 +1,5 @@
 # Tabelas
 
-> ⚠️ Seção `tables` não pôde ser atualizada nesta coleta (ver errors.md); mostrando a versão anterior.
-
 Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, índices, RLS/policies, triggers, grants). Métricas de volume em `stats.md`.
 
 | tabela | tipo | RLS | policies | colunas | realtime | comentário |
@@ -83,6 +81,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.development_plan_actions](tables/public/development_plan_actions.md) | table | sim | 5 | 16 | não |  |
 | [public.development_plans](tables/public/development_plans.md) | table | sim | 5 | 13 | não |  |
 | [public.direct_duels](tables/public/direct_duels.md) | table | sim | 3 | 17 | não |  |
+| [public.economy_grants](tables/public/economy_grants.md) | table | sim | 1 | 7 | não |  |
 | [public.engagement_action_playbooks](tables/public/engagement_action_playbooks.md) | table | sim | 2 | 11 | não |  |
 | [public.engagement_answers](tables/public/engagement_answers.md) | table | sim | 4 | 11 | não |  |
 | [public.engagement_cycles](tables/public/engagement_cycles.md) | table | sim | 2 | 10 | não |  |

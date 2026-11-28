@@ -35,9 +35,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| ai_coach_messages_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX ai_coach_messages_pkey ON public.ai_coach_messages USING btree (id)` |
-| idx_ai_coach_messages_created_at | btree | {user_id,created_at} | não | sim |  | `CREATE INDEX idx_ai_coach_messages_created_at ON public.ai_coach_messages USING btree (user_id, created_at DESC)` |
-| idx_ai_coach_messages_user_id | btree | {user_id} | não | sim |  | `CREATE INDEX idx_ai_coach_messages_user_id ON public.ai_coach_messages USING btree (user_id)` |
+| ai_coach_messages_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX ai_coach_messages_pkey ON public.ai_coach_messages USING btree (id)` |
+| idx_ai_coach_messages_created_at | btree | user_id, created_at | não | sim |  | `CREATE INDEX idx_ai_coach_messages_created_at ON public.ai_coach_messages USING btree (user_id, created_at DESC)` |
+| idx_ai_coach_messages_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_ai_coach_messages_user_id ON public.ai_coach_messages USING btree (user_id)` |
 
 
 ## Policies (RLS)
@@ -48,7 +48,7 @@
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 
@@ -58,7 +58,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(auth.uid() = user_id)` |
 
@@ -68,7 +68,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 

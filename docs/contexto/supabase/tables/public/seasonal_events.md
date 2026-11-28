@@ -41,14 +41,14 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.seasonal_challenges | seasonal_challenges_event_id_fkey | {event_id} | CASCADE |
+| public.seasonal_challenges | seasonal_challenges_event_id_fkey | event_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| seasonal_events_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX seasonal_events_pkey ON public.seasonal_events USING btree (id)` |
+| seasonal_events_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX seasonal_events_pkey ON public.seasonal_events USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -59,7 +59,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -69,7 +69,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((is_active = true) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

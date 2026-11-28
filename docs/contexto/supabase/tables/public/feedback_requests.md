@@ -41,15 +41,15 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.feedback_responses | feedback_responses_request_id_fkey | {request_id} | CASCADE |
+| public.feedback_responses | feedback_responses_request_id_fkey | request_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| feedback_requests_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX feedback_requests_pkey ON public.feedback_requests USING btree (id)` |
-| idx_feedback_requests_cycle_id | btree | {cycle_id} | não | sim |  | `CREATE INDEX idx_feedback_requests_cycle_id ON public.feedback_requests USING btree (cycle_id)` |
+| feedback_requests_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX feedback_requests_pkey ON public.feedback_requests USING btree (id)` |
+| idx_feedback_requests_cycle_id | btree | cycle_id | não | sim |  | `CREATE INDEX idx_feedback_requests_cycle_id ON public.feedback_requests USING btree (cycle_id)` |
 
 
 ## Policies (RLS)
@@ -60,7 +60,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -70,7 +70,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 
@@ -80,7 +80,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(from_user_id = auth.uid())` |
 | WITH CHECK |  |
 
@@ -90,7 +90,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((from_user_id = auth.uid()) OR (to_user_id = auth.uid()))` |
 | WITH CHECK |  |
 

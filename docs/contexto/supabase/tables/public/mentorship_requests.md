@@ -39,7 +39,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| mentorship_requests_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX mentorship_requests_pkey ON public.mentorship_requests USING btree (id)` |
+| mentorship_requests_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX mentorship_requests_pkey ON public.mentorship_requests USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -50,7 +50,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(auth.uid() = requester_id)` |
 
@@ -60,7 +60,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((auth.uid() = target_id) OR (auth.uid() = requester_id))` |
 | WITH CHECK |  |
 
@@ -70,7 +70,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((auth.uid() = requester_id) OR (auth.uid() = target_id))` |
 | WITH CHECK |  |
 

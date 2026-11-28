@@ -40,9 +40,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_position_competencies_competency_id | btree | {competency_id} | não | sim |  | `CREATE INDEX idx_position_competencies_competency_id ON public.position_competencies USING btree (competency_id)` |
-| idx_position_competencies_position_id | btree | {position_id} | não | sim |  | `CREATE INDEX idx_position_competencies_position_id ON public.position_competencies USING btree (position_id)` |
-| position_competencies_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX position_competencies_pkey ON public.position_competencies USING btree (id)` |
+| idx_position_competencies_competency_id | btree | competency_id | não | sim |  | `CREATE INDEX idx_position_competencies_competency_id ON public.position_competencies USING btree (competency_id)` |
+| idx_position_competencies_position_id | btree | position_id | não | sim |  | `CREATE INDEX idx_position_competencies_position_id ON public.position_competencies USING btree (position_id)` |
+| position_competencies_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX position_competencies_pkey ON public.position_competencies USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -53,7 +53,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -63,7 +63,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 

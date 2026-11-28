@@ -45,19 +45,19 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.user_avatar_config | user_avatar_config_selected_accessory_fkey | {selected_accessory} | SET NULL |
-| public.user_avatar_config | user_avatar_config_selected_background_fkey | {selected_background} | SET NULL |
-| public.user_avatar_config | user_avatar_config_selected_badge_style_fkey | {selected_badge_style} | SET NULL |
-| public.user_avatar_config | user_avatar_config_selected_effect_fkey | {selected_effect} | SET NULL |
-| public.user_avatar_config | user_avatar_config_selected_frame_fkey | {selected_frame} | SET NULL |
-| public.user_avatar_items | user_avatar_items_item_id_fkey | {item_id} | CASCADE |
+| public.user_avatar_config | user_avatar_config_selected_accessory_fkey | selected_accessory | SET NULL |
+| public.user_avatar_config | user_avatar_config_selected_background_fkey | selected_background | SET NULL |
+| public.user_avatar_config | user_avatar_config_selected_badge_style_fkey | selected_badge_style | SET NULL |
+| public.user_avatar_config | user_avatar_config_selected_effect_fkey | selected_effect | SET NULL |
+| public.user_avatar_config | user_avatar_config_selected_frame_fkey | selected_frame | SET NULL |
+| public.user_avatar_items | user_avatar_items_item_id_fkey | item_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| avatar_items_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX avatar_items_pkey ON public.avatar_items USING btree (id)` |
+| avatar_items_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX avatar_items_pkey ON public.avatar_items USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -68,7 +68,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -78,7 +78,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((is_active = true) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

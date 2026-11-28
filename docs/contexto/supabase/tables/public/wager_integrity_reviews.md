@@ -46,17 +46,17 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.wager_integrity_review_events | wager_integrity_review_events_review_id_fkey | {review_id} | CASCADE |
+| public.wager_integrity_review_events | wager_integrity_review_events_review_id_fkey | review_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_wager_integrity_reviews_lookup | btree | {window_days,status,updated_at} | não | sim |  | `CREATE INDEX idx_wager_integrity_reviews_lookup ON public.wager_integrity_reviews USING btree (window_days, status, updated_at DESC)` |
-| idx_wager_integrity_reviews_user | btree | {target_user_id,status} | não | sim |  | `CREATE INDEX idx_wager_integrity_reviews_user ON public.wager_integrity_reviews USING btree (target_user_id, status)` |
-| wager_integrity_reviews_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX wager_integrity_reviews_pkey ON public.wager_integrity_reviews USING btree (id)` |
-| wager_integrity_reviews_unique | btree | {target_user_id,anomaly_code,window_days} | sim | sim |  | `CREATE UNIQUE INDEX wager_integrity_reviews_unique ON public.wager_integrity_reviews USING btree (target_user_id, anomaly_code, window_days)` |
+| idx_wager_integrity_reviews_lookup | btree | window_days, status, updated_at | não | sim |  | `CREATE INDEX idx_wager_integrity_reviews_lookup ON public.wager_integrity_reviews USING btree (window_days, status, updated_at DESC)` |
+| idx_wager_integrity_reviews_user | btree | target_user_id, status | não | sim |  | `CREATE INDEX idx_wager_integrity_reviews_user ON public.wager_integrity_reviews USING btree (target_user_id, status)` |
+| wager_integrity_reviews_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX wager_integrity_reviews_pkey ON public.wager_integrity_reviews USING btree (id)` |
+| wager_integrity_reviews_unique | btree | target_user_id, anomaly_code, window_days | sim | sim |  | `CREATE UNIQUE INDEX wager_integrity_reviews_unique ON public.wager_integrity_reviews USING btree (target_user_id, anomaly_code, window_days)` |
 
 
 ## Policies (RLS)
@@ -67,7 +67,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 
@@ -77,7 +77,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 

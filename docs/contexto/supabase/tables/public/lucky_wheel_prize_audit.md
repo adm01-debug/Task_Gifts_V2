@@ -39,9 +39,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_lucky_wheel_prize_audit_prize | btree | {prize_id,changed_at} | não | sim |  | `CREATE INDEX idx_lucky_wheel_prize_audit_prize ON public.lucky_wheel_prize_audit USING btree (prize_id, changed_at DESC)` |
-| lucky_wheel_prize_audit_changed_at_idx | btree | {changed_at} | não | sim |  | `CREATE INDEX lucky_wheel_prize_audit_changed_at_idx ON public.lucky_wheel_prize_audit USING btree (changed_at DESC)` |
-| lucky_wheel_prize_audit_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX lucky_wheel_prize_audit_pkey ON public.lucky_wheel_prize_audit USING btree (id)` |
+| idx_lucky_wheel_prize_audit_prize | btree | prize_id, changed_at | não | sim |  | `CREATE INDEX idx_lucky_wheel_prize_audit_prize ON public.lucky_wheel_prize_audit USING btree (prize_id, changed_at DESC)` |
+| lucky_wheel_prize_audit_changed_at_idx | btree | changed_at | não | sim |  | `CREATE INDEX lucky_wheel_prize_audit_changed_at_idx ON public.lucky_wheel_prize_audit USING btree (changed_at DESC)` |
+| lucky_wheel_prize_audit_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX lucky_wheel_prize_audit_pkey ON public.lucky_wheel_prize_audit USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -52,7 +52,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 

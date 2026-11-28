@@ -43,9 +43,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| boss_win_rate_goals_department_key | btree | {department_id} | sim | sim | `(department_id IS NOT NULL)` | `CREATE UNIQUE INDEX boss_win_rate_goals_department_key ON public.boss_win_rate_goals USING btree (department_id) WHERE (department_id IS NOT NULL)` |
-| boss_win_rate_goals_global_key | btree | {} | sim | sim | `(department_id IS NULL)` | `CREATE UNIQUE INDEX boss_win_rate_goals_global_key ON public.boss_win_rate_goals USING btree (((department_id IS NULL))) WHERE (department_id IS NULL)` |
-| boss_win_rate_goals_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX boss_win_rate_goals_pkey ON public.boss_win_rate_goals USING btree (id)` |
+| boss_win_rate_goals_department_key | btree | department_id | sim | sim | `(department_id IS NOT NULL)` | `CREATE UNIQUE INDEX boss_win_rate_goals_department_key ON public.boss_win_rate_goals USING btree (department_id) WHERE (department_id IS NOT NULL)` |
+| boss_win_rate_goals_global_key | btree |  | sim | sim | `(department_id IS NULL)` | `CREATE UNIQUE INDEX boss_win_rate_goals_global_key ON public.boss_win_rate_goals USING btree (((department_id IS NULL))) WHERE (department_id IS NULL)` |
+| boss_win_rate_goals_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX boss_win_rate_goals_pkey ON public.boss_win_rate_goals USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -56,7 +56,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 
@@ -66,7 +66,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `true` |
 | WITH CHECK |  |
 

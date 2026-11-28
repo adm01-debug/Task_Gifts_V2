@@ -51,11 +51,11 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_scratch_cards_user_status | btree | {user_id,status} | não | sim |  | `CREATE INDEX idx_scratch_cards_user_status ON public.scratch_cards USING btree (user_id, status)` |
-| scratch_cards_dedupe_key_unique | btree | {dedupe_key} | sim | sim |  | `CREATE UNIQUE INDEX scratch_cards_dedupe_key_unique ON public.scratch_cards USING btree (dedupe_key)` |
-| scratch_cards_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX scratch_cards_pkey ON public.scratch_cards USING btree (id)` |
-| scratch_cards_user_dedupe_uidx | btree | {user_id,dedupe_key} | sim | sim |  | `CREATE UNIQUE INDEX scratch_cards_user_dedupe_uidx ON public.scratch_cards USING btree (user_id, dedupe_key)` |
-| scratch_cards_user_status_idx | btree | {user_id,status,created_at} | não | sim |  | `CREATE INDEX scratch_cards_user_status_idx ON public.scratch_cards USING btree (user_id, status, created_at DESC)` |
+| idx_scratch_cards_user_status | btree | user_id, status | não | sim |  | `CREATE INDEX idx_scratch_cards_user_status ON public.scratch_cards USING btree (user_id, status)` |
+| scratch_cards_dedupe_key_unique | btree | dedupe_key | sim | sim |  | `CREATE UNIQUE INDEX scratch_cards_dedupe_key_unique ON public.scratch_cards USING btree (dedupe_key)` |
+| scratch_cards_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX scratch_cards_pkey ON public.scratch_cards USING btree (id)` |
+| scratch_cards_user_dedupe_uidx | btree | user_id, dedupe_key | sim | sim |  | `CREATE UNIQUE INDEX scratch_cards_user_dedupe_uidx ON public.scratch_cards USING btree (user_id, dedupe_key)` |
+| scratch_cards_user_status_idx | btree | user_id, status, created_at | não | sim |  | `CREATE INDEX scratch_cards_user_status_idx ON public.scratch_cards USING btree (user_id, status, created_at DESC)` |
 
 
 ## Policies (RLS)
@@ -66,7 +66,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -76,7 +76,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `(user_id = auth.uid())` |
 
@@ -86,7 +86,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK |  |
 
@@ -96,7 +96,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((user_id = auth.uid()) AND (status = 'pending'::text))` |
 | WITH CHECK |  |
 

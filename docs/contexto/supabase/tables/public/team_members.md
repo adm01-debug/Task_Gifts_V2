@@ -37,9 +37,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_team_members_department_id | btree | {department_id} | não | sim |  | `CREATE INDEX idx_team_members_department_id ON public.team_members USING btree (department_id)` |
-| team_members_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX team_members_pkey ON public.team_members USING btree (id)` |
-| team_members_user_id_department_id_key | btree | {user_id,department_id} | sim | sim |  | `CREATE UNIQUE INDEX team_members_user_id_department_id_key ON public.team_members USING btree (user_id, department_id)` |
+| idx_team_members_department_id | btree | department_id | não | sim |  | `CREATE INDEX idx_team_members_department_id ON public.team_members USING btree (department_id)` |
+| team_members_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX team_members_pkey ON public.team_members USING btree (id)` |
+| team_members_user_id_department_id_key | btree | user_id, department_id | sim | sim |  | `CREATE UNIQUE INDEX team_members_user_id_department_id_key ON public.team_members USING btree (user_id, department_id)` |
 
 
 ## Policies (RLS)
@@ -50,7 +50,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -60,7 +60,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((auth.uid() = user_id) OR is_department_manager(auth.uid(), department_id) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 
@@ -70,7 +70,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 

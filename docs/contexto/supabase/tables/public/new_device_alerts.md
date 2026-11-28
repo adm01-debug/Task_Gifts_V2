@@ -38,10 +38,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_new_device_alerts_device_id | btree | {device_id} | não | sim |  | `CREATE INDEX idx_new_device_alerts_device_id ON public.new_device_alerts USING btree (device_id)` |
-| idx_new_device_alerts_unread | btree | {user_id,is_read} | não | sim | `(is_read = false)` | `CREATE INDEX idx_new_device_alerts_unread ON public.new_device_alerts USING btree (user_id, is_read) WHERE (is_read = false)` |
-| idx_new_device_alerts_user_id | btree | {user_id} | não | sim |  | `CREATE INDEX idx_new_device_alerts_user_id ON public.new_device_alerts USING btree (user_id)` |
-| new_device_alerts_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX new_device_alerts_pkey ON public.new_device_alerts USING btree (id)` |
+| idx_new_device_alerts_device_id | btree | device_id | não | sim |  | `CREATE INDEX idx_new_device_alerts_device_id ON public.new_device_alerts USING btree (device_id)` |
+| idx_new_device_alerts_unread | btree | user_id, is_read | não | sim | `(is_read = false)` | `CREATE INDEX idx_new_device_alerts_unread ON public.new_device_alerts USING btree (user_id, is_read) WHERE (is_read = false)` |
+| idx_new_device_alerts_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_new_device_alerts_user_id ON public.new_device_alerts USING btree (user_id)` |
+| new_device_alerts_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX new_device_alerts_pkey ON public.new_device_alerts USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -52,7 +52,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `(user_id = auth.uid())` |
 
@@ -62,7 +62,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 
@@ -72,7 +72,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 

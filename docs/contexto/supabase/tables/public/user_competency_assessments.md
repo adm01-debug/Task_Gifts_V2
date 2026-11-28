@@ -43,9 +43,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_user_competency_assessments_competency_id | btree | {competency_id} | não | sim |  | `CREATE INDEX idx_user_competency_assessments_competency_id ON public.user_competency_assessments USING btree (competency_id)` |
-| idx_user_competency_assessments_feedback_cycle_id | btree | {feedback_cycle_id} | não | sim |  | `CREATE INDEX idx_user_competency_assessments_feedback_cycle_id ON public.user_competency_assessments USING btree (feedback_cycle_id)` |
-| user_competency_assessments_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX user_competency_assessments_pkey ON public.user_competency_assessments USING btree (id)` |
+| idx_user_competency_assessments_competency_id | btree | competency_id | não | sim |  | `CREATE INDEX idx_user_competency_assessments_competency_id ON public.user_competency_assessments USING btree (competency_id)` |
+| idx_user_competency_assessments_feedback_cycle_id | btree | feedback_cycle_id | não | sim |  | `CREATE INDEX idx_user_competency_assessments_feedback_cycle_id ON public.user_competency_assessments USING btree (feedback_cycle_id)` |
+| user_competency_assessments_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX user_competency_assessments_pkey ON public.user_competency_assessments USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -56,7 +56,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `(assessor_id = auth.uid())` |
 
@@ -66,7 +66,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((auth.uid() = user_id) OR (auth.uid() = assessor_id))` |
 | WITH CHECK |  |
 

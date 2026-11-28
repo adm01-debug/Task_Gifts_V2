@@ -39,8 +39,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| action_plan_updates_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX action_plan_updates_pkey ON public.action_plan_updates USING btree (id)` |
-| idx_action_plan_updates_plan_id | btree | {plan_id} | não | sim |  | `CREATE INDEX idx_action_plan_updates_plan_id ON public.action_plan_updates USING btree (plan_id)` |
+| action_plan_updates_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX action_plan_updates_pkey ON public.action_plan_updates USING btree (id)` |
+| idx_action_plan_updates_plan_id | btree | plan_id | não | sim |  | `CREATE INDEX idx_action_plan_updates_plan_id ON public.action_plan_updates USING btree (plan_id)` |
 
 
 ## Policies (RLS)
@@ -51,7 +51,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(auth.uid() = user_id)` |
 
@@ -61,7 +61,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM action_plans ap   WHERE ((ap.id = action_plan_updates.plan_id) AND ((ap.owner_id = auth.uid()) OR (ap.reviewer_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)))))` |
 | WITH CHECK |  |
 

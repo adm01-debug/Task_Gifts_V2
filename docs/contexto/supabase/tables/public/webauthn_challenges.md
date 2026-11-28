@@ -37,9 +37,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_webauthn_challenges_challenge | btree | {challenge} | não | sim |  | `CREATE INDEX idx_webauthn_challenges_challenge ON public.webauthn_challenges USING btree (challenge)` |
-| idx_webauthn_challenges_user_id | btree | {user_id} | não | sim |  | `CREATE INDEX idx_webauthn_challenges_user_id ON public.webauthn_challenges USING btree (user_id)` |
-| webauthn_challenges_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX webauthn_challenges_pkey ON public.webauthn_challenges USING btree (id)` |
+| idx_webauthn_challenges_challenge | btree | challenge | não | sim |  | `CREATE INDEX idx_webauthn_challenges_challenge ON public.webauthn_challenges USING btree (challenge)` |
+| idx_webauthn_challenges_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_webauthn_challenges_user_id ON public.webauthn_challenges USING btree (user_id)` |
+| webauthn_challenges_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX webauthn_challenges_pkey ON public.webauthn_challenges USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -50,7 +50,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK | `(auth.uid() = user_id)` |
 

@@ -38,10 +38,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| campaign_team_members_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX campaign_team_members_pkey ON public.campaign_team_members USING btree (id)` |
-| campaign_team_members_unique_per_campaign | btree | {campaign_id,user_id} | sim | sim |  | `CREATE UNIQUE INDEX campaign_team_members_unique_per_campaign ON public.campaign_team_members USING btree (campaign_id, user_id)` |
-| idx_campaign_team_members_team | btree | {team_id} | não | sim |  | `CREATE INDEX idx_campaign_team_members_team ON public.campaign_team_members USING btree (team_id)` |
-| idx_campaign_team_members_user | btree | {campaign_id,user_id} | não | sim |  | `CREATE INDEX idx_campaign_team_members_user ON public.campaign_team_members USING btree (campaign_id, user_id)` |
+| campaign_team_members_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX campaign_team_members_pkey ON public.campaign_team_members USING btree (id)` |
+| campaign_team_members_unique_per_campaign | btree | campaign_id, user_id | sim | sim |  | `CREATE UNIQUE INDEX campaign_team_members_unique_per_campaign ON public.campaign_team_members USING btree (campaign_id, user_id)` |
+| idx_campaign_team_members_team | btree | team_id | não | sim |  | `CREATE INDEX idx_campaign_team_members_team ON public.campaign_team_members USING btree (team_id)` |
+| idx_campaign_team_members_user | btree | campaign_id, user_id | não | sim |  | `CREATE INDEX idx_campaign_team_members_user ON public.campaign_team_members USING btree (campaign_id, user_id)` |
 
 
 ## Policies (RLS)
@@ -52,7 +52,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -62,7 +62,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `true` |
 | WITH CHECK |  |
 

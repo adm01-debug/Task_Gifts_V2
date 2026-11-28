@@ -45,10 +45,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_user_certifications_certification_id | btree | {certification_id} | não | sim |  | `CREATE INDEX idx_user_certifications_certification_id ON public.user_certifications USING btree (certification_id)` |
-| user_certifications_certificate_code_key | btree | {certificate_code} | sim | sim |  | `CREATE UNIQUE INDEX user_certifications_certificate_code_key ON public.user_certifications USING btree (certificate_code)` |
-| user_certifications_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX user_certifications_pkey ON public.user_certifications USING btree (id)` |
-| user_certifications_user_id_certification_id_key | btree | {user_id,certification_id} | sim | sim |  | `CREATE UNIQUE INDEX user_certifications_user_id_certification_id_key ON public.user_certifications USING btree (user_id, certification_id)` |
+| idx_user_certifications_certification_id | btree | certification_id | não | sim |  | `CREATE INDEX idx_user_certifications_certification_id ON public.user_certifications USING btree (certification_id)` |
+| user_certifications_certificate_code_key | btree | certificate_code | sim | sim |  | `CREATE UNIQUE INDEX user_certifications_certificate_code_key ON public.user_certifications USING btree (certificate_code)` |
+| user_certifications_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX user_certifications_pkey ON public.user_certifications USING btree (id)` |
+| user_certifications_user_id_certification_id_key | btree | user_id, certification_id | sim | sim |  | `CREATE UNIQUE INDEX user_certifications_user_id_certification_id_key ON public.user_certifications USING btree (user_id, certification_id)` |
 
 
 ## Policies (RLS)
@@ -59,7 +59,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
 
@@ -69,7 +69,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 
@@ -79,7 +79,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 
@@ -89,7 +89,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 

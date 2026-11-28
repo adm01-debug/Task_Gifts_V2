@@ -44,8 +44,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_push_outbox_health_snapshots | btree | {created_at} | não | sim |  | `CREATE INDEX idx_push_outbox_health_snapshots ON public.push_outbox_health_snapshots USING btree (created_at DESC)` |
-| push_outbox_health_snapshots_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX push_outbox_health_snapshots_pkey ON public.push_outbox_health_snapshots USING btree (id)` |
+| idx_push_outbox_health_snapshots | btree | created_at | não | sim |  | `CREATE INDEX idx_push_outbox_health_snapshots ON public.push_outbox_health_snapshots USING btree (created_at DESC)` |
+| push_outbox_health_snapshots_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX push_outbox_health_snapshots_pkey ON public.push_outbox_health_snapshots USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -56,7 +56,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 

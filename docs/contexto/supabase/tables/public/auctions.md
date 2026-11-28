@@ -53,17 +53,17 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.auction_admin_events | auction_admin_events_auction_id_fkey | {auction_id} | SET NULL |
-| public.auction_bids | auction_bids_auction_id_fkey | {auction_id} | CASCADE |
+| public.auction_admin_events | auction_admin_events_auction_id_fkey | auction_id | SET NULL |
+| public.auction_bids | auction_bids_auction_id_fkey | auction_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| auctions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX auctions_pkey ON public.auctions USING btree (id)` |
-| idx_auctions_reward | btree | {reward_id} | não | sim |  | `CREATE INDEX idx_auctions_reward ON public.auctions USING btree (reward_id)` |
-| idx_auctions_status_ends | btree | {status,ends_at} | não | sim |  | `CREATE INDEX idx_auctions_status_ends ON public.auctions USING btree (status, ends_at DESC)` |
+| auctions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX auctions_pkey ON public.auctions USING btree (id)` |
+| idx_auctions_reward | btree | reward_id | não | sim |  | `CREATE INDEX idx_auctions_reward ON public.auctions USING btree (reward_id)` |
+| idx_auctions_status_ends | btree | status, ends_at | não | sim |  | `CREATE INDEX idx_auctions_status_ends ON public.auctions USING btree (status, ends_at DESC)` |
 
 
 ## Policies (RLS)
@@ -74,7 +74,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -84,7 +84,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((status <> 'draft'::text) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

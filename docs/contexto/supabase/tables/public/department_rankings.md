@@ -42,8 +42,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| department_rankings_department_id_user_id_period_type_perio_key | btree | {department_id,user_id,period_type,period_start} | sim | sim |  | `CREATE UNIQUE INDEX department_rankings_department_id_user_id_period_type_perio_key ON public.department_rankings USING btree (department_id, user_id, period_type, period_start)` |
-| department_rankings_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX department_rankings_pkey ON public.department_rankings USING btree (id)` |
+| department_rankings_department_id_user_id_period_type_perio_key | btree | department_id, user_id, period_type, period_start | sim | sim |  | `CREATE UNIQUE INDEX department_rankings_department_id_user_id_period_type_perio_key ON public.department_rankings USING btree (department_id, user_id, period_type, period_start)` |
+| department_rankings_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX department_rankings_pkey ON public.department_rankings USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -54,7 +54,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 
@@ -64,7 +64,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 

@@ -46,16 +46,16 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.lucky_wheel_prize_audit | lucky_wheel_prize_audit_prize_id_fkey | {prize_id} | SET NULL |
-| public.lucky_wheel_spins | lucky_wheel_spins_prize_id_fkey | {prize_id} | SET NULL |
+| public.lucky_wheel_prize_audit | lucky_wheel_prize_audit_prize_id_fkey | prize_id | SET NULL |
+| public.lucky_wheel_spins | lucky_wheel_spins_prize_id_fkey | prize_id | SET NULL |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| lucky_wheel_prizes_active_idx | btree | {is_active} | não | sim | `is_active` | `CREATE INDEX lucky_wheel_prizes_active_idx ON public.lucky_wheel_prizes USING btree (is_active) WHERE is_active` |
-| lucky_wheel_prizes_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX lucky_wheel_prizes_pkey ON public.lucky_wheel_prizes USING btree (id)` |
+| lucky_wheel_prizes_active_idx | btree | is_active | não | sim | `is_active` | `CREATE INDEX lucky_wheel_prizes_active_idx ON public.lucky_wheel_prizes USING btree (is_active) WHERE is_active` |
+| lucky_wheel_prizes_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX lucky_wheel_prizes_pkey ON public.lucky_wheel_prizes USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -66,7 +66,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -76,7 +76,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((is_active = true) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

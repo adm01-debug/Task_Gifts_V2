@@ -54,8 +54,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| action_plan_items_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX action_plan_items_pkey ON public.action_plan_items USING btree (id)` |
-| idx_action_plan_items_plan | btree | {plan_id} | não | sim |  | `CREATE INDEX idx_action_plan_items_plan ON public.action_plan_items USING btree (plan_id)` |
+| action_plan_items_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX action_plan_items_pkey ON public.action_plan_items USING btree (id)` |
+| idx_action_plan_items_plan | btree | plan_id | não | sim |  | `CREATE INDEX idx_action_plan_items_plan ON public.action_plan_items USING btree (plan_id)` |
 
 
 ## Policies (RLS)
@@ -66,7 +66,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM action_plans ap   WHERE ((ap.id = action_plan_items.plan_id) AND ((ap.owner_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))` |
 | WITH CHECK |  |
 
@@ -76,7 +76,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM action_plans ap   WHERE ((ap.id = action_plan_items.plan_id) AND ((ap.owner_id = auth.uid()) OR (ap.reviewer_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)))))` |
 | WITH CHECK |  |
 

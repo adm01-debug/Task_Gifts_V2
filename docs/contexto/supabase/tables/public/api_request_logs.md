@@ -41,8 +41,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| api_request_logs_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX api_request_logs_pkey ON public.api_request_logs USING btree (id)` |
-| idx_api_request_logs_api_key_id | btree | {api_key_id} | não | sim |  | `CREATE INDEX idx_api_request_logs_api_key_id ON public.api_request_logs USING btree (api_key_id)` |
+| api_request_logs_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX api_request_logs_pkey ON public.api_request_logs USING btree (id)` |
+| idx_api_request_logs_api_key_id | btree | api_key_id | não | sim |  | `CREATE INDEX idx_api_request_logs_api_key_id ON public.api_request_logs USING btree (api_key_id)` |
 
 
 ## Policies (RLS)
@@ -53,7 +53,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 

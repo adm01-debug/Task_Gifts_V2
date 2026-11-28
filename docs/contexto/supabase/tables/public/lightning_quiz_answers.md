@@ -44,10 +44,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_lightning_quiz_answers_session | btree | {session_id} | não | sim |  | `CREATE INDEX idx_lightning_quiz_answers_session ON public.lightning_quiz_answers USING btree (session_id)` |
-| lightning_answers_user_idx | btree | {user_id,created_at} | não | sim |  | `CREATE INDEX lightning_answers_user_idx ON public.lightning_quiz_answers USING btree (user_id, created_at DESC)` |
-| lightning_quiz_answers_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX lightning_quiz_answers_pkey ON public.lightning_quiz_answers USING btree (id)` |
-| lightning_quiz_answers_unique | btree | {session_id,idx} | sim | sim |  | `CREATE UNIQUE INDEX lightning_quiz_answers_unique ON public.lightning_quiz_answers USING btree (session_id, idx)` |
+| idx_lightning_quiz_answers_session | btree | session_id | não | sim |  | `CREATE INDEX idx_lightning_quiz_answers_session ON public.lightning_quiz_answers USING btree (session_id)` |
+| lightning_answers_user_idx | btree | user_id, created_at | não | sim |  | `CREATE INDEX lightning_answers_user_idx ON public.lightning_quiz_answers USING btree (user_id, created_at DESC)` |
+| lightning_quiz_answers_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX lightning_quiz_answers_pkey ON public.lightning_quiz_answers USING btree (id)` |
+| lightning_quiz_answers_unique | btree | session_id, idx | sim | sim |  | `CREATE UNIQUE INDEX lightning_quiz_answers_unique ON public.lightning_quiz_answers USING btree (session_id, idx)` |
 
 
 ## Policies (RLS)
@@ -58,7 +58,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -68,7 +68,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -78,7 +78,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK |  |
 

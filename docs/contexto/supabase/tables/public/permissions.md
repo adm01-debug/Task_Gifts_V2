@@ -38,16 +38,16 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.role_permissions | role_permissions_permission_id_fkey | {permission_id} | CASCADE |
+| public.role_permissions | role_permissions_permission_id_fkey | permission_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_permissions_module | btree | {module} | não | sim |  | `CREATE INDEX idx_permissions_module ON public.permissions USING btree (module)` |
-| permissions_key_key | btree | {key} | sim | sim |  | `CREATE UNIQUE INDEX permissions_key_key ON public.permissions USING btree (key)` |
-| permissions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX permissions_pkey ON public.permissions USING btree (id)` |
+| idx_permissions_module | btree | module | não | sim |  | `CREATE INDEX idx_permissions_module ON public.permissions USING btree (module)` |
+| permissions_key_key | btree | key | sim | sim |  | `CREATE UNIQUE INDEX permissions_key_key ON public.permissions USING btree (key)` |
+| permissions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX permissions_pkey ON public.permissions USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -58,7 +58,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -68,7 +68,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 

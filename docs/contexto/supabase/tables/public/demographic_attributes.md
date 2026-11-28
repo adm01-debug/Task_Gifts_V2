@@ -45,14 +45,14 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.user_demographic_values | user_demographic_values_attribute_id_fkey | {attribute_id} | CASCADE |
+| public.user_demographic_values | user_demographic_values_attribute_id_fkey | attribute_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| demographic_attributes_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX demographic_attributes_pkey ON public.demographic_attributes USING btree (id)` |
+| demographic_attributes_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX demographic_attributes_pkey ON public.demographic_attributes USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -63,7 +63,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -73,7 +73,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((is_active = true) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

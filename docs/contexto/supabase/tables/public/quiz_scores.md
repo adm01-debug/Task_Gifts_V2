@@ -39,9 +39,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_quiz_scores_played_at | btree | {played_at} | não | sim |  | `CREATE INDEX idx_quiz_scores_played_at ON public.quiz_scores USING btree (played_at DESC)` |
-| idx_quiz_scores_user_date | btree | {user_id,played_at} | não | sim |  | `CREATE INDEX idx_quiz_scores_user_date ON public.quiz_scores USING btree (user_id, played_at)` |
-| quiz_scores_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX quiz_scores_pkey ON public.quiz_scores USING btree (id)` |
+| idx_quiz_scores_played_at | btree | played_at | não | sim |  | `CREATE INDEX idx_quiz_scores_played_at ON public.quiz_scores USING btree (played_at DESC)` |
+| idx_quiz_scores_user_date | btree | user_id, played_at | não | sim |  | `CREATE INDEX idx_quiz_scores_user_date ON public.quiz_scores USING btree (user_id, played_at)` |
+| quiz_scores_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX quiz_scores_pkey ON public.quiz_scores USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -52,7 +52,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 
@@ -62,7 +62,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(auth.uid() = user_id)` |
 

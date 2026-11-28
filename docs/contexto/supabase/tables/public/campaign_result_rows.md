@@ -49,11 +49,11 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| campaign_result_rows_dedupe_unique | btree | {dedupe_key} | sim | sim |  | `CREATE UNIQUE INDEX campaign_result_rows_dedupe_unique ON public.campaign_result_rows USING btree (dedupe_key)` |
-| campaign_result_rows_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX campaign_result_rows_pkey ON public.campaign_result_rows USING btree (id)` |
-| idx_campaign_result_rows_campaign_status | btree | {campaign_id,status} | não | sim |  | `CREATE INDEX idx_campaign_result_rows_campaign_status ON public.campaign_result_rows USING btree (campaign_id, status)` |
-| idx_campaign_result_rows_import | btree | {import_id,row_number} | não | sim |  | `CREATE INDEX idx_campaign_result_rows_import ON public.campaign_result_rows USING btree (import_id, row_number)` |
-| uniq_campaign_result_rows_dedupe | btree | {campaign_id,dedupe_key} | sim | sim | `(status = ANY (ARRAY['valid'::text, 'applied'::text]))` | `CREATE UNIQUE INDEX uniq_campaign_result_rows_dedupe ON public.campaign_result_rows USING btree (campaign_id, dedupe_key) WHERE (status = ANY (ARRAY['valid'::text, 'applied'::text]))` |
+| campaign_result_rows_dedupe_unique | btree | dedupe_key | sim | sim |  | `CREATE UNIQUE INDEX campaign_result_rows_dedupe_unique ON public.campaign_result_rows USING btree (dedupe_key)` |
+| campaign_result_rows_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX campaign_result_rows_pkey ON public.campaign_result_rows USING btree (id)` |
+| idx_campaign_result_rows_campaign_status | btree | campaign_id, status | não | sim |  | `CREATE INDEX idx_campaign_result_rows_campaign_status ON public.campaign_result_rows USING btree (campaign_id, status)` |
+| idx_campaign_result_rows_import | btree | import_id, row_number | não | sim |  | `CREATE INDEX idx_campaign_result_rows_import ON public.campaign_result_rows USING btree (import_id, row_number)` |
+| uniq_campaign_result_rows_dedupe | btree | campaign_id, dedupe_key | sim | sim | `(status = ANY (ARRAY['valid'::text, 'applied'::text]))` | `CREATE UNIQUE INDEX uniq_campaign_result_rows_dedupe ON public.campaign_result_rows USING btree (campaign_id, dedupe_key) WHERE (status = ANY (ARRAY['valid'::text, 'applied'::text]))` |
 
 
 ## Policies (RLS)
@@ -64,7 +64,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 

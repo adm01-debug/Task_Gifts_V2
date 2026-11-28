@@ -45,19 +45,19 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.announcement_reactions | announcement_reactions_announcement_id_fkey | {announcement_id} | CASCADE |
-| public.announcement_reads | announcement_reads_announcement_id_fkey | {announcement_id} | CASCADE |
+| public.announcement_reactions | announcement_reactions_announcement_id_fkey | announcement_id | CASCADE |
+| public.announcement_reads | announcement_reads_announcement_id_fkey | announcement_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| announcements_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX announcements_pkey ON public.announcements USING btree (id)` |
-| idx_announcements_author_id | btree | {author_id} | não | sim |  | `CREATE INDEX idx_announcements_author_id ON public.announcements USING btree (author_id)` |
-| idx_announcements_department_id | btree | {department_id} | não | sim |  | `CREATE INDEX idx_announcements_department_id ON public.announcements USING btree (department_id)` |
-| idx_announcements_fts | gin | {} | não | sim |  | `CREATE INDEX idx_announcements_fts ON public.announcements USING gin (to_tsvector('portuguese'::regconfig, ((COALESCE(title, ''::text) \|\| ' '::text) \|\| COALESCE(content, ''::text))))` |
-| idx_announcements_title_trgm | gin | {title} | não | sim |  | `CREATE INDEX idx_announcements_title_trgm ON public.announcements USING gin (title gin_trgm_ops)` |
+| announcements_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX announcements_pkey ON public.announcements USING btree (id)` |
+| idx_announcements_author_id | btree | author_id | não | sim |  | `CREATE INDEX idx_announcements_author_id ON public.announcements USING btree (author_id)` |
+| idx_announcements_department_id | btree | department_id | não | sim |  | `CREATE INDEX idx_announcements_department_id ON public.announcements USING btree (department_id)` |
+| idx_announcements_fts | gin |  | não | sim |  | `CREATE INDEX idx_announcements_fts ON public.announcements USING gin (to_tsvector('portuguese'::regconfig, ((COALESCE(title, ''::text) \|\| ' '::text) \|\| COALESCE(content, ''::text))))` |
+| idx_announcements_title_trgm | gin | title | não | sim |  | `CREATE INDEX idx_announcements_title_trgm ON public.announcements USING gin (title gin_trgm_ops)` |
 
 
 ## Policies (RLS)
@@ -68,7 +68,7 @@
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((author_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 
@@ -78,7 +78,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((author_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 
@@ -88,7 +88,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((published_at IS NOT NULL) AND (published_at <= now()) AND ((expires_at IS NULL) OR (expires_at > now())) AND ((department_id IS NULL) OR (department_id IN ( SELECT team_members.department_id    FROM team_members   WHERE (team_members.user_id = auth.uid())))))` |
 | WITH CHECK |  |
 
@@ -98,7 +98,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 

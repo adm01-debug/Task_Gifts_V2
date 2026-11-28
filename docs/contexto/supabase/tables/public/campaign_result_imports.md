@@ -51,15 +51,15 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.campaign_result_rows | campaign_result_rows_import_id_fkey | {import_id} | CASCADE |
+| public.campaign_result_rows | campaign_result_rows_import_id_fkey | import_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| campaign_result_imports_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX campaign_result_imports_pkey ON public.campaign_result_imports USING btree (id)` |
-| idx_campaign_result_imports_campaign | btree | {campaign_id,created_at} | não | sim |  | `CREATE INDEX idx_campaign_result_imports_campaign ON public.campaign_result_imports USING btree (campaign_id, created_at DESC)` |
+| campaign_result_imports_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX campaign_result_imports_pkey ON public.campaign_result_imports USING btree (id)` |
+| idx_campaign_result_imports_campaign | btree | campaign_id, created_at | não | sim |  | `CREATE INDEX idx_campaign_result_imports_campaign ON public.campaign_result_imports USING btree (campaign_id, created_at DESC)` |
 
 
 ## Policies (RLS)
@@ -70,7 +70,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 
@@ -80,7 +80,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(created_by = auth.uid())` |
 | WITH CHECK |  |
 

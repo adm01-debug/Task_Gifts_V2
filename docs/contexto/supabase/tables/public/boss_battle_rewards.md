@@ -40,9 +40,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| boss_battle_rewards_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX boss_battle_rewards_pkey ON public.boss_battle_rewards USING btree (id)` |
-| boss_battle_rewards_unique | btree | {battle_id,user_id} | sim | sim |  | `CREATE UNIQUE INDEX boss_battle_rewards_unique ON public.boss_battle_rewards USING btree (battle_id, user_id)` |
-| idx_boss_battle_rewards | btree | {battle_id} | não | sim |  | `CREATE INDEX idx_boss_battle_rewards ON public.boss_battle_rewards USING btree (battle_id)` |
+| boss_battle_rewards_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX boss_battle_rewards_pkey ON public.boss_battle_rewards USING btree (id)` |
+| boss_battle_rewards_unique | btree | battle_id, user_id | sim | sim |  | `CREATE UNIQUE INDEX boss_battle_rewards_unique ON public.boss_battle_rewards USING btree (battle_id, user_id)` |
+| idx_boss_battle_rewards | btree | battle_id | não | sim |  | `CREATE INDEX idx_boss_battle_rewards ON public.boss_battle_rewards USING btree (battle_id)` |
 
 
 ## Policies (RLS)
@@ -53,7 +53,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -63,7 +63,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

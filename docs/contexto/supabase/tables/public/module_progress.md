@@ -38,9 +38,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_module_progress_module_id | btree | {module_id} | não | sim |  | `CREATE INDEX idx_module_progress_module_id ON public.module_progress USING btree (module_id)` |
-| module_progress_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX module_progress_pkey ON public.module_progress USING btree (id)` |
-| module_progress_user_id_module_id_key | btree | {user_id,module_id} | sim | sim |  | `CREATE UNIQUE INDEX module_progress_user_id_module_id_key ON public.module_progress USING btree (user_id, module_id)` |
+| idx_module_progress_module_id | btree | module_id | não | sim |  | `CREATE INDEX idx_module_progress_module_id ON public.module_progress USING btree (module_id)` |
+| module_progress_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX module_progress_pkey ON public.module_progress USING btree (id)` |
+| module_progress_user_id_module_id_key | btree | user_id, module_id | sim | sim |  | `CREATE UNIQUE INDEX module_progress_user_id_module_id_key ON public.module_progress USING btree (user_id, module_id)` |
 
 
 ## Policies (RLS)
@@ -51,7 +51,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(user_id = auth.uid())` |
 
@@ -61,7 +61,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK |  |
 
@@ -71,7 +71,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 

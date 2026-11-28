@@ -47,12 +47,12 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| boss_battle_damage_battle_id_dedupe_key_key | btree | {battle_id,dedupe_key} | sim | sim |  | `CREATE UNIQUE INDEX boss_battle_damage_battle_id_dedupe_key_key ON public.boss_battle_damage USING btree (battle_id, dedupe_key)` |
-| boss_battle_damage_dedupe | btree | {dedupe_key} | sim | sim |  | `CREATE UNIQUE INDEX boss_battle_damage_dedupe ON public.boss_battle_damage USING btree (dedupe_key)` |
-| boss_battle_damage_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX boss_battle_damage_pkey ON public.boss_battle_damage USING btree (id)` |
-| idx_boss_battle_damage_user | btree | {user_id,battle_id} | não | sim |  | `CREATE INDEX idx_boss_battle_damage_user ON public.boss_battle_damage USING btree (user_id, battle_id)` |
-| idx_boss_damage_battle_created | btree | {battle_id,created_at} | não | sim |  | `CREATE INDEX idx_boss_damage_battle_created ON public.boss_battle_damage USING btree (battle_id, created_at DESC)` |
-| idx_boss_damage_battle_user | btree | {battle_id,user_id} | não | sim |  | `CREATE INDEX idx_boss_damage_battle_user ON public.boss_battle_damage USING btree (battle_id, user_id)` |
+| boss_battle_damage_battle_id_dedupe_key_key | btree | battle_id, dedupe_key | sim | sim |  | `CREATE UNIQUE INDEX boss_battle_damage_battle_id_dedupe_key_key ON public.boss_battle_damage USING btree (battle_id, dedupe_key)` |
+| boss_battle_damage_dedupe | btree | dedupe_key | sim | sim |  | `CREATE UNIQUE INDEX boss_battle_damage_dedupe ON public.boss_battle_damage USING btree (dedupe_key)` |
+| boss_battle_damage_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX boss_battle_damage_pkey ON public.boss_battle_damage USING btree (id)` |
+| idx_boss_battle_damage_user | btree | user_id, battle_id | não | sim |  | `CREATE INDEX idx_boss_battle_damage_user ON public.boss_battle_damage USING btree (user_id, battle_id)` |
+| idx_boss_damage_battle_created | btree | battle_id, created_at | não | sim |  | `CREATE INDEX idx_boss_damage_battle_created ON public.boss_battle_damage USING btree (battle_id, created_at DESC)` |
+| idx_boss_damage_battle_user | btree | battle_id, user_id | não | sim |  | `CREATE INDEX idx_boss_damage_battle_user ON public.boss_battle_damage USING btree (battle_id, user_id)` |
 
 
 ## Policies (RLS)
@@ -63,7 +63,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -73,7 +73,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 

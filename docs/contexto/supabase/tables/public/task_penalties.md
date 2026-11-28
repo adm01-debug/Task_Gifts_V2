@@ -39,8 +39,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_task_penalties_task_score_id | btree | {task_score_id} | não | sim |  | `CREATE INDEX idx_task_penalties_task_score_id ON public.task_penalties USING btree (task_score_id)` |
-| task_penalties_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX task_penalties_pkey ON public.task_penalties USING btree (id)` |
+| idx_task_penalties_task_score_id | btree | task_score_id | não | sim |  | `CREATE INDEX idx_task_penalties_task_score_id ON public.task_penalties USING btree (task_score_id)` |
+| task_penalties_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX task_penalties_pkey ON public.task_penalties USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -51,7 +51,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 
@@ -61,7 +61,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 
@@ -71,7 +71,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 

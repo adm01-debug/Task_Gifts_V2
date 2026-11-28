@@ -36,8 +36,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| geo_settings_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX geo_settings_pkey ON public.geo_settings USING btree (id)` |
-| idx_geo_settings_updated_by | btree | {updated_by} | não | sim |  | `CREATE INDEX idx_geo_settings_updated_by ON public.geo_settings USING btree (updated_by)` |
+| geo_settings_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX geo_settings_pkey ON public.geo_settings USING btree (id)` |
+| idx_geo_settings_updated_by | btree | updated_by | não | sim |  | `CREATE INDEX idx_geo_settings_updated_by ON public.geo_settings USING btree (updated_by)` |
 
 
 ## Policies (RLS)
@@ -48,7 +48,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM user_roles ur   WHERE ((ur.user_id = auth.uid()) AND (ur.role = 'admin'::app_role))))` |
 | WITH CHECK |  |
 
@@ -58,7 +58,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 

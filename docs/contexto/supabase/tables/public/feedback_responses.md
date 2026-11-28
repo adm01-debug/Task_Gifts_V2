@@ -39,15 +39,15 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.development_plans | development_plans_linked_feedback_id_fkey | {linked_feedback_id} | SET NULL |
+| public.development_plans | development_plans_linked_feedback_id_fkey | linked_feedback_id | SET NULL |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| feedback_responses_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX feedback_responses_pkey ON public.feedback_responses USING btree (id)` |
-| idx_feedback_responses_request_id | btree | {request_id} | não | sim |  | `CREATE INDEX idx_feedback_responses_request_id ON public.feedback_responses USING btree (request_id)` |
+| feedback_responses_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX feedback_responses_pkey ON public.feedback_responses USING btree (id)` |
+| idx_feedback_responses_request_id | btree | request_id | não | sim |  | `CREATE INDEX idx_feedback_responses_request_id ON public.feedback_responses USING btree (request_id)` |
 
 
 ## Policies (RLS)
@@ -58,7 +58,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -68,7 +68,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((is_anonymous = false) AND (EXISTS ( SELECT 1    FROM feedback_requests r   WHERE ((r.id = feedback_responses.request_id) AND (r.to_user_id = auth.uid())))))` |
 | WITH CHECK |  |
 
@@ -78,7 +78,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(EXISTS ( SELECT 1    FROM feedback_requests r   WHERE ((r.id = feedback_responses.request_id) AND (r.from_user_id = auth.uid()))))` |
 
@@ -88,7 +88,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM feedback_requests r   WHERE ((r.id = feedback_responses.request_id) AND (r.from_user_id = auth.uid()))))` |
 | WITH CHECK |  |
 

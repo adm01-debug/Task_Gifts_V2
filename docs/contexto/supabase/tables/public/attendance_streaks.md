@@ -38,8 +38,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| attendance_streaks_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX attendance_streaks_pkey ON public.attendance_streaks USING btree (id)` |
-| attendance_streaks_user_id_key | btree | {user_id} | sim | sim |  | `CREATE UNIQUE INDEX attendance_streaks_user_id_key ON public.attendance_streaks USING btree (user_id)` |
+| attendance_streaks_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX attendance_streaks_pkey ON public.attendance_streaks USING btree (id)` |
+| attendance_streaks_user_id_key | btree | user_id | sim | sim |  | `CREATE UNIQUE INDEX attendance_streaks_user_id_key ON public.attendance_streaks USING btree (user_id)` |
 
 
 ## Policies (RLS)
@@ -50,7 +50,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 
@@ -60,7 +60,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 
@@ -70,7 +70,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 

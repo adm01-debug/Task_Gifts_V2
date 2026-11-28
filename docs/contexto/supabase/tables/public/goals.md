@@ -50,16 +50,16 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.goal_updates | goal_updates_goal_id_fkey | {goal_id} | CASCADE |
-| public.key_results | key_results_goal_id_fkey | {goal_id} | CASCADE |
+| public.goal_updates | goal_updates_goal_id_fkey | goal_id | CASCADE |
+| public.key_results | key_results_goal_id_fkey | goal_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| goals_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX goals_pkey ON public.goals USING btree (id)` |
-| idx_goals_department_id | btree | {department_id} | não | sim |  | `CREATE INDEX idx_goals_department_id ON public.goals USING btree (department_id)` |
+| goals_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX goals_pkey ON public.goals USING btree (id)` |
+| idx_goals_department_id | btree | department_id | não | sim |  | `CREATE INDEX idx_goals_department_id ON public.goals USING btree (department_id)` |
 
 
 ## Policies (RLS)
@@ -70,7 +70,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 
@@ -80,7 +80,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(user_id = auth.uid())` |
 
@@ -90,7 +90,7 @@
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((user_id = auth.uid()) AND (status = 'draft'::text))` |
 | WITH CHECK |  |
 
@@ -100,7 +100,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK |  |
 
@@ -110,7 +110,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(goal_type = 'company'::text)` |
 | WITH CHECK |  |
 
@@ -120,7 +120,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK |  |
 
@@ -130,7 +130,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((goal_type = 'team'::text) AND (department_id IN ( SELECT team_members.department_id    FROM team_members   WHERE (team_members.user_id = auth.uid()))))` |
 | WITH CHECK |  |
 

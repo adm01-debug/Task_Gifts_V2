@@ -42,16 +42,16 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.board_moves | board_moves_trail_id_fkey | {trail_id} | CASCADE |
-| public.board_player_states | board_player_states_trail_id_fkey | {trail_id} | CASCADE |
-| public.board_tiles | board_tiles_trail_id_fkey | {trail_id} | CASCADE |
+| public.board_moves | board_moves_trail_id_fkey | trail_id | CASCADE |
+| public.board_player_states | board_player_states_trail_id_fkey | trail_id | CASCADE |
+| public.board_tiles | board_tiles_trail_id_fkey | trail_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| board_trails_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX board_trails_pkey ON public.board_trails USING btree (id)` |
+| board_trails_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX board_trails_pkey ON public.board_trails USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -62,7 +62,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -72,7 +72,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((status <> 'draft'::text) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

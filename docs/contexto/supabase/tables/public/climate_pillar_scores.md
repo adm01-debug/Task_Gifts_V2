@@ -42,11 +42,11 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| climate_pillar_scores_global_key | btree | {survey_id,pillar} | sim | sim | `(department_id IS NULL)` | `CREATE UNIQUE INDEX climate_pillar_scores_global_key ON public.climate_pillar_scores USING btree (survey_id, pillar) WHERE (department_id IS NULL)` |
-| climate_pillar_scores_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX climate_pillar_scores_pkey ON public.climate_pillar_scores USING btree (id)` |
-| climate_pillar_scores_survey_id_department_id_pillar_key | btree | {survey_id,department_id,pillar} | sim | sim |  | `CREATE UNIQUE INDEX climate_pillar_scores_survey_id_department_id_pillar_key ON public.climate_pillar_scores USING btree (survey_id, department_id, pillar)` |
-| idx_climate_pillar_scores_department_id | btree | {department_id} | não | sim |  | `CREATE INDEX idx_climate_pillar_scores_department_id ON public.climate_pillar_scores USING btree (department_id)` |
-| idx_climate_pillar_scores_survey | btree | {survey_id} | não | sim |  | `CREATE INDEX idx_climate_pillar_scores_survey ON public.climate_pillar_scores USING btree (survey_id)` |
+| climate_pillar_scores_global_key | btree | survey_id, pillar | sim | sim | `(department_id IS NULL)` | `CREATE UNIQUE INDEX climate_pillar_scores_global_key ON public.climate_pillar_scores USING btree (survey_id, pillar) WHERE (department_id IS NULL)` |
+| climate_pillar_scores_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX climate_pillar_scores_pkey ON public.climate_pillar_scores USING btree (id)` |
+| climate_pillar_scores_survey_id_department_id_pillar_key | btree | survey_id, department_id, pillar | sim | sim |  | `CREATE UNIQUE INDEX climate_pillar_scores_survey_id_department_id_pillar_key ON public.climate_pillar_scores USING btree (survey_id, department_id, pillar)` |
+| idx_climate_pillar_scores_department_id | btree | department_id | não | sim |  | `CREATE INDEX idx_climate_pillar_scores_department_id ON public.climate_pillar_scores USING btree (department_id)` |
+| idx_climate_pillar_scores_survey | btree | survey_id | não | sim |  | `CREATE INDEX idx_climate_pillar_scores_survey ON public.climate_pillar_scores USING btree (survey_id)` |
 
 
 ## Policies (RLS)
@@ -57,7 +57,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 
@@ -67,7 +67,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 

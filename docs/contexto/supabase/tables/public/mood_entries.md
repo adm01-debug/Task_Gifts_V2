@@ -40,8 +40,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| mood_entries_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX mood_entries_pkey ON public.mood_entries USING btree (id)` |
-| mood_entries_user_id_entry_date_key | btree | {user_id,entry_date} | sim | sim |  | `CREATE UNIQUE INDEX mood_entries_user_id_entry_date_key ON public.mood_entries USING btree (user_id, entry_date)` |
+| mood_entries_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX mood_entries_pkey ON public.mood_entries USING btree (id)` |
+| mood_entries_user_id_entry_date_key | btree | user_id, entry_date | sim | sim |  | `CREATE UNIQUE INDEX mood_entries_user_id_entry_date_key ON public.mood_entries USING btree (user_id, entry_date)` |
 
 
 ## Policies (RLS)
@@ -52,7 +52,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 
@@ -62,7 +62,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK |  |
 

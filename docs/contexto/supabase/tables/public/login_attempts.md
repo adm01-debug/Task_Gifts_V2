@@ -39,12 +39,12 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_login_attempts_created | btree | {created_at} | não | sim |  | `CREATE INDEX idx_login_attempts_created ON public.login_attempts USING btree (created_at DESC)` |
-| idx_login_attempts_email | btree | {email} | não | sim |  | `CREATE INDEX idx_login_attempts_email ON public.login_attempts USING btree (email)` |
-| idx_login_attempts_email_created | btree | {email,created_at} | não | sim |  | `CREATE INDEX idx_login_attempts_email_created ON public.login_attempts USING btree (email, created_at DESC)` |
-| idx_login_attempts_ip | btree | {ip_address} | não | sim |  | `CREATE INDEX idx_login_attempts_ip ON public.login_attempts USING btree (ip_address)` |
-| idx_login_attempts_ip_created | btree | {ip_address,created_at} | não | sim |  | `CREATE INDEX idx_login_attempts_ip_created ON public.login_attempts USING btree (ip_address, created_at DESC)` |
-| login_attempts_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX login_attempts_pkey ON public.login_attempts USING btree (id)` |
+| idx_login_attempts_created | btree | created_at | não | sim |  | `CREATE INDEX idx_login_attempts_created ON public.login_attempts USING btree (created_at DESC)` |
+| idx_login_attempts_email | btree | email | não | sim |  | `CREATE INDEX idx_login_attempts_email ON public.login_attempts USING btree (email)` |
+| idx_login_attempts_email_created | btree | email, created_at | não | sim |  | `CREATE INDEX idx_login_attempts_email_created ON public.login_attempts USING btree (email, created_at DESC)` |
+| idx_login_attempts_ip | btree | ip_address | não | sim |  | `CREATE INDEX idx_login_attempts_ip ON public.login_attempts USING btree (ip_address)` |
+| idx_login_attempts_ip_created | btree | ip_address, created_at | não | sim |  | `CREATE INDEX idx_login_attempts_ip_created ON public.login_attempts USING btree (ip_address, created_at DESC)` |
+| login_attempts_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX login_attempts_pkey ON public.login_attempts USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -55,7 +55,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 

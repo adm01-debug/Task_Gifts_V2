@@ -42,19 +42,19 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.custom_badges | custom_badges_theme_id_fkey | {theme_id} | CASCADE |
-| public.custom_ranks | custom_ranks_theme_id_fkey | {theme_id} | CASCADE |
-| public.custom_titles | custom_titles_theme_id_fkey | {theme_id} | CASCADE |
-| public.leagues | leagues_theme_id_fkey | {theme_id} | SET NULL |
-| public.level_configs | level_configs_theme_id_fkey | {theme_id} | CASCADE |
+| public.custom_badges | custom_badges_theme_id_fkey | theme_id | CASCADE |
+| public.custom_ranks | custom_ranks_theme_id_fkey | theme_id | CASCADE |
+| public.custom_titles | custom_titles_theme_id_fkey | theme_id | CASCADE |
+| public.leagues | leagues_theme_id_fkey | theme_id | SET NULL |
+| public.level_configs | level_configs_theme_id_fkey | theme_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| gamification_themes_department_id_key | btree | {department_id} | sim | sim |  | `CREATE UNIQUE INDEX gamification_themes_department_id_key ON public.gamification_themes USING btree (department_id)` |
-| gamification_themes_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX gamification_themes_pkey ON public.gamification_themes USING btree (id)` |
+| gamification_themes_department_id_key | btree | department_id | sim | sim |  | `CREATE UNIQUE INDEX gamification_themes_department_id_key ON public.gamification_themes USING btree (department_id)` |
+| gamification_themes_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX gamification_themes_pkey ON public.gamification_themes USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -65,7 +65,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -75,7 +75,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((is_active = true) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

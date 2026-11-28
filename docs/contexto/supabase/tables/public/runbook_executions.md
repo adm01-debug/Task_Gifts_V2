@@ -41,10 +41,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_runbook_exec_alert | btree | {alert_id,created_at} | não | sim |  | `CREATE INDEX idx_runbook_exec_alert ON public.runbook_executions USING btree (alert_id, created_at DESC)` |
-| idx_runbook_exec_slug | btree | {runbook_slug,created_at} | não | sim |  | `CREATE INDEX idx_runbook_exec_slug ON public.runbook_executions USING btree (runbook_slug, created_at DESC)` |
-| idx_runbook_executions_performed_by | btree | {performed_by} | não | sim |  | `CREATE INDEX idx_runbook_executions_performed_by ON public.runbook_executions USING btree (performed_by)` |
-| runbook_executions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX runbook_executions_pkey ON public.runbook_executions USING btree (id)` |
+| idx_runbook_exec_alert | btree | alert_id, created_at | não | sim |  | `CREATE INDEX idx_runbook_exec_alert ON public.runbook_executions USING btree (alert_id, created_at DESC)` |
+| idx_runbook_exec_slug | btree | runbook_slug, created_at | não | sim |  | `CREATE INDEX idx_runbook_exec_slug ON public.runbook_executions USING btree (runbook_slug, created_at DESC)` |
+| idx_runbook_executions_performed_by | btree | performed_by | não | sim |  | `CREATE INDEX idx_runbook_executions_performed_by ON public.runbook_executions USING btree (performed_by)` |
+| runbook_executions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX runbook_executions_pkey ON public.runbook_executions USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -55,7 +55,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 

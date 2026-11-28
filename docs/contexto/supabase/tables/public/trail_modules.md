@@ -42,15 +42,15 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.module_progress | module_progress_module_id_fkey | {module_id} | CASCADE |
+| public.module_progress | module_progress_module_id_fkey | module_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_trail_modules_trail_id | btree | {trail_id} | não | sim |  | `CREATE INDEX idx_trail_modules_trail_id ON public.trail_modules USING btree (trail_id)` |
-| trail_modules_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX trail_modules_pkey ON public.trail_modules USING btree (id)` |
+| idx_trail_modules_trail_id | btree | trail_id | não | sim |  | `CREATE INDEX idx_trail_modules_trail_id ON public.trail_modules USING btree (trail_id)` |
+| trail_modules_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX trail_modules_pkey ON public.trail_modules USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -61,7 +61,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM learning_trails t   WHERE ((t.id = trail_modules.trail_id) AND ((t.status = 'published'::trail_status) OR (t.created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))` |
 | WITH CHECK |  |
 
@@ -71,7 +71,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM learning_trails t   WHERE ((t.id = trail_modules.trail_id) AND ((t.created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))` |
 | WITH CHECK |  |
 

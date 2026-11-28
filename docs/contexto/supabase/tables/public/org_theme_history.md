@@ -35,9 +35,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_org_theme_history_org | btree | {org_id,created_at} | não | sim |  | `CREATE INDEX idx_org_theme_history_org ON public.org_theme_history USING btree (org_id, created_at DESC)` |
-| idx_org_theme_history_org_id | btree | {org_id} | não | sim |  | `CREATE INDEX idx_org_theme_history_org_id ON public.org_theme_history USING btree (org_id)` |
-| org_theme_history_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX org_theme_history_pkey ON public.org_theme_history USING btree (id)` |
+| idx_org_theme_history_org | btree | org_id, created_at | não | sim |  | `CREATE INDEX idx_org_theme_history_org ON public.org_theme_history USING btree (org_id, created_at DESC)` |
+| idx_org_theme_history_org_id | btree | org_id | não | sim |  | `CREATE INDEX idx_org_theme_history_org_id ON public.org_theme_history USING btree (org_id)` |
+| org_theme_history_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX org_theme_history_pkey ON public.org_theme_history USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -48,7 +48,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `is_org_admin(auth.uid(), org_id)` |
 
@@ -58,7 +58,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `is_org_admin(auth.uid(), org_id)` |
 | WITH CHECK |  |
 

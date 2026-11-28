@@ -46,8 +46,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_user_challenges_user_active | btree | {user_id,is_active} | não | sim |  | `CREATE INDEX idx_user_challenges_user_active ON public.user_challenges USING btree (user_id, is_active)` |
-| user_challenges_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX user_challenges_pkey ON public.user_challenges USING btree (id)` |
+| idx_user_challenges_user_active | btree | user_id, is_active | não | sim |  | `CREATE INDEX idx_user_challenges_user_active ON public.user_challenges USING btree (user_id, is_active)` |
+| user_challenges_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX user_challenges_pkey ON public.user_challenges USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -58,7 +58,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `(auth.uid() = user_id)` |
 
@@ -68,7 +68,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 
@@ -78,7 +78,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 

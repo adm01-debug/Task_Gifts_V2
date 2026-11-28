@@ -40,7 +40,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| rate_limit_rules_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX rate_limit_rules_pkey ON public.rate_limit_rules USING btree (id)` |
+| rate_limit_rules_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX rate_limit_rules_pkey ON public.rate_limit_rules USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -51,7 +51,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 

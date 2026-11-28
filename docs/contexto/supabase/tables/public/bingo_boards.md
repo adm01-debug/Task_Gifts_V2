@@ -46,15 +46,15 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.bingo_board_tasks | bingo_board_tasks_board_id_fkey | {board_id} | CASCADE |
-| public.bingo_cards | bingo_cards_board_id_fkey | {board_id} | CASCADE |
+| public.bingo_board_tasks | bingo_board_tasks_board_id_fkey | board_id | CASCADE |
+| public.bingo_cards | bingo_cards_board_id_fkey | board_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| bingo_boards_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX bingo_boards_pkey ON public.bingo_boards USING btree (id)` |
+| bingo_boards_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX bingo_boards_pkey ON public.bingo_boards USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -65,7 +65,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -75,7 +75,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(is_active OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

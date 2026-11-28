@@ -36,8 +36,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_opinion_responses_opinion_id | btree | {opinion_id} | não | sim |  | `CREATE INDEX idx_opinion_responses_opinion_id ON public.opinion_responses USING btree (opinion_id)` |
-| opinion_responses_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX opinion_responses_pkey ON public.opinion_responses USING btree (id)` |
+| idx_opinion_responses_opinion_id | btree | opinion_id | não | sim |  | `CREATE INDEX idx_opinion_responses_opinion_id ON public.opinion_responses USING btree (opinion_id)` |
+| opinion_responses_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX opinion_responses_pkey ON public.opinion_responses USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -48,7 +48,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `((auth.uid() = responder_id) AND (EXISTS ( SELECT 1    FROM opinions o   WHERE ((o.id = opinion_responses.opinion_id) AND ((o.recipient_id = auth.uid()) OR ((o.recipient_type = 'hr'::text) AND has_role(auth.uid(), 'admin'::app_role)) OR ((o.recipient_type = 'manager'::text) AND has_role(auth.uid(), 'manager'::app_role)))))))` |
 
@@ -58,7 +58,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM opinions o   WHERE ((o.id = opinion_responses.opinion_id) AND ((o.sender_id = auth.uid()) OR (o.recipient_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))` |
 | WITH CHECK |  |
 

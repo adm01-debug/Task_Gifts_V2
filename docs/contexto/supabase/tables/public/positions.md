@@ -39,17 +39,17 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.position_competencies | position_competencies_position_id_fkey | {position_id} | CASCADE |
-| public.position_task_templates | position_task_templates_position_id_fkey | {position_id} | CASCADE |
-| public.user_positions | user_positions_position_id_fkey | {position_id} | CASCADE |
+| public.position_competencies | position_competencies_position_id_fkey | position_id | CASCADE |
+| public.position_task_templates | position_task_templates_position_id_fkey | position_id | CASCADE |
+| public.user_positions | user_positions_position_id_fkey | position_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_positions_department_id | btree | {department_id} | não | sim |  | `CREATE INDEX idx_positions_department_id ON public.positions USING btree (department_id)` |
-| positions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX positions_pkey ON public.positions USING btree (id)` |
+| idx_positions_department_id | btree | department_id | não | sim |  | `CREATE INDEX idx_positions_department_id ON public.positions USING btree (department_id)` |
+| positions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX positions_pkey ON public.positions USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -60,7 +60,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -70,7 +70,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 

@@ -37,9 +37,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_trail_enrollments_trail_id | btree | {trail_id} | não | sim |  | `CREATE INDEX idx_trail_enrollments_trail_id ON public.trail_enrollments USING btree (trail_id)` |
-| trail_enrollments_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX trail_enrollments_pkey ON public.trail_enrollments USING btree (id)` |
-| trail_enrollments_user_id_trail_id_key | btree | {user_id,trail_id} | sim | sim |  | `CREATE UNIQUE INDEX trail_enrollments_user_id_trail_id_key ON public.trail_enrollments USING btree (user_id, trail_id)` |
+| idx_trail_enrollments_trail_id | btree | trail_id | não | sim |  | `CREATE INDEX idx_trail_enrollments_trail_id ON public.trail_enrollments USING btree (trail_id)` |
+| trail_enrollments_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX trail_enrollments_pkey ON public.trail_enrollments USING btree (id)` |
+| trail_enrollments_user_id_trail_id_key | btree | user_id, trail_id | sim | sim |  | `CREATE UNIQUE INDEX trail_enrollments_user_id_trail_id_key ON public.trail_enrollments USING btree (user_id, trail_id)` |
 
 
 ## Policies (RLS)
@@ -50,7 +50,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(user_id = auth.uid())` |
 
@@ -60,7 +60,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK |  |
 
@@ -70,7 +70,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 

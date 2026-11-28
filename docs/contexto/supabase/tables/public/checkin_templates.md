@@ -36,14 +36,14 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.checkins | checkins_template_id_fkey | {template_id} | RESTRICT |
+| public.checkins | checkins_template_id_fkey | template_id | RESTRICT |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| checkin_templates_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX checkin_templates_pkey ON public.checkin_templates USING btree (id)` |
+| checkin_templates_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX checkin_templates_pkey ON public.checkin_templates USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -54,7 +54,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 
@@ -64,7 +64,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 
@@ -74,7 +74,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

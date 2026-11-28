@@ -45,9 +45,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| feedback_results_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX feedback_results_pkey ON public.feedback_results USING btree (id)` |
-| idx_feedback_results_competency_id | btree | {competency_id} | não | sim |  | `CREATE INDEX idx_feedback_results_competency_id ON public.feedback_results USING btree (competency_id)` |
-| idx_feedback_results_cycle_id | btree | {cycle_id} | não | sim |  | `CREATE INDEX idx_feedback_results_cycle_id ON public.feedback_results USING btree (cycle_id)` |
+| feedback_results_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX feedback_results_pkey ON public.feedback_results USING btree (id)` |
+| idx_feedback_results_competency_id | btree | competency_id | não | sim |  | `CREATE INDEX idx_feedback_results_competency_id ON public.feedback_results USING btree (competency_id)` |
+| idx_feedback_results_cycle_id | btree | cycle_id | não | sim |  | `CREATE INDEX idx_feedback_results_cycle_id ON public.feedback_results USING btree (cycle_id)` |
 
 
 ## Policies (RLS)
@@ -58,7 +58,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `(has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'admin'::app_role))` |
 
@@ -68,7 +68,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 

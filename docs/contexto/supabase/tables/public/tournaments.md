@@ -66,16 +66,16 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.tournament_matches | tournament_matches_tournament_id_fkey | {tournament_id} | CASCADE |
-| public.tournament_participants | tournament_participants_tournament_id_fkey | {tournament_id} | CASCADE |
+| public.tournament_matches | tournament_matches_tournament_id_fkey | tournament_id | CASCADE |
+| public.tournament_participants | tournament_participants_tournament_id_fkey | tournament_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_tournaments_status | btree | {status,registration_opens_at} | não | sim |  | `CREATE INDEX idx_tournaments_status ON public.tournaments USING btree (status, registration_opens_at DESC)` |
-| tournaments_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX tournaments_pkey ON public.tournaments USING btree (id)` |
+| idx_tournaments_status | btree | status, registration_opens_at | não | sim |  | `CREATE INDEX idx_tournaments_status ON public.tournaments USING btree (status, registration_opens_at DESC)` |
+| tournaments_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX tournaments_pkey ON public.tournaments USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -86,7 +86,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -96,7 +96,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((status <> 'draft'::text) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

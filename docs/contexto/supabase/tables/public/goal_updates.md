@@ -39,9 +39,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| goal_updates_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX goal_updates_pkey ON public.goal_updates USING btree (id)` |
-| idx_goal_updates_goal_id | btree | {goal_id} | não | sim |  | `CREATE INDEX idx_goal_updates_goal_id ON public.goal_updates USING btree (goal_id)` |
-| idx_goal_updates_key_result_id | btree | {key_result_id} | não | sim |  | `CREATE INDEX idx_goal_updates_key_result_id ON public.goal_updates USING btree (key_result_id)` |
+| goal_updates_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX goal_updates_pkey ON public.goal_updates USING btree (id)` |
+| idx_goal_updates_goal_id | btree | goal_id | não | sim |  | `CREATE INDEX idx_goal_updates_goal_id ON public.goal_updates USING btree (goal_id)` |
+| idx_goal_updates_key_result_id | btree | key_result_id | não | sim |  | `CREATE INDEX idx_goal_updates_key_result_id ON public.goal_updates USING btree (key_result_id)` |
 
 
 ## Policies (RLS)
@@ -52,7 +52,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(EXISTS ( SELECT 1    FROM goals g   WHERE ((g.id = goal_updates.goal_id) AND ((g.user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))` |
 | WITH CHECK |  |
 
@@ -62,7 +62,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(EXISTS ( SELECT 1    FROM goals g   WHERE ((g.id = goal_updates.goal_id) AND ((g.user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))` |
 

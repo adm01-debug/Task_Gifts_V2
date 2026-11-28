@@ -35,8 +35,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| bitrix24_webhook_logs_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX bitrix24_webhook_logs_pkey ON public.bitrix24_webhook_logs USING btree (id)` |
-| idx_bitrix24_webhook_logs_processed_created | btree | {processed,created_at} | não | sim | `(processed = true)` | `CREATE INDEX idx_bitrix24_webhook_logs_processed_created ON public.bitrix24_webhook_logs USING btree (processed, created_at) WHERE (processed = true)` |
+| bitrix24_webhook_logs_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX bitrix24_webhook_logs_pkey ON public.bitrix24_webhook_logs USING btree (id)` |
+| idx_bitrix24_webhook_logs_processed_created | btree | processed, created_at | não | sim | `(processed = true)` | `CREATE INDEX idx_bitrix24_webhook_logs_processed_created ON public.bitrix24_webhook_logs USING btree (processed, created_at) WHERE (processed = true)` |
 
 
 ## Policies (RLS)
@@ -47,7 +47,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role))))` |
 | WITH CHECK |  |
 
@@ -57,7 +57,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `(auth.uid() IS NOT NULL)` |
 

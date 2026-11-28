@@ -42,15 +42,15 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.lightning_quiz_answers | lightning_quiz_answers_question_id_fkey | {question_id} | CASCADE |
+| public.lightning_quiz_answers | lightning_quiz_answers_question_id_fkey | question_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| lightning_questions_active_idx | btree | {is_active,difficulty} | não | sim |  | `CREATE INDEX lightning_questions_active_idx ON public.lightning_quiz_questions USING btree (is_active, difficulty)` |
-| lightning_quiz_questions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX lightning_quiz_questions_pkey ON public.lightning_quiz_questions USING btree (id)` |
+| lightning_questions_active_idx | btree | is_active, difficulty | não | sim |  | `CREATE INDEX lightning_questions_active_idx ON public.lightning_quiz_questions USING btree (is_active, difficulty)` |
+| lightning_quiz_questions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX lightning_quiz_questions_pkey ON public.lightning_quiz_questions USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -61,7 +61,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -71,7 +71,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(is_active OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

@@ -40,16 +40,16 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.auctions | auctions_reward_id_fkey | {reward_id} | SET NULL |
-| public.shop_promotions | shop_promotions_reward_id_fkey | {reward_id} | CASCADE |
-| public.shop_purchases | shop_purchases_reward_id_fkey | {reward_id} | CASCADE |
+| public.auctions | auctions_reward_id_fkey | reward_id | SET NULL |
+| public.shop_promotions | shop_promotions_reward_id_fkey | reward_id | CASCADE |
+| public.shop_purchases | shop_purchases_reward_id_fkey | reward_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| shop_rewards_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX shop_rewards_pkey ON public.shop_rewards USING btree (id)` |
+| shop_rewards_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX shop_rewards_pkey ON public.shop_rewards USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -60,7 +60,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -70,7 +70,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((is_active = true) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

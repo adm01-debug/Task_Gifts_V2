@@ -53,8 +53,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| notification_preferences_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX notification_preferences_pkey ON public.notification_preferences USING btree (id)` |
-| unique_user_notification_prefs | btree | {user_id} | sim | sim |  | `CREATE UNIQUE INDEX unique_user_notification_prefs ON public.notification_preferences USING btree (user_id)` |
+| notification_preferences_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX notification_preferences_pkey ON public.notification_preferences USING btree (id)` |
+| unique_user_notification_prefs | btree | user_id | sim | sim |  | `CREATE UNIQUE INDEX unique_user_notification_prefs ON public.notification_preferences USING btree (user_id)` |
 
 
 ## Policies (RLS)
@@ -65,7 +65,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK | `(auth.uid() = user_id)` |
 

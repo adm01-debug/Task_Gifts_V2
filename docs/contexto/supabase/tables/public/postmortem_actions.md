@@ -45,10 +45,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_pm_actions_postmortem | btree | {postmortem_id} | não | sim |  | `CREATE INDEX idx_pm_actions_postmortem ON public.postmortem_actions USING btree (postmortem_id)` |
-| idx_pm_actions_status_due | btree | {status,due_date} | não | sim | `(status = ANY (ARRAY['open'::text, 'in_progress'::text]))` | `CREATE INDEX idx_pm_actions_status_due ON public.postmortem_actions USING btree (status, due_date) WHERE (status = ANY (ARRAY['open'::text, 'in_progress'::text]))` |
-| idx_postmortem_actions_owner_user_id | btree | {owner_user_id} | não | sim |  | `CREATE INDEX idx_postmortem_actions_owner_user_id ON public.postmortem_actions USING btree (owner_user_id)` |
-| postmortem_actions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX postmortem_actions_pkey ON public.postmortem_actions USING btree (id)` |
+| idx_pm_actions_postmortem | btree | postmortem_id | não | sim |  | `CREATE INDEX idx_pm_actions_postmortem ON public.postmortem_actions USING btree (postmortem_id)` |
+| idx_pm_actions_status_due | btree | status, due_date | não | sim | `(status = ANY (ARRAY['open'::text, 'in_progress'::text]))` | `CREATE INDEX idx_pm_actions_status_due ON public.postmortem_actions USING btree (status, due_date) WHERE (status = ANY (ARRAY['open'::text, 'in_progress'::text]))` |
+| idx_postmortem_actions_owner_user_id | btree | owner_user_id | não | sim |  | `CREATE INDEX idx_postmortem_actions_owner_user_id ON public.postmortem_actions USING btree (owner_user_id)` |
+| postmortem_actions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX postmortem_actions_pkey ON public.postmortem_actions USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -59,7 +59,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 

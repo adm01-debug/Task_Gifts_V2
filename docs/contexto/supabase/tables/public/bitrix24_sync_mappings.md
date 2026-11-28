@@ -40,10 +40,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| bitrix24_sync_mappings_entity_type_local_id_bitrix_entity_t_key | btree | {entity_type,local_id,bitrix_entity_type} | sim | sim |  | `CREATE UNIQUE INDEX bitrix24_sync_mappings_entity_type_local_id_bitrix_entity_t_key ON public.bitrix24_sync_mappings USING btree (entity_type, local_id, bitrix_entity_type)` |
-| bitrix24_sync_mappings_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX bitrix24_sync_mappings_pkey ON public.bitrix24_sync_mappings USING btree (id)` |
-| idx_bitrix24_sync_bitrix_id | btree | {bitrix_id} | não | sim |  | `CREATE INDEX idx_bitrix24_sync_bitrix_id ON public.bitrix24_sync_mappings USING btree (bitrix_id)` |
-| idx_bitrix24_sync_status | btree | {sync_status} | não | sim |  | `CREATE INDEX idx_bitrix24_sync_status ON public.bitrix24_sync_mappings USING btree (sync_status)` |
+| bitrix24_sync_mappings_entity_type_local_id_bitrix_entity_t_key | btree | entity_type, local_id, bitrix_entity_type | sim | sim |  | `CREATE UNIQUE INDEX bitrix24_sync_mappings_entity_type_local_id_bitrix_entity_t_key ON public.bitrix24_sync_mappings USING btree (entity_type, local_id, bitrix_entity_type)` |
+| bitrix24_sync_mappings_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX bitrix24_sync_mappings_pkey ON public.bitrix24_sync_mappings USING btree (id)` |
+| idx_bitrix24_sync_bitrix_id | btree | bitrix_id | não | sim |  | `CREATE INDEX idx_bitrix24_sync_bitrix_id ON public.bitrix24_sync_mappings USING btree (bitrix_id)` |
+| idx_bitrix24_sync_status | btree | sync_status | não | sim |  | `CREATE INDEX idx_bitrix24_sync_status ON public.bitrix24_sync_mappings USING btree (sync_status)` |
 
 
 ## Policies (RLS)
@@ -54,7 +54,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = ANY (ARRAY['admin'::app_role, 'manager'::app_role])))))` |
 | WITH CHECK |  |
 
@@ -64,7 +64,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role))))` |
 | WITH CHECK |  |
 

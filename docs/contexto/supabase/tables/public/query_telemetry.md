@@ -42,11 +42,11 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_query_telemetry_created_at | btree | {created_at} | não | sim |  | `CREATE INDEX idx_query_telemetry_created_at ON public.query_telemetry USING btree (created_at DESC)` |
-| idx_query_telemetry_severity | btree | {severity} | não | sim |  | `CREATE INDEX idx_query_telemetry_severity ON public.query_telemetry USING btree (severity)` |
-| idx_query_telemetry_severity_created | btree | {severity,created_at} | não | sim |  | `CREATE INDEX idx_query_telemetry_severity_created ON public.query_telemetry USING btree (severity, created_at DESC)` |
-| idx_query_telemetry_table_name | btree | {table_name} | não | sim |  | `CREATE INDEX idx_query_telemetry_table_name ON public.query_telemetry USING btree (table_name)` |
-| query_telemetry_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX query_telemetry_pkey ON public.query_telemetry USING btree (id)` |
+| idx_query_telemetry_created_at | btree | created_at | não | sim |  | `CREATE INDEX idx_query_telemetry_created_at ON public.query_telemetry USING btree (created_at DESC)` |
+| idx_query_telemetry_severity | btree | severity | não | sim |  | `CREATE INDEX idx_query_telemetry_severity ON public.query_telemetry USING btree (severity)` |
+| idx_query_telemetry_severity_created | btree | severity, created_at | não | sim |  | `CREATE INDEX idx_query_telemetry_severity_created ON public.query_telemetry USING btree (severity, created_at DESC)` |
+| idx_query_telemetry_table_name | btree | table_name | não | sim |  | `CREATE INDEX idx_query_telemetry_table_name ON public.query_telemetry USING btree (table_name)` |
+| query_telemetry_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX query_telemetry_pkey ON public.query_telemetry USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -57,7 +57,7 @@
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -67,7 +67,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -77,7 +77,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `((user_id IS NULL) OR (user_id = auth.uid()))` |
 

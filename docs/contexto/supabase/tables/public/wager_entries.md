@@ -43,11 +43,11 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_wager_entries_question | btree | {question_id} | não | sim |  | `CREATE INDEX idx_wager_entries_question ON public.wager_entries USING btree (question_id)` |
-| idx_wager_entries_user_created | btree | {user_id,created_at} | não | sim |  | `CREATE INDEX idx_wager_entries_user_created ON public.wager_entries USING btree (user_id, created_at)` |
-| idx_wager_entries_user_date | btree | {user_id,created_at} | não | sim |  | `CREATE INDEX idx_wager_entries_user_date ON public.wager_entries USING btree (user_id, created_at DESC)` |
-| wager_entries_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX wager_entries_pkey ON public.wager_entries USING btree (id)` |
-| wager_entries_question_id_user_id_key | btree | {question_id,user_id} | sim | sim |  | `CREATE UNIQUE INDEX wager_entries_question_id_user_id_key ON public.wager_entries USING btree (question_id, user_id)` |
+| idx_wager_entries_question | btree | question_id | não | sim |  | `CREATE INDEX idx_wager_entries_question ON public.wager_entries USING btree (question_id)` |
+| idx_wager_entries_user_created | btree | user_id, created_at | não | sim |  | `CREATE INDEX idx_wager_entries_user_created ON public.wager_entries USING btree (user_id, created_at)` |
+| idx_wager_entries_user_date | btree | user_id, created_at | não | sim |  | `CREATE INDEX idx_wager_entries_user_date ON public.wager_entries USING btree (user_id, created_at DESC)` |
+| wager_entries_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX wager_entries_pkey ON public.wager_entries USING btree (id)` |
+| wager_entries_question_id_user_id_key | btree | question_id, user_id | sim | sim |  | `CREATE UNIQUE INDEX wager_entries_question_id_user_id_key ON public.wager_entries USING btree (question_id, user_id)` |
 
 
 ## Policies (RLS)
@@ -58,7 +58,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -68,7 +68,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -78,7 +78,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK |  |
 

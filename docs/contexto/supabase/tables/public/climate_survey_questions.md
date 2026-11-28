@@ -42,15 +42,15 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.climate_question_answers | climate_question_answers_question_id_fkey | {question_id} | CASCADE |
+| public.climate_question_answers | climate_question_answers_question_id_fkey | question_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| climate_survey_questions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX climate_survey_questions_pkey ON public.climate_survey_questions USING btree (id)` |
-| idx_climate_survey_questions_survey | btree | {survey_id} | não | sim |  | `CREATE INDEX idx_climate_survey_questions_survey ON public.climate_survey_questions USING btree (survey_id)` |
+| climate_survey_questions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX climate_survey_questions_pkey ON public.climate_survey_questions USING btree (id)` |
+| idx_climate_survey_questions_survey | btree | survey_id | não | sim |  | `CREATE INDEX idx_climate_survey_questions_survey ON public.climate_survey_questions USING btree (survey_id)` |
 
 
 ## Policies (RLS)
@@ -61,7 +61,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(EXISTS ( SELECT 1    FROM climate_surveys s   WHERE ((s.id = climate_survey_questions.survey_id) AND ((s.created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))` |
 
@@ -71,7 +71,7 @@
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM climate_surveys s   WHERE ((s.id = climate_survey_questions.survey_id) AND (s.status = 'draft'::text) AND ((s.created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))` |
 | WITH CHECK |  |
 
@@ -81,7 +81,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM climate_surveys s   WHERE ((s.id = climate_survey_questions.survey_id) AND ((s.created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))` |
 | WITH CHECK |  |
 
@@ -91,7 +91,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM climate_surveys s   WHERE ((s.id = climate_survey_questions.survey_id) AND ((s.status = ANY (ARRAY['active'::text, 'completed'::text])) OR (s.created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))` |
 | WITH CHECK |  |
 

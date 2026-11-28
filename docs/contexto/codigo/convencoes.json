@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: contexto.yml fixa IPv4 do banco para o runner alcancar o Postgres (#257)",
    "docs(auditoria): 22 relacionamentos aninhados testados contra o PostgREST (#256)",
    "docs(auditoria): amplia a conferencia para tabelas, colunas e Edge Functions (#255)",
    "docs(auditoria): 152 RPCs do front conferidas contra o banco vivo (#254)",
-   "fix(economia): fallback de addXp/addCoins usa kind valido (#253)",
-   "infra: registra incidente do migrate-helper vazando credenciais (#252)"
+   "fix(economia): fallback de addXp/addCoins usa kind valido (#253)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

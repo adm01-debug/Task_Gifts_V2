@@ -39,8 +39,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| bitrix24_tokens_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX bitrix24_tokens_pkey ON public.bitrix24_tokens USING btree (id)` |
-| bitrix24_tokens_user_id_key | btree | {user_id} | sim | sim |  | `CREATE UNIQUE INDEX bitrix24_tokens_user_id_key ON public.bitrix24_tokens USING btree (user_id)` |
+| bitrix24_tokens_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX bitrix24_tokens_pkey ON public.bitrix24_tokens USING btree (id)` |
+| bitrix24_tokens_user_id_key | btree | user_id | sim | sim |  | `CREATE UNIQUE INDEX bitrix24_tokens_user_id_key ON public.bitrix24_tokens USING btree (user_id)` |
 
 
 ## Policies (RLS)
@@ -51,7 +51,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role))))` |
 | WITH CHECK |  |
 

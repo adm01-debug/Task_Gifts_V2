@@ -45,19 +45,19 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.push_notification_logs | push_notification_logs_subscription_id_fkey | {subscription_id} | SET NULL |
-| public.push_sync_events | push_sync_events_subscription_id_fkey | {subscription_id} | SET NULL |
+| public.push_notification_logs | push_notification_logs_subscription_id_fkey | subscription_id | SET NULL |
+| public.push_sync_events | push_sync_events_subscription_id_fkey | subscription_id | SET NULL |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_push_subscriptions_user_fingerprint | btree | {user_id,device_fingerprint} | não | sim | `(device_fingerprint IS NOT NULL)` | `CREATE INDEX idx_push_subscriptions_user_fingerprint ON public.push_subscriptions USING btree (user_id, device_fingerprint) WHERE (device_fingerprint IS NOT NULL)` |
-| push_subscriptions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX push_subscriptions_pkey ON public.push_subscriptions USING btree (id)` |
-| push_subscriptions_user_id_endpoint_key | btree | {user_id,endpoint} | sim | sim |  | `CREATE UNIQUE INDEX push_subscriptions_user_id_endpoint_key ON public.push_subscriptions USING btree (user_id, endpoint)` |
-| push_subscriptions_user_idx | btree | {user_id} | não | sim | `(disabled_at IS NULL)` | `CREATE INDEX push_subscriptions_user_idx ON public.push_subscriptions USING btree (user_id) WHERE (disabled_at IS NULL)` |
-| push_subscriptions_user_last_used_idx | btree | {user_id,last_used_at} | não | sim |  | `CREATE INDEX push_subscriptions_user_last_used_idx ON public.push_subscriptions USING btree (user_id, last_used_at DESC NULLS LAST)` |
+| idx_push_subscriptions_user_fingerprint | btree | user_id, device_fingerprint | não | sim | `(device_fingerprint IS NOT NULL)` | `CREATE INDEX idx_push_subscriptions_user_fingerprint ON public.push_subscriptions USING btree (user_id, device_fingerprint) WHERE (device_fingerprint IS NOT NULL)` |
+| push_subscriptions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX push_subscriptions_pkey ON public.push_subscriptions USING btree (id)` |
+| push_subscriptions_user_id_endpoint_key | btree | user_id, endpoint | sim | sim |  | `CREATE UNIQUE INDEX push_subscriptions_user_id_endpoint_key ON public.push_subscriptions USING btree (user_id, endpoint)` |
+| push_subscriptions_user_idx | btree | user_id | não | sim | `(disabled_at IS NULL)` | `CREATE INDEX push_subscriptions_user_idx ON public.push_subscriptions USING btree (user_id) WHERE (disabled_at IS NULL)` |
+| push_subscriptions_user_last_used_idx | btree | user_id, last_used_at | não | sim |  | `CREATE INDEX push_subscriptions_user_last_used_idx ON public.push_subscriptions USING btree (user_id, last_used_at DESC NULLS LAST)` |
 
 
 ## Policies (RLS)
@@ -68,7 +68,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK | `(auth.uid() = user_id)` |
 

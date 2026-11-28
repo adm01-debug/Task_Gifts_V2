@@ -46,8 +46,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| checkins_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX checkins_pkey ON public.checkins USING btree (id)` |
-| idx_checkins_template_id | btree | {template_id} | não | sim |  | `CREATE INDEX idx_checkins_template_id ON public.checkins USING btree (template_id)` |
+| checkins_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX checkins_pkey ON public.checkins USING btree (id)` |
+| idx_checkins_template_id | btree | template_id | não | sim |  | `CREATE INDEX idx_checkins_template_id ON public.checkins USING btree (template_id)` |
 
 
 ## Policies (RLS)
@@ -58,7 +58,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -68,7 +68,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(manager_id = auth.uid())` |
 
@@ -78,7 +78,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((manager_id = auth.uid()) OR (employee_id = auth.uid()))` |
 | WITH CHECK |  |
 
@@ -88,7 +88,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((manager_id = auth.uid()) OR (employee_id = auth.uid()))` |
 | WITH CHECK |  |
 

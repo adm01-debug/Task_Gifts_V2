@@ -50,19 +50,19 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.campaign_team_members | campaign_team_members_team_id_fkey | {team_id} | CASCADE |
-| public.campaign_team_split_entries | campaign_team_split_entries_team_id_fkey | {team_id} | SET NULL |
+| public.campaign_team_members | campaign_team_members_team_id_fkey | team_id | CASCADE |
+| public.campaign_team_split_entries | campaign_team_split_entries_team_id_fkey | team_id | SET NULL |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| campaign_teams_name_unique | btree | {campaign_id,name} | sim | sim |  | `CREATE UNIQUE INDEX campaign_teams_name_unique ON public.campaign_teams USING btree (campaign_id, name)` |
-| campaign_teams_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX campaign_teams_pkey ON public.campaign_teams USING btree (id)` |
-| idx_campaign_teams | btree | {campaign_id,rank_position} | não | sim |  | `CREATE INDEX idx_campaign_teams ON public.campaign_teams USING btree (campaign_id, rank_position)` |
-| idx_campaign_teams_campaign | btree | {campaign_id} | não | sim |  | `CREATE INDEX idx_campaign_teams_campaign ON public.campaign_teams USING btree (campaign_id)` |
-| idx_campaign_teams_department | btree | {department_id} | não | sim |  | `CREATE INDEX idx_campaign_teams_department ON public.campaign_teams USING btree (department_id)` |
+| campaign_teams_name_unique | btree | campaign_id, name | sim | sim |  | `CREATE UNIQUE INDEX campaign_teams_name_unique ON public.campaign_teams USING btree (campaign_id, name)` |
+| campaign_teams_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX campaign_teams_pkey ON public.campaign_teams USING btree (id)` |
+| idx_campaign_teams | btree | campaign_id, rank_position | não | sim |  | `CREATE INDEX idx_campaign_teams ON public.campaign_teams USING btree (campaign_id, rank_position)` |
+| idx_campaign_teams_campaign | btree | campaign_id | não | sim |  | `CREATE INDEX idx_campaign_teams_campaign ON public.campaign_teams USING btree (campaign_id)` |
+| idx_campaign_teams_department | btree | department_id | não | sim |  | `CREATE INDEX idx_campaign_teams_department ON public.campaign_teams USING btree (department_id)` |
 
 
 ## Policies (RLS)
@@ -73,7 +73,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 
@@ -83,7 +83,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `true` |
 | WITH CHECK |  |
 

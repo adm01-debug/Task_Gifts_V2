@@ -40,15 +40,15 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.role_permissions | role_permissions_role_id_fkey | {role_id} | CASCADE |
+| public.role_permissions | role_permissions_role_id_fkey | role_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| roles_key_key | btree | {key} | sim | sim |  | `CREATE UNIQUE INDEX roles_key_key ON public.roles USING btree (key)` |
-| roles_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX roles_pkey ON public.roles USING btree (id)` |
+| roles_key_key | btree | key | sim | sim |  | `CREATE UNIQUE INDEX roles_key_key ON public.roles USING btree (key)` |
+| roles_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX roles_pkey ON public.roles USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -59,7 +59,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 

@@ -43,7 +43,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| penalty_rules_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX penalty_rules_pkey ON public.penalty_rules USING btree (id)` |
+| penalty_rules_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX penalty_rules_pkey ON public.penalty_rules USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -54,7 +54,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -64,7 +64,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((is_active = true) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

@@ -46,16 +46,16 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.wager_entries | wager_entries_question_id_fkey | {question_id} | CASCADE |
+| public.wager_entries | wager_entries_question_id_fkey | question_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_wager_questions_date | btree | {scheduled_date} | não | sim |  | `CREATE INDEX idx_wager_questions_date ON public.wager_questions USING btree (scheduled_date DESC)` |
-| uq_wager_questions_date_active | btree | {scheduled_date} | sim | sim | `is_active` | `CREATE UNIQUE INDEX uq_wager_questions_date_active ON public.wager_questions USING btree (scheduled_date) WHERE is_active` |
-| wager_questions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX wager_questions_pkey ON public.wager_questions USING btree (id)` |
+| idx_wager_questions_date | btree | scheduled_date | não | sim |  | `CREATE INDEX idx_wager_questions_date ON public.wager_questions USING btree (scheduled_date DESC)` |
+| uq_wager_questions_date_active | btree | scheduled_date | sim | sim | `is_active` | `CREATE UNIQUE INDEX uq_wager_questions_date_active ON public.wager_questions USING btree (scheduled_date) WHERE is_active` |
+| wager_questions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX wager_questions_pkey ON public.wager_questions USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -66,7 +66,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -76,7 +76,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((is_active = true) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 
@@ -86,7 +86,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(EXISTS ( SELECT 1    FROM wager_entries e   WHERE ((e.question_id = wager_questions.id) AND (e.user_id = auth.uid()))))` |
 | WITH CHECK |  |
 

@@ -45,9 +45,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| department_war_results_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX department_war_results_pkey ON public.department_war_results USING btree (id)` |
-| dept_war_results_unique | btree | {war_id,department_id} | sim | sim |  | `CREATE UNIQUE INDEX dept_war_results_unique ON public.department_war_results USING btree (war_id, department_id)` |
-| idx_war_results_war | btree | {war_id,position} | não | sim |  | `CREATE INDEX idx_war_results_war ON public.department_war_results USING btree (war_id, "position")` |
+| department_war_results_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX department_war_results_pkey ON public.department_war_results USING btree (id)` |
+| dept_war_results_unique | btree | war_id, department_id | sim | sim |  | `CREATE UNIQUE INDEX dept_war_results_unique ON public.department_war_results USING btree (war_id, department_id)` |
+| idx_war_results_war | btree | war_id, position | não | sim |  | `CREATE INDEX idx_war_results_war ON public.department_war_results USING btree (war_id, "position")` |
 
 
 ## Policies (RLS)
@@ -58,7 +58,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -68,7 +68,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(EXISTS ( SELECT 1    FROM department_wars dw   WHERE ((dw.id = department_war_results.war_id) AND (dw.status <> 'draft'::text))))` |
 | WITH CHECK |  |
 

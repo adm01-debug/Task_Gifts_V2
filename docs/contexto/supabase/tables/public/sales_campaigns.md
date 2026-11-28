@@ -56,27 +56,27 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.campaign_participants | campaign_participants_campaign_id_fkey | {campaign_id} | CASCADE |
-| public.campaign_progress_events | campaign_progress_events_campaign_id_fkey | {campaign_id} | CASCADE |
-| public.campaign_result_imports | campaign_result_imports_campaign_id_fkey | {campaign_id} | CASCADE |
-| public.campaign_result_rows | campaign_result_rows_campaign_id_fkey | {campaign_id} | CASCADE |
-| public.campaign_team_members | campaign_team_members_campaign_id_fkey | {campaign_id} | CASCADE |
-| public.campaign_team_split_batches | campaign_team_split_batches_campaign_id_fkey | {campaign_id} | CASCADE |
-| public.campaign_team_split_entries | campaign_team_split_entries_campaign_id_fkey | {campaign_id} | CASCADE |
-| public.campaign_teams | campaign_teams_campaign_id_fkey | {campaign_id} | CASCADE |
+| public.campaign_participants | campaign_participants_campaign_id_fkey | campaign_id | CASCADE |
+| public.campaign_progress_events | campaign_progress_events_campaign_id_fkey | campaign_id | CASCADE |
+| public.campaign_result_imports | campaign_result_imports_campaign_id_fkey | campaign_id | CASCADE |
+| public.campaign_result_rows | campaign_result_rows_campaign_id_fkey | campaign_id | CASCADE |
+| public.campaign_team_members | campaign_team_members_campaign_id_fkey | campaign_id | CASCADE |
+| public.campaign_team_split_batches | campaign_team_split_batches_campaign_id_fkey | campaign_id | CASCADE |
+| public.campaign_team_split_entries | campaign_team_split_entries_campaign_id_fkey | campaign_id | CASCADE |
+| public.campaign_teams | campaign_teams_campaign_id_fkey | campaign_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_sales_campaigns_created_by | btree | {created_by} | não | sim |  | `CREATE INDEX idx_sales_campaigns_created_by ON public.sales_campaigns USING btree (created_by)` |
-| idx_sales_campaigns_department_id | btree | {department_id} | não | sim |  | `CREATE INDEX idx_sales_campaigns_department_id ON public.sales_campaigns USING btree (department_id)` |
-| idx_sales_campaigns_metric_key | btree | {metric_key} | não | sim | `(status = 'active'::text)` | `CREATE INDEX idx_sales_campaigns_metric_key ON public.sales_campaigns USING btree (metric_key) WHERE (status = 'active'::text)` |
-| idx_sales_campaigns_org_id | btree | {org_id} | não | sim |  | `CREATE INDEX idx_sales_campaigns_org_id ON public.sales_campaigns USING btree (org_id)` |
-| idx_sales_campaigns_org_status | btree | {org_id,status} | não | sim |  | `CREATE INDEX idx_sales_campaigns_org_status ON public.sales_campaigns USING btree (org_id, status)` |
-| idx_sales_campaigns_period | btree | {start_date,end_date} | não | sim |  | `CREATE INDEX idx_sales_campaigns_period ON public.sales_campaigns USING btree (start_date, end_date)` |
-| sales_campaigns_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX sales_campaigns_pkey ON public.sales_campaigns USING btree (id)` |
+| idx_sales_campaigns_created_by | btree | created_by | não | sim |  | `CREATE INDEX idx_sales_campaigns_created_by ON public.sales_campaigns USING btree (created_by)` |
+| idx_sales_campaigns_department_id | btree | department_id | não | sim |  | `CREATE INDEX idx_sales_campaigns_department_id ON public.sales_campaigns USING btree (department_id)` |
+| idx_sales_campaigns_metric_key | btree | metric_key | não | sim | `(status = 'active'::text)` | `CREATE INDEX idx_sales_campaigns_metric_key ON public.sales_campaigns USING btree (metric_key) WHERE (status = 'active'::text)` |
+| idx_sales_campaigns_org_id | btree | org_id | não | sim |  | `CREATE INDEX idx_sales_campaigns_org_id ON public.sales_campaigns USING btree (org_id)` |
+| idx_sales_campaigns_org_status | btree | org_id, status | não | sim |  | `CREATE INDEX idx_sales_campaigns_org_status ON public.sales_campaigns USING btree (org_id, status)` |
+| idx_sales_campaigns_period | btree | start_date, end_date | não | sim |  | `CREATE INDEX idx_sales_campaigns_period ON public.sales_campaigns USING btree (start_date, end_date)` |
+| sales_campaigns_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX sales_campaigns_pkey ON public.sales_campaigns USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -87,7 +87,7 @@
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -97,7 +97,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 
@@ -107,7 +107,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `true` |
 | WITH CHECK |  |
 
@@ -117,7 +117,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 

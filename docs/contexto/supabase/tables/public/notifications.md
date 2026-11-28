@@ -39,12 +39,12 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_notifications_created_at | btree | {created_at} | não | sim |  | `CREATE INDEX idx_notifications_created_at ON public.notifications USING btree (created_at DESC)` |
-| idx_notifications_security_digest | btree | {created_at} | não | sim | `(type = 'security_weekly_digest'::text)` | `CREATE INDEX idx_notifications_security_digest ON public.notifications USING btree (created_at DESC) WHERE (type = 'security_weekly_digest'::text)` |
-| idx_notifications_user_timeline | btree | {user_id,created_at} | não | sim |  | `CREATE INDEX idx_notifications_user_timeline ON public.notifications USING btree (user_id, created_at DESC)` |
-| idx_notifications_user_unread | btree | {user_id,read} | não | sim | `(read = false)` | `CREATE INDEX idx_notifications_user_unread ON public.notifications USING btree (user_id, read) WHERE (read = false)` |
-| notifications_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX notifications_pkey ON public.notifications USING btree (id)` |
-| notifications_user_type_data_unique | btree | {user_id,type} | sim | sim |  | `CREATE UNIQUE INDEX notifications_user_type_data_unique ON public.notifications USING btree (user_id, type, ((data)::text))` |
+| idx_notifications_created_at | btree | created_at | não | sim |  | `CREATE INDEX idx_notifications_created_at ON public.notifications USING btree (created_at DESC)` |
+| idx_notifications_security_digest | btree | created_at | não | sim | `(type = 'security_weekly_digest'::text)` | `CREATE INDEX idx_notifications_security_digest ON public.notifications USING btree (created_at DESC) WHERE (type = 'security_weekly_digest'::text)` |
+| idx_notifications_user_timeline | btree | user_id, created_at | não | sim |  | `CREATE INDEX idx_notifications_user_timeline ON public.notifications USING btree (user_id, created_at DESC)` |
+| idx_notifications_user_unread | btree | user_id, read | não | sim | `(read = false)` | `CREATE INDEX idx_notifications_user_unread ON public.notifications USING btree (user_id, read) WHERE (read = false)` |
+| notifications_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX notifications_pkey ON public.notifications USING btree (id)` |
+| notifications_user_type_data_unique | btree | user_id, type | sim | sim |  | `CREATE UNIQUE INDEX notifications_user_type_data_unique ON public.notifications USING btree (user_id, type, ((data)::text))` |
 
 
 ## Policies (RLS)
@@ -55,7 +55,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
 
@@ -65,7 +65,7 @@
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 
@@ -75,7 +75,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 
@@ -85,7 +85,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 

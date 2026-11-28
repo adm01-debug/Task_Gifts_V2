@@ -42,10 +42,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_level_configs_rank_id | btree | {rank_id} | não | sim |  | `CREATE INDEX idx_level_configs_rank_id ON public.level_configs USING btree (rank_id)` |
-| idx_level_configs_theme | btree | {theme_id} | não | sim |  | `CREATE INDEX idx_level_configs_theme ON public.level_configs USING btree (theme_id)` |
-| level_configs_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX level_configs_pkey ON public.level_configs USING btree (id)` |
-| level_configs_theme_id_level_key | btree | {theme_id,level} | sim | sim |  | `CREATE UNIQUE INDEX level_configs_theme_id_level_key ON public.level_configs USING btree (theme_id, level)` |
+| idx_level_configs_rank_id | btree | rank_id | não | sim |  | `CREATE INDEX idx_level_configs_rank_id ON public.level_configs USING btree (rank_id)` |
+| idx_level_configs_theme | btree | theme_id | não | sim |  | `CREATE INDEX idx_level_configs_theme ON public.level_configs USING btree (theme_id)` |
+| level_configs_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX level_configs_pkey ON public.level_configs USING btree (id)` |
+| level_configs_theme_id_level_key | btree | theme_id, level | sim | sim |  | `CREATE UNIQUE INDEX level_configs_theme_id_level_key ON public.level_configs USING btree (theme_id, level)` |
 
 
 ## Policies (RLS)
@@ -56,7 +56,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -66,7 +66,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 

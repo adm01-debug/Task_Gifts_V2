@@ -36,14 +36,14 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.kudos | kudos_badge_id_fkey | {badge_id} | SET NULL |
+| public.kudos | kudos_badge_id_fkey | badge_id | SET NULL |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| kudos_badges_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX kudos_badges_pkey ON public.kudos_badges USING btree (id)` |
+| kudos_badges_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX kudos_badges_pkey ON public.kudos_badges USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -54,7 +54,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -64,7 +64,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 

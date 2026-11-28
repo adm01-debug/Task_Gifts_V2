@@ -43,15 +43,15 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.pulse_responses | pulse_responses_survey_id_fkey | {survey_id} | CASCADE |
+| public.pulse_responses | pulse_responses_survey_id_fkey | survey_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_pulse_surveys_department_id | btree | {department_id} | não | sim |  | `CREATE INDEX idx_pulse_surveys_department_id ON public.pulse_surveys USING btree (department_id)` |
-| pulse_surveys_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX pulse_surveys_pkey ON public.pulse_surveys USING btree (id)` |
+| idx_pulse_surveys_department_id | btree | department_id | não | sim |  | `CREATE INDEX idx_pulse_surveys_department_id ON public.pulse_surveys USING btree (department_id)` |
+| pulse_surveys_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX pulse_surveys_pkey ON public.pulse_surveys USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -62,7 +62,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 
@@ -72,7 +72,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((status = 'active'::text) AND ((department_id IS NULL) OR (department_id IN ( SELECT team_members.department_id    FROM team_members   WHERE (team_members.user_id = auth.uid())))))` |
 | WITH CHECK |  |
 

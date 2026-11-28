@@ -19,23 +19,23 @@ Gerado automaticamente a cada 10 min pelo workflow `contexto` (job `banco`). **N
 
 | categoria | quantidade |
 |---|---|
-| tabelas | 238 |
-| colunas | 2646 |
+| tabelas | 239 |
+| colunas | 2653 |
 | views | 7 |
-| functions | 287 |
+| functions | 292 |
 | triggers | 146 |
-| policies (RLS) | 552 |
-| índices | 752 |
+| policies (RLS) | 553 |
+| índices | 754 |
 | tipos/enums | 19 |
 | extensões | 9 |
 | cron jobs | 35 |
 | filas pgmq | 0 |
-| migrations | 320 |
+| migrations | 321 |
 | buckets | 2 |
 | edge functions | 0 |
 | webhooks | 0 |
 | lints ALTA | 6 |
-| lints total | 580 |
+| lints total | 581 |
 
 ## Estado das fontes do mapa de referências
 
@@ -44,10 +44,10 @@ Cada fonte é atualizada independentemente; referências anteriores não comprov
 | fonte | estado |
 |---|---|
 | código do repo | coleta atual |
-| cron | coleta anterior |
-| triggers | coleta anterior |
-| views | coleta anterior |
-| outras funções | coleta anterior; corpos SQL não atualizados |
+| cron | coleta atual |
+| triggers | coleta atual |
+| views | coleta atual |
+| outras funções | coleta atual |
 
 
 
@@ -59,7 +59,7 @@ Cada fonte é atualizada independentemente; referências anteriores não comprov
 | database | postgres |
 | timezone |  |
 | max_connections | 60 |
-| statement_timeout (global) | 120000 |
+| statement_timeout (global) | 90000 |
 | projeto |  |
 | região |  |
 | URL | https://eidsaqymojyuhprobfpn.supabase.co |
@@ -91,38 +91,8 @@ Cada fonte é atualizada independentemente; referências anteriores não comprov
 
 ## ⚠️ Problemas na última coleta
 
-Seções reaproveitadas da coleta anterior: `server`, `schemas`, `tables`, `columns`, `constraints`, `indexes`, `views`, `functions`, `triggers`, `policies`, `types`, `extensions`, `sequences`, `grants`, `roles`, `realtime`, `cron`, `queues`, `migrations`, `storage`, `vault`, `foreign_servers`, `webhooks`, `lints`.
-
 | seção | erro |
 |---|---|
-| server | HTTP Error 401: Unauthorized |
-| schemas | HTTP Error 401: Unauthorized |
-| tables | HTTP Error 401: Unauthorized |
-| columns | HTTP Error 401: Unauthorized |
-| constraints | HTTP Error 401: Unauthorized |
-| indexes | HTTP Error 401: Unauthorized |
-| views | HTTP Error 401: Unauthorized |
-| functions | HTTP Error 401: Unauthorized |
-| triggers | HTTP Error 401: Unauthorized |
-| policies | HTTP Error 401: Unauthorized |
-| types | HTTP Error 401: Unauthorized |
-| extensions | HTTP Error 401: Unauthorized |
-| sequences | HTTP Error 401: Unauthorized |
-| grants | HTTP Error 401: Unauthorized |
-| roles | HTTP Error 401: Unauthorized |
-| realtime | HTTP Error 401: Unauthorized |
-| cron | HTTP Error 401: Unauthorized |
-| queues | HTTP Error 401: Unauthorized |
-| migrations | HTTP Error 401: Unauthorized |
-| storage | HTTP Error 401: Unauthorized |
-| vault | HTTP Error 401: Unauthorized |
-| foreign_servers | HTTP Error 401: Unauthorized |
-| webhooks | HTTP Error 401: Unauthorized |
-| lints | HTTP Error 401: Unauthorized |
-| cron_runs | HTTP Error 401: Unauthorized |
-| table_stats | HTTP Error 401: Unauthorized |
-| index_stats | HTTP Error 401: Unauthorized |
-| db_stats | HTTP Error 401: Unauthorized |
 | api.project | HTTP 401 em /projects/eidsaqymojyuhprobfpn |
 | api.edge_functions | HTTP 401 em /projects/eidsaqymojyuhprobfpn/functions |
 | api.secrets | HTTP 401 em /projects/eidsaqymojyuhprobfpn/secrets |

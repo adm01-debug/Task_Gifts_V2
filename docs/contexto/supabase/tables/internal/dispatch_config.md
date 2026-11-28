@@ -31,7 +31,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| dispatch_config_pkey | btree | {key} | sim | sim |  | `CREATE UNIQUE INDEX dispatch_config_pkey ON _internal.dispatch_config USING btree (key)` |
+| dispatch_config_pkey | btree | key | sim | sim |  | `CREATE UNIQUE INDEX dispatch_config_pkey ON _internal.dispatch_config USING btree (key)` |
 
 
 ## Policies (RLS)

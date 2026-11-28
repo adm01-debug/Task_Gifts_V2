@@ -38,11 +38,11 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_quiz_answers_created | btree | {created_at} | não | sim |  | `CREATE INDEX idx_quiz_answers_created ON public.quiz_answers USING btree (created_at DESC)` |
-| idx_quiz_answers_question | btree | {question_id} | não | sim |  | `CREATE INDEX idx_quiz_answers_question ON public.quiz_answers USING btree (question_id)` |
-| idx_quiz_answers_selected_option_id | btree | {selected_option_id} | não | sim |  | `CREATE INDEX idx_quiz_answers_selected_option_id ON public.quiz_answers USING btree (selected_option_id)` |
-| idx_quiz_answers_user | btree | {user_id} | não | sim |  | `CREATE INDEX idx_quiz_answers_user ON public.quiz_answers USING btree (user_id)` |
-| quiz_answers_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX quiz_answers_pkey ON public.quiz_answers USING btree (id)` |
+| idx_quiz_answers_created | btree | created_at | não | sim |  | `CREATE INDEX idx_quiz_answers_created ON public.quiz_answers USING btree (created_at DESC)` |
+| idx_quiz_answers_question | btree | question_id | não | sim |  | `CREATE INDEX idx_quiz_answers_question ON public.quiz_answers USING btree (question_id)` |
+| idx_quiz_answers_selected_option_id | btree | selected_option_id | não | sim |  | `CREATE INDEX idx_quiz_answers_selected_option_id ON public.quiz_answers USING btree (selected_option_id)` |
+| idx_quiz_answers_user | btree | user_id | não | sim |  | `CREATE INDEX idx_quiz_answers_user ON public.quiz_answers USING btree (user_id)` |
+| quiz_answers_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX quiz_answers_pkey ON public.quiz_answers USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -53,7 +53,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(auth.uid() = user_id)` |
 
@@ -63,7 +63,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

@@ -37,8 +37,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_quest_steps_quest | btree | {quest_id} | não | sim |  | `CREATE INDEX idx_quest_steps_quest ON public.quest_steps USING btree (quest_id)` |
-| quest_steps_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX quest_steps_pkey ON public.quest_steps USING btree (id)` |
+| idx_quest_steps_quest | btree | quest_id | não | sim |  | `CREATE INDEX idx_quest_steps_quest ON public.quest_steps USING btree (quest_id)` |
+| quest_steps_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX quest_steps_pkey ON public.quest_steps USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -49,7 +49,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM custom_quests q   WHERE ((q.id = quest_steps.quest_id) AND (q.status = 'active'::quest_status))))` |
 | WITH CHECK |  |
 
@@ -59,7 +59,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM custom_quests q   WHERE ((q.id = quest_steps.quest_id) AND ((q.created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))` |
 | WITH CHECK |  |
 

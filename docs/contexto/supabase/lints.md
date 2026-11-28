@@ -1,7 +1,5 @@
 # Lints de segurança e performance
 
-> ⚠️ Seção `lints` não pôde ser atualizada nesta coleta (ver errors.md); mostrando a versão anterior.
-
 Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de propor mudanças em RLS, functions ou índices.
 
 | severidade | código | objeto | detalhe |
@@ -14,71 +12,71 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | ALTA | view_security_definer | public.webhook_delivery_stats_24h | View em public sem security_invoker: executa como owner e ignora RLS das tabelas base. |
 | MÉDIA | rls_no_policies | public.cron_job_watch_baseline | RLS ligado sem policies: inacessível via API (só service_role). |
 | BAIXA | extension_in_public | pg_net | Extensão instalada no schema public (recomendado: schema extensions). |
-| BAIXA | fk_without_index | public.auction_admin_events.auction_admin_events_actor_id_fkey | FK sem índice nas colunas {actor_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.auction_bids.auction_bids_user_id_fkey | FK sem índice nas colunas {user_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.auctions.auctions_created_by_fkey | FK sem índice nas colunas {created_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.auctions.auctions_winner_id_fkey | FK sem índice nas colunas {winner_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.bingo_marks.bingo_marks_user_id_fkey | FK sem índice nas colunas {user_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.board_moves.board_moves_user_id_fkey | FK sem índice nas colunas {user_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.board_trails.board_trails_created_by_fkey | FK sem índice nas colunas {created_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.board_trails.board_trails_department_id_fkey | FK sem índice nas colunas {department_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.boss_battle_damage.boss_battle_damage_department_id_fkey | FK sem índice nas colunas {department_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.boss_battle_rewards.boss_battle_rewards_user_id_fkey | FK sem índice nas colunas {user_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.boss_battles.boss_battles_created_by_fkey | FK sem índice nas colunas {created_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.boss_win_rate_goals.boss_win_rate_goals_updated_by_fkey | FK sem índice nas colunas {updated_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.campaign_result_imports.campaign_result_imports_created_by_fkey | FK sem índice nas colunas {created_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.campaign_result_rows.campaign_result_rows_user_id_fkey | FK sem índice nas colunas {user_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.campaign_team_members.campaign_team_members_user_id_fkey | FK sem índice nas colunas {user_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.campaign_team_split_batches.campaign_team_split_batches_executed_by_fkey | FK sem índice nas colunas {executed_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.campaign_team_split_batches.campaign_team_split_batches_reverted_by_fkey | FK sem índice nas colunas {reverted_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.campaign_team_split_entries.campaign_team_split_entries_team_id_fkey | FK sem índice nas colunas {team_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.campaign_teams.campaign_teams_created_by_fkey | FK sem índice nas colunas {created_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.card_trades.card_trades_offered_card_id_fkey | FK sem índice nas colunas {offered_card_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.card_trades.card_trades_requested_card_id_fkey | FK sem índice nas colunas {requested_card_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.department_war_contributions.department_war_contributions_department_id_fkey | FK sem índice nas colunas {department_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.department_war_contributions.department_war_contributions_user_id_fkey | FK sem índice nas colunas {user_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.department_war_departments.department_war_departments_department_id_fkey | FK sem índice nas colunas {department_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.department_war_results.department_war_results_department_id_fkey | FK sem índice nas colunas {department_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.department_wars.department_wars_created_by_fkey | FK sem índice nas colunas {created_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.engagement_cycles.engagement_cycles_created_by_fkey | FK sem índice nas colunas {created_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.engagement_cycles.engagement_cycles_department_id_fkey | FK sem índice nas colunas {department_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.engagement_question_assignments.engagement_question_assignments_question_id_fkey | FK sem índice nas colunas {question_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.entity_versions.entity_versions_changed_by_fkey | FK sem índice nas colunas {changed_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.goal_templates.goal_templates_created_by_fkey | FK sem índice nas colunas {created_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.lightning_quiz_answers.lightning_quiz_answers_question_id_fkey | FK sem índice nas colunas {question_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.lucky_wheel_prize_audit.lucky_wheel_prize_audit_changed_by_fkey | FK sem índice nas colunas {changed_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.lucky_wheel_prizes.lucky_wheel_prizes_achievement_id_fkey | FK sem índice nas colunas {achievement_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.lucky_wheel_settings.lucky_wheel_settings_updated_by_fkey | FK sem índice nas colunas {updated_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.lucky_wheel_settings_audit.lucky_wheel_settings_audit_changed_by_fkey | FK sem índice nas colunas {changed_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.lucky_wheel_spins.lucky_wheel_spins_prize_id_fkey | FK sem índice nas colunas {prize_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.lucky_wheel_whatif_snapshots.lucky_wheel_whatif_snapshots_created_by_fkey | FK sem índice nas colunas {created_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.memory_decks.memory_decks_created_by_fkey | FK sem índice nas colunas {created_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.memory_decks.memory_decks_department_id_fkey | FK sem índice nas colunas {department_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.opinion_supports.opinion_supports_user_id_fkey | FK sem índice nas colunas {user_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.prediction_admin_events.prediction_admin_events_actor_id_fkey | FK sem índice nas colunas {actor_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.prediction_markets.prediction_markets_created_by_fkey | FK sem índice nas colunas {created_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.prediction_markets.prediction_markets_settled_by_fkey | FK sem índice nas colunas {settled_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.prediction_markets.prediction_markets_winning_option_fk | FK sem índice nas colunas {winning_option_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.prediction_stakes.prediction_stakes_option_id_fkey | FK sem índice nas colunas {option_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.purchase_approvals.purchase_approvals_actor_id_fkey | FK sem índice nas colunas {actor_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.push_sync_events.push_sync_events_subscription_id_fkey | FK sem índice nas colunas {subscription_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.scratch_cards.scratch_cards_prize_id_fkey | FK sem índice nas colunas {prize_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.sequence_procedures.sequence_procedures_created_by_fkey | FK sem índice nas colunas {created_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.sequence_procedures.sequence_procedures_department_id_fkey | FK sem índice nas colunas {department_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.shop_purchases.shop_purchases_approved_by_fkey | FK sem índice nas colunas {approved_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.shop_purchases.shop_purchases_first_approver_id_fkey | FK sem índice nas colunas {first_approver_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.tournament_matches.tournament_matches_away_participant_id_fkey | FK sem índice nas colunas {away_participant_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.tournament_matches.tournament_matches_home_participant_id_fkey | FK sem índice nas colunas {home_participant_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.tournament_matches.tournament_matches_winner_participant_id_fkey | FK sem índice nas colunas {winner_participant_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.tournaments.tournaments_champion_user_id_fkey | FK sem índice nas colunas {champion_user_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.tournaments.tournaments_created_by_fkey | FK sem índice nas colunas {created_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.tournaments.tournaments_runner_up_user_id_fkey | FK sem índice nas colunas {runner_up_user_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.user_cards.user_cards_card_id_fkey | FK sem índice nas colunas {card_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.wager_budget_settings.wager_budget_settings_updated_by_fkey | FK sem índice nas colunas {updated_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.wager_integrity_review_events.wager_integrity_review_events_changed_by_fkey | FK sem índice nas colunas {changed_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.wager_integrity_review_events.wager_integrity_review_events_target_user_id_fkey | FK sem índice nas colunas {target_user_id}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.wager_integrity_reviews.wager_integrity_reviews_reviewed_by_fkey | FK sem índice nas colunas {reviewed_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.wager_questions.wager_questions_created_by_fkey | FK sem índice nas colunas {created_by}: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.auction_admin_events.auction_admin_events_actor_id_fkey | FK sem índice nas colunas ['actor_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.auction_bids.auction_bids_user_id_fkey | FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.auctions.auctions_created_by_fkey | FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.auctions.auctions_winner_id_fkey | FK sem índice nas colunas ['winner_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.bingo_marks.bingo_marks_user_id_fkey | FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.board_moves.board_moves_user_id_fkey | FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.board_trails.board_trails_created_by_fkey | FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.board_trails.board_trails_department_id_fkey | FK sem índice nas colunas ['department_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.boss_battle_damage.boss_battle_damage_department_id_fkey | FK sem índice nas colunas ['department_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.boss_battle_rewards.boss_battle_rewards_user_id_fkey | FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.boss_battles.boss_battles_created_by_fkey | FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.boss_win_rate_goals.boss_win_rate_goals_updated_by_fkey | FK sem índice nas colunas ['updated_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.campaign_result_imports.campaign_result_imports_created_by_fkey | FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.campaign_result_rows.campaign_result_rows_user_id_fkey | FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.campaign_team_members.campaign_team_members_user_id_fkey | FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.campaign_team_split_batches.campaign_team_split_batches_executed_by_fkey | FK sem índice nas colunas ['executed_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.campaign_team_split_batches.campaign_team_split_batches_reverted_by_fkey | FK sem índice nas colunas ['reverted_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.campaign_team_split_entries.campaign_team_split_entries_team_id_fkey | FK sem índice nas colunas ['team_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.campaign_teams.campaign_teams_created_by_fkey | FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.card_trades.card_trades_offered_card_id_fkey | FK sem índice nas colunas ['offered_card_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.card_trades.card_trades_requested_card_id_fkey | FK sem índice nas colunas ['requested_card_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.department_war_contributions.department_war_contributions_department_id_fkey | FK sem índice nas colunas ['department_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.department_war_contributions.department_war_contributions_user_id_fkey | FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.department_war_departments.department_war_departments_department_id_fkey | FK sem índice nas colunas ['department_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.department_war_results.department_war_results_department_id_fkey | FK sem índice nas colunas ['department_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.department_wars.department_wars_created_by_fkey | FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.engagement_cycles.engagement_cycles_created_by_fkey | FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.engagement_cycles.engagement_cycles_department_id_fkey | FK sem índice nas colunas ['department_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.engagement_question_assignments.engagement_question_assignments_question_id_fkey | FK sem índice nas colunas ['question_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.entity_versions.entity_versions_changed_by_fkey | FK sem índice nas colunas ['changed_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.goal_templates.goal_templates_created_by_fkey | FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.lightning_quiz_answers.lightning_quiz_answers_question_id_fkey | FK sem índice nas colunas ['question_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.lucky_wheel_prize_audit.lucky_wheel_prize_audit_changed_by_fkey | FK sem índice nas colunas ['changed_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.lucky_wheel_prizes.lucky_wheel_prizes_achievement_id_fkey | FK sem índice nas colunas ['achievement_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.lucky_wheel_settings.lucky_wheel_settings_updated_by_fkey | FK sem índice nas colunas ['updated_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.lucky_wheel_settings_audit.lucky_wheel_settings_audit_changed_by_fkey | FK sem índice nas colunas ['changed_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.lucky_wheel_spins.lucky_wheel_spins_prize_id_fkey | FK sem índice nas colunas ['prize_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.lucky_wheel_whatif_snapshots.lucky_wheel_whatif_snapshots_created_by_fkey | FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.memory_decks.memory_decks_created_by_fkey | FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.memory_decks.memory_decks_department_id_fkey | FK sem índice nas colunas ['department_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.opinion_supports.opinion_supports_user_id_fkey | FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.prediction_admin_events.prediction_admin_events_actor_id_fkey | FK sem índice nas colunas ['actor_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.prediction_markets.prediction_markets_created_by_fkey | FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.prediction_markets.prediction_markets_settled_by_fkey | FK sem índice nas colunas ['settled_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.prediction_markets.prediction_markets_winning_option_fk | FK sem índice nas colunas ['winning_option_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.prediction_stakes.prediction_stakes_option_id_fkey | FK sem índice nas colunas ['option_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.purchase_approvals.purchase_approvals_actor_id_fkey | FK sem índice nas colunas ['actor_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.push_sync_events.push_sync_events_subscription_id_fkey | FK sem índice nas colunas ['subscription_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.scratch_cards.scratch_cards_prize_id_fkey | FK sem índice nas colunas ['prize_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.sequence_procedures.sequence_procedures_created_by_fkey | FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.sequence_procedures.sequence_procedures_department_id_fkey | FK sem índice nas colunas ['department_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.shop_purchases.shop_purchases_approved_by_fkey | FK sem índice nas colunas ['approved_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.shop_purchases.shop_purchases_first_approver_id_fkey | FK sem índice nas colunas ['first_approver_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.tournament_matches.tournament_matches_away_participant_id_fkey | FK sem índice nas colunas ['away_participant_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.tournament_matches.tournament_matches_home_participant_id_fkey | FK sem índice nas colunas ['home_participant_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.tournament_matches.tournament_matches_winner_participant_id_fkey | FK sem índice nas colunas ['winner_participant_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.tournaments.tournaments_champion_user_id_fkey | FK sem índice nas colunas ['champion_user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.tournaments.tournaments_created_by_fkey | FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.tournaments.tournaments_runner_up_user_id_fkey | FK sem índice nas colunas ['runner_up_user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.user_cards.user_cards_card_id_fkey | FK sem índice nas colunas ['card_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.wager_budget_settings.wager_budget_settings_updated_by_fkey | FK sem índice nas colunas ['updated_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.wager_integrity_review_events.wager_integrity_review_events_changed_by_fkey | FK sem índice nas colunas ['changed_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.wager_integrity_review_events.wager_integrity_review_events_target_user_id_fkey | FK sem índice nas colunas ['target_user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.wager_integrity_reviews.wager_integrity_reviews_reviewed_by_fkey | FK sem índice nas colunas ['reviewed_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.wager_questions.wager_questions_created_by_fkey | FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | policy_auth_fn_not_wrapped | public.achievements.Admins can manage achievements | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.action_plan_items.Manage action plan items | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.action_plan_items.View action plan items | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
@@ -233,6 +231,7 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | BAIXA | policy_auth_fn_not_wrapped | public.direct_duels.Users can create duels | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.direct_duels.Users can update their duels | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.direct_duels.Users can view their duels | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
+| BAIXA | policy_auth_fn_not_wrapped | public.economy_grants.economy_grants_select_own | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.engagement_action_playbooks.engagement_action_playbooks_admin_all | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.engagement_action_playbooks.engagement_action_playbooks_manager_select | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.engagement_answers.engagement_answers_admin_all | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |

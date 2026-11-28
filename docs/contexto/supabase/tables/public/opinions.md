@@ -44,21 +44,21 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.action_plans | action_plans_opinion_id_fkey | {opinion_id} | SET NULL |
-| public.opinion_responses | opinion_responses_opinion_id_fkey | {opinion_id} | CASCADE |
-| public.opinion_supports | opinion_supports_opinion_id_fkey | {opinion_id} | CASCADE |
-| public.opinion_tags | opinion_tags_opinion_id_fkey | {opinion_id} | CASCADE |
+| public.action_plans | action_plans_opinion_id_fkey | opinion_id | SET NULL |
+| public.opinion_responses | opinion_responses_opinion_id_fkey | opinion_id | CASCADE |
+| public.opinion_supports | opinion_supports_opinion_id_fkey | opinion_id | CASCADE |
+| public.opinion_tags | opinion_tags_opinion_id_fkey | opinion_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_opinions_recipient | btree | {recipient_id} | não | sim |  | `CREATE INDEX idx_opinions_recipient ON public.opinions USING btree (recipient_id)` |
-| idx_opinions_sender | btree | {sender_id} | não | sim |  | `CREATE INDEX idx_opinions_sender ON public.opinions USING btree (sender_id)` |
-| idx_opinions_status | btree | {status} | não | sim |  | `CREATE INDEX idx_opinions_status ON public.opinions USING btree (status)` |
-| idx_opinions_status_created | btree | {status,created_at} | não | sim |  | `CREATE INDEX idx_opinions_status_created ON public.opinions USING btree (status, created_at DESC)` |
-| opinions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX opinions_pkey ON public.opinions USING btree (id)` |
+| idx_opinions_recipient | btree | recipient_id | não | sim |  | `CREATE INDEX idx_opinions_recipient ON public.opinions USING btree (recipient_id)` |
+| idx_opinions_sender | btree | sender_id | não | sim |  | `CREATE INDEX idx_opinions_sender ON public.opinions USING btree (sender_id)` |
+| idx_opinions_status | btree | status | não | sim |  | `CREATE INDEX idx_opinions_status ON public.opinions USING btree (status)` |
+| idx_opinions_status_created | btree | status, created_at | não | sim |  | `CREATE INDEX idx_opinions_status_created ON public.opinions USING btree (status, created_at DESC)` |
+| opinions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX opinions_pkey ON public.opinions USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -69,7 +69,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((recipient_id = auth.uid()) OR ((recipient_type = 'hr'::text) AND has_role(auth.uid(), 'admin'::app_role)) OR ((recipient_type = 'manager'::text) AND has_role(auth.uid(), 'manager'::app_role)) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 
@@ -79,7 +79,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(auth.uid() = sender_id)` |
 
@@ -89,7 +89,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((sender_id = auth.uid()) OR (recipient_id = auth.uid()) OR ((recipient_type = 'hr'::text) AND has_role(auth.uid(), 'admin'::app_role)) OR ((recipient_type = 'manager'::text) AND has_role(auth.uid(), 'manager'::app_role)) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

@@ -56,17 +56,17 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.purchase_approvals | purchase_approvals_purchase_id_fkey | {purchase_id} | CASCADE |
+| public.purchase_approvals | purchase_approvals_purchase_id_fkey | purchase_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_shop_purchases_reward_id | btree | {reward_id} | não | sim |  | `CREATE INDEX idx_shop_purchases_reward_id ON public.shop_purchases USING btree (reward_id)` |
-| idx_shop_purchases_status_risk | btree | {status,risk_score} | não | sim |  | `CREATE INDEX idx_shop_purchases_status_risk ON public.shop_purchases USING btree (status, risk_score DESC)` |
-| idx_shop_purchases_user_id | btree | {user_id} | não | sim |  | `CREATE INDEX idx_shop_purchases_user_id ON public.shop_purchases USING btree (user_id)` |
-| shop_purchases_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX shop_purchases_pkey ON public.shop_purchases USING btree (id)` |
+| idx_shop_purchases_reward_id | btree | reward_id | não | sim |  | `CREATE INDEX idx_shop_purchases_reward_id ON public.shop_purchases USING btree (reward_id)` |
+| idx_shop_purchases_status_risk | btree | status, risk_score | não | sim |  | `CREATE INDEX idx_shop_purchases_status_risk ON public.shop_purchases USING btree (status, risk_score DESC)` |
+| idx_shop_purchases_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_shop_purchases_user_id ON public.shop_purchases USING btree (user_id)` |
+| shop_purchases_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX shop_purchases_pkey ON public.shop_purchases USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -77,7 +77,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 
@@ -87,7 +87,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 
@@ -97,7 +97,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(auth.uid() = user_id)` |
 
@@ -107,7 +107,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 

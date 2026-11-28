@@ -37,10 +37,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| webhook_idempotency_expires_at_idx | btree | {expires_at} | não | sim |  | `CREATE INDEX webhook_idempotency_expires_at_idx ON public.webhook_idempotency USING btree (expires_at)` |
-| webhook_idempotency_idempotency_key_key | btree | {idempotency_key} | sim | sim |  | `CREATE UNIQUE INDEX webhook_idempotency_idempotency_key_key ON public.webhook_idempotency USING btree (idempotency_key)` |
-| webhook_idempotency_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX webhook_idempotency_pkey ON public.webhook_idempotency USING btree (id)` |
-| webhook_idempotency_provider_created_idx | btree | {provider,created_at} | não | sim |  | `CREATE INDEX webhook_idempotency_provider_created_idx ON public.webhook_idempotency USING btree (provider, created_at DESC)` |
+| webhook_idempotency_expires_at_idx | btree | expires_at | não | sim |  | `CREATE INDEX webhook_idempotency_expires_at_idx ON public.webhook_idempotency USING btree (expires_at)` |
+| webhook_idempotency_idempotency_key_key | btree | idempotency_key | sim | sim |  | `CREATE UNIQUE INDEX webhook_idempotency_idempotency_key_key ON public.webhook_idempotency USING btree (idempotency_key)` |
+| webhook_idempotency_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX webhook_idempotency_pkey ON public.webhook_idempotency USING btree (id)` |
+| webhook_idempotency_provider_created_idx | btree | provider, created_at | não | sim |  | `CREATE INDEX webhook_idempotency_provider_created_idx ON public.webhook_idempotency USING btree (provider, created_at DESC)` |
 
 
 ## Policies (RLS)
@@ -51,7 +51,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {service_role} |
+| roles | service_role |
 | USING | `true` |
 | WITH CHECK | `true` |
 

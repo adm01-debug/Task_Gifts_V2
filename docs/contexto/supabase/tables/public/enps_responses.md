@@ -40,10 +40,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| enps_responses_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX enps_responses_pkey ON public.enps_responses USING btree (id)` |
-| enps_responses_survey_id_user_id_key | btree | {survey_id,user_id} | sim | sim |  | `CREATE UNIQUE INDEX enps_responses_survey_id_user_id_key ON public.enps_responses USING btree (survey_id, user_id)` |
-| idx_enps_responses_survey | btree | {survey_id} | não | sim |  | `CREATE INDEX idx_enps_responses_survey ON public.enps_responses USING btree (survey_id)` |
-| idx_enps_responses_user_id | btree | {user_id} | não | sim |  | `CREATE INDEX idx_enps_responses_user_id ON public.enps_responses USING btree (user_id)` |
+| enps_responses_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX enps_responses_pkey ON public.enps_responses USING btree (id)` |
+| enps_responses_survey_id_user_id_key | btree | survey_id, user_id | sim | sim |  | `CREATE UNIQUE INDEX enps_responses_survey_id_user_id_key ON public.enps_responses USING btree (survey_id, user_id)` |
+| idx_enps_responses_survey | btree | survey_id | não | sim |  | `CREATE INDEX idx_enps_responses_survey ON public.enps_responses USING btree (survey_id)` |
+| idx_enps_responses_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_enps_responses_user_id ON public.enps_responses USING btree (user_id)` |
 
 
 ## Policies (RLS)
@@ -54,7 +54,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -64,7 +64,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(auth.uid() = user_id)` |
 
@@ -74,7 +74,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 

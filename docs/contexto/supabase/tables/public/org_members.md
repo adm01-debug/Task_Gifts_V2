@@ -37,10 +37,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_org_members_org_id | btree | {org_id} | não | sim |  | `CREATE INDEX idx_org_members_org_id ON public.org_members USING btree (org_id)` |
-| idx_org_members_user_id | btree | {user_id} | não | sim |  | `CREATE INDEX idx_org_members_user_id ON public.org_members USING btree (user_id)` |
-| org_members_org_id_user_id_key | btree | {org_id,user_id} | sim | sim |  | `CREATE UNIQUE INDEX org_members_org_id_user_id_key ON public.org_members USING btree (org_id, user_id)` |
-| org_members_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX org_members_pkey ON public.org_members USING btree (id)` |
+| idx_org_members_org_id | btree | org_id | não | sim |  | `CREATE INDEX idx_org_members_org_id ON public.org_members USING btree (org_id)` |
+| idx_org_members_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_org_members_user_id ON public.org_members USING btree (user_id)` |
+| org_members_org_id_user_id_key | btree | org_id, user_id | sim | sim |  | `CREATE UNIQUE INDEX org_members_org_id_user_id_key ON public.org_members USING btree (org_id, user_id)` |
+| org_members_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX org_members_pkey ON public.org_members USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -51,7 +51,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((user_id = auth.uid()) OR is_org_admin(auth.uid(), org_id))` |
 | WITH CHECK |  |
 
@@ -61,7 +61,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `is_org_admin(auth.uid(), org_id)` |
 | WITH CHECK | `is_org_admin(auth.uid(), org_id)` |
 

@@ -44,12 +44,12 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_sequence_attempts_leaderboard | btree | {procedure_id,attempt_date} | não | sim |  | `CREATE INDEX idx_sequence_attempts_leaderboard ON public.sequence_attempts USING btree (procedure_id, attempt_date)` |
-| idx_sequence_attempts_proc_user_date | btree | {procedure_id,user_id,attempt_date} | não | sim |  | `CREATE INDEX idx_sequence_attempts_proc_user_date ON public.sequence_attempts USING btree (procedure_id, user_id, attempt_date)` |
-| idx_sequence_attempts_user | btree | {user_id,attempt_date} | não | sim |  | `CREATE INDEX idx_sequence_attempts_user ON public.sequence_attempts USING btree (user_id, attempt_date DESC)` |
-| idx_sequence_attempts_user_day | btree | {user_id,procedure_id,attempt_date} | não | sim |  | `CREATE INDEX idx_sequence_attempts_user_day ON public.sequence_attempts USING btree (user_id, procedure_id, attempt_date)` |
-| sequence_attempts_once_per_day | btree | {user_id,procedure_id,attempt_date} | sim | sim |  | `CREATE UNIQUE INDEX sequence_attempts_once_per_day ON public.sequence_attempts USING btree (user_id, procedure_id, attempt_date)` |
-| sequence_attempts_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX sequence_attempts_pkey ON public.sequence_attempts USING btree (id)` |
+| idx_sequence_attempts_leaderboard | btree | procedure_id, attempt_date | não | sim |  | `CREATE INDEX idx_sequence_attempts_leaderboard ON public.sequence_attempts USING btree (procedure_id, attempt_date)` |
+| idx_sequence_attempts_proc_user_date | btree | procedure_id, user_id, attempt_date | não | sim |  | `CREATE INDEX idx_sequence_attempts_proc_user_date ON public.sequence_attempts USING btree (procedure_id, user_id, attempt_date)` |
+| idx_sequence_attempts_user | btree | user_id, attempt_date | não | sim |  | `CREATE INDEX idx_sequence_attempts_user ON public.sequence_attempts USING btree (user_id, attempt_date DESC)` |
+| idx_sequence_attempts_user_day | btree | user_id, procedure_id, attempt_date | não | sim |  | `CREATE INDEX idx_sequence_attempts_user_day ON public.sequence_attempts USING btree (user_id, procedure_id, attempt_date)` |
+| sequence_attempts_once_per_day | btree | user_id, procedure_id, attempt_date | sim | sim |  | `CREATE UNIQUE INDEX sequence_attempts_once_per_day ON public.sequence_attempts USING btree (user_id, procedure_id, attempt_date)` |
+| sequence_attempts_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX sequence_attempts_pkey ON public.sequence_attempts USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -60,7 +60,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -70,7 +70,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK | `(user_id = auth.uid())` |
 

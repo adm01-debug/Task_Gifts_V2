@@ -47,16 +47,16 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.webhook_delivery_logs | webhook_delivery_logs_subscription_id_fkey | {subscription_id} | CASCADE |
+| public.webhook_delivery_logs | webhook_delivery_logs_subscription_id_fkey | subscription_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_webhook_subs_active | btree | {is_active} | não | sim | `(is_active = true)` | `CREATE INDEX idx_webhook_subs_active ON public.webhook_subscriptions USING btree (is_active) WHERE (is_active = true)` |
-| idx_webhook_subscriptions_api_key_id | btree | {api_key_id} | não | sim |  | `CREATE INDEX idx_webhook_subscriptions_api_key_id ON public.webhook_subscriptions USING btree (api_key_id)` |
-| webhook_subscriptions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX webhook_subscriptions_pkey ON public.webhook_subscriptions USING btree (id)` |
+| idx_webhook_subs_active | btree | is_active | não | sim | `(is_active = true)` | `CREATE INDEX idx_webhook_subs_active ON public.webhook_subscriptions USING btree (is_active) WHERE (is_active = true)` |
+| idx_webhook_subscriptions_api_key_id | btree | api_key_id | não | sim |  | `CREATE INDEX idx_webhook_subscriptions_api_key_id ON public.webhook_subscriptions USING btree (api_key_id)` |
+| webhook_subscriptions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX webhook_subscriptions_pkey ON public.webhook_subscriptions USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -67,7 +67,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 

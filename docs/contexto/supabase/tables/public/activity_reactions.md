@@ -35,8 +35,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| activity_reactions_activity_id_user_id_emoji_key | btree | {activity_id,user_id,emoji} | sim | sim |  | `CREATE UNIQUE INDEX activity_reactions_activity_id_user_id_emoji_key ON public.activity_reactions USING btree (activity_id, user_id, emoji)` |
-| activity_reactions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX activity_reactions_pkey ON public.activity_reactions USING btree (id)` |
+| activity_reactions_activity_id_user_id_emoji_key | btree | activity_id, user_id, emoji | sim | sim |  | `CREATE UNIQUE INDEX activity_reactions_activity_id_user_id_emoji_key ON public.activity_reactions USING btree (activity_id, user_id, emoji)` |
+| activity_reactions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX activity_reactions_pkey ON public.activity_reactions USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -47,7 +47,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(auth.uid() = user_id)` |
 
@@ -57,7 +57,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 
@@ -67,7 +67,7 @@
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 

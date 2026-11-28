@@ -44,8 +44,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| lucky_wheel_payout_snapshots_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX lucky_wheel_payout_snapshots_pkey ON public.lucky_wheel_payout_snapshots USING btree (id)` |
-| lucky_wheel_payout_snapshots_snapshot_date_key | btree | {snapshot_date} | sim | sim |  | `CREATE UNIQUE INDEX lucky_wheel_payout_snapshots_snapshot_date_key ON public.lucky_wheel_payout_snapshots USING btree (snapshot_date)` |
+| lucky_wheel_payout_snapshots_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX lucky_wheel_payout_snapshots_pkey ON public.lucky_wheel_payout_snapshots USING btree (id)` |
+| lucky_wheel_payout_snapshots_snapshot_date_key | btree | snapshot_date | sim | sim |  | `CREATE UNIQUE INDEX lucky_wheel_payout_snapshots_snapshot_date_key ON public.lucky_wheel_payout_snapshots USING btree (snapshot_date)` |
 
 
 ## Policies (RLS)
@@ -56,7 +56,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 

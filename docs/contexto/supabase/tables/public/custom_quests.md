@@ -46,17 +46,17 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.quest_assignments | quest_assignments_quest_id_fkey | {quest_id} | CASCADE |
-| public.quest_steps | quest_steps_quest_id_fkey | {quest_id} | CASCADE |
+| public.quest_assignments | quest_assignments_quest_id_fkey | quest_id | CASCADE |
+| public.quest_steps | quest_steps_quest_id_fkey | quest_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| custom_quests_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX custom_quests_pkey ON public.custom_quests USING btree (id)` |
-| idx_custom_quests_department | btree | {department_id} | não | sim |  | `CREATE INDEX idx_custom_quests_department ON public.custom_quests USING btree (department_id)` |
-| idx_custom_quests_status | btree | {status} | não | sim |  | `CREATE INDEX idx_custom_quests_status ON public.custom_quests USING btree (status)` |
+| custom_quests_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX custom_quests_pkey ON public.custom_quests USING btree (id)` |
+| idx_custom_quests_department | btree | department_id | não | sim |  | `CREATE INDEX idx_custom_quests_department ON public.custom_quests USING btree (department_id)` |
+| idx_custom_quests_status | btree | status | não | sim |  | `CREATE INDEX idx_custom_quests_status ON public.custom_quests USING btree (status)` |
 
 
 ## Policies (RLS)
@@ -67,7 +67,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((status = 'active'::quest_status) OR (created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 
@@ -77,7 +77,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 
@@ -87,7 +87,7 @@
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 
@@ -97,7 +97,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

@@ -38,8 +38,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| bingo_board_tasks_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX bingo_board_tasks_pkey ON public.bingo_board_tasks USING btree (id)` |
-| idx_bingo_board_tasks | btree | {board_id,order_index} | não | sim |  | `CREATE INDEX idx_bingo_board_tasks ON public.bingo_board_tasks USING btree (board_id, order_index)` |
+| bingo_board_tasks_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX bingo_board_tasks_pkey ON public.bingo_board_tasks USING btree (id)` |
+| idx_bingo_board_tasks | btree | board_id, order_index | não | sim |  | `CREATE INDEX idx_bingo_board_tasks ON public.bingo_board_tasks USING btree (board_id, order_index)` |
 
 
 ## Policies (RLS)
@@ -50,7 +50,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -60,7 +60,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `true` |
 | WITH CHECK |  |
 

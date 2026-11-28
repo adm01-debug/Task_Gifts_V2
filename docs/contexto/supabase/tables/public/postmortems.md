@@ -52,18 +52,18 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.postmortem_actions | postmortem_actions_postmortem_id_fkey | {postmortem_id} | CASCADE |
+| public.postmortem_actions | postmortem_actions_postmortem_id_fkey | postmortem_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_postmortems_alert | btree | {alert_id} | não | sim |  | `CREATE INDEX idx_postmortems_alert ON public.postmortems USING btree (alert_id)` |
-| idx_postmortems_created_by | btree | {created_by} | não | sim |  | `CREATE INDEX idx_postmortems_created_by ON public.postmortems USING btree (created_by)` |
-| idx_postmortems_status_created | btree | {status,created_at} | não | sim |  | `CREATE INDEX idx_postmortems_status_created ON public.postmortems USING btree (status, created_at DESC)` |
-| postmortems_alert_id_key | btree | {alert_id} | sim | sim |  | `CREATE UNIQUE INDEX postmortems_alert_id_key ON public.postmortems USING btree (alert_id)` |
-| postmortems_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX postmortems_pkey ON public.postmortems USING btree (id)` |
+| idx_postmortems_alert | btree | alert_id | não | sim |  | `CREATE INDEX idx_postmortems_alert ON public.postmortems USING btree (alert_id)` |
+| idx_postmortems_created_by | btree | created_by | não | sim |  | `CREATE INDEX idx_postmortems_created_by ON public.postmortems USING btree (created_by)` |
+| idx_postmortems_status_created | btree | status, created_at | não | sim |  | `CREATE INDEX idx_postmortems_status_created ON public.postmortems USING btree (status, created_at DESC)` |
+| postmortems_alert_id_key | btree | alert_id | sim | sim |  | `CREATE UNIQUE INDEX postmortems_alert_id_key ON public.postmortems USING btree (alert_id)` |
+| postmortems_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX postmortems_pkey ON public.postmortems USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -74,7 +74,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 

@@ -36,8 +36,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| announcement_reactions_announcement_id_user_id_emoji_key | btree | {announcement_id,user_id,emoji} | sim | sim |  | `CREATE UNIQUE INDEX announcement_reactions_announcement_id_user_id_emoji_key ON public.announcement_reactions USING btree (announcement_id, user_id, emoji)` |
-| announcement_reactions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX announcement_reactions_pkey ON public.announcement_reactions USING btree (id)` |
+| announcement_reactions_announcement_id_user_id_emoji_key | btree | announcement_id, user_id, emoji | sim | sim |  | `CREATE UNIQUE INDEX announcement_reactions_announcement_id_user_id_emoji_key ON public.announcement_reactions USING btree (announcement_id, user_id, emoji)` |
+| announcement_reactions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX announcement_reactions_pkey ON public.announcement_reactions USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -48,7 +48,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 
@@ -58,7 +58,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK |  |
 

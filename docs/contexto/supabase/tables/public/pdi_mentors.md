@@ -37,8 +37,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_pdi_mentors_plan_id | btree | {plan_id} | não | sim |  | `CREATE INDEX idx_pdi_mentors_plan_id ON public.pdi_mentors USING btree (plan_id)` |
-| pdi_mentors_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX pdi_mentors_pkey ON public.pdi_mentors USING btree (id)` |
+| idx_pdi_mentors_plan_id | btree | plan_id | não | sim |  | `CREATE INDEX idx_pdi_mentors_plan_id ON public.pdi_mentors USING btree (plan_id)` |
+| pdi_mentors_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX pdi_mentors_pkey ON public.pdi_mentors USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -49,7 +49,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `(has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'admin'::app_role))` |
 
@@ -59,7 +59,7 @@
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((auth.uid() = mentor_id) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 
@@ -69,7 +69,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((auth.uid() = mentor_id) OR (EXISTS ( SELECT 1    FROM development_plans dp   WHERE ((dp.id = pdi_mentors.plan_id) AND (dp.user_id = auth.uid())))))` |
 | WITH CHECK |  |
 

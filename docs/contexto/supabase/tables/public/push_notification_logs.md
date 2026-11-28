@@ -47,10 +47,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_push_logs_campaign | btree | {campaign_id} | não | sim |  | `CREATE INDEX idx_push_logs_campaign ON public.push_notification_logs USING btree (campaign_id)` |
-| idx_push_logs_subscription | btree | {subscription_id} | não | sim |  | `CREATE INDEX idx_push_logs_subscription ON public.push_notification_logs USING btree (subscription_id)` |
-| idx_push_logs_user_created | btree | {user_id,created_at} | não | sim |  | `CREATE INDEX idx_push_logs_user_created ON public.push_notification_logs USING btree (user_id, created_at DESC)` |
-| push_notification_logs_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX push_notification_logs_pkey ON public.push_notification_logs USING btree (id)` |
+| idx_push_logs_campaign | btree | campaign_id | não | sim |  | `CREATE INDEX idx_push_logs_campaign ON public.push_notification_logs USING btree (campaign_id)` |
+| idx_push_logs_subscription | btree | subscription_id | não | sim |  | `CREATE INDEX idx_push_logs_subscription ON public.push_notification_logs USING btree (subscription_id)` |
+| idx_push_logs_user_created | btree | user_id, created_at | não | sim |  | `CREATE INDEX idx_push_logs_user_created ON public.push_notification_logs USING btree (user_id, created_at DESC)` |
+| push_notification_logs_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX push_notification_logs_pkey ON public.push_notification_logs USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -61,7 +61,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 

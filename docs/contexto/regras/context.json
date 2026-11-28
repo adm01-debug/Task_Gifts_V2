@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "15c3313acf51f6cb21d679fbc214c3c0c0996c0a",
+  "sha": "9dc5976d6a299250c1ce399801df3d7fb771cf14",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-11-28 22:14 UTC",
+  "generated_at": "2026-11-28 22:34 UTC",
   "files_total": 1661,
   "code_files": 1550,
   "code_lines": 287842
@@ -166913,10 +166913,19 @@
   }
  },
  "git": {
-  "sha": "15c3313acf51f6cb21d679fbc214c3c0c0996c0a",
+  "sha": "9dc5976d6a299250c1ce399801df3d7fb771cf14",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "9dc5976",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: contexto.yml fixa IPv4 do banco para o runner alcancar o Postgres (#257)",
+    "files": [
+     ".github/workflows/contexto.yml"
+    ]
+   },
    {
     "sha": "15c3313",
     "date": "2026-11-28",
@@ -167217,15 +167226,6 @@
     "files": [
      "scripts/db-audit/consultas.sql"
     ]
-   },
-   {
-    "sha": "9d46d7b",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "fix(auditoria): privilegio por OID, sem palavra bloqueada (#227)",
-    "files": [
-     "scripts/db-audit/consultas.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -167239,11 +167239,11 @@
    ],
    [
     "scripts/db-audit/consultas.sql",
-    7
+    6
    ],
    [
     ".github/workflows/contexto.yml",
-    4
+    5
    ],
    [
     "docs/auditoria-rpc-2811.md",

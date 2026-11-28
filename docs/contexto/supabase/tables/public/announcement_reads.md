@@ -35,8 +35,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| announcement_reads_announcement_id_user_id_key | btree | {announcement_id,user_id} | sim | sim |  | `CREATE UNIQUE INDEX announcement_reads_announcement_id_user_id_key ON public.announcement_reads USING btree (announcement_id, user_id)` |
-| announcement_reads_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX announcement_reads_pkey ON public.announcement_reads USING btree (id)` |
+| announcement_reads_announcement_id_user_id_key | btree | announcement_id, user_id | sim | sim |  | `CREATE UNIQUE INDEX announcement_reads_announcement_id_user_id_key ON public.announcement_reads USING btree (announcement_id, user_id)` |
+| announcement_reads_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX announcement_reads_pkey ON public.announcement_reads USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -47,7 +47,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(user_id = auth.uid())` |
 
@@ -57,7 +57,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

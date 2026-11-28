@@ -47,19 +47,19 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.league_history | league_history_from_league_id_fkey | {from_league_id} | RESTRICT |
-| public.league_history | league_history_to_league_id_fkey | {to_league_id} | RESTRICT |
-| public.user_leagues | user_leagues_league_id_fkey | {league_id} | RESTRICT |
+| public.league_history | league_history_from_league_id_fkey | from_league_id | RESTRICT |
+| public.league_history | league_history_to_league_id_fkey | to_league_id | RESTRICT |
+| public.user_leagues | user_leagues_league_id_fkey | league_id | RESTRICT |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_leagues_department | btree | {department_id} | não | sim |  | `CREATE INDEX idx_leagues_department ON public.leagues USING btree (department_id)` |
-| idx_leagues_theme_id | btree | {theme_id} | não | sim |  | `CREATE INDEX idx_leagues_theme_id ON public.leagues USING btree (theme_id)` |
-| leagues_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX leagues_pkey ON public.leagues USING btree (id)` |
-| leagues_tier_key | btree | {tier} | sim | sim |  | `CREATE UNIQUE INDEX leagues_tier_key ON public.leagues USING btree (tier)` |
+| idx_leagues_department | btree | department_id | não | sim |  | `CREATE INDEX idx_leagues_department ON public.leagues USING btree (department_id)` |
+| idx_leagues_theme_id | btree | theme_id | não | sim |  | `CREATE INDEX idx_leagues_theme_id ON public.leagues USING btree (theme_id)` |
+| leagues_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX leagues_pkey ON public.leagues USING btree (id)` |
+| leagues_tier_key | btree | tier | sim | sim |  | `CREATE UNIQUE INDEX leagues_tier_key ON public.leagues USING btree (tier)` |
 
 
 ## Policies (RLS)
@@ -70,7 +70,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -80,7 +80,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 

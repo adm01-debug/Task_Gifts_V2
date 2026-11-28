@@ -35,9 +35,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_user_avatar_items_item_id | btree | {item_id} | não | sim |  | `CREATE INDEX idx_user_avatar_items_item_id ON public.user_avatar_items USING btree (item_id)` |
-| user_avatar_items_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX user_avatar_items_pkey ON public.user_avatar_items USING btree (id)` |
-| user_avatar_items_user_id_item_id_key | btree | {user_id,item_id} | sim | sim |  | `CREATE UNIQUE INDEX user_avatar_items_user_id_item_id_key ON public.user_avatar_items USING btree (user_id, item_id)` |
+| idx_user_avatar_items_item_id | btree | item_id | não | sim |  | `CREATE INDEX idx_user_avatar_items_item_id ON public.user_avatar_items USING btree (item_id)` |
+| user_avatar_items_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX user_avatar_items_pkey ON public.user_avatar_items USING btree (id)` |
+| user_avatar_items_user_id_item_id_key | btree | user_id, item_id | sim | sim |  | `CREATE UNIQUE INDEX user_avatar_items_user_id_item_id_key ON public.user_avatar_items USING btree (user_id, item_id)` |
 
 
 ## Policies (RLS)
@@ -48,7 +48,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(auth.uid() = user_id)` |
 
@@ -58,7 +58,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 
@@ -68,7 +68,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 

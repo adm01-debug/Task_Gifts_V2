@@ -39,9 +39,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| climate_question_answers_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX climate_question_answers_pkey ON public.climate_question_answers USING btree (id)` |
-| idx_climate_question_answers_question_id | btree | {question_id} | não | sim |  | `CREATE INDEX idx_climate_question_answers_question_id ON public.climate_question_answers USING btree (question_id)` |
-| idx_climate_question_answers_response_id | btree | {response_id} | não | sim |  | `CREATE INDEX idx_climate_question_answers_response_id ON public.climate_question_answers USING btree (response_id)` |
+| climate_question_answers_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX climate_question_answers_pkey ON public.climate_question_answers USING btree (id)` |
+| idx_climate_question_answers_question_id | btree | question_id | não | sim |  | `CREATE INDEX idx_climate_question_answers_question_id ON public.climate_question_answers USING btree (question_id)` |
+| idx_climate_question_answers_response_id | btree | response_id | não | sim |  | `CREATE INDEX idx_climate_question_answers_response_id ON public.climate_question_answers USING btree (response_id)` |
 
 
 ## Policies (RLS)
@@ -52,7 +52,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM climate_survey_responses r   WHERE ((r.id = climate_question_answers.response_id) AND (r.user_id = auth.uid()))))` |
 | WITH CHECK |  |
 

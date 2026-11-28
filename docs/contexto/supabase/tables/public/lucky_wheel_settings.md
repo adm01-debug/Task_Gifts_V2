@@ -37,7 +37,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| lucky_wheel_settings_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX lucky_wheel_settings_pkey ON public.lucky_wheel_settings USING btree (id)` |
+| lucky_wheel_settings_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX lucky_wheel_settings_pkey ON public.lucky_wheel_settings USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -48,7 +48,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 

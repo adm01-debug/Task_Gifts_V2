@@ -43,8 +43,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| notification_templates_key_key | btree | {key} | sim | sim |  | `CREATE UNIQUE INDEX notification_templates_key_key ON public.notification_templates USING btree (key)` |
-| notification_templates_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX notification_templates_pkey ON public.notification_templates USING btree (id)` |
+| notification_templates_key_key | btree | key | sim | sim |  | `CREATE UNIQUE INDEX notification_templates_key_key ON public.notification_templates USING btree (key)` |
+| notification_templates_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX notification_templates_pkey ON public.notification_templates USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -55,7 +55,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(is_active = true)` |
 | WITH CHECK |  |
 

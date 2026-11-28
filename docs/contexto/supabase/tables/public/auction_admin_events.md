@@ -38,9 +38,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| auction_admin_events_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX auction_admin_events_pkey ON public.auction_admin_events USING btree (id)` |
-| idx_auction_admin_events_auction | btree | {auction_id,created_at} | não | sim |  | `CREATE INDEX idx_auction_admin_events_auction ON public.auction_admin_events USING btree (auction_id, created_at DESC)` |
-| idx_auction_admin_events_created | btree | {created_at} | não | sim |  | `CREATE INDEX idx_auction_admin_events_created ON public.auction_admin_events USING btree (created_at DESC)` |
+| auction_admin_events_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX auction_admin_events_pkey ON public.auction_admin_events USING btree (id)` |
+| idx_auction_admin_events_auction | btree | auction_id, created_at | não | sim |  | `CREATE INDEX idx_auction_admin_events_auction ON public.auction_admin_events USING btree (auction_id, created_at DESC)` |
+| idx_auction_admin_events_created | btree | created_at | não | sim |  | `CREATE INDEX idx_auction_admin_events_created ON public.auction_admin_events USING btree (created_at DESC)` |
 
 
 ## Policies (RLS)
@@ -51,7 +51,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 

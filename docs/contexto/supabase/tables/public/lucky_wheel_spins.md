@@ -42,12 +42,12 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_lucky_wheel_spins_user | btree | {user_id,spin_date} | não | sim |  | `CREATE INDEX idx_lucky_wheel_spins_user ON public.lucky_wheel_spins USING btree (user_id, spin_date DESC)` |
-| lucky_wheel_spins_dedupe_key_idx | btree | {user_id,dedupe_key} | sim | sim |  | `CREATE UNIQUE INDEX lucky_wheel_spins_dedupe_key_idx ON public.lucky_wheel_spins USING btree (user_id, dedupe_key)` |
-| lucky_wheel_spins_dedupe_key_unique | btree | {dedupe_key} | sim | sim |  | `CREATE UNIQUE INDEX lucky_wheel_spins_dedupe_key_unique ON public.lucky_wheel_spins USING btree (dedupe_key)` |
-| lucky_wheel_spins_one_per_day | btree | {user_id,spin_date} | sim | sim |  | `CREATE UNIQUE INDEX lucky_wheel_spins_one_per_day ON public.lucky_wheel_spins USING btree (user_id, spin_date)` |
-| lucky_wheel_spins_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX lucky_wheel_spins_pkey ON public.lucky_wheel_spins USING btree (id)` |
-| lucky_wheel_spins_user_created_idx | btree | {user_id,created_at} | não | sim |  | `CREATE INDEX lucky_wheel_spins_user_created_idx ON public.lucky_wheel_spins USING btree (user_id, created_at DESC)` |
+| idx_lucky_wheel_spins_user | btree | user_id, spin_date | não | sim |  | `CREATE INDEX idx_lucky_wheel_spins_user ON public.lucky_wheel_spins USING btree (user_id, spin_date DESC)` |
+| lucky_wheel_spins_dedupe_key_idx | btree | user_id, dedupe_key | sim | sim |  | `CREATE UNIQUE INDEX lucky_wheel_spins_dedupe_key_idx ON public.lucky_wheel_spins USING btree (user_id, dedupe_key)` |
+| lucky_wheel_spins_dedupe_key_unique | btree | dedupe_key | sim | sim |  | `CREATE UNIQUE INDEX lucky_wheel_spins_dedupe_key_unique ON public.lucky_wheel_spins USING btree (dedupe_key)` |
+| lucky_wheel_spins_one_per_day | btree | user_id, spin_date | sim | sim |  | `CREATE UNIQUE INDEX lucky_wheel_spins_one_per_day ON public.lucky_wheel_spins USING btree (user_id, spin_date)` |
+| lucky_wheel_spins_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX lucky_wheel_spins_pkey ON public.lucky_wheel_spins USING btree (id)` |
+| lucky_wheel_spins_user_created_idx | btree | user_id, created_at | não | sim |  | `CREATE INDEX lucky_wheel_spins_user_created_idx ON public.lucky_wheel_spins USING btree (user_id, created_at DESC)` |
 
 
 ## Policies (RLS)
@@ -58,7 +58,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -68,7 +68,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

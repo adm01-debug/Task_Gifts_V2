@@ -48,10 +48,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| board_moves_dedupe | btree | {dedupe_key} | sim | sim |  | `CREATE UNIQUE INDEX board_moves_dedupe ON public.board_moves USING btree (dedupe_key)` |
-| board_moves_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX board_moves_pkey ON public.board_moves USING btree (id)` |
-| idx_board_moves_trail_challenge | btree | {trail_id,tile_type,created_at} | não | sim | `(tile_type = 'challenge'::text)` | `CREATE INDEX idx_board_moves_trail_challenge ON public.board_moves USING btree (trail_id, tile_type, created_at DESC) WHERE (tile_type = 'challenge'::text)` |
-| idx_board_moves_trail_user | btree | {trail_id,user_id,created_at} | não | sim |  | `CREATE INDEX idx_board_moves_trail_user ON public.board_moves USING btree (trail_id, user_id, created_at DESC)` |
+| board_moves_dedupe | btree | dedupe_key | sim | sim |  | `CREATE UNIQUE INDEX board_moves_dedupe ON public.board_moves USING btree (dedupe_key)` |
+| board_moves_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX board_moves_pkey ON public.board_moves USING btree (id)` |
+| idx_board_moves_trail_challenge | btree | trail_id, tile_type, created_at | não | sim | `(tile_type = 'challenge'::text)` | `CREATE INDEX idx_board_moves_trail_challenge ON public.board_moves USING btree (trail_id, tile_type, created_at DESC) WHERE (tile_type = 'challenge'::text)` |
+| idx_board_moves_trail_user | btree | trail_id, user_id, created_at | não | sim |  | `CREATE INDEX idx_board_moves_trail_user ON public.board_moves USING btree (trail_id, user_id, created_at DESC)` |
 
 
 ## Policies (RLS)
@@ -62,7 +62,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -72,7 +72,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

@@ -46,15 +46,15 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.task_scores | task_scores_task_template_id_fkey | {task_template_id} | SET NULL |
+| public.task_scores | task_scores_task_template_id_fkey | task_template_id | SET NULL |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_position_task_templates_position_id | btree | {position_id} | não | sim |  | `CREATE INDEX idx_position_task_templates_position_id ON public.position_task_templates USING btree (position_id)` |
-| position_task_templates_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX position_task_templates_pkey ON public.position_task_templates USING btree (id)` |
+| idx_position_task_templates_position_id | btree | position_id | não | sim |  | `CREATE INDEX idx_position_task_templates_position_id ON public.position_task_templates USING btree (position_id)` |
+| position_task_templates_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX position_task_templates_pkey ON public.position_task_templates USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -65,7 +65,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 
@@ -75,7 +75,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((is_active = true) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

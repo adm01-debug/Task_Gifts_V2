@@ -34,8 +34,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_opinion_tags_opinion_id | btree | {opinion_id} | não | sim |  | `CREATE INDEX idx_opinion_tags_opinion_id ON public.opinion_tags USING btree (opinion_id)` |
-| opinion_tags_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX opinion_tags_pkey ON public.opinion_tags USING btree (id)` |
+| idx_opinion_tags_opinion_id | btree | opinion_id | não | sim |  | `CREATE INDEX idx_opinion_tags_opinion_id ON public.opinion_tags USING btree (opinion_id)` |
+| opinion_tags_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX opinion_tags_pkey ON public.opinion_tags USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -46,7 +46,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM opinions o   WHERE ((o.id = opinion_tags.opinion_id) AND ((o.recipient_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))` |
 | WITH CHECK |  |
 

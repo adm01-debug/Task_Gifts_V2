@@ -46,17 +46,17 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.new_device_alerts | new_device_alerts_device_id_fkey | {device_id} | CASCADE |
+| public.new_device_alerts | new_device_alerts_device_id_fkey | device_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_user_devices_fingerprint | btree | {device_fingerprint} | não | sim |  | `CREATE INDEX idx_user_devices_fingerprint ON public.user_devices USING btree (device_fingerprint)` |
-| idx_user_devices_user_id | btree | {user_id} | não | sim |  | `CREATE INDEX idx_user_devices_user_id ON public.user_devices USING btree (user_id)` |
-| user_devices_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX user_devices_pkey ON public.user_devices USING btree (id)` |
-| user_devices_user_id_device_fingerprint_key | btree | {user_id,device_fingerprint} | sim | sim |  | `CREATE UNIQUE INDEX user_devices_user_id_device_fingerprint_key ON public.user_devices USING btree (user_id, device_fingerprint)` |
+| idx_user_devices_fingerprint | btree | device_fingerprint | não | sim |  | `CREATE INDEX idx_user_devices_fingerprint ON public.user_devices USING btree (device_fingerprint)` |
+| idx_user_devices_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_user_devices_user_id ON public.user_devices USING btree (user_id)` |
+| user_devices_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX user_devices_pkey ON public.user_devices USING btree (id)` |
+| user_devices_user_id_device_fingerprint_key | btree | user_id, device_fingerprint | sim | sim |  | `CREATE UNIQUE INDEX user_devices_user_id_device_fingerprint_key ON public.user_devices USING btree (user_id, device_fingerprint)` |
 
 
 ## Policies (RLS)
@@ -67,7 +67,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `(user_id = auth.uid())` |
 
@@ -77,7 +77,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 
@@ -87,7 +87,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 

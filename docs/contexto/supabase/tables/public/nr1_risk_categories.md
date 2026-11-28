@@ -41,16 +41,16 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.action_plans | action_plans_nr1_category_id_fkey | {nr1_category_id} | SET NULL |
-| public.nr1_factor_mappings | nr1_factor_mappings_category_id_fkey | {category_id} | CASCADE |
+| public.action_plans | action_plans_nr1_category_id_fkey | nr1_category_id | SET NULL |
+| public.nr1_factor_mappings | nr1_factor_mappings_category_id_fkey | category_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| nr1_risk_categories_key_key | btree | {key} | sim | sim |  | `CREATE UNIQUE INDEX nr1_risk_categories_key_key ON public.nr1_risk_categories USING btree (key)` |
-| nr1_risk_categories_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX nr1_risk_categories_pkey ON public.nr1_risk_categories USING btree (id)` |
+| nr1_risk_categories_key_key | btree | key | sim | sim |  | `CREATE UNIQUE INDEX nr1_risk_categories_key_key ON public.nr1_risk_categories USING btree (key)` |
+| nr1_risk_categories_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX nr1_risk_categories_pkey ON public.nr1_risk_categories USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -61,7 +61,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -71,7 +71,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `true` |
 | WITH CHECK |  |
 

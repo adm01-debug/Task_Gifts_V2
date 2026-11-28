@@ -52,10 +52,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_tournament_matches | btree | {tournament_id,round} | não | sim |  | `CREATE INDEX idx_tournament_matches ON public.tournament_matches USING btree (tournament_id, round)` |
-| idx_tournament_matches_tid | btree | {tournament_id,round,slot} | não | sim |  | `CREATE INDEX idx_tournament_matches_tid ON public.tournament_matches USING btree (tournament_id, round, slot)` |
-| tournament_matches_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX tournament_matches_pkey ON public.tournament_matches USING btree (id)` |
-| tournament_matches_unique | btree | {tournament_id,round,slot} | sim | sim |  | `CREATE UNIQUE INDEX tournament_matches_unique ON public.tournament_matches USING btree (tournament_id, round, slot)` |
+| idx_tournament_matches | btree | tournament_id, round | não | sim |  | `CREATE INDEX idx_tournament_matches ON public.tournament_matches USING btree (tournament_id, round)` |
+| idx_tournament_matches_tid | btree | tournament_id, round, slot | não | sim |  | `CREATE INDEX idx_tournament_matches_tid ON public.tournament_matches USING btree (tournament_id, round, slot)` |
+| tournament_matches_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX tournament_matches_pkey ON public.tournament_matches USING btree (id)` |
+| tournament_matches_unique | btree | tournament_id, round, slot | sim | sim |  | `CREATE UNIQUE INDEX tournament_matches_unique ON public.tournament_matches USING btree (tournament_id, round, slot)` |
 
 
 ## Policies (RLS)
@@ -66,7 +66,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -76,7 +76,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `true` |
 | WITH CHECK |  |
 

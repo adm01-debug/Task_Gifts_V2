@@ -48,10 +48,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| card_set_claims_dedupe_unique | btree | {dedupe_key} | sim | sim |  | `CREATE UNIQUE INDEX card_set_claims_dedupe_unique ON public.card_set_claims USING btree (dedupe_key)` |
-| card_set_claims_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX card_set_claims_pkey ON public.card_set_claims USING btree (id)` |
-| card_set_claims_unique | btree | {user_id,set_code,milestone} | sim | sim |  | `CREATE UNIQUE INDEX card_set_claims_unique ON public.card_set_claims USING btree (user_id, set_code, milestone)` |
-| idx_card_set_claims_user | btree | {user_id,set_code} | não | sim |  | `CREATE INDEX idx_card_set_claims_user ON public.card_set_claims USING btree (user_id, set_code)` |
+| card_set_claims_dedupe_unique | btree | dedupe_key | sim | sim |  | `CREATE UNIQUE INDEX card_set_claims_dedupe_unique ON public.card_set_claims USING btree (dedupe_key)` |
+| card_set_claims_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX card_set_claims_pkey ON public.card_set_claims USING btree (id)` |
+| card_set_claims_unique | btree | user_id, set_code, milestone | sim | sim |  | `CREATE UNIQUE INDEX card_set_claims_unique ON public.card_set_claims USING btree (user_id, set_code, milestone)` |
+| idx_card_set_claims_user | btree | user_id, set_code | não | sim |  | `CREATE INDEX idx_card_set_claims_user ON public.card_set_claims USING btree (user_id, set_code)` |
 
 
 ## Policies (RLS)
@@ -62,7 +62,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -72,7 +72,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK | `(user_id = auth.uid())` |
 

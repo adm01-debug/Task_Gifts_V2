@@ -43,13 +43,13 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_user_avatar_config_selected_accessory | btree | {selected_accessory} | não | sim |  | `CREATE INDEX idx_user_avatar_config_selected_accessory ON public.user_avatar_config USING btree (selected_accessory)` |
-| idx_user_avatar_config_selected_background | btree | {selected_background} | não | sim |  | `CREATE INDEX idx_user_avatar_config_selected_background ON public.user_avatar_config USING btree (selected_background)` |
-| idx_user_avatar_config_selected_badge_style | btree | {selected_badge_style} | não | sim |  | `CREATE INDEX idx_user_avatar_config_selected_badge_style ON public.user_avatar_config USING btree (selected_badge_style)` |
-| idx_user_avatar_config_selected_effect | btree | {selected_effect} | não | sim |  | `CREATE INDEX idx_user_avatar_config_selected_effect ON public.user_avatar_config USING btree (selected_effect)` |
-| idx_user_avatar_config_selected_frame | btree | {selected_frame} | não | sim |  | `CREATE INDEX idx_user_avatar_config_selected_frame ON public.user_avatar_config USING btree (selected_frame)` |
-| user_avatar_config_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX user_avatar_config_pkey ON public.user_avatar_config USING btree (id)` |
-| user_avatar_config_user_id_key | btree | {user_id} | sim | sim |  | `CREATE UNIQUE INDEX user_avatar_config_user_id_key ON public.user_avatar_config USING btree (user_id)` |
+| idx_user_avatar_config_selected_accessory | btree | selected_accessory | não | sim |  | `CREATE INDEX idx_user_avatar_config_selected_accessory ON public.user_avatar_config USING btree (selected_accessory)` |
+| idx_user_avatar_config_selected_background | btree | selected_background | não | sim |  | `CREATE INDEX idx_user_avatar_config_selected_background ON public.user_avatar_config USING btree (selected_background)` |
+| idx_user_avatar_config_selected_badge_style | btree | selected_badge_style | não | sim |  | `CREATE INDEX idx_user_avatar_config_selected_badge_style ON public.user_avatar_config USING btree (selected_badge_style)` |
+| idx_user_avatar_config_selected_effect | btree | selected_effect | não | sim |  | `CREATE INDEX idx_user_avatar_config_selected_effect ON public.user_avatar_config USING btree (selected_effect)` |
+| idx_user_avatar_config_selected_frame | btree | selected_frame | não | sim |  | `CREATE INDEX idx_user_avatar_config_selected_frame ON public.user_avatar_config USING btree (selected_frame)` |
+| user_avatar_config_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX user_avatar_config_pkey ON public.user_avatar_config USING btree (id)` |
+| user_avatar_config_user_id_key | btree | user_id | sim | sim |  | `CREATE UNIQUE INDEX user_avatar_config_user_id_key ON public.user_avatar_config USING btree (user_id)` |
 
 
 ## Policies (RLS)
@@ -60,7 +60,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(auth.uid() = user_id)` |
 
@@ -70,7 +70,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 
@@ -80,7 +80,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 

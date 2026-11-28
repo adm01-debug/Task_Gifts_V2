@@ -40,9 +40,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_user_mission_progress_mission_id | btree | {mission_id} | não | sim |  | `CREATE INDEX idx_user_mission_progress_mission_id ON public.user_mission_progress USING btree (mission_id)` |
-| user_mission_progress_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX user_mission_progress_pkey ON public.user_mission_progress USING btree (id)` |
-| user_mission_progress_user_id_mission_id_period_start_key | btree | {user_id,mission_id,period_start} | sim | sim |  | `CREATE UNIQUE INDEX user_mission_progress_user_id_mission_id_period_start_key ON public.user_mission_progress USING btree (user_id, mission_id, period_start)` |
+| idx_user_mission_progress_mission_id | btree | mission_id | não | sim |  | `CREATE INDEX idx_user_mission_progress_mission_id ON public.user_mission_progress USING btree (mission_id)` |
+| user_mission_progress_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX user_mission_progress_pkey ON public.user_mission_progress USING btree (id)` |
+| user_mission_progress_user_id_mission_id_period_start_key | btree | user_id, mission_id, period_start | sim | sim |  | `CREATE UNIQUE INDEX user_mission_progress_user_id_mission_id_period_start_key ON public.user_mission_progress USING btree (user_id, mission_id, period_start)` |
 
 
 ## Policies (RLS)
@@ -53,7 +53,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(user_id = auth.uid())` |
 
@@ -63,7 +63,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK |  |
 
@@ -73,7 +73,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 

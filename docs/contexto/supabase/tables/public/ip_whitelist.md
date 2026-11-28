@@ -39,10 +39,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_ip_whitelist_active | btree | {is_active} | não | sim | `(is_active = true)` | `CREATE INDEX idx_ip_whitelist_active ON public.ip_whitelist USING btree (is_active) WHERE (is_active = true)` |
-| idx_ip_whitelist_created_by | btree | {created_by} | não | sim |  | `CREATE INDEX idx_ip_whitelist_created_by ON public.ip_whitelist USING btree (created_by)` |
-| ip_whitelist_ip_address_key | btree | {ip_address} | sim | sim |  | `CREATE UNIQUE INDEX ip_whitelist_ip_address_key ON public.ip_whitelist USING btree (ip_address)` |
-| ip_whitelist_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX ip_whitelist_pkey ON public.ip_whitelist USING btree (id)` |
+| idx_ip_whitelist_active | btree | is_active | não | sim | `(is_active = true)` | `CREATE INDEX idx_ip_whitelist_active ON public.ip_whitelist USING btree (is_active) WHERE (is_active = true)` |
+| idx_ip_whitelist_created_by | btree | created_by | não | sim |  | `CREATE INDEX idx_ip_whitelist_created_by ON public.ip_whitelist USING btree (created_by)` |
+| ip_whitelist_ip_address_key | btree | ip_address | sim | sim |  | `CREATE UNIQUE INDEX ip_whitelist_ip_address_key ON public.ip_whitelist USING btree (ip_address)` |
+| ip_whitelist_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX ip_whitelist_pkey ON public.ip_whitelist USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -53,7 +53,7 @@
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -63,7 +63,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -73,7 +73,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -83,7 +83,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 

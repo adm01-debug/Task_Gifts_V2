@@ -47,9 +47,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_memory_sessions_leaderboard | btree | {deck_id,session_date,status} | não | sim |  | `CREATE INDEX idx_memory_sessions_leaderboard ON public.memory_sessions USING btree (deck_id, session_date, status)` |
-| idx_memory_sessions_user | btree | {user_id,session_date} | não | sim |  | `CREATE INDEX idx_memory_sessions_user ON public.memory_sessions USING btree (user_id, session_date DESC)` |
-| memory_sessions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX memory_sessions_pkey ON public.memory_sessions USING btree (id)` |
+| idx_memory_sessions_leaderboard | btree | deck_id, session_date, status | não | sim |  | `CREATE INDEX idx_memory_sessions_leaderboard ON public.memory_sessions USING btree (deck_id, session_date, status)` |
+| idx_memory_sessions_user | btree | user_id, session_date | não | sim |  | `CREATE INDEX idx_memory_sessions_user ON public.memory_sessions USING btree (user_id, session_date DESC)` |
+| memory_sessions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX memory_sessions_pkey ON public.memory_sessions USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -60,7 +60,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -70,7 +70,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK | `(user_id = auth.uid())` |
 

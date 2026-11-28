@@ -33,7 +33,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| cron_job_watch_baseline_pkey | btree | {jobname} | sim | sim |  | `CREATE UNIQUE INDEX cron_job_watch_baseline_pkey ON public.cron_job_watch_baseline USING btree (jobname)` |
+| cron_job_watch_baseline_pkey | btree | jobname | sim | sim |  | `CREATE UNIQUE INDEX cron_job_watch_baseline_pkey ON public.cron_job_watch_baseline USING btree (jobname)` |
 
 
 ## Policies (RLS)

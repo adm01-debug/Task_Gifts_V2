@@ -39,10 +39,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| entity_versions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX entity_versions_pkey ON public.entity_versions USING btree (id)` |
-| idx_versions_date | btree | {changed_at} | não | sim |  | `CREATE INDEX idx_versions_date ON public.entity_versions USING btree (changed_at DESC)` |
-| idx_versions_entity | btree | {entity_type,entity_id} | não | sim |  | `CREATE INDEX idx_versions_entity ON public.entity_versions USING btree (entity_type, entity_id)` |
-| unique_entity_version | btree | {entity_type,entity_id,version_number} | sim | sim |  | `CREATE UNIQUE INDEX unique_entity_version ON public.entity_versions USING btree (entity_type, entity_id, version_number)` |
+| entity_versions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX entity_versions_pkey ON public.entity_versions USING btree (id)` |
+| idx_versions_date | btree | changed_at | não | sim |  | `CREATE INDEX idx_versions_date ON public.entity_versions USING btree (changed_at DESC)` |
+| idx_versions_entity | btree | entity_type, entity_id | não | sim |  | `CREATE INDEX idx_versions_entity ON public.entity_versions USING btree (entity_type, entity_id)` |
+| unique_entity_version | btree | entity_type, entity_id, version_number | sim | sim |  | `CREATE UNIQUE INDEX unique_entity_version ON public.entity_versions USING btree (entity_type, entity_id, version_number)` |
 
 
 ## Policies (RLS)
@@ -53,7 +53,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `((auth.uid() = changed_by) OR (changed_by IS NULL))` |
 
@@ -63,7 +63,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((changed_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

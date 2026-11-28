@@ -41,8 +41,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_pdi_checkins_plan_id | btree | {plan_id} | não | sim |  | `CREATE INDEX idx_pdi_checkins_plan_id ON public.pdi_checkins USING btree (plan_id)` |
-| pdi_checkins_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX pdi_checkins_pkey ON public.pdi_checkins USING btree (id)` |
+| idx_pdi_checkins_plan_id | btree | plan_id | não | sim |  | `CREATE INDEX idx_pdi_checkins_plan_id ON public.pdi_checkins USING btree (plan_id)` |
+| pdi_checkins_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX pdi_checkins_pkey ON public.pdi_checkins USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -53,7 +53,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(auth.uid() = created_by)` |
 
@@ -63,7 +63,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM development_plans dp   WHERE ((dp.id = pdi_checkins.plan_id) AND (dp.user_id = auth.uid()))))` |
 | WITH CHECK |  |
 

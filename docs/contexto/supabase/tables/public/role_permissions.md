@@ -36,10 +36,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_role_permissions_permission | btree | {permission_id} | não | sim |  | `CREATE INDEX idx_role_permissions_permission ON public.role_permissions USING btree (permission_id)` |
-| idx_role_permissions_role | btree | {role_id} | não | sim |  | `CREATE INDEX idx_role_permissions_role ON public.role_permissions USING btree (role_id)` |
-| role_permissions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX role_permissions_pkey ON public.role_permissions USING btree (id)` |
-| role_permissions_role_id_permission_id_key | btree | {role_id,permission_id} | sim | sim |  | `CREATE UNIQUE INDEX role_permissions_role_id_permission_id_key ON public.role_permissions USING btree (role_id, permission_id)` |
+| idx_role_permissions_permission | btree | permission_id | não | sim |  | `CREATE INDEX idx_role_permissions_permission ON public.role_permissions USING btree (permission_id)` |
+| idx_role_permissions_role | btree | role_id | não | sim |  | `CREATE INDEX idx_role_permissions_role ON public.role_permissions USING btree (role_id)` |
+| role_permissions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX role_permissions_pkey ON public.role_permissions USING btree (id)` |
+| role_permissions_role_id_permission_id_key | btree | role_id, permission_id | sim | sim |  | `CREATE UNIQUE INDEX role_permissions_role_id_permission_id_key ON public.role_permissions USING btree (role_id, permission_id)` |
 
 
 ## Policies (RLS)
@@ -50,7 +50,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -60,7 +60,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 

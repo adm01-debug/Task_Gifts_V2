@@ -42,18 +42,18 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.lucky_wheel_prizes | lucky_wheel_prizes_achievement_id_fkey | {achievement_id} | SET NULL |
-| public.user_achievements | user_achievements_achievement_id_fkey | {achievement_id} | CASCADE |
+| public.lucky_wheel_prizes | lucky_wheel_prizes_achievement_id_fkey | achievement_id | SET NULL |
+| public.user_achievements | user_achievements_achievement_id_fkey | achievement_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| achievements_key_key | btree | {key} | sim | sim |  | `CREATE UNIQUE INDEX achievements_key_key ON public.achievements USING btree (key)` |
-| achievements_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX achievements_pkey ON public.achievements USING btree (id)` |
-| idx_achievements_fts | gin | {} | não | sim |  | `CREATE INDEX idx_achievements_fts ON public.achievements USING gin (to_tsvector('portuguese'::regconfig, ((COALESCE(name, ''::text) \|\| ' '::text) \|\| COALESCE(description, ''::text))))` |
-| idx_achievements_name_trgm | gin | {name} | não | sim |  | `CREATE INDEX idx_achievements_name_trgm ON public.achievements USING gin (name gin_trgm_ops)` |
+| achievements_key_key | btree | key | sim | sim |  | `CREATE UNIQUE INDEX achievements_key_key ON public.achievements USING btree (key)` |
+| achievements_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX achievements_pkey ON public.achievements USING btree (id)` |
+| idx_achievements_fts | gin |  | não | sim |  | `CREATE INDEX idx_achievements_fts ON public.achievements USING gin (to_tsvector('portuguese'::regconfig, ((COALESCE(name, ''::text) \|\| ' '::text) \|\| COALESCE(description, ''::text))))` |
+| idx_achievements_name_trgm | gin | name | não | sim |  | `CREATE INDEX idx_achievements_name_trgm ON public.achievements USING gin (name gin_trgm_ops)` |
 
 
 ## Policies (RLS)
@@ -64,7 +64,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -74,7 +74,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 

@@ -50,20 +50,20 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.tournament_matches | tournament_matches_away_participant_id_fkey | {away_participant_id} | SET NULL |
-| public.tournament_matches | tournament_matches_home_participant_id_fkey | {home_participant_id} | SET NULL |
-| public.tournament_matches | tournament_matches_winner_participant_id_fkey | {winner_participant_id} | SET NULL |
+| public.tournament_matches | tournament_matches_away_participant_id_fkey | away_participant_id | SET NULL |
+| public.tournament_matches | tournament_matches_home_participant_id_fkey | home_participant_id | SET NULL |
+| public.tournament_matches | tournament_matches_winner_participant_id_fkey | winner_participant_id | SET NULL |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_tournament_participants | btree | {tournament_id,seed} | não | sim |  | `CREATE INDEX idx_tournament_participants ON public.tournament_participants USING btree (tournament_id, seed)` |
-| idx_tournament_participants_user | btree | {user_id} | não | sim |  | `CREATE INDEX idx_tournament_participants_user ON public.tournament_participants USING btree (user_id)` |
-| tournament_participants_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX tournament_participants_pkey ON public.tournament_participants USING btree (id)` |
-| tournament_participants_tournament_id_seed_key | btree | {tournament_id,seed} | sim | sim |  | `CREATE UNIQUE INDEX tournament_participants_tournament_id_seed_key ON public.tournament_participants USING btree (tournament_id, seed)` |
-| tournament_participants_unique | btree | {tournament_id,user_id} | sim | sim |  | `CREATE UNIQUE INDEX tournament_participants_unique ON public.tournament_participants USING btree (tournament_id, user_id)` |
+| idx_tournament_participants | btree | tournament_id, seed | não | sim |  | `CREATE INDEX idx_tournament_participants ON public.tournament_participants USING btree (tournament_id, seed)` |
+| idx_tournament_participants_user | btree | user_id | não | sim |  | `CREATE INDEX idx_tournament_participants_user ON public.tournament_participants USING btree (user_id)` |
+| tournament_participants_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX tournament_participants_pkey ON public.tournament_participants USING btree (id)` |
+| tournament_participants_tournament_id_seed_key | btree | tournament_id, seed | sim | sim |  | `CREATE UNIQUE INDEX tournament_participants_tournament_id_seed_key ON public.tournament_participants USING btree (tournament_id, seed)` |
+| tournament_participants_unique | btree | tournament_id, user_id | sim | sim |  | `CREATE UNIQUE INDEX tournament_participants_unique ON public.tournament_participants USING btree (tournament_id, user_id)` |
 
 
 ## Policies (RLS)
@@ -74,7 +74,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -84,7 +84,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `true` |
 | WITH CHECK |  |
 

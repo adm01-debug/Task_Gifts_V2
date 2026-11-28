@@ -42,9 +42,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| climate_benchmarks_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX climate_benchmarks_pkey ON public.climate_benchmarks USING btree (id)` |
-| climate_benchmarks_scope_uidx | btree | {pillar,industry,company_size,region,period} | sim | sim |  | `CREATE UNIQUE INDEX climate_benchmarks_scope_uidx ON public.climate_benchmarks USING btree (pillar, industry, company_size, region, period)` |
-| idx_climate_benchmarks_segment | btree | {region,industry,company_size,pillar,period} | não | sim |  | `CREATE INDEX idx_climate_benchmarks_segment ON public.climate_benchmarks USING btree (region, industry, company_size, pillar, period DESC)` |
+| climate_benchmarks_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX climate_benchmarks_pkey ON public.climate_benchmarks USING btree (id)` |
+| climate_benchmarks_scope_uidx | btree | pillar, industry, company_size, region, period | sim | sim |  | `CREATE UNIQUE INDEX climate_benchmarks_scope_uidx ON public.climate_benchmarks USING btree (pillar, industry, company_size, region, period)` |
+| idx_climate_benchmarks_segment | btree | region, industry, company_size, pillar, period | não | sim |  | `CREATE INDEX idx_climate_benchmarks_segment ON public.climate_benchmarks USING btree (region, industry, company_size, pillar, period DESC)` |
 
 
 ## Policies (RLS)
@@ -55,7 +55,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -65,7 +65,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `true` |
 | WITH CHECK |  |
 

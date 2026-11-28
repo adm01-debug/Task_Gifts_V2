@@ -47,17 +47,17 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.development_plans | development_plans_linked_nine_box_id_fkey | {linked_nine_box_id} | SET NULL |
+| public.development_plans | development_plans_linked_nine_box_id_fkey | linked_nine_box_id | SET NULL |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_nine_box_evaluator | btree | {evaluator_id} | não | sim |  | `CREATE INDEX idx_nine_box_evaluator ON public.nine_box_evaluations USING btree (evaluator_id)` |
-| idx_nine_box_period | btree | {evaluation_period} | não | sim |  | `CREATE INDEX idx_nine_box_period ON public.nine_box_evaluations USING btree (evaluation_period)` |
-| idx_nine_box_user | btree | {user_id} | não | sim |  | `CREATE INDEX idx_nine_box_user ON public.nine_box_evaluations USING btree (user_id)` |
-| nine_box_evaluations_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX nine_box_evaluations_pkey ON public.nine_box_evaluations USING btree (id)` |
+| idx_nine_box_evaluator | btree | evaluator_id | não | sim |  | `CREATE INDEX idx_nine_box_evaluator ON public.nine_box_evaluations USING btree (evaluator_id)` |
+| idx_nine_box_period | btree | evaluation_period | não | sim |  | `CREATE INDEX idx_nine_box_period ON public.nine_box_evaluations USING btree (evaluation_period)` |
+| idx_nine_box_user | btree | user_id | não | sim |  | `CREATE INDEX idx_nine_box_user ON public.nine_box_evaluations USING btree (user_id)` |
+| nine_box_evaluations_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX nine_box_evaluations_pkey ON public.nine_box_evaluations USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -68,7 +68,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) OR (EXISTS ( SELECT 1    FROM (team_members tm1      JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id)))   WHERE ((tm1.user_id = auth.uid()) AND (tm1.is_manager = true) AND (tm2.user_id = nine_box_evaluations.user_id)))))` |
 
@@ -78,7 +78,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR (evaluator_id = auth.uid()))` |
 | WITH CHECK |  |
 
@@ -88,7 +88,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -98,7 +98,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM (team_members tm1      JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id)))   WHERE ((tm1.user_id = auth.uid()) AND (tm1.is_manager = true) AND (tm2.user_id = nine_box_evaluations.user_id))))` |
 | WITH CHECK |  |
 
@@ -108,7 +108,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 

@@ -39,9 +39,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| department_war_metrics_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX department_war_metrics_pkey ON public.department_war_metrics USING btree (id)` |
-| dept_war_metrics_unique | btree | {war_id,metric_key} | sim | sim |  | `CREATE UNIQUE INDEX dept_war_metrics_unique ON public.department_war_metrics USING btree (war_id, metric_key)` |
-| idx_war_metrics_war | btree | {war_id} | não | sim |  | `CREATE INDEX idx_war_metrics_war ON public.department_war_metrics USING btree (war_id)` |
+| department_war_metrics_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX department_war_metrics_pkey ON public.department_war_metrics USING btree (id)` |
+| dept_war_metrics_unique | btree | war_id, metric_key | sim | sim |  | `CREATE UNIQUE INDEX dept_war_metrics_unique ON public.department_war_metrics USING btree (war_id, metric_key)` |
+| idx_war_metrics_war | btree | war_id | não | sim |  | `CREATE INDEX idx_war_metrics_war ON public.department_war_metrics USING btree (war_id)` |
 
 
 ## Policies (RLS)
@@ -52,7 +52,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -62,7 +62,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `true` |
 | WITH CHECK |  |
 

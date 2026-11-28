@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `15c3313acf51f6cb21d679fbc214c3c0c0996c0a` (2026-11-28T19:11:14-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9dc5976d6a299250c1ce399801df3d7fb771cf14` (2026-11-28T19:30:58-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -296,7 +296,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11312 nós · 30406 arestas · 877 comunidades · grafo do commit `15c3313a`
+- 11312 nós · 30406 arestas · 877 comunidades · grafo do commit `9dc5976d`
 - comunidades maiores: react (331), card.tsx (304), App.tsx (252), framer-motion (235), cn (129), lucide-react (111), useToast (94), contracts/index.ts (85), mobile/index.ts (83), DashboardRightColumn.tsx (82), gerar.mjs (79), questsService.ts (75)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), useRBAC() (src/hooks/useRBAC.ts), useProfiles() (src/hooks/useProfiles.ts), useToast() (src/hooks/use-toast.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -313,7 +313,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/db-audit/README.md (12)
 - AGENTS.md (11)
 - scripts/supabase_snapshot/snapshot.py (10)
-- .github/workflows/contexto.yml (8)
+- .github/workflows/contexto.yml (9)
 - docs/estado/03-hooks-services-lib.md (8)
 - scripts/db-audit/consultar-sql.mjs (8)
 - src/App.tsx (8)
@@ -386,6 +386,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-28 `9dc5976` fix: contexto.yml fixa IPv4 do banco para o runner alcancar o Postgres (#257)
 - 2026-11-28 `15c3313` docs(auditoria): 22 relacionamentos aninhados testados contra o PostgREST (#256)
 - 2026-11-28 `57f722e` docs(auditoria): amplia a conferencia para tabelas, colunas e Edge Functions (#255)
 - 2026-11-28 `f30a0bb` docs(auditoria): 152 RPCs do front conferidas contra o banco vivo (#254)
@@ -400,7 +401,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `a86f2b0` docs(readiness): registra bloqueio do token do Supabase (#245)
 - 2026-11-28 `c087d77` fix(contexto): falha quando a credencial nao le mais o banco (#244)
 - 2026-11-28 `bbe59f4` fix(seguranca): tira .mcp.json do Git e barra o retorno do token (#240)
-- 2026-11-28 `e79891f` chore(docs): prod-readiness medido no main de 28/11 (#242)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

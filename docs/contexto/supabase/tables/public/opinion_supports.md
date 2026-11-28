@@ -36,9 +36,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_opinion_supports_opinion | btree | {opinion_id} | não | sim |  | `CREATE INDEX idx_opinion_supports_opinion ON public.opinion_supports USING btree (opinion_id)` |
-| opinion_supports_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX opinion_supports_pkey ON public.opinion_supports USING btree (id)` |
-| opinion_supports_unique | btree | {opinion_id,user_id} | sim | sim |  | `CREATE UNIQUE INDEX opinion_supports_unique ON public.opinion_supports USING btree (opinion_id, user_id)` |
+| idx_opinion_supports_opinion | btree | opinion_id | não | sim |  | `CREATE INDEX idx_opinion_supports_opinion ON public.opinion_supports USING btree (opinion_id)` |
+| opinion_supports_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX opinion_supports_pkey ON public.opinion_supports USING btree (id)` |
+| opinion_supports_unique | btree | opinion_id, user_id | sim | sim |  | `CREATE UNIQUE INDEX opinion_supports_unique ON public.opinion_supports USING btree (opinion_id, user_id)` |
 
 
 ## Policies (RLS)
@@ -49,7 +49,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `true` |
 | WITH CHECK |  |
 
@@ -59,7 +59,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK | `(user_id = auth.uid())` |
 

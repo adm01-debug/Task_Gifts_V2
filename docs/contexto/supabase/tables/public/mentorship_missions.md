@@ -42,14 +42,14 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.mentorship_mission_progress | mentorship_mission_progress_mission_id_fkey | {mission_id} | CASCADE |
+| public.mentorship_mission_progress | mentorship_mission_progress_mission_id_fkey | mission_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| mentorship_missions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX mentorship_missions_pkey ON public.mentorship_missions USING btree (id)` |
+| mentorship_missions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX mentorship_missions_pkey ON public.mentorship_missions USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -60,7 +60,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -70,7 +70,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((is_active = true) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

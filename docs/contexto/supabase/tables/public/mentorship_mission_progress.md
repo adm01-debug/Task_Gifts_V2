@@ -42,9 +42,9 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_mentorship_mission_progress_mission_id | btree | {mission_id} | não | sim |  | `CREATE INDEX idx_mentorship_mission_progress_mission_id ON public.mentorship_mission_progress USING btree (mission_id)` |
-| mentorship_mission_progress_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX mentorship_mission_progress_pkey ON public.mentorship_mission_progress USING btree (id)` |
-| mentorship_progress_unique | btree | {pair_id,mission_id} | sim | sim |  | `CREATE UNIQUE INDEX mentorship_progress_unique ON public.mentorship_mission_progress USING btree (pair_id, mission_id)` |
+| idx_mentorship_mission_progress_mission_id | btree | mission_id | não | sim |  | `CREATE INDEX idx_mentorship_mission_progress_mission_id ON public.mentorship_mission_progress USING btree (mission_id)` |
+| mentorship_mission_progress_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX mentorship_mission_progress_pkey ON public.mentorship_mission_progress USING btree (id)` |
+| mentorship_progress_unique | btree | pair_id, mission_id | sim | sim |  | `CREATE UNIQUE INDEX mentorship_progress_unique ON public.mentorship_mission_progress USING btree (pair_id, mission_id)` |
 
 
 ## Policies (RLS)
@@ -55,7 +55,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(EXISTS ( SELECT 1    FROM mentorship_pairs mp   WHERE ((mp.id = mentorship_mission_progress.pair_id) AND ((mp.mentor_id = auth.uid()) OR (mp.apprentice_id = auth.uid())))))` |
 
@@ -65,7 +65,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM mentorship_pairs mp   WHERE ((mp.id = mentorship_mission_progress.pair_id) AND ((mp.mentor_id = auth.uid()) OR (mp.apprentice_id = auth.uid())))))` |
 | WITH CHECK |  |
 
@@ -75,7 +75,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(EXISTS ( SELECT 1    FROM mentorship_pairs mp   WHERE ((mp.id = mentorship_mission_progress.pair_id) AND ((mp.mentor_id = auth.uid()) OR (mp.apprentice_id = auth.uid())))))` |
 | WITH CHECK |  |
 

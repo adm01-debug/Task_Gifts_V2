@@ -41,10 +41,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_league_history_from_league_id | btree | {from_league_id} | não | sim |  | `CREATE INDEX idx_league_history_from_league_id ON public.league_history USING btree (from_league_id)` |
-| idx_league_history_to_league_id | btree | {to_league_id} | não | sim |  | `CREATE INDEX idx_league_history_to_league_id ON public.league_history USING btree (to_league_id)` |
-| idx_league_history_user_created | btree | {user_id,created_at} | não | sim |  | `CREATE INDEX idx_league_history_user_created ON public.league_history USING btree (user_id, created_at DESC)` |
-| league_history_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX league_history_pkey ON public.league_history USING btree (id)` |
+| idx_league_history_from_league_id | btree | from_league_id | não | sim |  | `CREATE INDEX idx_league_history_from_league_id ON public.league_history USING btree (from_league_id)` |
+| idx_league_history_to_league_id | btree | to_league_id | não | sim |  | `CREATE INDEX idx_league_history_to_league_id ON public.league_history USING btree (to_league_id)` |
+| idx_league_history_user_created | btree | user_id, created_at | não | sim |  | `CREATE INDEX idx_league_history_user_created ON public.league_history USING btree (user_id, created_at DESC)` |
+| league_history_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX league_history_pkey ON public.league_history USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -55,7 +55,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -65,7 +65,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `true` |
 | WITH CHECK |  |
 

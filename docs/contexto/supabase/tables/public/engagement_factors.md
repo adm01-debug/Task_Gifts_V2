@@ -39,18 +39,18 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.action_plans | action_plans_engagement_factor_id_fkey | {engagement_factor_id} | SET NULL |
-| public.engagement_question_pool | engagement_question_pool_factor_id_fkey | {factor_id} | SET NULL |
-| public.nr1_factor_mappings | nr1_factor_mappings_factor_id_fkey | {factor_id} | CASCADE |
+| public.action_plans | action_plans_engagement_factor_id_fkey | engagement_factor_id | SET NULL |
+| public.engagement_question_pool | engagement_question_pool_factor_id_fkey | factor_id | SET NULL |
+| public.nr1_factor_mappings | nr1_factor_mappings_factor_id_fkey | factor_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| engagement_factors_key_key | btree | {key} | sim | sim |  | `CREATE UNIQUE INDEX engagement_factors_key_key ON public.engagement_factors USING btree (key)` |
-| engagement_factors_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX engagement_factors_pkey ON public.engagement_factors USING btree (id)` |
-| idx_engagement_factors_pillar | btree | {pillar} | não | sim |  | `CREATE INDEX idx_engagement_factors_pillar ON public.engagement_factors USING btree (pillar)` |
+| engagement_factors_key_key | btree | key | sim | sim |  | `CREATE UNIQUE INDEX engagement_factors_key_key ON public.engagement_factors USING btree (key)` |
+| engagement_factors_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX engagement_factors_pkey ON public.engagement_factors USING btree (id)` |
+| idx_engagement_factors_pillar | btree | pillar | não | sim |  | `CREATE INDEX idx_engagement_factors_pillar ON public.engagement_factors USING btree (pillar)` |
 
 
 ## Policies (RLS)
@@ -61,7 +61,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -71,7 +71,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `true` |
 | WITH CHECK |  |
 

@@ -35,8 +35,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_pulse_responses_survey_id | btree | {survey_id} | não | sim |  | `CREATE INDEX idx_pulse_responses_survey_id ON public.pulse_responses USING btree (survey_id)` |
-| pulse_responses_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX pulse_responses_pkey ON public.pulse_responses USING btree (id)` |
+| idx_pulse_responses_survey_id | btree | survey_id | não | sim |  | `CREATE INDEX idx_pulse_responses_survey_id ON public.pulse_responses USING btree (survey_id)` |
+| pulse_responses_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX pulse_responses_pkey ON public.pulse_responses USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -47,7 +47,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 
@@ -57,7 +57,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(user_id = auth.uid())` |
 
@@ -67,7 +67,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK |  |
 

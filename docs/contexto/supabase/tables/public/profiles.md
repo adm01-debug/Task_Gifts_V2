@@ -56,24 +56,24 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.announcements | announcements_author_id_fkey | {author_id} | CASCADE |
-| public.celebrations | celebrations_user_id_fkey | {user_id} | CASCADE |
-| public.league_history | league_history_user_id_fkey | {user_id} | CASCADE |
-| public.shop_purchases | shop_purchases_user_id_fkey | {user_id} | CASCADE |
-| public.user_leagues | user_leagues_user_id_fkey | {user_id} | CASCADE |
+| public.announcements | announcements_author_id_fkey | author_id | CASCADE |
+| public.celebrations | celebrations_user_id_fkey | user_id | CASCADE |
+| public.league_history | league_history_user_id_fkey | user_id | CASCADE |
+| public.shop_purchases | shop_purchases_user_id_fkey | user_id | CASCADE |
+| public.user_leagues | user_leagues_user_id_fkey | user_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_profiles_confirmed | btree | {id} | não | sim | `(status = ANY (ARRAY['confirmed'::text, 'invited'::text]))` | `CREATE INDEX idx_profiles_confirmed ON public.profiles USING btree (id) WHERE (status = ANY (ARRAY['confirmed'::text, 'invited'::text]))` |
-| idx_profiles_display_name_trgm | gin | {display_name} | não | sim |  | `CREATE INDEX idx_profiles_display_name_trgm ON public.profiles USING gin (display_name gin_trgm_ops)` |
-| idx_profiles_display_name_unaccent | gin | {} | não | sim |  | `CREATE INDEX idx_profiles_display_name_unaccent ON public.profiles USING gin (to_tsvector('portuguese'::regconfig, COALESCE(display_name, ''::text)))` |
-| idx_profiles_email_trgm | gin | {email} | não | sim |  | `CREATE INDEX idx_profiles_email_trgm ON public.profiles USING gin (email gin_trgm_ops)` |
-| idx_profiles_employee_id | btree | {employee_id} | não | sim | `(employee_id IS NOT NULL)` | `CREATE INDEX idx_profiles_employee_id ON public.profiles USING btree (employee_id) WHERE (employee_id IS NOT NULL)` |
-| idx_profiles_level | btree | {level,xp} | não | sim |  | `CREATE INDEX idx_profiles_level ON public.profiles USING btree (level DESC, xp DESC)` |
-| profiles_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX profiles_pkey ON public.profiles USING btree (id)` |
+| idx_profiles_confirmed | btree | id | não | sim | `(status = ANY (ARRAY['confirmed'::text, 'invited'::text]))` | `CREATE INDEX idx_profiles_confirmed ON public.profiles USING btree (id) WHERE (status = ANY (ARRAY['confirmed'::text, 'invited'::text]))` |
+| idx_profiles_display_name_trgm | gin | display_name | não | sim |  | `CREATE INDEX idx_profiles_display_name_trgm ON public.profiles USING gin (display_name gin_trgm_ops)` |
+| idx_profiles_display_name_unaccent | gin |  | não | sim |  | `CREATE INDEX idx_profiles_display_name_unaccent ON public.profiles USING gin (to_tsvector('portuguese'::regconfig, COALESCE(display_name, ''::text)))` |
+| idx_profiles_email_trgm | gin | email | não | sim |  | `CREATE INDEX idx_profiles_email_trgm ON public.profiles USING gin (email gin_trgm_ops)` |
+| idx_profiles_employee_id | btree | employee_id | não | sim | `(employee_id IS NOT NULL)` | `CREATE INDEX idx_profiles_employee_id ON public.profiles USING btree (employee_id) WHERE (employee_id IS NOT NULL)` |
+| idx_profiles_level | btree | level, xp | não | sim |  | `CREATE INDEX idx_profiles_level ON public.profiles USING btree (level DESC, xp DESC)` |
+| profiles_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX profiles_pkey ON public.profiles USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -84,7 +84,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `true` |
 | WITH CHECK |  |
 
@@ -94,7 +94,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `(auth.uid() = id)` |
 
@@ -104,7 +104,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(auth.uid() = id)` |
 | WITH CHECK | `(auth.uid() = id)` |
 

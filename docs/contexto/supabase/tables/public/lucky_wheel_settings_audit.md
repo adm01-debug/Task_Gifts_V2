@@ -35,8 +35,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_lw_settings_audit_changed_at | btree | {changed_at} | não | sim |  | `CREATE INDEX idx_lw_settings_audit_changed_at ON public.lucky_wheel_settings_audit USING btree (changed_at DESC)` |
-| lucky_wheel_settings_audit_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX lucky_wheel_settings_audit_pkey ON public.lucky_wheel_settings_audit USING btree (id)` |
+| idx_lw_settings_audit_changed_at | btree | changed_at | não | sim |  | `CREATE INDEX idx_lw_settings_audit_changed_at ON public.lucky_wheel_settings_audit USING btree (changed_at DESC)` |
+| lucky_wheel_settings_audit_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX lucky_wheel_settings_audit_pkey ON public.lucky_wheel_settings_audit USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -47,7 +47,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 

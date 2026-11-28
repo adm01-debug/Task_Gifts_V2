@@ -41,17 +41,17 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.engagement_answers | engagement_answers_cycle_id_fkey | {cycle_id} | CASCADE |
-| public.engagement_question_assignments | engagement_question_assignments_cycle_id_fkey | {cycle_id} | CASCADE |
+| public.engagement_answers | engagement_answers_cycle_id_fkey | cycle_id | CASCADE |
+| public.engagement_question_assignments | engagement_question_assignments_cycle_id_fkey | cycle_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| engagement_cycles_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX engagement_cycles_pkey ON public.engagement_cycles USING btree (id)` |
-| idx_ecycles_status | btree | {status,ends_at} | não | sim |  | `CREATE INDEX idx_ecycles_status ON public.engagement_cycles USING btree (status, ends_at DESC)` |
-| idx_engagement_cycles_status | btree | {status,ends_at} | não | sim |  | `CREATE INDEX idx_engagement_cycles_status ON public.engagement_cycles USING btree (status, ends_at)` |
+| engagement_cycles_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX engagement_cycles_pkey ON public.engagement_cycles USING btree (id)` |
+| idx_ecycles_status | btree | status, ends_at | não | sim |  | `CREATE INDEX idx_ecycles_status ON public.engagement_cycles USING btree (status, ends_at DESC)` |
+| idx_engagement_cycles_status | btree | status, ends_at | não | sim |  | `CREATE INDEX idx_engagement_cycles_status ON public.engagement_cycles USING btree (status, ends_at)` |
 
 
 ## Policies (RLS)
@@ -62,7 +62,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -72,7 +72,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((status = 'active'::engagement_cycle_status) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 

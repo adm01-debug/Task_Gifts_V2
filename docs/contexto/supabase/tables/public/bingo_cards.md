@@ -44,16 +44,16 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.bingo_marks | bingo_marks_card_id_fkey | {card_id} | CASCADE |
+| public.bingo_marks | bingo_marks_card_id_fkey | card_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| bingo_cards_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX bingo_cards_pkey ON public.bingo_cards USING btree (id)` |
-| bingo_cards_unique | btree | {board_id,user_id} | sim | sim |  | `CREATE UNIQUE INDEX bingo_cards_unique ON public.bingo_cards USING btree (board_id, user_id)` |
-| idx_bingo_cards_user | btree | {user_id,created_at} | não | sim |  | `CREATE INDEX idx_bingo_cards_user ON public.bingo_cards USING btree (user_id, created_at DESC)` |
+| bingo_cards_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX bingo_cards_pkey ON public.bingo_cards USING btree (id)` |
+| bingo_cards_unique | btree | board_id, user_id | sim | sim |  | `CREATE UNIQUE INDEX bingo_cards_unique ON public.bingo_cards USING btree (board_id, user_id)` |
+| idx_bingo_cards_user | btree | user_id, created_at | não | sim |  | `CREATE INDEX idx_bingo_cards_user ON public.bingo_cards USING btree (user_id, created_at DESC)` |
 
 
 ## Policies (RLS)
@@ -64,7 +64,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -74,7 +74,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK | `(user_id = auth.uid())` |
 

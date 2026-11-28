@@ -50,15 +50,15 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.campaign_team_split_entries | campaign_team_split_entries_batch_id_fkey | {batch_id} | CASCADE |
+| public.campaign_team_split_entries | campaign_team_split_entries_batch_id_fkey | batch_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| campaign_team_split_batches_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX campaign_team_split_batches_pkey ON public.campaign_team_split_batches USING btree (id)` |
-| idx_team_split_batches_campaign | btree | {campaign_id,created_at} | não | sim |  | `CREATE INDEX idx_team_split_batches_campaign ON public.campaign_team_split_batches USING btree (campaign_id, created_at DESC)` |
+| campaign_team_split_batches_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX campaign_team_split_batches_pkey ON public.campaign_team_split_batches USING btree (id)` |
+| idx_team_split_batches_campaign | btree | campaign_id, created_at | não | sim |  | `CREATE INDEX idx_team_split_batches_campaign ON public.campaign_team_split_batches USING btree (campaign_id, created_at DESC)` |
 
 
 ## Policies (RLS)
@@ -69,7 +69,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 

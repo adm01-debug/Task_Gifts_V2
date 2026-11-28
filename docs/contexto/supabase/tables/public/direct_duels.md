@@ -47,7 +47,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| direct_duels_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX direct_duels_pkey ON public.direct_duels USING btree (id)` |
+| direct_duels_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX direct_duels_pkey ON public.direct_duels USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -58,7 +58,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `(auth.uid() = challenger_id)` |
 
@@ -68,7 +68,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((auth.uid() = challenger_id) OR (auth.uid() = opponent_id))` |
 | WITH CHECK |  |
 
@@ -78,7 +78,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((auth.uid() = challenger_id) OR (auth.uid() = opponent_id))` |
 | WITH CHECK |  |
 

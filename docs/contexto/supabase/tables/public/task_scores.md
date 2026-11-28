@@ -54,18 +54,18 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.task_penalties | task_penalties_task_score_id_fkey | {task_score_id} | CASCADE |
+| public.task_penalties | task_penalties_task_score_id_fkey | task_score_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_task_scores_status_date | btree | {status,assigned_at} | não | sim |  | `CREATE INDEX idx_task_scores_status_date ON public.task_scores USING btree (status, assigned_at DESC)` |
-| idx_task_scores_task_template_id | btree | {task_template_id} | não | sim |  | `CREATE INDEX idx_task_scores_task_template_id ON public.task_scores USING btree (task_template_id)` |
-| idx_task_scores_user_deadline | btree | {user_id,deadline_at} | não | sim | `(deadline_at IS NOT NULL)` | `CREATE INDEX idx_task_scores_user_deadline ON public.task_scores USING btree (user_id, deadline_at) WHERE (deadline_at IS NOT NULL)` |
-| idx_task_scores_user_status | btree | {user_id,status} | não | sim |  | `CREATE INDEX idx_task_scores_user_status ON public.task_scores USING btree (user_id, status)` |
-| task_scores_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX task_scores_pkey ON public.task_scores USING btree (id)` |
+| idx_task_scores_status_date | btree | status, assigned_at | não | sim |  | `CREATE INDEX idx_task_scores_status_date ON public.task_scores USING btree (status, assigned_at DESC)` |
+| idx_task_scores_task_template_id | btree | task_template_id | não | sim |  | `CREATE INDEX idx_task_scores_task_template_id ON public.task_scores USING btree (task_template_id)` |
+| idx_task_scores_user_deadline | btree | user_id, deadline_at | não | sim | `(deadline_at IS NOT NULL)` | `CREATE INDEX idx_task_scores_user_deadline ON public.task_scores USING btree (user_id, deadline_at) WHERE (deadline_at IS NOT NULL)` |
+| idx_task_scores_user_status | btree | user_id, status | não | sim |  | `CREATE INDEX idx_task_scores_user_status ON public.task_scores USING btree (user_id, status)` |
+| task_scores_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX task_scores_pkey ON public.task_scores USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -76,7 +76,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 
@@ -86,7 +86,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | WITH CHECK |  |
 
@@ -96,7 +96,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING |  |
 | WITH CHECK | `(has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'admin'::app_role))` |
 
@@ -106,7 +106,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `(has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK | `(has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'admin'::app_role))` |
 
@@ -116,7 +116,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((user_id = auth.uid()) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

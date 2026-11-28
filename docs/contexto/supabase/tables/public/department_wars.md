@@ -54,19 +54,19 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.department_war_contributions | department_war_contributions_war_id_fkey | {war_id} | CASCADE |
-| public.department_war_departments | department_war_departments_war_id_fkey | {war_id} | CASCADE |
-| public.department_war_metrics | department_war_metrics_war_id_fkey | {war_id} | CASCADE |
-| public.department_war_results | department_war_results_war_id_fkey | {war_id} | CASCADE |
+| public.department_war_contributions | department_war_contributions_war_id_fkey | war_id | CASCADE |
+| public.department_war_departments | department_war_departments_war_id_fkey | war_id | CASCADE |
+| public.department_war_metrics | department_war_metrics_war_id_fkey | war_id | CASCADE |
+| public.department_war_results | department_war_results_war_id_fkey | war_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| department_wars_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX department_wars_pkey ON public.department_wars USING btree (id)` |
-| idx_department_wars_running | btree | {status,starts_at,ends_at} | não | sim | `(status = 'running'::text)` | `CREATE INDEX idx_department_wars_running ON public.department_wars USING btree (status, starts_at, ends_at) WHERE (status = 'running'::text)` |
-| idx_department_wars_status_ends_at | btree | {status,ends_at} | não | sim |  | `CREATE INDEX idx_department_wars_status_ends_at ON public.department_wars USING btree (status, ends_at DESC)` |
+| department_wars_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX department_wars_pkey ON public.department_wars USING btree (id)` |
+| idx_department_wars_running | btree | status, starts_at, ends_at | não | sim | `(status = 'running'::text)` | `CREATE INDEX idx_department_wars_running ON public.department_wars USING btree (status, starts_at, ends_at) WHERE (status = 'running'::text)` |
+| idx_department_wars_status_ends_at | btree | status, ends_at | não | sim |  | `CREATE INDEX idx_department_wars_status_ends_at ON public.department_wars USING btree (status, ends_at DESC)` |
 
 
 ## Policies (RLS)
@@ -77,7 +77,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
@@ -87,7 +87,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {authenticated} |
+| roles | authenticated |
 | USING | `((status <> 'draft'::text) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 

@@ -42,15 +42,15 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.mentorship_mission_progress | mentorship_mission_progress_pair_id_fkey | {pair_id} | CASCADE |
+| public.mentorship_mission_progress | mentorship_mission_progress_pair_id_fkey | pair_id | CASCADE |
 
 
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| mentorship_pairs_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX mentorship_pairs_pkey ON public.mentorship_pairs USING btree (id)` |
-| mentorship_pairs_unique | btree | {mentor_id,apprentice_id} | sim | sim |  | `CREATE UNIQUE INDEX mentorship_pairs_unique ON public.mentorship_pairs USING btree (mentor_id, apprentice_id)` |
+| mentorship_pairs_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX mentorship_pairs_pkey ON public.mentorship_pairs USING btree (id)` |
+| mentorship_pairs_unique | btree | mentor_id, apprentice_id | sim | sim |  | `CREATE UNIQUE INDEX mentorship_pairs_unique ON public.mentorship_pairs USING btree (mentor_id, apprentice_id)` |
 
 
 ## Policies (RLS)
@@ -61,7 +61,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING |  |
 | WITH CHECK | `((auth.uid() = mentor_id) OR (auth.uid() = apprentice_id))` |
 
@@ -71,7 +71,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((auth.uid() = mentor_id) OR (auth.uid() = apprentice_id))` |
 | WITH CHECK |  |
 
@@ -81,7 +81,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((auth.uid() = mentor_id) OR (auth.uid() = apprentice_id))` |
 | WITH CHECK |  |
 

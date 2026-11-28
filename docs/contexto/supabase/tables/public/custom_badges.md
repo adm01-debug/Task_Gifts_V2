@@ -46,8 +46,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| custom_badges_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX custom_badges_pkey ON public.custom_badges USING btree (id)` |
-| idx_custom_badges_theme | btree | {theme_id} | não | sim |  | `CREATE INDEX idx_custom_badges_theme ON public.custom_badges USING btree (theme_id)` |
+| custom_badges_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX custom_badges_pkey ON public.custom_badges USING btree (id)` |
+| idx_custom_badges_theme | btree | theme_id | não | sim |  | `CREATE INDEX idx_custom_badges_theme ON public.custom_badges USING btree (theme_id)` |
 
 
 ## Policies (RLS)
@@ -58,7 +58,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
@@ -68,7 +68,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | {public} |
+| roles | public |
 | USING | `((is_active = true) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 
