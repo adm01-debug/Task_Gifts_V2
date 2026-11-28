@@ -1,13 +1,9 @@
 -- nome: diag_grants
-SELECT n.nspname AS schema, c.relname AS sequence, r.rolname AS grantee,
-               concat_ws(', ', CASE WHEN has_sequence_privilege(r.oid, c.oid, 'USAGE') THEN 'USAGE' END,
-                               CASE WHEN has_sequence_privilege(r.oid, c.oid, 'SELECT') THEN 'SELECT' END,
-                               CASE WHEN has_sequence_privilege(r.oid, c.oid, 'UPDATE') THEN 'UPDATE' END) AS privileges
-        FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
-        CROSS JOIN pg_roles r
-        WHERE c.relkind = 'S' AND r.rolname IN ('anon','authenticated','service_role') AND n.nspname NOT IN ('_analytics', '_realtime', '_supavisor', 'auth', 'cron', 'extensions', 'graphql', 'graphql_public', 'information_schema', 'net', 'pg_catalog', 'pg_stat_statements', 'pg_toast', 'pgbouncer', 'pgmq', 'pgsodium', 'pgsodium_masks', 'pgtle', 'realtime', 'repack', 'storage', 'supabase_functions', 'supabase_migrations', 'vault')
-          AND (has_sequence_privilege(r.oid, c.oid, 'USAGE') OR has_sequence_privilege(r.oid, c.oid, 'SELECT') OR has_sequence_privilege(r.oid, c.oid, 'UPDATE'))
-        ORDER BY 1, 2, 3
+SELECT COALESCE(n.nspname, '(global)') AS schema, pg_get_userbyid(d.defaclrole) AS owner_role,
+               CASE d.defaclobjtype WHEN 'r' THEN 'tables' WHEN 'S' THEN 'sequences' WHEN 'f' THEN 'functions'
+                    WHEN 'T' THEN 'types' WHEN 'n' THEN 'schemas' END AS object_type,
+               d.defaclacl::text[] AS acl
+        FROM pg_default_acl d LEFT JOIN pg_namespace n ON n.oid = d.defaclnamespace ORDER BY 1, 2, 3
 
 -- Catalogo de consultas de leitura no banco vivo, usado por
 -- .github/workflows/db-migrate.yml (modo consulta -> scripts/db-audit/consultar-sql.mjs).
