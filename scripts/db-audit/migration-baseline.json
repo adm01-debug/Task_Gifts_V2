@@ -1,12 +1,12 @@
 {
   "aviso": "GERADO por scripts/db-audit/check-migration-drift.mjs --atualizar-baseline. Contagem por chave; deve apenas CAIR.",
-  "gerado_de": "306 arquivos",
+  "gerado_de": "320 arquivos",
   "contagem": {
     "nome_invalido": 0,
     "versao_duplicada": 0,
     "codificacao": 0,
     "nao_idempotente": 1052,
-    "ddl_destrutivo": 49
+    "ddl_destrutivo": 38
   },
   "achados": {
     "nome_invalido": {},
@@ -327,14 +327,7 @@
       "20260520162624_05dce903-e1a2-49e8-93a1-64ec4f6421b4.sql :: delete from": 2,
       "20260520163657_25dfdf55-387e-4b6a-87a8-b1fb2491ce04.sql :: delete from": 1,
       "20260726170103_89dfe9bd-f9d1-44ba-a540-68496b534bb8.sql :: delete from": 1,
-      "20260726182807_60e2ae2c-7399-42d5-80ca-722803ff15c9.sql :: delete from": 1,
-      "20260727225705_3f1a6745-9d47-4f97-aa97-b73f6a05b1da.sql :: delete from": 1,
-      "20260728112815_fd49db87-3ae3-448d-b394-dfe7f248adae.sql :: delete from": 1,
-      "20260728161526_6f32f879-b9a2-4792-bbb5-9ddea5f271ba.sql :: delete from": 1,
-      "20260728173213_69cdcc82-666c-4eac-b349-ee744ff418b2.sql :: delete from": 2,
-      "20260728175939_0f953042-aabe-4edb-922a-c597cbb1f05a.sql :: delete from": 1,
-      "20260728180043_71553ac9-e558-4922-bbbb-b1b0cc07c9bf.sql :: delete from": 1,
-      "20260728180133_93c53b2d-f159-4f4c-8fad-deb269e6a600.sql :: delete from": 1,
+      "20260728173213_69cdcc82-666c-4eac-b349-ee744ff418b2.sql :: delete from": 1,
       "20260728180424_040c01ed-24d7-4c7e-af93-4ad3cbf536dc.sql :: delete from": 5,
       "20260728180730_1d09218b-0f91-4b02-9127-2009c4de7589.sql :: delete from": 5,
       "20260728184034_55ec15f2-a844-4541-ad45-e0235d93a71c.sql :: truncate": 1,
@@ -343,11 +336,9 @@
       "20260728205741_a19b425a-9dbf-41f9-8a3c-efb2d4b41560.sql :: delete from": 1,
       "20260728210216_01d79f58-57ea-48d9-a859-ef3ddf891190.sql :: delete from": 1,
       "20260806230000_lightning_relampago_rpcs_only.sql :: delete from": 1,
-      "20260807010000_board_trail_rpcs.sql :: delete from": 1,
       "20261226195000_reset_senha_consistencia.sql :: delete from": 2,
       "20261227120000_engagement_integridade_e_anon.sql :: drop table": 1,
-      "20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql :: delete from": 5,
-      "20261228210000_reaplica_mensagens_funcoes_divergentes.sql :: delete from": 2
+      "20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql :: delete from": 5
     }
   }
 }
