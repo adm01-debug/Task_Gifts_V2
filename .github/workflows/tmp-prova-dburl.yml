@@ -1,5 +1,8 @@
 name: Prova conexao banco
 on:
+  push:
+    paths:
+      - '.github/workflows/tmp-prova-dburl.yml'
   workflow_dispatch:
 jobs:
   prova:
