@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (1187)",
    "SQL (324)",
-   "Markdown (56)",
+   "Markdown (57)",
    "JavaScript (28)",
    "JSON (15)",
    "YAML (10)",
@@ -444,9 +444,14 @@
    "linhas": 82
   },
   {
+   "arquivo": "docs/incidente-migrate-helper.md",
+   "titulo": "Incidente: `migrate-helper` vaza credenciais administrativas",
+   "linhas": 66
+  },
+  {
    "arquivo": "docs/prod-readiness.md",
    "titulo": "Prod Readiness — TaskGifts (Task_Gifts_V2)",
-   "linhas": 176
+   "linhas": 199
   }
  ],
  "docs_em_subpastas": [

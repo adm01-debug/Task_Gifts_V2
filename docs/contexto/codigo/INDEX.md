@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `163f45926813cc8cbbe50e96800bad3dfc63f341` (2026-11-28T17:39:55-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ab81b07a8fab7d39bba845aae5e92f1586e8376d` (2026-11-28T18:10:11-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1187), SQL (324), Markdown (56), JavaScript (28), JSON (15), YAML (10), Python (5), Shell (5)
+- linguagens: TypeScript (1187), SQL (324), Markdown (57), JavaScript (28), JSON (15), YAML (10), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1647 |
+| arquivos_total | 1648 |
 | arquivos_codigo | 1219 |
 | linhas_codigo | 242310 |
 | rotas | 88 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 184 |
 | workflows | 7 |
 | scripts | 21 |
-| docs_md | 56 |
+| docs_md | 57 |
 
 ## Onde ficam as coisas
 - telas: src/pages (86), src/components (1)
@@ -62,7 +62,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (4), scripts/db-audit (4), scripts/maintenance (4)
-- docs: (raiz) (15), docs (2), .github (1)
+- docs: (raiz) (15), docs (3), .github (1)
 - nomenclatura: {"componentes":"PascalCase (88%)","hooks":"use + PascalCase","servicos":"camelCase (100%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (91%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
@@ -296,8 +296,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11292 nós · 30383 arestas · 865 comunidades · grafo do commit `163f4592`
-- comunidades maiores: lucide-react (311), button.tsx (240), AdminPanel.tsx (180), skeleton.tsx (131), cn (128), client.ts (114), pushDevices.ts (100), DepartmentWarPage.tsx (95), contracts/index.ts (89), date-fns (88), useToast (84), profilesService.ts (82)
+- 11300 nós · 30393 arestas · 870 comunidades · grafo do commit `ab81b07a`
+- comunidades maiores: react (266), lucide-react (235), badge.tsx (222), App.tsx (184), select.tsx (184), AdminPanel.tsx (159), cn (146), mobile/index.ts (103), useToast (94), contracts/index.ts (89), profilesService.ts (86), DashboardRightColumn.tsx (85)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), useRBAC() (src/hooks/useRBAC.ts), useProfiles() (src/hooks/useProfiles.ts), useToast() (src/hooks/use-toast.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -309,9 +309,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/estado/05-edge-functions.md (15)
 - bun.lock (14)
 - .github/workflows/ci.yml (13)
+- docs/prod-readiness.md (12)
 - scripts/db-audit/README.md (12)
 - AGENTS.md (11)
-- docs/prod-readiness.md (10)
 - scripts/supabase_snapshot/snapshot.py (10)
 - .github/workflows/contexto.yml (8)
 - docs/estado/03-hooks-services-lib.md (8)
@@ -379,11 +379,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `SYSTEM_RELIABILITY_AUDIT.md` — 🛡️ Relatório de Auditoria de Confiabilidade e Robustez (Versão 10/10) (49 linhas)
 - `audit_report.md` — 📊 Relatório de Auditoria Enterprise & Inventário Minucioso do Sistema (81 linhas)
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Task_Gifts_V2 (82 linhas)
-- `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (176 linhas)
+- `docs/incidente-migrate-helper.md` — Incidente: `migrate-helper` vaza credenciais administrativas (66 linhas)
+- `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (199 linhas)
 - subpastas de docs/: docs/estado (11), docs/pendencias (8), docs/agentes (7), docs/contexto (2)
 
 
 ## Últimos commits
+- 2026-11-28 `ab81b07` infra: registra incidente do migrate-helper vazando credenciais (#252)
+- 2026-11-28 `373d0c2` docs: registra medicao direta do banco vivo (#251)
 - 2026-11-28 `163f459` fix: checkin da economia lia department_id inexistente em profiles (#250)
 - 2026-11-28 `48bc58d` fix(economia): valor de XP e moedas decidido no servidor (#241)
 - 2026-11-28 `8c70166` docs(readiness): reteste do token do Supabase as 19:47Z segue 401 (#248)
@@ -397,8 +400,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `6ff726d` fix(contexto): grants.columns sem timeout e custom_hostname sem falso erro (#239)
 - 2026-11-28 `7aae1bc` Revert "chore: diagnostico temporario (reverter)" (#238)
 - 2026-11-28 `93847fb` chore: diagnostico temporario (reverter)
-- 2026-11-28 `c0f126e` fix(contexto): guard de segredo nao acusa mais a propria redacao (#237)
-- 2026-11-28 `de79f20` fix(contexto): snapshot da Management API passa pelo redact antes de serializar (#236)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

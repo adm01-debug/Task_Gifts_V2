@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "163f45926813cc8cbbe50e96800bad3dfc63f341",
+  "sha": "ab81b07a8fab7d39bba845aae5e92f1586e8376d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-11-28 20:44 UTC",
-  "files_total": 1658,
+  "generated_at": "2026-11-28 21:13 UTC",
+  "files_total": 1659,
   "code_files": 1549,
   "code_lines": 287789
  },
@@ -166886,10 +166886,29 @@
   }
  },
  "git": {
-  "sha": "163f45926813cc8cbbe50e96800bad3dfc63f341",
+  "sha": "ab81b07a8fab7d39bba845aae5e92f1586e8376d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "ab81b07",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "infra: registra incidente do migrate-helper vazando credenciais (#252)",
+    "files": [
+     "docs/incidente-migrate-helper.md",
+     "docs/prod-readiness.md"
+    ]
+   },
+   {
+    "sha": "373d0c2",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "docs: registra medicao direta do banco vivo (#251)",
+    "files": [
+     "docs/prod-readiness.md"
+    ]
+   },
    {
     "sha": "163f459",
     "date": "2026-11-28",
@@ -167179,30 +167198,12 @@
     "files": [
      "scripts/db-audit/consultas.sql"
     ]
-   },
-   {
-    "sha": "09b23f1",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "fix(cron): vigia contra o schema real do pg_cron (#222)",
-    "files": [
-     "supabase/migrations/20261231100000_vigia_dos_jobs_do_cron.sql"
-    ]
-   },
-   {
-    "sha": "7f78676",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "feat(auditoria): colunas reais de cron.job e job_run_details (#221)",
-    "files": [
-     "scripts/db-audit/consultas.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db-audit/consultas.sql",
-    11
+    10
    ],
    [
     "scripts/supabase_snapshot/snapshot.py",
@@ -167210,7 +167211,7 @@
    ],
    [
     "docs/prod-readiness.md",
-    5
+    7
    ],
    [
     ".github/workflows/contexto.yml",
@@ -167227,6 +167228,10 @@
    [
     "scripts/supabase_snapshot/test_snapshot.py",
     2
+   ],
+   [
+    "docs/incidente-migrate-helper.md",
+    1
    ],
    [
     "src/hooks/useAutoChallenges.ts",
@@ -167274,10 +167279,6 @@
    ],
    [
     "src/services/salesCampaignsService.ts",
-    1
-   ],
-   [
-    "src/services/seasonalEventsService.ts",
     1
    ]
   ]

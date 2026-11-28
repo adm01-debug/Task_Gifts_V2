@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "163f45926813cc8cbbe50e96800bad3dfc63f341",
+  "commit": "ab81b07a8fab7d39bba845aae5e92f1586e8376d",
   "branch": "main",
-  "data_commit": "2026-11-28T17:39:55-03:00",
+  "data_commit": "2026-11-28T18:10:11-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "ab81b07",
+    "data": "2026-11-28",
+    "assunto": "infra: registra incidente do migrate-helper vazando credenciais (#252)"
+   },
+   {
+    "sha": "373d0c2",
+    "data": "2026-11-28",
+    "assunto": "docs: registra medicao direta do banco vivo (#251)"
+   },
    {
     "sha": "163f459",
     "data": "2026-11-28",
@@ -121,19 +131,9 @@
     "sha": "e78bde3",
     "data": "2026-11-27",
     "assunto": "fix(auditoria): cast texto no privilegio do dono do vigia (#228)"
-   },
-   {
-    "sha": "9d46d7b",
-    "data": "2026-11-27",
-    "assunto": "fix(auditoria): privilegio por OID, sem palavra bloqueada (#227)"
-   },
-   {
-    "sha": "d2f6fd4",
-    "data": "2026-11-27",
-    "assunto": "feat(auditoria): mostra quem e' o dono do vigia e se ele pode gravar (#226)"
    }
   ],
-  "arquivos_mudados_7d": 309,
+  "arquivos_mudados_7d": 310,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -164,6 +164,10 @@
     "mudancas": 14
    },
    {
+    "pasta": "docs/prod-readiness.md",
+    "mudancas": 12
+   },
+   {
     "pasta": "scripts/db-audit/README.md",
     "mudancas": 12
    },
@@ -178,10 +182,6 @@
    {
     "pasta": "src/tests/unit",
     "mudancas": 11
-   },
-   {
-    "pasta": "docs/prod-readiness.md",
-    "mudancas": 10
    },
    {
     "pasta": "scripts/supabase_snapshot/snapshot.py",
@@ -226,16 +226,16 @@
     "mudancas": 13
    },
    {
+    "arquivo": "docs/prod-readiness.md",
+    "mudancas": 12
+   },
+   {
     "arquivo": "scripts/db-audit/README.md",
     "mudancas": 12
    },
    {
     "arquivo": "AGENTS.md",
     "mudancas": 11
-   },
-   {
-    "arquivo": "docs/prod-readiness.md",
-    "mudancas": 10
    },
    {
     "arquivo": "scripts/supabase_snapshot/snapshot.py",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 210
+    "commits": 212
    },
    {
     "autor": "dependabot[bot]",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1647,
+  "arquivos_total": 1648,
   "arquivos_codigo": 1219,
   "linhas_codigo": 242310,
   "rotas": 88,
@@ -331,7 +331,7 @@
   "testes": 184,
   "workflows": 7,
   "scripts": 21,
-  "docs_md": 56
+  "docs_md": 57
  },
  "por_pasta": {
   "eslint.config.js": {
