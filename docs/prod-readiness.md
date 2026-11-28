@@ -9,7 +9,6 @@
 > - Testes: **1886 → 2412** (17 skipped). CI, Automação local e Deploy Edge Functions **verdes** no `main` `6ff726dc`.
 > - `docs/contexto/` voltou a enxergar o banco vivo (`00-INDEX.md` → `banco real | ok`, `manifest.json` → `erros: []`) depois das PRs #234–#239.
 
-
 > **Bloqueio de 28/11/2026 (aberto)** — o secret `SUPABASE_ACCESS_TOKEN` morreu entre 17:14 e 18:21 UTC: `Management API 401: Invalid access token`. Impacto medido: `db-migrate.yml` falha igual na `main` (run [46177263034](https://github.com/adm01-debug/Task_Gifts_V2/actions/runs/46177263034)) e o snapshot do banco das 18:21 saiu 100% herdado (`carried` 24/24, 42 erros). O PR #244 já impede que isso passe verde de novo (coletor sai com código 3). **Falta:** trocar o secret por um PAT válido do painel do Supabase. Sem ele não se aplica migration nem se lê o banco ao vivo. Não existe `SUPABASE_DB_URL` nos secrets — o `contexto.yml` cai no mesmo token.
 
 ---
@@ -56,13 +55,17 @@ Rodados nesta sessão no clone WSL (mesmo comando da CI):
 
 | Workflow | Estado | Evidência |
 |---|---|---|
-| CI (push/PR) | 🟢 verde | run `46152327758` (push main @ `6ff726dc`) **success**, 2026-11-28 13:59Z |
+| CI (push/PR) | 🟢 verde | run `46181123014` (push main @ `a4de7edc`) **success**, 2026-11-28 19:31Z |
+| E2E Playwright | 🟢 18 testes | `12 passed` (gate) + `6 passed` (happy paths, 0 pulados) nos runs `46178699176`/`46179805334`/`46181123014` |
 | Automação local | 🟢 verde | run `46152327854` (main @ `6ff726dc`) **success** |
 | Deploy Edge Functions | 🟢 verde | run `45980777297` (main @ `9868b40d`) **success**, 2026-11-27 10:17Z |
 | CodeQL | 🟡 `queued` | fila da org (overrun, padrão documentado em `contexto.yml`) |
-| Contexto (cron 10 min) | 🟢 recuperado | `docs/contexto/00-INDEX.md` → `banco real | ok`, `manifest.json` → `erros: []` (PRs #234–#239) |
+| Contexto (cron 10 min) | 🟡 herdado (token) | `docs/contexto/00-INDEX.md` → `banco real | ok`, `manifest.json` → `erros: []` (PRs #234–#239) |
+**Nota de 28/11 19:00Z:** o Contexto voltou a **herdar** o banco — o `SUPABASE_ACCESS_TOKEN` passou a responder `401 Invalid access token` (ver nota de bloqueio no topo). Até o token ser trocado, o banco lido é o snapshot de **17:14Z de 28/11** (0 erros, 2646 colunas, 24/24 seções vivas); o PR #244 garante que leitura 100% morta faça o job **falhar** em vez de publicar dado velho.
 
-**Conclusão item 4: OK** — CI, Automação local e Deploy Edge Functions **success** no main `6ff726dc` (evidência: runs `46152327758`/`46152327854`/`45980777297`). Nota: os steps `.github#96`/`#377` com "Process completed with exit code 1" são de steps **não-bloqueantes** (`continue-on-error`/retry de apt Playwright e E2E Não-Bloqueante) — comportamento pré-existente, job segue verde. Warning linha 70 = fase 2 do drift pulada (sem snapshot). CodeQL `queued` = fila da org, não falha.
+**Conclusão item 4: OK** — CI, Automação local e Deploy Edge Functions **success** no main `6ff726dc` (evidência: runs `46152327758`/`46152327854`/`45980777297`). Nota: os steps `.github#96`/`#377` com "Process completed with exit code 1" são de steps **não-bloqueantes** (`continue-on-error`/retry de apt Playwright), comportamento pré-existente, job segue verde.
+
+**E2E — cobertura real medida (28/11).** Os dois steps Playwright passam de fato, não apenas "não reprovam": runs `46178699176`, `46179805334` e `46181123014` (main, 19:02–19:31Z) registraram **12 passed** no `E2E Gate` (`smoke.spec.ts` + `auth-flow.spec.ts`) e **6 passed** no `E2E Nao-Bloqueante` (`happy-paths.spec.ts`). São 6 os testes do `happy-paths.spec.ts` e **nenhum foi pulado** — logo os 2 que exigem conta dedicada (`test.skip(!HAS_CREDENTIALS)` em `tests/e2e/happy-paths.spec.ts:79` e `:109`) executaram com os secrets `E2E_EMAIL`/`E2E_PASSWORD` presentes. Prova de que houve login real e não um falso verde: o teste 1 só termina chamando `signOutFromServer` (`:24`), que **lança erro** se não houver `access_token` no storage ou se o `POST /auth/v1/logout` não responder 200/204 (`:46`). O step continua com `continue-on-error: true` porque depende de uma conta de teste viva em produção, não de código; um 401 nessa conta não deve bloquear PR de código alheio. = fase 2 do drift pulada (sem snapshot). CodeQL `queued` = fila da org, não falha.
 
 ## 5. Sem código pela metade — APROVADO
 
