@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5d8447f5a7fa65350a4afda1d73e869c090b4b20",
+  "commit": "c087d7773925b17b94f2756509011d83d874e87f",
   "branch": "main",
-  "data_commit": "2026-11-28T15:17:53-03:00",
+  "data_commit": "2026-11-28T15:58:30-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "c087d77",
+    "data": "2026-11-28",
+    "assunto": "fix(contexto): falha quando a credencial nao le mais o banco (#244)"
+   },
+   {
+    "sha": "bbe59f4",
+    "data": "2026-11-28",
+    "assunto": "fix(seguranca): tira .mcp.json do Git e barra o retorno do token (#240)"
+   },
+   {
+    "sha": "e79891f",
+    "data": "2026-11-28",
+    "assunto": "chore(docs): prod-readiness medido no main de 28/11 (#242)"
+   },
    {
     "sha": "5d8447f",
     "data": "2026-11-28",
@@ -116,24 +131,9 @@
     "sha": "85f9abf",
     "data": "2026-11-27",
     "assunto": "fix(cron): ON CONFLICT por constraint no marco zero do vigia (#220)"
-   },
-   {
-    "sha": "a4ae6cf",
-    "data": "2026-11-27",
-    "assunto": "fix(infra): verify aceita funcao com argumento default (#219)"
-   },
-   {
-    "sha": "f5454f8",
-    "data": "2026-11-27",
-    "assunto": "fix(cron): marco zero do vigia sem coluna ambigua (#218)"
-   },
-   {
-    "sha": "12beb0d",
-    "data": "2026-11-27",
-    "assunto": "feat(auditoria): lista todas as versoes instaladas do vigia (#217)"
    }
   ],
-  "arquivos_mudados_7d": 292,
+  "arquivos_mudados_7d": 294,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -176,11 +176,11 @@
     "mudancas": 11
    },
    {
-    "pasta": "bun.lock",
-    "mudancas": 9
+    "pasta": "scripts/supabase_snapshot/snapshot.py",
+    "mudancas": 10
    },
    {
-    "pasta": "scripts/supabase_snapshot/snapshot.py",
+    "pasta": "bun.lock",
     "mudancas": 9
    },
    {
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "scripts/supabase_snapshot/snapshot.py",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": ".github/workflows/contexto.yml",
@@ -270,6 +270,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "docs/prod-readiness.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 6
    },
@@ -290,10 +294,6 @@
     "mudancas": 5
    },
    {
-    "arquivo": "docs/prod-readiness.md",
-    "mudancas": 5
-   },
-   {
     "arquivo": "supabase/functions/_shared/contracts/_fixtures/responses.ts",
     "mudancas": 5
    }
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 203
+    "commits": 204
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1646,
   "arquivos_codigo": 1219,
-  "linhas_codigo": 242217,
+  "linhas_codigo": 242265,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -396,7 +396,7 @@
   },
   "scripts/supabase_snapshot": {
    "arquivos": 2,
-   "linhas": 2859
+   "linhas": 2907
   },
   "src/App.tsx": {
    "arquivos": 1,
@@ -498,7 +498,7 @@
   },
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",
-   "linhas": 1944
+   "linhas": 1970
   },
   {
    "arquivo": "scripts/graphify-local.mjs",

@@ -173,6 +173,7 @@
     "introspect_db",
     "is_caller_source",
     "jsonable",
+    "leitura_morta",
     "log",
     "main",
     "md_cell",
@@ -203,7 +204,7 @@
     "ApiConnection",
     "_ApiCursor"
    ],
-   "linhas": 1944,
+   "linhas": 1970,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

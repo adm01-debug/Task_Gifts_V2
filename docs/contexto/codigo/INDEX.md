@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5d8447f5a7fa65350a4afda1d73e869c090b4b20` (2026-11-28T15:17:53-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c087d7773925b17b94f2756509011d83d874e87f` (2026-11-28T15:58:30-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1646 |
 | arquivos_codigo | 1219 |
-| linhas_codigo | 242217 |
+| linhas_codigo | 242265 |
 | rotas | 88 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -296,9 +296,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11274 nós · 30358 arestas · 875 comunidades · grafo do commit `5d8447f5`
-- comunidades maiores: lucide-react (277), react (219), badge.tsx (162), skeleton.tsx (125), cn (115), sonner (112), AdminPanel.tsx (106), contracts/index.ts (89), DemographicAttributesManager.tsx (87), select.tsx (84), framer-motion (82), mobile/index.ts (81)
-- símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), useRBAC() (src/hooks/useRBAC.ts), useProfiles() (src/hooks/useProfiles.ts), useToast() (src/hooks/use-toast.ts), useSEO() (src/hooks/useSEO.ts), useSoundEffects() (src/hooks/useSoundEffects.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
+- 11281 nós · 30369 arestas · 865 comunidades · grafo do commit `c087d777`
+- comunidades maiores: lucide-react (382), react (265), ManagerDashboard.tsx (193), Skeleton (157), AdminPanel.tsx (145), cn (134), client.ts (130), contracts/index.ts (127), useAuth (101), useToast (94), App.tsx (92), PersonalStats.tsx (86)
+- símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), useRBAC() (src/hooks/useRBAC.ts), useProfiles() (src/hooks/useProfiles.ts), useToast() (src/hooks/use-toast.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
@@ -311,7 +311,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/ci.yml (13)
 - scripts/db-audit/README.md (12)
 - AGENTS.md (11)
-- scripts/supabase_snapshot/snapshot.py (9)
+- scripts/supabase_snapshot/snapshot.py (10)
 - .github/workflows/contexto.yml (8)
 - docs/estado/03-hooks-services-lib.md (8)
 - scripts/db-audit/consultar-sql.mjs (8)
@@ -379,11 +379,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `SYSTEM_RELIABILITY_AUDIT.md` — 🛡️ Relatório de Auditoria de Confiabilidade e Robustez (Versão 10/10) (49 linhas)
 - `audit_report.md` — 📊 Relatório de Auditoria Enterprise & Inventário Minucioso do Sistema (81 linhas)
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Task_Gifts_V2 (82 linhas)
-- `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (162 linhas)
+- `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (171 linhas)
 - subpastas de docs/: docs/estado (11), docs/pendencias (8), docs/agentes (7), docs/contexto (2)
 
 
 ## Últimos commits
+- 2026-11-28 `c087d77` fix(contexto): falha quando a credencial nao le mais o banco (#244)
+- 2026-11-28 `bbe59f4` fix(seguranca): tira .mcp.json do Git e barra o retorno do token (#240)
+- 2026-11-28 `e79891f` chore(docs): prod-readiness medido no main de 28/11 (#242)
 - 2026-11-28 `5d8447f` fix(ci): guarda de drift aceita tabela declarada aguardando aplicacao (#243)
 - 2026-11-28 `6ff726d` fix(contexto): grants.columns sem timeout e custom_hostname sem falso erro (#239)
 - 2026-11-28 `7aae1bc` Revert "chore: diagnostico temporario (reverter)" (#238)
@@ -396,9 +399,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-27 `7917a72` feat(auditoria): avisos do vigia no outbox certo (#233)
 - 2026-11-27 `822c3a7` feat(auditoria): preferencia dos admins para o aviso do vigia (#232)
 - 2026-11-27 `94d7864` feat(auditoria): dispara o vigia de verdade e mostra o resultado (#231)
-- 2026-11-27 `69f62e9` fix(auditoria): privilegio do dono via aclexplode (#229)
-- 2026-11-27 `e78bde3` fix(auditoria): cast texto no privilegio do dono do vigia (#228)
-- 2026-11-27 `9d46d7b` fix(auditoria): privilegio por OID, sem palavra bloqueada (#227)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

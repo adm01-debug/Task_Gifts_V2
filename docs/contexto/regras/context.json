@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5d8447f5a7fa65350a4afda1d73e869c090b4b20",
+  "sha": "c087d7773925b17b94f2756509011d83d874e87f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-11-28 18:20 UTC",
+  "generated_at": "2026-11-28 19:01 UTC",
   "files_total": 1657,
   "code_files": 1548,
-  "code_lines": 287246
+  "code_lines": 287294
  },
  "version": "1.3.2",
- "facts_hash": "51a861418d950abe",
+ "facts_hash": "54f1a320b43d3f21",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -54230,7 +54230,7 @@
   {
    "module": "scripts",
    "files": 32,
-   "lines": 16964,
+   "lines": 17012,
    "tables": [
     "a",
     "contacts",
@@ -129474,7 +129474,7 @@
   },
   "scripts/supabase_snapshot/snapshot.py": {
    "path": "scripts/supabase_snapshot/snapshot.py",
-   "lines": 1944,
+   "lines": 1970,
    "exports": [
     "def env_int",
     "def log",
@@ -129588,7 +129588,8 @@
     "Auth\\n\", \"Contagens de usuários em `stats.md` (apenas agregados — sem dados pessoais).\\n\"]",
     "Vault (somente nomes — valores nunca são exportados)\\n\\n\" + banner(\"vault\") + md_table(",
     "# Secrets (apenas nomes)\\n\\n\" + md_table([\"nome\"], [[s] for s in api_.get(\"secrets_names\") or []]))",
-    "mantém no máximo 300 entradas"
+    "mantém no máximo 300 entradas",
+    "Credencial morta nao pode virar snapshot verde com dado velho: falha alto e sem publicar."
    ],
    "doc": "!/usr/bin/env python3",
    "temporal": [
@@ -129603,7 +129604,7 @@
   },
   "scripts/supabase_snapshot/test_snapshot.py": {
    "path": "scripts/supabase_snapshot/test_snapshot.py",
-   "lines": 915,
+   "lines": 937,
    "exports": [
     "class OfflineConnection",
     "def function",
@@ -129613,6 +129614,7 @@
     "class SnapshotSQLRecoveryTests",
     "class SnapshotFailureMatrixTests",
     "def recovery_case",
+    "class SnapshotCredencialMortaTests",
     "class SnapshotFunctionCallerTests",
     "class SnapshotCallerFreshnessTests",
     "class SnapshotHeartbeatTests",
@@ -166191,10 +166193,37 @@
   }
  },
  "git": {
-  "sha": "5d8447f5a7fa65350a4afda1d73e869c090b4b20",
+  "sha": "c087d7773925b17b94f2756509011d83d874e87f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "c087d77",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix(contexto): falha quando a credencial nao le mais o banco (#244)",
+    "files": [
+     "scripts/supabase_snapshot/README.md",
+     "scripts/supabase_snapshot/snapshot.py",
+     "scripts/supabase_snapshot/test_snapshot.py"
+    ]
+   },
+   {
+    "sha": "bbe59f4",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): tira .mcp.json do Git e barra o retorno do token (#240)",
+    "files": []
+   },
+   {
+    "sha": "e79891f",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "chore(docs): prod-readiness medido no main de 28/11 (#242)",
+    "files": [
+     "docs/prod-readiness.md"
+    ]
+   },
    {
     "sha": "5d8447f",
     "date": "2026-11-28",
@@ -166455,44 +166484,16 @@
      "scripts/db-audit/consultar-sql.mjs",
      "scripts/db-audit/consultas.sql"
     ]
-   },
-   {
-    "sha": "98adc29",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "feat(auditoria): consultas para provar o vigia do cron (#214)",
-    "files": [
-     "scripts/db-audit/consultas.sql"
-    ]
-   },
-   {
-    "sha": "076d318",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "fix(infra): --verify enxerga funcao, nao so' tabela (#213)",
-    "files": [
-     "scripts/db-audit/apply-migrations.mjs"
-    ]
-   },
-   {
-    "sha": "36c9638",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "feat(infra): modo reaplicar no db-migrate (#212)",
-    "files": [
-     ".github/workflows/db-migrate.yml",
-     "scripts/db-audit/apply-migrations.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db-audit/consultas.sql",
-    15
+    14
    ],
    [
     "scripts/supabase_snapshot/snapshot.py",
-    7
+    8
    ],
    [
     ".github/workflows/contexto.yml",
@@ -166503,12 +166504,20 @@
     3
    ],
    [
-    "scripts/db-audit/apply-migrations.mjs",
-    3
+    "scripts/supabase_snapshot/test_snapshot.py",
+    2
    ],
    [
     "scripts/db-audit/consultar-sql.mjs",
     2
+   ],
+   [
+    "scripts/supabase_snapshot/README.md",
+    1
+   ],
+   [
+    "docs/prod-readiness.md",
+    1
    ],
    [
     ".github/workflows/ci.yml",
@@ -166556,14 +166565,6 @@
    ],
    [
     "scripts/db-audit/migration-baseline.json",
-    1
-   ],
-   [
-    "scripts/db-audit/migration-pendentes.json",
-    1
-   ],
-   [
-    "scripts/supabase_snapshot/test_snapshot.py",
     1
    ]
   ]
