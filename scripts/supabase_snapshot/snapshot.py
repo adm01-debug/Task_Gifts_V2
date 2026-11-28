@@ -1851,6 +1851,26 @@ def update_changelog(diff: list[tuple[str, str, list[str]]], previous_existed: b
 # Main
 # --------------------------------------------------------------------------- #
 
+def leitura_morta(carried: list[str]) -> bool:
+    """Toda secao do banco veio do historico: a credencial nao le mais o banco.
+
+    Sem esta trava o snapshot publica dado velho, o job sai verde e um token morto
+    (Management API 401) passa despercebido por horas - foi o que aconteceu em
+    28/11/2026: 24 secoes "carried", 0 erro fatal, job verde.
+    """
+    return bool(DB_SECTIONS) and set(carried) >= {fn.__name__ for fn in DB_SECTIONS}
+
+
+def leitura_morta(carried: list[str]) -> bool:
+    """Toda secao do banco veio do historico: a credencial nao le mais o banco.
+
+    Sem esta trava o snapshot publica dado velho, o job sai verde e um token morto
+    (Management API 401) passa despercebido por horas - foi o que aconteceu em
+    28/11/2026: 24 secoes "carried", 0 erro fatal, job verde.
+    """
+    return bool(DB_SECTIONS) and set(carried) >= {fn.__name__ for fn in DB_SECTIONS}
+
+
 def main() -> int:
     if CONFIG_ERRORS:
         print("Configuração inválida: " + "; ".join(CONFIG_ERRORS), file=sys.stderr)
@@ -1880,6 +1900,12 @@ def main() -> int:
         return 1
 
     caller_sources = build_function_callers(db)
+    # Credencial morta nao pode virar snapshot verde com dado velho: falha alto e sem publicar.
+    if leitura_morta(CARRIED):
+        log("Nenhuma secao do banco foi lida nesta coleta (todas reaproveitadas de antes): "
+            "a credencial nao le mais o banco. Nada sera sobrescrito.")
+        return 3
+
     api_, api_stats = introspect_api((previous or {}).get("api"))
     # dumps() não redige: a Management API devolve DSN do pooler, jwt_secret e afins. Passar pelo
     # redact+scrub antes de serializar é o que impede o guard de segredo barrar a publicação.

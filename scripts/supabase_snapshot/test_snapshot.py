@@ -372,6 +372,28 @@ for _section in ("functions", "migrations"):
                         recovery_case(_section, _history, _attempts, _recovery))
 
 
+class SnapshotCredencialMortaTests(SnapshotFixture):
+    """Credencial que nao le mais o banco nao pode virar snapshot verde com dado velho."""
+
+    def test_todas_as_secoes_reaproveitadas_falham_e_nao_reescrevem(self):
+        # Primeira coleta le o banco de verdade.
+        self.assertEqual(self.collect(), 0)
+        manifest = (self.out / "manifest.json").read_text(encoding="utf-8")
+
+        # Segunda coleta: nada e lido (Management API 401), tudo vem do historico.
+        falhas = {fn.__name__ for fn in self.snapshot.DB_SECTIONS}
+        self.assertEqual(self.collect(failures=falhas), 3)
+        self.assertTrue(self.snapshot.leitura_morta(self.snapshot.CARRIED))
+        # Nada publicado: o manifest e o mesmo da coleta que leu o banco.
+        self.assertEqual((self.out / "manifest.json").read_text(encoding="utf-8"), manifest)
+
+    def test_uma_secao_viva_nao_dispara_a_trava(self):
+        self.assertEqual(self.collect(), 0)
+        falhas = {fn.__name__ for fn in self.snapshot.DB_SECTIONS if fn.__name__ != "server"}
+        self.assertEqual(self.collect(failures=falhas), 0)
+        self.assertFalse(self.snapshot.leitura_morta(self.snapshot.CARRIED))
+
+
 class SnapshotFunctionCallerTests(SnapshotFixture):
     def callers(self, files, *, scan_dirs=None, kind="function"):
         root = pathlib.Path(self.temp.name) / "repo"

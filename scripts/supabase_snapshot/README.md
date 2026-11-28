@@ -125,6 +125,7 @@ Antes de rodar: `grant usage on schema cron, vault, …` **falha** com "schema d
 - Só há commit quando o conteúdo estrutural mudou. Métricas voláteis vivem em `stats.md`/`stats.json`/`cron-runs.md`; quando só elas mudam, o commit é limitado a 1 por hora (`VOLATILE_MIN_INTERVAL_MIN` no workflow).
 - Schemas internos do Supabase (`auth`, `storage`, `realtime`, `extensions`, `graphql*`, `net`, `pgsodium`, `vault`…) ficam fora da introspecção geral para não poluir; o que importa deles entra em seções dedicadas. Use `SNAPSHOT_INCLUDE_SCHEMAS` para forçar um deles.
 - Uma seção que falha (ex.: sem permissão em `vault`) é reaproveitada da coleta anterior com aviso no topo do arquivo — nunca gera "tudo removido" no CHANGELOG.
+- Exceção: quando **todas** as seções do banco vêm do histórico, a credencial não lê mais o banco (Management API 401) e o coletor sai com código **3** sem publicar nada. Sem isso o job ficava verde publicando dado velho — foi o que aconteceu em 28/11/2026, quando o `SUPABASE_ACCESS_TOKEN` morreu entre 17:14 e 18:21 e o snapshot de 18:21 saiu com 24 seções `carried` e 0 erro fatal.
 - `CHANGELOG.md` registra, a cada mudança, o que foi adicionado/removido/alterado por categoria.
 - Falha em uma seção (ex.: sem permissão em `vault`) não derruba as outras: vai para `errors.md` e para o README. O job só falha se o banco inteiro não responder, se o push falhar 3 vezes, ou se o guard de segredos detectar algo.
 - Sessão read-only no Postgres, `statement_timeout` 90s, `lock_timeout` 5s.
