@@ -154,7 +154,7 @@ Varredura estática sobre **267 migrations** (script Python com regex validada):
 |---|---|---|
 | Merge das PRs #240 (segredo MCP) e #241 (economia server-side) | **BLOQUEADO / dono** | #240 remove `.mcp.json` do Git e instala guarda no CI; #241 move a decisão de XP/moedas para o banco. Ambas são verdes localmente, mas a #241 exige aplicar migration em produção — regra 8 exige decisão do dono |
 | Token do `.mcp.json` | 🔴 aberto | o arquivo saiu do Git na #240, mas o token continua no **histórico** — só a rotação no Worker `supabase-eidsaqymo-mcp.adm01.workers.dev` resolve |
-| `security_invoker` real nas views `profiles_public`/`webhook_delivery_stats_24h` | 🟡 acompanhar | advisor apontava SECURITY DEFINER com `reloptions` vazio; revalidar se a #58/#59 já resolveu ou se precisa de PR dedicada |
+| `security_invoker` real nas views `profiles_public`/`webhook_delivery_stats_24h` | 🟢 **não é defeito** | Confirmado nas migrations em 28/11: `20260728184034` linha 46 seta `ALTER VIEW public.profiles_public SET (security_invoker = false)` **de propósito** e revoga o anon (linha 47), porque a view expõe só colunas públicas e o `authenticated` perdeu SELECT direto nas colunas sensíveis de `profiles` (linha 34). `webhook_delivery_stats_24h` tem `security_invoker = true` (`20260712191659` linha 4) e está restrita a `service_role` (linha 30). O advisor aponta SECURITY DEFINER em ambas — é o comportamento pretendido, não um vazamento |
 | Fila de runners da org | info | runs `queued`/`cancelled` por overrun da fila, não falha de código — padrão documentado |
 
 ## Checklist do goal
