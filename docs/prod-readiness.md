@@ -102,6 +102,27 @@ Varredura estática sobre **267 migrations** (script Python com regex validada):
 - `connection_monitor`, `index_health_report`, `query_performance_summary` — **drift** (criadas direto no Dashboard, zero referência em `supabase/migrations/` e em `src/`). Expõem dados internos (conexões, índices, queries lentas) ao role `anon` — probe HTTP com anon key → **200/206 com dados**. **PR #58 aberta** (REVOKE, sem merge — DDL produção).
 - `profiles_public` e `webhook_delivery_stats_24h` — **usadas pelo front** (`src/services/profilesService.ts`, `src/pages/WebhooksAdmin.tsx`), criadas com `WITH (security_invoker = true)` (`20260711192652`, `20260712191659`) — mas o advisor aponta SECURITY DEFINER; `reloptions` no banco vivo = vazio → provável perda do setting na aplicação/criação real. Requer correção de RLS/security_invoker (perto dos 2 únicos ERROR que tocam código vivo). **Pendente de revalidação** contra o banco vivo depois das PRs #58/#59 (mergeadas em 14/11).
 
+**Medição direta no banco vivo (28/11, pooler `aws-0-us-east-2`)** — a seção acima era estática sobre migrations; esta é o banco real:
+
+| Item | Medido |
+|---|---|
+| Tabelas em `public` | 244 |
+| Tabelas com RLS habilitada | **244 (0 sem RLS)** |
+| Colunas | 2632 |
+| Funções `SECURITY DEFINER` | 273 (**0 sem `search_path` fixo**) |
+| Índices | 753 (18 grupos com colunas idênticas, todos 16 kB e `idx_scan` 0–11 → **risco > ganho, não removidos**) |
+| Views | 6 |
+| Jobs de cron | 38, **todos ativos**; em 2 dias só 1 falha (o próprio vigia, job 66), já normalizada |
+| Views `SECURITY DEFINER` vivas | **0** — `pg_proc`/`pg_class` não tem nenhuma função lendo `profiles.department_id` (padrão do bug da #250) |
+
+**Check-in da economia — bug encontrado e corrigido (#250, `163f4592`)**: `economy_reward_source('checkin', …)` fazia `SELECT p.department_id FROM public.profiles p`, coluna **inexistente** (o vínculo fica em `team_members.department_id`). PL/pgSQL não valida SQL na criação, então passou verde e quebraria no primeiro check-in real (`column p.department_id does not exist`). Prova pós-fix em produção: `economy_reward_source('checkin', '<uuid>')` → `checkin ~ <user> ~ 15 ~ 0`; os **7 tipos** (`achiev, seasonal, quest, mission, checkin, kudos, onboard`) executam sem erro de referência. Guardas da #241 confirmadas em produção: `add_xp` de terceiro → `so credita na propria economia`; tipo inventado → `evento de economia desconhecido`.
+
+**Janela de silêncio — fechada por medição**: `do_not_disturb_start/end` = `22:00→08:00` preenchido nos **8/8** usuários, `do_not_disturb_enabled = t`, `do_not_disturb_weekends = t`. `quiet_hours_start/end` é nulo mas **irrelevante**: a RPC usa `COALESCE(do_not_disturb_start, quiet_hours_start)`. Prova: às 17:28 de São Paulo, `push_quiet_hours_until` devolveu **0 usuários dentro da janela** (correto, ainda não são 22h). Não reabrir.
+
+**Push — 92 envios `skipped` desde 06/08 não é bug**: `last_error = no_active_subscription` nas 92 linhas, `push_subscriptions` com **0 linhas**. O dispatcher recusa corretamente. O fluxo de ativação existe e está montado (`src/pages/Profile.tsx:235-236` → `PushNotificationToggle` + `PushNotificationGlobalToggle`, com teste em `src/test/pushNotificationGlobalToggle.test.tsx`). Preferências: **8/8** com `push_enabled`, `channel_push`, `in_app_enabled` e `email_enabled` = `t`. Falta apenas alguém clicar em ativar num dispositivo — nenhum código pendente.
+
+**Instalação nova, não bug de dados**: ~180 tabelas com 0 linhas (inclui `team_members`, `attendance_records`, `kudos`, `quest_assignments`). As que têm dados são telemetria (`job_run_details` 21k, `login_attempts` 464, `push_outbox` 92) e configuração (`level_configs` 20, `quiz_options` 48). Popular com dados falsos seria errado.
+
 **Drift migrations**: guard `check-migration-drift.mjs` fase 1 (idempotência vs baseline) **exit 0**, 0 casos novos (`migrations: 267`, `nao_idempotente: 1062`, `ddl_destrutivo: 39` — todos no baseline). Fase 2 (comparação com banco real) — **com a `SUPABASE_SECRET_KEY` do dono**: probe real no PostgREST via `curl` (HTTP 200 + OpenAPI com 472 paths) e diff contra os `CREATE TABLE` das migrations: **228/228 tabelas do repo presentes no banco vivo, 0 ausentes** (13 a mais no ar = views/fonte externa); a comparação de colunas/policies via snapshot continua **BLOQUEADA** — o secret key autoriza REST, mas não a Management API (`api.supabase.com` → **401**, exigiria PAT) nem conexão TCP direta (`db.eidsaqymojyuhprobfpn.supabase.co` → IPv6 sem rota local; pooler → `ENOTFOUND tenant`). Guard de RLS do repo é offline; advisors de segurança acima referenciam o **BLOQUEADO** da seção 6.
 
 ---
