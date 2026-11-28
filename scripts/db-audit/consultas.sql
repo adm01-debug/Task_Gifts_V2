@@ -1,3 +1,13 @@
+-- nome: diag_grants
+SELECT table_schema AS schema, table_name AS "table", column_name AS "column", grantee,
+               string_agg(privilege_type, ', ' ORDER BY privilege_type) AS privileges
+        FROM information_schema.column_privileges cp
+        WHERE grantee NOT IN ('dashboard_user', 'pgbouncer', 'pgsodium_keyholder', 'pgsodium_keyiduser', 'pgsodium_keymaker', 'pgtle_admin', 'postgres', 'supabase_admin', 'supabase_auth_admin', 'supabase_etl_admin', 'supabase_functions_admin', 'supabase_read_only_user', 'supabase_realtime_admin', 'supabase_replication_admin', 'supabase_storage_admin') AND table_schema NOT IN ('_analytics', '_realtime', '_supavisor', 'auth', 'cron', 'extensions', 'graphql', 'graphql_public', 'information_schema', 'net', 'pg_catalog', 'pg_stat_statements', 'pg_toast', 'pgbouncer', 'pgmq', 'pgsodium', 'pgsodium_masks', 'pgtle', 'realtime', 'repack', 'storage', 'supabase_functions', 'supabase_migrations', 'vault')
+          AND NOT EXISTS (SELECT 1 FROM information_schema.role_table_grants g
+                          WHERE g.table_schema = cp.table_schema AND g.table_name = cp.table_name
+                            AND g.grantee = cp.grantee AND g.privilege_type = cp.privilege_type)
+        GROUP BY 1, 2, 3, 4 ORDER BY 1, 2, 3, 4
+
 -- Catalogo de consultas de leitura no banco vivo, usado por
 -- .github/workflows/db-migrate.yml (modo consulta -> scripts/db-audit/consultar-sql.mjs).
 -- Cada consulta comeca com '-- nome: <slug>' e roda sozinha, numa unica instrucao.
