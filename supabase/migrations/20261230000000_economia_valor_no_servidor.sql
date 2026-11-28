@@ -159,7 +159,7 @@ BEGIN
       SELECT 'checkin'::text, ar.user_id, COALESCE(s.xp_punctual_checkin, 15), 0
         FROM public.attendance_records ar
         LEFT JOIN public.attendance_settings s ON s.department_id = (
-          SELECT p.department_id FROM public.profiles p WHERE p.id = ar.user_id
+          SELECT tm.department_id FROM public.team_members tm WHERE tm.user_id = ar.user_id
         )
        WHERE ar.id::text = p_source_id
          AND ar.is_punctual;
