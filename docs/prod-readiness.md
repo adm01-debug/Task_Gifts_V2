@@ -10,6 +10,8 @@
 > - `docs/contexto/` voltou a enxergar o banco vivo (`00-INDEX.md` → `banco real | ok`, `manifest.json` → `erros: []`) depois das PRs #234–#239.
 
 
+> **Bloqueio de 28/11/2026 (aberto)** — o secret `SUPABASE_ACCESS_TOKEN` morreu entre 17:14 e 18:21 UTC: `Management API 401: Invalid access token`. Impacto medido: `db-migrate.yml` falha igual na `main` (run [46177263034](https://github.com/adm01-debug/Task_Gifts_V2/actions/runs/46177263034)) e o snapshot do banco das 18:21 saiu 100% herdado (`carried` 24/24, 42 erros). O PR #244 já impede que isso passe verde de novo (coletor sai com código 3). **Falta:** trocar o secret por um PAT válido do painel do Supabase. Sem ele não se aplica migration nem se lê o banco ao vivo. Não existe `SUPABASE_DB_URL` nos secrets — o `contexto.yml` cai no mesmo token.
+
 ---
 
 ## 1. Inventário de funcionalidades (linha de base)
