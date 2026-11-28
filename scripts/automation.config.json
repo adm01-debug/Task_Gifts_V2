@@ -122,17 +122,6 @@
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/ci.yml, .github/workflows/contexto.yml. O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-mcp-secret-guard",
-      "kind": "legacy",
-      "files": [
-        "scripts/ci/check-mcp-secret.mjs",
-        "scripts/ci/check-mcp-secret.unit.mjs"
-      ],
-      "manual": ["node", "scripts/ci/check-mcp-secret.mjs"],
-      "triggers": ["manual"],
-      "reason": "Guarda contra .mcp.json versionado (token de admin do banco). Roda no CI (.github/workflows/ci.yml, job quality) e tem suite em check-mcp-secret.unit.mjs."
-    },
-    {
       "id": "legacy-cfb6af160a6179d3",
       "kind": "legacy",
       "files": ["scripts/ci/check-claude-md-integrity.mjs"],
@@ -143,11 +132,7 @@
     {
       "id": "legacy-7fd12cc0ad0265ed",
       "kind": "legacy",
-      "files": [
-        "scripts/ci/check-migration-drift.unit.mjs",
-        "scripts/db-audit/check-migration-drift.mjs",
-        "scripts/db-audit/migration-pendentes.json"
-      ],
+      "files": ["scripts/ci/check-migration-drift.unit.mjs"],
       "manual": ["node", "--test", "scripts/ci/check-migration-drift.unit.mjs"],
       "triggers": ["manual"],
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/ci.yml, .github/workflows/contexto.yml. O dispatcher não executa esta operação."
