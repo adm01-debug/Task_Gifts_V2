@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-29 18:15 UTC
+
+- **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages_2026_12_02`
+
 ## 2026-11-28 22:34 UTC
 
 - **colunas** adicionado (7): `public.economy_grants.amount`, `public.economy_grants.created_at`, `public.economy_grants.credit`, `public.economy_grants.id`, `public.economy_grants.kind`, `public.economy_grants.source_id`, `public.economy_grants.user_id`
