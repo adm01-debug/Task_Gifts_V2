@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9dc5976d6a299250c1ce399801df3d7fb771cf14` (2026-11-28T19:30:58-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fe01d8c227ea65e41527afc916baa83981639001` (2026-11-30T10:29:53-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -296,8 +296,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11312 nós · 30406 arestas · 877 comunidades · grafo do commit `9dc5976d`
-- comunidades maiores: react (331), card.tsx (304), App.tsx (252), framer-motion (235), cn (129), lucide-react (111), useToast (94), contracts/index.ts (85), mobile/index.ts (83), DashboardRightColumn.tsx (82), gerar.mjs (79), questsService.ts (75)
+- 11313 nós · 30407 arestas · 880 comunidades · grafo do commit `fe01d8c2`
+- comunidades maiores: lucide-react (327), react (242), skeleton.tsx (156), select.tsx (148), useAuth.tsx (121), cn (120), AdminPanel.tsx (109), trailsService.ts (89), contracts/index.ts (89), gerar.mjs (79), MemoryDeckAdminPage.tsx (78), ref_https (74)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), useRBAC() (src/hooks/useRBAC.ts), useProfiles() (src/hooks/useProfiles.ts), useToast() (src/hooks/use-toast.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -309,9 +309,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/estado/05-edge-functions.md (15)
 - bun.lock (14)
 - .github/workflows/ci.yml (13)
+- AGENTS.md (12)
 - docs/prod-readiness.md (12)
 - scripts/db-audit/README.md (12)
-- AGENTS.md (11)
 - scripts/supabase_snapshot/snapshot.py (10)
 - .github/workflows/contexto.yml (9)
 - docs/estado/03-hooks-services-lib.md (8)
@@ -363,7 +363,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Documentos (raiz e docs/)
 - `.github/PULL_REQUEST_TEMPLATE.md` (33 linhas)
-- `AGENTS.md` — AGENTS.md — Task Gifts V2 (148 linhas)
+- `AGENTS.md` — AGENTS.md — Task Gifts V2 (160 linhas)
 - `AUDIT_INVENTORY_CHECKLIST.md` — ✅ Checklist de Inventário Auditável (24 linhas)
 - `CLAUDE.md` (2 linhas)
 - `DESIGN_SYSTEM_REPORT.md` — 📊 Task Gifts - Relatório Completo do Design System (360 linhas)
@@ -386,6 +386,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-30 `fe01d8c` docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#260)
 - 2026-11-28 `9dc5976` fix: contexto.yml fixa IPv4 do banco para o runner alcancar o Postgres (#257)
 - 2026-11-28 `15c3313` docs(auditoria): 22 relacionamentos aninhados testados contra o PostgREST (#256)
 - 2026-11-28 `57f722e` docs(auditoria): amplia a conferencia para tabelas, colunas e Edge Functions (#255)
@@ -400,7 +401,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `a4de7ed` docs(readiness): SECURITY DEFINER nas views e proposital, nao pendencia (#246)
 - 2026-11-28 `a86f2b0` docs(readiness): registra bloqueio do token do Supabase (#245)
 - 2026-11-28 `c087d77` fix(contexto): falha quando a credencial nao le mais o banco (#244)
-- 2026-11-28 `bbe59f4` fix(seguranca): tira .mcp.json do Git e barra o retorno do token (#240)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

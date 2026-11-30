@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "9dc5976d6a299250c1ce399801df3d7fb771cf14",
+  "sha": "fe01d8c227ea65e41527afc916baa83981639001",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-11-28 22:34 UTC",
+  "generated_at": "2026-11-30 14:16 UTC",
   "files_total": 1661,
   "code_files": 1550,
   "code_lines": 287842
@@ -166913,10 +166913,19 @@
   }
  },
  "git": {
-  "sha": "9dc5976d6a299250c1ce399801df3d7fb771cf14",
+  "sha": "fe01d8c227ea65e41527afc916baa83981639001",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "fe01d8c",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#260)",
+    "files": [
+     "AGENTS.md"
+    ]
+   },
    {
     "sha": "9dc5976",
     "date": "2026-11-28",
@@ -167217,15 +167226,6 @@
     "files": [
      "scripts/db-audit/consultas.sql"
     ]
-   },
-   {
-    "sha": "e78bde3",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "fix(auditoria): cast texto no privilegio do dono do vigia (#228)",
-    "files": [
-     "scripts/db-audit/consultas.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -167238,11 +167238,11 @@
     7
    ],
    [
-    "scripts/db-audit/consultas.sql",
-    6
+    ".github/workflows/contexto.yml",
+    5
    ],
    [
-    ".github/workflows/contexto.yml",
+    "scripts/db-audit/consultas.sql",
     5
    ],
    [
@@ -167264,6 +167264,10 @@
    [
     "scripts/supabase_snapshot/test_snapshot.py",
     2
+   ],
+   [
+    "AGENTS.md",
+    1
    ],
    [
     "src/test/profilesServiceEconomyKind.test.ts",
@@ -167303,10 +167307,6 @@
    ],
    [
     "src/services/missionsService.ts",
-    1
-   ],
-   [
-    "src/services/onboardingService.ts",
     1
    ]
   ]

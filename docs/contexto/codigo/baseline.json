@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9dc5976d6a299250c1ce399801df3d7fb771cf14",
+  "commit": "fe01d8c227ea65e41527afc916baa83981639001",
   "branch": "main",
-  "data_commit": "2026-11-28T19:30:58-03:00",
+  "data_commit": "2026-11-30T10:29:53-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "fe01d8c",
+    "data": "2026-11-30",
+    "assunto": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#260)"
+   },
    {
     "sha": "9dc5976",
     "data": "2026-11-28",
@@ -126,18 +131,13 @@
     "sha": "6f2c9d6",
     "data": "2026-11-28",
     "assunto": "feat(auditoria): estado de entrega dos avisos do vigia (#234)"
-   },
-   {
-    "sha": "485698a",
-    "data": "2026-11-28",
-    "assunto": "feat(contexto): mapa do banco sem depender de SUPABASE_DB_URL (#230)"
    }
   ],
-  "arquivos_mudados_7d": 312,
+  "arquivos_mudados_7d": 243,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 73
+    "mudancas": 72
    },
    {
     "pasta": "scripts/db-audit/consultas.sql",
@@ -152,16 +152,20 @@
     "mudancas": 17
    },
    {
-    "pasta": "package.json",
-    "mudancas": 17
+    "pasta": "docs/estado/05-edge-functions.md",
+    "mudancas": 15
    },
    {
-    "pasta": "docs/estado/05-edge-functions.md",
+    "pasta": "package.json",
     "mudancas": 15
    },
    {
     "pasta": "src/components/admin",
     "mudancas": 14
+   },
+   {
+    "pasta": "AGENTS.md",
+    "mudancas": 12
    },
    {
     "pasta": "docs/prod-readiness.md",
@@ -172,16 +176,12 @@
     "mudancas": 12
    },
    {
-    "pasta": ".github/workflows/ci.yml",
-    "mudancas": 11
-   },
-   {
-    "pasta": "AGENTS.md",
-    "mudancas": 11
-   },
-   {
     "pasta": "src/tests/unit",
     "mudancas": 11
+   },
+   {
+    "pasta": ".github/workflows/ci.yml",
+    "mudancas": 10
    },
    {
     "pasta": "scripts/supabase_snapshot/snapshot.py",
@@ -192,8 +192,8 @@
     "mudancas": 9
    },
    {
-    "pasta": "bun.lock",
-    "mudancas": 9
+    "pasta": "docs/estado/03-hooks-services-lib.md",
+    "mudancas": 8
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -226,16 +226,16 @@
     "mudancas": 13
    },
    {
+    "arquivo": "AGENTS.md",
+    "mudancas": 12
+   },
+   {
     "arquivo": "docs/prod-readiness.md",
     "mudancas": 12
    },
    {
     "arquivo": "scripts/db-audit/README.md",
     "mudancas": 12
-   },
-   {
-    "arquivo": "AGENTS.md",
-    "mudancas": 11
    },
    {
     "arquivo": "scripts/supabase_snapshot/snapshot.py",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 217
+    "commits": 214
    },
    {
     "autor": "dependabot[bot]",
