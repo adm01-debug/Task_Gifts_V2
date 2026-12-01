@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fe01d8c227ea65e41527afc916baa83981639001",
+  "commit": "6bde6fca73ace43af0e5c9ea699dcdf32b183615",
   "branch": "main",
-  "data_commit": "2026-11-30T10:29:53-03:00",
+  "data_commit": "2026-12-01T08:50:33-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "6bde6fc",
+    "data": "2026-12-01",
+    "assunto": "fix(deps): cross-spawn 7.1.2 também no bun.lock (#261)"
+   },
    {
     "sha": "fe01d8c",
     "data": "2026-11-30",
@@ -126,14 +131,9 @@
     "sha": "bc7214e",
     "data": "2026-11-28",
     "assunto": "fix(contexto): guard de segredo diz o arquivo e grants nao estoura timeout (#235)"
-   },
-   {
-    "sha": "6f2c9d6",
-    "data": "2026-11-28",
-    "assunto": "feat(auditoria): estado de entrega dos avisos do vigia (#234)"
    }
   ],
-  "arquivos_mudados_7d": 243,
+  "arquivos_mudados_7d": 171,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -192,7 +192,7 @@
     "mudancas": 9
    },
    {
-    "pasta": "docs/estado/03-hooks-services-lib.md",
+    "pasta": "bun.lock",
     "mudancas": 8
    }
   ],
@@ -214,12 +214,12 @@
     "mudancas": 17
    },
    {
-    "arquivo": "docs/estado/05-edge-functions.md",
+    "arquivo": "bun.lock",
     "mudancas": 15
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 14
+    "arquivo": "docs/estado/05-edge-functions.md",
+    "mudancas": 15
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 214
+    "commits": 215
    },
    {
     "autor": "dependabot[bot]",

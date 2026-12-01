@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "fe01d8c227ea65e41527afc916baa83981639001",
+  "sha": "6bde6fca73ace43af0e5c9ea699dcdf32b183615",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-11-30 14:16 UTC",
+  "generated_at": "2026-12-01 12:28 UTC",
   "files_total": 1661,
   "code_files": 1550,
   "code_lines": 287842
@@ -166913,10 +166913,19 @@
   }
  },
  "git": {
-  "sha": "fe01d8c227ea65e41527afc916baa83981639001",
+  "sha": "6bde6fca73ace43af0e5c9ea699dcdf32b183615",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "6bde6fc",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(deps): cross-spawn 7.1.2 também no bun.lock (#261)",
+    "files": [
+     "bun.lock"
+    ]
+   },
    {
     "sha": "fe01d8c",
     "date": "2026-11-30",
@@ -167217,15 +167226,6 @@
     "files": [
      "scripts/db-audit/consultas.sql"
     ]
-   },
-   {
-    "sha": "69f62e9",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "fix(auditoria): privilegio do dono via aclexplode (#229)",
-    "files": [
-     "scripts/db-audit/consultas.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -167243,7 +167243,7 @@
    ],
    [
     "scripts/db-audit/consultas.sql",
-    5
+    4
    ],
    [
     "docs/auditoria-rpc-2811.md",
@@ -167264,6 +167264,10 @@
    [
     "scripts/supabase_snapshot/test_snapshot.py",
     2
+   ],
+   [
+    "bun.lock",
+    1
    ],
    [
     "AGENTS.md",
@@ -167303,10 +167307,6 @@
    ],
    [
     "src/services/mentorshipService.ts",
-    1
-   ],
-   [
-    "src/services/missionsService.ts",
     1
    ]
   ]
