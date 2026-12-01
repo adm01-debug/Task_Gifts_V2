@@ -16,8 +16,8 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | tabela | linhas (~) | total | heap | índices | linhas mortas (~) | seq scans (~) | idx scans (~) | último autovacuum |
 |---|---|---|---|---|---|---|---|---|
 | public.login_attempts | ~480 | 408.0 KB | 128.0 KB | 248.0 KB | 1 | ~500 | ~4.7k |  |
-| public.push_outbox_health_snapshots | ~1.7k | 392.0 KB | 176.0 KB | 176.0 KB | 0 | ~40 | ~3.3k | 2026-11-26 |
-| public.push_outbox | ~110 | 256.0 KB | 104.0 KB | 112.0 KB | ~60 | ~22.9k | ~103.7k | 2026-11-27 |
+| public.push_outbox_health_snapshots | ~1.7k | 400.0 KB | 184.0 KB | 176.0 KB | 0 | ~40 | ~3.3k | 2026-11-26 |
+| public.push_outbox | ~110 | 256.0 KB | 104.0 KB | 112.0 KB | ~60 | ~23.2k | ~105.1k | 2026-11-27 |
 | public.notifications | ~80 | 192.0 KB | 40.0 KB | 120.0 KB | ~20 | ~680 | ~910 |  |
 | public.profiles | 8 | 184.0 KB | 8.0 KB | 168.0 KB | ~50 | ~37.8k | ~40 |  |
 | public.security_alerts | 0 | 184.0 KB | 8.0 KB | 168.0 KB | ~10 | ~7.2k | 0 |  |
@@ -46,7 +46,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.card_definitions | ~10 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~20 | ~30 |  |
 | public.card_packs | 6 | 80.0 KB | 8.0 KB | 64.0 KB | 1 | ~40 | 3 |  |
 | public.climate_question_answers | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~10 | ~40 | ~10 | 2026-11-24 |
-| public.climate_surveys | 1 | 80.0 KB | 8.0 KB | 64.0 KB | ~10 | ~850 | 1 |  |
+| public.climate_surveys | 1 | 80.0 KB | 8.0 KB | 64.0 KB | ~10 | ~860 | 1 |  |
 | public.league_history | 2 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~120 | 0 |  |
 | public.leagues | 6 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~960 | ~10 |  |
 | public.level_configs | ~20 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~10 | ~20 |  |
@@ -117,7 +117,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.query_telemetry | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~130 | 0 |  |
 | public.quiz_options | ~50 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~70 | 2 |  |
 | public.sla_targets | 8 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~20 | 8 |  |
-| public.task_scores | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~33.6k | 0 |  |
+| public.task_scores | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~33.7k | 0 |  |
 | public.tournaments | 2 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~90 | ~20 |  |
 | public.trail_modules | ~10 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~10 | ~10 |  |
 | public.user_challenges | ~20 | 48.0 KB | 8.0 KB | 32.0 KB | ~10 | ~450 | 0 |  |
@@ -143,7 +143,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.user_roles | 1 | 40.0 KB | 8.0 KB | 32.0 KB | ~10 | ~3.5k | ~20 |  |
 | public.wager_integrity_reviews | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~50 | 0 |  |
 | public.webhook_idempotency | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~1.5k | 0 |  |
-| _internal.dispatch_config | 2 | 32.0 KB | 8.0 KB | 16.0 KB | 2 | ~9k | ~16.3k |  |
+| _internal.dispatch_config | 2 | 32.0 KB | 8.0 KB | 16.0 KB | 2 | ~9.3k | ~16.3k |  |
 | public.bingo_boards | 1 | 32.0 KB | 8.0 KB | 16.0 KB | 1 | ~10 | ~30 |  |
 | public.bingo_marks | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~30 | 2 |  |
 | public.board_trails | 1 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~40 | ~20 |  |
@@ -187,13 +187,13 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.wager_integrity_review_events | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~50 | 1 |  |
 | public.webauthn_challenges | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~3k | 0 |  |
 | public.webauthn_credentials | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~10 | ~20 |  |
-| public.webhook_subscriptions | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~880 | 0 |  |
+| public.webhook_subscriptions | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~890 | 0 |  |
 | public.weekly_challenges | 6 | 32.0 KB | 8.0 KB | 16.0 KB | 3 | ~880 | 2 |  |
 | public.action_plan_items | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 8 | 0 |  |
 | public.action_plan_updates | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 8 | 0 |  |
 | public.activity_reactions | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | 0 |  |
 | public.announcement_reactions | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~70 | 0 |  |
-| public.api_request_logs | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10k | 0 |  |
+| public.api_request_logs | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10.1k | 0 |  |
 | public.bitrix24_tokens | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 9 | 0 |  |
 | public.bitrix24_webhook_logs | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | 0 |  |
 | public.campaign_result_imports | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~30 | 1 |  |
@@ -235,12 +235,12 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.user_avatar_items | 0 | 24.0 KB | 0 B | 24.0 KB | 0 | ~10 | 0 |  |
 | public.user_mission_progress | 0 | 24.0 KB | 0 B | 24.0 KB | 0 | 9 | 2 |  |
 | public.user_permission_groups | 0 | 24.0 KB | 0 B | 24.0 KB | 0 | ~10 | 0 |  |
-| public.user_positions | 0 | 24.0 KB | 0 B | 24.0 KB | 0 | ~33.6k | 2 |  |
+| public.user_positions | 0 | 24.0 KB | 0 B | 24.0 KB | 0 | ~33.7k | 2 |  |
 | public.user_seasonal_progress | 0 | 24.0 KB | 0 B | 24.0 KB | 0 | 9 | 0 |  |
 | public.user_titles | 0 | 24.0 KB | 0 B | 24.0 KB | 0 | 6 | 0 |  |
 | public.user_two_factor | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~300 | 0 |  |
 | public.wager_budget_settings | 1 | 24.0 KB | 8.0 KB | 16.0 KB | 0 | ~30 | 1 |  |
-| public.webhook_delivery_logs | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10.2k | 0 |  |
+| public.webhook_delivery_logs | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10.3k | 0 |  |
 | public.activity_comments | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~50 | 0 |  |
 | public.announcement_reads | 0 | 16.0 KB | 0 B | 16.0 KB | 0 | ~70 | 0 |  |
 | public.attendance_settings | 0 | 16.0 KB | 0 B | 16.0 KB | 0 | ~400 | 0 |  |
@@ -284,18 +284,18 @@ _nenhum_
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
 | postgres | ~153.3k | ~1M | 6.84 | `SELECT net.http_post(url:=$1,headers:=$2::jsonb,body:=$3::jsonb)` |
-| postgres | ~26.2k | ~310.8k | 11.87 | `SELECT public.close_expired_auctions()` |
+| postgres | ~26.2k | ~311.3k | 11.87 | `SELECT public.close_expired_auctions()` |
 | authenticator | ~710 | ~277.4k | 389.63 | `SELECT name FROM pg_timezone_names` |
-| postgres | ~26.2k | ~266.2k | 10.16 | `SELECT public.auto_lock_prediction_markets()` |
+| postgres | ~26.2k | ~266.6k | 10.17 | `SELECT public.auto_lock_prediction_markets()` |
 | postgres | ~330 | ~184.6k | 552.66 | `SELECT e.name, n.nspname AS schema, e.default_version, x.extversion AS installed_version, e.comment, ev.schema AS default_version_schema FROM pg_available_extensions e LEFT JOIN pg_extension x ON e.name = x.extname LEFT ` |
-| postgres | ~8.7k | ~157.5k | 18.04 | `SELECT public.check_prediction_markets_health()` |
-| postgres | ~12.6k | ~140.5k | 11.12 | `SELECT net.http_post( url := (SELECT value FROM _internal.dispatch_config WHERE key = $1) \|\| $2, headers := jsonb_build_object( $3, $4, $5, (SELECT value FROM _internal.dispatch_config WHERE key = $6) ), body := $7::json` |
-| postgres | ~1.7k | ~123.4k | 72.35 | `SELECT public.snapshot_push_outbox_health()` |
+| postgres | ~8.7k | ~157.7k | 18.04 | `SELECT public.check_prediction_markets_health()` |
+| postgres | ~12.8k | ~141.9k | 11.11 | `SELECT net.http_post( url := (SELECT value FROM _internal.dispatch_config WHERE key = $1) \|\| $2, headers := jsonb_build_object( $3, $4, $5, (SELECT value FROM _internal.dispatch_config WHERE key = $6) ), body := $7::json` |
+| postgres | ~1.7k | ~124k | 72.35 | `SELECT public.snapshot_push_outbox_health()` |
 | authenticator | ~710 | ~107.4k | 150.89 | `WITH -- Recursively get the base types of domains base_types AS ( WITH RECURSIVE recurse AS ( SELECT oid, typbasetype, typnamespace AS base_namespace, COALESCE(NULLIF(typbasetype, $2), oid) AS base_type FROM pg_type UNIO` |
 | postgres | ~30 | ~105.8k | 3305.25 | `with page as ( select c.oid, c.relname, c.relrowsecurity, c.relforcerowsecurity, c.relreplident, nc.nspname as schema, -- Computed once here so the final select can reference it for both the -- raw byte count and pg_size` |
-| service_role | ~11.7k | ~80.1k | 6.87 | `WITH pgrst_source AS (SELECT "pgrst_call".* FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_limit" FROM json_to_record(pgrst_payload.json_data) AS _("p_limit" integer) LIMIT $4) pgrst_body , LATERAL "publ` |
+| service_role | ~11.8k | ~81k | 6.88 | `WITH pgrst_source AS (SELECT "pgrst_call".* FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_limit" FROM json_to_record(pgrst_payload.json_data) AS _("p_limit" integer) LIMIT $4) pgrst_body , LATERAL "publ` |
 | service_role | ~3.5k | ~79k | 22.26 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "query" FROM json_to_record(pgrst_payload.json_data) AS _("query" text) LIMIT $4) pgrst_body , LATERAL (SE` |
-| service_role | ~10k | ~77.5k | 7.78 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "_minutes", "_slo" FROM json_to_record(pgrst_payload.json_data) AS _("_minutes" integer, "_slo" numeric) L` |
+| service_role | ~10.1k | ~78.3k | 7.78 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "_minutes", "_slo" FROM json_to_record(pgrst_payload.json_data) AS _("_minutes" integer, "_slo" numeric) L` |
 | postgres | ~90 | ~75.9k | 834.34 | `DELETE FROM cron.job_run_details WHERE start_time < now() - interval $1` |
 | postgres | ~140 | ~49.1k | 355.77 | `with f as ( -- CTE with sane arg_modes, arg_names, and arg_types. -- All three are always of the same length. -- All three include all args, including OUT and TABLE args. with functions as ( select *, -- proargmodes is n` |
 
@@ -306,6 +306,5 @@ _nenhum_
 | authenticator | idle | 11 |
 | pgbouncer | idle | 1 |
 | postgres | active | 1 |
-| supabase_admin | active | 1 |
-| supabase_admin | idle | 2 |
+| supabase_admin | idle | 3 |
 | supabase_admin |  | 1 |
