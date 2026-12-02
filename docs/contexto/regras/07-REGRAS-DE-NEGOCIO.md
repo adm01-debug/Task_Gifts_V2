@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c6a4389f0e` · branch `main` · 2026-12-02 17:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `67afbc3152` · branch `main` · 2026-12-02 17:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3732,7 +3732,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2270 testes em 186 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2276 testes em 187 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3865,6 +3865,7 @@ _nenhum item encontrado_
 | `src/test/manifestPwa.test.ts` | 6 | ícones do manifest PWA · pwa-192x192.png é PNG, tem 192x192 de verdade e não pesa como um 1024 · pwa-512x512.png é PNG de verdade (era JPEG renomeado) e tem 512x512 · existe um ícone maskable próprio, não o mesmo arquivo do  … |
 | `src/test/notificationPrefsCrossModule.simulation.test.ts` | 6 | preferencias compartilhadas entre modulos · nao perde tipos de outros modulos em 400 sequencias aleatorias · preserva a prioridade do modulo executivo apos escritas de outros modulos · silenciar push em lote nos jogos nao altera campanhas nem executivo … |
 | `src/test/predictionOddsHistory.simulation.test.ts` | 6 | histórico de cotações — simulação massiva · preserva conservação do pote, normalização e coerência dos multiplicadores · é determinístico e imune à ordem de chegada das linhas · descarta linhas órfãs sem corromper a série … |
+| `src/test/redirecionamentoSeguro.test.ts` | 6 | destino seguro do ?redirect= · aceita caminho interno, com query e hash · recusa URL absoluta e protocol-relative · recusa esquema perigoso e barra invertida … |
 | `src/test/rpcAccess.test.ts` | 6 | anon deve receber 42501 ao chamar ${fn} · anon deve receber erro ao chamar get_leaderboard_api · anon deve receber erro ao chamar get_user_stats_api · anon deve receber erro ao chamar get_2fa_status de outro usuário … |
 | `src/test/savedFiltersService.test.ts` | 6 | savedFiltersService · salva usando o usuario da sessao e conflito unico por usuario+entidade+nome · recusa salvar sem sessao · ao tornar padrao, faz uma unica escrita — o gatilho do banco desmarca o anterior … |
 | `src/tests/unit/shop.test.ts` | 6 | shopService · purchaseReward · should throw error if item is out of stock · should throw error if spend_coins fails (insufficient coins) … |
@@ -4159,6 +4160,7 @@ _nenhum item encontrado_
 | volta: linha adiada sem prazo ficaria presa para sempre. | `src/lib/pushOutbox.ts` |
 | * Com `quietHours`, o prazo e' recalculado a partir da preferencia ATUAL antes de | `src/lib/pushOutbox.ts` |
 | solta o aviso na hora, e estender a janela empurra o prazo em vez de entregar no | `src/lib/pushOutbox.ts` |
+| para esse valor depois do login. Sem validação, qualquer um pode mandar um | `src/lib/redirecionamentoSeguro.ts` |
 | Erros de rate limit/permissão são esperados: registramos como mensagem, | `src/lib/requestId.ts` |
 | * `invokeEdge` + tratamento canônico de erro + retry apenas em falhas | `src/lib/requestId.ts` |
 | limit só piora o problema que o originou. | `src/lib/requestId.ts` |
@@ -4279,5 +4281,4 @@ _nenhum item encontrado_
 | O histórico vem de `ai_coach_messages.content` (TEXT, sem limite): uma resposta longa do | `supabase/functions/_shared/contracts/ai-coach.ts` |
 | modelo passaria do limite e derrubaria o chat inteiro com 422 na mensagem seguinte. | `supabase/functions/_shared/contracts/ai-coach.ts` |
 | Zod v3 fixado em deno.land (ver ../validation.ts); no vitest a URL vira `zod/v3` por alias. | `supabase/functions/_shared/contracts/common.ts` |
-| * Resultado de validação sem Response (para contratos com lógica própria, ex.: versionamento). */ | `supabase/functions/_shared/contracts/common.ts` |
-| … +30 linhas — lista completa em `context.json` | |
+| … +31 linhas — lista completa em `context.json` | |

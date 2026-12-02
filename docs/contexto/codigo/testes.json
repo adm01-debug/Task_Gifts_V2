@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 201,
+ "total": 202,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 192
+  "unit": 193
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 181
+   "arquivos": 182
   },
   {
    "padrao": "outro",
@@ -1296,6 +1296,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/test/redirecionamentoSeguro.test.ts",
+   "tipo": "unit",
+   "linhas": 45,
+   "testa": [
+    "src/lib/redirecionamentoSeguro.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/test/reducedMotion.test.ts",
    "tipo": "unit",
    "linhas": 37,
@@ -2014,6 +2023,7 @@
   "src/lib/pushDevices.ts": 4,
   "src/lib/pushOutbox.ts": 1,
   "src/lib/pushOutboxHealth.ts": 1,
+  "src/lib/redirecionamentoSeguro.ts": 1,
   "src/lib/requestId.ts": 1,
   "src/lib/runbooks.ts": 1,
   "src/lib/sequenceGame.ts": 1,

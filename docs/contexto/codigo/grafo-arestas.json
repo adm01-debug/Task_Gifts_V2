@@ -4352,7 +4352,9 @@
    "src/integrations/supabase/client.ts",
    "src/lib/authValidations.ts",
    "src/lib/edgeAvailability.ts",
+   "src/lib/errorMessages.ts",
    "src/lib/pendingTwoFactor.ts",
+   "src/lib/redirecionamentoSeguro.ts",
    "src/lib/requestId.ts",
    "src/services/loggingService.ts",
    "src/services/twoFactorService.ts"

@@ -6787,9 +6787,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 109,
+   "arquivos": 110,
    "testes": 0,
-   "linhas": 22398,
+   "linhas": 22441,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6923,7 +6923,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25122,
+   "linhas": 25124,
    "itens_menu": [
     "Admin Loja",
     "Admin Quiz",
@@ -8958,7 +8958,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 162,
+   "testes": 163,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

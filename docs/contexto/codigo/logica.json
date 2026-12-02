@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 219,
+ "total": 220,
  "por_camada": {
   "integrations": 3,
-  "lib": 109,
+  "lib": 110,
   "python": 3,
   "services": 101,
   "utils": 3
@@ -1849,7 +1849,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_modulos": [
     "components/board",
     "hooks",
@@ -3236,6 +3236,29 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "components/security"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/redirecionamentoSeguro.ts",
+   "camada": "lib",
+   "exports": [
+    "destinoSeguro"
+   ],
+   "export_default": null,
+   "linhas": 43,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
    ],
    "coberto_por_testes": 1,
    "orfao": false

@@ -17,12 +17,12 @@
    "src/contexts (4)"
   ],
   "servicos_logica": [
-   "src/lib (109)",
+   "src/lib (110)",
    "src/services (101)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (181)",
+   "co-localizado (*.test) (182)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(auth): validar o ?redirect= e traduzir o erro do Supabase (#297)",
    "fix(seguranca): validar o vídeo do YouTube antes de montar o iframe (#295)",
    "perf: índice de busca estável, mobile sem salto de layout e rota sem blur (#294)",
    "fix(mobile): tabela, abas, toast e sheet que estouram a tela do celular (#293)",
-   "feat(missoes): resgate pela RPC condicional, com fallback até a migration subir (#292)",
-   "test(auth): cobrir useAuth, que decide entre app e spinner (#290)"
+   "feat(missoes): resgate pela RPC condicional, com fallback até a migration subir (#292)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

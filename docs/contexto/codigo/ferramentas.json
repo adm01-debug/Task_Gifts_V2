@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1204)",
+   "TypeScript (1206)",
    "SQL (330)",
    "Markdown (61)",
    "JavaScript (26)",
@@ -708,6 +708,10 @@
    },
    {
     "host": "push.example",
+    "arquivos": 1
+   },
+   {
+    "host": "site-falso.com",
     "arquivos": 1
    },
    {

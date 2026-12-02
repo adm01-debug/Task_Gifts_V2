@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c6a4389f0e9682762c90b279fed6ddcda925ba62",
+  "sha": "67afbc3152a02b9601543fd6446aae58d50536b8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-02 17:02 UTC",
-  "files_total": 1686,
-  "code_files": 1570,
-  "code_lines": 289466
+  "generated_at": "2026-12-02 17:13 UTC",
+  "files_total": 1688,
+  "code_files": 1572,
+  "code_lines": 289556
  },
  "version": "1.3.2",
- "facts_hash": "9010ed249adf2909",
+ "facts_hash": "77d368ae8e37e2ca",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,7 +201,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 610,
+   ".ts": 612,
    ".tsx": 596,
    ".sql": 330,
    ".mjs": 25,
@@ -48828,7 +48828,7 @@
      "reset_login_attempts",
      "user_has_passkeys"
     ],
-    "deps_count": 34
+    "deps_count": 36
    },
    {
     "path": "",
@@ -55396,8 +55396,8 @@
   },
   {
    "module": "src/lib",
-   "files": 109,
-   "lines": 22398,
+   "files": 110,
+   "lines": 22441,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -55552,7 +55552,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25122,
+   "lines": 25124,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56115,8 +56115,8 @@
   },
   {
    "module": "src/test",
-   "files": 162,
-   "lines": 26652,
+   "files": 163,
+   "lines": 26697,
    "tables": [
     "kudos",
     "profiles"
@@ -66262,6 +66262,10 @@
    {
     "file": "src/lib/pushOutbox.ts",
     "text": "solta o aviso na hora, e estender a janela empurra o prazo em vez de entregar no"
+   },
+   {
+    "file": "src/lib/redirecionamentoSeguro.ts",
+    "text": "para esse valor depois do login. Sem validação, qualquer um pode mandar um"
    },
    {
     "file": "src/lib/requestId.ts",
@@ -94679,6 +94683,30 @@
    {
     "file": "src/test/queryKeysInvalidacao.test.ts",
     "name": "a raiz das queries de perfil é a do profileKeys"
+   },
+   {
+    "file": "src/test/redirecionamentoSeguro.test.ts",
+    "name": "destino seguro do ?redirect="
+   },
+   {
+    "file": "src/test/redirecionamentoSeguro.test.ts",
+    "name": "aceita caminho interno, com query e hash"
+   },
+   {
+    "file": "src/test/redirecionamentoSeguro.test.ts",
+    "name": "recusa URL absoluta e protocol-relative"
+   },
+   {
+    "file": "src/test/redirecionamentoSeguro.test.ts",
+    "name": "recusa esquema perigoso e barra invertida"
+   },
+   {
+    "file": "src/test/redirecionamentoSeguro.test.ts",
+    "name": "recusa as próprias rotas de login (senão vira loop)"
+   },
+   {
+    "file": "src/test/redirecionamentoSeguro.test.ts",
+    "name": "vazio, nulo ou lixo cai no padrão"
    },
    {
     "file": "src/test/reducedMotion.test.ts",
@@ -146703,6 +146731,16 @@
    ],
    "doc": "Motor de diagnóstico de saúde da fila de push (`push_outbox`). Traduz o snapshot bruto retornado por `get_push_outbox_health` em um score 0..100 + alertas acionáveis. Determinístico e puro para permitir simulação massiva de cenários (ver src/test/pushOutboxHealth.simulation.test.ts)."
   },
+  "src/lib/redirecionamentoSeguro.ts": {
+   "path": "src/lib/redirecionamentoSeguro.ts",
+   "lines": 43,
+   "exports": [
+    "function destinoSeguro"
+   ],
+   "rule_comments": [
+    "para esse valor depois do login. Sem validação, qualquer um pode mandar um"
+   ]
+  },
   "src/lib/requestId.ts": {
    "path": "src/lib/requestId.ts",
    "lines": 194,
@@ -147935,7 +147973,7 @@
   },
   "src/pages/Auth.tsx": {
    "path": "src/pages/Auth.tsx",
-   "lines": 348,
+   "lines": 350,
    "exports": [
     "default Auth"
    ],
@@ -161292,6 +161330,22 @@
     "a raiz das queries de perfil é a do profileKeys"
    ]
   },
+  "src/test/redirecionamentoSeguro.test.ts": {
+   "path": "src/test/redirecionamentoSeguro.test.ts",
+   "lines": 45,
+   "is_test": true,
+   "rule_comments": [
+    "valor depois do login. Sem validação, um link enviado por e-mail"
+   ],
+   "tests": [
+    "destino seguro do ?redirect=",
+    "aceita caminho interno, com query e hash",
+    "recusa URL absoluta e protocol-relative",
+    "recusa esquema perigoso e barra invertida",
+    "recusa as próprias rotas de login (senão vira loop)",
+    "vazio, nulo ou lixo cai no padrão"
+   ]
+  },
   "src/test/reducedMotion.test.ts": {
    "path": "src/test/reducedMotion.test.ts",
    "lines": 37,
@@ -167653,10 +167707,21 @@
   }
  },
  "git": {
-  "sha": "c6a4389f0e9682762c90b279fed6ddcda925ba62",
+  "sha": "67afbc3152a02b9601543fd6446aae58d50536b8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "67afbc3",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(auth): validar o ?redirect= e traduzir o erro do Supabase (#297)",
+    "files": [
+     "src/lib/redirecionamentoSeguro.ts",
+     "src/pages/Auth.tsx",
+     "src/test/redirecionamentoSeguro.test.ts"
+    ]
+   },
    {
     "sha": "c6a4389",
     "date": "2026-12-02",
@@ -168021,26 +168086,16 @@
      "src/pages/ResetPassword.tsx",
      "src/pages/SocialFeed.tsx"
     ]
-   },
-   {
-    "sha": "09a1c3b",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(pwa): handlers de push dentro do service worker do PWA (#265)",
-    "files": [
-     "public/push-handlers.js",
-     "public/sw-push.js",
-     "public/sw.js",
-     "src/services/pushSubscriptionService.ts",
-     "src/test/pushServiceWorker.test.ts",
-     "vite.config.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/Index.tsx",
     3
+   ],
+   [
+    "src/pages/Auth.tsx",
+    2
    ],
    [
     "src/pages/SecurityDashboard.tsx",
@@ -168067,10 +168122,6 @@
     2
    ],
    [
-    "vite.config.ts",
-    2
-   ],
-   [
     "src/hooks/useAdminUsers.ts",
     2
    ],
@@ -168091,6 +168142,14 @@
     2
    ],
    [
+    "src/lib/redirecionamentoSeguro.ts",
+    1
+   ],
+   [
+    "src/test/redirecionamentoSeguro.test.ts",
+    1
+   ],
+   [
     "src/components/TeamChallenges.tsx",
     1
    ],
@@ -168108,14 +168167,6 @@
    ],
    [
     "src/hooks/use-mobile.tsx",
-    1
-   ],
-   [
-    "src/hooks/useFuseSearch.ts",
-    1
-   ],
-   [
-    "src/test/useFuseSearchIndice.test.tsx",
     1
    ]
   ]
