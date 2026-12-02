@@ -291,7 +291,7 @@ export function LuckyDropTrigger() {
               <motion.span
                 animate={{ opacity: [1, 0.4, 1] }}
                 transition={{ duration: 1, repeat: Infinity }}
-                className="text-[10px] bg-primary text-primary-foreground font-black px-2 py-0.5 rounded-md italic"
+                className="text-[10px] bg-primary text-primary-foreground dark:text-background font-black px-2 py-0.5 rounded-md italic"
               >
                 UNCLAIMED
               </motion.span>

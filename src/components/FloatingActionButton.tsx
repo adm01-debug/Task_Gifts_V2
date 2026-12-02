@@ -18,7 +18,7 @@ interface FloatingActionButtonProps {
 }
 
 const colorClasses = {
-  primary: "bg-primary text-primary-foreground hover:bg-primary/90",
+  primary: "bg-primary text-primary-foreground dark:text-background hover:bg-primary/90",
   secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/90",
   accent: "bg-accent text-accent-foreground hover:bg-accent/90",
   success: "bg-success text-success-foreground hover:bg-success/90",
@@ -131,7 +131,7 @@ export function FloatingActionButton({
           aria-expanded={isOpen}
           className={cn(
             "w-14 h-14 rounded-full flex items-center justify-center shadow-xl",
-            "bg-primary text-primary-foreground",
+            "bg-primary text-primary-foreground dark:text-background",
             "transition-transform duration-200"
           )}
         >

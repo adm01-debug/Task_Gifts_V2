@@ -64,7 +64,7 @@ export function QuestsList() {
           <div className="flex rounded-lg border border-border overflow-hidden">
             {(["all", "active", "draft", "archived"] as const).map((status) => (
               <button key={status} onClick={() => setStatusFilter(status)}
-                className={`px-3 py-1.5 text-sm transition-colors ${statusFilter === status ? "bg-primary text-primary-foreground" : "bg-transparent hover:bg-muted text-muted-foreground"}`}>
+                className={`px-3 py-1.5 text-sm transition-colors ${statusFilter === status ? "bg-primary text-primary-foreground dark:text-background" : "bg-transparent hover:bg-muted text-muted-foreground"}`}>
                 {status === "all" ? "Todas" : status === "active" ? "Ativas" : status === "draft" ? "Rascunhos" : "Arquivadas"}
               </button>
             ))}

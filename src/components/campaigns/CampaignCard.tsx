@@ -58,7 +58,7 @@ export function CampaignCard({ campaign, className }: CampaignCardProps) {
                 <div className="flex items-center gap-2">
                   <h3 className="text-lg font-bold text-foreground truncate">{campaign.name}</h3>
                   {isNew && (
-                    <Badge className="shrink-0 bg-primary text-primary-foreground gap-1 animate-pulse">
+                    <Badge className="shrink-0 bg-primary text-primary-foreground dark:text-background gap-1 animate-pulse">
                       <Sparkles className="h-3 w-3" /> Nova
                     </Badge>
                   )}
