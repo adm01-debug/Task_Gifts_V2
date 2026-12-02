@@ -325,16 +325,26 @@ const App = () => (
       <GlobalErrorBoundary>
         <OnboardingTourProvider>
           <ScrollRestorationProvider>
+            {/* O Suspense envolvia tambem a cromia global. Como todo <Route>
+                aponta para um lazy(), a primeira visita a qualquer rota
+                suspendia a arvore inteira e o fallback desmontava a barra
+                inferior do mobile, o indicador de offline, os skip links, a
+                paleta de comandos e a propria TopLoadingBar - que existe para
+                mostrar progresso justamente durante esse carregamento e nunca
+                aparecia. Nenhum desses componentes e lazy (sao imports
+                estaticos), entao so AnimatedRoutes pode suspender: fechar o
+                Suspense em volta dele mantem o comportamento das paginas e
+                para de piscar a interface a cada rota nova. */}
+            <TopLoadingBar />
+            <OfflineIndicator />
+            <SkipLinks />
+            <KeyboardShortcutsHelp />
+            <CommandPalette />
+            <FloatingCommandHint />
+            <TourSpotlight />
+            <TourLauncher />
+            <MobileGlobalComponents />
             <Suspense fallback={<PageLoader />}>
-              <TopLoadingBar />
-              <OfflineIndicator />
-              <SkipLinks />
-              <KeyboardShortcutsHelp />
-              <CommandPalette />
-              <FloatingCommandHint />
-              <TourSpotlight />
-              <TourLauncher />
-              <MobileGlobalComponents />
               <AnimatedRoutes />
             </Suspense>
           </ScrollRestorationProvider>
