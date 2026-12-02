@@ -339,7 +339,7 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
                       className={cn(
                         "max-w-[85%] rounded-2xl px-4 py-2.5 text-sm",
                         msg.role === "user"
-                          ? "bg-primary text-primary-foreground rounded-br-md"
+                          ? "bg-primary text-primary-foreground dark:text-background rounded-br-md"
                           : "bg-muted rounded-bl-md",
                       )}
                     >

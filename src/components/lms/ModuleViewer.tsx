@@ -111,7 +111,7 @@ interface ModuleViewerProps {
               whileHover={{ scale: 1.1, rotate: 5 }}
               whileTap={{ scale: 0.9 }}
               onClick={() => setIsPlaying(true)}
-              className="relative w-24 h-24 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-[0_0_50px_rgba(var(--primary),0.5)] z-20"
+              className="relative w-24 h-24 rounded-full bg-primary text-primary-foreground dark:text-background flex items-center justify-center shadow-[0_0_50px_rgba(var(--primary),0.5)] z-20"
             >
               <Play className="h-10 w-10 ml-1 fill-current" />
             </motion.button>

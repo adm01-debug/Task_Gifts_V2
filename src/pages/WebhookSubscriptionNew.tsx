@@ -186,7 +186,7 @@ export default function WebhookSubscriptionNew() {
                   onClick={() => toggleEvent(evt)}
                   className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
                     active
-                      ? "bg-primary text-primary-foreground border-primary"
+                      ? "bg-primary text-primary-foreground dark:text-background border-primary"
                       : "bg-transparent hover:bg-muted border-border text-muted-foreground"
                   }`}
                 >

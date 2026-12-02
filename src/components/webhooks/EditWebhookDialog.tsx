@@ -208,7 +208,7 @@ export function EditWebhookDialog({ subscriptionId, open, onOpenChange }: EditWe
                       onClick={() => toggleEvent(e)}
                       className={`px-2.5 py-1 rounded-full text-xs font-medium border transition-colors ${
                         active
-                          ? "bg-primary text-primary-foreground border-primary"
+                          ? "bg-primary text-primary-foreground dark:text-background border-primary"
                           : "bg-transparent hover:bg-muted border-border text-muted-foreground"
                       }`}
                     >

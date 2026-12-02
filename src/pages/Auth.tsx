@@ -263,7 +263,7 @@ const Auth = () => {
                     onClick={() => setView(i === 0 ? "login" : "signup")}
                     className={`flex-1 py-2.5 rounded-lg font-medium text-sm transition-all duration-200 ${
                       (i === 0 ? view === "login" : view === "signup")
-                        ? "bg-primary text-primary-foreground shadow-lg"
+                        ? "bg-primary text-primary-foreground dark:text-background shadow-lg"
                         : "text-muted-foreground hover:text-foreground"
                     }`}
                   >

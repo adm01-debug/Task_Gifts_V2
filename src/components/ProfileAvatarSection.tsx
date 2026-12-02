@@ -116,7 +116,7 @@ export function ProfileAvatarSection({
             whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(var(--primary), 0.3)" }}
             whileTap={{ scale: 0.95 }}
             onClick={openCustomizer}
-            className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-primary text-primary-foreground shadow-lg shadow-primary/20 transition-all text-xs font-black uppercase tracking-widest group"
+            className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-primary text-primary-foreground dark:text-background shadow-lg shadow-primary/20 transition-all text-xs font-black uppercase tracking-widest group"
           >
             <Sparkles className="w-4 h-4 transition-transform group-hover:rotate-12" />
             Customizar Arsenal

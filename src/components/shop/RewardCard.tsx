@@ -176,7 +176,7 @@ interface RewardCardProps {
                     !canAfford ? "bg-zinc-800 text-zinc-500 border border-white/5" :
                     reward.rarity === "legendary" ? "bg-white text-black hover:bg-zinc-200" :
                     reward.rarity === "epic" ? "bg-purple-600 text-white hover:bg-purple-700" :
-                    "bg-primary text-primary-foreground hover:scale-[1.02] active:scale-95"
+                    "bg-primary text-primary-foreground dark:text-background hover:scale-[1.02] active:scale-95"
                   )}
                 >
                    <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />

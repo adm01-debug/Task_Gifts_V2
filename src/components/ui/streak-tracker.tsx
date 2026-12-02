@@ -180,7 +180,7 @@ export function StreakTracker({
                 className={cn(
                   "flex-1 aspect-square rounded-lg flex flex-col items-center justify-center text-xs transition-colors",
                   data.weeklyActivity[index]
-                    ? "bg-primary text-primary-foreground"
+                    ? "bg-primary text-primary-foreground dark:text-background"
                     : "bg-muted text-muted-foreground"
                 )}
               >

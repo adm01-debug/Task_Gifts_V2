@@ -110,7 +110,7 @@ export const DashboardTabs = memo(function DashboardTabs({
                   "relative flex items-center gap-2 px-3 py-2 rounded-full text-xs font-medium transition-all",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                   isActive 
-                    ? "bg-primary text-primary-foreground shadow-md" 
+                    ? "bg-primary text-primary-foreground dark:text-background shadow-md" 
                     : "bg-muted/50 text-muted-foreground hover:bg-muted"
                 )}
                 whileTap={{ scale: 0.95 }}
