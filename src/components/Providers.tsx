@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { MotionConfig } from "framer-motion";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/hooks/useAuth";
@@ -57,12 +58,19 @@ export function Providers({ children }: ProvidersProps) {
                     <GamificationProvider>
                       <AchievementNotificationProvider>
                         <TooltipProvider>
+                          {/* O CSS já respeita prefers-reduced-motion, mas o
+                              framer-motion anima por JS (escreve transform/opacity
+                              no style do elemento) e passa por cima da media
+                              query. reducedMotion="user" faz a biblioteca inteira
+                              obedecer à preferência do sistema. */}
+                          <MotionConfig reducedMotion="user">
                           <I18nBridge>
                             <ThemeInjector />
                             <Toaster />
                             <Sonner />
                             {children}
                           </I18nBridge>
+                          </MotionConfig>
                         </TooltipProvider>
                       </AchievementNotificationProvider>
                     </GamificationProvider>

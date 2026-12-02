@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
  // Components
  import { AppSidebar } from "@/components/AppSidebar";
 import { MobileDrawer } from "@/components/MobileDrawer";
-import { MobileBottomNav } from "@/components/mobile";
 import { StatsGrid, QuickActions } from "@/components/StatsGrid";
 import { AchievementContainer, useAchievements } from "@/components/AchievementSystem";
 import { OnboardingWidget } from "@/components/onboarding/OnboardingWidget";
@@ -214,8 +213,8 @@ function Index() {
          <DashboardFooter />
        </div>
  
-       {/* Mobile Bottom Navigation */}
-       {isMobile && <MobileBottomNav />}
+       {/* A barra inferior vem de MobileGlobalComponents (src/App.tsx:201),
+           montada uma única vez para todo o app. */}
      </PageShell>
    );
 }
