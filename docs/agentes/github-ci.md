@@ -71,20 +71,29 @@ Passos do job `quality`, em ordem (`.github/workflows/ci.yml`):
 |---:|---|---|
 | 1 | `actions/checkout@v7` + `oven-sh/setup-bun@v2` (`bun-version: latest`) | — |
 | 2 | `bun install --frozen-lockfile` | ✅ |
-| 3 | **Security Audit** — `bun audit --audit-level=high`, falha só com `high`/`critical` de runtime | ✅ |
+| 3 | **Security Audit** — `bun audit --json` lido por node; reprova em **qualquer** `high`/`critical`, inclusive de devDependency (PR #278) | ✅ |
 | 4 | `bun run lint` | ✅ |
 | 5 | `bun run typecheck` (projetos app e node explícitos, sem emissão) | ✅ |
 | 6 | **Integridade das instruções de agente (GA02)** — `scripts/ci/check-claude-md-integrity.mjs` | ✅ |
 | 7 | **Guardas das automações de contexto** — 89 suítes `node:test` dos produtores (`docs/agentes/contexto-autonomo.md`) | ✅ |
 | 8 | **Guarda das migrations** — `scripts/db-audit/check-migration-drift.mjs` (`scripts/db-audit/README.md`) | ✅ |
-| 9 | `bun run test:ci` (vitest + coverage, thresholds em `vitest.config.ts`) | ✅ |
+| 9 | `bun run test:ci` (vitest + coverage; `include` cobre `src/**` e `supabase/functions/**`, piso 22/20/14/22 — PR #286) | ✅ |
 | 10 | Cache + `bun playwright install --with-deps chromium` | — |
-| 11 | **E2E Gate** — `tests/e2e/smoke.spec.ts` + `tests/auth-flow.spec.ts` | ✅ |
+| 10b | **Build de produção** — `bun run build` (PR #288); antes disso o CI nunca compilava | ✅ |
+| 11 | **E2E Gate** — `tests/e2e/smoke.spec.ts` + `tests/auth-flow.spec.ts`, contra o **bundle** servido por `vite preview` em `127.0.0.1:4173` (não mais o dev server) | ✅ |
 | 12 | E2E não-bloqueante — `tests/e2e/happy-paths.spec.ts` | `continue-on-error: true` |
 | 13 | Generate Audit PDF (`md-to-pdf audit_report.md`) | `continue-on-error: true` |
 | 14 | Upload Artifacts (`ci-artifacts`: PDF, `playwright-report/`, `coverage/`) | `if: always()` |
 
 Fatos que já custaram retrabalho:
+
+- **O gate de audit não reprovava nada até 02/12/2026.** A saída de texto do `bun audit` indenta a
+  severidade (`  high: ws: ...`) e o `grep -qE '^(critical|high)'` nunca casava. O repositório ficou com
+  1 `high` e 2 `moderate` em aberto enquanto o CI dizia "Audit OK". Hoje o passo lê o JSON; se reprovar,
+  `bun audit fix` resolve dentro do range na maioria dos casos.
+- **O E2E roda contra o build.** Mudar `playwright.config.ts` para o dev server volta a esconder quebra
+  de build e diferença de bundle (service worker, chunking, minificação). O host vai explícito
+  (`127.0.0.1`) porque `vite.config.ts` usa `host: "::"` e runner sem IPv6 falha com `EAFNOSUPPORT`.
 
 - **Em PR do Dependabot os secrets não existem.** O job define
   `VITE_SUPABASE_URL`/`VITE_SUPABASE_PUBLISHABLE_KEY` com fallback de placeholder justamente por isso —
