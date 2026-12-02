@@ -29,7 +29,9 @@ export function ThemeInjector() {
       }
       link.href = org.favicon_url;
     }
-    if (org.name) document.title = org.name;
+    // O título por rota é do SEOHead/useSEO. Sobrescrever aqui com o nome da
+    // organização apagava o título de TODAS as páginas (a aba só dizia o nome
+    // da empresa, sem indicar a tela). A marca branca fica no favicon e na UI.
   }, [org]);
 
   return null;
