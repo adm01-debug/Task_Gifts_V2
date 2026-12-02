@@ -48,6 +48,7 @@ const GiveKudosForm = forwardRef<HTMLDivElement, GiveKudosFormProps>(({ onSucces
   }, []);
 
   const handleSubmit = useCallback(() => {
+    if (giveKudos.isPending) return;
     if (!user?.id || !selectedUser) return;
     if (!validateMessage(message)) return;
 
@@ -84,8 +85,30 @@ const GiveKudosForm = forwardRef<HTMLDivElement, GiveKudosFormProps>(({ onSucces
            </button>
         ))}
       </ScrollArea>
-      <Textarea placeholder="Mensagem..." value={message} onChange={e => setMessage(e.target.value)} className="text-sm" />
-      <Button onClick={handleSubmit} disabled={!selectedUser || !message.trim()} className="w-full">Enviar</Button>
+      <Textarea
+        placeholder="Mensagem..."
+        value={message}
+        onChange={e => {
+          setMessage(e.target.value);
+          if (messageError) setMessageError(null);
+        }}
+        maxLength={500}
+        aria-invalid={!!messageError}
+        aria-describedby={messageError ? "kudos-msg-erro" : undefined}
+        className="text-sm"
+      />
+      {messageError && (
+        <p id="kudos-msg-erro" role="alert" className="text-sm text-destructive">
+          {messageError}
+        </p>
+      )}
+      <Button
+        onClick={handleSubmit}
+        disabled={!selectedUser || !message.trim() || giveKudos.isPending}
+        className="w-full"
+      >
+        {giveKudos.isPending ? "Enviando..." : "Enviar"}
+      </Button>
     </div>
   );
 });

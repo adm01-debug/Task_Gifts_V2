@@ -54,15 +54,31 @@ export default function Checkins() {
 
   const handleCreateCheckin = () => {
     if (!newCheckin.employee_id || !newCheckin.scheduled_at) { toast({ title: "Preencha os campos obrigatórios", variant: "destructive" }); return; }
-    createCheckin({ employee_id: newCheckin.employee_id, template_id: newCheckin.template_id || undefined, scheduled_at: new Date(newCheckin.scheduled_at).toISOString(), notes: newCheckin.notes || undefined });
-    setNewCheckin({ employee_id: "", template_id: "", scheduled_at: "", notes: "" });
-    setIsDialogOpen(false);
+    // Limpar e fechar só no onSuccess: em erro o diálogo fica aberto com o que
+    // foi digitado, em vez de sumir dando a impressão de que agendou.
+    createCheckin(
+      { employee_id: newCheckin.employee_id, template_id: newCheckin.template_id || undefined, scheduled_at: new Date(newCheckin.scheduled_at).toISOString(), notes: newCheckin.notes || undefined },
+      {
+        onSuccess: () => {
+          setNewCheckin({ employee_id: "", template_id: "", scheduled_at: "", notes: "" });
+          setIsDialogOpen(false);
+        },
+      },
+    );
   };
 
   const handleCompleteCheckin = () => {
     if (!selectedCheckin) return;
-    completeCheckin({ id: selectedCheckin.id, responses, moodRating });
-    setSelectedCheckin(null); setResponses({}); setMoodRating(3);
+    completeCheckin(
+      { id: selectedCheckin.id, responses, moodRating },
+      {
+        onSuccess: () => {
+          setSelectedCheckin(null);
+          setResponses({});
+          setMoodRating(3);
+        },
+      },
+    );
   };
 
   const handleAddActionItem = () => {

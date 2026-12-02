@@ -117,13 +117,15 @@ const Profile = () => {
       if (error) throw error;
       setProfile({ ...profile, display_name: trimmed });
       toast.success("Nome atualizado");
+      // Só fecha a edição quando salvou: em erro o texto digitado continua na
+      // tela para o usuário tentar de novo, em vez de sumir sem gravar.
+      setEditingName(false);
+      setNameDraft("");
     } catch (err) {
       logger.apiError("Profile update name", err, "Profile");
       toast.error("Erro ao atualizar nome");
     } finally {
       setSavingName(false);
-      setEditingName(false);
-      setNameDraft("");
     }
   };
 
