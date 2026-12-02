@@ -61,6 +61,10 @@ export function OfflineIndicator() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -60 }}
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
+          // O banner aparece sozinho, sem ação do usuário: sem role/aria-live
+          // o leitor de tela não avisa que o app ficou offline.
+          role="alert"
+          aria-live="assertive"
           className="fixed top-0 left-0 right-0 z-[100]"
           style={{ paddingTop: "env(safe-area-inset-top)" }}
         >
