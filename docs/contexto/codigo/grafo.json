@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1035,
- "arestas": 4559,
+ "nos": 1033,
+ "arestas": 4563,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 301
+   "importado_por": 302
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -194,9 +194,7 @@
   ]
  },
  "orfaos": [
-  "public/push-sw.js",
-  "public/sw-push.js",
-  "public/sw.js",
+  "public/push-handlers.js",
   "src/components/MobilePullToRefresh.tsx",
   "src/components/PageTransition.tsx",
   "src/components/admin/metrics/AdminMetricsCharts.tsx",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "33842ee7d2e86ca28548db0206eade2632b9cc56",
+  "sha": "5a02382a0de1918a288e1629fc969ae01d00fee9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-02 15:02 UTC",
-  "files_total": 1660,
-  "code_files": 1548,
-  "code_lines": 287769
+  "generated_at": "2026-12-02 15:14 UTC",
+  "files_total": 1661,
+  "code_files": 1549,
+  "code_lines": 287717
  },
  "version": "1.3.2",
- "facts_hash": "965ea0eb1f3a5eb6",
+ "facts_hash": "3362c8d5bf37b600",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,12 +201,12 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 594,
+   ".ts": 597,
    ".tsx": 594,
    ".sql": 324,
    ".mjs": 25,
-   ".js": 5,
    ".py": 5,
+   ".js": 3,
    ".cjs": 1
   },
   "monorepo_packages": [],
@@ -49302,7 +49302,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 209
+    "deps_count": 210
    },
    {
     "path": "",
@@ -50433,7 +50433,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 5
+    "deps_count": 6
    }
   ],
   "edge_functions": [
@@ -54500,7 +54500,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 593,
+   "lines": 597,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -54558,21 +54558,17 @@
   },
   {
    "module": "public",
-   "files": 3,
-   "lines": 446,
+   "files": 1,
+   "lines": 34,
    "tables": [],
    "exports": [],
    "docs": [
-    "push-sw.js: Dedicated Web Push service worker (messaging only — no app-shell caching).",
-    "sw-push.js: Push Notification Service Worker",
-    "sw.js: Task Gifts Service Worker - Push Notifications & Offline Support"
+    "push-handlers.js: Handlers de Web Push importados pelo service worker do PWA (workbox.importScripts em vite.config.ts). Não registre este arquivo como service worker: um escopo aceita um único script ativo e o registerSW.js do vite-plugin-pwa devolve o escopo \"/\" ao sw.js a cada carregamento de página."
    ],
    "deps": [],
    "imports_modules": [],
    "file_list": [
-    "public/push-sw.js",
-    "public/sw-push.js",
-    "public/sw.js"
+    "public/push-handlers.js"
    ]
   },
   {
@@ -54696,7 +54692,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 426,
+   "lines": 440,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -54729,7 +54725,7 @@
   {
    "module": "src/components",
    "files": 474,
-   "lines": 81350,
+   "lines": 81441,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -54962,7 +54958,7 @@
   {
    "module": "src/hooks",
    "files": 131,
-   "lines": 14995,
+   "lines": 14999,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -55170,7 +55166,7 @@
   {
    "module": "src/lib",
    "files": 107,
-   "lines": 22290,
+   "lines": 22299,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -55325,7 +55321,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25060,
+   "lines": 25092,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -55502,7 +55498,7 @@
   {
    "module": "src/services",
    "files": 101,
-   "lines": 22853,
+   "lines": 22854,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -55887,8 +55883,8 @@
   },
   {
    "module": "src/test",
-   "files": 146,
-   "lines": 25693,
+   "files": 149,
+   "lines": 25898,
    "tables": [
     "kudos",
     "profiles"
@@ -55922,7 +55918,8 @@
     "src/i18n",
     "src/lib",
     "src/pages",
-    "src/services"
+    "src/services",
+    "src/utils"
    ],
    "file_list": [
     "src/test/auction.simulation.test.ts",
@@ -55965,6 +55962,7 @@
     "src/test/climateSurveyService.test.ts",
     "src/test/climateSurveysFlow.test.tsx",
     "src/test/continuousEngagement.simulation.test.ts",
+    "src/test/contrasteTokens.test.ts",
     "src/test/dailyWager.test.ts",
     "src/test/demographicValuesPanel.test.tsx",
     "src/test/demographicsService.test.ts",
@@ -56003,8 +56001,7 @@
     "src/test/luckyWheelPayoutAlerts.simulation.test.ts",
     "src/test/luckyWheelPayoutComparison.simulation.test.ts",
     "src/test/luckyWheelPayoutCsv.simulation.test.ts",
-    "src/test/luckyWheelPayoutHistory.simulation.test.ts",
-    "src/test/luckyWheelPayoutTrendCsv.simulation.test.ts"
+    "src/test/luckyWheelPayoutHistory.simulation.test.ts"
    ]
   },
   {
@@ -62912,14 +62909,6 @@
   ],
   "error_messages": [
    {
-    "file": "public/sw.js",
-    "msg": ":\n      url = "
-   },
-   {
-    "file": "public/sw.js",
-    "msg": ":\n    case "
-   },
-   {
     "file": "scripts/automation.unit.mjs",
     "msg": "falha fixture"
    },
@@ -63130,6 +63119,10 @@
    {
     "file": "src/components/OfflineIndicator.tsx",
     "msg": "Você está offline. Alguns recursos podem estar limitados."
+   },
+   {
+    "file": "src/components/PeerRecognition.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/PushNotificationGlobalToggle.tsx",
@@ -77356,6 +77349,11 @@
   ],
   "params": [
    {
+    "file": "src/main.tsx",
+    "name": "CHAVE",
+    "value": "\"tg:chunk-reload\""
+   },
+   {
     "file": "src/components/ActivityHeatmap.tsx",
     "name": "DAYS_TO_SHOW",
     "value": "365"
@@ -78610,148 +78608,10 @@
   ],
   "status_values": [
    {
-    "file": "public/push-sw.js",
+    "file": "public/push-handlers.js",
     "field": "type",
     "value": "window",
     "kind": "escreve"
-   },
-   {
-    "file": "public/sw-push.js",
-    "field": "type",
-    "value": "window",
-    "kind": "escreve"
-   },
-   {
-    "file": "public/sw.js",
-    "field": "type",
-    "value": "window",
-    "kind": "escreve"
-   },
-   {
-    "file": "public/sw.js",
-    "field": "type",
-    "value": "checkin",
-    "kind": "escreve"
-   },
-   {
-    "file": "public/sw.js",
-    "field": "type",
-    "value": "quiz",
-    "kind": "escreve"
-   },
-   {
-    "file": "public/sw.js",
-    "field": "type",
-    "value": "basic",
-    "kind": "compara"
-   },
-   {
-    "file": "public/sw.js",
-    "field": "type",
-    "value": "SKIP_WAITING",
-    "kind": "compara"
-   },
-   {
-    "file": "public/sw.js",
-    "field": "type",
-    "value": "SHOW_NOTIFICATION",
-    "kind": "compara"
-   },
-   {
-    "file": "public/sw.js",
-    "field": "type",
-    "value": "CACHE_ASSETS",
-    "kind": "compara"
-   },
-   {
-    "file": "public/sw.js",
-    "field": "type",
-    "value": "achievement",
-    "kind": "compara"
-   },
-   {
-    "file": "public/sw.js",
-    "field": "type",
-    "value": "kudos",
-    "kind": "compara"
-   },
-   {
-    "file": "public/sw.js",
-    "field": "type",
-    "value": "duel",
-    "kind": "compara"
-   },
-   {
-    "file": "public/sw.js",
-    "field": "type",
-    "value": "duel-challenge",
-    "kind": "compara"
-   },
-   {
-    "file": "public/sw.js",
-    "field": "type",
-    "value": "quest",
-    "kind": "compara"
-   },
-   {
-    "file": "public/sw.js",
-    "field": "type",
-    "value": "trail",
-    "kind": "compara"
-   },
-   {
-    "file": "public/sw.js",
-    "field": "type",
-    "value": "announcement",
-    "kind": "compara"
-   },
-   {
-    "file": "public/sw.js",
-    "field": "type",
-    "value": "checkin",
-    "kind": "compara"
-   },
-   {
-    "file": "public/sw.js",
-    "field": "type",
-    "value": "competency_gap",
-    "kind": "compara"
-   },
-   {
-    "file": "public/sw.js",
-    "field": "type",
-    "value": "development_tip",
-    "kind": "compara"
-   },
-   {
-    "file": "public/sw.js",
-    "field": "type",
-    "value": "churn_alert",
-    "kind": "compara"
-   },
-   {
-    "file": "public/sw.js",
-    "field": "type",
-    "value": "security_alert",
-    "kind": "compara"
-   },
-   {
-    "file": "public/sw.js",
-    "field": "type",
-    "value": "new_device",
-    "kind": "compara"
-   },
-   {
-    "file": "public/sw.js",
-    "field": "type",
-    "value": "ip_blocked",
-    "kind": "compara"
-   },
-   {
-    "file": "public/sw.js",
-    "field": "type",
-    "value": "failed_login",
-    "kind": "compara"
    },
    {
     "file": "src/components/AICoachDialog.tsx",
@@ -85875,7 +85735,7 @@
     "file": "src/lib/exportReports.ts",
     "name": "generatePDFHTML",
     "params": "report: ReportData",
-    "body": "const sectionsHTML = report.sections.map((section) => { let tableHTML = \"\"; if (section.columns && section.data.length > 0) { const headerRow = section.columns .map((col) => `<th>${col.label}</th>`) .join(\"\"); const dataRows = section.data .map((row) => { const cells = section.columns! .map((col) => { const value = row[col.key]; return `<td>${formatValue(value, col.format)}</td>`; }) .join(\"\"); return `<tr>${cells}</tr>`; }) .join(\"\"); tableHTML = ` <table> <thead><tr>${headerRow}</tr></thead> < …"
+    "body": "const sectionsHTML = report.sections.map((section) => { let tableHTML = \"\"; if (section.columns && section.data.length > 0) { const headerRow = section.columns .map((col) => `<th>${escapeHTML(col.label)}</th>`) .join(\"\"); const dataRows = section.data .map((row) => { const cells = section.columns! .map((col) => { const value = row[col.key]; return `<td>${escapeHTML(formatValue(value, col.format))}</td>`; }) .join(\"\"); return `<tr>${cells}</tr>`; }) .join(\"\"); tableHTML = ` <table> <thead><tr>${h …"
    },
    {
     "file": "src/lib/goalBetExposure.ts",
@@ -90450,6 +90310,34 @@
     "name": "todos promotores = 100 e todos detratores = -100"
    },
    {
+    "file": "src/test/contrasteTokens.test.ts",
+    "name": "contraste dos tokens de cor (WCAG 2.2 AA)"
+   },
+   {
+    "file": "src/test/contrasteTokens.test.ts",
+    "name": "tema claro: texto do botão primário tem 4,5:1 sobre o primário"
+   },
+   {
+    "file": "src/test/contrasteTokens.test.ts",
+    "name": "tema claro: text-primary (links) tem 4,5:1 sobre background e card"
+   },
+   {
+    "file": "src/test/contrasteTokens.test.ts",
+    "name": "tema escuro: botão primário usa texto da cor de background e tem 4,5:1"
+   },
+   {
+    "file": "src/test/contrasteTokens.test.ts",
+    "name": "tema escuro: os três stops do gradiente hero passam com texto escuro"
+   },
+   {
+    "file": "src/test/contrasteTokens.test.ts",
+    "name": "tema escuro: text-primary (links) tem 4,5:1 sobre background e card"
+   },
+   {
+    "file": "src/test/contrasteTokens.test.ts",
+    "name": "os dois temas mantêm --ring alinhado ao --primary"
+   },
+   {
     "file": "src/test/dailyWager.test.ts",
     "name": "parseWagerOptions"
    },
@@ -91168,6 +91056,10 @@
    {
     "file": "src/test/exportReports.test.ts",
     "name": "createEngagementReport monta as três seções esperadas"
+   },
+   {
+    "file": "src/test/exportReports.test.ts",
+    "name": "escapa HTML vindo dos dados no PDF (nome de usuário malicioso não executa)"
    },
    {
     "file": "src/test/external-db-bridge.test.ts",
@@ -94306,6 +94198,26 @@
     "name": "é resiliente a entradas inválidas"
    },
    {
+    "file": "src/test/pushServiceWorker.test.ts",
+    "name": "service worker de push"
+   },
+   {
+    "file": "src/test/pushServiceWorker.test.ts",
+    "name": "o serviço de push não registra um service worker próprio"
+   },
+   {
+    "file": "src/test/pushServiceWorker.test.ts",
+    "name": "o SW do PWA importa os handlers de push"
+   },
+   {
+    "file": "src/test/pushServiceWorker.test.ts",
+    "name": "push-handlers.js tem push e notificationclick, sem install/activate"
+   },
+   {
+    "file": "src/test/pushServiceWorker.test.ts",
+    "name": "public/ não tem outro service worker competindo pelo escopo"
+   },
+   {
     "file": "src/test/rls.test.ts",
     "name": "Anon user should be able to read public profile fields"
    },
@@ -94316,6 +94228,18 @@
    {
     "file": "src/test/rls.test.ts",
     "name": "Anon user should NOT be able to view private kudos"
+   },
+   {
+    "file": "src/test/rotasRegistradas.test.ts",
+    "name": "rotas referenciadas no código"
+   },
+   {
+    "file": "src/test/rotasRegistradas.test.ts",
+    "name": "todo link/navigate literal aponta para uma rota registrada em App.tsx"
+   },
+   {
+    "file": "src/test/rotasRegistradas.test.ts",
+    "name": "as chaves do mapa de SEO são rotas registradas"
    },
    {
     "file": "src/test/rpcAccess.test.ts",
@@ -96971,18 +96895,6 @@
    }
   ],
   "webhook_events": [
-   {
-    "file": "public/sw.js",
-    "event": "CACHE_ASSETS"
-   },
-   {
-    "file": "public/sw.js",
-    "event": "SHOW_NOTIFICATION"
-   },
-   {
-    "file": "public/sw.js",
-    "event": "SKIP_WAITING"
-   },
    {
     "file": "supabase/functions/_shared/contracts/passkey-auth.ts",
     "event": "verify"
@@ -110938,101 +110850,7 @@
    "usage": {
     "type": {
      "window": [
-      "escreve:public/push-sw.js",
-      "escreve:public/sw-push.js",
-      "escreve:public/sw.js"
-     ],
-     "checkin": [
-      "compara:public/sw.js",
-      "escreve:public/sw.js",
-      "escreve:src/services/autoChallengesService.ts"
-     ],
-     "quiz": [
-      "escreve:public/sw.js"
-     ],
-     "basic": [
-      "compara:public/sw.js"
-     ],
-     "SKIP_WAITING": [
-      "compara:public/sw.js"
-     ],
-     "SHOW_NOTIFICATION": [
-      "compara:public/sw.js",
-      "escreve:src/components/security/SecurityNotificationsToggle.tsx"
-     ],
-     "CACHE_ASSETS": [
-      "compara:public/sw.js"
-     ],
-     "achievement": [
-      "compara:public/sw.js",
-      "compara:src/hooks/useFeedback.ts",
-      "compara:src/lib/luckyWheelPayout.ts",
-      "compara:src/lib/notificationUrl.ts",
-      "escreve:src/services/attendanceService.ts",
-      "escreve:src/services/certificationsService.ts",
-      "escreve:src/services/notificationsService.ts",
-      "escreve:src/services/shopService.ts"
-     ],
-     "kudos": [
-      "compara:public/sw.js",
-      "compara:src/lib/warAutoHooks.ts",
-      "escreve:src/lib/warAutoHooks.ts",
-      "escreve:src/services/autoChallengesService.ts",
-      "escreve:src/services/kudosService.ts"
-     ],
-     "duel": [
-      "compara:public/sw.js"
-     ],
-     "duel-challenge": [
-      "compara:public/sw.js"
-     ],
-     "quest": [
-      "compara:public/sw.js",
-      "compara:src/components/GlobalSearch.tsx",
-      "compara:src/components/search/SearchResultsList.tsx",
-      "escreve:src/services/notificationsService.ts"
-     ],
-     "trail": [
-      "compara:public/sw.js",
-      "compara:src/components/GlobalSearch.tsx",
-      "compara:src/components/search/SearchResultsList.tsx",
-      "escreve:src/components/search/SearchResultsList.tsx",
-      "escreve:src/components/search/searchUtils.ts"
-     ],
-     "announcement": [
-      "compara:public/sw.js"
-     ],
-     "competency_gap": [
-      "compara:public/sw.js",
-      "escreve:src/services/notificationsService.ts",
-      "escreve:supabase/functions/competency-alerts/index.ts",
-      "filtra:supabase/functions/competency-alerts/index.ts"
-     ],
-     "development_tip": [
-      "compara:public/sw.js",
-      "escreve:src/services/notificationsService.ts",
-      "escreve:supabase/functions/competency-alerts/index.ts"
-     ],
-     "churn_alert": [
-      "compara:public/sw.js"
-     ],
-     "security_alert": [
-      "compara:public/sw.js",
-      "escreve:src/components/security/SecurityNotificationsToggle.tsx",
-      "escreve:src/hooks/useSecurityPushNotifications.ts"
-     ],
-     "new_device": [
-      "compara:public/sw.js",
-      "escreve:src/hooks/useSecurityPushNotifications.ts"
-     ],
-     "ip_blocked": [
-      "compara:public/sw.js",
-      "compara:src/components/security/SecurityAlertsPanel.tsx",
-      "escreve:src/hooks/useSecurityPushNotifications.ts"
-     ],
-     "failed_login": [
-      "compara:public/sw.js",
-      "escreve:src/hooks/useSecurityPushNotifications.ts"
+      "escreve:public/push-handlers.js"
      ],
      "spring": [
       "escreve:src/components/AchievementSystem.tsx",
@@ -111117,6 +110935,17 @@
       "compara:src/components/GlobalSearch.tsx",
       "compara:src/components/search/SearchResultsList.tsx",
       "escreve:src/components/GlobalSearch.tsx"
+     ],
+     "trail": [
+      "compara:src/components/GlobalSearch.tsx",
+      "compara:src/components/search/SearchResultsList.tsx",
+      "escreve:src/components/search/SearchResultsList.tsx",
+      "escreve:src/components/search/searchUtils.ts"
+     ],
+     "quest": [
+      "compara:src/components/GlobalSearch.tsx",
+      "compara:src/components/search/SearchResultsList.tsx",
+      "escreve:src/services/notificationsService.ts"
      ],
      "user": [
       "compara:src/components/GlobalSearch.tsx",
@@ -111240,8 +111069,19 @@
      "brute_force": [
       "compara:src/components/security/SecurityAlertsPanel.tsx"
      ],
+     "ip_blocked": [
+      "compara:src/components/security/SecurityAlertsPanel.tsx",
+      "escreve:src/hooks/useSecurityPushNotifications.ts"
+     ],
      "suspicious_login": [
       "compara:src/components/security/SecurityAlertsPanel.tsx"
+     ],
+     "SHOW_NOTIFICATION": [
+      "escreve:src/components/security/SecurityNotificationsToggle.tsx"
+     ],
+     "security_alert": [
+      "escreve:src/components/security/SecurityNotificationsToggle.tsx",
+      "escreve:src/hooks/useSecurityPushNotifications.ts"
      ],
      "xp": [
       "compara:src/components/ui/lucky-drop.tsx",
@@ -111290,6 +111130,15 @@
      "click": [
       "compara:src/hooks/useFeedback.ts"
      ],
+     "achievement": [
+      "compara:src/hooks/useFeedback.ts",
+      "compara:src/lib/luckyWheelPayout.ts",
+      "compara:src/lib/notificationUrl.ts",
+      "escreve:src/services/attendanceService.ts",
+      "escreve:src/services/certificationsService.ts",
+      "escreve:src/services/notificationsService.ts",
+      "escreve:src/services/shopService.ts"
+     ],
      "pdi_overdue": [
       "escreve:src/hooks/usePDIAlerts.ts"
      ],
@@ -111301,6 +111150,12 @@
      ],
      "certification_expiring": [
       "escreve:src/hooks/usePDIAlerts.ts"
+     ],
+     "new_device": [
+      "escreve:src/hooks/useSecurityPushNotifications.ts"
+     ],
+     "failed_login": [
+      "escreve:src/hooks/useSecurityPushNotifications.ts"
      ],
      "challenge": [
       "compara:src/lib/boardTrail.ts",
@@ -111383,6 +111238,12 @@
       "compara:src/lib/warAutoHooks.ts",
       "escreve:src/lib/warAutoHooks.ts"
      ],
+     "kudos": [
+      "compara:src/lib/warAutoHooks.ts",
+      "escreve:src/lib/warAutoHooks.ts",
+      "escreve:src/services/autoChallengesService.ts",
+      "escreve:src/services/kudosService.ts"
+     ],
      "recovery": [
       "compara:src/pages/ResetPassword.tsx"
      ],
@@ -111415,6 +111276,9 @@
      "learning": [
       "escreve:src/services/autoChallengesService.ts"
      ],
+     "checkin": [
+      "escreve:src/services/autoChallengesService.ts"
+     ],
      "goal": [
       "escreve:src/services/autoChallengesService.ts"
      ],
@@ -111423,6 +111287,15 @@
      ],
      "leaderboard": [
       "escreve:src/services/notificationsService.ts"
+     ],
+     "competency_gap": [
+      "escreve:src/services/notificationsService.ts",
+      "escreve:supabase/functions/competency-alerts/index.ts",
+      "filtra:supabase/functions/competency-alerts/index.ts"
+     ],
+     "development_tip": [
+      "escreve:src/services/notificationsService.ts",
+      "escreve:supabase/functions/competency-alerts/index.ts"
      ],
      "quest_complete": [
       "escreve:src/services/questsService.ts"
@@ -128933,7 +128806,7 @@
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
-   "lines": 180,
+   "lines": 184,
    "exports": [
     "default defineConfig"
    ]
@@ -128962,9 +128835,9 @@
     "default preview"
    ]
   },
-  "public/push-sw.js": {
-   "path": "public/push-sw.js",
-   "lines": 33,
+  "public/push-handlers.js": {
+   "path": "public/push-handlers.js",
+   "lines": 34,
    "status_values": [
     {
      "field": "type",
@@ -128972,145 +128845,7 @@
      "kind": "escreve"
     }
    ],
-   "doc": "Dedicated Web Push service worker (messaging only — no app-shell caching)."
-  },
-  "public/sw-push.js": {
-   "path": "public/sw-push.js",
-   "lines": 97,
-   "status_values": [
-    {
-     "field": "type",
-     "value": "window",
-     "kind": "escreve"
-    }
-   ],
-   "doc": "Push Notification Service Worker"
-  },
-  "public/sw.js": {
-   "path": "public/sw.js",
-   "lines": 316,
-   "errors": [
-    ":\n      url = ",
-    ":\n    case "
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "window",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "checkin",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "quiz",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "basic",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "SKIP_WAITING",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "SHOW_NOTIFICATION",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "CACHE_ASSETS",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "achievement",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "kudos",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "duel",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "duel-challenge",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "quest",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "trail",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "announcement",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "checkin",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "competency_gap",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "development_tip",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "churn_alert",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "security_alert",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "new_device",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "ip_blocked",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "failed_login",
-     "kind": "compara"
-    }
-   ],
-   "doc": "Task Gifts Service Worker - Push Notifications & Offline Support",
-   "webhook_events": [
-    "CACHE_ASSETS",
-    "SHOW_NOTIFICATION",
-    "SKIP_WAITING"
-   ]
+   "doc": "Handlers de Web Push importados pelo service worker do PWA (workbox.importScripts em vite.config.ts). Não registre este arquivo como service worker: um escopo aceita um único script ativo e o registerSW.js do vite-plugin-pwa devolve o escopo \"/\" ao sw.js a cada carregamento de página."
   },
   "scripts/automation.mjs": {
    "path": "scripts/automation.mjs",
@@ -131014,11 +130749,17 @@
   },
   "src/main.tsx": {
    "path": "src/main.tsx",
-   "lines": 80,
+   "lines": 94,
    "env": [
     "MODE",
     "VITE_APP_VERSION",
     "VITE_SENTRY_DSN"
+   ],
+   "params": [
+    {
+     "name": "CHAVE",
+     "value": "\"tg:chunk-reload\""
+    }
    ],
    "rule_comments": [
     "- Em dev/preview: sem replays de sessão contínua (apenas em erro), traces amostrados."
@@ -131711,7 +131452,7 @@
   },
   "src/components/GlobalErrorBoundary.tsx": {
    "path": "src/components/GlobalErrorBoundary.tsx",
-   "lines": 81,
+   "lines": 85,
    "exports": [
     "function GlobalErrorBoundary"
    ],
@@ -132075,7 +131816,7 @@
   },
   "src/components/NotificationCenter.tsx": {
    "path": "src/components/NotificationCenter.tsx",
-   "lines": 328,
+   "lines": 356,
    "exports": [
     "const NotificationCenter"
    ]
@@ -132241,10 +131982,13 @@
   },
   "src/components/PeerRecognition.tsx": {
    "path": "src/components/PeerRecognition.tsx",
-   "lines": 134,
+   "lines": 157,
    "exports": [
     "const PeerRecognitionLazy",
     "const PeerRecognition"
+   ],
+   "errors": [
+    " className="
    ]
   },
   "src/components/ProfileAvatarSection.tsx": {
@@ -133787,7 +133531,7 @@
   },
   "src/components/auth/AuthFormContent.tsx": {
    "path": "src/components/auth/AuthFormContent.tsx",
-   "lines": 225,
+   "lines": 240,
    "exports": [
     "function AuthFormContent"
    ],
@@ -137314,7 +137058,7 @@
   },
   "src/components/shop/PurchaseHistory.tsx": {
    "path": "src/components/shop/PurchaseHistory.tsx",
-   "lines": 147,
+   "lines": 167,
    "exports": [
     "function PurchaseHistory"
    ],
@@ -137894,7 +137638,7 @@
   },
   "src/components/ui/card.tsx": {
    "path": "src/components/ui/card.tsx",
-   "lines": 132,
+   "lines": 133,
    "exports": [
     "interface CardProps"
    ]
@@ -140675,7 +140419,7 @@
   },
   "src/hooks/useNotifications.ts": {
    "path": "src/hooks/useNotifications.ts",
-   "lines": 232,
+   "lines": 236,
    "exports": [
     "const notificationKeys",
     "function useNotifications",
@@ -144102,7 +143846,7 @@
   },
   "src/lib/exportReports.ts": {
    "path": "src/lib/exportReports.ts",
-   "lines": 537,
+   "lines": 546,
    "exports": [
     "interface ReportData",
     "interface ReportSection",
@@ -144157,7 +143901,7 @@
     {
      "name": "generatePDFHTML",
      "params": "report: ReportData",
-     "body": "const sectionsHTML = report.sections.map((section) => { let tableHTML = \"\"; if (section.columns && section.data.length > 0) { const headerRow = section.columns .map((col) => `<th>${col.label}</th>`) .join(\"\"); const dataRows = section.data .map((row) => { const cells = section.columns! .map((col) => { const value = row[col.key]; return `<td>${formatValue(value, col.format)}</td>`; }) .join(\"\"); return `<tr>${cells}</tr>`; }) .join(\"\"); tableHTML = ` <table> <thead><tr>${headerRow}</tr></thead> < …"
+     "body": "const sectionsHTML = report.sections.map((section) => { let tableHTML = \"\"; if (section.columns && section.data.length > 0) { const headerRow = section.columns .map((col) => `<th>${escapeHTML(col.label)}</th>`) .join(\"\"); const dataRows = section.data .map((row) => { const cells = section.columns! .map((col) => { const value = row[col.key]; return `<td>${escapeHTML(formatValue(value, col.format))}</td>`; }) .join(\"\"); return `<tr>${cells}</tr>`; }) .join(\"\"); tableHTML = ` <table> <thead><tr>${h …"
     }
    ]
   },
@@ -147651,7 +147395,7 @@
   },
   "src/pages/Checkins.tsx": {
    "path": "src/pages/Checkins.tsx",
-   "lines": 184,
+   "lines": 200,
    "exports": [
     "function Checkins"
    ],
@@ -148263,7 +148007,7 @@
   },
   "src/pages/Index.tsx": {
    "path": "src/pages/Index.tsx",
-   "lines": 223,
+   "lines": 224,
    "exports": [
     "default Index"
    ],
@@ -148525,7 +148269,7 @@
   },
   "src/pages/NotFound.tsx": {
    "path": "src/pages/NotFound.tsx",
-   "lines": 83,
+   "lines": 87,
    "exports": [
     "default NotFound"
    ],
@@ -148819,7 +148563,7 @@
   },
   "src/pages/Profile.tsx": {
    "path": "src/pages/Profile.tsx",
-   "lines": 254,
+   "lines": 256,
    "exports": [
     "default Profile"
    ],
@@ -149223,7 +148967,7 @@
   },
   "src/pages/Shop.tsx": {
    "path": "src/pages/Shop.tsx",
-   "lines": 271,
+   "lines": 280,
    "exports": [
     "function Shop"
    ],
@@ -155205,7 +154949,7 @@
   },
   "src/services/pushSubscriptionService.ts": {
    "path": "src/services/pushSubscriptionService.ts",
-   "lines": 465,
+   "lines": 466,
    "exports": [
     "const pushSubscriptionService"
    ],
@@ -158903,6 +158647,20 @@
     "todos promotores = 100 e todos detratores = -100"
    ]
   },
+  "src/test/contrasteTokens.test.ts": {
+   "path": "src/test/contrasteTokens.test.ts",
+   "lines": 59,
+   "is_test": true,
+   "tests": [
+    "contraste dos tokens de cor (WCAG 2.2 AA)",
+    "tema claro: texto do botão primário tem 4,5:1 sobre o primário",
+    "tema claro: text-primary (links) tem 4,5:1 sobre background e card",
+    "tema escuro: botão primário usa texto da cor de background e tem 4,5:1",
+    "tema escuro: os três stops do gradiente hero passam com texto escuro",
+    "tema escuro: text-primary (links) tem 4,5:1 sobre background e card",
+    "os dois temas mantêm --ring alinhado ao --primary"
+   ]
+  },
   "src/test/dailyWager.test.ts": {
    "path": "src/test/dailyWager.test.ts",
    "lines": 212,
@@ -159172,7 +158930,7 @@
   },
   "src/test/exportReports.test.ts": {
    "path": "src/test/exportReports.test.ts",
-   "lines": 171,
+   "lines": 212,
    "is_test": true,
    "tests": [
     "exportReports",
@@ -159181,7 +158939,8 @@
     "infere colunas da primeira linha quando não declaradas",
     "não quebra quando o relatório não tem seções",
     "createTeamPerformanceReport monta resumo e performance individual",
-    "createEngagementReport monta as três seções esperadas"
+    "createEngagementReport monta as três seções esperadas",
+    "escapa HTML vindo dos dados no PDF (nome de usuário malicioso não executa)"
    ]
   },
   "src/test/external-db-bridge.test.ts": {
@@ -160557,6 +160316,18 @@
     "é resiliente a entradas inválidas"
    ]
   },
+  "src/test/pushServiceWorker.test.ts": {
+   "path": "src/test/pushServiceWorker.test.ts",
+   "lines": 39,
+   "is_test": true,
+   "tests": [
+    "service worker de push",
+    "o serviço de push não registra um service worker próprio",
+    "o SW do PWA importa os handlers de push",
+    "push-handlers.js tem push e notificationclick, sem install/activate",
+    "public/ não tem outro service worker competindo pelo escopo"
+   ]
+  },
   "src/test/rls.test.ts": {
    "path": "src/test/rls.test.ts",
    "lines": 63,
@@ -160598,6 +160369,16 @@
    ],
    "pagination": [
     "1"
+   ]
+  },
+  "src/test/rotasRegistradas.test.ts": {
+   "path": "src/test/rotasRegistradas.test.ts",
+   "lines": 66,
+   "is_test": true,
+   "tests": [
+    "rotas referenciadas no código",
+    "todo link/navigate literal aponta para uma rota registrada em App.tsx",
+    "as chaves do mapa de SEO são rotas registradas"
    ]
   },
   "src/test/rpcAccess.test.ts": {
@@ -166827,10 +166608,118 @@
   }
  },
  "git": {
-  "sha": "33842ee7d2e86ca28548db0206eade2632b9cc56",
+  "sha": "5a02382a0de1918a288e1629fc969ae01d00fee9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "5a02382",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(ux): estado de erro, double-submit e confirmação em ações destrutivas (#267)",
+    "files": [
+     "src/components/NotificationCenter.tsx",
+     "src/components/PeerRecognition.tsx",
+     "src/components/shop/PurchaseHistory.tsx",
+     "src/hooks/useNotifications.ts",
+     "src/pages/Checkins.tsx",
+     "src/pages/Profile.tsx",
+     "src/pages/Shop.tsx"
+    ]
+   },
+   {
+    "sha": "6b3ae6a",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): landmark do skip-link, rótulo e foco nos campos de login (#268)",
+    "files": [
+     "src/components/StatsGrid.tsx",
+     "src/components/auth/AuthFormContent.tsx",
+     "src/components/navigation/PageShell.tsx",
+     "src/components/social/ActivityItem.tsx",
+     "src/components/ui/card.tsx",
+     "src/pages/ForgotPassword.tsx",
+     "src/pages/Index.tsx",
+     "src/pages/ResetPassword.tsx",
+     "src/pages/SocialFeed.tsx"
+    ]
+   },
+   {
+    "sha": "09a1c3b",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(pwa): handlers de push dentro do service worker do PWA (#265)",
+    "files": [
+     "public/push-handlers.js",
+     "public/sw-push.js",
+     "public/sw.js",
+     "src/services/pushSubscriptionService.ts",
+     "src/test/pushServiceWorker.test.ts",
+     "vite.config.ts"
+    ]
+   },
+   {
+    "sha": "9a045a3",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(nav): rotas inexistentes em busca, onboarding, SEO e runbook (#266)",
+    "files": [
+     "src/components/AppSidebar.tsx",
+     "src/components/GlobalErrorBoundary.tsx",
+     "src/components/GlobalSearch.tsx",
+     "src/components/MobileDrawer.tsx",
+     "src/hooks/useSEO.ts",
+     "src/lib/runbooks.ts",
+     "src/main.tsx",
+     "src/pages/NotFound.tsx",
+     "src/services/onboardingService.ts",
+     "src/test/rotasRegistradas.test.ts"
+    ]
+   },
+   {
+    "sha": "6d4781b",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(ui): contraste AA do primário e tokens de gradiente/gold que nunca existiram (#264)",
+    "files": [
+     "src/components/AICoachDialog.tsx",
+     "src/components/FloatingActionButton.tsx",
+     "src/components/KeyboardShortcutsHelp.tsx",
+     "src/components/ProfileAvatarSection.tsx",
+     "src/components/campaigns/CampaignCard.tsx",
+     "src/components/dashboard/DashboardTabs.tsx",
+     "src/components/effects/MiniConfetti.tsx",
+     "src/components/lms/ModuleViewer.tsx",
+     "src/components/manager/QuestsList.tsx",
+     "src/components/mobile/MobileBottomNav.tsx",
+     "src/components/mobile/ScrollToTopFAB.tsx",
+     "src/components/onboarding/TourLauncher.tsx",
+     "src/components/rbac/ProtectedRoute.tsx",
+     "src/components/shop/RewardCard.tsx",
+     "src/components/ui/badge.tsx",
+     "src/components/ui/button.tsx",
+     "src/components/ui/calendar.tsx",
+     "src/components/ui/lucky-drop.tsx",
+     "src/components/ui/micro-interactions.tsx",
+     "src/components/ui/micro-quest-card.tsx",
+     "src/components/ui/streak-tracker.tsx",
+     "src/components/webhooks/EditWebhookDialog.tsx",
+     "src/index.css",
+     "src/pages/Auth.tsx",
+     "src/pages/WebhookSubscriptionNew.tsx",
+     "src/test/contrasteTokens.test.ts"
+    ]
+   },
+   {
+    "sha": "6a74ed9",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "security(reports): escapa HTML nos dados do PDF de relatório (#263)",
+    "files": [
+     "src/lib/exportReports.ts",
+     "src/test/exportReports.test.ts"
+    ]
+   },
    {
     "sha": "33842ee",
     "date": "2026-12-02",
@@ -167091,83 +166980,24 @@
     "files": [
      "scripts/supabase_snapshot/snapshot.py"
     ]
-   },
-   {
-    "sha": "93847fb",
-    "date": "2026-11-28",
-    "author": "diag",
-    "subject": "chore: diagnostico temporario (reverter)",
-    "files": [
-     "scripts/supabase_snapshot/snapshot.py"
-    ]
-   },
-   {
-    "sha": "c0f126e",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix(contexto): guard de segredo nao acusa mais a propria redacao (#237)",
-    "files": [
-     ".github/workflows/contexto.yml"
-    ]
-   },
-   {
-    "sha": "de79f20",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix(contexto): snapshot da Management API passa pelo redact antes de serializar (#236)",
-    "files": [
-     "scripts/supabase_snapshot/snapshot.py"
-    ]
-   },
-   {
-    "sha": "bc7214e",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix(contexto): guard de segredo diz o arquivo e grants nao estoura timeout (#235)",
-    "files": [
-     ".github/workflows/contexto.yml",
-     "scripts/supabase_snapshot/snapshot.py"
-    ]
-   },
-   {
-    "sha": "6f2c9d6",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat(auditoria): estado de entrega dos avisos do vigia (#234)",
-    "files": [
-     ".github/workflows/contexto.yml",
-     "scripts/db-audit/consultas.sql",
-     "scripts/supabase_snapshot/snapshot.py",
-     "scripts/supabase_snapshot/test_snapshot.py"
-    ]
-   },
-   {
-    "sha": "485698a",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat(contexto): mapa do banco sem depender de SUPABASE_DB_URL (#230)",
-    "files": [
-     ".github/workflows/contexto.yml",
-     "scripts/supabase_snapshot/snapshot.py"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "scripts/supabase_snapshot/snapshot.py",
-    8
-   ],
    [
     "docs/prod-readiness.md",
     7
    ],
    [
-    ".github/workflows/contexto.yml",
-    5
-   ],
-   [
     "docs/auditoria-rpc-2811.md",
     3
+   ],
+   [
+    "scripts/supabase_snapshot/snapshot.py",
+    3
+   ],
+   [
+    "src/services/onboardingService.ts",
+    2
    ],
    [
     "bun.lock",
@@ -167190,47 +167020,47 @@
     2
    ],
    [
-    "scripts/supabase_snapshot/test_snapshot.py",
-    2
-   ],
-   [
-    "package.json",
+    "src/components/NotificationCenter.tsx",
     1
    ],
    [
-    "supabase/config.toml",
+    "src/components/PeerRecognition.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/contracts/README.md",
+    "src/components/shop/PurchaseHistory.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/contracts/_fixtures/index.ts",
+    "src/hooks/useNotifications.ts",
     1
    ],
    [
-    "supabase/functions/_shared/contracts/common.ts",
+    "src/pages/Checkins.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/contracts/index.ts",
+    "src/pages/Profile.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/contracts/migrate-helper.ts",
+    "src/pages/Shop.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/contracts/registry.contract.spec.ts",
+    "src/components/StatsGrid.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/contracts/validation.contract.spec.ts",
+    "src/components/auth/AuthFormContent.tsx",
     1
    ],
    [
-    "supabase/functions/migrate-helper/index.ts",
+    "src/components/navigation/PageShell.tsx",
+    1
+   ],
+   [
+    "src/components/social/ActivityItem.tsx",
     1
    ]
   ]

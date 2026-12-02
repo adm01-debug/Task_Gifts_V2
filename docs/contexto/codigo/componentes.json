@@ -1342,7 +1342,7 @@
     "AuthFormContent"
    ],
    "export_default": null,
-   "linhas": 225,
+   "linhas": 240,
    "dominio": "components/auth",
    "hooks_locais": [],
    "tabelas": [],
@@ -3161,7 +3161,7 @@
     "GlobalErrorBoundary"
    ],
    "export_default": null,
-   "linhas": 81,
+   "linhas": 85,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],
@@ -4099,7 +4099,7 @@
     "NotificationCenter"
    ],
    "export_default": null,
-   "linhas": 328,
+   "linhas": 356,
    "dominio": "components",
    "hooks_locais": [
     "useClearAllNotifications",
@@ -4284,7 +4284,7 @@
     "PeerRecognitionLazy"
    ],
    "export_default": null,
-   "linhas": 134,
+   "linhas": 157,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -5628,7 +5628,7 @@
     "PurchaseHistory"
    ],
    "export_default": null,
-   "linhas": 147,
+   "linhas": 167,
    "dominio": "components/shop",
    "hooks_locais": [
     "useUserPurchases"
@@ -6103,7 +6103,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "orfao": false
   },
   {
@@ -6201,7 +6201,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 301,
+   "usado_por": 302,
    "orfao": false
   },
   {
@@ -6231,7 +6231,7 @@
     "CardTitle"
    ],
    "export_default": null,
-   "linhas": 132,
+   "linhas": 133,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -7958,7 +7958,7 @@
     "Checkins"
    ],
    "export_default": "Checkins",
-   "linhas": 184,
+   "linhas": 200,
    "dominio": "pages",
    "hooks_locais": [
     "useCheckins",
@@ -8314,7 +8314,7 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 223,
+   "linhas": 224,
    "dominio": "pages",
    "hooks_locais": [
     "useAchievements",
@@ -8531,9 +8531,11 @@
     "NotFound"
    ],
    "export_default": "NotFound",
-   "linhas": 83,
+   "linhas": 87,
    "dominio": "pages",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useSmartBack"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -8701,7 +8703,7 @@
     "Profile"
    ],
    "export_default": "Profile",
-   "linhas": 254,
+   "linhas": 256,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9009,7 +9011,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 271,
+   "linhas": 280,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

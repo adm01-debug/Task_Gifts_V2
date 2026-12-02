@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 185,
+ "total": 188,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 176
+  "unit": 179
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 165
+   "arquivos": 168
   },
   {
    "padrao": "outro",
@@ -539,6 +539,15 @@
    "casos": 15
   },
   {
+   "arquivo": "src/test/contrasteTokens.test.ts",
+   "tipo": "unit",
+   "linhas": 59,
+   "testa": [
+    "src/utils/colorContrast.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/test/dailyWager.test.ts",
    "tipo": "unit",
    "linhas": 212,
@@ -633,11 +642,11 @@
   {
    "arquivo": "src/test/exportReports.test.ts",
    "tipo": "unit",
-   "linhas": 171,
+   "linhas": 212,
    "testa": [
     "src/lib/exportReports.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/test/external-db-bridge.test.ts",
@@ -1214,11 +1223,25 @@
    "casos": 2
   },
   {
+   "arquivo": "src/test/pushServiceWorker.test.ts",
+   "tipo": "unit",
+   "linhas": 39,
+   "testa": [],
+   "casos": 5
+  },
+  {
    "arquivo": "src/test/rls.test.ts",
    "tipo": "unit",
    "linhas": 63,
    "testa": [],
    "casos": 3
+  },
+  {
+   "arquivo": "src/test/rotasRegistradas.test.ts",
+   "tipo": "unit",
+   "linhas": 66,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "src/test/rpcAccess.test.ts",
@@ -1938,6 +1961,7 @@
   "src/services/webauthnService.ts": 1,
   "src/services/weeklyChallengesService.ts": 1,
   "src/services/xpBalancingService.ts": 1,
+  "src/utils/colorContrast.ts": 1,
   "supabase/functions/_shared/contracts/_fixtures/index.ts": 1,
   "supabase/functions/_shared/contracts/_fixtures/responses.ts": 1,
   "supabase/functions/_shared/contracts/_fixtures/types.ts": 2,

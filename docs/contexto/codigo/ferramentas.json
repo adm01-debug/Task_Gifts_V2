@@ -3,10 +3,10 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1186)",
+   "TypeScript (1189)",
    "SQL (324)",
    "Markdown (59)",
-   "JavaScript (28)",
+   "JavaScript (26)",
    "JSON (15)",
    "YAML (10)",
    "Python (5)",
@@ -782,7 +782,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 18
+    "ocorrencias": 19
    },
    {
     "papel": "admin",

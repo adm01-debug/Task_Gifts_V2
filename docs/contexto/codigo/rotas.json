@@ -521,7 +521,7 @@
     "presentation",
     "user"
    ],
-   "arquivos_puxados": 229
+   "arquivos_puxados": 230
   },
   {
    "protegida": false,
@@ -541,10 +541,16 @@
     "useContext",
     "useEffect",
     "useLocation",
+    "useNavigate",
+    "useRef",
+    "useScrollRestoration",
+    "useSmartBack",
     "useSoundFeedback"
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useScrollRestoration",
+    "useSmartBack",
     "useSoundFeedback"
    ],
    "tabelas": [],
@@ -553,7 +559,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 5
+   "arquivos_puxados": 6
   },
   {
    "protegida": true,

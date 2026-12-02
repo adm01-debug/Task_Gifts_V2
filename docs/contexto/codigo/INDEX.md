@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `33842ee7d2e86ca28548db0206eade2632b9cc56` (2026-12-02T11:11:10-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5a02382a0de1918a288e1629fc969ae01d00fee9` (2026-12-02T12:05:21-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1186), SQL (324), Markdown (59), JavaScript (28), JSON (15), YAML (10), Python (5), Shell (5)
+- linguagens: TypeScript (1189), SQL (324), Markdown (59), JavaScript (26), JSON (15), YAML (10), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1649 |
-| arquivos_codigo | 1218 |
-| linhas_codigo | 242290 |
+| arquivos_total | 1650 |
+| arquivos_codigo | 1219 |
+| linhas_codigo | 242238 |
 | rotas | 88 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 241 |
 | migrations | 321 |
 | cron_jobs | 41 |
-| testes | 185 |
+| testes | 188 |
 | workflows | 7 |
 | scripts | 21 |
 | docs_md | 59 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (444), src/pages (87), src/contexts (4)
 - hooks: src/hooks (131), src/components (22), src/contexts (4)
 - servicos_logica: src/lib (107), src/services (101), src/integrations (3)
-- testes: co-localizado (*.test) (165), outro (13), tests/ (3)
+- testes: co-localizado (*.test) (168), outro (13), tests/ (3)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (4), scripts/db-audit (4), scripts/maintenance (4)
@@ -272,7 +272,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): CRON_SECRET, INTERNAL_FUNCTION_SECRET, OPENROUTER_API_KEY, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENV, SLACK_ALERT_WEBHOOK_URL, UPSTASH_REDIS_REST_TOKEN, UPSTASH_REDIS_REST_URL, VITE_BITRIX_WEBHOOK_URL, VITE_SENTRY_DSN, WEBHOOK_HEALTH_MIN_SAMPLE, WEBHOOK_HEALTH_THRESHOLD
 
 ## Permissões / papéis
-- papéis no código: alert (18), admin (14), user (9), manager (8), button (6), system (6), status (5), assistant (3), group (3), grid (2), mentor (2), navigation (2), radio (2), radiogroup (2), Cargos (1), banner (1), contentinfo (1), dialog (1), gridcell (1), img (1), link (1), list (1), listitem (1), long (1), menu (1), menuitem (1), presentation (1), region (1), robot (1), role_assigned (1), separator (1), short (1), tab (1)
+- papéis no código: alert (19), admin (14), user (9), manager (8), button (6), system (6), status (5), assistant (3), group (3), grid (2), mentor (2), navigation (2), radio (2), radiogroup (2), Cargos (1), banner (1), contentinfo (1), dialog (1), gridcell (1), img (1), link (1), list (1), listitem (1), long (1), menu (1), menuitem (1), presentation (1), region (1), robot (1), role_assigned (1), separator (1), short (1), tab (1)
 - enums de papel: app_role: admin|manager|employee
 - guards: src/components/IpAccessGuard.tsx, src/components/engagement/diagnostics/AnonymityGuardNotice.tsx, src/components/rbac/AccessControl.tsx, src/components/rbac/ProtectedRoute.tsx · rotas protegidas: 83 · públicas: /*, /forgot-password, /reset-password, /verificar, /verificar/:code
 - feature flags: nenhuma
@@ -295,8 +295,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11535 nós · 30749 arestas · 893 comunidades · grafo do commit `33842ee7`
-- comunidades maiores: lucide-react (319), react (270), App.tsx (246), AdminPanel.tsx (220), cn (147), LuckyWheelWindowComparison.tsx (137), client.ts (106), useToast (102), mobile/index.ts (100), useAuth (97), @tanstack/react-query (91), DashboardRightColumn.tsx (87)
+- 11543 nós · 30791 arestas · 863 comunidades · grafo do commit `5a02382a`
+- comunidades maiores: lucide-react (373), react (261), App.tsx (217), Checkins.tsx (166), cn (148), client.ts (131), react-router-dom (113), mobile/index.ts (99), button.tsx (98), StatsGrid.tsx (97), contracts/index.ts (91), DashboardRightColumn.tsx (90)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), useRBAC() (src/hooks/useRBAC.ts), useProfiles() (src/hooks/useProfiles.ts), useToast() (src/hooks/use-toast.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -385,6 +385,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-02 `5a02382` fix(ux): estado de erro, double-submit e confirmação em ações destrutivas (#267)
+- 2026-12-02 `6b3ae6a` fix(a11y): landmark do skip-link, rótulo e foco nos campos de login (#268)
+- 2026-12-02 `09a1c3b` fix(pwa): handlers de push dentro do service worker do PWA (#265)
+- 2026-12-02 `9a045a3` fix(nav): rotas inexistentes em busca, onboarding, SEO e runbook (#266)
+- 2026-12-02 `6d4781b` fix(ui): contraste AA do primário e tokens de gradiente/gold que nunca existiram (#264)
+- 2026-12-02 `6a74ed9` security(reports): escapa HTML nos dados do PDF de relatório (#263)
 - 2026-12-02 `33842ee` chore(deps): bump the dependencies group with 19 updates (#259)
 - 2026-12-02 `df2375a` security(edge): remove migrate-helper que servia service_role e DB URL a qualquer um (#258)
 - 2026-12-02 `11f1533` docs(planos): plano de 190 etapas de melhorias e correções do front (#262)
@@ -394,12 +400,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `15c3313` docs(auditoria): 22 relacionamentos aninhados testados contra o PostgREST (#256)
 - 2026-11-28 `57f722e` docs(auditoria): amplia a conferencia para tabelas, colunas e Edge Functions (#255)
 - 2026-11-28 `f30a0bb` docs(auditoria): 152 RPCs do front conferidas contra o banco vivo (#254)
-- 2026-11-28 `247abc2` fix(economia): fallback de addXp/addCoins usa kind valido (#253)
-- 2026-11-28 `ab81b07` infra: registra incidente do migrate-helper vazando credenciais (#252)
-- 2026-11-28 `373d0c2` docs: registra medicao direta do banco vivo (#251)
-- 2026-11-28 `163f459` fix: checkin da economia lia department_id inexistente em profiles (#250)
-- 2026-11-28 `48bc58d` fix(economia): valor de XP e moedas decidido no servidor (#241)
-- 2026-11-28 `8c70166` docs(readiness): reteste do token do Supabase as 19:47Z segue 401 (#248)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

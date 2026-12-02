@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (165)",
+   "co-localizado (*.test) (168)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "chore(deps): bump the dependencies group with 19 updates (#259)",
-   "security(edge): remove migrate-helper que servia service_role e DB URL a qualquer um (#258)",
-   "docs(planos): plano de 190 etapas de melhorias e correções do front (#262)",
-   "fix(deps): cross-spawn 7.1.2 também no bun.lock (#261)",
-   "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#260)"
+   "fix(ux): estado de erro, double-submit e confirmação em ações destrutivas (#267)",
+   "fix(a11y): landmark do skip-link, rótulo e foco nos campos de login (#268)",
+   "fix(pwa): handlers de push dentro do service worker do PWA (#265)",
+   "fix(nav): rotas inexistentes em busca, onboarding, SEO e runbook (#266)",
+   "fix(ui): contraste AA do primário e tokens de gradiente/gold que nunca existiram (#264)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

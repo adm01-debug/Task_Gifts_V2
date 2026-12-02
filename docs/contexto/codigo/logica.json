@@ -1823,7 +1823,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_modulos": [
     "components/board",
     "hooks",
@@ -1847,7 +1847,7 @@
     "exportToPDF"
    ],
    "export_default": null,
-   "linhas": 537,
+   "linhas": 546,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6590,7 +6590,7 @@
     "pushSubscriptionService"
    ],
    "export_default": null,
-   "linhas": 465,
+   "linhas": 466,
    "tabelas": [
     "notifications",
     "push_subscriptions",
@@ -7495,7 +7495,7 @@
     "components/admin",
     "components/theme"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

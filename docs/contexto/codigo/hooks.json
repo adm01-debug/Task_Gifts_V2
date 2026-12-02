@@ -2672,13 +2672,14 @@
     "useRef"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/navigation/DesktopBackButton.tsx",
     "src/components/navigation/MobileBackButton.tsx",
     "src/components/navigation/PageShell.tsx",
-    "src/hooks/useSwipeNavigation.ts"
+    "src/hooks/useSwipeNavigation.ts",
+    "src/pages/NotFound.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -2748,7 +2749,7 @@
     "useNotifications",
     "useSendNotification"
    ],
-   "linhas": 232,
+   "linhas": 236,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
