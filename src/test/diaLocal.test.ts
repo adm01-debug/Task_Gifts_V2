@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { diaAnterior, diaLocal, diaSeguinte, inicioDoDia } from "@/lib/diaLocal";
+import { diaAnterior, diaLocal, diaSeguinte, inicioDoDia, tempoAteViradaDoDia } from "@/lib/diaLocal";
 
 describe("dia local em America/Sao_Paulo", () => {
   afterEach(() => {
@@ -28,5 +28,28 @@ describe("dia local em America/Sao_Paulo", () => {
   it("início do dia leva o offset explícito, para não depender do fuso da conexão", () => {
     expect(inicioDoDia("2026-12-02")).toBe("2026-12-02T00:00:00-03:00");
     expect(new Date(inicioDoDia("2026-12-02")).toISOString()).toBe("2026-12-02T03:00:00.000Z");
+  });
+});
+
+describe("tempoAteViradaDoDia", () => {
+  it("conta as horas que faltam para a virada em Sao Paulo, nao no fuso da maquina", () => {
+    // 2026-12-02T20:00:00Z = 17:00 em Sao Paulo -> faltam 7h
+    expect(tempoAteViradaDoDia(new Date("2026-12-02T20:00:00Z"))).toBe("7H");
+  });
+
+  it("mostra minutos na ultima hora do dia", () => {
+    // 2026-12-03T02:47:00Z = 23:47 em Sao Paulo -> faltam 13min
+    expect(tempoAteViradaDoDia(new Date("2026-12-03T02:47:00Z"))).toBe("13M");
+  });
+
+  it("nao congela: dois instantes diferentes dao resultados diferentes", () => {
+    const cedo = tempoAteViradaDoDia(new Date("2026-12-02T12:00:00Z"));
+    const tarde = tempoAteViradaDoDia(new Date("2026-12-02T20:00:00Z"));
+    expect(cedo).not.toBe(tarde);
+  });
+
+  it("nao devolve valor negativo", () => {
+    const valor = tempoAteViradaDoDia(new Date("2026-12-03T02:59:59Z"));
+    expect(valor.startsWith("-")).toBe(false);
   });
 });
