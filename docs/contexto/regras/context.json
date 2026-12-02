@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3e23bff846908cb18be2006f01af1f30e476e9a4",
+  "sha": "6a6ceceb36a232fae8cfb9ba34507d71f6b9e352",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-02 17:39 UTC",
-  "files_total": 1689,
-  "code_files": 1573,
-  "code_lines": 289656
+  "generated_at": "2026-12-02 17:57 UTC",
+  "files_total": 1690,
+  "code_files": 1574,
+  "code_lines": 289728
  },
  "version": "1.3.2",
- "facts_hash": "35ff4e8f44571172",
+ "facts_hash": "2b31d6265859bc2b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,7 +201,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 613,
+   ".ts": 614,
    ".tsx": 596,
    ".sql": 330,
    ".mjs": 25,
@@ -54922,7 +54922,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 452,
+   "lines": 462,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -56115,8 +56115,8 @@
   },
   {
    "module": "src/test",
-   "files": 164,
-   "lines": 26766,
+   "files": 165,
+   "lines": 26828,
    "tables": [
     "kudos",
     "profiles"
@@ -95161,6 +95161,26 @@
     "name": "desligar um canal grava so aquele tipo e preserva os demais modulos"
    },
    {
+    "file": "src/test/suspensePorRota.test.ts",
+    "name": "Suspense por rota em src/App.tsx"
+   },
+   {
+    "file": "src/test/suspensePorRota.test.ts",
+    "name": "há exatamente um Suspense no App"
+   },
+   {
+    "file": "src/test/suspensePorRota.test.ts",
+    "name": "as rotas estão dentro do Suspense"
+   },
+   {
+    "file": "src/test/suspensePorRota.test.ts",
+    "name": "nenhum componente da cromia global está dentro do Suspense"
+   },
+   {
+    "file": "src/test/suspensePorRota.test.ts",
+    "name": "a cromia global continua montada no App (não foi removida junto)"
+   },
+   {
     "file": "src/test/telemetry.test.tsx",
     "name": "Telemetry Data Computation"
    },
@@ -130915,7 +130935,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 356,
+   "lines": 366,
    "exports": [
     "default App"
    ],
@@ -161676,6 +161696,18 @@
     "desligar um canal grava so aquele tipo e preserva os demais modulos"
    ]
   },
+  "src/test/suspensePorRota.test.ts": {
+   "path": "src/test/suspensePorRota.test.ts",
+   "lines": 62,
+   "is_test": true,
+   "tests": [
+    "Suspense por rota em src/App.tsx",
+    "há exatamente um Suspense no App",
+    "as rotas estão dentro do Suspense",
+    "nenhum componente da cromia global está dentro do Suspense",
+    "a cromia global continua montada no App (não foi removida junto)"
+   ]
+  },
   "src/test/telemetry.test.tsx": {
    "path": "src/test/telemetry.test.tsx",
    "lines": 595,
@@ -167776,10 +167808,29 @@
   }
  },
  "git": {
-  "sha": "3e23bff846908cb18be2006f01af1f30e476e9a4",
+  "sha": "6a6ceceb36a232fae8cfb9ba34507d71f6b9e352",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "6a6cece",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(app): Suspense so em volta das rotas, nao da cromia global (#302)",
+    "files": [
+     "src/App.tsx",
+     "src/test/suspensePorRota.test.ts"
+    ]
+   },
+   {
+    "sha": "6ecfc06",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(automacao): registrar scripts/db-tests/rodar.sh no doctor (#304)",
+    "files": [
+     "scripts/automation.config.json"
+    ]
+   },
    {
     "sha": "3e23bff",
     "date": "2026-12-02",
@@ -168106,43 +168157,15 @@
      "src/components/mobile/MobilePageLayout.tsx",
      "src/components/ui/dialog.tsx"
     ]
-   },
-   {
-    "sha": "55c8c59",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(ponto): dia do check-in em America/Sao_Paulo, não em UTC (#272)",
-    "files": [
-     "src/lib/diaLocal.ts",
-     "src/services/attendanceService.ts",
-     "src/test/diaLocal.test.ts"
-    ]
-   },
-   {
-    "sha": "835a026",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "docs(planos): plano de 200 etapas de UX de navegação (#271)",
-    "files": [
-     "docs/planos/PLANO-200-ETAPAS-UX-NAVEGACAO.md"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/lib/diaLocal.ts",
-    2
-   ],
-   [
-    "src/test/diaLocal.test.ts",
-    2
+    "src/App.tsx",
+    3
    ],
    [
     "src/index.css",
-    2
-   ],
-   [
-    "src/App.tsx",
     2
    ],
    [
@@ -168170,11 +168193,27 @@
     2
    ],
    [
+    "src/test/suspensePorRota.test.ts",
+    1
+   ],
+   [
+    "scripts/automation.config.json",
+    1
+   ],
+   [
     "src/components/DailyQuests.tsx",
     1
    ],
    [
     "src/hooks/useQuizScores.ts",
+    1
+   ],
+   [
+    "src/lib/diaLocal.ts",
+    1
+   ],
+   [
+    "src/test/diaLocal.test.ts",
     1
    ],
    [
@@ -168199,14 +168238,6 @@
    ],
    [
     "src/lib/redirecionamentoSeguro.ts",
-    1
-   ],
-   [
-    "src/test/redirecionamentoSeguro.test.ts",
-    1
-   ],
-   [
-    "src/components/TeamChallenges.tsx",
     1
    ]
   ]

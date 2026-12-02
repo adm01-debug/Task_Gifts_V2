@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (183)",
+   "co-localizado (*.test) (184)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(app): Suspense so em volta das rotas, nao da cromia global (#302)",
+   "fix(automacao): registrar scripts/db-tests/rodar.sh no doctor (#304)",
    "fix(dashboard): contador das missoes diarias anda e usa o fuso de Sao Paulo (#301)",
    "fix(a11y): contraste do verde de sucesso e dos placeholders (#299)",
-   "fix(a11y): anunciar carregamento e queda de conexão; PWA também no desktop (#298)",
-   "docs(agentes): CI, cobertura e migrations pendentes com o estado de hoje (#296)",
-   "fix(auth): validar o ?redirect= e traduzir o erro do Supabase (#297)"
+   "fix(a11y): anunciar carregamento e queda de conexão; PWA também no desktop (#298)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

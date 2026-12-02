@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3e23bff846908cb18be2006f01af1f30e476e9a4",
+  "commit": "6a6ceceb36a232fae8cfb9ba34507d71f6b9e352",
   "branch": "main",
-  "data_commit": "2026-12-02T14:08:03-03:00",
+  "data_commit": "2026-12-02T14:17:01-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "6a6cece",
+    "data": "2026-12-02",
+    "assunto": "fix(app): Suspense so em volta das rotas, nao da cromia global (#302)"
+   },
+   {
+    "sha": "6ecfc06",
+    "data": "2026-12-02",
+    "assunto": "fix(automacao): registrar scripts/db-tests/rodar.sh no doctor (#304)"
+   },
    {
     "sha": "3e23bff",
     "data": "2026-12-02",
@@ -121,19 +131,9 @@
     "sha": "90d9461",
     "data": "2026-12-02",
     "assunto": "ci: gate de audit que realmente reprova e 3 CVEs resolvidas no lockfile (#278)"
-   },
-   {
-    "sha": "d9993c8",
-    "data": "2026-12-02",
-    "assunto": "fix(pwa): ícones do manifest com tamanho e tipo reais (#277)"
-   },
-   {
-    "sha": "1d0bd29",
-    "data": "2026-12-02",
-    "assunto": "fix(i18n): mensagens de erro e botão da loja em português (#276)"
    }
   ],
-  "arquivos_mudados_7d": 282,
+  "arquivos_mudados_7d": 283,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -188,11 +188,11 @@
     "mudancas": 12
    },
    {
-    "pasta": "bun.lock",
-    "mudancas": 10
+    "pasta": "src/App.tsx",
+    "mudancas": 11
    },
    {
-    "pasta": "scripts/supabase_snapshot/snapshot.py",
+    "pasta": "bun.lock",
     "mudancas": 10
    }
   ],
@@ -238,11 +238,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "scripts/supabase_snapshot/snapshot.py",
-    "mudancas": 10
+    "arquivo": "src/App.tsx",
+    "mudancas": 11
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "scripts/supabase_snapshot/snapshot.py",
     "mudancas": 10
    },
    {
@@ -266,6 +266,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 7
+   },
+   {
     "arquivo": "scripts/db-audit/apply-migrations.mjs",
     "mudancas": 7
    },
@@ -286,10 +290,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/services/shopService.ts",
     "mudancas": 6
    },
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 255
+    "commits": 257
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1679,
-  "arquivos_codigo": 1237,
-  "linhas_codigo": 243665,
+  "arquivos_total": 1680,
+  "arquivos_codigo": 1238,
+  "linhas_codigo": 243737,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 325,
   "cron_jobs": 41,
-  "testes": 203,
+  "testes": 204,
   "workflows": 7,
   "scripts": 24,
   "docs_md": 61
@@ -392,7 +392,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 356
+   "linhas": 366
   },
   "src/components": {
    "arquivos": 474,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 164,
-   "linhas": 26766
+   "arquivos": 165,
+   "linhas": 26828
   },
   "src/tests": {
    "arquivos": 17,
