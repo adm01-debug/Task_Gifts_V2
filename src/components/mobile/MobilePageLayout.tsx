@@ -9,8 +9,6 @@ import { useSwipeBack } from "@/hooks/useSwipeBack";
 import { useViewTransition } from "@/hooks/useViewTransition";
 import { PullToRefresh } from "./PullToRefresh";
 import { useHapticFeedback } from "@/hooks/useHaptics";
-import { MobileBottomNav } from "./MobileBottomNav";
-import { ScrollToTopFAB } from "./ScrollToTopFAB";
 
 interface MobilePageLayoutProps {
   children: ReactNode;
@@ -26,8 +24,6 @@ interface MobilePageLayoutProps {
   headerActions?: ReactNode;
   /** Additional className for main content */
   className?: string;
-  /** Hide bottom navigation */
-  hideBottomNav?: boolean;
   /** Subtitle text */
   subtitle?: string;
   /** Enable swipe-back gesture */
@@ -47,7 +43,6 @@ export const MobilePageLayout = memo(function MobilePageLayout({
   backPath,
   headerActions,
   className,
-  hideBottomNav = false,
   subtitle,
   enableSwipeBack = true,
 }: MobilePageLayoutProps) {
@@ -194,11 +189,8 @@ export const MobilePageLayout = memo(function MobilePageLayout({
         </motion.main>
       </PullToRefresh>
 
-      {/* Bottom Navigation */}
-      {!hideBottomNav && <MobileBottomNav />}
-      
-      {/* Scroll to top FAB */}
-      <ScrollToTopFAB />
+      {/* Barra inferior e FAB vêm de MobileGlobalComponents (src/App.tsx:201),
+          montado uma única vez para todo o app. */}
     </div>
   );
 });
