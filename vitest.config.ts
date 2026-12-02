@@ -32,6 +32,10 @@ export default defineConfig({
       provider: "v8",
       reporter: ["text", "lcov", "json-summary"],
       reportsDirectory: "./coverage",
+      // Sem `include`, o v8 só conta arquivo que algum teste importou: o número
+      // mede a cobertura DO QUE JÁ É TESTADO, não a do projeto. Arquivo sem
+      // teste nenhum simplesmente não aparecia na conta.
+      include: ["src/**/*.{ts,tsx}", "supabase/functions/**/*.ts"],
       // Exclui arquivos gerados, tipos e arquivos de configuração
       exclude: [
         "src/integrations/supabase/types.ts",
@@ -42,12 +46,15 @@ export default defineConfig({
         "supabase/functions/**/*_test.ts",
         "supabase/functions/**/_fixtures/**",
       ],
-      // Thresholds progressivos — aumentar em cada Sprint
+      // Piso real do projeto inteiro, medido com o `include` acima. Os valores
+      // antigos (30/25/25/30) pareciam maiores porque a conta ignorava todo
+      // arquivo sem teste: a cobertura não caiu, a medição ficou honesta.
+      // Catraca: só sobe, nunca desce.
       thresholds: {
-        statements: 30,
-        branches: 25,
-        functions: 25,
-        lines: 30,
+        statements: 22,
+        branches: 20,
+        functions: 14,
+        lines: 22,
       },
     },
   },
