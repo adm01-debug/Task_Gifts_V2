@@ -151,6 +151,13 @@ jobs:
           done
           exit 1
 
+      - name: Build de producao
+        # Sem este passo o CI nunca compilava: quebra de build (env faltando no
+        # guard de scripts/ci/check-supabase-env.mjs, import circular, asset
+        # inexistente) so aparecia no deploy da Vercel, em producao. O E2E
+        # abaixo roda contra ESTE build, servido por vite preview.
+        run: bun run build
+
       - name: E2E Gate (rotas publicas e guardas de auth)
         run: bun playwright test tests/e2e/smoke.spec.ts tests/auth-flow.spec.ts
 
