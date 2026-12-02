@@ -84,7 +84,7 @@
     --primary-foreground: 0 0% 100%;
     --secondary: 215 90% 42%;
     --secondary-foreground: 0 0% 100%;
-    --success: 150 70% 32%;
+    --success: 150 70% 30%;
     --success-foreground: 0 0% 100%;
     --warning: 42 95% 48%;
     --warning-foreground: 30 100% 8%;
@@ -126,7 +126,10 @@
     --secondary: 210 100% 60%;
     --secondary-foreground: 0 0% 100%;
     --success: 145 75% 50%;
-    --success-foreground: 0 0% 100%;
+    /* Branco sobre este verde dá 1,77:1 — ilegível. Com a cor do fundo escuro
+       como texto são 11:1. Todas as 7 ocorrências de text-success-foreground
+       estão sobre bg-success/gradiente de success. */
+    --success-foreground: 228 35% 6%;
     --warning: 45 100% 55%;
     --warning-foreground: 228 35% 6%;
     --muted: 228 22% 14%;
@@ -320,7 +323,9 @@
   .input-enhanced {
     @apply bg-input border border-border rounded-lg px-4 py-2;
     @apply focus:border-primary focus:bg-background;
-    @apply placeholder:text-muted-foreground/70;
+    /* O /70 deixava o placeholder em 2,98:1 no tema claro: ilegível para
+       muita gente e abaixo do mínimo da WCAG para texto. */
+    @apply placeholder:text-muted-foreground;
     transition: all 0.2s ease;
   }
 
@@ -611,8 +616,11 @@
     @apply text-muted-foreground;
   }
 
+  /* Mantida só por compatibilidade: era muted-foreground/70 (2,98:1 no claro).
+     Hoje é igual a .text-medium-contrast — texto de apoio não pode ser
+     ilegível. Prefira .text-medium-contrast em código novo. */
   .text-low-contrast {
-    @apply text-muted-foreground/70;
+    @apply text-muted-foreground;
   }
 
   /* Gradient Text - Enhanced */

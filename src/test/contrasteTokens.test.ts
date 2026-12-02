@@ -51,6 +51,17 @@ describe("contraste dos tokens de cor (WCAG 2.2 AA)", () => {
     expect(getContrastRatio(escuro.primary, escuro.card)).toBeGreaterThanOrEqual(4.5);
   });
 
+  it("texto do botão de sucesso tem 4,5:1 nos dois temas", () => {
+    expect(getContrastRatio(claro["success-foreground"], claro.success)).toBeGreaterThanOrEqual(4.5);
+    expect(getContrastRatio(escuro["success-foreground"], escuro.success)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("placeholder não usa opacidade reduzida (era 2,98:1 no claro)", () => {
+    const css = readFileSync(resolve(__dirname, "../index.css"), "utf8");
+    expect(css).not.toMatch(/placeholder:text-muted-foreground\/\d+/);
+    expect(css).not.toMatch(/\.text-low-contrast \{\s*@apply text-muted-foreground\/\d+/);
+  });
+
   it("os dois temas mantêm --ring alinhado ao --primary", () => {
     expect(claro.ring).toBe(claro.primary);
     expect(escuro.ring).toBe(escuro.primary);
