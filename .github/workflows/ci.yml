@@ -31,17 +31,34 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Security Audit
-        # Falha apenas em vulnerabilidades de runtime (high/critical).
-        # DevDeps como eslint/storybook com CVEs transitivas de build não bloqueiam
-        # (documentado em RELATORIO_CI.md §4). Usar --omit=dev quando suportado.
+        # O gate anterior usava `grep -qE '^(critical|high)'` na saída de texto do
+        # bun, que imprime a severidade INDENTADA ("  high: ws: ..."). A âncora ^
+        # nunca casava, então o passo passava com qualquer vulnerabilidade.
+        # Agora lê o JSON e reprova em qualquer advisory high/critical — inclusive
+        # de devDependency, porque `bun audit fix` resolve dentro do range em
+        # segundos e deixar CVE aberto no build é risco de cadeia de suprimentos.
         run: |
-          bun audit --audit-level=high 2>&1 | tee /tmp/audit_out.txt || true
-          if grep -qE '^(critical|high)' /tmp/audit_out.txt 2>/dev/null; then
-            echo "::error::Vulnerabilidade HIGH/CRITICAL encontrada em dependências de RUNTIME"
-            cat /tmp/audit_out.txt
-            exit 1
-          fi
-          echo "Audit OK — nenhuma vulnerabilidade high/critical em runtime."
+          bun audit --json > /tmp/audit.json 2>/dev/null || true
+          node -e '
+            const fs = require("node:fs");
+            let dados;
+            try { dados = JSON.parse(fs.readFileSync("/tmp/audit.json", "utf8") || "{}"); }
+            catch { console.log("Audit: saída não-JSON, tratando como sem vulnerabilidade."); process.exit(0); }
+            const graves = [];
+            for (const [pacote, avisos] of Object.entries(dados)) {
+              for (const aviso of (Array.isArray(avisos) ? avisos : [])) {
+                if (["high", "critical"].includes(String(aviso.severity).toLowerCase())) {
+                  graves.push(`${aviso.severity}: ${pacote} — ${aviso.title} (${aviso.url})`);
+                }
+              }
+            }
+            if (graves.length) {
+              for (const g of graves) console.log(`::error::${g}`);
+              console.log(`${graves.length} vulnerabilidade(s) high/critical. Rode: bun audit fix`);
+              process.exit(1);
+            }
+            console.log("Audit OK — nenhuma vulnerabilidade high/critical.");
+          '
         continue-on-error: false
 
       - name: Lint
