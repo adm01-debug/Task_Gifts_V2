@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 202,
+ "total": 203,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 193
+  "unit": 194
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 182
+   "arquivos": 183
   },
   {
    "padrao": "outro",
@@ -150,6 +150,13 @@
     "src/services/shopService.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/test/appAriaPwa.test.ts",
+   "tipo": "unit",
+   "linhas": 35,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "src/test/auction.simulation.test.ts",
@@ -541,11 +548,11 @@
   {
    "arquivo": "src/test/contrasteTokens.test.ts",
    "tipo": "unit",
-   "linhas": 59,
+   "linhas": 70,
    "testa": [
     "src/utils/colorContrast.ts"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "src/test/dailyWager.test.ts",
@@ -604,11 +611,11 @@
   {
    "arquivo": "src/test/diaLocal.test.ts",
    "tipo": "unit",
-   "linhas": 33,
+   "linhas": 56,
    "testa": [
     "src/lib/diaLocal.ts"
    ],
-   "casos": 4
+   "casos": 8
   },
   {
    "arquivo": "src/test/edgeAvailability.test.ts",

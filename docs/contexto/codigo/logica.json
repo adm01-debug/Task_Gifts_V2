@@ -1705,10 +1705,11 @@
     "diaAnterior",
     "diaLocal",
     "diaSeguinte",
-    "inicioDoDia"
+    "inicioDoDia",
+    "tempoAteViradaDoDia"
    ],
    "export_default": null,
-   "linhas": 32,
+   "linhas": 45,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1717,8 +1718,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
+    "components",
     "services"
    ],
    "coberto_por_testes": 1,

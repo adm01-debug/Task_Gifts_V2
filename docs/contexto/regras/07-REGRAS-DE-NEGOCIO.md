@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `67afbc3152` · branch `main` · 2026-12-02 17:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3e23bff846` · branch `main` · 2026-12-02 17:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3101,7 +3101,6 @@ _nenhum item encontrado_
 | `const handlePrevMonth = () => setCurrentMonth(prev => subMonths(prev, 1));` | `src/components/AttendanceCalendar.tsx` |
 | `date: new Date(monthStart.getTime() - (startDayOfWeek - i) * 24 * 60 * 60 * 1000),` | `src/components/AttendanceCalendar.tsx` |
 | `const timer = setTimeout(() => { setShowBurst(false); setParticles([]); onComplete?.(); }, 3000);` | `src/components/CelebrationEffect.tsx` |
-| `return Math.floor((midnight.getTime() - now.getTime()) / (1000 * 60 * 60));` | `src/components/DailyQuests.tsx` |
 | `days: Math.floor(difference / (1000 * 60 * 60 * 24)),` | `src/components/FlashSalesBanner.tsx` |
 | `hours: Math.floor((difference / (1000 * 60 * 60)) % 24),` | `src/components/FlashSalesBanner.tsx` |
 | `const oneMonthAgo = subMonths(new Date(), 1);` | `src/components/KudosRanking.tsx` |
@@ -3413,6 +3412,7 @@ _nenhum item encontrado_
 | Não foi possível salvar a preferência | `src/components/InAppNotificationToggle.tsx` |
 |              className= | `src/components/NotificationQuietHoursCard.tsx` |
 | Nao foi possivel salvar a janela de silencio | `src/components/NotificationQuietHoursCard.tsx` |
+|            aria-live= | `src/components/OfflineIndicator.tsx` |
 | Ainda sem conexão. Tente novamente. | `src/components/OfflineIndicator.tsx` |
 | Você está offline. Alguns recursos podem estar limitados. | `src/components/OfflineIndicator.tsx` |
 |  className= | `src/components/PeerRecognition.tsx` |
@@ -3661,8 +3661,7 @@ _nenhum item encontrado_
 | Sessão expirada. Entre novamente para continuar. | `src/hooks/useSeasonalEvents.ts` |
 | ,          alertId: alert.id,         url:  | `src/hooks/useSecurityPushNotifications.ts` |
 | useTheme must be used within a ThemeProvider | `src/hooks/useTheme.tsx` |
-| Erro ao adicionar pré-requisito | `src/hooks/useTrails.ts` |
-| … +236 linhas — lista completa em `context.json` | |
+| … +237 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3732,7 +3731,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2276 testes em 187 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2288 testes em 188 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3826,6 +3825,7 @@ _nenhum item encontrado_
 | `tests/e2e/smoke.spec.ts` | 11 | Smoke — bootstrap da aplicação · carrega /auth sem erros de console críticos · rota protegida redireciona para /auth quando deslogado · rota /previsoes da gamificacao e protegida e navega de verdade … |
 | `src/test/boardChallenge.simulation.test.ts` | 10 | resolveChallenge · credita a recompensa integral no acerto de primeira · credita metade na segunda tentativa · mantém travado com tentativa restante … |
 | `src/test/campaignTeamSplitRevert.simulation.test.ts` | 10 | revertCampaignTeamSplit — casos de borda · recusa lote inexistente · é idempotente: segunda reversão não estorna de novo · não reverte lote sem linhas pagas … |
+| `src/test/diaLocal.test.ts` | 10 | dia local em America/Sao_Paulo · às 22h locais o dia ainda é o dia corrente, não o dia UTC seguinte · à meia-noite e meia local o dia já virou · dia seguinte e anterior cruzam a virada de mês … |
 | `src/test/goalBetSettlement.test.ts` | 10 | goalBetSettlement · S1: sem ninguém batendo a meta, vence a opção “ninguém” · S1b: sem opção “ninguém”, sugere reembolso · aponta o líder que bateu a meta … |
 | `src/test/lightningQuiz.simulation.test.ts` | 10 | Verdadeiro/Falso Relâmpago — motor de recompensa · cobre exaustivamente as 121 combinações de acertos x sequência · é monotônico: mais acertos nunca reduzem a recompensa · não paga nada em rodada zerada e respeita o teto na rodada perfeita … |
 | `src/test/luckyWheelComparisonAlerts.simulation.test.ts` | 10 | decideComparisonAlerts · não alerta em séries estáveis (200 sementes) · alerta regressão de custo quando o custo por giro dobra · alerta estouro de orçamento mesmo sem significância … |
@@ -3834,6 +3834,7 @@ _nenhum item encontrado_
 | `src/tests/unit/profiles.test.ts` | 10 | profilesService · getById · should return profile data on success · addXp … |
 | `supabase/functions/_shared/contracts/registry.contract.spec.ts` | 10 | registro de contratos cobre TODAS as edge functions · cada pasta de supabase/functions tem contrato e fixtures (nenhum endpoint sem validação) · cada contrato é coerente (nome = chave, métodos, auth, schema) · funções com corpo obrigatório têm casos de campo ausente, tipo errado e valor vazio … |
 | `src/test/auctionDelivery.simulation.test.ts` | 9 | resolveAuctionDelivery — casos determinísticos · não entrega nada quando ninguém deu lance · leilão simbólico não mexe em estoque · estoque ilimitado sempre reserva … |
+| `src/test/contrasteTokens.test.ts` | 9 | contraste dos tokens de cor (WCAG 2.2 AA) · tema claro: texto do botão primário tem 4,5:1 sobre o primário · tema claro: text-primary (links) tem 4,5:1 sobre background e card · tema escuro: botão primário usa texto da cor de background e tem 4,5:1 … |
 | `src/test/goalBetExposure.test.ts` | 9 | computeGoalBetExposure · sem aportes não há exposição · ignora mercados já apurados ou anulados · classifica exposição segura … |
 | `src/test/goalBetHistory.test.ts` | 9 | computeGoalBetHistory · retorna vazio sem dados · ignora mercados ainda abertos ou travados · computa acerto, lucro e ROI … |
 | `src/test/notificationQuietHoursCard.test.tsx` | 9 | janela de silencio · comeca desligada, sugerindo 22:00-08:00 · usa o nome legado quiet_hours quando do_not_disturb esta nulo · ligar grava as quatro colunas sem apagar type_preferences … |
@@ -3847,7 +3848,6 @@ _nenhum item encontrado_
 | `src/test/boardStatsExport.simulation.test.ts` | 7 | boardStatsExport — invariantes · mantém cabeçalho estável e uma linha por desafio · neutraliza CSV injection e escapa aspas/vírgulas/quebras · não quebra com payload vazio, nulo ou corrompido … |
 | `src/test/bossDepartmentComparison.simulation.test.ts` | 7 | compareDepartments — simulação massiva · mantém invariantes em 800 cenários · normaliza janela invertida · agrupa batalhas sem departamento em bucket explícito … |
 | `src/test/cardPackNotifications.simulation.test.ts` | 7 | notificação de pacote de cartas · gera payload válido para toda origem e tamanho 1..20 (120 cenários) · chave de dedupe é única por pacote (1000 cenários) · mesmo pacote sempre produz a mesma chave (determinismo) … |
-| `src/test/contrasteTokens.test.ts` | 7 | contraste dos tokens de cor (WCAG 2.2 AA) · tema claro: texto do botão primário tem 4,5:1 sobre o primário · tema claro: text-primary (links) tem 4,5:1 sobre background e card · tema escuro: botão primário usa texto da cor de background e tem 4,5:1 … |
 | `src/test/goalBetCountdown.test.ts` | 7 | computeGoalBetCountdown · ignora mercados que não estão abertos · marca como fechado quando o prazo já passou · classifica urgência por faixas … |
 | `src/test/goalBetHistoryCsv.test.ts` | 7 | buildGoalBetHistoryCsv · gera cabeçalho, linhas e totais · neutraliza injeção de fórmula e escapa separador · data inválida vira campo vazio e anulado é rotulado … |
 | `src/test/goalBetOrdering.test.ts` | 7 | sortMarketsByUrgency · coloca abertos antes de travados, apurados, anulados e rascunhos · dentro dos abertos, quem fecha antes vem primeiro · encerrados saem do mais recente para o mais antigo … |
@@ -3869,12 +3869,12 @@ _nenhum item encontrado_
 | `src/test/rpcAccess.test.ts` | 6 | anon deve receber 42501 ao chamar ${fn} · anon deve receber erro ao chamar get_leaderboard_api · anon deve receber erro ao chamar get_user_stats_api · anon deve receber erro ao chamar get_2fa_status de outro usuário … |
 | `src/test/savedFiltersService.test.ts` | 6 | savedFiltersService · salva usando o usuario da sessao e conflito unico por usuario+entidade+nome · recusa salvar sem sessao · ao tornar padrao, faz uma unica escrita — o gatilho do banco desmarca o anterior … |
 | `src/tests/unit/shop.test.ts` | 6 | shopService · purchaseReward · should throw error if item is out of stock · should throw error if spend_coins fails (insufficient coins) … |
+| `src/test/appAriaPwa.test.ts` | 5 | avisos que o leitor de tela precisa ouvir · a tela de carregamento de rota tem role e aria-live · o banner de offline se anuncia sozinho · instalação do PWA e aviso de rede no desktop … |
 | `src/test/auctionNotifications.simulation.test.ts` | 5 | notificações de apuração de leilão · não notifica ninguém quando não há lances · avisa o vencedor de item esgotado em vez de vitória · respeita a preferência desligada sem suprimir o estorno … |
 | `src/test/boardStatsPdf.simulation.test.ts` | 5 | boardStatsPdf — invariantes · gera nome .pdf coerente com o CSV e cabeçalho estável · tolera payload nulo/corrompido sem lançar nem vazar NaN · boardStatsPdf — simulação em massa … |
 | `src/test/bossDepartmentComparisonExport.simulation.test.ts` | 5 | buildBossComparisonCsv — simulação massiva · mantém integridade em 600 cenários · escapa aspas, vírgulas e fórmulas nos rótulos · gera nomes de arquivo seguros e estáveis … |
 | `src/test/bossHistoryExport.simulation.test.ts` | 5 | buildBossHistoryCsv — simulação massiva · mantém invariantes em 600 cenários · ignora rascunhos e batalhas em andamento · escapa aspas duplicando-as … |
 | `src/test/bossHistoryTrend.simulation.test.ts` | 5 | buildBossHistoryTrend — simulação massiva · mantém invariantes em 700 cenários · preenche meses vazios entre extremos · calcula delta em pontos percentuais entre meses ativos … |
-| `src/test/diaLocal.test.ts` | 5 | dia local em America/Sao_Paulo · às 22h locais o dia ainda é o dia corrente, não o dia UTC seguinte · à meia-noite e meia local o dia já virou · dia seguinte e anterior cruzam a virada de mês … |
 | `src/test/goalBetShowcase.test.ts` | 5 | goalBetShowcase · V1: ignora mercados de outras campanhas e títulos comuns · V2: prioriza aberto sobre travado, apurado e rascunho · V3: desempata pelo travamento mais recente e é determinístico … |
 | `src/test/i18n.test.ts` | 5 | i18n translations · expõe pt-BR como locale padrão · cobre todos os locais suportados com nome e bandeira · mantém paridade das chaves top-level entre locais … |
 | `src/test/luckyWheelBudget.simulation.test.ts` | 5 | luckyWheelBudget · rejeita entradas hostis · aceita vírgula decimal e arredonda em 2 casas · mantém limites em 500 cenários aleatórios … |

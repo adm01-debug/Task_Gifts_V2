@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (182)",
+   "co-localizado (*.test) (183)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(auth): validar o ?redirect= e traduzir o erro do Supabase (#297)",
-   "fix(seguranca): validar o vídeo do YouTube antes de montar o iframe (#295)",
-   "perf: índice de busca estável, mobile sem salto de layout e rota sem blur (#294)",
-   "fix(mobile): tabela, abas, toast e sheet que estouram a tela do celular (#293)",
-   "feat(missoes): resgate pela RPC condicional, com fallback até a migration subir (#292)"
+   "fix(dashboard): contador das missoes diarias anda e usa o fuso de Sao Paulo (#301)",
+   "fix(a11y): contraste do verde de sucesso e dos placeholders (#299)",
+   "fix(a11y): anunciar carregamento e queda de conexão; PWA também no desktop (#298)",
+   "docs(agentes): CI, cobertura e migrations pendentes com o estado de hoje (#296)",
+   "fix(auth): validar o ?redirect= e traduzir o erro do Supabase (#297)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

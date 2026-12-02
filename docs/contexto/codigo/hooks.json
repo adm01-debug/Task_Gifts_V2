@@ -3454,7 +3454,7 @@
     "useSaveQuizScore",
     "useUserTodayScores"
    ],
-   "linhas": 63,
+   "linhas": 66,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

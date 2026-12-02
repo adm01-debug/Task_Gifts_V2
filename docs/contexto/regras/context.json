@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "67afbc3152a02b9601543fd6446aae58d50536b8",
+  "sha": "3e23bff846908cb18be2006f01af1f30e476e9a4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-02 17:13 UTC",
-  "files_total": 1688,
-  "code_files": 1572,
-  "code_lines": 289556
+  "generated_at": "2026-12-02 17:27 UTC",
+  "files_total": 1689,
+  "code_files": 1573,
+  "code_lines": 289656
  },
  "version": "1.3.2",
- "facts_hash": "77d368ae8e37e2ca",
+ "facts_hash": "35ff4e8f44571172",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,7 +201,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 612,
+   ".ts": 613,
    ".tsx": 596,
    ".sql": 330,
    ".mjs": 25,
@@ -49523,7 +49523,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 193
+    "deps_count": 194
    },
    {
     "path": "",
@@ -54922,7 +54922,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 444,
+   "lines": 452,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -54956,7 +54956,7 @@
   {
    "module": "src/components",
    "files": 474,
-   "lines": 81519,
+   "lines": 81526,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55189,7 +55189,7 @@
   {
    "module": "src/hooks",
    "files": 131,
-   "lines": 15088,
+   "lines": 15091,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -55397,7 +55397,7 @@
   {
    "module": "src/lib",
    "files": 110,
-   "lines": 22441,
+   "lines": 22454,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56115,8 +56115,8 @@
   },
   {
    "module": "src/test",
-   "files": 163,
-   "lines": 26697,
+   "files": 164,
+   "lines": 26766,
    "tables": [
     "kudos",
     "profiles"
@@ -56155,6 +56155,7 @@
     "src/utils"
    ],
    "file_list": [
+    "src/test/appAriaPwa.test.ts",
     "src/test/auction.simulation.test.ts",
     "src/test/auctionAdmin.simulation.test.ts",
     "src/test/auctionDelivery.simulation.test.ts",
@@ -56233,8 +56234,7 @@
     "src/test/luckyWheelBudgetWhatIf.simulation.test.ts",
     "src/test/luckyWheelComparisonAlerts.simulation.test.ts",
     "src/test/luckyWheelOdds.simulation.test.ts",
-    "src/test/luckyWheelPayout.simulation.test.ts",
-    "src/test/luckyWheelPayoutAlerts.simulation.test.ts"
+    "src/test/luckyWheelPayout.simulation.test.ts"
    ]
   },
   {
@@ -63350,6 +63350,10 @@
    {
     "file": "src/components/NotificationQuietHoursCard.tsx",
     "msg": "Nao foi possivel salvar a janela de silencio"
+   },
+   {
+    "file": "src/components/OfflineIndicator.tsx",
+    "msg": "\n          aria-live="
    },
    {
     "file": "src/components/OfflineIndicator.tsx",
@@ -86641,10 +86645,6 @@
     "line": "const timer = setTimeout(() => { setShowBurst(false); setParticles([]); onComplete?.(); }, 3000);"
    },
    {
-    "file": "src/components/DailyQuests.tsx",
-    "line": "return Math.floor((midnight.getTime() - now.getTime()) / (1000 * 60 * 60));"
-   },
-   {
     "file": "src/components/FlashSalesBanner.tsx",
     "line": "days: Math.floor(difference / (1000 * 60 * 60 * 24)),"
    },
@@ -88403,6 +88403,26 @@
    {
     "file": "src/components/shop/__tests__/RewardCardImage.test.tsx",
     "name": "cai no icone da categoria quando nao ha image_url"
+   },
+   {
+    "file": "src/test/appAriaPwa.test.ts",
+    "name": "avisos que o leitor de tela precisa ouvir"
+   },
+   {
+    "file": "src/test/appAriaPwa.test.ts",
+    "name": "a tela de carregamento de rota tem role e aria-live"
+   },
+   {
+    "file": "src/test/appAriaPwa.test.ts",
+    "name": "o banner de offline se anuncia sozinho"
+   },
+   {
+    "file": "src/test/appAriaPwa.test.ts",
+    "name": "instalação do PWA e aviso de rede no desktop"
+   },
+   {
+    "file": "src/test/appAriaPwa.test.ts",
+    "name": "NetworkStatusBar e PWAInstallPrompt não dependem mais de isMobile"
    },
    {
     "file": "src/test/auction.simulation.test.ts",
@@ -90654,6 +90674,14 @@
    },
    {
     "file": "src/test/contrasteTokens.test.ts",
+    "name": "texto do botão de sucesso tem 4,5:1 nos dois temas"
+   },
+   {
+    "file": "src/test/contrasteTokens.test.ts",
+    "name": "placeholder não usa opacidade reduzida (era 2,98:1 no claro)"
+   },
+   {
+    "file": "src/test/contrasteTokens.test.ts",
     "name": "os dois temas mantêm --ring alinhado ao --primary"
    },
    {
@@ -91071,6 +91099,26 @@
    {
     "file": "src/test/diaLocal.test.ts",
     "name": "início do dia leva o offset explícito, para não depender do fuso da conexão"
+   },
+   {
+    "file": "src/test/diaLocal.test.ts",
+    "name": "tempoAteViradaDoDia"
+   },
+   {
+    "file": "src/test/diaLocal.test.ts",
+    "name": "conta as horas que faltam para a virada em Sao Paulo, nao no fuso da maquina"
+   },
+   {
+    "file": "src/test/diaLocal.test.ts",
+    "name": "mostra minutos na ultima hora do dia"
+   },
+   {
+    "file": "src/test/diaLocal.test.ts",
+    "name": "nao congela: dois instantes diferentes dao resultados diferentes"
+   },
+   {
+    "file": "src/test/diaLocal.test.ts",
+    "name": "nao devolve valor negativo"
    },
    {
     "file": "src/test/edgeAvailability.test.ts",
@@ -130867,7 +130915,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 348,
+   "lines": 356,
    "exports": [
     "default App"
    ],
@@ -132151,13 +132199,10 @@
   },
   "src/components/DailyQuests.tsx": {
    "path": "src/components/DailyQuests.tsx",
-   "lines": 240,
+   "lines": 243,
    "exports": [
     "const DailyQuestsLazy",
     "const DailyQuests"
-   ],
-   "temporal": [
-    "return Math.floor((midnight.getTime() - now.getTime()) / (1000 * 60 * 60));"
    ],
    "percents": [
     "transition={{ delay: 0.1 + i * 0.05 }}"
@@ -132703,11 +132748,12 @@
   },
   "src/components/OfflineIndicator.tsx": {
    "path": "src/components/OfflineIndicator.tsx",
-   "lines": 116,
+   "lines": 120,
    "exports": [
     "function OfflineIndicator"
    ],
    "errors": [
+    "\n          aria-live=",
     "Ainda sem conexão. Tente novamente.",
     "Você está offline. Alguns recursos podem estar limitados."
    ],
@@ -141896,7 +141942,7 @@
   },
   "src/hooks/useQuizScores.ts": {
    "path": "src/hooks/useQuizScores.ts",
-   "lines": 63,
+   "lines": 66,
    "exports": [
     "function useDailyQuizRanking",
     "function useUserTodayScores",
@@ -144544,12 +144590,13 @@
   },
   "src/lib/diaLocal.ts": {
    "path": "src/lib/diaLocal.ts",
-   "lines": 32,
+   "lines": 45,
    "exports": [
     "function diaLocal",
     "function diaSeguinte",
     "function diaAnterior",
-    "function inicioDoDia"
+    "function inicioDoDia",
+    "function tempoAteViradaDoDia"
    ],
    "doc": "Dia-calendário em America/Sao_Paulo. O app roda num fuso UTC-3 e o banco guarda timestamptz em UTC. Calcular o dia com `new Date().toISOString().split(\"T\")[0]` entrega o dia UTC: das 21h às 24h locais isso já é o dia seguinte, então \"hoje\" fica errado por 3 horas todo dia.",
    "temporal": [
@@ -158634,6 +158681,21 @@
     }
    ]
   },
+  "src/test/appAriaPwa.test.ts": {
+   "path": "src/test/appAriaPwa.test.ts",
+   "lines": 35,
+   "is_test": true,
+   "errors": [
+    "/);\n    expect(offline).toMatch(/aria-live="
+   ],
+   "tests": [
+    "avisos que o leitor de tela precisa ouvir",
+    "a tela de carregamento de rota tem role e aria-live",
+    "o banner de offline se anuncia sozinho",
+    "instalação do PWA e aviso de rede no desktop",
+    "NetworkStatusBar e PWAInstallPrompt não dependem mais de isMobile"
+   ]
+  },
   "src/test/auction.simulation.test.ts": {
    "path": "src/test/auction.simulation.test.ts",
    "lines": 155,
@@ -159558,7 +159620,7 @@
   },
   "src/test/contrasteTokens.test.ts": {
    "path": "src/test/contrasteTokens.test.ts",
-   "lines": 59,
+   "lines": 70,
    "is_test": true,
    "tests": [
     "contraste dos tokens de cor (WCAG 2.2 AA)",
@@ -159567,6 +159629,8 @@
     "tema escuro: botão primário usa texto da cor de background e tem 4,5:1",
     "tema escuro: os três stops do gradiente hero passam com texto escuro",
     "tema escuro: text-primary (links) tem 4,5:1 sobre background e card",
+    "texto do botão de sucesso tem 4,5:1 nos dois temas",
+    "placeholder não usa opacidade reduzida (era 2,98:1 no claro)",
     "os dois temas mantêm --ring alinhado ao --primary"
    ]
   },
@@ -159724,14 +159788,19 @@
   },
   "src/test/diaLocal.test.ts": {
    "path": "src/test/diaLocal.test.ts",
-   "lines": 33,
+   "lines": 56,
    "is_test": true,
    "tests": [
     "dia local em America/Sao_Paulo",
     "às 22h locais o dia ainda é o dia corrente, não o dia UTC seguinte",
     "à meia-noite e meia local o dia já virou",
     "dia seguinte e anterior cruzam a virada de mês",
-    "início do dia leva o offset explícito, para não depender do fuso da conexão"
+    "início do dia leva o offset explícito, para não depender do fuso da conexão",
+    "tempoAteViradaDoDia",
+    "conta as horas que faltam para a virada em Sao Paulo, nao no fuso da maquina",
+    "mostra minutos na ultima hora do dia",
+    "nao congela: dois instantes diferentes dao resultados diferentes",
+    "nao devolve valor negativo"
    ]
   },
   "src/test/edgeAvailability.test.ts": {
@@ -167707,10 +167776,53 @@
   }
  },
  "git": {
-  "sha": "67afbc3152a02b9601543fd6446aae58d50536b8",
+  "sha": "3e23bff846908cb18be2006f01af1f30e476e9a4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "3e23bff",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(dashboard): contador das missoes diarias anda e usa o fuso de Sao Paulo (#301)",
+    "files": [
+     "src/components/DailyQuests.tsx",
+     "src/hooks/useQuizScores.ts",
+     "src/lib/diaLocal.ts",
+     "src/test/diaLocal.test.ts"
+    ]
+   },
+   {
+    "sha": "2ffa350",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): contraste do verde de sucesso e dos placeholders (#299)",
+    "files": [
+     "src/index.css",
+     "src/test/contrasteTokens.test.ts"
+    ]
+   },
+   {
+    "sha": "9b41c37",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): anunciar carregamento e queda de conexão; PWA também no desktop (#298)",
+    "files": [
+     "src/App.tsx",
+     "src/components/OfflineIndicator.tsx",
+     "src/test/appAriaPwa.test.ts"
+    ]
+   },
+   {
+    "sha": "fcfd294",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): CI, cobertura e migrations pendentes com o estado de hoje (#296)",
+    "files": [
+     "docs/agentes/banco.md",
+     "docs/agentes/github-ci.md"
+    ]
+   },
    {
     "sha": "67afbc3",
     "date": "2026-12-02",
@@ -168014,91 +168126,27 @@
     "files": [
      "docs/planos/PLANO-200-ETAPAS-UX-NAVEGACAO.md"
     ]
-   },
-   {
-    "sha": "fcae4a7",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(query): invalidações que não casavam com nenhuma query (#270)",
-    "files": [
-     "src/hooks/useAdminUsers.ts",
-     "src/hooks/useAuctions.ts",
-     "src/hooks/useAutoChallenges.ts",
-     "src/hooks/useBingo.ts",
-     "src/hooks/useBoardTrail.ts",
-     "src/hooks/useDailyWager.ts",
-     "src/hooks/useDepartmentWars.ts",
-     "src/hooks/useLightningQuiz.ts",
-     "src/hooks/useMemoryGame.ts",
-     "src/hooks/useOnboarding.ts",
-     "src/hooks/usePredictionMarkets.ts",
-     "src/hooks/useScratchCards.ts",
-     "src/hooks/useSeasonalEvents.ts",
-     "src/hooks/useSequenceGame.ts",
-     "src/hooks/useTournaments.ts",
-     "src/hooks/useTradingCards.ts",
-     "src/pages/RateLimitDashboard.tsx",
-     "src/pages/SecurityDashboard.tsx",
-     "src/test/queryKeysInvalidacao.test.ts"
-    ]
-   },
-   {
-    "sha": "98443de",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(edge): 404 de negócio não desabilita a função e sem retry que duplica efeito (#269)",
-    "files": [
-     "src/components/Providers.tsx",
-     "src/hooks/useAuth.tsx",
-     "src/lib/edgeErrors.ts",
-     "src/lib/requestId.ts",
-     "src/test/edgeErrors.simulation.test.ts"
-    ]
-   },
-   {
-    "sha": "5a02382",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(ux): estado de erro, double-submit e confirmação em ações destrutivas (#267)",
-    "files": [
-     "src/components/NotificationCenter.tsx",
-     "src/components/PeerRecognition.tsx",
-     "src/components/shop/PurchaseHistory.tsx",
-     "src/hooks/useNotifications.ts",
-     "src/pages/Checkins.tsx",
-     "src/pages/Profile.tsx",
-     "src/pages/Shop.tsx"
-    ]
-   },
-   {
-    "sha": "6b3ae6a",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): landmark do skip-link, rótulo e foco nos campos de login (#268)",
-    "files": [
-     "src/components/StatsGrid.tsx",
-     "src/components/auth/AuthFormContent.tsx",
-     "src/components/navigation/PageShell.tsx",
-     "src/components/social/ActivityItem.tsx",
-     "src/components/ui/card.tsx",
-     "src/pages/ForgotPassword.tsx",
-     "src/pages/Index.tsx",
-     "src/pages/ResetPassword.tsx",
-     "src/pages/SocialFeed.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/pages/Index.tsx",
-    3
-   ],
-   [
-    "src/pages/Auth.tsx",
+    "src/lib/diaLocal.ts",
     2
    ],
    [
-    "src/pages/SecurityDashboard.tsx",
+    "src/test/diaLocal.test.ts",
+    2
+   ],
+   [
+    "src/index.css",
+    2
+   ],
+   [
+    "src/App.tsx",
+    2
+   ],
+   [
+    "src/pages/Auth.tsx",
     2
    ],
    [
@@ -168114,32 +168162,40 @@
     2
    ],
    [
+    "src/pages/Index.tsx",
+    2
+   ],
+   [
     "index.html",
     2
    ],
    [
-    "src/components/Providers.tsx",
-    2
+    "src/components/DailyQuests.tsx",
+    1
    ],
    [
-    "src/hooks/useAdminUsers.ts",
-    2
+    "src/hooks/useQuizScores.ts",
+    1
    ],
    [
-    "src/hooks/useAutoChallenges.ts",
-    2
+    "src/test/contrasteTokens.test.ts",
+    1
    ],
    [
-    "src/hooks/useNotifications.ts",
-    2
+    "src/components/OfflineIndicator.tsx",
+    1
    ],
    [
-    "src/hooks/useOnboarding.ts",
-    2
+    "src/test/appAriaPwa.test.ts",
+    1
    ],
    [
-    "src/hooks/useSeasonalEvents.ts",
-    2
+    "docs/agentes/banco.md",
+    1
+   ],
+   [
+    "docs/agentes/github-ci.md",
+    1
    ],
    [
     "src/lib/redirecionamentoSeguro.ts",
@@ -168151,22 +168207,6 @@
    ],
    [
     "src/components/TeamChallenges.tsx",
-    1
-   ],
-   [
-    "src/components/lms/ModuleViewer.tsx",
-    1
-   ],
-   [
-    "src/test/youtubeEmbed.test.ts",
-    1
-   ],
-   [
-    "src/components/navigation/PageTransition.tsx",
-    1
-   ],
-   [
-    "src/hooks/use-mobile.tsx",
     1
    ]
   ]

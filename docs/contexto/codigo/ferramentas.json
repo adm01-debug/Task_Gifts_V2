@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1206)",
+   "TypeScript (1207)",
    "SQL (330)",
    "Markdown (61)",
    "JavaScript (26)",
@@ -803,7 +803,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 19
+    "ocorrencias": 21
    },
    {
     "papel": "admin",
@@ -818,16 +818,16 @@
     "ocorrencias": 8
    },
    {
+    "papel": "status",
+    "ocorrencias": 7
+   },
+   {
     "papel": "button",
     "ocorrencias": 6
    },
    {
     "papel": "system",
     "ocorrencias": 6
-   },
-   {
-    "papel": "status",
-    "ocorrencias": 5
    },
    {
     "papel": "assistant",
