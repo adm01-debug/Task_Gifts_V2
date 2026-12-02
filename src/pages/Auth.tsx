@@ -11,6 +11,7 @@ import { isFunctionDeployed } from "@/lib/edgeAvailability";
 import { logger } from "@/services/loggingService";
 
 import { twoFactorService } from "@/services/twoFactorService";
+import { aguardandoSegundoFator, iniciarVerificacao, limparPendencia, loginPendente, marcarPendente } from "@/lib/pendingTwoFactor";
 import { lovable } from "@/integrations/lovable/index";
 import { loginSchema, signupSchema, checkPasswordLeaked } from "@/lib/authValidations";
 import { IpCheckingScreen, IpBlockedScreen, AuthLoadingScreen } from "@/components/auth/AuthScreens";
@@ -102,8 +103,23 @@ const Auth = () => {
     checkIpAccess();
   }, []);
 
+  // Retoma a tela do segundo fator quando o Auth remonta no meio do fluxo
+  // (o signOut do login pendente derruba a sessão e faz o App remontar /auth).
   useEffect(() => {
-    if (!authLoading && user) {
+    const pendente = loginPendente();
+    if (pendente) {
+      setPendingUserId(pendente.userId);
+      setEmail(pendente.email);
+      setPassword(pendente.senha);
+      setView("2fa-verify");
+    }
+  }, []);
+
+  useEffect(() => {
+    // Enquanto o segundo fator não foi resolvido, a sessão recém-criada não
+    // vale como login: redirecionar aqui jogaria o usuário para dentro do app
+    // sem o código.
+    if (!authLoading && user && !aguardandoSegundoFator()) {
       const redirect = new URLSearchParams(window.location.search).get("redirect") || "/";
       navigate(redirect, { replace: true });
     }
@@ -112,7 +128,7 @@ const Auth = () => {
   // Gate screens
   if (isCheckingIp) return <IpCheckingScreen />;
   if (isIpAllowed === false) return <IpBlockedScreen ipInfo={ipInfo} onRetry={checkIpAccess} />;
-  if (authLoading || user) return <AuthLoadingScreen />;
+  if (authLoading || (user && !aguardandoSegundoFator())) return <AuthLoadingScreen />;
 
   const validateForm = () => {
     const newErrors: typeof errors = {};
@@ -147,6 +163,9 @@ const Auth = () => {
     setLoading(true);
     try {
       if (view === "login") {
+        // Antes do login: a sessão nasce em signInWithPassword e, sem esta
+        // marca, o guard de App.tsx navega para "/" antes de sabermos se há 2FA.
+        iniciarVerificacao();
         const { error, data } = await supabase.auth.signInWithPassword({ email, password });
         if (error) {
           const lr = await logFailedAttempt(error.message);
@@ -155,14 +174,19 @@ const Auth = () => {
             else if (lr && lr.failed_attempts >= 3) toast.error(`Credenciais incorretas. ${5 - lr.failed_attempts} tentativa(s).`);
             else toast.error("Email ou senha incorretos");
           } else toast.error(error.message);
+          limparPendencia();
         } else if (data.user) {
           await resetAttempts();
           const is2FA = await twoFactorService.isTwoFactorEnabled(data.user.id);
           if (is2FA) {
-            await supabase.auth.signOut();
+            // Marcar ANTES do signOut: o remonte do Auth lê daqui para voltar
+            // à tela do código em vez de começar do formulário de senha.
+            marcarPendente({ userId: data.user.id, email, senha: password });
             setPendingUserId(data.user.id);
             setView("2fa-verify");
+            await supabase.auth.signOut();
           } else {
+            limparPendencia();
             toast.success("Bem-vindo de volta! 🎮");
             navigate("/");
           }
@@ -202,6 +226,7 @@ const Auth = () => {
     try {
       const isValid = await twoFactorService.verifyToken(pendingUserId, code);
       if (isValid) {
+        limparPendencia();
         const { error } = await signIn(email, password);
         if (error) { toast.error("Erro ao finalizar login"); return false; }
         toast.success("Bem-vindo de volta! 🎮");
@@ -217,7 +242,12 @@ const Auth = () => {
     }
   };
 
-  const handleCancel2FA = () => { setPendingUserId(null); setView("login"); setPassword(""); };
+  const handleCancel2FA = () => {
+    limparPendencia();
+    setPendingUserId(null);
+    setView("login");
+    setPassword("");
+  };
 
   const handleGoogleLogin = async () => {
     setGoogleLoading(true);
