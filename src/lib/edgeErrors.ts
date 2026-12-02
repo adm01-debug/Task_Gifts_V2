@@ -31,6 +31,8 @@ export interface EdgeErrorPayload {
   error?: unknown;
   message?: unknown;
   retryAfter?: unknown;
+  /** Código do gateway do Supabase (ex.: "NOT_FOUND" quando a função não existe). */
+  code?: unknown;
 }
 
 export interface EdgeErrorInfo {
@@ -49,6 +51,13 @@ export interface EdgeErrorInfo {
   message: string;
   /** Indica se faz sentido oferecer "Tentar novamente" imediatamente. */
   retryable: boolean;
+  /**
+   * Só em 404: `true` quando o gateway respondeu que a FUNÇÃO não existe
+   * (`{"code":"NOT_FOUND"}`), e não quando o handler devolveu 404 de negócio
+   * ("assinatura não encontrada"). Um 404 de negócio não pode desabilitar a
+   * função inteira para o resto da sessão.
+   */
+  functionMissing?: boolean;
 }
 
 const DEFAULT_RETRY_AFTER = 60;
@@ -166,6 +175,7 @@ export function classifyEdgeError(
       retryAfterSeconds: null,
       message: payloadMessage ?? "Recurso não encontrado.",
       retryable: false,
+      functionMissing: payload?.code === "NOT_FOUND" && payload?.error === undefined,
     };
   }
 

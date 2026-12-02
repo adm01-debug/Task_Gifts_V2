@@ -206,3 +206,17 @@ describe("código do corpo preservado (401/429 trocam a mensagem)", () => {
     expect(pickPayloadCode({ error: "mfa_obrigatorio" })).toBe("mfa_obrigatorio");
   });
 });
+
+describe("404 do gateway x 404 de negócio", () => {
+  it("marca functionMissing só quando o gateway diz que a função não existe", () => {
+    const gateway = classifyEdgeError(404, { code: "NOT_FOUND", message: "Requested function was not found" });
+    expect(gateway.functionMissing).toBe(true);
+  });
+
+  it("não marca functionMissing em 404 devolvido pelo handler", () => {
+    const negocio = classifyEdgeError(404, { error: "assinatura_nao_encontrada", message: "Assinatura não encontrada" });
+    expect(negocio.functionMissing).toBeFalsy();
+    const semCorpo = classifyEdgeError(404, null);
+    expect(semCorpo.functionMissing).toBeFalsy();
+  });
+});

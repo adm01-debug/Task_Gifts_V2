@@ -21,6 +21,16 @@ const queryClient = new QueryClient({
       staleTime: 1000 * 60 * 5,
       gcTime: 1000 * 60 * 30,
       refetchOnWindowFocus: false,
+      // O default do TanStack Query é 3 tentativas para QUALQUER erro: sessão
+      // expirada, RLS negando (42501) ou linha inexistente (PGRST116) viravam
+      // 4 requisições e 3x o tempo até a tela mostrar o erro.
+      retry: (tentativas, erro) => {
+        const codigo = (erro as { code?: string } | null)?.code ?? "";
+        const status = (erro as { status?: number } | null)?.status ?? 0;
+        if (["42501", "PGRST301", "PGRST116", "23505"].includes(codigo)) return false;
+        if ([400, 401, 403, 404, 409, 422, 429].includes(status)) return false;
+        return tentativas < 2;
+      },
     },
   },
 });
