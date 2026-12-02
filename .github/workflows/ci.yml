@@ -6,6 +6,16 @@ on:
   pull_request:
     branches: [main, master]
 
+# Era o unico workflow do repo sem isto (automation-local, contexto,
+# dependency-review e deploy-edge-functions ja tinham). Sem concurrency, cada
+# push na main abria um CI novo sem cancelar o anterior: em 02/12/2026 havia 7
+# runs de CI da main enfileirados ao mesmo tempo, travando os checks das PRs
+# por mais de 20 minutos. Cancelar o run superado nao perde cobertura: o commit
+# mais novo da main contem a arvore dos anteriores.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   quality:
     runs-on: ubuntu-latest
