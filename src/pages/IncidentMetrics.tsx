@@ -233,7 +233,10 @@ export default function IncidentMetrics() {
           ) : filtered.length === 0 ? (
             <div className="text-sm text-muted-foreground py-6 text-center">Sem incidentes no período.</div>
           ) : (
-            <table className="w-full text-sm">
+            /* Sem o wrapper, a tabela empurra a largura da página inteira no
+               celular e o usuário rola o layout todo para ver a última coluna. */
+            <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px] text-sm">
               <thead className="text-xs text-muted-foreground border-b">
                 <tr>
                   <th className="text-left py-2 px-2">Semana</th>
@@ -281,6 +284,7 @@ export default function IncidentMetrics() {
                 ))}
               </tbody>
             </table>
+            </div>
           )}
         </CardContent>
       </Card>
