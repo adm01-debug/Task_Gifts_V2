@@ -6,8 +6,15 @@ const MOBILE_BREAKPOINT = 768;
  * useIsMobile - Detects if viewport is mobile size
  * Returns object with isMobile and isHydrated to prevent layout shift
  */
+/** Valor já no primeiro render: sem isso o app desenha a versão desktop e
+ *  troca de layout logo depois, o que no celular é um salto visível. */
+function telaEstreita(): boolean {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`).matches;
+}
+
 export function useIsMobile() {
-  const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined);
+  const [isMobile, setIsMobile] = React.useState<boolean>(telaEstreita);
 
   React.useEffect(() => {
     const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`);
@@ -19,7 +26,7 @@ export function useIsMobile() {
     return () => mql.removeEventListener("change", onChange);
   }, []);
 
-  return !!isMobile;
+  return isMobile;
 }
 
 /**
@@ -27,7 +34,7 @@ export function useIsMobile() {
  * Use this when you need to prevent layout shift / FOUC
  */
 export function useIsMobileWithHydration() {
-  const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined);
+  const [isMobile, setIsMobile] = React.useState<boolean>(telaEstreita);
   const [isHydrated, setIsHydrated] = React.useState(false);
 
   React.useEffect(() => {
@@ -41,8 +48,8 @@ export function useIsMobileWithHydration() {
     return () => mql.removeEventListener("change", onChange);
   }, []);
 
-  return { 
-    isMobile: !!isMobile, 
-    isHydrated 
+  return {
+    isMobile,
+    isHydrated,
   };
 }

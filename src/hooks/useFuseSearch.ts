@@ -96,16 +96,23 @@ export function useFuseSearch<T>(
 ): FuseSearchResult<T>[] {
   const { minChars = 1, limit = 50, ...fuseOptions } = options || {};
 
-  // Create Fuse instance with memoization
+  // Os chamadores passam `keys` e `fuseOptions` como literais novos a cada
+  // render ({ ...SEARCH_PRESETS.loose, limit: 20 }), então as deps mudavam
+  // sempre e o índice do Fuse era reconstruído a CADA tecla digitada — em
+  // listas grandes (UsersManager usa limit 100) isso trava a digitação.
+  // Assinatura estável: só muda quando o conteúdo muda de verdade.
+  const assinatura = JSON.stringify({ keys, fuseOptions });
+
   const fuse = useMemo(() => {
     if (!items || items.length === 0) return null;
-    
+
     return new Fuse(items, {
       ...DEFAULT_OPTIONS,
       ...fuseOptions,
       keys,
     });
-  }, [items, keys, fuseOptions]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items, assinatura]);
 
   // Perform search with memoization
   const results = useMemo(() => {
