@@ -22,6 +22,54 @@ export function useKudosBadges() {
   });
 }
 
+/**
+ * Uma assinatura de kudos por usuário, compartilhada entre as montagens do
+ * hook. Guarda os callbacks de cada montagem e derruba o canal quando a última
+ * sai. Sem isso, cada componente que usa useRecentKudos abria o próprio canal
+ * e o mesmo INSERT chegava N vezes (N toasts).
+ */
+type OuvinteKudos = { invalidar: () => void; avisar: () => void };
+const assinantesKudos = new Map<string, { canal: ReturnType<typeof supabase.channel>; ouvintes: Set<OuvinteKudos> }>();
+
+function assinaturaDeKudos(userId: string, invalidar: () => void, avisar: () => void): () => void {
+  const ouvinte: OuvinteKudos = { invalidar, avisar };
+  let registro = assinantesKudos.get(userId);
+
+  if (!registro) {
+    const ouvintes = new Set<OuvinteKudos>();
+    const canal = supabase
+      .channel(`kudos:${userId}`)
+      // Sem filtro: o feed precisa saber de qualquer kudos novo para atualizar.
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "kudos" }, () => {
+        ouvintes.forEach((o) => o.invalidar());
+      })
+      // Com filtro: só o kudos destinado a este usuário dispara o aviso.
+      .on(
+        "postgres_changes",
+        { event: "INSERT", schema: "public", table: "kudos", filter: `to_user_id=eq.${userId}` },
+        () => {
+          const [primeiro] = [...ouvintes];
+          primeiro?.avisar();
+        },
+      )
+      .subscribe();
+    registro = { canal, ouvintes };
+    assinantesKudos.set(userId, registro);
+  }
+
+  registro.ouvintes.add(ouvinte);
+
+  return () => {
+    const atual = assinantesKudos.get(userId);
+    if (!atual) return;
+    atual.ouvintes.delete(ouvinte);
+    if (atual.ouvintes.size === 0) {
+      supabase.removeChannel(atual.canal);
+      assinantesKudos.delete(userId);
+    }
+  };
+}
+
 export function useRecentKudos(limit = 20) {
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -31,35 +79,20 @@ export function useRecentKudos(limit = 20) {
   useEffect(() => {
     if (!user?.id) return;
 
-    const channel = supabase
-      .channel("kudos-realtime")
-      .on(
-        "postgres_changes",
-        {
-          event: "INSERT",
-          schema: "public",
-          table: "kudos",
-        },
-        (payload) => {
-          // Invalidate queries to refetch with new data
-          queryClient.invalidateQueries({ queryKey: kudosKeys.recent(limit) });
-          
-          // If this kudos is for the current user, show a toast
-          const newKudos = payload.new as { to_user_id: string };
-          if (newKudos.to_user_id === user.id) {
-            toast({
-              title: "🎉 Você recebeu um reconhecimento!",
-              description: "Alguém te reconheceu pelo seu trabalho!",
-            });
-          }
-        }
-      )
-      .subscribe();
+    // O canal é compartilhado por referência: useRecentKudos é montado em mais
+    // de um componente (feed e ranking) e, com uma assinatura por montagem, o
+    // mesmo kudos gerava dois toasts "você recebeu um reconhecimento".
+    const assinar = assinaturaDeKudos(user.id, () => {
+      queryClient.invalidateQueries({ queryKey: kudosKeys.all });
+    }, () => {
+      toast({
+        title: "🎉 Você recebeu um reconhecimento!",
+        description: "Alguém te reconheceu pelo seu trabalho!",
+      });
+    });
 
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, [user?.id, queryClient, limit, toast]);
+    return assinar;
+  }, [user?.id, queryClient, toast]);
 
   return useQuery({
     queryKey: kudosKeys.recent(limit),
@@ -130,3 +163,6 @@ export function useDeleteKudos() {
     },
   });
 }
+
+/** Exposto só para teste: a assinatura compartilhada não tem outro acesso. */
+export const __testing = { assinaturaDeKudos };
