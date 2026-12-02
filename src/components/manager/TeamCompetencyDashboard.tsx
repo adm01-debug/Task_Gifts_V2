@@ -18,7 +18,7 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { competencyService, CompetencyData } from "@/services/competencyService";
 import { profilesService } from "@/services/profilesService";
-import { useAuth } from "@/hooks/useAuth";
+import { invokeEdgeSafe } from "@/lib/requestId";
 import { CompetencyRecommendationsDialog, type RecommendationsResponse } from "./CompetencyRecommendationsDialog";
 
 interface TeamMemberCompetency {
@@ -34,7 +34,6 @@ const COMPETENCY_COLORS: Record<string, string> = {
 const getCompetencyColor = (area: string) => COMPETENCY_COLORS[area] || "hsl(var(--muted-foreground))";
 
 export function TeamCompetencyDashboard() {
-  const { session } = useAuth();
   const [expandedMembers, setExpandedMembers] = useState<Set<string>>(new Set());
   const [showRecommendations, setShowRecommendations] = useState(false);
   const [selectedMemberForRecs, setSelectedMemberForRecs] = useState<TeamMemberCompetency | null>(null);
@@ -67,12 +66,17 @@ export function TeamCompetencyDashboard() {
 
   const recommendationsMutation = useMutation({
     mutationFn: async (userId: string) => {
-      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/trail-recommendations`, {
-        method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${session?.access_token}` },
-        body: JSON.stringify({ userId }),
+      // Era um fetch direto com `Bearer ${session?.access_token}`: com a sessão
+      // ainda carregando ou expirada, ia "Bearer undefined" e a edge devolvia
+      // 401, que caía no erro genérico "Erro ao buscar recomendações".
+      // invokeEdgeSafe renova/usa o token do cliente, respeita a allowlist de
+      // funções deployadas e traduz 401/429/402 em mensagem PT-BR.
+      const { data, error } = await invokeEdgeSafe<RecommendationsResponse>("trail-recommendations", {
+        body: { userId },
       });
-      if (!response.ok) { if (response.status === 429) throw new Error("Limite de requisições excedido."); if (response.status === 402) throw new Error("Créditos insuficientes."); throw new Error("Erro ao buscar recomendações"); }
-      return response.json() as Promise<RecommendationsResponse>;
+      if (error) throw new Error(error.message);
+      if (!data) throw new Error("A IA não devolveu recomendações.");
+      return data;
     },
     onSuccess: (data) => { setRecommendations(data); setShowRecommendations(true); },
     onError: (error) => { toast.error(error instanceof Error ? error.message : "Erro ao buscar recomendações"); },

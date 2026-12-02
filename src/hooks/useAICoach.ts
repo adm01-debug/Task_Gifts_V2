@@ -6,6 +6,7 @@ import { usePublishedTrails, useUserEnrollments } from "./useTrails";
 import { aiCoachService } from "@/services/aiCoachService";
 import { logger } from "@/services/loggingService";
 import { newRequestId } from "@/lib/requestId";
+import { supabase } from "@/integrations/supabase/client";
 import {
   isFunctionDeployed,
   isEdgeSkillsDisabled,
@@ -20,6 +21,17 @@ interface Message {
 }
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-coach`;
+
+/**
+ * Token do momento da chamada. O access_token guardado no estado do
+ * AuthProvider pode estar expirado (ou ainda nulo logo após o load) e virava
+ * "Bearer undefined" no header: a edge respondia 401 e a tela mostrava isso
+ * como erro do coach. getSession() devolve o token atual, renovando se preciso.
+ */
+async function tokenAtual(): Promise<string | null> {
+  const { data } = await supabase.auth.getSession();
+  return data.session?.access_token ?? null;
+}
 
 // Gate consistente com o resto do app (ver invokeEdgeSafe): se o ai-coach nao
 // estiver deployado/desabilitado/indisponivel, nao dispara chamada de rede.
@@ -72,11 +84,13 @@ export function useAICoach() {
 
     try {
       const requestId = newRequestId();
+      const token = await tokenAtual();
+      if (!token) return;
       const resp = await fetch(CHAT_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${session?.access_token}`,
+          Authorization: `Bearer ${token}`,
           "x-request-id": requestId,
         },
         body: JSON.stringify({ 
@@ -103,6 +117,11 @@ export function useAICoach() {
     const generation = ++generationRef.current;
 
     const userMsg: Message = { role: "user", content: input };
+    // Tamanho antes do envio: o rollback do catch precisa voltar exatamente a
+    // este ponto. slice(0, -1) removia só a última mensagem, então, se o stream
+    // falhasse depois de começar, sobrava a pergunta sem resposta (ou a resposta
+    // parcial sem a pergunta).
+    const tamanhoAntes = messages.length;
     setMessages(prev => [...prev, userMsg]);
     setIsLoading(true);
     setError(null);
@@ -153,11 +172,13 @@ export function useAICoach() {
       } : undefined;
 
       const requestId = newRequestId();
+      const token = await tokenAtual();
+      if (!token) throw new Error("Sessão expirada. Entre novamente para falar com o coach.");
       const resp = await fetch(CHAT_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${session?.access_token}`,
+          Authorization: `Bearer ${token}`,
           "x-request-id": requestId,
         },
         body: JSON.stringify({ 
@@ -250,8 +271,8 @@ export function useAICoach() {
     } catch (e) {
       logger.apiError("sendMessage", e, "AI Coach");
       setError(e instanceof Error ? e.message : "Erro ao enviar mensagem");
-      // Remove the user message if there was an error
-      setMessages(prev => prev.slice(0, -1));
+      // Desfaz a pergunta e qualquer resposta parcial do stream que falhou.
+      setMessages(prev => prev.slice(0, tamanhoAntes));
     } finally {
       setIsLoading(false);
     }
