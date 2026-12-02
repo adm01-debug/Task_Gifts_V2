@@ -84,6 +84,10 @@ export default defineConfig(() => ({
         ],
       },
       workbox: {
+        // Os handlers de push vivem no SW do PWA: um escopo aceita um único
+        // script ativo, então registrar um SW de push à parte em "/" seria
+        // desfeito pelo registerSW.js no próximo carregamento.
+        importScripts: ["/push-handlers.js"],
         navigateFallbackDenylist: [/^\/~oauth/],
         // Margem acima do default (2 MiB) para que chunks legítimos de libs
         // (vendor/radix) não fiquem fora do precache do service worker.

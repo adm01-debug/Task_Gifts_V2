@@ -1,7 +1,7 @@
-// Dedicated Web Push service worker (messaging only — no app-shell caching).
-self.addEventListener("install", () => self.skipWaiting());
-self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
-
+// Handlers de Web Push importados pelo service worker do PWA (workbox.importScripts
+// em vite.config.ts). Não registre este arquivo como service worker: um escopo
+// aceita um único script ativo e o registerSW.js do vite-plugin-pwa devolve o
+// escopo "/" ao sw.js a cada carregamento de página.
 self.addEventListener("push", (event) => {
   let payload = { title: "Task Gifts", message: "Você tem uma nova notificação." };
   try {

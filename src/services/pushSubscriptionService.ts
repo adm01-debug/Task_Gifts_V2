@@ -41,7 +41,6 @@ async function recordSyncEvent(params: {
   }
 }
 
-const SW_URL = "/push-sw.js";
 
 function isPreviewHost(): boolean {
   if (typeof window === "undefined") return true;
@@ -79,8 +78,10 @@ export const pushSubscriptionService = {
     const publicKey = await this.getPublicKey();
     if (!publicKey) return { ok: false, reason: "vapid_not_configured" };
 
-    const registration = await navigator.serviceWorker.register(SW_URL, { scope: "/" });
-    await navigator.serviceWorker.ready;
+    // O SW do PWA (vite-plugin-pwa) é o único registrado em "/" e importa
+    // /push-handlers.js; registrar outro script aqui seria substituído no
+    // próximo carregamento pelo registerSW.js.
+    const registration = await navigator.serviceWorker.ready;
 
     let sub = await registration.pushManager.getSubscription();
     if (!sub) {
@@ -159,7 +160,7 @@ export const pushSubscriptionService = {
   } | null> {
     try {
       if (!this.isSupported()) return null;
-      const reg = await navigator.serviceWorker.getRegistration(SW_URL);
+      const reg = await navigator.serviceWorker.getRegistration("/");
       const sub = await reg?.pushManager.getSubscription();
       if (!sub?.endpoint) return null;
       const { data: { user } } = await supabase.auth.getUser();
@@ -233,7 +234,7 @@ export const pushSubscriptionService = {
   async getCurrentEndpoint(): Promise<string | null> {
     try {
       if (!this.isSupported()) return null;
-      const reg = await navigator.serviceWorker.getRegistration(SW_URL);
+      const reg = await navigator.serviceWorker.getRegistration("/");
       const sub = await reg?.pushManager.getSubscription();
       return sub?.endpoint ?? null;
     } catch {
@@ -328,7 +329,7 @@ export const pushSubscriptionService = {
         // Melhor esforço: se o navegador não soltar a inscrição, o servidor
         // já parou de enviar porque a linha está com disabled_at preenchido.
         try {
-          const reg = await navigator.serviceWorker.getRegistration(SW_URL);
+          const reg = await navigator.serviceWorker.getRegistration("/");
           const sub = await reg?.pushManager.getSubscription();
           await sub?.unsubscribe();
         } catch (err) {
@@ -406,7 +407,7 @@ export const pushSubscriptionService = {
   async unsubscribe(): Promise<boolean> {
     if (!("serviceWorker" in navigator)) return false;
     try {
-      const reg = await navigator.serviceWorker.getRegistration(SW_URL);
+      const reg = await navigator.serviceWorker.getRegistration("/");
       const sub = await reg?.pushManager.getSubscription();
       if (sub) {
         const endpoint = sub.endpoint;
@@ -449,7 +450,7 @@ export const pushSubscriptionService = {
 
   async isSubscribed(): Promise<boolean> {
     if (!this.isSupported()) return false;
-    const reg = await navigator.serviceWorker.getRegistration(SW_URL);
+    const reg = await navigator.serviceWorker.getRegistration("/");
     const sub = await reg?.pushManager.getSubscription();
     return !!sub;
   },
