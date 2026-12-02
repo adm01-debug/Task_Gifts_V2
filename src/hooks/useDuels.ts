@@ -18,19 +18,26 @@ export function useUserDuels(userId: string | undefined) {
   useEffect(() => {
     if (!userId) return;
 
+    const invalidar = () => {
+      queryClient.invalidateQueries({ queryKey: duelKeys.user(userId) });
+      queryClient.invalidateQueries({ queryKey: duelKeys.active(userId) });
+    };
+
+    // Sem filtro, todo mundo recebia TODO duelo da organização e revalidava as
+    // queries à toa. O padrão de dois .on (desafiante e desafiado) é o mesmo já
+    // usado em useWeeklyChallenge.ts:145. O nome do canal leva o usuário para
+    // duas telas abertas não compartilharem assinatura.
     const channel = supabase
-      .channel("duels-changes")
+      .channel(`duels:${userId}`)
       .on(
         "postgres_changes",
-        {
-          event: "*",
-          schema: "public",
-          table: "direct_duels",
-        },
-        () => {
-          queryClient.invalidateQueries({ queryKey: duelKeys.user(userId) });
-          queryClient.invalidateQueries({ queryKey: duelKeys.active(userId) });
-        }
+        { event: "*", schema: "public", table: "direct_duels", filter: `challenger_id=eq.${userId}` },
+        invalidar,
+      )
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "direct_duels", filter: `opponent_id=eq.${userId}` },
+        invalidar,
       )
       .subscribe();
 
