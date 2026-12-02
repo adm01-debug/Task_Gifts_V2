@@ -71,7 +71,7 @@ export function useClaimOnboardingReward() {
       }
       if (user?.id) {
         queryClient.invalidateQueries({ queryKey: onboardingKeys.progress(user.id) });
-        queryClient.invalidateQueries({ queryKey: ["profile"] });
+        queryClient.invalidateQueries({ queryKey: ["profiles"] });
       }
     },
   });

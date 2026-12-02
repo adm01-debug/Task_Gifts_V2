@@ -106,7 +106,7 @@ export function useClaimSeasonalReward() {
     onSuccess: (rewards) => {
       toast.success(`Recompensa coletada! +${rewards.xp} XP, +${rewards.coins} moedas`);
       queryClient.invalidateQueries({ queryKey: seasonalEventsKeys.all });
-      queryClient.invalidateQueries({ queryKey: ["profile"] });
+      queryClient.invalidateQueries({ queryKey: ["profiles"] });
     },
     onError: () => {
       toast.error("Erro ao coletar recompensa");

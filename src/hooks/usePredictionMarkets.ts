@@ -73,7 +73,7 @@ export function usePlacePredictionStake() {
     }) => predictionMarketService.placeStake(marketId, optionId, amount, dedupeKey),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: predictionKeys.all });
-      void queryClient.invalidateQueries({ queryKey: ["profile"] });
+      void queryClient.invalidateQueries({ queryKey: ["profiles"] });
     },
   });
 }

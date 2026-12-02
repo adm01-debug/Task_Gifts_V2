@@ -89,7 +89,8 @@ export default function SecurityDashboard() {
     },
     onSuccess: (data: { rate_limit_logs_deleted: number; login_attempts_deleted: number }) => {
       toast.success(`Limpeza concluída! Removidos: ${data.rate_limit_logs_deleted} logs de rate limit, ${data.login_attempts_deleted} tentativas de login.`);
-      queryClient.invalidateQueries({ queryKey: ["security"] });
+      queryClient.invalidateQueries({ queryKey: ["security-stats"] });
+      queryClient.invalidateQueries({ queryKey: ["security-alerts"] });
       refetchStats();
     },
     onError: () => toast.error("Erro ao executar limpeza"),

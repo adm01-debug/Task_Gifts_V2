@@ -34,7 +34,7 @@ export function useSyncBingoCard() {
     mutationFn: (cardId: string) => bingoService.sync(cardId),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: bingoKeys.all });
-      void queryClient.invalidateQueries({ queryKey: ["profile"] });
+      void queryClient.invalidateQueries({ queryKey: ["profiles"] });
     },
   });
 }

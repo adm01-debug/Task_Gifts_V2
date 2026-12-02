@@ -33,7 +33,7 @@ export function useAdvanceBoardTrail(trailId: string | null) {
       boardTrailService.advance(trailId as string, dedupeKey),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["board-player-state", trailId] });
-      queryClient.invalidateQueries({ queryKey: ["profile"] });
+      queryClient.invalidateQueries({ queryKey: ["profiles"] });
     },
   });
 }
@@ -81,7 +81,7 @@ export function useResolveBoardChallenge(trailId: string | null) {
       boardTrailService.resolveChallenge(trailId as string, optionId, dedupeKey),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["board-player-state", trailId] });
-      queryClient.invalidateQueries({ queryKey: ["profile"] });
+      queryClient.invalidateQueries({ queryKey: ["profiles"] });
     },
   });
 }

@@ -87,7 +87,7 @@ export function useAssignRole() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: adminUsersKeys.roles() });
-      queryClient.invalidateQueries({ queryKey: ["user-roles"] });
+      queryClient.invalidateQueries({ queryKey: adminUsersKeys.roles() });
     },
   });
 }
@@ -108,7 +108,7 @@ export function useRemoveRole() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: adminUsersKeys.roles() });
-      queryClient.invalidateQueries({ queryKey: ["user-roles"] });
+      queryClient.invalidateQueries({ queryKey: adminUsersKeys.roles() });
     },
   });
 }
@@ -240,7 +240,7 @@ export function useBulkAssignRole() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: adminUsersKeys.roles() });
-      queryClient.invalidateQueries({ queryKey: ["user-roles"] });
+      queryClient.invalidateQueries({ queryKey: adminUsersKeys.roles() });
     },
   });
 }
@@ -271,7 +271,7 @@ export function useBulkRemoveRole() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: adminUsersKeys.roles() });
-      queryClient.invalidateQueries({ queryKey: ["user-roles"] });
+      queryClient.invalidateQueries({ queryKey: adminUsersKeys.roles() });
     },
   });
 }

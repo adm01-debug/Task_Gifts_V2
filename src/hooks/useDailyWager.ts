@@ -37,7 +37,7 @@ export function useSubmitWager() {
       dailyWagerService.submit(input.questionId, input.optionId, input.stake),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: dailyWagerKeys.all });
-      void queryClient.invalidateQueries({ queryKey: ["profile"] });
+      void queryClient.invalidateQueries({ queryKey: ["profiles"] });
     },
   });
 }
