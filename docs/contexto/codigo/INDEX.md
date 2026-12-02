@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6bde6fca73ace43af0e5c9ea699dcdf32b183615` (2026-12-01T08:50:33-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `11f15333536f583476d15ac491c0e9d74a1b5dd4` (2026-12-02T10:02:07-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1188), SQL (324), Markdown (58), JavaScript (28), JSON (15), YAML (10), Python (5), Shell (5)
+- linguagens: TypeScript (1188), SQL (324), Markdown (59), JavaScript (28), JSON (15), YAML (10), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1650 |
+| arquivos_total | 1651 |
 | arquivos_codigo | 1220 |
 | linhas_codigo | 242363 |
 | rotas | 88 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 185 |
 | workflows | 7 |
 | scripts | 21 |
-| docs_md | 58 |
+| docs_md | 59 |
 
 ## Onde ficam as coisas
 - telas: src/pages (86), src/components (1)
@@ -296,8 +296,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11313 nós · 30407 arestas · 880 comunidades · grafo do commit `6bde6fca`
-- comunidades maiores: lucide-react (327), react (242), skeleton.tsx (156), select.tsx (148), useAuth.tsx (121), cn (120), AdminPanel.tsx (109), trailsService.ts (89), contracts/index.ts (89), gerar.mjs (79), MemoryDeckAdminPage.tsx (78), ref_https (74)
+- 11539 nós · 30763 arestas · 859 comunidades · grafo do commit `11f15333`
+- comunidades maiores: lucide-react (279), react (256), App.tsx (249), card.tsx (231), select.tsx (173), cn (129), useToast (105), useAuth (103), client.ts (96), DashboardRightColumn.tsx (93), tradingCards.ts (93), contracts/index.ts (92)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), useRBAC() (src/hooks/useRBAC.ts), useProfiles() (src/hooks/useProfiles.ts), useToast() (src/hooks/use-toast.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -382,10 +382,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/auditoria-rpc-2811.md` — Auditoria das RPCs do front contra o banco vivo (82 linhas)
 - `docs/incidente-migrate-helper.md` — Incidente: `migrate-helper` vaza credenciais administrativas (66 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (199 linhas)
-- subpastas de docs/: docs/estado (11), docs/pendencias (8), docs/agentes (7), docs/contexto (2)
+- subpastas de docs/: docs/estado (11), docs/pendencias (8), docs/agentes (7), docs/contexto (2), docs/planos (1)
 
 
 ## Últimos commits
+- 2026-12-02 `11f1533` docs(planos): plano de 190 etapas de melhorias e correções do front (#262)
 - 2026-12-01 `6bde6fc` fix(deps): cross-spawn 7.1.2 também no bun.lock (#261)
 - 2026-11-30 `fe01d8c` docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#260)
 - 2026-11-28 `9dc5976` fix: contexto.yml fixa IPv4 do banco para o runner alcancar o Postgres (#257)
@@ -400,7 +401,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `8c70166` docs(readiness): reteste do token do Supabase as 19:47Z segue 401 (#248)
 - 2026-11-28 `9a3a293` docs(readiness): mede os happy paths E2E e registra o banco herdado (#247)
 - 2026-11-28 `a4de7ed` docs(readiness): SECURITY DEFINER nas views e proposital, nao pendencia (#246)
-- 2026-11-28 `a86f2b0` docs(readiness): registra bloqueio do token do Supabase (#245)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

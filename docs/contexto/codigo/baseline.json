@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6bde6fca73ace43af0e5c9ea699dcdf32b183615",
+  "commit": "11f15333536f583476d15ac491c0e9d74a1b5dd4",
   "branch": "main",
-  "data_commit": "2026-12-01T08:50:33-03:00",
+  "data_commit": "2026-12-02T10:02:07-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "11f1533",
+    "data": "2026-12-02",
+    "assunto": "docs(planos): plano de 190 etapas de melhorias e correções do front (#262)"
+   },
    {
     "sha": "6bde6fc",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "de79f20",
     "data": "2026-11-28",
     "assunto": "fix(contexto): snapshot da Management API passa pelo redact antes de serializar (#236)"
-   },
-   {
-    "sha": "bc7214e",
-    "data": "2026-11-28",
-    "assunto": "fix(contexto): guard de segredo diz o arquivo e grants nao estoura timeout (#235)"
    }
   ],
-  "arquivos_mudados_7d": 171,
+  "arquivos_mudados_7d": 128,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 215
+    "commits": 216
    },
    {
     "autor": "dependabot[bot]",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1650,
+  "arquivos_total": 1651,
   "arquivos_codigo": 1220,
   "linhas_codigo": 242363,
   "rotas": 88,
@@ -331,7 +331,7 @@
   "testes": 185,
   "workflows": 7,
   "scripts": 21,
-  "docs_md": 58
+  "docs_md": 59
  },
  "por_pasta": {
   "eslint.config.js": {

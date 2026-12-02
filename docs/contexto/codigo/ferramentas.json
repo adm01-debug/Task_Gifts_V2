@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (1188)",
    "SQL (324)",
-   "Markdown (58)",
+   "Markdown (59)",
    "JavaScript (28)",
    "JSON (15)",
    "YAML (10)",
@@ -475,6 +475,10 @@
   {
    "pasta": "docs/contexto",
    "arquivos_md": 2
+  },
+  {
+   "pasta": "docs/planos",
+   "arquivos_md": 1
   }
  ],
  "changelog_topo": null,

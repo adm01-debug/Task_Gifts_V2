@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "6bde6fca73ace43af0e5c9ea699dcdf32b183615",
+  "sha": "11f15333536f583476d15ac491c0e9d74a1b5dd4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-01 12:28 UTC",
-  "files_total": 1661,
+  "generated_at": "2026-12-02 13:30 UTC",
+  "files_total": 1662,
   "code_files": 1550,
   "code_lines": 287842
  },
@@ -166913,10 +166913,19 @@
   }
  },
  "git": {
-  "sha": "6bde6fca73ace43af0e5c9ea699dcdf32b183615",
+  "sha": "11f15333536f583476d15ac491c0e9d74a1b5dd4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "11f1533",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "docs(planos): plano de 190 etapas de melhorias e correções do front (#262)",
+    "files": [
+     "docs/planos/PLANO-190-ETAPAS-FRONTEND.md"
+    ]
+   },
    {
     "sha": "6bde6fc",
     "date": "2026-12-01",
@@ -167217,15 +167226,6 @@
     "files": [
      "scripts/db-audit/consultas.sql"
     ]
-   },
-   {
-    "sha": "94d7864",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "feat(auditoria): dispara o vigia de verdade e mostra o resultado (#231)",
-    "files": [
-     "scripts/db-audit/consultas.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -167242,11 +167242,11 @@
     5
    ],
    [
-    "scripts/db-audit/consultas.sql",
-    4
+    "docs/auditoria-rpc-2811.md",
+    3
    ],
    [
-    "docs/auditoria-rpc-2811.md",
+    "scripts/db-audit/consultas.sql",
     3
    ],
    [
@@ -167264,6 +167264,10 @@
    [
     "scripts/supabase_snapshot/test_snapshot.py",
     2
+   ],
+   [
+    "docs/planos/PLANO-190-ETAPAS-FRONTEND.md",
+    1
    ],
    [
     "bun.lock",
@@ -167303,10 +167307,6 @@
    ],
    [
     "src/services/kudosService.ts",
-    1
-   ],
-   [
-    "src/services/mentorshipService.ts",
     1
    ]
   ]

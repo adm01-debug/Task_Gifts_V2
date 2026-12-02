@@ -18,6 +18,7 @@
 | supabase_realtime_messages_publication | realtime.messages_2026_12_02 |  |
 | supabase_realtime_messages_publication | realtime.messages_2026_12_03 |  |
 | supabase_realtime_messages_publication | realtime.messages_2026_12_04 |  |
+| supabase_realtime_messages_publication | realtime.messages_2026_12_05 |  |
 
 ## Broadcast / Presence (policies em realtime.messages)
 
