@@ -122,7 +122,7 @@ const navCategories = [
     title: "Recompensas",
     icon: ShoppingBag,
     defaultOpen: false,
-    items: [{ icon: ShoppingBag, label: "Loja", path: "/loja", badge: 2 }],
+    items: [{ icon: ShoppingBag, label: "Loja", path: "/loja" }],
   },
 ];
 

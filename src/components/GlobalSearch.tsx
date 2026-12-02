@@ -77,7 +77,7 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
   const handleRecentSelect = useCallback((recent: RecentSearch) => {
     setRecentSearches(saveRecentSearch({ id: recent.id, type: recent.type, label: recent.label, icon: recent.icon }));
     setOpen(false);
-    const actionRoutes: Record<string, string> = { dashboard: "/", trails: "/trails", quiz: "/quiz", shop: "/shop", achievements: "/achievements", profile: "/profile" };
+    const actionRoutes: Record<string, string> = { dashboard: "/", trails: "/trails", quiz: "/quiz", shop: "/loja", achievements: "/conquistas", profile: "/profile" };
     switch (recent.type) {
       case "trail": navigate(`/trails/${recent.id}`); break;
       case "quest": navigate("/manager"); break;
@@ -120,8 +120,8 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
     { id: "dashboard", label: "Dashboard", icon: "🏠", route: "/" },
     { id: "trails", label: "Trilhas de Aprendizado", icon: "📚", route: "/trails" },
     { id: "quiz", label: "Quiz Diário", icon: "🎯", route: "/quiz" },
-    { id: "shop", label: "Loja de Recompensas", icon: "🛍️", route: "/shop" },
-    { id: "achievements", label: "Conquistas", icon: "🏆", route: "/achievements" },
+    { id: "shop", label: "Loja de Recompensas", icon: "🛍️", route: "/loja" },
+    { id: "achievements", label: "Conquistas", icon: "🏆", route: "/conquistas" },
     { id: "profile", label: "Perfil", icon: "👤", route: "/profile" },
   ];
 
