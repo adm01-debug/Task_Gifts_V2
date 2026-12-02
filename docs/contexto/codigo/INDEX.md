@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `11f15333536f583476d15ac491c0e9d74a1b5dd4` (2026-12-02T10:02:07-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `df2375aa7b656895e7d7f376c29971a688b73f11` (2026-12-02T11:10:56-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1188), SQL (324), Markdown (59), JavaScript (28), JSON (15), YAML (10), Python (5), Shell (5)
+- linguagens: TypeScript (1186), SQL (324), Markdown (59), JavaScript (28), JSON (15), YAML (10), Python (5), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1651 |
-| arquivos_codigo | 1220 |
-| linhas_codigo | 242363 |
+| arquivos_total | 1649 |
+| arquivos_codigo | 1218 |
+| linhas_codigo | 242290 |
 | rotas | 88 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -44,7 +44,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | modulos | 74 |
 | componentes | 538 |
 | hooks | 157 |
-| edge_functions | 23 |
+| edge_functions | 22 |
 | tabelas | 241 |
 | migrations | 321 |
 | cron_jobs | 41 |
@@ -209,7 +209,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `dispatch-critical-alert` (verify_jwt=false) — tabelas: notifications, user_roles; chamada por 0 arquivo(s) do front, por SQL/cron
 - `error-budget-monitor` (verify_jwt=false) — tabelas: security_alerts; chamada por 0 arquivo(s) do front
 - `generate-quiz-questions` — tabelas: learning_trails, trail_modules; chamada por 1 arquivo(s) do front
-- `migrate-helper` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front
 - `passkey-auth` (verify_jwt=false) — tabelas: profiles, user_two_factor, webauthn_challenges, webauthn_credentials; chamada por 1 arquivo(s) do front
 - `push-device-revoked` — tabelas: push_notification_logs, push_subscriptions; chamada por 1 arquivo(s) do front
 - `push-outbox-dispatcher` (verify_jwt=false) — tabelas: push_notification_logs, push_outbox, push_subscriptions; chamada por 0 arquivo(s) do front, por SQL/cron
@@ -269,7 +268,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Integrações externas
 - SDKs: Sentry, Supabase, react-query, zod
 - hosts mais citados: openrouter.ai, edge.local, app.exemplo.com, fcm.googleapis.com, i.pravatar.cc, taskgifts.app, www.youtube.com, a.b.exemplo.com, a.com, api.pwnedpasswords.com, api.resend.com, api.supabase.com, eidsaqymojyuhprobfpn.supabase.co, example.test, exemplo.com
-- webhooks recebidos: burn-rate-monitor, dispatch-critical-alert, error-budget-monitor, migrate-helper, passkey-auth, push-outbox-dispatcher, push-public-key, security-weekly-digest, webhook-health-monitor
+- webhooks recebidos: burn-rate-monitor, dispatch-critical-alert, error-budget-monitor, passkey-auth, push-outbox-dispatcher, push-public-key, security-weekly-digest, webhook-health-monitor
 - env de integração (só nomes): CRON_SECRET, INTERNAL_FUNCTION_SECRET, OPENROUTER_API_KEY, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENV, SLACK_ALERT_WEBHOOK_URL, UPSTASH_REDIS_REST_TOKEN, UPSTASH_REDIS_REST_URL, VITE_BITRIX_WEBHOOK_URL, VITE_SENTRY_DSN, WEBHOOK_HEALTH_MIN_SAMPLE, WEBHOOK_HEALTH_THRESHOLD
 
 ## Permissões / papéis
@@ -296,8 +295,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11539 nós · 30763 arestas · 859 comunidades · grafo do commit `11f15333`
-- comunidades maiores: lucide-react (279), react (256), App.tsx (249), card.tsx (231), select.tsx (173), cn (129), useToast (105), useAuth (103), client.ts (96), DashboardRightColumn.tsx (93), tradingCards.ts (93), contracts/index.ts (92)
+- 11535 nós · 30749 arestas · 893 comunidades · grafo do commit `df2375aa`
+- comunidades maiores: lucide-react (319), react (270), App.tsx (246), AdminPanel.tsx (220), cn (147), LuckyWheelWindowComparison.tsx (137), client.ts (106), useToast (102), mobile/index.ts (100), useAuth (97), @tanstack/react-query (91), DashboardRightColumn.tsx (87)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), useRBAC() (src/hooks/useRBAC.ts), useProfiles() (src/hooks/useProfiles.ts), useToast() (src/hooks/use-toast.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -380,12 +379,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `audit_report.md` — 📊 Relatório de Auditoria Enterprise & Inventário Minucioso do Sistema (81 linhas)
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Task_Gifts_V2 (82 linhas)
 - `docs/auditoria-rpc-2811.md` — Auditoria das RPCs do front contra o banco vivo (82 linhas)
-- `docs/incidente-migrate-helper.md` — Incidente: `migrate-helper` vaza credenciais administrativas (66 linhas)
+- `docs/incidente-migrate-helper.md` — Incidente: `migrate-helper` vaza credenciais administrativas (81 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (199 linhas)
 - subpastas de docs/: docs/estado (11), docs/pendencias (8), docs/agentes (7), docs/contexto (2), docs/planos (1)
 
 
 ## Últimos commits
+- 2026-12-02 `df2375a` security(edge): remove migrate-helper que servia service_role e DB URL a qualquer um (#258)
 - 2026-12-02 `11f1533` docs(planos): plano de 190 etapas de melhorias e correções do front (#262)
 - 2026-12-01 `6bde6fc` fix(deps): cross-spawn 7.1.2 também no bun.lock (#261)
 - 2026-11-30 `fe01d8c` docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#260)
@@ -400,7 +400,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `48bc58d` fix(economia): valor de XP e moedas decidido no servidor (#241)
 - 2026-11-28 `8c70166` docs(readiness): reteste do token do Supabase as 19:47Z segue 401 (#248)
 - 2026-11-28 `9a3a293` docs(readiness): mede os happy paths E2E e registra o banco herdado (#247)
-- 2026-11-28 `a4de7ed` docs(readiness): SECURITY DEFINER nas views e proposital, nao pendencia (#246)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "11f15333536f583476d15ac491c0e9d74a1b5dd4",
+  "commit": "df2375aa7b656895e7d7f376c29971a688b73f11",
   "branch": "main",
-  "data_commit": "2026-12-02T10:02:07-03:00",
+  "data_commit": "2026-12-02T11:10:56-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "df2375a",
+    "data": "2026-12-02",
+    "assunto": "security(edge): remove migrate-helper que servia service_role e DB URL a qualquer um (#258)"
+   },
    {
     "sha": "11f1533",
     "data": "2026-12-02",
@@ -126,18 +131,13 @@
     "sha": "c0f126e",
     "data": "2026-11-28",
     "assunto": "fix(contexto): guard de segredo nao acusa mais a propria redacao (#237)"
-   },
-   {
-    "sha": "de79f20",
-    "data": "2026-11-28",
-    "assunto": "fix(contexto): snapshot da Management API passa pelo redact antes de serializar (#236)"
    }
   ],
-  "arquivos_mudados_7d": 128,
+  "arquivos_mudados_7d": 135,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 72
+    "mudancas": 79
    },
    {
     "pasta": "scripts/db-audit/consultas.sql",
@@ -258,6 +258,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 8
+   },
+   {
     "arquivo": "scripts/db-audit/apply-migrations.mjs",
     "mudancas": 7
    },
@@ -274,7 +278,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "supabase/functions/_shared/contracts/_fixtures/index.ts",
     "mudancas": 7
    },
    {
@@ -282,7 +286,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/_shared/contracts/_fixtures/index.ts",
+    "arquivo": "supabase/functions/_shared/contracts/index.ts",
     "mudancas": 6
    },
    {
@@ -292,16 +296,12 @@
    {
     "arquivo": "docs/pendencias/02-profiles-update-sem-restricao-de-coluna.md",
     "mudancas": 5
-   },
-   {
-    "arquivo": "src/services/profilesService.ts",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 216
+    "commits": 217
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1651,
-  "arquivos_codigo": 1220,
-  "linhas_codigo": 242363,
+  "arquivos_total": 1649,
+  "arquivos_codigo": 1218,
+  "linhas_codigo": 242290,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "modulos": 74,
   "componentes": 538,
   "hooks": 157,
-  "edge_functions": 23,
+  "edge_functions": 22,
   "tabelas": 241,
   "migrations": 321,
   "cron_jobs": 41,
@@ -463,8 +463,8 @@
    "linhas": 152
   },
   "supabase/functions": {
-   "arquivos": 72,
-   "linhas": 9575
+   "arquivos": 70,
+   "linhas": 9502
   },
   "tailwind.config.ts": {
    "arquivos": 1,

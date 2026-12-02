@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1188)",
+   "TypeScript (1186)",
    "SQL (324)",
    "Markdown (59)",
    "JavaScript (28)",
@@ -451,7 +451,7 @@
   {
    "arquivo": "docs/incidente-migrate-helper.md",
    "titulo": "Incidente: `migrate-helper` vaza credenciais administrativas",
-   "linhas": 66
+   "linhas": 81
   },
   {
    "arquivo": "docs/prod-readiness.md",
@@ -515,7 +515,6 @@
    "SLACK_ALERT_WEBHOOK_URL",
    "SLO_TARGET",
    "SUPABASE_ANON_KEY",
-   "SUPABASE_DB_URL",
    "SUPABASE_SERVICE_ROLE_KEY",
    "SUPABASE_URL",
    "UPSTASH_REDIS_REST_TOKEN",
@@ -750,7 +749,6 @@
    "burn-rate-monitor",
    "dispatch-critical-alert",
    "error-budget-monitor",
-   "migrate-helper",
    "passkey-auth",
    "push-outbox-dispatcher",
    "push-public-key",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "11f15333536f583476d15ac491c0e9d74a1b5dd4",
+  "sha": "df2375aa7b656895e7d7f376c29971a688b73f11",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-02 13:30 UTC",
-  "files_total": 1662,
-  "code_files": 1550,
-  "code_lines": 287842
+  "generated_at": "2026-12-02 14:50 UTC",
+  "files_total": 1660,
+  "code_files": 1548,
+  "code_lines": 287769
  },
  "version": "1.3.2",
- "facts_hash": "cb9da8e57037c90b",
+ "facts_hash": "8de7eb065ae70837",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,7 +201,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 596,
+   ".ts": 594,
    ".tsx": 594,
    ".sql": 324,
    ".mjs": 25,
@@ -213,7 +213,6 @@
   "supabase_config": {
    "functions_no_jwt": [
     "passkey-auth",
-    "migrate-helper",
     "push-public-key",
     "push-outbox-dispatcher",
     "security-weekly-digest",
@@ -50720,30 +50719,6 @@
     "idempotency": false
    },
    {
-    "name": "migrate-helper",
-    "file": "supabase/functions/migrate-helper/index.ts",
-    "methods": [
-     "OPTIONS"
-    ],
-    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
-    "tables": [],
-    "env": [
-     "SUPABASE_DB_URL",
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
-    "external": [],
-    "invokes": [],
-    "doc": "Edge function temporária para migração de banco. Cole em: Cloud > Edge Functions > migrate-helper > View code Após a migração, remova esta função.",
-    "errors": [
-     "unauthorized",
-     "unknown_action"
-    ],
-    "side_effects": [],
-    "webhook_events": [],
-    "idempotency": false
-   },
-   {
     "name": "passkey-auth",
     "file": "supabase/functions/passkey-auth/index.ts",
     "methods": [
@@ -56119,8 +56094,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 72,
-   "lines": 9575,
+   "files": 70,
+   "lines": 9502,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -56180,7 +56155,6 @@
     "error-budget-monitor.ts: ErrorBudgetMonitorResponseSchema, errorBudgetMonitorContract",
     "generate-quiz-questions.ts: GenerateQuizQuestionsRequestSchema, GeneratedQuestionSchema, GenerateQuizQuestionsResponseSchema, generateQuizQuestionsContract",
     "index.ts: CONTRACTS, EdgeFunctionName, EDGE_FUNCTION_NAMES, getContract",
-    "migrate-helper.ts: MigrateHelperQuerySchema, migrateHelperContract",
     "passkey-auth.ts: PasskeyAuthRequestSchema, PasskeyAuthRequest, PasskeyOptionsResponseSchema, PasskeyVerifyResponseSchema, PasskeyAuthResponseSchema, passkeyAuthContract",
     "push-device-revoked.ts: PushDeviceRevokedRequestSchema, PushDeviceRevokedResponseSchema, pushDeviceRevokedContract",
     "push-outbox-dispatcher.ts: PushOutboxDispatcherResponseSchema, pushOutboxDispatcherContract",
@@ -56245,7 +56219,6 @@
     "supabase/functions/_shared/contracts/error-budget-monitor.ts",
     "supabase/functions/_shared/contracts/generate-quiz-questions.ts",
     "supabase/functions/_shared/contracts/index.ts",
-    "supabase/functions/_shared/contracts/migrate-helper.ts",
     "supabase/functions/_shared/contracts/passkey-auth.ts",
     "supabase/functions/_shared/contracts/push-device-revoked.ts",
     "supabase/functions/_shared/contracts/push-outbox-dispatcher.ts",
@@ -56274,7 +56247,6 @@
     "supabase/functions/dispatch-critical-alert/index.ts",
     "supabase/functions/error-budget-monitor/index.ts",
     "supabase/functions/generate-quiz-questions/index.ts",
-    "supabase/functions/migrate-helper/index.ts",
     "supabase/functions/passkey-auth/index.ts",
     "supabase/functions/push-device-revoked/index.ts",
     "supabase/functions/push-outbox-dispatcher/index.ts",
@@ -59668,8 +59640,7 @@
     "supabase/functions/reward-approval-review/index.ts"
    ],
    "SUPABASE_DB_URL": [
-    "scripts/supabase_snapshot/snapshot.py",
-    "supabase/functions/migrate-helper/index.ts"
+    "scripts/supabase_snapshot/snapshot.py"
    ],
    "SUPABASE_PROJECT_ID": [
     "scripts/db-audit/apply-migrations.mjs"
@@ -59688,7 +59659,6 @@
     "supabase/functions/dispatch-critical-alert/index.ts",
     "supabase/functions/error-budget-monitor/index.ts",
     "supabase/functions/generate-quiz-questions/index.ts",
-    "supabase/functions/migrate-helper/index.ts",
     "supabase/functions/passkey-auth/index.ts",
     "supabase/functions/push-device-revoked/index.ts",
     "supabase/functions/push-outbox-dispatcher/index.ts",
@@ -59716,7 +59686,6 @@
     "supabase/functions/dispatch-critical-alert/index.ts",
     "supabase/functions/error-budget-monitor/index.ts",
     "supabase/functions/generate-quiz-questions/index.ts",
-    "supabase/functions/migrate-helper/index.ts",
     "supabase/functions/passkey-auth/index.ts",
     "supabase/functions/push-device-revoked/index.ts",
     "supabase/functions/push-outbox-dispatcher/index.ts",
@@ -61445,14 +61414,6 @@
     "name": "GenerateQuizQuestionsResponseSchema",
     "kind": "object",
     "body": "{ trail: z.object({ id: z.string(), title: z.string() }), quizType: z.string(), questions: z.array(GeneratedQuestionSchema), }",
-    "refines": [],
-    "chain": []
-   },
-   {
-    "file": "supabase/functions/_shared/contracts/migrate-helper.ts",
-    "name": "MigrateHelperQuerySchema",
-    "kind": "object",
-    "body": "{ // `?action=` (vazio) vinha caindo em \"ping\" no código antigo (`|| \"ping\"`); sem o preprocess // viraria 422 e a URL usada no runbook de migração deixaria de funcionar. action: z.preprocess( (v) => (v === \"\" || v === undefined || v === null ? \"ping\" : v), z.enum([\"ping\", \"credentials\"]), ), }",
     "refines": [],
     "chain": []
    },
@@ -65069,14 +65030,6 @@
    {
     "file": "supabase/functions/error-budget-monitor/index.ts",
     "msg": ";\n    const serviceRole = Deno.env.get("
-   },
-   {
-    "file": "supabase/functions/migrate-helper/index.ts",
-    "msg": "unauthorized"
-   },
-   {
-    "file": "supabase/functions/migrate-helper/index.ts",
-    "msg": "unknown_action"
    },
    {
     "file": "supabase/functions/trail-recommendations/index.ts",
@@ -96814,10 +96767,6 @@
    },
    {
     "file": "supabase/functions/_shared/contracts/validation.contract.spec.ts",
-    "name": "migrate-helper: ?action= vazio cai em ping (compatível com o comportamento antigo)"
-   },
-   {
-    "file": "supabase/functions/_shared/contracts/validation.contract.spec.ts",
     "name": "formato único de erro 422 (validation.ts)"
    },
    {
@@ -115977,7 +115926,6 @@
    "supabase/functions/dispatch-critical-alert/index.ts",
    "supabase/functions/error-budget-monitor/index.ts",
    "supabase/functions/generate-quiz-questions/index.ts",
-   "supabase/functions/migrate-helper/index.ts",
    "supabase/functions/passkey-auth/index.ts",
    "supabase/functions/push-device-revoked/index.ts",
    "supabase/functions/push-outbox-dispatcher/index.ts",
@@ -116386,7 +116334,6 @@
   ],
   "public_functions": [
    "passkey-auth",
-   "migrate-helper",
    "push-public-key",
    "push-outbox-dispatcher",
    "security-weekly-digest",
@@ -162389,7 +162336,7 @@
   },
   "supabase/functions/_shared/contracts/common.ts": {
    "path": "supabase/functions/_shared/contracts/common.ts",
-   "lines": 101,
+   "lines": 100,
    "exports": [
     "type ContractValidation",
     "const uuid",
@@ -162587,7 +162534,7 @@
   },
   "supabase/functions/_shared/contracts/index.ts": {
    "path": "supabase/functions/_shared/contracts/index.ts",
-   "lines": 86,
+   "lines": 83,
    "exports": [
     "const CONTRACTS",
     "type EdgeFunctionName",
@@ -162598,23 +162545,6 @@
     ": dispatchCriticalAlertContract,\n  "
    ],
    "doc": "Registro ÚNICO dos contratos das edge functions. Um contrato por pasta em supabase/functions/ (o teste registry.contract.spec.ts falha se alguma função ficar sem contrato)."
-  },
-  "supabase/functions/_shared/contracts/migrate-helper.ts": {
-   "path": "supabase/functions/_shared/contracts/migrate-helper.ts",
-   "lines": 21,
-   "exports": [
-    "const MigrateHelperQuerySchema",
-    "const migrateHelperContract"
-   ],
-   "zod": [
-    {
-     "name": "MigrateHelperQuerySchema",
-     "kind": "object",
-     "body": "{ // `?action=` (vazio) vinha caindo em \"ping\" no código antigo (`|| \"ping\"`); sem o preprocess // viraria 422 e a URL usada no runbook de migração deixaria de funcionar. action: z.preprocess( (v) => (v === \"\" || v === undefined || v === null ? \"ping\" : v), z.enum([\"ping\", \"credentials\"]), ), }",
-     "refines": [],
-     "chain": []
-    }
-   ]
   },
   "supabase/functions/_shared/contracts/passkey-auth.ts": {
    "path": "supabase/functions/_shared/contracts/passkey-auth.ts",
@@ -162849,7 +162779,7 @@
   },
   "supabase/functions/_shared/contracts/validation.contract.spec.ts": {
    "path": "supabase/functions/_shared/contracts/validation.contract.spec.ts",
-   "lines": 196,
+   "lines": 187,
    "is_test": true,
    "zod": [
     {
@@ -162885,7 +162815,6 @@
     "destino de notificação (destinoUrl)",
     "aceita caminho relativo do app — é o que salesCampaignsService envia",
     "recusa esquema perigoso e texto que não é rota nem URL",
-    "migrate-helper: ?action= vazio cai em ping (compatível com o comportamento antigo)",
     "formato único de erro 422 (validation.ts)",
     "status é 422 e os códigos são estáveis",
     "buildValidationError: código, mensagem e lista de campos; error == message (compat front)",
@@ -163049,7 +162978,7 @@
   },
   "supabase/functions/_shared/contracts/_fixtures/index.ts": {
    "path": "supabase/functions/_shared/contracts/_fixtures/index.ts",
-   "lines": 356,
+   "lines": 355,
    "exports": [
     "function emptyBodyFixtures",
     "function fixturesFor",
@@ -164160,21 +164089,6 @@
      "kind": "escreve"
     }
    ],
-   "uses_service_role": true
-  },
-  "supabase/functions/migrate-helper/index.ts": {
-   "path": "supabase/functions/migrate-helper/index.ts",
-   "lines": 38,
-   "env": [
-    "SUPABASE_DB_URL",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "errors": [
-    "unauthorized",
-    "unknown_action"
-   ],
-   "doc": "Edge function temporária para migração de banco. Cole em: Cloud > Edge Functions > migrate-helper > View code Após a migração, remova esta função.",
    "uses_service_role": true
   },
   "supabase/functions/passkey-auth/index.ts": {
@@ -166913,10 +166827,28 @@
   }
  },
  "git": {
-  "sha": "11f15333536f583476d15ac491c0e9d74a1b5dd4",
+  "sha": "df2375aa7b656895e7d7f376c29971a688b73f11",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "df2375a",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "security(edge): remove migrate-helper que servia service_role e DB URL a qualquer um (#258)",
+    "files": [
+     "docs/incidente-migrate-helper.md",
+     "supabase/config.toml",
+     "supabase/functions/_shared/contracts/README.md",
+     "supabase/functions/_shared/contracts/_fixtures/index.ts",
+     "supabase/functions/_shared/contracts/common.ts",
+     "supabase/functions/_shared/contracts/index.ts",
+     "supabase/functions/_shared/contracts/migrate-helper.ts",
+     "supabase/functions/_shared/contracts/registry.contract.spec.ts",
+     "supabase/functions/_shared/contracts/validation.contract.spec.ts",
+     "supabase/functions/migrate-helper/index.ts"
+    ]
+   },
    {
     "sha": "11f1533",
     "date": "2026-12-02",
@@ -167217,15 +167149,6 @@
     "files": [
      "scripts/db-audit/consultas.sql"
     ]
-   },
-   {
-    "sha": "822c3a7",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "feat(auditoria): preferencia dos admins para o aviso do vigia (#232)",
-    "files": [
-     "scripts/db-audit/consultas.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -167246,8 +167169,8 @@
     3
    ],
    [
-    "scripts/db-audit/consultas.sql",
-    3
+    "docs/incidente-migrate-helper.md",
+    2
    ],
    [
     "src/services/profilesService.ts",
@@ -167266,47 +167189,47 @@
     2
    ],
    [
+    "scripts/db-audit/consultas.sql",
+    2
+   ],
+   [
+    "supabase/config.toml",
+    1
+   ],
+   [
+    "supabase/functions/_shared/contracts/README.md",
+    1
+   ],
+   [
+    "supabase/functions/_shared/contracts/_fixtures/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/contracts/common.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/contracts/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/contracts/migrate-helper.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/contracts/registry.contract.spec.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/contracts/validation.contract.spec.ts",
+    1
+   ],
+   [
+    "supabase/functions/migrate-helper/index.ts",
+    1
+   ],
+   [
     "docs/planos/PLANO-190-ETAPAS-FRONTEND.md",
-    1
-   ],
-   [
-    "bun.lock",
-    1
-   ],
-   [
-    "AGENTS.md",
-    1
-   ],
-   [
-    "src/test/profilesServiceEconomyKind.test.ts",
-    1
-   ],
-   [
-    "docs/incidente-migrate-helper.md",
-    1
-   ],
-   [
-    "src/hooks/useAutoChallenges.ts",
-    1
-   ],
-   [
-    "src/hooks/useProfiles.ts",
-    1
-   ],
-   [
-    "src/hooks/useWeeklyChallenge.ts",
-    1
-   ],
-   [
-    "src/services/achievementsService.ts",
-    1
-   ],
-   [
-    "src/services/attendanceService.ts",
-    1
-   ],
-   [
-    "src/services/kudosService.ts",
     1
    ]
   ]

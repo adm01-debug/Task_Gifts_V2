@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `11f1533353` · branch `main` · 2026-12-02 13:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `df2375aa7b` · branch `main` · 2026-12-02 14:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1747,10 +1747,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **GenerateQuizQuestionsResponseSchema** (`supabase/functions/_shared/contracts/generate-quiz-questions.ts`, z.object):
   ```ts
   { trail: z.object({ id: z.string(), title: z.string() }), quizType: z.string(), questions: z.array(GeneratedQuestionSchema), }
-  ```
-- **MigrateHelperQuerySchema** (`supabase/functions/_shared/contracts/migrate-helper.ts`, z.object):
-  ```ts
-  { // `?action=` (vazio) vinha caindo em "ping" no código antigo (`|| "ping"`); sem o preprocess // viraria 422 e a URL usada no runbook de migração deixaria de funcionar. action: z.preprocess( (v) => (v === "" || v === undefined || v === null ? "ping" : v), z.enum(["ping", "credentials"]), ), }
   ```
 - **PasskeyAuthRequestSchema** (`supabase/functions/_shared/contracts/passkey-auth.ts`, z.object):
   ```ts
@@ -3648,7 +3644,7 @@ _nenhum item encontrado_
 | Erro ao coletar recompensa | `src/hooks/useSeasonalEvents.ts` |
 | User not authenticated | `src/hooks/useSeasonalEvents.ts` |
 | ,          alertId: alert.id,         url:  | `src/hooks/useSecurityPushNotifications.ts` |
-| … +239 linhas — lista completa em `context.json` | |
+| … +237 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3718,7 +3714,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2194 testes em 170 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2193 testes em 170 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3754,7 +3750,6 @@ _nenhum item encontrado_
 | `src/test/wagerLeaderboard.test.ts` | 20 | parseWagerLeaderboard · retorna vazio para payloads inválidos · descarta linhas sem identificador · mapeia uma linha completa … |
 | `src/test/edgeErrors.simulation.test.ts` | 19 | normalizeRetryAfter · usa 60s como padrão para valores inválidos · aceita números e strings numéricas, arredondando para cima · limita a 1h para evitar mensagens absurdas … |
 | `src/test/purchaseRisk.simulation.test.ts` | 19 | purchaseRisk — invariantes fundamentais · mantém a pontuação sempre entre 0 e 100 em 500 cenários aleatórios · é determinístico: mesma entrada produz sempre a mesma saída · é monotônico no valor do resgate (mantendo os demais sinais) … |
-| `supabase/functions/_shared/contracts/validation.contract.spec.ts` | 19 | destino de notificação (destinoUrl) · aceita caminho relativo do app — é o que salesCampaignsService envia · recusa esquema perigoso e texto que não é rota nem URL · migrate-helper: ?action= vazio cai em ping (compatível com o comportamento antigo) … |
 | `src/test/climateBenchmark.simulation.test.ts` | 18 | normalizeThresholds — monotonicidade garantida · corrige limiares invertidos em centenas de combinações · tolera nulos e lixo · benchmarkPosition — simulação exaustiva score × limiares … |
 | `src/test/demographicsService.test.ts` | 18 | helpers de atributo demografico · le opcoes em lista de strings e no formato {value,label} do Studio · reconhece a marca de preferir nao responder · so tipos de selecao usam a lista de opcoes … |
 | `src/test/departmentWar.simulation.test.ts` | 18 | Guerra de Departamentos - simulacao massiva · mantem invariantes em 400 cenarios aleatorios · e deterministico independentemente da ordem das contribuicoes · nunca distribui mais do que o pool configurado (300 cenarios) … |
@@ -3764,6 +3759,7 @@ _nenhum item encontrado_
 | `src/test/predictionMarket.simulation.test.ts` | 18 | predictionMarket — validação de aportes · rejeita mercado fechado ou já travado · rejeita opção inexistente, valor inválido e abaixo do mínimo · impede hedge (apostar em duas opções do mesmo mercado) … |
 | `src/test/warFeed.simulation.test.ts` | 18 | warFeed — normalizacao defensiva · descarta qualquer entrada sem id utilizavel · nunca produz numeros invalidos ou negativos em 900 cenarios aleatorios · blinda campos hostis um a um sem quebrar … |
 | `src/test/warLeadership.simulation.test.ts` | 18 | buildLeadSnapshot — saneamento · descarta lixo e valores hostis · reindexa posicoes por score, com desempate estavel · nao quebra com entrada nao-array … |
+| `supabase/functions/_shared/contracts/validation.contract.spec.ts` | 18 | destino de notificação (destinoUrl) · aceita caminho relativo do app — é o que salesCampaignsService envia · recusa esquema perigoso e texto que não é rota nem URL · formato único de erro 422 (validation.ts) … |
 | `src/test/bossBattlePlanner.simulation.test.ts` | 17 | windowDays · retorna 0 para janelas invertidas ou inválidas · arredonda janelas parciais para cima · projectCapacity … |
 | `src/test/memoryDeckAuthoring.simulation.test.ts` | 17 | normalização · colapsa espaços e remove pontas · compara ignorando caixa e acento · validateDeckDraft … |
 | `src/test/mentorshipService.test.ts` | 17 | markMyPart · não concede recompensa duas vezes para a mesma parte · usa o valor da missão do banco e não fecha a missão colaborativa com um lado só · liquida a missão e soma os totais da dupla quando todos os lados exigidos concluem … |

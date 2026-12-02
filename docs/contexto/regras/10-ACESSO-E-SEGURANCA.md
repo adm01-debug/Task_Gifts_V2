@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `11f1533353` · branch `main` · 2026-12-02 13:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `df2375aa7b` · branch `main` · 2026-12-02 14:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -261,7 +261,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 159 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 158 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -278,7 +278,6 @@
 - `supabase/functions/dispatch-critical-alert/index.ts`
 - `supabase/functions/error-budget-monitor/index.ts`
 - `supabase/functions/generate-quiz-questions/index.ts`
-- `supabase/functions/migrate-helper/index.ts`
 - `supabase/functions/passkey-auth/index.ts`
 - `supabase/functions/push-device-revoked/index.ts`
 - `supabase/functions/push-outbox-dispatcher/index.ts`
@@ -413,7 +412,8 @@
 - `supabase/migrations/20261226195000_reset_senha_consistencia.sql`
 - `supabase/migrations/20261227120000_engagement_integridade_e_anon.sql`
 - `supabase/migrations/20261228120000_cron_jobs_e_leaderboard_cache.sql`
-- … +9 (lista completa em `context.json`)
+- `supabase/migrations/20261228130000_recupera_funcoes_e_views_ausentes.sql`
+- … +8 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -681,7 +681,6 @@
 ## Edge functions públicas (sem JWT — qualquer um chama)
 
 - `passkey-auth`
-- `migrate-helper`
 - `push-public-key`
 - `push-outbox-dispatcher`
 - `security-weekly-digest`

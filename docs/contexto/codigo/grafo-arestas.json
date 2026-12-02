@@ -6182,7 +6182,6 @@
    "supabase/functions/_shared/contracts/dispatch-critical-alert.ts",
    "supabase/functions/_shared/contracts/error-budget-monitor.ts",
    "supabase/functions/_shared/contracts/generate-quiz-questions.ts",
-   "supabase/functions/_shared/contracts/migrate-helper.ts",
    "supabase/functions/_shared/contracts/passkey-auth.ts",
    "supabase/functions/_shared/contracts/push-device-revoked.ts",
    "supabase/functions/_shared/contracts/push-outbox-dispatcher.ts",
@@ -6195,9 +6194,6 @@
    "supabase/functions/_shared/contracts/webhook-dispatcher.ts",
    "supabase/functions/_shared/contracts/webhook-health-monitor.ts",
    "supabase/functions/_shared/contracts/webhook-ping.ts"
-  ],
-  "supabase/functions/_shared/contracts/migrate-helper.ts": [
-   "supabase/functions/_shared/contracts/common.ts"
   ],
   "supabase/functions/_shared/contracts/passkey-auth.ts": [
    "supabase/functions/_shared/contracts/common.ts",
@@ -6299,10 +6295,6 @@
    "supabase/functions/_shared/contracts/generate-quiz-questions.ts",
    "supabase/functions/_shared/rate-limiter.ts",
    "supabase/functions/_shared/security.ts",
-   "supabase/functions/_shared/validation.ts"
-  ],
-  "supabase/functions/migrate-helper/index.ts": [
-   "supabase/functions/_shared/contracts/migrate-helper.ts",
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/passkey-auth/index.ts": [
