@@ -32,7 +32,13 @@
     <!-- Fonts - Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Fonts loaded via CSS @import in index.css -->
+    <!-- O preload começa o download junto com o HTML; o stylesheet logo abaixo
+         só espera o que já está vindo. Antes isso era um @import no topo do
+         index.css, que o navegador só descobre depois de baixar o CSS do app. -->
+    <link rel="preload" as="style"
+          href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap">
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
