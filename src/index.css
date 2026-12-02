@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap');
+/* As fontes do Google entram por <link> no index.html: via @import o
+   navegador só descobre a URL depois de baixar e parsear o CSS do app,
+   encadeando duas viagens antes de qualquer texto aparecer. */
 @import './styles/accessibility.css';
 
 @tailwind base;
