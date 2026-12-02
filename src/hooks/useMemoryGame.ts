@@ -73,7 +73,7 @@ export function useFinishMemorySession() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: memoryGameKeys.history() });
       void queryClient.invalidateQueries({ queryKey: [...memoryGameKeys.all, "leaderboard"] });
-      void queryClient.invalidateQueries({ queryKey: ["profile"] });
+      void queryClient.invalidateQueries({ queryKey: ["profiles"] });
     },
   });
 }

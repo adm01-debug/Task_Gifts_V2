@@ -36,7 +36,7 @@ export function useFinishLightningRound() {
     mutationFn: (sessionId: string) => lightningQuizService.finish(sessionId),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: lightningQuizKeys.all });
-      void queryClient.invalidateQueries({ queryKey: ["profile"] });
+      void queryClient.invalidateQueries({ queryKey: ["profiles"] });
     },
   });
 }

@@ -23,7 +23,7 @@ export function useRevealScratchCard() {
     mutationFn: (cardId: string) => scratchCardService.reveal(cardId),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: scratchCardKeys.all });
-      void queryClient.invalidateQueries({ queryKey: ["profile"] });
+      void queryClient.invalidateQueries({ queryKey: ["profiles"] });
     },
   });
 }

@@ -44,7 +44,7 @@ export function useAutoChallenges() {
         });
 
         // Invalidate profile queries
-        queryClient.invalidateQueries({ queryKey: ["profile"] });
+        queryClient.invalidateQueries({ queryKey: ["profiles"] });
       }
       queryClient.invalidateQueries({ queryKey: ["auto-challenges"] });
     },

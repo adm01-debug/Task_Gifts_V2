@@ -75,7 +75,8 @@ export default function RateLimitDashboard() {
     },
     onSuccess: (data: CleanupResult) => {
       toast.success(`Limpeza concluída! Removidos: ${data.rate_limit_logs_deleted} logs de rate limit, ${data.login_attempts_deleted} tentativas de login.`);
-      queryClient.invalidateQueries({ queryKey: ["security"] });
+      queryClient.invalidateQueries({ queryKey: ["security-stats"] });
+      queryClient.invalidateQueries({ queryKey: ["security-alerts"] });
       refetchStats();
     },
     onError: () => {
