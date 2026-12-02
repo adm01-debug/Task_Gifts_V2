@@ -1094,7 +1094,7 @@
     "src/components/manager/QuestsList.tsx",
     "src/components/quiz/QuizDailyRanking.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useAutoChallenges.ts",
@@ -1882,7 +1882,7 @@
     "usePotentialOpponents",
     "useUserDuels"
    ],
-   "linhas": 147,
+   "linhas": 154,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1894,7 +1894,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [
-    "duels-changes"
+    "duels:${userId}"
    ],
    "usado_por": 3,
    "usado_por_arquivos": [
@@ -2359,7 +2359,7 @@
     "useKudosReceived",
     "useRecentKudos"
    ],
-   "linhas": 133,
+   "linhas": 169,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2373,7 +2373,7 @@
     "useToast"
    ],
    "canais_realtime": [
-    "kudos-realtime"
+    "kudos:${userId}"
    ],
    "usado_por": 4,
    "usado_por_arquivos": [
@@ -2382,7 +2382,7 @@
     "src/components/ProfileKudosSection.tsx",
     "src/pages/ManagerDashboard.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useLeagues.ts",

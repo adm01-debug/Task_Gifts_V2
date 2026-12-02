@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5af6ceb636` · branch `main` · 2026-12-02 16:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `57339dc7b3` · branch `main` · 2026-12-02 16:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -753,6 +753,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_card_pack_trail_enrollments | AFTER INSERT OR UPDATE OF COMPLETED_AT | `trail_enrollments` | `card_pack_hook_trail_enrollments` |  |
 | trg_card_pack_attendance_streaks | AFTER INSERT OR UPDATE OF CURRENT_STREAK | `attendance_streaks` | `card_pack_hook_attendance_streaks` |  |
 | trg_log_wager_integrity_review_event | AFTER INSERT OR UPDATE | `wager_integrity_reviews` | `log_wager_integrity_review_event` |  |
+| trail_enrollments_progresso_real | BEFORE INSERT OR UPDATE | `trail_enrollments` | `trail_enrollment_progresso_real` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1263,7 +1264,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `online` | escreve | `src/stories/data-display/StatsAndTables.stories.tsx` |
 | `status` | `open` | compara, escreve | `src/components/prediction/PredictionAdminRow.tsx`<br>`src/components/prediction/PredictionMarketCard.tsx`<br>`src/lib/goalBetCountdown.ts`<br>`src/lib/goalBetFilter.ts`<br>`src/lib/goalBetStakePreview.ts`<br>… +4 |
 | `status` | `opened` | compara | `src/components/cards/PackList.tsx` |
-| `status` | `pending` | compara, escreve, filtra | `src/components/admin/PasswordResetApprovalPanel.tsx`<br>`src/components/cards/TradeInbox.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/engagement/plans/ActionPlanItemList.tsx`<br>`src/components/shop-admin/PurchaseGovernanceDialog.tsx`<br>… +24 |
+| `status` | `pending` | compara, escreve, filtra | `src/components/admin/PasswordResetApprovalPanel.tsx`<br>`src/components/cards/TradeInbox.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/engagement/plans/ActionPlanItemList.tsx`<br>`src/components/shop-admin/PurchaseGovernanceDialog.tsx`<br>… +25 |
 | `status` | `processing` | compara, escreve, filtra | `src/components/trails/AICourseBuilderDialog.tsx`<br>`src/lib/pushOutbox.ts`<br>`supabase/functions/_shared/webhookSecurity.ts`<br>`supabase/functions/ai-course-builder/index.ts` |
 | `status` | `published` | compara, filtra | `src/pages/Postmortems.tsx`<br>`src/services/trailsService.ts`<br>`supabase/functions/trail-recommendations/index.ts` |
 | `status` | `punctual` | compara | `src/components/AttendanceCalendar.tsx` |
@@ -2103,6 +2104,10 @@ _nenhum item encontrado_
   ```
   qc.invalidateQueries({ queryKey: ["campaign-teams", campaignId] }); qc.invalidateQueries({ queryKey: ["sales-campaign", campaignId] }); qc.invalidateQueries({ queryKey: ["campaign-team-split", campaignId] });
   ```
+- **invalidar()** — `src/hooks/useDuels.ts`
+  ```
+  queryClient.invalidateQueries({ queryKey: duelKeys.user(userId) }); queryClient.invalidateQueries({ queryKey: duelKeys.active(userId) });
+  ```
 - **storeRank(userId: string, rank: number)** — `src/hooks/useListenToRankChanges.ts`
   ```
   try { localStorage.setItem(`${RANK_STORAGE_KEY}_${userId}`, rank.toString()); } catch { // Ignore storage errors }
@@ -2795,6 +2800,7 @@ _nenhum item encontrado_
 | `// - Countable/duration metrics (lowerIsBetter): relative regression ≥ 30%.` | `src/pages/ExecutiveMonthlyReport.tsx` |
 | `const DEFAULT_REL_PCT = 30; // 30% MoM em métricas contáveis/duração` | `src/pages/ExecutiveMonthlyReport.tsx` |
 | `transition={{ delay: i * 0.1 }}` | `src/pages/Goals.tsx` |
+| `{/* Eram dois elementos de 40-50% da viewport com blur de 120-150px` | `src/pages/Index.tsx` |
 | `transition={{ delay: 0.4 + i * 0.1 }}` | `src/pages/Leagues.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/pages/LearningTrails.tsx` |
 | `Recompensa variável saudável: 15% a 40%` | `src/pages/LuckyWheelAdmin.tsx` |
@@ -3084,6 +3090,7 @@ _nenhum item encontrado_
 
 | Trecho | Arquivo |
 |---|---|
+| `timeout: 180_000,` | `playwright.config.ts` |
 | `setTimeout(() => setCopiedIndex(null), 2000);` | `src/components/AICoachDialog.tsx` |
 | `const timer = setTimeout(onClose, 5000);` | `src/components/AchievementSystem.tsx` |
 | `const timer = setTimeout(onClose, 6000);` | `src/components/AchievementSystem.tsx` |
@@ -3725,7 +3732,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2236 testes em 179 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2258 testes em 183 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3845,8 +3852,10 @@ _nenhum item encontrado_
 | `src/test/goalBetHistoryCsv.test.ts` | 7 | buildGoalBetHistoryCsv · gera cabeçalho, linhas e totais · neutraliza injeção de fórmula e escapa separador · data inválida vira campo vazio e anulado é rotulado … |
 | `src/test/goalBetOrdering.test.ts` | 7 | sortMarketsByUrgency · coloca abertos antes de travados, apurados, anulados e rascunhos · dentro dos abertos, quem fecha antes vem primeiro · encerrados saem do mais recente para o mais antigo … |
 | `src/test/goalBetting.test.ts` | 7 | goalBetting · ordena por percentual e ignora quem recusou a meta · gera rótulos únicos para homônimos (B1) · respeita o teto de opções do servidor (B2) … |
+| `src/test/pendingTwoFactor.test.ts` | 7 | login aguardando segundo fator · começa limpo · segura o redirecionamento desde ANTES de saber se há 2FA · sem 2FA, limpar libera o redirecionamento … |
 | `src/test/predictionOracle.simulation.test.ts` | 7 | ranking Oráculo — simulação massiva · preserva invariantes de pontuação, ordenação e elegibilidade · é indiferente à ordem de chegada dos aportes · não recompensa quem apenas copia o consenso … |
 | `src/test/scratchCardOdds.simulation.test.ts` | 7 | Raspadinha — grade semeada · soma 100% de probabilidade e não tem prêmio inalcançável · não produz problemas bloqueantes de configuração · mapeia todos os rolls possíveis para um prêmio válido e contíguo … |
+| `src/test/useAuth.test.tsx` | 7 | useAuth · sem sessão: user nulo e loading termina · com sessão: expõe user e session · getSession falhando NÃO deixa o app preso no spinner … |
 | `src/test/useUnsavedChanges.test.tsx` | 7 | useUnsavedChanges · bloqueia beforeunload quando ha alteracoes nao salvas · nao bloqueia beforeunload quando o formulario esta limpo · remove o listener ao desmontar … |
 | `tests/e2e/happy-paths.spec.ts` | 7 | Happy Paths - Task Gifts · 1. Fluxo de login redireciona para a dashboard · 2. Rota protegida /profile redireciona para /auth sem sessao · 3. Rota protegida /trails redireciona para /auth sem sessao … |
 | `src/test/bossReport.simulation.test.ts` | 6 | buildBossReport — simulação massiva · mantém coerência entre seções em 600 cenários · gera CSV multi-seção seguro contra injeção de fórmula · sem janela, o resumo equivale ao motor de histórico … |
@@ -3873,6 +3882,7 @@ _nenhum item encontrado_
 | `src/test/nr1ActionPlan.simulation.test.ts` | 5 | NR-1 → plano de tratativa (simulação combinatória) · gera prazo legal coerente para todos os graus possíveis · prazo é monotonicamente menor conforme o risco cresce · meta de score nunca ultrapassa 10 nem regride … |
 | `src/test/predictionRunbooks.test.ts` | 5 | cobertura de runbooks para os alertas de previsão · gera exatamente um alerta de cada tipo no cenário base · todo alerta emitido resolve para um runbook existente · os runbooks de previsão têm as quatro fases preenchidas … |
 | `src/test/pushServiceWorker.test.ts` | 5 | service worker de push · o serviço de push não registra um service worker próprio · o SW do PWA importa os handlers de push · push-handlers.js tem push e notificationclick, sem install/activate … |
+| `src/test/shopPurchaseRpc.test.ts` | 5 | compra da loja · usa a RPC transacional quando ela existe e ignora o preço do cliente · cai no caminho antigo quando a função ainda não existe no banco · erro de negócio da RPC vira mensagem em português, sem cair no caminho antigo … |
 | `src/test/uiLibraryContracts.test.tsx` | 5 | contratos das bibliotecas de UI instaladas · calendário seleciona uma data e navega para o próximo mês · painéis preservam orientação e tamanhos percentuais da API anterior · tooltip entrega o payload inteiro como quinto argumento do formatter … |
 | `src/tests/unit/notifications.test.ts` | 5 | notificationsService · create · should insert a notification and return it · markAsRead … |
 | `src/tests/unit/onboarding.test.ts` | 5 | onboardingService · completeStep · should return true on success · isOnboardingComplete … |
@@ -3896,6 +3906,7 @@ _nenhum item encontrado_
 | `src/tests/unit/device.test.ts` | 4 | useDeviceDetection · generateFingerprint · should generate a consistent fingerprint string · should correctly identify browser and OS from user agent |
 | `tests/auth-flow.spec.ts` | 4 | Autenticação e Proteção de Rotas 10/10 · redirecionamento de não autenticado para /auth · página /auth exibe formulário de login · acesso à página de recuperar senha |
 | `src/components/shop/__tests__/RewardCardImage.test.tsx` | 3 | RewardCard imagem do premio · mostra a foto quando o premio tem image_url · cai no icone da categoria quando nao ha image_url |
+| `src/test/kudosRealtime.test.ts` | 3 | assinatura de kudos compartilhada · duas montagens usam UM canal só e o toast dispara uma vez · usuários diferentes têm canais diferentes |
 | `src/test/pushRevocationBroadcast.simulation.test.ts` | 3 | buildRevocationBroadcast — simulação combinatória · cobre id × apelido × atual × relógio · resiste a entradas inválidas |
 | `src/test/pushRevocationNotice.simulation.test.ts` | 3 | buildRevocationNotice — simulação combinatória · cobre todas as combinações id × apelido × atual × relógio · é resiliente a entradas inválidas |
 | `src/test/queryKeysInvalidacao.test.ts` | 3 | chaves de invalidação do TanStack Query · toda invalidateQueries aponta para uma raiz de query que existe · a raiz das queries de perfil é a do profileKeys |
@@ -4121,6 +4132,7 @@ _nenhum item encontrado_
 | * Prazo de tratativa (em horas) por urgência declarada pelo colaborador. */ | `src/lib/opinionChannel.ts` |
 | * Calcula o prazo de tratativa a partir da urgência e da data de criação. | `src/lib/opinionChannel.ts` |
 | liberados acima do mínimo de registros (guarda de k-anonimato), no mesmo | `src/lib/opinionChannel.ts` |
+| * `true` enquanto o app não pode tratar a sessão como login concluído — isto é, | `src/lib/pendingTwoFactor.ts` |
 | * Camada pura e defensiva: nenhum acesso a React, apenas leitura/escrita | `src/lib/playerResume.ts` |
 | * Aporte mínimo por operação. */ | `src/lib/predictionMarket.ts` |
 | * Reembolso integral — usado em anulação e em mercado sem vencedores. */ | `src/lib/predictionMarket.ts` |
@@ -4265,5 +4277,4 @@ _nenhum item encontrado_
 | * Schema dos query params (somente quando a função os lê). */ | `supabase/functions/_shared/contracts/common.ts` |
 | * Validação customizada quando `request.safeParse` não basta (ex.: união versionada, cujo erro | `supabase/functions/_shared/contracts/common.ts` |
 | zod sairia como `invalid_union` na raiz). Deve devolver o MESMO formato 422 de validation.ts. | `supabase/functions/_shared/contracts/common.ts` |
-| `zod` não expressa "obrigatório apenas quando action=verify" sem união | `supabase/functions/_shared/contracts/passkey-auth.ts` |
-| … +25 linhas — lista completa em `context.json` | |
+| … +26 linhas — lista completa em `context.json` | |

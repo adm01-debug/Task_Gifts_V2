@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 324,
+ "migrations": 325,
  "seeds": [],
  "avisos": [
   "17 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -436,6 +436,7 @@
   "tournament_place_winner",
   "tournament_propagate_byes",
   "tournament_seed_order",
+  "trail_enrollment_progresso_real",
   "transition_prediction_market",
   "trigger_dispatch_critical_alert",
   "trim_push_sync_events",
@@ -1244,6 +1245,13 @@
    "evento": "update",
    "tabela": "tournaments",
    "funcao": "handle_updated_at"
+  },
+  {
+   "nome": "trail_enrollments_progresso_real",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "trail_enrollments",
+   "funcao": "trail_enrollment_progresso_real"
   },
   {
    "nome": "trg_boss_damage_trail_enrollments",
@@ -29685,6 +29693,7 @@
     "trail-recommendations"
    ],
    "triggers": [
+    "trail_enrollments_progresso_real",
     "trg_boss_damage_trail_enrollments",
     "trg_card_pack_trail_enrollments",
     "trg_war_hook_trail_enrollments"
@@ -34070,6 +34079,11 @@
   },
   {
    "nome": "publish_auction",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "purchase_shop_reward",
    "definida": true,
    "usada_em": 1
   },

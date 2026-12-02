@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5af6ceb636` · branch `main` · 2026-12-02 16:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `57339dc7b3` · branch `main` · 2026-12-02 16:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -662,6 +662,7 @@
 - `toggle_opinion_support`
 - `tournament_place_winner`
 - `tournament_propagate_byes`
+- `trail_enrollment_progresso_real`
 - `transition_prediction_market`
 - `trigger_dispatch_critical_alert`
 - `trim_push_sync_events`

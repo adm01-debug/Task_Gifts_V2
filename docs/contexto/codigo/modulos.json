@@ -339,6 +339,7 @@
     "increment_announcement_views",
     "increment_quests_completed",
     "increment_streak",
+    "purchase_shop_reward",
     "revoke_device_by_fingerprint",
     "revoke_push_device",
     "spend_coins",
@@ -350,8 +351,8 @@
    "canais_realtime": [
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
-    "duels-changes",
-    "kudos-realtime",
+    "duels:${userId}",
+    "kudos:${userId}",
     "league-realtime",
     "notifications-realtime",
     "org-${query.data.id}",
@@ -982,6 +983,7 @@
     "get_auction_summary",
     "place_auction_bid",
     "publish_auction",
+    "purchase_shop_reward",
     "spend_coins"
    ],
    "buckets": [],
@@ -2080,6 +2082,7 @@
     "increment_announcement_views",
     "increment_quests_completed",
     "increment_streak",
+    "purchase_shop_reward",
     "spend_coins",
     "verify_certificate"
    ],
@@ -2087,8 +2090,8 @@
    "canais_realtime": [
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
-    "duels-changes",
-    "kudos-realtime",
+    "duels:${userId}",
+    "kudos:${userId}",
     "league-realtime",
     "notifications-realtime",
     "social-feed-realtime",
@@ -2163,7 +2166,7 @@
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [
-    "duels-changes"
+    "duels:${userId}"
    ],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -4122,6 +4125,7 @@
    ],
    "rpcs": [
     "admin_profile_directory",
+    "purchase_shop_reward",
     "spend_coins"
    ],
    "buckets": [],
@@ -4207,6 +4211,7 @@
    ],
    "rpcs": [
     "admin_profile_directory",
+    "purchase_shop_reward",
     "review_purchase",
     "spend_coins"
    ],
@@ -5194,7 +5199,7 @@
    "modulo": "hooks",
    "arquivos": 131,
    "testes": 0,
-   "linhas": 15031,
+   "linhas": 15074,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6488,6 +6493,7 @@
     "place_prediction_stake",
     "propose_card_trade",
     "publish_auction",
+    "purchase_shop_reward",
     "quiz_fifty_fifty",
     "recalc_campaign_progress",
     "recalc_campaign_teams",
@@ -6535,8 +6541,8 @@
     "activity-reactions-realtime",
     "blocked-ips-push",
     "device-alerts-push",
-    "duels-changes",
-    "kudos-realtime",
+    "duels:${userId}",
+    "kudos:${userId}",
     "league-realtime",
     "login-attempts-push",
     "notifications-realtime",
@@ -6772,9 +6778,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 108,
+   "arquivos": 109,
    "testes": 0,
-   "linhas": 22346,
+   "linhas": 22398,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6908,7 +6914,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25095,
+   "linhas": 25118,
    "itens_menu": [
     "Admin Loja",
     "Admin Quiz",
@@ -7882,6 +7888,7 @@
     "promote_webhook_secret",
     "propose_card_trade",
     "publish_auction",
+    "purchase_shop_reward",
     "quiz_fifty_fifty",
     "recalc_campaign_progress",
     "recalc_campaign_teams",
@@ -7938,8 +7945,8 @@
     "audit-realtime",
     "blocked-ips-push",
     "device-alerts-push",
-    "duels-changes",
-    "kudos-realtime",
+    "duels:${userId}",
+    "kudos:${userId}",
     "league-realtime",
     "login-attempts-push",
     "notifications-realtime",
@@ -8116,7 +8123,7 @@
    "modulo": "services",
    "arquivos": 98,
    "testes": 0,
-   "linhas": 22320,
+   "linhas": 22389,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8399,6 +8406,7 @@
     "place_prediction_stake",
     "propose_card_trade",
     "publish_auction",
+    "purchase_shop_reward",
     "quiz_fifty_fifty",
     "recalc_campaign_progress",
     "recalc_campaign_teams",
@@ -8722,6 +8730,7 @@
      "place_prediction_stake",
      "propose_card_trade",
      "publish_auction",
+     "purchase_shop_reward",
      "quiz_fifty_fifty",
      "recalc_campaign_progress",
      "recalc_campaign_teams",
@@ -8937,7 +8946,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 155,
+   "testes": 159,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

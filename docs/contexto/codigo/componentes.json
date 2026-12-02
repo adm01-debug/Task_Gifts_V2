@@ -44,7 +44,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 344,
+   "linhas": 348,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -7730,7 +7730,7 @@
     "Auth"
    ],
    "export_default": "Auth",
-   "linhas": 318,
+   "linhas": 348,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8312,7 +8312,7 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 223,
+   "linhas": 216,
    "dominio": "pages",
    "hooks_locais": [
     "useAchievements",

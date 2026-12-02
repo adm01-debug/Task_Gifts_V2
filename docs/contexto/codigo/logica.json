@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 218,
+ "total": 219,
  "por_camada": {
   "integrations": 3,
-  "lib": 108,
+  "lib": 109,
   "python": 3,
   "services": 101,
   "utils": 3
@@ -2855,6 +2855,34 @@
     "hooks",
     "pages",
     "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/pendingTwoFactor.ts",
+   "camada": "lib",
+   "exports": [
+    "LoginPendente",
+    "aguardandoSegundoFator",
+    "iniciarVerificacao",
+    "limparPendencia",
+    "loginPendente",
+    "marcarPendente"
+   ],
+   "export_default": null,
+   "linhas": 52,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "pages"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -7041,7 +7069,7 @@
     "shopService"
    ],
    "export_default": null,
-   "linhas": 484,
+   "linhas": 553,
    "tabelas": [
     "shop_promotions",
     "shop_purchases",
@@ -7049,6 +7077,7 @@
    ],
    "rpcs": [
     "admin_profile_directory",
+    "purchase_shop_reward",
     "spend_coins"
    ],
    "edges": [],
@@ -7065,7 +7094,7 @@
     "hooks",
     "pages"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {

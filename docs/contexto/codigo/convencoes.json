@@ -17,12 +17,12 @@
    "src/contexts (4)"
   ],
   "servicos_logica": [
-   "src/lib (108)",
+   "src/lib (109)",
    "src/services (101)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (174)",
+   "co-localizado (*.test) (178)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(db): índice único de ponto por pessoa por dia local (#283)",
-   "fix(a11y): framer-motion respeita \"menos movimento\" do sistema (#281)",
-   "feat(db): resgate de missão e envio de kudos decididos no servidor (#280)",
-   "feat(db): RPC de compra da loja atômica, com preço e estoque no servidor (#279)",
-   "ci: gate de audit que realmente reprova e 3 CVEs resolvidas no lockfile (#278)"
+   "test(auth): cobrir useAuth, que decide entre app e spinner (#290)",
+   "feat(loja): compra passa pela RPC transacional, com fallback até a migration subir (#291)",
+   "feat(db): progresso de trilha calculado no banco, não aceito do cliente (#289)",
+   "ci(e2e): rodar o build no CI e o E2E contra o bundle de produção (#288)",
+   "perf(dashboard): fundo sem blur animado infinito e grid.svg que faltava (#287)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

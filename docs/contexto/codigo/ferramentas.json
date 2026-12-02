@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1196)",
-   "SQL (329)",
+   "TypeScript (1201)",
+   "SQL (330)",
    "Markdown (61)",
    "JavaScript (26)",
    "JSON (15)",
@@ -176,6 +176,7 @@
     "scripts/db-audit/check-migration-drift.mjs"
    ],
    "npm_scripts": [
+    "build",
     "lint",
     "test:ci",
     "test:guard-env",
@@ -576,7 +577,7 @@
    "build": null,
    "rewrites": 1,
    "redirects": 0,
-   "headers": 1,
+   "headers": 6,
    "ignore_command": null,
    "crons": []
   }
@@ -761,8 +762,8 @@
    "audit-realtime",
    "blocked-ips-push",
    "device-alerts-push",
-   "duels-changes",
-   "kudos-realtime",
+   "duels:${userId}",
+   "kudos:${userId}",
    "league-realtime",
    "login-attempts-push",
    "notifications-realtime",

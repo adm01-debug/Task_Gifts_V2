@@ -59026,9 +59026,13 @@
             {
               "file": "scripts/db-tests/compra-da-loja.sql",
               "hits": 6
+            },
+            {
+              "file": "src/services/shopService.ts",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],

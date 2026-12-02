@@ -30,6 +30,7 @@
    "src/hooks/useAuth.tsx",
    "src/hooks/useNavigationHelpers.ts",
    "src/hooks/useSwipeNavigation.ts",
+   "src/lib/pendingTwoFactor.ts",
    "src/pages/Achievements.tsx",
    "src/pages/ActionPlans.tsx",
    "src/pages/AdminPanel.tsx",
@@ -4351,6 +4352,7 @@
    "src/integrations/supabase/client.ts",
    "src/lib/authValidations.ts",
    "src/lib/edgeAvailability.ts",
+   "src/lib/pendingTwoFactor.ts",
    "src/lib/requestId.ts",
    "src/services/loggingService.ts",
    "src/services/twoFactorService.ts"

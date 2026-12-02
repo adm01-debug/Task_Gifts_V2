@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5af6ceb636dc575ab8024b08379186871c314ca9",
+  "sha": "57339dc7b3cc3dc9484069d8375c71c8fb1098a6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-02 16:17 UTC",
-  "files_total": 1676,
-  "code_files": 1561,
-  "code_lines": 288604
+  "generated_at": "2026-12-02 16:32 UTC",
+  "files_total": 1683,
+  "code_files": 1567,
+  "code_lines": 289219
  },
  "version": "1.3.2",
- "facts_hash": "b499b830e4ff8a0a",
+ "facts_hash": "d3fae442ec6a791e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,9 +201,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 604,
-   ".tsx": 594,
-   ".sql": 329,
+   ".ts": 608,
+   ".tsx": 595,
+   ".sql": 330,
    ".mjs": 25,
    ".py": 5,
    ".js": 3,
@@ -27361,6 +27361,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261228290000_paridade_de_triggers_e_retextos_funcionais.sql"
+   },
+   {
+    "name": "trail_enrollments_progresso_real",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "trail_enrollments",
+    "function": "trail_enrollment_progresso_real",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261232030000_progresso_de_trilha_no_servidor.sql"
    }
   ],
   "functions": {
@@ -32082,6 +32091,22 @@
      "v_hoje",
      "v_id",
      "v_par"
+    ]
+   },
+   "trail_enrollment_progresso_real": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261232030000_progresso_de_trilha_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_total integer; v_feitos integer; v_pct integer; BEGIN SELECT count(*) INTO v_total FROM public.trail_modules tm WHERE tm.trail_id = NEW.trail_id; SELECT count(*) INTO v_feitos FROM public.module_progress mp JOIN public.trail_modules tm ON tm.id = mp.module_id WHERE tm.trail_id = NEW.trail_id AND mp.user_id = NEW.user_id AND mp.completed_at IS NOT NULL; v_pct := CASE WHEN v_total = 0 THEN 0 ELSE floor(v_feitos * 100.0 / v_total)::integer END; NEW.progress_percent := v_pct; IF v_pct >= 100 THEN NEW.completed_at := COALESCE( CASE WHEN TG_OP = 'UPDATE' THEN OLD.completed_at ELSE NULL END, NEW.completed_at, now() ); ELSE NEW.completed_at := NULL; END IF; RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "module_progress",
+     "trail_modules",
+     "v_feitos",
+     "v_total"
     ]
    },
    "Args": {
@@ -37377,6 +37402,7 @@
    "supabase/migrations/20261232000000_compra_da_loja_atomica.sql",
    "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql",
    "supabase/migrations/20261232020000_ponto_unico_por_dia.sql",
+   "supabase/migrations/20261232030000_progresso_de_trilha_no_servidor.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
    "src/integrations/supabase/types.ts"
@@ -48612,6 +48638,7 @@
      "increment_streak",
      "is_ip_whitelisted",
      "log_ip_access",
+     "purchase_shop_reward",
      "quiz_fifty_fifty",
      "reject_password_reset",
      "request_password_reset",
@@ -48723,6 +48750,7 @@
      "get_auction_summary",
      "place_auction_bid",
      "publish_auction",
+     "purchase_shop_reward",
      "spend_coins"
     ],
     "deps_count": 50
@@ -48750,6 +48778,7 @@
      "get_auction_summary",
      "place_auction_bid",
      "publish_auction",
+     "purchase_shop_reward",
      "spend_coins"
     ],
     "deps_count": 52
@@ -48797,7 +48826,7 @@
      "reset_login_attempts",
      "user_has_passkeys"
     ],
-    "deps_count": 33
+    "deps_count": 34
    },
    {
     "path": "",
@@ -50433,6 +50462,7 @@
      "get_my_profile_private",
      "increment_quests_completed",
      "increment_streak",
+     "purchase_shop_reward",
      "spend_coins"
     ],
     "deps_count": 52
@@ -50455,6 +50485,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "admin_profile_directory",
+     "purchase_shop_reward",
      "review_purchase",
      "spend_coins"
     ],
@@ -54689,7 +54720,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 598,
+   "lines": 618,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -54883,7 +54914,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 440,
+   "lines": 444,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -54905,6 +54936,7 @@
     "src/contexts",
     "src/hooks",
     "src/index.css",
+    "src/lib",
     "src/pages"
    ],
    "file_list": [
@@ -55149,7 +55181,7 @@
   {
    "module": "src/hooks",
    "files": 131,
-   "lines": 15031,
+   "lines": 15074,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -55356,8 +55388,8 @@
   },
   {
    "module": "src/lib",
-   "files": 108,
-   "lines": 22346,
+   "files": 109,
+   "lines": 22398,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -55503,16 +55535,16 @@
     "src/lib/npsHistory.ts",
     "src/lib/nr1Export.ts",
     "src/lib/opinionChannel.ts",
+    "src/lib/pendingTwoFactor.ts",
     "src/lib/playerResume.ts",
     "src/lib/predictionAdmin.ts",
-    "src/lib/predictionMarket.ts",
-    "src/lib/predictionOddsHistory.ts"
+    "src/lib/predictionMarket.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25095,
+   "lines": 25118,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -55689,7 +55721,7 @@
   {
    "module": "src/services",
    "files": 101,
-   "lines": 22899,
+   "lines": 22968,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -56075,8 +56107,8 @@
   },
   {
    "module": "src/test",
-   "files": 155,
-   "lines": 26183,
+   "files": 159,
+   "lines": 26502,
    "tables": [
     "kudos",
     "profiles"
@@ -56185,6 +56217,7 @@
     "src/test/goalBetting.test.ts",
     "src/test/i18n.test.ts",
     "src/test/invokeEdgeSafe.simulation.test.ts",
+    "src/test/kudosRealtime.test.ts",
     "src/test/lightningQuiz.simulation.test.ts",
     "src/test/loggingRedacao.test.ts",
     "src/test/luckyWheelAudit.simulation.test.ts",
@@ -56193,14 +56226,13 @@
     "src/test/luckyWheelComparisonAlerts.simulation.test.ts",
     "src/test/luckyWheelOdds.simulation.test.ts",
     "src/test/luckyWheelPayout.simulation.test.ts",
-    "src/test/luckyWheelPayoutAlerts.simulation.test.ts",
-    "src/test/luckyWheelPayoutComparison.simulation.test.ts"
+    "src/test/luckyWheelPayoutAlerts.simulation.test.ts"
    ]
   },
   {
    "module": "src/tests",
    "files": 17,
-   "lines": 1462,
+   "lines": 1478,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -56454,8 +56486,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 324,
-   "lines": 43391,
+   "files": 325,
+   "lines": 43460,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -59437,7 +59469,8 @@
    "shop_rewards": [
     "category",
     "id",
-    "is_active"
+    "is_active",
+    "name"
    ],
    "sla_targets": [
     "alert_type",
@@ -60368,6 +60401,9 @@
    "publish_auction": [
     "src/services/auctionService.ts"
    ],
+   "purchase_shop_reward": [
+    "src/services/shopService.ts"
+   ],
    "push_quiet_hours_until": [
     "supabase/functions/push-outbox-dispatcher/index.ts",
     "supabase/functions/send-campaign-push/index.ts"
@@ -60594,10 +60630,10 @@
    "device-alerts-push": [
     "src/hooks/useSecurityPushNotifications.ts"
    ],
-   "duels-changes": [
+   "duels:${userId}": [
     "src/hooks/useDuels.ts"
    ],
-   "kudos-realtime": [
+   "kudos:${userId}": [
     "src/hooks/useKudos.ts"
    ],
    "league-realtime": [
@@ -66119,6 +66155,10 @@
    {
     "file": "src/lib/opinionChannel.ts",
     "text": "liberados acima do mínimo de registros (guarda de k-anonimato), no mesmo"
+   },
+   {
+    "file": "src/lib/pendingTwoFactor.ts",
+    "text": "* `true` enquanto o app não pode tratar a sessão como login concluído — isto é,"
    },
    {
     "file": "src/lib/playerResume.ts",
@@ -84291,6 +84331,12 @@
    },
    {
     "file": "src/services/shopService.ts",
+    "field": "status",
+    "value": "pending",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/services/shopService.ts",
     "field": "type",
     "value": "info",
     "kind": "escreve"
@@ -85780,6 +85826,12 @@
     "body": "qc.invalidateQueries({ queryKey: [\"campaign-teams\", campaignId] }); qc.invalidateQueries({ queryKey: [\"sales-campaign\", campaignId] }); qc.invalidateQueries({ queryKey: [\"campaign-team-split\", campaignId] });"
    },
    {
+    "file": "src/hooks/useDuels.ts",
+    "name": "invalidar",
+    "params": "",
+    "body": "queryClient.invalidateQueries({ queryKey: duelKeys.user(userId) }); queryClient.invalidateQueries({ queryKey: duelKeys.active(userId) });"
+   },
+   {
     "file": "src/hooks/useListenToRankChanges.ts",
     "name": "storeRank",
     "params": "userId: string, rank: number",
@@ -86513,6 +86565,10 @@
    }
   ],
   "temporal": [
+   {
+    "file": "playwright.config.ts",
+    "line": "timeout: 180_000,"
+   },
    {
     "file": "src/components/AICoachDialog.tsx",
     "line": "setTimeout(() => setCopiedIndex(null), 2000);"
@@ -88158,6 +88214,10 @@
    {
     "file": "src/pages/Goals.tsx",
     "line": "transition={{ delay: i * 0.1 }}"
+   },
+   {
+    "file": "src/pages/Index.tsx",
+    "line": "{/* Eram dois elementos de 40-50% da viewport com blur de 120-150px"
    },
    {
     "file": "src/pages/Leagues.tsx",
@@ -92242,6 +92302,18 @@
     "name": "tempo total de espera com 3 tentativas fica abaixo de 3s"
    },
    {
+    "file": "src/test/kudosRealtime.test.ts",
+    "name": "assinatura de kudos compartilhada"
+   },
+   {
+    "file": "src/test/kudosRealtime.test.ts",
+    "name": "duas montagens usam UM canal só e o toast dispara uma vez"
+   },
+   {
+    "file": "src/test/kudosRealtime.test.ts",
+    "name": "usuários diferentes têm canais diferentes"
+   },
+   {
     "file": "src/test/lightningQuiz.simulation.test.ts",
     "name": "Verdadeiro/Falso Relâmpago — motor de recompensa"
    },
@@ -93678,6 +93750,34 @@
     "name": "bloqueia o cadastro quando a funcao nao esta liberada no ambiente"
    },
    {
+    "file": "src/test/pendingTwoFactor.test.ts",
+    "name": "login aguardando segundo fator"
+   },
+   {
+    "file": "src/test/pendingTwoFactor.test.ts",
+    "name": "começa limpo"
+   },
+   {
+    "file": "src/test/pendingTwoFactor.test.ts",
+    "name": "segura o redirecionamento desde ANTES de saber se há 2FA"
+   },
+   {
+    "file": "src/test/pendingTwoFactor.test.ts",
+    "name": "sem 2FA, limpar libera o redirecionamento"
+   },
+   {
+    "file": "src/test/pendingTwoFactor.test.ts",
+    "name": "com 2FA, guarda o necessário para o Auth remontado retomar a tela"
+   },
+   {
+    "file": "src/test/pendingTwoFactor.test.ts",
+    "name": "aprovado ou cancelado, o estado some"
+   },
+   {
+    "file": "src/test/pendingTwoFactor.test.ts",
+    "name": "nada é escrito em storage (o segredo morre com a aba)"
+   },
+   {
     "file": "src/test/playerResume.simulation.test.ts",
     "name": "retomada do player — simulação"
    },
@@ -94858,6 +94958,26 @@
     "name": "tem fallback para título vazio e janela inválida"
    },
    {
+    "file": "src/test/shopPurchaseRpc.test.ts",
+    "name": "compra da loja"
+   },
+   {
+    "file": "src/test/shopPurchaseRpc.test.ts",
+    "name": "usa a RPC transacional quando ela existe e ignora o preço do cliente"
+   },
+   {
+    "file": "src/test/shopPurchaseRpc.test.ts",
+    "name": "cai no caminho antigo quando a função ainda não existe no banco"
+   },
+   {
+    "file": "src/test/shopPurchaseRpc.test.ts",
+    "name": "erro de negócio da RPC vira mensagem em português, sem cair no caminho antigo"
+   },
+   {
+    "file": "src/test/shopPurchaseRpc.test.ts",
+    "name": "estoque insuficiente também é traduzido"
+   },
+   {
     "file": "src/test/slaTargets.simulation.test.ts",
     "name": "slaTargets — parseMinutes"
    },
@@ -95420,6 +95540,34 @@
    {
     "file": "src/test/unifiedDevices.simulation.test.ts",
     "name": "propaga a identidade para as entradas da lista"
+   },
+   {
+    "file": "src/test/useAuth.test.tsx",
+    "name": "useAuth"
+   },
+   {
+    "file": "src/test/useAuth.test.tsx",
+    "name": "sem sessão: user nulo e loading termina"
+   },
+   {
+    "file": "src/test/useAuth.test.tsx",
+    "name": "com sessão: expõe user e session"
+   },
+   {
+    "file": "src/test/useAuth.test.tsx",
+    "name": "getSession falhando NÃO deixa o app preso no spinner"
+   },
+   {
+    "file": "src/test/useAuth.test.tsx",
+    "name": "SIGNED_OUT limpa o usuário em memória"
+   },
+   {
+    "file": "src/test/useAuth.test.tsx",
+    "name": "signIn com erro devolve o erro e avisa o usuário"
+   },
+   {
+    "file": "src/test/useAuth.test.tsx",
+    "name": "signIn com sucesso registra o dispositivo"
    },
    {
     "file": "src/test/useDemographicValuesCache.test.tsx",
@@ -104208,6 +104356,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261228290000_paridade_de_triggers_e_retextos_funcionais.sql"
+   },
+   {
+    "name": "trail_enrollments_progresso_real",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "trail_enrollments",
+    "function": "trail_enrollment_progresso_real",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261232030000_progresso_de_trilha_no_servidor.sql"
    }
   ],
   "db_functions": {
@@ -108931,6 +109088,22 @@
      "v_par"
     ]
    },
+   "trail_enrollment_progresso_real": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261232030000_progresso_de_trilha_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_total integer; v_feitos integer; v_pct integer; BEGIN SELECT count(*) INTO v_total FROM public.trail_modules tm WHERE tm.trail_id = NEW.trail_id; SELECT count(*) INTO v_feitos FROM public.module_progress mp JOIN public.trail_modules tm ON tm.id = mp.module_id WHERE tm.trail_id = NEW.trail_id AND mp.user_id = NEW.user_id AND mp.completed_at IS NOT NULL; v_pct := CASE WHEN v_total = 0 THEN 0 ELSE floor(v_feitos * 100.0 / v_total)::integer END; NEW.progress_percent := v_pct; IF v_pct >= 100 THEN NEW.completed_at := COALESCE( CASE WHEN TG_OP = 'UPDATE' THEN OLD.completed_at ELSE NULL END, NEW.completed_at, now() ); ELSE NEW.completed_at := NULL; END IF; RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "module_progress",
+     "trail_modules",
+     "v_feitos",
+     "v_total"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -112120,6 +112293,7 @@
       "escreve:src/services/pdiService.ts",
       "escreve:src/services/positionsService.ts",
       "escreve:src/services/scratchCardService.ts",
+      "escreve:src/services/shopService.ts",
       "escreve:src/services/tournamentService.ts",
       "filtra:src/hooks/usePDIAlerts.ts",
       "filtra:src/services/duelsService.ts",
@@ -116667,6 +116841,7 @@
    "toggle_opinion_support",
    "tournament_place_winner",
    "tournament_propagate_byes",
+   "trail_enrollment_progresso_real",
    "transition_prediction_market",
    "trigger_dispatch_critical_alert",
    "trim_push_sync_events",
@@ -129317,12 +129492,15 @@
   },
   "playwright.config.ts": {
    "path": "playwright.config.ts",
-   "lines": 26,
+   "lines": 39,
    "exports": [
     "default defineConfig"
    ],
    "env": [
     "CI"
+   ],
+   "temporal": [
+    "timeout: 180_000,"
    ]
   },
   "postcss.config.js": {
@@ -129342,7 +129520,7 @@
   },
   "vitest.config.ts": {
    "path": "vitest.config.ts",
-   "lines": 63,
+   "lines": 70,
    "exports": [
     "default defineConfig"
    ],
@@ -130586,7 +130764,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 344,
+   "lines": 348,
    "exports": [
     "default App"
    ],
@@ -140260,7 +140438,7 @@
   },
   "src/hooks/useDuels.ts": {
    "path": "src/hooks/useDuels.ts",
-   "lines": 147,
+   "lines": 154,
    "exports": [
     "const duelKeys",
     "function useUserDuels",
@@ -140273,7 +140451,7 @@
     "function useCancelDuel"
    ],
    "channels": [
-    "duels-changes"
+    "duels:${userId}"
    ],
    "errors": [
     "Erro ao cancelar duelo"
@@ -140287,6 +140465,13 @@
     "useAcceptDuel",
     "useDeclineDuel",
     "useCancelDuel"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidar",
+     "params": "",
+     "body": "queryClient.invalidateQueries({ queryKey: duelKeys.user(userId) }); queryClient.invalidateQueries({ queryKey: duelKeys.active(userId) });"
+    }
    ]
   },
   "src/hooks/useENPS.ts": {
@@ -140666,7 +140851,7 @@
   },
   "src/hooks/useKudos.ts": {
    "path": "src/hooks/useKudos.ts",
-   "lines": 133,
+   "lines": 169,
    "exports": [
     "const kudosKeys",
     "function useKudosBadges",
@@ -140675,10 +140860,11 @@
     "function useKudosGiven",
     "function useKudosCount",
     "function useGiveKudos",
-    "function useDeleteKudos"
+    "function useDeleteKudos",
+    "const __testing"
    ],
    "channels": [
-    "kudos-realtime"
+    "kudos:${userId}"
    ],
    "errors": [
     "Erro ao enviar reconhecimento"
@@ -145712,6 +145898,21 @@
     }
    ]
   },
+  "src/lib/pendingTwoFactor.ts": {
+   "path": "src/lib/pendingTwoFactor.ts",
+   "lines": 52,
+   "exports": [
+    "interface LoginPendente",
+    "function iniciarVerificacao",
+    "function marcarPendente",
+    "function limparPendencia",
+    "function loginPendente",
+    "function aguardandoSegundoFator"
+   ],
+   "rule_comments": [
+    "* `true` enquanto o app não pode tratar a sessão como login concluído — isto é,"
+   ]
+  },
   "src/lib/playerResume.ts": {
    "path": "src/lib/playerResume.ts",
    "lines": 156,
@@ -147652,7 +147853,7 @@
   },
   "src/pages/Auth.tsx": {
    "path": "src/pages/Auth.tsx",
-   "lines": 318,
+   "lines": 348,
    "exports": [
     "default Auth"
    ],
@@ -148561,11 +148762,14 @@
   },
   "src/pages/Index.tsx": {
    "path": "src/pages/Index.tsx",
-   "lines": 223,
+   "lines": 216,
    "exports": [
     "default Index"
    ],
-   "doc": "Core & Libs"
+   "doc": "Core & Libs",
+   "percents": [
+    "{/* Eram dois elementos de 40-50% da viewport com blur de 120-150px"
+   ]
   },
   "src/pages/Leagues.tsx": {
    "path": "src/pages/Leagues.tsx",
@@ -156510,7 +156714,7 @@
   },
   "src/services/shopService.ts": {
    "path": "src/services/shopService.ts",
-   "lines": 484,
+   "lines": 553,
    "exports": [
     "type RewardCategory",
     "type RewardRarity",
@@ -156531,6 +156735,14 @@
     },
     {
      "table": "shop_rewards",
+     "op": "select"
+    },
+    {
+     "table": "shop_rewards",
+     "op": "select"
+    },
+    {
+     "table": "shop_purchases",
      "op": "select"
     },
     {
@@ -156602,7 +156814,8 @@
     "shop_rewards": [
      "category",
      "id",
-     "is_active"
+     "is_active",
+     "name"
     ],
     "shop_purchases": [
      "id",
@@ -156617,6 +156830,7 @@
    },
    "rpc": [
     "admin_profile_directory",
+    "purchase_shop_reward",
     "spend_coins"
    ],
    "errors": [
@@ -156646,6 +156860,11 @@
     {
      "field": "type",
      "value": "achievement",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pending",
      "kind": "escreve"
     },
     {
@@ -159910,6 +160129,16 @@
     "tempo total de espera com 3 tentativas fica abaixo de 3s"
    ]
   },
+  "src/test/kudosRealtime.test.ts": {
+   "path": "src/test/kudosRealtime.test.ts",
+   "lines": 68,
+   "is_test": true,
+   "tests": [
+    "assinatura de kudos compartilhada",
+    "duas montagens usam UM canal só e o toast dispara uma vez",
+    "usuários diferentes têm canais diferentes"
+   ]
+  },
   "src/test/lightningQuiz.simulation.test.ts": {
    "path": "src/test/lightningQuiz.simulation.test.ts",
    "lines": 145,
@@ -160511,6 +160740,20 @@
     "libera o cadastro quando a funcao esta publicada e a conta nao exige segundo fator",
     "bloqueia o cadastro e explica quando a conta exige verificacao em duas etapas",
     "bloqueia o cadastro quando a funcao nao esta liberada no ambiente"
+   ]
+  },
+  "src/test/pendingTwoFactor.test.ts": {
+   "path": "src/test/pendingTwoFactor.test.ts",
+   "lines": 56,
+   "is_test": true,
+   "tests": [
+    "login aguardando segundo fator",
+    "começa limpo",
+    "segura o redirecionamento desde ANTES de saber se há 2FA",
+    "sem 2FA, limpar libera o redirecionamento",
+    "com 2FA, guarda o necessário para o Auth remontado retomar a tela",
+    "aprovado ou cancelado, o estado some",
+    "nada é escrito em storage (o segredo morre com a aba)"
    ]
   },
   "src/test/playerResume.simulation.test.ts": {
@@ -161172,6 +161415,18 @@
     "VITE_SUPABASE_URL"
    ]
   },
+  "src/test/shopPurchaseRpc.test.ts": {
+   "path": "src/test/shopPurchaseRpc.test.ts",
+   "lines": 91,
+   "is_test": true,
+   "tests": [
+    "compra da loja",
+    "usa a RPC transacional quando ela existe e ignora o preço do cliente",
+    "cai no caminho antigo quando a função ainda não existe no banco",
+    "erro de negócio da RPC vira mensagem em português, sem cair no caminho antigo",
+    "estoque insuficiente também é traduzido"
+   ]
+  },
   "src/test/slaTargets.simulation.test.ts": {
    "path": "src/test/slaTargets.simulation.test.ts",
    "lines": 99,
@@ -161374,6 +161629,20 @@
     "ignora ruído: vazio, ",
     "nunca lança em nenhuma combinação de entradas hostis",
     "propaga a identidade para as entradas da lista"
+   ]
+  },
+  "src/test/useAuth.test.tsx": {
+   "path": "src/test/useAuth.test.tsx",
+   "lines": 104,
+   "is_test": true,
+   "tests": [
+    "useAuth",
+    "sem sessão: user nulo e loading termina",
+    "com sessão: expõe user e session",
+    "getSession falhando NÃO deixa o app preso no spinner",
+    "SIGNED_OUT limpa o usuário em memória",
+    "signIn com erro devolve o erro e avisa o usuário",
+    "signIn com sucesso registra o dispositivo"
    ]
   },
   "src/test/useDemographicValuesCache.test.tsx": {
@@ -161993,7 +162262,7 @@
   },
   "src/tests/unit/shop.test.ts": {
    "path": "src/tests/unit/shop.test.ts",
-   "lines": 106,
+   "lines": 122,
    "is_test": true,
    "tests": [
     "shopService",
@@ -167164,6 +167433,10 @@
    "path": "supabase/migrations/20261232020000_ponto_unico_por_dia.sql",
    "lines": 59
   },
+  "supabase/migrations/20261232030000_progresso_de_trilha_no_servidor.sql": {
+   "path": "supabase/migrations/20261232030000_progresso_de_trilha_no_servidor.sql",
+   "lines": 69
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -167259,10 +167532,103 @@
   }
  },
  "git": {
-  "sha": "5af6ceb636dc575ab8024b08379186871c314ca9",
+  "sha": "57339dc7b3cc3dc9484069d8375c71c8fb1098a6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "57339dc",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "test(auth): cobrir useAuth, que decide entre app e spinner (#290)",
+    "files": [
+     "src/test/useAuth.test.tsx"
+    ]
+   },
+   {
+    "sha": "3b45db6",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "feat(loja): compra passa pela RPC transacional, com fallback até a migration subir (#291)",
+    "files": [
+     "src/services/shopService.ts",
+     "src/test/shopPurchaseRpc.test.ts",
+     "src/tests/unit/shop.test.ts"
+    ]
+   },
+   {
+    "sha": "153d189",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "feat(db): progresso de trilha calculado no banco, não aceito do cliente (#289)",
+    "files": [
+     "supabase/migrations/20261232030000_progresso_de_trilha_no_servidor.sql"
+    ]
+   },
+   {
+    "sha": "b19293f",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "ci(e2e): rodar o build no CI e o E2E contra o bundle de produção (#288)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "playwright.config.ts",
+     "test-results/.last-run.json"
+    ]
+   },
+   {
+    "sha": "e01d3e0",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "perf(dashboard): fundo sem blur animado infinito e grid.svg que faltava (#287)",
+    "files": [
+     "public/grid.svg",
+     "src/pages/Index.tsx"
+    ]
+   },
+   {
+    "sha": "a1e9353",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "ci(cobertura): medir o projeto inteiro, não só o que já tem teste (#286)",
+    "files": [
+     "vitest.config.ts"
+    ]
+   },
+   {
+    "sha": "706822f",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(auth): não perder a tela de 2FA quando a sessão nasce antes do código (#285)",
+    "files": [
+     "src/App.tsx",
+     "src/lib/pendingTwoFactor.ts",
+     "src/pages/Auth.tsx",
+     "src/test/pendingTwoFactor.test.ts"
+    ]
+   },
+   {
+    "sha": "3936d3f",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "perf: fontes fora do @import e Cache-Control explícito no Vercel (#284)",
+    "files": [
+     "index.html",
+     "src/index.css",
+     "vercel.json"
+    ]
+   },
+   {
+    "sha": "655f5fb",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(realtime): filtro nos canais de duelo e uma assinatura de kudos por usuário (#282)",
+    "files": [
+     "src/hooks/useDuels.ts",
+     "src/hooks/useKudos.ts",
+     "src/test/kudosRealtime.test.ts"
+    ]
+   },
    {
     "sha": "5af6ceb",
     "date": "2026-12-02",
@@ -167575,114 +167941,39 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "df2375a",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "security(edge): remove migrate-helper que servia service_role e DB URL a qualquer um (#258)",
-    "files": [
-     "docs/incidente-migrate-helper.md",
-     "supabase/config.toml",
-     "supabase/functions/_shared/contracts/README.md",
-     "supabase/functions/_shared/contracts/_fixtures/index.ts",
-     "supabase/functions/_shared/contracts/common.ts",
-     "supabase/functions/_shared/contracts/index.ts",
-     "supabase/functions/_shared/contracts/migrate-helper.ts",
-     "supabase/functions/_shared/contracts/registry.contract.spec.ts",
-     "supabase/functions/_shared/contracts/validation.contract.spec.ts",
-     "supabase/functions/migrate-helper/index.ts"
-    ]
-   },
-   {
-    "sha": "11f1533",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "docs(planos): plano de 190 etapas de melhorias e correções do front (#262)",
-    "files": [
-     "docs/planos/PLANO-190-ETAPAS-FRONTEND.md"
-    ]
-   },
-   {
-    "sha": "6bde6fc",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(deps): cross-spawn 7.1.2 também no bun.lock (#261)",
-    "files": [
-     "bun.lock"
-    ]
-   },
-   {
-    "sha": "fe01d8c",
-    "date": "2026-11-30",
-    "author": "adm01-debug",
-    "subject": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#260)",
-    "files": [
-     "AGENTS.md"
-    ]
-   },
-   {
-    "sha": "9dc5976",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: contexto.yml fixa IPv4 do banco para o runner alcancar o Postgres (#257)",
-    "files": [
-     ".github/workflows/contexto.yml"
-    ]
-   },
-   {
-    "sha": "15c3313",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): 22 relacionamentos aninhados testados contra o PostgREST (#256)",
-    "files": [
-     "docs/auditoria-rpc-2811.md"
-    ]
-   },
-   {
-    "sha": "57f722e",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): amplia a conferencia para tabelas, colunas e Edge Functions (#255)",
-    "files": [
-     "docs/auditoria-rpc-2811.md"
-    ]
-   },
-   {
-    "sha": "f30a0bb",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): 152 RPCs do front conferidas contra o banco vivo (#254)",
-    "files": [
-     "docs/auditoria-rpc-2811.md"
-    ]
-   },
-   {
-    "sha": "247abc2",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix(economia): fallback de addXp/addCoins usa kind valido (#253)",
-    "files": [
-     "src/services/profilesService.ts",
-     "src/test/profilesServiceEconomyKind.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "bun.lock",
+    "src/pages/Index.tsx",
     3
    ],
    [
-    "docs/auditoria-rpc-2811.md",
-    3
+    "src/services/shopService.ts",
+    2
+   ],
+   [
+    ".github/workflows/ci.yml",
+    2
+   ],
+   [
+    "src/pages/Auth.tsx",
+    2
+   ],
+   [
+    "index.html",
+    2
+   ],
+   [
+    "src/index.css",
+    2
    ],
    [
     "src/components/Providers.tsx",
     2
    ],
    [
-    "src/pages/Index.tsx",
+    "bun.lock",
     2
    ],
    [
@@ -167722,31 +168013,15 @@
     2
    ],
    [
-    "supabase/migrations/20261232020000_ponto_unico_por_dia.sql",
+    "src/test/useAuth.test.tsx",
     1
    ],
    [
-    "src/test/reducedMotion.test.ts",
+    "src/test/shopPurchaseRpc.test.ts",
     1
    ],
    [
-    "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql",
-    1
-   ],
-   [
-    "scripts/db-tests/README.md",
-    1
-   ],
-   [
-    "scripts/db-tests/compra-da-loja.sql",
-    1
-   ],
-   [
-    "scripts/db-tests/esquema-minimo.sql",
-    1
-   ],
-   [
-    "scripts/db-tests/rodar.sh",
+    "src/tests/unit/shop.test.ts",
     1
    ]
   ]

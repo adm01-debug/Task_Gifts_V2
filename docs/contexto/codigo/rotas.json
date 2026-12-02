@@ -475,6 +475,7 @@
     "increment_announcement_views",
     "increment_quests_completed",
     "increment_streak",
+    "purchase_shop_reward",
     "spend_coins",
     "verify_certificate"
    ],
@@ -486,8 +487,8 @@
    "canais_realtime": [
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
-    "duels-changes",
-    "kudos-realtime",
+    "duels:${userId}",
+    "kudos:${userId}",
     "league-realtime",
     "notifications-realtime",
     "org-${query.data.id}",
@@ -1032,6 +1033,7 @@
     "increment_streak",
     "is_ip_whitelisted",
     "log_ip_access",
+    "purchase_shop_reward",
     "quiz_fifty_fifty",
     "reject_password_reset",
     "request_password_reset",
@@ -6246,7 +6248,7 @@
     "detect-new-device"
    ],
    "canais_realtime": [
-    "duels-changes"
+    "duels:${userId}"
    ],
    "flags": [],
    "papeis": [
@@ -9750,6 +9752,7 @@
     "increment_streak",
     "place_auction_bid",
     "publish_auction",
+    "purchase_shop_reward",
     "spend_coins",
     "verify_certificate"
    ],
@@ -10043,6 +10046,7 @@
     "increment_streak",
     "place_auction_bid",
     "publish_auction",
+    "purchase_shop_reward",
     "spend_coins",
     "verify_certificate"
    ],
@@ -10315,6 +10319,7 @@
     "get_my_profile_private",
     "increment_quests_completed",
     "increment_streak",
+    "purchase_shop_reward",
     "spend_coins",
     "verify_certificate"
    ],
@@ -10586,6 +10591,7 @@
     "get_my_profile_private",
     "increment_quests_completed",
     "increment_streak",
+    "purchase_shop_reward",
     "review_purchase",
     "spend_coins",
     "verify_certificate"
@@ -10978,7 +10984,7 @@
     "trail-recommendations"
    ],
    "canais_realtime": [
-    "kudos-realtime",
+    "kudos:${userId}",
     "password-reset-notifications"
    ],
    "flags": [],
@@ -14070,7 +14076,7 @@
     "push-public-key"
    ],
    "canais_realtime": [
-    "kudos-realtime",
+    "kudos:${userId}",
     "org-${query.data.id}"
    ],
    "flags": [],

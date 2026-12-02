@@ -2,11 +2,56 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5af6ceb636dc575ab8024b08379186871c314ca9",
+  "commit": "57339dc7b3cc3dc9484069d8375c71c8fb1098a6",
   "branch": "main",
-  "data_commit": "2026-12-02T13:00:01-03:00",
+  "data_commit": "2026-12-02T13:19:36-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "57339dc",
+    "data": "2026-12-02",
+    "assunto": "test(auth): cobrir useAuth, que decide entre app e spinner (#290)"
+   },
+   {
+    "sha": "3b45db6",
+    "data": "2026-12-02",
+    "assunto": "feat(loja): compra passa pela RPC transacional, com fallback até a migration subir (#291)"
+   },
+   {
+    "sha": "153d189",
+    "data": "2026-12-02",
+    "assunto": "feat(db): progresso de trilha calculado no banco, não aceito do cliente (#289)"
+   },
+   {
+    "sha": "b19293f",
+    "data": "2026-12-02",
+    "assunto": "ci(e2e): rodar o build no CI e o E2E contra o bundle de produção (#288)"
+   },
+   {
+    "sha": "e01d3e0",
+    "data": "2026-12-02",
+    "assunto": "perf(dashboard): fundo sem blur animado infinito e grid.svg que faltava (#287)"
+   },
+   {
+    "sha": "a1e9353",
+    "data": "2026-12-02",
+    "assunto": "ci(cobertura): medir o projeto inteiro, não só o que já tem teste (#286)"
+   },
+   {
+    "sha": "706822f",
+    "data": "2026-12-02",
+    "assunto": "fix(auth): não perder a tela de 2FA quando a sessão nasce antes do código (#285)"
+   },
+   {
+    "sha": "3936d3f",
+    "data": "2026-12-02",
+    "assunto": "perf: fontes fora do @import e Cache-Control explícito no Vercel (#284)"
+   },
+   {
+    "sha": "655f5fb",
+    "data": "2026-12-02",
+    "assunto": "fix(realtime): filtro nos canais de duelo e uma assinatura de kudos por usuário (#282)"
+   },
    {
     "sha": "5af6ceb",
     "data": "2026-12-02",
@@ -86,54 +131,9 @@
     "sha": "6b3ae6a",
     "data": "2026-12-02",
     "assunto": "fix(a11y): landmark do skip-link, rótulo e foco nos campos de login (#268)"
-   },
-   {
-    "sha": "09a1c3b",
-    "data": "2026-12-02",
-    "assunto": "fix(pwa): handlers de push dentro do service worker do PWA (#265)"
-   },
-   {
-    "sha": "9a045a3",
-    "data": "2026-12-02",
-    "assunto": "fix(nav): rotas inexistentes em busca, onboarding, SEO e runbook (#266)"
-   },
-   {
-    "sha": "6d4781b",
-    "data": "2026-12-02",
-    "assunto": "fix(ui): contraste AA do primário e tokens de gradiente/gold que nunca existiram (#264)"
-   },
-   {
-    "sha": "6a74ed9",
-    "data": "2026-12-02",
-    "assunto": "security(reports): escapa HTML nos dados do PDF de relatório (#263)"
-   },
-   {
-    "sha": "33842ee",
-    "data": "2026-12-02",
-    "assunto": "chore(deps): bump the dependencies group with 19 updates (#259)"
-   },
-   {
-    "sha": "df2375a",
-    "data": "2026-12-02",
-    "assunto": "security(edge): remove migrate-helper que servia service_role e DB URL a qualquer um (#258)"
-   },
-   {
-    "sha": "11f1533",
-    "data": "2026-12-02",
-    "assunto": "docs(planos): plano de 190 etapas de melhorias e correções do front (#262)"
-   },
-   {
-    "sha": "6bde6fc",
-    "data": "2026-12-01",
-    "assunto": "fix(deps): cross-spawn 7.1.2 também no bun.lock (#261)"
-   },
-   {
-    "sha": "fe01d8c",
-    "data": "2026-11-30",
-    "assunto": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#260)"
    }
   ],
-  "arquivos_mudados_7d": 254,
+  "arquivos_mudados_7d": 268,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -164,6 +164,10 @@
     "mudancas": 14
    },
    {
+    "pasta": ".github/workflows/ci.yml",
+    "mudancas": 12
+   },
+   {
     "pasta": "AGENTS.md",
     "mudancas": 12
    },
@@ -180,12 +184,8 @@
     "mudancas": 12
    },
    {
-    "pasta": ".github/workflows/ci.yml",
-    "mudancas": 11
-   },
-   {
     "pasta": "src/tests/unit",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "pasta": "bun.lock",
@@ -218,12 +218,12 @@
     "mudancas": 17
    },
    {
-    "arquivo": "docs/estado/05-edge-functions.md",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 15
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 14
+    "arquivo": "docs/estado/05-edge-functions.md",
+    "mudancas": 15
    },
    {
     "arquivo": "AGENTS.md",
@@ -246,15 +246,15 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/App.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
     "mudancas": 8
    },
    {
     "arquivo": "scripts/db-audit/consultar-sql.mjs",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/App.tsx",
     "mudancas": 8
    },
    {
@@ -286,22 +286,22 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/_shared/contracts/index.ts",
+    "arquivo": "src/pages/Auth.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 5
+    "arquivo": "src/services/shopService.ts",
+    "mudancas": 6
    },
    {
-    "arquivo": "docs/pendencias/02-profiles-update-sem-restricao-de-coluna.md",
-    "mudancas": 5
+    "arquivo": "supabase/functions/_shared/contracts/index.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 237
+    "commits": 246
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1666,
-  "arquivos_codigo": 1226,
-  "linhas_codigo": 242682,
+  "arquivos_total": 1673,
+  "arquivos_codigo": 1231,
+  "linhas_codigo": 243228,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 157,
   "edge_functions": 22,
   "tabelas": 241,
-  "migrations": 324,
+  "migrations": 325,
   "cron_jobs": 41,
-  "testes": 194,
+  "testes": 198,
   "workflows": 7,
   "scripts": 24,
   "docs_md": 61
@@ -340,7 +340,7 @@
   },
   "playwright.config.ts": {
    "arquivos": 1,
-   "linhas": 26
+   "linhas": 39
   },
   "postcss.config.js": {
    "arquivos": 1,
@@ -392,7 +392,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 344
+   "linhas": 348
   },
   "src/components": {
    "arquivos": 474,
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 131,
-   "linhas": 15031
+   "linhas": 15074
   },
   "src/i18n": {
    "arquivos": 1,
@@ -419,8 +419,8 @@
    "linhas": 13141
   },
   "src/lib": {
-   "arquivos": 108,
-   "linhas": 22346
+   "arquivos": 109,
+   "linhas": 22398
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -428,23 +428,23 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25095
+   "linhas": 25118
   },
   "src/services": {
    "arquivos": 101,
-   "linhas": 22899
+   "linhas": 22968
   },
   "src/stories": {
    "arquivos": 29,
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 155,
-   "linhas": 26183
+   "arquivos": 159,
+   "linhas": 26502
   },
   "src/tests": {
    "arquivos": 17,
-   "linhas": 1462
+   "linhas": 1478
   },
   "src/types": {
    "arquivos": 2,
@@ -476,7 +476,7 @@
   },
   "vitest.config.ts": {
    "arquivos": 1,
-   "linhas": 63
+   "linhas": 70
   }
  },
  "maiores_arquivos": [
@@ -569,27 +569,33 @@
    "linhas": 569
   },
   {
+   "arquivo": "src/services/shopService.ts",
+   "linhas": 553
+  },
+  {
    "arquivo": "src/lib/exportReports.ts",
    "linhas": 546
   },
   {
    "arquivo": "src/pages/TrailDetail.tsx",
    "linhas": 546
-  },
-  {
-   "arquivo": "src/components/admin/RolePermissionsManager.tsx",
-   "linhas": 544
   }
  ],
  "qualidade": {
-  "any": 81,
+  "any": 82,
   "console_log": 84,
   "ts_ignore": 0,
   "eslint_disable": 0,
-  "todos": 1,
-  "arquivos_acima_500_linhas": 29
+  "todos": 2,
+  "arquivos_acima_500_linhas": 30
  },
  "todos": [
+  {
+   "arquivo": "src/hooks/useDuels.ts",
+   "linha": 26,
+   "tipo": "TODO",
+   "texto": "duelo da organização e revalidava as"
+  },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
    "linha": 570,
