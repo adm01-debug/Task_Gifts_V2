@@ -18,47 +18,48 @@ export default defineConfig(() => ({
         name: "Task Gifts - Gamificação Corporativa",
         short_name: "Task Gifts",
         description: "Plataforma de gamificação e treinamento corporativo",
-        theme_color: "#6366f1",
+        // Mesmo laranja do <meta name="theme-color"> do index.html: antes o
+        // manifest dizia indigo e a barra do sistema mudava de cor ao instalar.
+        theme_color: "#e07400",
         background_color: "#0f172a",
         display: "standalone",
-        orientation: "portrait",
+        // "portrait" travava a orientação em tablet e desktop instalados.
+        orientation: "any",
+        id: "/",
+        lang: "pt-BR",
         scope: "/",
         start_url: "/",
         categories: ["productivity", "education", "business"],
         icons: [
           {
             src: "/favicon.ico",
-            sizes: "64x64",
+            sizes: "256x256",
             type: "image/x-icon",
           },
           {
             src: "/pwa-192x192.png",
             sizes: "192x192",
             type: "image/png",
+            purpose: "any",
           },
           {
             src: "/pwa-512x512.png",
             sizes: "512x512",
             type: "image/png",
-            purpose: "any maskable",
+            purpose: "any",
+          },
+          {
+            // Ícone com a arte dentro da área segura (80%): o mesmo arquivo
+            // servindo "any maskable" era cortado nas bordas no Android.
+            src: "/pwa-maskable-512x512.png",
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "maskable",
           },
         ],
-        screenshots: [
-          {
-            src: "/pwa-512x512.png",
-            sizes: "512x512",
-            type: "image/png",
-            form_factor: "wide",
-            label: "Task Gifts Dashboard"
-          },
-          {
-            src: "/pwa-512x512.png",
-            sizes: "512x512",
-            type: "image/png",
-            form_factor: "narrow",
-            label: "Task Gifts Mobile"
-          }
-        ],
+        // screenshots: removidos até existirem prints de verdade. Reusar o
+        // ícone 512x512 como print "wide" e "narrow" degrada o card de
+        // instalação em vez de enriquecê-lo.
         shortcuts: [
           {
             name: "Minhas Metas",
