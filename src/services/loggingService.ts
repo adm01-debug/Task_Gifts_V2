@@ -85,13 +85,17 @@ class LoggingService {
   warn(message: string, context?: string, data?: unknown): void {
     const entry = this.createEntry('warn', message, context, data);
     this.addLog(entry);
-    console.warn(this.formatMessage(context, message), data ?? '');
+    // `entry.data` ja passou por redigir(); `data` cru levaria e-mail, token e
+    // cpf do objeto de erro do Supabase para o console do proprio usuario.
+    console.warn(this.formatMessage(context, message), entry.data ?? '');
   }
 
   error(message: string, context?: string, error?: unknown): void {
     const entry = this.createEntry('error', message, context, error);
     this.addLog(entry);
-    console.error(this.formatMessage(context, message), error ?? '');
+    // Idem ao warn: o console de producao recebe a versao redigida. redigir()
+    // preserva name/message/stack de Error, entao a depuracao nao perde nada.
+    console.error(this.formatMessage(context, message), entry.data ?? '');
     
     // Send to global message system if available
     const msgSystem = (window as unknown as {
