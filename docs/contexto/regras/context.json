@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2186c02e99f18a191972de7563f89d6635145f17",
+  "sha": "506de0c39c6e4aae2da1a31eade77200f2f7b592",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-02 18:11 UTC",
+  "generated_at": "2026-12-02 18:36 UTC",
   "files_total": 1692,
   "code_files": 1576,
-  "code_lines": 289959
+  "code_lines": 290132
  },
  "version": "1.3.2",
- "facts_hash": "d4f3d3e60344ba89",
+ "facts_hash": "564de97d222c7f04",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -54956,7 +54956,7 @@
   {
    "module": "src/components",
    "files": 474,
-   "lines": 81526,
+   "lines": 81525,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55397,7 +55397,7 @@
   {
    "module": "src/lib",
    "files": 111,
-   "lines": 22499,
+   "lines": 22548,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -55729,7 +55729,7 @@
   {
    "module": "src/services",
    "files": 101,
-   "lines": 23000,
+   "lines": 23004,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -56116,7 +56116,7 @@
   {
    "module": "src/test",
    "files": 166,
-   "lines": 26973,
+   "lines": 27094,
    "tables": [
     "kudos",
     "profiles"
@@ -66171,6 +66171,10 @@
    {
     "file": "src/lib/notificationUrl.ts",
     "text": "payload de negocio, entao o clique no painel nao fazia nada; o mapa abaixo"
+   },
+   {
+    "file": "src/lib/notificationUrl.ts",
+    "text": "passa; URL absoluta e' aceita apenas se o host for o proprio app, e ai' vira"
    },
    {
     "file": "src/lib/opinionChannel.ts",
@@ -92454,6 +92458,22 @@
     "name": "envolve mensagem sem Error num Error, para o Sentry ter stack"
    },
    {
+    "file": "src/test/loggingRedacao.test.ts",
+    "name": "logger: o console de producao nao recebe PII"
+   },
+   {
+    "file": "src/test/loggingRedacao.test.ts",
+    "name": "error: console recebe versao redigida, nao o objeto cru"
+   },
+   {
+    "file": "src/test/loggingRedacao.test.ts",
+    "name": "warn: console recebe versao redigida, nao o objeto cru"
+   },
+   {
+    "file": "src/test/loggingRedacao.test.ts",
+    "name": "error com Error de verdade: console mantem mensagem e stack"
+   },
+   {
     "file": "src/test/luckyWheelAudit.simulation.test.ts",
     "name": "diffSnapshots — detecção de alterações"
    },
@@ -93560,6 +93580,38 @@
    {
     "file": "src/test/notificationUrl.test.ts",
     "name": "so aponta para rotas que existem em App.tsx"
+   },
+   {
+    "file": "src/test/notificationUrl.test.ts",
+    "name": "resolveNotificationUrl: destino nao confiavel em data"
+   },
+   {
+    "file": "src/test/notificationUrl.test.ts",
+    "name": "recusa %s em data.url e cai no mapa por tipo"
+   },
+   {
+    "file": "src/test/notificationUrl.test.ts",
+    "name": "recusa %s em data.deep_link"
+   },
+   {
+    "file": "src/test/notificationUrl.test.ts",
+    "name": "recusa destino externo e devolve null quando o tipo nao tem rota"
+   },
+   {
+    "file": "src/test/notificationUrl.test.ts",
+    "name": "nao devolve nada que comece com esquema ou barra dupla"
+   },
+   {
+    "file": "src/test/notificationUrl.test.ts",
+    "name": "continua aceitando o caminho interno que as migrations gravam"
+   },
+   {
+    "file": "src/test/notificationUrl.test.ts",
+    "name": "NotificationCenter nao abre mais aba externa"
+   },
+   {
+    "file": "src/test/notificationUrl.test.ts",
+    "name": "nao ha window.open no clique da notificacao"
    },
    {
     "file": "src/test/npsHistory.simulation.test.ts",
@@ -132768,7 +132820,7 @@
   },
   "src/components/NotificationCenter.tsx": {
    "path": "src/components/NotificationCenter.tsx",
-   "lines": 356,
+   "lines": 355,
    "exports": [
     "const NotificationCenter"
    ]
@@ -145940,7 +145992,7 @@
   },
   "src/lib/notificationUrl.ts": {
    "path": "src/lib/notificationUrl.ts",
-   "lines": 62,
+   "lines": 100,
    "exports": [
     "const ROTA_POR_TIPO",
     "function resolveNotificationUrl"
@@ -145959,9 +146011,9 @@
    ],
    "rule_comments": [
     "RPC do relatorio executivo usa). Varios tipos antigos gravaram apenas o",
-    "payload de negocio, entao o clique no painel nao fazia nada; o mapa abaixo"
-   ],
-   "doc": "Destino de navegacao de uma notificacao. A fonte da rota e' `data.url` (ou `data.deep_link`, o nome antigo que a RPC do relatorio executivo usa). Varios tipos antigos gravaram apenas o payload de negocio, entao o clique no painel nao fazia nada; o mapa abaixo cobre esses tipos com a pagina que exibe …"
+    "payload de negocio, entao o clique no painel nao fazia nada; o mapa abaixo",
+    "passa; URL absoluta e' aceita apenas se o host for o proprio app, e ai' vira"
+   ]
   },
   "src/lib/npsHistory.ts": {
    "path": "src/lib/npsHistory.ts",
@@ -146866,8 +146918,9 @@
   },
   "src/lib/redirecionamentoSeguro.ts": {
    "path": "src/lib/redirecionamentoSeguro.ts",
-   "lines": 43,
+   "lines": 54,
    "exports": [
+    "function caminhoInternoSeguro",
     "function destinoSeguro"
    ],
    "rule_comments": [
@@ -154041,7 +154094,7 @@
   },
   "src/services/loggingService.ts": {
    "path": "src/services/loggingService.ts",
-   "lines": 144,
+   "lines": 148,
    "exports": [
     "const logger"
    ],
@@ -160450,13 +160503,17 @@
   },
   "src/test/loggingRedacao.test.ts": {
    "path": "src/test/loggingRedacao.test.ts",
-   "lines": 47,
+   "lines": 105,
    "is_test": true,
    "tests": [
     "logger: redação de PII e envio ao Sentry",
     "não guarda e-mail, senha nem token no buffer em memória",
     "reporta o erro ao Sentry com o contexto como tag",
-    "envolve mensagem sem Error num Error, para o Sentry ter stack"
+    "envolve mensagem sem Error num Error, para o Sentry ter stack",
+    "logger: o console de producao nao recebe PII",
+    "error: console recebe versao redigida, nao o objeto cru",
+    "warn: console recebe versao redigida, nao o objeto cru",
+    "error com Error de verdade: console mantem mensagem e stack"
    ]
   },
   "src/test/luckyWheelAudit.simulation.test.ts": {
@@ -160918,7 +160975,7 @@
   },
   "src/test/notificationUrl.test.ts": {
    "path": "src/test/notificationUrl.test.ts",
-   "lines": 68,
+   "lines": 131,
    "is_test": true,
    "tests": [
     "resolveNotificationUrl",
@@ -160928,7 +160985,15 @@
     "abre o mes do relatorio executivo anunciado, nao o mais recente",
     "ignora url vazia ou sem tipo string",
     "nao inventa destino para tipo desconhecido",
-    "so aponta para rotas que existem em App.tsx"
+    "so aponta para rotas que existem em App.tsx",
+    "resolveNotificationUrl: destino nao confiavel em data",
+    "recusa %s em data.url e cai no mapa por tipo",
+    "recusa %s em data.deep_link",
+    "recusa destino externo e devolve null quando o tipo nao tem rota",
+    "nao devolve nada que comece com esquema ou barra dupla",
+    "continua aceitando o caminho interno que as migrations gravam",
+    "NotificationCenter nao abre mais aba externa",
+    "nao ha window.open no clique da notificacao"
    ]
   },
   "src/test/npsHistory.simulation.test.ts": {
@@ -167912,10 +167977,32 @@
   }
  },
  "git": {
-  "sha": "2186c02e99f18a191972de7563f89d6635145f17",
+  "sha": "506de0c39c6e4aae2da1a31eade77200f2f7b592",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "506de0c",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "security(log): console de producao recebe o log redigido, nao o objeto cru (#307)",
+    "files": [
+     "src/services/loggingService.ts",
+     "src/test/loggingRedacao.test.ts"
+    ]
+   },
+   {
+    "sha": "709de4b",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): so navegar para destino interno vindo de data.url da notificacao (#305)",
+    "files": [
+     "src/components/NotificationCenter.tsx",
+     "src/lib/notificationUrl.ts",
+     "src/lib/redirecionamentoSeguro.ts",
+     "src/test/notificationUrl.test.ts"
+    ]
+   },
    {
     "sha": "2186c02",
     "date": "2026-12-02",
@@ -168238,36 +168325,16 @@
      "src/services/shopService.ts",
      "src/test/mensagensPtBr.test.ts"
     ]
-   },
-   {
-    "sha": "219db88",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(seo): canonical no domínio real, imagem que existe e app interno sem indexação (#275)",
-    "files": [
-     "index.html",
-     "src/components/SEOHead.tsx",
-     "src/components/theme/ThemeInjector.tsx",
-     "src/pages/NotFound.tsx"
-    ]
-   },
-   {
-    "sha": "1b2b336",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(obs): erro vai ao Sentry sem PII, e token fresco no AI Coach (#274)",
-    "files": [
-     "src/components/manager/TeamCompetencyDashboard.tsx",
-     "src/hooks/useAICoach.ts",
-     "src/services/loggingService.ts",
-     "src/test/loggingRedacao.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/App.tsx",
     3
+   ],
+   [
+    "src/lib/redirecionamentoSeguro.ts",
+    2
    ],
    [
     "src/index.css",
@@ -168294,8 +168361,24 @@
     2
    ],
    [
-    "index.html",
-    2
+    "src/services/loggingService.ts",
+    1
+   ],
+   [
+    "src/test/loggingRedacao.test.ts",
+    1
+   ],
+   [
+    "src/components/NotificationCenter.tsx",
+    1
+   ],
+   [
+    "src/lib/notificationUrl.ts",
+    1
+   ],
+   [
+    "src/test/notificationUrl.test.ts",
+    1
    ],
    [
     "src/lib/sentryPrivacidade.ts",
@@ -168323,26 +168406,6 @@
    ],
    [
     "src/hooks/useQuizScores.ts",
-    1
-   ],
-   [
-    "src/lib/diaLocal.ts",
-    1
-   ],
-   [
-    "src/test/diaLocal.test.ts",
-    1
-   ],
-   [
-    "src/test/contrasteTokens.test.ts",
-    1
-   ],
-   [
-    "src/components/OfflineIndicator.tsx",
-    1
-   ],
-   [
-    "src/test/appAriaPwa.test.ts",
     1
    ]
   ]

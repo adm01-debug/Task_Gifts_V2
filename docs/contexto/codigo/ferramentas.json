@@ -663,6 +663,10 @@
     "arquivos": 1
    },
    {
+    "host": "evil.com",
+    "arquivos": 1
+   },
+   {
     "host": "example.test",
     "arquivos": 1
    },

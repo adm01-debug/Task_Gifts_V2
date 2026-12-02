@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2186c02e99f18a191972de7563f89d6635145f17",
+  "commit": "506de0c39c6e4aae2da1a31eade77200f2f7b592",
   "branch": "main",
-  "data_commit": "2026-12-02T15:09:46-03:00",
+  "data_commit": "2026-12-02T15:28:39-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "506de0c",
+    "data": "2026-12-02",
+    "assunto": "security(log): console de producao recebe o log redigido, nao o objeto cru (#307)"
+   },
+   {
+    "sha": "709de4b",
+    "data": "2026-12-02",
+    "assunto": "fix(seguranca): so navegar para destino interno vindo de data.url da notificacao (#305)"
+   },
    {
     "sha": "2186c02",
     "data": "2026-12-02",
@@ -121,19 +131,9 @@
     "sha": "fc1e51e",
     "data": "2026-12-02",
     "assunto": "fix(a11y): framer-motion respeita \"menos movimento\" do sistema (#281)"
-   },
-   {
-    "sha": "521b26e",
-    "data": "2026-12-02",
-    "assunto": "feat(db): resgate de missão e envio de kudos decididos no servidor (#280)"
-   },
-   {
-    "sha": "8e7bdd8",
-    "data": "2026-12-02",
-    "assunto": "feat(db): RPC de compra da loja atômica, com preço e estoque no servidor (#279)"
    }
   ],
-  "arquivos_mudados_7d": 285,
+  "arquivos_mudados_7d": 287,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 258
+    "commits": 260
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1682,
   "arquivos_codigo": 1240,
-  "linhas_codigo": 243968,
+  "linhas_codigo": 244141,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 474,
-   "linhas": 81526
+   "linhas": 81525
   },
   "src/constants": {
    "arquivos": 1,
@@ -420,7 +420,7 @@
   },
   "src/lib": {
    "arquivos": 111,
-   "linhas": 22499
+   "linhas": 22548
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -432,7 +432,7 @@
   },
   "src/services": {
    "arquivos": 101,
-   "linhas": 23000
+   "linhas": 23004
   },
   "src/stories": {
    "arquivos": 29,
@@ -440,7 +440,7 @@
   },
   "src/test": {
    "arquivos": 166,
-   "linhas": 26973
+   "linhas": 27094
   },
   "src/tests": {
    "arquivos": 17,

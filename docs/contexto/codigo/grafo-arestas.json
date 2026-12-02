@@ -4141,6 +4141,9 @@
   "src/lib/luckyWheelPayoutHistory.ts": [
    "src/lib/luckyWheelPayoutAlerts.ts"
   ],
+  "src/lib/notificationUrl.ts": [
+   "src/lib/redirecionamentoSeguro.ts"
+  ],
   "src/lib/nr1Export.ts": [
    "src/lib/csvExport.ts",
    "src/services/nr1RiskService.ts"

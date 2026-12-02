@@ -851,11 +851,11 @@
   {
    "arquivo": "src/test/loggingRedacao.test.ts",
    "tipo": "unit",
-   "linhas": 47,
+   "linhas": 105,
    "testa": [
     "src/services/loggingService.ts"
    ],
-   "casos": 3
+   "casos": 6
   },
   {
    "arquivo": "src/test/luckyWheelAudit.simulation.test.ts",
@@ -1065,11 +1065,11 @@
   {
    "arquivo": "src/test/notificationUrl.test.ts",
    "tipo": "unit",
-   "linhas": 68,
+   "linhas": 131,
    "testa": [
     "src/lib/notificationUrl.ts"
    ],
-   "casos": 7
+   "casos": 14
   },
   {
    "arquivo": "src/test/npsHistory.simulation.test.ts",
