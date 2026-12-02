@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-02 15:44 UTC
+
+- **functions** adicionado (1): `public.purchase_shop_reward(p_reward_id uuid, p_quantity integer)`
+- **migrations** adicionado (1): `20261232000000_compra_da_loja_atomica`
+
 ## 2026-12-02 15:13 UTC
 
 - **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "55c8c596d058fc43527b046bff6970419dbc840b",
+  "commit": "7f0fb2ec0f7d822be9ac9f70c0e427a144aa7ebf",
   "branch": "main",
-  "data_commit": "2026-12-02T12:14:25-03:00",
+  "data_commit": "2026-12-02T12:21:04-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "7f0fb2e",
+    "data": "2026-12-02",
+    "assunto": "fix(mobile): diálogo que corta botões e barra inferior duplicada (#273)"
+   },
    {
     "sha": "55c8c59",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "48bc58d",
     "data": "2026-11-28",
     "assunto": "fix(economia): valor de XP e moedas decidido no servidor (#241)"
-   },
-   {
-    "sha": "8c70166",
-    "data": "2026-11-28",
-    "assunto": "docs(readiness): reteste do token do Supabase as 19:47Z segue 401 (#248)"
    }
   ],
-  "arquivos_mudados_7d": 216,
+  "arquivos_mudados_7d": 218,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "pasta": "src/tests/unit",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 227
+    "commits": 228
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1654,
   "arquivos_codigo": 1222,
-  "linhas_codigo": 242422,
+  "linhas_codigo": 242414,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 474,
-   "linhas": 81451
+   "linhas": 81443
   },
   "src/constants": {
    "arquivos": 1,

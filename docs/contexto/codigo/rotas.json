@@ -8204,14 +8204,12 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
-    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
-    "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
     "useIsMobileWithHydration",
@@ -8239,7 +8237,6 @@
     "useRemoveTeamMember",
     "useReorderModules",
     "useSEO",
-    "useScrollDirection",
     "useScrollHeader",
     "useScrollRestoration",
     "useSetManager",
@@ -8303,7 +8300,6 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
-    "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
     "useIsMobileWithHydration",
@@ -8324,7 +8320,6 @@
     "useRemoveTeamMember",
     "useReorderModules",
     "useSEO",
-    "useScrollDirection",
     "useScrollHeader",
     "useScrollRestoration",
     "useSetManager",
@@ -8405,7 +8400,7 @@
     "presentation",
     "user"
    ],
-   "arquivos_puxados": 88
+   "arquivos_puxados": 85
   },
   {
    "protegida": true,
@@ -13753,7 +13748,6 @@
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
-    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useExpiredCertifications",
@@ -13764,7 +13758,6 @@
     "useHapticFeedback",
     "useHaptics",
     "useHasPermission",
-    "useHiddenHeader",
     "useIncrementStreak",
     "useInvalidarTudo",
     "useIsMobile",
@@ -13817,7 +13810,6 @@
     "useReorderModules",
     "useSEO",
     "useSaveDemographicValue",
-    "useScrollDirection",
     "useScrollHeader",
     "useScrollRestoration",
     "useSetDemographicOrder",
@@ -13925,7 +13917,6 @@
     "useHapticFeedback",
     "useHaptics",
     "useHasPermission",
-    "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
     "useIsMobileWithHydration",
@@ -13970,7 +13961,6 @@
     "useReorderModules",
     "useSEO",
     "useSaveDemographicValue",
-    "useScrollDirection",
     "useScrollHeader",
     "useScrollRestoration",
     "useSetDemographicOrder",
@@ -14102,7 +14092,7 @@
     "presentation",
     "user"
    ],
-   "arquivos_puxados": 155
+   "arquivos_puxados": 152
   },
   {
    "protegida": true,

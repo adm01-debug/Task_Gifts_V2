@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(mobile): diálogo que corta botões e barra inferior duplicada (#273)",
    "fix(ponto): dia do check-in em America/Sao_Paulo, não em UTC (#272)",
    "docs(planos): plano de 200 etapas de UX de navegação (#271)",
    "fix(query): invalidações que não casavam com nenhuma query (#270)",
-   "fix(edge): 404 de negócio não desabilita a função e sem retry que duplica efeito (#269)",
-   "fix(ux): estado de erro, double-submit e confirmação em ações destrutivas (#267)"
+   "fix(edge): 404 de negócio não desabilita a função e sem retry que duplica efeito (#269)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

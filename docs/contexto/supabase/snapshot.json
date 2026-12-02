@@ -59020,6 +59020,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_reward_id uuid, p_quantity integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Compra na loja numa transação só: trava a recompensa, calcula preço e promoção no servidor, debita coins, baixa estoque, registra a compra e incrementa o contador da promoção.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "61f61c3b38d56835",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "purchase_shop_reward",
+        "owner": "postgres",
+        "returns": "TABLE(purchase_id uuid, total_coins integer, unit_price integer, coins_restantes integer, promotion_id uuid)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "_user_id uuid",
         "callers": {
           "code": [
@@ -81991,6 +82021,12 @@
         "name": "vigia_dos_jobs_do_cron",
         "statements": null,
         "version": "20261231100000"
+      },
+      {
+        "name": "compra_da_loja_atomica",
+        "statements": 4,
+        "statements_sha": "02430872cd356ce7",
+        "version": "20261232000000"
       }
     ],
     "policies": [

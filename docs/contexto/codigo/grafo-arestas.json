@@ -2296,9 +2296,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/mobile/MobilePageLayout.tsx": [
-   "src/components/mobile/MobileBottomNav.tsx",
    "src/components/mobile/PullToRefresh.tsx",
-   "src/components/mobile/ScrollToTopFAB.tsx",
    "src/hooks/use-mobile.tsx",
    "src/hooks/useHaptics.ts",
    "src/hooks/useScrollHeader.ts",

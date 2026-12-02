@@ -3725,7 +3725,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -3765,7 +3765,7 @@
     "MobilePageLayout"
    ],
    "export_default": "MobilePageLayout",
-   "linhas": 207,
+   "linhas": 199,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useHapticFeedback",
@@ -3845,7 +3845,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "orfao": false
   },
   {
