@@ -291,7 +291,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 170,
+   "usado_por": 171,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -3234,9 +3234,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 17,
+   "usado_por": 18,
    "usado_por_modulos": [
     "components",
+    "components/manager",
     "components/quiz",
     "hooks",
     "pages",
@@ -5757,14 +5758,16 @@
     "logger"
    ],
    "export_default": null,
-   "linhas": 108,
+   "linhas": 144,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "env": [
     "DEV"
    ],
-   "externos": [],
+   "externos": [
+    "@sentry/react"
+   ],
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
@@ -5785,7 +5788,7 @@
     "services",
     "services/behavioralBadges"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

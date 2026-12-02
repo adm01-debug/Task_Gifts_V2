@@ -3,14 +3,14 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1192)",
-   "SQL (324)",
-   "Markdown (60)",
+   "TypeScript (1196)",
+   "SQL (329)",
+   "Markdown (61)",
    "JavaScript (26)",
    "JSON (15)",
    "YAML (10)",
-   "Python (5)",
-   "Shell (5)"
+   "Shell (6)",
+   "Python (5)"
   ],
   "linguagem_principal": "TypeScript",
   "framework": "React",
@@ -626,7 +626,7 @@
     "arquivos": 2
    },
    {
-    "host": "taskgifts.app",
+    "host": "task-gifts-v2.vercel.app",
     "arquivos": 2
    },
    {
@@ -710,7 +710,7 @@
     "arquivos": 1
    },
    {
-    "host": "task-gifts-v2.vercel.app",
+    "host": "taskgifts.app",
     "arquivos": 1
    },
    {

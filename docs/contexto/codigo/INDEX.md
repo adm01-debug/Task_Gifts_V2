@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7f0fb2ec0f7d822be9ac9f70c0e427a144aa7ebf` (2026-12-02T12:21:04-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5af6ceb636dc575ab8024b08379186871c314ca9` (2026-12-02T13:00:01-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1192), SQL (324), Markdown (60), JavaScript (26), JSON (15), YAML (10), Python (5), Shell (5)
+- linguagens: TypeScript (1196), SQL (329), Markdown (61), JavaScript (26), JSON (15), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1654 |
-| arquivos_codigo | 1222 |
-| linhas_codigo | 242414 |
+| arquivos_total | 1666 |
+| arquivos_codigo | 1226 |
+| linhas_codigo | 242682 |
 | rotas | 88 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,19 +46,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 157 |
 | edge_functions | 22 |
 | tabelas | 241 |
-| migrations | 321 |
+| migrations | 324 |
 | cron_jobs | 41 |
-| testes | 190 |
+| testes | 194 |
 | workflows | 7 |
-| scripts | 21 |
-| docs_md | 60 |
+| scripts | 24 |
+| docs_md | 61 |
 
 ## Onde ficam as coisas
 - telas: src/pages (86), src/components (1)
 - componentes: src/components (444), src/pages (87), src/contexts (4)
 - hooks: src/hooks (131), src/components (22), src/contexts (4)
 - servicos_logica: src/lib (108), src/services (101), src/integrations (3)
-- testes: co-localizado (*.test) (170), outro (13), tests/ (3)
+- testes: co-localizado (*.test) (174), outro (13), tests/ (3)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (4), scripts/db-audit (4), scripts/maintenance (4)
@@ -267,7 +267,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Sentry, Supabase, react-query, zod
-- hosts mais citados: openrouter.ai, edge.local, app.exemplo.com, fcm.googleapis.com, i.pravatar.cc, taskgifts.app, www.youtube.com, a.b.exemplo.com, a.com, api.pwnedpasswords.com, api.resend.com, api.supabase.com, eidsaqymojyuhprobfpn.supabase.co, example.test, exemplo.com
+- hosts mais citados: openrouter.ai, edge.local, app.exemplo.com, fcm.googleapis.com, i.pravatar.cc, task-gifts-v2.vercel.app, www.youtube.com, a.b.exemplo.com, a.com, api.pwnedpasswords.com, api.resend.com, api.supabase.com, eidsaqymojyuhprobfpn.supabase.co, example.test, exemplo.com
 - webhooks recebidos: burn-rate-monitor, dispatch-critical-alert, error-budget-monitor, passkey-auth, push-outbox-dispatcher, push-public-key, security-weekly-digest, webhook-health-monitor
 - env de integração (só nomes): CRON_SECRET, INTERNAL_FUNCTION_SECRET, OPENROUTER_API_KEY, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENV, SLACK_ALERT_WEBHOOK_URL, UPSTASH_REDIS_REST_TOKEN, UPSTASH_REDIS_REST_URL, VITE_BITRIX_WEBHOOK_URL, VITE_SENTRY_DSN, WEBHOOK_HEALTH_MIN_SAMPLE, WEBHOOK_HEALTH_THRESHOLD
 
@@ -295,19 +295,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11799 nós · 31235 arestas · 881 comunidades · grafo do commit `7f0fb2ec`
-- comunidades maiores: lucide-react (354), react (282), skeleton.tsx (128), navigation/index.ts (122), cn (120), client.ts (100), contracts/index.ts (95), DepartmentWarPage.tsx (95), requestId.ts (80), gerar.mjs (79), PersonalStats.tsx (79), generate.py (73)
+- 11835 nós · 31282 arestas · 906 comunidades · grafo do commit `5af6ceb6`
+- comunidades maiores: lucide-react (293), react (234), client.ts (218), skeleton.tsx (171), cn (150), framer-motion (101), contracts/index.ts (90), PersonalStats.tsx (89), HighPotentialsPanel.tsx (88), useProfiles.ts (86), AdminPanel.tsx (81), gerar.mjs (79)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), useRBAC() (src/hooks/useRBAC.ts), useProfiles() (src/hooks/useProfiles.ts), useToast() (src/hooks/use-toast.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/db-audit/consultas.sql (37)
-- package.json (24)
+- package.json (25)
 - docs/agentes/banco.md (20)
+- bun.lock (17)
 - docs/agentes/mapa-repo.md (17)
-- bun.lock (16)
 - docs/estado/05-edge-functions.md (15)
-- .github/workflows/ci.yml (13)
+- .github/workflows/ci.yml (14)
 - AGENTS.md (12)
 - docs/prod-readiness.md (12)
 - scripts/db-audit/README.md (12)
@@ -385,21 +385,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-02 `5af6ceb` feat(db): índice único de ponto por pessoa por dia local (#283)
+- 2026-12-02 `fc1e51e` fix(a11y): framer-motion respeita "menos movimento" do sistema (#281)
+- 2026-12-02 `521b26e` feat(db): resgate de missão e envio de kudos decididos no servidor (#280)
+- 2026-12-02 `8e7bdd8` feat(db): RPC de compra da loja atômica, com preço e estoque no servidor (#279)
+- 2026-12-02 `90d9461` ci: gate de audit que realmente reprova e 3 CVEs resolvidas no lockfile (#278)
+- 2026-12-02 `d9993c8` fix(pwa): ícones do manifest com tamanho e tipo reais (#277)
+- 2026-12-02 `1d0bd29` fix(i18n): mensagens de erro e botão da loja em português (#276)
+- 2026-12-02 `219db88` fix(seo): canonical no domínio real, imagem que existe e app interno sem indexação (#275)
+- 2026-12-02 `1b2b336` fix(obs): erro vai ao Sentry sem PII, e token fresco no AI Coach (#274)
 - 2026-12-02 `7f0fb2e` fix(mobile): diálogo que corta botões e barra inferior duplicada (#273)
 - 2026-12-02 `55c8c59` fix(ponto): dia do check-in em America/Sao_Paulo, não em UTC (#272)
 - 2026-12-02 `835a026` docs(planos): plano de 200 etapas de UX de navegação (#271)
 - 2026-12-02 `fcae4a7` fix(query): invalidações que não casavam com nenhuma query (#270)
 - 2026-12-02 `98443de` fix(edge): 404 de negócio não desabilita a função e sem retry que duplica efeito (#269)
 - 2026-12-02 `5a02382` fix(ux): estado de erro, double-submit e confirmação em ações destrutivas (#267)
-- 2026-12-02 `6b3ae6a` fix(a11y): landmark do skip-link, rótulo e foco nos campos de login (#268)
-- 2026-12-02 `09a1c3b` fix(pwa): handlers de push dentro do service worker do PWA (#265)
-- 2026-12-02 `9a045a3` fix(nav): rotas inexistentes em busca, onboarding, SEO e runbook (#266)
-- 2026-12-02 `6d4781b` fix(ui): contraste AA do primário e tokens de gradiente/gold que nunca existiram (#264)
-- 2026-12-02 `6a74ed9` security(reports): escapa HTML nos dados do PDF de relatório (#263)
-- 2026-12-02 `33842ee` chore(deps): bump the dependencies group with 19 updates (#259)
-- 2026-12-02 `df2375a` security(edge): remove migrate-helper que servia service_role e DB URL a qualquer um (#258)
-- 2026-12-02 `11f1533` docs(planos): plano de 190 etapas de melhorias e correções do front (#262)
-- 2026-12-01 `6bde6fc` fix(deps): cross-spawn 7.1.2 também no bun.lock (#261)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

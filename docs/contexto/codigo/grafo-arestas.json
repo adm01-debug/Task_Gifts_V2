@@ -2252,7 +2252,7 @@
    "src/components/ui/collapsible.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
-   "src/hooks/useAuth.tsx",
+   "src/lib/requestId.ts",
    "src/services/competencyService.ts",
    "src/services/profilesService.ts"
   ],
@@ -3516,6 +3516,7 @@
    "src/hooks/useCompetencies.ts",
    "src/hooks/useProfiles.ts",
    "src/hooks/useTrails.ts",
+   "src/integrations/supabase/client.ts",
    "src/lib/edgeAvailability.ts",
    "src/lib/requestId.ts",
    "src/services/aiCoachService.ts",
@@ -4792,7 +4793,6 @@
    "src/components/SeasonalEventBanner.tsx",
    "src/components/StatsGrid.tsx",
    "src/components/dashboard/index.ts",
-   "src/components/mobile/index.ts",
    "src/components/navigation/index.ts",
    "src/components/onboarding/OnboardingWidget.tsx",
    "src/components/onboarding/index.ts",
@@ -4978,6 +4978,7 @@
    "src/services/mentorshipService.ts"
   ],
   "src/pages/NotFound.tsx": [
+   "src/components/SEOHead.tsx",
    "src/components/ui/button.tsx",
    "src/hooks/useNavigationHelpers.ts"
   ],

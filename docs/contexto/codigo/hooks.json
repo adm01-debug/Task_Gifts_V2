@@ -215,7 +215,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 16,
+   "usado_por": 15,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/pages/ActionPlans.tsx",
@@ -227,7 +227,6 @@
     "src/pages/ClimateSurveys.tsx",
     "src/pages/ContinuousEngagement.tsx",
     "src/pages/DailyQuiz.tsx",
-    "src/pages/Index.tsx",
     "src/pages/Leagues.tsx",
     "src/pages/Nr1Risks.tsx",
     "src/pages/OpinionChannel.tsx",
@@ -899,7 +898,7 @@
    "hooks_exportados": [
     "useAICoach"
    ],
-   "linhas": 283,
+   "linhas": 304,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1062,7 +1061,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 109,
+   "usado_por": 108,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/ActivityComments.tsx",
@@ -1093,7 +1092,7 @@
     "src/components/feedback/FeedbackSummaryCard.tsx",
     "src/components/lms/ModuleViewer.tsx",
     "src/components/manager/QuestsList.tsx",
-    "src/components/manager/TeamCompetencyDashboard.tsx"
+    "src/components/quiz/QuizDailyRanking.tsx"
    ],
    "coberto_por_testes": 2
   },

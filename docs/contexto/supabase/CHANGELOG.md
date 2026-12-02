@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-02 16:21 UTC
+
+- **functions** alterado (2): `public.purchase_shop_reward(p_reward_id uuid, p_quantity integer)`, `public.spend_coins(p_user_id uuid, p_amount integer)`
+
 ## 2026-12-02 15:44 UTC
 
 - **functions** adicionado (1): `public.purchase_shop_reward(p_reward_id uuid, p_quantity integer)`

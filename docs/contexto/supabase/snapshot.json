@@ -59022,8 +59022,13 @@
       {
         "args": "p_reward_id uuid, p_quantity integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "scripts/db-tests/compra-da-loja.sql",
+              "hits": 6
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -60827,9 +60832,13 @@
             {
               "file": "src/services/shopService.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261232000000_compra_da_loja_atomica.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],

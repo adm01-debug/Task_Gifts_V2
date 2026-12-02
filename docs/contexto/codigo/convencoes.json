@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (170)",
+   "co-localizado (*.test) (174)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(mobile): diálogo que corta botões e barra inferior duplicada (#273)",
-   "fix(ponto): dia do check-in em America/Sao_Paulo, não em UTC (#272)",
-   "docs(planos): plano de 200 etapas de UX de navegação (#271)",
-   "fix(query): invalidações que não casavam com nenhuma query (#270)",
-   "fix(edge): 404 de negócio não desabilita a função e sem retry que duplica efeito (#269)"
+   "feat(db): índice único de ponto por pessoa por dia local (#283)",
+   "fix(a11y): framer-motion respeita \"menos movimento\" do sistema (#281)",
+   "feat(db): resgate de missão e envio de kudos decididos no servidor (#280)",
+   "feat(db): RPC de compra da loja atômica, com preço e estoque no servidor (#279)",
+   "ci: gate de audit que realmente reprova e 3 CVEs resolvidas no lockfile (#278)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

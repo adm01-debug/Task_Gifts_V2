@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 18750,
+   "linhas": 18773,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2712,7 +2712,7 @@
    "modulo": "components/manager",
    "arquivos": 10,
    "testes": 0,
-   "linhas": 1821,
+   "linhas": 1825,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2853,6 +2853,7 @@
     "components/succession",
     "components/ui",
     "hooks",
+    "lib",
     "services"
    ],
    "pacotes_externos": [
@@ -4476,7 +4477,7 @@
    "modulo": "components/theme",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 36,
+   "linhas": 38,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5193,7 +5194,7 @@
    "modulo": "hooks",
    "arquivos": 131,
    "testes": 0,
-   "linhas": 15010,
+   "linhas": 15031,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6858,6 +6859,7 @@
     "components/goals",
     "components/lms",
     "components/luckywheel",
+    "components/manager",
     "components/memory",
     "components/mobile",
     "components/navigation",
@@ -6906,7 +6908,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25094,
+   "linhas": 25095,
    "itens_menu": [
     "Admin Loja",
     "Admin Quiz",
@@ -8114,7 +8116,7 @@
    "modulo": "services",
    "arquivos": 98,
    "testes": 0,
-   "linhas": 22284,
+   "linhas": 22320,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8805,6 +8807,7 @@
     "services/behavioralBadges"
    ],
    "pacotes_externos": [
+    "@sentry/react",
     "date-fns",
     "otpauth",
     "sonner"
@@ -8934,7 +8937,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 151,
+   "testes": 155,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

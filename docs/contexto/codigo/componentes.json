@@ -3637,11 +3637,9 @@
     "TeamCompetencyDashboard"
    ],
    "export_default": null,
-   "linhas": 198,
+   "linhas": 202,
    "dominio": "components/manager",
-   "hooks_locais": [
-    "useAuth"
-   ],
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [
     "trail-recommendations"
@@ -4677,7 +4675,7 @@
     "Providers"
    ],
    "export_default": null,
-   "linhas": 79,
+   "linhas": 87,
    "dominio": "components",
    "hooks_locais": [
     "useI18n"
@@ -7522,7 +7520,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 109,
+   "usado_por": 108,
    "orfao": false
   },
   {
@@ -8314,7 +8312,7 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 224,
+   "linhas": 223,
    "dominio": "pages",
    "hooks_locais": [
     "useAchievements",
@@ -8531,7 +8529,7 @@
     "NotFound"
    ],
    "export_default": "NotFound",
-   "linhas": 87,
+   "linhas": 89,
    "dominio": "pages",
    "hooks_locais": [
     "useSmartBack"

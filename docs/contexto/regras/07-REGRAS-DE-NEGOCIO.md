@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7f0fb2ec0f` · branch `main` · 2026-12-02 15:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5af6ceb636` · branch `main` · 2026-12-02 16:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -960,6 +960,20 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `add_coins` | add_coins so credita na propria economia | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
 | `complete_quest_assignment` | atribuicao de quest nao encontrada | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
 | `claim_seasonal_reward` | progresso do desafio nao encontrado | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
+| `purchase_shop_reward` | nao autenticado | `supabase/migrations/20261232000000_compra_da_loja_atomica.sql` |
+| `purchase_shop_reward` | quantidade invalida | `supabase/migrations/20261232000000_compra_da_loja_atomica.sql` |
+| `purchase_shop_reward` | recompensa nao encontrada | `supabase/migrations/20261232000000_compra_da_loja_atomica.sql` |
+| `purchase_shop_reward` | recompensa indisponivel | `supabase/migrations/20261232000000_compra_da_loja_atomica.sql` |
+| `purchase_shop_reward` | estoque insuficiente | `supabase/migrations/20261232000000_compra_da_loja_atomica.sql` |
+| `purchase_shop_reward` | coins insuficientes | `supabase/migrations/20261232000000_compra_da_loja_atomica.sql` |
+| `claim_mission_reward` | nao autenticado | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
+| `claim_mission_reward` | missao nao concluida ou recompensa ja resgatada | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
+| `give_kudos` | nao autenticado | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
+| `give_kudos` | destinatario invalido | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
+| `give_kudos` | mensagem muito curta | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
+| `give_kudos` | mensagem muito longa | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
+| `give_kudos` | limite diario de kudos atingido (%) | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
+| `give_kudos` | limite semanal de kudos para esta pessoa atingido (%) | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -2479,7 +2493,7 @@ _nenhum item encontrado_
   ```
 - **generatePDIFromNineBox(userId: string, boxPosition: number, evaluationId: string, createdBy: string, developmentAreas?: string[])** — `src/services/pdiGeneratorService.ts`
   ```
-  const template = PDI_TEMPLATES[boxPosition]; if (!template) throw new Error("Invalid box position"); const boxLabel = BOX_LABELS[boxPosition]; // Create the development plan const { data: plan, error: planError } = await supabase .from("development_plans") .insert({ user_id: userId, created_by: createdBy, title: template.title, description: `${template.description}\n\nBaseado na avaliação 9-Box: ${boxLabel.name} - ${boxLabel.description}${developmentAreas?.length ? `\n\nÁreas de desenvolvimento …
+  const template = PDI_TEMPLATES[boxPosition]; if (!template) throw new Error("Posição inválida no nine box."); const boxLabel = BOX_LABELS[boxPosition]; // Create the development plan const { data: plan, error: planError } = await supabase .from("development_plans") .insert({ user_id: userId, created_by: createdBy, title: template.title, description: `${template.description}\n\nBaseado na avaliação 9-Box: ${boxLabel.name} - ${boxLabel.description}${developmentAreas?.length ? `\n\nÁreas de desenvo …
   ```
 - **applyTemplate(planId: string, templateId: string)** — `src/services/pdiService.ts`
   ```
@@ -3281,6 +3295,7 @@ _nenhum item encontrado_
 | `v_orcamento constant interval := interval '60 seconds';` | `supabase/migrations/20261228310000_dedup_indices_redundantes.sql` |
 | `AND updated_at < now() - interval '10 minutes';` | `supabase/migrations/20261229000000_janela_de_silencio_dos_avisos.sql` |
 | `v_dow := EXTRACT(ISODOW FROM (v_local - interval '1 day'))::integer;` | `supabase/migrations/20261229000000_janela_de_silencio_dos_avisos.sql` |
+| `AND k.created_at >= now() - interval '7 days';` | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
 
 ### H.3 Limites de paginação
 
@@ -3470,9 +3485,7 @@ _nenhum item encontrado_
 | ; import { Badge } from  | `src/components/luckywheel/LuckyWheelPayoutTrend.tsx` |
 | ; import { Badge } from  | `src/components/luckywheel/LuckyWheelWindowComparison.tsx` |
 | Não foi possível salvar o teto no servidor (valor mantido localmente) | `src/components/luckywheel/LuckyWheelWindowComparison.tsx` |
-| Créditos insuficientes. | `src/components/manager/TeamCompetencyDashboard.tsx` |
-| Erro ao buscar recomendações | `src/components/manager/TeamCompetencyDashboard.tsx` |
-| Limite de requisições excedido. | `src/components/manager/TeamCompetencyDashboard.tsx` |
+| A IA não devolveu recomendações. | `src/components/manager/TeamCompetencyDashboard.tsx` |
 | Erro inesperado ao criar o mercado. Tente novamente. | `src/components/prediction/CreateMarketDialog.tsx` |
 | Erro inesperado ao criar a aposta de meta. Tente novamente. | `src/components/prediction/GoalBetDialog.tsx` |
 | Erro inesperado ao executar a ação. | `src/components/prediction/PredictionAdminRow.tsx` |
@@ -3542,9 +3555,10 @@ _nenhum item encontrado_
 | useSoundSettings must be used within a SoundSettingsProvider | `src/contexts/SoundSettingsContext.tsx` |
 | Coach nao retornou resposta | `src/hooks/useAICoach.ts` |
 | Sem resposta do servidor | `src/hooks/useAICoach.ts` |
+| Sessão expirada. Entre novamente para falar com o coach. | `src/hooks/useAICoach.ts` |
 | Não foi possível gerar o plano | `src/hooks/useActionPlanGenerator.ts` |
-| Failed to assign department | `src/hooks/useAdminUsers.ts` |
-| Failed to assign role | `src/hooks/useAdminUsers.ts` |
+| Não foi possível definir o departamento. | `src/hooks/useAdminUsers.ts` |
+| Não foi possível definir o papel do usuário. | `src/hooks/useAdminUsers.ts` |
 | Team member not found | `src/hooks/useAdminUsers.ts` |
 | Usuário já possui este role | `src/hooks/useAdminUsers.ts` |
 | Usuário já é membro deste departamento | `src/hooks/useAdminUsers.ts` |
@@ -3552,10 +3566,10 @@ _nenhum item encontrado_
 | Erro ao publicar anúncio | `src/hooks/useAnnouncements.ts` |
 | Erro ao registrar check-in | `src/hooks/useAttendance.ts` |
 | Erro ao registrar check-out | `src/hooks/useAttendance.ts` |
-| User not authenticated | `src/hooks/useAttendance.ts` |
+| Sessão expirada. Entre novamente para continuar. | `src/hooks/useAttendance.ts` |
 | ⏰ Check-in atrasado (${result.lateMinutes} min). Streak reiniciado. | `src/hooks/useAttendance.ts` |
 | useAuth must be used within an AuthProvider | `src/hooks/useAuth.tsx` |
-| No user | `src/hooks/useAutoChallenges.ts` |
+| Sessão expirada. Entre novamente para continuar. | `src/hooks/useAutoChallenges.ts` |
 | Erro ao atualizar avatar | `src/hooks/useAvatar.ts` |
 | Erro ao desbloquear item | `src/hooks/useAvatar.ts` |
 | Não foi possível apurar a batalha. | `src/hooks/useBossBattles.ts` |
@@ -3577,7 +3591,7 @@ _nenhum item encontrado_
 | Erro ao criar pesquisa de clima | `src/hooks/useClimateSurveys.ts` |
 | Erro ao recalcular resultados | `src/hooks/useClimateSurveys.ts` |
 | Erro ao remover pergunta | `src/hooks/useClimateSurveys.ts` |
-| User not authenticated | `src/hooks/useCombo.ts` |
+| Sessão expirada. Entre novamente para continuar. | `src/hooks/useCombo.ts` |
 | ${error.message} (requestId=${requestId}) | `src/hooks/useCompetencyAlerts.ts` |
 | Erro ao analisar competências | `src/hooks/useCompetencyAlerts.ts` |
 | Não foi possível registrar sua resposta | `src/hooks/useContinuousEngagement.ts` |
@@ -3613,9 +3627,9 @@ _nenhum item encontrado_
 | Erro ao registrar humor | `src/hooks/useMoodTracker.ts` |
 | Erro ao atualizar: ${error.message} | `src/hooks/useNineBox.ts` |
 | Erro ao criar avaliação: ${error.message} | `src/hooks/useNineBox.ts` |
-| User not authenticated | `src/hooks/useNotifications.ts` |
+| Sessão expirada. Entre novamente para continuar. | `src/hooks/useNotifications.ts` |
 | Não foi possível gerar o plano | `src/hooks/useNr1Risk.ts` |
-| User not authenticated | `src/hooks/useOnboarding.ts` |
+| Sessão expirada. Entre novamente para continuar. | `src/hooks/useOnboarding.ts` |
 | Erro ao aplicar penalidade: ${error.message} | `src/hooks/usePositions.ts` |
 | Erro ao atribuir cargo: ${error.message} | `src/hooks/usePositions.ts` |
 | Erro ao atualizar cargo: ${error.message} | `src/hooks/usePositions.ts` |
@@ -3637,10 +3651,11 @@ _nenhum item encontrado_
 | Seu navegador não suporta notificações | `src/hooks/usePushNotifications.ts` |
 | Falha no enrollment | `src/hooks/useSalesCampaigns.ts` |
 | Erro ao coletar recompensa | `src/hooks/useSeasonalEvents.ts` |
-| User not authenticated | `src/hooks/useSeasonalEvents.ts` |
+| Sessão expirada. Entre novamente para continuar. | `src/hooks/useSeasonalEvents.ts` |
 | ,          alertId: alert.id,         url:  | `src/hooks/useSecurityPushNotifications.ts` |
 | useTheme must be used within a ThemeProvider | `src/hooks/useTheme.tsx` |
-| … +237 linhas — lista completa em `context.json` | |
+| Erro ao adicionar pré-requisito | `src/hooks/useTrails.ts` |
+| … +236 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3710,7 +3725,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2220 testes em 175 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2236 testes em 179 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3838,6 +3853,7 @@ _nenhum item encontrado_
 | `src/test/bossWinRateGoals.simulation.test.ts` | 6 | evaluateWinRateGoals — simulação massiva · mantém invariantes em 800 cenários · não sobrepõe janelas: batalha do limite entra em apenas uma · detecta queda crítica de aproveitamento … |
 | `src/test/certificates.simulation.test.ts` | 6 | certificados verificáveis — simulação · gera códigos sempre no formato público esperado (500 cenários) · nunca usa caracteres ambíguos (0, O, 1, I) · monta URL de verificação absoluta e sem barras duplicadas … |
 | `src/test/invokeEdgeSafe.simulation.test.ts` | 6 | backoffDelayMs · cresce exponencialmente e respeita o teto (500 amostras) · normaliza tentativas inválidas para a primeira · política de retry … |
+| `src/test/manifestPwa.test.ts` | 6 | ícones do manifest PWA · pwa-192x192.png é PNG, tem 192x192 de verdade e não pesa como um 1024 · pwa-512x512.png é PNG de verdade (era JPEG renomeado) e tem 512x512 · existe um ícone maskable próprio, não o mesmo arquivo do  … |
 | `src/test/notificationPrefsCrossModule.simulation.test.ts` | 6 | preferencias compartilhadas entre modulos · nao perde tipos de outros modulos em 400 sequencias aleatorias · preserva a prioridade do modulo executivo apos escritas de outros modulos · silenciar push em lote nos jogos nao altera campanhas nem executivo … |
 | `src/test/predictionOddsHistory.simulation.test.ts` | 6 | histórico de cotações — simulação massiva · preserva conservação do pote, normalização e coerência dos multiplicadores · é determinístico e imune à ordem de chegada das linhas · descarta linhas órfãs sem corromper a série … |
 | `src/test/rpcAccess.test.ts` | 6 | anon deve receber 42501 ao chamar ${fn} · anon deve receber erro ao chamar get_leaderboard_api · anon deve receber erro ao chamar get_user_stats_api · anon deve receber erro ao chamar get_2fa_status de outro usuário … |
@@ -3864,10 +3880,12 @@ _nenhum item encontrado_
 | `src/components/shop/__tests__/ProductGridLoading.test.tsx` | 4 | Shop Skeleton and Loading State · should display skeletons while rewards are loading · should transition from skeletons to content smoothly · should maintain layout stability during search/filtering loading |
 | `src/test/demographicValuesPanel.test.tsx` | 4 | DemographicValuesPanel · esconde o valor restrito do gestor e mostra o liberado · mostra o valor restrito para o administrador · trata a resposta sem metadado como uso interno e a mantem na lista |
 | `src/test/edgeAvailability.test.ts` | 4 | isFunctionDeployed — allowlist compilada · allowlist vazia bloqueia todas as funções (kill switch documentado) · passkey-auth é reconhecida mesmo quando a env do Vercel não a lista · função fora da lista continua bloqueada |
+| `src/test/loggingRedacao.test.ts` | 4 | logger: redação de PII e envio ao Sentry · não guarda e-mail, senha nem token no buffer em memória · reporta o erro ao Sentry com o contexto como tag · envolve mensagem sem Error num Error, para o Sentry ter stack |
 | `src/test/notificationCenterKeyboard.test.tsx` | 4 | NotificationCenter com aviso sem data.url · navega para o leilao ao acionar o aviso · Enter no botao Excluir exclui, nao navega · Enter no proprio aviso navega |
 | `src/test/nr1Export.simulation.test.ts` | 4 | Exportação NR-1 (simulação combinatória) · nunca emite célula vazia ou  · marca plano obrigatório exatamente para riscos alto e crítico · gera nome de arquivo seguro para recortes com acentos e símbolos |
 | `src/test/passkeysPanel.test.tsx` | 4 | PasskeysPanel — cadastro so quando o login por passkey funciona · libera o cadastro quando a funcao esta publicada e a conta nao exige segundo fator · bloqueia o cadastro e explica quando a conta exige verificacao em duas etapas · bloqueia o cadastro quando a funcao nao esta liberada no ambiente |
 | `src/test/profilesServiceEconomyKind.test.ts` | 4 | profilesService — kind das RPCs de economia · addXp sem evento usa kind aceito pela RPC · addCoins sem evento usa kind aceito pela RPC · addXp com evento respeita o kind informado |
+| `src/test/reducedMotion.test.ts` | 4 | preferência de menos movimento · o app inteiro está sob MotionConfig reducedMotion=\ · o CSS continua cobrindo animação declarativa · a barra inferior mobile é montada num lugar só |
 | `src/test/surveyNotificationPreferences.test.tsx` | 4 | SurveyNotificationPreferences · mostra in-app e push dos dois lembretes, ligados por padrao · hidrata o que ja esta salvo sem alterar o outro lembrete · desligar um canal grava so aquele tipo e preserva os demais modulos |
 | `src/test/useDemographicValuesCache.test.tsx` | 4 | useAllDemographicValues · guarda o resultado na chave do usuario logado · nao reaproveita o cache do admin quando outra conta entra · sem sessao nao consulta o painel |
 | `src/test/validationLibraryContracts.test.ts` | 4 | migração de validação preserva mensagens e resultados · mantém mensagem obrigatória em entrada ausente · validateData retorna mensagens Zod 4 sem lançar exceção · XLSX preserva fórmulas/rich text e rejeita erros/booleanos como crédito |
@@ -3888,6 +3906,7 @@ _nenhum item encontrado_
 | `src/tests/unit/leagues.test.ts` | 3 | leaguesService · addWeeklyXP · should update weekly XP if user league exists |
 | `src/tests/unit/logger.test.ts` | 3 | LoggingService · should store logs and keep them under max limit · should format message with context correctly |
 | `src/tests/unit/trails.test.ts` | 3 | trailsService · completeModule · should register action in comboService and add XP to profile |
+| `src/test/mensagensPtBr.test.ts` | 2 | mensagens de erro que chegam ao usuário · services e hooks não lançam Error com texto em inglês |
 | `src/test/sentryPrivacy.test.ts` | 1 | configuração Sentry 11 mantém coleta restritiva sem corpos ou entradas de IA |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
@@ -4190,6 +4209,8 @@ _nenhum item encontrado_
 | de pedido — antes era possível gravar uma avaliação de gestor num ciclo "Apenas Pares". | `src/services/feedbackService.ts` |
 | Limit to 50 for performance | `src/services/highPotentialService.ts` |
 | Log initial placement only if this is the first time (no history row yet). | `src/services/leaguesService.ts` |
+| * Chaves cujo valor nunca deve ir para console, buffer em memória ou Sentry. */ | `src/services/loggingService.ts` |
+| não pode guardar e-mail nem token do usuário. | `src/services/loggingService.ts` |
 | * Inclui prêmios inativos (visível apenas para admins pela policy de SELECT). */ | `src/services/luckyWheelService.ts` |
 | então um não-admin recebe apenas os próprios registros — sem vazamento. | `src/services/luckyWheelService.ts` |
 | para administradores, que só têm permissão de leitura. | `src/services/luckyWheelService.ts` |
@@ -4245,6 +4266,4 @@ _nenhum item encontrado_
 | * Validação customizada quando `request.safeParse` não basta (ex.: união versionada, cujo erro | `supabase/functions/_shared/contracts/common.ts` |
 | zod sairia como `invalid_union` na raiz). Deve devolver o MESMO formato 422 de validation.ts. | `supabase/functions/_shared/contracts/common.ts` |
 | `zod` não expressa "obrigatório apenas quando action=verify" sem união | `supabase/functions/_shared/contracts/passkey-auth.ts` |
-| * Caso inválido: payload + campo que deve aparecer em `fields` (com código opcional). */ | `supabase/functions/_shared/contracts/_fixtures/types.ts` |
-| JWT validation | `supabase/functions/ai-course-builder/index.ts` |
-| … +23 linhas — lista completa em `context.json` | |
+| … +25 linhas — lista completa em `context.json` | |

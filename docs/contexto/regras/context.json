@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7f0fb2ec0f7d822be9ac9f70c0e427a144aa7ebf",
+  "sha": "5af6ceb636dc575ab8024b08379186871c314ca9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-02 15:46 UTC",
-  "files_total": 1665,
-  "code_files": 1552,
-  "code_lines": 287893
+  "generated_at": "2026-12-02 16:17 UTC",
+  "files_total": 1676,
+  "code_files": 1561,
+  "code_lines": 288604
  },
  "version": "1.3.2",
- "facts_hash": "1b377599fb895687",
+ "facts_hash": "b499b830e4ff8a0a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,9 +201,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 600,
+   ".ts": 604,
    ".tsx": 594,
-   ".sql": 324,
+   ".sql": 329,
    ".mjs": 25,
    ".py": 5,
    ".js": 3,
@@ -32016,6 +32016,74 @@
      "user_roles"
     ]
    },
+   "purchase_shop_reward": {
+    "args": "p_reward_id uuid, p_quantity integer DEFAULT 1",
+    "returns": "TABLE (\n  purchase_id uuid,\n  total_coins integer,\n  unit_price integer,\n  coins_restantes integer,\n  promotion_id uuid\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261232000000_compra_da_loja_atomica.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_user_id uuid := auth.uid(); v_reward public.shop_rewards%ROWTYPE; v_promo public.shop_promotions%ROWTYPE; v_unit integer; v_total integer; v_coins integer; v_purchase uuid; BEGIN IF v_user_id IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; IF p_quantity IS NULL OR p_quantity <= 0 OR p_quantity > 50 THEN RAISE EXCEPTION 'quantidade invalida' USING ERRCODE = '22023'; END IF; SELECT * INTO v_reward FROM public.shop_rewards WHERE id = p_reward_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'recompensa nao encontrada' USING ERRCODE = 'P0002'; END IF; IF NOT v_reward.is_active THEN RAISE EXCEPTION 'recompensa indisponivel' USING ERRCODE = '22023'; END IF …",
+    "raises": [
+     "nao autenticado",
+     "quantidade invalida",
+     "recompensa nao encontrada",
+     "recompensa indisponivel",
+     "estoque insuficiente",
+     "coins insuficientes"
+    ],
+    "tables": [
+     "profiles",
+     "shop_promotions",
+     "shop_purchases",
+     "shop_rewards",
+     "v_coins",
+     "v_promo",
+     "v_purchase",
+     "v_reward"
+    ]
+   },
+   "claim_mission_reward": {
+    "args": "p_progress_id uuid",
+    "returns": "TABLE (progress_id uuid, mission_id uuid, xp_reward integer, coin_reward integer)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_user_id uuid := auth.uid(); v_mission uuid; BEGIN IF v_user_id IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; UPDATE public.user_mission_progress AS ump SET claimed = true WHERE ump.id = p_progress_id AND ump.user_id = v_user_id AND ump.completed_at IS NOT NULL AND COALESCE(ump.claimed, false) = false RETURNING ump.mission_id INTO v_mission; IF NOT FOUND THEN RAISE EXCEPTION 'missao nao concluida ou recompensa ja resgatada' USING ERRCODE = '22023'; END IF; RETURN QUERY SELECT p_progress_id, v_mission, COALESCE(m.xp_reward, 0), COALESCE(m.coin_reward, 0) FROM public.department_missions m WHERE m.id = v_mission; END;",
+    "raises": [
+     "nao autenticado",
+     "missao nao concluida ou recompensa ja resgatada"
+    ],
+    "tables": [
+     "department_missions",
+     "user_mission_progress",
+     "v_mission"
+    ]
+   },
+   "give_kudos": {
+    "args": "p_to_user_id uuid, p_message text, p_badge_id uuid DEFAULT NULL, p_is_public boolean DEFAULT true",
+    "returns": "TABLE (kudos_id uuid, enviados_hoje integer)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE c_limite_dia constant integer := 5; c_limite_par constant integer := 2; v_from uuid := auth.uid(); v_hoje integer; v_par integer; v_id uuid; BEGIN IF v_from IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; IF p_to_user_id IS NULL OR p_to_user_id = v_from THEN RAISE EXCEPTION 'destinatario invalido' USING ERRCODE = '22023'; END IF; IF p_message IS NULL OR length(btrim(p_message)) < 3 THEN RAISE EXCEPTION 'mensagem muito curta' USING ERRCODE = '22023'; END IF; IF length(p_message) > 500 THEN RAISE EXCEPTION 'mensagem muito longa' USING ERRCODE = '22023'; END IF; SELECT count(*) INTO v_hoje FROM public.kudos k WHERE k.from_user_id = v_from AND k.created_at …",
+    "raises": [
+     "nao autenticado",
+     "destinatario invalido",
+     "mensagem muito curta",
+     "mensagem muito longa",
+     "limite diario de kudos atingido (%)",
+     "limite semanal de kudos para esta pessoa atingido (%)"
+    ],
+    "tables": [
+     "kudos",
+     "v_hoje",
+     "v_id",
+     "v_par"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -37306,6 +37374,9 @@
    "supabase/migrations/20261230000000_economia_valor_no_servidor.sql",
    "supabase/migrations/20261230090000_backfill_janela_de_silencio_dos_avisos.sql",
    "supabase/migrations/20261231100000_vigia_dos_jobs_do_cron.sql",
+   "supabase/migrations/20261232000000_compra_da_loja_atomica.sql",
+   "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql",
+   "supabase/migrations/20261232020000_ponto_unico_por_dia.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
    "src/integrations/supabase/types.ts"
@@ -47231,6 +47302,54 @@
     "src": "supabase/migrations/20261231100000_vigia_dos_jobs_do_cron.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "purchase_shop_reward",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261232000000_compra_da_loja_atomica.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "purchase_shop_reward",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261232000000_compra_da_loja_atomica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "claim_mission_reward",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "claim_mission_reward",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "give_kudos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "give_kudos",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -48249,6 +48368,76 @@
     "function": "claim_seasonal_reward",
     "msg": "progresso do desafio nao encontrado",
     "src": "supabase/migrations/20261230000000_economia_valor_no_servidor.sql"
+   },
+   {
+    "function": "purchase_shop_reward",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261232000000_compra_da_loja_atomica.sql"
+   },
+   {
+    "function": "purchase_shop_reward",
+    "msg": "quantidade invalida",
+    "src": "supabase/migrations/20261232000000_compra_da_loja_atomica.sql"
+   },
+   {
+    "function": "purchase_shop_reward",
+    "msg": "recompensa nao encontrada",
+    "src": "supabase/migrations/20261232000000_compra_da_loja_atomica.sql"
+   },
+   {
+    "function": "purchase_shop_reward",
+    "msg": "recompensa indisponivel",
+    "src": "supabase/migrations/20261232000000_compra_da_loja_atomica.sql"
+   },
+   {
+    "function": "purchase_shop_reward",
+    "msg": "estoque insuficiente",
+    "src": "supabase/migrations/20261232000000_compra_da_loja_atomica.sql"
+   },
+   {
+    "function": "purchase_shop_reward",
+    "msg": "coins insuficientes",
+    "src": "supabase/migrations/20261232000000_compra_da_loja_atomica.sql"
+   },
+   {
+    "function": "claim_mission_reward",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+   },
+   {
+    "function": "claim_mission_reward",
+    "msg": "missao nao concluida ou recompensa ja resgatada",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+   },
+   {
+    "function": "give_kudos",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+   },
+   {
+    "function": "give_kudos",
+    "msg": "destinatario invalido",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+   },
+   {
+    "function": "give_kudos",
+    "msg": "mensagem muito curta",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+   },
+   {
+    "function": "give_kudos",
+    "msg": "mensagem muito longa",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+   },
+   {
+    "function": "give_kudos",
+    "msg": "limite diario de kudos atingido (%)",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+   },
+   {
+    "function": "give_kudos",
+    "msg": "limite semanal de kudos para esta pessoa atingido (%)",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
    }
   ],
   "seed": [],
@@ -49302,7 +49491,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 210
+    "deps_count": 193
    },
    {
     "path": "",
@@ -50433,7 +50622,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 6
+    "deps_count": 7
    }
   ],
   "edge_functions": [
@@ -54500,7 +54689,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 597,
+   "lines": 598,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -54573,8 +54762,8 @@
   },
   {
    "module": "scripts",
-   "files": 32,
-   "lines": 17012,
+   "files": 34,
+   "lines": 17075,
    "tables": [
     "a",
     "contacts",
@@ -54678,6 +54867,8 @@
     "scripts/db-audit/check-migration-drift.mjs",
     "scripts/db-audit/consultar-sql.mjs",
     "scripts/db-audit/consultas.sql",
+    "scripts/db-tests/compra-da-loja.sql",
+    "scripts/db-tests/esquema-minimo.sql",
     "scripts/maintenance/lib.mjs",
     "scripts/maintenance/maintenance.unit.mjs",
     "scripts/maintenance/run.mjs",
@@ -54725,7 +54916,7 @@
   {
    "module": "src/components",
    "files": 474,
-   "lines": 81443,
+   "lines": 81472,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -54958,7 +55149,7 @@
   {
    "module": "src/hooks",
    "files": 131,
-   "lines": 15010,
+   "lines": 15031,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -55321,7 +55512,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25094,
+   "lines": 25095,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -55498,7 +55689,7 @@
   {
    "module": "src/services",
    "files": 101,
-   "lines": 22863,
+   "lines": 22899,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -55710,6 +55901,7 @@
     "loggingService.ts: Centralized Logging Service Provides consistent error handling and logging across the application"
    ],
    "deps": [
+    "@sentry/react",
     "date-fns",
     "otpauth",
     "sonner"
@@ -55883,8 +56075,8 @@
   },
   {
    "module": "src/test",
-   "files": 151,
-   "lines": 26003,
+   "files": 155,
+   "lines": 26183,
    "tables": [
     "kudos",
     "profiles"
@@ -55905,6 +56097,7 @@
     "@testing-library/react",
     "@testing-library/user-event",
     "date-fns",
+    "framer-motion",
     "node:fs",
     "node:path",
     "react",
@@ -55993,6 +56186,7 @@
     "src/test/i18n.test.ts",
     "src/test/invokeEdgeSafe.simulation.test.ts",
     "src/test/lightningQuiz.simulation.test.ts",
+    "src/test/loggingRedacao.test.ts",
     "src/test/luckyWheelAudit.simulation.test.ts",
     "src/test/luckyWheelBudget.simulation.test.ts",
     "src/test/luckyWheelBudgetWhatIf.simulation.test.ts",
@@ -56000,8 +56194,7 @@
     "src/test/luckyWheelOdds.simulation.test.ts",
     "src/test/luckyWheelPayout.simulation.test.ts",
     "src/test/luckyWheelPayoutAlerts.simulation.test.ts",
-    "src/test/luckyWheelPayoutComparison.simulation.test.ts",
-    "src/test/luckyWheelPayoutCsv.simulation.test.ts"
+    "src/test/luckyWheelPayoutComparison.simulation.test.ts"
    ]
   },
   {
@@ -56261,8 +56454,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 321,
-   "lines": 43011,
+   "files": 324,
+   "lines": 43391,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -59758,7 +59951,6 @@
    "VITE_SUPABASE_URL": [
     "scripts/ai-context/gerar.unit.mjs",
     "scripts/maintenance/maintenance.unit.mjs",
-    "src/components/manager/TeamCompetencyDashboard.tsx",
     "src/hooks/useAICoach.ts",
     "src/integrations/supabase/client.ts",
     "src/test/rls.test.ts",
@@ -63430,15 +63622,7 @@
    },
    {
     "file": "src/components/manager/TeamCompetencyDashboard.tsx",
-    "msg": "Créditos insuficientes."
-   },
-   {
-    "file": "src/components/manager/TeamCompetencyDashboard.tsx",
-    "msg": "Erro ao buscar recomendações"
-   },
-   {
-    "file": "src/components/manager/TeamCompetencyDashboard.tsx",
-    "msg": "Limite de requisições excedido."
+    "msg": "A IA não devolveu recomendações."
    },
    {
     "file": "src/components/prediction/CreateMarketDialog.tsx",
@@ -63717,16 +63901,20 @@
     "msg": "Sem resposta do servidor"
    },
    {
+    "file": "src/hooks/useAICoach.ts",
+    "msg": "Sessão expirada. Entre novamente para falar com o coach."
+   },
+   {
     "file": "src/hooks/useActionPlanGenerator.ts",
     "msg": "Não foi possível gerar o plano"
    },
    {
     "file": "src/hooks/useAdminUsers.ts",
-    "msg": "Failed to assign department"
+    "msg": "Não foi possível definir o departamento."
    },
    {
     "file": "src/hooks/useAdminUsers.ts",
-    "msg": "Failed to assign role"
+    "msg": "Não foi possível definir o papel do usuário."
    },
    {
     "file": "src/hooks/useAdminUsers.ts",
@@ -63758,7 +63946,7 @@
    },
    {
     "file": "src/hooks/useAttendance.ts",
-    "msg": "User not authenticated"
+    "msg": "Sessão expirada. Entre novamente para continuar."
    },
    {
     "file": "src/hooks/useAttendance.ts",
@@ -63770,7 +63958,7 @@
    },
    {
     "file": "src/hooks/useAutoChallenges.ts",
-    "msg": "No user"
+    "msg": "Sessão expirada. Entre novamente para continuar."
    },
    {
     "file": "src/hooks/useAvatar.ts",
@@ -63858,7 +64046,7 @@
    },
    {
     "file": "src/hooks/useCombo.ts",
-    "msg": "User not authenticated"
+    "msg": "Sessão expirada. Entre novamente para continuar."
    },
    {
     "file": "src/hooks/useCompetencyAlerts.ts",
@@ -64002,7 +64190,7 @@
    },
    {
     "file": "src/hooks/useNotifications.ts",
-    "msg": "User not authenticated"
+    "msg": "Sessão expirada. Entre novamente para continuar."
    },
    {
     "file": "src/hooks/useNr1Risk.ts",
@@ -64010,7 +64198,7 @@
    },
    {
     "file": "src/hooks/useOnboarding.ts",
-    "msg": "User not authenticated"
+    "msg": "Sessão expirada. Entre novamente para continuar."
    },
    {
     "file": "src/hooks/usePositions.ts",
@@ -64098,7 +64286,7 @@
    },
    {
     "file": "src/hooks/useSeasonalEvents.ts",
-    "msg": "User not authenticated"
+    "msg": "Sessão expirada. Entre novamente para continuar."
    },
    {
     "file": "src/hooks/useSecurityPushNotifications.ts",
@@ -64138,7 +64326,7 @@
    },
    {
     "file": "src/hooks/useTwoFactor.ts",
-    "msg": "User not authenticated"
+    "msg": "Sessão expirada. Entre novamente para continuar."
    },
    {
     "file": "src/hooks/useTypePreferences.ts",
@@ -64586,7 +64774,7 @@
    },
    {
     "file": "src/services/activityCommentsService.ts",
-    "msg": "Failed to add comment"
+    "msg": "Não foi possível publicar o comentário."
    },
    {
     "file": "src/services/activityReactionsService.ts",
@@ -64610,7 +64798,7 @@
    },
    {
     "file": "src/services/announcementsService.ts",
-    "msg": "Not authenticated"
+    "msg": "Sessão expirada. Entre novamente para continuar."
    },
    {
     "file": "src/services/apiKeysService.ts",
@@ -64626,11 +64814,11 @@
    },
    {
     "file": "src/services/avatarService.ts",
-    "msg": "Failed to create avatar config"
+    "msg": "Não foi possível criar o avatar."
    },
    {
     "file": "src/services/avatarService.ts",
-    "msg": "Failed to update avatar config"
+    "msg": "Não foi possível salvar o avatar."
    },
    {
     "file": "src/services/bossBattleService.ts",
@@ -64646,7 +64834,7 @@
    },
    {
     "file": "src/services/celebrationsService.ts",
-    "msg": "Not authenticated"
+    "msg": "Sessão expirada. Entre novamente para continuar."
    },
    {
     "file": "src/services/certificationsService.ts",
@@ -64666,7 +64854,7 @@
    },
    {
     "file": "src/services/checkinsService.ts",
-    "msg": "Not authenticated"
+    "msg": "Sessão expirada. Entre novamente para continuar."
    },
    {
     "file": "src/services/churnPredictionService.ts",
@@ -64690,15 +64878,7 @@
    },
    {
     "file": "src/services/feedbackService.ts",
-    "msg": "Not authenticated"
-   },
-   {
-    "file": "src/services/goalsService.ts",
-    "msg": "Failed to create goal"
-   },
-   {
-    "file": "src/services/goalsService.ts",
-    "msg": "Failed to create key result"
+    "msg": "Sessão expirada. Entre novamente para continuar."
    },
    {
     "file": "src/services/goalsService.ts",
@@ -64710,15 +64890,23 @@
    },
    {
     "file": "src/services/goalsService.ts",
-    "msg": "Not authenticated"
+    "msg": "Não foi possível criar a meta."
    },
    {
-    "file": "src/services/ipWhitelistService.ts",
-    "msg": "Failed to add IP to whitelist"
+    "file": "src/services/goalsService.ts",
+    "msg": "Não foi possível criar o resultado-chave."
+   },
+   {
+    "file": "src/services/goalsService.ts",
+    "msg": "Sessão expirada. Entre novamente para continuar."
    },
    {
     "file": "src/services/ipWhitelistService.ts",
     "msg": "IP not found"
+   },
+   {
+    "file": "src/services/ipWhitelistService.ts",
+    "msg": "Não foi possível liberar o IP."
    },
    {
     "file": "src/services/leaguesService.ts",
@@ -64770,14 +64958,6 @@
    },
    {
     "file": "src/services/missionsService.ts",
-    "msg": "Failed to create mission progress"
-   },
-   {
-    "file": "src/services/missionsService.ts",
-    "msg": "Failed to update mission progress"
-   },
-   {
-    "file": "src/services/missionsService.ts",
     "msg": "Mission not completed"
    },
    {
@@ -64786,11 +64966,19 @@
    },
    {
     "file": "src/services/missionsService.ts",
+    "msg": "Não foi possível atualizar o progresso da missão."
+   },
+   {
+    "file": "src/services/missionsService.ts",
+    "msg": "Não foi possível registrar o progresso da missão."
+   },
+   {
+    "file": "src/services/missionsService.ts",
     "msg": "Progress not found"
    },
    {
     "file": "src/services/moodTrackerService.ts",
-    "msg": "Not authenticated"
+    "msg": "Sessão expirada. Entre novamente para continuar."
    },
    {
     "file": "src/services/nr1RiskService.ts",
@@ -64798,7 +64986,7 @@
    },
    {
     "file": "src/services/oneOnOnePreparationService.ts",
-    "msg": "Not authenticated"
+    "msg": "Sessão expirada. Entre novamente para continuar."
    },
    {
     "file": "src/services/opinionsService.ts",
@@ -64810,19 +64998,19 @@
    },
    {
     "file": "src/services/pdiGeneratorService.ts",
-    "msg": "Invalid box position"
+    "msg": "Posição inválida no nine box."
    },
    {
     "file": "src/services/pdiService.ts",
-    "msg": "Failed to add mentor"
+    "msg": "Não foi possível adicionar o mentor."
    },
    {
     "file": "src/services/pdiService.ts",
-    "msg": "Failed to create checkin"
+    "msg": "Não foi possível criar o check-in."
    },
    {
     "file": "src/services/pdiService.ts",
-    "msg": "Failed to create template"
+    "msg": "Não foi possível criar o modelo."
    },
    {
     "file": "src/services/pdiService.ts",
@@ -64842,7 +65030,7 @@
    },
    {
     "file": "src/services/pulseSurveysService.ts",
-    "msg": "Not authenticated"
+    "msg": "Sessão expirada. Entre novamente para continuar."
    },
    {
     "file": "src/services/purchaseGovernanceService.ts",
@@ -64854,15 +65042,15 @@
    },
    {
     "file": "src/services/questsService.ts",
-    "msg": "Failed to create quest"
+    "msg": "Não foi possível atribuir a quest."
    },
    {
     "file": "src/services/questsService.ts",
-    "msg": "Failed to create quest assignment"
+    "msg": "Não foi possível criar a etapa da quest."
    },
    {
     "file": "src/services/questsService.ts",
-    "msg": "Failed to create quest step"
+    "msg": "Não foi possível criar a quest."
    },
    {
     "file": "src/services/questsService.ts",
@@ -64870,11 +65058,11 @@
    },
    {
     "file": "src/services/quizQuestionsService.ts",
-    "msg": "Not authenticated"
+    "msg": "Question not found"
    },
    {
     "file": "src/services/quizQuestionsService.ts",
-    "msg": "Question not found"
+    "msg": "Sessão expirada. Entre novamente para continuar."
    },
    {
     "file": "src/services/salesCampaignsService.ts",
@@ -64894,15 +65082,15 @@
    },
    {
     "file": "src/services/shopService.ts",
-    "msg": "Failed to create promotion"
+    "msg": "Não foi possível criar a promoção."
    },
    {
     "file": "src/services/shopService.ts",
-    "msg": "Failed to create purchase record"
+    "msg": "Não foi possível criar a recompensa."
    },
    {
     "file": "src/services/shopService.ts",
-    "msg": "Failed to create reward"
+    "msg": "Não foi possível registrar o resgate."
    },
    {
     "file": "src/services/shopService.ts",
@@ -66283,6 +66471,14 @@
    {
     "file": "src/services/leaguesService.ts",
     "text": "Log initial placement only if this is the first time (no history row yet)."
+   },
+   {
+    "file": "src/services/loggingService.ts",
+    "text": "* Chaves cujo valor nunca deve ir para console, buffer em memória ou Sentry. */"
+   },
+   {
+    "file": "src/services/loggingService.ts",
+    "text": "não pode guardar e-mail nem token do usuário."
    },
    {
     "file": "src/services/luckyWheelService.ts",
@@ -86169,7 +86365,7 @@
     "file": "src/services/pdiGeneratorService.ts",
     "name": "generatePDIFromNineBox",
     "params": "userId: string, boxPosition: number, evaluationId: string, createdBy: string, developmentAreas?: string[]",
-    "body": "const template = PDI_TEMPLATES[boxPosition]; if (!template) throw new Error(\"Invalid box position\"); const boxLabel = BOX_LABELS[boxPosition]; // Create the development plan const { data: plan, error: planError } = await supabase .from(\"development_plans\") .insert({ user_id: userId, created_by: createdBy, title: template.title, description: `${template.description}\\n\\nBaseado na avaliação 9-Box: ${boxLabel.name} - ${boxLabel.description}${developmentAreas?.length ? `\\n\\nÁreas de desenvolvimento …"
+    "body": "const template = PDI_TEMPLATES[boxPosition]; if (!template) throw new Error(\"Posição inválida no nine box.\"); const boxLabel = BOX_LABELS[boxPosition]; // Create the development plan const { data: plan, error: planError } = await supabase .from(\"development_plans\") .insert({ user_id: userId, created_by: createdBy, title: template.title, description: `${template.description}\\n\\nBaseado na avaliação 9-Box: ${boxLabel.name} - ${boxLabel.description}${developmentAreas?.length ? `\\n\\nÁreas de desenvo …"
    },
    {
     "file": "src/services/pdiService.ts",
@@ -87160,6 +87356,10 @@
    {
     "file": "supabase/migrations/20261229000000_janela_de_silencio_dos_avisos.sql",
     "line": "v_dow := EXTRACT(ISODOW FROM (v_local - interval '1 day'))::integer;"
+   },
+   {
+    "file": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql",
+    "line": "AND k.created_at >= now() - interval '7 days';"
    }
   ],
   "percents": [
@@ -92082,6 +92282,22 @@
     "name": "nunca retorna tempo negativo nem quebra com data inválida"
    },
    {
+    "file": "src/test/loggingRedacao.test.ts",
+    "name": "logger: redação de PII e envio ao Sentry"
+   },
+   {
+    "file": "src/test/loggingRedacao.test.ts",
+    "name": "não guarda e-mail, senha nem token no buffer em memória"
+   },
+   {
+    "file": "src/test/loggingRedacao.test.ts",
+    "name": "reporta o erro ao Sentry com o contexto como tag"
+   },
+   {
+    "file": "src/test/loggingRedacao.test.ts",
+    "name": "envolve mensagem sem Error num Error, para o Sentry ter stack"
+   },
+   {
     "file": "src/test/luckyWheelAudit.simulation.test.ts",
     "name": "diffSnapshots — detecção de alterações"
    },
@@ -92778,6 +92994,30 @@
     "name": "300 cenários aleatórios: colisão apenas quando entradas coincidem"
    },
    {
+    "file": "src/test/manifestPwa.test.ts",
+    "name": "ícones do manifest PWA"
+   },
+   {
+    "file": "src/test/manifestPwa.test.ts",
+    "name": "pwa-192x192.png é PNG, tem 192x192 de verdade e não pesa como um 1024"
+   },
+   {
+    "file": "src/test/manifestPwa.test.ts",
+    "name": "pwa-512x512.png é PNG de verdade (era JPEG renomeado) e tem 512x512"
+   },
+   {
+    "file": "src/test/manifestPwa.test.ts",
+    "name": "existe um ícone maskable próprio, não o mesmo arquivo do "
+   },
+   {
+    "file": "src/test/manifestPwa.test.ts",
+    "name": "manifest não trava a orientação e declara id/lang"
+   },
+   {
+    "file": "src/test/manifestPwa.test.ts",
+    "name": "theme_color do manifest é o mesmo do index.html"
+   },
+   {
     "file": "src/test/memoryDeckAuthoring.simulation.test.ts",
     "name": "normalização"
    },
@@ -92896,6 +93136,14 @@
    {
     "file": "src/test/memoryGame.simulation.test.ts",
     "name": "sanea entradas inválidas sem lançar"
+   },
+   {
+    "file": "src/test/mensagensPtBr.test.ts",
+    "name": "mensagens de erro que chegam ao usuário"
+   },
+   {
+    "file": "src/test/mensagensPtBr.test.ts",
+    "name": "services e hooks não lançam Error com texto em inglês"
    },
    {
     "file": "src/test/mentorshipService.test.ts",
@@ -94288,6 +94536,22 @@
    {
     "file": "src/test/queryKeysInvalidacao.test.ts",
     "name": "a raiz das queries de perfil é a do profileKeys"
+   },
+   {
+    "file": "src/test/reducedMotion.test.ts",
+    "name": "preferência de menos movimento"
+   },
+   {
+    "file": "src/test/reducedMotion.test.ts",
+    "name": "o app inteiro está sob MotionConfig reducedMotion=\\"
+   },
+   {
+    "file": "src/test/reducedMotion.test.ts",
+    "name": "o CSS continua cobrindo animação declarativa"
+   },
+   {
+    "file": "src/test/reducedMotion.test.ts",
+    "name": "a barra inferior mobile é montada num lugar só"
    },
    {
     "file": "src/test/rls.test.ts",
@@ -108599,6 +108863,74 @@
      "user_roles"
     ]
    },
+   "purchase_shop_reward": {
+    "args": "p_reward_id uuid, p_quantity integer DEFAULT 1",
+    "returns": "TABLE (\n  purchase_id uuid,\n  total_coins integer,\n  unit_price integer,\n  coins_restantes integer,\n  promotion_id uuid\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261232000000_compra_da_loja_atomica.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_user_id uuid := auth.uid(); v_reward public.shop_rewards%ROWTYPE; v_promo public.shop_promotions%ROWTYPE; v_unit integer; v_total integer; v_coins integer; v_purchase uuid; BEGIN IF v_user_id IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; IF p_quantity IS NULL OR p_quantity <= 0 OR p_quantity > 50 THEN RAISE EXCEPTION 'quantidade invalida' USING ERRCODE = '22023'; END IF; SELECT * INTO v_reward FROM public.shop_rewards WHERE id = p_reward_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'recompensa nao encontrada' USING ERRCODE = 'P0002'; END IF; IF NOT v_reward.is_active THEN RAISE EXCEPTION 'recompensa indisponivel' USING ERRCODE = '22023'; END IF …",
+    "raises": [
+     "nao autenticado",
+     "quantidade invalida",
+     "recompensa nao encontrada",
+     "recompensa indisponivel",
+     "estoque insuficiente",
+     "coins insuficientes"
+    ],
+    "tables": [
+     "profiles",
+     "shop_promotions",
+     "shop_purchases",
+     "shop_rewards",
+     "v_coins",
+     "v_promo",
+     "v_purchase",
+     "v_reward"
+    ]
+   },
+   "claim_mission_reward": {
+    "args": "p_progress_id uuid",
+    "returns": "TABLE (progress_id uuid, mission_id uuid, xp_reward integer, coin_reward integer)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_user_id uuid := auth.uid(); v_mission uuid; BEGIN IF v_user_id IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; UPDATE public.user_mission_progress AS ump SET claimed = true WHERE ump.id = p_progress_id AND ump.user_id = v_user_id AND ump.completed_at IS NOT NULL AND COALESCE(ump.claimed, false) = false RETURNING ump.mission_id INTO v_mission; IF NOT FOUND THEN RAISE EXCEPTION 'missao nao concluida ou recompensa ja resgatada' USING ERRCODE = '22023'; END IF; RETURN QUERY SELECT p_progress_id, v_mission, COALESCE(m.xp_reward, 0), COALESCE(m.coin_reward, 0) FROM public.department_missions m WHERE m.id = v_mission; END;",
+    "raises": [
+     "nao autenticado",
+     "missao nao concluida ou recompensa ja resgatada"
+    ],
+    "tables": [
+     "department_missions",
+     "user_mission_progress",
+     "v_mission"
+    ]
+   },
+   "give_kudos": {
+    "args": "p_to_user_id uuid, p_message text, p_badge_id uuid DEFAULT NULL, p_is_public boolean DEFAULT true",
+    "returns": "TABLE (kudos_id uuid, enviados_hoje integer)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE c_limite_dia constant integer := 5; c_limite_par constant integer := 2; v_from uuid := auth.uid(); v_hoje integer; v_par integer; v_id uuid; BEGIN IF v_from IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; IF p_to_user_id IS NULL OR p_to_user_id = v_from THEN RAISE EXCEPTION 'destinatario invalido' USING ERRCODE = '22023'; END IF; IF p_message IS NULL OR length(btrim(p_message)) < 3 THEN RAISE EXCEPTION 'mensagem muito curta' USING ERRCODE = '22023'; END IF; IF length(p_message) > 500 THEN RAISE EXCEPTION 'mensagem muito longa' USING ERRCODE = '22023'; END IF; SELECT count(*) INTO v_hoje FROM public.kudos k WHERE k.from_user_id = v_from AND k.created_at …",
+    "raises": [
+     "nao autenticado",
+     "destinatario invalido",
+     "mensagem muito curta",
+     "mensagem muito longa",
+     "limite diario de kudos atingido (%)",
+     "limite semanal de kudos para esta pessoa atingido (%)"
+    ],
+    "tables": [
+     "kudos",
+     "v_hoje",
+     "v_id",
+     "v_par"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -109925,6 +110257,76 @@
     "function": "claim_seasonal_reward",
     "msg": "progresso do desafio nao encontrado",
     "src": "supabase/migrations/20261230000000_economia_valor_no_servidor.sql"
+   },
+   {
+    "function": "purchase_shop_reward",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261232000000_compra_da_loja_atomica.sql"
+   },
+   {
+    "function": "purchase_shop_reward",
+    "msg": "quantidade invalida",
+    "src": "supabase/migrations/20261232000000_compra_da_loja_atomica.sql"
+   },
+   {
+    "function": "purchase_shop_reward",
+    "msg": "recompensa nao encontrada",
+    "src": "supabase/migrations/20261232000000_compra_da_loja_atomica.sql"
+   },
+   {
+    "function": "purchase_shop_reward",
+    "msg": "recompensa indisponivel",
+    "src": "supabase/migrations/20261232000000_compra_da_loja_atomica.sql"
+   },
+   {
+    "function": "purchase_shop_reward",
+    "msg": "estoque insuficiente",
+    "src": "supabase/migrations/20261232000000_compra_da_loja_atomica.sql"
+   },
+   {
+    "function": "purchase_shop_reward",
+    "msg": "coins insuficientes",
+    "src": "supabase/migrations/20261232000000_compra_da_loja_atomica.sql"
+   },
+   {
+    "function": "claim_mission_reward",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+   },
+   {
+    "function": "claim_mission_reward",
+    "msg": "missao nao concluida ou recompensa ja resgatada",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+   },
+   {
+    "function": "give_kudos",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+   },
+   {
+    "function": "give_kudos",
+    "msg": "destinatario invalido",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+   },
+   {
+    "function": "give_kudos",
+    "msg": "mensagem muito curta",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+   },
+   {
+    "function": "give_kudos",
+    "msg": "mensagem muito longa",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+   },
+   {
+    "function": "give_kudos",
+    "msg": "limite diario de kudos atingido (%)",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+   },
+   {
+    "function": "give_kudos",
+    "msg": "limite semanal de kudos para esta pessoa atingido (%)",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
    }
   ],
   "db_generated": [
@@ -116068,6 +116470,7 @@
    "check_stale_cron_jobs",
    "check_webhook_sla_and_alert",
    "claim_card_set_reward",
+   "claim_mission_reward",
    "claim_push_outbox",
    "claim_seasonal_reward",
    "cleanup_expired_challenges",
@@ -116165,6 +116568,7 @@
    "get_webhook_delivery_stats_1h",
    "get_webhook_delivery_stats_24h",
    "get_webhook_executive_metrics_7d",
+   "give_kudos",
    "grade_quiz_answer",
    "grant_card_pack",
    "grant_scratch_card",
@@ -116206,6 +116610,7 @@
    "promote_webhook_secret",
    "propose_card_trade",
    "publish_auction",
+   "purchase_shop_reward",
    "push_quiet_hours_until",
    "quiz_fifty_fifty",
    "raise_lucky_wheel_window_alerts",
@@ -125974,6 +126379,54 @@
     "src": "supabase/migrations/20261231100000_vigia_dos_jobs_do_cron.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "purchase_shop_reward",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261232000000_compra_da_loja_atomica.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "purchase_shop_reward",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261232000000_compra_da_loja_atomica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "claim_mission_reward",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "claim_mission_reward",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "give_kudos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "give_kudos",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -128882,7 +129335,7 @@
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
-   "lines": 184,
+   "lines": 185,
    "exports": [
     "default defineConfig"
    ]
@@ -129715,6 +130168,17 @@
    "temporal": [
     "WHERE created_at >= now() - interval '14 days') AS avisos_14_dias,"
    ]
+  },
+  "scripts/db-tests/compra-da-loja.sql": {
+   "path": "scripts/db-tests/compra-da-loja.sql",
+   "lines": 35,
+   "temporal": [
+    "values ('33333333-3333-3333-3333-333333333333', 'Relampago 50%', 50, now() + interval '1 hour', 1, 0);"
+   ]
+  },
+  "scripts/db-tests/esquema-minimo.sql": {
+   "path": "scripts/db-tests/esquema-minimo.sql",
+   "lines": 28
   },
   "scripts/maintenance/lib.mjs": {
    "path": "scripts/maintenance/lib.mjs",
@@ -132094,7 +132558,7 @@
   },
   "src/components/Providers.tsx": {
    "path": "src/components/Providers.tsx",
-   "lines": 79,
+   "lines": 87,
    "exports": [
     "function Providers"
    ]
@@ -132248,7 +132712,7 @@
   },
   "src/components/SEOHead.tsx": {
    "path": "src/components/SEOHead.tsx",
-   "lines": 220,
+   "lines": 235,
    "exports": [
     "const SEOHead",
     "const createOrganizationSchema",
@@ -135718,17 +136182,12 @@
   },
   "src/components/manager/TeamCompetencyDashboard.tsx": {
    "path": "src/components/manager/TeamCompetencyDashboard.tsx",
-   "lines": 198,
+   "lines": 202,
    "exports": [
     "function TeamCompetencyDashboard"
    ],
-   "env": [
-    "VITE_SUPABASE_URL"
-   ],
    "errors": [
-    "Créditos insuficientes.",
-    "Erro ao buscar recomendações",
-    "Limite de requisições excedido."
+    "A IA não devolveu recomendações."
    ]
   },
   "src/components/memory/MemoryBoard.tsx": {
@@ -137424,7 +137883,7 @@
   },
   "src/components/theme/ThemeInjector.tsx": {
    "path": "src/components/theme/ThemeInjector.tsx",
-   "lines": 36,
+   "lines": 38,
    "exports": [
     "function ThemeInjector"
    ],
@@ -138771,7 +139230,7 @@
   },
   "src/hooks/useAICoach.ts": {
    "path": "src/hooks/useAICoach.ts",
-   "lines": 283,
+   "lines": 304,
    "exports": [
     "function useAICoach"
    ],
@@ -138780,7 +139239,8 @@
    ],
    "errors": [
     "Coach nao retornou resposta",
-    "Sem resposta do servidor"
+    "Sem resposta do servidor",
+    "Sessão expirada. Entre novamente para falar com o coach."
    ],
    "status_values": [
     {
@@ -139010,8 +139470,8 @@
     ]
    },
    "errors": [
-    "Failed to assign department",
-    "Failed to assign role",
+    "Não foi possível definir o departamento.",
+    "Não foi possível definir o papel do usuário.",
     "Team member not found",
     "Usuário já possui este role",
     "Usuário já é membro deste departamento"
@@ -139103,7 +139563,7 @@
    "errors": [
     "Erro ao registrar check-in",
     "Erro ao registrar check-out",
-    "User not authenticated",
+    "Sessão expirada. Entre novamente para continuar.",
     "⏰ Check-in atrasado (${result.lateMinutes} min). Streak reiniciado."
    ],
    "hooks": [
@@ -139187,7 +139647,7 @@
     "function useAutoChallenges"
    ],
    "errors": [
-    "No user"
+    "Sessão expirada. Entre novamente para continuar."
    ],
    "hooks": [
     "useAutoChallenges"
@@ -139522,7 +139982,7 @@
     "function useComboHistory"
    ],
    "errors": [
-    "User not authenticated"
+    "Sessão expirada. Entre novamente para continuar."
    ],
    "hooks": [
     "useTodayCombo",
@@ -140509,7 +140969,7 @@
     "notifications-realtime"
    ],
    "errors": [
-    "User not authenticated"
+    "Sessão expirada. Entre novamente para continuar."
    ],
    "status_values": [
     {
@@ -140564,7 +141024,7 @@
     "function useSkipOnboarding"
    ],
    "errors": [
-    "User not authenticated"
+    "Sessão expirada. Entre novamente para continuar."
    ],
    "hooks": [
     "useOnboardingProgress",
@@ -141352,7 +141812,7 @@
    ],
    "errors": [
     "Erro ao coletar recompensa",
-    "User not authenticated"
+    "Sessão expirada. Entre novamente para continuar."
    ],
    "hooks": [
     "useActiveSeasonalEvents",
@@ -141674,7 +142134,7 @@
     "Erro ao configurar 2FA",
     "Erro ao desativar 2FA",
     "Erro ao verificar código",
-    "User not authenticated"
+    "Sessão expirada. Entre novamente para continuar."
    ],
    "hooks": [
     "useTwoFactor"
@@ -148101,7 +148561,7 @@
   },
   "src/pages/Index.tsx": {
    "path": "src/pages/Index.tsx",
-   "lines": 224,
+   "lines": 223,
    "exports": [
     "default Index"
    ],
@@ -148363,7 +148823,7 @@
   },
   "src/pages/NotFound.tsx": {
    "path": "src/pages/NotFound.tsx",
-   "lines": 87,
+   "lines": 89,
    "exports": [
     "default NotFound"
    ],
@@ -149622,7 +150082,7 @@
    "errors": [
     "Erro ao adicionar comentário",
     "Erro ao excluir comentário",
-    "Failed to add comment"
+    "Não foi possível publicar o comentário."
    ]
   },
   "src/services/activityReactionsService.ts": {
@@ -149872,7 +150332,7 @@
     "increment_announcement_views"
    ],
    "errors": [
-    "Not authenticated"
+    "Sessão expirada. Entre novamente para continuar."
    ]
   },
   "src/services/apiKeysService.ts": {
@@ -150344,8 +150804,8 @@
     "spend_coins"
    ],
    "errors": [
-    "Failed to create avatar config",
-    "Failed to update avatar config"
+    "Não foi possível criar o avatar.",
+    "Não foi possível salvar o avatar."
    ],
    "enums": [
     {
@@ -150901,7 +151361,7 @@
     ]
    },
    "errors": [
-    "Not authenticated"
+    "Sessão expirada. Entre novamente para continuar."
    ],
    "calc_fns": [
     {
@@ -151156,7 +151616,7 @@
    },
    "errors": [
     "Checkin not found",
-    "Not authenticated"
+    "Sessão expirada. Entre novamente para continuar."
    ],
    "status_values": [
     {
@@ -152431,7 +152891,7 @@
     ]
    },
    "errors": [
-    "Not authenticated"
+    "Sessão expirada. Entre novamente para continuar."
    ],
    "status_values": [
     {
@@ -152595,11 +153055,11 @@
     ]
    },
    "errors": [
-    "Failed to create goal",
-    "Failed to create key result",
     "Goal not found",
     "Key result not found",
-    "Not authenticated"
+    "Não foi possível criar a meta.",
+    "Não foi possível criar o resultado-chave.",
+    "Sessão expirada. Entre novamente para continuar."
    ],
    "status_values": [
     {
@@ -152848,8 +153308,8 @@
     "log_ip_access"
    ],
    "errors": [
-    "Failed to add IP to whitelist",
-    "IP not found"
+    "IP not found",
+    "Não foi possível liberar o IP."
    ],
    "calc_fns": [
     {
@@ -153110,12 +153570,16 @@
   },
   "src/services/loggingService.ts": {
    "path": "src/services/loggingService.ts",
-   "lines": 108,
+   "lines": 144,
    "exports": [
     "const logger"
    ],
    "env": [
     "DEV"
+   ],
+   "rule_comments": [
+    "* Chaves cujo valor nunca deve ir para console, buffer em memória ou Sentry. */",
+    "não pode guardar e-mail nem token do usuário."
    ],
    "doc": "Centralized Logging Service Provides consistent error handling and logging across the application"
   },
@@ -153697,10 +154161,10 @@
    },
    "errors": [
     "Already claimed",
-    "Failed to create mission progress",
-    "Failed to update mission progress",
     "Mission not completed",
     "Mission not found",
+    "Não foi possível atualizar o progresso da missão.",
+    "Não foi possível registrar o progresso da missão.",
     "Progress not found"
    ]
   },
@@ -153748,7 +154212,7 @@
     ]
    },
    "errors": [
-    "Not authenticated"
+    "Sessão expirada. Entre novamente para continuar."
    ]
   },
   "src/services/nineBoxService.ts": {
@@ -154059,7 +154523,7 @@
     ]
    },
    "errors": [
-    "Not authenticated"
+    "Sessão expirada. Entre novamente para continuar."
    ],
    "status_values": [
     {
@@ -154310,7 +154774,7 @@
     }
    ],
    "errors": [
-    "Invalid box position"
+    "Posição inválida no nine box."
    ],
    "status_values": [
     {
@@ -154328,7 +154792,7 @@
     {
      "name": "generatePDIFromNineBox",
      "params": "userId: string, boxPosition: number, evaluationId: string, createdBy: string, developmentAreas?: string[]",
-     "body": "const template = PDI_TEMPLATES[boxPosition]; if (!template) throw new Error(\"Invalid box position\"); const boxLabel = BOX_LABELS[boxPosition]; // Create the development plan const { data: plan, error: planError } = await supabase .from(\"development_plans\") .insert({ user_id: userId, created_by: createdBy, title: template.title, description: `${template.description}\\n\\nBaseado na avaliação 9-Box: ${boxLabel.name} - ${boxLabel.description}${developmentAreas?.length ? `\\n\\nÁreas de desenvolvimento …"
+     "body": "const template = PDI_TEMPLATES[boxPosition]; if (!template) throw new Error(\"Posição inválida no nine box.\"); const boxLabel = BOX_LABELS[boxPosition]; // Create the development plan const { data: plan, error: planError } = await supabase .from(\"development_plans\") .insert({ user_id: userId, created_by: createdBy, title: template.title, description: `${template.description}\\n\\nBaseado na avaliação 9-Box: ${boxLabel.name} - ${boxLabel.description}${developmentAreas?.length ? `\\n\\nÁreas de desenvo …"
     }
    ],
    "temporal": [
@@ -154397,9 +154861,9 @@
     ]
    },
    "errors": [
-    "Failed to add mentor",
-    "Failed to create checkin",
-    "Failed to create template",
+    "Não foi possível adicionar o mentor.",
+    "Não foi possível criar o check-in.",
+    "Não foi possível criar o modelo.",
     "Template not found"
    ],
    "status_values": [
@@ -154921,7 +155385,7 @@
     ]
    },
    "errors": [
-    "Not authenticated"
+    "Sessão expirada. Entre novamente para continuar."
    ],
    "status_values": [
     {
@@ -155219,9 +155683,9 @@
    },
    "errors": [
     "Assignment not found",
-    "Failed to create quest",
-    "Failed to create quest assignment",
-    "Failed to create quest step",
+    "Não foi possível atribuir a quest.",
+    "Não foi possível criar a etapa da quest.",
+    "Não foi possível criar a quest.",
     "Quest not found"
    ],
    "status_values": [
@@ -155327,8 +155791,8 @@
     "quiz_fifty_fifty"
    ],
    "errors": [
-    "Not authenticated",
-    "Question not found"
+    "Question not found",
+    "Sessão expirada. Entre novamente para continuar."
    ],
    "rule_comments": [
     "* Corrige a resposta no servidor e devolve o gabarito somente após o envio. */"
@@ -156157,9 +156621,9 @@
    ],
    "errors": [
     "Estoque insuficiente",
-    "Failed to create promotion",
-    "Failed to create purchase record",
-    "Failed to create reward",
+    "Não foi possível criar a promoção.",
+    "Não foi possível criar a recompensa.",
+    "Não foi possível registrar o resgate.",
     "Promotion not found",
     "Recompensa não encontrada",
     "Reward not found"
@@ -159463,6 +159927,17 @@
     "nunca retorna tempo negativo nem quebra com data inválida"
    ]
   },
+  "src/test/loggingRedacao.test.ts": {
+   "path": "src/test/loggingRedacao.test.ts",
+   "lines": 47,
+   "is_test": true,
+   "tests": [
+    "logger: redação de PII e envio ao Sentry",
+    "não guarda e-mail, senha nem token no buffer em memória",
+    "reporta o erro ao Sentry com o contexto como tag",
+    "envolve mensagem sem Error num Error, para o Sentry ter stack"
+   ]
+  },
   "src/test/luckyWheelAudit.simulation.test.ts": {
    "path": "src/test/luckyWheelAudit.simulation.test.ts",
    "lines": 309,
@@ -159735,6 +160210,19 @@
     "300 cenários aleatórios: colisão apenas quando entradas coincidem"
    ]
   },
+  "src/test/manifestPwa.test.ts": {
+   "path": "src/test/manifestPwa.test.ts",
+   "lines": 55,
+   "is_test": true,
+   "tests": [
+    "ícones do manifest PWA",
+    "pwa-192x192.png é PNG, tem 192x192 de verdade e não pesa como um 1024",
+    "pwa-512x512.png é PNG de verdade (era JPEG renomeado) e tem 512x512",
+    "existe um ícone maskable próprio, não o mesmo arquivo do ",
+    "manifest não trava a orientação e declara id/lang",
+    "theme_color do manifest é o mesmo do index.html"
+   ]
+  },
   "src/test/memoryDeckAuthoring.simulation.test.ts": {
    "path": "src/test/memoryDeckAuthoring.simulation.test.ts",
    "lines": 154,
@@ -159777,6 +160265,15 @@
     "perde o bônus de velocidade um milissegundo além do limite",
     "zera a recompensa após o limite diário",
     "sanea entradas inválidas sem lançar"
+   ]
+  },
+  "src/test/mensagensPtBr.test.ts": {
+   "path": "src/test/mensagensPtBr.test.ts",
+   "lines": 41,
+   "is_test": true,
+   "tests": [
+    "mensagens de erro que chegam ao usuário",
+    "services e hooks não lançam Error com texto em inglês"
    ]
   },
   "src/test/mentorshipService.test.ts": {
@@ -160454,6 +160951,17 @@
     "chaves de invalidação do TanStack Query",
     "toda invalidateQueries aponta para uma raiz de query que existe",
     "a raiz das queries de perfil é a do profileKeys"
+   ]
+  },
+  "src/test/reducedMotion.test.ts": {
+   "path": "src/test/reducedMotion.test.ts",
+   "lines": 37,
+   "is_test": true,
+   "tests": [
+    "preferência de menos movimento",
+    "o app inteiro está sob MotionConfig reducedMotion=\\",
+    "o CSS continua cobrindo animação declarativa",
+    "a barra inferior mobile é montada num lugar só"
    ]
   },
   "src/test/rls.test.ts": {
@@ -166641,6 +167149,21 @@
    "lines": 136,
    "uses_service_role": true
   },
+  "supabase/migrations/20261232000000_compra_da_loja_atomica.sql": {
+   "path": "supabase/migrations/20261232000000_compra_da_loja_atomica.sql",
+   "lines": 137
+  },
+  "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql": {
+   "path": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql",
+   "lines": 184,
+   "temporal": [
+    "AND k.created_at >= now() - interval '7 days';"
+   ]
+  },
+  "supabase/migrations/20261232020000_ponto_unico_por_dia.sql": {
+   "path": "supabase/migrations/20261232020000_ponto_unico_por_dia.sql",
+   "lines": 59
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -166736,10 +167259,135 @@
   }
  },
  "git": {
-  "sha": "7f0fb2ec0f7d822be9ac9f70c0e427a144aa7ebf",
+  "sha": "5af6ceb636dc575ab8024b08379186871c314ca9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "5af6ceb",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "feat(db): índice único de ponto por pessoa por dia local (#283)",
+    "files": [
+     "supabase/migrations/20261232020000_ponto_unico_por_dia.sql"
+    ]
+   },
+   {
+    "sha": "fc1e51e",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): framer-motion respeita \"menos movimento\" do sistema (#281)",
+    "files": [
+     "src/components/Providers.tsx",
+     "src/pages/Index.tsx",
+     "src/test/reducedMotion.test.ts"
+    ]
+   },
+   {
+    "sha": "521b26e",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "feat(db): resgate de missão e envio de kudos decididos no servidor (#280)",
+    "files": [
+     "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+    ]
+   },
+   {
+    "sha": "8e7bdd8",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "feat(db): RPC de compra da loja atômica, com preço e estoque no servidor (#279)",
+    "files": [
+     "scripts/db-tests/README.md",
+     "scripts/db-tests/compra-da-loja.sql",
+     "scripts/db-tests/esquema-minimo.sql",
+     "scripts/db-tests/rodar.sh",
+     "supabase/migrations/20261232000000_compra_da_loja_atomica.sql"
+    ]
+   },
+   {
+    "sha": "90d9461",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "ci: gate de audit que realmente reprova e 3 CVEs resolvidas no lockfile (#278)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "bun.lock",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "d9993c8",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(pwa): ícones do manifest com tamanho e tipo reais (#277)",
+    "files": [
+     "public/pwa-192x192.png",
+     "public/pwa-512x512.png",
+     "public/pwa-maskable-512x512.png",
+     "src/test/manifestPwa.test.ts",
+     "vite.config.ts"
+    ]
+   },
+   {
+    "sha": "1d0bd29",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(i18n): mensagens de erro e botão da loja em português (#276)",
+    "files": [
+     "src/components/shop/RewardCard.tsx",
+     "src/hooks/useAdminUsers.ts",
+     "src/hooks/useAttendance.ts",
+     "src/hooks/useAutoChallenges.ts",
+     "src/hooks/useCombo.ts",
+     "src/hooks/useNotifications.ts",
+     "src/hooks/useOnboarding.ts",
+     "src/hooks/useSeasonalEvents.ts",
+     "src/hooks/useTwoFactor.ts",
+     "src/services/activityCommentsService.ts",
+     "src/services/announcementsService.ts",
+     "src/services/avatarService.ts",
+     "src/services/celebrationsService.ts",
+     "src/services/checkinsService.ts",
+     "src/services/feedbackService.ts",
+     "src/services/goalsService.ts",
+     "src/services/ipWhitelistService.ts",
+     "src/services/missionsService.ts",
+     "src/services/moodTrackerService.ts",
+     "src/services/oneOnOnePreparationService.ts",
+     "src/services/pdiGeneratorService.ts",
+     "src/services/pdiService.ts",
+     "src/services/pulseSurveysService.ts",
+     "src/services/questsService.ts",
+     "src/services/quizQuestionsService.ts",
+     "src/services/shopService.ts",
+     "src/test/mensagensPtBr.test.ts"
+    ]
+   },
+   {
+    "sha": "219db88",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(seo): canonical no domínio real, imagem que existe e app interno sem indexação (#275)",
+    "files": [
+     "index.html",
+     "src/components/SEOHead.tsx",
+     "src/components/theme/ThemeInjector.tsx",
+     "src/pages/NotFound.tsx"
+    ]
+   },
+   {
+    "sha": "1b2b336",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(obs): erro vai ao Sentry sem PII, e token fresco no AI Coach (#274)",
+    "files": [
+     "src/components/manager/TeamCompetencyDashboard.tsx",
+     "src/hooks/useAICoach.ts",
+     "src/services/loggingService.ts",
+     "src/test/loggingRedacao.test.ts"
+    ]
+   },
    {
     "sha": "7f0fb2e",
     "date": "2026-12-02",
@@ -167018,124 +167666,39 @@
      "src/services/profilesService.ts",
      "src/test/profilesServiceEconomyKind.test.ts"
     ]
-   },
-   {
-    "sha": "ab81b07",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "infra: registra incidente do migrate-helper vazando credenciais (#252)",
-    "files": [
-     "docs/incidente-migrate-helper.md",
-     "docs/prod-readiness.md"
-    ]
-   },
-   {
-    "sha": "373d0c2",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "docs: registra medicao direta do banco vivo (#251)",
-    "files": [
-     "docs/prod-readiness.md"
-    ]
-   },
-   {
-    "sha": "163f459",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: checkin da economia lia department_id inexistente em profiles (#250)",
-    "files": [
-     "supabase/migrations/20261230000000_economia_valor_no_servidor.sql"
-    ]
-   },
-   {
-    "sha": "48bc58d",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix(economia): valor de XP e moedas decidido no servidor (#241)",
-    "files": [
-     "scripts/db-audit/migration-baseline.json",
-     "src/hooks/useAutoChallenges.ts",
-     "src/hooks/useProfiles.ts",
-     "src/hooks/useWeeklyChallenge.ts",
-     "src/services/achievementsService.ts",
-     "src/services/attendanceService.ts",
-     "src/services/kudosService.ts",
-     "src/services/mentorshipService.ts",
-     "src/services/missionsService.ts",
-     "src/services/onboardingService.ts",
-     "src/services/profilesService.ts",
-     "src/services/questsService.ts",
-     "src/services/salesCampaignsService.ts",
-     "src/services/seasonalEventsService.ts",
-     "src/services/trailsService.ts",
-     "src/test/mentorshipService.test.ts",
-     "src/test/rpcAccess.test.ts",
-     "src/tests/unit/achievements.test.ts",
-     "src/tests/unit/kudos.test.ts",
-     "src/tests/unit/profiles.test.ts",
-     "src/tests/unit/trails.test.ts",
-     "supabase/migrations/20261230000000_economia_valor_no_servidor.sql"
-    ]
-   },
-   {
-    "sha": "8c70166",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "docs(readiness): reteste do token do Supabase as 19:47Z segue 401 (#248)",
-    "files": [
-     "docs/prod-readiness.md"
-    ]
-   },
-   {
-    "sha": "9a3a293",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "docs(readiness): mede os happy paths E2E e registra o banco herdado (#247)",
-    "files": [
-     "docs/prod-readiness.md"
-    ]
-   },
-   {
-    "sha": "a4de7ed",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "docs(readiness): SECURITY DEFINER nas views e proposital, nao pendencia (#246)",
-    "files": [
-     "docs/prod-readiness.md"
-    ]
-   },
-   {
-    "sha": "a86f2b0",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "docs(readiness): registra bloqueio do token do Supabase (#245)",
-    "files": [
-     "docs/prod-readiness.md"
-    ]
-   },
-   {
-    "sha": "c087d77",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix(contexto): falha quando a credencial nao le mais o banco (#244)",
-    "files": [
-     "scripts/supabase_snapshot/README.md",
-     "scripts/supabase_snapshot/snapshot.py",
-     "scripts/supabase_snapshot/test_snapshot.py"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/prod-readiness.md",
-    6
+    "bun.lock",
+    3
    ],
    [
     "docs/auditoria-rpc-2811.md",
     3
    ],
    [
-    "src/services/attendanceService.ts",
+    "src/components/Providers.tsx",
+    2
+   ],
+   [
+    "src/pages/Index.tsx",
+    2
+   ],
+   [
+    "package.json",
+    2
+   ],
+   [
+    "vite.config.ts",
+    2
+   ],
+   [
+    "src/components/shop/RewardCard.tsx",
+    2
+   ],
+   [
+    "src/hooks/useAdminUsers.ts",
     2
    ],
    [
@@ -167143,67 +167706,47 @@
     2
    ],
    [
-    "src/services/onboardingService.ts",
+    "src/hooks/useNotifications.ts",
     2
    ],
    [
-    "bun.lock",
+    "src/hooks/useOnboarding.ts",
     2
    ],
    [
-    "docs/incidente-migrate-helper.md",
+    "src/hooks/useSeasonalEvents.ts",
     2
    ],
    [
-    "src/services/profilesService.ts",
+    "src/pages/NotFound.tsx",
     2
    ],
    [
-    "supabase/migrations/20261230000000_economia_valor_no_servidor.sql",
-    2
-   ],
-   [
-    "src/components/mobile/MobilePageLayout.tsx",
+    "supabase/migrations/20261232020000_ponto_unico_por_dia.sql",
     1
    ],
    [
-    "src/components/ui/dialog.tsx",
+    "src/test/reducedMotion.test.ts",
     1
    ],
    [
-    "src/lib/diaLocal.ts",
+    "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql",
     1
    ],
    [
-    "src/test/diaLocal.test.ts",
+    "scripts/db-tests/README.md",
     1
    ],
    [
-    "docs/planos/PLANO-200-ETAPAS-UX-NAVEGACAO.md",
+    "scripts/db-tests/compra-da-loja.sql",
     1
    ],
    [
-    "src/hooks/useAdminUsers.ts",
+    "scripts/db-tests/esquema-minimo.sql",
     1
    ],
    [
-    "src/hooks/useAuctions.ts",
-    1
-   ],
-   [
-    "src/hooks/useBingo.ts",
-    1
-   ],
-   [
-    "src/hooks/useBoardTrail.ts",
-    1
-   ],
-   [
-    "src/hooks/useDailyWager.ts",
-    1
-   ],
-   [
-    "src/hooks/useDepartmentWars.ts",
+    "scripts/db-tests/rodar.sh",
     1
    ]
   ]

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 190,
+ "total": 194,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 181
+  "unit": 185
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 170
+   "arquivos": 174
   },
   {
    "padrao": "outro",
@@ -833,6 +833,15 @@
    "casos": 8
   },
   {
+   "arquivo": "src/test/loggingRedacao.test.ts",
+   "tipo": "unit",
+   "linhas": 47,
+   "testa": [
+    "src/services/loggingService.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/test/luckyWheelAudit.simulation.test.ts",
    "tipo": "unit",
    "linhas": 309,
@@ -952,6 +961,13 @@
    "casos": 4
   },
   {
+   "arquivo": "src/test/manifestPwa.test.ts",
+   "tipo": "unit",
+   "linhas": 55,
+   "testa": [],
+   "casos": 5
+  },
+  {
    "arquivo": "src/test/memoryDeckAuthoring.simulation.test.ts",
    "tipo": "unit",
    "linhas": 154,
@@ -968,6 +984,13 @@
     "src/lib/memoryGame.ts"
    ],
    "casos": 11
+  },
+  {
+   "arquivo": "src/test/mensagensPtBr.test.ts",
+   "tipo": "unit",
+   "linhas": 41,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "src/test/mentorshipService.test.ts",
@@ -1244,6 +1267,13 @@
    "linhas": 58,
    "testa": [],
    "casos": 4
+  },
+  {
+   "arquivo": "src/test/reducedMotion.test.ts",
+   "tipo": "unit",
+   "linhas": 37,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "src/test/rls.test.ts",
@@ -1958,7 +1988,7 @@
   "src/services/feedbackService.ts": 2,
   "src/services/kudosService.ts": 1,
   "src/services/leaguesService.ts": 1,
-  "src/services/loggingService.ts": 1,
+  "src/services/loggingService.ts": 2,
   "src/services/mentorshipService.ts": 1,
   "src/services/nineBoxService.ts": 1,
   "src/services/notificationsService.ts": 2,

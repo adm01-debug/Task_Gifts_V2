@@ -104,7 +104,6 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
-    "useDragControls",
     "useENPSResponses",
     "useENPSSurvey",
     "useENPSSurveyStats",
@@ -141,13 +140,10 @@
     "useMemo",
     "useModuleProgress",
     "useMoodTracker",
-    "useMotionValue",
     "useMutation",
     "useMyAssignments",
     "useMyQuests",
     "useNavigate",
-    "useNetworkPendingIndicator",
-    "useNetworkStatus",
     "useNotifications",
     "useOnboardingProgress",
     "useOnboardingTour",
@@ -193,7 +189,6 @@
     "useState",
     "useStreakLeaderboard",
     "useSubmitENPSResponse",
-    "useSwipeBack",
     "useTeamAttendance",
     "useTeamMembers",
     "useTheme",
@@ -205,7 +200,6 @@
     "useTrailPrerequisites",
     "useTrailWithModules",
     "useTrailsByDepartment",
-    "useTransform",
     "useUpdateDepartment",
     "useUpdateENPSSurvey",
     "useUpdateMissionProgress",
@@ -223,7 +217,6 @@
     "useUserPurchases",
     "useUserRank",
     "useUserStreak",
-    "useViewTransition",
     "useWeeklyChallenge"
    ],
    "hooks_locais": [
@@ -336,8 +329,6 @@
     "useMoodTracker",
     "useMyAssignments",
     "useMyQuests",
-    "useNetworkPendingIndicator",
-    "useNetworkStatus",
     "useNotifications",
     "useOnboardingProgress",
     "useOnboardingTour",
@@ -379,7 +370,6 @@
     "useStartModule",
     "useStreakLeaderboard",
     "useSubmitENPSResponse",
-    "useSwipeBack",
     "useTeamAttendance",
     "useTeamMembers",
     "useTheme",
@@ -408,7 +398,6 @@
     "useUserPurchases",
     "useUserRank",
     "useUserStreak",
-    "useViewTransition",
     "useWeeklyChallenge"
    ],
    "tabelas": [
@@ -521,7 +510,7 @@
     "presentation",
     "user"
    ],
-   "arquivos_puxados": 231
+   "arquivos_puxados": 214
   },
   {
    "protegida": false,
@@ -559,7 +548,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 6
+   "arquivos_puxados": 7
   },
   {
    "protegida": true,

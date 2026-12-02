@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 321,
+ "migrations": 324,
  "seeds": [],
  "avisos": [
   "17 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -228,6 +228,7 @@
   "check_webhook_sla_and_alert",
   "chi_square_critical",
   "claim_card_set_reward",
+  "claim_mission_reward",
   "claim_push_outbox",
   "claim_seasonal_reward",
   "cleanup_expired_challenges",
@@ -328,6 +329,7 @@
   "get_webhook_delivery_stats_1h",
   "get_webhook_delivery_stats_24h",
   "get_webhook_executive_metrics_7d",
+  "give_kudos",
   "grade_quiz_answer",
   "grant_card_pack",
   "grant_scratch_card",
@@ -372,6 +374,7 @@
   "promote_webhook_secret",
   "propose_card_trade",
   "publish_auction",
+  "purchase_shop_reward",
   "push_quiet_hours_until",
   "quiz_fifty_fifty",
   "raise_lucky_wheel_window_alerts",
@@ -3308,6 +3311,11 @@
     }
    ],
    "indices": [
+    {
+     "nome": "attendance_records_usuario_dia_uniq",
+     "colunas": "user_id, (timezone('America/Sao_Paulo', check_in",
+     "unico": true
+    },
     {
      "nome": "idx_attendance_user_checkin",
      "colunas": "user_id, check_in DESC",
