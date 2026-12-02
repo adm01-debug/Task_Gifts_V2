@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1208)",
+   "TypeScript (1210)",
    "SQL (330)",
    "Markdown (61)",
    "JavaScript (26)",
@@ -615,6 +615,10 @@
     "arquivos": 3
    },
    {
+    "host": "task-gifts-v2.vercel.app",
+    "arquivos": 3
+   },
+   {
     "host": "www.youtube.com",
     "arquivos": 3
    },
@@ -631,15 +635,15 @@
     "arquivos": 2
    },
    {
-    "host": "task-gifts-v2.vercel.app",
-    "arquivos": 2
-   },
-   {
     "host": "a.b.exemplo.com",
     "arquivos": 1
    },
    {
     "host": "a.com",
+    "arquivos": 1
+   },
+   {
+    "host": "api.example.test",
     "arquivos": 1
    },
    {
@@ -688,6 +692,10 @@
    },
    {
     "host": "outro.com",
+    "arquivos": 1
+   },
+   {
+    "host": "placeholder.invalid",
     "arquivos": 1
    },
    {

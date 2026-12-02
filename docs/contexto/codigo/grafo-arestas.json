@@ -4186,7 +4186,8 @@
   ],
   "src/main.tsx": [
    "src/App.tsx",
-   "src/index.css"
+   "src/index.css",
+   "src/lib/sentryPrivacidade.ts"
   ],
   "src/pages/Achievements.tsx": [
    "src/components/BehavioralBadgesWidget.tsx",

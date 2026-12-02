@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6a6ceceb36` · branch `main` · 2026-12-02 17:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2186c02e99` · branch `main` · 2026-12-02 18:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `PeriodPreset` (TS) | all \| 30d \| 90d \| 180d \| 365d \| year |  | `src/lib/campaignTeamMetrics.ts` |
 | `TeamShareMode` (TS) | proportional \| equal |  | `src/lib/campaignTeamSplit.ts` |
 | `RevertFailure` (TS) | batch_not_found \| already_reverted \| nothing_to_revert |  | `src/lib/campaignTeamSplitRevert.ts` |
-| … +111 linhas — lista completa em `context.json` | | | |
+| … +112 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -344,7 +344,6 @@ _nenhum item encontrado_
 | status | valor `collapsed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/sidebar.tsx` |
 | status | valor `fresh` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/webhookSecurity.ts` |
 | status | valor `unavailable` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/webhookSecurity.ts` |
-| status | valor `password` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/ReauthProvider.tsx` |
 | status | valor `intro` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/lucky-drop.tsx` |
 | status | valor `opening` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/lucky-drop.tsx` |
 | status | valor `reveal` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/lucky-drop.tsx` |

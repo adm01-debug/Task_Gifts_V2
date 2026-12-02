@@ -6787,9 +6787,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 110,
+   "arquivos": 111,
    "testes": 0,
-   "linhas": 22454,
+   "linhas": 22499,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8958,7 +8958,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 165,
+   "testes": 166,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6a6ceceb36a232fae8cfb9ba34507d71f6b9e352",
+  "sha": "2186c02e99f18a191972de7563f89d6635145f17",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-02 17:57 UTC",
-  "files_total": 1690,
-  "code_files": 1574,
-  "code_lines": 289728
+  "generated_at": "2026-12-02 18:11 UTC",
+  "files_total": 1692,
+  "code_files": 1576,
+  "code_lines": 289959
  },
  "version": "1.3.2",
- "facts_hash": "2b31d6265859bc2b",
+ "facts_hash": "d4f3d3e60344ba89",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,7 +201,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 614,
+   ".ts": 616,
    ".tsx": 596,
    ".sql": 330,
    ".mjs": 25,
@@ -54922,7 +54922,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 462,
+   "lines": 503,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -55396,8 +55396,8 @@
   },
   {
    "module": "src/lib",
-   "files": 110,
-   "lines": 22454,
+   "files": 111,
+   "lines": 22499,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56115,8 +56115,8 @@
   },
   {
    "module": "src/test",
-   "files": 165,
-   "lines": 26828,
+   "files": 166,
+   "lines": 26973,
    "tables": [
     "kudos",
     "profiles"
@@ -62844,6 +62844,11 @@
     "file": "src/lib/pushOutboxHealth.ts",
     "name": "HealthSeverity",
     "values": "ok | warning | critical"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "name": "PARAMETROS_SECRETOS",
+    "values": "\"token\", \"access_token\", \"refresh_token\", \"id_token\", \"code\", \"email\", \"password\","
    },
    {
     "file": "src/lib/sequenceProcedureStatsExport.ts",
@@ -94875,6 +94880,74 @@
    {
     "file": "src/test/sentryPrivacy.test.ts",
     "name": "configuração Sentry 11 mantém coleta restritiva sem corpos ou entradas de IA"
+   },
+   {
+    "file": "src/test/sentryTokenReset.test.ts",
+    "name": "urlSemSegredo"
+   },
+   {
+    "file": "src/test/sentryTokenReset.test.ts",
+    "name": "corta query e hash de URL absoluta"
+   },
+   {
+    "file": "src/test/sentryTokenReset.test.ts",
+    "name": "corta query e hash de caminho relativo"
+   },
+   {
+    "file": "src/test/sentryTokenReset.test.ts",
+    "name": "nunca devolve nada depois de ? ou #"
+   },
+   {
+    "file": "src/test/sentryTokenReset.test.ts",
+    "name": "devolve undefined para valor que nao e string util"
+   },
+   {
+    "file": "src/test/sentryTokenReset.test.ts",
+    "name": "beforeSend do Sentry"
+   },
+   {
+    "file": "src/test/sentryTokenReset.test.ts",
+    "name": "manda o evento do /reset-password sem o token na url"
+   },
+   {
+    "file": "src/test/sentryTokenReset.test.ts",
+    "name": "limpa o access_token do hash do callback de autenticacao"
+   },
+   {
+    "file": "src/test/sentryTokenReset.test.ts",
+    "name": "limpa o Referer, que tambem carrega a url inteira"
+   },
+   {
+    "file": "src/test/sentryTokenReset.test.ts",
+    "name": "continua descartando erro de extensao do navegador"
+   },
+   {
+    "file": "src/test/sentryTokenReset.test.ts",
+    "name": "nao quebra em evento sem request"
+   },
+   {
+    "file": "src/test/sentryTokenReset.test.ts",
+    "name": "beforeBreadcrumb do Sentry"
+   },
+   {
+    "file": "src/test/sentryTokenReset.test.ts",
+    "name": "limpa de/para do breadcrumb de navegacao"
+   },
+   {
+    "file": "src/test/sentryTokenReset.test.ts",
+    "name": "limpa a url do breadcrumb de fetch"
+   },
+   {
+    "file": "src/test/sentryTokenReset.test.ts",
+    "name": "nao quebra em breadcrumb sem data"
+   },
+   {
+    "file": "src/test/sentryTokenReset.test.ts",
+    "name": "deny de query param"
+   },
+   {
+    "file": "src/test/sentryTokenReset.test.ts",
+    "name": "lista os nomes secretos alem dos padroes herdados"
    },
    {
     "file": "src/test/sequenceGame.simulation.test.ts",
@@ -129252,13 +129325,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `password` para `step` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/security/ReauthProvider.tsx"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `intro` para `phase` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/ui/lucky-drop.tsx"
@@ -131638,7 +131704,7 @@
   },
   "src/main.tsx": {
    "path": "src/main.tsx",
-   "lines": 94,
+   "lines": 135,
    "env": [
     "MODE",
     "VITE_APP_VERSION",
@@ -146849,6 +146915,20 @@
    ],
    "doc": "Automated runbooks per alert type. Linked from /admin/burn-rate and /admin/error-budget."
   },
+  "src/lib/sentryPrivacidade.ts": {
+   "path": "src/lib/sentryPrivacidade.ts",
+   "lines": 45,
+   "exports": [
+    "function urlSemSegredo",
+    "const PARAMETROS_SECRETOS"
+   ],
+   "enums": [
+    {
+     "name": "PARAMETROS_SECRETOS",
+     "values": "\"token\", \"access_token\", \"refresh_token\", \"id_token\", \"code\", \"email\", \"password\","
+    }
+   ]
+  },
   "src/lib/sequenceGame.ts": {
    "path": "src/lib/sequenceGame.ts",
    "lines": 219,
@@ -161566,6 +161646,30 @@
     "configuração Sentry 11 mantém coleta restritiva sem corpos ou entradas de IA"
    ]
   },
+  "src/test/sentryTokenReset.test.ts": {
+   "path": "src/test/sentryTokenReset.test.ts",
+   "lines": 145,
+   "is_test": true,
+   "tests": [
+    "urlSemSegredo",
+    "corta query e hash de URL absoluta",
+    "corta query e hash de caminho relativo",
+    "nunca devolve nada depois de ? ou #",
+    "devolve undefined para valor que nao e string util",
+    "beforeSend do Sentry",
+    "manda o evento do /reset-password sem o token na url",
+    "limpa o access_token do hash do callback de autenticacao",
+    "limpa o Referer, que tambem carrega a url inteira",
+    "continua descartando erro de extensao do navegador",
+    "nao quebra em evento sem request",
+    "beforeBreadcrumb do Sentry",
+    "limpa de/para do breadcrumb de navegacao",
+    "limpa a url do breadcrumb de fetch",
+    "nao quebra em breadcrumb sem data",
+    "deny de query param",
+    "lista os nomes secretos alem dos padroes herdados"
+   ]
+  },
   "src/test/sequenceGame.simulation.test.ts": {
    "path": "src/test/sequenceGame.simulation.test.ts",
    "lines": 160,
@@ -167808,10 +167912,21 @@
   }
  },
  "git": {
-  "sha": "6a6ceceb36a232fae8cfb9ba34507d71f6b9e352",
+  "sha": "2186c02e99f18a191972de7563f89d6635145f17",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "2186c02",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "security(sentry): tirar o token de reset da url antes de mandar o erro (#306)",
+    "files": [
+     "src/lib/sentryPrivacidade.ts",
+     "src/main.tsx",
+     "src/test/sentryTokenReset.test.ts"
+    ]
+   },
    {
     "sha": "6a6cece",
     "date": "2026-12-02",
@@ -168147,16 +168262,6 @@
      "src/services/loggingService.ts",
      "src/test/loggingRedacao.test.ts"
     ]
-   },
-   {
-    "sha": "7f0fb2e",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(mobile): diálogo que corta botões e barra inferior duplicada (#273)",
-    "files": [
-     "src/components/mobile/MobilePageLayout.tsx",
-     "src/components/ui/dialog.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -168193,6 +168298,18 @@
     2
    ],
    [
+    "src/lib/sentryPrivacidade.ts",
+    1
+   ],
+   [
+    "src/main.tsx",
+    1
+   ],
+   [
+    "src/test/sentryTokenReset.test.ts",
+    1
+   ],
+   [
     "src/test/suspensePorRota.test.ts",
     1
    ],
@@ -168226,18 +168343,6 @@
    ],
    [
     "src/test/appAriaPwa.test.ts",
-    1
-   ],
-   [
-    "docs/agentes/banco.md",
-    1
-   ],
-   [
-    "docs/agentes/github-ci.md",
-    1
-   ],
-   [
-    "src/lib/redirecionamentoSeguro.ts",
     1
    ]
   ]

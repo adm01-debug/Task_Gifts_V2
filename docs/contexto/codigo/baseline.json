@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6a6ceceb36a232fae8cfb9ba34507d71f6b9e352",
+  "commit": "2186c02e99f18a191972de7563f89d6635145f17",
   "branch": "main",
-  "data_commit": "2026-12-02T14:17:01-03:00",
+  "data_commit": "2026-12-02T15:09:46-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "2186c02",
+    "data": "2026-12-02",
+    "assunto": "security(sentry): tirar o token de reset da url antes de mandar o erro (#306)"
+   },
    {
     "sha": "6a6cece",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "8e7bdd8",
     "data": "2026-12-02",
     "assunto": "feat(db): RPC de compra da loja atômica, com preço e estoque no servidor (#279)"
-   },
-   {
-    "sha": "90d9461",
-    "data": "2026-12-02",
-    "assunto": "ci: gate de audit que realmente reprova e 3 CVEs resolvidas no lockfile (#278)"
    }
   ],
-  "arquivos_mudados_7d": 283,
+  "arquivos_mudados_7d": 285,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 257
+    "commits": 258
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1680,
-  "arquivos_codigo": 1238,
-  "linhas_codigo": 243737,
+  "arquivos_total": 1682,
+  "arquivos_codigo": 1240,
+  "linhas_codigo": 243968,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 325,
   "cron_jobs": 41,
-  "testes": 204,
+  "testes": 205,
   "workflows": 7,
   "scripts": 24,
   "docs_md": 61
@@ -419,12 +419,12 @@
    "linhas": 13141
   },
   "src/lib": {
-   "arquivos": 110,
-   "linhas": 22454
+   "arquivos": 111,
+   "linhas": 22499
   },
   "src/main.tsx": {
    "arquivos": 1,
-   "linhas": 94
+   "linhas": 135
   },
   "src/pages": {
    "arquivos": 87,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 165,
-   "linhas": 26828
+   "arquivos": 166,
+   "linhas": 26973
   },
   "src/tests": {
    "arquivos": 17,

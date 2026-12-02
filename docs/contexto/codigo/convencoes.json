@@ -17,12 +17,12 @@
    "src/contexts (4)"
   ],
   "servicos_logica": [
-   "src/lib (110)",
+   "src/lib (111)",
    "src/services (101)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (184)",
+   "co-localizado (*.test) (185)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "security(sentry): tirar o token de reset da url antes de mandar o erro (#306)",
    "fix(app): Suspense so em volta das rotas, nao da cromia global (#302)",
    "fix(automacao): registrar scripts/db-tests/rodar.sh no doctor (#304)",
    "fix(dashboard): contador das missoes diarias anda e usa o fuso de Sao Paulo (#301)",
-   "fix(a11y): contraste do verde de sucesso e dos placeholders (#299)",
-   "fix(a11y): anunciar carregamento e queda de conexão; PWA também no desktop (#298)"
+   "fix(a11y): contraste do verde de sucesso e dos placeholders (#299)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
