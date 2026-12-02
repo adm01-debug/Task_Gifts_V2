@@ -5,7 +5,18 @@
  * RPC do relatorio executivo usa). Varios tipos antigos gravaram apenas o
  * payload de negocio, entao o clique no painel nao fazia nada; o mapa abaixo
  * cobre esses tipos com a pagina que exibe o assunto.
+ *
+ * `data` e' jsonb gravado por trigger e edge function, e conforme a RLS de
+ * `notifications` pode nao ser so' o servidor que escreve. Antes, `data.url`
+ * ia direto para o clique e o NotificationCenter abria qualquer `http(s)://`
+ * em aba nova: uma notificacao forjada ("seu premio chegou") levava a um site
+ * de phishing a partir de uma tela de confianca. Agora so' caminho interno
+ * passa; URL absoluta e' aceita apenas se o host for o proprio app, e ai' vira
+ * caminho relativo. Valor recusado cai no mapa por tipo, entao a notificacao
+ * continua clicavel em vez de ficar morta.
  */
+import { caminhoInternoSeguro } from "@/lib/redirecionamentoSeguro";
+
 export const ROTA_POR_TIPO: Record<string, string> = {
   // O cartao do desafio semanal e a posicao no ranking global vivem no painel
   // inicial (DashboardRightColumn / DashboardHeader); nao ha pagina propria.
@@ -40,11 +51,38 @@ function texto(valor: unknown): string | null {
   return typeof valor === "string" && valor.trim() !== "" ? valor : null;
 }
 
+/**
+ * O destino gravado em `data`, se for seguro navegar para ele.
+ *
+ * Caminho interno passa pelas regras de `caminhoInternoSeguro`. URL absoluta
+ * so' passa quando aponta para o proprio app (producao ou preview), e volta
+ * como caminho — assim o clique navega dentro da SPA em vez de recarregar.
+ */
+function destinoConfiavel(valor: unknown): string | null {
+  const cru = texto(valor);
+  if (!cru) return null;
+
+  const interno = caminhoInternoSeguro(cru);
+  if (interno) return interno;
+
+  if (!/^https?:\/\//i.test(cru.trim())) return null;
+  // `window` nao existe no SSR nem no vitest de node; sem ele nao ha host
+  // proprio com que comparar, entao a URL absoluta e' recusada.
+  if (typeof window === "undefined") return null;
+  try {
+    const alvo = new URL(cru.trim());
+    if (alvo.host !== window.location.host) return null;
+    return caminhoInternoSeguro(`${alvo.pathname}${alvo.search}${alvo.hash}`);
+  } catch {
+    return null;
+  }
+}
+
 export function resolveNotificationUrl(
   type: string,
   data?: Record<string, unknown> | null,
 ): string | null {
-  const explicita = texto(data?.url);
+  const explicita = destinoConfiavel(data?.url);
   if (explicita) return explicita;
 
   // Resgate da loja chega como `achievement`: o historico de compras explica o
@@ -58,5 +96,5 @@ export function resolveNotificationUrl(
     if (reportId) return `/admin/executive-report?report=${encodeURIComponent(reportId)}`;
   }
 
-  return texto(data?.deep_link) ?? ROTA_POR_TIPO[type] ?? null;
+  return destinoConfiavel(data?.deep_link) ?? ROTA_POR_TIPO[type] ?? null;
 }
