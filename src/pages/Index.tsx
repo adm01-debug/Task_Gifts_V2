@@ -1,6 +1,5 @@
 // Core & Libs
 import { useState, useCallback, useEffect } from "react";
-import { motion } from "framer-motion";
 
  // Components
  import { AppSidebar } from "@/components/AppSidebar";
@@ -108,25 +107,19 @@ function Index() {
       >
         {/* Premium Ambient Background */}
         <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-          <motion.div 
-            className="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] rounded-full opacity-20 blur-[120px]" 
+          {/* Eram dois elementos de 40-50% da viewport com blur de 120-150px
+              animados para sempre (x/y/scale). Blur desse tamanho é rasterizado
+              a cada frame: a GPU ficava ocupada enquanto o dashboard estivesse
+              aberto, em disputa com as outras animações da tela. O gradiente
+              radial sozinho dá o mesmo resultado visual sem filtro e sem
+              animação infinita. */}
+          <div
+            className="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] rounded-full opacity-20"
             style={{ background: "radial-gradient(circle, hsl(var(--primary)) 0%, transparent 70%)" }}
-            animate={{ 
-              x: [0, 50, 0], 
-              y: [0, 30, 0],
-              scale: [1, 1.1, 1]
-            }}
-            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
           />
-          <motion.div 
-            className="absolute bottom-[10%] -right-[10%] w-[50%] h-[50%] rounded-full opacity-10 blur-[150px]" 
+          <div
+            className="absolute bottom-[10%] -right-[10%] w-[50%] h-[50%] rounded-full opacity-10"
             style={{ background: "radial-gradient(circle, hsl(var(--accent)) 0%, transparent 70%)" }}
-            animate={{ 
-              x: [0, -40, 0], 
-              y: [0, 60, 0],
-              scale: [1, 1.2, 1]
-            }}
-            transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
           />
           <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))] opacity-[0.03]" />
         </div>
