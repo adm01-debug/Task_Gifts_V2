@@ -18,6 +18,17 @@ import {
   Megaphone,
   PartyPopper,
 } from "lucide-react";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -310,15 +321,32 @@ export const NotificationCenter = () => {
         {/* Footer */}
         {notifications.length > 0 && (
           <div className="p-2 border-t border-border">
-            <Button
-              variant="ghost"
-              size="sm"
-              className="w-full h-8 text-xs text-destructive hover:text-destructive"
-              onClick={handleClearAll}
-            >
-              <Trash2 className="w-3 h-3 mr-1" />
-              Limpar todas
-            </Button>
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="w-full h-8 text-xs text-destructive hover:text-destructive"
+                >
+                  <Trash2 className="w-3 h-3 mr-1" />
+                  Limpar todas
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>
+                    Apagar {notifications.length} {notifications.length === 1 ? "notificação" : "notificações"}?
+                  </AlertDialogTitle>
+                  <AlertDialogDescription>
+                    Isso remove todas as suas notificações, inclusive as não lidas. Não dá para desfazer.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                  <AlertDialogAction onClick={handleClearAll}>Apagar todas</AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
           </div>
         )}
       </PopoverContent>

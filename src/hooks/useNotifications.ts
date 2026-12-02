@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { showErrorToast } from "@/lib/errorMessages";
 import { notificationsService, type Notification } from "@/services/notificationsService";
 import { useAuth } from "./useAuth";
 import { useToast } from "./use-toast";
@@ -164,6 +165,7 @@ export function useMarkAllAsRead() {
       if (!user?.id) throw new Error("User not authenticated");
       return notificationsService.markAllAsRead(user.id);
     },
+    onError: (erro) => showErrorToast(erro, "marcar tudo como lido"),
     onSuccess: () => {
       if (user?.id) {
         queryClient.invalidateQueries({
@@ -182,6 +184,7 @@ export function useDeleteNotification() {
   return useMutation({
     mutationFn: (notificationId: string) =>
       notificationsService.delete(notificationId),
+    onError: (erro) => showErrorToast(erro, "excluir notificação"),
     onSuccess: () => {
       if (user?.id) {
         queryClient.invalidateQueries({
@@ -204,6 +207,7 @@ export function useClearAllNotifications() {
       if (!user?.id) throw new Error("User not authenticated");
       return notificationsService.deleteAll(user.id);
     },
+    onError: (erro) => showErrorToast(erro, "limpar notificações"),
     onSuccess: () => {
       if (user?.id) {
         queryClient.setQueryData(notificationKeys.list(user.id), []);

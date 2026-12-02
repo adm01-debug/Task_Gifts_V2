@@ -1,6 +1,6 @@
 ﻿import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
- import { Coins, Package, Star, Target, ShoppingBag, History, Sparkles, ShoppingCart, LayoutGrid, List, Search, Filter } from "lucide-react";
+ import { Coins, Package, Star, Target, ShoppingBag, History, Sparkles, ShoppingCart, LayoutGrid, List, Search, Filter, AlertTriangle } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { CelebrationEffect } from "@/components/CelebrationEffect";
 import { FlashSalesBanner } from "@/components/FlashSalesBanner";
@@ -27,7 +27,7 @@ export default function Shop() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { data: profile } = useProfile(user?.id ?? "");
-  const { data: rewards, isLoading } = useShopRewards();
+  const { data: rewards, isLoading, isError, refetch } = useShopRewards();
   const purchaseMutation = usePurchaseReward();
   const { playEpicCelebrationSound, playLegendaryCelebrationSound } = useSoundEffects();
   const [selectedReward, setSelectedReward] = useState<ShopReward | null>(null);
@@ -166,6 +166,15 @@ export default function Shop() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                       {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => <SkeletonShopCard key={i} />)}
                     </div>
+                ) : isError ? (
+                  <div className="py-20">
+                    <EmptyState
+                      icon={AlertTriangle}
+                      title="Falha ao Carregar a Loja"
+                      description="Não foi possível buscar as recompensas agora. Suas moedas estão a salvo."
+                      action={{ label: "TENTAR NOVAMENTE", onClick: () => { void refetch(); } }}
+                    />
+                  </div>
                 ) : filteredRewards && filteredRewards.length > 0 ? (
                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                    <AnimatePresence mode="popLayout">

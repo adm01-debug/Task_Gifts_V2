@@ -1,5 +1,6 @@
  import { motion, AnimatePresence } from "framer-motion";
  import { Coins, ShoppingBag, Calendar, CheckCircle2, Clock, Package, AlertCircle, Search } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
  import { Input } from "@/components/ui/input";
@@ -19,7 +20,7 @@ const statusConfig = {
 } as const;
 
 export function PurchaseHistory() {
-  const { data: purchases, isLoading } = useUserPurchases();
+  const { data: purchases, isLoading, isError, refetch } = useUserPurchases();
    const [searchTerm, setSearchTerm] = useState("");
  
    const filteredPurchases = useMemo(() => {
@@ -32,6 +33,25 @@ export function PurchaseHistory() {
 
   if (isLoading) {
      return <SkeletonPurchaseHistory items={5} />;
+  }
+
+  if (isError) {
+    return (
+      <Card className="bg-[#0d0e14] border-white/5 shadow-2xl">
+        <CardContent className="py-20 text-center space-y-4">
+          <div className="w-20 h-20 rounded-3xl bg-white/5 flex items-center justify-center mx-auto ring-1 ring-white/10">
+            <AlertCircle className="w-10 h-10 text-muted-foreground/40" />
+          </div>
+          <div className="space-y-2">
+            <h3 className="text-xl font-black uppercase tracking-tight italic">Falha ao Carregar o Histórico</h3>
+            <p className="text-sm text-muted-foreground max-w-sm mx-auto">
+              Não foi possível recuperar seus resgates agora. Eles continuam salvos — tente de novo.
+            </p>
+          </div>
+          <Button variant="outline" onClick={() => { void refetch(); }}>Tentar novamente</Button>
+        </CardContent>
+      </Card>
+    );
   }
 
   if (!purchases || purchases.length === 0) {
