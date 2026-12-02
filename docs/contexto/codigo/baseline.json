@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "709de4b5ce33c4e7b94f5ce2bf8e8a62a9c8bc79",
+  "commit": "9ccf9ec16138a757aefc42c516423c5a594c8648",
   "branch": "main",
-  "data_commit": "2026-12-02T15:28:33-03:00",
+  "data_commit": "2026-12-02T15:28:47-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "9ccf9ec",
+    "data": "2026-12-02",
+    "assunto": "test(banco): provar as 3 migrations de servidor em Postgres descartavel (#303)"
+   },
+   {
+    "sha": "506de0c",
+    "data": "2026-12-02",
+    "assunto": "security(log): console de producao recebe o log redigido, nao o objeto cru (#307)"
+   },
    {
     "sha": "709de4b",
     "data": "2026-12-02",
@@ -121,19 +131,9 @@
     "sha": "5af6ceb",
     "data": "2026-12-02",
     "assunto": "feat(db): índice único de ponto por pessoa por dia local (#283)"
-   },
-   {
-    "sha": "fc1e51e",
-    "data": "2026-12-02",
-    "assunto": "fix(a11y): framer-motion respeita \"menos movimento\" do sistema (#281)"
-   },
-   {
-    "sha": "521b26e",
-    "data": "2026-12-02",
-    "assunto": "feat(db): resgate de missão e envio de kudos decididos no servidor (#280)"
    }
   ],
-  "arquivos_mudados_7d": 287,
+  "arquivos_mudados_7d": 292,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 259
+    "commits": 261
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1682,
+  "arquivos_total": 1687,
   "arquivos_codigo": 1240,
-  "linhas_codigo": 244079,
+  "linhas_codigo": 244141,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -330,7 +330,7 @@
   "cron_jobs": 41,
   "testes": 205,
   "workflows": 7,
-  "scripts": 24,
+  "scripts": 29,
   "docs_md": 61
  },
  "por_pasta": {
@@ -432,7 +432,7 @@
   },
   "src/services": {
    "arquivos": 101,
-   "linhas": 23000
+   "linhas": 23004
   },
   "src/stories": {
    "arquivos": 29,
@@ -440,7 +440,7 @@
   },
   "src/test": {
    "arquivos": 166,
-   "linhas": 27036
+   "linhas": 27094
   },
   "src/tests": {
    "arquivos": 17,

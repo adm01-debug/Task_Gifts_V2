@@ -29,9 +29,9 @@
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
+   "scripts/db-tests (8)",
    "scripts/ci (4)",
-   "scripts/db-audit (4)",
-   "scripts/maintenance (4)"
+   "scripts/db-audit (4)"
   ],
   "docs": [
    "(raiz) (15)",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(banco): provar as 3 migrations de servidor em Postgres descartavel (#303)",
+   "security(log): console de producao recebe o log redigido, nao o objeto cru (#307)",
    "fix(seguranca): so navegar para destino interno vindo de data.url da notificacao (#305)",
    "security(sentry): tirar o token de reset da url antes de mandar o erro (#306)",
-   "fix(app): Suspense so em volta das rotas, nao da cromia global (#302)",
-   "fix(automacao): registrar scripts/db-tests/rodar.sh no doctor (#304)",
-   "fix(dashboard): contador das missoes diarias anda e usa o fuso de Sao Paulo (#301)"
+   "fix(app): Suspense so em volta das rotas, nao da cromia global (#302)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
