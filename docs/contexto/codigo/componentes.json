@@ -4677,7 +4677,7 @@
     "Providers"
    ],
    "export_default": null,
-   "linhas": 69,
+   "linhas": 79,
    "dominio": "components",
    "hooks_locais": [
     "useI18n"
@@ -7514,7 +7514,7 @@
     "AuthProvider"
    ],
    "export_default": null,
-   "linhas": 140,
+   "linhas": 152,
    "dominio": "hooks",
    "hooks_locais": [
     "useDeviceDetection",
@@ -8768,7 +8768,7 @@
     "RateLimitDashboard"
    ],
    "export_default": "RateLimitDashboard",
-   "linhas": 301,
+   "linhas": 302,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -8917,7 +8917,7 @@
     "SecurityDashboard"
    ],
    "export_default": "SecurityDashboard",
-   "linhas": 159,
+   "linhas": 160,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 188,
+ "total": 190,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 179
+  "unit": 181
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 168
+   "arquivos": 170
   },
   {
    "padrao": "outro",
@@ -602,6 +602,15 @@
    "casos": 14
   },
   {
+   "arquivo": "src/test/diaLocal.test.ts",
+   "tipo": "unit",
+   "linhas": 33,
+   "testa": [
+    "src/lib/diaLocal.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/test/edgeAvailability.test.ts",
    "tipo": "unit",
    "linhas": 24,
@@ -613,11 +622,11 @@
   {
    "arquivo": "src/test/edgeErrors.simulation.test.ts",
    "tipo": "unit",
-   "linhas": 209,
+   "linhas": 223,
    "testa": [
     "src/lib/edgeErrors.ts"
    ],
-   "casos": 14
+   "casos": 16
   },
   {
    "arquivo": "src/test/engagementDiagnostics.simulation.test.ts",
@@ -1228,6 +1237,13 @@
    "linhas": 39,
    "testa": [],
    "casos": 5
+  },
+  {
+   "arquivo": "src/test/queryKeysInvalidacao.test.ts",
+   "tipo": "unit",
+   "linhas": 58,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "src/test/rls.test.ts",
@@ -1856,6 +1872,7 @@
   "src/lib/departmentWarConfig.ts": 1,
   "src/lib/deviceFingerprint.ts": 1,
   "src/lib/deviceLabel.ts": 1,
+  "src/lib/diaLocal.ts": 1,
   "src/lib/edgeAvailability.ts": 1,
   "src/lib/edgeErrors.ts": 2,
   "src/lib/engagementInsights.ts": 1,

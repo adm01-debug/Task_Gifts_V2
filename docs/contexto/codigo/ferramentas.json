@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1189)",
+   "TypeScript (1192)",
    "SQL (324)",
-   "Markdown (59)",
+   "Markdown (60)",
    "JavaScript (26)",
    "JSON (15)",
    "YAML (10)",
@@ -478,7 +478,7 @@
   },
   {
    "pasta": "docs/planos",
-   "arquivos_md": 1
+   "arquivos_md": 2
   }
  ],
  "changelog_topo": null,

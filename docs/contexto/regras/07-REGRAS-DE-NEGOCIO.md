@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5a02382a0d` · branch `main` · 2026-12-02 15:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `55c8c596d0` · branch `main` · 2026-12-02 15:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3161,6 +3161,8 @@ _nenhum item encontrado_
 | `MAX_DURATION_MS: 365 * 24 * 60 * 60 * 1000, // 1 ano` | `src/lib/departmentWarConfig.ts` |
 | `MIN_DURATION_MS: 60 * 60 * 1000, // 1 hora` | `src/lib/departmentWarConfig.ts` |
 | `const end = new Date(now.getTime() + 14 * 24 * 60 * 60 * 1000);` | `src/lib/departmentWarConfig.ts` |
+| `return diaLocal(new Date(quando.getTime() + 24 * 60 * 60 * 1000));` | `src/lib/diaLocal.ts` |
+| `return diaLocal(new Date(quando.getTime() - 24 * 60 * 60 * 1000));` | `src/lib/diaLocal.ts` |
 | `export const COUNTDOWN_SOON_MS = 24 * 60 * 60 * 1000;` | `src/lib/goalBetCountdown.ts` |
 | `export const COUNTDOWN_URGENT_MS = 60 * 60 * 1000;` | `src/lib/goalBetCountdown.ts` |
 | `const fallback = now + 7 * 24 * 60 * 60 * 1000;` | `src/lib/goalBetting.ts` |
@@ -3298,6 +3300,7 @@ _nenhum item encontrado_
 | 200 | `src/pages/Runbook.tsx` |
 | 5 | `src/pages/SecurityDashboard.tsx` |
 | 50 | `src/pages/WebhookSubscriptionDetail.tsx` |
+| 1 | `src/services/attendanceService.ts` |
 | 100 | `src/services/auctionService.ts` |
 | 120 | `src/services/auctionService.ts` |
 | 60 | `src/services/auctionService.ts` |
@@ -3637,7 +3640,7 @@ _nenhum item encontrado_
 | User not authenticated | `src/hooks/useSeasonalEvents.ts` |
 | ,          alertId: alert.id,         url:  | `src/hooks/useSecurityPushNotifications.ts` |
 | useTheme must be used within a ThemeProvider | `src/hooks/useTheme.tsx` |
-| … +236 linhas — lista completa em `context.json` | |
+| … +237 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3707,7 +3710,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2209 testes em 173 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2220 testes em 175 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3724,6 +3727,7 @@ _nenhum item encontrado_
 | `src/test/climateSurveysFlow.test.tsx` | 25 | ClimateSurveyAnswerForm · envia a nota escolhida para cada pergunta respondida · bloqueia o envio quando nenhuma pergunta foi respondida · quando a pesquisa não permite pular, cobra todas as perguntas obrigatórias … |
 | `src/test/wagerBulkImport.test.ts` | 25 | parseWagerImportCsv · importa uma linha válida · rejeita arquivo vazio · exige colunas obrigatórias … |
 | `src/test/tournamentBracket.simulation.test.ts` | 23 | tournamentBracket — tamanho e rodadas · rejeita torneios com menos de 2 participantes · sempre gera potência de 2 >= participantes (2..256) · tournamentBracket — chaveamento canônico … |
+| `src/test/edgeErrors.simulation.test.ts` | 22 | normalizeRetryAfter · usa 60s como padrão para valores inválidos · aceita números e strings numéricas, arredondando para cima · limita a 1h para evitar mensagens absurdas … |
 | `src/test/luckyWheelPayout.simulation.test.ts` | 22 | payout — convergência estatística · 100.000 giros simulados ficam dentro da faixa de normalidade (\|z\| < 3.5) · custo realizado converge para o projetado em amostra grande (< 3%) · 200 amostras independentes: no máximo 5% dos setores marcados como anomalia … |
 | `src/test/boardTrailAuthoring.test.ts` | 21 | validateTrailDraft · aceita o tabuleiro inicial sugerido · reindexa posições e descarta buracos informados pelo autor · exige título … |
 | `src/test/cardSetRewards.simulation.test.ts` | 21 | cardSetRewards — divisão por marcos · a soma dos marcos é exatamente o total, em 1.000 valores · a recompensa é crescente (ou igual) do marco 25 ao 100 · valores inválidos degradam para zero em vez de propagar NaN … |
@@ -3741,7 +3745,6 @@ _nenhum item encontrado_
 | `src/test/engagementInsights.simulation.test.ts` | 20 | engagementInsights — entradas degeneradas · nunca lança e sempre devolve array · engagementInsights — matriz de pilares · cobre score × respondentes sem violar guardas … |
 | `src/test/opinionChannel.simulation.test.ts` | 20 | sanitizeOpinionText — texto livre hostil · remove controle, bidi e colapsa espaços em todas as combinações · nunca lança com entradas não textuais · trunca conteúdo gigante mantendo o limite … |
 | `src/test/wagerLeaderboard.test.ts` | 20 | parseWagerLeaderboard · retorna vazio para payloads inválidos · descarta linhas sem identificador · mapeia uma linha completa … |
-| `src/test/edgeErrors.simulation.test.ts` | 19 | normalizeRetryAfter · usa 60s como padrão para valores inválidos · aceita números e strings numéricas, arredondando para cima · limita a 1h para evitar mensagens absurdas … |
 | `src/test/purchaseRisk.simulation.test.ts` | 19 | purchaseRisk — invariantes fundamentais · mantém a pontuação sempre entre 0 e 100 em 500 cenários aleatórios · é determinístico: mesma entrada produz sempre a mesma saída · é monotônico no valor do resgate (mantendo os demais sinais) … |
 | `src/test/climateBenchmark.simulation.test.ts` | 18 | normalizeThresholds — monotonicidade garantida · corrige limiares invertidos em centenas de combinações · tolera nulos e lixo · benchmarkPosition — simulação exaustiva score × limiares … |
 | `src/test/demographicsService.test.ts` | 18 | helpers de atributo demografico · le opcoes em lista de strings e no formato {value,label} do Studio · reconhece a marca de preferir nao responder · so tipos de selecao usam a lista de opcoes … |
@@ -3845,6 +3848,7 @@ _nenhum item encontrado_
 | `src/test/bossDepartmentComparisonExport.simulation.test.ts` | 5 | buildBossComparisonCsv — simulação massiva · mantém integridade em 600 cenários · escapa aspas, vírgulas e fórmulas nos rótulos · gera nomes de arquivo seguros e estáveis … |
 | `src/test/bossHistoryExport.simulation.test.ts` | 5 | buildBossHistoryCsv — simulação massiva · mantém invariantes em 600 cenários · ignora rascunhos e batalhas em andamento · escapa aspas duplicando-as … |
 | `src/test/bossHistoryTrend.simulation.test.ts` | 5 | buildBossHistoryTrend — simulação massiva · mantém invariantes em 700 cenários · preenche meses vazios entre extremos · calcula delta em pontos percentuais entre meses ativos … |
+| `src/test/diaLocal.test.ts` | 5 | dia local em America/Sao_Paulo · às 22h locais o dia ainda é o dia corrente, não o dia UTC seguinte · à meia-noite e meia local o dia já virou · dia seguinte e anterior cruzam a virada de mês … |
 | `src/test/goalBetShowcase.test.ts` | 5 | goalBetShowcase · V1: ignora mercados de outras campanhas e títulos comuns · V2: prioriza aberto sobre travado, apurado e rascunho · V3: desempata pelo travamento mais recente e é determinístico … |
 | `src/test/i18n.test.ts` | 5 | i18n translations · expõe pt-BR como locale padrão · cobre todos os locais suportados com nome e bandeira · mantém paridade das chaves top-level entre locais … |
 | `src/test/luckyWheelBudget.simulation.test.ts` | 5 | luckyWheelBudget · rejeita entradas hostis · aceita vírgula decimal e arredonda em 2 casas · mantém limites em 500 cenários aleatórios … |
@@ -3876,6 +3880,7 @@ _nenhum item encontrado_
 | `src/components/shop/__tests__/RewardCardImage.test.tsx` | 3 | RewardCard imagem do premio · mostra a foto quando o premio tem image_url · cai no icone da categoria quando nao ha image_url |
 | `src/test/pushRevocationBroadcast.simulation.test.ts` | 3 | buildRevocationBroadcast — simulação combinatória · cobre id × apelido × atual × relógio · resiste a entradas inválidas |
 | `src/test/pushRevocationNotice.simulation.test.ts` | 3 | buildRevocationNotice — simulação combinatória · cobre todas as combinações id × apelido × atual × relógio · é resiliente a entradas inválidas |
+| `src/test/queryKeysInvalidacao.test.ts` | 3 | chaves de invalidação do TanStack Query · toda invalidateQueries aponta para uma raiz de query que existe · a raiz das queries de perfil é a do profileKeys |
 | `src/test/rls.test.ts` | 3 | Anon user should be able to read public profile fields · Anon user should NOT be able to insert into profiles · Anon user should NOT be able to view private kudos |
 | `src/test/rotasRegistradas.test.ts` | 3 | rotas referenciadas no código · todo link/navigate literal aponta para uma rota registrada em App.tsx · as chaves do mapa de SEO são rotas registradas |
 | `src/tests/unit/checkins.test.ts` | 3 | checkinsService · toggleActionItem · should flip completed status of the correct action item |
@@ -4048,6 +4053,8 @@ _nenhum item encontrado_
 | 405 (GET) e 422 de validação (POST) desde 2026-11-24, nunca 404. A env do Vercel | `src/lib/edgeAvailability.ts` |
 | tela branca quando a função respondia 429 (rate limit). | `src/lib/edgeErrors.ts` |
 | * Segundos sugeridos de espera (apenas em `rate_limited`). */ | `src/lib/edgeErrors.ts` |
+| (`{"code":"NOT_FOUND"}`), e não quando o handler devolveu 404 de negócio | `src/lib/edgeErrors.ts` |
+| ("assinatura não encontrada"). Um 404 de negócio não pode desabilitar a | `src/lib/edgeErrors.ts` |
 | * Retorna a string apenas se ela tiver conteúdo útil. */ | `src/lib/edgeErrors.ts` |
 | Permission errors | `src/lib/errorMessages.ts` |
 | * Acima disto pedimos atenção; acima do limite alto, alertamos forte. */ | `src/lib/goalBetExposure.ts` |
@@ -4117,6 +4124,7 @@ _nenhum item encontrado_
 | Erros de rate limit/permissão são esperados: registramos como mensagem, | `src/lib/requestId.ts` |
 | * `invokeEdge` + tratamento canônico de erro + retry apenas em falhas | `src/lib/requestId.ts` |
 | limit só piora o problema que o originou. | `src/lib/requestId.ts` |
+| de negócio vindo do handler (assinatura/recurso inexistente) desabilitava | `src/lib/requestId.ts` |
 | (SECURITY DEFINER). Aqui apenas (a) embaralhamos as etapas de forma | `src/lib/sequenceGame.ts` |
 | Usado no cliente apenas para variar a disposição entre tentativas. | `src/lib/sequenceGame.ts` |
 | * Espelha a validação da RPC: mesma cardinalidade, sem repetição, sem intruso. */ | `src/lib/sequenceGame.ts` |
@@ -4161,6 +4169,7 @@ _nenhum item encontrado_
 | o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhooksAdmin.tsx` |
 | * A autorização é feita no banco: apenas admin/manager conseguem executar a RPC. | `src/services/actionPlanGeneratorService.ts` |
 | * Chaves que passaram do prazo de rotação recomendado. */ | `src/services/apiKeysService.ts` |
+| Sem o limit, duas batidas no mesmo dia faziam o maybeSingle devolver | `src/services/attendanceService.ts` |
 | * Leilão de lance às cegas. O débito/estorno de moedas ocorre exclusivamente | `src/services/auctionService.ts` |
 | em RPC SECURITY DEFINER — o cliente apenas dispara e exibe o estado. | `src/services/auctionService.ts` |
 | * Trilha auditável append-only (somente leitura, restrita a admins pela RLS). */ | `src/services/auctionService.ts` |
@@ -4238,8 +4247,4 @@ _nenhum item encontrado_
 | `zod` não expressa "obrigatório apenas quando action=verify" sem união | `supabase/functions/_shared/contracts/passkey-auth.ts` |
 | * Caso inválido: payload + campo que deve aparecer em `fields` (com código opcional). */ | `supabase/functions/_shared/contracts/_fixtures/types.ts` |
 | JWT validation | `supabase/functions/ai-course-builder/index.ts` |
-| Load job (must belong to user) | `supabase/functions/ai-course-builder/index.ts` |
-| Dispara apenas quando AMBAS as janelas (curta e longa) cruzam o limite (menos ruído). | `supabase/functions/burn-rate-monitor/index.ts` |
-| volume mínimo para evitar falso positivo | `supabase/functions/burn-rate-monitor/index.ts` |
-| * Falha de validação no formato único das edge functions (HTTP 422, ver | `supabase/functions/passkey-auth/index.ts` |
-| … +19 linhas — lista completa em `context.json` | |
+| … +23 linhas — lista completa em `context.json` | |

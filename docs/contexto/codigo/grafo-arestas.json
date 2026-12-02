@@ -5553,6 +5553,7 @@
   ],
   "src/services/attendanceService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/diaLocal.ts",
    "src/services/achievementsService.ts",
    "src/services/auditService.ts",
    "src/services/comboService.ts",

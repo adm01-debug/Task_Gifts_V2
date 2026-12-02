@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 217,
+ "total": 218,
  "por_camada": {
   "integrations": 3,
-  "lib": 107,
+  "lib": 108,
   "python": 3,
   "services": 101,
   "utils": 3
@@ -1699,6 +1699,32 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/diaLocal.ts",
+   "camada": "lib",
+   "exports": [
+    "diaAnterior",
+    "diaLocal",
+    "diaSeguinte",
+    "inicioDoDia"
+   ],
+   "export_default": null,
+   "linhas": 32,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/edgeAvailability.ts",
    "camada": "lib",
    "exports": [
@@ -1748,7 +1774,7 @@
     "pickPayloadCode"
    ],
    "export_default": null,
-   "linhas": 255,
+   "linhas": 265,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3197,7 +3223,7 @@
     "newRequestId"
    ],
    "export_default": null,
-   "linhas": 189,
+   "linhas": 194,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4330,7 +4356,7 @@
     "attendanceService"
    ],
    "export_default": null,
-   "linhas": 374,
+   "linhas": 383,
    "tabelas": [
     "attendance_records",
     "attendance_settings",
