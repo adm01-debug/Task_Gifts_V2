@@ -133,7 +133,7 @@
     "assunto": "fix(a11y): landmark do skip-link, rótulo e foco nos campos de login (#268)"
    }
   ],
-  "arquivos_mudados_7d": 268,
+  "arquivos_mudados_7d": 265,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
