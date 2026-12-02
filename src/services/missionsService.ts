@@ -192,17 +192,49 @@ export const missionsService = {
   // Claim mission reward
   async claimReward(userId: string, progressId: string): Promise<{ xp: number; coins: number }> {
     // Get progress with mission
+    // Caminho novo: UPDATE condicional no banco (dono + concluída + ainda não
+    // resgatada) numa operação só — dois cliques ou duas abas não passam os dois
+    // (supabase/migrations/20261232010000).
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { data: viaRpc, error: erroRpc } = await (supabase as any).rpc("claim_mission_reward", {
+      p_progress_id: progressId,
+    });
+
+    if (!erroRpc) {
+      const linha = (Array.isArray(viaRpc) ? viaRpc[0] : viaRpc) as
+        | { xp_reward?: number; coin_reward?: number }
+        | undefined;
+      const xp = linha?.xp_reward ?? 0;
+      const coins = linha?.coin_reward ?? 0;
+      if (xp > 0) {
+        await profilesService.addXp(userId, xp, `mission_claim`, { kind: 'mission', sourceId: progressId });
+      }
+      if (coins > 0) {
+        await profilesService.addCoins(userId, coins, { kind: 'mission', sourceId: progressId });
+      }
+      return { xp, coins };
+    }
+
+    // Função ainda não existe no banco (migration não aplicada): caminho antigo.
+    if (!(erroRpc.code === "42883" || /claim_mission_reward.* does not exist/i.test(erroRpc.message ?? ""))) {
+      throw new Error(
+        /ja resgatada|nao concluida/i.test(erroRpc.message ?? "")
+          ? "Esta recompensa já foi resgatada ou a missão não está concluída."
+          : erroRpc.message || "Não foi possível resgatar a recompensa.",
+      );
+    }
+
     const { data: progress } = await supabase
       .from("user_mission_progress")
       .select("*, mission:department_missions(*)")
       .eq("id", progressId)
       .maybeSingle();
 
-    if (!progress) throw new Error("Progress not found");
-    
+    if (!progress) throw new Error("Progresso da missão não encontrado.");
+
     const typedProgress = progress as { claimed?: boolean; completed_at?: string; mission?: DepartmentMission };
-    if (typedProgress.claimed) throw new Error("Already claimed");
-    if (!typedProgress.completed_at) throw new Error("Mission not completed");
+    if (typedProgress.claimed) throw new Error("Esta recompensa já foi resgatada.");
+    if (!typedProgress.completed_at) throw new Error("A missão ainda não foi concluída.");
 
     const mission = typedProgress.mission as DepartmentMission;
 
