@@ -41,21 +41,37 @@ describe('shopService', () => {
   });
 
   describe('purchaseReward', () => {
+    // Estes casos exercitam o CAMINHO LEGADO: a RPC transacional
+    // purchase_shop_reward ainda não existe no banco (42883) e o serviço cai no
+    // fluxo antigo. O caminho novo está em src/test/shopPurchaseRpc.test.ts.
+    const semRpcTransacional = () =>
+      mockRpc.mockImplementation((nome: string) =>
+        nome === 'purchase_shop_reward'
+          ? Promise.resolve({
+              data: null,
+              error: { code: '42883', message: 'function public.purchase_shop_reward(uuid, integer) does not exist' },
+            })
+          : Promise.resolve({ data: [{ id: 'u1', coins: 100 }], error: null }),
+      );
+
     it('should throw error if item is out of stock', async () => {
       const mockReward = { id: 'r1', name: 'Cool Item', price_coins: 100, stock: 0 };
+      semRpcTransacional();
       mockMaybeSingle.mockResolvedValueOnce({ data: mockReward, error: null });
 
       await expect(shopService.purchaseReward('u1', 'r1')).rejects.toThrow('Estoque insuficiente');
-      expect(mockRpc).not.toHaveBeenCalled();
+      expect(mockRpc).toHaveBeenCalledTimes(1); // só a tentativa da RPC nova
+      expect(mockRpc).not.toHaveBeenCalledWith('spend_coins', expect.anything());
     });
 
     it('should throw error if spend_coins fails (insufficient coins)', async () => {
       const mockReward = { id: 'r1', name: 'Cool Item', price_coins: 100, stock: 10 };
       mockMaybeSingle.mockResolvedValueOnce({ data: mockReward, error: null });
-      mockRpc.mockResolvedValue({
-        data: null,
-        error: { message: 'coins insuficientes' },
-      });
+      mockRpc.mockImplementation((nome: string) =>
+        nome === 'purchase_shop_reward'
+          ? Promise.resolve({ data: null, error: { code: '42883', message: 'function public.purchase_shop_reward(uuid, integer) does not exist' } })
+          : Promise.resolve({ data: null, error: { message: 'coins insuficientes' } }),
+      );
 
       await expect(shopService.purchaseReward('u1', 'r1')).rejects.toThrow('Moedas insuficientes');
       expect(mockRpc).toHaveBeenCalledWith('spend_coins', {
@@ -68,8 +84,8 @@ describe('shopService', () => {
       const mockReward = { id: 'r1', name: 'Cool Item', price_coins: 100, stock: 10 };
       const mockPurchase = { id: 'p1', user_id: 'u1', reward_id: 'r1', total_coins: 100 };
 
+      semRpcTransacional();
       mockMaybeSingle.mockResolvedValueOnce({ data: mockReward, error: null }); // Reward
-      mockRpc.mockResolvedValue({ data: [{ id: 'u1', coins: 100 }], error: null }); // spend_coins
       mockMaybeSingle.mockResolvedValueOnce({ data: mockPurchase, error: null }); // Insert Purchase Result
 
       const result = await shopService.purchaseReward('u1', 'r1');
@@ -88,7 +104,7 @@ describe('shopService', () => {
 
     it('gera notificações distintas ao comprar o mesmo prêmio duas vezes', async () => {
       const mockReward = { id: 'r1', name: 'Cool Item', price_coins: 100, stock: 10 };
-      mockRpc.mockResolvedValue({ data: [{ id: 'u1', coins: 50 }], error: null });
+      semRpcTransacional();
 
       mockMaybeSingle.mockResolvedValueOnce({ data: mockReward, error: null });
       mockMaybeSingle.mockResolvedValueOnce({ data: { id: 'p1', user_id: 'u1', reward_id: 'r1', total_coins: 100 }, error: null });
