@@ -118,7 +118,7 @@ export default function SecurityDashboard() {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-7">
+          <TabsList className="flex w-full gap-1 overflow-x-auto md:grid md:grid-cols-7">
             <TabsTrigger value="overview" className="flex items-center gap-2"><Eye className="w-4 h-4" />Visão Geral</TabsTrigger>
             <TabsTrigger value="passkeys" className="flex items-center gap-2"><Fingerprint className="w-4 h-4" />Passkeys{hasPasskeys && <CheckCircle className="w-3 h-3 text-green-500" />}</TabsTrigger>
             <TabsTrigger value="mfa" className="flex items-center gap-2"><Key className="w-4 h-4" />MFA{is2FAEnabled && <CheckCircle className="w-3 h-3 text-green-500" />}</TabsTrigger>
