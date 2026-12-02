@@ -60,7 +60,6 @@ export type HttpMethod = (typeof HTTP_METHODS)[number];
 export type AuthMode =
   | "user" // JWT de sessão do usuário (verifyUser / auth.getUser)
   | "service" // service_role / INTERNAL_FUNCTION_SECRET / CRON_SECRET (verifyServiceRole)
-  | "access-key" // header x-access-key (migrate-helper)
   | "none"; // pública (push-public-key)
 
 /** Descrição de um contrato de edge function (request, query, response e versões). */

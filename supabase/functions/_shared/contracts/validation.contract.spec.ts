@@ -15,7 +15,6 @@ import {
 } from "../validation.ts";
 import { expectUnifiedValidationError, expectValidationResponse, jsonRequest } from "./_testkit.ts";
 import { SendCampaignPushRequestSchema } from "./send-campaign-push.ts";
-import { MigrateHelperQuerySchema } from "./migrate-helper.ts";
 
 const Schema = z.object({
   id: z.string().uuid(),
@@ -53,14 +52,6 @@ describe("destino de notificação (destinoUrl)", () => {
       expect(r.ok, `deveria recusar ${url}`).toBe(false);
       if (!r.ok) expect(r.error.fields[0].field).toBe("url");
     }
-  });
-
-  it("migrate-helper: ?action= vazio cai em ping (compatível com o comportamento antigo)", () => {
-    expect(validateQuery("https://edge.local/fn?action=", MigrateHelperQuerySchema)).toEqual({ ok: true, data: { action: "ping" } });
-    expect(validateQuery("https://edge.local/fn", MigrateHelperQuerySchema)).toEqual({ ok: true, data: { action: "ping" } });
-    expect(validateQuery("https://edge.local/fn?action=credentials", MigrateHelperQuerySchema)).toEqual({ ok: true, data: { action: "credentials" } });
-    const bad = validateQuery("https://edge.local/fn?action=drop", MigrateHelperQuerySchema);
-    expect(bad.ok).toBe(false);
   });
 });
 
