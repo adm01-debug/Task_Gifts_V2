@@ -2,16 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "506de0c39c6e4aae2da1a31eade77200f2f7b592",
+  "commit": "709de4b5ce33c4e7b94f5ce2bf8e8a62a9c8bc79",
   "branch": "main",
-  "data_commit": "2026-12-02T15:28:39-03:00",
+  "data_commit": "2026-12-02T15:28:33-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
-   {
-    "sha": "506de0c",
-    "data": "2026-12-02",
-    "assunto": "security(log): console de producao recebe o log redigido, nao o objeto cru (#307)"
-   },
    {
     "sha": "709de4b",
     "data": "2026-12-02",
@@ -131,6 +126,11 @@
     "sha": "fc1e51e",
     "data": "2026-12-02",
     "assunto": "fix(a11y): framer-motion respeita \"menos movimento\" do sistema (#281)"
+   },
+   {
+    "sha": "521b26e",
+    "data": "2026-12-02",
+    "assunto": "feat(db): resgate de missão e envio de kudos decididos no servidor (#280)"
    }
   ],
   "arquivos_mudados_7d": 287,
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 260
+    "commits": 259
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1682,
   "arquivos_codigo": 1240,
-  "linhas_codigo": 244141,
+  "linhas_codigo": 244079,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -432,7 +432,7 @@
   },
   "src/services": {
    "arquivos": 101,
-   "linhas": 23004
+   "linhas": 23000
   },
   "src/stories": {
    "arquivos": 29,
@@ -440,7 +440,7 @@
   },
   "src/test": {
    "arquivos": 166,
-   "linhas": 27094
+   "linhas": 27036
   },
   "src/tests": {
    "arquivos": 17,
