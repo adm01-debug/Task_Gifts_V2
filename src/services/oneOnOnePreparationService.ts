@@ -104,7 +104,7 @@ interface MoodEntry {
 export const oneOnOnePreparationService = {
   async getEmployeeContext(employeeId: string): Promise<OneOnOneContext> {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     // Fetch employee profile
     const { data: profile } = await supabase

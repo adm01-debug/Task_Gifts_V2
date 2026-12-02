@@ -68,7 +68,7 @@ export const checkinsService = {
 
   async getMyCheckins(): Promise<Checkin[]> {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
       .from("checkins")
@@ -86,7 +86,7 @@ export const checkinsService = {
 
   async getUpcomingCheckins(): Promise<Checkin[]> {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
       .from("checkins")
@@ -107,7 +107,7 @@ export const checkinsService = {
 
   async createCheckin(checkin: CheckinInsert): Promise<Checkin> {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
       .from("checkins")

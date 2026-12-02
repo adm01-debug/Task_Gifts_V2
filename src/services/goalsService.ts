@@ -73,7 +73,7 @@ export interface KeyResultInsert {
 export const goalsService = {
   async getMyGoals(): Promise<Goal[]> {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
       .from("goals")
@@ -134,7 +134,7 @@ export const goalsService = {
 
   async createGoal(goal: GoalInsert): Promise<Goal> {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
       .from("goals")
@@ -143,7 +143,7 @@ export const goalsService = {
       .maybeSingle();
 
     if (error) throw error;
-    if (!data) throw new Error("Failed to create goal");
+    if (!data) throw new Error("Não foi possível criar a meta.");
     return data as Goal;
   },
 
@@ -177,13 +177,13 @@ export const goalsService = {
       .maybeSingle();
 
     if (error) throw error;
-    if (!data) throw new Error("Failed to create key result");
+    if (!data) throw new Error("Não foi possível criar o resultado-chave.");
     return data as KeyResult;
   },
 
   async updateKeyResult(krId: string, currentValue: number, note?: string): Promise<KeyResult> {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     // Get previous value
     const { data: kr } = await supabase

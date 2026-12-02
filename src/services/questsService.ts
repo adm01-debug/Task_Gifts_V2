@@ -73,7 +73,7 @@ export const questsService = {
       .maybeSingle();
     
     if (error) throw error;
-    if (!data) throw new Error("Failed to create quest");
+    if (!data) throw new Error("Não foi possível criar a quest.");
 
     // Audit quest creation
     try {
@@ -135,7 +135,7 @@ export const questsService = {
       .maybeSingle();
     
     if (error) throw error;
-    if (!data) throw new Error("Failed to create quest step");
+    if (!data) throw new Error("Não foi possível criar a etapa da quest.");
     return data;
   },
 
@@ -187,7 +187,7 @@ export const questsService = {
       .maybeSingle();
     
     if (error) throw error;
-    if (!data) throw new Error("Failed to create quest assignment");
+    if (!data) throw new Error("Não foi possível atribuir a quest.");
 
     // Get quest details for notification
     try {

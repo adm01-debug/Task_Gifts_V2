@@ -40,7 +40,7 @@ export function useCompleteOnboardingStep() {
 
   return useMutation({
     mutationFn: async (stepId: string) => {
-      if (!user?.id) throw new Error("User not authenticated");
+      if (!user?.id) throw new Error("Sessão expirada. Entre novamente para continuar.");
       return onboardingService.completeStep(user.id, stepId);
     },
     onSuccess: () => {
@@ -57,7 +57,7 @@ export function useClaimOnboardingReward() {
 
   return useMutation({
     mutationFn: async (stepId: string) => {
-      if (!user?.id) throw new Error("User not authenticated");
+      if (!user?.id) throw new Error("Sessão expirada. Entre novamente para continuar.");
       return onboardingService.claimReward(user.id, stepId);
     },
     onSuccess: (success, stepId) => {
@@ -83,7 +83,7 @@ export function useSkipOnboarding() {
 
   return useMutation({
     mutationFn: async () => {
-      if (!user?.id) throw new Error("User not authenticated");
+      if (!user?.id) throw new Error("Sessão expirada. Entre novamente para continuar.");
       return onboardingService.skipOnboarding(user.id);
     },
     onSuccess: () => {

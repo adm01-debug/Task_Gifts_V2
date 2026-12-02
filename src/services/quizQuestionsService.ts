@@ -138,7 +138,7 @@ export const quizQuestionsService = {
 
   async createQuestion(data: CreateQuestionData): Promise<QuizQuestion> {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error('Not authenticated');
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     // Create question
     const { data: question, error: qError } = await supabase

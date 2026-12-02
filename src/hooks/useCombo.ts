@@ -45,7 +45,7 @@ export function useRegisterComboAction() {
 
   return useMutation({
     mutationFn: async (baseXp: number) => {
-      if (!user?.id) throw new Error("User not authenticated");
+      if (!user?.id) throw new Error("Sessão expirada. Entre novamente para continuar.");
       return comboService.registerAction(user.id, baseXp);
     },
     onSuccess: (result) => {

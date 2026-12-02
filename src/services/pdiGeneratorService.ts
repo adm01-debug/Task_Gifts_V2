@@ -120,7 +120,7 @@ export const pdiGeneratorService = {
     developmentAreas?: string[]
   ) {
     const template = PDI_TEMPLATES[boxPosition];
-    if (!template) throw new Error("Invalid box position");
+    if (!template) throw new Error("Posição inválida no nine box.");
 
     const boxLabel = BOX_LABELS[boxPosition];
     

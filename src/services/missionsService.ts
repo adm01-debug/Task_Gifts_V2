@@ -154,7 +154,7 @@ export const missionsService = {
       .maybeSingle();
 
     if (error) throw error;
-    if (!data) throw new Error("Failed to create mission progress");
+    if (!data) throw new Error("Não foi possível registrar o progresso da missão.");
     return data as UserMissionProgress;
   },
 
@@ -185,7 +185,7 @@ export const missionsService = {
       .maybeSingle();
 
     if (error) throw error;
-    if (!data) throw new Error("Failed to update mission progress");
+    if (!data) throw new Error("Não foi possível atualizar o progresso da missão.");
     return data as UserMissionProgress;
   },
 

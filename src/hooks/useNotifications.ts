@@ -161,7 +161,7 @@ export function useMarkAllAsRead() {
 
   return useMutation({
     mutationFn: () => {
-      if (!user?.id) throw new Error("User not authenticated");
+      if (!user?.id) throw new Error("Sessão expirada. Entre novamente para continuar.");
       return notificationsService.markAllAsRead(user.id);
     },
     onSuccess: () => {
@@ -201,7 +201,7 @@ export function useClearAllNotifications() {
 
   return useMutation({
     mutationFn: () => {
-      if (!user?.id) throw new Error("User not authenticated");
+      if (!user?.id) throw new Error("Sessão expirada. Entre novamente para continuar.");
       return notificationsService.deleteAll(user.id);
     },
     onSuccess: () => {

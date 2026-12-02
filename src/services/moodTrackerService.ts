@@ -75,7 +75,7 @@ export const moodTrackerService = {
 
   async getMyMoodHistory(days = 30): Promise<MoodEntry[]> {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const startDate = new Date();
     startDate.setDate(startDate.getDate() - days);
@@ -96,7 +96,7 @@ export const moodTrackerService = {
 
   async submitMood(mood: MoodInsert): Promise<MoodEntry> {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const today = new Date().toISOString().split('T')[0];
     const moodOption = MOOD_OPTIONS.find(m => m.score === mood.mood_score);

@@ -82,7 +82,7 @@ export function useAssignRole() {
         .maybeSingle();
 
       if (error) throw error;
-      if (!data) throw new Error('Failed to assign role');
+      if (!data) throw new Error("Não foi possível definir o papel do usuário.");
       return data;
     },
     onSuccess: () => {
@@ -146,7 +146,7 @@ export function useAssignDepartment() {
         .maybeSingle();
 
       if (error) throw error;
-      if (!data) throw new Error('Failed to assign department');
+      if (!data) throw new Error("Não foi possível definir o departamento.");
       return data;
     },
     onSuccess: () => {

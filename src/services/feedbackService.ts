@@ -249,7 +249,7 @@ export const feedbackService = {
 
   async getMyPendingRequests(): Promise<FeedbackRequest[]> {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
       .from("feedback_requests")
@@ -278,7 +278,7 @@ export const feedbackService = {
 
   async getReceivedFeedback(): Promise<FeedbackRequest[]> {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
       .from("feedback_requests")
@@ -307,7 +307,7 @@ export const feedbackService = {
 
   async createCycle(cycle: CycleInsert): Promise<FeedbackCycle> {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
       .from("feedback_cycles")

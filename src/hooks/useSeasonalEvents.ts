@@ -100,7 +100,7 @@ export function useClaimSeasonalReward() {
 
   return useMutation({
     mutationFn: (challengeId: string) => {
-      if (!user) throw new Error("User not authenticated");
+      if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
       return seasonalEventsService.claimReward(user.id, challengeId);
     },
     onSuccess: (rewards) => {

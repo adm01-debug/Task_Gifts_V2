@@ -74,7 +74,7 @@ interface RewardCardProps {
                    transition={{ duration: 1, repeat: Infinity }}
                    className="text-[7px] font-black text-amber-500 uppercase tracking-widest"
                  >
-                   Critical Stock
+                   Estoque crítico
                  </motion.div>
                )}
              </div>
@@ -131,7 +131,7 @@ interface RewardCardProps {
             <div className="flex-1 space-y-3 mb-8">
               <div className="space-y-1">
                 <div className="flex items-center justify-center gap-2">
-                  <span className="text-[10px] font-black text-primary/60 uppercase tracking-[0.3em]">Module_{categoryConfig.label}</span>
+                  <span className="text-xs font-black text-primary uppercase tracking-[0.3em]">{categoryConfig.label}</span>
                 </div>
                 <h3 className="font-black italic uppercase tracking-tighter text-2xl text-center leading-none group-hover:text-white transition-colors">
                   {reward.name}
@@ -162,8 +162,8 @@ interface RewardCardProps {
               <div className="relative">
                 {!canAfford && inStock && (
                   <div className="absolute -top-8 left-0 right-0 flex justify-center">
-                    <span className="text-[8px] font-black text-red-500 uppercase tracking-widest bg-red-500/10 px-2 py-0.5 rounded-full border border-red-500/20">
-                      Saldo Insuficiente
+                    <span className="text-xs font-black text-red-400 uppercase tracking-widest bg-red-500/10 px-2 py-0.5 rounded-full border border-red-500/20">
+                      Saldo insuficiente
                     </span>
                   </div>
                 )}
@@ -171,7 +171,7 @@ interface RewardCardProps {
                   onClick={() => onPurchase(reward)}
                   disabled={!canAfford || !inStock || isPurchasing}
                   className={cn(
-                    "w-full h-14 rounded-2xl font-black uppercase tracking-[0.3em] text-[10px] shadow-2xl transition-all duration-300 relative overflow-hidden",
+                    "w-full h-14 rounded-2xl font-black uppercase tracking-[0.2em] text-xs shadow-2xl transition-all duration-300 relative overflow-hidden",
                     !inStock ? "bg-zinc-800 text-zinc-500 cursor-not-allowed" :
                     !canAfford ? "bg-zinc-800 text-zinc-500 border border-white/5" :
                     reward.rarity === "legendary" ? "bg-white text-black hover:bg-zinc-200" :
@@ -181,7 +181,7 @@ interface RewardCardProps {
                 >
                    <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                    <span className="relative z-10 flex items-center justify-center gap-2">
-                     {!inStock ? "Out of Stock" : !canAfford ? "Locked" : isPurchasing ? "Processing..." : "Acquire Module"}
+                     {!inStock ? "Esgotado" : !canAfford ? "Saldo insuficiente" : isPurchasing ? "Processando…" : "Resgatar"}
                      {canAfford && inStock && <Zap className="w-3 h-3 fill-current" />}
                    </span>
                 </Button>

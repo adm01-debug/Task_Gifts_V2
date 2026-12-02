@@ -63,7 +63,7 @@ export interface QuestionStats {
 export const pulseSurveysService = {
   async getActiveSurveys(): Promise<PulseSurvey[]> {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data: surveys, error } = await supabase
       .from("pulse_surveys")
@@ -92,7 +92,7 @@ export const pulseSurveysService = {
 
   async getMySurveys(): Promise<PulseSurvey[]> {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
       .from("pulse_surveys")
@@ -125,7 +125,7 @@ export const pulseSurveysService = {
 
   async createSurvey(survey: SurveyInsert): Promise<PulseSurvey> {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const insertPayload = {
       title: survey.title,
@@ -154,7 +154,7 @@ export const pulseSurveysService = {
 
   async submitResponse(surveyId: string, answers: Record<string, string | number>): Promise<PulseResponse> {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
       .from("pulse_responses")
