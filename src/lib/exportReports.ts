@@ -45,6 +45,15 @@ function escapeCSVValue(value: unknown): string {
   return stringValue;
 }
 
+function escapeHTML(value: unknown): string {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function formatValue(
   value: unknown, 
   formatType?: "number" | "currency" | "percent" | "date"
@@ -203,7 +212,7 @@ function generatePDFHTML(report: ReportData): string {
     
     if (section.columns && section.data.length > 0) {
       const headerRow = section.columns
-        .map((col) => `<th>${col.label}</th>`)
+        .map((col) => `<th>${escapeHTML(col.label)}</th>`)
         .join("");
       
       const dataRows = section.data
@@ -211,7 +220,7 @@ function generatePDFHTML(report: ReportData): string {
           const cells = section.columns!
             .map((col) => {
               const value = row[col.key];
-              return `<td>${formatValue(value, col.format)}</td>`;
+              return `<td>${escapeHTML(formatValue(value, col.format))}</td>`;
             })
             .join("");
           return `<tr>${cells}</tr>`;
@@ -226,11 +235,11 @@ function generatePDFHTML(report: ReportData): string {
       `;
     } else if (section.data.length > 0) {
       const keys = Object.keys(section.data[0]);
-      const headerRow = keys.map((key) => `<th>${key}</th>`).join("");
+      const headerRow = keys.map((key) => `<th>${escapeHTML(key)}</th>`).join("");
       
       const dataRows = section.data
         .map((row) => {
-          const cells = keys.map((key) => `<td>${row[key] ?? "-"}</td>`).join("");
+          const cells = keys.map((key) => `<td>${escapeHTML(row[key] ?? "-")}</td>`).join("");
           return `<tr>${cells}</tr>`;
         })
         .join("");
@@ -245,7 +254,7 @@ function generatePDFHTML(report: ReportData): string {
     
     return `
       <section>
-        <h2>${section.title}</h2>
+        <h2>${escapeHTML(section.title)}</h2>
         ${tableHTML}
       </section>
     `;
@@ -256,7 +265,7 @@ function generatePDFHTML(report: ReportData): string {
     <html lang="pt-BR">
     <head>
       <meta charset="UTF-8">
-      <title>${report.title}</title>
+      <title>${escapeHTML(report.title)}</title>
       <style>
         * {
           margin: 0;
@@ -357,11 +366,11 @@ function generatePDFHTML(report: ReportData): string {
     </head>
     <body>
       <header>
-        <h1>${report.title}</h1>
-        ${report.subtitle ? `<p class="subtitle">${report.subtitle}</p>` : ""}
+        <h1>${escapeHTML(report.title)}</h1>
+        ${report.subtitle ? `<p class="subtitle">${escapeHTML(report.subtitle)}</p>` : ""}
         <p class="meta">
           Gerado em ${format(report.generatedAt, "dd 'de' MMMM 'de' yyyy 'às' HH:mm", { locale: ptBR })}
-          por ${report.generatedBy}
+          por ${escapeHTML(report.generatedBy)}
         </p>
       </header>
       

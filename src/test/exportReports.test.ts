@@ -168,4 +168,45 @@ describe("exportReports", () => {
       expect.arrayContaining([{ metric: "Tempo Médio de Sessão", value: "18 min" }]),
     );
   });
+
+  it("escapa HTML vindo dos dados no PDF (nome de usuário malicioso não executa)", () => {
+    let written = "";
+    const printWindow = {
+      document: {
+        write: (html: string) => {
+          written += html;
+        },
+        close: () => {},
+      },
+      focus: () => {},
+      print: () => {},
+    };
+    vi.spyOn(window, "open").mockReturnValue(printWindow as unknown as Window);
+
+    const report: ReportData = {
+      title: '<script>alert(1)</script>Relatório',
+      subtitle: '"><img src=x onerror=alert(2)>',
+      generatedAt: new Date("2026-01-02T10:30:00Z"),
+      generatedBy: '<svg onload=alert(3)>',
+      sections: [
+        {
+          title: "<b>Seção</b>",
+          type: "table",
+          data: [{ nome: '<img src=x onerror=alert(4)>' }],
+          columns: [{ key: "nome", label: "<i>Nome</i>" }],
+        },
+      ],
+    };
+
+    exportReport(report, { format: "pdf", includeTimestamp: false });
+
+    expect(written).not.toContain("<script>alert(1)</script>");
+    expect(written).not.toContain("<img src=x onerror=alert(2)>");
+    expect(written).not.toContain("<svg onload=alert(3)>");
+    expect(written).not.toContain("<img src=x onerror=alert(4)>");
+    expect(written).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
+    expect(written).toContain("&lt;img src=x onerror=alert(4)&gt;");
+    expect(written).toContain("&lt;i&gt;Nome&lt;/i&gt;");
+    expect(written).toContain("&lt;b&gt;Seção&lt;/b&gt;");
+  });
 });
