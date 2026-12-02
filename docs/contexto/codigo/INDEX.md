@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `df2375aa7b656895e7d7f376c29971a688b73f11` (2026-12-02T11:10:56-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `33842ee7d2e86ca28548db0206eade2632b9cc56` (2026-12-02T11:11:10-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -295,17 +295,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11535 nós · 30749 arestas · 893 comunidades · grafo do commit `df2375aa`
+- 11535 nós · 30749 arestas · 893 comunidades · grafo do commit `33842ee7`
 - comunidades maiores: lucide-react (319), react (270), App.tsx (246), AdminPanel.tsx (220), cn (147), LuckyWheelWindowComparison.tsx (137), client.ts (106), useToast (102), mobile/index.ts (100), useAuth (97), @tanstack/react-query (91), DashboardRightColumn.tsx (87)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), useRBAC() (src/hooks/useRBAC.ts), useProfiles() (src/hooks/useProfiles.ts), useToast() (src/hooks/use-toast.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/db-audit/consultas.sql (37)
-- package.json (23)
+- package.json (24)
 - docs/agentes/banco.md (20)
 - docs/agentes/mapa-repo.md (17)
-- bun.lock (15)
+- bun.lock (16)
 - docs/estado/05-edge-functions.md (15)
 - .github/workflows/ci.yml (13)
 - AGENTS.md (12)
@@ -385,6 +385,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-02 `33842ee` chore(deps): bump the dependencies group with 19 updates (#259)
 - 2026-12-02 `df2375a` security(edge): remove migrate-helper que servia service_role e DB URL a qualquer um (#258)
 - 2026-12-02 `11f1533` docs(planos): plano de 190 etapas de melhorias e correções do front (#262)
 - 2026-12-01 `6bde6fc` fix(deps): cross-spawn 7.1.2 também no bun.lock (#261)
@@ -399,7 +400,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `163f459` fix: checkin da economia lia department_id inexistente em profiles (#250)
 - 2026-11-28 `48bc58d` fix(economia): valor de XP e moedas decidido no servidor (#241)
 - 2026-11-28 `8c70166` docs(readiness): reteste do token do Supabase as 19:47Z segue 401 (#248)
-- 2026-11-28 `9a3a293` docs(readiness): mede os happy paths E2E e registra o banco herdado (#247)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

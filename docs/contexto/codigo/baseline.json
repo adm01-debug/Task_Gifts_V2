@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "df2375aa7b656895e7d7f376c29971a688b73f11",
+  "commit": "33842ee7d2e86ca28548db0206eade2632b9cc56",
   "branch": "main",
-  "data_commit": "2026-12-02T11:10:56-03:00",
+  "data_commit": "2026-12-02T11:11:10-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "33842ee",
+    "data": "2026-12-02",
+    "assunto": "chore(deps): bump the dependencies group with 19 updates (#259)"
+   },
    {
     "sha": "df2375a",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "93847fb",
     "data": "2026-11-28",
     "assunto": "chore: diagnostico temporario (reverter)"
-   },
-   {
-    "sha": "c0f126e",
-    "data": "2026-11-28",
-    "assunto": "fix(contexto): guard de segredo nao acusa mais a propria redacao (#237)"
    }
   ],
-  "arquivos_mudados_7d": 135,
+  "arquivos_mudados_7d": 136,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -152,11 +152,11 @@
     "mudancas": 17
    },
    {
-    "pasta": "docs/estado/05-edge-functions.md",
-    "mudancas": 15
+    "pasta": "package.json",
+    "mudancas": 16
    },
    {
-    "pasta": "package.json",
+    "pasta": "docs/estado/05-edge-functions.md",
     "mudancas": 15
    },
    {
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "bun.lock",
-    "mudancas": 8
+    "mudancas": 9
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "docs/estado/05-edge-functions.md",
@@ -305,7 +305,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 8
+    "commits": 9
    },
    {
     "autor": "diag",
