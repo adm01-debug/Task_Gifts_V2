@@ -8,6 +8,8 @@ set -euo pipefail
 
 MIGRATION="${1:?informe a migration}"
 TESTE="${2:?informe o arquivo de teste}"
+# 3o argumento opcional: esquema minimo alternativo (migrations fora da loja).
+ESQUEMA="${3:-esquema-minimo.sql}"
 PGDATA="${PGDATA:-/var/tmp/pgtest-$$}"
 PORTA="${PGPORT:-55432}"
 BIN="$(ls -d /usr/lib/postgresql/*/bin | tail -1)"
@@ -21,7 +23,7 @@ su postgres -c "$BIN/initdb -U postgres -A trust -D $PGDATA" >/dev/null
 su postgres -c "$BIN/pg_ctl -D $PGDATA -o '-k /tmp -p $PORTA -c listen_addresses=' -l /tmp/pg-teste.log start" >/dev/null
 sleep 2
 
-psql -h /tmp -p "$PORTA" -U postgres -q -f "$AQUI/esquema-minimo.sql"
+psql -h /tmp -p "$PORTA" -U postgres -q -f "$AQUI/$ESQUEMA"
 # anon/authenticated não existem fora do Supabase: os GRANT falham e tudo bem.
 psql -h /tmp -p "$PORTA" -U postgres -q -f "$MIGRATION" 2>&1 | grep -v 'role "\(anon\|authenticated\)" does not exist' || true
 psql -h /tmp -p "$PORTA" -U postgres -f "$TESTE"

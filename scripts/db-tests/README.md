@@ -4,9 +4,36 @@ Para provar o comportamento de uma função SQL **sem tocar o banco de produçã
 (diagnóstico em produção é só leitura, conforme `AGENTS.md`).
 
 ```bash
+scripts/db-tests/rodar.sh <migration> <arquivo-de-teste> [esquema-minimo-alternativo]
+```
+
+As quatro migrations da fase de servidor, cada uma com o esquema que ela precisa:
+
+```bash
 scripts/db-tests/rodar.sh supabase/migrations/20261232000000_compra_da_loja_atomica.sql \
                           scripts/db-tests/compra-da-loja.sql
 ```
+
+```bash
+scripts/db-tests/rodar.sh supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql \
+                          scripts/db-tests/missao-e-kudos.sql esquema-missao-kudos.sql
+```
+
+```bash
+scripts/db-tests/rodar.sh supabase/migrations/20261232020000_ponto_unico_por_dia.sql \
+                          scripts/db-tests/ponto-unico-por-dia.sql esquema-ponto-e-trilha.sql
+```
+
+```bash
+scripts/db-tests/rodar.sh supabase/migrations/20261232030000_progresso_de_trilha_no_servidor.sql \
+                          scripts/db-tests/progresso-de-trilha.sql esquema-ponto-e-trilha.sql
+```
+
+Cada arquivo de teste termina em `=== TODOS OS CASOS PASSARAM ===`; qualquer caso
+que falhe aborta com `FALHOU: ...` por causa do `\set ON_ERROR_STOP on`.
+
+Rodando dois de seguida, passe `PGPORT` diferente (`PGPORT=55433 ...`) ou apague
+`/tmp/.s.PGSQL.<porta>*`: o socket do run anterior fica para trás.
 
 Sobe um Postgres novo em `/var/tmp`, aplica `esquema-minimo.sql` (as tabelas que
 a função usa, mais um `auth.uid()` que lê o GUC `request.jwt.claim.sub`, como o
