@@ -60,7 +60,7 @@ class IpWhitelistService {
       .maybeSingle();
     
     if (error) throw error;
-    if (!data) throw new Error('Failed to add IP to whitelist');
+    if (!data) throw new Error("Não foi possível liberar o IP.");
     return data as IpWhitelistEntry;
   }
 

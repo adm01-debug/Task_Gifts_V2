@@ -178,7 +178,7 @@ export const shopService = {
       .maybeSingle();
 
     if (purchaseError) throw purchaseError;
-    if (!purchase) throw new Error("Failed to create purchase record");
+    if (!purchase) throw new Error("Não foi possível registrar o resgate.");
 
     // Log audit
     try {
@@ -287,7 +287,7 @@ export const shopService = {
       .maybeSingle();
 
     if (error) throw error;
-    if (!data) throw new Error("Failed to create reward");
+    if (!data) throw new Error("Não foi possível criar a recompensa.");
     return data as ShopReward;
   },
 
@@ -435,7 +435,7 @@ export const shopService = {
       .maybeSingle();
 
     if (error) throw error;
-    if (!data) throw new Error("Failed to create promotion");
+    if (!data) throw new Error("Não foi possível criar a promoção.");
     return data as ShopPromotion;
   },
 

@@ -24,7 +24,7 @@ export function useAutoChallenges() {
       type: AutoChallenge["type"];
       increment?: number;
     }) => {
-      if (!user?.id) throw new Error("No user");
+      if (!user?.id) throw new Error("Sessão expirada. Entre novamente para continuar.");
       return autoChallengesService.updateChallengeProgress(user.id, type, increment);
     },
     onSuccess: async (result) => {
@@ -52,7 +52,7 @@ export function useAutoChallenges() {
 
   const resetChallengesMutation = useMutation({
     mutationFn: async () => {
-      if (!user?.id) throw new Error("No user");
+      if (!user?.id) throw new Error("Sessão expirada. Entre novamente para continuar.");
       autoChallengesService.resetChallenges(user.id);
     },
     onSuccess: () => {

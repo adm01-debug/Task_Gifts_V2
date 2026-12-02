@@ -181,7 +181,7 @@ export const avatarService = {
         .maybeSingle();
 
       if (error) throw error;
-      if (!data) throw new Error("Failed to update avatar config");
+      if (!data) throw new Error("Não foi possível salvar o avatar.");
       return data;
     } else {
       const { data, error } = await supabase
@@ -191,7 +191,7 @@ export const avatarService = {
         .maybeSingle();
 
       if (error) throw error;
-      if (!data) throw new Error("Failed to create avatar config");
+      if (!data) throw new Error("Não foi possível criar o avatar.");
       return data;
     }
   },

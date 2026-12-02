@@ -116,7 +116,7 @@ export const announcementsService = {
 
   async createAnnouncement(announcement: AnnouncementInsert): Promise<Announcement> {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
       .from("announcements")
@@ -181,7 +181,7 @@ export const announcementsService = {
 
   async addReaction(announcementId: string, emoji: string): Promise<void> {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { error } = await supabase
       .from("announcement_reactions")
@@ -198,7 +198,7 @@ export const announcementsService = {
 
   async removeReaction(announcementId: string, emoji: string): Promise<void> {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { error } = await supabase
       .from("announcement_reactions")

@@ -16,7 +16,7 @@ export function useTwoFactor() {
   const setupMutation = useMutation({
     mutationFn: async (): Promise<TwoFactorSetupData> => {
       if (!user?.id || !user?.email) {
-        throw new Error("User not authenticated");
+        throw new Error("Sessão expirada. Entre novamente para continuar.");
       }
       return twoFactorService.setupTwoFactor(user.id, user.email);
     },
@@ -27,7 +27,7 @@ export function useTwoFactor() {
 
   const verifyAndEnableMutation = useMutation({
     mutationFn: async (token: string) => {
-      if (!user?.id) throw new Error("User not authenticated");
+      if (!user?.id) throw new Error("Sessão expirada. Entre novamente para continuar.");
       return twoFactorService.verifyAndEnable(user.id, token);
     },
     onSuccess: (success) => {
@@ -45,7 +45,7 @@ export function useTwoFactor() {
 
   const disableMutation = useMutation({
     mutationFn: async () => {
-      if (!user?.id) throw new Error("User not authenticated");
+      if (!user?.id) throw new Error("Sessão expirada. Entre novamente para continuar.");
       return twoFactorService.disable(user.id);
     },
     onSuccess: () => {

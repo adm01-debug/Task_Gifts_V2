@@ -84,7 +84,7 @@ export const activityCommentsService = {
         .maybeSingle();
 
       if (error) throw error;
-      if (!data) throw new Error("Failed to add comment");
+      if (!data) throw new Error("Não foi possível publicar o comentário.");
       return data;
     } catch (error) {
       logger.apiError("addComment", error, "activityCommentsService");

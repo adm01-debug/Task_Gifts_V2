@@ -56,7 +56,7 @@ export const pdiService = {
   async createTemplate(template: Omit<PDITemplate, 'id' | 'created_at'>): Promise<PDITemplate> {
     const { data, error } = await supabase.from('pdi_templates').insert(template).select().maybeSingle();
     if (error) { logger.error('Failed to create template', 'PDIService', error); throw error; }
-    if (!data) throw new Error('Failed to create template');
+    if (!data) throw new Error("Não foi possível criar o modelo.");
     return data as unknown as PDITemplate;
   },
 
@@ -69,7 +69,7 @@ export const pdiService = {
   async addMentor(mentor: Omit<PDIMentor, 'id' | 'created_at'>): Promise<PDIMentor> {
     const { data, error } = await supabase.from('pdi_mentors').insert(mentor).select().maybeSingle();
     if (error) { logger.error('Failed to add mentor', 'PDIService', error); throw error; }
-    if (!data) throw new Error('Failed to add mentor');
+    if (!data) throw new Error("Não foi possível adicionar o mentor.");
     return data as unknown as PDIMentor;
   },
 
@@ -87,7 +87,7 @@ export const pdiService = {
   async createCheckin(checkin: Omit<PDICheckin, 'id' | 'created_at'>): Promise<PDICheckin> {
     const { data, error } = await supabase.from('pdi_checkins').insert(checkin).select().maybeSingle();
     if (error) { logger.error('Failed to create checkin', 'PDIService', error); throw error; }
-    if (!data) throw new Error('Failed to create checkin');
+    if (!data) throw new Error("Não foi possível criar o check-in.");
     return data as unknown as PDICheckin;
   },
 

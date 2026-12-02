@@ -58,7 +58,7 @@ export function useCheckIn() {
 
   return useMutation({
     mutationFn: async (): Promise<CheckInResult> => {
-      if (!user?.id) throw new Error('User not authenticated');
+      if (!user?.id) throw new Error("Sessão expirada. Entre novamente para continuar.");
       return attendanceService.checkIn(user.id);
     },
     onSuccess: (result) => {
@@ -99,7 +99,7 @@ export function useCheckOut() {
 
   return useMutation({
     mutationFn: async (): Promise<AttendanceRecord | null> => {
-      if (!user?.id) throw new Error('User not authenticated');
+      if (!user?.id) throw new Error("Sessão expirada. Entre novamente para continuar.");
       return attendanceService.checkOut(user.id);
     },
     onSuccess: (result) => {
