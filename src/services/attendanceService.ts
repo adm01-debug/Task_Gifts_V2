@@ -6,6 +6,7 @@ import { missionsService } from "./missionsService";
 import { comboService } from "./comboService";
 import { achievementsService } from "./achievementsService";
 import { logger } from "./loggingService";
+import { diaAnterior, diaLocal, diaSeguinte, inicioDoDia } from "@/lib/diaLocal";
 
 export interface AttendanceRecord {
   id: string;
@@ -110,15 +111,18 @@ export const attendanceService = {
   },
 
   async getTodayRecord(userId: string): Promise<AttendanceRecord | null> {
-    const today = new Date().toISOString().split('T')[0];
-    
+    const hoje = diaLocal();
+
     const { data, error } = await supabase
       .from('attendance_records')
       .select('*')
       .eq('user_id', userId)
-      .gte('check_in', `${today}T00:00:00`)
-      .lte('check_in', `${today}T23:59:59`)
+      .gte('check_in', inicioDoDia(hoje))
+      .lt('check_in', inicioDoDia(diaSeguinte()))
       .order('check_in', { ascending: false })
+      // Sem o limit, duas batidas no mesmo dia faziam o maybeSingle devolver
+      // PGRST116 e a tela de ponto quebrava inteira.
+      .limit(1)
       .maybeSingle();
 
     if (error) throw error;
@@ -143,6 +147,13 @@ export const attendanceService = {
   async checkIn(userId: string): Promise<CheckInResult> {
     const settings = await this.getSettings();
     const now = new Date();
+
+    // A única trava contra bater o ponto duas vezes era a UI: um segundo clique
+    // inseria outra linha e podia reiniciar o streak.
+    const jaBatido = await this.getTodayRecord(userId);
+    if (jaBatido) {
+      throw new Error('Você já registrou o ponto de hoje.');
+    }
     
     // Parse work start time
     const [startHour, startMinute] = settings.work_start_time.split(':').map(Number);
@@ -179,14 +190,12 @@ export const attendanceService = {
 
     // Update streak if punctual
     const streak = await this.getOrCreateStreak(userId);
-    const today = now.toISOString().split('T')[0];
+    const today = diaLocal(now);
     const lastDate = streak.last_punctual_date;
     
     if (isPunctual) {
       // Check if this is a consecutive day
-      const yesterday = new Date(now);
-      yesterday.setDate(yesterday.getDate() - 1);
-      const yesterdayStr = yesterday.toISOString().split('T')[0];
+      const yesterdayStr = diaAnterior(now);
       
       let newCurrentStreak = streak.current_streak;
       
@@ -319,15 +328,15 @@ export const attendanceService = {
     punctualRate: number;
     totalCheckins: number;
   }> {
-    const targetDate = date || new Date().toISOString().split('T')[0];
+    const targetDate = date || diaLocal();
 
     // `attendance_records.user_id` referencia `auth.users`, nao `profiles`:
         // o embed `profiles:user_id(...)` falha com PGRST200.
         const { data, error } = await supabase
       .from('attendance_records')
           .select('*')
-      .gte('check_in', `${targetDate}T00:00:00`)
-      .lte('check_in', `${targetDate}T23:59:59`)
+      .gte('check_in', inicioDoDia(targetDate))
+      .lt('check_in', inicioDoDia(diaSeguinte(new Date(`${targetDate}T12:00:00-03:00`))))
       .order('check_in', { ascending: true });
 
     if (error) throw error;
