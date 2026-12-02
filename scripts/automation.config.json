@@ -303,6 +303,14 @@
       "manual": ["bash", "scripts/climate-sql-check/run.sh"],
       "triggers": ["manual"],
       "reason": "Checagem SQL do motor de clima em container Postgres efemero; exige Docker, entao roda so por comando manual do desenvolvedor. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-db-tests",
+      "kind": "legacy",
+      "files": ["scripts/db-tests/rodar.sh"],
+      "manual": ["bash", "scripts/db-tests/rodar.sh"],
+      "triggers": ["manual"],
+      "reason": "Prova o comportamento de RPC, trigger e indice de migration num Postgres descartavel; exige initdb e um cluster local, entao roda so por comando manual do desenvolvedor. O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [
