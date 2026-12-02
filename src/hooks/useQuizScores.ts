@@ -15,7 +15,10 @@ export function useDailyQuizRanking(date?: string) {
   const query = useQuery<DailyRankingEntry[]>({
     queryKey: quizKeys.dailyRanking(date),
     queryFn: () => quizService.getDailyRanking(date),
-    refetchInterval: 30000, // Refresh every 30 seconds
+    // Sem polling: quiz_scores esta na publicacao supabase_realtime
+    // (supabase/migrations/20251213171434_dabd207a-b167-48b9-a861-71fce112982e.sql:34)
+    // e o canal abaixo invalida a query a cada INSERT. O refetch de 30s so
+    // repetia a mesma consulta para todo mundo com o ranking aberto.
   });
 
   // Real-time subscription
