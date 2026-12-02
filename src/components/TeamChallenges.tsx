@@ -36,14 +36,21 @@ const TeamChallengesComponent = () => {
           </div>
         ) : (
           <div className="divide-y divide-border">
+            {/* Cada item era <div onClick>: invisível para teclado e leitor de
+                tela. <button> é focável, tem papel e responde a Enter/Espaço. */}
             {activeChallenges.slice(0, 3).map((duel) => (
-              <div key={duel.id} className="p-3 text-[11px] cursor-pointer hover:bg-muted/50" onClick={() => navigate("/duelos")}>
+              <button
+                key={duel.id}
+                type="button"
+                onClick={() => navigate("/duelos")}
+                className="w-full p-3 text-left text-[11px] cursor-pointer hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
                  <div className="flex justify-between items-center mb-1">
                     <span className="font-bold">Duelo 1v1</span>
                     <span className="text-xp">+{duel.xp_reward}XP</span>
                  </div>
                  <p className="text-muted-foreground truncate">Você vs {duel.opponent?.display_name || "Oponente"}</p>
-              </div>
+              </button>
             ))}
           </div>
         )}
