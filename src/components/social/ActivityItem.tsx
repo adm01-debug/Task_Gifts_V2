@@ -63,7 +63,7 @@ export function ActivityItem({ activity, index, isLast, isLiked, onLike }: Activ
             <span className="text-xs text-muted-foreground">
               {formatDistanceToNow(new Date(activity.createdAt), { addSuffix: true, locale: ptBR })}
             </span>
-            <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+            <div className="flex items-center gap-2 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100">
               <motion.button
                 onClick={() => onLike(activity.id)}
                 className={cn("flex items-center gap-1 text-xs transition-colors", isLiked ? "text-pink-500" : "text-muted-foreground hover:text-pink-500")}

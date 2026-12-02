@@ -210,7 +210,7 @@ const StatCard = ({ icon: Icon, label, value, change, changeType = "neutral", co
 
             <div className="mt-auto space-y-2">
               <div className="flex items-center gap-1.5">
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">{label}</p>
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground">{label}</p>
                 {helpText && <HelpTooltip content={helpText} side="right" />}
               </div>
               <div className="flex items-end justify-between gap-2">

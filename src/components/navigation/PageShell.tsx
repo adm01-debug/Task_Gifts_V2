@@ -131,7 +131,7 @@ export const PageShell = memo(function PageShell({
         )}
  
        {/* Content */}
-       <main className="focus:outline-none" tabIndex={-1}>
+       <main id="main-content" className="focus:outline-none" tabIndex={-1}>
          {children}
        </main>
      </div>
