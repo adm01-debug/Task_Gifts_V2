@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import * as Sentry from "@sentry/react";
+import { PARAMETROS_SECRETOS, urlSemSegredo } from "@/lib/sentryPrivacidade";
 import App from "./App.tsx";
 import "./index.css";
 
@@ -39,7 +40,12 @@ if (SENTRY_DSN) {
         response: { deny: ["forwarded", "-ip", "remote-", "via", "-user"] },
       },
       httpBodies: [],
-      urlQueryParams: { deny: ["forwarded", "-ip", "remote-", "via", "-user"] },
+      // Os nomes de header herdados nao casam com query param nenhum; o que
+      // importa aqui sao os parametros secretos. Mantidos os dois conjuntos
+      // para nao remover nada que alguem esteja contando.
+      urlQueryParams: {
+        deny: ["forwarded", "-ip", "remote-", "via", "-user", ...PARAMETROS_SECRETOS],
+      },
       genAI: { inputs: false, outputs: false },
       databaseQueryData: false,
       queues: false,
@@ -66,7 +72,42 @@ if (SENTRY_DSN) {
         ? hint.originalException.stack ?? ""
         : "";
       if (/chrome-extension:|moz-extension:/i.test(stack)) return null;
+
+      // O deny de urlQueryParams nao cobre event.request.url nem o Referer:
+      // sem isto o token do link de reset viaja junto com o erro.
+      if (event.request) {
+        const limpa = urlSemSegredo(event.request.url);
+        if (limpa) event.request.url = limpa;
+        delete event.request.query_string;
+        const cabecalhos = event.request.headers;
+        if (cabecalhos) {
+          for (const nome of ["Referer", "referer", "Referrer", "referrer"]) {
+            const valor = cabecalhos[nome];
+            if (typeof valor === "string") {
+              const refererLimpo = urlSemSegredo(valor);
+              if (refererLimpo) cabecalhos[nome] = refererLimpo;
+              else delete cabecalhos[nome];
+            }
+          }
+        }
+      }
       return event;
+    },
+
+    // Breadcrumb de navegacao guarda de/para e o de fetch/xhr guarda a URL
+    // chamada; os dois passam pelo mesmo corte de query e hash.
+    beforeBreadcrumb(breadcrumb) {
+      const dados = breadcrumb.data;
+      if (!dados) return breadcrumb;
+      for (const chave of ["from", "to", "url"]) {
+        const valor = dados[chave];
+        if (typeof valor === "string") {
+          const limpa = urlSemSegredo(valor);
+          if (limpa) dados[chave] = limpa;
+          else delete dados[chave];
+        }
+      }
+      return breadcrumb;
     },
   });
 }
