@@ -1,10 +1,14 @@
 import { useLocation, Link } from "react-router-dom";
+import { useSmartBack } from "@/hooks/useNavigationHelpers";
 import { motion } from "framer-motion";
 import { Home, ArrowLeft, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const NotFound = () => {
   const location = useLocation();
+  // window.history.back() não faz nada quando o 404 é a primeira página da aba
+  // (link compartilhado, push, atalho) e, quando faz, pode sair do app.
+  const { goBack } = useSmartBack("/");
 
   // Log 404 only in development
   if (import.meta.env.DEV) {
@@ -69,7 +73,7 @@ const NotFound = () => {
           <Button
             variant="outline"
             className="gap-2"
-            onClick={() => window.history.back()}
+            onClick={goBack}
           >
             <ArrowLeft className="w-4 h-4" />
             Voltar

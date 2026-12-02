@@ -26,12 +26,12 @@ const routeSEOConfig: Record<string, PageSEOConfig> = {
     description: 'Veja todas as suas conquistas desbloqueadas e descubra novas metas para alcançar.',
     keywords: ['conquistas', 'achievements', 'badges', 'medalhas', 'recompensas'],
   },
-  '/metas': {
+  '/goals': {
     title: 'Metas',
     description: 'Gerencie suas metas individuais e acompanhe o progresso dos resultados-chave.',
     keywords: ['metas', 'OKR', 'objetivos', 'resultados-chave', 'goals'],
   },
-  '/ligas': {
+  '/leagues': {
     title: 'Ligas',
     description: 'Compete nas ligas semanais e suba no ranking para ganhar bônus de XP.',
     keywords: ['ligas', 'competição', 'ranking', 'semanal', 'XP bonus'],
@@ -51,7 +51,7 @@ const routeSEOConfig: Record<string, PageSEOConfig> = {
     description: 'Troque suas moedas por itens exclusivos e recompensas na loja virtual.',
     keywords: ['loja', 'shop', 'moedas', 'recompensas', 'itens'],
   },
-  '/perfil': {
+  '/profile': {
     title: 'Perfil',
     description: 'Visualize e edite seu perfil, avatar e configurações pessoais.',
     keywords: ['perfil', 'avatar', 'configurações', 'conta'],
@@ -71,7 +71,7 @@ const routeSEOConfig: Record<string, PageSEOConfig> = {
     description: 'Acompanhe as atividades e conquistas da sua equipe em tempo real.',
     keywords: ['feed', 'social', 'equipe', 'atividades', 'comunidade'],
   },
-  '/comunicados': {
+  '/announcements': {
     title: 'Comunicados',
     description: 'Leia os comunicados e novidades importantes da empresa.',
     keywords: ['comunicados', 'anúncios', 'notícias', 'empresa'],
@@ -86,7 +86,7 @@ const routeSEOConfig: Record<string, PageSEOConfig> = {
     description: 'Realize check-ins 1:1 com seu gestor para alinhamento e feedback.',
     keywords: ['checkins', '1:1', 'feedback', 'gestor', 'alinhamento'],
   },
-  '/pesquisas': {
+  '/surveys': {
     title: 'Pesquisas',
     description: 'Responda pesquisas de clima e eNPS para melhorar o ambiente de trabalho.',
     keywords: ['pesquisas', 'clima', 'eNPS', 'feedback', 'satisfação'],

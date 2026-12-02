@@ -72,6 +72,20 @@ if (SENTRY_DSN) {
 }
 
 
+// Depois de um deploy, os chunks antigos somem do CDN e qualquer import()
+// de rota lazy falha com "Failed to fetch dynamically imported module" —
+// hoje isso caía no GlobalErrorBoundary e o usuário via "Algo deu errado"
+// até limpar o cache. Recarrega uma vez para pegar o index.html novo.
+window.addEventListener("vite:preloadError", (event) => {
+  event.preventDefault();
+  if (!navigator.onLine) return;
+  const CHAVE = "tg:chunk-reload";
+  const ultimo = Number(sessionStorage.getItem(CHAVE) ?? 0);
+  if (Date.now() - ultimo < 30_000) return;
+  sessionStorage.setItem(CHAVE, String(Date.now()));
+  window.location.reload();
+});
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <App />

@@ -28,7 +28,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
     icon: "👤",
     xpReward: 25,
     coinReward: 10,
-    route: "/perfil",
+    route: "/profile",
   },
   {
     id: "explore_dashboard",
@@ -63,7 +63,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
     icon: "📚",
     xpReward: 25,
     coinReward: 15,
-    route: "/trilhas",
+    route: "/trails",
   },
   {
     id: "visit_shop",

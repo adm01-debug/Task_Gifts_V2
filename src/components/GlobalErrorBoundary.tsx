@@ -1,7 +1,7 @@
 import { ErrorBoundary, FallbackProps } from "react-error-boundary";
 import { Button } from "@/components/ui/button";
 import { AlertTriangle, RefreshCcw, Home, ChevronDown, ChevronUp } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 function ErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
@@ -67,9 +67,13 @@ function ErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
 }
 
 export function GlobalErrorBoundary({ children }: { children: React.ReactNode }) {
+  const location = useLocation();
   return (
     <ErrorBoundary
       FallbackComponent={ErrorFallback}
+      // Sem isto o fallback de erro fica preso na tela: o usuário navega para
+      // outra rota e continua vendo "Algo deu errado" da rota anterior.
+      resetKeys={[location.pathname]}
       onReset={() => {
         // Opcional: registrar o erro em algum serviço de telemetria
       }}
