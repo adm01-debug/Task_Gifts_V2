@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, Lock, User, Eye, EyeOff, Loader2, ArrowRight, ArrowLeft, AlertTriangle, Timer } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -93,6 +94,7 @@ export function AuthFormContent({
           value={displayName}
           onChange={setDisplayName}
           placeholder="Seu nome no game"
+          autoComplete="name"
         />
       )}
 
@@ -104,21 +106,26 @@ export function AuthFormContent({
         onChange={(v) => { setEmail(v); setErrors({ ...errors, email: undefined }); }}
         placeholder="seu@email.com"
         error={errors.email}
+        autoComplete="email"
       />
 
       <div>
-        <label className="text-sm font-medium text-muted-foreground mb-2 block">Senha</label>
+        <label htmlFor="auth-senha" className="text-sm font-medium text-muted-foreground mb-2 block">Senha</label>
         <div className="relative">
           <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
           <input
+            id="auth-senha"
             type={showPassword ? "text" : "password"}
             value={password}
             onChange={(e) => { setPassword(e.target.value); setErrors({ ...errors, password: undefined }); }}
             placeholder="••••••••"
-            className={`w-full pl-12 pr-12 py-3 rounded-xl bg-muted/50 border outline-none transition-all ${
+            autoComplete={view === "login" ? "current-password" : "new-password"}
+            aria-invalid={errors.password ? true : undefined}
+            aria-describedby={errors.password ? "auth-senha-erro" : undefined}
+            className={`w-full pl-12 pr-12 py-3 rounded-xl bg-muted/50 border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
               errors.password
-                ? "border-destructive focus:border-destructive focus:ring-destructive/20"
-                : "border-border focus:border-primary focus:ring-2 focus:ring-primary/20"
+                ? "border-destructive focus-visible:ring-destructive"
+                : "border-border focus-visible:border-primary focus-visible:ring-ring"
             }`}
           />
           <button
@@ -130,7 +137,7 @@ export function AuthFormContent({
             {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
           </button>
         </div>
-        {errors.password && <p className="text-xs text-destructive mt-1" role="alert">{errors.password}</p>}
+        {errors.password && <p id="auth-senha-erro" className="text-xs text-destructive mt-1" role="alert">{errors.password}</p>}
         {view === "signup" && <PasswordStrengthIndicator password={password} className="mt-3" />}
       </div>
 
@@ -192,6 +199,7 @@ function InputField({
   onChange,
   placeholder,
   error,
+  autoComplete,
 }: {
   label: string;
   type: string;
@@ -200,25 +208,32 @@ function InputField({
   onChange: (v: string) => void;
   placeholder: string;
   error?: string;
+  autoComplete?: string;
 }) {
+  const id = useId();
+  const idErro = `${id}-erro`;
   return (
     <div>
-      <label className="text-sm font-medium text-muted-foreground mb-2 block">{label}</label>
+      <label htmlFor={id} className="text-sm font-medium text-muted-foreground mb-2 block">{label}</label>
       <div className="relative">
         <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground">{icon}</span>
         <input
+          id={id}
           type={type}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className={`w-full pl-12 pr-4 py-3 rounded-xl bg-muted/50 border outline-none transition-all ${
+          autoComplete={autoComplete}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? idErro : undefined}
+          className={`w-full pl-12 pr-4 py-3 rounded-xl bg-muted/50 border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
             error
-              ? "border-destructive focus:border-destructive focus:ring-destructive/20"
-              : "border-border focus:border-primary focus:ring-2 focus:ring-primary/20"
+              ? "border-destructive focus-visible:ring-destructive"
+              : "border-border focus-visible:border-primary focus-visible:ring-ring"
           }`}
         />
       </div>
-      {error && <p className="text-xs text-destructive mt-1" role="alert">{error}</p>}
+      {error && <p id={idErro} className="text-xs text-destructive mt-1" role="alert">{error}</p>}
     </div>
   );
 }

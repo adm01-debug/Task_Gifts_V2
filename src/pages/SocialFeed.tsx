@@ -403,7 +403,7 @@ export default function SocialFeedPage() {
                             </span>
 
                             {/* Interaction buttons */}
-                            <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <div className="flex items-center gap-2 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100">
                               <motion.button
                                 onClick={() => handleLike(activity.id)}
                                 className={cn(

@@ -197,7 +197,7 @@ export default function ResetPassword() {
             <div className="mx-auto w-16 h-16 bg-destructive/10 rounded-full flex items-center justify-center">
               <XCircle className="w-8 h-8 text-destructive" />
             </div>
-            <CardTitle className="text-2xl">Link Inválido ou Expirado</CardTitle>
+            <CardTitle as="h1" className="text-2xl">Link Inválido ou Expirado</CardTitle>
             <CardDescription className="text-base">
               O link de redefinição de senha não é válido ou expirou. Links expiram após 1 hora.
             </CardDescription>
@@ -237,7 +237,7 @@ export default function ResetPassword() {
             <div className="mx-auto w-16 h-16 bg-green-500/10 rounded-full flex items-center justify-center">
               <CheckCircle2 className="w-8 h-8 text-green-500" />
             </div>
-            <CardTitle className="text-2xl">Senha Redefinida!</CardTitle>
+            <CardTitle as="h1" className="text-2xl">Senha Redefinida!</CardTitle>
             <CardDescription className="text-base">
               Sua senha foi alterada com sucesso. Você será redirecionado para o login...
             </CardDescription>
@@ -263,7 +263,7 @@ export default function ResetPassword() {
           <div className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
             <Lock className="w-8 h-8 text-primary" />
           </div>
-          <CardTitle className="text-2xl">Criar Nova Senha</CardTitle>
+          <CardTitle as="h1" className="text-2xl">Criar Nova Senha</CardTitle>
           <CardDescription className="text-base">
             Escolha uma senha forte e única para sua conta.
           </CardDescription>

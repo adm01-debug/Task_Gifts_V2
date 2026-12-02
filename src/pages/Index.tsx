@@ -164,12 +164,13 @@ function Index() {
        )}
  
         {/* Main Content Container */}
-        <div id="main-content" className={`flex-1 overflow-auto relative z-10 ${isMobile ? 'pb-24' : ''}`} aria-label="Dashboard principal">
+        <div className={`flex-1 overflow-auto relative z-10 ${isMobile ? 'pb-24' : ''}`}>
          {/* Top Header */}
          <DashboardHeader onMenuClick={handleMenuClick} />
  
          {/* Dashboard Content */}
          <div className="p-6 md:p-10 space-y-8 md:space-y-12 max-w-[1920px] mx-auto">
+           <h1 className="sr-only">Painel do colaborador</h1>
            {/* Seasonal Event Banner */}
            <SeasonalEventBanner />
            

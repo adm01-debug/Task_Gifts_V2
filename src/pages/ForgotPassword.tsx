@@ -72,7 +72,7 @@ export default function ForgotPassword() {
             <div className="mx-auto w-16 h-16 bg-green-500/10 rounded-full flex items-center justify-center">
               <CheckCircle2 className="w-8 h-8 text-green-500" />
             </div>
-            <CardTitle className="text-2xl">Solicitação Registrada!</CardTitle>
+            <CardTitle as="h1" className="text-2xl">Solicitação Registrada!</CardTitle>
             <CardDescription className="text-base">
               Se existe uma conta com <strong>{sentEmail}</strong>, o pedido de redefinição de senha
               aguarda a aprovação do seu gestor.
@@ -117,7 +117,7 @@ export default function ForgotPassword() {
           <div className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
             <Mail className="w-8 h-8 text-primary" />
           </div>
-          <CardTitle className="text-2xl">Esqueceu sua senha?</CardTitle>
+          <CardTitle as="h1" className="text-2xl">Esqueceu sua senha?</CardTitle>
           <CardDescription className="text-base">
             Digite seu email para pedir a redefinição. Por segurança, a liberação é feita pelo seu gestor.
           </CardDescription>
