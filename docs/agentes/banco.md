@@ -97,6 +97,30 @@ credencial e decisão do dono), mas:
    `utf8BOM`); confira os 3 primeiros bytes antes de commitar. O guarda `scripts/db-audit/check-migration-drift.mjs`
    (job `quality`) acusa o caso como `codificacao`.
 
+## Migrations commitadas e NÃO aplicadas (02/12/2026)
+
+Quatro arquivos entraram na `main` e **não foram aplicados** no banco: esta sessão não alcançou o
+Supabase do projeto (MCP carregado era de outro projeto, token de gestão de outra organização, domínio
+bloqueado no proxy). Nenhuma delas altera dado existente; todas são idempotentes.
+
+| Arquivo | O que cria | PR |
+|---|---|---|
+| `20261232000000_compra_da_loja_atomica.sql` | `purchase_shop_reward(uuid, integer)` — compra numa transação, preço e promoção lidos no banco | #279 |
+| `20261232010000_missao_e_kudos_no_servidor.sql` | `claim_mission_reward(uuid)`, `give_kudos(uuid, text, uuid, boolean)` (5/dia, 2/semana por par) e guarda `completed_at` no ramo `mission` de `economy_reward_source` | #280 |
+| `20261232020000_ponto_unico_por_dia.sql` | índice único `(user_id, dia em America/Sao_Paulo)` em `attendance_records`; **não cria** se houver duplicata, só avisa | #283 |
+| `20261232030000_progresso_de_trilha_no_servidor.sql` | trigger que recalcula `progress_percent`/`completed_at` de `trail_enrollments` a partir dos módulos | #289 |
+
+O front já chama as três RPCs **com fallback**: se a função não existe, o Postgres devolve `42883` e o
+código segue pelo caminho antigo (PRs #291 e #292). Ou seja: aplicar as migrations **liga** o caminho novo
+sem precisar de deploy; não aplicar não quebra nada.
+
+Fase 2, que ainda **não** foi escrita porque quebraria o front atual: revogar `INSERT`/`UPDATE` direto de
+`authenticated` em `kudos`, `user_mission_progress`, `user_certifications` e `user_achievements`. Sem isso,
+as RPCs são a porta da frente, mas a porta dos fundos (REST com a chave publishable) continua aberta.
+
+Para testar RPC sem tocar produção: `scripts/db-tests/rodar.sh <migration.sql> <teste.sql>` sobe um
+Postgres descartável, aplica um esquema mínimo com `auth.uid()` e roda o teste.
+
 ## Divergências conhecidas (confirmar antes de agir)
 
 | Divergência | Evidência | Efeito |
