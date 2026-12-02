@@ -122,7 +122,10 @@ export async function invokeEdgeSafe<T = unknown>(
   fnName: string,
   options: InvokeOptions & { maxAttempts?: number } = {},
 ): Promise<SafeInvokeResult<T>> {
-  const { maxAttempts = 3, ...invokeOptions } = options;
+  // Default 1: toda chamada aqui é POST para uma função com efeito (push,
+  // webhook, dispositivo, geração de curso). Repetir sozinho duplica o efeito;
+  // quem é idempotente pede maxAttempts explicitamente.
+  const { maxAttempts = 1, ...invokeOptions } = options;
 
   // Global kill-switch: when edge skills are disabled (set via
   // localStorage "edge-skills:disabled"), every call short-circuits without
@@ -173,9 +176,11 @@ export async function invokeEdgeSafe<T = unknown>(
     lastError = await describeEdgeError(error);
     tagFailure(fnName, requestId, lastError);
 
-    // Remember 404 so subsequent calls short-circuit instead of retrying.
+    // Só desabilita a função quando o GATEWAY disse que ela não existe. Um 404
+    // de negócio vindo do handler (assinatura/recurso inexistente) desabilitava
+    // a função inteira para o resto da sessão.
     if (lastError.status === 404) {
-      markEdgeUnavailable(fnName);
+      if (lastError.functionMissing === true) markEdgeUnavailable(fnName);
       break;
     }
 
