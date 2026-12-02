@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "57339dc7b3cc3dc9484069d8375c71c8fb1098a6",
+  "commit": "c6a4389f0e9682762c90b279fed6ddcda925ba62",
   "branch": "main",
-  "data_commit": "2026-12-02T13:19:36-03:00",
+  "data_commit": "2026-12-02T13:43:12-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "c6a4389",
+    "data": "2026-12-02",
+    "assunto": "fix(seguranca): validar o vídeo do YouTube antes de montar o iframe (#295)"
+   },
+   {
+    "sha": "a17e7b8",
+    "data": "2026-12-02",
+    "assunto": "perf: índice de busca estável, mobile sem salto de layout e rota sem blur (#294)"
+   },
+   {
+    "sha": "925f108",
+    "data": "2026-12-02",
+    "assunto": "fix(mobile): tabela, abas, toast e sheet que estouram a tela do celular (#293)"
+   },
+   {
+    "sha": "d05c171",
+    "data": "2026-12-02",
+    "assunto": "feat(missoes): resgate pela RPC condicional, com fallback até a migration subir (#292)"
+   },
    {
     "sha": "57339dc",
     "data": "2026-12-02",
@@ -111,29 +131,9 @@
     "sha": "835a026",
     "data": "2026-12-02",
     "assunto": "docs(planos): plano de 200 etapas de UX de navegação (#271)"
-   },
-   {
-    "sha": "fcae4a7",
-    "data": "2026-12-02",
-    "assunto": "fix(query): invalidações que não casavam com nenhuma query (#270)"
-   },
-   {
-    "sha": "98443de",
-    "data": "2026-12-02",
-    "assunto": "fix(edge): 404 de negócio não desabilita a função e sem retry que duplica efeito (#269)"
-   },
-   {
-    "sha": "5a02382",
-    "data": "2026-12-02",
-    "assunto": "fix(ux): estado de erro, double-submit e confirmação em ações destrutivas (#267)"
-   },
-   {
-    "sha": "6b3ae6a",
-    "data": "2026-12-02",
-    "assunto": "fix(a11y): landmark do skip-link, rótulo e foco nos campos de login (#268)"
    }
   ],
-  "arquivos_mudados_7d": 265,
+  "arquivos_mudados_7d": 275,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -164,6 +164,10 @@
     "mudancas": 14
    },
    {
+    "pasta": "src/components/ui",
+    "mudancas": 14
+   },
+   {
     "pasta": ".github/workflows/ci.yml",
     "mudancas": 12
    },
@@ -177,10 +181,6 @@
    },
    {
     "pasta": "scripts/db-audit/README.md",
-    "mudancas": 12
-   },
-   {
-    "pasta": "src/components/ui",
     "mudancas": 12
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 246
+    "commits": 250
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1673,
-  "arquivos_codigo": 1231,
-  "linhas_codigo": 243228,
+  "arquivos_total": 1676,
+  "arquivos_codigo": 1234,
+  "linhas_codigo": 243475,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 325,
   "cron_jobs": 41,
-  "testes": 198,
+  "testes": 201,
   "workflows": 7,
   "scripts": 24,
   "docs_md": 61
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 474,
-   "linhas": 81472
+   "linhas": 81519
   },
   "src/constants": {
    "arquivos": 1,
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 131,
-   "linhas": 15074
+   "linhas": 15088
   },
   "src/i18n": {
    "arquivos": 1,
@@ -428,19 +428,19 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25118
+   "linhas": 25122
   },
   "src/services": {
    "arquivos": 101,
-   "linhas": 22968
+   "linhas": 23000
   },
   "src/stories": {
    "arquivos": 29,
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 159,
-   "linhas": 26502
+   "arquivos": 162,
+   "linhas": 26652
   },
   "src/tests": {
    "arquivos": 17,
@@ -522,7 +522,7 @@
   },
   {
    "arquivo": "src/components/lms/ModuleViewer.tsx",
-   "linhas": 855
+   "linhas": 890
   },
   {
    "arquivo": "src/pages/Pdi.tsx",
@@ -582,7 +582,7 @@
   }
  ],
  "qualidade": {
-  "any": 82,
+  "any": 83,
   "console_log": 84,
   "ts_ignore": 0,
   "eslint_disable": 0,

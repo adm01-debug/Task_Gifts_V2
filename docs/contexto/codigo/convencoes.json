@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (178)",
+   "co-localizado (*.test) (181)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "test(auth): cobrir useAuth, que decide entre app e spinner (#290)",
-   "feat(loja): compra passa pela RPC transacional, com fallback até a migration subir (#291)",
-   "feat(db): progresso de trilha calculado no banco, não aceito do cliente (#289)",
-   "ci(e2e): rodar o build no CI e o E2E contra o bundle de produção (#288)",
-   "perf(dashboard): fundo sem blur animado infinito e grid.svg que faltava (#287)"
+   "fix(seguranca): validar o vídeo do YouTube antes de montar o iframe (#295)",
+   "perf: índice de busca estável, mobile sem salto de layout e rota sem blur (#294)",
+   "fix(mobile): tabela, abas, toast e sheet que estouram a tela do celular (#293)",
+   "feat(missoes): resgate pela RPC condicional, com fallback até a migration subir (#292)",
+   "test(auth): cobrir useAuth, que decide entre app e spinner (#290)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

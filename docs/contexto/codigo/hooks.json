@@ -616,7 +616,7 @@
     "useIsMobile",
     "useIsMobileWithHydration"
    ],
-   "linhas": 49,
+   "linhas": 56,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2089,7 +2089,7 @@
    "hooks_exportados": [
     "useFuseSearch"
    ],
-   "linhas": 230,
+   "linhas": 237,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2113,7 +2113,7 @@
     "src/pages/AdminPanel.tsx",
     "src/pages/QuizAdmin.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useGoalBetFilter.ts",

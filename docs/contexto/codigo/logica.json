@@ -5964,13 +5964,15 @@
     "missionsService"
    ],
    "export_default": null,
-   "linhas": 282,
+   "linhas": 314,
    "tabelas": [
     "department_missions",
     "department_rankings",
     "user_mission_progress"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "claim_mission_reward"
+   ],
    "edges": [],
    "env": [],
    "externos": [],
@@ -5983,7 +5985,7 @@
     "hooks",
     "services"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1201)",
+   "TypeScript (1204)",
    "SQL (330)",
    "Markdown (61)",
    "JavaScript (26)",
@@ -615,6 +615,10 @@
     "arquivos": 3
    },
    {
+    "host": "www.youtube.com",
+    "arquivos": 3
+   },
+   {
     "host": "app.exemplo.com",
     "arquivos": 2
    },
@@ -628,10 +632,6 @@
    },
    {
     "host": "task-gifts-v2.vercel.app",
-    "arquivos": 2
-   },
-   {
-    "host": "www.youtube.com",
     "arquivos": 2
    },
    {
@@ -675,6 +675,10 @@
     "arquivos": 1
    },
    {
+    "host": "m.youtube.com",
+    "arquivos": 1
+   },
+   {
     "host": "maintenance.invalid",
     "arquivos": 1
    },
@@ -707,6 +711,10 @@
     "arquivos": 1
    },
    {
+    "host": "site-qualquer.com",
+    "arquivos": 1
+   },
+   {
     "host": "sub.app.exemplo.com",
     "arquivos": 1
    },
@@ -728,6 +736,14 @@
    },
    {
     "host": "x-mcp.adm01.workers.dev",
+    "arquivos": 1
+   },
+   {
+    "host": "youtu.be",
+    "arquivos": 1
+   },
+   {
+    "host": "youtube.com.atacante.net",
     "arquivos": 1
    }
   ],

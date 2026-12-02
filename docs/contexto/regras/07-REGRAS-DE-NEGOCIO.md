@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `57339dc7b3` · branch `main` · 2026-12-02 16:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c6a4389f0e` · branch `main` · 2026-12-02 17:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3732,7 +3732,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2258 testes em 183 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2270 testes em 186 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3884,6 +3884,7 @@ _nenhum item encontrado_
 | `src/test/pushServiceWorker.test.ts` | 5 | service worker de push · o serviço de push não registra um service worker próprio · o SW do PWA importa os handlers de push · push-handlers.js tem push e notificationclick, sem install/activate … |
 | `src/test/shopPurchaseRpc.test.ts` | 5 | compra da loja · usa a RPC transacional quando ela existe e ignora o preço do cliente · cai no caminho antigo quando a função ainda não existe no banco · erro de negócio da RPC vira mensagem em português, sem cair no caminho antigo … |
 | `src/test/uiLibraryContracts.test.tsx` | 5 | contratos das bibliotecas de UI instaladas · calendário seleciona uma data e navega para o próximo mês · painéis preservam orientação e tamanhos percentuais da API anterior · tooltip entrega o payload inteiro como quinto argumento do formatter … |
+| `src/test/youtubeEmbed.test.ts` | 5 | id de vídeo do YouTube · aceita as formas legítimas · recusa domínio que apenas contém  · recusa id fora do formato, inclusive tentativa de injetar parâmetro ou caminho … |
 | `src/tests/unit/notifications.test.ts` | 5 | notificationsService · create · should insert a notification and return it · markAsRead … |
 | `src/tests/unit/onboarding.test.ts` | 5 | onboardingService · completeStep · should return true on success · isOnboardingComplete … |
 | `src/tests/unit/weeklyChallenge.test.tsx` | 5 | useWeeklyChallenge - notificacao do desafio · inclui o id do desafio no payload das notificacoes · mantem o desafio quando o aviso ao oponente e recusado pela RLS · gera payloads distintos em desafios de semanas diferentes (nao colide no indice unico) … |
@@ -3891,6 +3892,7 @@ _nenhum item encontrado_
 | `src/test/demographicValuesPanel.test.tsx` | 4 | DemographicValuesPanel · esconde o valor restrito do gestor e mostra o liberado · mostra o valor restrito para o administrador · trata a resposta sem metadado como uso interno e a mantem na lista |
 | `src/test/edgeAvailability.test.ts` | 4 | isFunctionDeployed — allowlist compilada · allowlist vazia bloqueia todas as funções (kill switch documentado) · passkey-auth é reconhecida mesmo quando a env do Vercel não a lista · função fora da lista continua bloqueada |
 | `src/test/loggingRedacao.test.ts` | 4 | logger: redação de PII e envio ao Sentry · não guarda e-mail, senha nem token no buffer em memória · reporta o erro ao Sentry com o contexto como tag · envolve mensagem sem Error num Error, para o Sentry ter stack |
+| `src/test/missionClaimRpc.test.ts` | 4 | resgate de recompensa de missão · usa a RPC quando existe e não faz UPDATE pelo cliente · recusa o segundo resgate com mensagem clara, sem cair no caminho antigo · cai no caminho antigo enquanto a função não existe no banco |
 | `src/test/notificationCenterKeyboard.test.tsx` | 4 | NotificationCenter com aviso sem data.url · navega para o leilao ao acionar o aviso · Enter no botao Excluir exclui, nao navega · Enter no proprio aviso navega |
 | `src/test/nr1Export.simulation.test.ts` | 4 | Exportação NR-1 (simulação combinatória) · nunca emite célula vazia ou  · marca plano obrigatório exatamente para riscos alto e crítico · gera nome de arquivo seguro para recortes com acentos e símbolos |
 | `src/test/passkeysPanel.test.tsx` | 4 | PasskeysPanel — cadastro so quando o login por passkey funciona · libera o cadastro quando a funcao esta publicada e a conta nao exige segundo fator · bloqueia o cadastro e explica quando a conta exige verificacao em duas etapas · bloqueia o cadastro quando a funcao nao esta liberada no ambiente |
@@ -3912,6 +3914,7 @@ _nenhum item encontrado_
 | `src/test/queryKeysInvalidacao.test.ts` | 3 | chaves de invalidação do TanStack Query · toda invalidateQueries aponta para uma raiz de query que existe · a raiz das queries de perfil é a do profileKeys |
 | `src/test/rls.test.ts` | 3 | Anon user should be able to read public profile fields · Anon user should NOT be able to insert into profiles · Anon user should NOT be able to view private kudos |
 | `src/test/rotasRegistradas.test.ts` | 3 | rotas referenciadas no código · todo link/navigate literal aponta para uma rota registrada em App.tsx · as chaves do mapa de SEO são rotas registradas |
+| `src/test/useFuseSearchIndice.test.tsx` | 3 | índice do Fuse · não é reconstruído quando o chamador recria keys/options iguais · reconstrói quando as chaves de busca mudam de verdade |
 | `src/tests/unit/checkins.test.ts` | 3 | checkinsService · toggleActionItem · should flip completed status of the correct action item |
 | `src/tests/unit/kudos.test.ts` | 3 | kudosService · giveKudos · should award XP to recipient and register combo action |
 | `src/tests/unit/leagues.test.ts` | 3 | leaguesService · addWeeklyXP · should update weekly XP if user league exists |
@@ -3996,6 +3999,8 @@ _nenhum item encontrado_
 | * Exibido quando o recorte não atinge o mínimo de respondentes. */ | `src/components/engagement/diagnostics/AnonymityGuardNotice.tsx` |
 | * Grau máximo teórico da matriz (probabilidade 10 x severidade 3). */ | `src/components/engagement/nr1/Nr1RiskMatrix.tsx` |
 | e' a regra documentada na coluna `is_default`. Depois disso a pagina nao e' | `src/components/filters/SavedFiltersBar.tsx` |
+| `split("/").pop()` ou de `searchParams.get("v")` sem validação nenhuma — | `src/components/lms/ModuleViewer.tsx` |
+| * Exposto para teste: a validação não tem outro acesso. */ | `src/components/lms/ModuleViewer.tsx` |
 | A animação apenas para no setor que o servidor já sorteou. | `src/components/luckywheel/LuckyWheel.tsx` |
 | append-only escrita por trigger no banco — o frontend apenas lê. | `src/components/luckywheel/LuckyWheelAuditTrail.tsx` |
 | componente apenas apresenta. | `src/components/luckywheel/LuckyWheelPayoutTrend.tsx` |
@@ -4022,6 +4027,8 @@ _nenhum item encontrado_
 | equipes são buscadas apenas das campanhas visíveis, evitando payload inútil. | `src/hooks/useCampaignTeamsDashboard.ts` |
 | @param limit - Minimum time between calls in milliseconds (default: 300ms) | `src/hooks/useDebounce.ts` |
 | \| `termo1 termo2` \| AND (both terms must match)     \| `react hook`      \| | `src/hooks/useFuseSearch.ts` |
+| render ({ ...SEARCH_PRESETS.loose, limit: 20 }), então as deps mudavam | `src/hooks/useFuseSearch.ts` |
+| listas grandes (UsersManager usa limit 100) isso trava a digitação. | `src/hooks/useFuseSearch.ts` |
 | A decisão continua sendo do administrador — isto é apenas evidência. | `src/hooks/useGoalBetSuggestion.ts` |
 | Limite defensivo: evita URLs gigantes e buscas patológicas. | `src/hooks/useGoalBetUrlSync.ts` |
 | * Histórico imutável de calibração (somente admins conseguem ler via RLS). */ | `src/hooks/useLuckyWheel.ts` |
@@ -4273,8 +4280,4 @@ _nenhum item encontrado_
 | modelo passaria do limite e derrubaria o chat inteiro com 422 na mensagem seguinte. | `supabase/functions/_shared/contracts/ai-coach.ts` |
 | Zod v3 fixado em deno.land (ver ../validation.ts); no vitest a URL vira `zod/v3` por alias. | `supabase/functions/_shared/contracts/common.ts` |
 | * Resultado de validação sem Response (para contratos com lógica própria, ex.: versionamento). */ | `supabase/functions/_shared/contracts/common.ts` |
-| * Texto obrigatório, sem espaços nas pontas e com limite explícito. */ | `supabase/functions/_shared/contracts/common.ts` |
-| * Schema dos query params (somente quando a função os lê). */ | `supabase/functions/_shared/contracts/common.ts` |
-| * Validação customizada quando `request.safeParse` não basta (ex.: união versionada, cujo erro | `supabase/functions/_shared/contracts/common.ts` |
-| zod sairia como `invalid_union` na raiz). Deve devolver o MESMO formato 422 de validation.ts. | `supabase/functions/_shared/contracts/common.ts` |
-| … +26 linhas — lista completa em `context.json` | |
+| … +30 linhas — lista completa em `context.json` | |

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "57339dc7b3cc3dc9484069d8375c71c8fb1098a6",
+  "sha": "c6a4389f0e9682762c90b279fed6ddcda925ba62",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-02 16:46 UTC",
-  "files_total": 1683,
-  "code_files": 1567,
-  "code_lines": 289219
+  "generated_at": "2026-12-02 17:02 UTC",
+  "files_total": 1686,
+  "code_files": 1570,
+  "code_lines": 289466
  },
  "version": "1.3.2",
- "facts_hash": "d3fae442ec6a791e",
+ "facts_hash": "9010ed249adf2909",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,8 +201,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 608,
-   ".tsx": 595,
+   ".ts": 610,
+   ".tsx": 596,
    ".sql": 330,
    ".mjs": 25,
    ".py": 5,
@@ -48623,6 +48623,7 @@
      "apply_task_penalty",
      "approve_password_reset",
      "calculate_enps_score",
+     "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
      "complete_task_score",
@@ -48719,6 +48720,7 @@
     "rpc_transitive": [
      "add_coins",
      "add_xp",
+     "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
      "get_my_profile_private",
@@ -49513,6 +49515,7 @@
     "rpc_transitive": [
      "add_coins",
      "add_xp",
+     "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
      "get_my_profile_private",
@@ -49569,6 +49572,7 @@
     "rpc_transitive": [
      "add_coins",
      "add_xp",
+     "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
      "get_my_profile_private",
@@ -49699,6 +49703,7 @@
      "add_xp",
      "admin_profile_directory",
      "approve_password_reset",
+     "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
      "get_my_profile_private",
@@ -50055,6 +50060,7 @@
     "rpc_transitive": [
      "add_coins",
      "add_xp",
+     "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
      "get_account_devices",
@@ -50120,6 +50126,7 @@
     "rpc_transitive": [
      "add_coins",
      "add_xp",
+     "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
      "get_my_profile_private",
@@ -50572,6 +50579,7 @@
     "rpc_transitive": [
      "add_coins",
      "add_xp",
+     "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
      "get_my_profile_private",
@@ -54948,7 +54956,7 @@
   {
    "module": "src/components",
    "files": 474,
-   "lines": 81472,
+   "lines": 81519,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55181,7 +55189,7 @@
   {
    "module": "src/hooks",
    "files": 131,
-   "lines": 15074,
+   "lines": 15088,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -55544,7 +55552,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25118,
+   "lines": 25122,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -55721,7 +55729,7 @@
   {
    "module": "src/services",
    "files": 101,
-   "lines": 22968,
+   "lines": 23000,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -56107,8 +56115,8 @@
   },
   {
    "module": "src/test",
-   "files": 159,
-   "lines": 26502,
+   "files": 162,
+   "lines": 26652,
    "tables": [
     "kudos",
     "profiles"
@@ -60064,6 +60072,9 @@
    ],
    "claim_card_set_reward": [
     "src/services/tradingCardsService.ts"
+   ],
+   "claim_mission_reward": [
+    "src/services/missionsService.ts"
    ],
    "claim_push_outbox": [
     "supabase/functions/push-outbox-dispatcher/index.ts"
@@ -64990,11 +65001,11 @@
    },
    {
     "file": "src/services/missionsService.ts",
-    "msg": "Already claimed"
+    "msg": "A missão ainda não foi concluída."
    },
    {
     "file": "src/services/missionsService.ts",
-    "msg": "Mission not completed"
+    "msg": "Esta recompensa já foi resgatada."
    },
    {
     "file": "src/services/missionsService.ts",
@@ -65010,7 +65021,7 @@
    },
    {
     "file": "src/services/missionsService.ts",
-    "msg": "Progress not found"
+    "msg": "Progresso da missão não encontrado."
    },
    {
     "file": "src/services/moodTrackerService.ts",
@@ -65613,6 +65624,14 @@
     "text": "e' a regra documentada na coluna `is_default`. Depois disso a pagina nao e'"
    },
    {
+    "file": "src/components/lms/ModuleViewer.tsx",
+    "text": "`split(\"/\").pop()` ou de `searchParams.get(\"v\")` sem validação nenhuma —"
+   },
+   {
+    "file": "src/components/lms/ModuleViewer.tsx",
+    "text": "* Exposto para teste: a validação não tem outro acesso. */"
+   },
+   {
     "file": "src/components/luckywheel/LuckyWheel.tsx",
     "text": "A animação apenas para no setor que o servidor já sorteou."
    },
@@ -65715,6 +65734,14 @@
    {
     "file": "src/hooks/useFuseSearch.ts",
     "text": "| `termo1 termo2` | AND (both terms must match)     | `react hook`      |"
+   },
+   {
+    "file": "src/hooks/useFuseSearch.ts",
+    "text": "render ({ ...SEARCH_PRESETS.loose, limit: 20 }), então as deps mudavam"
+   },
+   {
+    "file": "src/hooks/useFuseSearch.ts",
+    "text": "listas grandes (UsersManager usa limit 100) isso trava a digitação."
    },
    {
     "file": "src/hooks/useGoalBetSuggestion.ts",
@@ -93286,6 +93313,22 @@
     "name": "busca somente pedidos direcionados ao usuário e descarta os próprios"
    },
    {
+    "file": "src/test/missionClaimRpc.test.ts",
+    "name": "resgate de recompensa de missão"
+   },
+   {
+    "file": "src/test/missionClaimRpc.test.ts",
+    "name": "usa a RPC quando existe e não faz UPDATE pelo cliente"
+   },
+   {
+    "file": "src/test/missionClaimRpc.test.ts",
+    "name": "recusa o segundo resgate com mensagem clara, sem cair no caminho antigo"
+   },
+   {
+    "file": "src/test/missionClaimRpc.test.ts",
+    "name": "cai no caminho antigo enquanto a função não existe no banco"
+   },
+   {
     "file": "src/test/notificationCenterKeyboard.test.tsx",
     "name": "NotificationCenter com aviso sem data.url"
    },
@@ -95586,6 +95629,18 @@
     "name": "sem sessao nao consulta o painel"
    },
    {
+    "file": "src/test/useFuseSearchIndice.test.tsx",
+    "name": "índice do Fuse"
+   },
+   {
+    "file": "src/test/useFuseSearchIndice.test.tsx",
+    "name": "não é reconstruído quando o chamador recria keys/options iguais"
+   },
+   {
+    "file": "src/test/useFuseSearchIndice.test.tsx",
+    "name": "reconstrói quando as chaves de busca mudam de verdade"
+   },
+   {
     "file": "src/test/useTypePreferences.test.tsx",
     "name": "useTypePreferences"
    },
@@ -96732,6 +96787,26 @@
    {
     "file": "src/test/xpBalancing.test.ts",
     "name": "trata XP negativo com segurança"
+   },
+   {
+    "file": "src/test/youtubeEmbed.test.ts",
+    "name": "id de vídeo do YouTube"
+   },
+   {
+    "file": "src/test/youtubeEmbed.test.ts",
+    "name": "aceita as formas legítimas"
+   },
+   {
+    "file": "src/test/youtubeEmbed.test.ts",
+    "name": "recusa domínio que apenas contém "
+   },
+   {
+    "file": "src/test/youtubeEmbed.test.ts",
+    "name": "recusa id fora do formato, inclusive tentativa de injetar parâmetro ou caminho"
+   },
+   {
+    "file": "src/test/youtubeEmbed.test.ts",
+    "name": "não quebra com URL inválida (antes, new URL lançava e derrubava o viewer)"
    },
    {
     "file": "src/tests/unit/access.test.tsx",
@@ -133057,7 +133132,7 @@
   },
   "src/components/TeamChallenges.tsx": {
    "path": "src/components/TeamChallenges.tsx",
-   "lines": 57,
+   "lines": 64,
    "exports": [
     "const TeamChallengesLazy",
     "const TeamChallenges"
@@ -135980,9 +136055,10 @@
   },
   "src/components/lms/ModuleViewer.tsx": {
    "path": "src/components/lms/ModuleViewer.tsx",
-   "lines": 855,
+   "lines": 890,
    "exports": [
-    "function ModuleViewer"
+    "function ModuleViewer",
+    "const __testing"
    ],
    "status_values": [
     {
@@ -136000,6 +136076,10 @@
      "value": "spring",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "`split(\"/\").pop()` ou de `searchParams.get(\"v\")` sem validação nenhuma —",
+    "* Exposto para teste: a validação não tem outro acesso. */"
    ],
    "calc_fns": [
     {
@@ -136652,7 +136732,7 @@
   },
   "src/components/navigation/PageTransition.tsx": {
    "path": "src/components/navigation/PageTransition.tsx",
-   "lines": 37
+   "lines": 40
   },
   "src/components/navigation/TopLoadingBar.tsx": {
    "path": "src/components/navigation/TopLoadingBar.tsx",
@@ -138810,7 +138890,7 @@
   },
   "src/components/ui/sheet.tsx": {
    "path": "src/components/ui/sheet.tsx",
-   "lines": 108
+   "lines": 110
   },
   "src/components/ui/sidebar.tsx": {
    "path": "src/components/ui/sidebar.tsx",
@@ -139326,7 +139406,7 @@
   },
   "src/hooks/use-mobile.tsx": {
    "path": "src/hooks/use-mobile.tsx",
-   "lines": 49,
+   "lines": 56,
    "exports": [
     "function useIsMobile",
     "function useIsMobileWithHydration"
@@ -140680,7 +140760,7 @@
   },
   "src/hooks/useFuseSearch.ts": {
    "path": "src/hooks/useFuseSearch.ts",
-   "lines": 230,
+   "lines": 237,
    "exports": [
     "interface UseFuseSearchOptions",
     "interface FuseSearchResult",
@@ -140691,7 +140771,9 @@
     "const SEARCH_PRESETS"
    ],
    "rule_comments": [
-    "| `termo1 termo2` | AND (both terms must match)     | `react hook`      |"
+    "| `termo1 termo2` | AND (both terms must match)     | `react hook`      |",
+    "render ({ ...SEARCH_PRESETS.loose, limit: 20 }), então as deps mudavam",
+    "listas grandes (UsersManager usa limit 100) isso trava a digitação."
    ],
    "hooks": [
     "useFuseSearch"
@@ -148720,7 +148802,7 @@
   },
   "src/pages/IncidentMetrics.tsx": {
    "path": "src/pages/IncidentMetrics.tsx",
-   "lines": 490,
+   "lines": 494,
    "exports": [
     "function IncidentMetrics"
    ],
@@ -154286,7 +154368,7 @@
   },
   "src/services/missionsService.ts": {
    "path": "src/services/missionsService.ts",
-   "lines": 282,
+   "lines": 314,
    "exports": [
     "interface DepartmentMission",
     "interface UserMissionProgress",
@@ -154363,13 +154445,16 @@
      "period_type"
     ]
    },
+   "rpc": [
+    "claim_mission_reward"
+   ],
    "errors": [
-    "Already claimed",
-    "Mission not completed",
+    "A missão ainda não foi concluída.",
+    "Esta recompensa já foi resgatada.",
     "Mission not found",
     "Não foi possível atualizar o progresso da missão.",
     "Não foi possível registrar o progresso da missão.",
-    "Progress not found"
+    "Progresso da missão não encontrado."
    ]
   },
   "src/services/moodTrackerService.ts": {
@@ -160532,6 +160617,17 @@
     "enqueue("
    ]
   },
+  "src/test/missionClaimRpc.test.ts": {
+   "path": "src/test/missionClaimRpc.test.ts",
+   "lines": 68,
+   "is_test": true,
+   "tests": [
+    "resgate de recompensa de missão",
+    "usa a RPC quando existe e não faz UPDATE pelo cliente",
+    "recusa o segundo resgate com mensagem clara, sem cair no caminho antigo",
+    "cai no caminho antigo enquanto a função não existe no banco"
+   ]
+  },
   "src/test/notificationCenterKeyboard.test.tsx": {
    "path": "src/test/notificationCenterKeyboard.test.tsx",
    "lines": 87,
@@ -161659,6 +161755,19 @@
     "sem sessao nao consulta o painel"
    ]
   },
+  "src/test/useFuseSearchIndice.test.tsx": {
+   "path": "src/test/useFuseSearchIndice.test.tsx",
+   "lines": 51,
+   "is_test": true,
+   "rule_comments": [
+    "({ ...SEARCH_PRESETS.loose, limit: 20 }). Com eles nas deps do useMemo, o"
+   ],
+   "tests": [
+    "índice do Fuse",
+    "não é reconstruído quando o chamador recria keys/options iguais",
+    "reconstrói quando as chaves de busca mudam de verdade"
+   ]
+  },
   "src/test/useTypePreferences.test.tsx": {
    "path": "src/test/useTypePreferences.test.tsx",
    "lines": 154,
@@ -162065,6 +162174,18 @@
     "classifica economia saudável",
     "é determinístico para o mesmo input",
     "trata XP negativo com segurança"
+   ]
+  },
+  "src/test/youtubeEmbed.test.ts": {
+   "path": "src/test/youtubeEmbed.test.ts",
+   "lines": 31,
+   "is_test": true,
+   "tests": [
+    "id de vídeo do YouTube",
+    "aceita as formas legítimas",
+    "recusa domínio que apenas contém ",
+    "recusa id fora do formato, inclusive tentativa de injetar parâmetro ou caminho",
+    "não quebra com URL inválida (antes, new URL lançava e derrubava o viewer)"
    ]
   },
   "src/tests/unit/access.test.tsx": {
@@ -167532,10 +167653,55 @@
   }
  },
  "git": {
-  "sha": "57339dc7b3cc3dc9484069d8375c71c8fb1098a6",
+  "sha": "c6a4389f0e9682762c90b279fed6ddcda925ba62",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "c6a4389",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): validar o vídeo do YouTube antes de montar o iframe (#295)",
+    "files": [
+     "src/components/TeamChallenges.tsx",
+     "src/components/lms/ModuleViewer.tsx",
+     "src/test/youtubeEmbed.test.ts"
+    ]
+   },
+   {
+    "sha": "a17e7b8",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "perf: índice de busca estável, mobile sem salto de layout e rota sem blur (#294)",
+    "files": [
+     "src/components/navigation/PageTransition.tsx",
+     "src/hooks/use-mobile.tsx",
+     "src/hooks/useFuseSearch.ts",
+     "src/test/useFuseSearchIndice.test.tsx"
+    ]
+   },
+   {
+    "sha": "925f108",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(mobile): tabela, abas, toast e sheet que estouram a tela do celular (#293)",
+    "files": [
+     "src/components/ui/sheet.tsx",
+     "src/components/ui/toast.tsx",
+     "src/pages/IncidentMetrics.tsx",
+     "src/pages/SecurityDashboard.tsx"
+    ]
+   },
+   {
+    "sha": "d05c171",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "feat(missoes): resgate pela RPC condicional, com fallback até a migration subir (#292)",
+    "files": [
+     "src/services/missionsService.ts",
+     "src/test/missionClaimRpc.test.ts"
+    ]
+   },
    {
     "sha": "57339dc",
     "date": "2026-12-02",
@@ -167869,84 +168035,20 @@
      "src/test/pushServiceWorker.test.ts",
      "vite.config.ts"
     ]
-   },
-   {
-    "sha": "9a045a3",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(nav): rotas inexistentes em busca, onboarding, SEO e runbook (#266)",
-    "files": [
-     "src/components/AppSidebar.tsx",
-     "src/components/GlobalErrorBoundary.tsx",
-     "src/components/GlobalSearch.tsx",
-     "src/components/MobileDrawer.tsx",
-     "src/hooks/useSEO.ts",
-     "src/lib/runbooks.ts",
-     "src/main.tsx",
-     "src/pages/NotFound.tsx",
-     "src/services/onboardingService.ts",
-     "src/test/rotasRegistradas.test.ts"
-    ]
-   },
-   {
-    "sha": "6d4781b",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(ui): contraste AA do primário e tokens de gradiente/gold que nunca existiram (#264)",
-    "files": [
-     "src/components/AICoachDialog.tsx",
-     "src/components/FloatingActionButton.tsx",
-     "src/components/KeyboardShortcutsHelp.tsx",
-     "src/components/ProfileAvatarSection.tsx",
-     "src/components/campaigns/CampaignCard.tsx",
-     "src/components/dashboard/DashboardTabs.tsx",
-     "src/components/effects/MiniConfetti.tsx",
-     "src/components/lms/ModuleViewer.tsx",
-     "src/components/manager/QuestsList.tsx",
-     "src/components/mobile/MobileBottomNav.tsx",
-     "src/components/mobile/ScrollToTopFAB.tsx",
-     "src/components/onboarding/TourLauncher.tsx",
-     "src/components/rbac/ProtectedRoute.tsx",
-     "src/components/shop/RewardCard.tsx",
-     "src/components/ui/badge.tsx",
-     "src/components/ui/button.tsx",
-     "src/components/ui/calendar.tsx",
-     "src/components/ui/lucky-drop.tsx",
-     "src/components/ui/micro-interactions.tsx",
-     "src/components/ui/micro-quest-card.tsx",
-     "src/components/ui/streak-tracker.tsx",
-     "src/components/webhooks/EditWebhookDialog.tsx",
-     "src/index.css",
-     "src/pages/Auth.tsx",
-     "src/pages/WebhookSubscriptionNew.tsx",
-     "src/test/contrasteTokens.test.ts"
-    ]
-   },
-   {
-    "sha": "6a74ed9",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "security(reports): escapa HTML nos dados do PDF de relatório (#263)",
-    "files": [
-     "src/lib/exportReports.ts",
-     "src/test/exportReports.test.ts"
-    ]
-   },
-   {
-    "sha": "33842ee",
-    "date": "2026-12-02",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump the dependencies group with 19 updates (#259)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/Index.tsx",
     3
+   ],
+   [
+    "src/pages/SecurityDashboard.tsx",
+    2
+   ],
+   [
+    "src/services/missionsService.ts",
+    2
    ],
    [
     "src/services/shopService.ts",
@@ -167957,15 +168059,7 @@
     2
    ],
    [
-    "src/pages/Auth.tsx",
-    2
-   ],
-   [
     "index.html",
-    2
-   ],
-   [
-    "src/index.css",
     2
    ],
    [
@@ -167973,19 +168067,7 @@
     2
    ],
    [
-    "bun.lock",
-    2
-   ],
-   [
-    "package.json",
-    2
-   ],
-   [
     "vite.config.ts",
-    2
-   ],
-   [
-    "src/components/shop/RewardCard.tsx",
     2
    ],
    [
@@ -168009,19 +168091,31 @@
     2
    ],
    [
-    "src/pages/NotFound.tsx",
-    2
-   ],
-   [
-    "src/test/useAuth.test.tsx",
+    "src/components/TeamChallenges.tsx",
     1
    ],
    [
-    "src/test/shopPurchaseRpc.test.ts",
+    "src/components/lms/ModuleViewer.tsx",
     1
    ],
    [
-    "src/tests/unit/shop.test.ts",
+    "src/test/youtubeEmbed.test.ts",
+    1
+   ],
+   [
+    "src/components/navigation/PageTransition.tsx",
+    1
+   ],
+   [
+    "src/hooks/use-mobile.tsx",
+    1
+   ],
+   [
+    "src/hooks/useFuseSearch.ts",
+    1
+   ],
+   [
+    "src/test/useFuseSearchIndice.test.tsx",
     1
    ]
   ]

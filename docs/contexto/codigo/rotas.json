@@ -468,6 +468,7 @@
     "add_xp",
     "admin_profile_directory",
     "calculate_enps_score",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "generate_engagement_snapshot",
@@ -1018,6 +1019,7 @@
     "apply_task_penalty",
     "approve_password_reset",
     "calculate_enps_score",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "complete_task_score",
@@ -1268,6 +1270,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "create_external_api_key",
@@ -1532,6 +1535,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -1941,6 +1945,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -2408,6 +2413,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -2826,6 +2832,7 @@
     "add_coins",
     "add_xp",
     "claim_card_set_reward",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_card_set_rewards",
@@ -3075,6 +3082,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -3340,6 +3348,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -3589,6 +3598,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -3872,6 +3882,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_department_metrics",
@@ -4111,6 +4122,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -4854,6 +4866,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -5117,6 +5130,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "deal_boss_damage",
@@ -5412,6 +5426,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "climate_recalculate_pillar_scores",
     "climate_submit_response",
@@ -5713,6 +5728,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "climate_recalculate_pillar_scores",
     "climate_submit_response",
@@ -5979,6 +5995,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -6235,6 +6252,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -6505,6 +6523,7 @@
     "add_coins",
     "add_xp",
     "assign_engagement_questions",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "climate_recalculate_pillar_scores",
     "climate_submit_response",
@@ -6795,6 +6814,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "climate_recalculate_pillar_scores",
     "climate_submit_response",
@@ -7062,6 +7082,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "climate_recalculate_pillar_scores",
     "climate_submit_response",
@@ -7346,6 +7367,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "generate_action_plan_from_opinion",
@@ -7633,6 +7655,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -7874,6 +7897,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -8120,6 +8144,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_department_metrics",
@@ -8368,6 +8393,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -8623,6 +8649,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -8922,6 +8949,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -9191,6 +9219,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_department_war_feed",
@@ -9453,6 +9482,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -9742,6 +9772,7 @@
     "add_xp",
     "admin_profile_directory",
     "cancel_auction",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "close_auction",
     "complete_quest_assignment",
@@ -10036,6 +10067,7 @@
     "add_xp",
     "admin_profile_directory",
     "cancel_auction",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "close_auction",
     "complete_quest_assignment",
@@ -10314,6 +10346,7 @@
     "add_coins",
     "add_xp",
     "admin_profile_directory",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -10586,6 +10619,7 @@
     "add_coins",
     "add_xp",
     "admin_profile_directory",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -10965,6 +10999,7 @@
     "add_xp",
     "admin_profile_directory",
     "approve_password_reset",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -11234,6 +11269,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "finish_memory_session",
@@ -11490,6 +11526,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "finish_memory_session",
@@ -11770,6 +11807,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -12037,6 +12075,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -12275,6 +12314,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_daily_wager",
@@ -12538,6 +12578,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_daily_wager",
@@ -12815,6 +12856,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "climate_recalculate_pillar_scores",
     "climate_submit_response",
@@ -13098,6 +13140,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -13365,6 +13408,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "create_prediction_market",
@@ -13637,6 +13681,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "create_prediction_market",
@@ -14054,6 +14099,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_account_devices",
@@ -14297,6 +14343,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -14583,6 +14630,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -14855,6 +14903,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -15098,6 +15147,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -15340,6 +15390,7 @@
     "add_coins",
     "add_xp",
     "answer_lightning_question",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "finish_lightning_round",
@@ -15587,6 +15638,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -15911,6 +15963,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_lucky_wheel_prizes_display",
@@ -16176,6 +16229,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_lucky_wheel_prizes_display",
@@ -16423,6 +16477,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "cleanup_old_security_logs",
     "complete_quest_assignment",
@@ -16776,6 +16831,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -17029,6 +17085,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -17293,6 +17350,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -17561,6 +17619,7 @@
     "add_coins",
     "add_xp",
     "advance_board_trail",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "delete_board_trail",
@@ -17850,6 +17909,7 @@
     "add_coins",
     "add_xp",
     "advance_board_trail",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "delete_board_trail",
@@ -18110,6 +18170,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -18369,6 +18430,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
@@ -18612,6 +18674,7 @@
    "rpcs": [
     "add_coins",
     "add_xp",
+    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
