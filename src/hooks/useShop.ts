@@ -3,7 +3,6 @@ import {
   shopService,
   type RewardCategory,
   type ShopReward,
-  type PurchaseStatus,
   type ShopPromotion,
   type CreateRewardInput,
   type CreatePromotionInput,
@@ -131,23 +130,6 @@ export function useDeleteReward() {
     },
     onError: (error: Error) => {
       toast.error(error.message || "Erro ao remover recompensa");
-    },
-  });
-}
-
-export function useUpdatePurchaseStatus() {
-  const queryClient = useQueryClient();
-  const { user } = useAuth();
-
-  return useMutation({
-    mutationFn: ({ purchaseId, status, notes }: { purchaseId: string; status: PurchaseStatus; notes?: string }) =>
-      shopService.updatePurchaseStatus(purchaseId, status, user!.id, notes),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: shopKeys.all });
-      toast.success("Status do pedido atualizado!");
-    },
-    onError: (error: Error) => {
-      toast.error(error.message || "Erro ao atualizar status");
     },
   });
 }
