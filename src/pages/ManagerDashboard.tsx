@@ -64,7 +64,7 @@ export default function ManagerDashboard() {
     return profiles.map(profile => ({
       id: profile.id, name: profile.display_name || profile.email?.split("@")[0] || "Usuário",
       avatar: (profile.display_name || profile.email || "U").substring(0, 2).toUpperCase(),
-      level: profile.level, xp: profile.xp, xpToNext: calculateXpToNext(profile.level),
+      level: profile.level, xp: profile.xp, xpToNext: calculateXpToNext(),
       questsCompleted: profile.quests_completed, questsTotal, streak: profile.streak,
       lastActive: formatDistanceToNow(new Date(profile.updated_at), { addSuffix: true, locale: ptBR }),
       trend: calculateTrend(profile.streak, profile.quests_completed),

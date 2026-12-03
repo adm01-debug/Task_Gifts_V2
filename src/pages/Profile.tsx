@@ -44,6 +44,7 @@ import { SEOHead } from "@/components/SEOHead";
 import { useSEO } from "@/hooks/useSEO";
  import { PageShell } from "@/components/navigation";
  import { MobilePageLayout } from "@/components/mobile/MobilePageLayout";
+import { levelProgress } from "@/lib/levels";
 import { User, Settings } from "lucide-react";
 
 interface ProfileData {
@@ -96,9 +97,9 @@ const Profile = () => {
     }
   };
 
-  const xpForNextLevel = (level: number) => level * 500 + 500;
-  const currentLevelXP = profile ? profile.xp % xpForNextLevel(profile.level) : 0;
-  const xpProgress = profile ? (currentLevelXP / xpForNextLevel(profile.level)) * 100 : 0;
+  const progress = levelProgress(profile?.xp ?? 0, profile?.level ?? 1);
+  const currentLevelXP = progress.inLevel;
+  const xpProgress = progress.percent;
 
   const saveDisplayName = async () => {
     if (!user || !profile) return;
@@ -198,7 +199,7 @@ const Profile = () => {
                 </div>
                 <p className="text-muted-foreground mb-4">{user?.email}</p>
                 <div className="max-w-md">
-                  <div className="flex justify-between text-sm mb-2"><span className="text-muted-foreground">Nível {profile?.level || 1}</span><span className="text-xp font-semibold">{currentLevelXP.toLocaleString()} / {xpForNextLevel(profile?.level || 1).toLocaleString()} XP</span></div>
+                  <div className="flex justify-between text-sm mb-2"><span className="text-muted-foreground">Nível {profile?.level || 1}</span><span className="text-xp font-semibold">{currentLevelXP.toLocaleString()} / {progress.needed.toLocaleString()} XP</span></div>
                   <div className="h-3 rounded-full bg-muted overflow-hidden"><motion.div initial={{ width: 0 }} animate={{ width: `${xpProgress}%` }} transition={{ duration: 1, delay: 0.3 }} className="h-full xp-bar rounded-full" /></div>
                 </div>
               </div>
