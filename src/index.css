@@ -74,8 +74,7 @@
      Enhanced depth, better contrast, refined shadows
      ======================================== */
   :root {
-    --background: 40 20% 97%;
-    --foreground: 225 35% 10%;
+    --background: 40 20% 97%;    --foreground: 225 35% 10%;
     --card: 0 0% 100%;
     --card-foreground: 225 35% 8%;
     --popover: 0 0% 100%;
@@ -112,6 +111,7 @@
     --shadow-glow-primary: 0 0 20px hsl(var(--primary) / 0.2);
     --shadow-glow-secondary: 0 0 20px hsl(var(--secondary) / 0.2);
     --shadow-glow-success: 0 0 20px hsl(var(--success) / 0.2);
+    --link: 24 95% 37%;
   }
 
   .dark {
@@ -121,9 +121,11 @@
     --card-foreground: 220 25% 95%;
     --popover: 228 28% 12%;
     --popover-foreground: 220 25% 95%;
-    --primary: 24 95% 58%;
+    /* Laranja profundo: branco por cima dá 5,15:1. Como texto sobre o fundo fica em
+       2,4:1 no escuro, por isso o texto de link usa --link. */
+    --primary: 24 95% 37%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 210 100% 60%;
+    --secondary: 210 100% 45%;
     --secondary-foreground: 0 0% 100%;
     --success: 145 75% 50%;
     /* Branco sobre este verde dá 1,77:1 — ilegível. Com a cor do fundo escuro
@@ -134,13 +136,13 @@
     --warning-foreground: 228 35% 6%;
     --muted: 228 22% 14%;
     --muted-foreground: 220 18% 70%;
-    --accent: 280 80% 65%;
+    --accent: 20 90% 42%;
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 85% 60%;
+    --destructive: 0 85% 45%;
     --destructive-foreground: 0 0% 100%;
     --border: 228 22% 18%;
     --input: 228 22% 16%;
-    --ring: 24 95% 58%;
+    --ring: 24 95% 37%;
     --gold: 45 100% 55%;
     --gold-foreground: 45 100% 8%;
     --shadow-xs: 0 1px 2px hsl(0 0% 0% / 0.3);
@@ -151,6 +153,17 @@
     --shadow-glow-primary: 0 0 30px hsl(var(--primary) / 0.25);
     --shadow-glow-secondary: 0 0 30px hsl(var(--secondary) / 0.25);
     --shadow-glow-success: 0 0 30px hsl(var(--success) / 0.25);
+    /* Variante de texto do laranja de marca: 6,72:1 sobre --background e 6,26:1 sobre --card. */
+    --link: 24 90% 53%;
+  }
+
+  /* Links em texto corrido: o laranja de marca sobre o fundo escuro fica em 3,79:1
+     (2,4:1 sobre superfícies elevadas), então no escuro o texto do link usa --link. */
+  a:not([class*="bg-"]):not([class*="text-"]):not([class*="border-"]):not([class*="button"]) {
+    color: hsl(var(--link));
+  }
+  .dark a:not([class*="bg-"]):not([class*="text-"]):not([class*="border-"]):not([class*="button"]) {
+    color: hsl(var(--link));
   }
 }
 

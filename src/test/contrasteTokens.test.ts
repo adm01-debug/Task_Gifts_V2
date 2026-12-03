@@ -36,19 +36,29 @@ describe("contraste dos tokens de cor (WCAG 2.2 AA)", () => {
     expect(getContrastRatio(claro.primary, claro.card)).toBeGreaterThanOrEqual(4.5);
   });
 
-  it("tema escuro: botão primário usa texto da cor de background e tem 4,5:1", () => {
-    expect(getContrastRatio(escuro.background, escuro.primary)).toBeGreaterThanOrEqual(4.5);
+  it("tema escuro: botão primário tem 4,5:1 entre o texto e o fundo", () => {
+    expect(getContrastRatio(escuro["primary-foreground"], escuro.primary)).toBeGreaterThanOrEqual(4.5);
   });
 
-  it("tema escuro: os três stops do gradiente hero passam com texto escuro", () => {
+  it("tema escuro: os três stops do gradiente hero passam com o texto do botão", () => {
     for (const stop of ["primary", "accent", "secondary"] as const) {
-      expect(getContrastRatio(escuro.background, escuro[stop])).toBeGreaterThanOrEqual(4.5);
+      expect(getContrastRatio(escuro["primary-foreground"], escuro[stop])).toBeGreaterThanOrEqual(4.5);
     }
   });
 
-  it("tema escuro: text-primary (links) tem 4,5:1 sobre background e card", () => {
-    expect(getContrastRatio(escuro.primary, escuro.background)).toBeGreaterThanOrEqual(4.5);
-    expect(getContrastRatio(escuro.primary, escuro.card)).toBeGreaterThanOrEqual(4.5);
+  it("botão primário e hero não trocam a cor do texto por tema (a superfície deixou de ser clara)", () => {
+    const botao = readFileSync(resolve(__dirname, "../components/ui/button.tsx"), "utf8");
+    expect(botao).not.toMatch(/bg-primary[^"]*dark:text-background/);
+    expect(botao).not.toMatch(/text-white dark:text-background/);
+  });
+
+  it("tema escuro: o texto de link usa --link, 4,5:1 sobre background e card", () => {
+    expect(escuro.link).toBeDefined();
+    expect(claro.link).toBeDefined();
+    expect(getContrastRatio(escuro.link, escuro.background)).toBeGreaterThanOrEqual(4.5);
+    expect(getContrastRatio(escuro.link, escuro.card)).toBeGreaterThanOrEqual(4.5);
+    expect(getContrastRatio(claro.link, claro.background)).toBeGreaterThanOrEqual(4.5);
+    expect(css).toMatch(/\.dark a:not\(\[class\*="bg-"\]\)[^{]*\{\s*color: hsl\(var\(--link\)\);/);
   });
 
   it("texto do botão de sucesso tem 4,5:1 nos dois temas", () => {

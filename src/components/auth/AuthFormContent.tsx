@@ -176,7 +176,7 @@ export function AuthFormContent({
         type="submit"
         disabled={loading || (view === "login" && isLocked)}
         className="w-full h-12 text-base"
-        variant="hero"
+        variant="default"
       >
         {loading ? (
           <Loader2 className="w-5 h-5 animate-spin" />
