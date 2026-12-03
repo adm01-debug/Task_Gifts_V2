@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "58d4f7a7c484ffe3a7b1e6694ddecc1cd9504e63",
+  "commit": "d061b8deaaf43b3eee934f39e6223f2223826391",
   "branch": "main",
-  "data_commit": "2026-12-03T20:16:15-03:00",
+  "data_commit": "2026-12-03T20:26:33-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "d061b8d",
+    "data": "2026-12-03",
+    "assunto": "fix(liga): prazo do ciclo calculado e barra da loja sem dado falso (#317)"
+   },
    {
     "sha": "58d4f7a",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "925f108",
     "data": "2026-12-02",
     "assunto": "fix(mobile): tabela, abas, toast e sheet que estouram a tela do celular (#293)"
-   },
-   {
-    "sha": "d05c171",
-    "data": "2026-12-02",
-    "assunto": "feat(missoes): resgate pela RPC condicional, com fallback até a migration subir (#292)"
    }
   ],
-  "arquivos_mudados_7d": 253,
+  "arquivos_mudados_7d": 258,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 271
+    "commits": 272
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1695,
-  "arquivos_codigo": 1244,
-  "linhas_codigo": 244391,
+  "arquivos_total": 1698,
+  "arquivos_codigo": 1247,
+  "linhas_codigo": 244535,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 327,
   "cron_jobs": 41,
-  "testes": 208,
+  "testes": 209,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 61
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 474,
-   "linhas": 81551
+   "linhas": 81568
   },
   "src/constants": {
    "arquivos": 1,
@@ -419,8 +419,8 @@
    "linhas": 13141
   },
   "src/lib": {
-   "arquivos": 112,
-   "linhas": 22578
+   "arquivos": 114,
+   "linhas": 22647
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25124
+   "linhas": 25127
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 169,
-   "linhas": 27363
+   "arquivos": 170,
+   "linhas": 27418
   },
   "src/tests": {
    "arquivos": 17,

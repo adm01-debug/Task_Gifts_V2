@@ -458,7 +458,8 @@
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useLeagues.ts",
-   "src/hooks/useSoundEffects.tsx"
+   "src/hooks/useSoundEffects.tsx",
+   "src/lib/semanaLiga.ts"
   ],
   "src/components/LiveLeaderboard.tsx": [
    "src/components/ui/badge.tsx",
@@ -4118,6 +4119,9 @@
   "src/lib/goalBetting.ts": [
    "src/lib/predictionAdmin.ts"
   ],
+  "src/lib/ligaBarra.ts": [
+   "src/services/leaguesService.ts"
+  ],
   "src/lib/luckyWheelAudit.ts": [
    "src/lib/luckyWheelOdds.ts"
   ],
@@ -4162,6 +4166,9 @@
    "src/integrations/supabase/client.ts",
    "src/lib/edgeAvailability.ts",
    "src/lib/edgeErrors.ts"
+  ],
+  "src/lib/semanaLiga.ts": [
+   "src/lib/diaLocal.ts"
   ],
   "src/lib/sequenceProcedureStatsExport.ts": [
    "src/lib/sequenceProcedureStats.ts"
@@ -4828,6 +4835,7 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/use-mobile.tsx",
    "src/hooks/useLeagues.ts",
+   "src/lib/ligaBarra.ts",
    "src/services/leaguesService.ts"
   ],
   "src/pages/LearningTrails.tsx": [

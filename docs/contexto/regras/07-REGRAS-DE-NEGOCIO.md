@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `58d4f7a7c4` · branch `main` · 2026-12-03 23:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d061b8deaa` · branch `main` · 2026-12-03 23:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2785,6 +2785,7 @@ _nenhum item encontrado_
 | `* 100% concentra toda a gratificação num evento raro; a maior parte dos` | `src/lib/cardSetRewards.ts` |
 | `/** Sugestões rápidas de aposta (25%, 50%, 100% do teto), sem duplicatas. */` | `src/lib/dailyWager.ts` |
 | `const raw = [Math.floor(max * 0.25), Math.floor(max * 0.5), max];` | `src/lib/dailyWager.ts` |
+| `* bateu, então a barra saturaria em 100% (e Bronze tem 0, o que dá NaN). A meta` | `src/lib/ligaBarra.ts` |
 | `* Este módulo é 100% determinístico e não toca o banco: o registro da trilha é` | `src/lib/luckyWheelAudit.ts` |
 | `base * 0.5,` | `src/lib/luckyWheelBudgetWhatIf.ts` |
 | `base * 0.75,` | `src/lib/luckyWheelBudgetWhatIf.ts` |
@@ -3201,6 +3202,7 @@ _nenhum item encontrado_
 | `const staleBefore = nowTs - STALE_DEVICE_DAYS * 24 * 60 * 60 * 1000;` | `src/lib/pushDevices.ts` |
 | `const DAY_MS = 24 * 60 * 60 * 1000;` | `src/lib/pushOutbox.ts` |
 | `const SAO_PAULO_OFFSET_MS = -3 * 60 * 60 * 1000;` | `src/lib/pushOutbox.ts` |
+| `return new Date(inicio.getTime() + 7 * 24 * 60 * 60 * 1000);` | `src/lib/semanaLiga.ts` |
 | `case "1h": return new Date(now.getTime() - 60 * 60 * 1000).toISOString();` | `src/pages/AdminTelemetria.tsx` |
 | `case "24h": return new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString();` | `src/pages/AdminTelemetria.tsx` |
 | `case "6h": return new Date(now.getTime() - 6 * 60 * 60 * 1000).toISOString();` | `src/pages/AdminTelemetria.tsx` |
@@ -3736,7 +3738,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2338 testes em 193 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2346 testes em 194 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3852,6 +3854,7 @@ _nenhum item encontrado_
 | `src/test/exportReports.test.ts` | 8 | exportReports · gera CSV com cabeçalho, título das seções e colunas declaradas · formata percentual e marca valores ausentes com - · infere colunas da primeira linha quando não declaradas … |
 | `src/test/loggingRedacao.test.ts` | 8 | logger: redação de PII e envio ao Sentry · não guarda e-mail, senha nem token no buffer em memória · reporta o erro ao Sentry com o contexto como tag · envolve mensagem sem Error num Error, para o Sentry ter stack … |
 | `src/test/luckyWheelPayoutTrendCsv.simulation.test.ts` | 8 | buildPayoutTrendCsv — simulação massiva · mantém uma linha por dia da janela em 200 cenários aleatórios · nunca emite quebras de linha extras dentro das células · neutraliza tentativas de CSV injection no rótulo do período … |
+| `src/test/semanaLiga.test.ts` | 8 | semanaLiga · o ciclo fecha 7 dias depois de week_start (segunda 00:00 em SP) · esconde o prazo quando week_start vem nulo ou inválido · formata dias, horas e minutos e zera no fim … |
 | `src/test/boardStatsExport.simulation.test.ts` | 7 | boardStatsExport — invariantes · mantém cabeçalho estável e uma linha por desafio · neutraliza CSV injection e escapa aspas/vírgulas/quebras · não quebra com payload vazio, nulo ou corrompido … |
 | `src/test/bossDepartmentComparison.simulation.test.ts` | 7 | compareDepartments — simulação massiva · mantém invariantes em 800 cenários · normaliza janela invertida · agrupa batalhas sem departamento em bucket explícito … |
 | `src/test/cardPackNotifications.simulation.test.ts` | 7 | notificação de pacote de cartas · gera payload válido para toda origem e tamanho 1..20 (120 cenários) · chave de dedupe é única por pacote (1000 cenários) · mesmo pacote sempre produz a mesma chave (determinismo) … |
@@ -3994,6 +3997,7 @@ _nenhum item encontrado_
 | Limit to 5 trails | `src/components/AICoachDialog.tsx` |
 | CustomTooltip must be a simple function (not a component receiving refs) | `src/components/CompetencyRadar.tsx` |
 | Fail open: indisponibilidade do verificador não pode travar o acesso. | `src/components/IpAccessGuard.tsx` |
+| O prazo do ciclo vem de `week_start` (segunda 00:00 em São Paulo) e o | `src/components/LeagueCard.tsx` |
 | Campo de hora vazio nao pode virar `:00` no banco: o tipo `time` recusa e o | `src/components/NotificationQuietHoursCard.tsx` |
 | outra aba, criando a linha depois que este card carregou — não pode perder nada. | `src/components/PushNotificationGlobalToggle.tsx` |
 | Somente os canais que estes lembretes realmente usam. Os dois tipos chamam | `src/components/SurveyNotificationPreferences.tsx` |
@@ -4175,6 +4179,7 @@ _nenhum item encontrado_
 | * `invokeEdge` + tratamento canônico de erro + retry apenas em falhas | `src/lib/requestId.ts` |
 | limit só piora o problema que o originou. | `src/lib/requestId.ts` |
 | de negócio vindo do handler (assinatura/recurso inexistente) desabilitava | `src/lib/requestId.ts` |
+| texto em vez de mostrar prazo inventado. | `src/lib/semanaLiga.ts` |
 | (SECURITY DEFINER). Aqui apenas (a) embaralhamos as etapas de forma | `src/lib/sequenceGame.ts` |
 | Usado no cliente apenas para variar a disposição entre tentativas. | `src/lib/sequenceGame.ts` |
 | * Espelha a validação da RPC: mesma cardinalidade, sem repetição, sem intruso. */ | `src/lib/sequenceGame.ts` |
@@ -4288,6 +4293,4 @@ _nenhum item encontrado_
 | * Restrição adicional de origem; vazio significa "apenas o rpId manda". */ | `supabase/functions/_shared/webauthn.ts` |
 | webhook é aceito sem nenhuma autenticação. Validação de autenticidade nunca | `supabase/functions/_shared/webhookSecurity.ts` |
 | Indisponibilidade do controle não deve derrubar o webhook: seguimos | `supabase/functions/_shared/webhookSecurity.ts` |
-| O histórico vem de `ai_coach_messages.content` (TEXT, sem limite): uma resposta longa do | `supabase/functions/_shared/contracts/ai-coach.ts` |
-| modelo passaria do limite e derrubaria o chat inteiro com 422 na mensagem seguinte. | `supabase/functions/_shared/contracts/ai-coach.ts` |
-| … +32 linhas — lista completa em `context.json` | |
+| … +34 linhas — lista completa em `context.json` | |

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "58d4f7a7c484ffe3a7b1e6694ddecc1cd9504e63",
+  "sha": "d061b8deaaf43b3eee934f39e6223f2223826391",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-03 23:17 UTC",
-  "files_total": 1705,
-  "code_files": 1589,
-  "code_lines": 291135
+  "generated_at": "2026-12-03 23:29 UTC",
+  "files_total": 1708,
+  "code_files": 1592,
+  "code_lines": 291279
  },
  "version": "1.3.2",
- "facts_hash": "8404ed01bdf80ded",
+ "facts_hash": "64c55c05a76843a4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,7 +201,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 620,
+   ".ts": 623,
    ".tsx": 596,
    ".sql": 339,
    ".mjs": 25,
@@ -49621,7 +49621,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 195
+    "deps_count": 196
    },
    {
     "path": "",
@@ -49635,7 +49635,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 58
+    "deps_count": 61
    },
    {
     "path": "",
@@ -55055,7 +55055,7 @@
   {
    "module": "src/components",
    "files": 474,
-   "lines": 81551,
+   "lines": 81568,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55495,8 +55495,8 @@
   },
   {
    "module": "src/lib",
-   "files": 112,
-   "lines": 22578,
+   "files": 114,
+   "lines": 22647,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -55626,6 +55626,7 @@
     "src/lib/goalBetUrlState.ts",
     "src/lib/goalBetting.ts",
     "src/lib/levels.ts",
+    "src/lib/ligaBarra.ts",
     "src/lib/lightningQuizScoring.ts",
     "src/lib/luckyWheelAudit.ts",
     "src/lib/luckyWheelBudget.ts",
@@ -55644,14 +55645,13 @@
     "src/lib/nr1Export.ts",
     "src/lib/opinionChannel.ts",
     "src/lib/pendingTwoFactor.ts",
-    "src/lib/playerResume.ts",
-    "src/lib/predictionAdmin.ts"
+    "src/lib/playerResume.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25124,
+   "lines": 25127,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56214,8 +56214,8 @@
   },
   {
    "module": "src/test",
-   "files": 169,
-   "lines": 27363,
+   "files": 170,
+   "lines": 27418,
    "tables": [
     "kudos",
     "profiles"
@@ -65669,6 +65669,10 @@
     "text": "Fail open: indisponibilidade do verificador não pode travar o acesso."
    },
    {
+    "file": "src/components/LeagueCard.tsx",
+    "text": "O prazo do ciclo vem de `week_start` (segunda 00:00 em São Paulo) e o"
+   },
+   {
     "file": "src/components/NotificationQuietHoursCard.tsx",
     "text": "Campo de hora vazio nao pode virar `:00` no banco: o tipo `time` recusa e o"
    },
@@ -66391,6 +66395,10 @@
    {
     "file": "src/lib/requestId.ts",
     "text": "de negócio vindo do handler (assinatura/recurso inexistente) desabilitava"
+   },
+   {
+    "file": "src/lib/semanaLiga.ts",
+    "text": "texto em vez de mostrar prazo inventado."
    },
    {
     "file": "src/lib/sequenceGame.ts",
@@ -87135,6 +87143,10 @@
     "line": "const SAO_PAULO_OFFSET_MS = -3 * 60 * 60 * 1000;"
    },
    {
+    "file": "src/lib/semanaLiga.ts",
+    "line": "return new Date(inicio.getTime() + 7 * 24 * 60 * 60 * 1000);"
+   },
+   {
     "file": "src/pages/AdminTelemetria.tsx",
     "line": "case \"1h\": return new Date(now.getTime() - 60 * 60 * 1000).toISOString();"
    },
@@ -88279,6 +88291,10 @@
    {
     "file": "src/lib/dailyWager.ts",
     "line": "const raw = [Math.floor(max * 0.25), Math.floor(max * 0.5), max];"
+   },
+   {
+    "file": "src/lib/ligaBarra.ts",
+    "line": "* bateu, então a barra saturaria em 100% (e Bronze tem 0, o que dá NaN). A meta"
    },
    {
     "file": "src/lib/luckyWheelAudit.ts",
@@ -95089,6 +95105,38 @@
    {
     "file": "src/test/scratchCardOdds.simulation.test.ts",
     "name": "nunca retorna índice fora do intervalo, mesmo com pesos zerados"
+   },
+   {
+    "file": "src/test/semanaLiga.test.ts",
+    "name": "semanaLiga"
+   },
+   {
+    "file": "src/test/semanaLiga.test.ts",
+    "name": "o ciclo fecha 7 dias depois de week_start (segunda 00:00 em SP)"
+   },
+   {
+    "file": "src/test/semanaLiga.test.ts",
+    "name": "esconde o prazo quando week_start vem nulo ou inválido"
+   },
+   {
+    "file": "src/test/semanaLiga.test.ts",
+    "name": "formata dias, horas e minutos e zera no fim"
+   },
+   {
+    "file": "src/test/semanaLiga.test.ts",
+    "name": "barra do histórico da liga"
+   },
+   {
+    "file": "src/test/semanaLiga.test.ts",
+    "name": "usa a meta da liga de cima"
+   },
+   {
+    "file": "src/test/semanaLiga.test.ts",
+    "name": "Bronze com 0 XP rende barra vazia, nunca NaN"
+   },
+   {
+    "file": "src/test/semanaLiga.test.ts",
+    "name": "tier mais alto compara com o melhor ciclo do histórico"
    },
    {
     "file": "src/test/sentryPrivacy.test.ts",
@@ -133016,7 +133064,7 @@
   },
   "src/components/LeagueCard.tsx": {
    "path": "src/components/LeagueCard.tsx",
-   "lines": 330,
+   "lines": 347,
    "exports": [
     "const LeagueCard"
    ],
@@ -133026,6 +133074,9 @@
      "value": "spring",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "O prazo do ciclo vem de `week_start` (segunda 00:00 em São Paulo) e o"
    ],
    "percents": [
     "transition={{ delay: index * 0.03 }}"
@@ -145678,6 +145729,17 @@
    ],
    "doc": "Curva de nível única do front. A fonte da verdade é o servidor: `economy_credit` grava `level = GREATEST(level, floor((xp + ganho) / 1000) + 1)` e nunca rebaixa o nível. O front só precisa saber em que ponto do nível atual o usuário está."
   },
+  "src/lib/ligaBarra.ts": {
+   "path": "src/lib/ligaBarra.ts",
+   "lines": 28,
+   "exports": [
+    "function metaDoCiclo",
+    "function percentoDoCiclo"
+   ],
+   "percents": [
+    "* bateu, então a barra saturaria em 100% (e Bronze tem 0, o que dá NaN). A meta"
+   ]
+  },
   "src/lib/lightningQuizScoring.ts": {
    "path": "src/lib/lightningQuizScoring.ts",
    "lines": 83,
@@ -147306,6 +147368,21 @@
     "function getRunbook"
    ],
    "doc": "Automated runbooks per alert type. Linked from /admin/burn-rate and /admin/error-budget."
+  },
+  "src/lib/semanaLiga.ts": {
+   "path": "src/lib/semanaLiga.ts",
+   "lines": 41,
+   "exports": [
+    "function fimDaSemanaDaLiga",
+    "function tempoAteFimDaSemana",
+    "function semanaLocal"
+   ],
+   "rule_comments": [
+    "texto em vez de mostrar prazo inventado."
+   ],
+   "temporal": [
+    "return new Date(inicio.getTime() + 7 * 24 * 60 * 60 * 1000);"
+   ]
   },
   "src/lib/sentryPrivacidade.ts": {
    "path": "src/lib/sentryPrivacidade.ts",
@@ -149432,7 +149509,7 @@
   },
   "src/pages/Leagues.tsx": {
    "path": "src/pages/Leagues.tsx",
-   "lines": 197,
+   "lines": 198,
    "percents": [
     "transition={{ delay: 0.4 + i * 0.1 }}"
    ]
@@ -150384,7 +150461,7 @@
   },
   "src/pages/Shop.tsx": {
    "path": "src/pages/Shop.tsx",
-   "lines": 279,
+   "lines": 281,
    "exports": [
     "function Shop"
    ],
@@ -162052,6 +162129,21 @@
     "nunca retorna índice fora do intervalo, mesmo com pesos zerados"
    ]
   },
+  "src/test/semanaLiga.test.ts": {
+   "path": "src/test/semanaLiga.test.ts",
+   "lines": 55,
+   "is_test": true,
+   "tests": [
+    "semanaLiga",
+    "o ciclo fecha 7 dias depois de week_start (segunda 00:00 em SP)",
+    "esconde o prazo quando week_start vem nulo ou inválido",
+    "formata dias, horas e minutos e zera no fim",
+    "barra do histórico da liga",
+    "usa a meta da liga de cima",
+    "Bronze com 0 XP rende barra vazia, nunca NaN",
+    "tier mais alto compara com o melhor ciclo do histórico"
+   ]
+  },
   "src/test/sentryPrivacy.test.ts": {
    "path": "src/test/sentryPrivacy.test.ts",
    "lines": 14,
@@ -168335,10 +168427,24 @@
   }
  },
  "git": {
-  "sha": "58d4f7a7c484ffe3a7b1e6694ddecc1cd9504e63",
+  "sha": "d061b8deaaf43b3eee934f39e6223f2223826391",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "d061b8d",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(liga): prazo do ciclo calculado e barra da loja sem dado falso (#317)",
+    "files": [
+     "src/components/LeagueCard.tsx",
+     "src/lib/ligaBarra.ts",
+     "src/lib/semanaLiga.ts",
+     "src/pages/Leagues.tsx",
+     "src/pages/Shop.tsx",
+     "src/test/semanaLiga.test.ts"
+    ]
+   },
    {
     "sha": "58d4f7a",
     "date": "2026-12-03",
@@ -168662,22 +168768,16 @@
      "playwright.config.ts",
      "test-results/.last-run.json"
     ]
-   },
-   {
-    "sha": "e01d3e0",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "perf(dashboard): fundo sem blur animado infinito e grid.svg que faltava (#287)",
-    "files": [
-     "public/grid.svg",
-     "src/pages/Index.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/services/shopService.ts",
     3
+   ],
+   [
+    "src/pages/Shop.tsx",
+    2
    ],
    [
     "src/hooks/useShop.ts",
@@ -168720,6 +168820,26 @@
     2
    ],
    [
+    "src/components/LeagueCard.tsx",
+    1
+   ],
+   [
+    "src/lib/ligaBarra.ts",
+    1
+   ],
+   [
+    "src/lib/semanaLiga.ts",
+    1
+   ],
+   [
+    "src/pages/Leagues.tsx",
+    1
+   ],
+   [
+    "src/test/semanaLiga.test.ts",
+    1
+   ],
+   [
     "src/components/shop-admin/PurchasesManager.tsx",
     1
    ],
@@ -168729,30 +168849,6 @@
    ],
    [
     "src/components/manager/ManagerComponents.tsx",
-    1
-   ],
-   [
-    "src/components/sidebar/SidebarUserStats.tsx",
-    1
-   ],
-   [
-    "src/lib/levels.ts",
-    1
-   ],
-   [
-    "src/pages/ManagerDashboard.tsx",
-    1
-   ],
-   [
-    "src/pages/Profile.tsx",
-    1
-   ],
-   [
-    "src/services/questsService.ts",
-    1
-   ],
-   [
-    "src/test/levels.test.ts",
     1
    ]
   ]

@@ -3339,7 +3339,7 @@
     "LeagueCard"
    ],
    "export_default": null,
-   "linhas": 330,
+   "linhas": 347,
    "dominio": "components",
    "hooks_locais": [
     "useLeagues",
@@ -8333,7 +8333,7 @@
     "Leagues"
    ],
    "export_default": "Leagues",
-   "linhas": 197,
+   "linhas": 198,
    "dominio": "pages",
    "hooks_locais": [
     "useIsMobile",
@@ -9009,7 +9009,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 279,
+   "linhas": 281,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

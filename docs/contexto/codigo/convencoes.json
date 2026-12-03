@@ -17,12 +17,12 @@
    "src/contexts (4)"
   ],
   "servicos_logica": [
-   "src/lib (112)",
+   "src/lib (114)",
    "src/services (101)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (188)",
+   "co-localizado (*.test) (189)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(liga): prazo do ciclo calculado e barra da loja sem dado falso (#317)",
    "fix(loja): pedido esperando 2ª aprovação aparece no painel admin (#316)",
    "fix(nivel): curva de XP igual à do servidor e quest creditada não repete efeito (#315)",
    "fix(migrations): ponto no servidor nao divide a versao com a migration da loja (#314)",
-   "security(loja): preço e estoque decididos só no servidor (#309)",
-   "fix(ponto): pontualidade, fuso e streak decididos no servidor (#312)"
+   "security(loja): preço e estoque decididos só no servidor (#309)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

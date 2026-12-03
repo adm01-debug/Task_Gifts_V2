@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 208,
+ "total": 209,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 199
+  "unit": 200
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 188
+   "arquivos": 189
   },
   {
    "padrao": "outro",
@@ -1385,6 +1385,17 @@
    "casos": 5
   },
   {
+   "arquivo": "src/test/semanaLiga.test.ts",
+   "tipo": "unit",
+   "linhas": 55,
+   "testa": [
+    "src/lib/ligaBarra.ts",
+    "src/lib/semanaLiga.ts",
+    "src/services/leaguesService.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/test/sentryPrivacy.test.ts",
    "tipo": "unit",
    "linhas": 14,
@@ -2047,6 +2058,7 @@
   "src/lib/goalBetUrlState.ts": 1,
   "src/lib/goalBetting.ts": 2,
   "src/lib/levels.ts": 1,
+  "src/lib/ligaBarra.ts": 1,
   "src/lib/lightningQuizScoring.ts": 1,
   "src/lib/luckyWheelAudit.ts": 1,
   "src/lib/luckyWheelBudget.ts": 1,
@@ -2078,6 +2090,7 @@
   "src/lib/redirecionamentoSeguro.ts": 1,
   "src/lib/requestId.ts": 1,
   "src/lib/runbooks.ts": 1,
+  "src/lib/semanaLiga.ts": 1,
   "src/lib/sentryPrivacidade.ts": 1,
   "src/lib/sequenceGame.ts": 1,
   "src/lib/sequenceProcedureAuthoring.ts": 1,
@@ -2118,7 +2131,7 @@
   "src/services/enpsService.ts": 1,
   "src/services/feedbackService.ts": 2,
   "src/services/kudosService.ts": 1,
-  "src/services/leaguesService.ts": 1,
+  "src/services/leaguesService.ts": 2,
   "src/services/loggingService.ts": 2,
   "src/services/mentorshipService.ts": 1,
   "src/services/missionsService.ts": 1,
