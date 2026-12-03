@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-03 20:27 UTC
+
+- **functions** adicionado (2): `public.attendance_check_in()`, `public.attendance_check_out()`
+- **functions** alterado (2): `public.purchase_shop_reward(p_reward_id uuid, p_quantity integer)`, `public.spend_coins(p_user_id uuid, p_amount integer)`
+- **grants** alterado (2): `public.attendance_records:authenticated`, `public.attendance_streaks:authenticated`
+- **lints** removido (2): `policy_auth_fn_not_wrapped:public.attendance_records.Users can insert own attendance`, `policy_auth_fn_not_wrapped:public.attendance_streaks.Users can manage own streaks`
+- **migrations** adicionado (1): `20261232040000_ponto_decidido_no_servidor`
+- **policies (RLS)** removido (2): `public.attendance_records.Users can insert own attendance`, `public.attendance_streaks.Users can manage own streaks`
+
 ## 2026-12-03 17:57 UTC
 
 - **colunas** adicionado (8): `copilot.plan_status.note`, `copilot.plan_status.plan`, `copilot.plan_status.pr`, `copilot.plan_status.priority`, `copilot.plan_status.stage`, `copilot.plan_status.status`, `copilot.plan_status.title`, `copilot.plan_status.updated_at`

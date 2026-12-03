@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `51f4717336` · branch `main` · 2026-12-03 20:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e87024f27e` · branch `main` · 2026-12-03 20:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -207,7 +207,7 @@
 | `sequence_steps` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `session_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `shop_promotions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `shop_purchases` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
+| `shop_purchases` | Compras da loja. Só a função purchase_shop_reward (SECURITY DEFINER) escreve; o cliente não insere/edita/apaga. | 18 colunas | migration |
 | `shop_rewards` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `sla_targets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `task_penalties` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -423,7 +423,7 @@ _nenhum item encontrado_
 - `wager_integrity_review_events.previous_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 239/242 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
+- 238/242 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

@@ -51876,6 +51876,92 @@
       {
         "args": "",
         "callers": {
+          "code": [
+            {
+              "file": "scripts/db-tests/ponto-no-servidor.sql",
+              "hits": 5
+            },
+            {
+              "file": "src/services/attendanceService.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 3,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Bate o ponto com horário do servidor no fuso de São Paulo, calcula pontualidade/atraso e atualiza o streak. Uma batida por dia por usuário.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "5378803595ab6b63",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "attendance_check_in",
+        "owner": "postgres",
+        "returns": "TABLE(record_id uuid, check_in timestamp with time zone, is_punctual boolean, late_minutes integer, current_streak integer, streak_updated boolean, streak_milestone_reached boolean)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/db-tests/ponto-no-servidor.sql",
+              "hits": 1
+            },
+            {
+              "file": "src/services/attendanceService.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 3,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Fecha a batida de ponto do dia local (America/Sao_Paulo) do usuário da sessão.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "51e591fd3923f126",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "attendance_check_out",
+        "owner": "postgres",
+        "returns": "attendance_records",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
           "code": [],
           "code_total_files": 0,
           "cron": [],
@@ -59226,9 +59312,13 @@
             {
               "file": "src/services/shopService.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261232040000_compra_da_loja_so_pelo_servidor.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -61030,15 +61120,11 @@
               "hits": 1
             },
             {
-              "file": "src/services/shopService.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261232000000_compra_da_loja_atomica.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -63299,7 +63385,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "REFERENCES, SELECT, TRIGGER, TRUNCATE",
           "schema": "public",
           "table": "attendance_records"
         },
@@ -63329,7 +63415,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "REFERENCES, SELECT, TRIGGER, TRUNCATE",
           "schema": "public",
           "table": "attendance_streaks"
         },
@@ -77802,12 +77888,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.attendance_records.Users can insert own attendance",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.attendance_records.Users can view own attendance",
         "severity": "BAIXA"
       },
@@ -77821,12 +77901,6 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.attendance_streaks.Managers can view all streaks",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.attendance_streaks.Users can manage own streaks",
         "severity": "BAIXA"
       },
       {
@@ -82311,6 +82385,12 @@
         "name": "progresso_de_trilha_no_servidor",
         "statements": null,
         "version": "20261232030000"
+      },
+      {
+        "name": "ponto_decidido_no_servidor",
+        "statements": 15,
+        "statements_sha": "64c902f320d726d5",
+        "version": "20261232040000"
       }
     ],
     "policies": [
@@ -82711,18 +82791,6 @@
         "with_check": null
       },
       {
-        "cmd": "INSERT",
-        "name": "Users can insert own attendance",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "attendance_records",
-        "using": null,
-        "with_check": "(auth.uid() = user_id)"
-      },
-      {
         "cmd": "SELECT",
         "name": "Users can view own attendance",
         "permissive": "PERMISSIVE",
@@ -82768,18 +82836,6 @@
         "schema": "public",
         "table": "attendance_streaks",
         "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
-        "with_check": null
-      },
-      {
-        "cmd": "ALL",
-        "name": "Users can manage own streaks",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "attendance_streaks",
-        "using": "(auth.uid() = user_id)",
         "with_check": null
       },
       {

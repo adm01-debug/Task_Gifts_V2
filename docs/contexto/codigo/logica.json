@@ -7123,7 +7123,7 @@
     "shopService"
    ],
    "export_default": null,
-   "linhas": 553,
+   "linhas": 494,
    "tabelas": [
     "shop_promotions",
     "shop_purchases",
@@ -7131,8 +7131,7 @@
    ],
    "rpcs": [
     "admin_profile_directory",
-    "purchase_shop_reward",
-    "spend_coins"
+    "purchase_shop_reward"
    ],
    "edges": [],
    "env": [],

@@ -3113,7 +3113,7 @@
     "FlashSalesBanner"
    ],
    "export_default": null,
-   "linhas": 232,
+   "linhas": 241,
    "dominio": "components",
    "hooks_locais": [
     "useActivePromotions"
@@ -9009,7 +9009,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 280,
+   "linhas": 279,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "51f471733636398c74c8694a3e72d88c43a2890f",
+  "commit": "e87024f27e98a0bb89e0cf70aedbbf412314384d",
   "branch": "main",
-  "data_commit": "2026-12-03T17:07:01-03:00",
+  "data_commit": "2026-12-03T17:26:27-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "e87024f",
+    "data": "2026-12-03",
+    "assunto": "security(loja): preço e estoque decididos só no servidor (#309)"
+   },
    {
     "sha": "51f4717",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "153d189",
     "data": "2026-12-02",
     "assunto": "feat(db): progresso de trilha calculado no banco, não aceito do cliente (#289)"
-   },
-   {
-    "sha": "b19293f",
-    "data": "2026-12-02",
-    "assunto": "ci(e2e): rodar o build no CI e o E2E contra o bundle de produção (#288)"
    }
   ],
-  "arquivos_mudados_7d": 253,
+  "arquivos_mudados_7d": 256,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -172,6 +172,10 @@
     "mudancas": 13
    },
    {
+    "pasta": "src/tests/unit",
+    "mudancas": 13
+   },
+   {
     "pasta": "AGENTS.md",
     "mudancas": 12
    },
@@ -181,10 +185,6 @@
    },
    {
     "pasta": "scripts/db-audit/README.md",
-    "mudancas": 12
-   },
-   {
-    "pasta": "src/tests/unit",
     "mudancas": 12
    },
    {
@@ -254,7 +254,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "scripts/db-audit/check-migration-drift.mjs",
+    "mudancas": 8
+   },
+   {
     "arquivo": "scripts/db-audit/consultar-sql.mjs",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "scripts/db-audit/migration-baseline.json",
     "mudancas": 8
    },
    {
@@ -274,24 +282,16 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/db-audit/check-migration-drift.mjs",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "scripts/db-audit/migration-baseline.json",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/Auth.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/services/shopService.ts",
     "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/_shared/contracts/_fixtures/index.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": "src/services/shopService.ts",
-    "mudancas": 6
    },
    {
     "arquivo": "supabase/functions/_shared/contracts/index.ts",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 267
+    "commits": 268
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1691,
+  "arquivos_total": 1692,
   "arquivos_codigo": 1241,
-  "linhas_codigo": 244326,
+  "linhas_codigo": 244275,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 157,
   "edge_functions": 22,
   "tabelas": 241,
-  "migrations": 326,
+  "migrations": 327,
   "cron_jobs": 41,
   "testes": 206,
   "workflows": 7,
@@ -360,11 +360,11 @@
   },
   "scripts/ci": {
    "arquivos": 11,
-   "linhas": 1777
+   "linhas": 1786
   },
   "scripts/db-audit": {
    "arquivos": 3,
-   "linhas": 1101
+   "linhas": 1108
   },
   "scripts/graphify-local.mjs": {
    "arquivos": 1,
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 474,
-   "linhas": 81534
+   "linhas": 81543
   },
   "src/constants": {
    "arquivos": 1,
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 131,
-   "linhas": 15091
+   "linhas": 15094
   },
   "src/i18n": {
    "arquivos": 1,
@@ -428,11 +428,11 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25124
+   "linhas": 25123
   },
   "src/services": {
    "arquivos": 101,
-   "linhas": 23049
+   "linhas": 22990
   },
   "src/stories": {
    "arquivos": 29,
@@ -440,11 +440,11 @@
   },
   "src/test": {
    "arquivos": 167,
-   "linhas": 27225
+   "linhas": 27227
   },
   "src/tests": {
    "arquivos": 17,
-   "linhas": 1478
+   "linhas": 1457
   },
   "src/types": {
    "arquivos": 2,
@@ -537,12 +537,12 @@
    "linhas": 751
   },
   {
-   "arquivo": "src/hooks/useSoundEffects.tsx",
-   "linhas": 705
+   "arquivo": "scripts/db-audit/check-migration-drift.mjs",
+   "linhas": 711
   },
   {
-   "arquivo": "scripts/db-audit/check-migration-drift.mjs",
-   "linhas": 704
+   "arquivo": "src/hooks/useSoundEffects.tsx",
+   "linhas": 705
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -569,25 +569,25 @@
    "linhas": 569
   },
   {
-   "arquivo": "src/services/shopService.ts",
-   "linhas": 553
-  },
-  {
    "arquivo": "src/lib/exportReports.ts",
    "linhas": 546
   },
   {
    "arquivo": "src/pages/TrailDetail.tsx",
    "linhas": 546
+  },
+  {
+   "arquivo": "src/components/admin/RolePermissionsManager.tsx",
+   "linhas": 544
   }
  ],
  "qualidade": {
-  "any": 84,
+  "any": 83,
   "console_log": 84,
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 2,
-  "arquivos_acima_500_linhas": 30
+  "arquivos_acima_500_linhas": 29
  },
  "todos": [
   {

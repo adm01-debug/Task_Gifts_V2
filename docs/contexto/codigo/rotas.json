@@ -479,7 +479,6 @@
     "increment_quests_completed",
     "increment_streak",
     "purchase_shop_reward",
-    "spend_coins",
     "verify_certificate"
    ],
    "edges": [
@@ -1041,7 +1040,6 @@
     "quiz_fifty_fifty",
     "reject_password_reset",
     "request_password_reset",
-    "spend_coins",
     "verify_certificate"
    ],
    "edges": [
@@ -9786,7 +9784,6 @@
     "place_auction_bid",
     "publish_auction",
     "purchase_shop_reward",
-    "spend_coins",
     "verify_certificate"
    ],
    "edges": [
@@ -10081,7 +10078,6 @@
     "place_auction_bid",
     "publish_auction",
     "purchase_shop_reward",
-    "spend_coins",
     "verify_certificate"
    ],
    "edges": [
@@ -10355,7 +10351,6 @@
     "increment_quests_completed",
     "increment_streak",
     "purchase_shop_reward",
-    "spend_coins",
     "verify_certificate"
    ],
    "edges": [
@@ -10629,7 +10624,6 @@
     "increment_streak",
     "purchase_shop_reward",
     "review_purchase",
-    "spend_coins",
     "verify_certificate"
    ],
    "edges": [

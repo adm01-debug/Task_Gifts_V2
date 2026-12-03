@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 326,
+ "migrations": 327,
  "seeds": [],
  "avisos": [
   "17 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -28269,12 +28269,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "Users can create purchases",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Users can view own purchases",
      "comando": "select",
      "para": "public",
@@ -34260,7 +34254,7 @@
   {
    "nome": "spend_coins",
    "definida": true,
-   "usada_em": 2
+   "usada_em": 1
   },
   {
    "nome": "spin_lucky_wheel",

@@ -52,11 +52,11 @@
   {
    "arquivo": "scripts/ci/check-migration-drift.unit.mjs",
    "tipo": "unit",
-   "linhas": 469,
+   "linhas": 478,
    "testa": [
     "scripts/db-audit/check-migration-drift.mjs"
    ],
-   "casos": 53
+   "casos": 55
   },
   {
    "arquivo": "scripts/ci/check-supabase-env.unit.mjs",
@@ -1432,11 +1432,11 @@
   {
    "arquivo": "src/test/shopPurchaseRpc.test.ts",
    "tipo": "unit",
-   "linhas": 91,
+   "linhas": 93,
    "testa": [
     "src/services/shopService.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/test/slaTargets.simulation.test.ts",
@@ -1841,7 +1841,7 @@
   {
    "arquivo": "src/tests/unit/shop.test.ts",
    "tipo": "unit",
-   "linhas": 122,
+   "linhas": 101,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/notificationsService.ts",

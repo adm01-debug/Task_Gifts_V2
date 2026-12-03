@@ -18,9 +18,9 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.announcement_reads](tables/public/announcement_reads.md) | table | sim | 2 | 4 | não |  |
 | [public.announcements](tables/public/announcements.md) | table | sim | 4 | 13 | não |  |
 | [public.api_request_logs](tables/public/api_request_logs.md) | table | sim | 1 | 11 | não |  |
-| [public.attendance_records](tables/public/attendance_records.md) | table | sim | 3 | 8 | não |  |
+| [public.attendance_records](tables/public/attendance_records.md) | table | sim | 2 | 8 | não |  |
 | [public.attendance_settings](tables/public/attendance_settings.md) | table | sim | 2 | 10 | não |  |
-| [public.attendance_streaks](tables/public/attendance_streaks.md) | table | sim | 3 | 7 | não |  |
+| [public.attendance_streaks](tables/public/attendance_streaks.md) | table | sim | 2 | 7 | não |  |
 | [public.auction_admin_events](tables/public/auction_admin_events.md) | table | sim | 1 | 6 | não |  |
 | [public.auction_bids](tables/public/auction_bids.md) | table | sim | 2 | 9 | não |  |
 | [public.auctions](tables/public/auctions.md) | table | sim | 2 | 17 | não |  |

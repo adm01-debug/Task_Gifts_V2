@@ -3870,7 +3870,7 @@
     "useUpdateReward",
     "useUserPurchases"
    ],
-   "linhas": 217,
+   "linhas": 220,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

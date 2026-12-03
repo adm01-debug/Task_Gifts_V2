@@ -38,12 +38,10 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.announcements | Managers can create announcements | INSERT | PERMISSIVE | public |  | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | public.api_request_logs | Admins can view API logs | SELECT | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.attendance_records | Managers can view team attendance | SELECT | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
-| public.attendance_records | Users can insert own attendance | INSERT | PERMISSIVE | public |  | `(auth.uid() = user_id)` |
 | public.attendance_records | Users can view own attendance | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.attendance_settings | Admins can manage settings | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.attendance_settings | Everyone can view settings | SELECT | PERMISSIVE | public | `true` |  |
 | public.attendance_streaks | Managers can view all streaks | SELECT | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
-| public.attendance_streaks | Users can manage own streaks | ALL | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.attendance_streaks | Users can view own streaks | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.auction_admin_events | auction_admin_events_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.auction_bids | auction_bids_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
