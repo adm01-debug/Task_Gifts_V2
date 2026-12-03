@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-03 21:37 UTC
+
+- **functions** alterado (2): `public.attendance_check_in()`, `public.attendance_check_out()`
+- **migrations** adicionado (2): `20261232040000_compra_da_loja_so_pelo_servidor`, `20261232050000_ponto_decidido_no_servidor`
+- **migrations** removido (1): `20261232040000_ponto_decidido_no_servidor`
+
 ## 2026-12-03 20:27 UTC
 
 - **functions** adicionado (2): `public.attendance_check_in()`, `public.attendance_check_out()`

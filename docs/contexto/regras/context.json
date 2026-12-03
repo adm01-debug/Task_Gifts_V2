@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e87024f27e98a0bb89e0cf70aedbbf412314384d",
+  "sha": "f640792687b0bce9e1b8559b82f3bb06198b0ec5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-03 20:27 UTC",
+  "generated_at": "2026-12-03 21:37 UTC",
   "files_total": 1702,
   "code_files": 1586,
   "code_lines": 291019
  },
  "version": "1.3.2",
- "facts_hash": "94cacb48323bce14",
+ "facts_hash": "00826bc7abd9e28d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -32083,7 +32083,7 @@
     "args": "",
     "returns": "TABLE (\n  record_id uuid,\n  check_in timestamptz,\n  is_punctual boolean,\n  late_minutes integer,\n  current_streak integer,\n  streak_updated boolean,\n  streak_milestone_reached boolean\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql",
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_uid uuid := auth.uid(); v_agora timestamptz := now(); v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_hora time := (now() AT TIME ZONE 'America/Sao_Paulo')::time; v_inicio time; v_tolerancia integer; v_marco integer; v_limite time; v_pontual boolean; v_atraso integer; v_id uuid; v_streak public.attendance_streaks; v_novo integer; v_atingiu_marco boolean := false; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'sessao obrigatoria' USING ERRCODE = '28000'; END IF; IF EXISTS ( SELECT 1 FROM public.attendance_records r WHERE r.user_id = v_uid AND (r.check_in AT TIME ZONE 'America/Sao_Paulo')::date = v_hoje ) THEN RAISE EXCEPTION 'Você já registrou o ponto de hoje.' USING …",
@@ -32106,7 +32106,7 @@
     "args": "",
     "returns": "public.attendance_records",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql",
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_uid uuid := auth.uid(); v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_registro public.attendance_records; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'sessao obrigatoria' USING ERRCODE = '28000'; END IF; UPDATE public.attendance_records r SET check_out = now() WHERE r.id = ( SELECT i.id FROM public.attendance_records i WHERE i.user_id = v_uid AND (i.check_in AT TIME ZONE 'America/Sao_Paulo')::date = v_hoje AND i.check_out IS NULL ORDER BY i.check_in DESC LIMIT 1) RETURNING * INTO v_registro; RETURN v_registro; END;",
@@ -37413,7 +37413,7 @@
    "supabase/migrations/20261232020000_ponto_unico_por_dia.sql",
    "supabase/migrations/20261232030000_progresso_de_trilha_no_servidor.sql",
    "supabase/migrations/20261232040000_compra_da_loja_so_pelo_servidor.sql",
-   "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql",
+   "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
    "src/integrations/supabase/types.ts"
@@ -47400,7 +47400,7 @@
     "object": "attendance_check_in",
     "objkind": "function",
     "roles": "PUBLIC, anon",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
    },
    {
     "kind": "grant",
@@ -47408,7 +47408,7 @@
     "object": "attendance_check_in",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
    },
    {
     "kind": "revoke",
@@ -47416,7 +47416,7 @@
     "object": "attendance_check_out",
     "objkind": "function",
     "roles": "PUBLIC, anon",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
    },
    {
     "kind": "grant",
@@ -47424,7 +47424,7 @@
     "object": "attendance_check_out",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
    },
    {
     "kind": "revoke",
@@ -47432,7 +47432,7 @@
     "object": "attendance_records",
     "objkind": "table",
     "roles": "authenticated, anon",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
    },
    {
     "kind": "revoke",
@@ -47440,7 +47440,7 @@
     "object": "attendance_streaks",
     "objkind": "table",
     "roles": "authenticated, anon",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
    },
    {
     "kind": "grant",
@@ -47448,7 +47448,7 @@
     "object": "attendance_records",
     "objkind": "table",
     "roles": "authenticated",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
    },
    {
     "kind": "grant",
@@ -47456,7 +47456,7 @@
     "object": "attendance_streaks",
     "objkind": "table",
     "roles": "authenticated",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
    },
    {
     "kind": "grant",
@@ -48551,17 +48551,17 @@
    {
     "function": "attendance_check_in",
     "msg": "sessao obrigatoria",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
    },
    {
     "function": "attendance_check_in",
     "msg": "Você já registrou o ponto de hoje.",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
    },
    {
     "function": "attendance_check_out",
     "msg": "sessao obrigatoria",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
    }
   ],
   "seed": [],
@@ -109503,7 +109503,7 @@
     "args": "",
     "returns": "TABLE (\n  record_id uuid,\n  check_in timestamptz,\n  is_punctual boolean,\n  late_minutes integer,\n  current_streak integer,\n  streak_updated boolean,\n  streak_milestone_reached boolean\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql",
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_uid uuid := auth.uid(); v_agora timestamptz := now(); v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_hora time := (now() AT TIME ZONE 'America/Sao_Paulo')::time; v_inicio time; v_tolerancia integer; v_marco integer; v_limite time; v_pontual boolean; v_atraso integer; v_id uuid; v_streak public.attendance_streaks; v_novo integer; v_atingiu_marco boolean := false; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'sessao obrigatoria' USING ERRCODE = '28000'; END IF; IF EXISTS ( SELECT 1 FROM public.attendance_records r WHERE r.user_id = v_uid AND (r.check_in AT TIME ZONE 'America/Sao_Paulo')::date = v_hoje ) THEN RAISE EXCEPTION 'Você já registrou o ponto de hoje.' USING …",
@@ -109526,7 +109526,7 @@
     "args": "",
     "returns": "public.attendance_records",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql",
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_uid uuid := auth.uid(); v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_registro public.attendance_records; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'sessao obrigatoria' USING ERRCODE = '28000'; END IF; UPDATE public.attendance_records r SET check_out = now() WHERE r.id = ( SELECT i.id FROM public.attendance_records i WHERE i.user_id = v_uid AND (i.check_in AT TIME ZONE 'America/Sao_Paulo')::date = v_hoje AND i.check_out IS NULL ORDER BY i.check_in DESC LIMIT 1) RETURNING * INTO v_registro; RETURN v_registro; END;",
@@ -110938,17 +110938,17 @@
    {
     "function": "attendance_check_in",
     "msg": "sessao obrigatoria",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
    },
    {
     "function": "attendance_check_in",
     "msg": "Você já registrou o ponto de hoje.",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
    },
    {
     "function": "attendance_check_out",
     "msg": "sessao obrigatoria",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
    }
   ],
   "db_generated": [
@@ -127076,7 +127076,7 @@
     "object": "attendance_check_in",
     "objkind": "function",
     "roles": "PUBLIC, anon",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
    },
    {
     "kind": "grant",
@@ -127084,7 +127084,7 @@
     "object": "attendance_check_in",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
    },
    {
     "kind": "revoke",
@@ -127092,7 +127092,7 @@
     "object": "attendance_check_out",
     "objkind": "function",
     "roles": "PUBLIC, anon",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
    },
    {
     "kind": "grant",
@@ -127100,7 +127100,7 @@
     "object": "attendance_check_out",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
    },
    {
     "kind": "revoke",
@@ -127108,7 +127108,7 @@
     "object": "attendance_records",
     "objkind": "table",
     "roles": "authenticated, anon",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
    },
    {
     "kind": "revoke",
@@ -127116,7 +127116,7 @@
     "object": "attendance_streaks",
     "objkind": "table",
     "roles": "authenticated, anon",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
    },
    {
     "kind": "grant",
@@ -127124,7 +127124,7 @@
     "object": "attendance_records",
     "objkind": "table",
     "roles": "authenticated",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
    },
    {
     "kind": "grant",
@@ -127132,7 +127132,7 @@
     "object": "attendance_streaks",
     "objkind": "table",
     "roles": "authenticated",
-    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
    },
    {
     "kind": "grant",
@@ -168179,8 +168179,8 @@
    "path": "supabase/migrations/20261232040000_compra_da_loja_so_pelo_servidor.sql",
    "lines": 28
   },
-  "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql": {
-   "path": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql",
+  "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql": {
+   "path": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql",
    "lines": 200
   },
   "supabase/tests/climate/assertions.sql": {
@@ -168278,10 +168278,20 @@
   }
  },
  "git": {
-  "sha": "e87024f27e98a0bb89e0cf70aedbbf412314384d",
+  "sha": "f640792687b0bce9e1b8559b82f3bb06198b0ec5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "f640792",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(migrations): ponto no servidor nao divide a versao com a migration da loja (#314)",
+    "files": [
+     "docs/agentes/banco.md",
+     "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
+    ]
+   },
    {
     "sha": "e87024f",
     "date": "2026-12-03",
@@ -168598,27 +168608,16 @@
      "src/pages/Auth.tsx",
      "src/test/pendingTwoFactor.test.ts"
     ]
-   },
-   {
-    "sha": "3936d3f",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "perf: fontes fora do @import e Cache-Control explícito no Vercel (#284)",
-    "files": [
-     "index.html",
-     "src/index.css",
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/index.css",
+    "src/App.tsx",
     3
    ],
    [
-    "src/App.tsx",
-    3
+    "docs/agentes/banco.md",
+    2
    ],
    [
     "src/services/shopService.ts",
@@ -168630,6 +168629,10 @@
    ],
    [
     "src/tests/unit/shop.test.ts",
+    2
+   ],
+   [
+    "src/index.css",
     2
    ],
    [
@@ -168651,6 +168654,10 @@
    [
     "src/pages/Auth.tsx",
     2
+   ],
+   [
+    "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql",
+    1
    ],
    [
     "scripts/ci/check-migration-drift.unit.mjs",
@@ -168682,14 +168689,6 @@
    ],
    [
     "scripts/db-tests/esquema-ponto-no-servidor.sql",
-    1
-   ],
-   [
-    "scripts/db-tests/ponto-no-servidor.sql",
-    1
-   ],
-   [
-    "src/services/attendanceService.ts",
     1
    ]
   ]

@@ -51886,7 +51886,7 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql",
+              "file": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql",
               "hits": 1
             }
           ],
@@ -51929,7 +51929,7 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql",
+              "file": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql",
               "hits": 1
             }
           ],
@@ -82387,10 +82387,15 @@
         "version": "20261232030000"
       },
       {
-        "name": "ponto_decidido_no_servidor",
+        "name": "compra_da_loja_so_pelo_servidor",
         "statements": 15,
         "statements_sha": "64c902f320d726d5",
         "version": "20261232040000"
+      },
+      {
+        "name": "ponto_decidido_no_servidor",
+        "statements": null,
+        "version": "20261232050000"
       }
     ],
     "policies": [

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e87024f27e98a0bb89e0cf70aedbbf412314384d` (2026-12-03T17:26:27-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f640792687b0bce9e1b8559b82f3bb06198b0ec5` (2026-12-03T18:36:18-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -295,7 +295,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11940 nós · 31454 arestas · 908 comunidades · grafo do commit `e87024f2`
+- 11940 nós · 31454 arestas · 908 comunidades · grafo do commit `f6407926`
 - comunidades maiores: badge.tsx (177), lucide-react (166), cn (150), card.tsx (150), skeleton.tsx (127), button.tsx (119), input.tsx (111), mobile/index.ts (109), AdminPanel.tsx (106), PersonalStats.tsx (103), QuizAdmin.tsx (101), profilesService.ts (88)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), useRBAC() (src/hooks/useRBAC.ts), useProfiles() (src/hooks/useProfiles.ts), useToast() (src/hooks/use-toast.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -303,19 +303,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/db-audit/consultas.sql (37)
 - package.json (25)
-- docs/agentes/banco.md (21)
+- docs/agentes/banco.md (22)
 - bun.lock (17)
 - docs/agentes/mapa-repo.md (17)
 - .github/workflows/ci.yml (16)
-- docs/estado/05-edge-functions.md (15)
-- AGENTS.md (12)
+- docs/estado/05-edge-functions.md (16)
+- AGENTS.md (13)
 - docs/prod-readiness.md (12)
 - scripts/db-audit/README.md (12)
-- src/App.tsx (11)
+- src/App.tsx (12)
 - scripts/supabase_snapshot/snapshot.py (10)
 - .github/workflows/contexto.yml (9)
-- docs/estado/03-hooks-services-lib.md (8)
-- scripts/db-audit/check-migration-drift.mjs (8)
+- docs/estado/03-hooks-services-lib.md (9)
+- src/pages/Profile.tsx (9)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -385,6 +385,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-03 `f640792` fix(migrations): ponto no servidor nao divide a versao com a migration da loja (#314)
 - 2026-12-03 `e87024f` security(loja): preço e estoque decididos só no servidor (#309)
 - 2026-12-03 `51f4717` fix(ponto): pontualidade, fuso e streak decididos no servidor (#312)
 - 2026-12-03 `000018f` fix(a11y): contraste AA no tema escuro e token de link legível (#311)
@@ -399,7 +400,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `6a6cece` fix(app): Suspense so em volta das rotas, nao da cromia global (#302)
 - 2026-12-02 `6ecfc06` fix(automacao): registrar scripts/db-tests/rodar.sh no doctor (#304)
 - 2026-12-02 `3e23bff` fix(dashboard): contador das missoes diarias anda e usa o fuso de Sao Paulo (#301)
-- 2026-12-02 `2ffa350` fix(a11y): contraste do verde de sucesso e dos placeholders (#299)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

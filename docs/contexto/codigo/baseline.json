@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e87024f27e98a0bb89e0cf70aedbbf412314384d",
+  "commit": "f640792687b0bce9e1b8559b82f3bb06198b0ec5",
   "branch": "main",
-  "data_commit": "2026-12-03T17:26:27-03:00",
+  "data_commit": "2026-12-03T18:36:18-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "f640792",
+    "data": "2026-12-03",
+    "assunto": "fix(migrations): ponto no servidor nao divide a versao com a migration da loja (#314)"
+   },
    {
     "sha": "e87024f",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "3b45db6",
     "data": "2026-12-02",
     "assunto": "feat(loja): compra passa pela RPC transacional, com fallback até a migration subir (#291)"
-   },
-   {
-    "sha": "153d189",
-    "data": "2026-12-02",
-    "assunto": "feat(db): progresso de trilha calculado no banco, não aceito do cliente (#289)"
    }
   ],
-  "arquivos_mudados_7d": 256,
+  "arquivos_mudados_7d": 246,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/agentes/banco.md",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "pasta": "docs/agentes/mapa-repo.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/agentes/banco.md",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "bun.lock",
@@ -223,11 +223,11 @@
    },
    {
     "arquivo": "docs/estado/05-edge-functions.md",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "docs/prod-readiness.md",
@@ -239,7 +239,7 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "scripts/supabase_snapshot/snapshot.py",
@@ -251,7 +251,15 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 8
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/pages/Profile.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 9
    },
    {
     "arquivo": "scripts/db-audit/check-migration-drift.mjs",
@@ -266,11 +274,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/Profile.tsx",
+    "arquivo": "src/pages/Auth.tsx",
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "src/services/shopService.ts",
     "mudancas": 8
    },
    {
@@ -282,26 +290,18 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/Auth.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/services/shopService.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/functions/_shared/contracts/_fixtures/index.ts",
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/_shared/contracts/index.ts",
+    "arquivo": "docs/estado/02-componentes.md",
     "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 268
+    "commits": 269
    },
    {
     "autor": "dependabot[bot]",

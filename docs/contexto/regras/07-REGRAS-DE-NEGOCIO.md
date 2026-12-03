@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e87024f27e` · branch `main` · 2026-12-03 20:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f640792687` · branch `main` · 2026-12-03 21:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -975,9 +975,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `give_kudos` | mensagem muito longa | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
 | `give_kudos` | limite diario de kudos atingido (%) | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
 | `give_kudos` | limite semanal de kudos para esta pessoa atingido (%) | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
-| `attendance_check_in` | sessao obrigatoria | `supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql` |
-| `attendance_check_in` | Você já registrou o ponto de hoje. | `supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql` |
-| `attendance_check_out` | sessao obrigatoria | `supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql` |
+| `attendance_check_in` | sessao obrigatoria | `supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql` |
+| `attendance_check_in` | Você já registrou o ponto de hoje. | `supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql` |
+| `attendance_check_out` | sessao obrigatoria | `supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
