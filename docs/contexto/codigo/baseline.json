@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f640792687b0bce9e1b8559b82f3bb06198b0ec5",
+  "commit": "c7acf122af53ee0ad73baa6b90a75bb47aa8406f",
   "branch": "main",
-  "data_commit": "2026-12-03T18:36:18-03:00",
+  "data_commit": "2026-12-03T19:31:28-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "c7acf12",
+    "data": "2026-12-03",
+    "assunto": "fix(nivel): curva de XP igual à do servidor e quest creditada não repete efeito (#315)"
+   },
    {
     "sha": "f640792",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "57339dc",
     "data": "2026-12-02",
     "assunto": "test(auth): cobrir useAuth, que decide entre app e spinner (#290)"
-   },
-   {
-    "sha": "3b45db6",
-    "data": "2026-12-02",
-    "assunto": "feat(loja): compra passa pela RPC transacional, com fallback até a migration subir (#291)"
    }
   ],
-  "arquivos_mudados_7d": 246,
+  "arquivos_mudados_7d": 252,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -246,15 +246,15 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/pages/Profile.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": ".github/workflows/contexto.yml",
     "mudancas": 9
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/Profile.tsx",
     "mudancas": 9
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 269
+    "commits": 270
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1692,
-  "arquivos_codigo": 1241,
-  "linhas_codigo": 244275,
+  "arquivos_total": 1695,
+  "arquivos_codigo": 1244,
+  "linhas_codigo": 244441,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 327,
   "cron_jobs": 41,
-  "testes": 206,
+  "testes": 208,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 61
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 474,
-   "linhas": 81543
+   "linhas": 81535
   },
   "src/constants": {
    "arquivos": 1,
@@ -419,8 +419,8 @@
    "linhas": 13141
   },
   "src/lib": {
-   "arquivos": 111,
-   "linhas": 22548
+   "arquivos": 112,
+   "linhas": 22578
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -428,19 +428,19 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25123
+   "linhas": 25124
   },
   "src/services": {
    "arquivos": 101,
-   "linhas": 22990
+   "linhas": 22997
   },
   "src/stories": {
    "arquivos": 29,
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 167,
-   "linhas": 27227
+   "arquivos": 169,
+   "linhas": 27363
   },
   "src/tests": {
    "arquivos": 17,

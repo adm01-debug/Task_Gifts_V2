@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 206,
+ "total": 208,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 197
+  "unit": 199
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 186
+   "arquivos": 188
   },
   {
    "padrao": "outro",
@@ -840,6 +840,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/test/levels.test.ts",
+   "tipo": "unit",
+   "linhas": 33,
+   "testa": [
+    "src/lib/levels.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/test/lightningQuiz.simulation.test.ts",
    "tipo": "unit",
    "linhas": 145,
@@ -1310,6 +1319,15 @@
    "linhas": 58,
    "testa": [],
    "casos": 4
+  },
+  {
+   "arquivo": "src/test/questCreditadaUmaVez.test.ts",
+   "tipo": "unit",
+   "linhas": 103,
+   "testa": [
+    "src/services/questsService.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/test/redirecionamentoSeguro.test.ts",
@@ -2028,6 +2046,7 @@
   "src/lib/goalBetStakePreview.ts": 1,
   "src/lib/goalBetUrlState.ts": 1,
   "src/lib/goalBetting.ts": 2,
+  "src/lib/levels.ts": 1,
   "src/lib/lightningQuizScoring.ts": 1,
   "src/lib/luckyWheelAudit.ts": 1,
   "src/lib/luckyWheelBudget.ts": 1,
@@ -2111,6 +2130,7 @@
   "src/services/predictionMarketService.ts": 8,
   "src/services/predictiveFeedbackService.ts": 1,
   "src/services/profilesService.ts": 4,
+  "src/services/questsService.ts": 1,
   "src/services/quizQuestionsService.ts": 1,
   "src/services/savedFiltersService.ts": 1,
   "src/services/shopService.ts": 3,
@@ -2436,7 +2456,6 @@
    "src/services/purchaseGovernanceService.ts",
    "src/services/pushHistoryService.ts",
    "src/services/pushSubscriptionService.ts",
-   "src/services/questsService.ts",
    "src/services/quizService.ts",
    "src/services/quizStatsService.ts",
    "src/services/rbacService.ts",

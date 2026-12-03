@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f640792687b0bce9e1b8559b82f3bb06198b0ec5",
+  "sha": "c7acf122af53ee0ad73baa6b90a75bb47aa8406f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-03 21:37 UTC",
-  "files_total": 1702,
-  "code_files": 1586,
-  "code_lines": 291019
+  "generated_at": "2026-12-03 22:31 UTC",
+  "files_total": 1705,
+  "code_files": 1589,
+  "code_lines": 291185
  },
  "version": "1.3.2",
- "facts_hash": "00826bc7abd9e28d",
+ "facts_hash": "088b1c7ba3098760",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,7 +201,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 617,
+   ".ts": 620,
    ".tsx": 596,
    ".sql": 339,
    ".mjs": 25,
@@ -49621,7 +49621,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 194
+    "deps_count": 195
    },
    {
     "path": "",
@@ -49813,7 +49813,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 106
+    "deps_count": 107
    },
    {
     "path": "",
@@ -50014,7 +50014,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 81
+    "deps_count": 82
    },
    {
     "path": "",
@@ -50172,7 +50172,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 128
+    "deps_count": 129
    },
    {
     "path": "",
@@ -55059,7 +55059,7 @@
   {
    "module": "src/components",
    "files": 474,
-   "lines": 81543,
+   "lines": 81535,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55499,8 +55499,8 @@
   },
   {
    "module": "src/lib",
-   "files": 111,
-   "lines": 22548,
+   "files": 112,
+   "lines": 22578,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -55629,6 +55629,7 @@
     "src/lib/goalBetStakePreview.ts",
     "src/lib/goalBetUrlState.ts",
     "src/lib/goalBetting.ts",
+    "src/lib/levels.ts",
     "src/lib/lightningQuizScoring.ts",
     "src/lib/luckyWheelAudit.ts",
     "src/lib/luckyWheelBudget.ts",
@@ -55648,14 +55649,13 @@
     "src/lib/opinionChannel.ts",
     "src/lib/pendingTwoFactor.ts",
     "src/lib/playerResume.ts",
-    "src/lib/predictionAdmin.ts",
-    "src/lib/predictionMarket.ts"
+    "src/lib/predictionAdmin.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25123,
+   "lines": 25124,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -55832,7 +55832,7 @@
   {
    "module": "src/services",
    "files": 101,
-   "lines": 22990,
+   "lines": 22997,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -56218,8 +56218,8 @@
   },
   {
    "module": "src/test",
-   "files": 167,
-   "lines": 27227,
+   "files": 169,
+   "lines": 27363,
    "tables": [
     "kudos",
     "profiles"
@@ -56330,14 +56330,14 @@
     "src/test/i18n.test.ts",
     "src/test/invokeEdgeSafe.simulation.test.ts",
     "src/test/kudosRealtime.test.ts",
+    "src/test/levels.test.ts",
     "src/test/lightningQuiz.simulation.test.ts",
     "src/test/loggingRedacao.test.ts",
     "src/test/luckyWheelAudit.simulation.test.ts",
     "src/test/luckyWheelBudget.simulation.test.ts",
     "src/test/luckyWheelBudgetWhatIf.simulation.test.ts",
     "src/test/luckyWheelComparisonAlerts.simulation.test.ts",
-    "src/test/luckyWheelOdds.simulation.test.ts",
-    "src/test/luckyWheelPayout.simulation.test.ts"
+    "src/test/luckyWheelOdds.simulation.test.ts"
    ]
   },
   {
@@ -78230,6 +78230,11 @@
     "value": "24"
    },
    {
+    "file": "src/lib/levels.ts",
+    "name": "XP_PER_LEVEL",
+    "value": "1000"
+   },
+   {
     "file": "src/lib/lightningQuizScoring.ts",
     "name": "LIGHTNING_ROUND_SECONDS",
     "value": "60"
@@ -85895,8 +85900,8 @@
    {
     "file": "src/components/manager/ManagerComponents.tsx",
     "name": "calculateXpToNext",
-    "params": "level: number",
-    "body": "level * 500 + 500;"
+    "params": "",
+    "body": "XP_PER_LEVEL;"
    },
    {
     "file": "src/components/manager/ManagerComponents.tsx",
@@ -92507,6 +92512,30 @@
     "name": "usuários diferentes têm canais diferentes"
    },
    {
+    "file": "src/test/levels.test.ts",
+    "name": "levelProgress"
+   },
+   {
+    "file": "src/test/levels.test.ts",
+    "name": "começa zerado no nível 1"
+   },
+   {
+    "file": "src/test/levels.test.ts",
+    "name": "conta XP dentro do nível atual"
+   },
+   {
+    "file": "src/test/levels.test.ts",
+    "name": "vira o nível exatamente em 1000 XP"
+   },
+   {
+    "file": "src/test/levels.test.ts",
+    "name": "não acusa nível errado quando o servidor não rebaixa o nível"
+   },
+   {
+    "file": "src/test/levels.test.ts",
+    "name": "protege contra valores inválidos"
+   },
+   {
     "file": "src/test/lightningQuiz.simulation.test.ts",
     "name": "Verdadeiro/Falso Relâmpago — motor de recompensa"
    },
@@ -94913,6 +94942,18 @@
    {
     "file": "src/test/queryKeysInvalidacao.test.ts",
     "name": "a raiz das queries de perfil é a do profileKeys"
+   },
+   {
+    "file": "src/test/questCreditadaUmaVez.test.ts",
+    "name": "questsService.completeQuest"
+   },
+   {
+    "file": "src/test/questCreditadaUmaVez.test.ts",
+    "name": "primeira conclusão dispara os efeitos colaterais"
+   },
+   {
+    "file": "src/test/questCreditadaUmaVez.test.ts",
+    "name": "conclusão repetida não repete efeito nenhum"
    },
    {
     "file": "src/test/redirecionamentoSeguro.test.ts",
@@ -133029,7 +133070,7 @@
   },
   "src/components/MobileDrawer.tsx": {
    "path": "src/components/MobileDrawer.tsx",
-   "lines": 303,
+   "lines": 300,
    "exports": [
     "const MobileDrawer"
    ],
@@ -136775,7 +136816,7 @@
   },
   "src/components/manager/ManagerComponents.tsx": {
    "path": "src/components/manager/ManagerComponents.tsx",
-   "lines": 125,
+   "lines": 126,
    "exports": [
     "interface TeamMember",
     "const StatCard",
@@ -136789,8 +136830,8 @@
    "calc_fns": [
     {
      "name": "calculateXpToNext",
-     "params": "level: number",
-     "body": "level * 500 + 500;"
+     "params": "",
+     "body": "XP_PER_LEVEL;"
     },
     {
      "name": "calculateRiskLevel",
@@ -138545,7 +138586,7 @@
   },
   "src/components/sidebar/SidebarUserStats.tsx": {
    "path": "src/components/sidebar/SidebarUserStats.tsx",
-   "lines": 201,
+   "lines": 195,
    "exports": [
     "const SidebarUserStats"
    ],
@@ -145628,6 +145669,22 @@
     "export const LOCK_BUFFER_MS = 24 * 60 * 60 * 1000;"
    ]
   },
+  "src/lib/levels.ts": {
+   "path": "src/lib/levels.ts",
+   "lines": 30,
+   "exports": [
+    "const XP_PER_LEVEL",
+    "interface LevelProgress",
+    "function levelProgress"
+   ],
+   "params": [
+    {
+     "name": "XP_PER_LEVEL",
+     "value": "1000"
+    }
+   ],
+   "doc": "Curva de nível única do front. A fonte da verdade é o servidor: `economy_credit` grava `level = GREATEST(level, floor((xp + ganho) / 1000) + 1)` e nunca rebaixa o nível. O front só precisa saber em que ponto do nível atual o usuário está."
+  },
   "src/lib/lightningQuizScoring.ts": {
    "path": "src/lib/lightningQuizScoring.ts",
    "lines": 83,
@@ -149930,7 +149987,7 @@
   },
   "src/pages/Profile.tsx": {
    "path": "src/pages/Profile.tsx",
-   "lines": 256,
+   "lines": 257,
    "exports": [
     "default Profile"
    ],
@@ -156413,7 +156470,7 @@
   },
   "src/services/questsService.ts": {
    "path": "src/services/questsService.ts",
-   "lines": 311,
+   "lines": 318,
    "exports": [
     "interface Quest",
     "type QuestInsert",
@@ -160764,6 +160821,19 @@
     "usuários diferentes têm canais diferentes"
    ]
   },
+  "src/test/levels.test.ts": {
+   "path": "src/test/levels.test.ts",
+   "lines": 33,
+   "is_test": true,
+   "tests": [
+    "levelProgress",
+    "começa zerado no nível 1",
+    "conta XP dentro do nível atual",
+    "vira o nível exatamente em 1000 XP",
+    "não acusa nível errado quando o servidor não rebaixa o nível",
+    "protege contra valores inválidos"
+   ]
+  },
   "src/test/lightningQuiz.simulation.test.ts": {
    "path": "src/test/lightningQuiz.simulation.test.ts",
    "lines": 145,
@@ -161854,6 +161924,16 @@
     "chaves de invalidação do TanStack Query",
     "toda invalidateQueries aponta para uma raiz de query que existe",
     "a raiz das queries de perfil é a do profileKeys"
+   ]
+  },
+  "src/test/questCreditadaUmaVez.test.ts": {
+   "path": "src/test/questCreditadaUmaVez.test.ts",
+   "lines": 103,
+   "is_test": true,
+   "tests": [
+    "questsService.completeQuest",
+    "primeira conclusão dispara os efeitos colaterais",
+    "conclusão repetida não repete efeito nenhum"
    ]
   },
   "src/test/redirecionamentoSeguro.test.ts": {
@@ -168278,10 +168358,27 @@
   }
  },
  "git": {
-  "sha": "f640792687b0bce9e1b8559b82f3bb06198b0ec5",
+  "sha": "c7acf122af53ee0ad73baa6b90a75bb47aa8406f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "c7acf12",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(nivel): curva de XP igual à do servidor e quest creditada não repete efeito (#315)",
+    "files": [
+     "src/components/MobileDrawer.tsx",
+     "src/components/manager/ManagerComponents.tsx",
+     "src/components/sidebar/SidebarUserStats.tsx",
+     "src/lib/levels.ts",
+     "src/pages/ManagerDashboard.tsx",
+     "src/pages/Profile.tsx",
+     "src/services/questsService.ts",
+     "src/test/levels.test.ts",
+     "src/test/questCreditadaUmaVez.test.ts"
+    ]
+   },
    {
     "sha": "f640792",
     "date": "2026-12-03",
@@ -168596,25 +168693,9 @@
     "files": [
      "vitest.config.ts"
     ]
-   },
-   {
-    "sha": "706822f",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(auth): não perder a tela de 2FA quando a sessão nasce antes do código (#285)",
-    "files": [
-     "src/App.tsx",
-     "src/lib/pendingTwoFactor.ts",
-     "src/pages/Auth.tsx",
-     "src/test/pendingTwoFactor.test.ts"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "src/App.tsx",
-    3
-   ],
    [
     "docs/agentes/banco.md",
     2
@@ -168652,43 +168733,47 @@
     2
    ],
    [
-    "src/pages/Auth.tsx",
+    "src/App.tsx",
     2
    ],
    [
+    "src/components/MobileDrawer.tsx",
+    1
+   ],
+   [
+    "src/components/manager/ManagerComponents.tsx",
+    1
+   ],
+   [
+    "src/components/sidebar/SidebarUserStats.tsx",
+    1
+   ],
+   [
+    "src/lib/levels.ts",
+    1
+   ],
+   [
+    "src/pages/ManagerDashboard.tsx",
+    1
+   ],
+   [
+    "src/pages/Profile.tsx",
+    1
+   ],
+   [
+    "src/services/questsService.ts",
+    1
+   ],
+   [
+    "src/test/levels.test.ts",
+    1
+   ],
+   [
+    "src/test/questCreditadaUmaVez.test.ts",
+    1
+   ],
+   [
     "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql",
-    1
-   ],
-   [
-    "scripts/ci/check-migration-drift.unit.mjs",
-    1
-   ],
-   [
-    "scripts/db-audit/check-migration-drift.mjs",
-    1
-   ],
-   [
-    "scripts/db-audit/migration-baseline.json",
-    1
-   ],
-   [
-    "src/components/FlashSalesBanner.tsx",
-    1
-   ],
-   [
-    "src/hooks/useShop.ts",
-    1
-   ],
-   [
-    "src/pages/Shop.tsx",
-    1
-   ],
-   [
-    "supabase/migrations/20261232040000_compra_da_loja_so_pelo_servidor.sql",
-    1
-   ],
-   [
-    "scripts/db-tests/esquema-ponto-no-servidor.sql",
     1
    ]
   ]

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f640792687` · branch `main` · 2026-12-03 21:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c7acf122af` · branch `main` · 2026-12-03 22:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2056,9 +2056,9 @@ _nenhum item encontrado_
   ```
   const correct = questions.reduce((acc, q, i) => { return acc + (answers[i] === q.correct ? 1 : 0); }, 0); return Math.round((correct / questions.length) * 100);
   ```
-- **calculateXpToNext(level: number)** — `src/components/manager/ManagerComponents.tsx`
+- **calculateXpToNext()** — `src/components/manager/ManagerComponents.tsx`
   ```
-  level * 500 + 500;
+  XP_PER_LEVEL;
   ```
 - **calculateRiskLevel(streak: number, updatedAt: string)** — `src/components/manager/ManagerComponents.tsx`
   ```
@@ -2939,6 +2939,7 @@ _nenhum item encontrado_
 | `GOAL_BET_FILTER_PARAM` | `"f"` | `src/lib/goalBetUrlState.ts` |
 | `NO_WINNER_LABEL` | `"Ninguém bate a meta"` | `src/lib/goalBetting.ts` |
 | `LOCK_BUFFER_MS` | `24` | `src/lib/goalBetting.ts` |
+| `XP_PER_LEVEL` | `1000` | `src/lib/levels.ts` |
 | `LIGHTNING_ROUND_SECONDS` | `60` | `src/lib/lightningQuizScoring.ts` |
 | `LIGHTNING_QUESTIONS_PER_ROUND` | `10` | `src/lib/lightningQuizScoring.ts` |
 | `LIGHTNING_DAILY_ROUNDS` | `3` | `src/lib/lightningQuizScoring.ts` |
@@ -3735,7 +3736,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2329 testes em 191 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2338 testes em 193 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3868,6 +3869,7 @@ _nenhum item encontrado_
 | `src/test/bossWinRateGoals.simulation.test.ts` | 6 | evaluateWinRateGoals — simulação massiva · mantém invariantes em 800 cenários · não sobrepõe janelas: batalha do limite entra em apenas uma · detecta queda crítica de aproveitamento … |
 | `src/test/certificates.simulation.test.ts` | 6 | certificados verificáveis — simulação · gera códigos sempre no formato público esperado (500 cenários) · nunca usa caracteres ambíguos (0, O, 1, I) · monta URL de verificação absoluta e sem barras duplicadas … |
 | `src/test/invokeEdgeSafe.simulation.test.ts` | 6 | backoffDelayMs · cresce exponencialmente e respeita o teto (500 amostras) · normaliza tentativas inválidas para a primeira · política de retry … |
+| `src/test/levels.test.ts` | 6 | levelProgress · começa zerado no nível 1 · conta XP dentro do nível atual · vira o nível exatamente em 1000 XP … |
 | `src/test/manifestPwa.test.ts` | 6 | ícones do manifest PWA · pwa-192x192.png é PNG, tem 192x192 de verdade e não pesa como um 1024 · pwa-512x512.png é PNG de verdade (era JPEG renomeado) e tem 512x512 · existe um ícone maskable próprio, não o mesmo arquivo do  … |
 | `src/test/notificationPrefsCrossModule.simulation.test.ts` | 6 | preferencias compartilhadas entre modulos · nao perde tipos de outros modulos em 400 sequencias aleatorias · preserva a prioridade do modulo executivo apos escritas de outros modulos · silenciar push em lote nos jogos nao altera campanhas nem executivo … |
 | `src/test/predictionOddsHistory.simulation.test.ts` | 6 | histórico de cotações — simulação massiva · preserva conservação do pote, normalização e coerência dos multiplicadores · é determinístico e imune à ordem de chegada das linhas · descarta linhas órfãs sem corromper a série … |
@@ -3920,6 +3922,7 @@ _nenhum item encontrado_
 | `src/test/pushRevocationBroadcast.simulation.test.ts` | 3 | buildRevocationBroadcast — simulação combinatória · cobre id × apelido × atual × relógio · resiste a entradas inválidas |
 | `src/test/pushRevocationNotice.simulation.test.ts` | 3 | buildRevocationNotice — simulação combinatória · cobre todas as combinações id × apelido × atual × relógio · é resiliente a entradas inválidas |
 | `src/test/queryKeysInvalidacao.test.ts` | 3 | chaves de invalidação do TanStack Query · toda invalidateQueries aponta para uma raiz de query que existe · a raiz das queries de perfil é a do profileKeys |
+| `src/test/questCreditadaUmaVez.test.ts` | 3 | questsService.completeQuest · primeira conclusão dispara os efeitos colaterais · conclusão repetida não repete efeito nenhum |
 | `src/test/rls.test.ts` | 3 | Anon user should be able to read public profile fields · Anon user should NOT be able to insert into profiles · Anon user should NOT be able to view private kudos |
 | `src/test/rotasRegistradas.test.ts` | 3 | rotas referenciadas no código · todo link/navigate literal aponta para uma rota registrada em App.tsx · as chaves do mapa de SEO são rotas registradas |
 | `src/test/useFuseSearchIndice.test.tsx` | 3 | índice do Fuse · não é reconstruído quando o chamador recria keys/options iguais · reconstrói quando as chaves de busca mudam de verdade |

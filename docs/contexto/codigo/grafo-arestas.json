@@ -473,6 +473,7 @@
    "src/components/ui/drawer.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useProfiles.ts",
+   "src/lib/levels.ts",
    "src/lib/utils.ts"
   ],
   "src/components/MobileHeader.tsx": [
@@ -2201,7 +2202,8 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
-   "src/components/ui/progress.tsx"
+   "src/components/ui/progress.tsx",
+   "src/lib/levels.ts"
   ],
   "src/components/manager/ManagerConsolidatedDashboard.tsx": [
    "src/components/ui/avatar.tsx",
@@ -3079,6 +3081,7 @@
   ],
   "src/components/sidebar/SidebarUserStats.tsx": [
    "src/hooks/useProfiles.ts",
+   "src/lib/levels.ts",
    "src/lib/utils.ts"
   ],
   "src/components/sidebar/index.ts": [
@@ -5150,6 +5153,7 @@
    "src/hooks/useScrollHeader.ts",
    "src/hooks/useUserRank.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/levels.ts",
    "src/lib/utils.ts",
    "src/services/loggingService.ts",
    "src/services/profilesService.ts"

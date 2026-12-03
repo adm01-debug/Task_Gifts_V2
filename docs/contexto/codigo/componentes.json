@@ -3541,7 +3541,7 @@
     "TeamMemberRow"
    ],
    "export_default": null,
-   "linhas": 125,
+   "linhas": 126,
    "dominio": "components/manager",
    "hooks_locais": [],
    "tabelas": [],
@@ -3901,7 +3901,7 @@
     "MobileDrawer"
    ],
    "export_default": null,
-   "linhas": 303,
+   "linhas": 300,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -5700,7 +5700,7 @@
     "SidebarUserStats"
    ],
    "export_default": null,
-   "linhas": 201,
+   "linhas": 195,
    "dominio": "components/sidebar",
    "hooks_locais": [
     "useCurrentProfile"
@@ -8701,7 +8701,7 @@
     "Profile"
    ],
    "export_default": "Profile",
-   "linhas": 256,
+   "linhas": 257,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
