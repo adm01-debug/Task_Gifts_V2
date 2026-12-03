@@ -52,6 +52,11 @@ export interface CheckInResult {
   comboMultiplier: number;
 }
 
+/** O Postgres devolve 42883 quando a função não existe (migration não aplicada). */
+function funcaoAusente(erro: { code?: string; message?: string }): boolean {
+  return erro?.code === "42883" || /function .*attendance_check_(in|out).* does not exist/i.test(erro?.message ?? "");
+}
+
 export const attendanceService = {
   async getSettings(departmentId?: string): Promise<AttendanceSettings> {
     let query = supabase
@@ -154,79 +159,114 @@ export const attendanceService = {
     if (jaBatido) {
       throw new Error('Você já registrou o ponto de hoje.');
     }
-    
-    // Parse work start time
-    const [startHour, startMinute] = settings.work_start_time.split(':').map(Number);
-    const workStart = new Date(now);
-    workStart.setHours(startHour, startMinute, 0, 0);
-    
-    // Add tolerance
-    const toleranceEnd = new Date(workStart);
-    toleranceEnd.setMinutes(toleranceEnd.getMinutes() + settings.tolerance_minutes);
-    
-    const isPunctual = now <= toleranceEnd;
-    const lateMinutes = isPunctual ? 0 : Math.floor((now.getTime() - toleranceEnd.getTime()) / 60000);
 
-    // Create attendance record
-    const { data: record, error } = await supabase
-      .from('attendance_records')
-      .insert({
-        user_id: userId,
-        check_in: now.toISOString(),
-        is_punctual: isPunctual,
-        late_minutes: lateMinutes
-      })
-      .select()
-      .single();
+    // Caminho novo: quem decide hora, fuso, pontualidade e streak é o servidor
+    // (20261232040000). O relógio do celular deixa de valer para pontualidade.
+    const { data: rpc, error: erroRpc } = await (supabase as any).rpc('attendance_check_in');
+    if (erroRpc && !funcaoAusente(erroRpc)) {
+      throw new Error(erroRpc.message || 'Não foi possível registrar o ponto.');
+    }
 
-    if (error) throw error;
-
-    let xpEarned = 0;
-    let bonusXp = 0;
-    let comboMultiplier = 1.0;
+    let record: AttendanceRecord | null = null;
+    let isPunctual = false;
+    let lateMinutes = 0;
     let streakUpdated = false;
     let newStreak = 0;
     let streakMilestoneReached = false;
 
-    // Update streak if punctual
-    const streak = await this.getOrCreateStreak(userId);
-    const today = diaLocal(now);
-    const lastDate = streak.last_punctual_date;
-    
-    if (isPunctual) {
-      // Check if this is a consecutive day
-      const yesterdayStr = diaAnterior(now);
-      
-      let newCurrentStreak = streak.current_streak;
-      
-      if (lastDate === yesterdayStr) {
-        // Consecutive day - increment streak
-        newCurrentStreak = streak.current_streak + 1;
-      } else if (lastDate !== today) {
-        // Not consecutive - reset to 1
-        newCurrentStreak = 1;
+    if (!erroRpc && rpc) {
+      const linha = (Array.isArray(rpc) ? rpc[0] : rpc) as {
+        record_id: string;
+        check_in: string;
+        is_punctual: boolean;
+        late_minutes: number;
+        current_streak: number;
+        streak_updated: boolean;
+        streak_milestone_reached: boolean;
+      };
+      isPunctual = linha.is_punctual;
+      lateMinutes = linha.late_minutes;
+      streakUpdated = linha.streak_updated;
+      newStreak = linha.current_streak;
+      streakMilestoneReached = linha.streak_milestone_reached;
+      // A RPC não devolve a linha inteira; relê para a tela ter o registro.
+      record = await this.getTodayRecord(userId);
+      if (!record) {
+        record = {
+          id: linha.record_id,
+          user_id: userId,
+          check_in: linha.check_in,
+          check_out: null,
+          is_punctual: linha.is_punctual,
+          late_minutes: linha.late_minutes,
+          notes: null,
+          created_at: linha.check_in,
+        };
       }
+    } else {
+      // Fallback do rollout: enquanto a migration não está aplicada, o fluxo
+      // antigo continua funcionando (policies de escrita ainda existem).
+      const [startHour, startMinute] = settings.work_start_time.split(':').map(Number);
+      const workStart = new Date(now);
+      workStart.setHours(startHour, startMinute, 0, 0);
+      const toleranceEnd = new Date(workStart);
+      toleranceEnd.setMinutes(toleranceEnd.getMinutes() + settings.tolerance_minutes);
 
-      const newBestStreak = Math.max(streak.best_streak, newCurrentStreak);
-      
-      // Check for milestone
-      streakMilestoneReached = newCurrentStreak > 0 && 
-        newCurrentStreak % settings.streak_milestone === 0 &&
-        newCurrentStreak > streak.current_streak;
+      isPunctual = now <= toleranceEnd;
+      lateMinutes = isPunctual ? 0 : Math.floor((now.getTime() - toleranceEnd.getTime()) / 60000);
 
-      await supabase
-        .from('attendance_streaks')
-        .update({
-          current_streak: newCurrentStreak,
-          best_streak: newBestStreak,
-          last_punctual_date: today,
-          total_punctual_days: streak.total_punctual_days + 1,
-          updated_at: now.toISOString()
+      const { data, error } = await supabase
+        .from('attendance_records')
+        .insert({
+          user_id: userId,
+          check_in: now.toISOString(),
+          is_punctual: isPunctual,
+          late_minutes: lateMinutes,
         })
-        .eq('user_id', userId);
+        .select()
+        .single();
+      if (error) throw error;
+      record = data as AttendanceRecord;
+    }
 
-      streakUpdated = true;
-      newStreak = newCurrentStreak;
+    if (!record) throw new Error('Não foi possível registrar o ponto.');
+
+    let xpEarned = 0;
+    let bonusXp = 0;
+    let comboMultiplier = 1.0;
+
+    if (isPunctual) {
+      // No caminho do servidor o streak já foi gravado na RPC.
+      if (erroRpc) {
+        const streak = await this.getOrCreateStreak(userId);
+        const today = diaLocal(now);
+        const lastDate = streak.last_punctual_date;
+
+        let newCurrentStreak = streak.current_streak;
+        if (lastDate === diaAnterior(now)) {
+          newCurrentStreak = streak.current_streak + 1;
+        } else if (lastDate !== today) {
+          newCurrentStreak = 1;
+        }
+
+        streakMilestoneReached = newCurrentStreak > 0 &&
+          newCurrentStreak % settings.streak_milestone === 0 &&
+          newCurrentStreak > streak.current_streak;
+
+        await supabase
+          .from('attendance_streaks')
+          .update({
+            current_streak: newCurrentStreak,
+            best_streak: Math.max(streak.best_streak, newCurrentStreak),
+            last_punctual_date: today,
+            total_punctual_days: streak.total_punctual_days + 1,
+            updated_at: now.toISOString(),
+          })
+          .eq('user_id', userId);
+
+        streakUpdated = true;
+        newStreak = newCurrentStreak;
+      }
 
       // Award XP for punctual check-in
       let baseXp = settings.xp_punctual_checkin;
@@ -267,15 +307,13 @@ export const attendanceService = {
           data: { streak: newStreak, xp_earned: xpEarned }
         });
       }
-    } else {
-      // Reset streak if late
+    } else if (erroRpc) {
+      // Reset streak if late (o servidor já fez isso no caminho novo)
+      const streak = await this.getOrCreateStreak(userId);
       if (streak.current_streak > 0) {
         await supabase
           .from('attendance_streaks')
-          .update({
-            current_streak: 0,
-            updated_at: now.toISOString()
-          })
+          .update({ current_streak: 0, updated_at: now.toISOString() })
           .eq('user_id', userId);
       }
     }
@@ -310,6 +348,13 @@ export const attendanceService = {
   async checkOut(userId: string): Promise<AttendanceRecord | null> {
     const todayRecord = await this.getTodayRecord(userId);
     if (!todayRecord || todayRecord.check_out) return null;
+
+    // Caminho novo: a hora de saída também vem do servidor.
+    const { error: erroRpc } = await (supabase as any).rpc('attendance_check_out');
+    if (!erroRpc) {
+      return await this.getTodayRecord(userId);
+    }
+    if (!funcaoAusente(erroRpc)) throw new Error(erroRpc.message || 'Não foi possível registrar a saída.');
 
     const { data, error } = await supabase
       .from('attendance_records')
