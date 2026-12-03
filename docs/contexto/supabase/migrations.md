@@ -326,3 +326,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261230090000 | [backfill_janela_de_silencio_dos_avisos](migrations/20261230090000_backfill_janela_de_silencio_dos_avisos.sql) | 0 |
 | 20261231100000 | [vigia_dos_jobs_do_cron](migrations/20261231100000_vigia_dos_jobs_do_cron.sql) | 0 |
 | 20261232000000 | [compra_da_loja_atomica](migrations/20261232000000_compra_da_loja_atomica.sql) | 4 |
+| 20261232010000 | [missao_e_kudos_no_servidor](migrations/20261232010000_missao_e_kudos_no_servidor.sql) | 0 |
+| 20261232020000 | [ponto_unico_por_dia](migrations/20261232020000_ponto_unico_por_dia.sql) | 0 |
+| 20261232030000 | [progresso_de_trilha_no_servidor](migrations/20261232030000_progresso_de_trilha_no_servidor.sql) | 0 |

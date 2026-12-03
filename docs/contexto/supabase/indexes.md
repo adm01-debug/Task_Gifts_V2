@@ -5,6 +5,7 @@ Uso e tamanho em `stats.md`.
 | tabela | índice | método | colunas | único | válido | predicado |
 |---|---|---|---|---|---|---|
 | _internal.dispatch_config | dispatch_config_pkey | btree | key | sim | sim |  |
+| copilot.plan_status | plan_status_pkey | btree | plan, stage | sim | sim |  |
 | public.achievements | achievements_key_key | btree | key | sim | sim |  |
 | public.achievements | achievements_pkey | btree | id | sim | sim |  |
 | public.achievements | idx_achievements_fts | gin |  | não | sim |  |
@@ -43,6 +44,7 @@ Uso e tamanho em `stats.md`.
 | public.api_request_logs | api_request_logs_pkey | btree | id | sim | sim |  |
 | public.api_request_logs | idx_api_request_logs_api_key_id | btree | api_key_id | não | sim |  |
 | public.attendance_records | attendance_records_pkey | btree | id | sim | sim |  |
+| public.attendance_records | attendance_records_usuario_dia_uniq | btree | user_id | sim | sim |  |
 | public.attendance_records | idx_attendance_user_checkin | btree | user_id, check_in | não | sim |  |
 | public.attendance_settings | attendance_settings_pkey | btree | id | sim | sim |  |
 | public.attendance_settings | idx_attendance_settings_department_id | btree | department_id | não | sim |  |

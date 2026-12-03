@@ -452,7 +452,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.shop_promotions | Everyone can view active promotions | SELECT | PERMISSIVE | public | `((is_active = true) AND (starts_at <= now()) AND (ends_at > now()))` |  |
 | public.shop_purchases | Admins can update purchases | UPDATE | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.shop_purchases | Admins can view all purchases | SELECT | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
-| public.shop_purchases | Users can create purchases | INSERT | PERMISSIVE | public |  | `(auth.uid() = user_id)` |
 | public.shop_purchases | Users can view own purchases | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.shop_rewards | Admins can manage rewards | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.shop_rewards | Everyone can view active rewards | SELECT | PERMISSIVE | public | `((is_active = true) OR has_role(auth.uid(), 'admin'::app_role))` |  |

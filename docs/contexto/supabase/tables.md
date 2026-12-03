@@ -5,6 +5,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | tabela | tipo | RLS | policies | colunas | realtime | comentário |
 |---|---|---|---|---|---|---|
 | [_internal.dispatch_config](tables/internal/dispatch_config.md) | table | sim | 0 | 2 | não |  |
+| [copilot.plan_status](tables/copilot/plan_status.md) | table | não | 0 | 8 | não |  |
 | [public.achievements](tables/public/achievements.md) | table | sim | 2 | 10 | não | Conquistas desbloqueaveis — badges, trofeus e milestones com raridade (common/rare/epic/legendary). |
 | [public.action_plan_items](tables/public/action_plan_items.md) | table | sim | 2 | 22 | não |  |
 | [public.action_plan_updates](tables/public/action_plan_updates.md) | table | sim | 2 | 8 | não |  |
@@ -202,7 +203,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.sequence_steps](tables/public/sequence_steps.md) | table | sim | 2 | 7 | não |  |
 | [public.session_logs](tables/public/session_logs.md) | table | sim | 2 | 15 | não |  |
 | [public.shop_promotions](tables/public/shop_promotions.md) | table | sim | 3 | 13 | não |  |
-| [public.shop_purchases](tables/public/shop_purchases.md) | table | sim | 4 | 21 | não |  |
+| [public.shop_purchases](tables/public/shop_purchases.md) | table | sim | 3 | 21 | não | Compras da loja. Só a função purchase_shop_reward (SECURITY DEFINER) escreve; o cliente não insere/edita/apaga. |
 | [public.shop_rewards](tables/public/shop_rewards.md) | table | sim | 2 | 11 | não |  |
 | [public.sla_targets](tables/public/sla_targets.md) | table | sim | 1 | 7 | não |  |
 | [public.task_penalties](tables/public/task_penalties.md) | table | sim | 3 | 9 | não |  |

@@ -2,6 +2,21 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-03 17:57 UTC
+
+- **colunas** adicionado (8): `copilot.plan_status.note`, `copilot.plan_status.plan`, `copilot.plan_status.pr`, `copilot.plan_status.priority`, `copilot.plan_status.stage`, `copilot.plan_status.status`, `copilot.plan_status.title`, `copilot.plan_status.updated_at`
+- **constraints** adicionado (1): `copilot.plan_status.plan_status_pkey`
+- **functions** adicionado (3): `public.claim_mission_reward(p_progress_id uuid)`, `public.give_kudos(p_to_user_id uuid, p_message text, p_badge_id uuid, p_is_public boolean)`, `public.trail_enrollment_progresso_real()`
+- **functions** alterado (1): `public.economy_reward_source(p_kind text, p_source_id text)`
+- **grants** alterado (3): `public.shop_promotions:authenticated`, `public.shop_purchases:authenticated`, `public.shop_rewards:authenticated`
+- **indexes** adicionado (2): `copilot.plan_status_pkey`, `public.attendance_records_usuario_dia_uniq`
+- **lints** removido (1): `policy_auth_fn_not_wrapped:public.shop_purchases.Users can create purchases`
+- **migrations** adicionado (3): `20261232010000_missao_e_kudos_no_servidor`, `20261232020000_ponto_unico_por_dia`, `20261232030000_progresso_de_trilha_no_servidor`
+- **policies (RLS)** removido (1): `public.shop_purchases.Users can create purchases`
+- **tabelas** adicionado (1): `copilot.plan_status`
+- **tabelas** alterado (1): `public.shop_purchases`
+- **triggers** adicionado (1): `public.trail_enrollments.trail_enrollments_progresso_real`
+
 ## 2026-12-02 16:33 UTC
 
 - **functions** alterado (1): `public.purchase_shop_reward(p_reward_id uuid, p_quantity integer)`

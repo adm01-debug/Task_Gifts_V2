@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4fb1b00270dca90afcb6404edf766c66b1d2c987",
+  "sha": "603aa419430550d6698a227a8104b04142ea9975",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-03 16:17 UTC",
+  "generated_at": "2026-12-03 18:00 UTC",
   "files_total": 1697,
   "code_files": 1581,
-  "code_lines": 290442
+  "code_lines": 290445
  },
  "version": "1.3.2",
- "facts_hash": "c654cbe438b34a07",
+ "facts_hash": "8331d527bd6ffbcf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -56500,7 +56500,7 @@
   {
    "module": "supabase/migrations",
    "files": 325,
-   "lines": 43460,
+   "lines": 43463,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -167897,7 +167897,7 @@
   },
   "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql": {
    "path": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql",
-   "lines": 184,
+   "lines": 187,
    "temporal": [
     "AND k.created_at >= now() - interval '7 days';"
    ]
@@ -168005,10 +168005,19 @@
   }
  },
  "git": {
-  "sha": "4fb1b00270dca90afcb6404edf766c66b1d2c987",
+  "sha": "603aa419430550d6698a227a8104b04142ea9975",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "603aa41",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(migrations): troca CRLF do ramo de missao em economy_reward_source (#308)",
+    "files": [
+     "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+    ]
+   },
    {
     "sha": "4fb1b00",
     "date": "2026-12-03",
@@ -168318,27 +168327,20 @@
      "scripts/db-tests/rodar.sh",
      "supabase/migrations/20261232000000_compra_da_loja_atomica.sql"
     ]
-   },
-   {
-    "sha": "90d9461",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "ci: gate de audit que realmente reprova e 3 CVEs resolvidas no lockfile (#278)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "bun.lock",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
-    ".github/workflows/ci.yml",
+    "src/App.tsx",
     3
    ],
    [
-    "src/App.tsx",
-    3
+    "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql",
+    2
+   ],
+   [
+    ".github/workflows/ci.yml",
+    2
    ],
    [
     "scripts/db-tests/README.md",
@@ -168406,10 +168408,6 @@
    ],
    [
     "src/lib/sentryPrivacidade.ts",
-    1
-   ],
-   [
-    "src/main.tsx",
     1
    ]
   ]

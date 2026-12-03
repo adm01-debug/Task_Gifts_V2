@@ -32,7 +32,8 @@ BEGIN
         FROM public.user_mission_progress ump
         JOIN public.department_missions m ON m.id = ump.mission_id
        WHERE ump.id::text = p_source_id
-         AND ump.claimed;
+         AND ump.claimed
+         AND ump.completed_at IS NOT NULL;
   ELSIF p_kind = 'campaign' THEN
     -- Participacao concluida; o valor e o gravado pelo servico ao fechar a meta.
     RETURN QUERY

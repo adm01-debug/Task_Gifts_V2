@@ -48,6 +48,110 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "plan",
+        "nullable": false,
+        "position": 1,
+        "schema": "copilot",
+        "table": "plan_status",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "stage",
+        "nullable": false,
+        "position": 2,
+        "schema": "copilot",
+        "table": "plan_status",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "priority",
+        "nullable": true,
+        "position": 3,
+        "schema": "copilot",
+        "table": "plan_status",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "title",
+        "nullable": false,
+        "position": 4,
+        "schema": "copilot",
+        "table": "plan_status",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'pending'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": false,
+        "position": 5,
+        "schema": "copilot",
+        "table": "plan_status",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pr",
+        "nullable": true,
+        "position": 6,
+        "schema": "copilot",
+        "table": "plan_status",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "note",
+        "nullable": true,
+        "position": 7,
+        "schema": "copilot",
+        "table": "plan_status",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": true,
+        "position": 8,
+        "schema": "copilot",
+        "table": "plan_status",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -34530,6 +34634,24 @@
       },
       {
         "columns": [
+          "plan",
+          "stage"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (plan, stage)",
+        "name": "plan_status_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "copilot",
+        "table": "plan_status",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "key"
         ],
         "deferrable": false,
@@ -53049,6 +53171,45 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_progress_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/db-tests/missao-e-kudos.sql",
+              "hits": 5
+            },
+            {
+              "file": "src/services/missionsService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Marca a recompensa da missão como resgatada numa única operação condicional (dono, concluída, ainda não resgatada). O crédito em si continua passando por economy_credit.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "a191a426eea786cb",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "claim_mission_reward",
+        "owner": "postgres",
+        "returns": "TABLE(progress_id uuid, mission_id uuid, xp_reward integer, coin_reward integer)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_limit integer",
         "callers": {
           "code": [
@@ -53929,7 +54090,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "439107ec65fdfe22",
+        "definition_sha": "50646ce2370bf6ff",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -57172,6 +57333,41 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_to_user_id uuid, p_message text, p_badge_id uuid, p_is_public boolean",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/db-tests/missao-e-kudos.sql",
+              "hits": 12
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Envia kudos com limite diário por remetente (5) e semanal por par (2), validando destinatário e tamanho da mensagem no banco.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "1f2e08524bf3874d",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "give_kudos",
+        "owner": "postgres",
+        "returns": "TABLE(kudos_id uuid, enviados_hoje integer)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "p_question_id uuid, p_option_id uuid",
@@ -61376,6 +61572,43 @@
         "volatility": "immutable"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261232030000_progresso_de_trilha_no_servidor.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.trail_enrollments.trail_enrollments_progresso_real"
+          ],
+          "views": []
+        },
+        "comment": "Recalcula progress_percent e completed_at de trail_enrollments a partir dos módulos concluídos, ignorando o valor enviado pelo cliente.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "3bdc8f5222fb778c",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "trail_enrollment_progresso_real",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_market_id uuid, p_action text",
         "callers": {
           "code": [
@@ -65448,7 +65681,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "shop_promotions"
         },
@@ -65460,7 +65693,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "shop_purchases"
         },
@@ -65472,7 +65705,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "shop_rewards"
         },
@@ -66143,6 +66376,21 @@
       },
       {
         "columns": [
+          "plan",
+          "stage"
+        ],
+        "definition": "CREATE UNIQUE INDEX plan_status_pkey ON copilot.plan_status USING btree (plan, stage)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "plan_status_pkey",
+        "predicate": null,
+        "schema": "copilot",
+        "table": "plan_status"
+      },
+      {
+        "columns": [
           "key"
         ],
         "definition": "CREATE UNIQUE INDEX achievements_key_key ON public.achievements USING btree (key)",
@@ -66672,6 +66920,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "attendance_records_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "attendance_records"
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX attendance_records_usuario_dia_uniq ON public.attendance_records USING btree (user_id, ((timezone('America/Sao_Paulo'::text, check_in))::date))",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "attendance_records_usuario_dia_uniq",
         "predicate": null,
         "schema": "public",
         "table": "attendance_records"
@@ -79730,12 +79992,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.shop_purchases.Users can create purchases",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.shop_purchases.Users can view own purchases",
         "severity": "BAIXA"
       },
@@ -82040,6 +82296,21 @@
         "statements": 4,
         "statements_sha": "02430872cd356ce7",
         "version": "20261232000000"
+      },
+      {
+        "name": "missao_e_kudos_no_servidor",
+        "statements": null,
+        "version": "20261232010000"
+      },
+      {
+        "name": "ponto_unico_por_dia",
+        "statements": null,
+        "version": "20261232020000"
+      },
+      {
+        "name": "progresso_de_trilha_no_servidor",
+        "statements": null,
+        "version": "20261232030000"
       }
     ],
     "policies": [
@@ -87408,18 +87679,6 @@
         "with_check": null
       },
       {
-        "cmd": "INSERT",
-        "name": "Users can create purchases",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "shop_purchases",
-        "using": null,
-        "with_check": "(auth.uid() = user_id)"
-      },
-      {
         "cmd": "SELECT",
         "name": "Users can view own purchases",
         "permissive": "PERMISSIVE",
@@ -88964,6 +89223,12 @@
         "usage_api_roles": null
       },
       {
+        "comment": null,
+        "name": "copilot",
+        "owner": "postgres",
+        "usage_api_roles": null
+      },
+      {
         "comment": "standard public schema",
         "name": "public",
         "owner": "pg_database_owner",
@@ -89031,6 +89296,21 @@
         "rls_enabled": true,
         "rls_forced": false,
         "schema": "_internal"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "plan_status",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": false,
+        "rls_forced": false,
+        "schema": "copilot"
       },
       {
         "comment": "Conquistas desbloqueaveis — badges, trofeus e milestones com raridade (common/rare/epic/legendary).",
@@ -91988,7 +92268,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "Compras da loja. Só a função purchase_shop_reward (SECURITY DEFINER) escreve; o cliente não insere/edita/apaga.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -93878,6 +94158,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "tournaments",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trail_enrollments_progresso_real BEFORE INSERT OR UPDATE ON trail_enrollments FOR EACH ROW EXECUTE FUNCTION trail_enrollment_progresso_real()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.trail_enrollment_progresso_real",
+        "level": "ROW",
+        "name": "trail_enrollments_progresso_real",
+        "schema": "public",
+        "status": "enabled",
+        "table": "trail_enrollments",
         "timing": "BEFORE"
       },
       {

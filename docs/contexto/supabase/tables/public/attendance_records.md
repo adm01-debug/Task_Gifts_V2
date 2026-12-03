@@ -39,6 +39,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | attendance_records_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX attendance_records_pkey ON public.attendance_records USING btree (id)` |
+| attendance_records_usuario_dia_uniq | btree | user_id | sim | sim |  | `CREATE UNIQUE INDEX attendance_records_usuario_dia_uniq ON public.attendance_records USING btree (user_id, ((timezone('America/Sao_Paulo'::text, check_in))::date))` |
 | idx_attendance_user_checkin | btree | user_id, check_in | não | sim |  | `CREATE INDEX idx_attendance_user_checkin ON public.attendance_records USING btree (user_id, check_in DESC)` |
 
 

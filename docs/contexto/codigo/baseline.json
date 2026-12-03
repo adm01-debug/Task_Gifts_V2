@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4fb1b00270dca90afcb6404edf766c66b1d2c987",
+  "commit": "603aa419430550d6698a227a8104b04142ea9975",
   "branch": "main",
-  "data_commit": "2026-12-03T13:16:58-03:00",
+  "data_commit": "2026-12-03T14:54:32-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "603aa41",
+    "data": "2026-12-03",
+    "assunto": "fix(migrations): troca CRLF do ramo de missao em economy_reward_source (#308)"
+   },
    {
     "sha": "4fb1b00",
     "data": "2026-12-03",
@@ -126,11 +131,6 @@
     "sha": "3936d3f",
     "data": "2026-12-02",
     "assunto": "perf: fontes fora do @import e Cache-Control explícito no Vercel (#284)"
-   },
-   {
-    "sha": "655f5fb",
-    "data": "2026-12-02",
-    "assunto": "fix(realtime): filtro nos canais de duelo e uma assinatura de kudos por usuário (#282)"
    }
   ],
   "arquivos_mudados_7d": 248,
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 262
+    "commits": 263
    },
    {
     "autor": "dependabot[bot]",
