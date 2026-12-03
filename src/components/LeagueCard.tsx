@@ -1,4 +1,4 @@
-import { useEffect, useRef, useMemo, useCallback, memo } from "react";
+import { useEffect, useRef, useMemo, useCallback, memo, useState } from "react";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -8,6 +8,7 @@ import { useLeagues } from "@/hooks/useLeagues";
 import { useSoundEffects } from "@/hooks/useSoundEffects";
 import { Trophy, TrendingUp, TrendingDown, Minus, Crown, Zap, Info, Timer, ChevronRight, Star } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { tempoAteFimDaSemana } from "@/lib/semanaLiga";
 
 interface LeaderboardUser {
   user_id: string;
@@ -22,6 +23,18 @@ export const LeagueCard = memo(function LeagueCard() {
   const { leagues, myLeague, leaderboard, isLoading } = useLeagues();
   const { playAchievementSound, playLevelUpSound } = useSoundEffects();
   const previousPositionRef = useRef<number | null>(null);
+
+  // O prazo do ciclo vem de `week_start` (segunda 00:00 em São Paulo) e o
+  // contador anda sozinho: o card fica aberto no dashboard por horas.
+  const [agora, setAgora] = useState(() => new Date());
+  useEffect(() => {
+    const id = setInterval(() => setAgora(new Date()), 60_000);
+    return () => clearInterval(id);
+  }, []);
+  const tempoCiclo = useMemo(
+    () => tempoAteFimDaSemana(myLeague?.week_start, agora),
+    [myLeague?.week_start, agora],
+  );
 
   const currentLeague = useMemo(() => {
     if (!myLeague) return null;
@@ -170,7 +183,11 @@ export const LeagueCard = memo(function LeagueCard() {
               </CardTitle>
               <div className="flex items-center gap-2 text-[10px] text-muted-foreground font-black uppercase tracking-widest">
                 <Timer className="w-3 h-3 text-primary" />
-                Cycle reset in <span className="text-foreground">3D 14H</span>
+                {tempoCiclo ? (
+                  <>Cycle reset in <span className="text-foreground">{tempoCiclo}</span></>
+                ) : (
+                  <>Ciclo semanal</>
+                )}
               </div>
             </div>
           </div>

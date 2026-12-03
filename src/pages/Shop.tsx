@@ -43,6 +43,7 @@ export default function Shop() {
   }, [playEpicCelebrationSound, playLegendaryCelebrationSound]);
 
   const userCoins = profile?.coins ?? 0;
+  const userLevel = profile?.level ?? 1;
   const filteredRewards = activeCategory === "all" ? rewards : rewards?.filter((r) => r.category === activeCategory);
 
   const handlePurchase = (reward: ShopReward) => setSelectedReward(reward);
@@ -94,7 +95,7 @@ export default function Shop() {
                     <h2 className="text-5xl md:text-7xl font-black italic tracking-tighter text-white drop-shadow-2xl">
                       {userCoins.toLocaleString()}
                     </h2>
-                    <span className="text-lg md:text-2xl font-black text-amber-500 uppercase tracking-tighter italic">Tokens</span>
+                    <span className="text-lg md:text-2xl font-black text-amber-500 uppercase tracking-tighter italic">Moedas</span>
                   </div>
                 </div>
               </div>
@@ -103,7 +104,8 @@ export default function Shop() {
                 <div className="px-6 py-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md hidden lg:block">
                   <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Status da Carteira</p>
                   <p className="text-sm font-black text-green-500 flex items-center gap-2">
-                    <Star className="w-3 h-3 fill-green-500" /> NÍVEL ELITE ATIVO
+                    <Star className="w-3 h-3 fill-green-500" />
+                    {userLevel >= 10 ? "NÍVEL ELITE" : `NÍVEL ${userLevel}`}
                   </p>
                 </div>
                 <Button 
