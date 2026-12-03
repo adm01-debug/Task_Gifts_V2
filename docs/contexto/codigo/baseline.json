@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fd5a016838c071966a385288df4d8a776c936f93",
+  "commit": "cbbde27208783c03b04ab1213ccb79a897991bb9",
   "branch": "main",
-  "data_commit": "2026-12-03T14:54:38-03:00",
+  "data_commit": "2026-12-03T16:51:08-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "cbbde27",
+    "data": "2026-12-03",
+    "assunto": "fix(observabilidade): crash de render chega ao Sentry e vídeo roda em sandbox (#313)"
+   },
    {
     "sha": "fd5a016",
     "data": "2026-12-03",
@@ -126,11 +131,6 @@
     "sha": "a1e9353",
     "data": "2026-12-02",
     "assunto": "ci(cobertura): medir o projeto inteiro, não só o que já tem teste (#286)"
-   },
-   {
-    "sha": "706822f",
-    "data": "2026-12-02",
-    "assunto": "fix(auth): não perder a tela de 2FA quando a sessão nasce antes do código (#285)"
    }
   ],
   "arquivos_mudados_7d": 249,
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 264
+    "commits": 265
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1687,
   "arquivos_codigo": 1240,
-  "linhas_codigo": 244141,
+  "linhas_codigo": 244150,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 474,
-   "linhas": 81525
+   "linhas": 81534
   },
   "src/constants": {
    "arquivos": 1,
@@ -522,7 +522,7 @@
   },
   {
    "arquivo": "src/components/lms/ModuleViewer.tsx",
-   "linhas": 890
+   "linhas": 892
   },
   {
    "arquivo": "src/pages/Pdi.tsx",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fd5a016838c071966a385288df4d8a776c936f93",
+  "sha": "cbbde27208783c03b04ab1213ccb79a897991bb9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-03 18:01 UTC",
+  "generated_at": "2026-12-03 19:51 UTC",
   "files_total": 1697,
   "code_files": 1581,
-  "code_lines": 290445
+  "code_lines": 290454
  },
  "version": "1.3.2",
- "facts_hash": "8331d527bd6ffbcf",
+ "facts_hash": "72c815b8ddf4a07a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -54961,7 +54961,7 @@
   {
    "module": "src/components",
    "files": 474,
-   "lines": 81525,
+   "lines": 81534,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -132484,7 +132484,7 @@
   },
   "src/components/GlobalErrorBoundary.tsx": {
    "path": "src/components/GlobalErrorBoundary.tsx",
-   "lines": 85,
+   "lines": 92,
    "exports": [
     "function GlobalErrorBoundary"
    ],
@@ -136295,7 +136295,7 @@
   },
   "src/components/lms/ModuleViewer.tsx": {
    "path": "src/components/lms/ModuleViewer.tsx",
-   "lines": 890,
+   "lines": 892,
    "exports": [
     "function ModuleViewer",
     "const __testing"
@@ -168005,10 +168005,20 @@
   }
  },
  "git": {
-  "sha": "fd5a016838c071966a385288df4d8a776c936f93",
+  "sha": "cbbde27208783c03b04ab1213ccb79a897991bb9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "cbbde27",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(observabilidade): crash de render chega ao Sentry e vídeo roda em sandbox (#313)",
+    "files": [
+     "src/components/GlobalErrorBoundary.tsx",
+     "src/components/lms/ModuleViewer.tsx"
+    ]
+   },
    {
     "sha": "fd5a016",
     "date": "2026-12-03",
@@ -168314,15 +168324,6 @@
      "src/pages/Index.tsx",
      "src/test/reducedMotion.test.ts"
     ]
-   },
-   {
-    "sha": "521b26e",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "feat(db): resgate de missão e envio de kudos decididos no servidor (#280)",
-    "files": [
-     "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -168331,7 +168332,7 @@
     3
    ],
    [
-    "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql",
+    "src/components/lms/ModuleViewer.tsx",
     2
    ],
    [
@@ -168355,7 +168356,15 @@
     2
    ],
    [
+    "src/components/GlobalErrorBoundary.tsx",
+    1
+   ],
+   [
     "supabase/functions/burn-rate-monitor/index.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql",
     1
    ],
    [
@@ -168396,14 +168405,6 @@
    ],
    [
     "src/components/NotificationCenter.tsx",
-    1
-   ],
-   [
-    "src/lib/notificationUrl.ts",
-    1
-   ],
-   [
-    "src/test/notificationUrl.test.ts",
     1
    ]
   ]

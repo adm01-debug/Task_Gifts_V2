@@ -619,10 +619,6 @@
     "arquivos": 3
    },
    {
-    "host": "www.youtube.com",
-    "arquivos": 3
-   },
-   {
     "host": "app.exemplo.com",
     "arquivos": 2
    },
@@ -632,6 +628,10 @@
    },
    {
     "host": "i.pravatar.cc",
+    "arquivos": 2
+   },
+   {
+    "host": "www.youtube.com",
     "arquivos": 2
    },
    {
@@ -748,6 +748,10 @@
    },
    {
     "host": "upstash.exemplo.com",
+    "arquivos": 1
+   },
+   {
+    "host": "www.youtube-nocookie.com",
     "arquivos": 1
    },
    {

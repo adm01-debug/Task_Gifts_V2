@@ -380,7 +380,8 @@
    "src/lib/notificationTypePrefs.ts"
   ],
   "src/components/GlobalErrorBoundary.tsx": [
-   "src/components/ui/button.tsx"
+   "src/components/ui/button.tsx",
+   "src/services/loggingService.ts"
   ],
   "src/components/GlobalMessageProvider.tsx": [
    "src/lib/utils.ts"

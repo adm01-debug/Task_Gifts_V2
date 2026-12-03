@@ -3161,7 +3161,7 @@
     "GlobalErrorBoundary"
    ],
    "export_default": null,
-   "linhas": 85,
+   "linhas": 92,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],
@@ -3373,7 +3373,7 @@
     "ModuleViewer"
    ],
    "export_default": "ModuleViewer",
-   "linhas": 890,
+   "linhas": 892,
    "dominio": "components/lms",
    "hooks_locais": [
     "useAuth"
