@@ -15,7 +15,7 @@ import { aguardandoSegundoFator, iniciarVerificacao, limparPendencia, loginPende
 import { destinoSeguro } from "@/lib/redirecionamentoSeguro";
 import { getErrorMessage } from "@/lib/errorMessages";
 import { lovable } from "@/integrations/lovable/index";
-import { loginSchema, signupSchema, checkPasswordLeaked } from "@/lib/authValidations";
+import { loginSchema, signupSchema, checkPasswordLeaked, tentativasRestantes } from "@/lib/authValidations";
 import { IpCheckingScreen, IpBlockedScreen, AuthLoadingScreen } from "@/components/auth/AuthScreens";
 import { AuthBranding, AuthBackground } from "@/components/auth/AuthBranding";
 import { AuthFormContent } from "@/components/auth/AuthFormContent";
@@ -173,7 +173,10 @@ const Auth = () => {
           const lr = await logFailedAttempt(error.message);
           if (error.message.includes("Invalid login credentials")) {
             if (lr?.is_locked) toast.error(`Conta bloqueada por ${Math.ceil(lr.remaining_seconds / 60)} min.`);
-            else if (lr && lr.failed_attempts >= 3) toast.error(`Credenciais incorretas. ${5 - lr.failed_attempts} tentativa(s).`);
+            else if (lr && lr.failed_attempts >= 3) {
+              const restantes = tentativasRestantes(lr);
+              toast.error(restantes === null ? "Credenciais incorretas" : `Credenciais incorretas. ${restantes} tentativa(s).`);
+            }
             else toast.error("Email ou senha incorretos");
           } else toast.error(getErrorMessage(error));
           limparPendencia();
