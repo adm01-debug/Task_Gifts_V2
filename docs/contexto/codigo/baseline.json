@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9ccf9ec16138a757aefc42c516423c5a594c8648",
+  "commit": "4fb1b00270dca90afcb6404edf766c66b1d2c987",
   "branch": "main",
-  "data_commit": "2026-12-02T15:28:47-03:00",
+  "data_commit": "2026-12-03T13:16:58-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "4fb1b00",
+    "data": "2026-12-03",
+    "assunto": "ci(workflows): cancela run de CI superado na mesma ref (#300)"
+   },
    {
     "sha": "9ccf9ec",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "655f5fb",
     "data": "2026-12-02",
     "assunto": "fix(realtime): filtro nos canais de duelo e uma assinatura de kudos por usuário (#282)"
-   },
-   {
-    "sha": "5af6ceb",
-    "data": "2026-12-02",
-    "assunto": "feat(db): índice único de ponto por pessoa por dia local (#283)"
    }
   ],
-  "arquivos_mudados_7d": 292,
+  "arquivos_mudados_7d": 248,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": ".github/workflows/ci.yml",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "pasta": "AGENTS.md",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "docs/estado/05-edge-functions.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 261
+    "commits": 262
    },
    {
     "autor": "dependabot[bot]",

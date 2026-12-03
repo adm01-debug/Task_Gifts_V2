@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "9ccf9ec16138a757aefc42c516423c5a594c8648",
+  "sha": "4fb1b00270dca90afcb6404edf766c66b1d2c987",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-02 19:20 UTC",
+  "generated_at": "2026-12-03 16:17 UTC",
   "files_total": 1697,
   "code_files": 1581,
   "code_lines": 290442
@@ -168005,10 +168005,19 @@
   }
  },
  "git": {
-  "sha": "9ccf9ec16138a757aefc42c516423c5a594c8648",
+  "sha": "4fb1b00270dca90afcb6404edf766c66b1d2c987",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "4fb1b00",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "ci(workflows): cancela run de CI superado na mesma ref (#300)",
+    "files": [
+     ".github/workflows/ci.yml"
+    ]
+   },
    {
     "sha": "9ccf9ec",
     "date": "2026-12-02",
@@ -168320,22 +168329,13 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "d9993c8",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(pwa): ícones do manifest com tamanho e tipo reais (#277)",
-    "files": [
-     "public/pwa-192x192.png",
-     "public/pwa-512x512.png",
-     "public/pwa-maskable-512x512.png",
-     "src/test/manifestPwa.test.ts",
-     "vite.config.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    ".github/workflows/ci.yml",
+    3
+   ],
    [
     "src/App.tsx",
     3
@@ -168358,10 +168358,6 @@
    ],
    [
     "src/pages/Auth.tsx",
-    2
-   ],
-   [
-    ".github/workflows/ci.yml",
     2
    ],
    [
