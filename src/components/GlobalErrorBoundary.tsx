@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { AlertTriangle, RefreshCcw, Home, ChevronDown, ChevronUp } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { logger } from "@/services/loggingService";
 
 function ErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
   const navigate = useNavigate();
@@ -74,8 +75,14 @@ export function GlobalErrorBoundary({ children }: { children: React.ReactNode })
       // Sem isto o fallback de erro fica preso na tela: o usuário navega para
       // outra rota e continua vendo "Algo deu errado" da rota anterior.
       resetKeys={[location.pathname]}
-      onReset={() => {
-        // Opcional: registrar o erro em algum serviço de telemetria
+      // Este é o boundary que fica na volta de todas as rotas: sem onError, o
+      // crash de render morre no console e o Sentry nunca fica sabendo (a tela
+      // promete "nossa equipe foi notificada").
+      onError={(error, info) => {
+        logger.error("GlobalErrorBoundary caught an error", "GlobalErrorBoundary", {
+          erro: error,
+          componentStack: info.componentStack,
+        });
       }}
     >
       {children}
