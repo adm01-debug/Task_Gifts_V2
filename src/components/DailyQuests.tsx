@@ -1,12 +1,13 @@
 import { motion } from "framer-motion";
 import { Target, Clock, Zap, CheckCircle2, Circle, Flame, Star, Sparkles } from "lucide-react";
-import { useState, useMemo, useCallback, memo } from "react";
+import { useState, useMemo, useCallback, memo, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { useAllMissions, useClaimMissionReward } from "@/hooks/useMissions";
 import { useCurrentProfile } from "@/hooks/useProfiles";
 import { Skeleton, SkeletonQuestList } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import type { MissionWithProgress } from "@/services/missionsService";
+import { tempoAteViradaDoDia } from "@/lib/diaLocal";
 
 const DailyQuestsComponent = () => {
   const [claimingIds, setClaimingIds] = useState<Set<string>>(new Set());
@@ -37,11 +38,13 @@ const DailyQuestsComponent = () => {
     }
   }, [claimMutation]);
 
-  const hoursLeft = useMemo(() => {
-    const now = new Date();
-    const midnight = new Date(now);
-    midnight.setHours(24, 0, 0, 0);
-    return Math.floor((midnight.getTime() - now.getTime()) / (1000 * 60 * 60));
+  // Era um useMemo com lista de dependencias vazia: o contador congelava no
+  // valor da primeira renderizacao e usava a meia-noite do relogio do aparelho,
+  // nao a virada do dia em Sao Paulo, que e quando as missoes diarias zeram.
+  const [tempoRestante, setTempoRestante] = useState(tempoAteViradaDoDia);
+  useEffect(() => {
+    const id = setInterval(() => setTempoRestante(tempoAteViradaDoDia()), 60_000);
+    return () => clearInterval(id);
   }, []);
 
   if (isLoading) {
@@ -103,7 +106,7 @@ const DailyQuestsComponent = () => {
           </div>
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/40 border border-white/5">
             <Clock className="w-3.5 h-3.5 text-primary" />
-            <span className="text-[10px] font-black text-white italic">{hoursLeft}H_REMAINING</span>
+            <span className="text-[10px] font-black text-white italic">{tempoRestante}_REMAINING</span>
           </div>
         </div>
 

@@ -1,0 +1,53 @@
+/**
+ * Destino seguro para o `?redirect=` do login.
+ *
+ * `ProtectedRoute` monta `/auth?redirect=<caminho atual>` e o `Auth` navega
+ * para esse valor depois do login. Sem validação, qualquer um pode mandar um
+ * link `/auth?redirect=https://site-falso.com` que, após o login legítimo,
+ * joga o usuário para fora do app — com a sessão recém-criada e a confiança
+ * de quem acabou de digitar a senha (open redirect, OWASP A01).
+ *
+ * Regras, nesta ordem:
+ *  - vazio ou ausente → "/";
+ *  - precisa começar com UMA barra ("//site.com" é protocol-relative, o
+ *    navegador trata como host externo);
+ *  - nada de "\" (o Chrome normaliza "/\site.com" para "//site.com");
+ *  - nada de ":" antes da primeira "/" (javascript:, data:);
+ *  - as próprias rotas de autenticação são recusadas, senão o usuário volta
+ *    para a tela de login em loop.
+ */
+const ROTAS_DE_AUTENTICACAO = ["/auth", "/forgot-password", "/reset-password"];
+
+/**
+ * O caminho decodificado, se ele for um destino interno seguro; `null` se não.
+ *
+ * As mesmas regras valem para o `?redirect=` do login e para a `data.url` de
+ * uma notificação (`src/lib/notificationUrl.ts`), que vem de jsonb gravado por
+ * trigger/edge function — por isso o predicado mora aqui e não é duplicado.
+ */
+export function caminhoInternoSeguro(valor: string | null | undefined): string | null {
+  if (!valor) return null;
+
+  let bruto: string;
+  try {
+    bruto = decodeURIComponent(valor);
+  } catch {
+    return null;
+  }
+
+  const limpo = bruto.trim();
+  if (!limpo.startsWith("/")) return null;
+  if (limpo.startsWith("//")) return null;
+  if (limpo.includes("\\")) return null;
+  if (limpo.includes("\n") || limpo.includes("\r")) return null;
+
+  const caminho = limpo.split(/[?#]/)[0];
+  if (caminho.includes(":")) return null;
+  if (ROTAS_DE_AUTENTICACAO.includes(caminho.replace(/\/$/, ""))) return null;
+
+  return limpo;
+}
+
+export function destinoSeguro(valor: string | null | undefined, padrao = "/"): string {
+  return caminhoInternoSeguro(valor) ?? padrao;
+}

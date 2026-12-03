@@ -10,9 +10,11 @@ describe("resolveNotificationUrl", () => {
     );
     // RPC antiga do relatorio executivo grava `deep_link`, nao `url`.
     expect(resolveNotificationUrl("info", { deep_link: "/campanhas" })).toBe("/campanhas");
-    expect(resolveNotificationUrl("info", { url: "https://exemplo.test/aviso" })).toBe(
-      "https://exemplo.test/aviso",
-    );
+    // Antes este caso afirmava que uma URL externa voltava como veio
+    // ("https://exemplo.test/aviso"), que e' exatamente o furo: o clique
+    // abria qualquer host em aba nova. Host de fora agora e' recusado, e
+    // `info` nao esta em ROTA_POR_TIPO, entao nao sobra destino.
+    expect(resolveNotificationUrl("info", { url: "https://exemplo.test/aviso" })).toBeNull();
   });
 
   it("navega o aviso antigo que so gravou o payload de negocio", () => {
@@ -64,5 +66,65 @@ describe("resolveNotificationUrl", () => {
     expect(rotas.length).toBeGreaterThan(0);
     const ausentes = rotas.filter((rota) => !app.includes(`path="${rota}"`));
     expect(ausentes).toEqual([]);
+  });
+});
+describe("resolveNotificationUrl: destino nao confiavel em data", () => {
+  // `data` e' jsonb gravado por trigger/edge function; conforme a RLS de
+  // `notifications`, nao necessariamente so' pelo servidor. Antes destes casos
+  // o valor ia direto para window.open em aba nova.
+  const EXTERNOS = [
+    "https://evil.com",
+    "http://evil.com/premio",
+    "//evil.com",
+    "https://evil.com@task-gifts-v2.vercel.app/",
+    "javascript:alert(1)",
+    "data:text/html,<script>alert(1)</script>",
+    "/\\evil.com",
+    "/campanhas\nhttps://evil.com",
+  ];
+
+  it.each(EXTERNOS)("recusa %s em data.url e cai no mapa por tipo", (url) => {
+    // `challenge` existe em ROTA_POR_TIPO: provar que o fallback entra em acao
+    // e o clique continua levando a algum lugar do app.
+    expect(resolveNotificationUrl("challenge", { url })).toBe("/");
+  });
+
+  it.each(EXTERNOS)("recusa %s em data.deep_link", (deep_link) => {
+    expect(resolveNotificationUrl("challenge", { deep_link })).toBe("/");
+  });
+
+  it("recusa destino externo e devolve null quando o tipo nao tem rota", () => {
+    expect(resolveNotificationUrl("tipo_sem_rota", { url: "https://evil.com" })).toBeNull();
+  });
+
+  it("nao devolve nada que comece com esquema ou barra dupla", () => {
+    for (const tipo of ["challenge", "tipo_sem_rota"]) {
+      for (const url of EXTERNOS) {
+        const destino = resolveNotificationUrl(tipo, { url });
+        if (destino === null) continue;
+        expect(destino.startsWith("/")).toBe(true);
+        expect(destino.startsWith("//")).toBe(false);
+        expect(/^[a-z]+:/i.test(destino)).toBe(false);
+      }
+    }
+  });
+
+  it("continua aceitando o caminho interno que as migrations gravam", () => {
+    expect(resolveNotificationUrl("campaign_progress", { url: "/campanhas/abc-123" })).toBe(
+      "/campanhas/abc-123",
+    );
+    expect(resolveNotificationUrl("info", { url: "/admin/executive-report?report=7" })).toBe(
+      "/admin/executive-report?report=7",
+    );
+  });
+});
+
+describe("NotificationCenter nao abre mais aba externa", () => {
+  it("nao ha window.open no clique da notificacao", () => {
+    const fonte = readFileSync(
+      path.resolve(__dirname, "../components/NotificationCenter.tsx"),
+      "utf8",
+    );
+    expect(fonte).not.toContain("window.open");
   });
 });

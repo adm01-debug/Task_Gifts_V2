@@ -75,15 +75,47 @@ interface ModuleViewerProps {
   onClose: () => void;
 }
 
+
+/**
+ * Id do vídeo quando a URL é mesmo do YouTube.
+ *
+ * O teste anterior era `videoUrl.includes("youtube.com")`, que aceita
+ * `https://site-qualquer.com/?x=youtube.com`, e o id saía de
+ * `split("/").pop()` ou de `searchParams.get("v")` sem validação nenhuma —
+ * indo direto para dentro da URL do iframe. Além disso, `new URL()` em valor
+ * inválido lança e derruba o viewer inteiro.
+ *
+ * Aqui o host é comparado inteiro e o id tem de ter o formato do YouTube
+ * (11 caracteres de [A-Za-z0-9_-]). Qualquer outra coisa devolve null e o
+ * componente cai no player de vídeo comum.
+ */
+function idDoYoutube(url: string): string | null {
+  let endereco: URL;
+  try {
+    endereco = new URL(url);
+  } catch {
+    return null;
+  }
+  if (endereco.protocol !== "https:" && endereco.protocol !== "http:") return null;
+
+  const host = endereco.hostname.replace(/^www\./, "");
+  let id: string | null = null;
+
+  if (host === "youtu.be") {
+    id = endereco.pathname.slice(1);
+  } else if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
+    id = endereco.searchParams.get("v");
+    if (!id && endereco.pathname.startsWith("/embed/")) id = endereco.pathname.slice("/embed/".length);
+  }
+
+  return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+}
+
  function VideoContent({ videoUrl }: { videoUrl: string }) {
-   const isYoutube = videoUrl.includes("youtube.com") || videoUrl.includes("youtu.be");
+   const videoId = idDoYoutube(videoUrl);
    const [isPlaying, setIsPlaying] = useState(false);
 
-   if (isYoutube) {
-    const videoId = videoUrl.includes("youtu.be") 
-      ? videoUrl.split("/").pop() 
-      : new URL(videoUrl).searchParams.get("v");
-    
+   if (videoId) {
     return (
       <div className="group relative aspect-video rounded-2xl overflow-hidden bg-black shadow-2xl ring-1 ring-white/10">
         <iframe
@@ -852,3 +884,6 @@ export default function ModuleViewer({ module, onComplete, onClose }: ModuleView
      </motion.div>
    );
 }
+
+/** Exposto para teste: a validação não tem outro acesso. */
+export const __testing = { idDoYoutube };

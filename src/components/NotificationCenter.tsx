@@ -212,11 +212,10 @@ export const NotificationCenter = () => {
       if (!url) return;
       if (!notification.read) markAsRead.mutate(notification.id);
       setOpen(false);
-      if (/^https?:\/\//i.test(url)) {
-        window.open(url, "_blank", "noopener,noreferrer");
-      } else {
-        navigate(url);
-      }
+      // resolveNotificationUrl so' devolve caminho interno (URL absoluta do
+      // proprio app ja volta convertida), entao nao existe mais o ramo que
+      // abria qualquer http(s) de `data.url` em aba nova.
+      navigate(url);
     },
     [markAsRead, navigate],
   );

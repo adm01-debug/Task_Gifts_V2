@@ -116,7 +116,14 @@ const CampaignHistory = lazy(() => import("./pages/CampaignHistory"));
 
 function PageLoader() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-background p-6">
+    // role/aria-live: sem isso o leitor de tela não anuncia nada enquanto a
+    // rota carrega — a pessoa fica no silêncio sem saber se algo aconteceu.
+    <div
+      role="status"
+      aria-live="polite"
+      aria-label="Carregando a página"
+      className="min-h-screen flex flex-col items-center justify-center bg-background p-6"
+    >
       <div className="relative">
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
@@ -195,12 +202,13 @@ function MobileGlobalComponents() {
                         location.pathname === "/forgot-password" || 
                         location.pathname === "/reset-password";
   
-  if (!isMobile) return null;
-  
+  // A barra de rede e o convite de instalação não são exclusivos do celular:
+  // o app é instalável no desktop (manifest com display standalone) e quem
+  // trabalha no navegador também perde conexão.
   return (
     <>
-      {!hideBottomNav && <MobileBottomNav />}
-      <ScrollToTopFAB />
+      {isMobile && !hideBottomNav && <MobileBottomNav />}
+      {isMobile && <ScrollToTopFAB />}
       <NetworkStatusBar />
       <PWAInstallPrompt />
     </>
@@ -325,16 +333,26 @@ const App = () => (
       <GlobalErrorBoundary>
         <OnboardingTourProvider>
           <ScrollRestorationProvider>
+            {/* O Suspense envolvia tambem a cromia global. Como todo <Route>
+                aponta para um lazy(), a primeira visita a qualquer rota
+                suspendia a arvore inteira e o fallback desmontava a barra
+                inferior do mobile, o indicador de offline, os skip links, a
+                paleta de comandos e a propria TopLoadingBar - que existe para
+                mostrar progresso justamente durante esse carregamento e nunca
+                aparecia. Nenhum desses componentes e lazy (sao imports
+                estaticos), entao so AnimatedRoutes pode suspender: fechar o
+                Suspense em volta dele mantem o comportamento das paginas e
+                para de piscar a interface a cada rota nova. */}
+            <TopLoadingBar />
+            <OfflineIndicator />
+            <SkipLinks />
+            <KeyboardShortcutsHelp />
+            <CommandPalette />
+            <FloatingCommandHint />
+            <TourSpotlight />
+            <TourLauncher />
+            <MobileGlobalComponents />
             <Suspense fallback={<PageLoader />}>
-              <TopLoadingBar />
-              <OfflineIndicator />
-              <SkipLinks />
-              <KeyboardShortcutsHelp />
-              <CommandPalette />
-              <FloatingCommandHint />
-              <TourSpotlight />
-              <TourLauncher />
-              <MobileGlobalComponents />
               <AnimatedRoutes />
             </Suspense>
           </ScrollRestorationProvider>

@@ -44,3 +44,61 @@ describe("logger: redação de PII e envio ao Sentry", () => {
     expect((primeiro as Error).message).toBe("sem objeto de erro");
   });
 });
+
+describe("logger: o console de producao nao recebe PII", () => {
+  // O buffer e o Sentry ja eram redigidos; o console recebia o objeto cru.
+  // Um erro do Supabase traz e-mail e ids, e cai no console de quem usa o app.
+  const SENSIVEL = {
+    email: "colaborador@promobrindes.test",
+    password: "senha-em-texto",
+    access_token: "eyJhbGciOi.token",
+    cpf: "123.456.789-00",
+    telefone: "11999998888",
+    campanha_id: "abc-123",
+  };
+
+  beforeEach(() => {
+    logger.clearLogs();
+  });
+
+  it("error: console recebe versao redigida, nao o objeto cru", () => {
+    const espiao = vi.spyOn(console, "error").mockImplementation(() => {});
+    logger.error("falha ao resgatar", "loja", SENSIVEL);
+    expect(espiao).toHaveBeenCalledOnce();
+    const impresso = JSON.stringify(espiao.mock.calls[0]);
+    for (const segredo of [
+      "colaborador@promobrindes.test",
+      "senha-em-texto",
+      "eyJhbGciOi.token",
+      "123.456.789-00",
+      "11999998888",
+    ]) {
+      expect(impresso).not.toContain(segredo);
+    }
+    // o que nao e' sensivel continua visivel, senao o log perde utilidade
+    expect(impresso).toContain("abc-123");
+    expect(impresso).toContain("[redigido]");
+    espiao.mockRestore();
+  });
+
+  it("warn: console recebe versao redigida, nao o objeto cru", () => {
+    const espiao = vi.spyOn(console, "warn").mockImplementation(() => {});
+    logger.warn("estoque baixo", "loja", SENSIVEL);
+    expect(espiao).toHaveBeenCalledOnce();
+    const impresso = JSON.stringify(espiao.mock.calls[0]);
+    expect(impresso).not.toContain("colaborador@promobrindes.test");
+    expect(impresso).not.toContain("eyJhbGciOi.token");
+    expect(impresso).toContain("[redigido]");
+    espiao.mockRestore();
+  });
+
+  it("error com Error de verdade: console mantem mensagem e stack", () => {
+    const espiao = vi.spyOn(console, "error").mockImplementation(() => {});
+    const erro = new Error("constraint violada");
+    logger.error("falhou", "banco", erro);
+    const impresso = JSON.stringify(espiao.mock.calls[0]);
+    expect(impresso).toContain("constraint violada");
+    expect(impresso).toContain("stack");
+    espiao.mockRestore();
+  });
+});

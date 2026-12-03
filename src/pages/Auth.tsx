@@ -12,6 +12,8 @@ import { logger } from "@/services/loggingService";
 
 import { twoFactorService } from "@/services/twoFactorService";
 import { aguardandoSegundoFator, iniciarVerificacao, limparPendencia, loginPendente, marcarPendente } from "@/lib/pendingTwoFactor";
+import { destinoSeguro } from "@/lib/redirecionamentoSeguro";
+import { getErrorMessage } from "@/lib/errorMessages";
 import { lovable } from "@/integrations/lovable/index";
 import { loginSchema, signupSchema, checkPasswordLeaked } from "@/lib/authValidations";
 import { IpCheckingScreen, IpBlockedScreen, AuthLoadingScreen } from "@/components/auth/AuthScreens";
@@ -120,7 +122,7 @@ const Auth = () => {
     // vale como login: redirecionar aqui jogaria o usuário para dentro do app
     // sem o código.
     if (!authLoading && user && !aguardandoSegundoFator()) {
-      const redirect = new URLSearchParams(window.location.search).get("redirect") || "/";
+      const redirect = destinoSeguro(new URLSearchParams(window.location.search).get("redirect"));
       navigate(redirect, { replace: true });
     }
   }, [user, authLoading, navigate]);
@@ -173,7 +175,7 @@ const Auth = () => {
             if (lr?.is_locked) toast.error(`Conta bloqueada por ${Math.ceil(lr.remaining_seconds / 60)} min.`);
             else if (lr && lr.failed_attempts >= 3) toast.error(`Credenciais incorretas. ${5 - lr.failed_attempts} tentativa(s).`);
             else toast.error("Email ou senha incorretos");
-          } else toast.error(error.message);
+          } else toast.error(getErrorMessage(error));
           limparPendencia();
         } else if (data.user) {
           await resetAttempts();
@@ -206,7 +208,7 @@ const Auth = () => {
         }
         const { error } = await signUp(email, password, displayName || undefined);
         if (error) {
-          toast.error(error.message.includes("User already registered") ? "Este email já está cadastrado" : error.message);
+          toast.error(getErrorMessage(error));
         } else {
           toast.success("Conta criada! Vamos jogar! 🚀");
           navigate("/");
