@@ -4,7 +4,8 @@ import { Clock, Flame, Percent, Zap } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { useActivePromotions } from "@/hooks/useShop";
+import { shopKeys, useActivePromotions } from "@/hooks/useShop";
+import { useQueryClient } from "@tanstack/react-query";
 import { shopService, type ShopPromotion } from "@/services/shopService";
 
 interface TimeLeft {
@@ -62,7 +63,7 @@ function CountdownTimer({ endDate }: { endDate: string }) {
 
 interface PromotionCardProps {
   promotion: ShopPromotion;
-  onPurchase: (rewardId: string, discountedPrice: number) => void;
+  onPurchase: (rewardId: string) => void;
 }
 
 const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
@@ -181,7 +182,7 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
             {/* Action */}
             <div className="shrink-0 flex items-center">
               <Button
-                onClick={() => onPurchase(promotion.reward_id, discountedPrice)}
+                onClick={() => onPurchase(promotion.reward_id)}
                 disabled={isSoldOut}
                 className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600"
               >
@@ -197,11 +198,19 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
 });
 
 interface FlashSalesBannerProps {
-  onPurchase: (rewardId: string, discountedPrice: number) => void;
+  onPurchase: (rewardId: string) => void;
 }
 
 export function FlashSalesBanner({ onPurchase }: FlashSalesBannerProps) {
   const { data: promotions, isLoading } = useActivePromotions();
+  const queryClient = useQueryClient();
+
+  // O contador de resgates e o estoque são decididos no servidor; se a compra
+  // falhar (esgotou, moedas), a promoção em tela pode estar desatualizada.
+  const handlePurchase = (rewardId: string) => {
+    onPurchase(rewardId);
+    void queryClient.invalidateQueries({ queryKey: shopKeys.rewards() });
+  };
 
   if (isLoading || !promotions || promotions.length === 0) {
     return null;
@@ -222,7 +231,7 @@ export function FlashSalesBanner({ onPurchase }: FlashSalesBannerProps) {
           <PromotionCard
             key={promo.id}
             promotion={promo}
-            onPurchase={onPurchase}
+            onPurchase={handlePurchase}
           />
         ))}
       </div>

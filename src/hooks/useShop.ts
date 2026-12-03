@@ -54,14 +54,17 @@ export function usePurchaseReward() {
   const { user } = useAuth();
 
   return useMutation({
-    mutationFn: ({ rewardId, quantity = 1, discountedPrice }: { rewardId: string; quantity?: number; discountedPrice?: number }) =>
-      shopService.purchaseReward(user!.id, rewardId, quantity, discountedPrice),
-    onSuccess: () => {
+    mutationFn: ({ rewardId, quantity = 1 }: { rewardId: string; quantity?: number }) =>
+      shopService.purchaseReward(user!.id, rewardId, quantity),
+    onSuccess: (purchase) => {
       queryClient.invalidateQueries({ queryKey: shopKeys.all });
       queryClient.invalidateQueries({ queryKey: ["profiles"] });
-      toast.success("🎉 Recompensa resgatada com sucesso!");
+      toast.success(`🎉 Recompensa resgatada com sucesso! -${purchase.total_coins} moedas`);
     },
     onError: (error: Error) => {
+      // Preço e estoque vêm do servidor: o saldo/promoção em tela pode ter mudado.
+      queryClient.invalidateQueries({ queryKey: shopKeys.rewards() });
+      queryClient.invalidateQueries({ queryKey: ["profiles"] });
       toast.error(error.message || "Erro ao resgatar recompensa");
     },
   });
