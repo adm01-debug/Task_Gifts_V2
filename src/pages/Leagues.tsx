@@ -14,11 +14,12 @@ import type { LeagueHistory } from "@/services/leaguesService";
    import { EmptyState } from "@/components/ui/empty-state";
    import { Skeleton } from "@/components/ui/skeleton";
    import { Progress } from "@/components/ui/progress";
+import { metaDoCiclo, percentoDoCiclo } from "@/lib/ligaBarra";
  
  export default function Leagues() {
    const navigate = useNavigate();
    const isMobile = useIsMobile();
-   const { myLeague, leaderboard, history, isLoading, error } = useLeagues();
+   const { leagues, myLeague, leaderboard, history, isLoading, error } = useLeagues();
  
    return (
      <PageShell 
@@ -144,7 +145,7 @@ import type { LeagueHistory } from "@/services/leaguesService";
                                     <div className="relative h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
                                       <motion.div 
                                         initial={{ width: 0 }}
-                                        animate={{ width: `${Math.min(100, (entry.weekly_xp / 1000) * 100)}%` }}
+                                        animate={{ width: `${percentoDoCiclo(entry.weekly_xp, metaDoCiclo(entry, leagues, history))}%` }}
                                         className="h-full bg-primary shadow-glow-sm"
                                       />
                                     </div>
