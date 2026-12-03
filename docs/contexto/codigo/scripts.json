@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 29,
+ "total": 31,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -176,6 +176,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db-tests/esquema-ponto-no-servidor.sql",
+   "descricao": null,
+   "linhas": 56,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
    "arquivo": "scripts/db-tests/missao-e-kudos.sql",
    "descricao": null,
    "linhas": 99,
@@ -183,6 +192,15 @@
    "npm_scripts": [],
    "workflows": [],
    "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-tests/ponto-no-servidor.sql",
+   "descricao": null,
+   "linhas": 156,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
   },
   {
    "arquivo": "scripts/db-tests/ponto-unico-por-dia.sql",

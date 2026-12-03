@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `000018fb7a` · branch `main` · 2026-12-03 19:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `51f4717336` · branch `main` · 2026-12-03 20:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -52,12 +52,10 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `announcements` | Managers can create announcements | INSERT | public | permissive |  | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | `api_request_logs` | Admins can view API logs | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | `attendance_records` | Managers can view team attendance | SELECT | public | permissive | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
-| `attendance_records` | Users can insert own attendance | INSERT | public | permissive |  | `(auth.uid() = user_id)` |
 | `attendance_records` | Users can view own attendance | SELECT | public | permissive | `(auth.uid() = user_id)` |  |
 | `attendance_settings` | Admins can manage settings | ALL | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | `attendance_settings` | Everyone can view settings | SELECT | public | permissive | `true` |  |
 | `attendance_streaks` | Managers can view all streaks | SELECT | public | permissive | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
-| `attendance_streaks` | Users can manage own streaks | ALL | public | permissive | `(auth.uid() = user_id)` |  |
 | `attendance_streaks` | Users can view own streaks | SELECT | public | permissive | `(auth.uid() = user_id)` |  |
 | `auction_admin_events` | auction_admin_events_admin_all | ALL | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | `auction_bids` | auction_bids_admin_all | ALL | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
@@ -311,7 +309,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `mentorship_requests` | Users can view their requests | SELECT | public | permissive | `((auth.uid() = requester_id) OR (auth.uid() = target_id))` |  |
 | `module_progress` | Users can insert own progress | INSERT | public | permissive |  | `(user_id = auth.uid())` |
 | `module_progress` | Users can update own progress | UPDATE | public | permissive | `(user_id = auth.uid())` |  |
-| … +263 linhas — lista completa em `context.json` | | | | | | |
+| `module_progress` | Users can view own progress | SELECT | public | permissive | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
+| `mood_entries` | Managers and admins can view team mood data | SELECT | authenticated | permissive | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
+| … +261 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -975,6 +975,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `give_kudos` | mensagem muito longa | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
 | `give_kudos` | limite diario de kudos atingido (%) | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
 | `give_kudos` | limite semanal de kudos para esta pessoa atingido (%) | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
+| `attendance_check_in` | sessao obrigatoria | `supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql` |
+| `attendance_check_in` | Você já registrou o ponto de hoje. | `supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql` |
+| `attendance_check_out` | sessao obrigatoria | `supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -3662,7 +3665,7 @@ _nenhum item encontrado_
 | Sessão expirada. Entre novamente para continuar. | `src/hooks/useSeasonalEvents.ts` |
 | ,          alertId: alert.id,         url:  | `src/hooks/useSecurityPushNotifications.ts` |
 | useTheme must be used within a ThemeProvider | `src/hooks/useTheme.tsx` |
-| … +237 linhas — lista completa em `context.json` | |
+| … +238 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3732,7 +3735,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2323 testes em 190 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2328 testes em 191 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3884,6 +3887,7 @@ _nenhum item encontrado_
 | `src/test/luckyWheelBudgetWhatIf.simulation.test.ts` | 5 | simulateBudgetScenarios · é monotônico: teto maior nunca gera mais alertas (300 cenários) · break-even silencia o estouro e um centavo abaixo dispara (150 cenários) · tolera entradas hostis sem lançar … |
 | `src/test/luckyWheelWhatIfSignature.simulation.test.ts` | 5 | what-if — assinatura de auditoria · é determinística para a mesma entrada · muda quando janela, teto ou grade mudam · tolera comparação nula sem lançar … |
 | `src/test/nr1ActionPlan.simulation.test.ts` | 5 | NR-1 → plano de tratativa (simulação combinatória) · gera prazo legal coerente para todos os graus possíveis · prazo é monotonicamente menor conforme o risco cresce · meta de score nunca ultrapassa 10 nem regride … |
+| `src/test/pontoNoServidor.test.ts` | 5 | ponto decidido no servidor · usa a RPC e devolve a pontualidade que o servidor decidiu, não a do relógio · a RPC grava o streak: o cliente não sobrescreve attendance_streaks · volta ao fluxo antigo quando a RPC ainda não existe no banco … |
 | `src/test/predictionRunbooks.test.ts` | 5 | cobertura de runbooks para os alertas de previsão · gera exatamente um alerta de cada tipo no cenário base · todo alerta emitido resolve para um runbook existente · os runbooks de previsão têm as quatro fases preenchidas … |
 | `src/test/pushServiceWorker.test.ts` | 5 | service worker de push · o serviço de push não registra um service worker próprio · o SW do PWA importa os handlers de push · push-handlers.js tem push e notificationclick, sem install/activate … |
 | `src/test/shopPurchaseRpc.test.ts` | 5 | compra da loja · usa a RPC transacional quando ela existe e ignora o preço do cliente · cai no caminho antigo quando a função ainda não existe no banco · erro de negócio da RPC vira mensagem em português, sem cair no caminho antigo … |

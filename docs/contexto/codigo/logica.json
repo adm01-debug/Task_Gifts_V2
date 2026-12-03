@@ -4434,14 +4434,17 @@
     "attendanceService"
    ],
    "export_default": null,
-   "linhas": 383,
+   "linhas": 428,
    "tabelas": [
     "attendance_records",
     "attendance_settings",
     "attendance_streaks",
     "profiles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "attendance_check_in",
+    "attendance_check_out"
+   ],
    "edges": [],
    "env": [],
    "externos": [],
@@ -4453,7 +4456,7 @@
     "components",
     "hooks"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

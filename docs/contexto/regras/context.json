@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "000018fb7a162d641c5be792e5bb540227602dc6",
+  "sha": "51f471733636398c74c8694a3e72d88c43a2890f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-03 19:56 UTC",
-  "files_total": 1697,
-  "code_files": 1581,
-  "code_lines": 290464
+  "generated_at": "2026-12-03 20:07 UTC",
+  "files_total": 1701,
+  "code_files": 1585,
+  "code_lines": 291042
  },
  "version": "1.3.2",
- "facts_hash": "22d3b0b4512cb491",
+ "facts_hash": "5870d99340c28e17",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,9 +201,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 616,
+   ".ts": 617,
    ".tsx": 596,
-   ".sql": 335,
+   ".sql": 338,
    ".mjs": 25,
    ".py": 5,
    ".js": 3,
@@ -20971,16 +20971,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Users can insert own attendance",
-    "table": "attendance_records",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(auth.uid() = user_id)",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Users can view own attendance",
     "table": "attendance_records",
     "cmd": "SELECT",
@@ -21017,16 +21007,6 @@
     "roles": "public",
     "mode": "permissive",
     "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can manage own streaks",
-    "table": "attendance_streaks",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(auth.uid() = user_id)",
     "check": "",
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
@@ -32109,6 +32089,45 @@
      "v_total"
     ]
    },
+   "attendance_check_in": {
+    "args": "",
+    "returns": "TABLE (\n  record_id uuid,\n  check_in timestamptz,\n  is_punctual boolean,\n  late_minutes integer,\n  current_streak integer,\n  streak_updated boolean,\n  streak_milestone_reached boolean\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_agora timestamptz := now(); v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_hora time := (now() AT TIME ZONE 'America/Sao_Paulo')::time; v_inicio time; v_tolerancia integer; v_marco integer; v_limite time; v_pontual boolean; v_atraso integer; v_id uuid; v_streak public.attendance_streaks; v_novo integer; v_atingiu_marco boolean := false; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'sessao obrigatoria' USING ERRCODE = '28000'; END IF; IF EXISTS ( SELECT 1 FROM public.attendance_records r WHERE r.user_id = v_uid AND (r.check_in AT TIME ZONE 'America/Sao_Paulo')::date = v_hoje ) THEN RAISE EXCEPTION 'Você já registrou o ponto de hoje.' USING …",
+    "raises": [
+     "sessao obrigatoria",
+     "Você já registrou o ponto de hoje."
+    ],
+    "tables": [
+     "attendance_records",
+     "attendance_settings",
+     "attendance_streaks",
+     "team_members",
+     "v_hoje",
+     "v_id",
+     "v_inicio",
+     "v_streak"
+    ]
+   },
+   "attendance_check_out": {
+    "args": "",
+    "returns": "public.attendance_records",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_registro public.attendance_records; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'sessao obrigatoria' USING ERRCODE = '28000'; END IF; UPDATE public.attendance_records r SET check_out = now() WHERE r.id = ( SELECT i.id FROM public.attendance_records i WHERE i.user_id = v_uid AND (i.check_in AT TIME ZONE 'America/Sao_Paulo')::date = v_hoje AND i.check_out IS NULL ORDER BY i.check_in DESC LIMIT 1) RETURNING * INTO v_registro; RETURN v_registro; END;",
+    "raises": [
+     "sessao obrigatoria"
+    ],
+    "tables": [
+     "attendance_records",
+     "v_registro"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -37403,6 +37422,7 @@
    "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql",
    "supabase/migrations/20261232020000_ponto_unico_por_dia.sql",
    "supabase/migrations/20261232030000_progresso_de_trilha_no_servidor.sql",
+   "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
    "src/integrations/supabase/types.ts"
@@ -47376,6 +47396,70 @@
     "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "attendance_check_in",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "attendance_check_in",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "attendance_check_out",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "attendance_check_out",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "attendance_records",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "attendance_streaks",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "attendance_records",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "attendance_streaks",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -48464,6 +48548,21 @@
     "function": "give_kudos",
     "msg": "limite semanal de kudos para esta pessoa atingido (%)",
     "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+   },
+   {
+    "function": "attendance_check_in",
+    "msg": "sessao obrigatoria",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+   },
+   {
+    "function": "attendance_check_in",
+    "msg": "Você já registrou o ponto de hoje.",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+   },
+   {
+    "function": "attendance_check_out",
+    "msg": "sessao obrigatoria",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
    }
   ],
   "seed": [],
@@ -48720,6 +48819,8 @@
     "rpc_transitive": [
      "add_coins",
      "add_xp",
+     "attendance_check_in",
+     "attendance_check_out",
      "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
@@ -54801,8 +54902,8 @@
   },
   {
    "module": "scripts",
-   "files": 39,
-   "lines": 17385,
+   "files": 41,
+   "lines": 17597,
    "tables": [
     "a",
     "contacts",
@@ -54910,7 +55011,9 @@
     "scripts/db-tests/esquema-minimo.sql",
     "scripts/db-tests/esquema-missao-kudos.sql",
     "scripts/db-tests/esquema-ponto-e-trilha.sql",
+    "scripts/db-tests/esquema-ponto-no-servidor.sql",
     "scripts/db-tests/missao-e-kudos.sql",
+    "scripts/db-tests/ponto-no-servidor.sql",
     "scripts/db-tests/ponto-unico-por-dia.sql",
     "scripts/db-tests/progresso-de-trilha.sql",
     "scripts/maintenance/lib.mjs",
@@ -55734,7 +55837,7 @@
   {
    "module": "src/services",
    "files": 101,
-   "lines": 23004,
+   "lines": 23049,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -56120,8 +56223,8 @@
   },
   {
    "module": "src/test",
-   "files": 166,
-   "lines": 27104,
+   "files": 167,
+   "lines": 27225,
    "tables": [
     "kudos",
     "profiles"
@@ -56499,8 +56602,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 325,
-   "lines": 43463,
+   "files": 326,
+   "lines": 43663,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -60056,6 +60159,12 @@
    ],
    "assign_engagement_questions": [
     "src/services/continuousEngagementService.ts"
+   ],
+   "attendance_check_in": [
+    "src/services/attendanceService.ts"
+   ],
+   "attendance_check_out": [
+    "src/services/attendanceService.ts"
    ],
    "award_campaign_team_split": [
     "src/services/campaignTeamsService.ts"
@@ -64868,6 +64977,10 @@
    {
     "file": "src/services/apiKeysService.ts",
     "msg": "Não foi possível rotacionar o segredo."
+   },
+   {
+    "file": "src/services/attendanceService.ts",
+    "msg": "Não foi possível registrar o ponto."
    },
    {
     "file": "src/services/attendanceService.ts",
@@ -93979,6 +94092,26 @@
     "name": "descreve a retomada sem estourar o total"
    },
    {
+    "file": "src/test/pontoNoServidor.test.ts",
+    "name": "ponto decidido no servidor"
+   },
+   {
+    "file": "src/test/pontoNoServidor.test.ts",
+    "name": "usa a RPC e devolve a pontualidade que o servidor decidiu, não a do relógio"
+   },
+   {
+    "file": "src/test/pontoNoServidor.test.ts",
+    "name": "a RPC grava o streak: o cliente não sobrescreve attendance_streaks"
+   },
+   {
+    "file": "src/test/pontoNoServidor.test.ts",
+    "name": "volta ao fluxo antigo quando a RPC ainda não existe no banco"
+   },
+   {
+    "file": "src/test/pontoNoServidor.test.ts",
+    "name": "erro de negócio da RPC (ponto já batido) não cai no fluxo antigo"
+   },
+   {
     "file": "src/test/predictionAdmin.simulation.test.ts",
     "name": "predictionAdmin — validação de rascunho"
    },
@@ -98271,16 +98404,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Users can insert own attendance",
-    "table": "attendance_records",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(auth.uid() = user_id)",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Users can view own attendance",
     "table": "attendance_records",
     "cmd": "SELECT",
@@ -98317,16 +98440,6 @@
     "roles": "public",
     "mode": "permissive",
     "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can manage own streaks",
-    "table": "attendance_streaks",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(auth.uid() = user_id)",
     "check": "",
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
@@ -109409,6 +109522,45 @@
      "v_total"
     ]
    },
+   "attendance_check_in": {
+    "args": "",
+    "returns": "TABLE (\n  record_id uuid,\n  check_in timestamptz,\n  is_punctual boolean,\n  late_minutes integer,\n  current_streak integer,\n  streak_updated boolean,\n  streak_milestone_reached boolean\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_agora timestamptz := now(); v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_hora time := (now() AT TIME ZONE 'America/Sao_Paulo')::time; v_inicio time; v_tolerancia integer; v_marco integer; v_limite time; v_pontual boolean; v_atraso integer; v_id uuid; v_streak public.attendance_streaks; v_novo integer; v_atingiu_marco boolean := false; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'sessao obrigatoria' USING ERRCODE = '28000'; END IF; IF EXISTS ( SELECT 1 FROM public.attendance_records r WHERE r.user_id = v_uid AND (r.check_in AT TIME ZONE 'America/Sao_Paulo')::date = v_hoje ) THEN RAISE EXCEPTION 'Você já registrou o ponto de hoje.' USING …",
+    "raises": [
+     "sessao obrigatoria",
+     "Você já registrou o ponto de hoje."
+    ],
+    "tables": [
+     "attendance_records",
+     "attendance_settings",
+     "attendance_streaks",
+     "team_members",
+     "v_hoje",
+     "v_id",
+     "v_inicio",
+     "v_streak"
+    ]
+   },
+   "attendance_check_out": {
+    "args": "",
+    "returns": "public.attendance_records",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_registro public.attendance_records; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'sessao obrigatoria' USING ERRCODE = '28000'; END IF; UPDATE public.attendance_records r SET check_out = now() WHERE r.id = ( SELECT i.id FROM public.attendance_records i WHERE i.user_id = v_uid AND (i.check_in AT TIME ZONE 'America/Sao_Paulo')::date = v_hoje AND i.check_out IS NULL ORDER BY i.check_in DESC LIMIT 1) RETURNING * INTO v_registro; RETURN v_registro; END;",
+    "raises": [
+     "sessao obrigatoria"
+    ],
+    "tables": [
+     "attendance_records",
+     "v_registro"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -110805,6 +110957,21 @@
     "function": "give_kudos",
     "msg": "limite semanal de kudos para esta pessoa atingido (%)",
     "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
+   },
+   {
+    "function": "attendance_check_in",
+    "msg": "sessao obrigatoria",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+   },
+   {
+    "function": "attendance_check_in",
+    "msg": "Você já registrou o ponto de hoje.",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+   },
+   {
+    "function": "attendance_check_out",
+    "msg": "sessao obrigatoria",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
    }
   ],
   "db_generated": [
@@ -113278,9 +113445,7 @@
      "public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
      "public: (auth.uid() = user_id)"
     ],
-    "INSERT": [
-     "public: (auth.uid() = user_id)"
-    ],
+    "INSERT": [],
     "UPDATE": [],
     "DELETE": []
    },
@@ -113304,18 +113469,11 @@
     "rls": "enabled",
     "SELECT": [
      "public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
-     "public: (auth.uid() = user_id)",
      "public: (auth.uid() = user_id)"
     ],
-    "INSERT": [
-     "public: (auth.uid() = user_id)"
-    ],
-    "UPDATE": [
-     "public: (auth.uid() = user_id)"
-    ],
-    "DELETE": [
-     "public: (auth.uid() = user_id)"
-    ]
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "auction_admin_events": {
     "rls": "enabled",
@@ -116667,6 +116825,27 @@
   "risky": [
    {
     "table": "attendance_records",
+    "issue": "front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários",
+    "files": [
+     "src/services/attendanceService.ts"
+    ]
+   },
+   {
+    "table": "attendance_records",
+    "issue": "front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários",
+    "files": [
+     "src/services/attendanceService.ts"
+    ]
+   },
+   {
+    "table": "attendance_streaks",
+    "issue": "front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários",
+    "files": [
+     "src/services/attendanceService.ts"
+    ]
+   },
+   {
+    "table": "attendance_streaks",
     "issue": "front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários",
     "files": [
      "src/services/attendanceService.ts"
@@ -116918,6 +117097,8 @@
    "apply_task_penalty",
    "approve_password_reset",
    "assign_engagement_questions",
+   "attendance_check_in",
+   "attendance_check_out",
    "audit_lucky_wheel_prize",
    "auto_block_ip",
    "auto_create_postmortem_on_resolve",
@@ -126907,6 +127088,70 @@
     "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "attendance_check_in",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "attendance_check_in",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "attendance_check_out",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "attendance_check_out",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "attendance_records",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "attendance_streaks",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "attendance_records",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "attendance_streaks",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -129519,7 +129764,28 @@
    },
    {
     "kind": "rls",
+    "msg": "`attendance_records`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários",
+    "where": [
+     "src/services/attendanceService.ts"
+    ]
+   },
+   {
+    "kind": "rls",
     "msg": "`attendance_records`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários",
+    "where": [
+     "src/services/attendanceService.ts"
+    ]
+   },
+   {
+    "kind": "rls",
+    "msg": "`attendance_streaks`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários",
+    "where": [
+     "src/services/attendanceService.ts"
+    ]
+   },
+   {
+    "kind": "rls",
+    "msg": "`attendance_streaks`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários",
     "where": [
      "src/services/attendanceService.ts"
     ]
@@ -130664,12 +130930,20 @@
    "path": "scripts/db-tests/esquema-ponto-e-trilha.sql",
    "lines": 36
   },
+  "scripts/db-tests/esquema-ponto-no-servidor.sql": {
+   "path": "scripts/db-tests/esquema-ponto-no-servidor.sql",
+   "lines": 56
+  },
   "scripts/db-tests/missao-e-kudos.sql": {
    "path": "scripts/db-tests/missao-e-kudos.sql",
    "lines": 99,
    "temporal": [
     "update public.kudos set created_at = now() - interval '2 days'"
    ]
+  },
+  "scripts/db-tests/ponto-no-servidor.sql": {
+   "path": "scripts/db-tests/ponto-no-servidor.sql",
+   "lines": 156
   },
   "scripts/db-tests/ponto-unico-por-dia.sql": {
    "path": "scripts/db-tests/ponto-unico-por-dia.sql",
@@ -150929,7 +151203,7 @@
   },
   "src/services/attendanceService.ts": {
    "path": "src/services/attendanceService.ts",
-   "lines": 383,
+   "lines": 428,
    "exports": [
     "interface AttendanceRecord",
     "interface AttendanceSettings",
@@ -151002,7 +151276,12 @@
      "id"
     ]
    },
+   "rpc": [
+    "attendance_check_in",
+    "attendance_check_out"
+   ],
    "errors": [
+    "Não foi possível registrar o ponto.",
     "Você já registrou o ponto de hoje."
    ],
    "status_values": [
@@ -161180,6 +161459,18 @@
     "descreve a retomada sem estourar o total"
    ]
   },
+  "src/test/pontoNoServidor.test.ts": {
+   "path": "src/test/pontoNoServidor.test.ts",
+   "lines": 121,
+   "is_test": true,
+   "tests": [
+    "ponto decidido no servidor",
+    "usa a RPC e devolve a pontualidade que o servidor decidiu, não a do relógio",
+    "a RPC grava o streak: o cliente não sobrescreve attendance_streaks",
+    "volta ao fluxo antigo quando a RPC ainda não existe no banco",
+    "erro de negócio da RPC (ponto já batido) não cai no fluxo antigo"
+   ]
+  },
   "src/test/predictionAdmin.simulation.test.ts": {
    "path": "src/test/predictionAdmin.simulation.test.ts",
    "lines": 246,
@@ -167915,6 +168206,10 @@
    "path": "supabase/migrations/20261232030000_progresso_de_trilha_no_servidor.sql",
    "lines": 69
   },
+  "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql": {
+   "path": "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql",
+   "lines": 200
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -168010,10 +168305,23 @@
   }
  },
  "git": {
-  "sha": "000018fb7a162d641c5be792e5bb540227602dc6",
+  "sha": "51f471733636398c74c8694a3e72d88c43a2890f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "51f4717",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(ponto): pontualidade, fuso e streak decididos no servidor (#312)",
+    "files": [
+     "scripts/db-tests/esquema-ponto-no-servidor.sql",
+     "scripts/db-tests/ponto-no-servidor.sql",
+     "src/services/attendanceService.ts",
+     "src/test/pontoNoServidor.test.ts",
+     "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
+    ]
+   },
    {
     "sha": "000018f",
     "date": "2026-12-03",
@@ -168321,15 +168629,6 @@
      "src/hooks/useKudos.ts",
      "src/test/kudosRealtime.test.ts"
     ]
-   },
-   {
-    "sha": "5af6ceb",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "feat(db): índice único de ponto por pessoa por dia local (#283)",
-    "files": [
-     "supabase/migrations/20261232020000_ponto_unico_por_dia.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -168362,6 +168661,26 @@
     2
    ],
    [
+    "scripts/db-tests/esquema-ponto-no-servidor.sql",
+    1
+   ],
+   [
+    "scripts/db-tests/ponto-no-servidor.sql",
+    1
+   ],
+   [
+    "src/services/attendanceService.ts",
+    1
+   ],
+   [
+    "src/test/pontoNoServidor.test.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql",
+    1
+   ],
+   [
     "src/components/auth/AuthFormContent.tsx",
     1
    ],
@@ -168391,26 +168710,6 @@
    ],
    [
     "scripts/db-tests/esquema-ponto-e-trilha.sql",
-    1
-   ],
-   [
-    "scripts/db-tests/missao-e-kudos.sql",
-    1
-   ],
-   [
-    "scripts/db-tests/ponto-unico-por-dia.sql",
-    1
-   ],
-   [
-    "scripts/db-tests/progresso-de-trilha.sql",
-    1
-   ],
-   [
-    "scripts/db-tests/rodar.sh",
-    1
-   ],
-   [
-    "src/services/loggingService.ts",
     1
    ]
   ]

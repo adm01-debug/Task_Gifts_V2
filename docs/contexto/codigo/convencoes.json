@@ -22,14 +22,14 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (185)",
+   "co-localizado (*.test) (186)",
    "outro (13)",
    "tests/ (3)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/db-tests (8)",
+   "scripts/db-tests (10)",
    "scripts/ci (4)",
    "scripts/db-audit (4)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ponto): pontualidade, fuso e streak decididos no servidor (#312)",
    "fix(a11y): contraste AA no tema escuro e token de link legível (#311)",
    "fix(observabilidade): crash de render chega ao Sentry e vídeo roda em sandbox (#313)",
    "fix(functions): burn-rate-monitor usa o tipo SupabaseClient no lugar de any (#310)",
-   "fix(migrations): troca CRLF do ramo de missao em economy_reward_source (#308)",
-   "ci(workflows): cancela run de CI superado na mesma ref (#300)"
+   "fix(migrations): troca CRLF do ramo de missao em economy_reward_source (#308)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

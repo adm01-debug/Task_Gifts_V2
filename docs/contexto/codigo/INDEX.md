@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `000018fb7a162d641c5be792e5bb540227602dc6` (2026-12-03T16:56:19-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `51f471733636398c74c8694a3e72d88c43a2890f` (2026-12-03T17:07:01-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1210), SQL (335), Markdown (61), JavaScript (26), JSON (15), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1211), SQL (338), Markdown (61), JavaScript (26), JSON (15), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1687 |
-| arquivos_codigo | 1240 |
-| linhas_codigo | 244160 |
+| arquivos_total | 1691 |
+| arquivos_codigo | 1241 |
+| linhas_codigo | 244326 |
 | rotas | 88 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,11 +46,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 157 |
 | edge_functions | 22 |
 | tabelas | 241 |
-| migrations | 325 |
+| migrations | 326 |
 | cron_jobs | 41 |
-| testes | 205 |
+| testes | 206 |
 | workflows | 7 |
-| scripts | 29 |
+| scripts | 31 |
 | docs_md | 61 |
 
 ## Onde ficam as coisas
@@ -58,10 +58,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (444), src/pages (87), src/contexts (4)
 - hooks: src/hooks (131), src/components (22), src/contexts (4)
 - servicos_logica: src/lib (111), src/services (101), src/integrations (3)
-- testes: co-localizado (*.test) (185), outro (13), tests/ (3)
+- testes: co-localizado (*.test) (186), outro (13), tests/ (3)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/db-tests (8), scripts/ci (4), scripts/db-audit (4)
+- scripts: scripts/db-tests (10), scripts/ci (4), scripts/db-audit (4)
 - docs: (raiz) (15), docs (4), .github (1)
 - nomenclatura: {"componentes":"PascalCase (88%)","hooks":"use + PascalCase","servicos":"camelCase (100%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (91%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -289,14 +289,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rpcs_sem_definicao: 0
 - componentes_orfaos: 22 — ex.: src/components/admin/metrics/AdminMetricsCharts.tsx, src/components/admin/permissions/PermissionModuleAccordion.tsx, src/components/admin/telemetry/TelemetryTable.tsx
 - componentes_com_nome_duplicado: 8 — ex.: CopilotAlert, LevelUpCelebration, PageTransition
-- scripts_orfaos: 0
+- scripts_orfaos: 2 — ex.: scripts/db-tests/esquema-ponto-no-servidor.sql, scripts/db-tests/ponto-no-servidor.sql
 - env_usadas_nao_declaradas: 6 — ex.: DEV, MODE, NODE_ENV
 - ciclos_de_import: 3
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11919 nós · 31429 arestas · 905 comunidades · grafo do commit `000018fb`
-- comunidades maiores: card.tsx (352), react (302), App.tsx (261), AdminPanel.tsx (147), badge.tsx (143), cn (143), QuizAdmin.tsx (118), client.ts (96), useToast (94), lucide-react (91), contracts/index.ts (87), requestId.ts (86)
+- 11939 nós · 31451 arestas · 923 comunidades · grafo do commit `51f47173`
+- comunidades maiores: lucide-react (290), button.tsx (257), react (233), badge.tsx (188), sonner (175), Mentoria.tsx (151), cn (146), client.ts (137), useProfiles.ts (134), Skeleton (109), pushDevices.ts (103), requestId.ts (94)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), useRBAC() (src/hooks/useRBAC.ts), useProfiles() (src/hooks/useProfiles.ts), useToast() (src/hooks/use-toast.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -385,6 +385,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-03 `51f4717` fix(ponto): pontualidade, fuso e streak decididos no servidor (#312)
 - 2026-12-03 `000018f` fix(a11y): contraste AA no tema escuro e token de link legível (#311)
 - 2026-12-03 `cbbde27` fix(observabilidade): crash de render chega ao Sentry e vídeo roda em sandbox (#313)
 - 2026-12-03 `fd5a016` fix(functions): burn-rate-monitor usa o tipo SupabaseClient no lugar de any (#310)
@@ -399,7 +400,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `3e23bff` fix(dashboard): contador das missoes diarias anda e usa o fuso de Sao Paulo (#301)
 - 2026-12-02 `2ffa350` fix(a11y): contraste do verde de sucesso e dos placeholders (#299)
 - 2026-12-02 `9b41c37` fix(a11y): anunciar carregamento e queda de conexão; PWA também no desktop (#298)
-- 2026-12-02 `fcfd294` docs(agentes): CI, cobertura e migrations pendentes com o estado de hoje (#296)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

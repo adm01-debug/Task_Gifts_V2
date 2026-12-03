@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 325,
+ "migrations": 326,
  "seeds": [],
  "avisos": [
   "17 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -196,6 +196,8 @@
   "apply_task_penalty",
   "approve_password_reset",
   "assign_engagement_questions",
+  "attendance_check_in",
+  "attendance_check_out",
   "audit_lucky_wheel_prize",
   "auto_block_ip",
   "auto_create_postmortem_on_resolve",
@@ -3306,12 +3308,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "Users can insert own attendance",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Users can view own attendance",
      "comando": "select",
      "para": "public",
@@ -3535,12 +3531,6 @@
     {
      "nome": "Managers can view all streaks",
      "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can manage own streaks",
-     "comando": "all",
      "para": "public",
      "tipo": "permissive"
     },
@@ -33544,6 +33534,16 @@
   },
   {
    "nome": "assign_engagement_questions",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "attendance_check_in",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "attendance_check_out",
    "definida": true,
    "usada_em": 1
   },
