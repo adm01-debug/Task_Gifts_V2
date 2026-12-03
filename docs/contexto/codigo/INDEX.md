@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `603aa419430550d6698a227a8104b04142ea9975` (2026-12-03T14:54:32-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fd5a016838c071966a385288df4d8a776c936f93` (2026-12-03T14:54:38-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -295,7 +295,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11919 nós · 31427 arestas · 909 comunidades · grafo do commit `603aa419`
+- 11919 nós · 31427 arestas · 909 comunidades · grafo do commit `fd5a0168`
 - comunidades maiores: lucide-react (358), App.tsx (314), react (254), badge.tsx (246), cn (141), client.ts (117), mobile/index.ts (108), date-fns (103), QuizAdmin.tsx (96), useToast (87), contracts/index.ts (87), requestId.ts (82)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), useRBAC() (src/hooks/useRBAC.ts), useProfiles() (src/hooks/useProfiles.ts), useToast() (src/hooks/use-toast.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -385,6 +385,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-03 `fd5a016` fix(functions): burn-rate-monitor usa o tipo SupabaseClient no lugar de any (#310)
 - 2026-12-03 `603aa41` fix(migrations): troca CRLF do ramo de missao em economy_reward_source (#308)
 - 2026-12-03 `4fb1b00` ci(workflows): cancela run de CI superado na mesma ref (#300)
 - 2026-12-02 `9ccf9ec` test(banco): provar as 3 migrations de servidor em Postgres descartavel (#303)
@@ -399,7 +400,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `fcfd294` docs(agentes): CI, cobertura e migrations pendentes com o estado de hoje (#296)
 - 2026-12-02 `67afbc3` fix(auth): validar o ?redirect= e traduzir o erro do Supabase (#297)
 - 2026-12-02 `c6a4389` fix(seguranca): validar o vídeo do YouTube antes de montar o iframe (#295)
-- 2026-12-02 `a17e7b8` perf: índice de busca estável, mobile sem salto de layout e rota sem blur (#294)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

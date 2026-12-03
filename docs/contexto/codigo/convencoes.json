@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(functions): burn-rate-monitor usa o tipo SupabaseClient no lugar de any (#310)",
    "fix(migrations): troca CRLF do ramo de missao em economy_reward_source (#308)",
    "ci(workflows): cancela run de CI superado na mesma ref (#300)",
    "test(banco): provar as 3 migrations de servidor em Postgres descartavel (#303)",
-   "security(log): console de producao recebe o log redigido, nao o objeto cru (#307)",
-   "fix(seguranca): so navegar para destino interno vindo de data.url da notificacao (#305)"
+   "security(log): console de producao recebe o log redigido, nao o objeto cru (#307)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

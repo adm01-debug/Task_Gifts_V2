@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "603aa419430550d6698a227a8104b04142ea9975",
+  "commit": "fd5a016838c071966a385288df4d8a776c936f93",
   "branch": "main",
-  "data_commit": "2026-12-03T14:54:32-03:00",
+  "data_commit": "2026-12-03T14:54:38-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "fd5a016",
+    "data": "2026-12-03",
+    "assunto": "fix(functions): burn-rate-monitor usa o tipo SupabaseClient no lugar de any (#310)"
+   },
    {
     "sha": "603aa41",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "706822f",
     "data": "2026-12-02",
     "assunto": "fix(auth): não perder a tela de 2FA quando a sessão nasce antes do código (#285)"
-   },
-   {
-    "sha": "3936d3f",
-    "data": "2026-12-02",
-    "assunto": "perf: fontes fora do @import e Cache-Control explícito no Vercel (#284)"
    }
   ],
-  "arquivos_mudados_7d": 248,
+  "arquivos_mudados_7d": 249,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 263
+    "commits": 264
    },
    {
     "autor": "dependabot[bot]",
@@ -582,7 +582,7 @@
   }
  ],
  "qualidade": {
-  "any": 83,
+  "any": 82,
   "console_log": 84,
   "ts_ignore": 0,
   "eslint_disable": 0,

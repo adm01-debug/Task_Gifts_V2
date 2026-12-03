@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "603aa419430550d6698a227a8104b04142ea9975",
+  "sha": "fd5a016838c071966a385288df4d8a776c936f93",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-03 18:00 UTC",
+  "generated_at": "2026-12-03 18:01 UTC",
   "files_total": 1697,
   "code_files": 1581,
   "code_lines": 290445
@@ -168005,10 +168005,19 @@
   }
  },
  "git": {
-  "sha": "603aa419430550d6698a227a8104b04142ea9975",
+  "sha": "fd5a016838c071966a385288df4d8a776c936f93",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "fd5a016",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(functions): burn-rate-monitor usa o tipo SupabaseClient no lugar de any (#310)",
+    "files": [
+     "supabase/functions/burn-rate-monitor/index.ts"
+    ]
+   },
    {
     "sha": "603aa41",
     "date": "2026-12-03",
@@ -168314,19 +168323,6 @@
     "files": [
      "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
     ]
-   },
-   {
-    "sha": "8e7bdd8",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "feat(db): RPC de compra da loja atômica, com preço e estoque no servidor (#279)",
-    "files": [
-     "scripts/db-tests/README.md",
-     "scripts/db-tests/compra-da-loja.sql",
-     "scripts/db-tests/esquema-minimo.sql",
-     "scripts/db-tests/rodar.sh",
-     "supabase/migrations/20261232000000_compra_da_loja_atomica.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -168340,14 +168336,6 @@
    ],
    [
     ".github/workflows/ci.yml",
-    2
-   ],
-   [
-    "scripts/db-tests/README.md",
-    2
-   ],
-   [
-    "scripts/db-tests/rodar.sh",
     2
    ],
    [
@@ -168365,6 +168353,14 @@
    [
     "src/pages/Index.tsx",
     2
+   ],
+   [
+    "supabase/functions/burn-rate-monitor/index.ts",
+    1
+   ],
+   [
+    "scripts/db-tests/README.md",
+    1
    ],
    [
     "scripts/db-tests/esquema-missao-kudos.sql",
@@ -168387,6 +168383,10 @@
     1
    ],
    [
+    "scripts/db-tests/rodar.sh",
+    1
+   ],
+   [
     "src/services/loggingService.ts",
     1
    ],
@@ -168404,10 +168404,6 @@
    ],
    [
     "src/test/notificationUrl.test.ts",
-    1
-   ],
-   [
-    "src/lib/sentryPrivacidade.ts",
     1
    ]
   ]
