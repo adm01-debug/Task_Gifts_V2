@@ -4,7 +4,7 @@
 //  - Rápida:  1h  E 5min   burn >= 14.4x  -> critical (2% do budget em 1h)
 //  - Lenta:   6h  E 30min  burn >= 6x     -> high     (5% do budget em 6h)
 // Dispara apenas quando AMBAS as janelas (curta e longa) cruzam o limite (menos ruído).
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { guardInternalRequest } from "../_shared/security.ts";
 
@@ -19,7 +19,7 @@ const PAIRS: Pair[] = [
   { name: "slow", long: 360, short: 30, threshold: 6, severity: "high" },
 ];
 
-async function burn(sb: any, minutes: number) {
+async function burn(sb: SupabaseClient, minutes: number) {
   const { data, error } = await sb.rpc("get_burn_rate", { _minutes: minutes, _slo: SLO });
   if (error) throw new Error(`get_burn_rate(${minutes}): ${error.message}`);
   return data as Record<string, any>;
