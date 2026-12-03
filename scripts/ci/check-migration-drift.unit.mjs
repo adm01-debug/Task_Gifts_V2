@@ -188,6 +188,15 @@ test('DDL destrutivo e contado por ocorrencia', () => {
   assert.equal(a.find((x) => x.rotulo === 'truncate').n, 1);
 });
 
+test('REGRESSAO: privilegio citado em REVOKE nao e DDL destrutivo', () => {
+  assert.deepEqual(mig('REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON public.shop_purchases FROM authenticated;'), []);
+});
+
+test('REGRESSAO: destrutivo depois de um REVOKE na mesma transacao continua acusado', () => {
+  const a = destrut(mig('REVOKE SELECT ON public.x FROM authenticated;\nTRUNCATE public.x;'));
+  assert.equal(a.find((x) => x.rotulo === 'truncate').n, 1);
+});
+
 test('REGRESSAO: destrutivo em literal e em corpo de dado nao conta', () => {
   assert.deepEqual(mig("SELECT 'drop table x';"), []);
   assert.deepEqual(mig(`INSERT INTO public.docs (corpo) VALUES ($t$ Para limpar: drop table public.tmp; truncate public.log; $t$);`), []);

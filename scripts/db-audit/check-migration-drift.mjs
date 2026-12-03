@@ -327,7 +327,7 @@ function analisavel(faixas, pos) {
   return f.codigo === true; // corpo $$ de funcao/DO conta; corpo que e' dado, nao
 }
 
-/** A posicao esta dentro de um corpo `$$` de codigo que tem guarda? */
+/** A posicao esta dentro de um REVOKE? La o privilegio e citado, nao executado. */
 function dispensadaPorBloco(faixas, pos) {
   const f = faixaDe(faixas, pos);
   return Boolean(f && f.tipo === 'dollar' && f.codigo && f.guardado);
@@ -379,6 +379,7 @@ export function analisarArquivo(nome, texto) {
     d.re.lastIndex = 0;
     for (const m of sql.matchAll(d.re)) {
       if (!analisavel(faixas, m.index)) continue;
+      if (citaPrivilegio(sql, m.index)) continue;
       if (d.alvo && apagaPropriaReserva(sql, faixas, m.index, ALVO_APOS_DELETE(sql, m.index))) continue;
       destr.set(d.rotulo, (destr.get(d.rotulo) || 0) + 1);
     }
@@ -701,3 +702,9 @@ function main(argv) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   process.exit(main(process.argv.slice(2)));
 }
+/** A posicao esta dentro de um ? La o privilegio e citado, nao executado. */
+function citaPrivilegio(sql, pos) {
+  const stmt = sql.slice(sql.lastIndexOf(";", pos - 1) + 1, pos);
+  return /\brevoke\b/i.test(stmt);
+}
+

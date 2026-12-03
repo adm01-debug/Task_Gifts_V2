@@ -1,12 +1,12 @@
 {
   "aviso": "GERADO por scripts/db-audit/check-migration-drift.mjs --atualizar-baseline. Contagem por chave; deve apenas CAIR.",
-  "gerado_de": "321 arquivos",
+  "gerado_de": "326 arquivos",
   "contagem": {
     "nome_invalido": 0,
     "versao_duplicada": 0,
     "codificacao": 0,
     "nao_idempotente": 1052,
-    "ddl_destrutivo": 38
+    "ddl_destrutivo": 37
   },
   "achados": {
     "nome_invalido": {},
@@ -330,7 +330,6 @@
       "20260728173213_69cdcc82-666c-4eac-b349-ee744ff418b2.sql :: delete from": 1,
       "20260728180424_040c01ed-24d7-4c7e-af93-4ad3cbf536dc.sql :: delete from": 5,
       "20260728180730_1d09218b-0f91-4b02-9127-2009c4de7589.sql :: delete from": 5,
-      "20260728184034_55ec15f2-a844-4541-ad45-e0235d93a71c.sql :: truncate": 1,
       "20260728205541_a9eda956-7c86-4797-a55a-f6b543975fc2.sql :: drop column": 1,
       "20260728205625_eef465d5-b0c9-4c52-81a9-0e870313599d.sql :: delete from": 1,
       "20260728205741_a19b425a-9dbf-41f9-8a3c-efb2d4b41560.sql :: delete from": 1,

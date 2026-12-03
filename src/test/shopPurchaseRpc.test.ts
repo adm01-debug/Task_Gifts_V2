@@ -1,11 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 /**
- * A compra passa a ser uma transação no banco (purchase_shop_reward). Enquanto
- * a migration não estiver aplicada em produção, a RPC não existe e o serviço
- * precisa seguir pelo caminho antigo — senão a loja para de vender.
- */
-const chamadas: Array<{ nome: string; args: unknown }> = [];
+ * A compra é uma transação no banco (purchase_shop_reward): preço, promoção,
+ * estoque e débito são decididos no servidor. O cliente manda só recompensa e
+ * quantidade — o caminho antigo (spend_coins + UPDATE de estoque + INSERT de
+ * compra pelo browser) foi removido, porque com ele qualquer usuário autenticado
+ * comprava pelo preço que quisesse.
+ */const chamadas: Array<{ nome: string; args: unknown }> = [];
 const estado = vi.hoisted(() => ({
   rpc: null as null | ((nome: string, args: unknown) => Promise<{ data: unknown; error: unknown }>),
 }));
@@ -20,7 +21,7 @@ vi.mock("@/integrations/supabase/client", () => {
       maybeSingle: async () => ({
         data: nome === "shop_rewards"
           ? { id: "r1", name: "Caneca", price_coins: 50, stock: 3 }
-          : { id: "p1", user_id: "u1", reward_id: "r1", quantity: 1, total_coins: 50 },
+          : { id: "p1", user_id: "u1", reward_id: "r1", quantity: 1, total_coins: 40 },
         error: null,
       }),
       single: async () => ({ data: { id: "p1" }, error: null }),
@@ -46,45 +47,47 @@ const { shopService } = await import("@/services/shopService");
 describe("compra da loja", () => {
   beforeEach(() => { chamadas.length = 0; });
 
-  it("usa a RPC transacional quando ela existe e ignora o preço do cliente", async () => {
-    estado.rpc = async (nome) =>
-      nome === "purchase_shop_reward"
-        ? { data: [{ purchase_id: "p1", total_coins: 40, unit_price: 40, coins_restantes: 10 }], error: null }
-        : { data: null, error: { code: "42883", message: "x" } };
-
-    const compra = await shopService.purchaseReward("u1", "r1", 1, 999999);
-
-    expect(compra.id).toBe("p1");
-    const rpcs = chamadas.filter((c) => c.nome.startsWith("rpc:")).map((c) => c.nome);
-    expect(rpcs).toEqual(["rpc:purchase_shop_reward"]);
-    expect(rpcs).not.toContain("rpc:spend_coins");
-    // nada de UPDATE de estoque nem INSERT de compra pelo cliente
-    expect(chamadas.some((c) => c.nome === "shop_rewards.update")).toBe(false);
-    expect(chamadas.some((c) => c.nome === "shop_purchases.insert")).toBe(false);
-  });
-
-  it("cai no caminho antigo quando a função ainda não existe no banco", async () => {
-    estado.rpc = async (nome) =>
-      nome === "purchase_shop_reward"
-        ? { data: null, error: { code: "42883", message: 'function public.purchase_shop_reward(uuid, integer) does not exist' } }
-        : { data: null, error: null };
+  it("usa a RPC transacional e manda só recompensa e quantidade", async () => {
+    estado.rpc = async () => ({
+      data: [{ purchase_id: "p1", total_coins: 40, unit_price: 40, coins_restantes: 10, promotion_id: null }],
+      error: null,
+    });
 
     const compra = await shopService.purchaseReward("u1", "r1", 1);
 
     expect(compra.id).toBe("p1");
+    expect(compra.total_coins).toBe(40);
+    const rpc = chamadas.find((c) => c.nome === "rpc:purchase_shop_reward");
+    expect(rpc?.args).toEqual({ p_reward_id: "r1", p_quantity: 1 });
     const rpcs = chamadas.filter((c) => c.nome.startsWith("rpc:")).map((c) => c.nome);
-    expect(rpcs).toEqual(["rpc:purchase_shop_reward", "rpc:spend_coins"]);
-    expect(chamadas.some((c) => c.nome === "shop_purchases.insert")).toBe(true);
+    expect(rpcs).not.toContain("rpc:spend_coins");
+    expect(chamadas.some((c) => c.nome === "shop_rewards.update")).toBe(false);
+    expect(chamadas.some((c) => c.nome === "shop_purchases.insert")).toBe(false);
   });
 
-  it("erro de negócio da RPC vira mensagem em português, sem cair no caminho antigo", async () => {
+  it("sem a RPC no banco, a compra falha em vez de cair no caminho inseguro", async () => {
+    estado.rpc = async () => ({
+      data: null,
+      error: { code: "42883", message: "function public.purchase_shop_reward(uuid, integer) does not exist" },
+    });
+
+    await expect(shopService.purchaseReward("u1", "r1", 1)).rejects.toThrow(/N.o foi poss.*concluir o resgate/);
+    expect(chamadas.some((c) => c.nome === "rpc:spend_coins")).toBe(false);
+    expect(chamadas.some((c) => c.nome === "shop_purchases.insert")).toBe(false);
+  });
+
+  it("erro de negócio da RPC vira mensagem em português", async () => {
     estado.rpc = async () => ({ data: null, error: { code: "P0001", message: "coins insuficientes" } });
     await expect(shopService.purchaseReward("u1", "r1", 1)).rejects.toThrow("Moedas insuficientes.");
-    expect(chamadas.filter((c) => c.nome === "rpc:spend_coins")).toHaveLength(0);
   });
 
   it("estoque insuficiente também é traduzido", async () => {
     estado.rpc = async () => ({ data: null, error: { code: "P0001", message: "estoque insuficiente" } });
     await expect(shopService.purchaseReward("u1", "r1", 1)).rejects.toThrow("Estoque insuficiente.");
+  });
+
+  it("compra sem id de registro é tratada como falha", async () => {
+    estado.rpc = async () => ({ data: [], error: null });
+    await expect(shopService.purchaseReward("u1", "r1", 1)).rejects.toThrow(/N.o foi poss.*registrar o resgate/);
   });
 });

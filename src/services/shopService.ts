@@ -3,10 +3,6 @@ import { notificationsService } from "./notificationsService";
 import { auditService } from "./auditService";
 import { logger } from "./loggingService";
 
-/** O Postgres devolve 42883 quando a função não existe (migration não aplicada). */
-function funcaoAusente(erro: { code?: string; message?: string }): boolean {
-  return erro?.code === "42883" || /function .*purchase_shop_reward.* does not exist/i.test(erro?.message ?? "");
-}
 
 /** As exceções da RPC vêm em texto; a tela mostra a mensagem como está. */
 function traduzErroDeCompra(mensagem: string): string {
@@ -21,10 +17,15 @@ function traduzErroDeCompra(mensagem: string): string {
   for (const [chave, texto] of Object.entries(mapa)) {
     if (mensagem?.includes(chave)) return texto;
   }
-  return mensagem || "Não foi possível concluir o resgate.";
+  // Erro de infraestrutura (função ausente, rede) não ganha a mensagem crua do
+  // Postgres na tela.
+  if (!mensagem) return "Não foi possível concluir o resgate.";
+  return /function .* does not exist|failed to fetch|network/i.test(mensagem)
+    ? "Não foi possível concluir o resgate."
+    : mensagem;
 }
 
-/** Auditoria e notificação da compra, iguais nos dois caminhos. */
+/** Auditoria e notificação da compra. */
 async function registrarEfeitosDaCompra(
   userId: string,
   rewardId: string,
@@ -191,12 +192,11 @@ export const shopService = {
   async purchaseReward(
     userId: string,
     rewardId: string,
-    quantity: number = 1,
-    discountedPrice?: number
+    quantity: number = 1
   ): Promise<ShopPurchase> {
-    // Caminho novo: uma transação no banco decide preço, estoque, débito e
-    // registro da compra (supabase/migrations/20261232000000). O preço e a
-    // promoção são lidos lá — `discountedPrice` do cliente deixa de valer.
+    // Uma transação no banco decide preço, promoção, estoque, débito e
+    // registro da compra (supabase/migrations/20261232000000). O cliente manda
+    // só a recompensa e a quantidade — preço nunca vem daqui.
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: viaRpc, error: erroRpc } = await (supabase as any).rpc("purchase_shop_reward", {
       p_reward_id: rewardId,
@@ -226,67 +226,8 @@ export const shopService = {
       }) as ShopPurchase;
     }
 
-    // A função ainda não existe no banco (migration não aplicada): segue pelo
-    // caminho antigo, para a loja não parar. Remover quando a migration estiver
-    // aplicada em produção.
-    if (!funcaoAusente(erroRpc)) {
-      throw new Error(traduzErroDeCompra(erroRpc.message));
-    }
-
-    // Get reward details
-    const { data: reward, error: rewardError } = await supabase
-      .from("shop_rewards")
-      .select("*")
-      .eq("id", rewardId)
-      .maybeSingle();
-
-    if (rewardError || !reward) throw new Error("Recompensa não encontrada");
-
-    const typedReward = reward as ShopReward;
-
-    // Check stock
-    if (typedReward.stock !== null && typedReward.stock < quantity) {
-      throw new Error("Estoque insuficiente");
-    }
-
-    const totalCost = (discountedPrice !== undefined ? discountedPrice : typedReward.price_coins) * quantity;
-
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { error: spendError } = await (supabase as any).rpc("spend_coins", {
-      p_user_id: userId,
-      p_amount: totalCost,
-    });
-
-    if (spendError) {
-      throw new Error(spendError.message === "coins insuficientes" ? "Moedas insuficientes" : spendError.message);
-    }
-
-    if (typedReward.stock !== null) {
-      await supabase
-        .from("shop_rewards")
-        .update({ stock: typedReward.stock - quantity })
-        .eq("id", rewardId);
-    }
-
-    const { data: purchase, error: purchaseError } = await supabase
-      .from("shop_purchases")
-      .insert({
-        user_id: userId,
-        reward_id: rewardId,
-        quantity,
-        total_coins: totalCost,
-      })
-      .select()
-      .maybeSingle();
-
-    if (purchaseError) throw purchaseError;
-    if (!purchase) throw new Error("Não foi possível registrar o resgate.");
-
-    await registrarEfeitosDaCompra(userId, rewardId, purchase.id, totalCost, quantity, typedReward.name);
-
-    return purchase as ShopPurchase;
+    throw new Error(traduzErroDeCompra(erroRpc.message));
   },
-
   // Get rarity config
   getRarityConfig(rarity: RewardRarity) {
     const configs = {
