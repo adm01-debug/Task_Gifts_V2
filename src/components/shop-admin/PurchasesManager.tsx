@@ -21,6 +21,16 @@ import { ptBR } from "date-fns/locale";
 
 type AdminPurchase = ShopPurchase & { profile?: { display_name: string; email: string } };
 
+/**
+ * A compra sai de `pending` para `approved` com duas aprovações quando a análise
+ * de risco exige: a primeira grava `first_approver_id` e mantém o status. Mostrar
+ * só "Pendente" esconde que já houve uma aprovação.
+ */
+const awaitingSecondApproval = (purchase: Pick<ShopPurchase, "status" | "requires_dual_approval" | "first_approver_id">) =>
+  purchase.status === "pending" &&
+  Boolean(purchase.requires_dual_approval) &&
+  Boolean(purchase.first_approver_id);
+
 export const PurchasesManager = forwardRef<HTMLDivElement>(function PurchasesManager(_, ref) {
   const { data: purchases, isLoading } = useAdminPurchases();
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -95,7 +105,13 @@ export const PurchasesManager = forwardRef<HTMLDivElement>(function PurchasesMan
                   }`}
                 >
                   <CardContent className="py-4">
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                      {awaitingSecondApproval(purchase) && (
+                        <p className="mb-3 flex items-center gap-1.5 text-xs font-medium text-amber-600">
+                          <Clock className="w-3.5 h-3.5" />
+                          Aguardando 2ª aprovação — primeira aprovação registrada
+                        </p>
+                      )}
+                      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                       <div className="flex items-start gap-3">
                         <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center text-xl">
                           {purchase.reward

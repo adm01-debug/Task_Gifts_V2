@@ -352,54 +352,6 @@ export const shopService = {
     });
   },
 
-  // Update purchase status
-  async updatePurchaseStatus(
-    purchaseId: string,
-    status: PurchaseStatus,
-    processedBy: string,
-    notes?: string
-  ): Promise<void> {
-    const { error } = await supabase
-      .from("shop_purchases")
-      .update({
-        status,
-        processed_by: processedBy,
-        processed_at: new Date().toISOString(),
-        notes: notes || null,
-      })
-      .eq("id", purchaseId);
-
-    if (error) throw error;
-
-    // Get purchase details for notification
-    const { data: purchase } = await supabase
-      .from("shop_purchases")
-      .select("user_id, reward:shop_rewards(name)")
-      .eq("id", purchaseId)
-      .maybeSingle();
-
-    if (purchase) {
-      const statusLabels: Record<PurchaseStatus, string> = {
-        pending: "Pendente",
-        approved: "Aprovado",
-        delivered: "Entregue",
-        cancelled: "Cancelado",
-      };
-
-      try {
-        await notificationsService.create({
-          user_id: purchase.user_id,
-          type: "info",
-          title: "📦 Atualização do Pedido",
-          message: `Seu pedido de "${(purchase.reward as { name?: string })?.name || 'item'}" foi atualizado para: ${statusLabels[status]}`,
-          data: { purchase_id: purchaseId, status },
-        });
-      } catch (e) {
-        logger.apiError("Failed to notify user", e, "shopService");
-      }
-    }
-  },
-
   // ========== PROMOTIONS FUNCTIONS ==========
 
   // Get active promotions
