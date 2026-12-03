@@ -170,7 +170,10 @@ BEGIN
   v_def := replace(
     v_def,
     'WHERE ump.id::text = p_source_id' || chr(10) || '         AND ump.claimed;',
-    'WHERE ump.id::text = p_source_id' || chr(10) || '         AND ump.claimed' || chr(10) || '         AND ump.completed_at IS NOT NULL;'
+    'WHERE ump.id::text = p_source_id' || chr(10) || '         AND ump.claimed' || chr(10) || '         AND ump.completed_at IS NOT NULL;',
+    -- pg_get_functiondef pode devolver CRLF conforme a plataforma que criou a funcao
+    'WHERE ump.id::text = p_source_id' || chr(13) || chr(10) || '         AND ump.claimed;',
+    'WHERE ump.id::text = p_source_id' || chr(13) || chr(10) || '         AND ump.claimed' || chr(13) || chr(10) || '         AND ump.completed_at IS NOT NULL;'
   );
 
   IF position('AND ump.completed_at IS NOT NULL' in v_def) = 0 THEN
