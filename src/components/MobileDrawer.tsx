@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { useState, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import { levelProgress } from "@/lib/levels";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { AICoachDialog } from "@/components/AICoachDialog";
 import { GlobalSearch } from "@/components/GlobalSearch";
@@ -76,15 +77,11 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
 
   // Memoize XP calculations
   const { xpInCurrentLevel, xpNeededForNext, xpProgress } = useMemo(() => {
-    const xpForLevel = (lvl: number) => Math.floor(100 * Math.pow(1.5, lvl - 1));
-    const xpForCurrentLevel = xpForLevel(level);
-    const xpForNextLevel = xpForLevel(level + 1);
-    const inCurrent = xp - xpForCurrentLevel;
-    const neededForNext = xpForNextLevel - xpForCurrentLevel;
+    const inLevel = levelProgress(xp, level);
     return {
-      xpInCurrentLevel: inCurrent,
-      xpNeededForNext: neededForNext,
-      xpProgress: neededForNext > 0 ? Math.min(100, (inCurrent / neededForNext) * 100) : 0,
+      xpInCurrentLevel: inLevel.inLevel,
+      xpNeededForNext: inLevel.needed,
+      xpProgress: inLevel.percent,
     };
   }, [level, xp]);
 

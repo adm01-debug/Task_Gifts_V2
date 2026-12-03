@@ -233,6 +233,13 @@ export const questsService = {
     if (error) throw error;
     if (!data) throw new Error("Assignment not found");
 
+    // Já estava creditada: a RPC devolve `already` e o efeito acontece uma vez
+    // só. Sem este curto-circuito o segundo clique repetia notificação, combo,
+    // contador de quests e conquistas.
+    if (credit.already) {
+      return { assignment: data, quest: null, comboResult: null };
+    }
+
     // Get quest details for notification and audit
     let quest: Quest | null = null;
     let comboResult: { finalXp: number; bonusXp: number; multiplier: number } | null = null;

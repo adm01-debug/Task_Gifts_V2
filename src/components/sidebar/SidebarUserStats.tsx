@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Flame, Zap, Medal, Sparkles, TrendingUp } from "lucide-react";
 import { useCurrentProfile } from "@/hooks/useProfiles";
 import { cn } from "@/lib/utils";
+import { levelProgress } from "@/lib/levels";
 
 interface SidebarUserStatsProps {
   collapsed: boolean;
@@ -34,18 +35,11 @@ export const SidebarUserStats = memo(function SidebarUserStats({
 
   // Memoized XP calculations
   const { xpInCurrentLevel, xpNeededForNext, xpProgress } = useMemo(() => {
-   const xpForLevel = (lvl: number) => {
-     if (lvl <= 1) return 0;
-     return Math.floor(100 * Math.pow(1.5, lvl - 1));
-   };
-    const xpForCurrentLevel = xpForLevel(level);
-    const xpForNextLevel = xpForLevel(level + 1);
-    const inCurrent = xp - xpForCurrentLevel;
-    const neededForNext = xpForNextLevel - xpForCurrentLevel;
+    const inLevel = levelProgress(xp, level);
     return {
-      xpInCurrentLevel: Math.max(0, inCurrent),
-      xpNeededForNext: neededForNext,
-      xpProgress: neededForNext > 0 ? Math.min(100, (Math.max(0, inCurrent) / neededForNext) * 100) : 0,
+      xpInCurrentLevel: inLevel.inLevel,
+      xpNeededForNext: inLevel.needed,
+      xpProgress: inLevel.percent,
     };
   }, [level, xp]);
 
@@ -134,7 +128,7 @@ export const SidebarUserStats = memo(function SidebarUserStats({
         <div className="flex justify-between text-xs">
           <span className="text-muted-foreground flex items-center gap-1">
             <Sparkles className="w-3 h-3" />
-            Nível {level + 1}
+            Nível {level}
           </span>
           <span className="text-xp font-semibold">
             {xpInCurrentLevel.toLocaleString()} / {xpNeededForNext.toLocaleString()}

@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { XP_PER_LEVEL } from "@/lib/levels";
 
 export interface TeamMember {
   id: string;
@@ -110,7 +111,7 @@ export const AtRiskAlert = ({ members }: { members: TeamMember[] }) => {
   );
 };
 
-export const calculateXpToNext = (level: number): number => level * 500 + 500;
+export const calculateXpToNext = (): number => XP_PER_LEVEL;
 export const calculateRiskLevel = (streak: number, updatedAt: string): "low" | "medium" | "high" => {
   const daysSinceActive = Math.floor((Date.now() - new Date(updatedAt).getTime()) / (1000 * 60 * 60 * 24));
   if (daysSinceActive > 7 || streak === 0) return "high";
