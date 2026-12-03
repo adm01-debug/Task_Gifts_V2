@@ -5576,7 +5576,7 @@
     "PurchasesManager"
    ],
    "export_default": null,
-   "linhas": 183,
+   "linhas": 199,
    "dominio": "components/shop-admin",
    "hooks_locais": [
     "useAdminPurchases"

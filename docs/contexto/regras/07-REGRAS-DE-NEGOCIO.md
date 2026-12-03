@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c7acf122af` · branch `main` · 2026-12-03 22:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `58d4f7a7c4` · branch `main` · 2026-12-03 23:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1127,7 +1127,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `goal` | escreve | `src/services/autoChallengesService.ts` |
 | `type` | `http` | escreve | `src/lib/requestId.ts` |
 | `type` | `inactive_users` | escreve | `supabase/functions/_shared/contracts/_fixtures/responses.ts`<br>`supabase/functions/admin-alerts/index.ts` |
-| `type` | `info` | compara, escreve | `src/components/GlobalMessageProvider.tsx`<br>`src/services/certificationsService.ts`<br>`src/services/shopService.ts` |
+| `type` | `info` | compara, escreve | `src/components/GlobalMessageProvider.tsx`<br>`src/services/certificationsService.ts` |
 | `type` | `integer` | escreve | `supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/reward-approval-review/index.ts` |
 | `type` | `ip_blocked` | compara, escreve | `src/components/security/SecurityAlertsPanel.tsx`<br>`src/hooks/useSecurityPushNotifications.ts` |
 | `type` | `kudos` | compara, escreve | `src/lib/warAutoHooks.ts`<br>`src/services/autoChallengesService.ts`<br>`src/services/kudosService.ts` |
@@ -3978,7 +3978,6 @@ _nenhum item encontrado_
 | `notifyXpGain` | `src/services/profilesService.ts` |
 | `notifyRevocation` | `src/services/pushSubscriptionService.ts` |
 | `notifyQuestAssigned` | `src/services/questsService.ts` |
-| `notify` | `src/services/shopService.ts` |
 | `invoke(` | `supabase/functions/burn-rate-monitor/index.ts` |
 | `sendNotification` | `supabase/functions/push-device-revoked/index.ts` |
 | `sendNotification` | `supabase/functions/push-outbox-dispatcher/index.ts` |

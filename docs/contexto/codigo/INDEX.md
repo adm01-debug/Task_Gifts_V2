@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c7acf122af53ee0ad73baa6b90a75bb47aa8406f` (2026-12-03T19:31:28-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `58d4f7a7c484ffe3a7b1e6694ddecc1cd9504e63` (2026-12-03T20:16:15-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1695 |
 | arquivos_codigo | 1244 |
-| linhas_codigo | 244441 |
+| linhas_codigo | 244391 |
 | rotas | 88 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -69,18 +69,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components | 0 | 0 | 84 | 217 | 8 | 76 |
+| components | 0 | 0 | 84 | 216 | 8 | 76 |
 | components/accessibility | 0 | 0 | 5 | 2 | 0 | 0 |
 | components/admin | 0 | 0 | 48 | 160 | 4 | 70 |
 | components/analytics | 0 | 0 | 5 | 0 | 0 | 0 |
-| components/auction | 0 | 0 | 7 | 30 | 2 | 10 |
+| components/auction | 0 | 0 | 7 | 29 | 2 | 10 |
 | components/auth | 0 | 0 | 7 | 6 | 2 | 5 |
 | components/bi | 0 | 0 | 5 | 2 | 0 | 0 |
 | components/board | 0 | 0 | 6 | 15 | 0 | 3 |
 | components/boss | 0 | 0 | 9 | 29 | 1 | 10 |
 | components/campaigns | 0 | 0 | 11 | 43 | 3 | 21 |
 | components/cards | 0 | 0 | 6 | 13 | 1 | 6 |
-| components/dashboard | 0 | 0 | 7 | 156 | 3 | 54 |
+| components/dashboard | 0 | 0 | 7 | 155 | 3 | 54 |
 | components/effects | 0 | 0 | 8 | 1 | 0 | 0 |
 | components/engagement | 0 | 0 | 19 | 13 | 0 | 8 |
 | components/luckywheel | 0 | 0 | 7 | 16 | 1 | 10 |
@@ -92,13 +92,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/quiz | 0 | 0 | 9 | 39 | 3 | 25 |
 | components/rbac | 0 | 0 | 9 | 10 | 1 | 7 |
 | components/security | 0 | 0 | 16 | 14 | 4 | 15 |
-| components/shop-admin | 0 | 0 | 7 | 23 | 3 | 9 |
+| components/shop-admin | 0 | 0 | 7 | 22 | 3 | 9 |
 | components/sidebar | 0 | 0 | 5 | 20 | 2 | 9 |
 | components/trails | 0 | 0 | 5 | 25 | 3 | 22 |
 | components/ui | 0 | 0 | 67 | 12 | 0 | 0 |
-| hooks | 0 | 0 | 131 | 507 | 10 | 161 |
+| hooks | 0 | 0 | 131 | 506 | 10 | 161 |
 | lib | 0 | 0 | 112 | 0 | 0 | 15 |
-| pages | 48 | 87 | 87 | 518 | 15 | 180 |
+| pages | 48 | 87 | 87 | 517 | 15 | 180 |
 | services | 0 | 0 | 98 | 7 | 9 | 165 |
 | stories | 0 | 0 | 29 | 5 | 0 | 0 |
 
@@ -295,8 +295,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11951 nós · 31480 arestas · 913 comunidades · grafo do commit `c7acf122`
-- comunidades maiores: lucide-react (254), react (233), badge.tsx (167), cn (128), AdminPanel.tsx (120), select.tsx (113), framer-motion (111), @tanstack/react-query (110), sonner (109), client.ts (88), contracts/index.ts (87), PersonalStats.tsx (87)
+- 11951 nós · 31479 arestas · 913 comunidades · grafo do commit `58d4f7a7`
+- comunidades maiores: lucide-react (362), button.tsx (262), react (232), framer-motion (216), cn (155), ManagerDashboard.tsx (136), client.ts (134), useToast (98), @tanstack/react-query (95), Mentoria.tsx (93), AdminTelemetria.tsx (88), contracts/index.ts (87)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), useRBAC() (src/hooks/useRBAC.ts), useProfiles() (src/hooks/useProfiles.ts), useToast() (src/hooks/use-toast.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -385,6 +385,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-03 `58d4f7a` fix(loja): pedido esperando 2ª aprovação aparece no painel admin (#316)
 - 2026-12-03 `c7acf12` fix(nivel): curva de XP igual à do servidor e quest creditada não repete efeito (#315)
 - 2026-12-03 `f640792` fix(migrations): ponto no servidor nao divide a versao com a migration da loja (#314)
 - 2026-12-03 `e87024f` security(loja): preço e estoque decididos só no servidor (#309)
@@ -399,7 +400,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `709de4b` fix(seguranca): so navegar para destino interno vindo de data.url da notificacao (#305)
 - 2026-12-02 `2186c02` security(sentry): tirar o token de reset da url antes de mandar o erro (#306)
 - 2026-12-02 `6a6cece` fix(app): Suspense so em volta das rotas, nao da cromia global (#302)
-- 2026-12-02 `6ecfc06` fix(automacao): registrar scripts/db-tests/rodar.sh no doctor (#304)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

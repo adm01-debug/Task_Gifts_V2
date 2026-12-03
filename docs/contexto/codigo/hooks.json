@@ -3866,11 +3866,10 @@
     "useShopRewards",
     "useShopRewardsByCategory",
     "useUpdatePromotion",
-    "useUpdatePurchaseStatus",
     "useUpdateReward",
     "useUserPurchases"
    ],
-   "linhas": 220,
+   "linhas": 202,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

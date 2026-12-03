@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c7acf122af53ee0ad73baa6b90a75bb47aa8406f",
+  "sha": "58d4f7a7c484ffe3a7b1e6694ddecc1cd9504e63",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-03 22:31 UTC",
+  "generated_at": "2026-12-03 23:17 UTC",
   "files_total": 1705,
   "code_files": 1589,
-  "code_lines": 291185
+  "code_lines": 291135
  },
  "version": "1.3.2",
- "facts_hash": "088b1c7ba3098760",
+ "facts_hash": "8404ed01bdf80ded",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -54176,10 +54176,6 @@
     "file": "src/hooks/useShop.ts"
    },
    {
-    "name": "useUpdatePurchaseStatus",
-    "file": "src/hooks/useShop.ts"
-   },
-   {
     "name": "useActivePromotions",
     "file": "src/hooks/useShop.ts"
    },
@@ -55059,7 +55055,7 @@
   {
    "module": "src/components",
    "files": 474,
-   "lines": 81535,
+   "lines": 81551,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55292,7 +55288,7 @@
   {
    "module": "src/hooks",
    "files": 131,
-   "lines": 15094,
+   "lines": 15076,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -55832,7 +55828,7 @@
   {
    "module": "src/services",
    "files": 101,
-   "lines": 22997,
+   "lines": 22949,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -58282,7 +58278,6 @@
      "supabase/functions/reward-approval-review/index.ts"
     ],
     "update": [
-     "src/services/shopService.ts",
      "supabase/functions/reward-approval-review/index.ts"
     ]
    },
@@ -81072,6 +81067,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/shop-admin/PurchasesManager.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/social/ActivityItem.tsx",
     "field": "type",
     "value": "spring",
@@ -84483,12 +84484,6 @@
     "file": "src/services/shopService.ts",
     "field": "status",
     "value": "pending",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/services/shopService.ts",
-    "field": "type",
-    "value": "info",
     "kind": "escreve"
    },
    {
@@ -97986,10 +97981,6 @@
    {
     "file": "src/services/questsService.ts",
     "call": "notifyQuestAssigned"
-   },
-   {
-    "file": "src/services/shopService.ts",
-    "call": "notify"
    },
    {
     "file": "supabase/functions/burn-rate-monitor/index.ts",
@@ -112069,8 +112060,7 @@
      ],
      "info": [
       "compara:src/components/GlobalMessageProvider.tsx",
-      "escreve:src/services/certificationsService.ts",
-      "escreve:src/services/shopService.ts"
+      "escreve:src/services/certificationsService.ts"
      ],
      "action": [
       "compara:src/components/GlobalSearch.tsx",
@@ -138502,11 +138492,16 @@
   },
   "src/components/shop-admin/PurchasesManager.tsx": {
    "path": "src/components/shop-admin/PurchasesManager.tsx",
-   "lines": 183,
+   "lines": 199,
    "exports": [
     "const PurchasesManager"
    ],
    "status_values": [
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    },
     {
      "field": "status",
      "value": "pending",
@@ -142709,7 +142704,7 @@
   },
   "src/hooks/useShop.ts": {
    "path": "src/hooks/useShop.ts",
-   "lines": 220,
+   "lines": 202,
    "exports": [
     "const shopKeys",
     "function useShopRewards",
@@ -142721,7 +142716,6 @@
     "function useCreateReward",
     "function useUpdateReward",
     "function useDeleteReward",
-    "function useUpdatePurchaseStatus",
     "function useActivePromotions",
     "function useAdminPromotions",
     "function useCreatePromotion",
@@ -142738,7 +142732,6 @@
     "useCreateReward",
     "useUpdateReward",
     "useDeleteReward",
-    "useUpdatePurchaseStatus",
     "useActivePromotions",
     "useAdminPromotions",
     "useCreatePromotion",
@@ -157388,7 +157381,7 @@
   },
   "src/services/shopService.ts": {
    "path": "src/services/shopService.ts",
-   "lines": 494,
+   "lines": 446,
    "exports": [
     "type RewardCategory",
     "type RewardRarity",
@@ -157438,14 +157431,6 @@
     {
      "table": "shop_rewards",
      "op": "delete"
-    },
-    {
-     "table": "shop_purchases",
-     "op": "select"
-    },
-    {
-     "table": "shop_purchases",
-     "op": "update"
     },
     {
      "table": "shop_purchases",
@@ -157525,15 +157510,7 @@
      "field": "status",
      "value": "pending",
      "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "info",
-     "kind": "escreve"
     }
-   ],
-   "side_effects": [
-    "notify"
    ]
   },
   "src/services/socialFeedService.ts": {
@@ -168358,10 +168335,21 @@
   }
  },
  "git": {
-  "sha": "c7acf122af53ee0ad73baa6b90a75bb47aa8406f",
+  "sha": "58d4f7a7c484ffe3a7b1e6694ddecc1cd9504e63",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "58d4f7a",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(loja): pedido esperando 2ª aprovação aparece no painel admin (#316)",
+    "files": [
+     "src/components/shop-admin/PurchasesManager.tsx",
+     "src/hooks/useShop.ts",
+     "src/services/shopService.ts"
+    ]
+   },
    {
     "sha": "c7acf12",
     "date": "2026-12-03",
@@ -168684,24 +168672,19 @@
      "public/grid.svg",
      "src/pages/Index.tsx"
     ]
-   },
-   {
-    "sha": "a1e9353",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "ci(cobertura): medir o projeto inteiro, não só o que já tem teste (#286)",
-    "files": [
-     "vitest.config.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/agentes/banco.md",
+    "src/services/shopService.ts",
+    3
+   ],
+   [
+    "src/hooks/useShop.ts",
     2
    ],
    [
-    "src/services/shopService.ts",
+    "docs/agentes/banco.md",
     2
    ],
    [
@@ -168737,6 +168720,10 @@
     2
    ],
    [
+    "src/components/shop-admin/PurchasesManager.tsx",
+    1
+   ],
+   [
     "src/components/MobileDrawer.tsx",
     1
    ],
@@ -168766,14 +168753,6 @@
    ],
    [
     "src/test/levels.test.ts",
-    1
-   ],
-   [
-    "src/test/questCreditadaUmaVez.test.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql",
     1
    ]
   ]

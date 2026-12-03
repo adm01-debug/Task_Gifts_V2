@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c7acf122af53ee0ad73baa6b90a75bb47aa8406f",
+  "commit": "58d4f7a7c484ffe3a7b1e6694ddecc1cd9504e63",
   "branch": "main",
-  "data_commit": "2026-12-03T19:31:28-03:00",
+  "data_commit": "2026-12-03T20:16:15-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "58d4f7a",
+    "data": "2026-12-03",
+    "assunto": "fix(loja): pedido esperando 2ª aprovação aparece no painel admin (#316)"
+   },
    {
     "sha": "c7acf12",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "d05c171",
     "data": "2026-12-02",
     "assunto": "feat(missoes): resgate pela RPC condicional, com fallback até a migration subir (#292)"
-   },
-   {
-    "sha": "57339dc",
-    "data": "2026-12-02",
-    "assunto": "test(auth): cobrir useAuth, que decide entre app e spinner (#290)"
    }
   ],
-  "arquivos_mudados_7d": 252,
+  "arquivos_mudados_7d": 253,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -258,6 +258,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/services/shopService.ts",
+    "mudancas": 9
+   },
+   {
     "arquivo": "supabase/config.toml",
     "mudancas": 9
    },
@@ -275,10 +279,6 @@
    },
    {
     "arquivo": "src/pages/Auth.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/services/shopService.ts",
     "mudancas": 8
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 270
+    "commits": 271
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1695,
   "arquivos_codigo": 1244,
-  "linhas_codigo": 244441,
+  "linhas_codigo": 244391,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 474,
-   "linhas": 81535
+   "linhas": 81551
   },
   "src/constants": {
    "arquivos": 1,
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 131,
-   "linhas": 15094
+   "linhas": 15076
   },
   "src/i18n": {
    "arquivos": 1,
@@ -432,7 +432,7 @@
   },
   "src/services": {
    "arquivos": 101,
-   "linhas": 22997
+   "linhas": 22949
   },
   "src/stories": {
    "arquivos": 29,
