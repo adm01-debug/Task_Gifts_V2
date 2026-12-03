@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(a11y): contraste AA no tema escuro e token de link legível (#311)",
    "fix(observabilidade): crash de render chega ao Sentry e vídeo roda em sandbox (#313)",
    "fix(functions): burn-rate-monitor usa o tipo SupabaseClient no lugar de any (#310)",
    "fix(migrations): troca CRLF do ramo de missao em economy_reward_source (#308)",
-   "ci(workflows): cancela run de CI superado na mesma ref (#300)",
-   "test(banco): provar as 3 migrations de servidor em Postgres descartavel (#303)"
+   "ci(workflows): cancela run de CI superado na mesma ref (#300)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

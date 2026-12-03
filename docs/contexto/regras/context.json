@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cbbde27208783c03b04ab1213ccb79a897991bb9",
+  "sha": "000018fb7a162d641c5be792e5bb540227602dc6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-03 19:51 UTC",
+  "generated_at": "2026-12-03 19:56 UTC",
   "files_total": 1697,
   "code_files": 1581,
-  "code_lines": 290454
+  "code_lines": 290464
  },
  "version": "1.3.2",
- "facts_hash": "72c815b8ddf4a07a",
+ "facts_hash": "22d3b0b4512cb491",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -56121,7 +56121,7 @@
   {
    "module": "src/test",
    "files": 166,
-   "lines": 27094,
+   "lines": 27104,
    "tables": [
     "kudos",
     "profiles"
@@ -90676,15 +90676,19 @@
    },
    {
     "file": "src/test/contrasteTokens.test.ts",
-    "name": "tema escuro: botão primário usa texto da cor de background e tem 4,5:1"
+    "name": "tema escuro: botão primário tem 4,5:1 entre o texto e o fundo"
    },
    {
     "file": "src/test/contrasteTokens.test.ts",
-    "name": "tema escuro: os três stops do gradiente hero passam com texto escuro"
+    "name": "tema escuro: os três stops do gradiente hero passam com o texto do botão"
    },
    {
     "file": "src/test/contrasteTokens.test.ts",
-    "name": "tema escuro: text-primary (links) tem 4,5:1 sobre background e card"
+    "name": "botão primário e hero não trocam a cor do texto por tema (a superfície deixou de ser clara)"
+   },
+   {
+    "file": "src/test/contrasteTokens.test.ts",
+    "name": "tema escuro: o texto de link usa --link, 4,5:1 sobre background e card"
    },
    {
     "file": "src/test/contrasteTokens.test.ts",
@@ -159801,15 +159805,16 @@
   },
   "src/test/contrasteTokens.test.ts": {
    "path": "src/test/contrasteTokens.test.ts",
-   "lines": 70,
+   "lines": 80,
    "is_test": true,
    "tests": [
     "contraste dos tokens de cor (WCAG 2.2 AA)",
     "tema claro: texto do botão primário tem 4,5:1 sobre o primário",
     "tema claro: text-primary (links) tem 4,5:1 sobre background e card",
-    "tema escuro: botão primário usa texto da cor de background e tem 4,5:1",
-    "tema escuro: os três stops do gradiente hero passam com texto escuro",
-    "tema escuro: text-primary (links) tem 4,5:1 sobre background e card",
+    "tema escuro: botão primário tem 4,5:1 entre o texto e o fundo",
+    "tema escuro: os três stops do gradiente hero passam com o texto do botão",
+    "botão primário e hero não trocam a cor do texto por tema (a superfície deixou de ser clara)",
+    "tema escuro: o texto de link usa --link, 4,5:1 sobre background e card",
     "texto do botão de sucesso tem 4,5:1 nos dois temas",
     "placeholder não usa opacidade reduzida (era 2,98:1 no claro)",
     "os dois temas mantêm --ring alinhado ao --primary"
@@ -168005,10 +168010,22 @@
   }
  },
  "git": {
-  "sha": "cbbde27208783c03b04ab1213ccb79a897991bb9",
+  "sha": "000018fb7a162d641c5be792e5bb540227602dc6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "000018f",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): contraste AA no tema escuro e token de link legível (#311)",
+    "files": [
+     "src/components/auth/AuthFormContent.tsx",
+     "src/components/ui/button.tsx",
+     "src/index.css",
+     "src/test/contrasteTokens.test.ts"
+    ]
+   },
    {
     "sha": "cbbde27",
     "date": "2026-12-03",
@@ -168313,23 +168330,20 @@
     "files": [
      "supabase/migrations/20261232020000_ponto_unico_por_dia.sql"
     ]
-   },
-   {
-    "sha": "fc1e51e",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): framer-motion respeita \"menos movimento\" do sistema (#281)",
-    "files": [
-     "src/components/Providers.tsx",
-     "src/pages/Index.tsx",
-     "src/test/reducedMotion.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
+    "src/index.css",
+    3
+   ],
+   [
     "src/App.tsx",
     3
+   ],
+   [
+    "src/test/contrasteTokens.test.ts",
+    2
    ],
    [
     "src/components/lms/ModuleViewer.tsx",
@@ -168344,16 +168358,16 @@
     2
    ],
    [
-    "src/index.css",
-    2
-   ],
-   [
     "src/pages/Auth.tsx",
     2
    ],
    [
-    "src/pages/Index.tsx",
-    2
+    "src/components/auth/AuthFormContent.tsx",
+    1
+   ],
+   [
+    "src/components/ui/button.tsx",
+    1
    ],
    [
     "src/components/GlobalErrorBoundary.tsx",
@@ -168397,14 +168411,6 @@
    ],
    [
     "src/services/loggingService.ts",
-    1
-   ],
-   [
-    "src/test/loggingRedacao.test.ts",
-    1
-   ],
-   [
-    "src/components/NotificationCenter.tsx",
     1
    ]
   ]

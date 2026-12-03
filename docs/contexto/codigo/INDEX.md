@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cbbde27208783c03b04ab1213ccb79a897991bb9` (2026-12-03T16:51:08-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `000018fb7a162d641c5be792e5bb540227602dc6` (2026-12-03T16:56:19-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1687 |
 | arquivos_codigo | 1240 |
-| linhas_codigo | 244150 |
+| linhas_codigo | 244160 |
 | rotas | 88 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -295,7 +295,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11919 nós · 31429 arestas · 905 comunidades · grafo do commit `cbbde272`
+- 11919 nós · 31429 arestas · 905 comunidades · grafo do commit `000018fb`
 - comunidades maiores: card.tsx (352), react (302), App.tsx (261), AdminPanel.tsx (147), badge.tsx (143), cn (143), QuizAdmin.tsx (118), client.ts (96), useToast (94), lucide-react (91), contracts/index.ts (87), requestId.ts (86)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), useRBAC() (src/hooks/useRBAC.ts), useProfiles() (src/hooks/useProfiles.ts), useToast() (src/hooks/use-toast.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -385,6 +385,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-03 `000018f` fix(a11y): contraste AA no tema escuro e token de link legível (#311)
 - 2026-12-03 `cbbde27` fix(observabilidade): crash de render chega ao Sentry e vídeo roda em sandbox (#313)
 - 2026-12-03 `fd5a016` fix(functions): burn-rate-monitor usa o tipo SupabaseClient no lugar de any (#310)
 - 2026-12-03 `603aa41` fix(migrations): troca CRLF do ramo de missao em economy_reward_source (#308)
@@ -399,7 +400,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `2ffa350` fix(a11y): contraste do verde de sucesso e dos placeholders (#299)
 - 2026-12-02 `9b41c37` fix(a11y): anunciar carregamento e queda de conexão; PWA também no desktop (#298)
 - 2026-12-02 `fcfd294` docs(agentes): CI, cobertura e migrations pendentes com o estado de hoje (#296)
-- 2026-12-02 `67afbc3` fix(auth): validar o ?redirect= e traduzir o erro do Supabase (#297)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

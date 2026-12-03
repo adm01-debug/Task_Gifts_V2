@@ -548,11 +548,11 @@
   {
    "arquivo": "src/test/contrasteTokens.test.ts",
    "tipo": "unit",
-   "linhas": 70,
+   "linhas": 80,
    "testa": [
     "src/utils/colorContrast.ts"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "src/test/dailyWager.test.ts",
