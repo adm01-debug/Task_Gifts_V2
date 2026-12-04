@@ -11,15 +11,22 @@ import { describe, expect, it } from "vitest";
 const raiz = resolve(__dirname, "../..");
 
 describe("preferência de menos movimento", () => {
-  it("o app inteiro está sob MotionConfig reducedMotion=\"user\"", () => {
+  it("o app inteiro está sob MotionConfig que respeita sistema e toggle do app", () => {
     const providers = readFileSync(resolve(raiz, "src/components/Providers.tsx"), "utf8");
-    expect(providers).toMatch(/import \{ MotionConfig \} from "framer-motion"/);
-    expect(providers).toMatch(/<MotionConfig reducedMotion="user">/);
+    // O MotionConfig vive no MotionProvider (etapa 54), que é montado no Providers.
+    expect(providers).toMatch(/<MotionProvider>/);
+    const motion = readFileSync(
+      resolve(raiz, "src/components/accessibility/MotionProvider.tsx"),
+      "utf8",
+    );
+    expect(motion).toMatch(/import \{ MotionConfig \} from "framer-motion"/);
+    expect(motion).toMatch(/<MotionConfig reducedMotion=\{/);
+    expect(motion).toContain('"always" : "user"');
     // Tem de envolver os children, não só um ramo solto.
-    const inicio = providers.indexOf("<MotionConfig");
-    const fim = providers.indexOf("</MotionConfig>");
+    const inicio = motion.indexOf("<MotionConfig");
+    const fim = motion.indexOf("</MotionConfig>");
     expect(fim).toBeGreaterThan(inicio);
-    expect(providers.slice(inicio, fim)).toContain("{children}");
+    expect(motion.slice(inicio, fim)).toContain("{children}");
   });
 
   it("o CSS continua cobrindo animação declarativa", () => {
