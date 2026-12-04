@@ -5,13 +5,16 @@ import { describe, expect, it } from "vitest";
 const raiz = resolve(__dirname, "../..");
 const app = readFileSync(resolve(raiz, "src/App.tsx"), "utf8");
 const offline = readFileSync(resolve(raiz, "src/components/OfflineIndicator.tsx"), "utf8");
+const ler = (caminho: string) => readFileSync(resolve(raiz, caminho), "utf8");
 
 describe("avisos que o leitor de tela precisa ouvir", () => {
   it("a tela de carregamento de rota tem role e aria-live", () => {
-    const bloco = app.slice(app.indexOf("function PageLoader()"), app.indexOf("function PageLoader()") + 600);
-    expect(bloco).toMatch(/role="status"/);
-    expect(bloco).toMatch(/aria-live="polite"/);
-    expect(bloco).toMatch(/aria-label="Carregando a página"/);
+    // Etapa 59: o splash de tela cheia deu lugar ao esqueleto compartilhado.
+    const esqueleto = ler("src/components/navigation/AppShellSkeleton.tsx");
+    expect(esqueleto).toMatch(/role="status"/);
+    expect(esqueleto).toMatch(/aria-live="polite"/);
+    expect(esqueleto).toMatch(/aria-label="Carregando a página"/);
+    expect(app).toMatch(/<Suspense fallback=\{<AppShellSkeleton \/>\}/);
   });
 
   it("o banner de offline se anuncia sozinho", () => {

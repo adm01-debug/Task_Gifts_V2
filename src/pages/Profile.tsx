@@ -50,6 +50,7 @@ import { levelProgress } from "@/lib/levels";
 import { User, Settings } from "lucide-react";
 import { BackLink } from "@/components/navigation/BackLink";
 import { useBreadcrumbLabel } from "@/contexts/BreadcrumbLabelContext";
+import { AppShellSkeleton } from "@/components/navigation/AppShellSkeleton";
 
 /** Rotulo "Perfil de X" no breadcrumb e no titulo da aba. */
 function BreadcrumbLabelPerfilVisitado() {
@@ -160,7 +161,7 @@ const Profile = () => {
   };
 
   if (loading || loadingProfile) {
-    return <div className="min-h-screen flex items-center justify-center bg-background"><motion.div animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }} className="w-12 h-12 rounded-full border-4 border-primary border-t-transparent" /></div>;
+    return <AppShellSkeleton />;
   }
 
   const stats = [

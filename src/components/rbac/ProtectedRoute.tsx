@@ -2,7 +2,8 @@ import { ReactNode } from "react";
 import { Navigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useRBAC, type AccessCheckOptions } from "@/hooks/useRBAC";
-import { Loader2, ShieldX } from "lucide-react";
+import { ShieldX } from "lucide-react";
+import { AppShellSkeleton } from "@/components/navigation/AppShellSkeleton";
 import { Button } from "@/components/ui/button";
 import { BackLink } from "@/components/navigation/BackLink";
 import { useParentRoute } from "@/components/navigation/GlobalBreadcrumbs";
@@ -75,13 +76,10 @@ export function ProtectedRoute({
   const { user, loading: authLoading } = useAuth();
   const { canAccess, isLoading: rbacLoading } = useRBAC();
 
-  // Show loading while checking auth
+  // Autenticação e RBAC compartilham o mesmo esqueleto (etapa 59): antes eram
+  // dois blocos byte a byte iguais e cada um piscava um loader diferente.
   if (authLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
-      </div>
-    );
+    return <AppShellSkeleton />;
   }
 
   // Redirect to auth if not logged in
@@ -104,13 +102,9 @@ export function ProtectedRoute({
     return <>{children}</>;
   }
 
-  // Show loading while checking roles/permissions
+  // Mesmo quadro da checagem de auth: a carga continua sem trocar de visual.
   if (rbacLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
-      </div>
-    );
+    return <AppShellSkeleton />;
   }
 
   // Build access check options
