@@ -40,7 +40,11 @@ const recarregarUmaVez = () => {
  * dentro do factory: uma nova tentativa apos 800 ms e, se ainda falhar, uma
  * unica recarga (a versao nova do app baixa os chunks novos).
  */
-export function lazyWithRetry<T extends ComponentType<unknown>>(importar: () => Promise<{ default: T }>) {
+export function lazyWithRetry<M>(importar: () => Promise<M>) {
+  return criarLazy(() => importar() as Promise<{ default: ComponentType<unknown> }>);
+}
+
+function criarLazy<T extends ComponentType<unknown>>(importar: () => Promise<{ default: T }>) {
   return lazy(async () => {
     try {
       const modulo = await importar();

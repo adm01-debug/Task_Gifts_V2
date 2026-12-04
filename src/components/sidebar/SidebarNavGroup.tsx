@@ -4,6 +4,7 @@ import { ChevronDown } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { navegarComoAba } from "./sidebarNavigation";
+import { prefetchRoute } from "@/lib/routeChunks";
 import {
   ariaCurrentDoItem,
   itemAtivo,
@@ -50,6 +51,9 @@ export const SidebarNavGroup = memo(function SidebarNavGroup({
     }
   };
 
+  // Intencao (etapa 62): baixa o chunk da rota antes do clique.
+  const intencao = (path: string) => () => prefetchRoute(path);
+
   const handleItemClick = (item: NavItem) => {
     // Mesma regra da barra inferior: trocar de area nao empilha historico.
     navegarComoAba(navigate, item.path, currentPath);
@@ -66,6 +70,9 @@ export const SidebarNavGroup = memo(function SidebarNavGroup({
             <div key={item.label} className="relative group/sidebar-item">
               <motion.button
                 onClick={() => handleItemClick(item)}
+                onPointerEnter={intencao(item.path)}
+                onFocus={intencao(item.path)}
+                onTouchStart={intencao(item.path)}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 aria-label={item.label}
@@ -142,6 +149,9 @@ export const SidebarNavGroup = memo(function SidebarNavGroup({
                   <motion.button
                     key={item.label}
                     onClick={() => handleItemClick(item)}
+                onPointerEnter={intencao(item.path)}
+                onFocus={intencao(item.path)}
+                onTouchStart={intencao(item.path)}
                     whileHover={{ x: 4 }}
                     whileTap={{ scale: 0.98 }}
                     aria-label={item.label}

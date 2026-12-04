@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { Home, Target, Trophy, User, BookOpen, MoreHorizontal, Gamepad2, BarChart3, MessageSquare, Sparkles, Settings, Bell, HelpCircle } from "lucide-react";
 import { motion, AnimatePresence, useDragControls } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { prefetchRoute } from "@/lib/routeChunks";
 import { useHapticFeedback } from "@/hooks/useHaptics";
 import { navegarComoAba } from "@/components/sidebar/sidebarNavigation";
 import { useOverlayHistory } from "@/hooks/useOverlayHistory";
@@ -150,6 +151,9 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: index * 0.04, type: "spring", stiffness: 300, damping: 24 }}
                         onClick={() => handleNavClick(item.path)}
+                        onPointerEnter={() => prefetchRoute(item.path)}
+                        onFocus={() => prefetchRoute(item.path)}
+                        onTouchStart={() => prefetchRoute(item.path)}
                         whileTap={{ scale: 0.92 }}
                         whileHover={{ y: -2 }}
                         className={cn(
@@ -216,6 +220,9 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
                 <motion.button
                   key={item.path}
                   onClick={() => handleNavClick(item.path)}
+                  onPointerEnter={() => prefetchRoute(item.path)}
+                  onFocus={() => prefetchRoute(item.path)}
+                  onTouchStart={() => prefetchRoute(item.path)}
                   whileTap={{ scale: 0.88, y: 2 }}
                   className={cn(
                     "relative flex flex-col items-center justify-center",
