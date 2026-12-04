@@ -11,7 +11,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Checkbox } from "@/components/ui/checkbox";
-import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 import { useCheckins } from "@/hooks/useCheckins";
 import { toast } from "@/components/ui/sonner";
 import { format } from "date-fns";
@@ -36,7 +35,6 @@ interface Profile {
 export default function Checkins() {
   const navigate = useNavigate();
   const isMobile = useIsMobile();
-  const { isOffline } = useOnlineStatus();
   const { templates, checkins, upcomingCheckins, isLoading, createCheckin, completeCheckin, addActionItem, toggleActionItem, isCreating } = useCheckins();
   const { data: profiles } = useProfiles();
   const { preparation, isLoading: isPreparationLoading, prepare: prepareOneOnOne, clear: clearPreparation } = useOneOnOnePreparationManual();
@@ -89,7 +87,7 @@ export default function Checkins() {
   };
 
   const pageContent = (
-    <div className="p-4 md:p-6 space-y-6 max-w-7xl mx-auto pb-24">
+    <section className="p-4 md:p-6 space-y-6 max-w-7xl mx-auto pb-24">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
         {[
           { label: "Total", value: checkins.length, icon: Users, color: "primary" },
@@ -103,7 +101,7 @@ export default function Checkins() {
 
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-          <DialogTrigger asChild><Button><Plus className="h-4 w-4 mr-2" />Novo check-in</Button></DialogTrigger>
+          <DialogTrigger asChild><Button><Plus className="h-4 w-4 mr-2" />Novo Check-in</Button></DialogTrigger>
           <DialogContent className="sm:max-w-[500px]">
             <DialogHeader><DialogTitle>Agendar Check-in 1:1</DialogTitle></DialogHeader>
             <div className="space-y-4">
@@ -124,19 +122,19 @@ export default function Checkins() {
           <TabsTrigger value="templates">Templates ({templates.length})</TabsTrigger>
         </TabsList>
         <TabsContent value="upcoming">
-          {isLoading ? <div className="text-center py-12 text-muted-foreground">Carregando…</div> : upcomingCheckins.length === 0 ? (
-            <Card><CardContent className="py-12 text-center"><Calendar className="h-12 w-12 mx-auto mb-4 text-muted-foreground" /><h3 className="text-lg font-medium mb-2">Nenhum check-in agendado</h3><Button onClick={() => setIsDialogOpen(true)}><Plus className="h-4 w-4 mr-2" />Agendar</Button></CardContent></Card>
+          {isLoading ? <div className="text-center py-12 text-muted-foreground">Carregando...</div> : upcomingCheckins.length === 0 ? (
+            <Card><CardContent className="py-12 text-center"><Calendar className="h-12 w-12 mx-auto mb-4 text-muted-foreground/50" /><h3 className="text-lg font-medium mb-2">Nenhum check-in agendado</h3><Button onClick={() => setIsDialogOpen(true)}><Plus className="h-4 w-4 mr-2" />Agendar</Button></CardContent></Card>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">{upcomingCheckins.map((c) => <CheckinCard key={c.id} checkin={c} onSelect={setSelectedCheckin} onPrepare={handlePrepareOneOnOne} isPreparationLoading={isPreparationLoading} />)}</div>
           )}
         </TabsContent>
         <TabsContent value="all">
-          {checkins.length === 0 ? <Card><CardContent className="py-12 text-center"><Users className="h-12 w-12 mx-auto mb-4 text-muted-foreground" /><h3 className="text-lg font-medium">Nenhum check-in</h3></CardContent></Card> : (
+          {checkins.length === 0 ? <Card><CardContent className="py-12 text-center"><Users className="h-12 w-12 mx-auto mb-4 text-muted-foreground/50" /><h3 className="text-lg font-medium">Nenhum check-in</h3></CardContent></Card> : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">{checkins.map((c) => <CheckinCard key={c.id} checkin={c} onSelect={setSelectedCheckin} onPrepare={handlePrepareOneOnOne} isPreparationLoading={isPreparationLoading} />)}</div>
           )}
         </TabsContent>
         <TabsContent value="templates">
-          {templates.length === 0 ? <Card><CardContent className="py-12 text-center"><MessageSquare className="h-12 w-12 mx-auto mb-4 text-muted-foreground" /><h3 className="text-lg font-medium">Nenhum template</h3></CardContent></Card> : (
+          {templates.length === 0 ? <Card><CardContent className="py-12 text-center"><MessageSquare className="h-12 w-12 mx-auto mb-4 text-muted-foreground/50" /><h3 className="text-lg font-medium">Nenhum template</h3></CardContent></Card> : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">{templates.map((template) => { const t = template as CheckinTemplate; return (<Card key={t.id}><CardHeader><div className="flex items-center justify-between"><CardTitle className="text-base">{t.name}</CardTitle>{t.is_default && <Badge>Padrão</Badge>}</div>{t.description && <CardDescription>{t.description}</CardDescription>}</CardHeader><CardContent><p className="text-sm text-muted-foreground">{t.questions?.length || 0} perguntas</p></CardContent></Card>); })}</div>
           )}
         </TabsContent>
@@ -145,7 +143,7 @@ export default function Checkins() {
       {/* Detail Dialog */}
       <Dialog open={!!selectedCheckin} onOpenChange={() => setSelectedCheckin(null)}>
         <DialogContent className="sm:max-w-[600px] overflow-y-auto">
-          <DialogHeader><DialogTitle>Detalhes do check-in</DialogTitle></DialogHeader>
+          <DialogHeader><DialogTitle>Detalhes do Check-in</DialogTitle></DialogHeader>
           {selectedCheckin && (
             <div className="space-y-6">
               <div className="flex items-center justify-between">
@@ -159,17 +157,12 @@ export default function Checkins() {
                 <div><Label className="mb-2 block">Como você está se sentindo?</Label><div className="flex gap-2">{moodEmojis.map((emoji, i) => <Button key={i} variant={moodRating === i + 1 ? "default" : "outline"} size="lg" onClick={() => setMoodRating(i + 1)} className="text-2xl">{emoji}</Button>)}</div></div>
               )}
               <div>
-                <Label className="mb-2 block">Ações de acompanhamento</Label>
+                <Label className="mb-2 block">Ações de Acompanhamento</Label>
                 <div className="space-y-2 mb-3">{(selectedCheckin.action_items as ActionItem[] | null)?.map((item) => (<div key={item.id} className="flex items-center gap-2"><Checkbox checked={item.completed} onCheckedChange={() => toggleActionItem({ checkinId: selectedCheckin.id, itemId: item.id })} /><span className={item.completed ? "line-through text-muted-foreground" : ""}>{item.text}</span></div>))}</div>
-                <div className="flex gap-2"><Input placeholder="Nova ação..." value={newActionItem} onChange={(e) => setNewActionItem(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleAddActionItem()} /><Button onClick={handleAddActionItem} size="icon" aria-label="Adicionar item de ação"><Plus className="h-4 w-4" /></Button></div>
+                <div className="flex gap-2"><Input placeholder="Nova ação..." value={newActionItem} onChange={(e) => setNewActionItem(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleAddActionItem()} /><Button onClick={handleAddActionItem} size="icon"><Plus className="h-4 w-4" /></Button></div>
               </div>
               {selectedCheckin.notes && <div><Label>Notas</Label><p className="text-sm text-muted-foreground mt-1">{selectedCheckin.notes}</p></div>}
-              {selectedCheckin.status !== "completed" && (
-                <div className="space-y-2">
-                  {isOffline && <p className="text-xs font-bold text-warning">Sem conexão: conclua quando a internet voltar.</p>}
-                  <Button onClick={handleCompleteCheckin} className="w-full" disabled={isOffline}><CheckCircle2 className="h-4 w-4 mr-2" />{isOffline ? "Sem conexão" : `Concluir Check-in (+${selectedCheckin.xp_reward} XP)`}</Button>
-                </div>
-              )}
+              {selectedCheckin.status !== "completed" && <Button onClick={handleCompleteCheckin} className="w-full"><CheckCircle2 className="h-4 w-4 mr-2" />Concluir Check-in (+{selectedCheckin.xp_reward} XP)</Button>}
             </div>
           )}
         </DialogContent>
@@ -181,7 +174,7 @@ export default function Checkins() {
           <OneOnOnePreparationPanel preparation={preparation} isLoading={isPreparationLoading} />
         </DialogContent>
       </Dialog>
-    </div>
+    </section>
   );
 
    return (

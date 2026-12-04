@@ -1,5 +1,8 @@
 ﻿import { motion } from "framer-motion";
-import { TrendingUp, Users, DollarSign, Target, Award, Clock, BookOpen, BarChart3, Activity, Smile, RefreshCw, Building2 } from "lucide-react";
+import {
+  TrendingUp, Users, DollarSign, Target, Award, Clock, BookOpen,
+  BarChart3, Activity, Smile, RefreshCw, Loader2
+} from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -16,11 +19,9 @@ import {
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useExecutiveMetrics, useMonthlyTrends, useDepartmentMetrics } from "@/hooks/useExecutiveMetrics";
-import { BackLink } from "@/components/navigation";
+import { DesktopBackButton } from "@/components/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { MetricCard } from "@/components/executive/ExecutiveMetricCard";
-import { EmptyState } from "@/components/ui/empty-state";
-import { Spinner } from "@/components/ui/spinner";
 
 interface ExecutiveMetricsData {
   totalUsers: number; activeUsersToday: number; activeUsersWeek: number; level5Plus: number;
@@ -83,22 +84,22 @@ const ExecutiveDashboard = () => {
   const seo = useSEO();
 
   return (
-    <PageWrapper pageName="Dashboard executivo">
+    <PageWrapper pageName="Dashboard Executivo">
       <SEOHead {...seo} />
-      <div className="min-h-screen bg-background">
+      <div>
         <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border">
           <div className="container mx-auto px-4 py-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
-                <BackLink compacto />
+                <DesktopBackButton />
                 <div>
-                  <h1 className="text-2xl font-bold">Dashboard executivo</h1>
+                  <h1 className="text-2xl font-bold">Dashboard Executivo</h1>
                   <p className="text-sm text-muted-foreground">Visão C-Level • {format(new Date(), "MMMM yyyy", { locale: ptBR })}</p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
                 <Button variant="outline" size="sm" onClick={handleRefresh} disabled={metricsLoading}>
-                  {metricsLoading ? <Spinner className="w-4 h-4" /> : <RefreshCw className="w-4 h-4 mr-2" />}Atualizar
+                  {metricsLoading ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <RefreshCw className="w-4 h-4 mr-2" />}Atualizar
                 </Button>
                 <Badge variant="outline" className="text-xs">{format(new Date(), "dd/MM HH:mm")}</Badge>
               </div>
@@ -106,12 +107,12 @@ const ExecutiveDashboard = () => {
           </div>
         </header>
 
-        <div className="container mx-auto px-4 py-6 space-y-6">
+        <section className="container mx-auto px-4 py-6 space-y-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <Card className="border-border/50 bg-primary/5"><CardContent className="pt-4"><p className="text-sm text-muted-foreground">Total colaboradores</p><p className="text-2xl font-bold">{metricsLoading ? '-' : peopleMetrics.totalUsers}</p></CardContent></Card>
-            <Card className="border-border/50 bg-success/5"><CardContent className="pt-4"><p className="text-sm text-muted-foreground">Ativos hoje</p><p className="text-2xl font-bold text-success">{metricsLoading ? '-' : peopleMetrics.activeUsersToday}</p></CardContent></Card>
-            <Card className="border-border/50 bg-xp/5"><CardContent className="pt-4"><p className="text-sm text-muted-foreground">Total XP ganho</p><p className="text-2xl font-bold text-xp">{metricsLoading ? '-' : operationalMetrics.totalXpEarned.toLocaleString('pt-BR')}</p></CardContent></Card>
-            <Card className="border-border/50 bg-accent/5"><CardContent className="pt-4"><p className="text-sm text-muted-foreground">Kudos dados</p><p className="text-2xl font-bold">{metricsLoading ? '-' : peopleMetrics.totalKudos}</p></CardContent></Card>
+            <Card className="border-border/50 bg-primary/5"><CardContent className="pt-4"><p className="text-sm text-muted-foreground">Total Colaboradores</p><p className="text-2xl font-bold">{metricsLoading ? '-' : peopleMetrics.totalUsers}</p></CardContent></Card>
+            <Card className="border-border/50 bg-success/5"><CardContent className="pt-4"><p className="text-sm text-muted-foreground">Ativos Hoje</p><p className="text-2xl font-bold text-success">{metricsLoading ? '-' : peopleMetrics.activeUsersToday}</p></CardContent></Card>
+            <Card className="border-border/50 bg-xp/5"><CardContent className="pt-4"><p className="text-sm text-muted-foreground">Total XP Ganho</p><p className="text-2xl font-bold text-xp">{metricsLoading ? '-' : operationalMetrics.totalXpEarned.toLocaleString('pt-BR')}</p></CardContent></Card>
+            <Card className="border-border/50 bg-accent/5"><CardContent className="pt-4"><p className="text-sm text-muted-foreground">Kudos Dados</p><p className="text-2xl font-bold">{metricsLoading ? '-' : peopleMetrics.totalKudos}</p></CardContent></Card>
           </div>
 
           <Tabs defaultValue="financial" className="space-y-6">
@@ -124,11 +125,11 @@ const ExecutiveDashboard = () => {
 
             <TabsContent value="financial" className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <MetricCard title="ROI gamificação" value={financialMetrics.roiGamification.value} target={financialMetrics.roiGamification.target} unit="%" trend={financialMetrics.roiGamification.trend} icon={TrendingUp} description="Retorno sobre investimento" loading={metricsLoading} />
-                <MetricCard title="Custo por contratação" value={financialMetrics.costPerHire.value} target={financialMetrics.costPerHire.target} prefix="R$ " trend={financialMetrics.costPerHire.trend} icon={DollarSign} inverse loading={metricsLoading} />
-                <MetricCard title="Custo turnover evitado" value={financialMetrics.turnoverCostSaved.value} target={financialMetrics.turnoverCostSaved.target} prefix="R$ " trend={financialMetrics.turnoverCostSaved.trend} icon={Award} description="Economia anual estimada" loading={metricsLoading} />
+                <MetricCard title="ROI Gamificação" value={financialMetrics.roiGamification.value} target={financialMetrics.roiGamification.target} unit="%" trend={financialMetrics.roiGamification.trend} icon={TrendingUp} description="Retorno sobre investimento" loading={metricsLoading} />
+                <MetricCard title="Custo por Contratação" value={financialMetrics.costPerHire.value} target={financialMetrics.costPerHire.target} prefix="R$ " trend={financialMetrics.costPerHire.trend} icon={DollarSign} inverse loading={metricsLoading} />
+                <MetricCard title="Custo Turnover Evitado" value={financialMetrics.turnoverCostSaved.value} target={financialMetrics.turnoverCostSaved.target} prefix="R$ " trend={financialMetrics.turnoverCostSaved.trend} icon={Award} description="Economia anual estimada" loading={metricsLoading} />
               </div>
-              <Card className="border-border/50 bg-card/50"><CardHeader><CardTitle className="flex items-center gap-2"><BarChart3 className="w-5 h-5 text-primary" />Evolução do engajamento</CardTitle><CardDescription>Últimos 6 meses - dados reais</CardDescription></CardHeader>
+              <Card className="border-border/50 bg-card/50"><CardHeader><CardTitle className="flex items-center gap-2"><BarChart3 className="w-5 h-5 text-primary" />Evolução do Engajamento</CardTitle><CardDescription>Últimos 6 meses - dados reais</CardDescription></CardHeader>
                 <CardContent>{trendsLoading ? <div className="h-[300px] space-y-4 p-4"><div className="flex items-end justify-between h-full gap-2">{[...Array(6)].map((_, i) => <div key={i} className="flex-1 flex flex-col justify-end gap-2"><Skeleton className="w-full" style={{ height: `${Math.random() * 60 + 40}%` }} /><Skeleton className="h-4 w-full" /></div>)}</div></div> : <div className="h-[300px]"><ResponsiveContainer width="100%" height="100%"><AreaChart data={chartTrendData}><defs><linearGradient id="xpGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3}/><stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/></linearGradient></defs><CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" fontSize={12} /><YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} /><Tooltip contentStyle={{ backgroundColor: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: '8px' }} /><Legend /><Area type="monotone" dataKey="xp" name="XP (x100)" stroke="hsl(var(--primary))" strokeWidth={2} fill="url(#xpGradient)" /><Line type="monotone" dataKey="users" name="Usuários" stroke="hsl(var(--success))" strokeWidth={2} dot={{ r: 3 }} /></AreaChart></ResponsiveContainer></div>}</CardContent>
               </Card>
             </TabsContent>
@@ -136,36 +137,36 @@ const ExecutiveDashboard = () => {
             <TabsContent value="people" className="space-y-6">
               <Card className="border-border/50 bg-gradient-to-br from-primary/5 to-accent/5"><CardContent className="pt-6"><div className="grid grid-cols-1 lg:grid-cols-2 gap-6"><div className="space-y-4"><div className="flex items-center gap-3"><div className="p-3 rounded-xl bg-primary/10"><Smile className="w-8 h-8 text-primary" /></div><div><p className="text-sm text-muted-foreground">Employee Net Promoter Score</p>{peopleMetrics.enps.value !== null ? <p className="text-5xl font-bold text-primary">+{peopleMetrics.enps.value}</p> : <p className="text-xl text-muted-foreground">Requer integração eNPS Survey</p>}</div></div><Badge className="bg-muted text-muted-foreground border-muted">Meta: {peopleMetrics.enps.target}</Badge></div><div className="h-[200px] flex items-center justify-center"><div className="text-center text-muted-foreground"><p className="text-sm">Dados eNPS não disponíveis</p><p className="text-xs mt-1">Integrar sistema de pesquisa de satisfação</p></div></div></div></CardContent></Card>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <MetricCard title="Taxa de turnover" value={peopleMetrics.turnover.value} target={peopleMetrics.turnover.target} unit="%" icon={Users} description={peopleMetrics.turnover.previousYear !== null ? `Ano anterior: ${peopleMetrics.turnover.previousYear}%` : "Sem dados históricos"} inverse />
-                <MetricCard title="Adesão semanal (WAU)" value={peopleMetrics.wau.value} target={peopleMetrics.wau.target} unit="%" icon={Target} loading={metricsLoading} />
-                <MetricCard title="Ativos hoje (DAU)" value={peopleMetrics.dau.value} target={peopleMetrics.dau.target} unit="%" icon={Activity} loading={metricsLoading} />
+                <MetricCard title="Taxa de Turnover" value={peopleMetrics.turnover.value} target={peopleMetrics.turnover.target} unit="%" icon={Users} description={peopleMetrics.turnover.previousYear !== null ? `Ano anterior: ${peopleMetrics.turnover.previousYear}%` : "Sem dados históricos"} inverse />
+                <MetricCard title="Adesão Semanal (WAU)" value={peopleMetrics.wau.value} target={peopleMetrics.wau.target} unit="%" icon={Target} loading={metricsLoading} />
+                <MetricCard title="Ativos Hoje (DAU)" value={peopleMetrics.dau.value} target={peopleMetrics.dau.target} unit="%" icon={Activity} loading={metricsLoading} />
                 <MetricCard title="Nível 5+ (Especialistas)" value={peopleMetrics.level5Plus.value} target={peopleMetrics.level5Plus.target} unit="%" icon={Award} loading={metricsLoading} />
               </div>
             </TabsContent>
 
             <TabsContent value="operational" className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <MetricCard title="Check-in pontual" value={operationalMetrics.punctualCheckin.value} target={operationalMetrics.punctualCheckin.target} unit="%" icon={Clock} loading={metricsLoading} />
-                <MetricCard title="Taxa de absenteísmo" value={operationalMetrics.absenteeism.value} target={operationalMetrics.absenteeism.target} unit="%" icon={Users} inverse />
-                <MetricCard title="Conclusão treinamentos" value={operationalMetrics.trainingCompletion.value} target={operationalMetrics.trainingCompletion.target} unit="%" icon={BookOpen} loading={metricsLoading} />
+                <MetricCard title="Check-in Pontual" value={operationalMetrics.punctualCheckin.value} target={operationalMetrics.punctualCheckin.target} unit="%" icon={Clock} loading={metricsLoading} />
+                <MetricCard title="Taxa de Absenteísmo" value={operationalMetrics.absenteeism.value} target={operationalMetrics.absenteeism.target} unit="%" icon={Users} inverse />
+                <MetricCard title="Conclusão Treinamentos" value={operationalMetrics.trainingCompletion.value} target={operationalMetrics.trainingCompletion.target} unit="%" icon={BookOpen} loading={metricsLoading} />
               </div>
-              <Card className="border-border/50 bg-card/50"><CardHeader><CardTitle className="flex items-center gap-2"><BarChart3 className="w-5 h-5 text-primary" />Performance por departamento</CardTitle><CardDescription>Score de engajamento - dados reais</CardDescription></CardHeader>
-                 <CardContent>{departmentsLoading ? <div className="h-[300px] space-y-4 p-4">{[...Array(5)].map((_, i) => <div key={i} className="flex items-center gap-4"><Skeleton className="h-4 w-20" /><Skeleton className="h-6 flex-1" style={{ width: `${Math.random() * 40 + 40}%` }} /></div>)}</div> : departmentChartData.length > 0 ? <div className="h-[300px]"><ResponsiveContainer width="100%" height="100%"><BarChart data={departmentChartData} layout="vertical"><CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis type="number" domain={[0, 100]} stroke="hsl(var(--muted-foreground))" fontSize={12} /><YAxis dataKey="name" type="category" stroke="hsl(var(--muted-foreground))" fontSize={12} width={80} /><Tooltip contentStyle={{ backgroundColor: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: '8px' }} formatter={(value, _name, props) => [`${value} pts (${props?.payload?.employees || 0} colaboradores)`, 'Score']} /><Bar dataKey="score" radius={[0, 4, 4, 0]}>{departmentChartData.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.score >= 70 ? 'hsl(var(--success))' : entry.score >= 50 ? 'hsl(var(--primary))' : 'hsl(var(--warning))'} />)}</Bar></BarChart></ResponsiveContainer></div> : <EmptyState compact icon={Building2} title="Sem dados por departamento" description="O gráfico aparece quando houver departamentos com colaboradores ativos." />}</CardContent>
+              <Card className="border-border/50 bg-card/50"><CardHeader><CardTitle className="flex items-center gap-2"><BarChart3 className="w-5 h-5 text-primary" />Performance por Departamento</CardTitle><CardDescription>Score de engajamento - dados reais</CardDescription></CardHeader>
+                 <CardContent>{departmentsLoading ? <div className="h-[300px] space-y-4 p-4">{[...Array(5)].map((_, i) => <div key={i} className="flex items-center gap-4"><Skeleton className="h-4 w-20" /><Skeleton className="h-6 flex-1" style={{ width: `${Math.random() * 40 + 40}%` }} /></div>)}</div> : departmentChartData.length > 0 ? <div className="h-[300px]"><ResponsiveContainer width="100%" height="100%"><BarChart data={departmentChartData} layout="vertical"><CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis type="number" domain={[0, 100]} stroke="hsl(var(--muted-foreground))" fontSize={12} /><YAxis dataKey="name" type="category" stroke="hsl(var(--muted-foreground))" fontSize={12} width={80} /><Tooltip contentStyle={{ backgroundColor: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: '8px' }} formatter={(value, _name, props) => [`${value} pts (${props?.payload?.employees || 0} colaboradores)`, 'Score']} /><Bar dataKey="score" radius={[0, 4, 4, 0]}>{departmentChartData.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.score >= 70 ? 'hsl(var(--success))' : entry.score >= 50 ? 'hsl(var(--primary))' : 'hsl(var(--warning))'} />)}</Bar></BarChart></ResponsiveContainer></div> : <div className="h-[200px] flex items-center justify-center text-muted-foreground">Nenhum departamento cadastrado</div>}</CardContent>
               </Card>
             </TabsContent>
 
             <TabsContent value="learning" className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <MetricCard title="Horas Treinamento/Colaborador" value={operationalMetrics.avgTrainingHours.value} target={operationalMetrics.avgTrainingHours.target} unit="h" icon={Clock} description="Média anual por pessoa" loading={metricsLoading} />
-                <MetricCard title="Trilhas concluídas" value={operationalMetrics.certifications.value} target={operationalMetrics.certifications.target} icon={Award} loading={metricsLoading} />
-                <MetricCard title="Quests completadas" value={operationalMetrics.totalQuestsCompleted} target={100} icon={Target} loading={metricsLoading} />
+                <MetricCard title="Trilhas Concluídas" value={operationalMetrics.certifications.value} target={operationalMetrics.certifications.target} icon={Award} loading={metricsLoading} />
+                <MetricCard title="Quests Completadas" value={operationalMetrics.totalQuestsCompleted} target={100} icon={Target} loading={metricsLoading} />
               </div>
               <Card className="border-primary/20 bg-primary/5"><CardHeader><CardTitle className="flex items-center gap-2"><Target className="w-5 h-5 text-primary" />Resumo OKRs Q4 2025</CardTitle></CardHeader>
-                <CardContent><div className="grid grid-cols-1 md:grid-cols-2 gap-4"><div className="space-y-3"><h4 className="font-semibold text-sm">Objetivos atingidos</h4><div className="space-y-2">{[{ label: 'ROI gamificação > 200%', done: financialMetrics.roiGamification.value >= 200 },{ label: 'eNPS > 50', done: (peopleMetrics.enps.value ?? 0) >= 50 },{ label: 'Turnover < 10%', done: (peopleMetrics.turnover.value ?? 100) < 10 },{ label: 'Adesão game > 80%', done: peopleMetrics.gameAdoption.value >= 80 }].map((okr, i) => <div key={i} className="flex items-center gap-2 text-sm"><div className={`w-5 h-5 rounded-full flex items-center justify-center ${okr.done ? 'bg-success/20 text-success' : 'bg-muted'}`}>{okr.done && '✓'}</div><span className={okr.done ? 'text-foreground' : 'text-muted-foreground'}>{okr.label}</span></div>)}</div></div><div className="space-y-3"><h4 className="font-semibold text-sm">Em progresso</h4><div className="space-y-2">{[{ label: 'Check-in pontual > 95%', progress: operationalMetrics.punctualCheckin.value },{ label: 'Conclusão treinamentos > 95%', progress: operationalMetrics.trainingCompletion.value },{ label: 'Horas capacitação > 20h', progress: Math.min(100, (operationalMetrics.avgTrainingHours.value / 20) * 100) }].map((okr, i) => <div key={i} className="space-y-1"><div className="flex items-center justify-between text-sm"><span>{okr.label}</span><span className={okr.progress >= 95 ? 'text-success' : 'text-warning-strong'}>{okr.progress.toFixed(0)}%</span></div><Progress aria-label="Progresso do indicador em andamento" value={okr.progress} className="h-1.5" /></div>)}</div></div></div></CardContent>
+                <CardContent><div className="grid grid-cols-1 md:grid-cols-2 gap-4"><div className="space-y-3"><h4 className="font-semibold text-sm">Objetivos Atingidos</h4><div className="space-y-2">{[{ label: 'ROI Gamificação > 200%', done: financialMetrics.roiGamification.value >= 200 },{ label: 'eNPS > 50', done: (peopleMetrics.enps.value ?? 0) >= 50 },{ label: 'Turnover < 10%', done: (peopleMetrics.turnover.value ?? 100) < 10 },{ label: 'Adesão Game > 80%', done: peopleMetrics.gameAdoption.value >= 80 }].map((okr, i) => <div key={i} className="flex items-center gap-2 text-sm"><div className={`w-5 h-5 rounded-full flex items-center justify-center ${okr.done ? 'bg-success/20 text-success' : 'bg-muted'}`}>{okr.done && '✓'}</div><span className={okr.done ? 'text-foreground' : 'text-muted-foreground'}>{okr.label}</span></div>)}</div></div><div className="space-y-3"><h4 className="font-semibold text-sm">Em Progresso</h4><div className="space-y-2">{[{ label: 'Check-in pontual > 95%', progress: operationalMetrics.punctualCheckin.value },{ label: 'Conclusão treinamentos > 95%', progress: operationalMetrics.trainingCompletion.value },{ label: 'Horas capacitação > 20h', progress: Math.min(100, (operationalMetrics.avgTrainingHours.value / 20) * 100) }].map((okr, i) => <div key={i} className="space-y-1"><div className="flex items-center justify-between text-sm"><span>{okr.label}</span><span className={okr.progress >= 95 ? 'text-success' : 'text-warning'}>{okr.progress.toFixed(0)}%</span></div><Progress value={okr.progress} className="h-1.5" /></div>)}</div></div></div></CardContent>
               </Card>
             </TabsContent>
           </Tabs>
-        </div>
+        </section>
       </div>
     </PageWrapper>
   );

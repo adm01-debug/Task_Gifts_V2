@@ -159,7 +159,7 @@ export default function WebhookSubscriptionNew() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-3xl space-y-6">
+    <section className="container mx-auto px-4 py-8 max-w-3xl space-y-6">
       <div className="flex items-center justify-between">
         <BackLink to="/admin/webhooks" />
       </div>
@@ -169,8 +169,8 @@ export default function WebhookSubscriptionNew() {
           <Webhook className="w-5 h-5 text-primary" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold">Nova assinatura de integração</h1>
-          <p className="text-sm text-muted-foreground">Configure o endereço, os eventos e as credenciais de assinatura.</p>
+          <h1 className="text-2xl font-bold">Nova assinatura de Webhook</h1>
+          <p className="text-sm text-muted-foreground">Configure endpoint, eventos e credenciais HMAC.</p>
         </div>
       </header>
 
@@ -183,7 +183,7 @@ export default function WebhookSubscriptionNew() {
           </div>
           <div>
             <Label htmlFor="url">URL de destino</Label>
-            <Input id="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://exemplo.com/integracoes/taskgifts" />
+            <Input id="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://exemplo.com/webhooks/taskgifts" />
             {url && !urlValid && <p className="text-xs text-destructive mt-1">URL inválida (use http/https).</p>}
           </div>
           <div className="flex items-center justify-between rounded-lg border p-3">
@@ -300,7 +300,7 @@ export default function WebhookSubscriptionNew() {
           <AlertDialogHeader>
             <AlertDialogTitle>Descartar alterações?</AlertDialogTitle>
             <AlertDialogDescription>
-              A assinatura de integração ainda não foi criada. O que você preencheu será perdido.
+              A assinatura de webhook ainda não foi criada. O que você preencheu será perdido.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -309,6 +309,6 @@ export default function WebhookSubscriptionNew() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </div>
+    </section>
   );
 }

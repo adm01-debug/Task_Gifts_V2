@@ -129,13 +129,13 @@ export default function ManagerDashboard() {
     }));
     exportReport(
       {
-        title: "Relatório da equipe",
+        title: "Relatório da Equipe",
         subtitle: `${teamMembers.length} membros · ${atRiskCount} em risco alto · conclusão média ${avgCompletion}%`,
         generatedAt: new Date(),
         generatedBy: user?.email ?? "Gestor",
         sections: [
           {
-            title: "Resumo da equipe",
+            title: "Resumo da Equipe",
             type: "summary",
             data: [
               { metrica: "Membros", valor: teamMembers.length },
@@ -149,7 +149,7 @@ export default function ManagerDashboard() {
             ],
           },
           {
-            title: "Membros da equipe",
+            title: "Membros da Equipe",
             type: "table",
             data: rows,
             columns: [
@@ -157,10 +157,10 @@ export default function ManagerDashboard() {
               { key: "Departamento", label: "Departamento" },
               { key: "Nivel", label: "Nível" },
               { key: "XP", label: "XP", format: "number" },
-              { key: "Quest_Concluidas", label: "Quests concluídas" },
-              { key: "Quest_Total", label: "Quests total" },
+              { key: "Quest_Concluidas", label: "Quests Concluídas" },
+              { key: "Quest_Total", label: "Quests Total" },
               { key: "Streak", label: "Streak (dias)" },
-              { key: "Ultima_Atividade", label: "Última atividade" },
+              { key: "Ultima_Atividade", label: "Última Atividade" },
               { key: "Risco", label: "Risco" },
             ],
           },
@@ -189,7 +189,7 @@ export default function ManagerDashboard() {
   };
 
   return (
-     <PageShell title="Dashboard do gestor" subtitle="Acompanhe o progresso da sua equipe">
+     <PageShell title="Dashboard do Gestor" subtitle="Acompanhe o progresso da sua equipe">
        <SEOHead {...seo} />
        <div className="bg-background">
          <div className="max-w-7xl mx-auto px-4 py-4">
@@ -207,50 +207,50 @@ export default function ManagerDashboard() {
            </div>
          </div>
          
-         <div className="max-w-7xl mx-auto px-4 py-6 space-y-6">
+         <section className="max-w-7xl mx-auto px-4 py-6 space-y-6">
           <AtRiskAlert members={teamMembers} />
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <StatCard icon={Users} label="Membros da equipe" value={totalMembers.toString()} color="#6366f1" delay={0} />
-            <StatCard icon={Target} label="Taxa de conclusão" value={`${avgCompletion}%`} color="#10b981" delay={0.1} />
-            <StatCard icon={Flame} label="Streak médio" value={`${avgStreak} dias`} color="#f59e0b" delay={0.2} />
-            <StatCard icon={AlertTriangle} label="Precisam atenção" value={atRiskCount.toString()} change={atRiskCount > 0 ? "Agir" : "OK"} changeType={atRiskCount > 0 ? "negative" : "neutral"} color="#ef4444" delay={0.3} />
+            <StatCard icon={Users} label="Membros da Equipe" value={totalMembers.toString()} color="#6366f1" delay={0} />
+            <StatCard icon={Target} label="Taxa de Conclusão" value={`${avgCompletion}%`} color="#10b981" delay={0.1} />
+            <StatCard icon={Flame} label="Streak Médio" value={`${avgStreak} dias`} color="#f59e0b" delay={0.2} />
+            <StatCard icon={AlertTriangle} label="Precisam Atenção" value={atRiskCount.toString()} change={atRiskCount > 0 ? "Agir" : "OK"} changeType={atRiskCount > 0 ? "negative" : "neutral"} color="#ef4444" delay={0.3} />
           </div>
           <Tabs defaultValue="copilot" className="space-y-6">
             <TabsList className="bg-muted/50 flex-wrap">
-              <TabsTrigger value="copilot" className="gap-2"><Brain className="h-4 w-4" />IA copilot</TabsTrigger>
+              <TabsTrigger value="copilot" className="gap-2"><Brain className="h-4 w-4" />IA Copilot</TabsTrigger>
               <TabsTrigger value="consolidated" className="gap-2"><BarChart3 className="h-4 w-4" />Consolidado</TabsTrigger>
               <TabsTrigger value="team" className="gap-2"><Users className="h-4 w-4" />Equipe</TabsTrigger>
-              <TabsTrigger value="churn" className="gap-2"><AlertTriangle className="h-4 w-4" />Predição churn</TabsTrigger>
+              <TabsTrigger value="churn" className="gap-2"><AlertTriangle className="h-4 w-4" />Predição Churn</TabsTrigger>
               <TabsTrigger value="competencies" className="gap-2"><Target className="h-4 w-4" />Competências</TabsTrigger>
               <TabsTrigger value="certifications" className="gap-2"><Award className="h-4 w-4" />Certificações</TabsTrigger>
-              <TabsTrigger value="hipotentials" className="gap-2"><TrendingUp className="h-4 w-4" />High potentials</TabsTrigger>
+              <TabsTrigger value="hipotentials" className="gap-2"><TrendingUp className="h-4 w-4" />High Potentials</TabsTrigger>
               <TabsTrigger value="succession" className="gap-2"><Crown className="h-4 w-4" />Sucessão</TabsTrigger>
               <TabsTrigger value="quests" className="gap-2"><Target className="h-4 w-4" />Quests</TabsTrigger>
               <TabsTrigger value="password-reset" className="gap-2"><KeyRound className="h-4 w-4" />Senhas</TabsTrigger>
             </TabsList>
-            <TabsContent value="copilot"><SectionErrorBoundary sectionName="IA copilot"><AICopilotDashboard /></SectionErrorBoundary></TabsContent>
+            <TabsContent value="copilot"><SectionErrorBoundary sectionName="IA Copilot"><AICopilotDashboard /></SectionErrorBoundary></TabsContent>
             <TabsContent value="consolidated"><ManagerConsolidatedDashboard /></TabsContent>
             <TabsContent value="team" className="space-y-6">
               <div className="grid lg:grid-cols-3 gap-6">
                 <div className="lg:col-span-2 space-y-4">
-                  <div className="flex items-center justify-between"><h2 className="text-lg font-semibold text-foreground">Membros da equipe</h2><Badge variant="outline">{filteredMembers.length} membros</Badge></div>
+                  <div className="flex items-center justify-between"><h2 className="text-lg font-semibold text-foreground">Membros da Equipe</h2><Badge variant="outline">{filteredMembers.length} membros</Badge></div>
                   <div className="space-y-3"><AnimatePresence mode="popLayout">{filteredMembers.map((member, index) => <TeamMemberRow key={member.id} member={member} index={index} />)}</AnimatePresence></div>
                 </div>
                 <div className="space-y-4">
-                  <h2 className="text-lg font-semibold text-foreground">Por departamento</h2>
+                  <h2 className="text-lg font-semibold text-foreground">Por Departamento</h2>
                   <div className="space-y-3">{departments.map((dept, index) => <DepartmentCard key={dept.id} department={dept} members={teamMembers} index={index} />)}</div>
                   <Card className="p-4 bg-card/40 backdrop-blur-sm border-border/40">
-                    <h3 className="font-semibold text-foreground mb-3">Ações rápidas</h3>
+                    <h3 className="font-semibold text-foreground mb-3">Ações Rápidas</h3>
                     <div className="space-y-2">
-                      <Button variant="outline" className="w-full justify-start gap-2" size="sm" onClick={() => navigate("/quest-builder")}><BookOpen className="w-4 h-4" />Criar nova trilha</Button>
-                      <Button variant="outline" className="w-full justify-start gap-2" size="sm" onClick={() => navigate("/admin/atributos-demograficos")}><ClipboardList className="w-4 h-4" />Perfil demográfico</Button>
+                      <Button variant="outline" className="w-full justify-start gap-2" size="sm" onClick={() => navigate("/quest-builder")}><BookOpen className="w-4 h-4" />Criar Nova Trilha</Button>
+                      <Button variant="outline" className="w-full justify-start gap-2" size="sm" onClick={() => navigate("/admin/atributos-demograficos")}><ClipboardList className="w-4 h-4" />Perfil Demográfico</Button>
                       <Dialog open={kudosOpen} onOpenChange={setKudosOpen}>
                         <DialogTrigger asChild>
-                          <Button variant="outline" className="w-full justify-start gap-2" size="sm"><Award className="w-4 h-4" />Enviar reconhecimento</Button>
+                          <Button variant="outline" className="w-full justify-start gap-2" size="sm"><Award className="w-4 h-4" />Enviar Reconhecimento</Button>
                         </DialogTrigger>
                         <DialogContent>
                           <DialogHeader>
-                            <DialogTitle>Enviar reconhecimento</DialogTitle>
+                            <DialogTitle>Enviar Reconhecimento</DialogTitle>
                           </DialogHeader>
                           <div className="space-y-4">
                             <div className="grid grid-cols-4 gap-2">
@@ -286,22 +286,22 @@ export default function ManagerDashboard() {
                             <SelectItem value="pdf">PDF</SelectItem>
                           </SelectContent>
                         </Select>
-                        <Button variant="outline" className="w-full justify-start gap-2" size="sm" onClick={handleExport}><BarChart3 className="w-4 h-4" />Exportar relatório</Button>
+                        <Button variant="outline" className="w-full justify-start gap-2" size="sm" onClick={handleExport}><BarChart3 className="w-4 h-4" />Exportar Relatório</Button>
                       </div>
                     </div>
                   </Card>
                 </div>
               </div>
             </TabsContent>
-            <TabsContent value="churn"><SectionErrorBoundary sectionName="Predição de churn"><ChurnPredictionPanel /></SectionErrorBoundary></TabsContent>
+            <TabsContent value="churn"><SectionErrorBoundary sectionName="Predição de Churn"><ChurnPredictionPanel /></SectionErrorBoundary></TabsContent>
             <TabsContent value="competencies"><div className="grid lg:grid-cols-3 gap-6"><div className="lg:col-span-2"><SectionErrorBoundary sectionName="Competências da Equipe"><TeamCompetencyDashboard /></SectionErrorBoundary></div><div><SectionErrorBoundary sectionName="Alertas de PDI"><PDIAlertsPanel /></SectionErrorBoundary></div></div></TabsContent>
             <TabsContent value="certifications"><SectionErrorBoundary sectionName="Certificações"><TeamCertificationsPanel /></SectionErrorBoundary></TabsContent>
-            <TabsContent value="hipotentials"><SectionErrorBoundary sectionName="High potentials"><HighPotentialsPanel /></SectionErrorBoundary></TabsContent>
+            <TabsContent value="hipotentials"><SectionErrorBoundary sectionName="High Potentials"><HighPotentialsPanel /></SectionErrorBoundary></TabsContent>
             <TabsContent value="succession"><SectionErrorBoundary sectionName="Sucessão Inteligente"><SuccessionPanel /></SectionErrorBoundary></TabsContent>
             <TabsContent value="quests"><SectionErrorBoundary sectionName="Quests"><QuestsList /></SectionErrorBoundary></TabsContent>
             <TabsContent value="password-reset"><SectionErrorBoundary sectionName="Redefinição de senha"><PasswordResetApprovalPanel /></SectionErrorBoundary></TabsContent>
           </Tabs>
-         </div>
+         </section>
        </div>
      </PageShell>
    );

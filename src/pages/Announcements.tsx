@@ -14,17 +14,17 @@ export default function Announcements() {
   const pageContent = (
     <>
       <SEOHead {...seoData} />
-      <div className="p-4 md:p-6 max-w-4xl mx-auto pb-24">
+      <section className="p-4 md:p-6 max-w-4xl mx-auto pb-24">
         <AnnouncementsBoard />
-      </div>
+      </section>
     </>
   );
 
    return (
-     <PageShell title="Mural de anúncios" hideHeader>
+     <PageShell title="Mural de Anúncios" hideHeader>
        <PageWrapper pageName="Anúncios" className="bg-background">
          {isMobile ? (
-           <MobilePageLayout title="Mural de anúncios" icon={Megaphone} backPath="/">
+           <MobilePageLayout title="Mural de Anúncios" icon={Megaphone} backPath="/">
              {pageContent}
            </MobilePageLayout>
          ) : (

@@ -118,21 +118,21 @@ function AdminPanelContent() {
   const stats = { users: profiles?.length || 0, departments: departments?.length || 0, rewards: rewards?.length || 0, questions: questions?.length || 0, trails: trails?.length || 0 };
 
   const quickLinks: QuickLinkProps[] = [
-    { icon: HelpCircle, title: "Perguntas do quiz", description: "Gerenciar perguntas e gerar com IA", href: "/quiz/admin", badge: `${stats.questions}`, color: "#6366f1" },
-    { icon: ShoppingBag, title: `Loja — painel`, description: "Produtos, promoções e pedidos", href: "/loja/admin", badge: `${stats.rewards}`, color: "#10b981" },
-    { icon: BookOpen, title: "Trilhas de aprendizado", description: "Criar e gerenciar trilhas", href: "/trails", badge: `${stats.trails}`, color: "#f59e0b" },
-    { icon: LayoutDashboard, title: "Dashboard gestor", description: "Visão geral da equipe", href: "/manager", color: "#8b5cf6" },
-    { icon: Award, title: "Dashboard executivo", description: "Métricas e kPIs c-Level", href: "/executivo", color: "#ec4899" },
-    { icon: Shield, title: "Logs de auditoria", description: "Histórico de ações do sistema", href: "/audit", color: "#64748b" },
-    { icon: Activity, title: "Monitoramento de integrações", description: "Métricas de entrega, latência P95/P99 (24h)", href: "/admin/webhooks", color: "#0ea5e9" },
+    { icon: HelpCircle, title: "Perguntas do Quiz", description: "Gerenciar perguntas e gerar com IA", href: "/quiz/admin", badge: `${stats.questions}`, color: "#6366f1" },
+    { icon: ShoppingBag, title: "Loja de Recompensas", description: "Produtos, promoções e pedidos", href: "/loja/admin", badge: `${stats.rewards}`, color: "#10b981" },
+    { icon: BookOpen, title: "Trilhas de Aprendizado", description: "Criar e gerenciar trilhas", href: "/trails", badge: `${stats.trails}`, color: "#f59e0b" },
+    { icon: LayoutDashboard, title: "Dashboard Gestor", description: "Visão geral da equipe", href: "/manager", color: "#8b5cf6" },
+    { icon: Award, title: "Dashboard Executivo", description: "Métricas e KPIs C-Level", href: "/executivo", color: "#ec4899" },
+    { icon: Shield, title: "Logs de Auditoria", description: "Histórico de ações do sistema", href: "/audit", color: "#64748b" },
+    { icon: Activity, title: "Observabilidade de Webhooks", description: "Métricas de entrega, latência P95/P99 (24h)", href: "/admin/webhooks", color: "#0ea5e9" },
     { icon: BarChart3, title: "Telemetria", description: "Queries lentas e métricas de performance", href: "/admin/telemetria", color: "#14b8a6" },
-    { icon: Lock, title: "Permissões & papéis", description: "Gerenciar cargos de acesso e permissões", href: "/admin/permissions", color: "#a855f7" },
+    { icon: Lock, title: "Permissões & Papéis", description: "Gerenciar roles e permissões", href: "/admin/permissions", color: "#a855f7" },
     { icon: KeyRound, title: "Chaves de API", description: "Emitir, rotacionar e revogar credenciais externas", href: "/admin/api-keys", color: "#f59e0b" },
-    { icon: Gavel, title: "Leilão de recompensas", description: "Lotes, lances e arremates do leilão", href: "/leilao/admin", color: "#f97316" },
-    { icon: ListOrdered, title: "Sequência de procedimentos", description: "Gerar e revisar sequências de procedimentos", href: "/sequencia/admin", color: "#22c55e" },
-    { icon: CalendarDays, title: "Pergunta do dia", description: "Banco de perguntas e apostas diárias", href: "/pergunta-do-dia/admin", color: "#eab308" },
-    { icon: FileWarning, title: "Postmortems de incidentes", description: "Análise pós-incidente e ações corretivas", href: "/admin/postmortems", color: "#ef4444" },
-        { icon: ClipboardList, title: "Perfil demográfico", description: "Atributos dos colaboradores e respostas coletadas", href: "/admin/atributos-demograficos", color: "#06b6d4" },
+    { icon: Gavel, title: "Leilão de Recompensas", description: "Lotes, lances e arremates do leilão", href: "/leilao/admin", color: "#f97316" },
+    { icon: ListOrdered, title: "Sequência de Procedimentos", description: "Gerar e revisar sequências de procedimentos", href: "/sequencia/admin", color: "#22c55e" },
+    { icon: CalendarDays, title: "Pergunta do Dia", description: "Banco de perguntas e apostas diárias", href: "/pergunta-do-dia/admin", color: "#eab308" },
+    { icon: FileWarning, title: "Postmortems de Incidentes", description: "Análise pós-incidente e ações corretivas", href: "/admin/postmortems", color: "#ef4444" },
+        { icon: ClipboardList, title: "Perfil Demográfico", description: "Atributos dos colaboradores e respostas coletadas", href: "/admin/atributos-demograficos", color: "#06b6d4" },
   ];
 
   const searchResults = useFuseSearch(quickLinks, ['title', 'description'], searchQuery, { ...SEARCH_PRESETS.commands, limit: 20 });
@@ -141,15 +141,15 @@ function AdminPanelContent() {
 
    return (
      <PageShell
-       title="Painel administrativo"
+       title="Painel Administrativo"
        subtitle="Gerenciamento centralizado da plataforma"
        icon={<Settings className="h-6 w-6" />}
      >
-       <PageWrapper pageName="Painel administrativo">
+       <PageWrapper pageName="Painel Administrativo">
          <SEOHead {...seo} />
          <div className="bg-background">
  
-           <div className="container max-w-7xl mx-auto px-4 py-6 space-y-6">
+           <section className="container max-w-7xl mx-auto px-4 py-6 space-y-6">
              <Tabs value={activeTab} onValueChange={setActiveTab}>
             <AdminTabsList />
 
@@ -170,7 +170,7 @@ function AdminPanelContent() {
               <Card className="border-border/50">
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
-                    <div><CardTitle>Acesso rápido</CardTitle><CardDescription>Navegue para outras áreas administrativas</CardDescription></div>
+                    <div><CardTitle>Acesso Rápido</CardTitle><CardDescription>Navegue para outras áreas administrativas</CardDescription></div>
                     <div className="relative w-64"><Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" /><Input placeholder="Buscar..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="pl-10" /></div>
                   </div>
                 </CardHeader>
@@ -210,7 +210,7 @@ function AdminPanelContent() {
             <TabsContent value="rbac"><RBACDashboard /></TabsContent>
             <TabsContent value="password-reset"><PasswordResetApprovalPanel /></TabsContent>
              </Tabs>
-           </div>
+           </section>
          </div>
        </PageWrapper>
      </PageShell>
