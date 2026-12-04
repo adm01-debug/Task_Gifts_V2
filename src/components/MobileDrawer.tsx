@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
- import { Flame, Zap, Trophy, Target, Users, BarChart3, Gift, Settings, Home, Medal, X, ClipboardList, PlusCircle, Shield, Activity, BookOpen, Clock, LineChart, ShoppingBag, MessageSquare, TrendingUp, Swords, Heart, Gamepad2, HelpCircle, Bot, Search, LogOut, Gauge } from "lucide-react";
+ import { Flame, Zap, Trophy, Target, Users, BarChart3, Gift, Settings, Home, Medal, ClipboardList, PlusCircle, Shield, Activity, BookOpen, Clock, LineChart, ShoppingBag, MessageSquare, TrendingUp, Swords, Heart, Gamepad2, HelpCircle, Bot, Search, LogOut, Gauge } from "lucide-react";
 import { useState, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -17,6 +17,7 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "@/components/ui/drawer";
+import { CloseButton } from "@/components/ui/close-button";
 
 interface NavItem {
   icon: React.ElementType;
@@ -122,12 +123,7 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
               </div>
             </div>
             <DrawerClose asChild>
-              <motion.button
-                whileTap={{ scale: 0.9 }}
-                className="p-2 rounded-lg hover:bg-muted transition-colors"
-              >
-                <X className="w-5 h-5" />
-              </motion.button>
+              <CloseButton className="rounded-lg hover:bg-muted" />
             </DrawerClose>
           </div>
         </DrawerHeader>

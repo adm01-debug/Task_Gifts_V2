@@ -1,7 +1,8 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useCelebrations } from "@/hooks/useCelebrations";
-import { Cake, Award, PartyPopper, X } from "lucide-react";
+import { Cake, Award, PartyPopper } from "lucide-react";
 import { useState } from "react";
+import { CloseButton } from "@/components/ui/close-button";
 
 const CELEBRATION_ICONS: Record<string, React.ReactNode> = {
   birthday: <Cake className="h-5 w-5" />,
@@ -68,14 +69,7 @@ export function CelebrationsBanner() {
                 </div>
               </div>
 
-              <button
-                onClick={() =>
-                  setDismissedIds((prev) => new Set([...prev, celebration.id]))
-                }
-                className="p-1 hover:bg-white/20 rounded-full transition-colors"
-              >
-                <X className="h-4 w-4" />
-              </button>
+              <CloseButton onClick={() => setDismissedIds((prev) => new Set([...prev, celebration.id]))} className="rounded-full hover:bg-white/20" />
             </div>
 
             <motion.div

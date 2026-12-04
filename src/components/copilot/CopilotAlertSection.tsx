@@ -1,8 +1,9 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
+import {  } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { CloseButton } from "@/components/ui/close-button";
 
 export interface CopilotAlert {
   id: string;
@@ -95,14 +96,10 @@ export function UrgentAlertCard({ alert, onDismiss }: UrgentAlertCardProps) {
                 </div>
               )}
             </div>
-            <Button
-              variant="ghost"
-              size="icon"
+            <CloseButton
               className="shrink-0"
               onClick={() => onDismiss(alert.id)}
-            >
-              <X className="w-4 h-4" />
-            </Button>
+            />
           </div>
         </CardContent>
       </Card>
@@ -137,14 +134,11 @@ export function CompactAlertCard({ alert, onDismiss }: CompactAlertCardProps) {
           <p className="text-sm font-medium">{alert.title}</p>
           <p className="text-xs text-muted-foreground mt-0.5">{alert.description}</p>
         </div>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="shrink-0 h-6 w-6"
+        <CloseButton
+          className="size-7 shrink-0"
+          iconClassName="size-4"
           onClick={() => onDismiss(alert.id)}
-        >
-          <X className="w-3 h-3" />
-        </Button>
+        />
       </div>
     </motion.div>
   );

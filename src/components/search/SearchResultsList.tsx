@@ -1,4 +1,4 @@
-import { Search, BookOpen, Target, User, Zap, Clock, Award, History, X } from "lucide-react";
+import { Search, BookOpen, Target, User, Zap, Clock, Award, History } from "lucide-react";
 import {
   CommandEmpty,
   CommandGroup,
@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { getHighlightSegments } from "@/hooks/useFuseSearch";
 import { getDifficultyColor, type CategoryFilter } from "./SearchFilters";
+import { CloseButton } from "@/components/ui/close-button";
 
 interface RecentSearch {
   id: string;
@@ -103,7 +104,7 @@ export function SearchResultsList({
                   <p className="font-medium truncate">{recent.label}</p>
                   <div className="flex items-center gap-1.5 text-xs text-muted-foreground">{getTypeIcon(recent.type)}<span className="capitalize">{recent.type === "action" ? "Ação rápida" : recent.type}</span></div>
                 </div>
-                <Button variant="ghost" size="sm" onClick={(e) => handleRemoveRecent(e, recent.id, recent.type)} className="h-6 w-6 p-0 opacity-0 group-hover:opacity-100 transition-opacity"><X className="w-3 h-3" /></Button>
+                <CloseButton label="Remover dos recentes" iconClassName="size-3.5" onClick={(e) => handleRemoveRecent(e, recent.id, recent.type)} className="size-7 opacity-60 group-hover:opacity-100" />
               </CommandItem>
             ))}
           </CommandGroup>

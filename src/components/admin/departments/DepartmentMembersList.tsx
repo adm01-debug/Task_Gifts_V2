@@ -1,7 +1,8 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Crown, X, UserPlus } from "lucide-react";
+import { Crown, UserPlus } from "lucide-react";
+import { CloseButton } from "@/components/ui/close-button";
 
 interface DeptMember {
   memberId: string;
@@ -95,19 +96,12 @@ export function DepartmentMembersList({
                     />
                   )}
                 </Button>
-                <Button
-                  variant="ghost"
-                  size="sm"
+                <CloseButton
+                  label="Remover do departamento"
                   onClick={() => onRemoveMember(member.memberId)}
                   disabled={removingMemberIds.has(member.memberId)}
                   className="text-destructive hover:text-destructive"
-                >
-                  {removingMemberIds.has(member.memberId) ? (
-                    <div className="w-4 h-4 border-2 border-destructive border-t-transparent rounded-full animate-spin" />
-                  ) : (
-                    <X className="w-4 h-4" />
-                  )}
-                </Button>
+                />
               </div>
             </div>
           ))}

@@ -503,7 +503,6 @@ export function DemographicAttributesManager({ podeEditar }: { podeEditar: boole
                       placeholder={`Opção ${i + 1}`}
                     />
                     <Button
-                      type="button"
                       variant="ghost"
                       size="icon"
                       onClick={() =>
