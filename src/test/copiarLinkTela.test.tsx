@@ -8,8 +8,8 @@ import { CopiarLink } from "@/components/navigation/CopiarLink";
  * confirma com toast; no celular usa a share sheet do sistema.
  */
 
-const toast = vi.fn();
-vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast }) }));
+const toast = vi.hoisted(() => vi.fn());
+vi.mock("@/hooks/use-toast", () => ({ toast }));
 
 const escrever = vi.fn();
 const compartilhar = vi.fn();

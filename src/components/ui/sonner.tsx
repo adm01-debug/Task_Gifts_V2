@@ -10,6 +10,13 @@ const Toaster = ({ ...props }: ToasterProps) => {
     <Sonner
       theme={theme as ToasterProps["theme"]}
       className="toaster group"
+      // Etapa 67: um unico sistema de avisos; acima da barra inferior (68px +
+      // margem + safe-area) para nenhuma mensagem ficar escondida.
+      position="top-center"
+      offset="max(env(safe-area-inset-top), 12px)"
+      mobileOffset={{ top: "max(env(safe-area-inset-top), 12px)" }}
+      visibleToasts={3}
+      closeButton
       toastOptions={{
         classNames: {
           toast:
@@ -18,6 +25,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
           actionButton: "group-[.toast]:bg-primary group-[.toast]:text-primary-foreground",
           cancelButton: "group-[.toast]:bg-muted group-[.toast]:text-muted-foreground",
         },
+        duration: 3000,
       }}
       {...props}
     />

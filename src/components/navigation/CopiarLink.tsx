@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { Check, Link2, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 
 /**
@@ -10,7 +10,6 @@ import { cn } from "@/lib/utils";
  * pessoa cancelar), copia.
  */
 export function CopiarLink({ className }: { className?: string }) {
-  const { toast } = useToast();
   const [copiado, setCopiado] = useState(false);
 
   const copiar = useCallback(async () => {

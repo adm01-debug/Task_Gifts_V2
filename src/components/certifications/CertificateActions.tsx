@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Download, Link2, Loader2, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "@/hooks/use-toast";
 import { useCurrentProfile } from "@/hooks/useProfiles";
 import { useOrganization } from "@/hooks/useOrganization";
 import { buildVerificationUrl, downloadCertificatePdf } from "@/lib/certificatePdf";
@@ -17,7 +17,6 @@ export interface CertificateActionsProps {
  * e cópia do link público de validação.
  */
 export function CertificateActions({ userCert }: CertificateActionsProps) {
-  const { toast } = useToast();
   const { data: profile } = useCurrentProfile();
   const { data: organization } = useOrganization();
   const [isGenerating, setIsGenerating] = useState(false);

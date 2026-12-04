@@ -35,7 +35,7 @@ vi.mock("@/hooks/useQuests", () => ({
 }));
 
 vi.mock("@/hooks/use-toast", () => ({
-  useToast: () => ({ toast: vi.fn() }),
+  toast: vi.fn(),
 }));
 
 const questDoBanco = {
