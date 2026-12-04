@@ -25,7 +25,7 @@
     "src/components/accessibility/index.ts",
     "src/hooks/useHaptics.ts"
    ],
-   "coberto_por_testes": 4
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/components/accessibility/index.ts",
@@ -259,7 +259,7 @@
     "src/components/navigation/DesktopBackButton.tsx",
     "src/components/navigation/PageShell.tsx",
     "src/components/navigation/index.ts",
-    "src/lib/rotaSemelhante.ts"
+    "src/components/rbac/ProtectedRoute.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -734,11 +734,12 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 22,
+   "usado_por": 23,
    "usado_por_arquivos": [
     "src/components/campaigns/CampaignImportDialog.tsx",
     "src/components/certifications/CertificateActions.tsx",
     "src/components/manager/QuestsList.tsx",
+    "src/components/rbac/ProtectedRoute.tsx",
     "src/components/ui/toaster.tsx",
     "src/components/ui/use-toast.ts",
     "src/hooks/useAnnouncements.ts",
@@ -1157,7 +1158,7 @@
     "src/components/manager/QuestsList.tsx",
     "src/components/quiz/QuizDailyRanking.tsx"
    ],
-   "coberto_por_testes": 4
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/hooks/useAutoChallenges.ts",
@@ -2736,12 +2737,13 @@
     "useNavigationType"
    ],
    "canais_realtime": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/mobile/MobilePageLayout.tsx",
     "src/components/navigation/DesktopBackButton.tsx",
     "src/components/navigation/MobileBackButton.tsx",
+    "src/components/rbac/ProtectedRoute.tsx",
     "src/hooks/useKeyboardShortcuts.ts",
     "src/hooks/useSwipeNavigation.ts",
     "src/pages/NotFound.tsx",
@@ -3654,7 +3656,7 @@
     "src/pages/SalesCampaigns.tsx",
     "src/pages/SecurityRunbook.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useReducedMotion.ts",

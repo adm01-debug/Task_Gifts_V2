@@ -2778,8 +2778,14 @@
    "src/services/rbacService.ts"
   ],
   "src/components/rbac/ProtectedRoute.tsx": [
+   "src/components/navigation/BackLink.tsx",
+   "src/components/navigation/GlobalBreadcrumbs.tsx",
+   "src/components/ui/button.tsx",
+   "src/hooks/use-toast.ts",
    "src/hooks/useAuth.tsx",
-   "src/hooks/useRBAC.ts"
+   "src/hooks/useNavigationHelpers.ts",
+   "src/hooks/useRBAC.ts",
+   "src/lib/routes.ts"
   ],
   "src/components/rbac/RBACDashboard.tsx": [
    "src/components/rbac/PermissionMatrixTab.tsx",
@@ -4220,7 +4226,7 @@
    "src/lib/edgeErrors.ts"
   ],
   "src/lib/rotaSemelhante.ts": [
-   "src/components/navigation/GlobalBreadcrumbs.tsx"
+   "src/lib/routes.ts"
   ],
   "src/lib/semanaLiga.ts": [
    "src/lib/diaLocal.ts"
@@ -5066,7 +5072,8 @@
    "src/components/SEOHead.tsx",
    "src/components/ui/button.tsx",
    "src/hooks/useNavigationHelpers.ts",
-   "src/lib/rotaSemelhante.ts"
+   "src/lib/rotaSemelhante.ts",
+   "src/lib/routes.ts"
   ],
   "src/pages/Nr1Risks.tsx": [
    "src/components/engagement/diagnostics/AnonymityGuardNotice.tsx",

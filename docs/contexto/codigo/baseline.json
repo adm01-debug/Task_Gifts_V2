@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "728a7218e94a1ecb9800d9f21a8008791a63ca4b",
+  "commit": "1d462e989ca1c0a5deb44aab49586b984190ffce",
   "branch": "main",
-  "data_commit": "2026-12-04T07:02:15-03:00",
+  "data_commit": "2026-12-04T07:26:22-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "1d462e9",
+    "data": "2026-12-04",
+    "assunto": "fix(navegacao): 404 e acesso negado com caminho de recuperacao (etapa 46) (#364)"
+   },
    {
     "sha": "728a721",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "51376c6",
     "data": "2026-12-04",
     "assunto": "fix(quests): publicar quest nao aceita duplo clique e nao reabre o formulario no Voltar (etapa 19) (#340)"
-   },
-   {
-    "sha": "3f28943",
-    "data": "2026-12-04",
-    "assunto": "feat(navegacao): aba do painel admin e categoria da loja na URL (etapa 18) (#339)"
    }
   ],
-  "arquivos_mudados_7d": 381,
+  "arquivos_mudados_7d": 375,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1756,
-  "arquivos_codigo": 1303,
-  "linhas_codigo": 250551,
+  "arquivos_total": 1758,
+  "arquivos_codigo": 1305,
+  "linhas_codigo": 250844,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 253,
+  "testes": 255,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 478,
-   "linhas": 82214
+   "linhas": 82293
   },
   "src/constants": {
    "arquivos": 1,
@@ -420,7 +420,7 @@
   },
   "src/lib": {
    "arquivos": 117,
-   "linhas": 23003
+   "linhas": 23056
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25682
+   "linhas": 25714
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 210,
-   "linhas": 30895
+   "arquivos": 212,
+   "linhas": 31024
   },
   "src/tests": {
    "arquivos": 21,
@@ -582,7 +582,7 @@
   }
  ],
  "qualidade": {
-  "any": 85,
+  "any": 87,
   "console_log": 84,
   "ts_ignore": 0,
   "eslint_disable": 0,

@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (233)",
+   "co-localizado (*.test) (235)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(navegacao): 404 e acesso negado com caminho de recuperacao (etapa 46) (#364)",
    "feat(busca): resultado leva ao usuario e a quest escolhidos (#363)",
    "feat(notificacoes): clique no sino abre o destino com a origem guardada (#362)",
    "feat(navegacao): Voltar do celular fecha a gaveta \"Mais\" em vez de sair da tela (etapa 41) (#359)",
-   "feat: titulo da aba unico por rota em todas as telas (#361)",
-   "feat(auditoria): paginacao em ?page= preservada no F5 e no Voltar (etapa 42) (#360)"
+   "feat: titulo da aba unico por rota em todas as telas (#361)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

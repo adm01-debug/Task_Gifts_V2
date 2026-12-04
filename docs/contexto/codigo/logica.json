@@ -3364,10 +3364,11 @@
    "arquivo": "src/lib/rotaSemelhante.ts",
    "camada": "lib",
    "exports": [
-    "rotaSemelhante"
+    "rotaSemelhante",
+    "rotasSemelhantes"
    ],
    "export_default": null,
-   "linhas": 45,
+   "linhas": 73,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3380,7 +3381,7 @@
    "usado_por_modulos": [
     "pages"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -3390,6 +3391,7 @@
     "MARCA_APP",
     "NivelRota",
     "RotaManifesto",
+    "caminhoDesconhecido",
     "caminhoDoPai",
     "definirMarcaApp",
     "encontrarRota",
@@ -3398,7 +3400,7 @@
     "tituloDaRota"
    ],
    "export_default": null,
-   "linhas": 242,
+   "linhas": 267,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3409,14 +3411,17 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 8,
    "usado_por_modulos": [
     "components",
     "components/navigation",
+    "components/rbac",
     "components/theme",
-    "hooks"
+    "hooks",
+    "lib",
+    "pages"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {

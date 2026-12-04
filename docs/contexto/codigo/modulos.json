@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 18794,
+   "linhas": 18818,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3213,7 +3213,7 @@
    },
    "importado_por_outros_modulos": [
     "components",
-    "lib",
+    "components/rbac",
     "pages"
    ],
    "depende_de_modulos": [
@@ -3831,7 +3831,7 @@
    "modulo": "components/rbac",
    "arquivos": 9,
    "testes": 0,
-   "linhas": 874,
+   "linhas": 929,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3839,16 +3839,26 @@
    "hooks_locais": [
     "useAccessibility",
     "useAuth",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useCanAccess",
     "useConfirm",
+    "useCurrentRoute",
     "useDeviceDetection",
     "useFuseSearch",
     "useGlobalMessage",
+    "useHapticFeedback",
     "useHasPermission",
+    "useNavigationGuardContext",
     "useOverlayHistory",
+    "useParentRoute",
     "useRBAC",
     "useRBACContext",
-    "useSoundFeedback"
+    "useRouteChain",
+    "useScrollRestoration",
+    "useSmartBack",
+    "useSoundFeedback",
+    "useToast"
    ],
    "hooks_definidos": [
     "useRBACContext",
@@ -3879,7 +3889,9 @@
    ],
    "flags": [],
    "papeis": [
-    "admin"
+    "admin",
+    "link",
+    "presentation"
    ],
    "diretos": {
     "edges": [],
@@ -3891,8 +3903,10 @@
    ],
    "depende_de_modulos": [
     "components",
+    "components/navigation",
     "components/ui",
     "hooks",
+    "lib",
     "services"
    ],
    "pacotes_externos": [
@@ -6892,18 +6906,12 @@
    "modulo": "lib",
    "arquivos": 117,
    "testes": 0,
-   "linhas": 23003,
+   "linhas": 23056,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
-   "hooks_locais": [
-    "useBreadcrumbLabel",
-    "useBreadcrumbLabels",
-    "useCurrentRoute",
-    "useParentRoute",
-    "useRouteChain"
-   ],
+   "hooks_locais": [],
    "hooks_definidos": [],
    "edges": [],
    "tabelas": [
@@ -6959,10 +6967,7 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [
-    "link",
-    "presentation"
-   ],
+   "papeis": [],
    "diretos": {
     "edges": [],
     "tabelas": [
@@ -7000,6 +7005,7 @@
     "components/profile",
     "components/push",
     "components/quiz",
+    "components/rbac",
     "components/scratchcard",
     "components/search",
     "components/security",
@@ -7019,7 +7025,6 @@
     "services"
    ],
    "depende_de_modulos": [
-    "components/navigation",
     "integrations/supabase",
     "services"
    ],
@@ -7042,7 +7047,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25682,
+   "linhas": 25714,
    "itens_menu": [
     "Admin Loja",
     "Admin Quiz",
@@ -9091,7 +9096,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 210,
+   "testes": 212,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

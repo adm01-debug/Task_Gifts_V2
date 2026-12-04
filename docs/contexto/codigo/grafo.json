@@ -2,15 +2,15 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1052,
- "arestas": 4660,
+ "arestas": 4667,
  "hubs": [
   {
-   "arquivo": "src/components/ui/card.tsx",
+   "arquivo": "src/components/ui/button.tsx",
    "importado_por": 304
   },
   {
-   "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 303
+   "arquivo": "src/components/ui/card.tsx",
+   "importado_por": 304
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 113
+   "importado_por": 114
   },
   {
    "arquivo": "src/services/loggingService.ts",
@@ -85,11 +85,11 @@
    "importado_por": 38
   },
   {
-   "arquivo": "src/components/SectionErrorBoundary.tsx",
-   "importado_por": 34
+   "arquivo": "src/hooks/useRBAC.ts",
+   "importado_por": 35
   },
   {
-   "arquivo": "src/hooks/useRBAC.ts",
+   "arquivo": "src/components/SectionErrorBoundary.tsx",
    "importado_por": 34
   },
   {
@@ -109,6 +109,10 @@
    "importado_por": 27
   },
   {
+   "arquivo": "src/components/navigation/BackLink.tsx",
+   "importado_por": 24
+  },
+  {
    "arquivo": "src/hooks/use-mobile.tsx",
    "importado_por": 24
   },
@@ -117,15 +121,11 @@
    "importado_por": 24
   },
   {
-   "arquivo": "src/components/navigation/BackLink.tsx",
+   "arquivo": "src/hooks/use-toast.ts",
    "importado_por": 23
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 22
-  },
-  {
-   "arquivo": "src/hooks/use-toast.ts",
    "importado_por": 22
   },
   {
@@ -253,8 +253,8 @@
   },
   {
    "modulo": "lib",
-   "depende_de": 3,
-   "importado_por": 43
+   "depende_de": 2,
+   "importado_por": 44
   },
   {
    "modulo": "services",
@@ -302,6 +302,11 @@
    "importado_por": 1
   },
   {
+   "modulo": "components/rbac",
+   "depende_de": 6,
+   "importado_por": 1
+  },
+  {
    "modulo": "components/trails",
    "depende_de": 6,
    "importado_por": 1
@@ -330,11 +335,6 @@
    "modulo": "components/prediction",
    "depende_de": 4,
    "importado_por": 2
-  },
-  {
-   "modulo": "components/quiz",
-   "depende_de": 5,
-   "importado_por": 1
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"

@@ -2312,7 +2312,7 @@
     "CommandPalette"
    ],
    "export_default": null,
-   "linhas": 277,
+   "linhas": 301,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -4013,7 +4013,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 22,
+   "usado_por": 23,
    "orfao": false
   },
   {
@@ -5136,11 +5136,14 @@
     "ProtectedRoute"
    ],
    "export_default": null,
-   "linhas": 130,
+   "linhas": 185,
    "dominio": "components/rbac",
    "hooks_locais": [
     "useAuth",
-    "useRBAC"
+    "useParentRoute",
+    "useRBAC",
+    "useSmartBack",
+    "useToast"
    ],
    "tabelas": [],
    "edges": [],
@@ -6253,7 +6256,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 303,
+   "usado_por": 304,
    "orfao": false
   },
   {
@@ -8624,7 +8627,7 @@
     "NotFound"
    ],
    "export_default": "NotFound",
-   "linhas": 116,
+   "linhas": 148,
    "dominio": "pages",
    "hooks_locais": [
     "useSmartBack"

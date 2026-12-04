@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `728a7218e9` · branch `main` · 2026-12-04 10:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1d462e989c` · branch `main` · 2026-12-04 10:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3741,7 +3741,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2557 testes em 238 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2566 testes em 240 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3914,6 +3914,7 @@ _nenhum item encontrado_
 | `src/test/luckyWheelWhatIfSignature.simulation.test.ts` | 5 | what-if — assinatura de auditoria · é determinística para a mesma entrada · muda quando janela, teto ou grade mudam · tolera comparação nula sem lançar … |
 | `src/test/notFoundVoltaSegura.test.tsx` | 5 | Pagina 404 · sem historico interno nao mostra o botao Voltar · mostra o caminho digitado · com historico interno mostra o Voltar e ele sai da pagina … |
 | `src/test/nr1ActionPlan.simulation.test.ts` | 5 | NR-1 → plano de tratativa (simulação combinatória) · gera prazo legal coerente para todos os graus possíveis · prazo é monotonicamente menor conforme o risco cresce · meta de score nunca ultrapassa 10 nem regride … |
+| `src/test/pagina404Recuperacao.test.tsx` | 5 | 404 com recuperacao · mostra o caminho pedido e as rotas parecidas · mostra ate tres sugestoes para um link antigo de loja · aplica o titulo de aba da pagina nao encontrada … |
 | `src/test/predictionRunbooks.test.ts` | 5 | cobertura de runbooks para os alertas de previsão · gera exatamente um alerta de cada tipo no cenário base · todo alerta emitido resolve para um runbook existente · os runbooks de previsão têm as quatro fases preenchidas … |
 | `src/test/pushServiceWorker.test.ts` | 5 | service worker de push · o serviço de push não registra um service worker próprio · o SW do PWA importa os handlers de push · push-handlers.js tem push e notificationclick, sem install/activate … |
 | `src/test/suspensePorRota.test.ts` | 5 | Suspense por rota em src/App.tsx · há exatamente um Suspense no App · as rotas estão dentro do Suspense · nenhum componente da cromia global está dentro do Suspense … |
@@ -3928,6 +3929,7 @@ _nenhum item encontrado_
 | `src/tests/unit/twoFactor.test.ts` | 5 | twoFactorService.verifyToken · libera o login quando a conta nao tem 2FA (padrao liberar) · nega a reautenticacao quando a conta nao tem 2FA · nega quando a leitura da configuracao falha … |
 | `src/tests/unit/weeklyChallenge.test.tsx` | 5 | useWeeklyChallenge - notificacao do desafio · inclui o id do desafio no payload das notificacoes · mantem o desafio quando o aviso ao oponente e recusado pela RLS · gera payloads distintos em desafios de semanas diferentes (nao colide no indice unico) … |
 | `src/components/shop/__tests__/ProductGridLoading.test.tsx` | 4 | Shop Skeleton and Loading State · should display skeletons while rewards are loading · should transition from skeletons to content smoothly · should maintain layout stability during search/filtering loading |
+| `src/test/acessoNegadoRecuperacao.test.tsx` | 4 | acesso negado · diz qual papel a rota exige · explica permissao e nivel minimo quando e o caso · oferece sair da tela sem historico e pedir acesso |
 | `src/test/atalhosVoltar.test.tsx` | 4 | Atalhos de teclado (etapa 27) · G seguido de B volta uma vez (history back) e a ajuda nao mente sobre o Esc · Esc sem painel aberto nao navega · Esc fecha a ajuda quando ela esta aberta |
 | `src/test/demographicValuesPanel.test.tsx` | 4 | DemographicValuesPanel · esconde o valor restrito do gestor e mostra o liberado · mostra o valor restrito para o administrador · trata a resposta sem metadado como uso interno e a mantem na lista |
 | `src/test/destinoRedefinirSenha.test.tsx` | 4 | Destino depois da redefinição de senha (etapa 31) · helper aceita só destino interno e descarta URL externa · o destino guardado pelo Google mantém a query do deep link · link inválido oferece  |
@@ -4082,6 +4084,7 @@ _nenhum item encontrado_
 | // Requer nível mínimo 60 | `src/components/rbac/ProtectedRoute.tsx` |
 | Se não precisa de verificação RBAC, apenas autenticação | `src/components/rbac/ProtectedRoute.tsx` |
 | Check if user has required access | `src/components/rbac/ProtectedRoute.tsx` |
+| nao pode ver. Oferece caminho de volta em vez de um beco sem saida. | `src/components/rbac/ProtectedRoute.tsx` |
 | contagem e' o sinal de alerta: adiado com prazo vencido quer dizer que o | `src/components/security/PushOutboxHealthPanel.tsx` |
 | Sem dado (consulta falhou) nao pode aparecer como zero. | `src/components/security/PushOutboxHealthPanel.tsx` |
 | A validação usa exclusivamente o motor puro `validateSlaDraft`, já coberto por simulação. | `src/components/security/SlaTargetEditor.tsx` |
@@ -4238,6 +4241,8 @@ _nenhum item encontrado_
 | * `invokeEdge` + tratamento canônico de erro + retry apenas em falhas | `src/lib/requestId.ts` |
 | limit só piora o problema que o originou. | `src/lib/requestId.ts` |
 | de negócio vindo do handler (assinatura/recurso inexistente) desabilitava | `src/lib/requestId.ts` |
+| * Curto demais e qualquer link "parece": /loja aceita no maximo 1 edicao. */ | `src/lib/rotaSemelhante.ts` |
+| * Ate `limite` rotas parecidas, da mais para a menos parecida. O 404 mostra | `src/lib/rotaSemelhante.ts` |
 | texto em vez de mostrar prazo inventado. | `src/lib/semanaLiga.ts` |
 | (SECURITY DEFINER). Aqui apenas (a) embaralhamos as etapas de forma | `src/lib/sequenceGame.ts` |
 | Usado no cliente apenas para variar a disposição entre tentativas. | `src/lib/sequenceGame.ts` |
@@ -4337,7 +4342,4 @@ _nenhum item encontrado_
 | em RPCs `SECURITY DEFINER` — o cliente apenas dispara e exibe o resultado. | `src/services/tradingCardsService.ts` |
 | * Pergunta já respondida: apenas explicação/ativação foram alteradas. */ | `src/services/wagerAdminService.ts` |
 | * Persiste o rascunho. A validação final continua sendo do banco. */ | `src/services/wagerAdminService.ts` |
-| * Importação em lote: salva sequencialmente para não estourar o rate limit | `src/services/wagerAdminService.ts` |
-| * Cria ou atualiza a apuração de uma anomalia (somente administradores). */ | `src/services/wagerIntegrityReviewService.ts` |
-| * Limite da base antes do sufixo: 150 + ':' + uuid (36) = 187 caracteres. */ | `supabase/functions/_shared/campaignPush.ts` |
-| … +49 linhas — lista completa em `context.json` | |
+| … +52 linhas — lista completa em `context.json` | |

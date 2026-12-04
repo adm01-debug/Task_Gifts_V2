@@ -560,21 +560,15 @@
     "useAccessibility",
     "useBeforeUnload",
     "useBlocker",
-    "useBreadcrumbLabel",
-    "useBreadcrumbLabels",
     "useCallback",
     "useContext",
-    "useCurrentRoute",
     "useEffect",
-    "useLayoutEffect",
     "useLocation",
     "useMemo",
     "useNavigate",
     "useNavigationGuardContext",
     "useNavigationType",
-    "useParentRoute",
     "useRef",
-    "useRouteChain",
     "useScrollRestoration",
     "useSmartBack",
     "useSoundFeedback",
@@ -582,12 +576,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
-    "useBreadcrumbLabel",
-    "useBreadcrumbLabels",
-    "useCurrentRoute",
     "useNavigationGuardContext",
-    "useParentRoute",
-    "useRouteChain",
     "useScrollRestoration",
     "useSmartBack",
     "useSoundFeedback"
@@ -597,11 +586,8 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [
-    "link",
-    "presentation"
-   ],
-   "arquivos_puxados": 13
+   "papeis": [],
+   "arquivos_puxados": 10
   },
   {
    "protegida": false,
@@ -2593,6 +2579,7 @@
     "useSwipeBack",
     "useTeamMembers",
     "useTheme",
+    "useToast",
     "useTrailPrerequisites",
     "useTrailWithModules",
     "useTrailsByDepartment",
@@ -2685,6 +2672,7 @@
     "useSwipeBack",
     "useTeamMembers",
     "useTheme",
+    "useToast",
     "useTrailPrerequisites",
     "useTrailWithModules",
     "useTrailsByDepartment",
@@ -2757,7 +2745,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 112
+   "arquivos_puxados": 114
   },
   {
    "protegida": true,
@@ -16248,6 +16236,7 @@
     "useSwipeBack",
     "useTeamMembers",
     "useTheme",
+    "useToast",
     "useToggleQuizQuestionActive",
     "useTrailPrerequisites",
     "useTrailWithModules",
@@ -16351,6 +16340,7 @@
     "useSwipeBack",
     "useTeamMembers",
     "useTheme",
+    "useToast",
     "useToggleQuizQuestionActive",
     "useTrailPrerequisites",
     "useTrailWithModules",
@@ -16433,7 +16423,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 118
+   "arquivos_puxados": 120
   },
   {
    "protegida": true,

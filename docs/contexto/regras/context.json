@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "728a7218e94a1ecb9800d9f21a8008791a63ca4b",
+  "sha": "1d462e989ca1c0a5deb44aab49586b984190ffce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 10:08 UTC",
-  "files_total": 1766,
-  "code_files": 1649,
-  "code_lines": 297462
+  "generated_at": "2026-12-04 10:27 UTC",
+  "files_total": 1768,
+  "code_files": 1651,
+  "code_lines": 297755
  },
  "version": "1.3.2",
- "facts_hash": "05ddedcd95a75e85",
+ "facts_hash": "686e64ba8eddeb53",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,8 +201,8 @@
   ],
   "package_manager": "bun",
   "languages": {
+   ".tsx": 639,
    ".ts": 638,
-   ".tsx": 637,
    ".sql": 340,
    ".mjs": 25,
    ".py": 5,
@@ -48793,7 +48793,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 63
+    "deps_count": 65
    },
    {
     "path": "",
@@ -50234,7 +50234,7 @@
      "quiz_fifty_fifty",
      "verify_certificate"
     ],
-    "deps_count": 85
+    "deps_count": 87
    },
    {
     "path": "",
@@ -50700,6 +50700,15 @@
     "deps_count": 15
    },
    {
+    "path": "*, /resgates, /x",
+    "file": "src/pages/NotFound.tsx",
+    "component": "NotFound",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 10
+   },
+   {
     "path": "/admin/webhooks/new",
     "file": "src/pages/WebhookSubscriptionNew.tsx",
     "component": "WebhookSubscriptionNew",
@@ -50810,15 +50819,6 @@
     "invokes_transitive": [],
     "rpc_transitive": [],
     "deps_count": 24
-   },
-   {
-    "path": "/resgates, /x",
-    "file": "src/pages/NotFound.tsx",
-    "component": "NotFound",
-    "tables_transitive": [],
-    "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 13
    }
   ],
   "edge_functions": [
@@ -51522,6 +51522,13 @@
     "guard": "",
     "roles": [],
     "file": "src/test/mobileBottomNavGavetaVoltar.test.tsx"
+   },
+   {
+    "path": "*",
+    "component": "NotFound",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/pagina404Recuperacao.test.tsx"
    },
    {
     "path": "*",
@@ -55248,6 +55255,10 @@
    },
    {
     "guard": "ProtectedRoute",
+    "file": "src/test/acessoNegadoRecuperacao.test.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
     "file": "src/tests/unit/access.test.tsx"
    },
    {
@@ -55499,7 +55510,7 @@
   {
    "module": "src/components",
    "files": 478,
-   "lines": 82214,
+   "lines": 82293,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55944,7 +55955,7 @@
   {
    "module": "src/lib",
    "files": 117,
-   "lines": 23003,
+   "lines": 23056,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56011,7 +56022,6 @@
     "zod"
    ],
    "imports_modules": [
-    "src/components",
     "src/integrations",
     "src/services"
    ],
@@ -56101,7 +56111,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25682,
+   "lines": 25714,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56662,8 +56672,8 @@
   },
   {
    "module": "src/test",
-   "files": 210,
-   "lines": 30895,
+   "files": 212,
+   "lines": 31024,
    "tables": [
     "kudos",
     "profiles"
@@ -56702,6 +56712,7 @@
     "src/services"
    ],
    "file_list": [
+    "src/test/acessoNegadoRecuperacao.test.tsx",
     "src/test/appAriaPwa.test.ts",
     "src/test/atalhosVoltar.test.tsx",
     "src/test/auction.simulation.test.ts",
@@ -56780,8 +56791,7 @@
     "src/test/goalBetSettlement.test.ts",
     "src/test/goalBetShowcase.test.ts",
     "src/test/goalBetStakePreview.test.ts",
-    "src/test/goalBetUrlState.test.ts",
-    "src/test/goalBetting.test.ts"
+    "src/test/goalBetUrlState.test.ts"
    ]
   },
   {
@@ -66310,6 +66320,10 @@
     "text": "Check if user has required access"
    },
    {
+    "file": "src/components/rbac/ProtectedRoute.tsx",
+    "text": "nao pode ver. Oferece caminho de volta em vez de um beco sem saida."
+   },
+   {
     "file": "src/components/security/PushOutboxHealthPanel.tsx",
     "text": "contagem e' o sinal de alerta: adiado com prazo vencido quer dizer que o"
    },
@@ -66932,6 +66946,14 @@
    {
     "file": "src/lib/requestId.ts",
     "text": "de negócio vindo do handler (assinatura/recurso inexistente) desabilitava"
+   },
+   {
+    "file": "src/lib/rotaSemelhante.ts",
+    "text": "* Curto demais e qualquer link \"parece\": /loja aceita no maximo 1 edicao. */"
+   },
+   {
+    "file": "src/lib/rotaSemelhante.ts",
+    "text": "* Ate `limite` rotas parecidas, da mais para a menos parecida. O 404 mostra"
    },
    {
     "file": "src/lib/semanaLiga.ts",
@@ -89171,6 +89193,22 @@
     "name": "cai no icone da categoria quando nao ha image_url"
    },
    {
+    "file": "src/test/acessoNegadoRecuperacao.test.tsx",
+    "name": "acesso negado"
+   },
+   {
+    "file": "src/test/acessoNegadoRecuperacao.test.tsx",
+    "name": "diz qual papel a rota exige"
+   },
+   {
+    "file": "src/test/acessoNegadoRecuperacao.test.tsx",
+    "name": "explica permissao e nivel minimo quando e o caso"
+   },
+   {
+    "file": "src/test/acessoNegadoRecuperacao.test.tsx",
+    "name": "oferece sair da tela sem historico e pedir acesso"
+   },
+   {
     "file": "src/test/appAriaPwa.test.ts",
     "name": "avisos que o leitor de tela precisa ouvir"
    },
@@ -95045,6 +95083,26 @@
    {
     "file": "src/test/overlayHistory.test.ts",
     "name": "fechar pelo X desfaz a entrada criada"
+   },
+   {
+    "file": "src/test/pagina404Recuperacao.test.tsx",
+    "name": "404 com recuperacao"
+   },
+   {
+    "file": "src/test/pagina404Recuperacao.test.tsx",
+    "name": "mostra o caminho pedido e as rotas parecidas"
+   },
+   {
+    "file": "src/test/pagina404Recuperacao.test.tsx",
+    "name": "mostra ate tres sugestoes para um link antigo de loja"
+   },
+   {
+    "file": "src/test/pagina404Recuperacao.test.tsx",
+    "name": "aplica o titulo de aba da pagina nao encontrada"
+   },
+   {
+    "file": "src/test/pagina404Recuperacao.test.tsx",
+    "name": "sem historico interno nao mostra o Voltar"
    },
    {
     "file": "src/test/passkeysPanel.test.tsx",
@@ -129096,6 +129154,10 @@
    },
    {
     "guard": "ProtectedRoute",
+    "file": "src/test/acessoNegadoRecuperacao.test.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
     "file": "src/tests/unit/access.test.tsx"
    },
    {
@@ -134176,7 +134238,7 @@
   },
   "src/components/CommandPalette.tsx": {
    "path": "src/components/CommandPalette.tsx",
-   "lines": 277,
+   "lines": 301,
    "exports": [
     "function CommandPalette"
    ],
@@ -139453,9 +139515,12 @@
   },
   "src/components/rbac/ProtectedRoute.tsx": {
    "path": "src/components/rbac/ProtectedRoute.tsx",
-   "lines": 130,
+   "lines": 185,
    "exports": [
     "function ProtectedRoute"
+   ],
+   "navigates": [
+    "/"
    ],
    "guards": [
     "ProtectedRoute",
@@ -139468,7 +139533,8 @@
     "// Requer permissão específica",
     "// Requer nível mínimo 60",
     "Se não precisa de verificação RBAC, apenas autenticação",
-    "Check if user has required access"
+    "Check if user has required access",
+    "nao pode ver. Oferece caminho de volta em vez de um beco sem saida."
    ]
   },
   "src/components/rbac/RBACDashboard.tsx": {
@@ -149075,14 +149141,19 @@
   },
   "src/lib/rotaSemelhante.ts": {
    "path": "src/lib/rotaSemelhante.ts",
-   "lines": 45,
+   "lines": 73,
    "exports": [
-    "function rotaSemelhante"
+    "function rotaSemelhante",
+    "function rotasSemelhantes"
+   ],
+   "rule_comments": [
+    "* Curto demais e qualquer link \"parece\": /loja aceita no maximo 1 edicao. */",
+    "* Ate `limite` rotas parecidas, da mais para a menos parecida. O 404 mostra"
    ]
   },
   "src/lib/routes.ts": {
    "path": "src/lib/routes.ts",
-   "lines": 242,
+   "lines": 267,
    "exports": [
     "type NivelRota",
     "interface RotaManifesto",
@@ -149092,6 +149163,7 @@
     "function definirMarcaApp",
     "function encontrarRota",
     "function caminhoDoPai",
+    "function caminhoDesconhecido",
     "function tituloDaRota"
    ],
    "enums": [
@@ -151522,12 +151594,15 @@
   },
   "src/pages/NotFound.tsx": {
    "path": "src/pages/NotFound.tsx",
-   "lines": 116,
+   "lines": 148,
    "exports": [
     "default NotFound"
    ],
    "env": [
     "DEV"
+   ],
+   "navigates": [
+    "/?busca="
    ],
    "status_values": [
     {
@@ -161014,6 +161089,20 @@
     }
    ]
   },
+  "src/test/acessoNegadoRecuperacao.test.tsx": {
+   "path": "src/test/acessoNegadoRecuperacao.test.tsx",
+   "lines": 63,
+   "is_test": true,
+   "guards": [
+    "ProtectedRoute"
+   ],
+   "tests": [
+    "acesso negado",
+    "diz qual papel a rota exige",
+    "explica permissao e nivel minimo quando e o caso",
+    "oferece sair da tela sem historico e pedir acesso"
+   ]
+  },
   "src/test/appAriaPwa.test.ts": {
    "path": "src/test/appAriaPwa.test.ts",
    "lines": 35,
@@ -163817,6 +163906,26 @@
     "overlay aninhado: o popstate do filho nao fecha o pai",
     "fechar e navegar no mesmo passo nao deixa Voltar fantasma",
     "fechar pelo X desfaz a entrada criada"
+   ]
+  },
+  "src/test/pagina404Recuperacao.test.tsx": {
+   "path": "src/test/pagina404Recuperacao.test.tsx",
+   "lines": 66,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "*",
+     "component": "NotFound",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "404 com recuperacao",
+    "mostra o caminho pedido e as rotas parecidas",
+    "mostra ate tres sugestoes para um link antigo de loja",
+    "aplica o titulo de aba da pagina nao encontrada",
+    "sem historico interno nao mostra o Voltar"
    ]
   },
   "src/test/passkeysPanel.test.tsx": {
@@ -171163,10 +171272,25 @@
   }
  },
  "git": {
-  "sha": "728a7218e94a1ecb9800d9f21a8008791a63ca4b",
+  "sha": "1d462e989ca1c0a5deb44aab49586b984190ffce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "1d462e9",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(navegacao): 404 e acesso negado com caminho de recuperacao (etapa 46) (#364)",
+    "files": [
+     "src/components/CommandPalette.tsx",
+     "src/components/rbac/ProtectedRoute.tsx",
+     "src/lib/rotaSemelhante.ts",
+     "src/lib/routes.ts",
+     "src/pages/NotFound.tsx",
+     "src/test/acessoNegadoRecuperacao.test.tsx",
+     "src/test/pagina404Recuperacao.test.tsx"
+    ]
+   },
    {
     "sha": "728a721",
     "date": "2026-12-04",
@@ -171551,27 +171675,11 @@
      "src/pages/WebhookSubscriptionNew.tsx",
      "src/test/webhookCriacaoReplace.test.tsx"
     ]
-   },
-   {
-    "sha": "3223fcb",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(navegacao): Voltar do cabecalho mobile respeita o destino da pagina (etapa 12) (#333)",
-    "files": [
-     "src/components/MobileHeader.tsx",
-     "src/components/mobile/MobileBottomNav.tsx",
-     "src/components/navigation/PageShell.tsx",
-     "src/test/voltarMobileRespeitaDestino.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/App.tsx",
-    5
-   ],
-   [
-    "src/components/navigation/PageShell.tsx",
     5
    ],
    [
@@ -171583,12 +171691,24 @@
     5
    ],
    [
-    "src/components/mobile/MobileBottomNav.tsx",
+    "src/pages/WebhookSubscriptionNew.tsx",
     4
    ],
    [
-    "src/pages/WebhookSubscriptionNew.tsx",
+    "src/components/navigation/PageShell.tsx",
     4
+   ],
+   [
+    "src/lib/routes.ts",
+    3
+   ],
+   [
+    "src/pages/NotFound.tsx",
+    3
+   ],
+   [
+    "src/components/mobile/MobileBottomNav.tsx",
+    3
    ],
    [
     "src/pages/SalesCampaignDetail.tsx",
@@ -171607,6 +171727,10 @@
     3
    ],
    [
+    "src/lib/rotaSemelhante.ts",
+    2
+   ],
+   [
     "src/components/navigation/BackLink.tsx",
     2
    ],
@@ -171616,10 +171740,6 @@
    ],
    [
     "src/test/mobileBottomNavHistorico.test.tsx",
-    2
-   ],
-   [
-    "src/lib/routes.ts",
     2
    ],
    [
@@ -171636,14 +171756,6 @@
    ],
    [
     "src/hooks/useUrlState.ts",
-    2
-   ],
-   [
-    "src/pages/AuditLogs.tsx",
-    2
-   ],
-   [
-    "src/contexts/NavigationGuardContext.tsx",
     2
    ]
   ]
