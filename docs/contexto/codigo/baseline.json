@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0203d1a1ad4691d9c53dc30f90224b4976066dad",
+  "commit": "26b1c84e1920b9d49f163722b130abf89ea4192d",
   "branch": "main",
-  "data_commit": "2026-12-04T06:45:17-03:00",
+  "data_commit": "2026-12-04T07:02:10-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "26b1c84",
+    "data": "2026-12-04",
+    "assunto": "feat(notificacoes): clique no sino abre o destino com a origem guardada (#362)"
+   },
    {
     "sha": "0203d1a",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "8aa7a15",
     "data": "2026-12-04",
     "assunto": "fix(navegacao): Voltar das telas mobile respeita a origem (etapa 16) (#337)"
-   },
-   {
-    "sha": "76fce34",
-    "data": "2026-12-04",
-    "assunto": "fix(navegacao): trocar de aba na barra inferior nao empilha historico (etapa 17) (#338)"
    }
   ],
-  "arquivos_mudados_7d": 374,
+  "arquivos_mudados_7d": 378,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "pasta": "src/components/mobile",
@@ -282,10 +282,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 8
-   },
-   {
     "arquivo": ".github/workflows/contexto.yml",
     "mudancas": 7
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "scripts/db-audit/apply-migrations.mjs",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
     "mudancas": 7
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1750,
-  "arquivos_codigo": 1297,
-  "linhas_codigo": 250112,
+  "arquivos_total": 1753,
+  "arquivos_codigo": 1300,
+  "linhas_codigo": 250255,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 249,
+  "testes": 251,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 477,
-   "linhas": 82069
+   "linhas": 82086
   },
   "src/constants": {
    "arquivos": 1,
@@ -419,8 +419,8 @@
    "linhas": 13141
   },
   "src/lib": {
-   "arquivos": 116,
-   "linhas": 22989
+   "arquivos": 117,
+   "linhas": 23003
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 206,
-   "linhas": 30649
+   "arquivos": 208,
+   "linhas": 30761
   },
   "src/tests": {
    "arquivos": 21,

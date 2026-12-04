@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 249,
+ "total": 251,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 240
+  "unit": 242
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 229
+   "arquivos": 231
   },
   {
    "padrao": "outro",
@@ -1193,9 +1193,18 @@
    "casos": 4
   },
   {
+   "arquivo": "src/test/notificacaoVoltarOrigem.test.tsx",
+   "tipo": "unit",
+   "linhas": 70,
+   "testa": [
+    "src/components/NotificationCenter.tsx"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/test/notificationCenterKeyboard.test.tsx",
    "tipo": "unit",
-   "linhas": 87,
+   "linhas": 92,
    "testa": [
     "src/components/NotificationCenter.tsx"
    ],
@@ -1282,6 +1291,15 @@
     "src/lib/opinionChannel.ts"
    ],
    "casos": 14
+  },
+  {
+   "arquivo": "src/test/origemVoltarRegistrada.test.tsx",
+   "tipo": "unit",
+   "linhas": 37,
+   "testa": [
+    "src/lib/voltarPara.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/test/overlayHistory.test.ts",
@@ -2342,7 +2360,7 @@
   "scripts/graphify-local.mjs": 1,
   "scripts/maintenance/lib.mjs": 1,
   "scripts/maintenance/run.mjs": 1,
-  "src/components/NotificationCenter.tsx": 1,
+  "src/components/NotificationCenter.tsx": 2,
   "src/components/NotificationQuietHoursCard.tsx": 1,
   "src/components/PushNotificationGlobalToggle.tsx": 1,
   "src/components/SurveyNotificationPreferences.tsx": 1,
@@ -2494,6 +2512,7 @@
   "src/lib/tournamentBracket.ts": 1,
   "src/lib/tradingCards.ts": 2,
   "src/lib/validations.ts": 1,
+  "src/lib/voltarPara.ts": 1,
   "src/lib/wagerAuthoring.ts": 1,
   "src/lib/wagerBulkImport.ts": 2,
   "src/lib/wagerIntegrity.ts": 2,

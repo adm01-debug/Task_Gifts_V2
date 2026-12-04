@@ -4005,7 +4005,7 @@
     "BackLink"
    ],
    "export_default": null,
-   "linhas": 66,
+   "linhas": 74,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useBreadcrumbLabels",
@@ -4137,7 +4137,7 @@
     "NotificationCenter"
    ],
    "export_default": null,
-   "linhas": 355,
+   "linhas": 364,
    "dominio": "components",
    "hooks_locais": [
     "useClearAllNotifications",

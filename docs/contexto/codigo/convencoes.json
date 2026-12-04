@@ -17,12 +17,12 @@
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (116)",
+   "src/lib (117)",
    "src/services (101)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (229)",
+   "co-localizado (*.test) (231)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(notificacoes): clique no sino abre o destino com a origem guardada (#362)",
    "feat(navegacao): Voltar do celular fecha a gaveta \"Mais\" em vez de sair da tela (etapa 41) (#359)",
    "feat: titulo da aba unico por rota em todas as telas (#361)",
    "feat(auditoria): paginacao em ?page= preservada no F5 e no Voltar (etapa 42) (#360)",
-   "feat: confirmar ao sair de formulario tambem por link e Voltar do navegador (#358)",
-   "feat: Voltar fecha o modulo aberto antes de sair da trilha (etapa 39) (#357)"
+   "feat: confirmar ao sair de formulario tambem por link e Voltar do navegador (#358)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

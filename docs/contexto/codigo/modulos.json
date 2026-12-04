@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 18782,
+   "linhas": 18791,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3043,7 +3043,7 @@
    "modulo": "components/navigation",
    "arquivos": 9,
    "testes": 0,
-   "linhas": 720,
+   "linhas": 728,
    "itens_menu": [],
    "telas": [
     "/auth"
@@ -6881,9 +6881,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 116,
+   "arquivos": 117,
    "testes": 0,
-   "linhas": 22989,
+   "linhas": 23003,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9082,7 +9082,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 206,
+   "testes": 208,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

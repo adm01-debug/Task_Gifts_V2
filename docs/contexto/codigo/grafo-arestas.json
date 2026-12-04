@@ -2369,7 +2369,8 @@
    "src/contexts/BreadcrumbLabelContext.tsx",
    "src/hooks/useHaptics.ts",
    "src/lib/routes.ts",
-   "src/lib/utils.ts"
+   "src/lib/utils.ts",
+   "src/lib/voltarPara.ts"
   ],
   "src/components/navigation/DesktopBackButton.tsx": [
    "src/components/navigation/GlobalBreadcrumbs.tsx",
