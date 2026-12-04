@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { formatDistanceToNow, subDays, startOfDay, endOfDay } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useNavigate } from "react-router-dom";
+import { formatDate } from "@/lib/format";
  import {
    Activity,
     Calendar,
@@ -217,8 +218,8 @@ export default function SocialFeedPage() {
                       <Calendar className="w-4 h-4" />
                       {customDateRange.from
                         ? customDateRange.to
-                          ? `${customDateRange.from.toLocaleDateString()} - ${customDateRange.to.toLocaleDateString()}`
-                          : customDateRange.from.toLocaleDateString()
+                          ? `${formatDate(customDateRange.from)} - ${formatDate(customDateRange.to)}`
+                          : formatDate(customDateRange.from)
                         : "Selecionar datas"}
                     </Button>
                   </PopoverTrigger>

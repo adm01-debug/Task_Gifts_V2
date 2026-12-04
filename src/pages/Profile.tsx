@@ -45,6 +45,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { SEOHead } from "@/components/SEOHead";
 import { useSEO } from "@/hooks/useSEO";
+import { formatNumber } from "@/lib/format";
  import { PageShell } from "@/components/navigation";
  import { MobilePageLayout } from "@/components/mobile/MobilePageLayout";
 import { levelProgress } from "@/lib/levels";
@@ -180,10 +181,10 @@ const Profile = () => {
   }
 
   const stats = [
-    { icon: Zap, label: "XP Total", value: profile?.xp?.toLocaleString() || "0", color: "success" },
+    { icon: Zap, label: "XP Total", value: formatNumber(profile?.xp) || "0", color: "success" },
     { icon: Flame, label: "Streak Atual", value: `${profile?.streak || 0} dias`, color: "primary" },
-    { icon: Star, label: "Coins", value: profile?.coins?.toLocaleString() || "0", color: "warning" },
-    { icon: Target, label: "Quests", value: profile?.quests_completed?.toLocaleString() || "0", color: "secondary" },
+    { icon: Star, label: "Coins", value: formatNumber(profile?.coins) || "0", color: "warning" },
+    { icon: Target, label: "Quests", value: formatNumber(profile?.quests_completed) || "0", color: "secondary" },
   ];
 
    if (perfilVisitado) {
@@ -258,7 +259,7 @@ const Profile = () => {
                 </div>
                 <p className="text-muted-foreground mb-4">{user?.email}</p>
                 <div className="max-w-md">
-                  <div className="flex justify-between text-sm mb-2"><span className="text-muted-foreground">Nível {profile?.level || 1}</span><span className="text-xp font-semibold">{currentLevelXP.toLocaleString()} / {progress.needed.toLocaleString()} XP</span></div>
+                  <div className="flex justify-between text-sm mb-2"><span className="text-muted-foreground">Nível {profile?.level || 1}</span><span className="text-xp font-semibold">{formatNumber(currentLevelXP)} / {formatNumber(progress.needed)} XP</span></div>
                   <div className="h-3 rounded-full bg-muted overflow-hidden"><motion.div initial={{ width: 0 }} animate={{ width: `${xpProgress}%` }} transition={{ duration: 1, delay: 0.3 }} className="h-full xp-bar rounded-full" /></div>
                 </div>
               </div>

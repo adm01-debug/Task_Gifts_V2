@@ -7,6 +7,7 @@ import { Skeleton, SkeletonRewardGrid } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { useNavigate } from "react-router-dom";
 import { useMemo, useCallback } from "react";
+import { formatNumber } from "@/lib/format";
 
 const rarityConfig = {
   common: {
@@ -114,7 +115,7 @@ export const RewardsShop = () => {
         </div>
         <div className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-coins/10">
           <Star className="w-4 h-4 text-coins coin-shine" />
-          <span className="font-bold text-coins">{userCoins.toLocaleString()}</span>
+          <span className="font-bold text-coins">{formatNumber(userCoins)}</span>
         </div>
       </div>
 
@@ -196,7 +197,7 @@ export const RewardsShop = () => {
                       )}
                     >
                       <Star className="w-3 h-3" />
-                      {reward.price_coins.toLocaleString()}
+                      {formatNumber(reward.price_coins)}
                     </motion.button>
                   ) : (
                     <div className="w-full py-1.5 rounded-lg bg-muted text-muted-foreground text-xs font-medium flex items-center justify-center gap-1">

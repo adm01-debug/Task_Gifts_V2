@@ -11,6 +11,7 @@ import {
   TrendingUp, TrendingDown, Users, Target, Zap, 
   Trophy, BookOpen, CheckCircle2, Clock, MoreHorizontal 
 } from "lucide-react";
+import { formatNumber } from "@/lib/format";
 
 const meta: Meta = {
   title: "Data Display/Stats & Tables",
@@ -171,7 +172,7 @@ export const DataTable: Story = {
                   <Badge variant="outline">{row.department}</Badge>
                 </TableCell>
                 <TableCell className="text-right font-medium text-xp">
-                  {row.xp.toLocaleString()}
+                  {formatNumber(row.xp)}
                 </TableCell>
                 <TableCell className="text-right">{row.level}</TableCell>
                 <TableCell>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import { formatNumber } from "@/lib/format";
  import {
    Users, Target, Clock, Award, AlertTriangle, Download, Calendar, BarChart3, Activity,
  } from "lucide-react";
@@ -159,7 +160,7 @@ export default function EngagementReports() {
  
          <main className="max-w-7xl mx-auto px-4 py-6 space-y-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <StatCard icon={Clock} label="Horas de Treinamento" value={metrics?.totalTrainingHours.toLocaleString() || "0"} subValue="horas investidas" color="#6366f1" delay={0} loading={loadingMetrics} />
+          <StatCard icon={Clock} label="Horas de Treinamento" value={formatNumber(metrics?.totalTrainingHours) || "0"} subValue="horas investidas" color="#6366f1" delay={0} loading={loadingMetrics} />
           <StatCard icon={Target} label="Taxa de Conclusão" value={`${metrics?.avgCompletionRate || 0}%`} subValue="média geral" color="#10b981" delay={0.1} loading={loadingMetrics} />
           <StatCard icon={Award} label="Certificações Emitidas" value={metrics?.totalCertifications.toString() || "0"} subValue="no período" color="#f59e0b" delay={0.2} loading={loadingMetrics} />
           <StatCard icon={Activity} label="Score de Engajamento" value={`${metrics?.engagementScore || 0}/100`} subValue={metrics?.engagementScore && metrics.engagementScore >= 70 ? "excelente" : "em desenvolvimento"} color="#8b5cf6" delay={0.3} loading={loadingMetrics} />

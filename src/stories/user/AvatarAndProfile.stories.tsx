@@ -7,6 +7,7 @@ import {
   Crown, Star, Trophy, Shield, Flame, 
   Medal, Zap, Target, Award, TrendingUp 
 } from 'lucide-react';
+import { formatNumber } from "@/lib/format";
 
 const meta: Meta = {
   title: 'User/Avatar & Profile',
@@ -220,7 +221,7 @@ export const LeaderboardEntry: StoryObj = {
             <p className="font-medium">{user.name}</p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-sm font-semibold text-xp">{user.xp.toLocaleString()} XP</span>
+            <span className="text-sm font-semibold text-xp">{formatNumber(user.xp)} XP</span>
             {user.trend === 'up' && <TrendingUp className="h-4 w-4 text-success" />}
             {user.trend === 'down' && <TrendingUp className="h-4 w-4 rotate-180 text-destructive" />}
           </div>

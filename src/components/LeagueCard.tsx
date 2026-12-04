@@ -9,6 +9,7 @@ import { useSoundEffects } from "@/hooks/useSoundEffects";
 import { Trophy, TrendingUp, TrendingDown, Minus, Crown, Zap, Info, Timer, ChevronRight, Star } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { tempoAteFimDaSemana } from "@/lib/semanaLiga";
+import { formatNumber } from "@/lib/format";
 
 interface LeaderboardUser {
   user_id: string;
@@ -265,7 +266,7 @@ export const LeagueCard = memo(function LeagueCard() {
               <div className="w-10 h-10 rounded-full bg-amber-500/10 flex items-center justify-center">
                 <Zap className="h-5 w-5 text-amber-500 fill-amber-500 shadow-glow-sm" />
               </div>
-              <span className="text-3xl font-black italic tracking-tighter text-shadow-glow">{myLeague.weekly_xp.toLocaleString()}</span>
+              <span className="text-3xl font-black italic tracking-tighter text-shadow-glow">{formatNumber(myLeague.weekly_xp)}</span>
             </div>
           </motion.div>
         </div>
@@ -339,7 +340,7 @@ export const LeagueCard = memo(function LeagueCard() {
                     </span>
                     <div className="flex flex-col items-end">
                       <span className={`text-sm font-black italic ${isCurrentUser ? 'text-primary' : 'text-foreground'}`}>
-                        {u.weekly_xp.toLocaleString()}
+                        {formatNumber(u.weekly_xp)}
                       </span>
                       <span className="text-[9px] uppercase font-black text-muted-foreground opacity-50 tracking-tighter">XP</span>
                     </div>

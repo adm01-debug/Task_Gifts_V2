@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { useLeaderboard } from "@/hooks/useProfiles";
 import { useAuth } from "@/hooks/useAuth";
 import { Skeleton, SkeletonLeaderboard } from "@/components/ui/skeleton";
+import { formatNumber } from "@/lib/format";
 
 interface LeaderboardPlayer {
   rank: number;
@@ -227,7 +228,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
                     </p>
                     <div className="flex items-center justify-center gap-1">
                       <Zap className="w-3 h-3 text-amber-500 fill-amber-500" />
-                      <p className="text-xs font-black italic tracking-tighter">{player.xp.toLocaleString()}</p>
+                      <p className="text-xs font-black italic tracking-tighter">{formatNumber(player.xp)}</p>
                     </div>
                   </div>
                   
@@ -287,7 +288,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
             <div className="text-right">
               <div className="flex items-center justify-end gap-1.5 mb-1">
                 <Zap className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shadow-glow-sm" />
-                <p className="font-black italic tracking-tighter text-sm text-foreground">{player.xp.toLocaleString()}</p>
+                <p className="font-black italic tracking-tighter text-sm text-foreground">{formatNumber(player.xp)}</p>
               </div>
               <div className="flex items-center justify-end gap-2">
                 <div className="px-2 py-0.5 rounded-full bg-black/40 border border-white/5 flex items-center gap-1.5">

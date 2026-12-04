@@ -4,6 +4,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { formatNumber } from "@/lib/format";
  import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { shopService, type ShopReward } from "@/services/shopService";
  import { cn } from "@/lib/utils";
@@ -162,7 +163,7 @@ interface RewardCardProps {
                     <span className="text-xs font-black text-zinc-300 uppercase tracking-widest">Preço</span>
                   </div>
                   <span className="text-2xl font-black italic tracking-tighter text-white">
-                    {reward.price_coins.toLocaleString()}
+                    {formatNumber(reward.price_coins)}
                   </span>
                 </div>
              </div>
@@ -179,7 +180,7 @@ interface RewardCardProps {
                   <>
                     <p className="text-xs font-bold text-red-300 flex items-center gap-1.5">
                       <Info className="w-3.5 h-3.5" aria-hidden="true" />
-                      Faltam {faltam.toLocaleString()} moedas
+                      Faltam {formatNumber(faltam)} moedas
                     </p>
                     <div
                       role="progressbar"

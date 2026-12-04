@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { getRunbook, type RunbookStep } from "@/lib/runbooks";
 import { BackLink } from "@/components/navigation/BackLink";
+import { formatDate } from "@/lib/format";
 
 const SEV_STYLE: Record<string, string> = {
   critical: "bg-destructive/15 text-destructive border-destructive/30",
@@ -296,7 +297,7 @@ export default function Runbook() {
                     {t.step_index != null && (
                       <span className="text-muted-foreground">Etapa #{t.step_index}</span>
                     )}
-                    <span className="text-muted-foreground">{new Date(t.created_at).toLocaleString()}</span>
+                    <span className="text-muted-foreground">{formatDate(t.created_at, "datetime")}</span>
                     {!alertId && t.alert_id && (
                       <code className="text-[10px] text-muted-foreground">alerta {t.alert_id.slice(0, 8)}…</code>
                     )}
