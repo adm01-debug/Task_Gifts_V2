@@ -5,7 +5,7 @@ import { DesktopBackButton } from "@/components/navigation/DesktopBackButton";
 
 /**
  * Etapa 11: pagina filha nomeia o destino no Voltar (/loja/admin ->
- * "Voltar para Marketplace"; /quest-builder -> "Voltar para Painel Gestor"),
+ * "Voltar para Loja"; /quest-builder -> "Voltar para Painel Gestor"),
  * com o mesmo texto no aria-label (WCAG 2.5.3).
  */
 
@@ -24,9 +24,9 @@ function montar(rota: string) {
 describe("Voltar com destino", () => {
   it("nomeia o pai em /loja/admin", () => {
     montar("/loja/admin");
-    const botao = screen.getByRole("button", { name: "Voltar para Marketplace" });
+    const botao = screen.getByRole("button", { name: "Voltar para Loja" });
     expect(botao).toBeTruthy();
-    expect(screen.getByText("Voltar para Marketplace")).toBeTruthy();
+    expect(screen.getByText("Voltar para Loja")).toBeTruthy();
   });
 
   it("nomeia o pai em /quest-builder", () => {
