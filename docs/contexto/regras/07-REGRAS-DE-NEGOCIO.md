@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `26b1c84e19` · branch `main` · 2026-12-04 10:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `728a7218e9` · branch `main` · 2026-12-04 10:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3741,7 +3741,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2551 testes em 236 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2557 testes em 238 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3957,6 +3957,8 @@ _nenhum item encontrado_
 | `tests/auth-flow.spec.ts` | 4 | Autenticação e Proteção de Rotas 10/10 · redirecionamento de não autenticado para /auth · página /auth exibe formulário de login · acesso à página de recuperar senha |
 | `src/components/shop/__tests__/RewardCardImage.test.tsx` | 3 | RewardCard imagem do premio · mostra a foto quando o premio tem image_url · cai no icone da categoria quando nao ha image_url |
 | `src/test/backLinkCelular.test.tsx` | 3 | trilha de contexto no celular (etapa 33) · mostra o pai imediato como link acima do titulo · no desktop nao repete o link (o breadcrumb completo ja mostra a trilha) |
+| `src/test/buscaGlobalDestino.test.tsx` | 3 | busca global leva ao resultado certo · usuario encontrado abre o perfil DELE, nao o de quem busca · quest abre o painel com a quest escolhida |
+| `src/test/buscaGlobalQuestDestacada.test.tsx` | 3 | QuestsList com ?quest= vindo da busca global · destaca a quest escolhida mesmo quando o filtro de status a esconderia · rola a quest destacada para a area visivel |
 | `src/test/eventoSazonalRedirect.test.tsx` | 3 | Detalhe de evento sazonal (etapa 28) · sem sessão redireciona para /auth lembrando o evento (replace) · evento inexistente oferece Voltar seguro para Conquistas |
 | `src/test/kudosRealtime.test.ts` | 3 | assinatura de kudos compartilhada · duas montagens usam UM canal só e o toast dispara uma vez · usuários diferentes têm canais diferentes |
 | `src/test/mobilePageLayoutVolta.test.tsx` | 3 | MobilePageLayout - Voltar respeita a origem · volta para a tela anterior (Perfil), nao para o Dashboard · sem historico interno cai no backPath |

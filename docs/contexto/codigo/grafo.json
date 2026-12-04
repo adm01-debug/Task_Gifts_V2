@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1051,
- "arestas": 4653,
+ "nos": 1052,
+ "arestas": 4660,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 303
+   "importado_por": 304
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 302
+   "importado_por": 303
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -118,7 +118,7 @@
   },
   {
    "arquivo": "src/components/navigation/BackLink.tsx",
-   "importado_por": 22
+   "importado_por": 23
   },
   {
    "arquivo": "src/components/ui/table.tsx",
@@ -145,6 +145,10 @@
    "importado_por": 21
   },
   {
+   "arquivo": "src/services/profilesService.ts",
+   "importado_por": 20
+  },
+  {
    "arquivo": "src/components/ui/alert-dialog.tsx",
    "importado_por": 19
   },
@@ -158,10 +162,6 @@
   },
   {
    "arquivo": "src/services/climateSurveyService.ts",
-   "importado_por": 19
-  },
-  {
-   "arquivo": "src/services/profilesService.ts",
    "importado_por": 19
   }
  ],

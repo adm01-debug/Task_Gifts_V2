@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 542,
+ "total": 543,
  "orfaos": 21,
  "nomes_duplicados": {
   "CopilotAlert": [
@@ -3192,7 +3192,7 @@
     "GlobalSearch"
    ],
    "export_default": null,
-   "linhas": 203,
+   "linhas": 206,
    "dominio": "components",
    "hooks_locais": [
     "useDebounce",
@@ -3591,7 +3591,7 @@
     "QuestsList"
    ],
    "export_default": null,
-   "linhas": 105,
+   "linhas": 131,
    "dominio": "components/manager",
    "hooks_locais": [
     "useAuth",
@@ -4013,7 +4013,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 21,
+   "usado_por": 22,
    "orfao": false
   },
   {
@@ -4633,6 +4633,20 @@
     "useMyDemographicValues",
     "useSaveDemographicValue"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/profile/PerfilDeOutraPessoa.tsx",
+   "exports": [
+    "PerfilDeOutraPessoa"
+   ],
+   "export_default": null,
+   "linhas": 99,
+   "dominio": "components/profile",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -6239,7 +6253,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 302,
+   "usado_por": 303,
    "orfao": false
   },
   {
@@ -6274,7 +6288,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 303,
+   "usado_por": 304,
    "orfao": false
   },
   {
@@ -7517,7 +7531,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "orfao": false
   },
   {
@@ -8782,11 +8796,12 @@
     "Profile"
    ],
    "export_default": "Profile",
-   "linhas": 268,
+   "linhas": 302,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
     "useAvatarConfig",
+    "useBreadcrumbLabel",
     "useSEO",
     "useScrollHeader",
     "useUserRank"

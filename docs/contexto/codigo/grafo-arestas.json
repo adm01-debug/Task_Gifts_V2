@@ -2629,6 +2629,12 @@
    "src/services/demographicsService.ts",
    "src/services/loggingService.ts"
   ],
+  "src/components/profile/PerfilDeOutraPessoa.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/lib/levels.ts",
+   "src/services/profilesService.ts"
+  ],
   "src/components/profile/ProfileAchievements.tsx": [
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tooltip.tsx",
@@ -5206,8 +5212,10 @@
    "src/components/auth/TwoFactorSetup.tsx",
    "src/components/campaigns/MyCampaignBadgeCard.tsx",
    "src/components/mobile/MobilePageLayout.tsx",
+   "src/components/navigation/BackLink.tsx",
    "src/components/navigation/index.ts",
    "src/components/profile/MyDemographicValuesCard.tsx",
+   "src/components/profile/PerfilDeOutraPessoa.tsx",
    "src/components/profile/ProfileAchievements.tsx",
    "src/components/profile/ProfileActivityTimeline.tsx",
    "src/components/push/PushDeviceList.tsx",
@@ -5215,6 +5223,7 @@
    "src/components/security/PasskeysPanel.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
+   "src/contexts/BreadcrumbLabelContext.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useAvatar.ts",
    "src/hooks/useSEO.ts",

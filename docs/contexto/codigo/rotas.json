@@ -11816,6 +11816,7 @@
     "useScrollDirection",
     "useScrollHeader",
     "useScrollRestoration",
+    "useSearchParams",
     "useSetDepartmentManager",
     "useSetManager",
     "useShouldIndex",
@@ -15239,6 +15240,7 @@
     "useScrollDirection",
     "useScrollHeader",
     "useScrollRestoration",
+    "useSearchParams",
     "useSetDemographicOrder",
     "useSetManager",
     "useSetPreferNotAnswer",
@@ -15529,10 +15531,11 @@
     "dialog",
     "link",
     "presentation",
+    "progressbar",
     "status",
     "user"
    ],
-   "arquivos_puxados": 176
+   "arquivos_puxados": 177
   },
   {
    "protegida": true,

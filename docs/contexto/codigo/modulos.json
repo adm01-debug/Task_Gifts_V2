@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 18791,
+   "linhas": 18794,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2751,7 +2751,7 @@
    "modulo": "components/manager",
    "arquivos": 10,
    "testes": 0,
-   "linhas": 1853,
+   "linhas": 1879,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3490,13 +3490,13 @@
   },
   {
    "modulo": "components/profile",
-   "arquivos": 3,
+   "arquivos": 4,
    "testes": 0,
-   "linhas": 835,
+   "linhas": 934,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 3,
+   "componentes": 4,
    "hooks_locais": [
     "useAccessibility",
     "useAchievementNotification",
@@ -3528,6 +3528,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "competency-alerts",
     "detect-new-device"
    ],
    "tabelas": [
@@ -3539,6 +3540,7 @@
     "new_device_alerts",
     "notifications",
     "profiles",
+    "profiles_public",
     "trail_enrollments",
     "user_achievements",
     "user_demographic_values",
@@ -3546,7 +3548,12 @@
    ],
    "rpcs": [
     "add_coins",
-    "add_xp"
+    "add_xp",
+    "claim_seasonal_reward",
+    "complete_quest_assignment",
+    "get_my_profile_private",
+    "increment_quests_completed",
+    "increment_streak"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -3558,7 +3565,8 @@
    ],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "progressbar"
    ],
    "diretos": {
     "edges": [],
@@ -3575,6 +3583,7 @@
     "services"
    ],
    "pacotes_externos": [
+    "@tanstack/react-query",
     "date-fns",
     "framer-motion",
     "lucide-react",
@@ -7033,7 +7042,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25648,
+   "linhas": 25682,
    "itens_menu": [
     "Admin Loja",
     "Admin Quiz",
@@ -9082,7 +9091,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 208,
+   "testes": 210,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

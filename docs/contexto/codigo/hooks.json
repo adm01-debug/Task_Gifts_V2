@@ -558,12 +558,13 @@
     "useLayoutEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/navigation/BackLink.tsx",
     "src/components/navigation/GlobalBreadcrumbs.tsx",
     "src/hooks/useRouteTitle.ts",
+    "src/pages/Profile.tsx",
     "src/pages/SalesCampaignDetail.tsx",
     "src/pages/SeasonalEventDetail.tsx",
     "src/pages/TrailDetail.tsx",

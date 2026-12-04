@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "26b1c84e1920b9d49f163722b130abf89ea4192d",
+  "commit": "728a7218e94a1ecb9800d9f21a8008791a63ca4b",
   "branch": "main",
-  "data_commit": "2026-12-04T07:02:10-03:00",
+  "data_commit": "2026-12-04T07:02:15-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "728a721",
+    "data": "2026-12-04",
+    "assunto": "feat(busca): resultado leva ao usuario e a quest escolhidos (#363)"
+   },
    {
     "sha": "26b1c84",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "3f28943",
     "data": "2026-12-04",
     "assunto": "feat(navegacao): aba do painel admin e categoria da loja na URL (etapa 18) (#339)"
-   },
-   {
-    "sha": "8aa7a15",
-    "data": "2026-12-04",
-    "assunto": "fix(navegacao): Voltar das telas mobile respeita a origem (etapa 16) (#337)"
    }
   ],
-  "arquivos_mudados_7d": 378,
+  "arquivos_mudados_7d": 381,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -184,11 +184,11 @@
     "mudancas": 18
    },
    {
-    "pasta": "docs/estado/05-edge-functions.md",
-    "mudancas": 16
+    "pasta": "src/components/manager",
+    "mudancas": 17
    },
    {
-    "pasta": "src/components/manager",
+    "pasta": "docs/estado/05-edge-functions.md",
     "mudancas": 16
    },
    {
@@ -226,15 +226,15 @@
     "mudancas": 12
    },
    {
+    "arquivo": "src/pages/Profile.tsx",
+    "mudancas": 12
+   },
+   {
     "arquivo": "bun.lock",
     "mudancas": 11
    },
    {
     "arquivo": "src/pages/Auth.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/Profile.tsx",
     "mudancas": 11
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1753,
-  "arquivos_codigo": 1300,
-  "linhas_codigo": 250255,
+  "arquivos_total": 1756,
+  "arquivos_codigo": 1303,
+  "linhas_codigo": 250551,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 65,
   "modulos": 74,
-  "componentes": 542,
+  "componentes": 543,
   "hooks": 162,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 251,
+  "testes": 253,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 62
@@ -395,8 +395,8 @@
    "linhas": 402
   },
   "src/components": {
-   "arquivos": 477,
-   "linhas": 82086
+   "arquivos": 478,
+   "linhas": 82214
   },
   "src/constants": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25648
+   "linhas": 25682
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 208,
-   "linhas": 30761
+   "arquivos": 210,
+   "linhas": 30895
   },
   "src/tests": {
    "arquivos": 21,
