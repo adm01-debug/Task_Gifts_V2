@@ -115,7 +115,7 @@ export function SeasonalEventBanner() {
                  </div>
                  <div className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] animate-bounce" style={{ color: event.banner_color }}>
                    <Gift className="h-4 w-4" />
-                   <span className="drop-shadow-lg">LEGENDARY DROPS DETECTED</span>
+                   <span className="drop-shadow-lg">Drops lendários detectados</span>
                  </div>
                </div>
              </div>

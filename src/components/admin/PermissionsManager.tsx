@@ -72,7 +72,7 @@ export const PermissionsManager = () => {
               <CardHeader>
                 <CardTitle className="text-lg flex items-center gap-2">
                   <Settings className="h-5 w-5" />
-                  Permissões da Role
+                  Permissões do cargo de acesso
                 </CardTitle>
               </CardHeader>
               <CardContent>

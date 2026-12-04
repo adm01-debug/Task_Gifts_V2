@@ -39,13 +39,13 @@ export function AssignmentsTab({ userPositions, positions, profiles, onAssign, o
     <Card>
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle className="text-lg">Vínculos Usuário-Cargo</CardTitle>
+          <CardTitle className="text-lg">Vínculos usuário-Cargo</CardTitle>
           <Dialog open={isOpen} onOpenChange={setIsOpen}>
             <DialogTrigger asChild>
-              <Button><Plus className="h-4 w-4 mr-2" />Atribuir Cargo</Button>
+              <Button><Plus className="h-4 w-4 mr-2" />Atribuir cargo</Button>
             </DialogTrigger>
             <DialogContent>
-              <DialogHeader><DialogTitle>Atribuir Cargo a Usuário</DialogTitle></DialogHeader>
+              <DialogHeader><DialogTitle>Atribuir cargo a usuário</DialogTitle></DialogHeader>
               <div className="space-y-4">
                 <div>
                   <Label>Usuário *</Label>

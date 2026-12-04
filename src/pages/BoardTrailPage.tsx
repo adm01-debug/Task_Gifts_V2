@@ -89,16 +89,16 @@ export default function BoardTrailPage() {
 
   return (
     <PageShell
-      title="Trilha Tabuleiro"
+      title="Trilha tabuleiro"
       subtitle="Avance pelas casas, colecione bônus e chegue ao final da trilha."
       backFallback="/"
     >
       <SEOHead
-        title="Trilha Tabuleiro | Task Gifts"
+        title="Trilha tabuleiro | task gifts"
         description="Jogue a trilha em formato de tabuleiro e acumule moedas e XP."
       />
 
-      <SectionErrorBoundary sectionName="Trilha Tabuleiro">
+      <SectionErrorBoundary sectionName="Trilha tabuleiro">
         <div className="space-y-4">
           {hasRole("admin") && (
             <Button asChild variant="outline" size="sm">

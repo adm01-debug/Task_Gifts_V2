@@ -124,7 +124,7 @@ export function UsersManager() {
       await removeRole.mutateAsync(removeRoleConfirm);
       toast.success("Perfil de acesso removido");
       setRemoveRoleConfirm(null);
-    } catch { toast.error("Erro ao remover role"); }
+    } catch { toast.error("Não foi possível remover o cargo de acesso"); }
   }, [removeRoleConfirm, removeRole]);
 
   const handleAssignDepartment = useCallback(async () => {
@@ -167,9 +167,9 @@ export function UsersManager() {
               <Input placeholder="Buscar por nome ou email..." value={searchQuery} onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }} className="pl-10" />
             </div>
             <Select value={filterRole} onValueChange={(v) => { setFilterRole(v); setCurrentPage(1); }}>
-              <SelectTrigger className="w-[150px]"><Filter className="w-4 h-4 mr-2" /><SelectValue placeholder="Role" /></SelectTrigger>
+              <SelectTrigger className="w-[150px]"><Filter className="w-4 h-4 mr-2" /><SelectValue placeholder="Cargo de acesso" /></SelectTrigger>
               <SelectContent>
-                <AllSelectItem label="Todos os Roles" />
+                <AllSelectItem label="Todos os cargos de acesso" />
                 <SelectItem value="admin">Admin</SelectItem>
                 <SelectItem value="manager">Gestor</SelectItem>
                 <SelectItem value="employee">Colaborador</SelectItem>
@@ -178,7 +178,7 @@ export function UsersManager() {
             <Select value={filterDepartment} onValueChange={(v) => { setFilterDepartment(v); setCurrentPage(1); }}>
               <SelectTrigger className="w-[180px]"><Building2 className="w-4 h-4 mr-2" /><SelectValue placeholder="Departamento" /></SelectTrigger>
               <SelectContent>
-                <AllSelectItem label="Todos os Deptos" />
+                <AllSelectItem label="Todos os deptos" />
                 {departments?.map((dept) => (<SelectItem key={dept.id} value={dept.name}>{dept.name}</SelectItem>))}
               </SelectContent>
             </Select>

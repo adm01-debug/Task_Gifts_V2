@@ -88,12 +88,12 @@ export function QuestionFormDialog({
         <div className="space-y-4 py-4">
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Tipo de Quiz</Label>
+              <Label>Tipo de quiz</Label>
               <Select value={form.quiz_type} onValueChange={(v) => setForm({ ...form, quiz_type: v })}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="magic_cards"><span className="flex items-center gap-2"><Sparkles className="w-4 h-4 text-primary" />Cartas Mágicas</span></SelectItem>
-                  <SelectItem value="millionaire"><span className="flex items-center gap-2"><Trophy className="w-4 h-4 text-amber-500" />Show do Milhão</span></SelectItem>
+                  <SelectItem value="magic_cards"><span className="flex items-center gap-2"><Sparkles className="w-4 h-4 text-primary" />Cartas mágicas</span></SelectItem>
+                  <SelectItem value="millionaire"><span className="flex items-center gap-2"><Trophy className="w-4 h-4 text-amber-500" />Show do milhão</span></SelectItem>
                 </SelectContent>
               </Select>
             </div>

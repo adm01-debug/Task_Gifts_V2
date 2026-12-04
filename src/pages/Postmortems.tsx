@@ -163,7 +163,7 @@ function IncidentTimeline({
             className="h-7 text-xs gap-1 border-emerald-500/40 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10"
             onClick={onResolveNow}
             disabled={resolving}
-            title="Marca incident_resolved_at = agora e recalcula a duração"
+            title="Encerra o incidente agora e recalcula a duração"
           >
             <Check className="w-3.5 h-3.5" aria-hidden />
             {resolving ? "Resolvendo…" : "Marcar como resolvido agora"}
@@ -440,7 +440,7 @@ export default function Postmortems() {
     <div className="container mx-auto p-6 max-w-7xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <BackLink to="/admin/incident-metrics" label="Incident Metrics" />
+          <BackLink to="/admin/incident-metrics" label="Incident metrics" />
           <h1 className="text-3xl font-bold mt-1 flex items-center gap-2">
             <FileText className="w-7 h-7 text-primary" /> Postmortems
           </h1>
@@ -536,7 +536,7 @@ export default function Postmortems() {
                   : "border-border hover:bg-muted/50 text-muted-foreground"
               }`}
               aria-pressed={sortBySeverity}
-              title="Ordena Crítica → Alta → Média → Baixa → Sem severidade"
+              title="Ordena crítica → alta → média → baixa → sem severidade"
             >
               <span className="flex items-center gap-1.5">
                 <ArrowDownWideNarrow className="w-3.5 h-3.5" />
@@ -603,7 +603,7 @@ export default function Postmortems() {
                   : "border-border hover:bg-muted/50 text-muted-foreground"
               }`}
               aria-pressed={overdueOnly}
-              title="Mostra apenas postmortems com action items vencidos por SLA (due_date no passado)"
+              title="Mostra apenas postmortems com planos de ação vencidos por SLA"
             >
               <span className="flex items-center gap-1.5">
                 <AlertTriangle className={`w-3.5 h-3.5 ${overdueOnly ? "animate-pulse" : ""}`} />

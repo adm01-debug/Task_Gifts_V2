@@ -220,7 +220,7 @@ export function FlashSalesBanner({ onPurchase }: FlashSalesBannerProps) {
     <div className="space-y-3">
       <div className="flex items-center gap-2">
         <Flame className="w-5 h-5 text-orange-500" />
-        <h2 className="text-lg font-bold">Ofertas Relâmpago</h2>
+        <h2 className="text-lg font-bold">Ofertas relâmpago</h2>
         <Badge variant="destructive" className="animate-pulse">
           Por tempo limitado!
         </Badge>

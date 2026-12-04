@@ -41,7 +41,7 @@ export function TeamCertificationsPanel() {
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2">
             <Award className="w-5 h-5 text-primary" />
-            Certificações da Equipe
+            Certificações da equipe
           </CardTitle>
           
           {criticalMembers.length > 0 && (
@@ -64,7 +64,7 @@ export function TeamCertificationsPanel() {
             <div className="flex items-center justify-between mb-2">
               <span className="text-sm font-medium flex items-center gap-2">
                 <Shield className="w-4 h-4 text-primary" />
-                Conformidade Geral
+                Conformidade geral
               </span>
               <span className="text-2xl font-bold text-primary">{teamComplianceRate.toFixed(0)}%</span>
             </div>
@@ -129,7 +129,7 @@ export function TeamCertificationsPanel() {
           <div className="space-y-3">
             <h4 className="text-sm font-medium flex items-center gap-2 text-red-400">
               <TrendingDown className="w-4 h-4" />
-              Colaboradores em Não Conformidade
+              Colaboradores em não conformidade
             </h4>
             
             <div className="space-y-2">
@@ -188,7 +188,7 @@ export function TeamCertificationsPanel() {
           <div className="space-y-3">
             <h4 className="text-sm font-medium flex items-center gap-2 text-yellow-400">
               <Clock className="w-4 h-4" />
-              Próximas Renovações
+              Próximas renovações
             </h4>
             
             <div className="space-y-2">

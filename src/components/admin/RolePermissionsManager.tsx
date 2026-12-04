@@ -301,10 +301,10 @@ export function RolePermissionsManager() {
         <div>
           <h2 className="text-2xl font-bold flex items-center gap-2">
             <Shield className="h-6 w-6 text-primary" />
-            Gerenciador de Permissões
+            Gerenciador de permissões
           </h2>
           <p className="text-muted-foreground">
-            Configure permissões granulares para cada role do sistema
+            Configure permissões granulares para cada cargo de acesso do sistema
           </p>
         </div>
         {hasChanges && (
@@ -533,7 +533,7 @@ export function RolePermissionsManager() {
               Cancelar
             </Button>
             <Button variant="destructive" onClick={handleConfirmSwitch}>
-              Descartar e Mudar
+              Descartar e mudar
             </Button>
           </DialogFooter>
         </DialogContent>

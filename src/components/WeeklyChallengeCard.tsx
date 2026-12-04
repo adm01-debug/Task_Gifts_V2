@@ -88,7 +88,7 @@ export function WeeklyChallengeCard() {
         <CardHeader className="pb-2">
           <CardTitle className="text-lg flex items-center gap-2">
             <Swords className="h-5 w-5 text-muted-foreground" />
-            Desafio Semanal
+            Desafio semanal
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -128,7 +128,7 @@ export function WeeklyChallengeCard() {
                 <Swords className="h-6 w-6 text-primary" />
               </div>
               <div>
-                <CardTitle className="text-xs font-black uppercase tracking-widest leading-none mb-1">Weekly Duel</CardTitle>
+                <CardTitle className="text-xs font-black uppercase tracking-widest leading-none mb-1">Weekly duel</CardTitle>
                 <p className="text-[10px] text-muted-foreground font-black opacity-70 uppercase tracking-tighter italic">SECTOR_DOMINATION_PROTOCOL</p>
               </div>
             </div>
@@ -243,7 +243,7 @@ export function WeeklyChallengeCard() {
           <div className="space-y-4 bg-black/40 p-5 rounded-[2rem] border border-white/5">
             <div className="flex justify-between items-end">
               <div className="space-y-1">
-                <span className="text-[9px] font-black text-muted-foreground tracking-widest uppercase">Combat Dominance</span>
+                <span className="text-[9px] font-black text-muted-foreground tracking-widest uppercase">Combat dominance</span>
                 <div className="text-lg font-black text-white italic tracking-tighter">
                   {isTie ? "PROTOCOL_STALEMATE" : isWinning ? "DOMINATION_ACTIVE" : "SECTOR_RECOVERY_REQUIRED"}
                 </div>

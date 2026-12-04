@@ -1,5 +1,5 @@
 /**
- * Motor puro de odds da Roleta da Sorte.
+ * Motor puro de odds da Roleta da sorte.
  *
  * Espelha a lógica de sorteio da RPC `spin_lucky_wheel` (`SECURITY DEFINER`),
  * permitindo:

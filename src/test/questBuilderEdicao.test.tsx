@@ -6,7 +6,7 @@ import QuestBuilder from "@/pages/QuestBuilder";
 import { AccessibilityProvider } from "@/components/accessibility/AccessibilityProvider";
 
 /**
- * Etapa 8 do plano de UX: "Editar Quest" no QuestCard navega para
+ * Etapa 8 do plano de UX: "Editar quest" no QuestCard navega para
  * /quest-builder?edit=<id>, mas a pagina sempre criava uma quest nova.
  */
 

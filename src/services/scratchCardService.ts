@@ -36,7 +36,7 @@ export interface ScratchGrantResult {
 }
 
 /**
- * Camada de acesso da Raspadinha Digital.
+ * Camada de acesso da Raspadinha digital.
  * O sorteio e o crédito ocorrem exclusivamente em RPC SECURITY DEFINER no servidor —
  * o cliente apenas dispara e exibe o resultado já persistido.
  */

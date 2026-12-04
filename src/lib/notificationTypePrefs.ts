@@ -7,7 +7,7 @@
  * as preferências dos outros canais e dos outros módulos. Centralizamos aqui a
  * normalização e o merge para que a escrita seja sempre aditiva e idempotente.
  *
- * As RPCs `user_wants_push_notification` / `user_wants_in_app_notification` /
+ * As rPCs `user_wants_push_notification` / `user_wants_in_app_notification` /
  * `user_wants_email_notification` leem exatamente este formato:
  *   { "<tipo>": { "in_app": bool, "push": bool, "email": bool, "priority": string } }
  * Valores ausentes são tratados como `true` no banco (COALESCE), então só gravamos

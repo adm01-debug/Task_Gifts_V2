@@ -41,7 +41,7 @@ export function BasicInfoSection({
         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
           <Target className="h-5 w-5 text-primary" />
         </div>
-        <h2 className="text-lg font-semibold text-foreground">Informações Básicas</h2>
+        <h2 className="text-lg font-semibold text-foreground">Informações básicas</h2>
       </div>
       <div className="flex gap-4">
         <div>
@@ -51,7 +51,7 @@ export function BasicInfoSection({
         <div className="flex-1 space-y-4">
           <div>
             <Label htmlFor="title">Título da Quest *</Label>
-            <Input id="title" placeholder="Ex: Onboarding de Novos Colaboradores" value={title} onChange={(e) => setTitle(e.target.value)} className="mt-1" />
+            <Input id="title" placeholder="Ex: onboarding de Novos Colaboradores" value={title} onChange={(e) => setTitle(e.target.value)} className="mt-1" />
           </div>
         </div>
       </div>
@@ -113,7 +113,7 @@ export function AdvancedSection({
         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10">
           <Users className="h-5 w-5 text-accent" />
         </div>
-        <h2 className="text-lg font-semibold text-foreground">Configurações Avançadas</h2>
+        <h2 className="text-lg font-semibold text-foreground">Configurações avançadas</h2>
       </div>
       <div className="space-y-4">
         <div className="flex items-center justify-between rounded-lg bg-muted/50 p-4">
@@ -195,7 +195,7 @@ export function StepsSection({ steps, onStepsChange, totalXP }: StepsSectionProp
             <Sparkles className="h-5 w-5 text-purple-500" />
           </div>
           <div>
-            <h2 className="text-lg font-semibold text-foreground">Etapas da Trilha</h2>
+            <h2 className="text-lg font-semibold text-foreground">Etapas da trilha</h2>
             <p className="text-sm text-muted-foreground">Total: {totalXP} XP</p>
           </div>
         </div>

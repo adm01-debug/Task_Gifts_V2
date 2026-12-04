@@ -81,22 +81,22 @@ export function QuestCard({ quest, index, onViewStats, onArchive, onActivate, on
                   <DropdownMenuContent align="end">
                     <DropdownMenuItem onClick={() => onViewStats(quest)}>
                       <BarChart2 className="mr-2 h-4 w-4" />
-                      Ver Estatísticas
+                      Ver estatísticas
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => navigate(`/quest-builder?edit=${quest.id}`)}>
                       <Edit3 className="mr-2 h-4 w-4" />
-                      Editar Quest
+                      Editar quest
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     {quest.status === "active" ? (
                       <DropdownMenuItem onClick={() => onArchive(quest)}>
                         <Pause className="mr-2 h-4 w-4" />
-                        Pausar / Arquivar
+                        Pausar / arquivar
                       </DropdownMenuItem>
                     ) : quest.status === "draft" || quest.status === "archived" ? (
                       <DropdownMenuItem onClick={() => onActivate(quest)}>
                         <Play className="mr-2 h-4 w-4" />
-                        Ativar Quest
+                        Ativar quest
                       </DropdownMenuItem>
                     ) : null}
                     <DropdownMenuSeparator />
@@ -105,7 +105,7 @@ export function QuestCard({ quest, index, onViewStats, onArchive, onActivate, on
                       className="text-destructive focus:text-destructive"
                     >
                       <Trash2 className="mr-2 h-4 w-4" />
-                      Excluir Quest
+                      Excluir quest
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>

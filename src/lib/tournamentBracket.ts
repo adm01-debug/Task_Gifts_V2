@@ -1,5 +1,5 @@
 /**
- * Motor puro do Torneio Mata-Mata (single elimination).
+ * Motor puro do Torneio mata-Mata (single elimination).
  *
  * IMPORTANTE: a fonte de verdade das partidas e do crédito de recompensas é o
  * banco (RPCs SECURITY DEFINER). Este módulo é um espelho determinístico usado

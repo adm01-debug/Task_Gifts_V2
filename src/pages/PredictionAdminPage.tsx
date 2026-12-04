@@ -79,16 +79,16 @@ export default function PredictionAdminPage() {
   return (
     <>
       <SEOHead
-        title="Governança do Mercado de Previsões | Task Gifts"
+        title="Governança do mercado de previsões | task gifts"
         description="Crie, publique, trave e apure mercados de previsão com trilha auditável."
       />
       <PageShell
-        title="Governança de Previsões"
+        title="Governança de previsões"
         subtitle="Criação, publicação, travamento e apuração com trilha auditável completa."
         icon={<ShieldCheck className="h-5 w-5" />}
         backFallback="/previsoes"
       >
-        <SectionErrorBoundary sectionName="Governança de Previsões">
+        <SectionErrorBoundary sectionName="Governança de previsões">
           {isLoading ? (
             <div className="space-y-3">
               {Array.from({ length: 5 }).map((_, index) => (

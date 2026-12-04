@@ -75,7 +75,7 @@ export function SuccessionPlanDetails({ plan, getReadinessColor, getReadinessLab
             <Card className="border-dashed border-2">
               <CardContent className="p-8 text-center">
                 <AlertTriangle className="h-12 w-12 text-yellow-500 mx-auto mb-3" />
-                <h5 className="font-semibold text-lg mb-2">Sem Candidatos Identificados</h5>
+                <h5 className="font-semibold text-lg mb-2">Sem candidatos identificados</h5>
                 <p className="text-muted-foreground">
                   Nenhum colaborador foi identificado como potencial sucessor para esta posição.
                 </p>
@@ -161,7 +161,7 @@ function CandidateCard({
             </div>
             <div className="mb-3">
               <div className="flex justify-between text-sm mb-1">
-                <span>Score de Compatibilidade</span>
+                <span>Score de compatibilidade</span>
                 <span className="font-semibold">{candidate.matchScore}%</span>
               </div>
               <Progress value={candidate.matchScore} className="h-2" />
@@ -182,7 +182,7 @@ function CandidateCard({
             </div>
             {candidate.gaps.length > 0 && (
               <div className="mt-3">
-                <p className="text-xs text-muted-foreground mb-1">Gaps de Desenvolvimento:</p>
+                <p className="text-xs text-muted-foreground mb-1">Gaps de desenvolvimento:</p>
                 <div className="flex flex-wrap gap-1">
                   {candidate.gaps.map((gap, index) => (
                     <Badge key={index} variant="outline" className="text-xs">{gap}</Badge>
@@ -192,7 +192,7 @@ function CandidateCard({
             )}
             {candidate.strengths.length > 0 && (
               <div className="mt-3">
-                <p className="text-xs text-muted-foreground mb-1">Pontos Fortes:</p>
+                <p className="text-xs text-muted-foreground mb-1">Pontos fortes:</p>
                 <div className="flex flex-wrap gap-1">
                   {candidate.strengths.map((strength, index) => (
                     <Badge key={index} variant="secondary" className="text-xs bg-green-500/10 text-green-600">{strength}</Badge>

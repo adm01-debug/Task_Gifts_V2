@@ -42,9 +42,9 @@ describe("titulo unico por pagina", () => {
 
   it("as telas do aceite nao repetem o titulo no corpo", () => {
     const ler = (p: string) => readFileSync(join(raiz, "src", "pages", p), "utf8");
-    expect(ler("AdminPanel.tsx")).not.toContain("Painel Administrativo</h1>");
-    expect(ler("ManagerDashboard.tsx")).not.toContain("Dashboard do Gestor</h1>");
-    expect(ler("Attendance.tsx")).not.toContain("Controle de Ponto</h1>");
+    expect(ler("AdminPanel.tsx")).not.toContain("Painel administrativo</h1>");
+    expect(ler("ManagerDashboard.tsx")).not.toContain("Dashboard do gestor</h1>");
+    expect(ler("Attendance.tsx")).not.toContain("Controle de ponto</h1>");
   });
 
   it("paginas com MobilePageLayout nao empilham o header do shell", () => {

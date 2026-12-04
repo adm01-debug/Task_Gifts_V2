@@ -148,7 +148,7 @@ export function ReauthProvider({ children }: ReauthProviderProps) {
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Shield className="w-5 h-5 text-primary" />
-              Confirmação de Segurança
+              Confirmação de segurança
             </DialogTitle>
             <DialogDescription>
               Para {action}, confirme sua identidade.

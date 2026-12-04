@@ -58,7 +58,7 @@ describe('ProtectedRoute', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText('Acesso Negado')).toBeInTheDocument();
+    expect(screen.getByText('Acesso negado')).toBeInTheDocument();
     expect(screen.queryByTestId('protected-content')).not.toBeInTheDocument();
   });
 });

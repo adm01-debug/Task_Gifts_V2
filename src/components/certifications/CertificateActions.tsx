@@ -44,7 +44,7 @@ export function CertificateActions({ userCert }: CertificateActionsProps) {
       logger.error("Falha ao gerar PDF do certificado", "CertificateActions", err);
       toast({
         title: "Não foi possível gerar o PDF",
-        description: "Tente novamente em instantes.",
+        description: "Tentar novamente em instantes.",
         variant: "destructive",
       });
     } finally {

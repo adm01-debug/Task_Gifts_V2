@@ -21,7 +21,7 @@ const CHALLENGE_TEMPLATES: Omit<AutoChallenge, "id" | "current" | "expires_at" |
   // Feedback challenges
   {
     type: "feedback",
-    title: "Semana do Feedback",
+    title: "Semana do feedback",
     description: "Envie 3 feedbacks construtivos para colegas",
     icon: "💬",
     target: 3,
@@ -31,7 +31,7 @@ const CHALLENGE_TEMPLATES: Omit<AutoChallenge, "id" | "current" | "expires_at" |
   },
   {
     type: "feedback",
-    title: "Mestre do Feedback",
+    title: "Mestre do feedback",
     description: "Envie 5 feedbacks para diferentes pessoas",
     icon: "🎯",
     target: 5,
@@ -43,7 +43,7 @@ const CHALLENGE_TEMPLATES: Omit<AutoChallenge, "id" | "current" | "expires_at" |
   // Learning challenges
   {
     type: "learning",
-    title: "Aprendiz Dedicado",
+    title: "Aprendiz dedicado",
     description: "Complete 2 módulos de trilhas de aprendizado",
     icon: "📚",
     target: 2,
@@ -53,7 +53,7 @@ const CHALLENGE_TEMPLATES: Omit<AutoChallenge, "id" | "current" | "expires_at" |
   },
   {
     type: "learning",
-    title: "Maratona do Conhecimento",
+    title: "Maratona do conhecimento",
     description: "Complete 5 módulos de trilhas",
     icon: "🧠",
     target: 5,
@@ -65,7 +65,7 @@ const CHALLENGE_TEMPLATES: Omit<AutoChallenge, "id" | "current" | "expires_at" |
   // Check-in challenges
   {
     type: "checkin",
-    title: "Presente & Pontual",
+    title: "Presente & pontual",
     description: "Faça check-in pontual 5 dias seguidos",
     icon: "⏰",
     target: 5,
@@ -87,7 +87,7 @@ const CHALLENGE_TEMPLATES: Omit<AutoChallenge, "id" | "current" | "expires_at" |
   },
   {
     type: "kudos",
-    title: "Embaixador da Gratidão",
+    title: "Embaixador da gratidão",
     description: "Dê 7 kudos durante a semana",
     icon: "🌟",
     target: 7,
@@ -99,7 +99,7 @@ const CHALLENGE_TEMPLATES: Omit<AutoChallenge, "id" | "current" | "expires_at" |
   // Goal challenges
   {
     type: "goal",
-    title: "Foco nos Resultados",
+    title: "Foco nos resultados",
     description: "Atualize o progresso de 2 OKRs",
     icon: "🎯",
     target: 2,
@@ -111,7 +111,7 @@ const CHALLENGE_TEMPLATES: Omit<AutoChallenge, "id" | "current" | "expires_at" |
   // Streak challenges
   {
     type: "streak",
-    title: "Fogo Ardente",
+    title: "Fogo ardente",
     description: "Mantenha um streak de 7 dias",
     icon: "🔥",
     target: 7,
@@ -123,7 +123,7 @@ const CHALLENGE_TEMPLATES: Omit<AutoChallenge, "id" | "current" | "expires_at" |
   // PDI challenges
   {
     type: "pdi",
-    title: "Desenvolvedor Pessoal",
+    title: "Desenvolvedor pessoal",
     description: "Complete 1 ação do seu PDI",
     icon: "📈",
     target: 1,

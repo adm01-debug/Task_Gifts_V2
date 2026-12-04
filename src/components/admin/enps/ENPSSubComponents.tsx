@@ -93,14 +93,14 @@ export function CreateSurveyForm({
   return (
     <>
       <DialogHeader>
-        <DialogTitle>Nova Pesquisa eNPS</DialogTitle>
+        <DialogTitle>Nova pesquisa eNPS</DialogTitle>
         <DialogDescription>Crie uma pesquisa para medir a satisfação</DialogDescription>
       </DialogHeader>
 
       <form onSubmit={handleSubmit} className="space-y-4 mt-4">
         <div className="space-y-2">
           <Label>Título</Label>
-          <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="ex: Pesquisa de Satisfação Q1 2024" />
+          <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="ex: pesquisa de Satisfação Q1 2024" />
         </div>
         <div className="space-y-2">
           <Label>Descrição (opcional)</Label>
@@ -119,7 +119,7 @@ export function CreateSurveyForm({
           </Select>
         </div>
         <div className="space-y-2">
-          <Label>Data de Encerramento</Label>
+          <Label>Data de encerramento</Label>
           <Input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
         </div>
         <div className="space-y-2">
@@ -127,13 +127,13 @@ export function CreateSurveyForm({
           <Input value={followUpQuestion} onChange={(e) => setFollowUpQuestion(e.target.value)} placeholder="O que podemos melhorar?" />
         </div>
         <div className="flex items-center justify-between">
-          <Label>Respostas Anônimas</Label>
+          <Label>Respostas anônimas</Label>
           <Switch checked={isAnonymous} onCheckedChange={setIsAnonymous} />
         </div>
         <div className="flex justify-end gap-3 pt-4">
           <Button type="button" variant="outline" onClick={onClose}>Cancelar</Button>
           <Button type="submit" disabled={!title || createSurvey.isPending}>
-            {createSurvey.isPending ? "Criando…" : "Criar Pesquisa"}
+            {createSurvey.isPending ? "Criando…" : "Criar pesquisa"}
           </Button>
         </div>
       </form>
@@ -213,7 +213,7 @@ export function SurveyResultsCard({ surveyId }: { surveyId: string }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-lg">Distribuição de Respostas</CardTitle>
+        <CardTitle className="text-lg">Distribuição de respostas</CardTitle>
         <CardDescription>Última pesquisa - {stats.total} respostas</CardDescription>
       </CardHeader>
       <CardContent>
@@ -276,7 +276,7 @@ export function SurveyDetailView({ surveyId }: { surveyId: string }) {
   return (
     <>
       <DialogHeader>
-        <DialogTitle>Detalhes da Pesquisa</DialogTitle>
+        <DialogTitle>Detalhes da pesquisa</DialogTitle>
         <DialogDescription>Resultados e respostas detalhadas</DialogDescription>
       </DialogHeader>
       <div className="mt-4 space-y-6">

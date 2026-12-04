@@ -101,12 +101,12 @@ export default function CardAlbumPage() {
 
   return (
     <PageShell
-      title="Álbum de Cartas"
+      title="Álbum de cartas"
       subtitle="Colecione, complete o álbum e troque repetidas com os colegas."
       icon={<Layers className="h-5 w-5" />}
     >
       <SEOHead
-        title="Álbum de Cartas | Task Gifts"
+        title="Álbum de cartas | task gifts"
         description="Colecione cartas por raridade, abra pacotes e troque repetidas com colegas."
       />
 

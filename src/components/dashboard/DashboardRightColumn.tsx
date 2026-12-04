@@ -71,7 +71,7 @@ export const DashboardRightColumn = memo(function DashboardRightColumn() {
 
       {/* Weekly Challenge - Above the fold priority */}
       <StaggeredItemRight>
-        <SectionErrorBoundary sectionName="Desafio Semanal">
+        <SectionErrorBoundary sectionName="Desafio semanal">
           <WeeklyChallengeCard />
         </SectionErrorBoundary>
       </StaggeredItemRight>
@@ -118,7 +118,7 @@ export const DashboardRightColumn = memo(function DashboardRightColumn() {
       {/* Weekly Performance - Can be lazy */}
       <StaggeredItemRight>
         <LazyWidget fallbackHeight="200px" variant="chart">
-          <SectionErrorBoundary sectionName="Comparativo Semanal">
+          <SectionErrorBoundary sectionName="Comparativo semanal">
             <WeeklyPerformanceComparison />
           </SectionErrorBoundary>
         </LazyWidget>

@@ -158,7 +158,7 @@ const Auth = () => {
     if (view === "login") {
       const lockoutStatus = await checkLockout();
       if (lockoutStatus?.is_locked) {
-        toast.error(`Conta bloqueada. Tente em ${Math.ceil(lockoutStatus.remaining_seconds / 60)} min.`);
+        toast.error(`Conta bloqueada. tente em ${Math.ceil(lockoutStatus.remaining_seconds / 60)} min.`);
         return;
       }
     }
@@ -213,13 +213,13 @@ const Auth = () => {
         if (error) {
           toast.error(getErrorMessage(error));
         } else {
-          toast.success("Conta criada! Vamos jogar! 🚀");
+          toast.success("Conta criada! vamos jogar! 🚀");
           navigate(destinoPosLogin(window.location.search), { replace: true });
         }
       }
     } catch (err: unknown) {
       logger.apiError('Auth submit', err, 'Auth');
-      toast.error("Algo deu errado. Tente novamente.");
+      toast.error("Algo deu errado. tentar novamente.");
     } finally {
       setLoading(false);
     }

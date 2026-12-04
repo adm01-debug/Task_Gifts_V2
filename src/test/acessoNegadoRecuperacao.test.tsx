@@ -39,7 +39,7 @@ function montar(exigencia: "admin" | "permission" | "level", entradas: string[] 
 describe("acesso negado", () => {
   it("diz qual papel a rota exige", () => {
     montar("admin");
-    expect(screen.getByText("Acesso Negado")).toBeInTheDocument();
+    expect(screen.getByText("Acesso negado")).toBeInTheDocument();
     expect(screen.getByText(/Requer administrador/i)).toBeInTheDocument();
     expect(screen.queryByTestId("conteudo")).toBeNull();
   });

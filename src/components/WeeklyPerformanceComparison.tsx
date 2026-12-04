@@ -224,7 +224,7 @@ export function WeeklyPerformanceComparison() {
 
   const metrics = [
     {
-      label: "XP Ganho",
+      label: "XP ganho",
       icon: Zap,
       current: currentWeek.xpGained,
       previous: previousWeek.xpGained,
@@ -242,7 +242,7 @@ export function WeeklyPerformanceComparison() {
       iconColor: "text-blue-500"
     },
     {
-      label: "Kudos Dados",
+      label: "Kudos dados",
       icon: Award,
       current: currentWeek.kudosGiven,
       previous: previousWeek.kudosGiven,
@@ -251,7 +251,7 @@ export function WeeklyPerformanceComparison() {
       iconColor: "text-pink-500"
     },
     {
-      label: "Kudos Recebidos",
+      label: "Kudos recebidos",
       icon: Users,
       current: currentWeek.kudosReceived,
       previous: previousWeek.kudosReceived,
@@ -260,7 +260,7 @@ export function WeeklyPerformanceComparison() {
       iconColor: "text-purple-500"
     },
     {
-      label: "Max Combo",
+      label: "Max combo",
       icon: Flame,
       current: currentWeek.maxComboMultiplier,
       previous: previousWeek.maxComboMultiplier,
@@ -269,7 +269,7 @@ export function WeeklyPerformanceComparison() {
       iconColor: "text-orange-500"
     },
     {
-      label: "Dias Pontuais",
+      label: "Dias pontuais",
       icon: TrendingUp,
       current: currentWeek.punctualDays,
       previous: previousWeek.punctualDays,
@@ -307,7 +307,7 @@ export function WeeklyPerformanceComparison() {
           <div>
             <CardTitle className="text-lg flex items-center gap-2">
               <TrendingUp className="w-5 h-5 text-primary" />
-              Comparativo Semanal
+              Comparativo semanal
             </CardTitle>
             <p className="text-xs text-muted-foreground mt-1">
               {format(currentWeekStart, "dd MMM", { locale: ptBR })} - {format(currentWeekEnd, "dd MMM", { locale: ptBR })} vs semana anterior

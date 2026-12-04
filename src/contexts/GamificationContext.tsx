@@ -126,7 +126,7 @@ export function GamificationProvider({ children }: GamificationProviderProps) {
     <GamificationContext.Provider value={value}>
       {children}
       
-      {/* Level Up Celebration Modal */}
+      {/* Level up Celebration Modal */}
       <LevelUpCelebration
         isOpen={levelUpState.isOpen}
         onClose={closeLevelUp}

@@ -137,7 +137,7 @@ export function DepartmentWarConfigDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-3xl">
         <DialogHeader>
-          <DialogTitle>Nova Guerra de Departamentos</DialogTitle>
+          <DialogTitle>Nova guerra de departamentos</DialogTitle>
           <DialogDescription>
             Configure a disputa. O custo máximo é projetado em tempo real antes de salvar.
           </DialogDescription>
@@ -153,7 +153,7 @@ export function DepartmentWarConfigDialog({
                   id="war-title"
                   value={draft.title}
                   maxLength={120}
-                  placeholder="Ex.: Guerra de Outubro"
+                  placeholder="Ex.: guerra de Outubro"
                   onChange={(e) => patch({ title: e.target.value })}
                 />
               </div>

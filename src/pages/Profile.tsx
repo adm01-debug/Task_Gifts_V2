@@ -181,8 +181,8 @@ const Profile = () => {
   }
 
   const stats = [
-    { icon: Zap, label: "XP Total", value: formatNumber(profile?.xp) || "0", color: "success" },
-    { icon: Flame, label: "Streak Atual", value: `${profile?.streak || 0} dias`, color: "primary" },
+    { icon: Zap, label: "XP total", value: formatNumber(profile?.xp) || "0", color: "success" },
+    { icon: Flame, label: "Streak atual", value: `${profile?.streak || 0} dias`, color: "primary" },
     { icon: Star, label: "Coins", value: formatNumber(profile?.coins) || "0", color: "warning" },
     { icon: Target, label: "Quests", value: formatNumber(profile?.quests_completed) || "0", color: "secondary" },
   ];
@@ -204,7 +204,7 @@ const Profile = () => {
    return (
      <PageShell title="Perfil" hideHeader>
        <MobilePageLayout
-         title="Meu Perfil"
+         title="Meu perfil"
          icon={User}
          headerActions={
            <Button
@@ -265,7 +265,7 @@ const Profile = () => {
               </div>
               <div className="text-center">
                 <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-streak/20 to-streak/5 border border-streak/30 flex flex-col items-center justify-center glow-primary"><Flame className="w-6 h-6 text-streak streak-fire mb-1" /><span className="text-lg font-bold text-streak">{profile?.best_streak || 0}</span></div>
-                <p className="text-xs text-muted-foreground mt-2">Melhor Streak</p>
+                <p className="text-xs text-muted-foreground mt-2">Melhor streak</p>
               </div>
             </div>
           </div>

@@ -1,5 +1,5 @@
 /**
- * Validação pura da autoria de procedimentos do jogo "Ordene a Sequência".
+ * Validação pura da autoria de procedimentos do jogo "Ordene a sequência".
  *
  * A fonte de verdade continua sendo a RPC `save_sequence_procedure`
  * (SECURITY DEFINER, transacional). Aqui espelhamos exatamente as mesmas

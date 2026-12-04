@@ -135,7 +135,7 @@ export function UserRow({
               <Shield className="w-4 h-4 mr-2" />Atribuir perfil de acesso
             </DropdownMenuItem>
             <DropdownMenuItem onClick={() => onAssignDept(user.id)}>
-              <Building2 className="w-4 h-4 mr-2" />Adicionar a Depto
+              <Building2 className="w-4 h-4 mr-2" />Adicionar a depto
             </DropdownMenuItem>
             {userRoles.length > 0 && (
               <>
@@ -151,7 +151,7 @@ export function UserRow({
             {userDepts.length > 0 && (
               <>
                 <DropdownMenuSeparator />
-                <DropdownMenuLabel className="text-xs text-muted-foreground">Remover de Depto</DropdownMenuLabel>
+                <DropdownMenuLabel className="text-xs text-muted-foreground">Remover de depto</DropdownMenuLabel>
                 {userDepts.map((dept) => (
                   <DropdownMenuItem key={dept.id} onClick={() => onRemoveDeptMember(dept.id)} className="text-destructive" disabled={removingDeptMemberId === dept.id}>
                     {removingDeptMemberId === dept.id ? (

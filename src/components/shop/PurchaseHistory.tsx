@@ -16,7 +16,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 
 const statusConfig = {
    pending: { label: "PENDENTE", color: "bg-amber-500/20 text-amber-500 border-amber-500/20", icon: Clock },
-   awaiting_second_approval: { label: "AGUARDANDO 2ª APROVAÇÃO", color: "bg-amber-500/20 text-amber-500 border-amber-500/20", icon: Clock },
+   awaiting_second_approval: { label: "Aguardando 2ª aprovação", color: "bg-amber-500/20 text-amber-500 border-amber-500/20", icon: Clock },
    approved: { label: "APROVADO", color: "bg-blue-500/20 text-blue-500 border-blue-500/20", icon: CheckCircle2 },
    rejected: { label: "REJEITADO", color: "bg-red-500/20 text-red-500 border-red-500/20", icon: AlertCircle },
    delivered: { label: "ENTREGUE", color: "bg-emerald-500/20 text-emerald-500 border-emerald-500/20", icon: Package },
@@ -55,7 +55,7 @@ export function PurchaseHistory() {
             <AlertCircle className="w-10 h-10 text-muted-foreground/40" />
           </div>
           <div className="space-y-2">
-            <h3 className="text-xl font-black uppercase tracking-tight italic">Falha ao Carregar o Histórico</h3>
+            <h3 className="text-xl font-black uppercase tracking-tight italic">Falha ao carregar o histórico</h3>
             <p className="text-sm text-muted-foreground max-w-sm mx-auto">
               Não foi possível recuperar seus resgates agora. Eles continuam salvos — tente de novo.
             </p>
@@ -89,7 +89,7 @@ export function PurchaseHistory() {
        <div className="relative">
          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
          <Input 
-           placeholder="PESQUISAR NOS ARQUIVOS DE AQUISIÇÃO..."
+           placeholder="Pesquisar no histórico de resgates…"
            className="h-14 pl-12 bg-zinc-900/50 border-white/5 rounded-2xl font-black text-[10px] tracking-widest uppercase focus:ring-primary/20 transition-all"
            value={searchTerm}
            onChange={(e) => setSearchTerm(e.target.value)}

@@ -66,7 +66,7 @@ export function AdminAlertsPanel() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <AlertTriangle className="h-5 w-5 text-primary" />
-          <h3 className="font-semibold">Alertas Automáticos</h3>
+          <h3 className="font-semibold">Alertas automáticos</h3>
           <Badge variant="secondary">{alertsList.length}</Badge>
         </div>
         <Button

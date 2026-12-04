@@ -210,7 +210,7 @@ export function PWAInstallPrompt() {
                       ) : (
                         <>
                           <Download className="w-4 h-4" />
-                          Instalar App
+                          Instalar app
                         </>
                       )}
                     </Button>

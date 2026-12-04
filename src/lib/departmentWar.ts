@@ -1,5 +1,5 @@
 /**
- * Motor puro da "Guerra de Departamentos".
+ * Motor puro da "Guerra de departamentos".
  *
  * IMPORTANTE: a fonte de verdade das contribuicoes e do credito de moedas/XP e
  * o banco (RPCs SECURITY DEFINER com advisory lock e idempotencia). Este modulo

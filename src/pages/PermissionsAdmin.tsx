@@ -45,8 +45,8 @@ export default function PermissionsAdmin() {
 
    return (
      <PageShell
-       title="Gestão de Permissões"
-       subtitle="Controle de acesso e roles do sistema"
+       title="Gestão de permissões"
+       subtitle="Cargos de acesso e permissões do sistema"
        icon={<Shield className="h-6 w-6" />}
        backFallback="/admin"
      >
@@ -133,7 +133,7 @@ export default function PermissionsAdmin() {
             <div className="flex items-start gap-3">
               <Info className="h-5 w-5 text-primary mt-0.5" />
               <div className="space-y-1">
-                <p className="font-medium">Sistema de Permissões Granulares</p>
+                <p className="font-medium">Sistema de permissões granulares</p>
                 <p className="text-sm text-muted-foreground">
                   As permissões são organizadas por módulos e podem ser atribuídas individualmente a cada role.
                   Usuários herdam todas as permissões das roles que possuem.
@@ -152,7 +152,7 @@ export default function PermissionsAdmin() {
             </TabsTrigger>
             <TabsTrigger value="all" className="flex items-center gap-2">
               <Lock className="h-4 w-4" />
-              Todas Permissões
+              Todas permissões
             </TabsTrigger>
           </TabsList>
 

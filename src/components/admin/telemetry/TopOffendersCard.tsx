@@ -14,7 +14,7 @@ export function TopOffendersCard({ topOffenders }: TopOffendersCardProps) {
       <CardHeader className="pb-3">
         <CardTitle className="text-base flex items-center gap-2">
           <Database className="h-4 w-4" />
-          Tabelas Mais Problemáticas
+          Tabelas mais problemáticas
         </CardTitle>
       </CardHeader>
       <CardContent>

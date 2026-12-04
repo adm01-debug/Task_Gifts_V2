@@ -190,7 +190,7 @@ function Index() {
            </SectionWrapper>
  
            {/* Quick Actions */}
-           <SectionWrapper sectionName="Ações Rápidas">
+           <SectionWrapper sectionName="Ações rápidas">
              <section className="flex flex-wrap items-center gap-2 md:gap-4" aria-label="Ações rápidas">
                <QuickActions />
              </section>

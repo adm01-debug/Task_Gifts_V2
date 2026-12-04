@@ -38,7 +38,7 @@ export function MetricsCharts({
           <Card className="border-border/50">
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center gap-2 text-base">
-                <TrendingUp className="w-4 h-4 text-primary" />Crescimento de Usuários
+                <TrendingUp className="w-4 h-4 text-primary" />Crescimento de usuários
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -96,7 +96,7 @@ export function MetricsCharts({
           <Card className="border-border/50">
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center gap-2 text-base">
-                <Target className="w-4 h-4 text-primary" />Distribuição por Departamento
+                <Target className="w-4 h-4 text-primary" />Distribuição por departamento
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -125,7 +125,7 @@ export function MetricsCharts({
           <Card className="border-border/50">
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center gap-2 text-base">
-                <Award className="w-4 h-4 text-primary" />Distribuição por Nível
+                <Award className="w-4 h-4 text-primary" />Distribuição por nível
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -152,7 +152,7 @@ export function MetricsCharts({
           <Card className="border-border/50">
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center gap-2 text-base">
-                <Flame className="w-4 h-4 text-primary" />Atividade de Quiz
+                <Flame className="w-4 h-4 text-primary" />Atividade de quiz
               </CardTitle>
             </CardHeader>
             <CardContent>

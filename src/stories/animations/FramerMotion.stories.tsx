@@ -190,7 +190,7 @@ export const XPGainAnimation: StoryObj = {
     return (
       <Card className="w-full max-w-2xl">
         <CardHeader>
-          <CardTitle>Animação de XP Ganho</CardTitle>
+          <CardTitle>Animação de XP ganho</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="relative h-32 bg-muted/50 rounded-lg flex items-center justify-center">
@@ -255,7 +255,7 @@ export const AchievementUnlock: StoryObj = {
                   transition={{ delay: 0.5 }}
                   className="absolute bottom-6 text-center"
                 >
-                  <p className="text-lg font-bold">Conquista Desbloqueada!</p>
+                  <p className="text-lg font-bold">Conquista desbloqueada!</p>
                   <p className="text-sm text-muted-foreground">Primeiro Login</p>
                 </motion.div>
 

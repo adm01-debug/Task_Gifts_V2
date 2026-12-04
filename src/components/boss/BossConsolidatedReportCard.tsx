@@ -42,7 +42,7 @@ export interface BossConsolidatedReportCardProps {
 }
 
 /**
- * Relatório único com Hall da Fama, tendência, comparativo e metas — todos
+ * Relatório único com Hall da fama, tendência, comparativo e metas — todos
  * sob o MESMO conjunto de filtros, exportável em CSV e PDF.
  */
 export function BossConsolidatedReportCard({
@@ -176,7 +176,7 @@ export function BossConsolidatedReportCard({
             <div className="space-y-2 text-sm">
               <p className="font-medium">Seções incluídas</p>
               <ul className="space-y-1 text-muted-foreground">
-                <li>1. Resumo do Hall da Fama — {history.concluded} batalha(s)</li>
+                <li>1. Resumo do Hall da fama — {history.concluded} batalha(s)</li>
                 <li>2. Tendência mensal — {report.trend.points.length} mês(es)</li>
                 <li>3. Comparativo entre departamentos — {comparison.rows.length} área(s)</li>
                 <li>4. Metas de aproveitamento — meta de {pct(meta.target)}%</li>

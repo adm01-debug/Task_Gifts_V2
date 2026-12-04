@@ -1,5 +1,5 @@
 /**
- * Motor puro de governança do Mercado de Previsões.
+ * Motor puro de governança do Mercado de previsões.
  *
  * Espelha no cliente as regras que o servidor aplica nas RPCs
  * (`create_prediction_market`, `lock_prediction_market`,

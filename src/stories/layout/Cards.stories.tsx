@@ -142,7 +142,7 @@ export const StatsCard: StoryObj = {
         <CardContent className="pt-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-muted-foreground">XP Total</p>
+              <p className="text-sm text-muted-foreground">XP total</p>
               <p className="text-3xl font-bold text-xp">12,450</p>
               <p className="text-xs text-xp/80 mt-1">+350 esta semana</p>
             </div>
@@ -214,7 +214,7 @@ export const SocialCard: StoryObj = {
             <Trophy className="w-5 h-5 text-white" />
           </div>
           <div>
-            <p className="font-medium text-sm">Conquista Desbloqueada</p>
+            <p className="font-medium text-sm">Conquista desbloqueada</p>
             <p className="text-xs text-muted-foreground">Líder Nato</p>
           </div>
         </div>

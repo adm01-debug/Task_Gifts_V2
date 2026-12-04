@@ -5,7 +5,7 @@ import { BackLink } from "@/components/navigation/BackLink";
 
 /**
  * Etapa 11: pagina filha nomeia o destino no Voltar (/loja/admin ->
- * "Voltar para Loja"; /quest-builder -> "Voltar para Painel Gestor"),
+ * "Voltar para Loja"; /quest-builder -> "Voltar para Painel gestor"),
  * com o mesmo texto no aria-label (WCAG 2.5.3).
  */
 
@@ -31,12 +31,12 @@ describe("Voltar com destino", () => {
 
   it("nomeia o pai em /quest-builder", () => {
     montar("/quest-builder");
-    expect(screen.getByRole("link", { name: "Voltar para Painel Gestor" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Voltar para Painel gestor" })).toBeTruthy();
   });
 
   it("respeita o destino explicito da pagina mantendo o nome", () => {
     montar("/audit");
-    expect(screen.getByRole("link", { name: "Voltar para Painel Admin" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Voltar para Painel admin" })).toBeTruthy();
   });
 
   it("nomeia o nivel anterior em rota dinamica", () => {

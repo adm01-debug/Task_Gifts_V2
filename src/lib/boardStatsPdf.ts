@@ -1,5 +1,5 @@
 /**
- * PDF de auditoria do relatório de calibração da Trilha Tabuleiro.
+ * PDF de auditoria do relatório de calibração da Trilha tabuleiro.
  *
  * Premissas explícitas:
  * - reaproveita `buildChallengeReport` como fonte única da verdade — PDF, CSV e
@@ -64,7 +64,7 @@ export function buildBoardChallengePdfModel(
   const label = options.trailLabel?.trim() || "Geral";
 
   return {
-    title: "Calibração dos Desafios — Trilha Tabuleiro",
+    title: "Calibração dos desafios — trilha tabuleiro",
     subtitle:
       `Trilha: ${label} · Gerado em ${fmtStamp(now)} · ` +
       `Acerto global ${report.overallAccuracy}% em ${report.totalAttempts} tentativa(s) · ` +

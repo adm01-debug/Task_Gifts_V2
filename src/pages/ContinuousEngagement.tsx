@@ -69,7 +69,7 @@ export default function ContinuousEngagement() {
   );
 
   return (
-    <PageShell title="Pesquisa Contínua" subtitle={subtitle} icon={<Activity className="h-6 w-6" />} hideHeader>
+    <PageShell title="Pesquisa contínua" subtitle={subtitle} icon={<Activity className="h-6 w-6" />} hideHeader>
       {isMobile ? (
         <MobilePageLayout title="Engajamento" icon={Activity} backPath="/" subtitle={subtitle}>
           {content}

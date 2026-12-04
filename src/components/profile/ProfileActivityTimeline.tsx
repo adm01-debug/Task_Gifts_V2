@@ -8,15 +8,15 @@ import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 
 const activityConfig: Record<string, { icon: React.ElementType; color: string; label: string; glow: string }> = {
-  xp_gained: { icon: Zap, color: "success", label: "Energia Sincronizada", glow: "shadow-success/20" },
-  level_up: { icon: TrendingUp, color: "primary", label: "Promoção de Patente", glow: "shadow-primary/20" },
-  quest_completed: { icon: Target, color: "secondary", label: "Operação Concluída", glow: "shadow-secondary/20" },
-  achievement_unlocked: { icon: Trophy, color: "warning", label: "Conquista Desbloqueada", glow: "shadow-warning/20" },
-  kudos_received: { icon: Heart, color: "accent", label: "Elogio Tático Recebido", glow: "shadow-accent/20" },
-  kudos_given: { icon: Heart, color: "primary", label: "Reconhecimento de Campo", glow: "shadow-primary/20" },
-  streak_updated: { icon: Flame, color: "primary", label: "Constância Operacional", glow: "shadow-primary/20" },
-  coins_earned: { icon: Star, color: "warning", label: "Créditos Adquiridos", glow: "shadow-warning/20" },
-  coins_spent: { icon: Star, color: "muted", label: "Suprimentos Adquiridos", glow: "shadow-slate/20" },
+  xp_gained: { icon: Zap, color: "success", label: "Energia sincronizada", glow: "shadow-success/20" },
+  level_up: { icon: TrendingUp, color: "primary", label: "Promoção de patente", glow: "shadow-primary/20" },
+  quest_completed: { icon: Target, color: "secondary", label: "Operação concluída", glow: "shadow-secondary/20" },
+  achievement_unlocked: { icon: Trophy, color: "warning", label: "Conquista desbloqueada", glow: "shadow-warning/20" },
+  kudos_received: { icon: Heart, color: "accent", label: "Elogio tático recebido", glow: "shadow-accent/20" },
+  kudos_given: { icon: Heart, color: "primary", label: "Reconhecimento de campo", glow: "shadow-primary/20" },
+  streak_updated: { icon: Flame, color: "primary", label: "Constância operacional", glow: "shadow-primary/20" },
+  coins_earned: { icon: Star, color: "warning", label: "Créditos adquiridos", glow: "shadow-warning/20" },
+  coins_spent: { icon: Star, color: "muted", label: "Suprimentos adquiridos", glow: "shadow-slate/20" },
 };
 
 const colorClasses: Record<string, string> = {
@@ -47,10 +47,10 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
             <Activity className="w-5 h-5 text-primary animate-pulse" />
             {title}
           </h3>
-          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">Log de Operações em Tempo Real</p>
+          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">Log de operações em tempo real</p>
         </div>
         <div className="flex items-center gap-2">
-          <Badge variant="outline" className="text-[9px] font-black uppercase tracking-widest bg-white/5 border-white/10 px-3 py-1">Histórico de Elite</Badge>
+          <Badge variant="outline" className="text-[9px] font-black uppercase tracking-widest bg-white/5 border-white/10 px-3 py-1">Histórico de elite</Badge>
           <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
         </div>
       </div>
@@ -62,7 +62,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
 
   if (isLoading) {
     return (
-      <ContentWrapper title="Atividade Recente">
+      <ContentWrapper title="Atividade recente">
         <div className="space-y-8 relative z-10">
           <div className="absolute left-[27px] top-2 bottom-2 w-px bg-white/5 z-0" />
           {Array.from({ length: 5 }).map((_, i) => (
@@ -87,7 +87,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
 
   if (userLogs.length === 0) {
     return (
-      <ContentWrapper title="Atividade Recente">
+      <ContentWrapper title="Atividade recente">
         <div className="text-center py-12 relative">
           <div className="w-20 h-20 rounded-full bg-muted/10 flex items-center justify-center mx-auto mb-6 border border-white/5">
             <Shield className="w-10 h-10 text-muted-foreground/20" />
@@ -102,7 +102,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
   }
 
   return (
-    <ContentWrapper title="Atividade Recente">
+    <ContentWrapper title="Atividade recente">
       <div className="space-y-8 relative">
         {/* Timeline Connector Line */}
         <div className="absolute left-[27px] top-2 bottom-2 w-px bg-gradient-to-b from-primary/20 via-border to-transparent z-0" />
@@ -169,7 +169,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
         whileHover={{ x: 5 }}
         className="mt-8 flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground hover:text-primary transition-colors duration-300 group"
       >
-        Expandir Log Completo
+        Expandir log completo
         <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
       </motion.button>
     </ContentWrapper>

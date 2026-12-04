@@ -88,7 +88,7 @@ export function filtrarPorPapel<T extends { items: { path: string }[] }>(
 // Navigation structure with categories
 export const navCategories = [
   {
-    title: "Meu Progresso",
+    title: "Meu progresso",
     icon: LayoutDashboard,
     defaultOpen: true,
     items: [
@@ -135,7 +135,7 @@ export const navCategories = [
       { icon: Swords, label: rotuloDoMenu("/torneios"), path: "/torneios" },
       {
         icon: Flag,
-        label: "Guerra de Departamentos",
+        label: "Guerra de departamentos",
         path: "/guerra-departamentos",
       },
       { icon: Gavel, label: rotuloDoMenu("/leilao"), path: "/leilao" },
@@ -153,7 +153,7 @@ export const navCategories = [
       { icon: Activity, label: rotuloDoMenu("/engajamento"), path: "/engajamento" },
       {
         icon: MessageSquare,
-        label: "Canal de Opiniões",
+        label: "Canal de opiniões",
         path: "/engajamento/opinioes",
       },
       { icon: BarChart3, label: rotuloDoMenu("/surveys"), path: "/surveys" },

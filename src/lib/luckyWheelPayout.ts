@@ -1,5 +1,5 @@
 /**
- * Motor puro de reconciliação de payout da Roleta da Sorte.
+ * Motor puro de reconciliação de payout da Roleta da sorte.
  *
  * Responde à pergunta de governança econômica: **o que a roleta realmente
  * pagou bate com o que a calibração projetou?**
@@ -459,7 +459,7 @@ export function buildPayoutCsv(report: PayoutReport, meta: PayoutCsvMeta = {}): 
   const generatedAt = meta.generatedAt ?? new Date().toISOString();
   const lines: string[] = [];
 
-  lines.push(csvLine(["Relatório de reconciliação — Roleta da Sorte"]));
+  lines.push(csvLine(["Relatório de reconciliação — Roleta da sorte"]));
   lines.push(csvLine(["Período", meta.periodLabel ?? "não informado"]));
   lines.push(csvLine(["Gerado em", generatedAt]));
   lines.push("");

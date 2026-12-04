@@ -114,7 +114,7 @@ export function AssignDeptDialog({ open, onClose, selectedDept, onDeptChange, de
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Adicionar a Departamento</DialogTitle>
+          <DialogTitle>Adicionar a departamento</DialogTitle>
           <DialogDescription>Selecione o departamento</DialogDescription>
         </DialogHeader>
         <div className="space-y-4 py-4">
@@ -230,7 +230,7 @@ export function BulkAssignDeptDialog({ open, onClose, selectedCount, dept, onDep
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Adicionar a Departamento em Lote</DialogTitle>
+          <DialogTitle>Adicionar a departamento em lote</DialogTitle>
           <DialogDescription>
             Adicionar {selectedCount} usuário{selectedCount > 1 ? "s" : ""} ao departamento
           </DialogDescription>
@@ -304,7 +304,7 @@ export function BulkRemoveDeptsConfirm({ open, onClose, selectedCount, onConfirm
     <AlertDialog open={open} onOpenChange={onClose}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Remover de Departamentos em Lote</AlertDialogTitle>
+          <AlertDialogTitle>Remover de departamentos em lote</AlertDialogTitle>
           <AlertDialogDescription>
             Tem certeza que deseja remover {selectedCount} usuário{selectedCount > 1 ? "s" : ""}{" "}
             de todos os departamentos?

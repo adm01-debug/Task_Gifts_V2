@@ -100,7 +100,7 @@ const DailyQuestsComponent = () => {
               <Target className="w-6 h-6 text-primary" />
             </div>
             <div>
-              <h3 className="text-xs font-black uppercase tracking-widest text-white leading-none mb-1">Combat Quests</h3>
+              <h3 className="text-xs font-black uppercase tracking-widest text-white leading-none mb-1">Combat quests</h3>
               <p className="text-[10px] font-black text-muted-foreground opacity-70 italic tracking-tighter">DAILY_OBJECTIVES_ACTIVE</p>
             </div>
           </div>

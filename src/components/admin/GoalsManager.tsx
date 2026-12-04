@@ -226,7 +226,7 @@ export function GoalsManager() {
         <div>
           <h2 className="text-2xl font-bold flex items-center gap-2">
             <Target className="w-6 h-6 text-primary" />
-            Gestão de Templates de Metas
+            Gestão de templates de metas
           </h2>
           <p className="text-muted-foreground mt-1">
             Configure templates reutilizáveis para metas de performance
@@ -237,13 +237,13 @@ export function GoalsManager() {
           <DialogTrigger asChild>
             <Button className="gap-2">
               <Plus className="w-4 h-4" />
-              Novo Template
+              Novo template
             </Button>
           </DialogTrigger>
           <DialogContent className="max-w-md">
             <DialogHeader>
               <DialogTitle>
-                {editingId ? "Editar Template" : "Novo Template de Meta"}
+                {editingId ? "Editar Template" : "Novo template de Meta"}
               </DialogTitle>
             </DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -317,7 +317,7 @@ export function GoalsManager() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="coin_reward">Recompensa Moedas</Label>
+                  <Label htmlFor="coin_reward">Recompensa moedas</Label>
                   <Input
                     id="coin_reward"
                     type="number"

@@ -62,7 +62,7 @@ const defaultGoals: WeeklyGoal[] = [
   },
   {
     id: "4",
-    title: "Dias Pontuais",
+    title: "Dias pontuais",
     description: "Registre ponto no horário",
     target: 5,
     current: 4,

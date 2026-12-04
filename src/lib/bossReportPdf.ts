@@ -37,7 +37,7 @@ export async function exportBossReportPdf(
   const doc = new jsPDF({ orientation: "landscape" });
 
   doc.setFontSize(14);
-  doc.text("Relatório Consolidado — Chefão Departamental", 14, 14);
+  doc.text("Relatório Consolidado — Chefão departamental", 14, 14);
   doc.setFontSize(9);
   doc.text(
     `Recorte: ${meta.departmentLabel} · Janela: ${meta.days > 0 ? `${meta.days} dias` : "todo o histórico"} · ` +
@@ -69,7 +69,7 @@ export async function exportBossReportPdf(
     }
   };
 
-  section("1. Resumo (Hall da Fama)", [["Métrica", "Valor"]], [
+  section("1. Resumo (Hall da fama)", [["Métrica", "Valor"]], [
     ["Batalhas concluídas", history.concluded],
     ["Vitórias / Derrotas", `${history.victories} / ${history.defeats}`],
     ["Taxa de vitória", `${pct(history.winRate)}%`],

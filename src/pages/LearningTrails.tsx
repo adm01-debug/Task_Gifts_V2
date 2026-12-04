@@ -83,7 +83,7 @@ export default function LearningTrails() {
 
   return (
     <PageShell 
-      title="Trilhas de Conhecimento" 
+      title="Trilhas de conhecimento" 
       subtitle="Sua jornada de aprendizado personalizada rumo à excelência."
       icon={<BookOpen className="h-6 w-6 text-primary" />}
     >
@@ -126,7 +126,7 @@ export default function LearningTrails() {
                       <Dices className="h-5 w-5" aria-hidden />
                     </div>
                     <div>
-                      <p className="font-bold leading-tight">Trilha Tipo Tabuleiro</p>
+                      <p className="font-bold leading-tight">Trilha tipo tabuleiro</p>
                       <p className="text-sm text-muted-foreground">
                         Avance por casas com bônus, penalidades e desafios — no lugar da lista linear.
                       </p>
@@ -145,7 +145,7 @@ export default function LearningTrails() {
                 <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 }}>
                   <div className="flex items-center gap-2 mb-4">
                     <Sparkles className="w-5 h-5 text-primary animate-pulse" />
-                    <h2 className="text-xl font-bold tracking-tight">Recomendações para Você</h2>
+                    <h2 className="text-xl font-bold tracking-tight">Recomendações para você</h2>
                   </div>
                   <TrailRecommendations />
                 </motion.div>
@@ -160,7 +160,7 @@ export default function LearningTrails() {
                     <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full sm:w-auto">
                       <TabsList className="bg-muted/50 p-1.5 rounded-xl border border-border/50 h-auto flex flex-wrap sm:flex-nowrap">
                         <TabsTrigger value="all" className="rounded-lg px-4 font-bold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all">Todas</TabsTrigger>
-                        <TabsTrigger value="enrolled" className="rounded-lg px-4 font-bold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all">Em Curso</TabsTrigger>
+                        <TabsTrigger value="enrolled" className="rounded-lg px-4 font-bold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all">Em curso</TabsTrigger>
                         <TabsTrigger value="available" className="rounded-lg px-4 font-bold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all">Novas</TabsTrigger>
                         <TabsTrigger value="completed" className="rounded-lg px-4 font-bold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all">Concluídas</TabsTrigger>
                       </TabsList>
@@ -174,7 +174,7 @@ export default function LearningTrails() {
                         </div>
                       </SelectTrigger>
                       <SelectContent className="backdrop-blur-xl bg-background/95">
-                        <AllSelectItem label="Todos os Departamentos" />
+                        <AllSelectItem label="Todos os departamentos" />
                         {departments.map(d => <SelectItem key={d.id} value={d.id}>{d.name}</SelectItem>)}
                       </SelectContent>
                     </Select>
@@ -193,7 +193,7 @@ export default function LearningTrails() {
                           variant="no-results"
                           title="Nenhuma trilha nesse filtro"
                           description="Tente ajustar os filtros para encontrar novos desafios."
-                          action={{ label: "Limpar Filtros", onClick: () => { setSelectedDepartment("all"); setActiveTab("all"); } }}
+                          action={{ label: "Limpar filtros", onClick: () => { setSelectedDepartment("all"); setActiveTab("all"); } }}
                         />
                       </motion.div>
                     ) : (
@@ -241,7 +241,7 @@ export default function LearningTrails() {
                 >
                   <div className="flex items-center gap-2 mb-4">
                     <Link2 className="w-5 h-5 text-primary" />
-                    <h2 className="text-xl font-bold tracking-tight">Mapa de Carreira</h2>
+                    <h2 className="text-xl font-bold tracking-tight">Mapa de carreira</h2>
                   </div>
                   <div className="rounded-3xl border border-border/50 bg-card/30 backdrop-blur-md overflow-hidden p-1 shadow-2xl">
                     <TrailDependencyTree />
@@ -254,13 +254,13 @@ export default function LearningTrails() {
                           <Trophy className="w-6 h-6 text-primary" />
                         </div>
                         <div>
-                          <h3 className="font-bold text-lg">Próximo Nível</h3>
+                          <h3 className="font-bold text-lg">Próximo nível</h3>
                           <p className="text-sm text-muted-foreground">Complete trilhas para subir no ranking.</p>
                         </div>
                       </div>
                       <div className="space-y-2">
                         <div className="flex justify-between text-xs font-medium">
-                          <span>Progressão Global</span>
+                          <span>Progressão global</span>
                           <span>{completedCount}/{trails.length} Concluídas</span>
                         </div>
                         <Progress value={(completedCount / trails.length) * 100} className="h-2" />

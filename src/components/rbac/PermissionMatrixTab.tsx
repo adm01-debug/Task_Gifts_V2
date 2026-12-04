@@ -45,8 +45,8 @@ export function PermissionMatrixTab() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Matriz de Permissões</CardTitle>
-        <CardDescription>Visualize todas as permissões por role</CardDescription>
+        <CardTitle>Matriz de permissões</CardTitle>
+        <CardDescription>Visualize todas as permissões por cargo de acesso</CardDescription>
       </CardHeader>
       <CardContent>
         <ScrollArea className="h-[60vh]">

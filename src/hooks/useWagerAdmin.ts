@@ -57,7 +57,7 @@ export const wagerBudgetKeys = {
   all: ["wagerBudget"] as const,
 };
 
-/** Configuração persistida de orçamento/participantes da Pergunta do Dia. */
+/** Configuração persistida de orçamento/participantes da Pergunta do dia. */
 export function useWagerBudgetSettings() {
   const { user } = useAuth();
   return useQuery({

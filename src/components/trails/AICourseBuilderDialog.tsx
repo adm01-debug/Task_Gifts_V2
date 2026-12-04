@@ -79,7 +79,7 @@ export function AICourseBuilderDialog() {
       return;
     }
     if (file.size > MAX_SIZE) {
-      toast.error("Arquivo muito grande. Máximo 10 MB.");
+      toast.error("Arquivo muito grande. máximo 10 MB.");
       return;
     }
     setSubmitting(true);

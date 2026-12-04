@@ -93,7 +93,7 @@ export interface ClaimSetRewardResult {
 }
 
 /**
- * Camada de acesso do Álbum de Cartas.
+ * Camada de acesso do Álbum de cartas.
  * O sorteio do pacote e a transferência entre coleções acontecem exclusivamente
  * em RPCs `SECURITY DEFINER` — o cliente apenas dispara e exibe o resultado.
  */

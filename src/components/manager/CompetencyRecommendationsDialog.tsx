@@ -85,12 +85,12 @@ export function CompetencyRecommendationsDialog({
           <div className="space-y-6">
             {recommendations.analysis && (
               <Card className="p-4 bg-muted/30 border-border/50">
-                <h4 className="font-semibold text-foreground mb-3">Análise do Perfil</h4>
+                <h4 className="font-semibold text-foreground mb-3">Análise do perfil</h4>
                 <div className="grid md:grid-cols-2 gap-4">
                   {recommendations.analysis.strengths?.length > 0 && (
                     <div>
                       <p className="text-xs text-muted-foreground mb-2 flex items-center gap-1">
-                        <TrendingUp className="w-3 h-3 text-green-400" /> Pontos Fortes
+                        <TrendingUp className="w-3 h-3 text-green-400" /> Pontos fortes
                       </p>
                       <div className="flex flex-wrap gap-1">
                         {recommendations.analysis.strengths.map((s, i) => (
@@ -102,7 +102,7 @@ export function CompetencyRecommendationsDialog({
                   {recommendations.analysis.gaps?.length > 0 && (
                     <div>
                       <p className="text-xs text-muted-foreground mb-2 flex items-center gap-1">
-                        <AlertTriangle className="w-3 h-3 text-amber-400" /> Gaps Identificados
+                        <AlertTriangle className="w-3 h-3 text-amber-400" /> Gaps identificados
                       </p>
                       <div className="flex flex-wrap gap-1">
                         {recommendations.analysis.gaps.map((g, i) => (
@@ -121,7 +121,7 @@ export function CompetencyRecommendationsDialog({
             )}
 
             <div>
-              <h4 className="font-semibold text-foreground mb-3">Trilhas Recomendadas</h4>
+              <h4 className="font-semibold text-foreground mb-3">Trilhas recomendadas</h4>
               <div className="space-y-3">
                 <AnimatePresence mode="popLayout">
                   {recommendations.recommendations?.map((rec, index) => (

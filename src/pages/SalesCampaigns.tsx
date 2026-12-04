@@ -41,9 +41,9 @@ export default function SalesCampaigns() {
           <div>
             <div className="flex items-center gap-2 text-primary text-sm font-semibold mb-1">
               <Sparkles className="h-4 w-4" />
-              Incentivo & Reconhecimento
+              Incentivo & reconhecimento
             </div>
-            <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Campanhas de Vendas</h1>
+            <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Campanhas de vendas</h1>
             <p className="text-muted-foreground mt-2 max-w-2xl">
               Acompanhe metas individuais, coletivas e globais. Aceite sua meta, avance no ranking e conquiste XP + moedas.
             </p>
