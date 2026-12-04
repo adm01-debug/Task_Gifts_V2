@@ -3,7 +3,6 @@
 import { GlobalBreadcrumbs } from "./GlobalBreadcrumbs";
 import { DesktopBackButton } from "./DesktopBackButton";
 import { MobileHeader } from "../MobileHeader";
-import { PageTransition } from "./PageTransition";
 import { TopLoadingBar } from "./TopLoadingBar";
 import { cn } from "@/lib/utils";
  import { PullToRefresh } from "../mobile/PullToRefresh";
@@ -119,15 +118,7 @@ export const PageShell = memo(function PageShell({
      </div>
    );
  
-   return (
-     <PageTransition>
-       {isMobile ? (
-         <PullToRefresh onRefresh={handleRefresh}>
-           {content}
-         </PullToRefresh>
-       ) : (
-         content
-       )}
-     </PageTransition>
-   );
+   // O App ja envolve cada rota em PageTransition; embrulhar aqui de novo
+  // duplicava a animacao (0,5 s no Voltar). So o pull-to-refresh e local.
+  return isMobile ? <PullToRefresh onRefresh={handleRefresh}>{content}</PullToRefresh> : content;
 });
