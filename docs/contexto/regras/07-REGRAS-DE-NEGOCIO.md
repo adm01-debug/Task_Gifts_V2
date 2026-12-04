@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aa75cca7ec` · branch `main` · 2026-12-04 08:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `83eb39f762` · branch `main` · 2026-12-04 09:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3740,7 +3740,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2502 testes em 226 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2506 testes em 227 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3932,6 +3932,7 @@ _nenhum item encontrado_
 | `src/test/notificationCenterKeyboard.test.tsx` | 4 | NotificationCenter com aviso sem data.url · navega para o leilao ao acionar o aviso · Enter no botao Excluir exclui, nao navega · Enter no proprio aviso navega |
 | `src/test/nr1Export.simulation.test.ts` | 4 | Exportação NR-1 (simulação combinatória) · nunca emite célula vazia ou  · marca plano obrigatório exatamente para riscos alto e crítico · gera nome de arquivo seguro para recortes com acentos e símbolos |
 | `src/test/passkeysPanel.test.tsx` | 4 | PasskeysPanel — cadastro so quando o login por passkey funciona · libera o cadastro quando a funcao esta publicada e a conta nao exige segundo fator · bloqueia o cadastro e explica quando a conta exige verificacao em duas etapas · bloqueia o cadastro quando a funcao nao esta liberada no ambiente |
+| `src/test/politicaHistorico.test.ts` | 4 | politica de historico da navegacao (etapa 35) · trocar de area usa replace, sem empilhar historico · tocar na area ja ativa nao navega e volta ao topo · cinco toques na area ativa nao criam nenhuma entrada nova |
 | `src/test/profilesServiceEconomyKind.test.ts` | 4 | profilesService — kind das RPCs de economia · addXp sem evento usa kind aceito pela RPC · addCoins sem evento usa kind aceito pela RPC · addXp com evento respeita o kind informado |
 | `src/test/reducedMotion.test.ts` | 4 | preferência de menos movimento · o app inteiro está sob MotionConfig reducedMotion=\ · o CSS continua cobrindo animação declarativa · a barra inferior mobile é montada num lugar só |
 | `src/test/restauracaoRolagem.test.tsx` | 4 | restauracao de rolagem · abre no topo quando a navegacao e nova (PUSH) · salva a posicao de cada entrada do historico · ao Voltar (POP) restaura a posicao salva daquela entrada |
@@ -4053,6 +4054,7 @@ _nenhum item encontrado_
 | append-only escrita por trigger no banco — o frontend apenas lê. | `src/components/luckywheel/LuckyWheelAuditTrail.tsx` |
 | componente apenas apresenta. | `src/components/luckywheel/LuckyWheelPayoutTrend.tsx` |
 | `comparePayoutWindows` — este componente apenas apresenta. | `src/components/luckywheel/LuckyWheelWindowComparison.tsx` |
+| Aba ja ativa: nao navega, so volta ao topo (regra unica de navegacao). | `src/components/mobile/MobileBottomNav.tsx` |
 | Devolve o caminho real do pai (parametros preenchidos) e como o botao deve nomea-lo. | `src/components/navigation/GlobalBreadcrumbs.tsx` |
 | Fora das abas o MobileHeader ja mostra Voltar (mesma regra, mesmo manifesto). | `src/components/navigation/PageShell.tsx` |
 | * Criação de mercado com validação espelhada do servidor (falha antes do RPC). */ | `src/components/prediction/CreateMarketDialog.tsx` |
@@ -4073,6 +4075,7 @@ _nenhum item encontrado_
 | A validação usa exclusivamente o motor puro `validateSlaDraft`, já coberto por simulação. | `src/components/security/SlaTargetEditor.tsx` |
 | * Quando verdadeiro, a lista fica somente leitura (após enviar). */ | `src/components/sequence/SequenceStepList.tsx` |
 | registro é lido por tipo e um valor novo não pode virar "undefined.label". | `src/components/shop/PurchaseHistory.tsx` |
+| Mesma regra da barra inferior: trocar de area nao empilha historico. | `src/components/sidebar/SidebarNavGroup.tsx` |
 | Triagem: o filtro afeta apenas a exibição; a exportação segue completa | `src/components/wager/WagerIntegrityCard.tsx` |
 | * Persiste orçamento e participantes esperados (somente admin). */ | `src/components/wager/WagerMonthlyExposureCard.tsx` |
 | equipes são buscadas apenas das campanhas visíveis, evitando payload inútil. | `src/hooks/useCampaignTeamsDashboard.ts` |
@@ -4325,6 +4328,4 @@ _nenhum item encontrado_
 | * Importação em lote: salva sequencialmente para não estourar o rate limit | `src/services/wagerAdminService.ts` |
 | * Cria ou atualiza a apuração de uma anomalia (somente administradores). */ | `src/services/wagerIntegrityReviewService.ts` |
 | * Limite da base antes do sufixo: 150 + ':' + uuid (36) = 187 caracteres. */ | `supabase/functions/_shared/campaignPush.ts` |
-| (o proxy apenas ANEXA à cadeia existente, não a substitui). Usar o primeiro | `supabase/functions/_shared/clientIp.ts` |
-| resultado é marcado como não confiável e a decisão de segurança deve | `supabase/functions/_shared/clientIp.ts` |
-| … +47 linhas — lista completa em `context.json` | |
+| … +49 linhas — lista completa em `context.json` | |

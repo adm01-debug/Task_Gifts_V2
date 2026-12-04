@@ -2293,6 +2293,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/mobile/MobileBottomNav.tsx": [
+   "src/components/sidebar/sidebarNavigation.tsx",
    "src/hooks/useHaptics.ts",
    "src/lib/utils.ts"
   ],
@@ -3098,6 +3099,7 @@
    "src/hooks/useOrganization.ts"
   ],
   "src/components/sidebar/SidebarNavGroup.tsx": [
+   "src/components/sidebar/sidebarNavigation.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/sidebar/SidebarUserStats.tsx": [

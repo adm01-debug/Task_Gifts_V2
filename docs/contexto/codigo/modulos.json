@@ -2975,7 +2975,7 @@
    "modulo": "components/mobile",
    "arquivos": 15,
    "testes": 0,
-   "linhas": 1834,
+   "linhas": 1835,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3020,6 +3020,7 @@
     "stories"
    ],
    "depende_de_modulos": [
+    "components/sidebar",
     "components/ui",
     "hooks",
     "lib"
@@ -4312,9 +4313,9 @@
   },
   {
    "modulo": "components/sidebar",
-   "arquivos": 5,
+   "arquivos": 6,
    "testes": 0,
-   "linhas": 485,
+   "linhas": 507,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4386,7 +4387,8 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
-    "components"
+    "components",
+    "components/mobile"
    ],
    "depende_de_modulos": [
     "components",
@@ -9061,7 +9063,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 198,
+   "testes": 199,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

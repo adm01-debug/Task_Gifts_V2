@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "aa75cca7ec13eca9de77354f9e544d24eabaabad",
+  "sha": "83eb39f76229f5a680b80696d420b3c95f633267",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 08:57 UTC",
-  "files_total": 1749,
-  "code_files": 1633,
-  "code_lines": 295676
+  "generated_at": "2026-12-04 09:30 UTC",
+  "files_total": 1752,
+  "code_files": 1635,
+  "code_lines": 295733
  },
  "version": "1.3.2",
- "facts_hash": "104b06f7fea643b9",
+ "facts_hash": "7b03aac7ccd49d53",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,8 +201,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 635,
-   ".tsx": 624,
+   ".ts": 636,
+   ".tsx": 625,
    ".sql": 340,
    ".mjs": 25,
    ".py": 5,
@@ -48643,7 +48643,7 @@
      "add_coins",
      "add_xp"
     ],
-    "deps_count": 70
+    "deps_count": 71
    },
    {
     "path": "",
@@ -48675,7 +48675,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 63
+    "deps_count": 64
    },
    {
     "path": "",
@@ -48778,7 +48778,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 189
+    "deps_count": 190
    },
    {
     "path": "",
@@ -48793,7 +48793,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 60
+    "deps_count": 61
    },
    {
     "path": "",
@@ -48808,7 +48808,7 @@
     "rpc_transitive": [
      "increment_announcement_views"
     ],
-    "deps_count": 65
+    "deps_count": 66
    },
    {
     "path": "",
@@ -48823,7 +48823,7 @@
      "rotate_external_api_secret",
      "set_external_api_key_active"
     ],
-    "deps_count": 53
+    "deps_count": 54
    },
    {
     "path": "",
@@ -48861,7 +48861,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "",
@@ -48888,7 +48888,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 70
+    "deps_count": 71
    },
    {
     "path": "",
@@ -48915,7 +48915,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "",
@@ -48940,7 +48940,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 74
+    "deps_count": 75
    },
    {
     "path": "",
@@ -48983,7 +48983,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 59
+    "deps_count": 60
    },
    {
     "path": "",
@@ -48999,7 +48999,7 @@
      "get_or_create_bingo_card",
      "sync_bingo_card"
     ],
-    "deps_count": 54
+    "deps_count": 55
    },
    {
     "path": "",
@@ -49028,7 +49028,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 61
+    "deps_count": 62
    },
    {
     "path": "",
@@ -49055,7 +49055,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 69
+    "deps_count": 70
    },
    {
     "path": "",
@@ -49080,7 +49080,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 86
+    "deps_count": 87
    },
    {
     "path": "",
@@ -49200,7 +49200,7 @@
      "propose_card_trade",
      "respond_card_trade"
     ],
-    "deps_count": 64
+    "deps_count": 65
    },
    {
     "path": "",
@@ -49249,7 +49249,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 79
+    "deps_count": 80
    },
    {
     "path": "",
@@ -49282,7 +49282,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 76
+    "deps_count": 77
    },
    {
     "path": "",
@@ -49312,7 +49312,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 76
+    "deps_count": 77
    },
    {
     "path": "",
@@ -49342,7 +49342,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 70
+    "deps_count": 71
    },
    {
     "path": "",
@@ -49376,7 +49376,7 @@
      "get_engagement_pillar_scores",
      "submit_engagement_answer"
     ],
-    "deps_count": 64
+    "deps_count": 65
    },
    {
     "path": "",
@@ -49399,7 +49399,7 @@
      "grade_quiz_answer",
      "quiz_fifty_fifty"
     ],
-    "deps_count": 71
+    "deps_count": 72
    },
    {
     "path": "",
@@ -49416,7 +49416,7 @@
      "get_wager_leaderboard",
      "submit_daily_wager"
     ],
-    "deps_count": 57
+    "deps_count": 58
    },
    {
     "path": "",
@@ -49447,7 +49447,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 70
+    "deps_count": 71
    },
    {
     "path": "",
@@ -49473,7 +49473,7 @@
      "settle_department_war",
      "sync_department_war_headcount"
     ],
-    "deps_count": 71
+    "deps_count": 72
    },
    {
     "path": "",
@@ -49486,7 +49486,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 66
+    "deps_count": 67
    },
    {
     "path": "",
@@ -49507,7 +49507,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 57
+    "deps_count": 58
    },
    {
     "path": "",
@@ -49529,7 +49529,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 54
+    "deps_count": 55
    },
    {
     "path": "",
@@ -49568,7 +49568,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "",
@@ -49593,7 +49593,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 62
+    "deps_count": 63
    },
    {
     "path": "",
@@ -49655,7 +49655,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 216
+    "deps_count": 217
    },
    {
     "path": "",
@@ -49669,7 +49669,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 61
+    "deps_count": 62
    },
    {
     "path": "",
@@ -49712,7 +49712,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 84
+    "deps_count": 85
    },
    {
     "path": "",
@@ -49729,7 +49729,7 @@
      "finish_lightning_round",
      "start_lightning_round"
     ],
-    "deps_count": 54
+    "deps_count": 55
    },
    {
     "path": "",
@@ -49753,7 +49753,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "",
@@ -49780,7 +49780,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 74
+    "deps_count": 75
    },
    {
     "path": "",
@@ -49847,7 +49847,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 128
+    "deps_count": 129
    },
    {
     "path": "",
@@ -49866,7 +49866,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 58
+    "deps_count": 59
    },
    {
     "path": "",
@@ -49888,7 +49888,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 59
+    "deps_count": 60
    },
    {
     "path": "",
@@ -49919,7 +49919,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 73
+    "deps_count": 74
    },
    {
     "path": "",
@@ -49949,7 +49949,7 @@
      "get_nr1_risk_matrix",
      "get_nr1_summary"
     ],
-    "deps_count": 62
+    "deps_count": 63
    },
    {
     "path": "",
@@ -49972,7 +49972,7 @@
      "set_opinion_status",
      "toggle_opinion_support"
     ],
-    "deps_count": 67
+    "deps_count": 68
    },
    {
     "path": "",
@@ -50005,7 +50005,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 70
+    "deps_count": 71
    },
    {
     "path": "",
@@ -50020,7 +50020,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 60
+    "deps_count": 61
    },
    {
     "path": "",
@@ -50048,7 +50048,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 87
+    "deps_count": 88
    },
    {
     "path": "",
@@ -50096,7 +50096,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 105
+    "deps_count": 106
    },
    {
     "path": "",
@@ -50136,7 +50136,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 114
+    "deps_count": 115
    },
    {
     "path": "",
@@ -50206,7 +50206,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 147
+    "deps_count": 148
    },
    {
     "path": "",
@@ -50259,7 +50259,7 @@
      "quiz_fifty_fifty",
      "verify_certificate"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -50279,7 +50279,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 67
+    "deps_count": 68
    },
    {
     "path": "",
@@ -50303,7 +50303,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 69
+    "deps_count": 70
    },
    {
     "path": "",
@@ -50427,7 +50427,7 @@
      "grant_scratch_card",
      "reveal_scratch_card"
     ],
-    "deps_count": 54
+    "deps_count": 55
    },
    {
     "path": "",
@@ -50502,7 +50502,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 56
+    "deps_count": 57
    },
    {
     "path": "",
@@ -50523,7 +50523,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 66
+    "deps_count": 67
    },
    {
     "path": "",
@@ -50552,7 +50552,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 73
+    "deps_count": 74
    },
    {
     "path": "",
@@ -50575,7 +50575,7 @@
      "purchase_shop_reward",
      "review_purchase"
     ],
-    "deps_count": 71
+    "deps_count": 72
    },
    {
     "path": "",
@@ -50589,7 +50589,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 62
+    "deps_count": 63
    },
    {
     "path": "",
@@ -50601,7 +50601,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 62
+    "deps_count": 63
    },
    {
     "path": "",
@@ -50622,7 +50622,7 @@
      "report_tournament_match",
      "start_tournament"
     ],
-    "deps_count": 57
+    "deps_count": 58
    },
    {
     "path": "",
@@ -50666,7 +50666,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 80
+    "deps_count": 81
    },
    {
     "path": "",
@@ -50690,7 +50690,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 79
+    "deps_count": 80
    },
    {
     "path": "",
@@ -50797,7 +50797,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 73
+    "deps_count": 74
    },
    {
     "path": "/reset-password",
@@ -52611,7 +52611,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 481,
+  "components_count": 482,
   "hooks": [
    {
     "name": "useContacts",
@@ -55392,8 +55392,8 @@
   },
   {
    "module": "src/components",
-   "files": 476,
-   "lines": 81951,
+   "files": 477,
+   "lines": 81974,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55456,7 +55456,7 @@
     "DashboardHeader.tsx: Core & Libs",
     "index.ts: Mobile-specific components",
     "index.ts: Security module components",
-    "states.ts: Re-export loading and empty state components for easy imports"
+    "sidebarNavigation.tsx: Politica unica de historico da navegacao (etapa 35 do plano de UX). - Trocar de area (item da barra inferior ou da lateral) = replace: a sequencia de abas tocadas nao vira pilha de Voltar. - Tocar no item que ja esta ativo = nao navega; so volta ao topo da tela. - Selecionar item de lista e abrir de …"
    ],
    "deps": [
     "@radix-ui/react-accordion",
@@ -56556,8 +56556,8 @@
   },
   {
    "module": "src/test",
-   "files": 198,
-   "lines": 29812,
+   "files": 199,
+   "lines": 29846,
    "tables": [
     "kudos",
     "profiles"
@@ -66140,6 +66140,10 @@
     "text": "`comparePayoutWindows` — este componente apenas apresenta."
    },
    {
+    "file": "src/components/mobile/MobileBottomNav.tsx",
+    "text": "Aba ja ativa: nao navega, so volta ao topo (regra unica de navegacao)."
+   },
+   {
     "file": "src/components/navigation/GlobalBreadcrumbs.tsx",
     "text": "Devolve o caminho real do pai (parametros preenchidos) e como o botao deve nomea-lo."
    },
@@ -66218,6 +66222,10 @@
    {
     "file": "src/components/shop/PurchaseHistory.tsx",
     "text": "registro é lido por tipo e um valor novo não pode virar \"undefined.label\"."
+   },
+   {
+    "file": "src/components/sidebar/SidebarNavGroup.tsx",
+    "text": "Mesma regra da barra inferior: trocar de area nao empilha historico."
    },
    {
     "file": "src/components/wager/WagerIntegrityCard.tsx",
@@ -94823,6 +94831,22 @@
    {
     "file": "src/test/playerResume.simulation.test.ts",
     "name": "descreve a retomada sem estourar o total"
+   },
+   {
+    "file": "src/test/politicaHistorico.test.ts",
+    "name": "politica de historico da navegacao (etapa 35)"
+   },
+   {
+    "file": "src/test/politicaHistorico.test.ts",
+    "name": "trocar de area usa replace, sem empilhar historico"
+   },
+   {
+    "file": "src/test/politicaHistorico.test.ts",
+    "name": "tocar na area ja ativa nao navega e volta ao topo"
+   },
+   {
+    "file": "src/test/politicaHistorico.test.ts",
+    "name": "cinco toques na area ativa nao criam nenhuma entrada nova"
    },
    {
     "file": "src/test/pontoNoServidor.test.ts",
@@ -138208,7 +138232,7 @@
   },
   "src/components/mobile/MobileBottomNav.tsx": {
    "path": "src/components/mobile/MobileBottomNav.tsx",
-   "lines": 290,
+   "lines": 291,
    "exports": [
     "const mainNavItems",
     "const MobileBottomNav"
@@ -138244,6 +138268,9 @@
      "value": "spring",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "Aba ja ativa: nao navega, so volta ao topo (regra unica de navegacao)."
    ],
    "percents": [
     "transition={{ delay: index * 0.04, type: \"spring\", stiffness: 300, damping: 24 }}"
@@ -139774,9 +139801,12 @@
   },
   "src/components/sidebar/SidebarNavGroup.tsx": {
    "path": "src/components/sidebar/SidebarNavGroup.tsx",
-   "lines": 174,
+   "lines": 176,
    "exports": [
     "const SidebarNavGroup"
+   ],
+   "rule_comments": [
+    "Mesma regra da barra inferior: trocar de area nao empilha historico."
    ]
   },
   "src/components/sidebar/SidebarUserStats.tsx": {
@@ -139792,6 +139822,15 @@
   "src/components/sidebar/index.ts": {
    "path": "src/components/sidebar/index.ts",
    "lines": 5
+  },
+  "src/components/sidebar/sidebarNavigation.tsx": {
+   "path": "src/components/sidebar/sidebarNavigation.tsx",
+   "lines": 20,
+   "exports": [
+    "type NavegarPolitica",
+    "function navegarComoAba"
+   ],
+   "doc": "Politica unica de historico da navegacao (etapa 35 do plano de UX). - Trocar de area (item da barra inferior ou da lateral) = replace: a sequencia de abas tocadas nao vira pilha de Voltar. - Tocar no item que ja esta ativo = nao navega; so volta ao topo da tela. - Selecionar item de lista e abrir de …"
   },
   "src/components/social/ActivityItem.tsx": {
    "path": "src/components/social/ActivityItem.tsx",
@@ -163189,6 +163228,17 @@
     "descreve a retomada sem estourar o total"
    ]
   },
+  "src/test/politicaHistorico.test.ts": {
+   "path": "src/test/politicaHistorico.test.ts",
+   "lines": 34,
+   "is_test": true,
+   "tests": [
+    "politica de historico da navegacao (etapa 35)",
+    "trocar de area usa replace, sem empilhar historico",
+    "tocar na area ja ativa nao navega e volta ao topo",
+    "cinco toques na area ativa nao criam nenhuma entrada nova"
+   ]
+  },
   "src/test/pontoNoServidor.test.ts": {
    "path": "src/test/pontoNoServidor.test.ts",
    "lines": 155,
@@ -170416,10 +170466,23 @@
   }
  },
  "git": {
-  "sha": "aa75cca7ec13eca9de77354f9e544d24eabaabad",
+  "sha": "83eb39f76229f5a680b80696d420b3c95f633267",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "83eb39f",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(navegacao): regra unica de historico no menu e na lateral (etapa 35) (#353)",
+    "files": [
+     "docs/agentes/POLITICA-DE-NAVEGACAO.md",
+     "src/components/mobile/MobileBottomNav.tsx",
+     "src/components/sidebar/SidebarNavGroup.tsx",
+     "src/components/sidebar/sidebarNavigation.tsx",
+     "src/test/politicaHistorico.test.ts"
+    ]
+   },
    {
     "sha": "aa75cca",
     "date": "2026-12-04",
@@ -170817,18 +170880,6 @@
      "src/test/pushRevocationBroadcast.simulation.test.ts",
      "src/tests/unit/twoFactor.test.ts"
     ]
-   },
-   {
-    "sha": "cedacf6",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(auth): honrar o destino de deep link depois do login, inclusive Google e passkey (#322)",
-    "files": [
-     "src/App.tsx",
-     "src/lib/redirecionamentoSeguro.ts",
-     "src/pages/Auth.tsx",
-     "src/test/redirecionamentoSeguro.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -170837,20 +170888,20 @@
     5
    ],
    [
-    "src/App.tsx",
-    5
-   ],
-   [
     "src/hooks/useNavigationHelpers.ts",
     5
    ],
    [
-    "src/pages/TrailDetail.tsx",
+    "src/components/mobile/MobileBottomNav.tsx",
     4
    ],
    [
-    "src/pages/Auth.tsx",
-    3
+    "src/App.tsx",
+    4
+   ],
+   [
+    "src/pages/TrailDetail.tsx",
+    4
    ],
    [
     "src/pages/SeasonalEventDetail.tsx",
@@ -170865,15 +170916,11 @@
     3
    ],
    [
-    "src/components/mobile/MobileBottomNav.tsx",
-    3
-   ],
-   [
     "src/components/navigation/index.ts",
     2
    ],
    [
-    "src/lib/redirecionamentoSeguro.ts",
+    "src/pages/Auth.tsx",
     2
    ],
    [
@@ -170910,6 +170957,10 @@
    ],
    [
     "src/test/webhookCriacaoReplace.test.tsx",
+    2
+   ],
+   [
+    "src/components/navigation/GlobalBreadcrumbs.tsx",
     2
    ]
   ]

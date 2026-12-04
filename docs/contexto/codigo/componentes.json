@@ -3717,7 +3717,7 @@
     "MobileBottomNav"
    ],
    "export_default": null,
-   "linhas": 290,
+   "linhas": 291,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useHapticFeedback"
@@ -5721,7 +5721,7 @@
     "SidebarNavGroup"
    ],
    "export_default": null,
-   "linhas": 174,
+   "linhas": 176,
    "dominio": "components/sidebar",
    "hooks_locais": [],
    "tabelas": [],

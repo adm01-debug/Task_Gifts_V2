@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `aa75cca7ec13eca9de77354f9e544d24eabaabad` (2026-12-04T05:21:24-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `83eb39f76229f5a680b80696d420b3c95f633267` (2026-12-04T06:20:14-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1257), SQL (340), Markdown (61), JavaScript (26), JSON (15), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1259), SQL (340), Markdown (62), JavaScript (26), JSON (15), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1739 |
-| arquivos_codigo | 1287 |
-| linhas_codigo | 248765 |
+| arquivos_total | 1742 |
+| arquivos_codigo | 1289 |
+| linhas_codigo | 248822 |
 | rotas | 88 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,17 +48,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 241 |
 | migrations | 328 |
 | cron_jobs | 41 |
-| testes | 241 |
+| testes | 242 |
 | workflows | 7 |
 | scripts | 31 |
-| docs_md | 61 |
+| docs_md | 62 |
 
 ## Onde ficam as coisas
 - telas: src/pages (86), src/components (1)
 - componentes: src/components (446), src/pages (87), src/contexts (6)
 - hooks: src/hooks (133), src/components (22), src/contexts (6)
 - servicos_logica: src/lib (116), src/services (101), src/integrations (3)
-- testes: co-localizado (*.test) (221), outro (13), tests/ (3)
+- testes: co-localizado (*.test) (222), outro (13), tests/ (3)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (10), scripts/ci (4), scripts/db-audit (4)
@@ -93,7 +93,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/rbac | 0 | 0 | 9 | 12 | 1 | 7 |
 | components/security | 0 | 0 | 16 | 15 | 4 | 15 |
 | components/shop-admin | 0 | 0 | 7 | 23 | 3 | 9 |
-| components/sidebar | 0 | 0 | 5 | 20 | 2 | 9 |
+| components/sidebar | 0 | 0 | 6 | 20 | 2 | 9 |
 | components/trails | 0 | 0 | 5 | 26 | 3 | 22 |
 | components/ui | 0 | 0 | 67 | 13 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 14 | 0 | 0 |
@@ -296,8 +296,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12154 nós · 32115 arestas · 924 comunidades · grafo do commit `aa75cca7`
-- comunidades maiores: lucide-react (287), button.tsx (203), react (172), badge.tsx (152), react-router-dom (126), framer-motion (118), cn (117), useAuth (110), ManagerDashboard.tsx (109), App.tsx (102), QuizAdmin.tsx (102), useAuth.tsx (91)
+- 12161 nós · 32129 arestas · 933 comunidades · grafo do commit `83eb39f7`
+- comunidades maiores: react (321), lucide-react (259), badge.tsx (232), cn (137), skeleton.tsx (126), Mentoria.tsx (113), AdminPanel.tsx (98), contracts/index.ts (93), UsersManager.tsx (89), SequenceProcedureAdminPage.tsx (80), LearningTrails.tsx (80), App.tsx (79)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), useIsMobile() (src/hooks/use-mobile.tsx), useRBAC() (src/hooks/useRBAC.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useToast() (src/hooks/use-toast.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -382,10 +382,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/auditoria-rpc-2811.md` — Auditoria das RPCs do front contra o banco vivo (82 linhas)
 - `docs/incidente-migrate-helper.md` — Incidente: `migrate-helper` vaza credenciais administrativas (81 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (199 linhas)
-- subpastas de docs/: docs/estado (11), docs/pendencias (8), docs/agentes (7), docs/contexto (2), docs/planos (2)
+- subpastas de docs/: docs/estado (11), docs/agentes (8), docs/pendencias (8), docs/contexto (2), docs/planos (2)
 
 
 ## Últimos commits
+- 2026-12-04 `83eb39f` feat(navegacao): regra unica de historico no menu e na lateral (etapa 35) (#353)
 - 2026-12-04 `aa75cca` feat(navegacao): celular mostra a trilha de contexto em vez de so o titulo (etapa 33) (#352)
 - 2026-12-04 `9e41e33` fix(navegacao): rolagem do Dashboard restaurada no Voltar e recupera trabalho perdido da etapa 24 (etapa 32) (#351)
 - 2026-12-04 `0241bd7` fix(auth): destino de deep link sobrevive ao Google e a redefinicao de senha (etapa 31) (#350)
@@ -400,7 +401,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `c9e0735` fix(lms): saida do modulo avisa antes de perder respostas e concluir mostra o proximo passo (etapa 21) (#342)
 - 2026-12-04 `51376c6` fix(quests): publicar quest nao aceita duplo clique e nao reabre o formulario no Voltar (etapa 19) (#340)
 - 2026-12-04 `3f28943` feat(navegacao): aba do painel admin e categoria da loja na URL (etapa 18) (#339)
-- 2026-12-04 `8aa7a15` fix(navegacao): Voltar das telas mobile respeita a origem (etapa 16) (#337)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
