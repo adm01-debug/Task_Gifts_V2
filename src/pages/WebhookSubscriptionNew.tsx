@@ -104,8 +104,10 @@ export default function WebhookSubscriptionNew() {
         .select("id")
         .maybeSingle();
       if (error) throw error;
+      if (!data?.id) throw new Error("A assinatura foi criada, mas o identificador nao retornou. Recarregue a lista de webhooks.");
       toast.success("Assinatura criada com sucesso");
-      navigate(`/admin/webhooks/${data?.id ?? ""}`);
+      // replace: o formulario de criacao nao deve voltar com o Voltar.
+      navigate(`/admin/webhooks/${data.id}`, { replace: true });
     } catch (e) {
       toast.error(`Falha ao criar: ${(e as Error).message}`);
     } finally {
