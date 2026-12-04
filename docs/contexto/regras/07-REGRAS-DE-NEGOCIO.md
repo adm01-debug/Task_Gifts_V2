@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `91d4fc248f` · branch `main` · 2026-12-04 02:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7b13fd0747` · branch `main` · 2026-12-04 03:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3733,7 +3733,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2373 testes em 197 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2376 testes em 198 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3932,6 +3932,7 @@ _nenhum item encontrado_
 | `src/tests/unit/checkins.test.ts` | 3 | checkinsService · toggleActionItem · should flip completed status of the correct action item |
 | `src/tests/unit/kudos.test.ts` | 3 | kudosService · giveKudos · should award XP to recipient and register combo action |
 | `src/tests/unit/logger.test.ts` | 3 | LoggingService · should store logs and keep them under max limit · should format message with context correctly |
+| `src/tests/unit/rotas.test.ts` | 3 | rotas usadas em navegacao por string · cada passo do onboarding aponta para uma rota registrada no App · os atalhos da busca global apontam para rotas registradas no App |
 | `src/test/mensagensPtBr.test.ts` | 2 | mensagens de erro que chegam ao usuário · services e hooks não lançam Error com texto em inglês |
 | `src/test/sentryPrivacy.test.ts` | 1 | configuração Sentry 11 mantém coleta restritiva sem corpos ou entradas de IA |
 

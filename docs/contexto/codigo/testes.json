@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 212,
+ "total": 213,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 203
+  "unit": 204
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 192
+   "arquivos": 193
   },
   {
    "padrao": "outro",
@@ -1886,6 +1886,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/tests/unit/rotas.test.ts",
+   "tipo": "unit",
+   "linhas": 39,
+   "testa": [
+    "src/services/onboardingService.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/tests/unit/shop.test.ts",
    "tipo": "unit",
    "linhas": 101,
@@ -2167,7 +2176,7 @@
   "src/services/nineBoxService.ts": 1,
   "src/services/notificationsService.ts": 2,
   "src/services/nr1RiskService.ts": 3,
-  "src/services/onboardingService.ts": 1,
+  "src/services/onboardingService.ts": 2,
   "src/services/positionsService.ts": 1,
   "src/services/predictionMarketService.ts": 8,
   "src/services/predictiveFeedbackService.ts": 1,

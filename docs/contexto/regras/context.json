@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "91d4fc248fc7f42f9f2c8dc571d3bec4d4b7dd59",
+  "sha": "7b13fd07473fa8972282060e1a72aaf4733395b2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 02:46 UTC",
-  "files_total": 1711,
-  "code_files": 1595,
-  "code_lines": 291772
+  "generated_at": "2026-12-04 03:07 UTC",
+  "files_total": 1712,
+  "code_files": 1596,
+  "code_lines": 291811
  },
  "version": "1.3.2",
- "facts_hash": "cc39241b2c7b1394",
+ "facts_hash": "c8a7f521586dfa68",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,7 +201,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 626,
+   ".ts": 627,
    ".tsx": 596,
    ".sql": 339,
    ".mjs": 25,
@@ -56338,8 +56338,8 @@
   },
   {
    "module": "src/tests",
-   "files": 19,
-   "lines": 1582,
+   "files": 20,
+   "lines": 1621,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -56347,6 +56347,8 @@
     "@tanstack/react-query",
     "@testing-library/jest-dom",
     "@testing-library/react",
+    "node:fs",
+    "node:path",
     "react",
     "react-router-dom",
     "vitest"
@@ -56373,6 +56375,7 @@
     "src/tests/unit/notifications.test.ts",
     "src/tests/unit/onboarding.test.ts",
     "src/tests/unit/profiles.test.ts",
+    "src/tests/unit/rotas.test.ts",
     "src/tests/unit/shop.test.ts",
     "src/tests/unit/trails.test.ts",
     "src/tests/unit/twoFactor.test.ts",
@@ -97673,6 +97676,18 @@
    {
     "file": "src/tests/unit/profiles.test.ts",
     "name": "should call increment_streak RPC"
+   },
+   {
+    "file": "src/tests/unit/rotas.test.ts",
+    "name": "rotas usadas em navegacao por string"
+   },
+   {
+    "file": "src/tests/unit/rotas.test.ts",
+    "name": "cada passo do onboarding aponta para uma rota registrada no App"
+   },
+   {
+    "file": "src/tests/unit/rotas.test.ts",
+    "name": "os atalhos da busca global apontam para rotas registradas no App"
    },
    {
     "file": "src/tests/unit/shop.test.ts",
@@ -163338,6 +163353,16 @@
     "notifyXpGain"
    ]
   },
+  "src/tests/unit/rotas.test.ts": {
+   "path": "src/tests/unit/rotas.test.ts",
+   "lines": 39,
+   "is_test": true,
+   "tests": [
+    "rotas usadas em navegacao por string",
+    "cada passo do onboarding aponta para uma rota registrada no App",
+    "os atalhos da busca global apontam para rotas registradas no App"
+   ]
+  },
   "src/tests/unit/shop.test.ts": {
    "path": "src/tests/unit/shop.test.ts",
    "lines": 101,
@@ -168636,10 +168661,26 @@
   }
  },
  "git": {
-  "sha": "91d4fc248fc7f42f9f2c8dc571d3bec4d4b7dd59",
+  "sha": "7b13fd07473fa8972282060e1a72aaf4733395b2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "7b13fd0",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(navegacao): atalhos da busca e rotas do onboarding apontam para as rotas reais (#323)",
+    "files": [
+     "src/tests/unit/rotas.test.ts"
+    ]
+   },
+   {
+    "sha": "3cfbb80",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "feat(a11y/push/quiz): foco de rota, contorno de foco, push de dispositivo removido e aviso de quiz (extras B7-B10) (#325)",
+    "files": []
+   },
    {
     "sha": "91d4fc2",
     "date": "2026-12-03",
@@ -168983,30 +169024,6 @@
      "src/components/lms/ModuleViewer.tsx",
      "src/test/youtubeEmbed.test.ts"
     ]
-   },
-   {
-    "sha": "a17e7b8",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "perf: índice de busca estável, mobile sem salto de layout e rota sem blur (#294)",
-    "files": [
-     "src/components/navigation/PageTransition.tsx",
-     "src/hooks/use-mobile.tsx",
-     "src/hooks/useFuseSearch.ts",
-     "src/test/useFuseSearchIndice.test.tsx"
-    ]
-   },
-   {
-    "sha": "925f108",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(mobile): tabela, abas, toast e sheet que estouram a tela do celular (#293)",
-    "files": [
-     "src/components/ui/sheet.tsx",
-     "src/components/ui/toast.tsx",
-     "src/pages/IncidentMetrics.tsx",
-     "src/pages/SecurityDashboard.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -169025,10 +169042,6 @@
    [
     "src/pages/Shop.tsx",
     3
-   ],
-   [
-    "src/components/navigation/PageTransition.tsx",
-    2
    ],
    [
     "src/pages/Profile.tsx",
@@ -169089,6 +169102,10 @@
    [
     "src/components/lms/ModuleViewer.tsx",
     2
+   ],
+   [
+    "src/tests/unit/rotas.test.ts",
+    1
    ]
   ]
  }
