@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `87c6c0bd60` · branch `main` · 2026-12-04 12:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8425e3836b` · branch `main` · 2026-12-04 12:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2723,6 +2723,7 @@ _nenhum item encontrado_
 | `} else if (Math.abs(offset) < threshold * 0.8 && hasTriggered) {` | `src/components/mobile/SwipeableCard.tsx` |
 | `const leftIconScale = useTransform(x, [0, threshold * 0.5, threshold], [0.5, 0.8, 1]);` | `src/components/mobile/SwipeableListItem.tsx` |
 | `const rightIconScale = useTransform(x, [-threshold, -threshold * 0.5, 0], [1, 0.8, 0.5]);` | `src/components/mobile/SwipeableListItem.tsx` |
+| `// Cresce so enquanto ha trabalho: 90% e teto ate terminar de verdade.` | `src/components/navigation/TopLoadingBar.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/onboarding/OnboardingModal.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/onboarding/TourLauncher.tsx` |
 | `transition={{ delay: i * 0.05 }}` | `src/components/profile/ProfileAchievements.tsx` |
@@ -2848,6 +2849,9 @@ _nenhum item encontrado_
 |---|---|---|
 | `CHAVE` | `"tg:chunk-reload"` | `src/main.tsx` |
 | `DAYS_TO_SHOW` | `365` | `src/components/ActivityHeatmap.tsx` |
+| `OCIOSO_PARA_ATUALIZAR_MS` | `2` | `src/components/AtualizacaoDoApp.tsx` |
+| `ESPERA_ANTES_DE_AVISAR_MS` | `3` | `src/components/AtualizacaoDoApp.tsx` |
+| `CHECAGEM_DO_SW_MS` | `60` | `src/components/AtualizacaoDoApp.tsx` |
 | `EXECUTIVE_REPORT_TYPE` | `"executive_report"` | `src/components/ExecutiveReportPreferenceToggle.tsx` |
 | `PADRAO_INICIO` | `"22:00"` | `src/components/NotificationQuietHoursCard.tsx` |
 | `PADRAO_FIM` | `"08:00"` | `src/components/NotificationQuietHoursCard.tsx` |
@@ -2867,6 +2871,7 @@ _nenhum item encontrado_
 | `FULL_TURNS` | `6` | `src/components/luckywheel/LuckyWheel.tsx` |
 | `MAX_PULL` | `80` | `src/components/mobile/PullToRefresh.tsx` |
 | `THRESHOLD` | `60` | `src/components/mobile/PullToRefresh.tsx` |
+| `ESPERA_MS` | `100` | `src/components/navigation/TopLoadingBar.tsx` |
 | `TICK_MS` | `30` | `src/components/prediction/GoalBetCountdownBadge.tsx` |
 | `MAX_RECENT_SEARCHES` | `5` | `src/components/search/searchUtils.ts` |
 | `ACCEPT` | `".pdf,.txt,.md"` | `src/components/trails/AICourseBuilderDialog.tsx` |
@@ -3114,6 +3119,8 @@ _nenhum item encontrado_
 | `const handleNextMonth = () => setCurrentMonth(prev => addMonths(prev, 1));` | `src/components/AttendanceCalendar.tsx` |
 | `const handlePrevMonth = () => setCurrentMonth(prev => subMonths(prev, 1));` | `src/components/AttendanceCalendar.tsx` |
 | `date: new Date(monthStart.getTime() - (startDayOfWeek - i) * 24 * 60 * 60 * 1000),` | `src/components/AttendanceCalendar.tsx` |
+| `const CHECAGEM_DO_SW_MS = 60 * 60 * 1000;` | `src/components/AtualizacaoDoApp.tsx` |
+| `const OCIOSO_PARA_ATUALIZAR_MS = 2 * 60 * 1000;` | `src/components/AtualizacaoDoApp.tsx` |
 | `const timer = setTimeout(() => { setShowBurst(false); setParticles([]); onComplete?.(); }, 3000);` | `src/components/CelebrationEffect.tsx` |
 | `days: Math.floor(difference / (1000 * 60 * 60 * 24)),` | `src/components/FlashSalesBanner.tsx` |
 | `hours: Math.floor((difference / (1000 * 60 * 60)) % 24),` | `src/components/FlashSalesBanner.tsx` |
@@ -3749,7 +3756,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2617 testes em 251 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2625 testes em 253 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3911,6 +3918,7 @@ _nenhum item encontrado_
 | `src/test/voltarComDestino.test.tsx` | 6 | Voltar com destino · nomeia o pai em /loja/admin · nomeia o pai em /quest-builder · respeita o destino explicito da pagina mantendo o nome … |
 | `src/tests/unit/gestor.test.ts` | 6 | risco da equipe no dashboard do gestor · acesso hoje nao vira risco alto, mesmo com streak zerado e updated_at antigo · sem data de acesso cai em risco medio, nao alto · mais de 7 dias sem acessar e risco alto … |
 | `src/test/appAriaPwa.test.ts` | 5 | avisos que o leitor de tela precisa ouvir · a tela de carregamento de rota tem role e aria-live · o banner de offline se anuncia sozinho · instalação do PWA e aviso de rede no desktop … |
+| `src/test/atualizacaoDoApp.test.tsx` | 5 | aviso de atualizacao do PWA (etapa 61) · nao mostra nada sem versao nova · mostra o aviso depois de 3 s e so recarrega no clique · com formulario sujo nao recarrega sozinho mesmo ocioso … |
 | `src/test/auctionNotifications.simulation.test.ts` | 5 | notificações de apuração de leilão · não notifica ninguém quando não há lances · avisa o vencedor de item esgotado em vez de vitória · respeita a preferência desligada sem suprimir o estorno … |
 | `src/test/boardStatsPdf.simulation.test.ts` | 5 | boardStatsPdf — invariantes · gera nome .pdf coerente com o CSV e cabeçalho estável · tolera payload nulo/corrompido sem lançar nem vazar NaN · boardStatsPdf — simulação em massa … |
 | `src/test/bossDepartmentComparisonExport.simulation.test.ts` | 5 | buildBossComparisonCsv — simulação massiva · mantém integridade em 600 cenários · escapa aspas, vírgulas e fórmulas nos rótulos · gera nomes de arquivo seguros e estáveis … |
@@ -3931,7 +3939,7 @@ _nenhum item encontrado_
 | `src/test/predictionRunbooks.test.ts` | 5 | cobertura de runbooks para os alertas de previsão · gera exatamente um alerta de cada tipo no cenário base · todo alerta emitido resolve para um runbook existente · os runbooks de previsão têm as quatro fases preenchidas … |
 | `src/test/pullToRefreshResultado.test.tsx` | 5 | PullToRefresh mostra o resultado (etapa 57) · falha na atualização aparece com opção de tentar de novo · sucesso confirma que a página foi atualizada · o indicador de confirmação some sozinho depois de um instante … |
 | `src/test/pushServiceWorker.test.ts` | 5 | service worker de push · o serviço de push não registra um service worker próprio · o SW do PWA importa os handlers de push · push-handlers.js tem push e notificationclick, sem install/activate … |
-| `src/test/suspensePorRota.test.ts` | 5 | Suspense por rota em src/App.tsx · há exatamente um Suspense no App · as rotas estão dentro do Suspense · nenhum componente da cromia global está dentro do Suspense … |
+| `src/test/suspensePorRota.test.ts` | 5 | Suspense por rota em src/App.tsx · há o Suspense da raiz e o de cada rota (etapa 60) · as rotas estão dentro do Suspense da raiz · nenhum componente da cromia global está dentro do Suspense … |
 | `src/test/tituloAbaRota.test.tsx` | 5 | titulo da aba por rota · TODA rota do App.tsx abre com titulo proprio terminando na marca · aplica o titulo ao navegar e troca quando a rota muda · usa o nome real registrado pela pagina de detalhe … |
 | `src/test/uiLibraryContracts.test.tsx` | 5 | contratos das bibliotecas de UI instaladas · calendário seleciona uma data e navega para o próximo mês · painéis preservam orientação e tamanhos percentuais da API anterior · tooltip entrega o payload inteiro como quinto argumento do formatter … |
 | `src/test/useUrlState.test.tsx` | 5 | useUrlState · abre na aba da URL (deep link) · valor invalido na URL cai no padrao · trocar de aba atualiza a query … |
@@ -3975,6 +3983,7 @@ _nenhum item encontrado_
 | `tests/auth-flow.spec.ts` | 4 | Autenticação e Proteção de Rotas 10/10 · redirecionamento de não autenticado para /auth · página /auth exibe formulário de login · acesso à página de recuperar senha |
 | `src/components/shop/__tests__/RewardCardImage.test.tsx` | 3 | RewardCard imagem do premio · mostra a foto quando o premio tem image_url · cai no icone da categoria quando nao ha image_url |
 | `src/test/backLinkCelular.test.tsx` | 3 | trilha de contexto no celular (etapa 33) · mostra o pai imediato como link acima do titulo · no desktop nao repete o link (o breadcrumb completo ja mostra a trilha) |
+| `src/test/barraDeProgressoReal.test.tsx` | 3 | barra de topo guiada por carregamento real (etapa 60) · aparece só depois de 100 ms quando o chunk da rota está baixando · uma query sem dados mantém a barra; refetch com dados não acende |
 | `src/test/botaoFeedbackNeutro.test.tsx` | 3 | Button não promete sucesso no clique (etapa 56) · variante hero toca feedback neutro, não comemoração · som explícito declarado por quem conhece o resultado continua valendo |
 | `src/test/buscaGlobalDestino.test.tsx` | 3 | busca global leva ao resultado certo · usuario encontrado abre o perfil DELE, nao o de quem busca · quest abre o painel com a quest escolhida |
 | `src/test/buscaGlobalQuestDestacada.test.tsx` | 3 | QuestsList com ?quest= vindo da busca global · destaca a quest escolhida mesmo quando o filtro de status a esconderia · rola a quest destacada para a area visivel |
@@ -4063,6 +4072,7 @@ _nenhum item encontrado_
 |---|---|
 | - Em dev/preview: sem replays de sessão contínua (apenas em erro), traces amostrados. | `src/main.tsx` |
 | Limit to 5 trails | `src/components/AICoachDialog.tsx` |
+| Ref: o intervalo de ociosidade nao pode reiniciar a cada render. | `src/components/AtualizacaoDoApp.tsx` |
 | CustomTooltip must be a simple function (not a component receiving refs) | `src/components/CompetencyRadar.tsx` |
 | Fail open: indisponibilidade do verificador não pode travar o acesso. | `src/components/IpAccessGuard.tsx` |
 | O prazo do ciclo vem de `week_start` (segunda 00:00 em São Paulo) e o | `src/components/LeagueCard.tsx` |
@@ -4360,5 +4370,4 @@ _nenhum item encontrado_
 | Milestone notifications (25/50/75%) — disparadas apenas na transição | `src/services/salesCampaignsService.ts` |
 | * A regra de negocio do `is_default` e' aplicada no banco pelo gatilho | `src/services/savedFiltersService.ts` |
 | o cliente apenas dispara e exibe o resultado já persistido. | `src/services/scratchCardService.ts` |
-| * Índices (base 0) incorretos — revelados apenas após o envio. */ | `src/services/sequenceGameService.ts` |
-| … +58 linhas — lista completa em `context.json` | |
+| … +59 linhas — lista completa em `context.json` | |

@@ -7,13 +7,13 @@
    "src/components (1)"
   ],
   "componentes": [
-   "src/components (450)",
+   "src/components (452)",
    "src/pages (87)",
    "src/contexts (6)"
   ],
   "hooks": [
    "src/hooks (134)",
-   "src/components (23)",
+   "src/components (24)",
    "src/contexts (6)"
   ],
   "servicos_logica": [
@@ -22,8 +22,8 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (246)",
-   "outro (13)",
+   "co-localizado (*.test) (248)",
+   "outro (14)",
    "tests/ (3)"
   ],
   "edge_functions": "supabase/functions",
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (546)"
+  ".tsx (548)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(ux): avisar atualizacao do PWA antes de recarregar (etapa 61) (#376)",
+   "feat(ux): barra de progresso guiada por carregamento real (etapa 60) (#375)",
    "feat(carga): um unico esqueleto do splash ao conteudo (etapa 59) (#374)",
    "fix(navegacao): recuperar de falha de chunk depois de deploy (etapa 58) (#373)",
-   "feat(feedback): acao sem efeito sonoro/vibratorio e puxar-para-atualizar com resultado (etapas 56/57) (#372)",
-   "fix(navegacao): transicao sem espera de saida em <=150 ms (etapas 52/53) (#371)",
-   "chore(acessibilidade): respeitar menos movimento tambem no framer-motion (etapa 54) (#370)"
+   "feat(feedback): acao sem efeito sonoro/vibratorio e puxar-para-atualizar com resultado (etapas 56/57) (#372)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

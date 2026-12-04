@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 546,
+ "total": 548,
  "orfaos": 21,
  "nomes_duplicados": {
   "CopilotAlert": [
@@ -44,10 +44,11 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 350,
+   "linhas": 373,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
+    "useAvisarSuspensao",
     "useIsMobile",
     "useRouteTitle",
     "useScrollRestoration",
@@ -1212,6 +1213,22 @@
     "useStreakLeaderboard",
     "useTodayAttendance",
     "useUserStreak"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/AtualizacaoDoApp.tsx",
+   "exports": [
+    "AtualizacaoDoApp"
+   ],
+   "export_default": null,
+   "linhas": 126,
+   "dominio": "components",
+   "hooks_locais": [
+    "useNavigationGuardContext"
    ],
    "tabelas": [],
    "edges": [],
@@ -4129,7 +4146,7 @@
     "PageShell"
    ],
    "export_default": null,
-   "linhas": 148,
+   "linhas": 146,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
@@ -4171,17 +4188,37 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/navigation/SinalDeCarregamento.tsx",
+   "exports": [
+    "SinalDeCarregamentoDaRota"
+   ],
+   "export_default": null,
+   "linhas": 34,
+   "dominio": "components/navigation",
+   "hooks_locais": [
+    "useAvisarSuspensao",
+    "useRotaSuspensa"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/navigation/TopLoadingBar.tsx",
    "exports": [
     "TopLoadingBar"
    ],
    "export_default": null,
-   "linhas": 65,
+   "linhas": 76,
    "dominio": "components/navigation",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useReducedMotion",
+    "useRotaSuspensa"
+   ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -6309,7 +6346,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 305,
+   "usado_por": 306,
    "orfao": false
   },
   {
@@ -7620,7 +7657,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "orfao": false
   },
   {

@@ -5,13 +5,13 @@
  "modulos": [
   {
    "modulo": "components",
-   "arquivos": 84,
+   "arquivos": 85,
    "testes": 0,
-   "linhas": 18759,
+   "linhas": 18885,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 82,
+   "componentes": 83,
    "hooks_locais": [
     "useAICoach",
     "useAcceptDuel",
@@ -434,7 +434,8 @@
     "react-error-boundary",
     "react-router-dom",
     "recharts",
-    "sonner"
+    "sonner",
+    "virtual:pwa-register"
    ]
   },
   {
@@ -559,6 +560,7 @@
     "useAssignUserPosition",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useBulkAssignDepartment",
@@ -669,6 +671,7 @@
     "useRemoveTeamMember",
     "useRemoveUserPosition",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSaveDemographicValue",
     "useScrollDirection",
@@ -3093,15 +3096,15 @@
   },
   {
    "modulo": "components/navigation",
-   "arquivos": 11,
+   "arquivos": 12,
    "testes": 0,
-   "linhas": 831,
+   "linhas": 874,
    "itens_menu": [],
    "telas": [
     "/auth"
    ],
    "rotas_http": [],
-   "componentes": 10,
+   "componentes": 11,
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
@@ -3116,6 +3119,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -3171,6 +3175,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -3199,7 +3204,9 @@
     "useCurrentRoute",
     "useParentRoute",
     "useRouteChain",
-    "useCurrentRoute"
+    "useCurrentRoute",
+    "useAvisarSuspensao",
+    "useRotaSuspensa"
    ],
    "edges": [
     "ai-coach",
@@ -7339,6 +7346,7 @@
     "useAutoChallenges",
     "useAvatarConfig",
     "useAvatarItems",
+    "useAvisarSuspensao",
     "useBehavioralBadges",
     "useBingoCard",
     "useBingoMarks",
@@ -7660,6 +7668,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
     "useSEO",
@@ -9208,7 +9217,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 223,
+   "testes": 226,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

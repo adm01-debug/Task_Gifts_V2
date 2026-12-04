@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 163,
+ "total": 164,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -336,6 +336,31 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/components/navigation/SinalDeCarregamento.tsx",
+   "hooks_exportados": [
+    "useAvisarSuspensao",
+    "useRotaSuspensa"
+   ],
+   "linhas": 34,
+   "dominio": "components/navigation",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useContext",
+    "useEffect",
+    "useMemo",
+    "useReducer"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/App.tsx",
+    "src/components/navigation/TopLoadingBar.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/components/rbac/index.ts",
    "hooks_exportados": [
     "useRBACContext"
@@ -640,9 +665,10 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/App.tsx",
+    "src/components/AtualizacaoDoApp.tsx",
     "src/hooks/useNavigationHelpers.ts",
     "src/pages/QuestBuilder.tsx",
     "src/pages/WebhookSubscriptionNew.tsx"

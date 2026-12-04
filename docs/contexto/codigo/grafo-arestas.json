@@ -12,6 +12,7 @@
    "scripts/maintenance/lib.mjs"
   ],
   "src/App.tsx": [
+   "src/components/AtualizacaoDoApp.tsx",
    "src/components/CommandPalette.tsx",
    "src/components/GlobalErrorBoundary.tsx",
    "src/components/KeyboardShortcutsHelp.tsx",
@@ -21,6 +22,7 @@
    "src/components/accessibility/index.ts",
    "src/components/mobile/index.ts",
    "src/components/navigation/PageTransition.tsx",
+   "src/components/navigation/SinalDeCarregamento.tsx",
    "src/components/navigation/TopLoadingBar.tsx",
    "src/components/navigation/index.ts",
    "src/components/onboarding/index.ts",
@@ -209,6 +211,10 @@
    "src/hooks/useAttendance.ts",
    "src/hooks/useProfiles.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/AtualizacaoDoApp.tsx": [
+   "src/components/ui/button.tsx",
+   "src/contexts/NavigationGuardContext.tsx"
   ],
   "src/components/AutoChallengesWidget.tsx": [
    "src/components/ui/badge.tsx",
@@ -2419,13 +2425,15 @@
    "src/components/navigation/CopiarLink.tsx",
    "src/components/navigation/DesktopBackButton.tsx",
    "src/components/navigation/GlobalBreadcrumbs.tsx",
-   "src/components/navigation/TopLoadingBar.tsx",
    "src/hooks/use-mobile.tsx",
    "src/hooks/useHaptics.ts",
    "src/lib/utils.ts"
   ],
   "src/components/navigation/ScrollToTopFABDaRota.tsx": [
    "src/components/mobile/index.ts"
+  ],
+  "src/components/navigation/TopLoadingBar.tsx": [
+   "src/components/navigation/SinalDeCarregamento.tsx"
   ],
   "src/components/navigation/index.ts": [
    "src/components/navigation/AppShellSkeleton.tsx",

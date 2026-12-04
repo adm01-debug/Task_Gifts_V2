@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "87c6c0bd60ef85c56dd561a68f8b65ae61bd08e1",
+  "commit": "8425e3836b459723effc4c5ff1182aa1fe3db7de",
   "branch": "main",
-  "data_commit": "2026-12-04T09:13:38-03:00",
+  "data_commit": "2026-12-04T09:31:12-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8425e38",
+    "data": "2026-12-04",
+    "assunto": "feat(ux): avisar atualizacao do PWA antes de recarregar (etapa 61) (#376)"
+   },
+   {
+    "sha": "68a499d",
+    "data": "2026-12-04",
+    "assunto": "feat(ux): barra de progresso guiada por carregamento real (etapa 60) (#375)"
+   },
    {
     "sha": "87c6c0b",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "aa75cca",
     "data": "2026-12-04",
     "assunto": "feat(navegacao): celular mostra a trilha de contexto em vez de so o titulo (etapa 33) (#352)"
-   },
-   {
-    "sha": "9e41e33",
-    "data": "2026-12-04",
-    "assunto": "fix(navegacao): rolagem do Dashboard restaurada no Voltar e recupera trabalho perdido da etapa 24 (etapa 32) (#351)"
-   },
-   {
-    "sha": "0241bd7",
-    "data": "2026-12-04",
-    "assunto": "fix(auth): destino de deep link sobrevive ao Google e a redefinicao de senha (etapa 31) (#350)"
    }
   ],
-  "arquivos_mudados_7d": 401,
+  "arquivos_mudados_7d": 408,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -148,12 +148,12 @@
     "mudancas": 55
    },
    {
-    "pasta": "scripts/db-audit/consultas.sql",
-    "mudancas": 37
+    "pasta": "src/components/navigation",
+    "mudancas": 38
    },
    {
-    "pasta": "src/components/navigation",
-    "mudancas": 35
+    "pasta": "scripts/db-audit/consultas.sql",
+    "mudancas": 37
    },
    {
     "pasta": "src/tests/unit",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/App.tsx",
-    "mudancas": 23
+    "mudancas": 25
    },
    {
     "pasta": "docs/agentes/banco.md",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 23
+    "mudancas": 25
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -234,6 +234,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/components/navigation/PageShell.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/pages/Auth.tsx",
     "mudancas": 11
    },
@@ -244,10 +248,6 @@
    {
     "arquivo": "src/services/shopService.ts",
     "mudancas": 11
-   },
-   {
-    "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 10
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1776,
-  "arquivos_codigo": 1323,
-  "linhas_codigo": 252131,
+  "arquivos_total": 1781,
+  "arquivos_codigo": 1328,
+  "linhas_codigo": 252541,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 65,
   "modulos": 74,
-  "componentes": 546,
-  "hooks": 163,
+  "componentes": 548,
+  "hooks": 164,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 266,
+  "testes": 269,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 62
@@ -392,11 +392,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 350
+   "linhas": 373
   },
   "src/components": {
-   "arquivos": 483,
-   "linhas": 82656
+   "arquivos": 485,
+   "linhas": 82825
   },
   "src/constants": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 223,
-   "linhas": 31793
+   "arquivos": 226,
+   "linhas": 32001
   },
   "src/tests": {
    "arquivos": 21,
@@ -472,11 +472,11 @@
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 185
+   "linhas": 189
   },
   "vitest.config.ts": {
    "arquivos": 1,
-   "linhas": 70
+   "linhas": 76
   }
  },
  "maiores_arquivos": [

@@ -13,7 +13,8 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -58,6 +59,7 @@
     "useAtualizacao",
     "useAuth",
     "useAutoChallenges",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -133,8 +135,10 @@
     "useI18nContext",
     "useId",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useKudosBadges",
     "useKudosCount",
     "useKudosGiven",
@@ -184,11 +188,13 @@
     "useRecentAttendance",
     "useRecentKudos",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRegisterComboAction",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -273,6 +279,7 @@
     "useAtualizacao",
     "useAuth",
     "useAutoChallenges",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -386,6 +393,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -553,12 +561,13 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 247
+   "arquivos_puxados": 248
   },
   {
    "protegida": false,
    "wrappers": [
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -629,7 +638,8 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -670,6 +680,7 @@
     "useAttendanceStats",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -744,8 +755,10 @@
     "useHiddenHeader",
     "useIncrementStreak",
     "useIpWhitelist",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLatestNineBoxEvaluation",
     "useLayoutEffect",
     "useLeaderboard",
@@ -799,6 +812,7 @@
     "useRBAC",
     "useRBACContext",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemoveDepartmentMember",
     "useRemovePrerequisite",
@@ -806,6 +820,7 @@
     "useRemoveTeamMember",
     "useRemoveUserPosition",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -887,6 +902,7 @@
     "useAssignUserPosition",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useBulkAssignDepartment",
@@ -1006,6 +1022,7 @@
     "useRemoveTeamMember",
     "useRemoveUserPosition",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -1178,13 +1195,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 217
+   "arquivos_puxados": 218
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -1209,6 +1227,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -1245,8 +1264,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -1276,10 +1297,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -1320,6 +1343,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -1375,6 +1399,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -1463,13 +1488,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 117
+   "arquivos_puxados": 118
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -1495,6 +1521,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -1536,8 +1563,10 @@
     "useHiddenHeader",
     "useIncrementStreak",
     "useInvalidarTudo",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -1569,10 +1598,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSaveDemographicValue",
     "useScrollDirection",
@@ -1618,6 +1649,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -1679,6 +1711,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSaveDemographicValue",
     "useScrollDirection",
@@ -1771,13 +1804,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 120
+   "arquivos_puxados": 121
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -1833,7 +1867,8 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -1878,7 +1913,8 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -1936,7 +1972,8 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -1993,7 +2030,8 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -2018,6 +2056,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -2054,8 +2093,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -2086,10 +2127,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -2130,6 +2173,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -2186,6 +2230,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -2270,13 +2315,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 117
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -2329,7 +2375,8 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -2374,7 +2421,8 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -2429,7 +2477,8 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -2478,7 +2527,8 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -2547,7 +2597,8 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -2572,6 +2623,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -2608,8 +2660,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -2640,10 +2694,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -2684,6 +2740,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -2740,6 +2797,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -2825,13 +2883,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 119
+   "arquivos_puxados": 120
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -2886,7 +2945,8 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -2937,7 +2997,8 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -2984,7 +3045,8 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -3045,7 +3107,8 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -3070,6 +3133,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -3111,8 +3175,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -3144,11 +3210,13 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
     "useRespondCardTrade",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -3189,6 +3257,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -3252,6 +3321,7 @@
     "useRemoveTeamMember",
     "useReorderModules",
     "useRespondCardTrade",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -3344,13 +3414,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 121
+   "arquivos_puxados": 122
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -3378,6 +3449,7 @@
     "useAuditLogsByEntity",
     "useAuditLogsByUser",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -3415,8 +3487,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -3448,10 +3522,12 @@
     "useRBAC",
     "useRecentAuditLogs",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -3497,6 +3573,7 @@
     "useAuditLogsByEntity",
     "useAuditLogsByUser",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -3555,6 +3632,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -3644,13 +3722,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 120
+   "arquivos_puxados": 121
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -3676,6 +3755,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -3713,8 +3793,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -3745,10 +3827,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -3792,6 +3876,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -3849,6 +3934,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -3938,13 +4024,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 121
+   "arquivos_puxados": 122
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -3972,6 +4059,7 @@
     "useAuditLogsByEntity",
     "useAuditLogsByUser",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -4010,8 +4098,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -4043,10 +4133,12 @@
     "useRBAC",
     "useRecentAuditLogs",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSaveSavedFilter",
     "useSavedFilters",
@@ -4094,6 +4186,7 @@
     "useAuditLogsByEntity",
     "useAuditLogsByUser",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -4153,6 +4246,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSaveSavedFilter",
     "useSavedFilters",
@@ -4241,12 +4335,13 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 125
+   "arquivos_puxados": 126
   },
   {
    "protegida": true,
    "wrappers": [
     "Navigate",
+    "RotaCarregavel",
     "Auth"
    ],
    "pai": null,
@@ -4282,7 +4377,8 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -4307,6 +4403,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -4349,8 +4446,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -4382,10 +4481,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -4431,6 +4532,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -4494,6 +4596,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -4586,13 +4689,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 123
+   "arquivos_puxados": 124
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -4617,6 +4721,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBingoCard",
     "useBingoMarks",
@@ -4655,8 +4760,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -4686,10 +4793,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -4731,6 +4840,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBingoCard",
     "useBingoMarks",
     "useBreadcrumbLabel",
@@ -4788,6 +4898,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -4877,13 +4988,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 114
+   "arquivos_puxados": 115
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -5002,7 +5114,8 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -5174,7 +5287,8 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -5269,7 +5383,8 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -5347,7 +5462,8 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -5407,7 +5523,8 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -5432,6 +5549,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -5469,8 +5587,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -5502,10 +5622,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -5546,6 +5668,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -5604,6 +5727,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -5694,13 +5818,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 120
+   "arquivos_puxados": 121
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -5725,6 +5850,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBossBattles",
@@ -5766,8 +5892,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -5799,11 +5927,13 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemoveBossWinRateGoal",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
     "useSaveBossWinRateGoal",
@@ -5847,6 +5977,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBossBattles",
     "useBossLeaderboard",
     "useBossWinRateGoals",
@@ -5910,6 +6041,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
     "useSaveBossWinRateGoal",
@@ -6003,13 +6135,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 141
+   "arquivos_puxados": 142
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -6034,6 +6167,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -6077,8 +6211,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -6112,10 +6248,12 @@
     "useRBAC",
     "useRecalculatePillarScores",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -6161,6 +6299,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -6227,6 +6366,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -6329,13 +6469,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 123
+   "arquivos_puxados": 124
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -6360,6 +6501,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -6403,8 +6545,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -6438,10 +6582,12 @@
     "useRBAC",
     "useRecalculatePillarScores",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -6487,6 +6633,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -6553,6 +6700,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -6655,13 +6803,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 129
+   "arquivos_puxados": 130
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -6687,6 +6836,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBehavioralBadges",
     "useBlocker",
@@ -6726,8 +6876,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -6758,10 +6910,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -6807,6 +6961,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBehavioralBadges",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -6866,6 +7021,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -6962,13 +7118,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 124
+   "arquivos_puxados": 125
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -6996,6 +7153,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -7037,8 +7195,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -7070,10 +7230,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -7120,6 +7282,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -7182,6 +7345,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -7271,13 +7435,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 123
+   "arquivos_puxados": 124
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -7303,6 +7468,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -7340,8 +7506,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -7372,10 +7540,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -7418,6 +7588,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -7475,6 +7646,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -7579,13 +7751,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 119
+   "arquivos_puxados": 120
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -7610,6 +7783,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -7654,8 +7828,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -7685,10 +7861,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -7729,6 +7907,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -7792,6 +7971,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -7890,13 +8070,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 129
+   "arquivos_puxados": 130
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -7921,6 +8102,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -7958,8 +8140,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -7991,10 +8175,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -8035,6 +8221,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -8093,6 +8280,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -8193,13 +8381,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 121
+   "arquivos_puxados": 122
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -8224,6 +8413,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -8262,8 +8452,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -8295,11 +8487,13 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
     "useRespondToOpinion",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -8342,6 +8536,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -8402,6 +8597,7 @@
     "useRemoveTeamMember",
     "useReorderModules",
     "useRespondToOpinion",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -8494,13 +8690,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 119
+   "arquivos_puxados": 120
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -8527,6 +8724,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -8570,8 +8768,10 @@
     "useI18nContext",
     "useId",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -8603,11 +8803,13 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRegisterComboAction",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -8655,6 +8857,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -8718,6 +8921,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -8813,13 +9017,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 133
+   "arquivos_puxados": 134
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -8905,7 +9110,8 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -8930,6 +9136,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -8969,8 +9176,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -9002,10 +9211,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -9048,6 +9259,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -9108,6 +9320,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -9196,13 +9409,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 118
+   "arquivos_puxados": 119
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -9227,6 +9441,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -9264,8 +9479,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -9295,10 +9512,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -9343,6 +9562,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -9399,6 +9619,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -9488,13 +9709,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 117
+   "arquivos_puxados": 118
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -9519,6 +9741,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -9558,8 +9781,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -9589,10 +9814,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -9635,6 +9862,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -9693,6 +9921,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -9781,13 +10010,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 123
+   "arquivos_puxados": 124
   },
   {
    "protegida": false,
    "wrappers": [
     "Navigate",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -9853,7 +10083,8 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -9878,6 +10109,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -9916,8 +10148,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -9948,10 +10182,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -9994,6 +10230,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -10052,6 +10289,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -10140,13 +10378,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 123
+   "arquivos_puxados": 124
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -10171,6 +10410,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -10213,8 +10453,10 @@
     "useHiddenHeader",
     "useIncrementStreak",
     "useInvalidateWars",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -10246,10 +10488,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -10296,6 +10540,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -10358,6 +10603,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -10458,13 +10704,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 127
+   "arquivos_puxados": 128
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -10489,6 +10736,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -10525,8 +10773,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLeagues",
@@ -10558,10 +10808,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -10602,6 +10854,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -10659,6 +10912,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -10747,13 +11001,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 120
+   "arquivos_puxados": 121
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -10786,6 +11041,7 @@
     "useAuctionSummary",
     "useAuctions",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -10829,8 +11085,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -10864,10 +11122,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -10921,6 +11181,7 @@
     "useAuctionSummary",
     "useAuctions",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -10987,6 +11248,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -11089,13 +11351,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 128
+   "arquivos_puxados": 129
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -11128,6 +11391,7 @@
     "useAuctionSummary",
     "useAuctions",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -11171,8 +11435,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -11206,10 +11472,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -11263,6 +11531,7 @@
     "useAuctionSummary",
     "useAuctions",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -11329,6 +11598,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -11431,13 +11701,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 128
+   "arquivos_puxados": 129
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -11466,6 +11737,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -11507,8 +11779,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -11540,10 +11814,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -11597,6 +11873,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -11659,6 +11936,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -11756,13 +12034,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 118
+   "arquivos_puxados": 119
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -11792,6 +12071,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -11832,8 +12112,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -11865,11 +12147,13 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
     "useReviewPurchase",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -11920,6 +12204,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -11982,6 +12267,7 @@
     "useRemoveTeamMember",
     "useReorderModules",
     "useReviewPurchase",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -12078,13 +12364,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 127
+   "arquivos_puxados": 128
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -12113,6 +12400,7 @@
     "useAssignRole",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -12173,8 +12461,10 @@
     "useHighPotentials",
     "useHighPotentialsManual",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useIssueCertification",
     "useKudosBadges",
     "useKudosCount",
@@ -12219,6 +12509,7 @@
     "useRBAC",
     "useRecentKudos",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemoveDepartmentMember",
     "useRemovePrerequisite",
@@ -12226,6 +12517,7 @@
     "useRemoveTeamMember",
     "useRenewCertification",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -12283,6 +12575,7 @@
     "useAssignRole",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useBulkAssignDepartment",
@@ -12380,6 +12673,7 @@
     "useRemoveTeamMember",
     "useRenewCertification",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -12501,13 +12795,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 156
+   "arquivos_puxados": 157
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -12533,6 +12828,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -12572,8 +12868,10 @@
     "useHiddenHeader",
     "useIncrementStreak",
     "useInvalidateDecks",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -12607,10 +12905,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSaveMemoryDeck",
     "useScrollDirection",
@@ -12654,6 +12954,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -12715,6 +13016,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSaveMemoryDeck",
     "useScrollDirection",
@@ -12808,13 +13110,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 117
+   "arquivos_puxados": 118
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -12840,6 +13143,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -12879,8 +13183,10 @@
     "useHiddenHeader",
     "useIncrementStreak",
     "useInvalidateDecks",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -12914,10 +13220,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSaveMemoryDeck",
     "useScrollDirection",
@@ -12961,6 +13269,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -13022,6 +13331,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSaveMemoryDeck",
     "useScrollDirection",
@@ -13113,13 +13423,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 118
+   "arquivos_puxados": 119
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -13145,6 +13456,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -13186,8 +13498,10 @@
     "useHiddenHeader",
     "useIncomingMentorshipRequests",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -13223,11 +13537,13 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
     "useRespondMentorshipRequest",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -13273,6 +13589,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -13340,6 +13657,7 @@
     "useRemoveTeamMember",
     "useReorderModules",
     "useRespondMentorshipRequest",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -13432,13 +13750,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 124
+   "arquivos_puxados": 125
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -13463,6 +13782,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -13506,8 +13826,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -13539,10 +13861,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -13585,6 +13909,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -13649,6 +13974,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -13740,13 +14066,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 117
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -13771,6 +14098,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -13808,8 +14136,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -13839,10 +14169,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -13886,6 +14218,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -13942,6 +14275,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -14032,13 +14366,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 117
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -14064,6 +14399,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -14103,8 +14439,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -14134,10 +14472,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSaveWagerBudgetSettings",
     "useSaveWagerIntegrityReview",
@@ -14188,6 +14528,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useBulkImportWagerQuestions",
@@ -14246,6 +14587,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSaveWagerBudgetSettings",
     "useSaveWagerIntegrityReview",
@@ -14350,13 +14692,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 136
+   "arquivos_puxados": 137
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -14383,6 +14726,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -14419,8 +14763,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -14450,10 +14796,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -14499,6 +14847,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -14554,6 +14903,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -14656,13 +15006,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 118
+   "arquivos_puxados": 119
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -14688,6 +15039,7 @@
     "useAttendanceSettings",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -14727,8 +15079,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -14760,10 +15114,12 @@
     "useRBAC",
     "useRecentAttendance",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -14811,6 +15167,7 @@
     "useAttendanceSettings",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -14871,6 +15228,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -14964,13 +15322,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 120
+   "arquivos_puxados": 121
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -14995,6 +15354,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -15035,8 +15395,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -15072,10 +15434,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSalesCampaign",
     "useSalesCampaigns",
@@ -15121,6 +15485,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -15186,6 +15551,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSalesCampaign",
     "useSalesCampaigns",
@@ -15290,13 +15656,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 160
+   "arquivos_puxados": 161
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -15321,6 +15688,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -15359,8 +15727,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -15396,10 +15766,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSalesCampaign",
     "useSalesCampaigns",
@@ -15444,6 +15816,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -15507,6 +15880,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSalesCampaign",
     "useSalesCampaigns",
@@ -15611,13 +15985,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 155
+   "arquivos_puxados": 156
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -15649,6 +16024,7 @@
     "useAuth",
     "useAvatarConfig",
     "useAvatarItems",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -15706,8 +16082,10 @@
     "useHiddenHeader",
     "useIncrementStreak",
     "useInvalidarTudo",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useIssueCertification",
     "useKudosBadges",
     "useKudosCount",
@@ -15758,11 +16136,13 @@
     "useRecentAuditLogs",
     "useRecentKudos",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useRenewCertification",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useSaveDemographicValue",
@@ -15831,6 +16211,7 @@
     "useAuth",
     "useAvatarConfig",
     "useAvatarItems",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -15928,6 +16309,7 @@
     "useRemoveTeamMember",
     "useRenewCertification",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useSaveDemographicValue",
@@ -16066,13 +16448,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 182
+   "arquivos_puxados": 183
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -16097,6 +16480,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -16133,8 +16517,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -16164,10 +16550,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -16209,6 +16597,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -16264,6 +16653,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -16348,13 +16738,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 119
+   "arquivos_puxados": 120
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -16379,6 +16770,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -16421,8 +16813,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -16458,10 +16852,12 @@
     "useRBAC",
     "useRecordAnswer",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useSaveQuizScore",
@@ -16508,6 +16904,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -16575,6 +16972,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useSaveQuizScore",
@@ -16675,13 +17073,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 123
+   "arquivos_puxados": 124
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -16706,6 +17105,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -16746,8 +17146,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -16783,10 +17185,12 @@
     "useRBAC",
     "useRecordAnswer",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -16829,6 +17233,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -16894,6 +17299,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -16989,13 +17395,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 125
+   "arquivos_puxados": 126
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -17020,6 +17427,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -17057,8 +17465,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -17088,11 +17498,13 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
     "useRevealScratchCard",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScratchCards",
     "useScrollDirection",
@@ -17134,6 +17546,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -17191,6 +17604,7 @@
     "useRemoveTeamMember",
     "useReorderModules",
     "useRevealScratchCard",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScratchCards",
     "useScrollDirection",
@@ -17279,13 +17693,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 114
+   "arquivos_puxados": 115
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -17311,6 +17726,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -17348,8 +17764,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLightningHistory",
@@ -17380,10 +17798,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -17426,6 +17846,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -17483,6 +17904,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -17571,13 +17993,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 114
+   "arquivos_puxados": 115
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -17602,6 +18025,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -17641,8 +18065,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -17673,10 +18099,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -17720,6 +18148,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -17779,6 +18208,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -17866,13 +18296,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 114
+   "arquivos_puxados": 115
   },
   {
    "protegida": false,
    "wrappers": [
     "Navigate",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -17931,7 +18362,8 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -17957,6 +18389,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -17995,8 +18428,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -18033,10 +18468,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSaveLuckyWheelPrizes",
     "useScrollDirection",
@@ -18079,6 +18516,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -18143,6 +18581,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSaveLuckyWheelPrizes",
     "useScrollDirection",
@@ -18240,13 +18679,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 133
+   "arquivos_puxados": 134
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -18272,6 +18712,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -18310,8 +18751,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -18348,10 +18791,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSaveLuckyWheelPrizes",
     "useScrollDirection",
@@ -18394,6 +18839,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -18458,6 +18904,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSaveLuckyWheelPrizes",
     "useScrollDirection",
@@ -18554,13 +19001,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 135
+   "arquivos_puxados": 136
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -18585,6 +19033,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -18621,8 +19070,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -18652,10 +19103,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -18696,6 +19149,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -18751,6 +19205,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -18844,13 +19299,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 122
+   "arquivos_puxados": 123
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -18954,7 +19410,8 @@
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -18981,6 +19438,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -19018,8 +19476,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -19049,10 +19509,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSaveSequenceProcedure",
     "useScrollDirection",
@@ -19101,6 +19563,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -19157,6 +19620,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSaveSequenceProcedure",
     "useScrollDirection",
@@ -19252,13 +19716,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 117
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -19285,6 +19750,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -19322,8 +19788,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -19353,10 +19821,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSaveSequenceProcedure",
     "useScrollDirection",
@@ -19405,6 +19875,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -19461,6 +19932,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSaveSequenceProcedure",
     "useScrollDirection",
@@ -19556,13 +20028,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 124
+   "arquivos_puxados": 125
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -19587,6 +20060,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -19624,8 +20098,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -19657,10 +20133,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -19703,6 +20181,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -19761,6 +20240,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -19848,13 +20328,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 122
+   "arquivos_puxados": 123
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -19881,6 +20362,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBoardChallenge",
@@ -19924,8 +20406,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -19955,11 +20439,13 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
     "useResolveBoardChallenge",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSaveBoardTrail",
     "useScrollDirection",
@@ -20005,6 +20491,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBoardChallenge",
     "useBoardChallengeStats",
     "useBoardLeaderboard",
@@ -20068,6 +20555,7 @@
     "useRemoveTeamMember",
     "useReorderModules",
     "useResolveBoardChallenge",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSaveBoardTrail",
     "useScrollDirection",
@@ -20171,13 +20659,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 123
+   "arquivos_puxados": 124
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -20204,6 +20693,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBoardChallenge",
@@ -20249,8 +20739,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -20284,11 +20776,13 @@
     "useQuizQuestionsWithOptions",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
     "useResolveBoardChallenge",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSaveBoardTrail",
     "useScrollDirection",
@@ -20336,6 +20830,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBoardChallenge",
     "useBoardChallengeStats",
     "useBoardLeaderboard",
@@ -20405,6 +20900,7 @@
     "useRemoveTeamMember",
     "useReorderModules",
     "useResolveBoardChallenge",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSaveBoardTrail",
     "useScrollDirection",
@@ -20509,13 +21005,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 123
+   "arquivos_puxados": 124
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -20540,6 +21037,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -20577,8 +21075,10 @@
     "useHiddenHeader",
     "useIncrementStreak",
     "useInvalidateTournaments",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useJoinTournament",
     "useLayoutEffect",
     "useLeaderboard",
@@ -20609,11 +21109,13 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
     "useReportMatch",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -20657,6 +21159,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -20714,6 +21217,7 @@
     "useRemoveTeamMember",
     "useReorderModules",
     "useReportMatch",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -20805,13 +21309,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 117
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -20836,6 +21341,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -20877,8 +21383,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useIssueCertification",
     "useLayoutEffect",
     "useLeaderboard",
@@ -20911,11 +21419,13 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useRenewCertification",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -20962,6 +21472,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -21026,6 +21537,7 @@
     "useRemoveTeamMember",
     "useRenewCertification",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useSEO",
     "useScrollDirection",
@@ -21117,13 +21629,14 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 125
+   "arquivos_puxados": 126
   },
   {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute",
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -21148,6 +21661,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -21186,8 +21700,10 @@
     "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
+    "useIsFetching",
     "useIsMobile",
     "useIsMobileWithHydration",
+    "useIsMutating",
     "useLayoutEffect",
     "useLeaderboard",
     "useLocation",
@@ -21217,10 +21733,12 @@
     "useQuests",
     "useRBAC",
     "useReducedMotion",
+    "useReducer",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -21262,6 +21780,7 @@
     "useAssignQuest",
     "useAtualizacao",
     "useAuth",
+    "useAvisarSuspensao",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCanAccess",
@@ -21318,6 +21837,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRotaSuspensa",
     "useRouteChain",
     "useScrollDirection",
     "useScrollHeader",
@@ -21402,12 +21922,13 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 123
+   "arquivos_puxados": 124
   },
   {
    "protegida": false,
    "wrappers": [
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,
@@ -21454,7 +21975,8 @@
   {
    "protegida": false,
    "wrappers": [
-    "PageTransition"
+    "PageTransition",
+    "RotaCarregavel"
    ],
    "pai": null,
    "indice": false,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "87c6c0bd60ef85c56dd561a68f8b65ae61bd08e1",
+  "sha": "8425e3836b459723effc4c5ff1182aa1fe3db7de",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 12:35 UTC",
-  "files_total": 1787,
-  "code_files": 1669,
-  "code_lines": 299042
+  "generated_at": "2026-12-04 12:42 UTC",
+  "files_total": 1792,
+  "code_files": 1674,
+  "code_lines": 299455
  },
  "version": "1.3.2",
- "facts_hash": "ba481d222cc7d98d",
+ "facts_hash": "0d2c14c9c6f54aa6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,8 +201,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 651,
-   ".ts": 644,
+   ".tsx": 655,
+   ".ts": 645,
    ".sql": 340,
    ".mjs": 25,
    ".py": 5,
@@ -48646,7 +48646,7 @@
      "add_coins",
      "add_xp"
     ],
-    "deps_count": 80
+    "deps_count": 81
    },
    {
     "path": "",
@@ -48678,7 +48678,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "",
@@ -48781,7 +48781,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 196
+    "deps_count": 197
    },
    {
     "path": "",
@@ -48796,7 +48796,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 70
+    "deps_count": 71
    },
    {
     "path": "",
@@ -48814,7 +48814,7 @@
     "rpc_transitive": [
      "increment_announcement_views"
     ],
-    "deps_count": 74
+    "deps_count": 75
    },
    {
     "path": "",
@@ -48833,7 +48833,7 @@
      "rotate_external_api_secret",
      "set_external_api_key_active"
     ],
-    "deps_count": 62
+    "deps_count": 63
    },
    {
     "path": "",
@@ -48874,7 +48874,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "",
@@ -48904,7 +48904,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 79
+    "deps_count": 80
    },
    {
     "path": "",
@@ -48934,7 +48934,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 81
+    "deps_count": 82
    },
    {
     "path": "",
@@ -48980,7 +48980,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 69
+    "deps_count": 70
    },
    {
     "path": "",
@@ -48999,7 +48999,7 @@
      "get_or_create_bingo_card",
      "sync_bingo_card"
     ],
-    "deps_count": 64
+    "deps_count": 65
    },
    {
     "path": "",
@@ -49031,7 +49031,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 71
+    "deps_count": 72
    },
    {
     "path": "",
@@ -49058,7 +49058,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -49083,7 +49083,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "",
@@ -49206,7 +49206,7 @@
      "propose_card_trade",
      "respond_card_trade"
     ],
-    "deps_count": 74
+    "deps_count": 75
    },
    {
     "path": "",
@@ -49258,7 +49258,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 87
+    "deps_count": 88
    },
    {
     "path": "",
@@ -49291,7 +49291,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -49321,7 +49321,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -49351,7 +49351,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 79
+    "deps_count": 80
    },
    {
     "path": "",
@@ -49385,7 +49385,7 @@
      "get_engagement_pillar_scores",
      "submit_engagement_answer"
     ],
-    "deps_count": 73
+    "deps_count": 74
    },
    {
     "path": "",
@@ -49411,7 +49411,7 @@
      "grade_quiz_answer",
      "quiz_fifty_fifty"
     ],
-    "deps_count": 80
+    "deps_count": 81
    },
    {
     "path": "",
@@ -49431,7 +49431,7 @@
      "get_wager_leaderboard",
      "submit_daily_wager"
     ],
-    "deps_count": 67
+    "deps_count": 68
    },
    {
     "path": "",
@@ -49462,7 +49462,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 79
+    "deps_count": 80
    },
    {
     "path": "",
@@ -49488,7 +49488,7 @@
      "settle_department_war",
      "sync_department_war_headcount"
     ],
-    "deps_count": 79
+    "deps_count": 80
    },
    {
     "path": "",
@@ -49504,7 +49504,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "",
@@ -49528,7 +49528,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 67
+    "deps_count": 68
    },
    {
     "path": "",
@@ -49554,7 +49554,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 64
+    "deps_count": 65
    },
    {
     "path": "",
@@ -49593,7 +49593,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "",
@@ -49621,7 +49621,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 70
+    "deps_count": 71
    },
    {
     "path": "",
@@ -49686,7 +49686,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 225
+    "deps_count": 226
    },
    {
     "path": "",
@@ -49703,7 +49703,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 70
+    "deps_count": 71
    },
    {
     "path": "",
@@ -49749,7 +49749,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "",
@@ -49769,7 +49769,7 @@
      "finish_lightning_round",
      "start_lightning_round"
     ],
-    "deps_count": 64
+    "deps_count": 65
    },
    {
     "path": "",
@@ -49796,7 +49796,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -49823,7 +49823,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -49890,7 +49890,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 135
+    "deps_count": 136
    },
    {
     "path": "",
@@ -49912,7 +49912,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 68
+    "deps_count": 69
    },
    {
     "path": "",
@@ -49934,7 +49934,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 68
+    "deps_count": 69
    },
    {
     "path": "",
@@ -49965,7 +49965,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 81
+    "deps_count": 82
    },
    {
     "path": "",
@@ -49998,7 +49998,7 @@
      "get_nr1_risk_matrix",
      "get_nr1_summary"
     ],
-    "deps_count": 73
+    "deps_count": 74
    },
    {
     "path": "",
@@ -50021,7 +50021,7 @@
      "set_opinion_status",
      "toggle_opinion_support"
     ],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "",
@@ -50054,7 +50054,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 78
+    "deps_count": 79
    },
    {
     "path": "",
@@ -50069,7 +50069,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 69
+    "deps_count": 70
    },
    {
     "path": "",
@@ -50100,7 +50100,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 97
+    "deps_count": 98
    },
    {
     "path": "",
@@ -50151,7 +50151,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 113
+    "deps_count": 114
    },
    {
     "path": "",
@@ -50194,7 +50194,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 122
+    "deps_count": 123
    },
    {
     "path": "",
@@ -50264,7 +50264,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 155
+    "deps_count": 156
    },
    {
     "path": "",
@@ -50317,7 +50317,7 @@
      "quiz_fifty_fifty",
      "verify_certificate"
     ],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "",
@@ -50337,7 +50337,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "",
@@ -50364,7 +50364,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 79
+    "deps_count": 80
    },
    {
     "path": "",
@@ -50491,7 +50491,7 @@
      "grant_scratch_card",
      "reveal_scratch_card"
     ],
-    "deps_count": 64
+    "deps_count": 65
    },
    {
     "path": "",
@@ -50569,7 +50569,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 66
+    "deps_count": 67
    },
    {
     "path": "",
@@ -50593,7 +50593,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 76
+    "deps_count": 77
    },
    {
     "path": "",
@@ -50625,7 +50625,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -50651,7 +50651,7 @@
      "purchase_shop_reward",
      "review_purchase"
     ],
-    "deps_count": 80
+    "deps_count": 81
    },
    {
     "path": "",
@@ -50668,7 +50668,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "",
@@ -50683,7 +50683,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "",
@@ -50704,7 +50704,7 @@
      "report_tournament_match",
      "start_tournament"
     ],
-    "deps_count": 66
+    "deps_count": 67
    },
    {
     "path": "",
@@ -50748,7 +50748,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 88
+    "deps_count": 89
    },
    {
     "path": "",
@@ -50775,7 +50775,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 88
+    "deps_count": 89
    },
    {
     "path": "",
@@ -50853,7 +50853,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "/eventos/:eventId",
@@ -50919,7 +50919,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 80
+    "deps_count": 81
    },
    {
     "path": "/reset-password",
@@ -52829,7 +52829,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 488,
+  "components_count": 490,
   "hooks": [
    {
     "name": "useContacts",
@@ -52886,6 +52886,14 @@
    {
     "name": "useCurrentRoute",
     "file": "src/components/navigation/GlobalBreadcrumbs.tsx"
+   },
+   {
+    "name": "useAvisarSuspensao",
+    "file": "src/components/navigation/SinalDeCarregamento.tsx"
+   },
+   {
+    "name": "useRotaSuspensa",
+    "file": "src/components/navigation/SinalDeCarregamento.tsx"
    },
    {
     "name": "useRBACContext",
@@ -55006,6 +55014,10 @@
    {
     "name": "useWeeklyChallenge",
     "file": "src/hooks/useWeeklyChallenge.ts"
+   },
+   {
+    "name": "useRegisterSW",
+    "file": "src/test/stubs/pwaRegister.ts"
    }
   ],
   "middleware_matchers": [],
@@ -55396,7 +55408,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 618,
+   "lines": 628,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -55597,7 +55609,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 491,
+   "lines": 517,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -55630,8 +55642,8 @@
   },
   {
    "module": "src/components",
-   "files": 483,
-   "lines": 82656,
+   "files": 485,
+   "lines": 82825,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55657,6 +55669,7 @@
     "AppSidebar.tsx: AppSidebar",
     "AttendanceCalendar.tsx: AttendanceCalendar",
     "AttendanceModule.tsx: AttendanceModule",
+    "AtualizacaoDoApp.tsx: AtualizacaoDoApp",
     "AutoChallengesWidget.tsx: AutoChallengesWidget",
     "AvatarCustomizer.tsx: AvatarCustomizer",
     "AvatarPreview.tsx: AvatarPreview, AvatarCollectionPreview",
@@ -55685,8 +55698,7 @@
     "GlobalSearch.tsx: GlobalSearch",
     "GoalsWidget.tsx: GoalsWidget",
     "HelpTooltip.tsx: HelpTooltip, helpTexts",
-    "InAppNotificationToggle.tsx: InAppNotificationToggle",
-    "IpAccessGuard.tsx: IpAccessGuard"
+    "InAppNotificationToggle.tsx: InAppNotificationToggle"
    ],
    "docs": [
     "LanguageSelector.tsx: LanguageSelector Component Allows users to change the application language",
@@ -55745,6 +55757,7 @@
     "src/components/AppSidebar.tsx",
     "src/components/AttendanceCalendar.tsx",
     "src/components/AttendanceModule.tsx",
+    "src/components/AtualizacaoDoApp.tsx",
     "src/components/AutoChallengesWidget.tsx",
     "src/components/AvatarCustomizer.tsx",
     "src/components/AvatarPreview.tsx",
@@ -55813,8 +55826,7 @@
     "src/components/SurveyNotificationPreferences.tsx",
     "src/components/TeamCertificationsPanel.tsx",
     "src/components/TeamChallenges.tsx",
-    "src/components/ThemeToggle.tsx",
-    "src/components/TrailDependencyTree.tsx"
+    "src/components/ThemeToggle.tsx"
    ]
   },
   {
@@ -56794,13 +56806,15 @@
   },
   {
    "module": "src/test",
-   "files": 223,
-   "lines": 31793,
+   "files": 226,
+   "lines": 32001,
    "tables": [
     "kudos",
     "profiles"
    ],
-   "exports": [],
+   "exports": [
+    "pwaRegister.ts: useRegisterSW"
+   ],
    "docs": [
     "bossReport.edgecases.test.ts: Casos-limite do relatório consolidado do Chefão. Foco em branches que a simulação aleatória raramente cobre: fronteiras exatas da janela, datas inválidas, meses vazios, virada de ano, saneamento de parâmetros e contagem de batalhas sem data.",
     "campaignImport.simulation.test.ts: Simulacao exaustiva do motor de ingestao de resultados de campanhas. Objetivo: provar que nenhuma planilha hostil produz credito indevido, duplicidade silenciosa ou excecao nao tratada.",
@@ -56837,6 +56851,7 @@
     "src/test/acessoNegadoRecuperacao.test.tsx",
     "src/test/appAriaPwa.test.ts",
     "src/test/atalhosVoltar.test.tsx",
+    "src/test/atualizacaoDoApp.test.tsx",
     "src/test/auction.simulation.test.ts",
     "src/test/auctionAdmin.simulation.test.ts",
     "src/test/auctionDelivery.simulation.test.ts",
@@ -56844,6 +56859,7 @@
     "src/test/auditLogsPaginacaoUrl.test.tsx",
     "src/test/backLink.test.tsx",
     "src/test/backLinkCelular.test.tsx",
+    "src/test/barraDeProgressoReal.test.tsx",
     "src/test/bingo.simulation.test.ts",
     "src/test/bingoRpc.simulation.test.ts",
     "src/test/boardChallenge.simulation.test.ts",
@@ -56911,9 +56927,7 @@
     "src/test/goalBetFilter.test.ts",
     "src/test/goalBetHistory.test.ts",
     "src/test/goalBetHistoryCsv.test.ts",
-    "src/test/goalBetOrdering.test.ts",
-    "src/test/goalBetPosition.test.ts",
-    "src/test/goalBetSearch.test.ts"
+    "src/test/goalBetOrdering.test.ts"
    ]
   },
   {
@@ -66302,6 +66316,10 @@
    {
     "file": "src/components/AICoachDialog.tsx",
     "text": "Limit to 5 trails"
+   },
+   {
+    "file": "src/components/AtualizacaoDoApp.tsx",
+    "text": "Ref: o intervalo de ociosidade nao pode reiniciar a cada render."
    },
    {
     "file": "src/components/CompetencyRadar.tsx",
@@ -78502,6 +78520,21 @@
     "value": "365"
    },
    {
+    "file": "src/components/AtualizacaoDoApp.tsx",
+    "name": "OCIOSO_PARA_ATUALIZAR_MS",
+    "value": "2"
+   },
+   {
+    "file": "src/components/AtualizacaoDoApp.tsx",
+    "name": "ESPERA_ANTES_DE_AVISAR_MS",
+    "value": "3"
+   },
+   {
+    "file": "src/components/AtualizacaoDoApp.tsx",
+    "name": "CHECAGEM_DO_SW_MS",
+    "value": "60"
+   },
+   {
     "file": "src/components/ExecutiveReportPreferenceToggle.tsx",
     "name": "EXECUTIVE_REPORT_TYPE",
     "value": "\"executive_report\""
@@ -78595,6 +78628,11 @@
     "file": "src/components/mobile/PullToRefresh.tsx",
     "name": "THRESHOLD",
     "value": "60"
+   },
+   {
+    "file": "src/components/navigation/TopLoadingBar.tsx",
+    "name": "ESPERA_MS",
+    "value": "100"
    },
    {
     "file": "src/components/prediction/GoalBetCountdownBadge.tsx",
@@ -87621,6 +87659,14 @@
     "line": "date: new Date(monthStart.getTime() - (startDayOfWeek - i) * 24 * 60 * 60 * 1000),"
    },
    {
+    "file": "src/components/AtualizacaoDoApp.tsx",
+    "line": "const CHECAGEM_DO_SW_MS = 60 * 60 * 1000;"
+   },
+   {
+    "file": "src/components/AtualizacaoDoApp.tsx",
+    "line": "const OCIOSO_PARA_ATUALIZAR_MS = 2 * 60 * 1000;"
+   },
+   {
     "file": "src/components/CelebrationEffect.tsx",
     "line": "const timer = setTimeout(() => { setShowBurst(false); setParticles([]); onComplete?.(); }, 3000);"
    },
@@ -88911,6 +88957,10 @@
     "line": "const rightIconScale = useTransform(x, [-threshold, -threshold * 0.5, 0], [1, 0.8, 0.5]);"
    },
    {
+    "file": "src/components/navigation/TopLoadingBar.tsx",
+    "line": "// Cresce so enquanto ha trabalho: 90% e teto ate terminar de verdade."
+   },
+   {
     "file": "src/components/onboarding/OnboardingModal.tsx",
     "line": "transition={{ delay: index * 0.05 }}"
    },
@@ -89457,6 +89507,26 @@
     "name": "Esc fecha a ajuda quando ela esta aberta"
    },
    {
+    "file": "src/test/atualizacaoDoApp.test.tsx",
+    "name": "aviso de atualizacao do PWA (etapa 61)"
+   },
+   {
+    "file": "src/test/atualizacaoDoApp.test.tsx",
+    "name": "nao mostra nada sem versao nova"
+   },
+   {
+    "file": "src/test/atualizacaoDoApp.test.tsx",
+    "name": "mostra o aviso depois de 3 s e so recarrega no clique"
+   },
+   {
+    "file": "src/test/atualizacaoDoApp.test.tsx",
+    "name": "com formulario sujo nao recarrega sozinho mesmo ocioso"
+   },
+   {
+    "file": "src/test/atualizacaoDoApp.test.tsx",
+    "name": "sem formulario, tela ociosa por 2 min aplica a atualizacao"
+   },
+   {
     "file": "src/test/auction.simulation.test.ts",
     "name": "auctionEngine — regras de lance"
    },
@@ -89687,6 +89757,18 @@
    {
     "file": "src/test/backLinkCelular.test.tsx",
     "name": "no desktop nao repete o link (o breadcrumb completo ja mostra a trilha)"
+   },
+   {
+    "file": "src/test/barraDeProgressoReal.test.tsx",
+    "name": "barra de topo guiada por carregamento real (etapa 60)"
+   },
+   {
+    "file": "src/test/barraDeProgressoReal.test.tsx",
+    "name": "aparece só depois de 100 ms quando o chunk da rota está baixando"
+   },
+   {
+    "file": "src/test/barraDeProgressoReal.test.tsx",
+    "name": "uma query sem dados mantém a barra; refetch com dados não acende"
    },
    {
     "file": "src/test/bingo.simulation.test.ts",
@@ -97146,11 +97228,11 @@
    },
    {
     "file": "src/test/suspensePorRota.test.ts",
-    "name": "há exatamente um Suspense no App"
+    "name": "há o Suspense da raiz e o de cada rota (etapa 60)"
    },
    {
     "file": "src/test/suspensePorRota.test.ts",
-    "name": "as rotas estão dentro do Suspense"
+    "name": "as rotas estão dentro do Suspense da raiz"
    },
    {
     "file": "src/test/suspensePorRota.test.ts",
@@ -132135,14 +132217,14 @@
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
-   "lines": 185,
+   "lines": 189,
    "exports": [
     "default defineConfig"
    ]
   },
   "vitest.config.ts": {
    "path": "vitest.config.ts",
-   "lines": 70,
+   "lines": 76,
    "exports": [
     "default defineConfig"
    ],
@@ -133417,7 +133499,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 350,
+   "lines": 373,
    "exports": [
     "default App"
    ],
@@ -134144,7 +134226,7 @@
   },
   "src/vite-env.d.ts": {
    "path": "src/vite-env.d.ts",
-   "lines": 2,
+   "lines": 5,
    "doc": "/ <reference types=\"vite/client\" />"
   },
   "src/components/AICoachDialog.tsx": {
@@ -134508,6 +134590,34 @@
    "percents": [
     "transition={{ delay: i * 0.05 }}",
     "transition={{ delay: index * 0.1 }}"
+   ]
+  },
+  "src/components/AtualizacaoDoApp.tsx": {
+   "path": "src/components/AtualizacaoDoApp.tsx",
+   "lines": 126,
+   "exports": [
+    "function AtualizacaoDoApp"
+   ],
+   "params": [
+    {
+     "name": "OCIOSO_PARA_ATUALIZAR_MS",
+     "value": "2"
+    },
+    {
+     "name": "ESPERA_ANTES_DE_AVISAR_MS",
+     "value": "3"
+    },
+    {
+     "name": "CHECAGEM_DO_SW_MS",
+     "value": "60"
+    }
+   ],
+   "rule_comments": [
+    "Ref: o intervalo de ociosidade nao pode reiniciar a cada render."
+   ],
+   "temporal": [
+    "const CHECAGEM_DO_SW_MS = 60 * 60 * 1000;",
+    "const OCIOSO_PARA_ATUALIZAR_MS = 2 * 60 * 1000;"
    ]
   },
   "src/components/AutoChallengesWidget.tsx": {
@@ -139389,7 +139499,7 @@
   },
   "src/components/navigation/PageShell.tsx": {
    "path": "src/components/navigation/PageShell.tsx",
-   "lines": 148,
+   "lines": 146,
    "exports": [
     "const PageShell"
    ],
@@ -139411,9 +139521,34 @@
     "function ScrollToTopFABDaRota"
    ]
   },
+  "src/components/navigation/SinalDeCarregamento.tsx": {
+   "path": "src/components/navigation/SinalDeCarregamento.tsx",
+   "lines": 34,
+   "exports": [
+    "function SinalDeCarregamentoDaRota",
+    "function useAvisarSuspensao",
+    "function useRotaSuspensa"
+   ],
+   "hooks": [
+    "useAvisarSuspensao",
+    "useRotaSuspensa"
+   ]
+  },
   "src/components/navigation/TopLoadingBar.tsx": {
    "path": "src/components/navigation/TopLoadingBar.tsx",
-   "lines": 65
+   "lines": 76,
+   "exports": [
+    "const TopLoadingBar"
+   ],
+   "params": [
+    {
+     "name": "ESPERA_MS",
+     "value": "100"
+    }
+   ],
+   "percents": [
+    "// Cresce so enquanto ha trabalho: 90% e teto ate terminar de verdade."
+   ]
   },
   "src/components/navigation/index.ts": {
    "path": "src/components/navigation/index.ts",
@@ -161714,6 +161849,22 @@
     "Esc fecha a ajuda quando ela esta aberta"
    ]
   },
+  "src/test/atualizacaoDoApp.test.tsx": {
+   "path": "src/test/atualizacaoDoApp.test.tsx",
+   "lines": 93,
+   "is_test": true,
+   "temporal": [
+    "await vi.advanceTimersByTimeAsync(2 * 60 * 1000 + 20000);",
+    "await vi.advanceTimersByTimeAsync(3 * 60 * 1000);"
+   ],
+   "tests": [
+    "aviso de atualizacao do PWA (etapa 61)",
+    "nao mostra nada sem versao nova",
+    "mostra o aviso depois de 3 s e so recarrega no clique",
+    "com formulario sujo nao recarrega sozinho mesmo ocioso",
+    "sem formulario, tela ociosa por 2 min aplica a atualizacao"
+   ]
+  },
   "src/test/auction.simulation.test.ts": {
    "path": "src/test/auction.simulation.test.ts",
    "lines": 155,
@@ -161876,6 +162027,22 @@
     "trilha de contexto no celular (etapa 33)",
     "mostra o pai imediato como link acima do titulo",
     "no desktop nao repete o link (o breadcrumb completo ja mostra a trilha)"
+   ]
+  },
+  "src/test/barraDeProgressoReal.test.tsx": {
+   "path": "src/test/barraDeProgressoReal.test.tsx",
+   "lines": 95,
+   "is_test": true,
+   "params": [
+    {
+     "name": "BARRAS",
+     "value": "'div.fixed.top-0.left-0.right-0.h-0\\\\.5'"
+    }
+   ],
+   "tests": [
+    "barra de topo guiada por carregamento real (etapa 60)",
+    "aparece só depois de 100 ms quando o chunk da rota está baixando",
+    "uma query sem dados mantém a barra; refetch com dados não acende"
    ]
   },
   "src/test/bingo.simulation.test.ts": {
@@ -165573,12 +165740,12 @@
   },
   "src/test/suspensePorRota.test.ts": {
    "path": "src/test/suspensePorRota.test.ts",
-   "lines": 62,
+   "lines": 66,
    "is_test": true,
    "tests": [
     "Suspense por rota em src/App.tsx",
-    "há exatamente um Suspense no App",
-    "as rotas estão dentro do Suspense",
+    "há o Suspense da raiz e o de cada rota (etapa 60)",
+    "as rotas estão dentro do Suspense da raiz",
     "nenhum componente da cromia global está dentro do Suspense",
     "a cromia global continua montada no App (não foi removida junto)"
    ]
@@ -166438,6 +166605,18 @@
     "recusa domínio que apenas contém ",
     "recusa id fora do formato, inclusive tentativa de injetar parâmetro ou caminho",
     "não quebra com URL inválida (antes, new URL lançava e derrubava o viewer)"
+   ]
+  },
+  "src/test/stubs/pwaRegister.ts": {
+   "path": "src/test/stubs/pwaRegister.ts",
+   "lines": 16,
+   "is_test": true,
+   "exports": [
+    "function useRegisterSW"
+   ],
+   "doc": "Stub dos modulos virtuais de vite-plugin-pwa usados nos testes (etapa 61). Cada teste que precisa controlar o estado do service worker usa vi.mock.",
+   "hooks": [
+    "useRegisterSW"
    ]
   },
   "src/tests/unit/access.test.tsx": {
@@ -171974,10 +172153,39 @@
   }
  },
  "git": {
-  "sha": "87c6c0bd60ef85c56dd561a68f8b65ae61bd08e1",
+  "sha": "8425e3836b459723effc4c5ff1182aa1fe3db7de",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "8425e38",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(ux): avisar atualizacao do PWA antes de recarregar (etapa 61) (#376)",
+    "files": [
+     "src/App.tsx",
+     "src/components/AtualizacaoDoApp.tsx",
+     "src/test/atualizacaoDoApp.test.tsx",
+     "src/test/stubs/pwaRegister.ts",
+     "src/vite-env.d.ts",
+     "vite.config.ts",
+     "vitest.config.ts"
+    ]
+   },
+   {
+    "sha": "68a499d",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(ux): barra de progresso guiada por carregamento real (etapa 60) (#375)",
+    "files": [
+     "src/App.tsx",
+     "src/components/navigation/PageShell.tsx",
+     "src/components/navigation/SinalDeCarregamento.tsx",
+     "src/components/navigation/TopLoadingBar.tsx",
+     "src/test/barraDeProgressoReal.test.tsx",
+     "src/test/suspensePorRota.test.ts"
+    ]
+   },
    {
     "sha": "87c6c0b",
     "date": "2026-12-04",
@@ -172347,33 +172555,12 @@
      "src/components/navigation/PageTransition.tsx",
      "src/test/transicaoPagina.test.tsx"
     ]
-   },
-   {
-    "sha": "501412d",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(trilhas): modulo ativo na URL e viewer controlado pelo historico (etapa 25) (#346)",
-    "files": [
-     "src/pages/TrailDetail.tsx",
-     "src/test/trailModuloNaUrl.test.tsx"
-    ]
-   },
-   {
-    "sha": "8142bf8",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(navegacao): restaura rolagem so ao Voltar e mantem a posicao entre telas (etapa 24) (#345)",
-    "files": [
-     "src/components/navigation/PageShell.tsx",
-     "src/hooks/useNavigationHelpers.ts",
-     "src/test/restauracaoRolagem.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/App.tsx",
-    8
+    10
    ],
    [
     "src/components/navigation/PageShell.tsx",
@@ -172448,7 +172635,7 @@
     2
    ],
    [
-    "src/pages/TrailDetail.tsx",
+    "src/test/backLinkCelular.test.tsx",
     2
    ]
   ]
