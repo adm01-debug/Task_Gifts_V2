@@ -3027,7 +3027,7 @@
    "modulo": "components/navigation",
    "arquivos": 8,
    "testes": 0,
-   "linhas": 676,
+   "linhas": 670,
    "itens_menu": [],
    "telas": [
     "/auth"
@@ -5263,7 +5263,7 @@
    "modulo": "hooks",
    "arquivos": 133,
    "testes": 0,
-   "linhas": 15245,
+   "linhas": 15335,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9046,7 +9046,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 190,
+   "testes": 191,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

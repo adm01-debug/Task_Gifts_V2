@@ -4073,12 +4073,11 @@
     "PageShell"
    ],
    "export_default": null,
-   "linhas": 140,
+   "linhas": 134,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
-    "useIsMobile",
-    "useScrollRestoration"
+    "useIsMobile"
    ],
    "tabelas": [],
    "edges": [],

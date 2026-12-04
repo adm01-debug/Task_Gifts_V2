@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "34ed76bdc322a46f1d70c5aa79eb048e5976fc6f",
+  "sha": "8142bf85edf3615628bab08b34c0a1a40833c1c0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 07:32 UTC",
-  "files_total": 1740,
-  "code_files": 1624,
-  "code_lines": 294704
+  "generated_at": "2026-12-04 08:00 UTC",
+  "files_total": 1741,
+  "code_files": 1625,
+  "code_lines": 294918
  },
  "version": "1.3.2",
- "facts_hash": "2eaf995359bb7416",
+ "facts_hash": "f88d242074a92404",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,7 +202,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 635,
-   ".tsx": 615,
+   ".tsx": 616,
    ".sql": 340,
    ".mjs": 25,
    ".py": 5,
@@ -51545,6 +51545,13 @@
     "file": "src/test/mobilePageLayoutVolta.test.tsx"
    },
    {
+    "path": "/",
+    "component": "Tela",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/restauracaoRolagem.test.tsx"
+   },
+   {
     "path": "/${pick([",
     "component": "",
     "guard": "",
@@ -52064,6 +52071,13 @@
     "guard": "",
     "roles": [],
     "file": "src/test/notFoundVoltaSegura.test.tsx"
+   },
+   {
+    "path": "/item",
+    "component": "Tela",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/restauracaoRolagem.test.tsx"
    },
    {
     "path": "/leagues",
@@ -55288,7 +55302,7 @@
   {
    "module": "src/components",
    "files": 475,
-   "lines": 81904,
+   "lines": 81898,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55525,7 +55539,7 @@
   {
    "module": "src/hooks",
    "files": 133,
-   "lines": 15245,
+   "lines": 15335,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -56451,8 +56465,8 @@
   },
   {
    "module": "src/test",
-   "files": 190,
-   "lines": 29074,
+   "files": 191,
+   "lines": 29204,
    "tables": [
     "kudos",
     "profiles"
@@ -66145,6 +66159,18 @@
    {
     "file": "src/hooks/useLuckyWheel.ts",
     "text": "* Histórico imutável de calibração (somente admins conseguem ler via RLS). */"
+   },
+   {
+    "file": "src/hooks/useNavigationHelpers.ts",
+    "text": "* Tempo maximo esperando o conteudo assincrono (react-query) crescer o suficiente. */"
+   },
+   {
+    "file": "src/hooks/useNavigationHelpers.ts",
+    "text": "- Restaura somente quando a navegacao e POP (Voltar/Avancar do navegador ou"
+   },
+   {
+    "file": "src/hooks/useNavigationHelpers.ts",
+    "text": "Restaura apenas no Voltar/Avancar."
    },
    {
     "file": "src/hooks/useOverlayHistory.ts",
@@ -78225,6 +78251,11 @@
     "value": "5"
    },
    {
+    "file": "src/hooks/useNavigationHelpers.ts",
+    "name": "ESPERA_CONTEUDO_MS",
+    "value": "1000"
+   },
+   {
     "file": "src/hooks/useNr1Risk.ts",
     "name": "STALE",
     "value": "5"
@@ -86315,6 +86346,12 @@
     "name": "storeRank",
     "params": "userId: string, rank: number",
     "body": "try { localStorage.setItem(`${RANK_STORAGE_KEY}_${userId}`, rank.toString()); } catch { // Ignore storage errors }"
+   },
+   {
+    "file": "src/hooks/useNavigationHelpers.ts",
+    "name": "podeRolar",
+    "params": "alvoWindow: number, alvoContainer: number",
+    "body": "// O conteudo chegou quando a pagina ja tem altura para a posicao salva. if (alvoWindow > 0 && document.documentElement.scrollHeight < alvoWindow + window.innerHeight) { return false; } const container = containerRolavel(); if (alvoContainer > 0 && container && container.scrollHeight < alvoContainer + container.clientHeight) { return false; } return true;"
    },
    {
     "file": "src/hooks/useSalesCampaigns.ts",
@@ -95615,6 +95652,22 @@
    {
     "file": "src/test/regraDeNomeELimiteDeLogin.test.ts",
     "name": "sem estado do banco não inventa contagem"
+   },
+   {
+    "file": "src/test/restauracaoRolagem.test.tsx",
+    "name": "restauracao de rolagem"
+   },
+   {
+    "file": "src/test/restauracaoRolagem.test.tsx",
+    "name": "abre no topo quando a navegacao e nova (PUSH)"
+   },
+   {
+    "file": "src/test/restauracaoRolagem.test.tsx",
+    "name": "salva a posicao de cada entrada do historico"
+   },
+   {
+    "file": "src/test/restauracaoRolagem.test.tsx",
+    "name": "ao Voltar (POP) restaura a posicao salva daquela entrada"
    },
    {
     "file": "src/test/rewardCard.test.tsx",
@@ -138146,7 +138199,7 @@
   },
   "src/components/navigation/PageShell.tsx": {
    "path": "src/components/navigation/PageShell.tsx",
-   "lines": 140,
+   "lines": 134,
    "exports": [
     "const PageShell"
    ]
@@ -142655,14 +142708,32 @@
   },
   "src/hooks/useNavigationHelpers.ts": {
    "path": "src/hooks/useNavigationHelpers.ts",
-   "lines": 66,
+   "lines": 156,
    "exports": [
     "function useSmartBack",
     "function useScrollRestoration"
    ],
+   "params": [
+    {
+     "name": "ESPERA_CONTEUDO_MS",
+     "value": "1000"
+    }
+   ],
+   "rule_comments": [
+    "* Tempo maximo esperando o conteudo assincrono (react-query) crescer o suficiente. */",
+    "- Restaura somente quando a navegacao e POP (Voltar/Avancar do navegador ou",
+    "Restaura apenas no Voltar/Avancar."
+   ],
    "hooks": [
     "useSmartBack",
     "useScrollRestoration"
+   ],
+   "calc_fns": [
+    {
+     "name": "podeRolar",
+     "params": "alvoWindow: number, alvoContainer: number",
+     "body": "// O conteudo chegou quando a pagina ja tem altura para a posicao salva. if (alvoWindow > 0 && document.documentElement.scrollHeight < alvoWindow + window.innerHeight) { return false; } const container = containerRolavel(); if (alvoContainer > 0 && container && container.scrollHeight < alvoContainer + container.clientHeight) { return false; } return true;"
+    }
    ]
   },
   "src/hooks/useNetworkStatus.ts": {
@@ -163310,6 +163381,46 @@
     "sem estado do banco não inventa contagem"
    ]
   },
+  "src/test/restauracaoRolagem.test.tsx": {
+   "path": "src/test/restauracaoRolagem.test.tsx",
+   "lines": 130,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/",
+     "component": "Tela",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/item",
+     "component": "Tela",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/",
+     "component": "Tela",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/item",
+     "component": "Tela",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "rule_comments": [
+    "a variavel durante o render (regra react-hooks)."
+   ],
+   "tests": [
+    "restauracao de rolagem",
+    "abre no topo quando a navegacao e nova (PUSH)",
+    "salva a posicao de cada entrada do historico",
+    "ao Voltar (POP) restaura a posicao salva daquela entrada"
+   ]
+  },
   "src/test/rewardCard.test.tsx": {
    "path": "src/test/rewardCard.test.tsx",
    "lines": 79,
@@ -169890,10 +170001,21 @@
   }
  },
  "git": {
-  "sha": "34ed76bdc322a46f1d70c5aa79eb048e5976fc6f",
+  "sha": "8142bf85edf3615628bab08b34c0a1a40833c1c0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "8142bf8",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(navegacao): restaura rolagem so ao Voltar e mantem a posicao entre telas (etapa 24) (#345)",
+    "files": [
+     "src/components/navigation/PageShell.tsx",
+     "src/hooks/useNavigationHelpers.ts",
+     "src/test/restauracaoRolagem.test.tsx"
+    ]
+   },
    {
     "sha": "34ed76b",
     "date": "2026-12-04",
@@ -170310,30 +170432,16 @@
      "docs/agentes/banco.md",
      "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
     ]
-   },
-   {
-    "sha": "e87024f",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "security(loja): preço e estoque decididos só no servidor (#309)",
-    "files": [
-     "scripts/ci/check-migration-drift.unit.mjs",
-     "scripts/db-audit/check-migration-drift.mjs",
-     "scripts/db-audit/migration-baseline.json",
-     "src/components/FlashSalesBanner.tsx",
-     "src/hooks/useShop.ts",
-     "src/pages/Shop.tsx",
-     "src/services/shopService.ts",
-     "src/test/shopPurchaseRpc.test.ts",
-     "src/tests/unit/shop.test.ts",
-     "supabase/migrations/20261232040000_compra_da_loja_so_pelo_servidor.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/Shop.tsx",
-    6
+    5
+   ],
+   [
+    "src/hooks/useNavigationHelpers.ts",
+    4
    ],
    [
     "src/pages/TrailDetail.tsx",
@@ -170344,11 +170452,7 @@
     4
    ],
    [
-    "src/services/shopService.ts",
-    4
-   ],
-   [
-    "src/hooks/useNavigationHelpers.ts",
+    "src/components/navigation/PageShell.tsx",
     3
    ],
    [
@@ -170360,7 +170464,7 @@
     3
    ],
    [
-    "src/hooks/useShop.ts",
+    "src/services/shopService.ts",
     3
    ],
    [

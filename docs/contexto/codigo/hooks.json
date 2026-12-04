@@ -2712,7 +2712,7 @@
     "useScrollRestoration",
     "useSmartBack"
    ],
-   "linhas": 66,
+   "linhas": 156,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2722,20 +2722,20 @@
     "useEffect",
     "useLocation",
     "useNavigate",
-    "useNavigationGuardContext"
+    "useNavigationGuardContext",
+    "useNavigationType"
    ],
    "canais_realtime": [],
-   "usado_por": 7,
+   "usado_por": 6,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/mobile/MobilePageLayout.tsx",
     "src/components/navigation/DesktopBackButton.tsx",
     "src/components/navigation/MobileBackButton.tsx",
-    "src/components/navigation/PageShell.tsx",
     "src/hooks/useSwipeNavigation.ts",
     "src/pages/NotFound.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useNetworkStatus.ts",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `34ed76bdc3` · branch `main` · 2026-12-04 07:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8142bf85ed` · branch `main` · 2026-12-04 08:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2106,6 +2106,10 @@ _nenhum item encontrado_
   ```
   try { localStorage.setItem(`${RANK_STORAGE_KEY}_${userId}`, rank.toString()); } catch { // Ignore storage errors }
   ```
+- **podeRolar(alvoWindow: number, alvoContainer: number)** — `src/hooks/useNavigationHelpers.ts`
+  ```
+  // O conteudo chegou quando a pagina ja tem altura para a posicao salva. if (alvoWindow > 0 && document.documentElement.scrollHeight < alvoWindow + window.innerHeight) { return false; } const container = containerRolavel(); if (alvoContainer > 0 && container && container.scrollHeight < alvoContainer + container.clientHeight) { return false; } return true;
+  ```
 - **invalidate()** — `src/hooks/useSalesCampaigns.ts`
   ```
   qc.invalidateQueries({ queryKey: ["sales-campaign", id] });
@@ -2870,6 +2874,7 @@ _nenhum item encontrado_
 | `TOAST_REMOVE_DELAY` | `1000000` | `src/hooks/use-toast.ts` |
 | `STALE` | `60` | `src/hooks/useActionPlans.ts` |
 | `STALE` | `5` | `src/hooks/useEngagementDiagnostics.ts` |
+| `ESPERA_CONTEUDO_MS` | `1000` | `src/hooks/useNavigationHelpers.ts` |
 | `STALE` | `5` | `src/hooks/useNr1Risk.ts` |
 | `STALE` | `30` | `src/hooks/useOpinions.ts` |
 | `SELETOR_OVERLAY` | `'[role="` | `src/hooks/useSwipeNavigation.ts` |
@@ -3735,7 +3740,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2470 testes em 218 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2474 testes em 219 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3926,6 +3931,7 @@ _nenhum item encontrado_
 | `src/test/passkeysPanel.test.tsx` | 4 | PasskeysPanel — cadastro so quando o login por passkey funciona · libera o cadastro quando a funcao esta publicada e a conta nao exige segundo fator · bloqueia o cadastro e explica quando a conta exige verificacao em duas etapas · bloqueia o cadastro quando a funcao nao esta liberada no ambiente |
 | `src/test/profilesServiceEconomyKind.test.ts` | 4 | profilesService — kind das RPCs de economia · addXp sem evento usa kind aceito pela RPC · addCoins sem evento usa kind aceito pela RPC · addXp com evento respeita o kind informado |
 | `src/test/reducedMotion.test.ts` | 4 | preferência de menos movimento · o app inteiro está sob MotionConfig reducedMotion=\ · o CSS continua cobrindo animação declarativa · a barra inferior mobile é montada num lugar só |
+| `src/test/restauracaoRolagem.test.tsx` | 4 | restauracao de rolagem · abre no topo quando a navegacao e nova (PUSH) · salva a posicao de cada entrada do historico · ao Voltar (POP) restaura a posicao salva daquela entrada |
 | `src/test/surveyNotificationPreferences.test.tsx` | 4 | SurveyNotificationPreferences · mostra in-app e push dos dois lembretes, ligados por padrao · hidrata o que ja esta salvo sem alterar o outro lembrete · desligar um canal grava so aquele tipo e preserva os demais modulos |
 | `src/test/useDemographicValuesCache.test.tsx` | 4 | useAllDemographicValues · guarda o resultado na chave do usuario logado · nao reaproveita o cache do admin quando outra conta entra · sem sessao nao consulta o painel |
 | `src/test/validationLibraryContracts.test.ts` | 4 | migração de validação preserva mensagens e resultados · mantém mensagem obrigatória em entrada ausente · validateData retorna mensagens Zod 4 sem lançar exceção · XLSX preserva fórmulas/rich text e rejeita erros/booleanos como crédito |
@@ -4069,6 +4075,9 @@ _nenhum item encontrado_
 | A decisão continua sendo do administrador — isto é apenas evidência. | `src/hooks/useGoalBetSuggestion.ts` |
 | Limite defensivo: evita URLs gigantes e buscas patológicas. | `src/hooks/useGoalBetUrlSync.ts` |
 | * Histórico imutável de calibração (somente admins conseguem ler via RLS). */ | `src/hooks/useLuckyWheel.ts` |
+| * Tempo maximo esperando o conteudo assincrono (react-query) crescer o suficiente. */ | `src/hooks/useNavigationHelpers.ts` |
+| - Restaura somente quando a navegacao e POP (Voltar/Avancar do navegador ou | `src/hooks/useNavigationHelpers.ts` |
+| Restaura apenas no Voltar/Avancar. | `src/hooks/useNavigationHelpers.ts` |
 | (fechar e navegar nao deve voltar). | `src/hooks/useOverlayHistory.ts` |
 | * Trilha auditável das ações administrativas (RLS: apenas admin). */ | `src/hooks/usePredictionMarkets.ts` |
 | If requireAll, all checks must pass; otherwise any check passing is enough | `src/hooks/useRBAC.ts` |
@@ -4311,7 +4320,4 @@ _nenhum item encontrado_
 | * true somente quando veio de um header sobrescrito pelo proxy. */ | `supabase/functions/_shared/clientIp.ts` |
 | * Cadeia bruta, apenas para auditoria/diagnóstico — nunca para decisão. */ | `supabase/functions/_shared/clientIp.ts` |
 | TTL 0 = expira em menos de um segundo; anunciar a janela inteira faria a | `supabase/functions/_shared/rate-limit.ts` |
-| controlado pelo cliente permitiria burlar o limite trocando o header. | `supabase/functions/_shared/rate-limiter.ts` |
-| comportamento cai para wildcard apenas em dev local (deno serve). | `supabase/functions/_shared/security.ts` |
-| expõe a mensagem de exceções inesperadas (mantidas apenas no log). | `supabase/functions/_shared/security.ts` |
-| … +41 linhas — lista completa em `context.json` | |
+| … +44 linhas — lista completa em `context.json` | |

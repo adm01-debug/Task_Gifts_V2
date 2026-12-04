@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "34ed76bdc322a46f1d70c5aa79eb048e5976fc6f",
+  "commit": "8142bf85edf3615628bab08b34c0a1a40833c1c0",
   "branch": "main",
-  "data_commit": "2026-12-04T04:07:24-03:00",
+  "data_commit": "2026-12-04T04:46:09-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8142bf8",
+    "data": "2026-12-04",
+    "assunto": "fix(navegacao): restaura rolagem so ao Voltar e mantem a posicao entre telas (etapa 24) (#345)"
+   },
    {
     "sha": "34ed76b",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "a66c628",
     "data": "2026-12-03",
     "assunto": "fix(fuso): dia, semana e quiz seguem o fuso de Sao Paulo (#320)"
-   },
-   {
-    "sha": "5bc5dd2",
-    "data": "2026-12-03",
-    "assunto": "fix(auth): nome com hifen/apostrofo/ponto e tentativas de login pelo limite do banco (#318)"
    }
   ],
-  "arquivos_mudados_7d": 344,
+  "arquivos_mudados_7d": 345,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -164,11 +164,11 @@
     "mudancas": 20
    },
    {
-    "pasta": "src/components/engagement",
-    "mudancas": 19
+    "pasta": "src/components/navigation",
+    "mudancas": 20
    },
    {
-    "pasta": "src/components/navigation",
+    "pasta": "src/components/engagement",
     "mudancas": 19
    },
    {
@@ -218,11 +218,11 @@
     "mudancas": 14
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 13
+    "arquivo": "docs/prod-readiness.md",
+    "mudancas": 12
    },
    {
-    "arquivo": "docs/prod-readiness.md",
+    "arquivo": "package.json",
     "mudancas": 12
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1730,
-  "arquivos_codigo": 1278,
-  "linhas_codigo": 247793,
+  "arquivos_total": 1731,
+  "arquivos_codigo": 1279,
+  "linhas_codigo": 248007,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 233,
+  "testes": 234,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 61
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 475,
-   "linhas": 81904
+   "linhas": 81898
   },
   "src/constants": {
    "arquivos": 1,
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 133,
-   "linhas": 15245
+   "linhas": 15335
   },
   "src/i18n": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 190,
-   "linhas": 29074
+   "arquivos": 191,
+   "linhas": 29204
   },
   "src/tests": {
    "arquivos": 21,

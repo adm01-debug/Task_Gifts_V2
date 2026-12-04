@@ -2389,7 +2389,6 @@
    "src/components/navigation/TopLoadingBar.tsx",
    "src/hooks/use-mobile.tsx",
    "src/hooks/useHaptics.ts",
-   "src/hooks/useNavigationHelpers.ts",
    "src/lib/utils.ts"
   ],
   "src/components/navigation/index.ts": [
