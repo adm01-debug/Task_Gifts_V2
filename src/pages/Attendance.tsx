@@ -66,7 +66,7 @@ const Attendance = () => {
    const isMobile = useIsMobile();
  
    const pageContent = (
-     <main className="container mx-auto px-4 py-6 space-y-6 max-w-7xl pb-24">
+     <section className="container mx-auto px-4 py-6 space-y-6 max-w-7xl pb-24">
        {!isMobile && (
          <div className="flex items-center justify-between mb-4">
            <div>
@@ -174,12 +174,12 @@ const Attendance = () => {
             </Table>
           </CardContent>
         </Card>
-       </main>
+       </section>
    );
  
    return (
      <PageShell title="Ponto" hideHeader>
-       <PageWrapper pageName="Ponto" className="min-h-screen bg-background">
+       <PageWrapper pageName="Ponto" className="">
          <SEOHead {...seoData} />
          {isMobile ? (
            <MobilePageLayout title="Controle de Ponto" icon={Clock} backPath="/" subtitle={format(new Date(), "EEEE, d 'de' MMMM", { locale: ptBR })}>

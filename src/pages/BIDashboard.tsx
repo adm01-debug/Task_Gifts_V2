@@ -88,7 +88,7 @@ export default function BIDashboard() {
   return (
     <PageShell title="Business Intelligence">
       <SEOHead {...seo} />
-      <div className="min-h-screen bg-background">
+      <div>
         {/* Header */}
         <div className="sticky top-0 z-40 bg-background/95 backdrop-blur-sm border-b border-border">
           <div className="container mx-auto px-4 py-4">

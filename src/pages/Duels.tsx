@@ -74,7 +74,7 @@ const Duels = () => {
      <PageShell title="Duelos">
        <PageWrapper pageName="Duelos" className="pb-24">
          <SEOHead {...seo} />
-         <div className="min-h-screen bg-background pb-24">
+         <div className="pb-24">
            <ConfirmDialog open={confirmDialog.open} onOpenChange={(open) => setConfirmDialog(prev => ({ ...prev, open }))} title={confirmDialog.type === "decline" ? "Recusar Duelo?" : "Cancelar Duelo?"} description={confirmDialog.type === "decline" ? `Tem certeza que deseja recusar o desafio de ${confirmDialog.opponentName}?` : `Tem certeza que deseja cancelar o duelo com ${confirmDialog.opponentName}?`} confirmText={confirmDialog.type === "decline" ? "Recusar" : "Cancelar Duelo"} variant={confirmDialog.type === "decline" ? "warning" : "danger"} onConfirm={handleConfirmAction} />
            <FloatingActionButton actions={fabActions} />
            <header className="px-4 py-6 border-b border-border/50 mb-6 flex items-center justify-between">
@@ -92,7 +92,7 @@ const Duels = () => {
                <DialogContent className="max-w-md"><DialogHeader><DialogTitle className="flex items-center gap-2"><Swords className="w-5 h-5 text-destructive" />Criar Desafio</DialogTitle></DialogHeader>{user && <CreateDuelDialog userId={user.id} onClose={() => setDialogOpen(false)} />}</DialogContent>
              </Dialog>
            </header>
-           <main className="container max-w-4xl mx-auto px-6 py-8 space-y-8">
+           <section className="container max-w-4xl mx-auto px-6 py-8 space-y-8">
              <SectionErrorBoundary sectionName="Duelos Ativos">
                <section>
                  <h2 className="text-lg font-bold mb-4 flex items-center gap-2"><Shield className="w-5 h-5 text-success" />Duelos Ativos{activeDuels.length > 0 && <span className="text-sm font-normal text-muted-foreground">({activeDuels.length})</span>}</h2>
@@ -114,7 +114,7 @@ const Duels = () => {
                  <section><h2 className="text-lg font-bold mb-4 flex items-center gap-2"><Trophy className="w-5 h-5 text-gold" />Histórico</h2><div className="grid gap-4 md:grid-cols-2">{completedDuels.slice(0, 6).map(duel => <DuelCard key={duel.id} duel={duel} userId={user!.id} />)}</div></section>
                </SectionErrorBoundary>
              )}
-           </main>
+           </section>
          </div>
        </PageWrapper>
      </PageShell>

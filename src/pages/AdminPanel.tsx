@@ -143,7 +143,7 @@ function AdminPanelContent() {
      <PageShell title="Painel Administrativo">
        <PageWrapper pageName="Painel Administrativo">
          <SEOHead {...seo} />
-         <div className="min-h-screen bg-background">
+         <div>
            <header className="px-4 md:px-6 py-6">
              <div className="flex items-center gap-3">
                <div className="p-2 rounded-xl bg-primary/10">
@@ -156,7 +156,7 @@ function AdminPanelContent() {
              </div>
            </header>
  
-           <main className="container max-w-7xl mx-auto px-4 py-6 space-y-6">
+           <section className="container max-w-7xl mx-auto px-4 py-6 space-y-6">
              <Tabs value={activeTab} onValueChange={setActiveTab}>
             <AdminTabsList />
 
@@ -217,7 +217,7 @@ function AdminPanelContent() {
             <TabsContent value="rbac"><RBACDashboard /></TabsContent>
             <TabsContent value="password-reset"><PasswordResetApprovalPanel /></TabsContent>
              </Tabs>
-           </main>
+           </section>
          </div>
        </PageWrapper>
      </PageShell>

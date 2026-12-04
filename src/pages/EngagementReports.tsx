@@ -128,7 +128,7 @@ export default function EngagementReports() {
 
    return (
      <PageShell title="Relatórios de Engajamento">
-       <div className="min-h-screen bg-background">
+       <div>
          <div className="max-w-7xl mx-auto px-4 py-4">
            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
              <div className="flex flex-col">
@@ -158,7 +158,7 @@ export default function EngagementReports() {
            </div>
          </div>
  
-         <main className="max-w-7xl mx-auto px-4 py-6 space-y-6">
+         <section className="max-w-7xl mx-auto px-4 py-6 space-y-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <StatCard icon={Clock} label="Horas de Treinamento" value={formatNumber(metrics?.totalTrainingHours) || "0"} subValue="horas investidas" color="#6366f1" delay={0} loading={loadingMetrics} />
           <StatCard icon={Target} label="Taxa de Conclusão" value={`${metrics?.avgCompletionRate || 0}%`} subValue="média geral" color="#10b981" delay={0.1} loading={loadingMetrics} />
@@ -279,7 +279,7 @@ export default function EngagementReports() {
             <StrugglingAreasSection strugglingAreas={strugglingAreas} loading={loadingStruggle} />
           </TabsContent>
         </Tabs>
-         </main>
+         </section>
        </div>
      </PageShell>
    );

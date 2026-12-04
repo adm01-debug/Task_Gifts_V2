@@ -79,7 +79,7 @@ export default function ClimateSurveyAdmin() {
   };
 
   const content = (
-    <main className="mx-auto max-w-5xl space-y-6 p-4 pb-24 md:p-6">
+    <section className="mx-auto max-w-5xl space-y-6 p-4 pb-24 md:p-6">
       {!isMobile && (
         <header className="mb-4 flex h-16 shrink-0 items-center justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -242,12 +242,12 @@ export default function ClimateSurveyAdmin() {
           )}
         </div>
       )}
-    </main>
+    </section>
   );
 
   return (
     <PageShell title="Pesquisa de Clima — Gestão" hideHeader>
-      <PageWrapper pageName="Gestão de Clima" className="min-h-screen bg-background">
+      <PageWrapper pageName="Gestão de Clima" className="">
         <SEOHead {...seoData} />
         {isMobile ? (
           <MobilePageLayout title="Gestão de Clima" icon={ClipboardList} backPath="/clima">

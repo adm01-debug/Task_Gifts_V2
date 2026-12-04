@@ -77,7 +77,7 @@ export default function Feedback() {
 
   return (
     <PageShell title="Feedback 360°">
-      <div className="min-h-screen bg-background">
+      <div>
         <SEOHead {...seoData} />
         <div className="flex h-16 shrink-0 items-center gap-2 px-4 md:px-6">
           <MessageCircle className="h-6 w-6 text-primary" />
@@ -94,7 +94,7 @@ export default function Feedback() {
           )}
         </div>
 
-      <main className="p-4 md:p-6 space-y-6 max-w-4xl mx-auto">
+      <section className="p-4 md:p-6 space-y-6 max-w-4xl mx-auto">
         <Card>
           <CardHeader>
             <CardTitle>Ciclos Ativos</CardTitle>
@@ -156,7 +156,7 @@ export default function Feedback() {
         </Card>
 
         <FeedbackSummaryCard />
-      </main>
+      </section>
 
       <Dialog open={!!activeRequest} onOpenChange={(open) => !open && setActiveRequest(null)}>
         <DialogContent className="sm:max-w-[520px]">

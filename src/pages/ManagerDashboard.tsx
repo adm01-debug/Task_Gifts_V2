@@ -191,7 +191,7 @@ export default function ManagerDashboard() {
   return (
      <PageShell title="Dashboard do Gestor">
        <SEOHead {...seo} />
-       <div className="min-h-screen bg-background">
+       <div>
          <div className="max-w-7xl mx-auto px-4 py-4">
            <div className="flex items-center justify-between">
              <div className="flex flex-col">
@@ -211,7 +211,7 @@ export default function ManagerDashboard() {
            </div>
          </div>
          
-         <main className="max-w-7xl mx-auto px-4 py-6 space-y-6">
+         <section className="max-w-7xl mx-auto px-4 py-6 space-y-6">
           <AtRiskAlert members={teamMembers} />
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <StatCard icon={Users} label="Membros da Equipe" value={totalMembers.toString()} color="#6366f1" delay={0} />
@@ -305,7 +305,7 @@ export default function ManagerDashboard() {
             <TabsContent value="quests"><SectionErrorBoundary sectionName="Quests"><QuestsList /></SectionErrorBoundary></TabsContent>
             <TabsContent value="password-reset"><SectionErrorBoundary sectionName="Redefinição de senha"><PasswordResetApprovalPanel /></SectionErrorBoundary></TabsContent>
           </Tabs>
-         </main>
+         </section>
        </div>
      </PageShell>
    );

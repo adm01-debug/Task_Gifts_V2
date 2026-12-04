@@ -88,7 +88,7 @@ export default function PersonalStats() {
   const { data: userAchievements } = useUserAchievements();
   const { data: questStats } = useQuestStats(user?.id);
 
-  if (profileLoading) return <PageWrapper pageName="Estatísticas" className="min-h-screen bg-background p-4"><Skeleton className="h-96 w-full" /></PageWrapper>;
+  if (profileLoading) return <PageWrapper pageName="Estatísticas" className="p-4"><Skeleton className="h-96 w-full" /></PageWrapper>;
 
   const achievementsByRarity = userAchievements?.reduce((acc, ua) => { const rarity = (ua.achievement as { rarity?: string } | null)?.rarity || "common"; acc[rarity] = (acc[rarity] || 0) + 1; return acc; }, {} as Record<string, number>) || {};
   const rarityData = Object.entries(achievementsByRarity).map(([rarity, count]) => ({ name: rarity.charAt(0).toUpperCase() + rarity.slice(1), value: count, color: RARITY_COLORS[rarity as keyof typeof RARITY_COLORS] }));
@@ -103,7 +103,7 @@ export default function PersonalStats() {
   ];
 
    const content = (
-     <main className="flex-1 overflow-auto p-4 md:p-8 space-y-6">
+     <section className="flex-1 overflow-auto p-4 md:p-8 space-y-6">
        <SEOHead {...seoData} />
        
        {/* Header - Desktop only */}
@@ -150,7 +150,7 @@ export default function PersonalStats() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}><WeeklyPerformanceComparison /></motion.div>
 
          <PersonalStatsCharts rarityData={rarityData} difficultyData={difficultyData} achievementHistory={achievementHistory} questStats={questStats} />
-     </main>
+     </section>
    );
 
    return (
