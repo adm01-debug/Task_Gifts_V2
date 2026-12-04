@@ -59,6 +59,7 @@ export const DesktopBackButton = memo(function DesktopBackButton({
         className
       )}
       aria-label={rotulo}
+      title={`${rotulo} (G B)`}
     >
       <ArrowLeft className="w-4 h-4" aria-hidden="true" />
       <span>{rotulo}</span>
