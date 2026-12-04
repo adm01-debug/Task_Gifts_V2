@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `abf52f390dc1674fae25ec3e025c1027930c72c0` (2026-12-04T08:06:19-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e12185e9028a5659cca8f2f0537235474728fbb0` (2026-12-04T08:07:15-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1283), SQL (340), Markdown (62), JavaScript (26), JSON (15), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1285), SQL (340), Markdown (62), JavaScript (26), JSON (15), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1766 |
-| arquivos_codigo | 1313 |
-| linhas_codigo | 251505 |
+| arquivos_total | 1768 |
+| arquivos_codigo | 1315 |
+| linhas_codigo | 251609 |
 | rotas | 89 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 65 |
 | modulos | 74 |
-| componentes | 544 |
+| componentes | 545 |
 | hooks | 162 |
 | edge_functions | 22 |
 | tabelas | 241 |
 | migrations | 328 |
 | cron_jobs | 41 |
-| testes | 260 |
+| testes | 261 |
 | workflows | 7 |
 | scripts | 31 |
 | docs_md | 62 |
 
 ## Onde ficam as coisas
 - telas: src/pages (86), src/components (1)
-- componentes: src/components (448), src/pages (87), src/contexts (6)
+- componentes: src/components (449), src/pages (87), src/contexts (6)
 - hooks: src/hooks (134), src/components (22), src/contexts (6)
 - servicos_logica: src/lib (118), src/services (101), src/integrations (3)
-- testes: co-localizado (*.test) (240), outro (13), tests/ (3)
+- testes: co-localizado (*.test) (241), outro (13), tests/ (3)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (10), scripts/ci (4), scripts/db-audit (4)
@@ -69,39 +69,39 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components | 0 | 0 | 84 | 217 | 8 | 76 |
-| components/accessibility | 0 | 0 | 5 | 2 | 0 | 0 |
-| components/admin | 0 | 0 | 48 | 173 | 4 | 70 |
+| components | 0 | 0 | 84 | 218 | 8 | 76 |
+| components/accessibility | 0 | 0 | 6 | 3 | 0 | 0 |
+| components/admin | 0 | 0 | 48 | 174 | 4 | 70 |
 | components/analytics | 0 | 0 | 5 | 0 | 0 | 0 |
-| components/auction | 0 | 0 | 7 | 30 | 2 | 10 |
-| components/auth | 0 | 0 | 7 | 6 | 2 | 5 |
-| components/bi | 0 | 0 | 5 | 2 | 0 | 0 |
-| components/board | 0 | 0 | 6 | 16 | 0 | 3 |
-| components/boss | 0 | 0 | 9 | 30 | 1 | 10 |
-| components/campaigns | 0 | 0 | 11 | 44 | 3 | 21 |
-| components/cards | 0 | 0 | 6 | 13 | 1 | 6 |
-| components/dashboard | 0 | 0 | 7 | 156 | 3 | 54 |
+| components/auction | 0 | 0 | 7 | 31 | 2 | 10 |
+| components/auth | 0 | 0 | 7 | 8 | 2 | 5 |
+| components/bi | 0 | 0 | 5 | 3 | 0 | 0 |
+| components/board | 0 | 0 | 6 | 17 | 0 | 3 |
+| components/boss | 0 | 0 | 9 | 31 | 1 | 10 |
+| components/campaigns | 0 | 0 | 11 | 45 | 3 | 21 |
+| components/cards | 0 | 0 | 6 | 14 | 1 | 6 |
+| components/dashboard | 0 | 0 | 7 | 157 | 3 | 54 |
 | components/effects | 0 | 0 | 8 | 1 | 0 | 0 |
-| components/engagement | 0 | 0 | 19 | 14 | 0 | 8 |
-| components/luckywheel | 0 | 0 | 7 | 16 | 1 | 10 |
-| components/manager | 0 | 0 | 10 | 56 | 4 | 35 |
-| components/mobile | 0 | 0 | 15 | 20 | 1 | 5 |
-| components/navigation | 0 | 1 | 10 | 89 | 3 | 30 |
-| components/onboarding | 0 | 0 | 6 | 12 | 1 | 3 |
-| components/prediction | 0 | 0 | 17 | 32 | 3 | 14 |
-| components/quiz | 0 | 0 | 9 | 40 | 3 | 25 |
-| components/rbac | 0 | 0 | 9 | 22 | 1 | 7 |
-| components/security | 0 | 0 | 16 | 15 | 4 | 15 |
-| components/shop-admin | 0 | 0 | 7 | 23 | 3 | 9 |
-| components/sidebar | 0 | 0 | 7 | 20 | 2 | 9 |
-| components/trails | 0 | 0 | 5 | 26 | 3 | 22 |
-| components/ui | 0 | 0 | 67 | 13 | 0 | 0 |
-| contexts | 0 | 0 | 6 | 14 | 0 | 0 |
-| hooks | 0 | 0 | 134 | 512 | 10 | 161 |
+| components/engagement | 0 | 0 | 19 | 15 | 0 | 8 |
+| components/luckywheel | 0 | 0 | 7 | 17 | 1 | 10 |
+| components/manager | 0 | 0 | 10 | 57 | 4 | 35 |
+| components/mobile | 0 | 0 | 15 | 21 | 1 | 5 |
+| components/navigation | 0 | 1 | 10 | 90 | 3 | 30 |
+| components/onboarding | 0 | 0 | 6 | 13 | 1 | 3 |
+| components/prediction | 0 | 0 | 17 | 33 | 3 | 14 |
+| components/quiz | 0 | 0 | 9 | 41 | 3 | 25 |
+| components/rbac | 0 | 0 | 9 | 23 | 1 | 7 |
+| components/security | 0 | 0 | 16 | 16 | 4 | 15 |
+| components/shop-admin | 0 | 0 | 7 | 24 | 3 | 9 |
+| components/sidebar | 0 | 0 | 7 | 21 | 2 | 9 |
+| components/trails | 0 | 0 | 5 | 27 | 3 | 22 |
+| components/ui | 0 | 0 | 67 | 14 | 0 | 0 |
+| contexts | 0 | 0 | 6 | 15 | 0 | 0 |
+| hooks | 0 | 0 | 134 | 513 | 10 | 161 |
 | lib | 0 | 0 | 118 | 0 | 0 | 19 |
-| pages | 48 | 87 | 87 | 525 | 15 | 180 |
-| services | 0 | 0 | 98 | 7 | 9 | 165 |
-| stories | 0 | 0 | 29 | 12 | 1 | 5 |
+| pages | 48 | 87 | 87 | 526 | 15 | 180 |
+| services | 0 | 0 | 98 | 8 | 9 | 165 |
+| stories | 0 | 0 | 29 | 13 | 1 | 5 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/Index.tsx (protegida)
@@ -297,27 +297,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12278 nós · 32535 arestas · 903 comunidades · grafo do commit `abf52f39`
-- comunidades maiores: lucide-react (309), button.tsx (242), ManagerDashboard.tsx (212), badge.tsx (189), client.ts (143), vitest (133), react (130), Auth.tsx (107), useToast (107), cn (104), useAuth (92), @storybook/react (91)
+- 12283 nós · 32555 arestas · 929 comunidades · grafo do commit `e12185e9`
+- comunidades maiores: lucide-react (370), react (253), skeleton.tsx (189), select.tsx (180), badge.tsx (147), cn (127), vitest (118), client.ts (118), AdminPanel.tsx (112), mobile/index.ts (90), contracts/index.ts (87), UsersManager.tsx (85)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), useIsMobile() (src/hooks/use-mobile.tsx), useRBAC() (src/hooks/useRBAC.ts), useDepartments() (src/hooks/useDepartments.ts), useToast() (src/hooks/use-toast.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/db-audit/consultas.sql (37)
 - docs/agentes/banco.md (20)
-- src/App.tsx (19)
+- src/App.tsx (20)
 - docs/estado/05-edge-functions.md (16)
 - docs/agentes/mapa-repo.md (14)
-- package.json (12)
 - scripts/db-audit/README.md (12)
 - src/pages/Profile.tsx (12)
 - bun.lock (11)
+- package.json (11)
 - src/pages/Auth.tsx (11)
 - src/pages/Shop.tsx (11)
 - src/services/shopService.ts (11)
-- .github/workflows/ci.yml (9)
 - docs/estado/03-hooks-services-lib.md (9)
 - scripts/supabase_snapshot/snapshot.py (9)
+- src/components/mobile/MobileBottomNav.tsx (9)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -387,6 +387,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `e12185e` chore(acessibilidade): respeitar menos movimento tambem no framer-motion (etapa 54) (#370)
 - 2026-12-04 `abf52f3` feat(navegacao): manifesto decide o papel de cada rota e o filtro dos menus (etapa 48) (#368)
 - 2026-12-04 `40c61b9` fix(navegacao): navegacao em transicao para a tela antiga nao piscar o fallback (etapa 51) (#369)
 - 2026-12-04 `caeb8e5` fix(navegacao): transicao de pagina respeita Voltar/Avancar e reduzir movimento (etapa 50) (#367)
@@ -401,7 +402,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `9801a1d` feat: confirmar ao sair de formulario tambem por link e Voltar do navegador (#358)
 - 2026-12-04 `70ee057` feat: Voltar fecha o modulo aberto antes de sair da trilha (etapa 39) (#357)
 - 2026-12-04 `c3002c0` feat: filtros da Loja, Trilhas e Auditoria na URL (etapa 38) (#356)
-- 2026-12-04 `63a281c` chore: desliga a restauracao nativa de rolagem (etapa 37, ponto 5) (#355)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

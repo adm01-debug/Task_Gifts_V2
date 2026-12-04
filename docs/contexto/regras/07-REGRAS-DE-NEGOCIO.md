@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `abf52f390d` · branch `main` · 2026-12-04 11:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e12185e902` · branch `main` · 2026-12-04 11:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3743,7 +3743,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2591 testes em 245 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2594 testes em 246 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3950,7 +3950,7 @@ _nenhum item encontrado_
 | `src/test/passkeysPanel.test.tsx` | 4 | PasskeysPanel — cadastro so quando o login por passkey funciona · libera o cadastro quando a funcao esta publicada e a conta nao exige segundo fator · bloqueia o cadastro e explica quando a conta exige verificacao em duas etapas · bloqueia o cadastro quando a funcao nao esta liberada no ambiente |
 | `src/test/politicaHistorico.test.ts` | 4 | politica de historico da navegacao (etapa 35) · trocar de area usa replace, sem empilhar historico · tocar na area ja ativa nao navega e volta ao topo · cinco toques na area ativa nao criam nenhuma entrada nova |
 | `src/test/profilesServiceEconomyKind.test.ts` | 4 | profilesService — kind das RPCs de economia · addXp sem evento usa kind aceito pela RPC · addCoins sem evento usa kind aceito pela RPC · addXp com evento respeita o kind informado |
-| `src/test/reducedMotion.test.ts` | 4 | preferência de menos movimento · o app inteiro está sob MotionConfig reducedMotion=\ · o CSS continua cobrindo animação declarativa · a barra inferior mobile é montada num lugar só |
+| `src/test/reducedMotion.test.ts` | 4 | preferência de menos movimento · o app inteiro está sob MotionConfig que respeita sistema e toggle do app · o CSS continua cobrindo animação declarativa · a barra inferior mobile é montada num lugar só |
 | `src/test/restauracaoRolagem.test.tsx` | 4 | restauracao de rolagem · abre no topo quando a navegacao e nova (PUSH) · salva a posicao de cada entrada do historico · ao Voltar (POP) restaura a posicao salva daquela entrada |
 | `src/test/surveyNotificationPreferences.test.tsx` | 4 | SurveyNotificationPreferences · mostra in-app e push dos dois lembretes, ligados por padrao · hidrata o que ja esta salvo sem alterar o outro lembrete · desligar um canal grava so aquele tipo e preserva os demais modulos |
 | `src/test/transicaoPagina.test.tsx` | 4 | Transição de página (etapa 26) · uma única animação por rota: o PageShell não monta uma segunda transição · anuncia a nova rota na região viva e mantém uma transição só · respeita prefers-reduced-motion (sem deslocamento) |
@@ -3970,6 +3970,7 @@ _nenhum item encontrado_
 | `src/test/eventoSazonalRedirect.test.tsx` | 3 | Detalhe de evento sazonal (etapa 28) · sem sessão redireciona para /auth lembrando o evento (replace) · evento inexistente oferece Voltar seguro para Conquistas |
 | `src/test/kudosRealtime.test.ts` | 3 | assinatura de kudos compartilhada · duas montagens usam UM canal só e o toast dispara uma vez · usuários diferentes têm canais diferentes |
 | `src/test/mobilePageLayoutVolta.test.tsx` | 3 | MobilePageLayout - Voltar respeita a origem · volta para a tela anterior (Perfil), nao para o Dashboard · sem historico interno cai no backPath |
+| `src/test/movimentoReduzido.test.tsx` | 3 | movimento reduzido (etapa 54) · o toggle do app vira reducedMotion=\ · PageLoader nao pulsa em laco com reduzir movimento |
 | `src/test/pushRevocationBroadcast.simulation.test.ts` | 3 | buildRevocationBroadcast — simulação combinatória · cobre id × apelido × atual × relógio · resiste a entradas inválidas |
 | `src/test/pushRevocationNotice.simulation.test.ts` | 3 | buildRevocationNotice — simulação combinatória · cobre todas as combinações id × apelido × atual × relógio · é resiliente a entradas inválidas |
 | `src/test/queryKeysInvalidacao.test.ts` | 3 | chaves de invalidação do TanStack Query · toda invalidateQueries aponta para uma raiz de query que existe · a raiz das queries de perfil é a do profileKeys |

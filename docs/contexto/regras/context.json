@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "abf52f390dc1674fae25ec3e025c1027930c72c0",
+  "sha": "e12185e9028a5659cca8f2f0537235474728fbb0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 11:08 UTC",
-  "files_total": 1776,
-  "code_files": 1659,
-  "code_lines": 298416
+  "generated_at": "2026-12-04 11:11 UTC",
+  "files_total": 1778,
+  "code_files": 1661,
+  "code_lines": 298520
  },
  "version": "1.3.2",
- "facts_hash": "2e4871336a6bcdc7",
+ "facts_hash": "80efbf9b84bfd110",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,7 +201,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 645,
+   ".tsx": 647,
    ".ts": 640,
    ".sql": 340,
    ".mjs": 25,
@@ -52829,7 +52829,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 485,
+  "components_count": 486,
   "hooks": [
    {
     "name": "useContacts",
@@ -52850,6 +52850,10 @@
    {
     "name": "useGlobalMessage",
     "file": "src/components/GlobalMessageProvider.tsx"
+   },
+   {
+    "name": "useAccessibilityOpcoes",
+    "file": "src/components/accessibility/AccessibilityProvider.tsx"
    },
    {
     "name": "useAccessibility",
@@ -55589,7 +55593,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 544,
+   "lines": 554,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -55622,8 +55626,8 @@
   },
   {
    "module": "src/components",
-   "files": 480,
-   "lines": 82443,
+   "files": 481,
+   "lines": 82477,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56785,8 +56789,8 @@
   },
   {
    "module": "src/test",
-   "files": 217,
-   "lines": 31415,
+   "files": 218,
+   "lines": 31475,
    "tables": [
     "kudos",
     "profiles"
@@ -94731,6 +94735,18 @@
     "name": "ESC tambem passa pela confirmacao"
    },
    {
+    "file": "src/test/movimentoReduzido.test.tsx",
+    "name": "movimento reduzido (etapa 54)"
+   },
+   {
+    "file": "src/test/movimentoReduzido.test.tsx",
+    "name": "o toggle do app vira reducedMotion=\\"
+   },
+   {
+    "file": "src/test/movimentoReduzido.test.tsx",
+    "name": "PageLoader nao pulsa em laco com reduzir movimento"
+   },
+   {
     "file": "src/test/navegacaoAtiva.test.ts",
     "name": "navegacaoAtiva"
    },
@@ -96416,7 +96432,7 @@
    },
    {
     "file": "src/test/reducedMotion.test.ts",
-    "name": "o app inteiro está sob MotionConfig reducedMotion=\\"
+    "name": "o app inteiro está sob MotionConfig que respeita sistema e toggle do app"
    },
    {
     "file": "src/test/reducedMotion.test.ts",
@@ -133248,7 +133264,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 407,
+   "lines": 417,
    "exports": [
     "default App"
    ],
@@ -135217,7 +135233,7 @@
   },
   "src/components/Providers.tsx": {
    "path": "src/components/Providers.tsx",
-   "lines": 87,
+   "lines": 86,
    "exports": [
     "function Providers"
    ]
@@ -135687,8 +135703,9 @@
   },
   "src/components/accessibility/AccessibilityProvider.tsx": {
    "path": "src/components/accessibility/AccessibilityProvider.tsx",
-   "lines": 176,
+   "lines": 184,
    "exports": [
+    "function useAccessibilityOpcoes",
     "const AccessibilityProvider",
     "function useAccessibility"
    ],
@@ -135696,6 +135713,7 @@
     "useAccessibility must be used within AccessibilityProvider"
    ],
    "hooks": [
+    "useAccessibilityOpcoes",
     "useAccessibility"
    ],
    "temporal": [
@@ -135763,6 +135781,13 @@
     "const FocusTrap"
    ]
   },
+  "src/components/accessibility/MotionProvider.tsx": {
+   "path": "src/components/accessibility/MotionProvider.tsx",
+   "lines": 21,
+   "exports": [
+    "function MotionProvider"
+   ]
+  },
   "src/components/accessibility/SkipLinks.tsx": {
    "path": "src/components/accessibility/SkipLinks.tsx",
    "lines": 57,
@@ -135772,7 +135797,7 @@
   },
   "src/components/accessibility/index.ts": {
    "path": "src/components/accessibility/index.ts",
-   "lines": 5
+   "lines": 6
   },
   "src/components/achievements/AchievementGrid.tsx": {
    "path": "src/components/achievements/AchievementGrid.tsx",
@@ -136714,7 +136739,7 @@
   },
   "src/components/auth/AuthBranding.tsx": {
    "path": "src/components/auth/AuthBranding.tsx",
-   "lines": 89,
+   "lines": 94,
    "exports": [
     "function AuthBranding",
     "function AuthBackground"
@@ -136736,7 +136761,7 @@
   },
   "src/components/auth/AuthScreens.tsx": {
    "path": "src/components/auth/AuthScreens.tsx",
-   "lines": 101,
+   "lines": 102,
    "exports": [
     "function IpCheckingScreen",
     "function IpBlockedScreen",
@@ -139029,7 +139054,7 @@
   },
   "src/components/mobile/PullToRefresh.tsx": {
    "path": "src/components/mobile/PullToRefresh.tsx",
-   "lines": 104,
+   "lines": 103,
    "exports": [
     "const PullToRefresh"
    ],
@@ -163960,6 +163985,16 @@
     "ESC tambem passa pela confirmacao"
    ]
   },
+  "src/test/movimentoReduzido.test.tsx": {
+   "path": "src/test/movimentoReduzido.test.tsx",
+   "lines": 53,
+   "is_test": true,
+   "tests": [
+    "movimento reduzido (etapa 54)",
+    "o toggle do app vira reducedMotion=\\",
+    "PageLoader nao pulsa em laco com reduzir movimento"
+   ]
+  },
   "src/test/navegacaoAtiva.test.ts": {
    "path": "src/test/navegacaoAtiva.test.ts",
    "lines": 65,
@@ -164867,11 +164902,11 @@
   },
   "src/test/reducedMotion.test.ts": {
    "path": "src/test/reducedMotion.test.ts",
-   "lines": 37,
+   "lines": 44,
    "is_test": true,
    "tests": [
     "preferência de menos movimento",
-    "o app inteiro está sob MotionConfig reducedMotion=\\",
+    "o app inteiro está sob MotionConfig que respeita sistema e toggle do app",
     "o CSS continua cobrindo animação declarativa",
     "a barra inferior mobile é montada num lugar só"
    ]
@@ -171653,10 +171688,28 @@
   }
  },
  "git": {
-  "sha": "abf52f390dc1674fae25ec3e025c1027930c72c0",
+  "sha": "e12185e9028a5659cca8f2f0537235474728fbb0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "e12185e",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "chore(acessibilidade): respeitar menos movimento tambem no framer-motion (etapa 54) (#370)",
+    "files": [
+     "src/App.tsx",
+     "src/components/Providers.tsx",
+     "src/components/accessibility/AccessibilityProvider.tsx",
+     "src/components/accessibility/MotionProvider.tsx",
+     "src/components/accessibility/index.ts",
+     "src/components/auth/AuthBranding.tsx",
+     "src/components/auth/AuthScreens.tsx",
+     "src/components/mobile/PullToRefresh.tsx",
+     "src/test/movimentoReduzido.test.tsx",
+     "src/test/reducedMotion.test.ts"
+    ]
+   },
    {
     "sha": "abf52f3",
     "date": "2026-12-04",
@@ -172049,22 +172102,12 @@
      "src/pages/TrailDetail.tsx",
      "src/test/moduleViewerVoltar.test.tsx"
     ]
-   },
-   {
-    "sha": "51376c6",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(quests): publicar quest nao aceita duplo clique e nao reabre o formulario no Voltar (etapa 19) (#340)",
-    "files": [
-     "src/pages/QuestBuilder.tsx",
-     "src/test/questBuilderEdicao.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/App.tsx",
-    6
+    7
    ],
    [
     "src/components/navigation/PageShell.tsx",
@@ -172092,10 +172135,6 @@
    ],
    [
     "src/pages/WebhookSubscriptionNew.tsx",
-    3
-   ],
-   [
-    "src/pages/QuestBuilder.tsx",
     3
    ],
    [
@@ -172140,6 +172179,10 @@
    ],
    [
     "src/pages/CampaignTeamRanking.tsx",
+    2
+   ],
+   [
+    "src/pages/CampaignTeamsDashboard.tsx",
     2
    ]
   ]

@@ -28,6 +28,7 @@
     "useAICoach",
     "useAcceptDuel",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useAchievements",
     "useActivateQuest",
@@ -242,6 +243,7 @@
     "useAICoach",
     "useAcceptDuel",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useAchievements",
     "useActivateQuest",
@@ -567,6 +569,7 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBeforeUnload",
     "useBlocker",
     "useCallback",
@@ -585,6 +588,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useNavigationGuardContext",
     "useScrollRestoration",
     "useSmartBack",
@@ -637,6 +641,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useActivePositions",
@@ -854,6 +859,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useActivePositions",
@@ -1188,6 +1194,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -1297,6 +1304,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -1469,6 +1477,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -1590,6 +1599,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -1772,6 +1782,7 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
@@ -1788,6 +1799,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useHapticFeedback",
@@ -1826,6 +1838,7 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
@@ -1839,6 +1852,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useHapticFeedback",
@@ -1869,6 +1883,7 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
@@ -1888,6 +1903,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useHapticFeedback",
@@ -1925,6 +1941,7 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
@@ -1945,6 +1962,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useHapticFeedback",
@@ -1981,6 +1999,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -2091,6 +2110,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -2259,6 +2279,7 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
@@ -2277,6 +2298,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useHapticFeedback",
@@ -2310,6 +2332,7 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
@@ -2323,6 +2346,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useHapticFeedback",
@@ -2353,6 +2377,7 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
@@ -2372,6 +2397,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useHapticFeedback",
@@ -2406,6 +2432,7 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
@@ -2421,6 +2448,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useHapticFeedback",
@@ -2453,6 +2481,7 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAuth",
     "useCallback",
     "useCanAccess",
@@ -2474,6 +2503,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAuth",
     "useCanAccess",
     "useDeviceDetection",
@@ -2521,6 +2551,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -2631,6 +2662,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -2800,6 +2832,7 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useCallback",
     "useContext",
     "useEffect",
@@ -2811,6 +2844,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useOverlayHistory",
     "useSoundFeedback"
    ],
@@ -2853,6 +2887,7 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
@@ -2867,6 +2902,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useHapticFeedback",
@@ -2902,6 +2938,7 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
@@ -2915,6 +2952,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useHapticFeedback",
@@ -2947,6 +2985,7 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBeforeUnload",
     "useBlocker",
     "useBreadcrumbLabel",
@@ -2970,6 +3009,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useHapticFeedback",
@@ -3007,6 +3047,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -3124,6 +3165,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -3308,6 +3350,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -3425,6 +3468,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -3604,6 +3648,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -3718,6 +3763,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -3894,6 +3940,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -4014,6 +4061,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -4228,6 +4276,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -4350,6 +4399,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -4534,6 +4584,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -4646,6 +4697,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -4820,6 +4872,7 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAddTeamMember",
     "useAuth",
     "useCallback",
@@ -4855,6 +4908,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAddTeamMember",
     "useAuth",
     "useCanAccess",
@@ -4937,6 +4991,7 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useAddCoins",
     "useAddXp",
@@ -4989,6 +5044,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useAddCoins",
     "useAddXp",
@@ -5107,6 +5163,7 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
@@ -5129,6 +5186,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCampaignTeams",
@@ -5200,6 +5258,7 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
@@ -5215,6 +5274,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCampaignTeamsDashboard",
@@ -5276,6 +5336,7 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -5295,6 +5356,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -5335,6 +5397,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -5447,6 +5510,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -5624,6 +5688,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -5744,6 +5809,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -5929,6 +5995,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -6054,6 +6121,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -6251,6 +6319,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -6376,6 +6445,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -6573,6 +6643,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -6691,6 +6762,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -6877,6 +6949,7 @@
     "useAICoach",
     "useAcceptDuel",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useActiveDuel",
@@ -6999,6 +7072,7 @@
     "useAICoach",
     "useAcceptDuel",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useActiveDuel",
@@ -7181,6 +7255,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useActiveEngagementCycle",
@@ -7294,6 +7369,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useActiveEngagementCycle",
@@ -7485,6 +7561,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -7602,6 +7679,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -7792,6 +7870,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -7904,6 +7983,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -8091,6 +8171,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -8207,6 +8288,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -8388,6 +8470,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementHistory",
     "useAchievementNotification",
     "useActivateQuest",
@@ -8515,6 +8598,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -8702,6 +8786,7 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useActiveSeasonalEvents",
     "useAuth",
     "useBreadcrumbLabel",
@@ -8726,6 +8811,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useActiveSeasonalEvents",
     "useAuth",
     "useBreadcrumbLabel",
@@ -8787,6 +8873,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -8903,6 +8990,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -9080,6 +9168,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -9194,6 +9283,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -9368,6 +9458,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -9482,6 +9573,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -9656,6 +9748,7 @@
    "redireciona": "/",
    "hooks": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -9677,6 +9770,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -9721,6 +9815,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -9835,6 +9930,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -10010,6 +10106,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -10133,6 +10230,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -10324,6 +10422,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -10435,6 +10534,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -10609,6 +10709,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useActivePromotions",
@@ -10742,6 +10843,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useActivePromotions",
@@ -10947,6 +11049,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useActivePromotions",
@@ -11080,6 +11183,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useActivePromotions",
@@ -11285,6 +11389,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useActivePromotions",
@@ -11414,6 +11519,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useActivePromotions",
@@ -11606,6 +11712,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useActivePromotions",
@@ -11732,6 +11839,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useActivePromotions",
@@ -11924,6 +12032,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -12092,6 +12201,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -12343,6 +12453,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -12462,6 +12573,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -12646,6 +12758,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -12765,6 +12878,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -12947,6 +13061,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -13073,6 +13188,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -13262,6 +13378,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -13382,6 +13499,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -13566,6 +13684,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -13679,6 +13798,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -13854,6 +13974,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -13976,6 +14097,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -14168,6 +14290,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
     "useActionPlans",
@@ -14282,6 +14405,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
     "useActionPlans",
@@ -14470,6 +14594,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -14591,6 +14716,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -14774,6 +14900,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -14898,6 +15025,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -15096,6 +15224,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -15217,6 +15346,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -15413,6 +15543,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -15593,6 +15724,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -15864,6 +15996,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -15974,6 +16107,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -16142,6 +16276,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -16269,6 +16404,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -16465,6 +16601,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -16586,6 +16723,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -16775,6 +16913,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -16887,6 +17026,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -17061,6 +17201,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -17174,6 +17315,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -17349,6 +17491,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -17465,6 +17608,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -17639,6 +17783,7 @@
    "redireciona": "/",
    "hooks": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAuth",
     "useCallback",
     "useContext",
@@ -17656,6 +17801,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAuth",
     "useDeviceDetection",
     "useFormField",
@@ -17697,6 +17843,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -17818,6 +17965,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -18008,6 +18156,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -18129,6 +18278,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -18318,6 +18468,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -18427,6 +18578,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -18603,6 +18755,7 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAuth",
     "useCallback",
     "useContext",
@@ -18628,6 +18781,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAuth",
     "useDeviceDetection",
     "useFuseSearch",
@@ -18706,6 +18860,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -18824,6 +18979,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -19006,6 +19162,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -19124,6 +19281,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -19306,6 +19464,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -19420,6 +19579,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -19594,6 +19754,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -19716,6 +19877,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -19913,6 +20075,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -20043,6 +20206,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -20247,6 +20411,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -20362,6 +20527,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -20539,6 +20705,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -20663,6 +20830,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -20847,6 +21015,7 @@
    "hooks": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -20959,6 +21128,7 @@
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActivateQuest",
     "useAddCoins",
@@ -21126,6 +21296,7 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useCallback",
     "useContext",
     "useEffect",
@@ -21135,6 +21306,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useSoundFeedback"
    ],
    "tabelas": [
@@ -21171,6 +21343,7 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useCallback",
     "useContext",
     "useEffect",
@@ -21180,6 +21353,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilityOpcoes",
     "useSoundFeedback"
    ],
    "tabelas": [

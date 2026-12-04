@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 544,
+ "total": 545,
  "orfaos": 21,
  "nomes_duplicados": {
   "CopilotAlert": [
@@ -44,9 +44,10 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 407,
+   "linhas": 417,
    "dominio": null,
    "hooks_locais": [
+    "useAccessibilityOpcoes",
     "useAuth",
     "useIsMobile",
     "useRouteTitle",
@@ -64,14 +65,15 @@
     "AccessibilityProvider"
    ],
    "export_default": null,
-   "linhas": 176,
+   "linhas": 184,
    "dominio": "components/accessibility",
    "hooks_locais": [
-    "useAccessibility"
+    "useAccessibility",
+    "useAccessibilityOpcoes"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -99,6 +101,22 @@
    "linhas": 123,
    "dominio": "components/accessibility",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/accessibility/MotionProvider.tsx",
+   "exports": [
+    "MotionProvider"
+   ],
+   "export_default": null,
+   "linhas": 21,
+   "dominio": "components/accessibility",
+   "hooks_locais": [
+    "useAccessibilityOpcoes"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -1332,9 +1350,11 @@
     "AuthBranding"
    ],
    "export_default": null,
-   "linhas": 89,
+   "linhas": 94,
    "dominio": "components/auth",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useReducedMotion"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -1362,7 +1382,7 @@
     "IpCheckingScreen"
    ],
    "export_default": null,
-   "linhas": 101,
+   "linhas": 102,
    "dominio": "components/auth",
    "hooks_locais": [],
    "tabelas": [],
@@ -3826,7 +3846,7 @@
     "PullToRefresh"
    ],
    "export_default": null,
-   "linhas": 104,
+   "linhas": 103,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useHapticFeedback"
@@ -4745,7 +4765,7 @@
     "Providers"
    ],
    "export_default": null,
-   "linhas": 87,
+   "linhas": 86,
    "dominio": "components",
    "hooks_locais": [
     "useI18n"

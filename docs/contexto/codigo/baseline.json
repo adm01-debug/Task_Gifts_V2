@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "abf52f390dc1674fae25ec3e025c1027930c72c0",
+  "commit": "e12185e9028a5659cca8f2f0537235474728fbb0",
   "branch": "main",
-  "data_commit": "2026-12-04T08:06:19-03:00",
+  "data_commit": "2026-12-04T08:07:15-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "e12185e",
+    "data": "2026-12-04",
+    "assunto": "chore(acessibilidade): respeitar menos movimento tambem no framer-motion (etapa 54) (#370)"
+   },
    {
     "sha": "abf52f3",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "501412d",
     "data": "2026-12-04",
     "assunto": "feat(trilhas): modulo ativo na URL e viewer controlado pelo historico (etapa 25) (#346)"
-   },
-   {
-    "sha": "8142bf8",
-    "data": "2026-12-04",
-    "assunto": "fix(navegacao): restaura rolagem so ao Voltar e mantem a posicao entre telas (etapa 24) (#345)"
    }
   ],
-  "arquivos_mudados_7d": 384,
+  "arquivos_mudados_7d": 391,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "pasta": "docs/agentes/banco.md",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/App.tsx",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "pasta": "src/components/engagement",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "docs/estado/05-edge-functions.md",
@@ -216,10 +216,6 @@
    {
     "arquivo": "docs/agentes/mapa-repo.md",
     "mudancas": 14
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 12
    },
    {
     "arquivo": "scripts/db-audit/README.md",
@@ -234,6 +230,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/pages/Auth.tsx",
     "mudancas": 11
    },
@@ -244,10 +244,6 @@
    {
     "arquivo": "src/services/shopService.ts",
     "mudancas": 11
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 9
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
@@ -264,6 +260,10 @@
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
     "mudancas": 9
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 8
    },
    {
     "arquivo": "AGENTS.md",
@@ -286,15 +286,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 7
-   },
-   {
     "arquivo": "scripts/db-audit/apply-migrations.mjs",
     "mudancas": 7
    },
    {
     "arquivo": "src/pages/ManagerDashboard.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 7
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1766,
-  "arquivos_codigo": 1313,
-  "linhas_codigo": 251505,
+  "arquivos_total": 1768,
+  "arquivos_codigo": 1315,
+  "linhas_codigo": 251609,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 65,
   "modulos": 74,
-  "componentes": 544,
+  "componentes": 545,
   "hooks": 162,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 260,
+  "testes": 261,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 62
@@ -392,11 +392,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 407
+   "linhas": 417
   },
   "src/components": {
-   "arquivos": 480,
-   "linhas": 82443
+   "arquivos": 481,
+   "linhas": 82477
   },
   "src/constants": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 217,
-   "linhas": 31415
+   "arquivos": 218,
+   "linhas": 31475
   },
   "src/tests": {
    "arquivos": 21,
@@ -582,7 +582,7 @@
   }
  ],
  "qualidade": {
-  "any": 87,
+  "any": 89,
   "console_log": 84,
   "ts_ignore": 0,
   "eslint_disable": 0,

@@ -6,9 +6,10 @@
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
    "hooks_exportados": [
-    "useAccessibility"
+    "useAccessibility",
+    "useAccessibilityOpcoes"
    ],
-   "linhas": 176,
+   "linhas": 184,
    "dominio": "components/accessibility",
    "tabelas": [],
    "rpcs": [],
@@ -19,9 +20,10 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/accessibility/AccessibilitySettings.tsx",
+    "src/components/accessibility/MotionProvider.tsx",
     "src/components/accessibility/index.ts",
     "src/hooks/useHaptics.ts"
    ],
@@ -30,9 +32,10 @@
   {
    "arquivo": "src/components/accessibility/index.ts",
    "hooks_exportados": [
-    "useAccessibility"
+    "useAccessibility",
+    "useAccessibilityOpcoes"
    ],
-   "linhas": 5,
+   "linhas": 6,
    "dominio": "components/accessibility",
    "tabelas": [],
    "rpcs": [],
@@ -44,7 +47,7 @@
     "src/App.tsx",
     "src/components/Providers.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/components/AchievementSystem.tsx",

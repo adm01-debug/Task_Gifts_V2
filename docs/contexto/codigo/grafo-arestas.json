@@ -796,6 +796,9 @@
    "src/components/ui/switch.tsx",
    "src/lib/utils.ts"
   ],
+  "src/components/accessibility/MotionProvider.tsx": [
+   "src/components/accessibility/AccessibilityProvider.tsx"
+  ],
   "src/components/accessibility/SkipLinks.tsx": [
    "src/lib/utils.ts"
   ],
@@ -803,6 +806,7 @@
    "src/components/accessibility/AccessibilityProvider.tsx",
    "src/components/accessibility/AccessibilitySettings.tsx",
    "src/components/accessibility/FocusTrap.tsx",
+   "src/components/accessibility/MotionProvider.tsx",
    "src/components/accessibility/SkipLinks.tsx"
   ],
   "src/components/achievements/AchievementGrid.tsx": [
