@@ -11,20 +11,26 @@ import { shopService, type ShopReward } from "@/services/shopService";
 interface RewardCardProps {
   reward: ShopReward;
   userCoins: number;
+  /** Saldo ainda carregando: mostra espera em vez de acusar saldo insuficiente. */
+  coinsLoading?: boolean;
   onPurchase: (reward: ShopReward) => void;
   purchasingRewardId: string | null;
 }
 
  export const RewardCard = forwardRef<HTMLDivElement, RewardCardProps>(function RewardCard(
-   { reward, userCoins, onPurchase, purchasingRewardId },
+   { reward, userCoins, coinsLoading = false, onPurchase, purchasingRewardId },
    ref
  ) {
     const [isHovered, setIsHovered] = useState(false);
    const isPurchasing = purchasingRewardId === reward.id;
    const rarityConfig = shopService.getRarityConfig(reward.rarity);
    const categoryConfig = shopService.getCategoryConfig(reward.category);
-   const canAfford = userCoins >= reward.price_coins;
    const inStock = reward.stock === null || reward.stock > 0;
+   const canAfford = !coinsLoading && userCoins >= reward.price_coins;
+   const faltam = Math.max(0, reward.price_coins - userCoins);
+   const motivoId = `motivo-${reward.id}`;
+   const progresso = reward.price_coins > 0 ? Math.min(100, (userCoins / reward.price_coins) * 100) : 100;
+   const bloqueadoSemSaldo = !coinsLoading && !canAfford && inStock;
  
     const rarityColor = reward.rarity === "legendary" ? "#f59e0b" : reward.rarity === "epic" ? "#a855f7" : reward.rarity === "rare" ? "#3b82f6" : "#64748b";
 
@@ -62,8 +68,8 @@ interface RewardCardProps {
              <div className="flex flex-col gap-1">
                {reward.stock !== null && (
                  <Badge variant="secondary" className={cn(
-                   "bg-black/60 backdrop-blur-md text-[8px] font-black uppercase tracking-[0.2em] border-none text-white px-2 py-0.5",
-                   reward.stock === 0 && "text-red-500"
+                   "bg-black/60 backdrop-blur-md text-xs font-black uppercase tracking-wider border-none text-white px-2 py-0.5",
+                   reward.stock === 0 && "text-red-400"
                  )}>
                    {reward.stock > 0 ? `${reward.stock} UNID.` : "ESGOTADO"}
                  </Badge>
@@ -72,7 +78,7 @@ interface RewardCardProps {
                  <motion.div 
                    animate={{ opacity: [1, 0.5, 1] }}
                    transition={{ duration: 1, repeat: Infinity }}
-                   className="text-[7px] font-black text-amber-500 uppercase tracking-widest"
+                   className="text-xs font-black text-amber-400 uppercase tracking-wide"
                  >
                    Estoque crítico
                  </motion.div>
@@ -80,7 +86,7 @@ interface RewardCardProps {
              </div>
  
              <Badge className={cn(
-               "px-2 py-0.5 text-[8px] font-black uppercase tracking-[0.2em] border-none shadow-lg",
+               "px-2 py-0.5 text-xs font-black uppercase tracking-wider border-none shadow-lg",
                reward.rarity === "legendary" ? "bg-amber-500 text-black" : 
                reward.rarity === "epic" ? "bg-purple-500 text-white" : 
                reward.rarity === "rare" ? "bg-blue-500 text-white" : "bg-zinc-700 text-zinc-300"
@@ -138,7 +144,7 @@ interface RewardCardProps {
                 </h3>
               </div>
               
-              <p className="text-[11px] text-zinc-400 text-center font-bold leading-tight line-clamp-3 px-2 uppercase tracking-tight">
+              <p className="text-xs text-zinc-300 text-center font-bold leading-tight line-clamp-3 px-2 uppercase tracking-tight">
                {reward.description}
              </p>
            </div>
@@ -151,7 +157,7 @@ interface RewardCardProps {
                     <div className="w-6 h-6 rounded-lg bg-amber-500/10 flex items-center justify-center border border-amber-500/20">
                       <Coins className="w-3.5 h-3.5 text-amber-500" />
                     </div>
-                    <span className="text-xs font-black text-zinc-500 uppercase tracking-widest">Preço</span>
+                    <span className="text-xs font-black text-zinc-300 uppercase tracking-widest">Preço</span>
                   </div>
                   <span className="text-2xl font-black italic tracking-tighter text-white">
                     {reward.price_coins.toLocaleString()}
@@ -159,21 +165,48 @@ interface RewardCardProps {
                 </div>
              </div>
              
-              <div className="relative">
-                {!canAfford && inStock && (
-                  <div className="absolute -top-8 left-0 right-0 flex justify-center">
-                    <span className="text-xs font-black text-red-400 uppercase tracking-widest bg-red-500/10 px-2 py-0.5 rounded-full border border-red-500/20">
-                      Saldo insuficiente
-                    </span>
-                  </div>
+              {/* O motivo do bloqueio fica em fluxo, acima do botao: e a informacao mais util de quem nao consegue resgatar. */}
+              <div id={motivoId} aria-live="polite" className="space-y-1.5">
+                {coinsLoading && (
+                  <p className="text-xs font-bold text-zinc-300 flex items-center gap-1.5">
+                    <Info className="w-3.5 h-3.5" aria-hidden="true" />
+                    Carregando seu saldo...
+                  </p>
                 )}
+                {bloqueadoSemSaldo && (
+                  <>
+                    <p className="text-xs font-bold text-red-300 flex items-center gap-1.5">
+                      <Info className="w-3.5 h-3.5" aria-hidden="true" />
+                      Faltam {faltam.toLocaleString()} moedas
+                    </p>
+                    <div
+                      role="progressbar"
+                      aria-label="Progresso do saldo até o preço"
+                      aria-valuemin={0}
+                      aria-valuemax={reward.price_coins}
+                      aria-valuenow={Math.min(userCoins, reward.price_coins)}
+                      className="h-1.5 rounded-full bg-white/10 overflow-hidden"
+                    >
+                      <div className="h-full rounded-full bg-amber-400" style={{ width: `${progresso}%` }} />
+                    </div>
+                  </>
+                )}
+                {!inStock && (
+                  <p className="text-xs font-bold text-zinc-200 flex items-center gap-1.5">
+                    <Info className="w-3.5 h-3.5" aria-hidden="true" />
+                    Sem estoque no momento
+                  </p>
+                )}
+              </div>
+              <div className="relative">
                 <Button
                   onClick={() => onPurchase(reward)}
                   disabled={!canAfford || !inStock || isPurchasing}
+                  aria-describedby={!inStock || bloqueadoSemSaldo || coinsLoading ? motivoId : undefined}
                   className={cn(
                     "w-full h-14 rounded-2xl font-black uppercase tracking-[0.2em] text-xs shadow-2xl transition-all duration-300 relative overflow-hidden",
-                    !inStock ? "bg-zinc-800 text-zinc-500 cursor-not-allowed" :
-                    !canAfford ? "bg-zinc-800 text-zinc-500 border border-white/5" :
+                    !inStock ? "bg-zinc-800 text-zinc-200 cursor-not-allowed" :
+                    !canAfford ? "bg-zinc-800 text-zinc-200 border border-white/5" :
                     reward.rarity === "legendary" ? "bg-white text-black hover:bg-zinc-200" :
                     reward.rarity === "epic" ? "bg-purple-600 text-white hover:bg-purple-700" :
                     "bg-primary text-primary-foreground dark:text-background hover:scale-[1.02] active:scale-95"
@@ -181,7 +214,7 @@ interface RewardCardProps {
                 >
                    <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                    <span className="relative z-10 flex items-center justify-center gap-2">
-                     {!inStock ? "Esgotado" : !canAfford ? "Saldo insuficiente" : isPurchasing ? "Processando…" : "Resgatar"}
+                     {!inStock ? "Esgotado" : coinsLoading ? "Verificando saldo" : canAfford && isPurchasing ? "Processando..." : "Resgatar"}
                      {canAfford && inStock && <Zap className="w-3 h-3 fill-current" />}
                    </span>
                 </Button>
