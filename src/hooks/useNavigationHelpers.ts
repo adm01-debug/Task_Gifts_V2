@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigationGuardContext } from "@/contexts/NavigationGuardContext";
 
 /**
  * useSmartBack - Provides intelligent back navigation
@@ -13,13 +14,18 @@ export function useSmartBack(fallbackPath = "/") {
   // precisa enxergar o mesmo valor no clique.
   const podeVoltar = location.key !== "default";
 
+  const { tentarSaida } = useNavigationGuardContext();
+
   const goBack = useCallback(() => {
+    // Guarda de formulario com alteracoes: Voltar desktop, Voltar mobile e
+    // swipe passam todos por aqui, entao um unico ponto cobre as ~89 rotas.
+    if (tentarSaida()) return;
     if (podeVoltar) {
       navigate(-1);
     } else {
       navigate(fallbackPath);
     }
-  }, [navigate, fallbackPath, podeVoltar]);
+  }, [navigate, fallbackPath, podeVoltar, tentarSaida]);
 
   return { goBack, canGoBack: podeVoltar };
 }

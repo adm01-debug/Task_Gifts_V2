@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation, useNavigate, Navigate } from
 import { AnimatePresence } from "framer-motion";
 import { PageTransition } from "@/components/navigation/PageTransition";
 import { OnboardingTourProvider } from "@/contexts/OnboardingTourContext";
+import { NavigationGuardProvider } from "@/contexts/NavigationGuardContext";
 import { KeyboardShortcutsHelp } from "@/components/KeyboardShortcutsHelp";
 import { OfflineIndicator } from "@/components/OfflineIndicator";
 import { PWAInstallPrompt } from "@/components/PWAInstallPrompt";
@@ -344,6 +345,8 @@ const App = () => (
                 estaticos), entao so AnimatedRoutes pode suspender: fechar o
                 Suspense em volta dele mantem o comportamento das paginas e
                 para de piscar a interface a cada rota nova. */}
+            {/* Guarda de formulario com alteracoes nao salvas (Voltar/swipe). */}
+            <NavigationGuardProvider>
             <TopLoadingBar />
             <OfflineIndicator />
             <SkipLinks />
@@ -356,6 +359,7 @@ const App = () => (
             <Suspense fallback={<PageLoader />}>
               <AnimatedRoutes />
             </Suspense>
+            </NavigationGuardProvider>
           </ScrollRestorationProvider>
         </OnboardingTourProvider>
       </GlobalErrorBoundary>
