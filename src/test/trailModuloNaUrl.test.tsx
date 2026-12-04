@@ -123,7 +123,7 @@ describe("modulo ativo na URL da trilha", () => {
     await waitFor(() => expect(screen.getByRole("dialog")).toBeTruthy());
 
     // Desktop e celular mostram a seta "Voltar" com o mesmo aria-label.
-    fireEvent.click(screen.getAllByRole("button", { name: /^voltar/i })[0]);
+    fireEvent.click(screen.getAllByRole("link", { name: /^voltar/i })[0]);
 
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(screen.getByTestId("url").textContent).toBe("");
