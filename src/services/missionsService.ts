@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { diaLocal } from "@/lib/diaLocal";
 import { profilesService } from "./profilesService";
 import { logger } from "./loggingService";
 
@@ -110,14 +111,18 @@ export const missionsService = {
   async getUserProgress(userId: string, missionIds: string[]): Promise<UserMissionProgress[]> {
     if (missionIds.length === 0) return [];
 
-    const today = new Date().toISOString().split("T")[0];
+    const today = diaLocal();
 
+    // Uma missao pode ter a linha do periodo anterior ainda dentro da janela
+    // (`.in` traz todas): a mais recente vence, senao a UI mostra o progresso
+    // de ontem. Por isso a ordenacao explicita antes do Map do hook.
     const { data, error } = await supabase
       .from("user_mission_progress")
       .select("*")
       .eq("user_id", userId)
       .in("mission_id", missionIds)
-      .gte("period_end", today);
+      .gte("period_end", today)
+      .order("period_start", { ascending: true });
 
     if (error) throw error;
     return (data || []) as UserMissionProgress[];
@@ -125,9 +130,12 @@ export const missionsService = {
 
   // Get or create progress for a mission
   async getOrCreateProgress(userId: string, mission: DepartmentMission): Promise<UserMissionProgress> {
+    // period_end e o ULTIMO dia do periodo, nao o instante 23:59:59. Gravar
+    // `toISOString()` dele convertia para UTC e adiantava um dia em qualquer
+    // horario, o que fazia o progresso de ontem competir com o de hoje.
     const { start, end } = getPeriodDates(mission.frequency);
-    const periodStart = start.toISOString().split("T")[0];
-    const periodEnd = end.toISOString().split("T")[0];
+    const periodStart = diaLocal(start);
+    const periodEnd = diaLocal(end);
 
     // Try to get existing progress
     const { data: existing } = await supabase
