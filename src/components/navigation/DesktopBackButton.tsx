@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
  import { useSmartBack } from "@/hooks/useNavigationHelpers";
  import { useHapticFeedback } from "@/hooks/useHaptics";
 import { cn } from "@/lib/utils";
+import { routeConfig, useParentRoute } from "./GlobalBreadcrumbs";
 
 interface DesktopBackButtonProps {
   className?: string;
@@ -20,11 +21,17 @@ interface DesktopBackButtonProps {
  */
 export const DesktopBackButton = memo(function DesktopBackButton({
   className,
-  fallbackPath = "/",
-  label = "Voltar",
+  fallbackPath,
+  label,
 }: DesktopBackButtonProps) {
   const location = useLocation();
-   const { goBack } = useSmartBack(fallbackPath);
+  // Pagina filha: o botao nomeia o destino ("Voltar para Marketplace").
+  const pai = useParentRoute(location.pathname);
+  const destino = fallbackPath ?? pai?.parent ?? "/";
+  // Destino explicito da pagina que coincide com o pai herdado nao perde o nome.
+  const nomeDoDestino = pai && pai.parent === destino ? pai.label : routeConfig[destino]?.label;
+  const rotulo = label ?? (nomeDoDestino && nomeDoDestino !== "Dashboard" ? `Voltar para ${nomeDoDestino}` : "Voltar");
+   const { goBack } = useSmartBack(destino);
    const haptic = useHapticFeedback();
  
    const handleClick = () => {
@@ -51,10 +58,10 @@ export const DesktopBackButton = memo(function DesktopBackButton({
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         className
       )}
-      aria-label={label}
+      aria-label={rotulo}
     >
       <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-      <span>{label}</span>
+      <span>{rotulo}</span>
     </motion.button>
   );
 });
