@@ -2,10 +2,37 @@ import * as React from "react";
 import { Drawer as DrawerPrimitive } from "vaul";
 
 import { cn } from "@/lib/utils";
+import { useOverlayHistory } from "@/hooks/useOverlayHistory";
 
-const Drawer = ({ shouldScaleBackground = true, ...props }: React.ComponentProps<typeof DrawerPrimitive.Root>) => (
-  <DrawerPrimitive.Root shouldScaleBackground={shouldScaleBackground} {...props} />
-);
+type DrawerRaizProps = React.ComponentProps<typeof DrawerPrimitive.Root> & {
+  /** Desliga o Voltar do sistema fechando a gaveta. */
+  fecharNoVoltar?: boolean;
+};
+
+const Drawer = ({ shouldScaleBackground = true, open, defaultOpen, onOpenChange, fecharNoVoltar = true, ...props }: DrawerRaizProps) => {
+  const [abertoInterno, setAbertoInterno] = React.useState(defaultOpen ?? false);
+  const aberto = open ?? abertoInterno;
+
+  const mudar = React.useCallback(
+    (valor: boolean) => {
+      setAbertoInterno(valor);
+      onOpenChange?.(valor);
+    },
+    [onOpenChange],
+  );
+
+  useOverlayHistory(aberto, () => mudar(false));
+
+  return (
+    <DrawerPrimitive.Root
+      shouldScaleBackground={shouldScaleBackground}
+      open={open}
+      defaultOpen={defaultOpen}
+      onOpenChange={fecharNoVoltar ? mudar : onOpenChange}
+      {...props}
+    />
+  );
+};
 Drawer.displayName = "Drawer";
 
 const DrawerTrigger = DrawerPrimitive.Trigger;

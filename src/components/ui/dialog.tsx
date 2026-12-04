@@ -3,8 +3,30 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { useOverlayHistory } from "@/hooks/useOverlayHistory";
 
-const Dialog = DialogPrimitive.Root;
+interface DialogRaizProps extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Root> {
+  /** Desliga o Voltar do sistema fechando o dialogo (fluxo que nao e overlay de pagina). */
+  fecharNoVoltar?: boolean;
+}
+
+// Fechar pelo Voltar do sistema (Android/gesto) sem sair da pagina.
+const Dialog = ({ open, defaultOpen, onOpenChange, fecharNoVoltar = true, ...props }: DialogRaizProps) => {
+  const [abertoInterno, setAbertoInterno] = React.useState(defaultOpen ?? false);
+  const aberto = open ?? abertoInterno;
+
+  const mudar = React.useCallback(
+    (valor: boolean) => {
+      setAbertoInterno(valor);
+      onOpenChange?.(valor);
+    },
+    [onOpenChange],
+  );
+
+  useOverlayHistory(aberto, () => mudar(false));
+
+  return <DialogPrimitive.Root open={open} defaultOpen={defaultOpen} onOpenChange={fecharNoVoltar ? mudar : onOpenChange} {...props} />;
+};
 
 const DialogTrigger = DialogPrimitive.Trigger;
 
