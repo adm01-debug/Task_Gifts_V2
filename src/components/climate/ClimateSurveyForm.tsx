@@ -177,7 +177,7 @@ export function ClimateSurveyForm({ creatorId, isSubmitting, onSubmit, onCancel 
 
       <div className="flex flex-wrap gap-2">
         <Button onClick={handleSubmit} disabled={isSubmitting}>
-          {isSubmitting ? "Criando..." : "Criar pesquisa"}
+          {isSubmitting ? "Criando…" : "Criar pesquisa"}
         </Button>
         <Button variant="ghost" onClick={onCancel} disabled={isSubmitting}>
           Cancelar

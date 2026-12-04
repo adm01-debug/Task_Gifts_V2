@@ -19,6 +19,7 @@ import { UserCertification, Certification } from '@/services/certificationsServi
 import { CertificateActions } from '@/components/certifications/CertificateActions';
 import { format, differenceInDays } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { Spinner } from "@/components/ui/spinner";
 
 const statusConfig = {
   active: { label: 'Ativa', color: 'bg-green-500/20 text-green-400 border-green-500/30', icon: CheckCircle },
@@ -142,7 +143,7 @@ function CertificationCard({
               disabled={isRenewing}
             >
               {isRenewing ? (
-                <div className="w-4 h-4 mr-2 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                <Spinner className="mr-2 h-4 w-4" />
               ) : (
                 <RefreshCw className="w-4 h-4 mr-2" />
               )}

@@ -167,7 +167,7 @@ export function StakeDialog({
             Cancelar
           </Button>
           <Button onClick={handleSubmit} disabled={!valid || placeStake.isPending}>
-            {placeStake.isPending ? "Confirmando..." : "Confirmar aporte"}
+            {placeStake.isPending ? "Confirmando…" : "Confirmar aporte"}
           </Button>
         </DialogFooter>
       </DialogContent>

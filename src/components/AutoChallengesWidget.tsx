@@ -89,7 +89,7 @@ export function AutoChallengesWidget() {
                 <Clock className="w-3 h-3" />
                 {expiresAt
                   ? `Termina ${formatDistanceToNow(new Date(expiresAt), { addSuffix: true, locale: ptBR })}`
-                  : "Carregando..."}
+                  : "Carregando…"}
               </CardDescription>
             </div>
           </div>

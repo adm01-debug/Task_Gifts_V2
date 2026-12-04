@@ -34,7 +34,6 @@ import {
   X,
   Clock,
   AlertCircle,
-  Loader2,
   User,
   Calendar,
   MessageSquare,
@@ -48,6 +47,7 @@ import { passwordResetService, type PasswordResetRequest } from "@/services/pass
 import { toast } from "sonner";
 import { usePasswordResetRealtime } from "@/hooks/usePasswordResetRealtime";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Spinner } from "@/components/ui/spinner";
 
 export function PasswordResetApprovalPanel() {
   // Enable realtime notifications
@@ -279,7 +279,7 @@ export function PasswordResetApprovalPanel() {
             <TabsContent value="pending">
               {pendingLoading ? (
                 <div className="flex items-center justify-center py-8">
-                  <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+                  <Spinner className="h-6 w-6 text-muted-foreground" />
                 </div>
               ) : (
                 <ScrollArea className="h-[400px]">
@@ -291,7 +291,7 @@ export function PasswordResetApprovalPanel() {
             <TabsContent value="history">
               {allLoading ? (
                 <div className="flex items-center justify-center py-8">
-                  <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+                  <Spinner className="h-6 w-6 text-muted-foreground" />
                 </div>
               ) : (
                 <ScrollArea className="h-[400px]">
@@ -372,7 +372,7 @@ export function PasswordResetApprovalPanel() {
               disabled={approveMutation.isPending || rejectMutation.isPending}
             >
               {(approveMutation.isPending || rejectMutation.isPending) && (
-                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                <Spinner className="h-4 w-4" />
               )}
               {dialogAction === "approve" ? "Aprovar" : "Rejeitar"}
             </Button>

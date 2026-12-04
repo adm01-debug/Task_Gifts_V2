@@ -57,7 +57,7 @@ export function PlanDetailView({ planId, profiles }: PlanDetailViewProps) {
   const updatePlan = useUpdateDevelopmentPlan();
 
   if (isLoading || !plan) {
-    return <div className="text-center py-8">Carregando...</div>;
+    return <div className="text-center py-8">Carregando…</div>;
   }
 
   const profile = profiles.find((p) => p.id === plan.user_id);
@@ -142,7 +142,7 @@ export function PlanDetailInline({ planId }: { planId: string }) {
     setShowAddAction(false);
   };
 
-  if (isLoading) return <div className="mt-4 text-center text-muted-foreground">Carregando...</div>;
+  if (isLoading) return <div className="mt-4 text-center text-muted-foreground">Carregando…</div>;
 
   return (
     <div className="mt-4 pt-4 border-t border-border/50 space-y-4">

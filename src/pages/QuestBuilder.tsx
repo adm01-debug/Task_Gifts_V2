@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { Save, Eye, EyeOff, Sparkles, Loader2, CheckCircle, AlertTriangle } from "lucide-react";
+import { Save, Eye, EyeOff, Sparkles, CheckCircle, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/sonner";
 import { useAuth } from "@/hooks/useAuth";
@@ -13,6 +13,7 @@ import { logger } from "@/services/loggingService";
 import { BasicInfoSection, AdvancedSection, StepsSection } from "@/components/quest-builder/QuestFormSections";
 import { useNavigationGuardContext } from "@/contexts/NavigationGuardContext";
 import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogAction, AlertDialogCancel } from "@/components/ui/alert-dialog";
+import { Spinner } from "@/components/ui/spinner";
 
 interface QuestStep {
   id: string;
@@ -199,7 +200,7 @@ export default function QuestBuilder() {
     return (
       <PageShell title="Editar Quest" backFallback="/manager">
         <div className="flex items-center justify-center gap-2 py-24 text-muted-foreground">
-          <Loader2 className="h-5 w-5 animate-spin" />
+          <Spinner className="h-5 w-5" />
           <span>Carregando quest...</span>
         </div>
       </PageShell>
@@ -231,10 +232,10 @@ export default function QuestBuilder() {
             {showPreview ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}{showPreview ? "Ocultar Preview" : "Mostrar Preview"}
           </Button>
           <Button variant="outline" onClick={() => handleSave("draft")} disabled={isSaving || saveSuccess} className="gap-2">
-            {saveSuccess ? <CheckCircle className="h-4 w-4" /> : isSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}Salvar Rascunho
+            {saveSuccess ? <CheckCircle className="h-4 w-4" /> : isSaving ? <Spinner className="h-4 w-4" /> : <Save className="h-4 w-4" />}Salvar Rascunho
           </Button>
           <Button onClick={() => handleSave("active")} disabled={isSaving || saveSuccess} className="gap-2 bg-gradient-to-r from-primary to-accent hover:opacity-90">
-            {saveSuccess ? <CheckCircle className="h-4 w-4" /> : isSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}Publicar Quest
+            {saveSuccess ? <CheckCircle className="h-4 w-4" /> : isSaving ? <Spinner className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />}Publicar Quest
           </Button>
         </div>
       </div>

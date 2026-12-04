@@ -62,7 +62,7 @@ export function DepartmentFormDialog({ open, onOpenChange, editingDept, formData
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>Cancelar</Button>
-          <Button onClick={onSave} disabled={isSaving}>{isSaving ? "Salvando..." : "Salvar"}</Button>
+          <Button onClick={onSave} disabled={isSaving}>{isSaving ? "Salvando…" : "Salvar"}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

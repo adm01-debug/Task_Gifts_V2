@@ -2,7 +2,6 @@ import { useState } from "react";
 import {
   HelpCircle,
   Laptop,
-  Loader2,
   ShieldCheck,
   Smartphone,
   Tablet,
@@ -25,6 +24,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { usePushDevices } from "@/hooks/usePushDevice";
 import type { PushDeviceEntry, PushDeviceKind, PushDeviceStatus } from "@/lib/pushDevices";
+import { Spinner } from "@/components/ui/spinner";
 
 const STATUS_VARIANT: Record<PushDeviceStatus, "default" | "secondary" | "outline" | "destructive"> = {
   current: "default",
@@ -138,7 +138,7 @@ export function PushDeviceList({ className }: PushDeviceListProps) {
                     aria-label={`Encerrar acesso de ${entry.label}`}
                   >
                     {revokingId === entry.id ? (
-                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                      <Spinner className="h-4 w-4" aria-hidden />
                     ) : (
                       "Encerrar acesso"
                     )}

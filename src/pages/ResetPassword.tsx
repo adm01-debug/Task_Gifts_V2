@@ -11,10 +11,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { logger } from "@/services/loggingService";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Lock, CheckCircle2, Loader2, Eye, EyeOff, Shield, XCircle } from "lucide-react";
+import { Lock, CheckCircle2, Eye, EyeOff, Shield, XCircle } from "lucide-react";
 import { toast } from "sonner";
 import { PasswordStrengthIndicator } from "@/components/PasswordStrengthIndicator";
 import { destinoAposRedefinirSenha } from "@/lib/redirecionamentoSeguro";
+import { Spinner } from "@/components/ui/spinner";
 
 
 const resetPasswordSchema = z.object({
@@ -187,7 +188,7 @@ export default function ResetPassword() {
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-muted/20 p-4">
         <Card className="w-full max-w-md">
           <CardContent className="flex flex-col items-center justify-center py-12">
-            <Loader2 className="w-8 h-8 animate-spin text-primary mb-4" />
+            <Spinner className="w-8 h-8 text-primary mb-4" />
             <p className="text-muted-foreground">Verificando link...</p>
           </CardContent>
         </Card>
@@ -359,7 +360,7 @@ export default function ResetPassword() {
               <Button type="submit" className="w-full" disabled={isLoading}>
                 {isLoading ? (
                   <>
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    <Spinner className="w-4 h-4" />
                     Redefinindo...
                   </>
                 ) : (

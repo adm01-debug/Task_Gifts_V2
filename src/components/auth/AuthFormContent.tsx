@@ -1,11 +1,12 @@
 import { useId } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Mail, Lock, User, Eye, EyeOff, Loader2, ArrowRight, ArrowLeft, AlertTriangle, Timer } from "lucide-react";
+import { Mail, Lock, User, Eye, EyeOff, ArrowRight, ArrowLeft, AlertTriangle, Timer } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { PasswordStrengthIndicator } from "@/components/PasswordStrengthIndicator";
 import { TwoFactorVerify } from "@/components/auth/TwoFactorVerify";
+import { Spinner } from "@/components/ui/spinner";
 
 type AuthView = "login" | "signup" | "2fa-verify";
 
@@ -179,7 +180,7 @@ export function AuthFormContent({
         variant="default"
       >
         {loading ? (
-          <Loader2 className="w-5 h-5 animate-spin" />
+          <Spinner className="w-5 h-5" />
         ) : isLocked && view === "login" ? (
           <><Timer className="w-5 h-5 mr-2" />Aguarde {formatRemainingTime()}</>
         ) : (
