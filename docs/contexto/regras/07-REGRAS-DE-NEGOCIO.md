@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5f92b8bdc5` · branch `main` · 2026-12-04 17:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `78549aac1d` · branch `main` · 2026-12-04 19:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3759,7 +3759,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2696 testes em 267 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2702 testes em 268 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3905,6 +3905,7 @@ _nenhum item encontrado_
 | `src/test/botaoFeedbackNeutro.test.tsx` | 6 | Button não promete sucesso no clique (etapa 56) · variante hero não toca som nenhum no clique (o resultado decide) · Excluir (destructive) não soa erro enquanto a ação ainda pode dar certo (etapa 74) · asChild (link) tem o mesmo toque do botão normal … |
 | `src/test/certificates.simulation.test.ts` | 6 | certificados verificáveis — simulação · gera códigos sempre no formato público esperado (500 cenários) · nunca usa caracteres ambíguos (0, O, 1, I) · monta URL de verificação absoluta e sem barras duplicadas … |
 | `src/test/chunkComRetry.test.tsx` | 6 | recuperacao de falha de chunk (etapa 58) · reconhece o erro de chunk e ignora erro comum · tenta o import de novo apos 800 ms antes de desistir · a tela de falha de chunk oferece atualizar, sem falar em equipe notificada … |
+| `src/test/fonteUnicaRotulos.test.ts` | 6 | fonte única de nomes de tela (etapa 79) · todo rótulo de menu sai do manifesto · a barra inferior é derivada do manifesto · barra inferior tem no máximo 5 itens e nunca duplica rota … |
 | `src/test/formatacaoPtBr.test.tsx` | 6 | formatacao unica em pt-BR (etapa 75) · usa ponto de milhar e virgula decimal mesmo com o aparelho em en-US · formatCoins concorda singular e plural · formatDate cobre curta, longa, data e hora … |
 | `src/test/invokeEdgeSafe.simulation.test.ts` | 6 | backoffDelayMs · cresce exponencialmente e respeita o teto (500 amostras) · normaliza tentativas inválidas para a primeira · política de retry … |
 | `src/test/levels.test.ts` | 6 | levelProgress · começa zerado no nível 1 · conta XP dentro do nível atual · vira o nível exatamente em 1000 XP … |

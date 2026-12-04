@@ -5,7 +5,7 @@
   "urls": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
-  "itens_menu": 65,
+  "itens_menu": 31,
   "lazy": 0
  },
  "urls": [
@@ -4710,66 +4710,12 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Admin Loja",
-   "destino": "/loja/admin",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Admin Quiz",
-   "destino": "/quiz/admin",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Álbum de Cartas",
-   "destino": "/album",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
    "rotulo": "Analytics",
    "destino": "/analytics",
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/MobileDrawer.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Anúncios",
-   "destino": "/announcements",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Auditoria",
-   "destino": "/audit",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Avisos",
-   "destino": "/announcements",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/mobile/MobileBottomNav.tsx",
    "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
@@ -4782,44 +4728,8 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Bingo de Missões",
-   "destino": "/bingo",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Campanhas",
-   "destino": "/campanhas",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
    "rotulo": "Canal de Opiniões",
    "destino": "/engajamento/opinioes",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Check-ins 1:1",
-   "destino": "/checkins",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Chefão",
-   "destino": "/chefao",
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
@@ -4832,7 +4742,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
+   "definido_em": "src/components/MobileDrawer.tsx",
    "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
@@ -4845,21 +4755,12 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Criar Quest",
-   "destino": "/quest-builder",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
    "rotulo": "Dashboard",
    "destino": "/",
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
+   "definido_em": "src/components/MobileDrawer.tsx",
    "resolve_para": "src/pages/Index.tsx"
   },
   {
@@ -4877,21 +4778,12 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
+   "definido_em": "src/components/MobileDrawer.tsx",
    "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
    "rotulo": "Engajamento",
    "destino": "/engajamento",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Equipes",
-   "destino": "/manager",
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
@@ -4904,34 +4796,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Executivo",
-   "destino": "/executivo",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
    "definido_em": "src/components/MobileDrawer.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Feed Social",
-   "destino": "/feed",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/mobile/MobileBottomNav.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Feedback 360°",
-   "destino": "/feedback",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
@@ -4944,39 +4809,12 @@
    "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
-   "rotulo": "Jogo da Memória",
-   "destino": "/memoria",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Leilão de Recompensas",
-   "destino": "/leilao",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
    "rotulo": "Ligas",
    "destino": "/leagues",
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Loja",
-   "destino": "/loja",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
+   "definido_em": "src/components/MobileDrawer.tsx",
    "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
@@ -4994,7 +4832,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
+   "definido_em": "src/components/MobileDrawer.tsx",
    "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
@@ -5005,24 +4843,6 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/onboarding/tours/dashboardTour.ts",
    "resolve_para": null
-  },
-  {
-   "rotulo": "Metas",
-   "destino": "/goals",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/mobile/MobileBottomNav.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Metas & OKRs",
-   "destino": "/goals",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
    "rotulo": "Micro Quests ⚡",
@@ -5043,75 +4863,12 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Ordene a Sequência",
-   "destino": "/sequencia",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Painel Admin",
-   "destino": "/admin",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/mobile/MobileBottomNav.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Perfil",
-   "destino": "/profile",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/mobile/MobileBottomNav.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Pergunta do Dia",
-   "destino": "/pergunta-do-dia",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Pesquisa de Clima",
-   "destino": "/clima",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Pesquisas",
-   "destino": "/surveys",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/mobile/MobileBottomNav.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
    "rotulo": "Ponto",
    "destino": "/ponto",
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Previsões",
-   "destino": "/previsoes",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
+   "definido_em": "src/components/MobileDrawer.tsx",
    "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
@@ -5122,24 +4879,6 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/onboarding/tours/dashboardTour.ts",
    "resolve_para": null
-  },
-  {
-   "rotulo": "Pulse Surveys",
-   "destino": "/surveys",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Quests",
-   "destino": "/manager",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
    "rotulo": "Quests Ativas",
@@ -5156,7 +4895,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
+   "definido_em": "src/components/MobileDrawer.tsx",
    "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
@@ -5169,30 +4908,12 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Raspadinha",
-   "destino": "/raspadinha",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
    "rotulo": "Relatórios",
    "destino": "/reports",
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/MobileDrawer.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Roleta da Sorte",
-   "destino": "/roleta",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
@@ -5223,30 +4944,12 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Torneio Mata-Mata",
-   "destino": "/torneios",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Trilha Tabuleiro",
-   "destino": "/tabuleiro",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
    "rotulo": "Trilhas",
    "destino": "/trails",
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
+   "definido_em": "src/components/MobileDrawer.tsx",
    "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
@@ -5266,15 +4969,6 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/onboarding/tours/dashboardTour.ts",
    "resolve_para": null
-  },
-  {
-   "rotulo": "V ou F Relâmpago",
-   "destino": "/relampago",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/sidebar/menus.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
   }
  ],
  "lazy": {}

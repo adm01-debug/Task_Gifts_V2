@@ -2339,7 +2339,7 @@
     "CommandPalette"
    ],
    "export_default": null,
-   "linhas": 301,
+   "linhas": 302,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -3219,7 +3219,7 @@
     "GlobalSearch"
    ],
    "export_default": null,
-   "linhas": 206,
+   "linhas": 207,
    "dominio": "components",
    "hooks_locais": [
     "useDebounce",
@@ -3745,7 +3745,7 @@
     "MobileBottomNav"
    ],
    "export_default": null,
-   "linhas": 321,
+   "linhas": 324,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useHapticFeedback",
@@ -3933,7 +3933,7 @@
     "MobileDrawer"
    ],
    "export_default": null,
-   "linhas": 301,
+   "linhas": 302,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -9171,7 +9171,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 421,
+   "linhas": 422,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",
@@ -9227,7 +9227,7 @@
     "Surveys"
    ],
    "export_default": "Surveys",
-   "linhas": 36,
+   "linhas": 37,
    "dominio": "pages",
    "hooks_locais": [
     "useIsMobile",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5f92b8bdc534b9f40cabe58e6f6102e414f994ed",
+  "sha": "78549aac1d661f370b1173979f32e9c94ed94b39",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 17:21 UTC",
-  "files_total": 1809,
-  "code_files": 1691,
-  "code_lines": 301035
+  "generated_at": "2026-12-04 19:08 UTC",
+  "files_total": 1810,
+  "code_files": 1692,
+  "code_lines": 301136
  },
  "version": "1.3.2",
- "facts_hash": "cd408793d38be8db",
+ "facts_hash": "cdef60cdf6ef34f3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,7 +202,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 668,
-   ".ts": 649,
+   ".ts": 650,
    ".sql": 340,
    ".mjs": 25,
    ".py": 5,
@@ -55677,7 +55677,7 @@
   {
    "module": "src/components",
    "files": 485,
-   "lines": 83074,
+   "lines": 83080,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56122,7 +56122,7 @@
   {
    "module": "src/lib",
    "files": 121,
-   "lines": 23549,
+   "lines": 23574,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56279,7 +56279,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25690,
+   "lines": 25692,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56844,8 +56844,8 @@
   },
   {
    "module": "src/test",
-   "files": 240,
-   "lines": 33068,
+   "files": 241,
+   "lines": 33136,
    "tables": [
     "kudos",
     "profiles"
@@ -56877,6 +56877,7 @@
     "vitest"
    ],
    "imports_modules": [
+    "src/App.tsx?raw",
     "src/components",
     "src/contexts",
     "src/hooks",
@@ -56964,8 +56965,8 @@
     "src/test/external-db-bridge.test.ts",
     "src/test/feedback360Flow.test.tsx",
     "src/test/filtrosNaUrl.test.tsx",
-    "src/test/formatacaoPtBr.test.tsx",
-    "src/test/goalBetCountdown.test.ts"
+    "src/test/fonteUnicaRotulos.test.ts",
+    "src/test/formatacaoPtBr.test.tsx"
    ]
   },
   {
@@ -93339,6 +93340,30 @@
    {
     "file": "src/test/filtrosNaUrl.test.tsx",
     "name": "trocar o filtro escreve na URL sem empilhar historico"
+   },
+   {
+    "file": "src/test/fonteUnicaRotulos.test.ts",
+    "name": "fonte única de nomes de tela (etapa 79)"
+   },
+   {
+    "file": "src/test/fonteUnicaRotulos.test.ts",
+    "name": "todo rótulo de menu sai do manifesto"
+   },
+   {
+    "file": "src/test/fonteUnicaRotulos.test.ts",
+    "name": "a barra inferior é derivada do manifesto"
+   },
+   {
+    "file": "src/test/fonteUnicaRotulos.test.ts",
+    "name": "barra inferior tem no máximo 5 itens e nunca duplica rota"
+   },
+   {
+    "file": "src/test/fonteUnicaRotulos.test.ts",
+    "name": "o manifesto cobre todas as telas do nav inferior com rótulo curto"
+   },
+   {
+    "file": "src/test/fonteUnicaRotulos.test.ts",
+    "name": "nomes antigos não sobrevivem no código de UI"
    },
    {
     "file": "src/test/formatacaoPtBr.test.tsx",
@@ -135122,7 +135147,7 @@
   },
   "src/components/CommandPalette.tsx": {
    "path": "src/components/CommandPalette.tsx",
-   "lines": 301,
+   "lines": 302,
    "exports": [
     "function CommandPalette"
    ],
@@ -135376,7 +135401,7 @@
   },
   "src/components/GlobalSearch.tsx": {
    "path": "src/components/GlobalSearch.tsx",
-   "lines": 206,
+   "lines": 207,
    "exports": [
     "function GlobalSearch"
    ],
@@ -135590,7 +135615,7 @@
   },
   "src/components/MobileDrawer.tsx": {
    "path": "src/components/MobileDrawer.tsx",
-   "lines": 301,
+   "lines": 302,
    "exports": [
     "const MobileDrawer"
    ],
@@ -139589,7 +139614,7 @@
   },
   "src/components/mobile/MobileBottomNav.tsx": {
    "path": "src/components/mobile/MobileBottomNav.tsx",
-   "lines": 321,
+   "lines": 324,
    "exports": [
     "const mainNavItems",
     "const MobileBottomNav"
@@ -150261,7 +150286,7 @@
   },
   "src/lib/routes.ts": {
    "path": "src/lib/routes.ts",
-   "lines": 273,
+   "lines": 298,
    "exports": [
     "type NivelRota",
     "interface RotaManifesto",
@@ -150272,7 +150297,9 @@
     "function encontrarRota",
     "function caminhoDoPai",
     "function caminhoDesconhecido",
-    "function tituloDaRota"
+    "function tituloDaRota",
+    "function rotuloDoMenu",
+    "function rotasDaBarraInferior"
    ],
    "enums": [
     {
@@ -153411,7 +153438,7 @@
   },
   "src/pages/Shop.tsx": {
    "path": "src/pages/Shop.tsx",
-   "lines": 421,
+   "lines": 422,
    "exports": [
     "function Shop"
    ],
@@ -153497,7 +153524,7 @@
   },
   "src/pages/Surveys.tsx": {
    "path": "src/pages/Surveys.tsx",
-   "lines": 36,
+   "lines": 37,
    "exports": [
     "function Surveys"
    ]
@@ -164015,6 +164042,19 @@
     "trocar o filtro escreve na URL sem empilhar historico"
    ]
   },
+  "src/test/fonteUnicaRotulos.test.ts": {
+   "path": "src/test/fonteUnicaRotulos.test.ts",
+   "lines": 67,
+   "is_test": true,
+   "tests": [
+    "fonte única de nomes de tela (etapa 79)",
+    "todo rótulo de menu sai do manifesto",
+    "a barra inferior é derivada do manifesto",
+    "barra inferior tem no máximo 5 itens e nunca duplica rota",
+    "o manifesto cobre todas as telas do nav inferior com rótulo curto",
+    "nomes antigos não sobrevivem no código de UI"
+   ]
+  },
   "src/test/formatacaoPtBr.test.tsx": {
    "path": "src/test/formatacaoPtBr.test.tsx",
    "lines": 57,
@@ -164768,7 +164808,7 @@
   },
   "src/test/mobileBottomNavGavetaVoltar.test.tsx": {
    "path": "src/test/mobileBottomNavGavetaVoltar.test.tsx",
-   "lines": 148,
+   "lines": 149,
    "is_test": true,
    "routes": [
     {
@@ -172787,10 +172827,32 @@
   }
  },
  "git": {
-  "sha": "5f92b8bdc534b9f40cabe58e6f6102e414f994ed",
+  "sha": "78549aac1d661f370b1173979f32e9c94ed94b39",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "78549aa",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(navegacao): nome de tela vindo de uma fonte unica (etapa 79) (#395)",
+    "files": [
+     "src/components/CommandPalette.tsx",
+     "src/components/GlobalSearch.tsx",
+     "src/components/MobileDrawer.tsx",
+     "src/components/dashboard/DashboardRightColumn.tsx",
+     "src/components/mobile/MobileBottomNav.tsx",
+     "src/components/sidebar/menus.tsx",
+     "src/lib/routes.ts",
+     "src/pages/AdminPanel.tsx",
+     "src/pages/Shop.tsx",
+     "src/pages/Surveys.tsx",
+     "src/test/fonteUnicaRotulos.test.ts",
+     "src/test/mobileBottomNavGavetaVoltar.test.tsx",
+     "src/test/tituloAbaRota.test.tsx",
+     "src/test/voltarComDestino.test.tsx"
+    ]
+   },
    {
     "sha": "5f92b8b",
     "date": "2026-12-04",
@@ -173320,21 +173382,6 @@
      "src/test/copiarLinkTela.test.tsx",
      "src/test/lojaItemNaUrl.test.tsx"
     ]
-   },
-   {
-    "sha": "1d462e9",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(navegacao): 404 e acesso negado com caminho de recuperacao (etapa 46) (#364)",
-    "files": [
-     "src/components/CommandPalette.tsx",
-     "src/components/rbac/ProtectedRoute.tsx",
-     "src/lib/rotaSemelhante.ts",
-     "src/lib/routes.ts",
-     "src/pages/NotFound.tsx",
-     "src/test/acessoNegadoRecuperacao.test.tsx",
-     "src/test/pagina404Recuperacao.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -173344,11 +173391,15 @@
    ],
    [
     "src/pages/Shop.tsx",
-    6
+    7
    ],
    [
-    "src/components/rbac/ProtectedRoute.tsx",
-    5
+    "src/components/MobileDrawer.tsx",
+    4
+   ],
+   [
+    "src/components/mobile/MobileBottomNav.tsx",
+    4
    ],
    [
     "src/components/navigation/PageShell.tsx",
@@ -173359,15 +173410,15 @@
     4
    ],
    [
+    "src/components/rbac/ProtectedRoute.tsx",
+    4
+   ],
+   [
     "src/pages/Duels.tsx",
     3
    ],
    [
     "src/pages/QuestBuilder.tsx",
-    3
-   ],
-   [
-    "src/components/MobileDrawer.tsx",
     3
    ],
    [
@@ -173387,10 +173438,6 @@
     3
    ],
    [
-    "src/test/acessoNegadoRecuperacao.test.tsx",
-    3
-   ],
-   [
     "src/test/copiarLinkTela.test.tsx",
     3
    ],
@@ -173407,15 +173454,15 @@
     3
    ],
    [
-    "src/components/mobile/MobileBottomNav.tsx",
-    3
-   ],
-   [
-    "src/pages/Attendance.tsx",
+    "src/components/sidebar/menus.tsx",
     2
    ],
    [
-    "src/pages/AuditLogs.tsx",
+    "src/lib/routes.ts",
+    2
+   ],
+   [
+    "src/pages/AdminPanel.tsx",
     2
    ]
   ]

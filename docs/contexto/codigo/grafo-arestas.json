@@ -219,7 +219,8 @@
    "src/components/ui/command.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useFuseSearch.ts",
-   "src/hooks/useTheme.tsx"
+   "src/hooks/useTheme.tsx",
+   "src/lib/routes.ts"
   ],
   "src/components/CompetencyRadar.tsx": [
    "src/components/ui/badge.tsx",
@@ -334,6 +335,7 @@
    "src/hooks/useProfiles.ts",
    "src/hooks/useQuests.ts",
    "src/hooks/useTrails.ts",
+   "src/lib/routes.ts",
    "src/lib/utils.ts"
   ],
   "src/components/GoalsWidget.tsx": [
@@ -415,6 +417,7 @@
    "src/lib/format.ts",
    "src/lib/levels.ts",
    "src/lib/routeChunks.ts",
+   "src/lib/routes.ts",
    "src/lib/utils.ts"
   ],
   "src/components/MobileHeader.tsx": [
@@ -2253,6 +2256,7 @@
    "src/hooks/useRBAC.ts",
    "src/lib/navegacaoAtiva.ts",
    "src/lib/routeChunks.ts",
+   "src/lib/routes.ts",
    "src/lib/utils.ts"
   ],
   "src/components/mobile/MobileHidingHeader.tsx": [
@@ -5583,6 +5587,7 @@
    "src/hooks/useSoundEffects.tsx",
    "src/hooks/useUrlState.ts",
    "src/lib/format.ts",
+   "src/lib/routes.ts",
    "src/lib/utils.ts",
    "src/services/shopService.ts"
   ],
@@ -5620,7 +5625,8 @@
    "src/components/mobile/index.ts",
    "src/components/navigation/index.ts",
    "src/hooks/use-mobile.tsx",
-   "src/hooks/useSEO.ts"
+   "src/hooks/useSEO.ts",
+   "src/lib/routes.ts"
   ],
   "src/pages/TournamentsPage.tsx": [
    "src/components/SEOHead.tsx",

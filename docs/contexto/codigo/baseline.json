@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5f92b8bdc534b9f40cabe58e6f6102e414f994ed",
+  "commit": "78549aac1d661f370b1173979f32e9c94ed94b39",
   "branch": "main",
-  "data_commit": "2026-12-04T14:19:14-03:00",
+  "data_commit": "2026-12-04T16:06:17-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "78549aa",
+    "data": "2026-12-04",
+    "assunto": "feat(navegacao): nome de tela vindo de uma fonte unica (etapa 79) (#395)"
+   },
    {
     "sha": "5f92b8b",
     "data": "2026-12-04",
@@ -126,11 +131,6 @@
     "sha": "e12185e",
     "data": "2026-12-04",
     "assunto": "chore(acessibilidade): respeitar menos movimento tambem no framer-motion (etapa 54) (#370)"
-   },
-   {
-    "sha": "abf52f3",
-    "data": "2026-12-04",
-    "assunto": "feat(navegacao): manifesto decide o papel de cada rota e o filtro dos menus (etapa 48) (#368)"
    }
   ],
   "arquivos_mudados_7d": 506,
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "pasta": "src/tests/unit",
@@ -192,8 +192,8 @@
     "mudancas": 17
    },
    {
-    "pasta": "src/components/campaigns",
-    "mudancas": 16
+    "pasta": "src/pages/Shop.tsx",
+    "mudancas": 17
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "src/pages/Profile.tsx",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "docs/estado/05-edge-functions.md",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "scripts/db-audit/README.md",
@@ -234,12 +234,12 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/pages/Auth.tsx",
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 10
+    "arquivo": "src/pages/Auth.tsx",
+    "mudancas": 11
    },
    {
     "arquivo": "src/services/shopService.ts",
@@ -286,15 +286,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/components/MobileDrawer.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 8
    },
    {
     "arquivo": "src/pages/ManagerDashboard.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/pages/QuestBuilder.tsx",
     "mudancas": 8
    }
   ],
@@ -314,13 +314,13 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1798,
-  "arquivos_codigo": 1345,
-  "linhas_codigo": 254121,
+  "arquivos_total": 1799,
+  "arquivos_codigo": 1346,
+  "linhas_codigo": 254222,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
-  "itens_menu": 65,
+  "itens_menu": 31,
   "modulos": 74,
   "componentes": 547,
   "hooks": 163,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 283,
+  "testes": 284,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 485,
-   "linhas": 83074
+   "linhas": 83080
   },
   "src/constants": {
    "arquivos": 1,
@@ -420,7 +420,7 @@
   },
   "src/lib": {
    "arquivos": 121,
-   "linhas": 23549
+   "linhas": 23574
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25690
+   "linhas": 25692
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7209
   },
   "src/test": {
-   "arquivos": 240,
-   "linhas": 33068
+   "arquivos": 241,
+   "linhas": 33136
   },
   "src/tests": {
    "arquivos": 21,
