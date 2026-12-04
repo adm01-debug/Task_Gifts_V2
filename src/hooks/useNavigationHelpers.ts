@@ -54,7 +54,7 @@ const ESPERA_CONTEUDO_MS = 1000;
 function containerRolavel(): HTMLElement | null {
   if (typeof document === "undefined") return null;
   const el = document.querySelector<HTMLElement>("[data-scroll-container]");
-  return el && el.scrollHeight > el.clientHeight ? el : null;
+  return el ?? null;
 }
 
 function podeRolar(alvoWindow: number, alvoContainer: number): boolean {
@@ -62,8 +62,15 @@ function podeRolar(alvoWindow: number, alvoContainer: number): boolean {
   if (alvoWindow > 0 && document.documentElement.scrollHeight < alvoWindow + window.innerHeight) {
     return false;
   }
+  // So espera o container quando ele realmente rola; marcado mas sem sobra
+  // (conteudo curto) nao pode segurar a restauracao ate o timeout.
   const container = containerRolavel();
-  if (alvoContainer > 0 && container && container.scrollHeight < alvoContainer + container.clientHeight) {
+  if (
+    alvoContainer > 0 &&
+    container &&
+    container.scrollHeight > container.clientHeight &&
+    container.scrollHeight < alvoContainer + container.clientHeight
+  ) {
     return false;
   }
   return true;

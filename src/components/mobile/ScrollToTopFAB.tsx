@@ -9,20 +9,29 @@ interface ScrollToTopFABProps {
   className?: string;
   /** Scroll position threshold to show button (default: 400) */
   threshold?: number;
+  /** Area que realmente rola, quando a pagina rola dentro de um div. */
+  container?: HTMLElement | null;
 }
 
 export const ScrollToTopFAB = memo(function ScrollToTopFAB({
   className,
   threshold = 400,
+  container = null,
 }: ScrollToTopFABProps) {
-  const { scrollY } = useScrollDirection();
+  const { scrollY } = useScrollDirection({ container });
   const haptic = useHapticFeedback();
   
   const isVisible = scrollY > threshold;
 
   const scrollToTop = () => {
     haptic.buttonPress();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    // Mesmo alvo que o hook observa: sem isso o botao rolaria a janela (parada)
+    // e a area interna continuaria onde estava.
+    if (container) {
+      container.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   return (

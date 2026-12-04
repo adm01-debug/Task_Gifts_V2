@@ -3,6 +3,8 @@ import { useState, useEffect, useRef, useCallback } from "react";
 interface ScrollDirectionOptions {
   threshold?: number;
   initialDirection?: "up" | "down";
+  /** Area rolavel: quando a pagina rola dentro de um div (Dashboard). */
+  container?: HTMLElement | null;
 }
 
 interface ScrollDirectionState {
@@ -22,6 +24,7 @@ interface ScrollDirectionState {
 export function useScrollDirection({
   threshold = 10,
   initialDirection = "up",
+  container,
 }: ScrollDirectionOptions = {}): ScrollDirectionState {
   const [direction, setDirection] = useState<"up" | "down">(initialDirection);
   const [isAtTop, setIsAtTop] = useState(true);
@@ -31,8 +34,9 @@ export function useScrollDirection({
   const ticking = useRef(false);
 
   const updateScrollDirection = useCallback(() => {
-    const currentScrollY = window.scrollY;
-    
+    // Container quando a pagina rola dentro de um div; senao, a janela.
+    const currentScrollY = container ? container.scrollTop : window.scrollY;
+
     setScrollY(currentScrollY);
     setIsAtTop(currentScrollY < 10);
 
@@ -41,16 +45,16 @@ export function useScrollDirection({
     // Only update direction if we've scrolled past the threshold
     if (Math.abs(diff) >= threshold) {
       const newDirection = diff > 0 ? "down" : "up";
-      
+
       if (newDirection !== direction) {
         setDirection(newDirection);
       }
-      
+
       lastScrollY.current = currentScrollY;
     }
-    
+
     ticking.current = false;
-  }, [threshold, direction]);
+  }, [threshold, direction, container]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -60,13 +64,14 @@ export function useScrollDirection({
       }
     };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    
+    const alvo: HTMLElement | Window = container ?? window;
+    alvo.addEventListener("scroll", onScroll, { passive: true });
+
     // Initialize on mount
     updateScrollDirection();
 
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [updateScrollDirection]);
+    return () => alvo.removeEventListener("scroll", onScroll);
+  }, [updateScrollDirection, container]);
 
   return { direction, isAtTop, scrollY };
 }

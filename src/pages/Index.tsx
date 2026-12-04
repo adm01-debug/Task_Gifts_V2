@@ -156,7 +156,13 @@ function Index() {
        )}
  
         {/* Main Content Container */}
-        <div className={`flex-1 overflow-auto relative z-10 ${isMobile ? 'pb-24' : ''}`}>
+        {/* No desktop o Dashboard rola aqui dentro, nao na janela:
+            data-scroll-container liga a restauracao do Voltar neste div.
+            No mobile o wrapper externo ja rola a pagina inteira. */}
+        <div
+          data-scroll-container={isMobile ? undefined : ""}
+          className={`flex-1 overflow-auto relative z-10 ${isMobile ? 'pb-24' : ''}`}
+        >
          {/* Top Header */}
          <DashboardHeader onMenuClick={handleMenuClick} />
  
