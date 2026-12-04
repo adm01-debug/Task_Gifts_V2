@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "023b22d96979cbd08364ddcd25be3c6fb49f36c1",
+  "commit": "fe8a4dbe9cb8e175f258cc72f3294fa8f56faf29",
   "branch": "main",
-  "data_commit": "2026-12-04T07:26:27-03:00",
+  "data_commit": "2026-12-04T07:41:48-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "fe8a4db",
+    "data": "2026-12-04",
+    "assunto": "fix(navegacao): item ativo unico, por segmento, no menu lateral e na barra inferior (etapa 49) (#366)"
+   },
    {
     "sha": "023b22d",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "fe628ee",
     "data": "2026-12-04",
     "assunto": "feat(formularios): Voltar do QuestBuilder com alteracoes pede confirmacao (etapa 20) (#341)"
-   },
-   {
-    "sha": "c9e0735",
-    "data": "2026-12-04",
-    "assunto": "fix(lms): saida do modulo avisa antes de perder respostas e concluir mostra o proximo passo (etapa 21) (#342)"
    }
   ],
-  "arquivos_mudados_7d": 378,
+  "arquivos_mudados_7d": 380,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "pasta": "docs/agentes/banco.md",
@@ -254,10 +254,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/prod-readiness.md",
-    "mudancas": 9
-   },
-   {
     "arquivo": "scripts/supabase_snapshot/snapshot.py",
     "mudancas": 9
    },
@@ -267,6 +263,10 @@
    },
    {
     "arquivo": "AGENTS.md",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "docs/prod-readiness.md",
     "mudancas": 8
    },
    {
@@ -282,6 +282,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": ".github/workflows/contexto.yml",
     "mudancas": 7
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "scripts/db-audit/apply-migrations.mjs",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
     "mudancas": 7
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1761,
-  "arquivos_codigo": 1308,
-  "linhas_codigo": 251114,
+  "arquivos_total": 1763,
+  "arquivos_codigo": 1310,
+  "linhas_codigo": 251245,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 257,
+  "testes": 258,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 479,
-   "linhas": 82357
+   "linhas": 82365
   },
   "src/constants": {
    "arquivos": 1,
@@ -419,8 +419,8 @@
    "linhas": 13141
   },
   "src/lib": {
-   "arquivos": 117,
-   "linhas": 23056
+   "arquivos": 118,
+   "linhas": 23114
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 214,
-   "linhas": 31179
+   "arquivos": 215,
+   "linhas": 31244
   },
   "src/tests": {
    "arquivos": 21,

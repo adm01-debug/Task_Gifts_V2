@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 257,
+ "total": 258,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 248
+  "unit": 249
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 237
+   "arquivos": 238
   },
   {
    "padrao": "outro",
@@ -1221,6 +1221,15 @@
     "src/services/trailsService.ts"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "src/test/navegacaoAtiva.test.ts",
+   "tipo": "unit",
+   "linhas": 65,
+   "testa": [
+    "src/lib/navegacaoAtiva.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/test/navigationGuardRouter.test.tsx",
@@ -2544,6 +2553,7 @@
   "src/lib/luckyWheelPayoutHistory.ts": 5,
   "src/lib/memoryDeckAuthoring.ts": 1,
   "src/lib/memoryGame.ts": 1,
+  "src/lib/navegacaoAtiva.ts": 1,
   "src/lib/notificationTypePrefs.ts": 2,
   "src/lib/notificationUrl.ts": 1,
   "src/lib/npsHistory.ts": 1,

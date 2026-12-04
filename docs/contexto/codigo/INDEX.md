@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `023b22d96979cbd08364ddcd25be3c6fb49f36c1` (2026-12-04T07:26:27-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fe8a4dbe9cb8e175f258cc72f3294fa8f56faf29` (2026-12-04T07:41:48-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1278), SQL (340), Markdown (62), JavaScript (26), JSON (15), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1280), SQL (340), Markdown (62), JavaScript (26), JSON (15), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1761 |
-| arquivos_codigo | 1308 |
-| linhas_codigo | 251114 |
+| arquivos_total | 1763 |
+| arquivos_codigo | 1310 |
+| linhas_codigo | 251245 |
 | rotas | 89 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 241 |
 | migrations | 328 |
 | cron_jobs | 41 |
-| testes | 257 |
+| testes | 258 |
 | workflows | 7 |
 | scripts | 31 |
 | docs_md | 62 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (86), src/components (1)
 - componentes: src/components (448), src/pages (87), src/contexts (6)
 - hooks: src/hooks (134), src/components (22), src/contexts (6)
-- servicos_logica: src/lib (117), src/services (101), src/integrations (3)
-- testes: co-localizado (*.test) (237), outro (13), tests/ (3)
+- servicos_logica: src/lib (118), src/services (101), src/integrations (3)
+- testes: co-localizado (*.test) (238), outro (13), tests/ (3)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (10), scripts/ci (4), scripts/db-audit (4)
@@ -98,7 +98,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/ui | 0 | 0 | 67 | 13 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 14 | 0 | 0 |
 | hooks | 0 | 0 | 134 | 512 | 10 | 161 |
-| lib | 0 | 0 | 117 | 0 | 0 | 19 |
+| lib | 0 | 0 | 118 | 0 | 0 | 19 |
 | pages | 48 | 87 | 87 | 525 | 15 | 180 |
 | services | 0 | 0 | 98 | 7 | 9 | 165 |
 | stories | 0 | 0 | 29 | 6 | 0 | 0 |
@@ -297,8 +297,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12249 nós · 32448 arestas · 920 comunidades · grafo do commit `023b22d9`
-- comunidades maiores: card.tsx (286), react (242), badge.tsx (237), select.tsx (209), vitest (129), cn (126), Mentoria.tsx (111), CardAlbumPage.tsx (103), profilesService.ts (98), useProfiles.ts (94), contracts/index.ts (87), lucide-react (87)
+- 12258 nós · 32476 arestas · 908 comunidades · grafo do commit `fe8a4dbe`
+- comunidades maiores: button.tsx (291), react (259), lucide-react (235), badge.tsx (221), CardHeader (149), cn (133), client.ts (133), useAuth (102), DashboardRightColumn.tsx (88), contracts/index.ts (87), useToast (87), mobile/index.ts (86)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), useIsMobile() (src/hooks/use-mobile.tsx), useRBAC() (src/hooks/useRBAC.ts), useDepartments() (src/hooks/useDepartments.ts), useToast() (src/hooks/use-toast.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -317,7 +317,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/services/shopService.ts (11)
 - .github/workflows/ci.yml (9)
 - docs/estado/03-hooks-services-lib.md (9)
-- docs/prod-readiness.md (9)
+- scripts/supabase_snapshot/snapshot.py (9)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -387,6 +387,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `fe8a4db` fix(navegacao): item ativo unico, por segmento, no menu lateral e na barra inferior (etapa 49) (#366)
 - 2026-12-04 `023b22d` feat(navegacao): botao Copiar link no cabecalho e item da loja na URL (etapa 47) (#365)
 - 2026-12-04 `1d462e9` fix(navegacao): 404 e acesso negado com caminho de recuperacao (etapa 46) (#364)
 - 2026-12-04 `728a721` feat(busca): resultado leva ao usuario e a quest escolhidos (#363)
@@ -401,7 +402,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `4b22ee7` fix: gesto de borda nao volta quando a tela e a primeira da sessao (etapa 36) (#354)
 - 2026-12-04 `83eb39f` feat(navegacao): regra unica de historico no menu e na lateral (etapa 35) (#353)
 - 2026-12-04 `aa75cca` feat(navegacao): celular mostra a trilha de contexto em vez de so o titulo (etapa 33) (#352)
-- 2026-12-04 `9e41e33` fix(navegacao): rolagem do Dashboard restaurada no Voltar e recupera trabalho perdido da etapa 24 (etapa 32) (#351)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

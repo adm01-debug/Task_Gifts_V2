@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `023b22d969` · branch `main` · 2026-12-04 10:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fe8a4dbe9c` · branch `main` · 2026-12-04 10:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1409,6 +1409,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | PayoutAlertSeverity | low \| medium \| high \| critical | `src/lib/luckyWheelPayoutAlerts.ts` |
 | SignificanceVerdict | insufficient \| stable \| significant | `src/lib/luckyWheelPayoutComparison.ts` |
 | PayoutTrendStatus | gap \| insufficient \| ok \| warn \| critical | `src/lib/luckyWheelPayoutHistory.ts` |
+| EstadoItemNav | page \| location | `src/lib/navegacaoAtiva.ts` |
 | NotificationChannel | in_app \| push \| email | `src/lib/notificationTypePrefs.ts` |
 | NpsMetricKey | eNPS \| LNPS | `src/lib/npsHistory.ts` |
 | NpsTrend | up \| down \| flat \| unknown | `src/lib/npsHistory.ts` |
@@ -3742,7 +3743,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2575 testes em 242 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2582 testes em 243 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3871,6 +3872,7 @@ _nenhum item encontrado_
 | `src/test/goalBetting.test.ts` | 7 | goalBetting · ordena por percentual e ignora quem recusou a meta · gera rótulos únicos para homônimos (B1) · respeita o teto de opções do servidor (B2) … |
 | `src/test/manifestoRotas.test.ts` | 7 | manifesto unico de rotas · toda rota de App.tsx tem entrada no manifesto · toda entrada do manifesto corresponde a uma rota registrada · todo pai declarado existe no manifesto e nao forma ciclo … |
 | `src/test/moduleViewerVoltar.test.tsx` | 7 | ModuleViewer - Voltar a trilha · o botao de fechar tem nome acessivel e atalho Esc declarado · concluir mostra a tela final com Proximo e nao fecha sozinho · sem proximo modulo a tela final so oferece voltar a trilha … |
+| `src/test/navegacaoAtiva.test.ts` | 7 | navegacaoAtiva · casa por segmento, sem confundir prefixo de palavra · ignora query, hash e barra final · so o item de caminho mais longo fica ativo … |
 | `src/test/pendingTwoFactor.test.ts` | 7 | login aguardando segundo fator · começa limpo · segura o redirecionamento desde ANTES de saber se há 2FA · sem 2FA, limpar libera o redirecionamento … |
 | `src/test/predictionOracle.simulation.test.ts` | 7 | ranking Oráculo — simulação massiva · preserva invariantes de pontuação, ordenação e elegibilidade · é indiferente à ordem de chegada dos aportes · não recompensa quem apenas copia o consenso … |
 | `src/test/questBuilderDescarte.test.tsx` | 7 | QuestBuilder - alteracoes nao salvas · Voltar sem alteracao sai direto · Voltar com titulo digitado abre o dialogo e nao navega · Descartar navega para a origem … |
@@ -4072,6 +4074,7 @@ _nenhum item encontrado_
 | componente apenas apresenta. | `src/components/luckywheel/LuckyWheelPayoutTrend.tsx` |
 | `comparePayoutWindows` — este componente apenas apresenta. | `src/components/luckywheel/LuckyWheelWindowComparison.tsx` |
 | Aba ja ativa: nao navega, so volta ao topo (regra unica de navegacao). | `src/components/mobile/MobileBottomNav.tsx` |
+| Regra unica de item ativo (barra e aba "Mais"): so o caminho mais longo | `src/components/mobile/MobileBottomNav.tsx` |
 | Devolve o caminho real do pai (parametros preenchidos) e como o botao deve nomea-lo. | `src/components/navigation/GlobalBreadcrumbs.tsx` |
 | Fora das abas o MobileHeader ja mostra Voltar (mesma regra, mesmo manifesto). | `src/components/navigation/PageShell.tsx` |
 | * Criação de mercado com validação espelhada do servidor (falha antes do RPC). */ | `src/components/prediction/CreateMarketDialog.tsx` |
@@ -4093,6 +4096,7 @@ _nenhum item encontrado_
 | A validação usa exclusivamente o motor puro `validateSlaDraft`, já coberto por simulação. | `src/components/security/SlaTargetEditor.tsx` |
 | * Quando verdadeiro, a lista fica somente leitura (após enviar). */ | `src/components/sequence/SequenceStepList.tsx` |
 | registro é lido por tipo e um valor novo não pode virar "undefined.label". | `src/components/shop/PurchaseHistory.tsx` |
+| Item ativo do grupo: o de caminho mais longo que casa (regra unica). | `src/components/sidebar/SidebarNavGroup.tsx` |
 | Mesma regra da barra inferior: trocar de area nao empilha historico. | `src/components/sidebar/SidebarNavGroup.tsx` |
 | Triagem: o filtro afeta apenas a exibição; a exportação segue completa | `src/components/wager/WagerIntegrityCard.tsx` |
 | * Persiste orçamento e participantes esperados (somente admin). */ | `src/components/wager/WagerMonthlyExposureCard.tsx` |
@@ -4211,6 +4215,7 @@ _nenhum item encontrado_
 | * Diff mínimo entre o estado persistido e o rascunho — evita reescrever a | `src/lib/memoryDeckAuthoring.ts` |
 | (SECURITY DEFINER). Este módulo apenas (a) monta o tabuleiro embaralhado de | `src/lib/memoryGame.ts` |
 | * Tempo máximo por par para o bônus de velocidade. */ | `src/lib/memoryGame.ts` |
+| / Regra unica de "onde estou" da navegacao (menu lateral e barra inferior). | `src/lib/navegacaoAtiva.ts` |
 | RPC do relatorio executivo usa). Varios tipos antigos gravaram apenas o | `src/lib/notificationUrl.ts` |
 | payload de negocio, entao o clique no painel nao fazia nada; o mapa abaixo | `src/lib/notificationUrl.ts` |
 | passa; URL absoluta e' aceita apenas se o host for o proprio app, e ai' vira | `src/lib/notificationUrl.ts` |
@@ -4342,7 +4347,4 @@ _nenhum item encontrado_
 | * Ordem correta dos ids — revelada apenas após o envio. */ | `src/services/sequenceGameService.ts` |
 | Apenas admin/gestor consegue ler `sequence_steps` (RLS). | `src/services/sequenceGameService.ts` |
 | SECURITY DEFINER — o cliente apenas lê e dispara ações autorizadas. | `src/services/tournamentService.ts` |
-| em RPCs `SECURITY DEFINER` — o cliente apenas dispara e exibe o resultado. | `src/services/tradingCardsService.ts` |
-| * Pergunta já respondida: apenas explicação/ativação foram alteradas. */ | `src/services/wagerAdminService.ts` |
-| * Persiste o rascunho. A validação final continua sendo do banco. */ | `src/services/wagerAdminService.ts` |
-| … +52 linhas — lista completa em `context.json` | |
+| … +55 linhas — lista completa em `context.json` | |

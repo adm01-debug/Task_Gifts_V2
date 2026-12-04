@@ -2301,6 +2301,7 @@
    "src/components/sidebar/sidebarNavigation.tsx",
    "src/hooks/useHaptics.ts",
    "src/hooks/useOverlayHistory.ts",
+   "src/lib/navegacaoAtiva.ts",
    "src/lib/utils.ts"
   ],
   "src/components/mobile/MobileHidingHeader.tsx": [
@@ -3125,6 +3126,7 @@
   ],
   "src/components/sidebar/SidebarNavGroup.tsx": [
    "src/components/sidebar/sidebarNavigation.tsx",
+   "src/lib/navegacaoAtiva.ts",
    "src/lib/utils.ts"
   ],
   "src/components/sidebar/SidebarUserStats.tsx": [
