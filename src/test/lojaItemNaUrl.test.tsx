@@ -11,8 +11,8 @@ import Shop from "@/pages/Shop";
  * dialogo (sem sair da loja).
  */
 
-const toast = vi.fn();
-vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast }) }));
+const toast = vi.hoisted(() => vi.fn());
+vi.mock("@/hooks/use-toast", () => ({ toast }));
 vi.mock("@/hooks/useShop", () => ({
   useShopRewards: () => ({
     data: [{

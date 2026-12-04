@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertTriangle, CheckCircle2, FileSpreadsheet, Loader2, Upload } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "@/hooks/use-toast";
 import { campaignImportService } from "@/services/campaignImportService";
 import {
   IMPORT_TEMPLATE_CSV,
@@ -34,7 +34,6 @@ const MAX_FILE_BYTES = 8 * 1024 * 1024;
 
 /** Fluxo completo: upload -> pre-visualizacao com erros por linha -> aplicacao transacional. */
 export function CampaignImportDialog({ campaignId, metricUnit, onApplied }: CampaignImportDialogProps) {
-  const { toast } = useToast();
   const inputRef = useRef<HTMLInputElement>(null);
   const [open, setOpen] = useState(false);
   const [stage, setStage] = useState<Stage>("idle");

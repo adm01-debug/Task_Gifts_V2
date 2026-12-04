@@ -5,7 +5,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Target, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { questsService, type Quest } from "@/services/questsService";
 import { QuestStatsModal } from "./QuestStatsModal";
@@ -13,7 +13,6 @@ import { QuestCard } from "./QuestCard";
 
 export function QuestsList() {
   const navigate = useNavigate();
-  const { toast } = useToast();
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const [statsQuest, setStatsQuest] = useState<Quest | null>(null);

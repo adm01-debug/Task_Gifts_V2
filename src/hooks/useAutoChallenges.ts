@@ -1,12 +1,11 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { autoChallengesService, AutoChallenge } from "@/services/autoChallengesService";
 import { useAuth } from "./useAuth";
-import { useToast } from "./use-toast";
+import { toast } from "./use-toast";
 import { profilesService } from "@/services/profilesService";
 
 export function useAutoChallenges() {
   const { user } = useAuth();
-  const { toast } = useToast();
   const queryClient = useQueryClient();
 
   const challengesQuery = useQuery({

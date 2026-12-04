@@ -1,9 +1,8 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { feedbackService, CycleInsert, FeedbackRequest } from "@/services/feedbackService";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "@/hooks/use-toast";
 
 export function useFeedback360() {
-  const { toast } = useToast();
   const queryClient = useQueryClient();
 
   const cyclesQuery = useQuery({

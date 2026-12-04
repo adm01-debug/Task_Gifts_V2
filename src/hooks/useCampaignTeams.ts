@@ -3,12 +3,11 @@ import {
   campaignTeamsService,
   type CampaignTeamInsert,
 } from "@/services/campaignTeamsService";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "@/hooks/use-toast";
 
 /** Equipes, membros e rateio coletivo de uma campanha de vendas. */
 export function useCampaignTeams(campaignId: string | undefined) {
   const qc = useQueryClient();
-  const { toast } = useToast();
 
   const teams = useQuery({
     queryKey: ["campaign-teams", campaignId],

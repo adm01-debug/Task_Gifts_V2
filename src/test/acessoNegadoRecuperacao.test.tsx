@@ -13,8 +13,8 @@ import { useRBAC } from "@/hooks/useRBAC";
  * "Voltar ao Dashboard" sem contexto.
  */
 
-const toast = vi.fn();
-vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast }) }));
+const toast = vi.hoisted(() => vi.fn());
+vi.mock("@/hooks/use-toast", () => ({ toast }));
 vi.mock("@/hooks/useAuth", () => ({ useAuth: vi.fn() }));
 vi.mock("@/hooks/useRBAC", () => ({ useRBAC: vi.fn() }));
 

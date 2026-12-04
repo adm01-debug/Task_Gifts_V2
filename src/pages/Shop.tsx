@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
  import { Coins, Package, Star, Target, ShoppingBag, History, Sparkles, ShoppingCart, LayoutGrid, List, Search, Filter, AlertTriangle } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useUrlState } from "@/hooks/useUrlState";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "@/hooks/use-toast";
 
 import { CelebrationEffect } from "@/components/CelebrationEffect";
 import { FlashSalesBanner } from "@/components/FlashSalesBanner";
@@ -68,7 +68,6 @@ export default function Shop() {
   // Item aberto vive em ?item=<id>: o link colado no Teams abre a recompensa
   // certa, e Voltar fecha o dialogo em vez de sair da loja.
   const [searchParams, setSearchParams] = useSearchParams();
-  const { toast } = useToast();
   const itemDaUrl = searchParams.get("item");
   const [selectedRewardId, setSelectedRewardId] = useState<string | null>(itemDaUrl);
   const selectedReward = useMemo(

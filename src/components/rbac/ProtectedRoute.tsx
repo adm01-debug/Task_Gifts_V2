@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { BackLink } from "@/components/navigation/BackLink";
 import { useParentRoute } from "@/components/navigation/GlobalBreadcrumbs";
 import { useSmartBack } from "@/hooks/useNavigationHelpers";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "@/hooks/use-toast";
 import { MARCA_APP } from "@/lib/routes";
 
 const NOME_DO_PAPEL: Record<string, string> = {
@@ -135,7 +135,6 @@ export function ProtectedRoute({
 function AcessoNegado({ motivo, exigencia }: { motivo?: string; exigencia: string | null }) {
   const { goBack, canGoBack } = useSmartBack("/");
   const pai = useParentRoute(window.location.pathname);
-  const { toast } = useToast();
 
   const solicitarAcesso = () => {
     toast({
