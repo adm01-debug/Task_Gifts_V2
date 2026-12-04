@@ -34,7 +34,9 @@ export const quizService = {
     time_bonus?: number;
   }): Promise<QuizScore | null> {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return null;
+    // Sessao sem usuario e erro, nao sucesso: devolver null fazia o toast
+    // "Pontuacao salva" aparecer sem nada ter sido gravado.
+    if (!user) throw new Error("Sessao expirada. Entre novamente para salvar a pontuacao.");
 
     const { data: score, error } = await supabase
       .from('quiz_scores')
@@ -52,7 +54,7 @@ export const quizService = {
       .single();
 
     if (error) {
-      return null;
+      throw error;
     }
 
     return score;
