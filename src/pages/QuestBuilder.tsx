@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { Save, Eye, EyeOff, Sparkles, Loader2, CheckCircle, AlertTriangle, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
@@ -11,6 +11,8 @@ import { QuestPreview } from "@/components/quest-builder/QuestPreview";
 import { PageShell } from "@/components/navigation";
 import { logger } from "@/services/loggingService";
 import { BasicInfoSection, AdvancedSection, StepsSection } from "@/components/quest-builder/QuestFormSections";
+import { useNavigationGuardContext } from "@/contexts/NavigationGuardContext";
+import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogAction, AlertDialogCancel } from "@/components/ui/alert-dialog";
 
 interface QuestStep {
   id: string;
@@ -21,6 +23,7 @@ interface QuestStep {
 
 export default function QuestBuilder() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { toast } = useToast();
   const { user } = useAuth();
   const { hasRole } = useRBAC();
@@ -50,6 +53,13 @@ export default function QuestBuilder() {
   const [showPreview, setShowPreview] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
+  // Retrato do formulario depois de carregar/salvar; comparar com o atual diz
+  // se ha alteracao a perder no Voltar.
+  const [retrato, setRetrato] = useState("");
+
+
+  const snapshotFormulario = JSON.stringify({ title, description, icon, difficulty, xpReward, coinReward, hasDeadline, deadlineDays, hasMaxParticipants, maxParticipants, tags, steps: steps.map((s) => [s.title, s.description, s.xpReward]) });
+  const isDirty = !saveSuccess && snapshotFormulario !== retrato;
 
   // Sem o cleanup, sair da tela durante o toast ainda dispararia a navegacao.
   useEffect(() => () => { window.clearTimeout(navegacaoTimer.current); }, []);
@@ -88,6 +98,42 @@ export default function QuestBuilder() {
     })));
   }, [quest]);
 
+  // Retrato novo so quando muda a base (formulario vazio ou quest carregada) e
+  // sempre depois que a hidratacao do quest rodou - por isso vem depois dela.
+  useEffect(() => {
+    if (isLoadingQuest || loadFailed) return;
+    setRetrato(snapshotFormulario);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [quest?.id, isLoadingQuest, loadFailed]);
+
+  // Voltar/swipe com alteracao pendente abre o dialogo; "Descartar" confirma e
+  // sai. O interruptor fica no useSmartBack, entao este dialogo cobre Voltar
+  // do desktop, do mobile e o swipe.
+  const [dialogoDescarteAberto, setDialogoDescarteAberto] = useState(false);
+  const { registrarInterceptador } = useNavigationGuardContext();
+  // Sai sem passar pela guarda (ja respondida no dialogo) e prefere a tela de
+  // origem, como o Voltar do cabecalho.
+  const navegarParaOrigem = useCallback(() => {
+    if (location.key !== "default") navigate(-1);
+    else navigate("/manager", { replace: true });
+  }, [navigate, location.key]);
+  useEffect(() => {
+    if (!isDirty) return;
+    return registrarInterceptador(() => setDialogoDescarteAberto(true));
+  }, [isDirty, registrarInterceptador]);
+
+  const descartarESair = () => {
+    setDialogoDescarteAberto(false);
+    setRetrato(snapshotFormulario);
+    navegarParaOrigem();
+  };
+
+  const rascunhoESair = async () => {
+    setDialogoDescarteAberto(false);
+    await handleSave("draft");
+    navegarParaOrigem();
+  };
+
   const handleSave = async (status: "draft" | "active") => {
     if (!user) { toast({ title: "Erro", description: "Voc\u00ea precisa estar logado.", variant: "destructive" }); return; }
     if (!title.trim()) { toast({ title: "Campo obrigat\u00f3rio", description: "Adicione um t\u00edtulo.", variant: "destructive" }); return; }
@@ -111,6 +157,7 @@ export default function QuestBuilder() {
         if (status === "draft") setSearchParams({ edit: created.id }, { replace: true });
       }
 
+      setRetrato(snapshotFormulario);
       setSaveSuccess(true);
       toast({ title: status === "active" ? "Quest Publicada!" : "Rascunho Salvo!", description: status === "active" ? "A quest est\u00e1 dispon\u00edvel." : "Voc\u00ea pode continuar editando." });
       // replace: o Voltar depois de publicar vai para a tela de origem, nao
@@ -190,6 +237,23 @@ export default function QuestBuilder() {
           </AnimatePresence>
         </div>
       </div>
+      <AlertDialog open={dialogoDescarteAberto} onOpenChange={setDialogoDescarteAberto}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Voce tem alteracoes nao salvas</AlertDialogTitle>
+            <AlertDialogDescription>
+              Se sair agora, o que voce preencheu nesta quest sera perdido.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Continuar editando</AlertDialogCancel>
+            <Button variant="outline" onClick={() => void rascunhoESair()} disabled={isSaving}>
+              Salvar rascunho e sair
+            </Button>
+            <AlertDialogAction onClick={descartarESair}>Descartar</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </PageShell>
   );
 }
