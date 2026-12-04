@@ -1,8 +1,9 @@
  import { useState, ReactNode, useRef } from "react";
  import { motion } from "framer-motion";
- import { AlertCircle, Check, Loader2, RefreshCw } from "lucide-react";
+ import { AlertCircle, Check, RefreshCw } from "lucide-react";
 import { useHapticFeedback } from "@/hooks/useHaptics";
 import { useAtualizacao } from "./useAtualizacao";
+import { Spinner } from "@/components/ui/spinner";
 
 interface PullToRefreshProps {
   onRefresh: () => Promise<void>;
@@ -103,7 +104,7 @@ export const PullToRefresh = ({ onRefresh, children, disabled }: PullToRefreshPr
       >
         <div className="bg-background border shadow-md rounded-full p-2 flex items-center justify-center">
           {isRefreshing ? (
-            <Loader2 className="w-5 h-5 animate-spin text-primary" />
+            <Spinner className="w-5 h-5 text-primary" />
           ) : (
             <motion.div
               style={{ 

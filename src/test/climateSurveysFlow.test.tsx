@@ -135,7 +135,7 @@ describe("ClimateSurveyAnswerForm", () => {
       />,
     );
 
-    expect(screen.getByRole("button", { name: "Enviando..." })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Enviando…" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Cancelar" })).toBeDisabled();
   });
 });

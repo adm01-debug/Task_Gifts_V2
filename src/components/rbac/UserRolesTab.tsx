@@ -4,7 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { badgeVariants } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { UserCog, Loader2, X } from "lucide-react";
+import { UserCog, X } from "lucide-react";
 import { toast } from "sonner";
 import { rbacService } from "@/services/rbacService";
 import type { AppRole } from "@/hooks/useRBAC";
@@ -12,6 +12,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useFuseSearch, SEARCH_PRESETS } from "@/hooks/useFuseSearch";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { showUndoToast } from "@/components/UndoToast";
+import { Spinner } from "@/components/ui/spinner";
 
 interface UserWithRoles {
   id: string;
@@ -79,7 +80,7 @@ export function UserRolesTab({ searchTerm }: { searchTerm: string }) {
   };
 
   if (usersLoading) {
-    return <div className="flex items-center justify-center py-12"><Loader2 className="h-8 w-8 animate-spin text-muted-foreground" /></div>;
+    return <div className="flex items-center justify-center py-12"><Spinner className="h-8 w-8 text-muted-foreground" /></div>;
   }
 
   return (

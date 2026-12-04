@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   XCircle,
   Truck,
-  Loader2,
   UserCheck,
 } from "lucide-react";
 import {
@@ -33,6 +32,7 @@ import {
 import { RISK_LEVEL_CONFIG, type RiskFactor, type RiskLevel } from "@/lib/purchaseRisk";
 import type { ShopPurchase } from "@/services/shopService";
 import type { ApprovalAction } from "@/services/purchaseGovernanceService";
+import { Spinner } from "@/components/ui/spinner";
 
 export interface PurchaseGovernanceDialogProps {
   purchase: (ShopPurchase & { profile?: { display_name: string; email: string } }) | null;
@@ -114,7 +114,7 @@ export const PurchaseGovernanceDialog = forwardRef<HTMLDivElement, PurchaseGover
                 onClick={() => analyze.mutate(purchase.id)}
               >
                 {analyze.isPending ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <Spinner className="w-4 h-4" />
                 ) : (
                   <Sparkles className="w-4 h-4" />
                 )}

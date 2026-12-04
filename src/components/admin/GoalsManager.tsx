@@ -1,6 +1,6 @@
 ﻿import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Target, Plus, Edit2, Trash2, Save, X, Copy, Loader2 } from "lucide-react";
+import { Target, Plus, Edit2, Trash2, Save, X, Copy } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -27,6 +27,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Spinner } from "@/components/ui/spinner";
 
 const CHAVE_TEMPLATES = ["goal_templates"] as const;
 
@@ -333,7 +334,7 @@ export function GoalsManager() {
                   Cancelar
                 </Button>
                 <Button type="submit" disabled={upsertMutation.isPending}>
-                  {upsertMutation.isPending ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : <Save className="w-4 h-4 mr-1" />}
+                  {upsertMutation.isPending ? <Spinner className="w-4 h-4" /> : <Save className="w-4 h-4 mr-1" />}
                   {editingId ? "Salvar" : "Criar"}
                 </Button>
               </div>
@@ -344,7 +345,7 @@ export function GoalsManager() {
 
       {isLoading ? (
         <div className="flex items-center justify-center p-12 text-muted-foreground gap-2">
-          <Loader2 className="w-5 h-5 animate-spin" />
+          <Spinner className="w-5 h-5" />
           Carregando templates...
         </div>
       ) : templates.length === 0 ? (

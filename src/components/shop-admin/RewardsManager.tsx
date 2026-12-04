@@ -208,7 +208,7 @@ export const RewardsManager = forwardRef<HTMLDivElement>(function RewardsManager
               disabled={deletingRewardIds.has(deleteConfirm?.id || '')}
               className="bg-destructive text-destructive-foreground"
             >
-              {deletingRewardIds.has(deleteConfirm?.id || '') ? "Excluindo..." : "Excluir"}
+              {deletingRewardIds.has(deleteConfirm?.id || '') ? "Excluindo…" : "Excluir"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

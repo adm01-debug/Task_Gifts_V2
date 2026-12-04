@@ -11,7 +11,7 @@ interface LoadingStateProps {
 }
 
 export function LoadingState({
-  message = "Carregando...",
+  message = "Carregando…",
   className,
   compact = false,
 }: LoadingStateProps) {

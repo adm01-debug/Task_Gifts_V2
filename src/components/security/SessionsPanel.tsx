@@ -8,13 +8,14 @@ import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Skeleton } from "@/components/ui/skeleton";
 import { 
-  Users, Search, Globe, Monitor, LogOut, Loader2
+  Users, Search, Globe, Monitor, LogOut
 } from "lucide-react";
 import { toast } from "sonner";
 import { format, formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useAuth } from "@/hooks/useAuth";
 import { useFuseSearch, SEARCH_PRESETS } from "@/hooks/useFuseSearch";
+import { Spinner } from "@/components/ui/spinner";
 
 interface SessionLog {
   id: string;
@@ -150,7 +151,7 @@ export function SessionsPanel() {
               disabled={terminateAllMutation.isPending || activeSessions.length <= 1}
             >
               {terminateAllMutation.isPending ? (
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                <Spinner className="w-4 h-4" />
               ) : (
                 <LogOut className="w-4 h-4 mr-2" />
               )}

@@ -155,7 +155,7 @@ export function SequenceProcedureStatsCard({
             disabled={!data || data.summary.attempts === 0 || exportingPdf}
           >
             <FileText className="mr-1.5 h-4 w-4" aria-hidden />
-            {exportingPdf ? "Gerando..." : "PDF"}
+            {exportingPdf ? "Gerando…" : "PDF"}
           </Button>
         </div>
       </CardHeader>

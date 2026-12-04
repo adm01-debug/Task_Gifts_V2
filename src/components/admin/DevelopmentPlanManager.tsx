@@ -118,7 +118,7 @@ export function DevelopmentPlanManager() {
         </CardHeader>
         <CardContent className="space-y-3">
           {isLoading ? (
-            <div className="text-center py-8 text-muted-foreground">Carregando...</div>
+            <div className="text-center py-8 text-muted-foreground">Carregando…</div>
           ) : filteredPlans?.length === 0 ? (
             <EmptyState
               compact

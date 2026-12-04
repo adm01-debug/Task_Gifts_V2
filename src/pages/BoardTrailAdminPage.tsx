@@ -341,7 +341,7 @@ export default function BoardTrailAdminPage() {
                   className="flex-1"
                 >
                   <Save className="mr-2 h-4 w-4" />
-                  {saveMutation.isPending ? "Salvando..." : "Salvar trilha"}
+                  {saveMutation.isPending ? "Salvando…" : "Salvar trilha"}
                 </Button>
                 {selectedId !== NEW_TRAIL && (
                   <Button

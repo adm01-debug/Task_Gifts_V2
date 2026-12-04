@@ -1,5 +1,5 @@
 ﻿import { motion } from "framer-motion";
-import { TrendingUp, Users, DollarSign, Target, Award, Clock, BookOpen, BarChart3, Activity, Smile, RefreshCw, Loader2, Building2 } from "lucide-react";
+import { TrendingUp, Users, DollarSign, Target, Award, Clock, BookOpen, BarChart3, Activity, Smile, RefreshCw, Building2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -20,6 +20,7 @@ import { BackLink } from "@/components/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { MetricCard } from "@/components/executive/ExecutiveMetricCard";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Spinner } from "@/components/ui/spinner";
 
 interface ExecutiveMetricsData {
   totalUsers: number; activeUsersToday: number; activeUsersWeek: number; level5Plus: number;
@@ -97,7 +98,7 @@ const ExecutiveDashboard = () => {
               </div>
               <div className="flex items-center gap-2">
                 <Button variant="outline" size="sm" onClick={handleRefresh} disabled={metricsLoading}>
-                  {metricsLoading ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <RefreshCw className="w-4 h-4 mr-2" />}Atualizar
+                  {metricsLoading ? <Spinner className="w-4 h-4" /> : <RefreshCw className="w-4 h-4 mr-2" />}Atualizar
                 </Button>
                 <Badge variant="outline" className="text-xs">{format(new Date(), "dd/MM HH:mm")}</Badge>
               </div>

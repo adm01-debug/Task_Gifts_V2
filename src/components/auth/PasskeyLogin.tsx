@@ -4,9 +4,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { webauthnService, isWebAuthnSupported } from "@/services/webauthnService";
 import { supabase } from "@/integrations/supabase/client";
-import { Fingerprint, Loader2 } from "lucide-react";
+import { Fingerprint } from "lucide-react";
 import { toast } from "sonner";
 import { logger } from "@/services/loggingService";
+import { Spinner } from "@/components/ui/spinner";
 
 interface PasskeyLoginProps {
   onSuccess: () => void;
@@ -82,7 +83,7 @@ export function PasskeyLogin({ onSuccess, defaultEmail = "" }: PasskeyLoginProps
         disabled={isLoading}
       >
         {isLoading ? (
-          <Loader2 className="h-4 w-4 animate-spin" />
+          <Spinner className="h-4 w-4" />
         ) : (
           <Fingerprint className="h-4 w-4" />
         )}

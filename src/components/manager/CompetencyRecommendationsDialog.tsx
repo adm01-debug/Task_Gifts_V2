@@ -4,9 +4,7 @@ import {
   AlertTriangle,
   Target,
   BookOpen,
-  Sparkles,
-  Loader2,
-} from "lucide-react";
+  Sparkles, } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";

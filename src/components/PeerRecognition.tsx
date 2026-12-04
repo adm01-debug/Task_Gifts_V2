@@ -113,7 +113,7 @@ const GiveKudosForm = forwardRef<HTMLDivElement, GiveKudosFormProps>(({ onSucces
         disabled={!selectedUser || !message.trim() || giveKudos.isPending}
         className="w-full"
       >
-        {giveKudos.isPending ? "Enviando..." : "Enviar"}
+        {giveKudos.isPending ? "Enviando…" : "Enviar"}
       </Button>
     </div>
   );

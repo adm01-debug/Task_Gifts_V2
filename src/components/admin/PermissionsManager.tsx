@@ -6,6 +6,7 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { usePermissions } from "@/hooks/usePermissions";
 import { Shield, Users, Lock, Settings, CheckCircle } from "lucide-react";
+import { Spinner } from "@/components/ui/spinner";
 
 export const PermissionsManager = () => {
   const { permissions, roles, isLoading, getRolePermissions, assignPermission, removePermission } = usePermissions();
@@ -36,7 +37,7 @@ export const PermissionsManager = () => {
   }, {} as Record<string, typeof permissions>);
 
   if (isLoading) {
-    return <div className="flex items-center justify-center p-8"><div className="animate-spin h-8 w-8 border-4 border-primary border-t-transparent rounded-full" /></div>;
+    return <div className="flex items-center justify-center p-8"><Spinner className="h-8 w-8" /></div>;
   }
 
   return (

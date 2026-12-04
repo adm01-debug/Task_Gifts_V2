@@ -446,7 +446,7 @@ export default function WagerQuestionAdminPage() {
               <div className="flex flex-wrap gap-2">
                 <Button onClick={handleSave} disabled={saveMutation.isPending}>
                   <Save className="mr-2 h-4 w-4" />
-                  {saveMutation.isPending ? "Salvando..." : "Salvar pergunta"}
+                  {saveMutation.isPending ? "Salvando…" : "Salvar pergunta"}
                 </Button>
                 {draft.id && (
                   <Button variant="outline" onClick={() => setDraft(emptyDraft())}>

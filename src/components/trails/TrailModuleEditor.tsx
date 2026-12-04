@@ -348,7 +348,7 @@ export function TrailModuleEditor({
             </Button>
             <Button type="button" onClick={handleSave} disabled={isSaving}>
               <Save className="h-4 w-4" />
-              {isSaving ? "Salvando..." : "Salvar módulo"}
+              {isSaving ? "Salvando…" : "Salvar módulo"}
             </Button>
           </DialogFooter>
         </DialogContent>

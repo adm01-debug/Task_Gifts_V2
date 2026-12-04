@@ -1,10 +1,11 @@
-import { ArrowDown, ArrowUp, Loader2, Wand2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Wand2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { PILLAR_LABELS } from "@/services/climateSurveyService";
 import type { FactorScore } from "@/services/engagementDiagnosticsService";
 import { ScoreBadge } from "./ScoreBadge";
+import { Spinner } from "@/components/ui/spinner";
 
 export interface FactorRankingProps {
   factors: FactorScore[];
@@ -47,7 +48,7 @@ function FactorList({ items, favorabilityBar, onGeneratePlan, generatingFactorKe
                   aria-label={`Gerar plano de ação para ${factor.factor_name}`}
                 >
                   {generatingFactorKey === factor.factor_key ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
+                    <Spinner className="h-3.5 w-3.5" aria-hidden />
                   ) : (
                     <Wand2 className="h-3.5 w-3.5" aria-hidden />
                   )}

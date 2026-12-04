@@ -7,12 +7,13 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
-import { Sparkles, Loader2, Check, BookOpen, AlertCircle } from "lucide-react";
+import { Sparkles, Check, BookOpen, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 import { logger } from "@/services/loggingService";
 import { invokeEdgeSafe } from "@/lib/requestId";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Spinner } from "@/components/ui/spinner";
 
 interface GeneratedQuestion {
   question: string;
@@ -135,7 +136,7 @@ export default function AIQuestionGenerator({ onQuestionsGenerated }: AIQuestion
             <Label>Trilha de Aprendizado</Label>
             <Select value={selectedTrail} onValueChange={setSelectedTrail}>
               <SelectTrigger>
-                <SelectValue placeholder={trailsLoading ? "Carregando..." : "Selecione uma trilha"} />
+                <SelectValue placeholder={trailsLoading ? "Carregando…" : "Selecione uma trilha"} />
               </SelectTrigger>
               <SelectContent>
                 {trails?.map((trail) => (
@@ -192,7 +193,7 @@ export default function AIQuestionGenerator({ onQuestionsGenerated }: AIQuestion
         >
           {isGenerating ? (
             <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <Spinner className="h-4 w-4" />
               Gerando perguntas...
             </>
           ) : (
@@ -217,7 +218,7 @@ export default function AIQuestionGenerator({ onQuestionsGenerated }: AIQuestion
                 </h4>
                 <Button onClick={handleSaveAll} disabled={isSaving}>
                   {isSaving ? (
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    <Spinner className="h-4 w-4" />
                   ) : (
                     <Check className="mr-2 h-4 w-4" />
                   )}

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { AlertTriangle, Coins, Info, Loader2, Plus, Trash2, Building2 } from "lucide-react";
+import { AlertTriangle, Coins, Info, Plus, Trash2, Building2 } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -28,6 +28,7 @@ import {
 } from "@/hooks/useDepartmentWars";
 import { cn } from "@/lib/utils";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Spinner } from "@/components/ui/spinner";
 
 export interface DepartmentWarConfigDialogProps {
   open: boolean;
@@ -477,7 +478,7 @@ export function DepartmentWarConfigDialog({
             disabled={!review.valid || createMutation.isPending}
           >
             {createMutation.isPending ? (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <Spinner className="h-4 w-4" />
             ) : null}
             Criar rascunho
           </Button>

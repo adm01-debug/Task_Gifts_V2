@@ -216,7 +216,7 @@ export function CreateCampaignDialog({ trigger }: CreateCampaignDialogProps) {
         <DialogFooter>
           <Button variant="outline" onClick={() => setOpen(false)}>Cancelar</Button>
           <Button onClick={handleSubmit} disabled={isCreating || !form.name.trim()}>
-            {isCreating ? "Criando..." : "Criar campanha"}
+            {isCreating ? "Criando…" : "Criar campanha"}
           </Button>
         </DialogFooter>
       </DialogContent>

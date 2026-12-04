@@ -9,7 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { 
   AlertTriangle, CheckCircle, XCircle, Clock, Shield, 
-  Bell, Loader2, ChevronDown, ChevronUp, Filter, ExternalLink, Activity, BookOpen, Dices
+  Bell, ChevronDown, ChevronUp, Filter, ExternalLink, Activity, BookOpen, Dices
 } from "lucide-react";
 import { toast } from "sonner";
 import { format } from "date-fns";
@@ -23,6 +23,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
+import { Spinner } from "@/components/ui/spinner";
 
 interface AlertMetadata {
   request_count?: number;
@@ -396,7 +397,7 @@ export function SecurityAlertsPanel() {
                           disabled={resolveMutation.isPending}
                         >
                           {resolveMutation.isPending ? (
-                            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                            <Spinner className="w-4 h-4" />
                           ) : (
                             <CheckCircle className="w-4 h-4 mr-2" />
                           )}

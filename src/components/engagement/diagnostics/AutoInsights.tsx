@@ -73,7 +73,7 @@ function InsightRow({
             disabled={isGenerating}
             onClick={() => onGeneratePlan?.(insight.factorKey as string)}
           >
-            {isGenerating ? "Gerando..." : "Gerar plano"}
+            {isGenerating ? "Gerando…" : "Gerar plano"}
             <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden />
           </Button>
         )}

@@ -267,7 +267,7 @@ export function OrganizationSettings() {
                 <RotateCcw className="w-4 h-4 mr-2" /> Reverter
               </Button>
               <Button onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending || !wcagOk}>
-                {saveMutation.isPending ? "Salvando..." : "Salvar identidade"}
+                {saveMutation.isPending ? "Salvando…" : "Salvar identidade"}
               </Button>
             </div>
           </div>

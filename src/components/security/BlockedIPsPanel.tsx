@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Skeleton } from "@/components/ui/skeleton";
 import { 
-  Ban, Globe, Trash2, Clock, ShieldOff, Search, Plus, Loader2
+  Ban, Globe, Trash2, Clock, ShieldOff, Search, Plus
 } from "lucide-react";
 import { toast } from "sonner";
 import { format } from "date-fns";
@@ -29,6 +29,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Spinner } from "@/components/ui/spinner";
 
 
 export function BlockedIPsPanel() {
@@ -189,7 +190,7 @@ export function BlockedIPsPanel() {
                     disabled={blockMutation.isPending || !newIP || !newReason}
                   >
                     {blockMutation.isPending ? (
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      <Spinner className="w-4 h-4" />
                     ) : (
                       <Ban className="w-4 h-4 mr-2" />
                     )}

@@ -9,8 +9,7 @@ import {
   X,
   Trophy,
   Shield,
-  Loader2,
-} from "lucide-react";
+  } from "lucide-react";
 import { PageShell } from "@/components/navigation";
 import { PageWrapper } from "@/components/PageWrapper";
 import { SEOHead } from "@/components/SEOHead";
@@ -73,6 +72,7 @@ import type {
   MentorshipRole,
 } from "@/services/mentorshipService";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Spinner } from "@/components/ui/spinner";
 
 const MISSION_TYPE_LABEL: Record<MentorshipMissionType, string> = {
   mentor_only: "Só o mentor",
@@ -323,7 +323,7 @@ function MissionCard({
             disabled={myDone || disabled || markPart.isPending}
             onClick={() => markPart.mutate({ pair, missionId: mission.id, role })}
           >
-            {markPart.isPending && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
+            {markPart.isPending && <Spinner className="h-4 w-4" />}
             {myDone ? "Sua parte está concluída" : "Concluí minha parte"}
           </Button>
         )}
@@ -959,7 +959,7 @@ function AdminMissionsTab() {
           </div>
 
           <Button onClick={submit} disabled={!title.trim() || createMission.isPending}>
-            {createMission.isPending && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
+            {createMission.isPending && <Spinner className="h-4 w-4" />}
             Criar missão
           </Button>
         </CardContent>

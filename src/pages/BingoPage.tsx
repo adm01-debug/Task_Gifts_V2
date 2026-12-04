@@ -6,7 +6,6 @@ import {
   Check,
   Coins,
   Grid3X3,
-  Loader2,
   RefreshCw,
   Sparkles,
   Trophy,
@@ -30,6 +29,7 @@ import {
   countCompletedLines,
 } from "@/lib/bingoEngine";
 import { cn } from "@/lib/utils";
+import { Spinner } from "@/components/ui/spinner";
 
 function formatWindow(startsAt?: string, endsAt?: string): string {
   if (!startsAt || !endsAt) return "";
@@ -198,7 +198,7 @@ export default function BingoPage() {
                     className="min-h-11"
                   >
                     <RefreshCw className={cn("mr-2 h-4 w-4", isSyncing && "animate-spin")} />
-                    {isSyncing ? "Sincronizando..." : "Sincronizar progresso"}
+                    {isSyncing ? "Sincronizando…" : "Sincronizar progresso"}
                   </Button>
                 </div>
               </CardHeader>
@@ -258,7 +258,7 @@ export default function BingoPage() {
                     role="status"
                     aria-live="polite"
                   >
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
+                    <Spinner className="h-3.5 w-3.5" aria-hidden />
                     Atualizando dados da cartela...
                   </p>
                 )}

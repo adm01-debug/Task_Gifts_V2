@@ -266,7 +266,7 @@ export const PromotionFormDialog = forwardRef<HTMLDivElement, PromotionFormDialo
               Cancelar
             </Button>
             <Button type="submit" disabled={isSaving || !formData.reward_id}>
-              {isSaving ? "Salvando..." : "Salvar"}
+              {isSaving ? "Salvando…" : "Salvar"}
             </Button>
           </DialogFooter>
         </form>

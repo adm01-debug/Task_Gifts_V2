@@ -1,8 +1,8 @@
 import { useMemo, useRef, useState } from "react";
 import { motion, useAnimation } from "framer-motion";
-import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { LuckyWheelPrizeDisplay } from "@/services/luckyWheelService";
+import { Spinner } from "@/components/ui/spinner";
 
 export interface LuckyWheelProps {
   prizes: LuckyWheelPrizeDisplay[];
@@ -115,7 +115,7 @@ export function LuckyWheel({ prizes, targetIndex, spinning, onSpinEnd, className
       {/* Núcleo central */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 z-10 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center">
         {spinning || animating ? (
-          <Loader2 className="h-6 w-6 animate-spin text-primary" aria-hidden />
+          <Spinner className="h-6 w-6 text-primary" aria-hidden />
         ) : (
           <span className="text-2xl" aria-hidden>🎯</span>
         )}

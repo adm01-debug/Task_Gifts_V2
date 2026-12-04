@@ -155,7 +155,7 @@ export function ContinuousSurveyWidget() {
             disabled={!canSubmit || submit.isPending}
             className="min-h-11 flex-1"
           >
-            {submit.isPending ? "Enviando..." : "Enviar resposta"}
+            {submit.isPending ? "Enviando…" : "Enviar resposta"}
             <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
           <Button

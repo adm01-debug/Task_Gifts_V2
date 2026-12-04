@@ -9,11 +9,11 @@ import {
   Shield, 
   ShieldCheck, 
   ShieldAlert,
-  Loader2,
   Eye,
   KeyRound
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Spinner } from "@/components/ui/spinner";
 
 interface PasswordStrengthIndicatorProps {
   password: string;
@@ -212,7 +212,7 @@ export const PasswordStrengthIndicator = forwardRef<HTMLDivElement, PasswordStre
                 exit={{ opacity: 0 }}
                 className="flex items-center gap-2 mt-2 text-xs text-muted-foreground"
               >
-                <Loader2 className="h-3 w-3 animate-spin" />
+                <Spinner className="h-3 w-3" />
                 <span>Verificando em bases de dados vazados...</span>
               </motion.div>
             ) : leakStatus.checked ? (

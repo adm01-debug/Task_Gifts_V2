@@ -20,6 +20,7 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
 import { SurveyQuestion, PulseSurvey, SurveyAnalytics } from "@/services/pulseSurveysService";
+import { Spinner } from "@/components/ui/spinner";
 
 export function SurveyCreator() {
   const {
@@ -212,11 +213,11 @@ export function SurveyCreator() {
                 </Button>
                 <Button type="submit" disabled={isSubmitting}>
                   {isSubmitting ? (
-                    <span className="animate-spin mr-2">⏳</span>
+                    <Spinner className="mr-2 inline-block h-4 w-4" />
                   ) : (
                     <Save className="w-4 h-4 mr-2" />
                   )}
-                  {isSubmitting ? "Criando..." : "Criar"}
+                  {isSubmitting ? "Criando…" : "Criar"}
                 </Button>
               </div>
             </form>

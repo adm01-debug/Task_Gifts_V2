@@ -266,7 +266,7 @@ export function FeedbackRequestForm({ open, onOpenChange, cycles }: FeedbackRequ
             onClick={handleSubmit}
             disabled={isSubmitting || cycles.length === 0 || people.length === 0}
           >
-            {isSubmitting ? "Criando..." : "Criar pedido"}
+            {isSubmitting ? "Criando…" : "Criar pedido"}
           </Button>
         </DialogFooter>
       </DialogContent>

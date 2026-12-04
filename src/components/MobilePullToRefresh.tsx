@@ -1,6 +1,6 @@
  import { ReactNode } from "react";
  import { motion, AnimatePresence } from "framer-motion";
- import { Loader2, RefreshCw } from "lucide-react";
+ import { RefreshCw } from "lucide-react";
  import { usePullToRefresh } from "@/hooks/usePullToRefresh";
  import { cn } from "@/lib/utils";
  
@@ -39,7 +39,7 @@
            isRefreshing && "animate-spin"
          )}>
            {isRefreshing ? (
-             <Loader2 className="w-5 h-5 text-primary" />
+             <Spinner className="w-5 h-5 text-primary" />
            ) : (
              <RefreshCw 
                className="w-5 h-5 text-primary" 
@@ -58,3 +58,4 @@
      </div>
    );
  }
+import { Spinner } from "@/components/ui/spinner";

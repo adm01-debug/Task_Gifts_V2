@@ -189,7 +189,7 @@ export default function SequenceGamePage() {
                         onClick={() => void handleSubmit()}
                       >
                         <Send className="h-4 w-4" aria-hidden />
-                        {submitMutation.isPending ? "Enviando..." : "Conferir sequência"}
+                        {submitMutation.isPending ? "Enviando…" : "Conferir sequência"}
                       </Button>
                       {revealed ? (
                         <Button

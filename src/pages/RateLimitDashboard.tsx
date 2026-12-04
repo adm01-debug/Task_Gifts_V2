@@ -11,7 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import {
   Shield, ShieldAlert, ShieldOff, Activity, AlertTriangle,
   Ban, Clock, RefreshCw, Search, Trash2, CheckCircle,
-  XCircle, TrendingUp, Users, Globe, Loader2, Lock
+  XCircle, TrendingUp, Users, Globe, Lock
 } from "lucide-react";
 import { toast } from "sonner";
 import { format } from "date-fns";
@@ -23,6 +23,7 @@ import { SecurityAlertsPanel } from "@/components/security/SecurityAlertsPanel";
 import { RateLimitRulesPanel } from "@/components/security/RateLimitRulesPanel";
 import { LoginAttemptsPanel } from "@/components/security/LoginAttemptsPanel";
 import { SessionsPanel } from "@/components/security/SessionsPanel";
+import { Spinner } from "@/components/ui/spinner";
 
 interface BlockedIPInfo {
   ip_address: string;
@@ -116,7 +117,7 @@ export default function RateLimitDashboard() {
               disabled={cleanupMutation.isPending}
             >
               {cleanupMutation.isPending ? (
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                <Spinner className="w-4 h-4" />
               ) : (
                 <Trash2 className="w-4 h-4 mr-2" />
               )}

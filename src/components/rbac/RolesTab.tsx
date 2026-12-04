@@ -9,10 +9,11 @@ import { Separator } from "@/components/ui/separator";
 import {
   Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger,
 } from "@/components/ui/dialog";
-import { Crown, Key, Lock, Loader2 } from "lucide-react";
+import { Crown, Key, Lock } from "lucide-react";
 import { toast } from "sonner";
 import { rbacService, type Permission } from "@/services/rbacService";
 import { useFuseSearch, SEARCH_PRESETS } from "@/hooks/useFuseSearch";
+import { Spinner } from "@/components/ui/spinner";
 
 export function RolesTab({ searchTerm }: { searchTerm: string }) {
   const { data: roles = [], isLoading } = useQuery({
@@ -24,7 +25,7 @@ export function RolesTab({ searchTerm }: { searchTerm: string }) {
   const filteredRoles = searchResults.map(r => r.item);
 
   if (isLoading) {
-    return <div className="flex items-center justify-center py-12"><Loader2 className="h-8 w-8 animate-spin text-muted-foreground" /></div>;
+    return <div className="flex items-center justify-center py-12"><Spinner className="h-8 w-8 text-muted-foreground" /></div>;
   }
 
   return (
@@ -97,7 +98,7 @@ function RolePermissionsDialog({ roleId, roleName }: { roleId: string; roleName:
           <DialogDescription>Gerencie as permissões atribuídas a esta role</DialogDescription>
         </DialogHeader>
         {(permissionsLoading || allPermissionsLoading) ? (
-          <div className="flex items-center justify-center py-8"><Loader2 className="h-6 w-6 animate-spin" /></div>
+          <div className="flex items-center justify-center py-8"><Spinner className="h-6 w-6" /></div>
         ) : (
           <ScrollArea className="h-[50vh] pr-4">
             <div className="space-y-6">

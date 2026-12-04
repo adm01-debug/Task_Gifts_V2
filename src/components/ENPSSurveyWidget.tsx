@@ -212,7 +212,7 @@ export function ENPSSurveyWidget() {
                   disabled={submitResponse.isPending}
                 >
                   {submitResponse.isPending ? (
-                    "Enviando..."
+                    "Enviando…"
                   ) : (
                     <>
                       <Send className="w-4 h-4 mr-2" />

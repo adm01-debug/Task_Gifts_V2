@@ -221,7 +221,7 @@ export function RewardFormDialog({
               Cancelar
             </Button>
             <Button type="submit" disabled={isSaving}>
-              {isSaving ? "Salvando..." : "Salvar"}
+              {isSaving ? "Salvando…" : "Salvar"}
             </Button>
           </DialogFooter>
         </form>

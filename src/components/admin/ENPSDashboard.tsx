@@ -170,7 +170,7 @@ export function ENPSDashboard() {
           </div>
           <div className="grid gap-4">
             {isLoading ? (
-              <div className="text-center py-8 text-muted-foreground">Carregando...</div>
+              <div className="text-center py-8 text-muted-foreground">Carregando…</div>
             ) : surveys?.length === 0 ? (
               <EmptyState
                 compact

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ClipboardList, Loader2 } from "lucide-react";
+import { ClipboardList } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -32,6 +32,7 @@ import {
   useOpinionResponses,
   useRespondToOpinion,
 } from "@/hooks/useOpinions";
+import { Spinner } from "@/components/ui/spinner";
 
 export interface OpinionTreatmentDialogProps {
   entry: OpinionFeedEntry | null;
@@ -152,7 +153,7 @@ export function OpinionTreatmentDialog({ entry, onClose }: OpinionTreatmentDialo
             }
           >
             {generatePlan.isPending ? (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden />
+              <Spinner className="h-4 w-4" aria-hidden />
             ) : (
               <ClipboardList className="mr-2 h-4 w-4" aria-hidden />
             )}

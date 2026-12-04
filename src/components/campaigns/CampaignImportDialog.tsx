@@ -6,7 +6,7 @@ import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { AlertTriangle, CheckCircle2, FileSpreadsheet, Loader2, Upload } from "lucide-react";
+import { AlertTriangle, CheckCircle2, FileSpreadsheet, Upload } from "lucide-react";
 import { toast } from "@/components/ui/sonner";
 import { campaignImportService } from "@/services/campaignImportService";
 import {
@@ -25,6 +25,7 @@ import {
 import { CampaignReconciliationPanel } from "./CampaignReconciliationPanel";
 import { cn } from "@/lib/utils";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Spinner } from "@/components/ui/spinner";
 
 export interface CampaignImportDialogProps {
   campaignId: string;
@@ -224,7 +225,7 @@ export function CampaignImportDialog({ campaignId, metricUnit, onApplied }: Camp
               )}
             >
               {stage === "parsing" ? (
-                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                <Spinner className="h-8 w-8 text-primary" />
               ) : (
                 <FileSpreadsheet className="h-8 w-8 text-muted-foreground" />
               )}
@@ -376,8 +377,8 @@ export function CampaignImportDialog({ campaignId, metricUnit, onApplied }: Camp
                 Trocar arquivo
               </Button>
               <Button onClick={handleApply} disabled={validRows.length === 0 || stage === "saving"} className="gap-2">
-                {stage === "saving" ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
-                {stage === "saving" ? "Aplicando..." : `Aplicar ${validRows.length} linha(s)`}
+                {stage === "saving" ? <Spinner className="h-4 w-4" /> : <CheckCircle2 className="h-4 w-4" />}
+                {stage === "saving" ? "Aplicando…" : `Aplicar ${validRows.length} linha(s)`}
               </Button>
             </div>
           </div>

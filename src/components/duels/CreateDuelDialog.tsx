@@ -44,7 +44,7 @@ export const CreateDuelDialog = forwardRef<HTMLDivElement, CreateDuelDialogProps
         <label className="text-sm font-medium mb-2 block">Escolha seu Oponente</label>
         <div className="space-y-2 max-h-[300px] overflow-y-auto">
           {isLoading ? (
-            <div className="text-center py-4 text-muted-foreground">Carregando...</div>
+            <div className="text-center py-4 text-muted-foreground">Carregando…</div>
           ) : opponents?.length === 0 ? (
             <div className="text-center py-4 text-muted-foreground">Nenhum oponente disponível</div>
           ) : (
@@ -64,7 +64,7 @@ export const CreateDuelDialog = forwardRef<HTMLDivElement, CreateDuelDialogProps
       </div>
 
       <Button onClick={handleCreate} disabled={!selectedOpponent || createDuel.isPending} className="w-full">
-        <Swords className="w-4 h-4 mr-2" />{createDuel.isPending ? "Enviando..." : "Enviar Desafio"}
+        <Swords className="w-4 h-4 mr-2" />{createDuel.isPending ? "Enviando…" : "Enviar Desafio"}
       </Button>
     </div>
   );

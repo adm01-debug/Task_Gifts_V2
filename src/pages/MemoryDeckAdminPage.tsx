@@ -297,7 +297,7 @@ export default function MemoryDeckAdminPage() {
                   className="min-h-[44px] w-full sm:w-auto"
                 >
                   <Save className="mr-2 h-4 w-4" aria-hidden />
-                  {saveMutation.isPending ? "Salvando..." : "Salvar baralho"}
+                  {saveMutation.isPending ? "Salvando…" : "Salvar baralho"}
                 </Button>
               </CardContent>
             </Card>

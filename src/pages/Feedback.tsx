@@ -204,7 +204,7 @@ export default function Feedback() {
           <DialogFooter>
             <Button variant="outline" onClick={() => setActiveRequest(null)}>Cancelar</Button>
             <Button onClick={handleSubmit} disabled={isSubmitting}>
-              {isSubmitting ? "Enviando..." : "Enviar Feedback"}
+              {isSubmitting ? "Enviando…" : "Enviar Feedback"}
             </Button>
           </DialogFooter>
         </DialogContent>

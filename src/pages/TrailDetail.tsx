@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { 
    BookOpen, Clock, Star, Trophy, Play, TrendingUp,
   CheckCircle2, Video, FileText, HelpCircle, Layers,
-  ChevronRight, Lock, Sparkles, Award, Pencil, Loader2
+  ChevronRight, Lock, Sparkles, Award, Pencil
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -22,6 +22,7 @@ import type { TrailModule, ModuleProgress } from "@/services/trailsService";
 import { PageShell } from "@/components/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
 import ModuleViewer from "@/components/lms/ModuleViewer";
+import { Spinner } from "@/components/ui/spinner";
 
 const contentTypeConfig = {
   video: { icon: Video, label: "Vídeo", color: "text-red-500" },
@@ -121,7 +122,7 @@ function ModuleCard({
               {module.xp_reward}
             </Badge>
             {isOpening ? (
-              <Loader2 className="h-5 w-5 animate-spin text-primary" aria-label="Abrindo módulo" />
+              <Spinner className="h-5 w-5 text-primary" aria-label="Abrindo módulo" />
             ) : (
               !isLocked && !isCompleted && (
                 <ChevronRight className="h-5 w-5 text-muted-foreground" />
@@ -464,7 +465,7 @@ export default function TrailDetail() {
                       disabled={enrollMutation.isPending}
                     >
                       {enrollMutation.isPending ? (
-                        <div className="w-6 h-6 border-4 border-white/30 border-t-white rounded-full animate-spin" />
+                        <Spinner className="h-6 w-6 border-white/30 border-t-white" />
                       ) : (
                         <>
                           <Play className="h-5 w-5 fill-current" />

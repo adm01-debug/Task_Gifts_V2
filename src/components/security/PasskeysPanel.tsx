@@ -346,7 +346,7 @@ export function PasskeysPanel() {
               Cancelar
             </Button>
             <Button onClick={handleRename} disabled={isRenaming || !newName.trim()}>
-              {isRenaming ? "Salvando..." : "Salvar"}
+              {isRenaming ? "Salvando…" : "Salvar"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -367,7 +367,7 @@ export function PasskeysPanel() {
               onClick={handleDelete}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              {isRemoving ? "Removendo..." : "Remover"}
+              {isRemoving ? "Removendo…" : "Remover"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

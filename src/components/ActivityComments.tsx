@@ -76,7 +76,7 @@ export const ActivityComments = forwardRef<
               {/* Comments list */}
               {isLoading ? (
                 <div className="text-xs text-muted-foreground">
-                  Carregando...
+                  Carregando…
                 </div>
               ) : comments.length === 0 ? (
                 <div className="text-xs text-muted-foreground">

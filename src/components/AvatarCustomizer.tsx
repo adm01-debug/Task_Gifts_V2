@@ -204,7 +204,7 @@ export function AvatarCustomizer({
               {(Object.keys(categoryConfig) as AvatarCategory[]).map(cat => (
                 <TabsContent key={cat} value={cat} className="flex-1 overflow-y-auto max-h-[300px]">
                   {isLoading ? (
-                    <div className="text-center py-8 text-muted-foreground">Carregando...</div>
+                    <div className="text-center py-8 text-muted-foreground">Carregando…</div>
                   ) : (
                     <div className="grid grid-cols-3 gap-3">
                       {categoryItems.map(item => {

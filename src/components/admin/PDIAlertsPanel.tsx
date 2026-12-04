@@ -24,6 +24,7 @@ import {
 import { usePDIAlerts, PDIAlert } from "@/hooks/usePDIAlerts";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { Spinner } from "@/components/ui/spinner";
 
 const alertTypeConfig: Record<
   PDIAlert["type"],
@@ -203,7 +204,7 @@ export function PDIAlertsPanel() {
         <CardContent>
           {isLoading ? (
             <div className="flex items-center justify-center py-12">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
+              <Spinner className="h-8 w-8" />
             </div>
           ) : filteredAlerts?.length === 0 ? (
             <div className="text-center py-12">

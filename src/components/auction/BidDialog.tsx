@@ -121,7 +121,7 @@ export function BidDialog({ auction, minNextBid, open, onOpenChange }: BidDialog
             className="min-h-[44px]"
           >
             <Coins className="mr-2 h-4 w-4" aria-hidden />
-            {placeBid.isPending ? "Enviando..." : "Confirmar lance"}
+            {placeBid.isPending ? "Enviando…" : "Confirmar lance"}
           </Button>
         </DialogFooter>
       </DialogContent>

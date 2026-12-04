@@ -135,7 +135,7 @@ export function CreateEvaluationForm({ profiles, onClose }: CreateEvaluationForm
         <div className="flex justify-end gap-3 pt-4">
           <Button type="button" variant="outline" onClick={onClose}>Cancelar</Button>
           <Button type="submit" disabled={!selectedUser || createEvaluation.isPending}>
-            {createEvaluation.isPending ? "Salvando..." : "Criar Avaliação"}
+            {createEvaluation.isPending ? "Salvando…" : "Criar Avaliação"}
           </Button>
         </div>
       </form>

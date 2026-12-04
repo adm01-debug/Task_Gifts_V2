@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CheckCircle2, Loader2, Play, XCircle, Gavel } from "lucide-react";
+import { CheckCircle2, Play, XCircle, Gavel } from "lucide-react";
 import { toast } from "sonner";
 
 import {
@@ -20,6 +20,7 @@ import { useCancelAuction, useCloseAuction, usePublishAuction } from "@/hooks/us
 import { canPerform, describeAction, type AdminAction } from "@/lib/auctionAdmin";
 import type { Auction } from "@/services/auctionService";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Spinner } from "@/components/ui/spinner";
 
 const STATUS_LABEL: Record<Auction["status"], string> = {
   draft: "Rascunho",
@@ -151,7 +152,7 @@ export function AuctionAdminTable({ auctions }: AuctionAdminTableProps) {
           <AlertDialogFooter>
             <AlertDialogCancel>Voltar</AlertDialogCancel>
             <AlertDialogAction onClick={confirm} disabled={isBusy}>
-              {isBusy && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden />}
+              {isBusy && <Spinner className="h-4 w-4" aria-hidden />}
               Confirmar
             </AlertDialogAction>
           </AlertDialogFooter>

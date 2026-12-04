@@ -133,7 +133,7 @@ export function CreateSurveyForm({
         <div className="flex justify-end gap-3 pt-4">
           <Button type="button" variant="outline" onClick={onClose}>Cancelar</Button>
           <Button type="submit" disabled={!title || createSurvey.isPending}>
-            {createSurvey.isPending ? "Criando..." : "Criar Pesquisa"}
+            {createSurvey.isPending ? "Criando…" : "Criar Pesquisa"}
           </Button>
         </div>
       </form>

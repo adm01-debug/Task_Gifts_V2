@@ -281,7 +281,7 @@ export default function WebhookSubscriptionDetail() {
         </div>
         <div className="min-w-0">
           <h1 className="text-2xl font-bold truncate">
-            {subLoading ? "Carregando..." : sub?.name || "Assinatura sem nome"}
+            {subLoading ? "Carregando…" : sub?.name || "Assinatura sem nome"}
           </h1>
           <p className="text-sm text-muted-foreground truncate">{sub?.url || "—"}</p>
           <div className="flex flex-wrap gap-2 mt-2">

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowRight, History, Loader2, PlusCircle, RefreshCw, Trash2 } from "lucide-react";
+import { ArrowRight, History, PlusCircle, RefreshCw, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,6 +13,7 @@ import {
   type AuditOperation,
 } from "@/lib/luckyWheelAudit";
 import { cn } from "@/lib/utils";
+import { Spinner } from "@/components/ui/spinner";
 
 const OPERATION_META: Record<
   AuditOperation,
@@ -117,7 +118,7 @@ export function LuckyWheelAuditTrail({ className }: LuckyWheelAuditTrailProps) {
           aria-label="Atualizar histórico"
         >
           {isFetching ? (
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+            <Spinner className="h-4 w-4" aria-hidden />
           ) : (
             <RefreshCw className="h-4 w-4" aria-hidden />
           )}

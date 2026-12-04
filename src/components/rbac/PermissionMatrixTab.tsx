@@ -2,8 +2,9 @@ import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Crown, Loader2, Check, X } from "lucide-react";
+import { Crown, Check, X } from "lucide-react";
 import { rbacService, type Permission } from "@/services/rbacService";
+import { Spinner } from "@/components/ui/spinner";
 
 export function PermissionMatrixTab() {
   const { data: roles = [], isLoading: rolesLoading } = useQuery({
@@ -32,7 +33,7 @@ export function PermissionMatrixTab() {
   const isLoading = rolesLoading || permissionsLoading || matrixLoading;
 
   if (isLoading) {
-    return <div className="flex items-center justify-center py-12"><Loader2 className="h-8 w-8 animate-spin text-muted-foreground" /></div>;
+    return <div className="flex items-center justify-center py-12"><Spinner className="h-8 w-8 text-muted-foreground" /></div>;
   }
 
   const permissionsByModule = permissions.reduce((acc, perm) => {

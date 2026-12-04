@@ -8,8 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { 
   Shield, ShieldAlert, ShieldCheck, Activity, AlertTriangle, 
-  Ban, RefreshCw, Trash2, Users, Globe, Loader2, 
-  Smartphone, Monitor, Key, Eye, CheckCircle,
+  Ban, RefreshCw, Trash2, Users, Globe, Smartphone, Monitor, Key, Eye, CheckCircle,
   TrendingUp, Fingerprint, Settings
 } from "lucide-react";
 import { toast } from "sonner";

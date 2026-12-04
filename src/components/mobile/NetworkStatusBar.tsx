@@ -22,7 +22,7 @@ export const NetworkStatusBar = memo(function NetworkStatusBar({
   const getMessage = () => {
     if (!isOnline) return { icon: WifiOff, text: "Sem conexão", color: "bg-destructive" };
     if (isSlow) return { icon: Wifi, text: "Conexão lenta", color: "bg-warning" };
-    if (isPending) return { icon: Loader2, text: "Carregando...", color: "bg-primary" };
+    if (isPending) return { icon: Loader2, text: "Carregando…", color: "bg-primary" };
     return null;
   };
 

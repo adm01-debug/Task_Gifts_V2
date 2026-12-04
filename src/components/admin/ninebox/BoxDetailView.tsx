@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FileText, Loader2 } from "lucide-react";
+import { FileText } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import { BOX_LABELS } from "@/services/nineBoxService";
 import { pdiGeneratorService } from "@/services/pdiGeneratorService";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
+import { Spinner } from "@/components/ui/spinner";
 
 interface Evaluation {
   id: string;
@@ -113,7 +114,7 @@ function EvaluationCard({
               <div className="flex items-center gap-2">
                 <Badge variant="outline">{evaluation.evaluation_period}</Badge>
                 <Button size="sm" variant="outline" onClick={handleGeneratePDI} disabled={isGenerating} className="gap-1">
-                  {isGenerating ? <Loader2 className="w-3 h-3 animate-spin" /> : <FileText className="w-3 h-3" />}
+                  {isGenerating ? <Spinner className="w-3 h-3" /> : <FileText className="w-3 h-3" />}
                   Gerar PDI
                 </Button>
               </div>

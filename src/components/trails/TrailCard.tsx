@@ -6,6 +6,7 @@ import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import type { LearningTrail, TrailEnrollment } from "@/services/trailsService";
+import { Spinner } from "@/components/ui/spinner";
 
 const statusConfig = {
   not_started: { label: "Iniciar", color: "bg-primary", icon: Play },
@@ -120,11 +121,11 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
               disabled={status === "completed" || isLocked || isEnrolling}
             >
               {isEnrolling ? (
-                <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                <Spinner className="h-4 w-4" />
               ) : (
                 <Icon className={`h-4 w-4 transition-transform ${status !== "locked" ? "group-hover/btn:scale-125" : ""}`} />
               )}
-              {isEnrolling ? 'Enrolling...' : config.label}
+              {isEnrolling ? 'Matriculando...' : config.label}
             </Button>
           </div></TooltipTrigger>{isLocked && <TooltipContent><p className="font-bold">Protocolo Bloqueado: Complete os pré-requisitos</p></TooltipContent>}</Tooltip></TooltipProvider>
         </CardContent>

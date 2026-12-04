@@ -122,7 +122,7 @@ export default function Checkins() {
           <TabsTrigger value="templates">Templates ({templates.length})</TabsTrigger>
         </TabsList>
         <TabsContent value="upcoming">
-          {isLoading ? <div className="text-center py-12 text-muted-foreground">Carregando...</div> : upcomingCheckins.length === 0 ? (
+          {isLoading ? <div className="text-center py-12 text-muted-foreground">Carregando…</div> : upcomingCheckins.length === 0 ? (
             <Card><CardContent className="py-12 text-center"><Calendar className="h-12 w-12 mx-auto mb-4 text-muted-foreground/50" /><h3 className="text-lg font-medium mb-2">Nenhum check-in agendado</h3><Button onClick={() => setIsDialogOpen(true)}><Plus className="h-4 w-4 mr-2" />Agendar</Button></CardContent></Card>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">{upcomingCheckins.map((c) => <CheckinCard key={c.id} checkin={c} onSelect={setSelectedCheckin} onPrepare={handlePrepareOneOnOne} isPreparationLoading={isPreparationLoading} />)}</div>
