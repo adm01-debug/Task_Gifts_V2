@@ -57,7 +57,11 @@ if (SENTRY_DSN) {
       "Non-Error promise rejection captured",
       "NetworkError when attempting to fetch resource",
       "AbortError",
-      "Failed to fetch",
+      // Falha de chunk NAO e "Failed to fetch" generico: o erro real e
+      // "Failed to fetch dynamically imported module", que este padrao deixa
+      // passar (o Sentry recebe). Sem separar, a tela dizia "nossa equipe foi
+      // notificada" e nada chegava (etapa 58).
+      /^(?!.*(?:dynamically imported module|Loading chunk|ChunkLoadError)).*Failed to fetch/i,
       /Loading chunk \d+ failed/,
       /Loading CSS chunk \d+ failed/,
     ],

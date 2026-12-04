@@ -1,13 +1,66 @@
 import { ErrorBoundary, FallbackProps } from "react-error-boundary";
 import { Button } from "@/components/ui/button";
-import { AlertTriangle, RefreshCcw, Home, ChevronDown, ChevronUp } from "lucide-react";
+import { AlertTriangle, RefreshCcw, Home, ChevronDown, ChevronUp, DownloadCloud, WifiOff } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { logger } from "@/services/loggingService";
+import { erroDeChunk } from "@/lib/lazyWithRetry";
 
 function ErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
   const navigate = useNavigate();
   const [showDetails, setShowDetails] = useState(false);
+
+  // Falha de chunk = o deploy mudou os arquivos por baixo da aba aberta. Nada
+  // foi "notificado" a ninguem: a saida e recarregar para pegar a versao nova.
+  if (erroDeChunk(error)) {
+    const offline = typeof navigator !== "undefined" && navigator.onLine === false;
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background p-4 font-sans">
+        <div className="max-w-md w-full glass p-8 rounded-3xl border border-border/40 text-center space-y-6 shadow-2xl">
+          <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
+            {offline ? (
+              <WifiOff className="w-10 h-10 text-muted-foreground" />
+            ) : (
+              <DownloadCloud className="w-10 h-10 text-primary" />
+            )}
+          </div>
+          <div className="space-y-2">
+            <h2 className="text-2xl font-bold tracking-tight text-foreground">
+              {offline ? "Sem conexão" : "Nova versão disponível"}
+            </h2>
+            <p className="text-muted-foreground leading-relaxed">
+              {offline
+                ? "Você está offline. Assim que a conexão voltar, tente de novo."
+                : "Uma atualização foi publicada. Atualize para continuar de onde parou."}
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 pt-2">
+            <Button
+              onClick={() => {
+                if (!offline) window.location.reload();
+                resetErrorBoundary();
+              }}
+              className="rounded-xl h-12 text-base font-semibold"
+            >
+              <RefreshCcw className="mr-2 h-5 w-5" />
+              {offline ? "Tentar de novo" : "Atualizar agora"}
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => {
+                navigate("/");
+                resetErrorBoundary();
+              }}
+              className="rounded-xl h-12 text-base font-medium border-border/50 hover:bg-muted"
+            >
+              <Home className="mr-2 h-5 w-5" />
+              Ir para início
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background p-4 font-sans">
