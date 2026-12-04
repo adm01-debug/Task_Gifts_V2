@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 547,
+ "total": 546,
  "orfaos": 20,
  "nomes_duplicados": {
   "CopilotAlert": [
@@ -27,10 +27,6 @@
   "TeamChallenges": [
    "src/components/TeamChallenges.tsx",
    "src/components/ui/team-challenges.tsx"
-  ],
-  "Toaster": [
-   "src/components/ui/sonner.tsx",
-   "src/components/ui/toaster.tsx"
   ]
  },
  "componentes": [
@@ -40,7 +36,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 381,
+   "linhas": 396,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -525,7 +521,7 @@
     "GoalsManager"
    ],
    "export_default": null,
-   "linhas": 352,
+   "linhas": 417,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAuth"
@@ -1347,7 +1343,7 @@
     "AuditTable"
    ],
    "export_default": null,
-   "linhas": 195,
+   "linhas": 208,
    "dominio": "components/audit",
    "hooks_locais": [],
    "tabelas": [],
@@ -1915,11 +1911,9 @@
     "CampaignImportDialogProps"
    ],
    "export_default": null,
-   "linhas": 327,
+   "linhas": 326,
    "dominio": "components/campaigns",
-   "hooks_locais": [
-    "useToast"
-   ],
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -2170,12 +2164,11 @@
     "CertificateActionsProps"
    ],
    "export_default": null,
-   "linhas": 89,
+   "linhas": 88,
    "dominio": "components/certifications",
    "hooks_locais": [
     "useCurrentProfile",
-    "useOrganization",
-    "useToast"
+    "useOrganization"
    ],
    "tabelas": [],
    "edges": [],
@@ -3625,11 +3618,10 @@
     "QuestsList"
    ],
    "export_default": null,
-   "linhas": 131,
+   "linhas": 130,
    "dominio": "components/manager",
    "hooks_locais": [
-    "useAuth",
-    "useToast"
+    "useAuth"
    ],
    "tabelas": [],
    "edges": [],
@@ -4041,7 +4033,7 @@
     "AppShellSkeleton"
    ],
    "export_default": null,
-   "linhas": 35,
+   "linhas": 38,
    "dominio": "components/navigation",
    "hooks_locais": [],
    "tabelas": [],
@@ -4072,11 +4064,9 @@
     "CopiarLink"
    ],
    "export_default": null,
-   "linhas": 59,
+   "linhas": 58,
    "dominio": "components/navigation",
-   "hooks_locais": [
-    "useToast"
-   ],
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -4798,7 +4788,7 @@
     "Providers"
    ],
    "export_default": null,
-   "linhas": 86,
+   "linhas": 84,
    "dominio": "components",
    "hooks_locais": [
     "useI18n"
@@ -5208,14 +5198,13 @@
     "ProtectedRoute"
    ],
    "export_default": null,
-   "linhas": 179,
+   "linhas": 188,
    "dominio": "components/rbac",
    "hooks_locais": [
     "useAuth",
     "useParentRoute",
     "useRBAC",
-    "useSmartBack",
-    "useToast"
+    "useSmartBack"
    ],
    "tabelas": [],
    "edges": [],
@@ -7151,14 +7140,14 @@
     "Toaster"
    ],
    "export_default": null,
-   "linhas": 28,
+   "linhas": 36,
    "dominio": "components/ui",
    "hooks_locais": [
     "useTheme"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -7288,22 +7277,6 @@
    "linhas": 112,
    "dominio": "components/ui",
    "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 2,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/ui/toaster.tsx",
-   "exports": [
-    "Toaster"
-   ],
-   "export_default": null,
-   "linhas": 25,
-   "dominio": "components/ui",
-   "hooks_locais": [
-    "useToast"
-   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -7888,7 +7861,7 @@
    "hooks_locais": [
     "usePaginaUrl",
     "useProfiles",
-    "useRecentAuditLogs"
+    "useRecentAuditLogsComAtualizacao"
    ],
    "tabelas": [],
    "edges": [],
@@ -8127,14 +8100,13 @@
     "Checkins"
    ],
    "export_default": "Checkins",
-   "linhas": 200,
+   "linhas": 199,
    "dominio": "pages",
    "hooks_locais": [
     "useCheckins",
     "useIsMobile",
     "useOneOnOnePreparationManual",
-    "useProfiles",
-    "useToast"
+    "useProfiles"
    ],
    "tabelas": [],
    "edges": [],
@@ -8447,13 +8419,12 @@
     "Goals"
    ],
    "export_default": "Goals",
-   "linhas": 228,
+   "linhas": 227,
    "dominio": "pages",
    "hooks_locais": [
     "useGoals",
     "useIsMobile",
-    "useSEO",
-    "useToast"
+    "useSEO"
    ],
    "tabelas": [],
    "edges": [],
@@ -8894,7 +8865,7 @@
     "QuestBuilder"
    ],
    "export_default": "QuestBuilder",
-   "linhas": 286,
+   "linhas": 285,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8902,7 +8873,6 @@
     "useNavigationGuardContext",
     "useQuest",
     "useRBAC",
-    "useToast",
     "useUpdateQuest"
    ],
    "tabelas": [],
@@ -9184,7 +9154,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 421,
+   "linhas": 420,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",
@@ -9195,7 +9165,6 @@
     "useScrollHeader",
     "useShopRewards",
     "useSoundEffects",
-    "useToast",
     "useUrlState"
    ],
    "tabelas": [],

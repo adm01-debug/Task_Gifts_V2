@@ -86,27 +86,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-04 13:55:00 | succeeded | 0.27 | REFRESH MATERIALIZED VIEW |
 | 2026-12-04 13:50:00 | succeeded | 0.07 | REFRESH MATERIALIZED VIEW |
 | 2026-12-04 13:45:00 | succeeded | 0.22 | REFRESH MATERIALIZED VIEW |
-| 2026-12-04 13:40:00 | succeeded | 0.08 | REFRESH MATERIALIZED VIEW |
 
 
 ## 13 · auto-lock-prediction-markets
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-04 13:55:00 | succeeded | 0.05 | 1 row |
 | 2026-12-04 13:50:00 | succeeded | 0.02 | 1 row |
 | 2026-12-04 13:45:00 | succeeded | 0.04 | 1 row |
-| 2026-12-04 13:40:00 | succeeded | 0.01 | 1 row |
 
 
 ## 14 · close-expired-auctions
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-04 13:55:00 | succeeded | 0.06 | 1 row |
 | 2026-12-04 13:50:00 | succeeded | 0.01 | 1 row |
 | 2026-12-04 13:45:00 | succeeded | 0.03 | 1 row |
-| 2026-12-04 13:40:00 | succeeded | 0.02 | 1 row |
 
 
 ## 15 · push-outbox-health-snapshot
@@ -233,18 +233,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-04 13:52:00 | succeeded | 0.00 | 1 row |
-| 2026-12-04 13:51:00 | succeeded | 0.02 | 1 row |
-| 2026-12-04 13:50:00 | succeeded | 0.02 | 1 row |
+| 2026-12-04 13:59:00 | succeeded | 0.01 | 1 row |
+| 2026-12-04 13:58:00 | succeeded | 0.01 | 1 row |
+| 2026-12-04 13:57:00 | succeeded | 0.01 | 1 row |
 
 
 ## 31 · burn-rate-monitor-5min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-04 13:55:00 | succeeded | 0.07 | 1 row |
 | 2026-12-04 13:50:00 | succeeded | 0.02 | 1 row |
 | 2026-12-04 13:45:00 | succeeded | 0.01 | 1 row |
-| 2026-12-04 13:40:00 | succeeded | 0.01 | 1 row |
 
 
 ## 32 · error-budget-monitor-daily

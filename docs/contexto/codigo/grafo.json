@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1061,
- "arestas": 4700,
+ "nos": 1063,
+ "arestas": 4702,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -226,9 +226,11 @@
   "src/components/ui/responsive-dialog.tsx",
   "src/components/ui/sidebar.tsx",
   "src/components/ui/spinner.tsx",
+  "src/components/ui/toaster.tsx",
   "src/components/ui/use-toast.ts",
   "src/components/weekly/WeeklyMetricCards.tsx",
   "src/constants/texts.ts",
+  "src/hooks/useMinimoVisivel.ts",
   "src/hooks/useReducedMotion.ts",
   "src/hooks/useViewTransition.ts",
   "src/lib/auctionEngine.ts",
@@ -256,7 +258,7 @@
   },
   {
    "modulo": "hooks",
-   "depende_de": 8,
+   "depende_de": 9,
    "importado_por": 44
   },
   {
@@ -272,7 +274,7 @@
   {
    "modulo": "components",
    "depende_de": 17,
-   "importado_por": 10
+   "importado_por": 11
   },
   {
    "modulo": "integrations/supabase",
@@ -282,11 +284,11 @@
   {
    "modulo": "components/navigation",
    "depende_de": 6,
-   "importado_por": 3
+   "importado_por": 4
   },
   {
    "modulo": "components/admin",
-   "depende_de": 7,
+   "depende_de": 8,
    "importado_por": 1
   },
   {

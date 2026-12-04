@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6105aeecfe` · branch `main` · 2026-12-04 13:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d851448fd1` · branch `main` · 2026-12-04 13:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1067,11 +1067,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 
 | Campo | Valor | Uso | Onde |
 |---|---|---|---|
-| `type` | `ADD_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
-| `type` | `DISMISS_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
-| `type` | `REMOVE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
 | `type` | `SHOW_NOTIFICATION` | escreve | `src/components/security/SecurityNotificationsToggle.tsx` |
-| `type` | `UPDATE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
 | `type` | `accept` | compara, escreve | `src/components/duels/DuelCard.tsx`<br>`src/pages/Duels.tsx` |
 | `type` | `achievement` | compara, escreve | `src/hooks/useFeedback.ts`<br>`src/lib/luckyWheelPayout.ts`<br>`src/lib/notificationUrl.ts`<br>`src/services/attendanceService.ts`<br>`src/services/certificationsService.ts`<br>… +2 |
 | `type` | `achievement_unlocked` | escreve | `src/services/achievementsService.ts` |
@@ -1352,6 +1348,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | DifficultyFilter | all \| easy \| medium \| hard \| expert | `src/components/search/SearchFilters.tsx` |
 | ActivityType | all \| xp_gained \| level_up \| quest_completed \| kudos_given \| kudos_received \| achievement_unlocked \| streak_updated | `src/components/social/FeedFilters.tsx` |
 | PeriodType | today \| week \| month \| all \| custom | `src/components/social/FeedFilters.tsx` |
+| ToastTone | success \| error \| warning \| info | `src/hooks/use-toast.ts` |
+| ToastVariant | default \| destructive | `src/hooks/use-toast.ts` |
 | HapticStyle | light \| medium \| heavy \| success \| warning \| error \| selection \| none | `src/hooks/useHaptics.ts` |
 | AppRole | admin \| manager \| employee | `src/hooks/useRBAC.ts` |
 | SupportedLocale | pt-BR \| en-US \| es-ES | `src/i18n/translations.ts` |
@@ -2871,6 +2869,8 @@ _nenhum item encontrado_
 | `FULL_TURNS` | `6` | `src/components/luckywheel/LuckyWheel.tsx` |
 | `MAX_PULL` | `80` | `src/components/mobile/PullToRefresh.tsx` |
 | `THRESHOLD` | `60` | `src/components/mobile/PullToRefresh.tsx` |
+| `ATRASO_PADRAO_MS` | `150` | `src/components/navigation/IndicadorAtrasado.tsx` |
+| `MINIMO_VISIVEL_PADRAO_MS` | `400` | `src/components/navigation/IndicadorAtrasado.tsx` |
 | `ESPERA_MS` | `100` | `src/components/navigation/TopLoadingBar.tsx` |
 | `TICK_MS` | `30` | `src/components/prediction/GoalBetCountdownBadge.tsx` |
 | `MAX_RECENT_SEARCHES` | `5` | `src/components/search/searchUtils.ts` |
@@ -2880,8 +2880,6 @@ _nenhum item encontrado_
 | `SIDEBAR_WIDTH` | `"16rem"` | `src/components/ui/sidebar.tsx` |
 | `SIDEBAR_WIDTH_MOBILE` | `"18rem"` | `src/components/ui/sidebar.tsx` |
 | `MOBILE_BREAKPOINT` | `768` | `src/hooks/use-mobile.tsx` |
-| `TOAST_LIMIT` | `1` | `src/hooks/use-toast.ts` |
-| `TOAST_REMOVE_DELAY` | `1000000` | `src/hooks/use-toast.ts` |
 | `STALE` | `60` | `src/hooks/useActionPlans.ts` |
 | `STALE` | `5` | `src/hooks/useEngagementDiagnostics.ts` |
 | `ESPERA_CONTEUDO_MS` | `1000` | `src/hooks/useNavigationHelpers.ts` |
@@ -3758,7 +3756,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2645 testes em 258 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2667 testes em 262 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3864,6 +3862,7 @@ _nenhum item encontrado_
 | `src/tests/unit/profiles.test.ts` | 10 | profilesService · getById · should return profile data on success · addXp … |
 | `supabase/functions/_shared/contracts/registry.contract.spec.ts` | 10 | registro de contratos cobre TODAS as edge functions · cada pasta de supabase/functions tem contrato e fixtures (nenhum endpoint sem validação) · cada contrato é coerente (nome = chave, métodos, auth, schema) · funções com corpo obrigatório têm casos de campo ausente, tipo errado e valor vazio … |
 | `src/test/auctionDelivery.simulation.test.ts` | 9 | resolveAuctionDelivery — casos determinísticos · não entrega nada quando ninguém deu lance · leilão simbólico não mexe em estoque · estoque ilimitado sempre reserva … |
+| `src/test/avisoUnico.test.tsx` | 9 | sistema unico de avisos (etapa 67) · Providers monta um unico Toaster (Sonner) · o Toaster antigo do Radix nao tem mais consumidores · nenhum arquivo usa o hook useToast do Radix … |
 | `src/test/goalBetExposure.test.ts` | 9 | computeGoalBetExposure · sem aportes não há exposição · ignora mercados já apurados ou anulados · classifica exposição segura … |
 | `src/test/goalBetHistory.test.ts` | 9 | computeGoalBetHistory · retorna vazio sem dados · ignora mercados ainda abertos ou travados · computa acerto, lucro e ROI … |
 | `src/test/notificationQuietHoursCard.test.tsx` | 9 | janela de silencio · comeca desligada, sugerindo 22:00-08:00 · usa o nome legado quiet_hours quando do_not_disturb esta nulo · ligar grava as quatro colunas sem apagar type_preferences … |
@@ -3934,6 +3933,7 @@ _nenhum item encontrado_
 | `src/test/copiarLinkTela.test.tsx` | 5 | copiar link da tela · copia a URL atual, com a query, e confirma com toast · no celular abre a share sheet em vez de copiar · cancelar a share sheet nao tenta copiar nem avisa … |
 | `src/test/goalBetShowcase.test.ts` | 5 | goalBetShowcase · V1: ignora mercados de outras campanhas e títulos comuns · V2: prioriza aberto sobre travado, apurado e rascunho · V3: desempata pelo travamento mais recente e é determinístico … |
 | `src/test/i18n.test.ts` | 5 | i18n translations · expõe pt-BR como locale padrão · cobre todos os locais suportados com nome e bandeira · mantém paridade das chaves top-level entre locais … |
+| `src/test/indicadorAtrasado.test.tsx` | 5 | fallback atrasado (etapa 70) · nada vai para o DOM antes de 150 ms · rota em cache (conteudo em 80 ms) nunca mostra o indicador · useMinimoVisivel segura o indicador por 400 ms … |
 | `src/test/luckyWheelBudget.simulation.test.ts` | 5 | luckyWheelBudget · rejeita entradas hostis · aceita vírgula decimal e arredonda em 2 casas · mantém limites em 500 cenários aleatórios … |
 | `src/test/luckyWheelBudgetWhatIf.simulation.test.ts` | 5 | simulateBudgetScenarios · é monotônico: teto maior nunca gera mais alertas (300 cenários) · break-even silencia o estouro e um centavo abaixo dispara (150 cenários) · tolera entradas hostis sem lançar … |
 | `src/test/luckyWheelWhatIfSignature.simulation.test.ts` | 5 | what-if — assinatura de auditoria · é determinística para a mesma entrada · muda quando janela, teto ou grade mudam · tolera comparação nula sem lançar … |
@@ -3943,6 +3943,7 @@ _nenhum item encontrado_
 | `src/test/predictionRunbooks.test.ts` | 5 | cobertura de runbooks para os alertas de previsão · gera exatamente um alerta de cada tipo no cenário base · todo alerta emitido resolve para um runbook existente · os runbooks de previsão têm as quatro fases preenchidas … |
 | `src/test/pullToRefreshResultado.test.tsx` | 5 | PullToRefresh mostra o resultado (etapa 57) · falha na atualização aparece com opção de tentar de novo · sucesso confirma que a página foi atualizada · o indicador de confirmação some sozinho depois de um instante … |
 | `src/test/pushServiceWorker.test.ts` | 5 | service worker de push · o serviço de push não registra um service worker próprio · o SW do PWA importa os handlers de push · push-handlers.js tem push e notificationclick, sem install/activate … |
+| `src/test/restauracaoRolagem.test.tsx` | 5 | restauracao de rolagem · abre no topo quando a navegacao e nova (PUSH) · salva a posicao de cada entrada do historico · ao Voltar (POP) restaura a posicao salva daquela entrada … |
 | `src/test/suspensePorRota.test.ts` | 5 | Suspense por rota em src/App.tsx · há o Suspense da raiz e o de cada rota (etapa 60) · as rotas estão dentro do Suspense da raiz · nenhum componente da cromia global está dentro do Suspense … |
 | `src/test/tituloAbaRota.test.tsx` | 5 | titulo da aba por rota · TODA rota do App.tsx abre com titulo proprio terminando na marca · aplica o titulo ao navegar e troca quando a rota muda · usa o nome real registrado pela pagina de detalhe … |
 | `src/test/uiLibraryContracts.test.tsx` | 5 | contratos das bibliotecas de UI instaladas · calendário seleciona uma data e navega para o próximo mês · painéis preservam orientação e tamanhos percentuais da API anterior · tooltip entrega o payload inteiro como quinto argumento do formatter … |
@@ -3972,8 +3973,8 @@ _nenhum item encontrado_
 | `src/test/politicaHistorico.test.ts` | 4 | politica de historico da navegacao (etapa 35) · trocar de area usa replace, sem empilhar historico · tocar na area ja ativa nao navega e volta ao topo · cinco toques na area ativa nao criam nenhuma entrada nova |
 | `src/test/profilesServiceEconomyKind.test.ts` | 4 | profilesService — kind das RPCs de economia · addXp sem evento usa kind aceito pela RPC · addCoins sem evento usa kind aceito pela RPC · addXp com evento respeita o kind informado |
 | `src/test/reducedMotion.test.ts` | 4 | preferência de menos movimento · o app inteiro está sob MotionConfig que respeita sistema e toggle do app · o CSS continua cobrindo animação declarativa · a barra inferior mobile é montada num lugar só |
-| `src/test/restauracaoRolagem.test.tsx` | 4 | restauracao de rolagem · abre no topo quando a navegacao e nova (PUSH) · salva a posicao de cada entrada do historico · ao Voltar (POP) restaura a posicao salva daquela entrada |
 | `src/test/surveyNotificationPreferences.test.tsx` | 4 | SurveyNotificationPreferences · mostra in-app e push dos dois lembretes, ligados por padrao · hidrata o que ja esta salvo sem alterar o outro lembrete · desligar um canal grava so aquele tipo e preserva os demais modulos |
+| `src/test/templateMetaDesfazer.test.tsx` | 4 | exclusao de template com desfazer (etapa 71) · o card some na hora, avisa com Desfazer e nao chama o banco · Desfazer devolve o card sem tocar no banco · a lixeira tem nome acessivel e fica separada dos outros botoes |
 | `src/test/transicaoPagina.test.tsx` | 4 | Transição de página (etapa 26) · uma única animação por rota: o PageShell não monta uma segunda transição · anuncia a nova rota na região viva e mantém uma transição só · respeita prefers-reduced-motion (sem deslocamento) |
 | `src/test/transicaoRapida.test.ts` | 4 | transição de rota sem espera de saída (etapas 52/53) · o App não usa AnimatePresence mode=\ · a transição anima só a entrada e não passa de 150 ms · a entrada do app fica em <=150 ms |
 | `src/test/transicaoUnica.test.ts` | 4 | transicao de pagina unica (etapa 72) · existe um unico arquivo PageTransition no repositorio · o PageShell nao embrulha o conteudo em PageTransition · com movimento reduzido a rota nao desliza nem desfoca |
@@ -3987,6 +3988,7 @@ _nenhum item encontrado_
 | `src/tests/unit/device.test.ts` | 4 | useDeviceDetection · generateFingerprint · should generate a consistent fingerprint string · should correctly identify browser and OS from user agent |
 | `tests/auth-flow.spec.ts` | 4 | Autenticação e Proteção de Rotas 10/10 · redirecionamento de não autenticado para /auth · página /auth exibe formulário de login · acesso à página de recuperar senha |
 | `src/components/shop/__tests__/RewardCardImage.test.tsx` | 3 | RewardCard imagem do premio · mostra a foto quando o premio tem image_url · cai no icone da categoria quando nao ha image_url |
+| `src/test/auditoriaAtualizando.test.tsx` | 3 | tabela de auditoria com atualizacao em curso (etapa 66) · mantem as linhas anteriores e anuncia que esta atualizando · sem atualizacao nao mostra barra nem esmaece |
 | `src/test/backLinkCelular.test.tsx` | 3 | trilha de contexto no celular (etapa 33) · mostra o pai imediato como link acima do titulo · no desktop nao repete o link (o breadcrumb completo ja mostra a trilha) |
 | `src/test/barraDeProgressoReal.test.tsx` | 3 | barra de topo guiada por carregamento real (etapa 60) · aparece só depois de 100 ms quando o chunk da rota está baixando · uma query sem dados mantém a barra; refetch com dados não acende |
 | `src/test/botaoFeedbackNeutro.test.tsx` | 3 | Button não promete sucesso no clique (etapa 56) · variante hero toca feedback neutro, não comemoração · som explícito declarado por quem conhece o resultado continua valendo |
@@ -4088,6 +4090,7 @@ _nenhum item encontrado_
 | Somente os canais que estes lembretes realmente usam. Os dois tipos chamam | `src/components/SurveyNotificationPreferences.tsx` |
 | Evita disparos concorrentes que estouram o rate limit da edge function. | `src/components/TrailRecommendations.tsx` |
 | trocar apenas os numeros deixaria dois atributos empatados parados — o que | `src/components/admin/DemographicAttributesManager.tsx` |
+| 6 s e a exclusao so vai ao banco quando o prazo termina ou ao sair da tela. | `src/components/admin/GoalsManager.tsx` |
 | momento — o banco guarda apenas o hash, então não há como recuperá-lo depois. | `src/components/admin/IssuedCredentialDialog.tsx` |
 | Toggle permission | `src/components/admin/RolePermissionsManager.tsx` |
 | e direciona o comportamento (entregar no prazo vale mais que entregar). | `src/components/boss/BossDamageSourcesCard.tsx` |
@@ -4144,7 +4147,6 @@ _nenhum item encontrado_
 | * Tempo maximo esperando o conteudo assincrono (react-query) crescer o suficiente. */ | `src/hooks/useNavigationHelpers.ts` |
 | (conteudo curto) nao pode segurar a restauracao ate o timeout. | `src/hooks/useNavigationHelpers.ts` |
 | - Restaura somente quando a navegacao e POP (Voltar/Avancar do navegador ou | `src/hooks/useNavigationHelpers.ts` |
-| Restaura apenas no Voltar/Avancar. | `src/hooks/useNavigationHelpers.ts` |
 | abertura (navegacao no mesmo clique), entao ele nao pode depender de refs | `src/hooks/useOverlayHistory.ts` |
 | * Trilha auditável das ações administrativas (RLS: apenas admin). */ | `src/hooks/usePredictionMarkets.ts` |
 | If requireAll, all checks must pass; otherwise any check passing is enough | `src/hooks/useRBAC.ts` |

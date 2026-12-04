@@ -526,7 +526,6 @@
    "src/components/accessibility/index.ts",
    "src/components/theme/ThemeInjector.tsx",
    "src/components/ui/sonner.tsx",
-   "src/components/ui/toaster.tsx",
    "src/components/ui/tooltip.tsx",
    "src/contexts/AchievementNotificationContext.tsx",
    "src/contexts/GamificationContext.tsx",
@@ -895,6 +894,7 @@
    "src/services/feedbackService.ts"
   ],
   "src/components/admin/GoalsManager.tsx": [
+   "src/components/UndoToast.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -2358,6 +2358,7 @@
    "src/components/navigation/BackLink.tsx",
    "src/components/navigation/DesktopBackButton.tsx",
    "src/components/navigation/GlobalBreadcrumbs.tsx",
+   "src/components/navigation/IndicadorAtrasado.tsx",
    "src/components/navigation/MobileBackButton.tsx",
    "src/components/navigation/PageShell.tsx",
    "src/components/navigation/PageTransition.tsx",
@@ -2731,6 +2732,7 @@
    "src/components/navigation/AppShellSkeleton.tsx",
    "src/components/navigation/BackLink.tsx",
    "src/components/navigation/GlobalBreadcrumbs.tsx",
+   "src/components/navigation/IndicadorAtrasado.tsx",
    "src/components/ui/button.tsx",
    "src/hooks/use-toast.ts",
    "src/hooks/useAuth.tsx",
@@ -3395,8 +3397,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/toaster.tsx": [
-   "src/components/ui/toast.tsx",
-   "src/hooks/use-toast.ts"
+   "src/components/ui/sonner.tsx"
   ],
   "src/components/ui/toggle-group.tsx": [
    "src/components/ui/toggle.tsx",
@@ -3787,6 +3788,9 @@
   "src/hooks/useMentorship.ts": [
    "src/hooks/useAuth.tsx",
    "src/services/mentorshipService.ts"
+  ],
+  "src/hooks/useMinimoVisivel.ts": [
+   "src/components/navigation/IndicadorAtrasado.tsx"
   ],
   "src/hooks/useMissions.ts": [
    "src/hooks/useAuth.tsx",

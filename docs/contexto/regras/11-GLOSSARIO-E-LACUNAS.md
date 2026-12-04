@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6105aeecfe` · branch `main` · 2026-12-04 13:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d851448fd1` · branch `main` · 2026-12-04 13:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -276,6 +276,8 @@
 | `DifficultyFilter` (TS) | all \| easy \| medium \| hard \| expert |  | `src/components/search/SearchFilters.tsx` |
 | `ActivityType` (TS) | all \| xp_gained \| level_up \| quest_completed \| kudos_given \| kudos_received \| achievement_unlocked \| streak_updated |  | `src/components/social/FeedFilters.tsx` |
 | `PeriodType` (TS) | today \| week \| month \| all \| custom |  | `src/components/social/FeedFilters.tsx` |
+| `ToastTone` (TS) | success \| error \| warning \| info |  | `src/hooks/use-toast.ts` |
+| `ToastVariant` (TS) | default \| destructive |  | `src/hooks/use-toast.ts` |
 | `HapticStyle` (TS) | light \| medium \| heavy \| success \| warning \| error \| selection \| none |  | `src/hooks/useHaptics.ts` |
 | `AppRole` (TS) | admin \| manager \| employee |  | `src/hooks/useRBAC.ts` |
 | `SupportedLocale` (TS) | pt-BR \| en-US \| es-ES |  | `src/i18n/translations.ts` |
@@ -305,9 +307,7 @@
 | `ReconciliationIssue` (TS) | ambiguous \| not_found \| duplicate \| invalid_data |  | `src/lib/campaignImport.ts` |
 | `TeamHealthSeverity` (TS) | critical \| warning \| info |  | `src/lib/campaignTeamHealth.ts` |
 | `TeamHealthCode` (TS) | team_without_members \| team_without_target \| team_zero_progress \| duplicate_team_name \| member_in_multiple_teams \| unassigned_participants \| team_already_awarded |  | `src/lib/campaignTeamHealth.ts` |
-| `PeriodPreset` (TS) | all \| 30d \| 90d \| 180d \| 365d \| year |  | `src/lib/campaignTeamMetrics.ts` |
-| `TeamShareMode` (TS) | proportional \| equal |  | `src/lib/campaignTeamSplit.ts` |
-| … +115 linhas — lista completa em `context.json` | | | |
+| … +117 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

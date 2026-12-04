@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 164,
+ "total": 165,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -293,7 +293,7 @@
    "hooks_exportados": [
     "useCurrentRoute"
    ],
-   "linhas": 10,
+   "linhas": 11,
    "dominio": "components/navigation",
    "tabelas": [],
    "rpcs": [],
@@ -776,23 +776,20 @@
    "hooks_exportados": [
     "useToast"
    ],
-   "linhas": 187,
+   "linhas": 76,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
-   "hooks_internos": [
-    "useEffect"
-   ],
+   "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 25,
+   "usado_por": 24,
    "usado_por_arquivos": [
     "src/components/campaigns/CampaignImportDialog.tsx",
     "src/components/certifications/CertificateActions.tsx",
     "src/components/manager/QuestsList.tsx",
     "src/components/navigation/CopiarLink.tsx",
     "src/components/rbac/ProtectedRoute.tsx",
-    "src/components/ui/toaster.tsx",
     "src/components/ui/use-toast.ts",
     "src/hooks/useAnnouncements.ts",
     "src/hooks/useAutoChallenges.ts",
@@ -813,7 +810,7 @@
     "src/pages/QuestBuilder.tsx",
     "src/pages/Shop.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useAchievements.ts",
@@ -1044,7 +1041,7 @@
    "hooks_exportados": [
     "useAnnouncements"
    ],
-   "linhas": 99,
+   "linhas": 98,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1052,8 +1049,7 @@
    "hooks_internos": [
     "useMutation",
     "useQuery",
-    "useQueryClient",
-    "useToast"
+    "useQueryClient"
    ],
    "canais_realtime": [],
    "usado_por": 2,
@@ -1137,9 +1133,10 @@
     "useAuditLogsByAction",
     "useAuditLogsByEntity",
     "useAuditLogsByUser",
-    "useRecentAuditLogs"
+    "useRecentAuditLogs",
+    "useRecentAuditLogsComAtualizacao"
    ],
-   "linhas": 44,
+   "linhas": 59,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1218,7 +1215,7 @@
    "hooks_exportados": [
     "useAutoChallenges"
    ],
-   "linhas": 78,
+   "linhas": 77,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1227,8 +1224,7 @@
     "useAuth",
     "useMutation",
     "useQuery",
-    "useQueryClient",
-    "useToast"
+    "useQueryClient"
    ],
    "canais_realtime": [],
    "usado_por": 1,
@@ -1420,7 +1416,7 @@
    "hooks_exportados": [
     "useCampaignImports"
    ],
-   "linhas": 58,
+   "linhas": 57,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1428,8 +1424,7 @@
    "hooks_internos": [
     "useMutation",
     "useQuery",
-    "useQueryClient",
-    "useToast"
+    "useQueryClient"
    ],
    "canais_realtime": [],
    "usado_por": 1,
@@ -1443,7 +1438,7 @@
    "hooks_exportados": [
     "useCampaignTeams"
    ],
-   "linhas": 118,
+   "linhas": 117,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1451,8 +1446,7 @@
    "hooks_internos": [
     "useMutation",
     "useQuery",
-    "useQueryClient",
-    "useToast"
+    "useQueryClient"
    ],
    "canais_realtime": [],
    "usado_por": 2,
@@ -1488,7 +1482,7 @@
    "hooks_exportados": [
     "useCelebrations"
    ],
-   "linhas": 44,
+   "linhas": 43,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1496,8 +1490,7 @@
    "hooks_internos": [
     "useMutation",
     "useQuery",
-    "useQueryClient",
-    "useToast"
+    "useQueryClient"
    ],
    "canais_realtime": [],
    "usado_por": 2,
@@ -1545,7 +1538,7 @@
    "hooks_exportados": [
     "useCheckins"
    ],
-   "linhas": 75,
+   "linhas": 74,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1553,8 +1546,7 @@
    "hooks_internos": [
     "useMutation",
     "useQuery",
-    "useQueryClient",
-    "useToast"
+    "useQueryClient"
    ],
    "canais_realtime": [],
    "usado_por": 1,
@@ -2159,7 +2151,7 @@
     "useFeedback360",
     "useFeedbackSummary"
    ],
-   "linhas": 139,
+   "linhas": 138,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2167,8 +2159,7 @@
    "hooks_internos": [
     "useMutation",
     "useQuery",
-    "useQueryClient",
-    "useToast"
+    "useQueryClient"
    ],
    "canais_realtime": [],
    "usado_por": 4,
@@ -2301,7 +2292,7 @@
    "hooks_exportados": [
     "useGoals"
    ],
-   "linhas": 88,
+   "linhas": 87,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2309,8 +2300,7 @@
    "hooks_internos": [
     "useMutation",
     "useQuery",
-    "useQueryClient",
-    "useToast"
+    "useQueryClient"
    ],
    "canais_realtime": [],
    "usado_por": 3,
@@ -2477,7 +2467,7 @@
     "useKudosReceived",
     "useRecentKudos"
    ],
-   "linhas": 169,
+   "linhas": 167,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2487,8 +2477,7 @@
     "useEffect",
     "useMutation",
     "useQuery",
-    "useQueryClient",
-    "useToast"
+    "useQueryClient"
    ],
    "canais_realtime": [
     "kudos:${userId}"
@@ -2507,7 +2496,7 @@
    "hooks_exportados": [
     "useLeagues"
    ],
-   "linhas": 146,
+   "linhas": 145,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2517,8 +2506,7 @@
     "useMemo",
     "useMutation",
     "useQuery",
-    "useQueryClient",
-    "useToast"
+    "useQueryClient"
    ],
    "canais_realtime": [
     "league-realtime"
@@ -2717,6 +2705,25 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useMinimoVisivel.ts",
+   "hooks_exportados": [
+    "useMinimoVisivel"
+   ],
+   "linhas": 31,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useMissions.ts",
    "hooks_exportados": [
     "useAllMissions",
@@ -2751,7 +2758,7 @@
    "hooks_exportados": [
     "useMoodTracker"
    ],
-   "linhas": 53,
+   "linhas": 52,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2759,8 +2766,7 @@
    "hooks_internos": [
     "useMutation",
     "useQuery",
-    "useQueryClient",
-    "useToast"
+    "useQueryClient"
    ],
    "canais_realtime": [],
    "usado_por": 2,
@@ -2776,7 +2782,7 @@
     "useScrollRestoration",
     "useSmartBack"
    ],
-   "linhas": 163,
+   "linhas": 167,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2870,7 +2876,7 @@
     "useNotifications",
     "useSendNotification"
    ],
-   "linhas": 236,
+   "linhas": 235,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2881,8 +2887,7 @@
     "useMutation",
     "useQuery",
     "useQueryClient",
-    "useState",
-    "useToast"
+    "useState"
    ],
    "canais_realtime": [
     "notifications-realtime"
@@ -3369,7 +3374,7 @@
    "hooks_exportados": [
     "usePulseSurveys"
    ],
-   "linhas": 85,
+   "linhas": 84,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3377,8 +3382,7 @@
    "hooks_internos": [
     "useMutation",
     "useQuery",
-    "useQueryClient",
-    "useToast"
+    "useQueryClient"
    ],
    "canais_realtime": [],
    "usado_por": 2,
@@ -3759,7 +3763,7 @@
     "useSalesCampaign",
     "useSalesCampaigns"
    ],
-   "linhas": 167,
+   "linhas": 165,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3769,8 +3773,7 @@
     "useMutation",
     "useQuery",
     "useQueryClient",
-    "useSoundEffects",
-    "useToast"
+    "useSoundEffects"
    ],
    "canais_realtime": [],
    "usado_por": 5,
@@ -4040,7 +4043,7 @@
     "useUpdateReward",
     "useUserPurchases"
    ],
-   "linhas": 241,
+   "linhas": 242,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

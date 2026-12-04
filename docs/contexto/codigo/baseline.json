@@ -2,11 +2,36 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6105aeecfe5c1c33bb47c96ad92e8dc3a9b5a5ce",
+  "commit": "d851448fd131d7560fd5f0c28cf737900ee1e0dc",
   "branch": "main",
-  "data_commit": "2026-12-04T10:22:38-03:00",
+  "data_commit": "2026-12-04T10:53:57-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "d851448",
+    "data": "2026-12-04",
+    "assunto": "fix: tela nova sempre abre no topo (rolagem da visita anterior descartada) (#387)"
+   },
+   {
+    "sha": "d98b11c",
+    "data": "2026-12-04",
+    "assunto": "feat(metas): desfazer exclusao de template de meta (etapa 71) (#386)"
+   },
+   {
+    "sha": "58b69f5",
+    "data": "2026-12-04",
+    "assunto": "feat: indicadores de carga so aparecem depois de 150 ms (#385)"
+   },
+   {
+    "sha": "2284d2a",
+    "data": "2026-12-04",
+    "assunto": "feat: sistema unico de avisos (Sonner) acima da barra inferior (#383)"
+   },
+   {
+    "sha": "038d6ff",
+    "data": "2026-12-04",
+    "assunto": "feat: tabela nao some ao trocar filtro; dados anteriores ficam visiveis (etapa 66) (#382)"
+   },
    {
     "sha": "6105aee",
     "data": "2026-12-04",
@@ -106,50 +131,25 @@
     "sha": "26b1c84",
     "data": "2026-12-04",
     "assunto": "feat(notificacoes): clique no sino abre o destino com a origem guardada (#362)"
-   },
-   {
-    "sha": "0203d1a",
-    "data": "2026-12-04",
-    "assunto": "feat(navegacao): Voltar do celular fecha a gaveta \"Mais\" em vez de sair da tela (etapa 41) (#359)"
-   },
-   {
-    "sha": "c36b081",
-    "data": "2026-12-04",
-    "assunto": "feat: titulo da aba unico por rota em todas as telas (#361)"
-   },
-   {
-    "sha": "08abd12",
-    "data": "2026-12-04",
-    "assunto": "feat(auditoria): paginacao em ?page= preservada no F5 e no Voltar (etapa 42) (#360)"
-   },
-   {
-    "sha": "9801a1d",
-    "data": "2026-12-04",
-    "assunto": "feat: confirmar ao sair de formulario tambem por link e Voltar do navegador (#358)"
-   },
-   {
-    "sha": "70ee057",
-    "data": "2026-12-04",
-    "assunto": "feat: Voltar fecha o modulo aberto antes de sair da trilha (etapa 39) (#357)"
    }
   ],
-  "arquivos_mudados_7d": 416,
+  "arquivos_mudados_7d": 441,
   "pastas_mais_mudadas_30d": [
+   {
+    "pasta": "src/components/ui",
+    "mudancas": 88
+   },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 87
    },
    {
-    "pasta": "src/components/ui",
-    "mudancas": 86
-   },
-   {
     "pasta": "src/components/admin",
-    "mudancas": 55
+    "mudancas": 56
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 38
+    "mudancas": 42
    },
    {
     "pasta": "scripts/db-audit/consultas.sql",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/App.tsx",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "pasta": "docs/agentes/banco.md",
@@ -176,6 +176,10 @@
     "mudancas": 19
    },
    {
+    "pasta": "src/components/manager",
+    "mudancas": 18
+   },
+   {
     "pasta": "src/components/prediction",
     "mudancas": 18
    },
@@ -184,16 +188,12 @@
     "mudancas": 18
    },
    {
-    "pasta": "src/components/manager",
-    "mudancas": 17
-   },
-   {
     "pasta": "docs/estado/05-edge-functions.md",
     "mudancas": 16
    },
    {
-    "pasta": "docs/agentes/mapa-repo.md",
-    "mudancas": 14
+    "pasta": "src/components/rbac",
+    "mudancas": 15
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -222,20 +222,12 @@
     "mudancas": 14
    },
    {
+    "arquivo": "src/pages/Shop.tsx",
+    "mudancas": 13
+   },
+   {
     "arquivo": "scripts/db-audit/README.md",
     "mudancas": 12
-   },
-   {
-    "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "bun.lock",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 11
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
@@ -254,6 +246,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "bun.lock",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
     "mudancas": 9
    },
@@ -267,6 +263,10 @@
    },
    {
     "arquivo": "docs/prod-readiness.md",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 8
    },
    {
@@ -294,18 +294,18 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/ManagerDashboard.tsx",
+    "arquivo": "src/hooks/useNavigationHelpers.ts",
     "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 293
+    "commits": 295
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 6
+    "commits": 4
    },
    {
     "autor": "diag",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1786,
-  "arquivos_codigo": 1333,
-  "linhas_codigo": 253089,
+  "arquivos_total": 1792,
+  "arquivos_codigo": 1339,
+  "linhas_codigo": 253499,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 65,
   "modulos": 74,
-  "componentes": 547,
-  "hooks": 164,
+  "componentes": 546,
+  "hooks": 165,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 274,
+  "testes": 278,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 62
@@ -392,11 +392,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 381
+   "linhas": 396
   },
   "src/components": {
-   "arquivos": 484,
-   "linhas": 82802
+   "arquivos": 485,
+   "linhas": 82909
   },
   "src/constants": {
    "arquivos": 1,
@@ -407,8 +407,8 @@
    "linhas": 705
   },
   "src/hooks": {
-   "arquivos": 134,
-   "linhas": 15524
+   "arquivos": 135,
+   "linhas": 15448
   },
   "src/i18n": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25828
+   "linhas": 25824
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 231,
-   "linhas": 32310
+   "arquivos": 235,
+   "linhas": 32678
   },
   "src/tests": {
    "arquivos": 21,
@@ -677,8 +677,7 @@
    "SidebarFooter",
    "SkeletonList",
    "StatCard",
-   "TeamChallenges",
-   "Toaster"
+   "TeamChallenges"
   ],
   "scripts_orfaos": [
    "scripts/db-tests/esquema-ponto-no-servidor.sql",

@@ -421,6 +421,7 @@
     "useRecalculatePillarScores",
     "useRecentAttendance",
     "useRecentAuditLogs",
+    "useRecentAuditLogsComAtualizacao",
     "useRecentKudos",
     "useRecordAnswer",
     "useReducedMotion",
@@ -958,6 +959,7 @@
     "useRecalculatePillarScores",
     "useRecentAttendance",
     "useRecentAuditLogs",
+    "useRecentAuditLogsComAtualizacao",
     "useRecentKudos",
     "useRecordAnswer",
     "useReducedMotion",
@@ -1534,7 +1536,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 834
+   "arquivos_puxados": 835
   },
   {
    "protegida": false,

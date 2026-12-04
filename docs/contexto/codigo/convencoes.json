@@ -7,12 +7,12 @@
    "src/pages (1)"
   ],
   "componentes": [
-   "src/components (451)",
+   "src/components (450)",
    "src/pages (87)",
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (134)",
+   "src/hooks (135)",
    "src/components (24)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (253)",
+   "co-localizado (*.test) (257)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (547)"
+  ".tsx (546)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat: saldo da loja cai na hora do resgate e volta em erro (etapa 65) (#381)",
-   "feat: botao com aria-busy, largura estavel e sem clique duplo (etapa 64) (#380)",
-   "feat(carga): pre-carregar chunks por intencao e em ociosidade (etapa 62) (#377)",
-   "feat: esqueleto dentro do PageShell em vez de spinner de tela cheia (etapa 63) (#379)",
-   "fix: remove PageTransition duplicado (etapa 72) (#378)"
+   "fix: tela nova sempre abre no topo (rolagem da visita anterior descartada) (#387)",
+   "feat(metas): desfazer exclusao de template de meta (etapa 71) (#386)",
+   "feat: indicadores de carga so aparecem depois de 150 ms (#385)",
+   "feat: sistema unico de avisos (Sonner) acima da barra inferior (#383)",
+   "feat: tabela nao some ao trocar filtro; dados anteriores ficam visiveis (etapa 66) (#382)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
