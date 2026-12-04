@@ -15,6 +15,8 @@ interface MobileHeaderProps {
    forceShowBackButton?: boolean;
   /** Destino do Voltar quando nao ha historico interno (backPath/backFallback da pagina). */
   backFallback?: string;
+  /** Voltar da propria tela (ex.: fechar modulo aberto por ?modulo=). */
+  onBack?: () => void;
   className?: string;
 }
 
@@ -24,6 +26,7 @@ export function MobileHeader({
   showNotifications = true,
    forceShowBackButton = false,
   backFallback,
+  onBack,
   className 
 }: MobileHeaderProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -52,7 +55,7 @@ export function MobileHeader({
       )}>
         <div className="flex h-14 items-center justify-between px-4">
            {shouldShowBack ? (
-             <MobileBackButton fallbackPath={backFallback} />
+             <MobileBackButton fallbackPath={backFallback} onBack={onBack} />
            ) : (
              <motion.button
                whileTap={{ scale: 0.9 }}

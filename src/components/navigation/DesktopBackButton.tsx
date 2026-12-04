@@ -13,6 +13,8 @@ interface DesktopBackButtonProps {
   fallbackPath?: string;
   /** Label shown next to the arrow */
   label?: string;
+  /** Voltar da propria tela (ex.: fechar modulo aberto por ?modulo=). */
+  onBack?: () => void;
 }
 
 /**
@@ -23,6 +25,7 @@ export const DesktopBackButton = memo(function DesktopBackButton({
   className,
   fallbackPath,
   label,
+  onBack,
 }: DesktopBackButtonProps) {
   const location = useLocation();
   // Pagina filha: o botao nomeia o destino ("Voltar para Marketplace").
@@ -36,7 +39,8 @@ export const DesktopBackButton = memo(function DesktopBackButton({
  
    const handleClick = () => {
      haptic.buttonPress();
-     goBack();
+     if (onBack) onBack();
+     else goBack();
    };
 
   // Don't show on root/dashboard
