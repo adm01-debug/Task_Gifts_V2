@@ -529,6 +529,13 @@ export default function TrailDetail() {
               module={activeModule}
               onComplete={handleModuleComplete}
               onClose={() => setShowViewer(false)}
+              nextModuleTitle={
+                trail.modules[trail.modules.findIndex(m => m.id === activeModule.id) + 1]?.title
+              }
+              onNext={() => {
+                const proximo = trail.modules[trail.modules.findIndex(m => m.id === activeModule.id) + 1];
+                if (proximo) setActiveModuleId(proximo.id);
+              }}
             />
           </SectionErrorBoundary>
         )}

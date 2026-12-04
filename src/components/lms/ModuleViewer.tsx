@@ -2,9 +2,20 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import DOMPurify from "dompurify";
 import { 
-   X, CheckCircle2, ChevronLeft, ChevronRight, 
+   X, CheckCircle2, ChevronLeft, ChevronRight, ArrowLeft, ArrowRight,
    Video, FileText, HelpCircle, Layers, Play, Clock, Star, Trophy
 } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -73,6 +84,9 @@ interface ModuleViewerProps {
   module: TrailModule;
   onComplete: (score?: number) => void;
   onClose: () => void;
+  /** Titulo do proximo modulo, quando existe: vira o CTA "Proximo". */
+  nextModuleTitle?: string;
+  onNext?: () => void;
 }
 
 
@@ -203,12 +217,14 @@ function QuizContent({
   initialPosition = 0,
   initialAnswers,
   onProgress,
+  onAnswersChange,
 }: { 
   questions: QuizQuestion[]; 
   onComplete: (score: number) => void;
   initialPosition?: number;
   initialAnswers?: number[];
   onProgress?: (snapshot: ProgressSnapshot) => void;
+  onAnswersChange?: (answeredCount: number) => void;
 }) {
   const [currentQuestion, setCurrentQuestion] = useState(initialPosition);
   const [answers, setAnswers] = useState<number[]>(initialAnswers ?? []);
@@ -226,6 +242,7 @@ function QuizContent({
     newAnswers[currentQuestion] = answerIndex;
     setAnswers(newAnswers);
     report(currentQuestion, newAnswers);
+    onAnswersChange?.(newAnswers.filter((a) => a !== undefined && a !== null).length);
   };
 
   const handleNext = () => {
@@ -590,7 +607,7 @@ function ChecklistContent({
   );
 }
 
-export default function ModuleViewer({ module, onComplete, onClose }: ModuleViewerProps) {
+export default function ModuleViewer({ module, onComplete, onClose, nextModuleTitle, onNext }: ModuleViewerProps) {
   const { user } = useAuth();
   const containerRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -630,13 +647,44 @@ export default function ModuleViewer({ module, onComplete, onClose }: ModuleView
   );
 
   /** Conclusão limpa a retomada — o módulo deixa de estar "em andamento". */
+  /**
+   * Tela final depois de concluir. Antes o viewer sumia mudo e a lista da
+   * trilha reaparecia sem destaque; agora o colaborador ve que concluiu e
+   * tem o proximo passo na mao.
+   */
+  const [done, setDone] = useState<{ score?: number } | null>(null);
+  /** Respostas marcadas no quiz (inclui as da retomada): alimentam a guarda de saida. */
+  const [answeredCount, setAnsweredCount] = useState(0);
+  const [confirmarSaida, setConfirmarSaida] = useState(false);
+  const doneHeadingRef = useRef<HTMLHeadingElement>(null);
+  const exitTriggerRef = useRef<HTMLElement | null>(null);
+
   const handleComplete = useCallback(
     (score?: number) => {
       clearResume(user?.id, module.id);
+      setDone({ score });
       onComplete(score);
     },
     [module.id, onComplete, user?.id],
   );
+
+  /**
+   * Quiz com resposta marcada e ainda sem enviar: sair pelo X/ESC perderia o
+   * rascunho sem avisar. Conteudos com retomada ja salva nao perguntam,
+   * porque "Sair e retomar depois" e justamente o que o app promete.
+   */
+  const pedeConfirmacao = Boolean(
+    contentType === "quiz" && answeredCount > 0 && !savedResume && !done,
+  );
+
+  const sair = useCallback(() => {
+    if (pedeConfirmacao) {
+      exitTriggerRef.current = document.activeElement as HTMLElement | null;
+      setConfirmarSaida(true);
+      return;
+    }
+    onClose();
+  }, [onClose, pedeConfirmacao]);
 
   // Acessibilidade: foco inicial, ESC para sair e armadilha de foco no diálogo.
   useEffect(() => {
@@ -646,7 +694,7 @@ export default function ModuleViewer({ module, onComplete, onClose }: ModuleView
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.stopPropagation();
-        onClose();
+        sair();
         return;
       }
       if (event.key !== "Tab") return;
@@ -674,7 +722,11 @@ export default function ModuleViewer({ module, onComplete, onClose }: ModuleView
       document.body.style.overflow = overflow;
       previouslyFocused?.focus?.();
     };
-  }, [onClose]);
+  }, [sair]);
+
+  useEffect(() => {
+    if (done) doneHeadingRef.current?.focus();
+  }, [done]);
 
   const renderContent = () => {
     switch (module.content_type) {
@@ -716,6 +768,7 @@ export default function ModuleViewer({ module, onComplete, onClose }: ModuleView
             initialPosition={startPosition}
             initialAnswers={startAnswers}
             onProgress={handleProgress}
+            onAnswersChange={setAnsweredCount}
           />
         );
 
@@ -781,14 +834,27 @@ export default function ModuleViewer({ module, onComplete, onClose }: ModuleView
              </div>
            </div>
            
-           <Button 
-             variant="ghost" 
-             size="icon" 
-             onClick={onClose} 
-             className="rounded-full hover:bg-destructive/10 hover:text-destructive transition-colors h-12 w-12"
-           >
-             <X className="h-6 w-6" />
-           </Button>
+           <TooltipProvider>
+           <Tooltip>
+             <TooltipTrigger asChild>
+               <Button
+                 ref={closeButtonRef}
+                 variant="ghost"
+                 onClick={sair}
+                 aria-label="Fechar m?dulo e voltar a trilha"
+                 aria-keyshortcuts="Escape"
+                 className="h-12 gap-2 rounded-full px-3 sm:px-4 hover:bg-destructive/10 hover:text-destructive transition-colors"
+               >
+                 <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+                 <span className="text-xs font-bold uppercase tracking-wider hidden sm:inline">
+                   Voltar a trilha
+                 </span>
+                 <X className="h-4 w-4 opacity-40 hidden sm:block" aria-hidden="true" />
+               </Button>
+             </TooltipTrigger>
+             <TooltipContent>Fechar m?dulo (Esc)</TooltipContent>
+           </Tooltip>
+           </TooltipProvider>
          </div>
 
          {showResumeBanner && savedResume && (
@@ -817,6 +883,40 @@ export default function ModuleViewer({ module, onComplete, onClose }: ModuleView
            </div>
          )}
 
+         {done && (
+           <div
+             role="status"
+             className="mb-8 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-6 md:p-8 text-center"
+           >
+             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-white">
+               <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
+             </div>
+             <h3
+               ref={doneHeadingRef}
+               tabIndex={-1}
+               className="text-2xl font-black tracking-tight outline-none"
+             >
+               M?dulo conclu?do
+             </h3>
+             <p className="mt-2 text-sm font-semibold text-muted-foreground">
+               +{module.xp_reward} XP
+               {typeof done.score === "number" ? ` ? nota ${done.score}%` : ""}
+               {" "}na trilha. Seu progresso foi salvo.
+             </p>
+             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
+               {nextModuleTitle && onNext && (
+                 <Button onClick={onNext} className="h-12 gap-2 font-bold">
+                   Pr?ximo: {nextModuleTitle}
+                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                 </Button>
+               )}
+               <Button variant="outline" onClick={onClose} className="h-12 gap-2 font-bold">
+                 Voltar a trilha
+               </Button>
+             </div>
+           </div>
+         )}
+
          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
            {/* Main Content Area */}
            <div className="lg:col-span-8 space-y-6">
@@ -824,7 +924,7 @@ export default function ModuleViewer({ module, onComplete, onClose }: ModuleView
                <CardContent className="p-0">
                  {/* A chave força a remontagem ao aplicar a retomada,
                      garantindo que os estados iniciais sejam reaplicados. */}
-                 <div className="p-6 md:p-8" key={resumeApplied ? "resumed" : "fresh"}>
+                 <div className="p-6 md:p-8" key={resumeApplied ? "resumed" : "fresh"} hidden={Boolean(done)}>
                    {renderContent()}
                  </div>
                </CardContent>
@@ -884,6 +984,28 @@ export default function ModuleViewer({ module, onComplete, onClose }: ModuleView
            </div>
          </div>
        </div>
+
+       <AlertDialog
+         open={confirmarSaida}
+         onOpenChange={(open) => {
+           setConfirmarSaida(open);
+           if (!open) exitTriggerRef.current?.focus?.();
+         }}
+       >
+         <AlertDialogContent>
+           <AlertDialogHeader>
+             <AlertDialogTitle>Sair e retomar depois?</AlertDialogTitle>
+             <AlertDialogDescription>
+               Suas respostas j? marcadas ficam guardadas neste dispositivo e o
+               m?dulo continua dispon?vel na trilha para voc? terminar quando quiser.
+             </AlertDialogDescription>
+           </AlertDialogHeader>
+           <AlertDialogFooter>
+             <AlertDialogCancel>Continuar aqui</AlertDialogCancel>
+             <AlertDialogAction onClick={onClose}>Sair e retomar depois</AlertDialogAction>
+           </AlertDialogFooter>
+         </AlertDialogContent>
+       </AlertDialog>
      </motion.div>
    );
 }
