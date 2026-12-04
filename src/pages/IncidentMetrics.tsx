@@ -7,12 +7,13 @@ import { Badge } from "@/components/ui/badge";
 import { AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ArrowLeft, Activity, Clock, Timer, Download, TrendingDown, Settings2, Save, Trash2, Plus } from "lucide-react";
+import { Activity, Clock, Timer, Download, TrendingDown, Settings2, Save, Trash2, Plus } from "lucide-react";
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, Legend } from "recharts";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
+import { BackLink } from "@/components/navigation/BackLink";
 
 type SlaTarget = {
   id: string;
@@ -142,9 +143,7 @@ export default function IncidentMetrics() {
     <div className="container mx-auto p-6 max-w-7xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <Link to="/admin/security-runbook" className="text-sm text-muted-foreground inline-flex items-center gap-1 hover:underline">
-            <ArrowLeft className="w-4 h-4" /> Security
-          </Link>
+          <BackLink to="/admin/security-runbook" label="Security Runbook" />
           <h1 className="text-3xl font-bold mt-1 flex items-center gap-2">
             <Activity className="w-7 h-7 text-primary" /> Incident Metrics
           </h1>

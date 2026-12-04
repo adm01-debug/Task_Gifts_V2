@@ -21,7 +21,8 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import { ArrowLeft, CheckCircle2, ChevronDown, Clock, Download, KeyRound, RefreshCw, Rocket, Webhook, XCircle } from "lucide-react";
+import { CheckCircle2, ChevronDown, Clock, Download, KeyRound, RefreshCw, Rocket, Webhook, XCircle } from "lucide-react";
+import { BackLink } from "@/components/navigation/BackLink";
 
 interface DeliveryLog {
   id: string;
@@ -274,11 +275,7 @@ export default function WebhookSubscriptionDetail() {
   return (
     <main className="container mx-auto px-4 py-8 space-y-6">
       <div className="flex items-center gap-3">
-        <Button asChild variant="ghost" size="sm">
-          <Link to="/admin/webhooks" className="flex items-center gap-1">
-            <ArrowLeft className="w-4 h-4" /> Voltar
-          </Link>
-        </Button>
+        <BackLink to="/admin/webhooks" />
       </div>
 
       <header className="flex items-start gap-3">

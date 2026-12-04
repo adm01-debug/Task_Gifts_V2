@@ -6,8 +6,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Activity, AlertTriangle, ArrowLeft, CheckCircle2, Timer, TrendingDown } from "lucide-react";
+import { Activity, AlertTriangle, CheckCircle2, Timer, TrendingDown } from "lucide-react";
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, Legend } from "recharts";
+import { BackLink } from "@/components/navigation/BackLink";
 
 interface UnstableEndpoint {
   subscription_id: string;
@@ -66,9 +67,7 @@ export default function WebhooksExecutive() {
     <div className="container mx-auto p-6 space-y-6">
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="icon" asChild>
-            <Link to="/admin/webhooks" aria-label="Voltar"><ArrowLeft className="h-4 w-4" /></Link>
-          </Button>
+          <BackLink to="/admin/webhooks" />
           <div>
             <h1 className="text-2xl font-bold flex items-center gap-2">
               <Activity className="h-6 w-6 text-primary" />

@@ -10,7 +10,8 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { ArrowLeft, Mail, CheckCircle2, Loader2, Shield } from "lucide-react";
+import { Mail, CheckCircle2, Loader2, Shield } from "lucide-react";
+import { BackLink } from "@/components/navigation/BackLink";
 import { toast } from "sonner";
 
 const forgotPasswordSchema = z.object({
@@ -97,12 +98,7 @@ export default function ForgotPassword() {
               >
                 Enviar para outro email
               </Button>
-              <Link to="/auth">
-                <Button variant="ghost" className="w-full">
-                  <ArrowLeft className="w-4 h-4 mr-2" />
-                  Voltar ao login
-                </Button>
-              </Link>
+              <BackLink to="/auth" label="login" className="w-full justify-center" />
             </div>
           </CardContent>
         </Card>
@@ -159,12 +155,7 @@ export default function ForgotPassword() {
                 )}
               </Button>
 
-              <Link to="/auth">
-                <Button variant="ghost" className="w-full">
-                  <ArrowLeft className="w-4 h-4 mr-2" />
-                  Voltar ao login
-                </Button>
-              </Link>
+              <BackLink to="/auth" label="login" className="w-full justify-center" />
             </form>
           </Form>
         </CardContent>

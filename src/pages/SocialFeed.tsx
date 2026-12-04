@@ -5,8 +5,7 @@ import { ptBR } from "date-fns/locale";
 import { useNavigate } from "react-router-dom";
  import {
    Activity,
-   ArrowLeft,
-   Calendar,
+    Calendar,
    Filter,
    Heart,
    MessageCircle,

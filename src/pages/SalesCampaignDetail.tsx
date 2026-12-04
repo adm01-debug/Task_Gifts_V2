@@ -10,7 +10,7 @@ import { Progress } from "@/components/ui/progress";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ArrowLeft, Check, X, Target, Trophy, TrendingUp, Users, Sparkles, Download } from "lucide-react";
+import { Check, X, Target, Trophy, TrendingUp, Users, Sparkles, Download } from "lucide-react";
 import { UserPlus } from "lucide-react";
 import { useRBAC } from "@/hooks/useRBAC";
 import { CampaignProgressChart } from "@/components/campaigns/CampaignProgressChart";
@@ -21,6 +21,7 @@ import { CampaignGoalBetPanel } from "@/components/campaigns/CampaignGoalBetPane
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
+import { BackLink } from "@/components/navigation/BackLink";
 
 export default function SalesCampaignDetail() {
   const { id } = useParams<{ id: string }>();
@@ -107,9 +108,7 @@ export default function SalesCampaignDetail() {
 
   return (
     <div className="container mx-auto max-w-6xl px-4 py-8 pb-24 space-y-6">
-      <Link to="/campanhas" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
-        <ArrowLeft className="h-4 w-4" /> Voltar
-      </Link>
+      <BackLink to="/campanhas" />
 
       {/* Hero */}
       <Card className="p-6 relative overflow-hidden bg-gradient-to-br from-primary/10 via-card to-accent/10 border-primary/20">

@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useBreadcrumbLabel } from "@/contexts/BreadcrumbLabelContext";
+import { BackLink } from "@/components/navigation/BackLink";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
-   ArrowLeft, BookOpen, Clock, Star, Trophy, Play, TrendingUp,
+   BookOpen, Clock, Star, Trophy, Play, TrendingUp,
   CheckCircle2, Video, FileText, HelpCircle, Layers,
   ChevronRight, Lock, Sparkles, Award, Pencil
 } from "lucide-react";
@@ -115,7 +116,6 @@ function ModuleCard({
 
 export default function TrailDetail() {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
   const { user } = useAuth();
 
   const { data: trail, isLoading: trailLoading } = useTrailWithModules(id || "");
@@ -213,7 +213,7 @@ export default function TrailDetail() {
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
           <h2 className="text-2xl font-bold mb-2">Trilha não encontrada</h2>
-          <Button onClick={() => navigate("/trails")}>Voltar às Trilhas</Button>
+          <BackLink to="/trails" label="Trilhas" />
         </div>
       </div>
     );
