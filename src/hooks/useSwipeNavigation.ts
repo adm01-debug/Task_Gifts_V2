@@ -28,9 +28,13 @@ function gestoBloqueado(alvo: EventTarget | null): boolean {
  * Ignora o gesto quando ha overlay aberto ou quando ele nasce dentro de um
  * elemento marcado com data-no-swipe-back; exige deslocamento maior e angulo
  * claramente horizontal para nao competir com a rolagem vertical.
+ *
+ * Nao navega quando nao ha historico interno: no celular, o gesto de borda do
+ * sistema (iOS, Android 13+) continua sendo o dono do caso em que a tela e a
+ * primeira da sessao — o nosso so cobre o Voltar dentro do app.
  */
 export function useSwipeNavigation(threshold = 80, edgeSize = 30) {
-  const { goBack } = useSmartBack();
+  const { goBack, canGoBack } = useSmartBack();
   const haptic = useHapticFeedback();
   const navigate = useNavigate();
   const touchStart = useRef<{ x: number; y: number; alvo: EventTarget | null } | null>(null);
@@ -63,6 +67,10 @@ export function useSwipeNavigation(threshold = 80, edgeSize = 30) {
       if (deltaY >= Math.abs(deltaX) / 2) return;
       if (gestoBloqueado(inicio.alvo) || gestoBloqueado(e.target)) return;
 
+      // Raiz (Dashboard) ou primeira tela da sessao: o gesto nativo do iOS e
+      // do Android tambem nao faz nada ali, e o nosso iria para o fallback.
+      if (!canGoBack) return;
+
       haptic.trigger("medium");
       goBack();
     };
@@ -74,5 +82,5 @@ export function useSwipeNavigation(threshold = 80, edgeSize = 30) {
       window.removeEventListener("touchstart", handleTouchStart);
       window.removeEventListener("touchend", handleTouchEnd);
     };
-  }, [navigate, threshold, edgeSize, haptic, goBack]);
+  }, [navigate, threshold, edgeSize, haptic, goBack, canGoBack]);
 }
