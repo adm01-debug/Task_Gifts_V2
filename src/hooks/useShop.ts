@@ -1,4 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { profileKeys } from "./useProfiles";
+import type { Profile } from "@/services/profilesService";
 import {
   shopService,
   type RewardCategory,
@@ -48,13 +50,30 @@ export function useUserPurchases() {
   });
 }
 
+type ResgateEmAndamento = { rewardId: string; quantity: number; precoUnitario: number; saldoAntes: number };
+
 export function usePurchaseReward() {
   const queryClient = useQueryClient();
   const { user } = useAuth();
 
   return useMutation({
+    mutationKey: ["shop", "resgate"],
     mutationFn: ({ rewardId, quantity = 1, requestId }: { rewardId: string; quantity?: number; requestId?: string }) =>
       shopService.purchaseReward(user!.id, rewardId, quantity, requestId),
+    // O saldo cai na hora: com a API lenta (2 s) o contador nao fica parado.
+    // O servidor continua sendo a fonte da verdade (onSettled invalida).
+    onMutate: async ({ rewardId, quantity = 1 }) => {
+      const chavePerfil = profileKeys.detail(user!.id);
+      await queryClient.cancelQueries({ queryKey: chavePerfil });
+      const perfil = queryClient.getQueryData<Profile>(chavePerfil);
+      const precoUnitario = queryClient
+        .getQueryData<ShopReward[]>(shopKeys.rewards())
+        ?.find((r) => r.id === rewardId)?.price_coins ?? 0;
+      if (perfil && typeof perfil.coins === "number") {
+        queryClient.setQueryData<Profile>(chavePerfil, { ...perfil, coins: perfil.coins - precoUnitario * quantity });
+      }
+      return { rewardId, quantity, precoUnitario, saldoAntes: perfil?.coins ?? 0 } satisfies ResgateEmAndamento;
+    },
     onSuccess: ({ purchase, alreadyProcessed }) => {
       queryClient.invalidateQueries({ queryKey: shopKeys.all });
       queryClient.invalidateQueries({ queryKey: ["profiles"] });
@@ -65,11 +84,26 @@ export function usePurchaseReward() {
       }
       toast.success(`🎉 Recompensa resgatada com sucesso! -${purchase.total_coins} moedas`);
     },
-    onError: (error: Error) => {
+    onError: (error: Error, _variaveis, contexto) => {
+      // Devolve o saldo debitado na hora e diz que ele voltou, para a pessoa nao
+      // ficar em duvida sobre quanto tem.
+      if (contexto && user) {
+        const chavePerfil = profileKeys.detail(user.id);
+        const perfil = queryClient.getQueryData<Profile>(chavePerfil);
+        if (perfil) {
+          queryClient.setQueryData<Profile>(chavePerfil, {
+            ...perfil,
+            coins: perfil.coins + contexto.precoUnitario * contexto.quantity,
+          });
+        }
+      }
       // Preco e estoque vem do servidor: o saldo/promocao em tela pode ter mudado.
       queryClient.invalidateQueries({ queryKey: shopKeys.rewards() });
       queryClient.invalidateQueries({ queryKey: ["profiles"] });
-      toast.error(error.message || "Erro ao resgatar recompensa");
+      const motivo = error.message || "Erro ao resgatar recompensa";
+      toast.error(`Resgate não concluído — suas moedas foram devolvidas. ${motivo}`, {
+        description: /estoque|esgotad/i.test(motivo) ? "O item aparece como esgotado na loja." : undefined,
+      });
     },
   });
 }
