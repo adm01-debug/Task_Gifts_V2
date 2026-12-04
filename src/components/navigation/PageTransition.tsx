@@ -52,8 +52,9 @@ export const PageTransition = forwardRef<HTMLDivElement, PageTransitionProps>(
     const location = useLocation();
     const primeiraRota = useRef(true);
     const semMovimento = useReducedMotion();
-    // POP = Voltar/Avancar: entra pela esquerda e e mais curta. PUSH = pagina
-    // nova: entra pela direita. A direcao diz de onde a pessoa veio.
+    // POP = Voltar/Avançar: entra pela esquerda, bem curtinho (o conteúdo já
+    // está em cache e a resposta de "Voltar" precisa parecer instantânea).
+    // PUSH = página nova: entra pela direita. A direção diz de onde veio.
     const voltando = useNavigationType() === "POP";
     const deslocamento = voltando ? -12 : 12;
 
@@ -73,13 +74,14 @@ export const PageTransition = forwardRef<HTMLDivElement, PageTransitionProps>(
           // Sem blur: animar `filter` força repaint da página inteira a cada
           // troca de rota, e o blur(0px) do estado final mantém uma camada de
           // filtro viva de graça. Opacidade e deslocamento bastam.
+          // Só entrada: sem fase de saída a rota nova aparece imediatamente
+          // (o AnimatePresence com mode="wait" custava mais 250 ms por clique).
           initial={semMovimento ? false : { opacity: 0, x: deslocamento }}
           animate={semMovimento ? undefined : { opacity: 1, x: 0 }}
-          exit={semMovimento ? undefined : { opacity: 0 }}
           transition={
             semMovimento
               ? { duration: 0 }
-              : { duration: voltando ? 0.15 : 0.2, ease: [0.23, 1, 0.32, 1] }
+              : { duration: voltando ? 0.1 : 0.15, ease: [0.23, 1, 0.32, 1] }
           }
           className={className}
           {...props}
