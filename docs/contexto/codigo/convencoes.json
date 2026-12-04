@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (189)",
+   "co-localizado (*.test) (190)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(auth): nome com hifen/apostrofo/ponto e tentativas de login pelo limite do banco (#318)",
    "fix(liga): prazo do ciclo calculado e barra da loja sem dado falso (#317)",
    "fix(loja): pedido esperando 2ª aprovação aparece no painel admin (#316)",
    "fix(nivel): curva de XP igual à do servidor e quest creditada não repete efeito (#315)",
-   "fix(migrations): ponto no servidor nao divide a versao com a migration da loja (#314)",
-   "security(loja): preço e estoque decididos só no servidor (#309)"
+   "fix(migrations): ponto no servidor nao divide a versao com a migration da loja (#314)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

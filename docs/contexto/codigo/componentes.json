@@ -5626,7 +5626,7 @@
     "PurchaseHistory"
    ],
    "export_default": null,
-   "linhas": 167,
+   "linhas": 177,
    "dominio": "components/shop",
    "hooks_locais": [
     "useUserPurchases"
@@ -7730,7 +7730,7 @@
     "Auth"
    ],
    "export_default": "Auth",
-   "linhas": 350,
+   "linhas": 353,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9009,9 +9009,10 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 281,
+   "linhas": 307,
    "dominio": "pages",
    "hooks_locais": [
+    "useActivePromotions",
     "useAuth",
     "useProfile",
     "usePurchaseReward",

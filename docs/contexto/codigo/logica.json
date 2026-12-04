@@ -427,6 +427,7 @@
    "camada": "lib",
    "exports": [
     "LoginFormData",
+    "MAX_TENTATIVAS_LOGIN",
     "SignupFormData",
     "checkPasswordLeaked",
     "displayNameSchema",
@@ -434,10 +435,11 @@
     "getPasswordStrength",
     "loginSchema",
     "passwordSchema",
-    "signupSchema"
+    "signupSchema",
+    "tentativasRestantes"
    ],
    "export_default": null,
-   "linhas": 149,
+   "linhas": 167,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -453,7 +455,7 @@
     "components",
     "pages"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d061b8deaa` · branch `main` · 2026-12-03 23:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5bc5dd2f59` · branch `main` · 2026-12-04 01:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1516,10 +1516,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   
   ```
-- **displayNameSchema** (`src/lib/authValidations.ts`, z.string, encadeia optional):
+- **displayNameSchema** (`src/lib/authValidations.ts`, z.string, encadeia optional, refine):
   ```ts
   
   ```
+  - Regras cruzadas (refine): “Nome deve conter apenas letras”
 - **loginSchema** (`src/lib/authValidations.ts`, z.object):
   ```ts
   { email: emailSchema, password: z.string().min(6, "Senha deve ter pelo menos 6 caracteres"), }
@@ -2885,6 +2886,7 @@ _nenhum item encontrado_
 | `MAX_TITLE_LENGTH` | `120` | `src/lib/auctionAdmin.ts` |
 | `MAX_DESCRIPTION_LENGTH` | `800` | `src/lib/auctionAdmin.ts` |
 | `ENDING_SOON_MS` | `24` | `src/lib/auctionAdmin.ts` |
+| `MAX_TENTATIVAS_LOGIN` | `10` | `src/lib/authValidations.ts` |
 | `LEAKED_CACHE_MAX` | `64` | `src/lib/authValidations.ts` |
 | `BINGO_SIZE` | `5` | `src/lib/bingoEngine.ts` |
 | `BINGO_FREE_POSITION` | `12` | `src/lib/bingoEngine.ts` |
@@ -3668,7 +3670,7 @@ _nenhum item encontrado_
 | Sessão expirada. Entre novamente para continuar. | `src/hooks/useSeasonalEvents.ts` |
 | ,          alertId: alert.id,         url:  | `src/hooks/useSecurityPushNotifications.ts` |
 | useTheme must be used within a ThemeProvider | `src/hooks/useTheme.tsx` |
-| … +236 linhas — lista completa em `context.json` | |
+| … +235 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3738,7 +3740,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2346 testes em 194 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2352 testes em 195 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3877,6 +3879,7 @@ _nenhum item encontrado_
 | `src/test/notificationPrefsCrossModule.simulation.test.ts` | 6 | preferencias compartilhadas entre modulos · nao perde tipos de outros modulos em 400 sequencias aleatorias · preserva a prioridade do modulo executivo apos escritas de outros modulos · silenciar push em lote nos jogos nao altera campanhas nem executivo … |
 | `src/test/predictionOddsHistory.simulation.test.ts` | 6 | histórico de cotações — simulação massiva · preserva conservação do pote, normalização e coerência dos multiplicadores · é determinístico e imune à ordem de chegada das linhas · descarta linhas órfãs sem corromper a série … |
 | `src/test/redirecionamentoSeguro.test.ts` | 6 | destino seguro do ?redirect= · aceita caminho interno, com query e hash · recusa URL absoluta e protocol-relative · recusa esquema perigoso e barra invertida … |
+| `src/test/regraDeNomeELimiteDeLogin.test.ts` | 6 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
 | `src/test/rpcAccess.test.ts` | 6 | anon deve receber 42501 ao chamar ${fn} · anon deve receber erro ao chamar get_leaderboard_api · anon deve receber erro ao chamar get_user_stats_api · anon deve receber erro ao chamar get_2fa_status de outro usuário … |
 | `src/test/savedFiltersService.test.ts` | 6 | savedFiltersService · salva usando o usuario da sessao e conflito unico por usuario+entidade+nome · recusa salvar sem sessao · ao tornar padrao, faz uma unica escrita — o gatilho do banco desmarca o anterior … |
 | `src/test/shopPurchaseRpc.test.ts` | 6 | compra da loja · usa a RPC transacional e manda só recompensa e quantidade · sem a RPC no banco, a compra falha em vez de cair no caminho inseguro · erro de negócio da RPC vira mensagem em português … |
@@ -4036,6 +4039,7 @@ _nenhum item encontrado_
 | Sem dado (consulta falhou) nao pode aparecer como zero. | `src/components/security/PushOutboxHealthPanel.tsx` |
 | A validação usa exclusivamente o motor puro `validateSlaDraft`, já coberto por simulação. | `src/components/security/SlaTargetEditor.tsx` |
 | * Quando verdadeiro, a lista fica somente leitura (após enviar). */ | `src/components/sequence/SequenceStepList.tsx` |
+| registro é lido por tipo e um valor novo não pode virar "undefined.label". | `src/components/shop/PurchaseHistory.tsx` |
 | Triagem: o filtro afeta apenas a exibição; a exportação segue completa | `src/components/wager/WagerIntegrityCard.tsx` |
 | * Persiste orçamento e participantes esperados (somente admin). */ | `src/components/wager/WagerMonthlyExposureCard.tsx` |
 | equipes são buscadas apenas das campanhas visíveis, evitando payload inútil. | `src/hooks/useCampaignTeamsDashboard.ts` |
@@ -4055,6 +4059,7 @@ _nenhum item encontrado_
 | - cada participante recebe no máximo UMA notificação; | `src/lib/auctionAdmin.ts` |
 | - preferências desligadas suprimem a notificação, nunca o estorno; | `src/lib/auctionAdmin.ts` |
 | Password strength validation | `src/lib/authValidations.ts` |
+| Limite de tentativas de login: espelha check_login_lockout | `src/lib/authValidations.ts` |
 | * Espelha `sync_bingo_card`: credita apenas as linhas novas | `src/lib/bingoEngine.ts` |
 | * Invariantes de negócio (replicados na RPC `resolve_board_challenge`): | `src/lib/boardChallenge.ts` |
 | - a seção "Prioridades" repete apenas o subconjunto já classificado pelo | `src/lib/boardStatsPdf.ts` |
@@ -4291,6 +4296,4 @@ _nenhum item encontrado_
 | Testes Deno dos helpers de validação (formato único 422). Rodam no CI pelo workflow deno.yml | `supabase/functions/_shared/validation_test.ts` |
 | usa somente WebCrypto. | `supabase/functions/_shared/webauthn.ts` |
 | * Restrição adicional de origem; vazio significa "apenas o rpId manda". */ | `supabase/functions/_shared/webauthn.ts` |
-| webhook é aceito sem nenhuma autenticação. Validação de autenticidade nunca | `supabase/functions/_shared/webhookSecurity.ts` |
-| Indisponibilidade do controle não deve derrubar o webhook: seguimos | `supabase/functions/_shared/webhookSecurity.ts` |
-| … +34 linhas — lista completa em `context.json` | |
+| … +36 linhas — lista completa em `context.json` | |

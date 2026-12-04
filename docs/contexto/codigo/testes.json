@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 209,
+ "total": 210,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 200
+  "unit": 201
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 189
+   "arquivos": 190
   },
   {
    "padrao": "outro",
@@ -1346,6 +1346,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/test/regraDeNomeELimiteDeLogin.test.ts",
+   "tipo": "unit",
+   "linhas": 31,
+   "testa": [
+    "src/lib/authValidations.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/test/rls.test.ts",
    "tipo": "unit",
    "linhas": 63,
@@ -2005,6 +2014,7 @@
   "src/integrations/supabase/client.ts": 11,
   "src/lib/auctionAdmin.ts": 3,
   "src/lib/auctionEngine.ts": 1,
+  "src/lib/authValidations.ts": 1,
   "src/lib/bingoEngine.ts": 1,
   "src/lib/boardChallenge.ts": 1,
   "src/lib/boardStats.ts": 3,

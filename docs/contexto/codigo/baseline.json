@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d061b8deaaf43b3eee934f39e6223f2223826391",
+  "commit": "5bc5dd2f594799d64b49692728315fa7d29b8a41",
   "branch": "main",
-  "data_commit": "2026-12-03T20:26:33-03:00",
+  "data_commit": "2026-12-03T22:09:14-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "5bc5dd2",
+    "data": "2026-12-03",
+    "assunto": "fix(auth): nome com hifen/apostrofo/ponto e tentativas de login pelo limite do banco (#318)"
+   },
    {
     "sha": "d061b8d",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "a17e7b8",
     "data": "2026-12-02",
     "assunto": "perf: índice de busca estável, mobile sem salto de layout e rota sem blur (#294)"
-   },
-   {
-    "sha": "925f108",
-    "data": "2026-12-02",
-    "assunto": "fix(mobile): tabela, abas, toast e sheet que estouram a tela do celular (#293)"
    }
   ],
-  "arquivos_mudados_7d": 258,
+  "arquivos_mudados_7d": 260,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -258,6 +258,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/pages/Auth.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/services/shopService.ts",
     "mudancas": 9
    },
@@ -275,10 +279,6 @@
    },
    {
     "arquivo": "scripts/db-audit/migration-baseline.json",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/pages/Auth.tsx",
     "mudancas": 8
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 272
+    "commits": 273
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1698,
-  "arquivos_codigo": 1247,
-  "linhas_codigo": 244535,
+  "arquivos_total": 1699,
+  "arquivos_codigo": 1248,
+  "linhas_codigo": 244623,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 327,
   "cron_jobs": 41,
-  "testes": 209,
+  "testes": 210,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 61
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 474,
-   "linhas": 81568
+   "linhas": 81578
   },
   "src/constants": {
    "arquivos": 1,
@@ -420,7 +420,7 @@
   },
   "src/lib": {
    "arquivos": 114,
-   "linhas": 22647
+   "linhas": 22665
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25127
+   "linhas": 25156
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 170,
-   "linhas": 27418
+   "arquivos": 171,
+   "linhas": 27449
   },
   "src/tests": {
    "arquivos": 17,

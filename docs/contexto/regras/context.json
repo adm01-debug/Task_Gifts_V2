@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d061b8deaaf43b3eee934f39e6223f2223826391",
+  "sha": "5bc5dd2f594799d64b49692728315fa7d29b8a41",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-03 23:29 UTC",
-  "files_total": 1708,
-  "code_files": 1592,
-  "code_lines": 291279
+  "generated_at": "2026-12-04 01:28 UTC",
+  "files_total": 1709,
+  "code_files": 1593,
+  "code_lines": 291367
  },
  "version": "1.3.2",
- "facts_hash": "64c55c05a76843a4",
+ "facts_hash": "a39889f3e421a871",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,7 +201,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 623,
+   ".ts": 624,
    ".tsx": 596,
    ".sql": 339,
    ".mjs": 25,
@@ -55055,7 +55055,7 @@
   {
    "module": "src/components",
    "files": 474,
-   "lines": 81568,
+   "lines": 81578,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55496,7 +55496,7 @@
   {
    "module": "src/lib",
    "files": 114,
-   "lines": 22647,
+   "lines": 22665,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -55506,7 +55506,7 @@
    "exports": [
     "auctionAdmin.ts: AuctionAdminStatus, AuctionDraft, IssueLevel, DraftIssue, MIN_WINDOW_MS, MAX_WINDOW_MS",
     "auctionEngine.ts: EngineBid, EngineAuction, minNextBid, escrowDelta, BidRejection, BidOutcome",
-    "authValidations.ts: passwordSchema, emailSchema, displayNameSchema, loginSchema, signupSchema, LoginFormData",
+    "authValidations.ts: passwordSchema, emailSchema, displayNameSchema, MAX_TENTATIVAS_LOGIN, tentativasRestantes, loginSchema",
     "bingoEngine.ts: BINGO_SIZE, BINGO_CELLS, BINGO_FREE_POSITION, BINGO_TOTAL_LINES, BingoCell, BingoRewardRules",
     "boardChallenge.ts: BOARD_CHALLENGE_MAX_ATTEMPTS, BoardChallengeInput, BoardChallengeOutcome, challengeRewardFactor, resolveChallenge, buildChallengeDedupeKey",
     "boardStats.ts: BoardChallengeStatRow, ChallengeDifficulty, ChallengeFlag, AnalyzedChallenge, BoardChallengeReport, MIN_SAMPLE_FOR_CALIBRATION",
@@ -55651,7 +55651,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25127,
+   "lines": 25156,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56214,8 +56214,8 @@
   },
   {
    "module": "src/test",
-   "files": 170,
-   "lines": 27418,
+   "files": 171,
+   "lines": 27449,
    "tables": [
     "kudos",
     "profiles"
@@ -61248,9 +61248,12 @@
     "name": "displayNameSchema",
     "kind": "string",
     "body": "",
-    "refines": [],
+    "refines": [
+     "Nome deve conter apenas letras"
+    ],
     "chain": [
-     "optional"
+     "optional",
+     "refine"
     ]
    },
    {
@@ -64546,10 +64549,6 @@
    },
    {
     "file": "src/pages/Auth.tsx",
-    "msg": "Credenciais incorretas. ${5 - lr.failed_attempts} tentativa(s)."
-   },
-   {
-    "file": "src/pages/Auth.tsx",
     "msg": "Email ou senha incorretos"
    },
    {
@@ -65825,6 +65824,10 @@
     "text": "* Quando verdadeiro, a lista fica somente leitura (após enviar). */"
    },
    {
+    "file": "src/components/shop/PurchaseHistory.tsx",
+    "text": "registro é lido por tipo e um valor novo não pode virar \"undefined.label\"."
+   },
+   {
     "file": "src/components/wager/WagerIntegrityCard.tsx",
     "text": "Triagem: o filtro afeta apenas a exibição; a exportação segue completa"
    },
@@ -65899,6 +65902,10 @@
    {
     "file": "src/lib/authValidations.ts",
     "text": "Password strength validation"
+   },
+   {
+    "file": "src/lib/authValidations.ts",
+    "text": "Limite de tentativas de login: espelha check_login_lockout"
    },
    {
     "file": "src/lib/bingoEngine.ts",
@@ -77956,6 +77963,11 @@
     "file": "src/lib/auctionAdmin.ts",
     "name": "ENDING_SOON_MS",
     "value": "24"
+   },
+   {
+    "file": "src/lib/authValidations.ts",
+    "name": "MAX_TENTATIVAS_LOGIN",
+    "value": "10"
    },
    {
     "file": "src/lib/authValidations.ts",
@@ -95005,6 +95017,30 @@
    {
     "file": "src/test/reducedMotion.test.ts",
     "name": "a barra inferior mobile é montada num lugar só"
+   },
+   {
+    "file": "src/test/regraDeNomeELimiteDeLogin.test.ts",
+    "name": "nome de cadastro aceita nomes brasileiros reais"
+   },
+   {
+    "file": "src/test/regraDeNomeELimiteDeLogin.test.ts",
+    "name": "aceita %s"
+   },
+   {
+    "file": "src/test/regraDeNomeELimiteDeLogin.test.ts",
+    "name": "recusa %s"
+   },
+   {
+    "file": "src/test/regraDeNomeELimiteDeLogin.test.ts",
+    "name": "tentativas restantes do login"
+   },
+   {
+    "file": "src/test/regraDeNomeELimiteDeLogin.test.ts",
+    "name": "usa o limite do banco e nunca mostra número negativo"
+   },
+   {
+    "file": "src/test/regraDeNomeELimiteDeLogin.test.ts",
+    "name": "sem estado do banco não inventa contagem"
    },
    {
     "file": "src/test/rls.test.ts",
@@ -138434,9 +138470,12 @@
   },
   "src/components/shop/PurchaseHistory.tsx": {
    "path": "src/components/shop/PurchaseHistory.tsx",
-   "lines": 167,
+   "lines": 177,
    "exports": [
     "function PurchaseHistory"
+   ],
+   "rule_comments": [
+    "registro é lido por tipo e um valor novo não pode virar \"undefined.label\"."
    ],
    "percents": [
     "transition={{ delay: index * 0.05 }}"
@@ -143503,11 +143542,13 @@
   },
   "src/lib/authValidations.ts": {
    "path": "src/lib/authValidations.ts",
-   "lines": 149,
+   "lines": 167,
    "exports": [
     "const passwordSchema",
     "const emailSchema",
     "const displayNameSchema",
+    "const MAX_TENTATIVAS_LOGIN",
+    "function tentativasRestantes",
     "const loginSchema",
     "const signupSchema",
     "type LoginFormData",
@@ -143537,9 +143578,12 @@
      "name": "displayNameSchema",
      "kind": "string",
      "body": "",
-     "refines": [],
+     "refines": [
+      "Nome deve conter apenas letras"
+     ],
      "chain": [
-      "optional"
+      "optional",
+      "refine"
      ]
     },
     {
@@ -143559,12 +143603,17 @@
    ],
    "params": [
     {
+     "name": "MAX_TENTATIVAS_LOGIN",
+     "value": "10"
+    },
+    {
      "name": "LEAKED_CACHE_MAX",
      "value": "64"
     }
    ],
    "rule_comments": [
-    "Password strength validation"
+    "Password strength validation",
+    "Limite de tentativas de login: espelha check_login_lockout"
    ],
    "temporal": [
     "const timeoutId = setTimeout(() => controller.abort(), 4000);"
@@ -148589,7 +148638,7 @@
   },
   "src/pages/Auth.tsx": {
    "path": "src/pages/Auth.tsx",
-   "lines": 350,
+   "lines": 353,
    "exports": [
     "default Auth"
    ],
@@ -148601,7 +148650,6 @@
     "Algo deu errado. Tente novamente.",
     "Conta bloqueada por ${Math.ceil(lr.remaining_seconds / 60)} min.",
     "Conta bloqueada. Tente em ${Math.ceil(lockoutStatus.remaining_seconds / 60)} min.",
-    "Credenciais incorretas. ${5 - lr.failed_attempts} tentativa(s).",
     "Email ou senha incorretos",
     "Erro ao fazer login com Google",
     "Erro ao finalizar login",
@@ -150461,7 +150509,7 @@
   },
   "src/pages/Shop.tsx": {
    "path": "src/pages/Shop.tsx",
-   "lines": 281,
+   "lines": 307,
    "exports": [
     "function Shop"
    ],
@@ -162017,6 +162065,19 @@
     "a barra inferior mobile é montada num lugar só"
    ]
   },
+  "src/test/regraDeNomeELimiteDeLogin.test.ts": {
+   "path": "src/test/regraDeNomeELimiteDeLogin.test.ts",
+   "lines": 31,
+   "is_test": true,
+   "tests": [
+    "nome de cadastro aceita nomes brasileiros reais",
+    "aceita %s",
+    "recusa %s",
+    "tentativas restantes do login",
+    "usa o limite do banco e nunca mostra número negativo",
+    "sem estado do banco não inventa contagem"
+   ]
+  },
   "src/test/rls.test.ts": {
    "path": "src/test/rls.test.ts",
    "lines": 63,
@@ -168427,10 +168488,23 @@
   }
  },
  "git": {
-  "sha": "d061b8deaaf43b3eee934f39e6223f2223826391",
+  "sha": "5bc5dd2f594799d64b49692728315fa7d29b8a41",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "5bc5dd2",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(auth): nome com hifen/apostrofo/ponto e tentativas de login pelo limite do banco (#318)",
+    "files": [
+     "src/components/shop/PurchaseHistory.tsx",
+     "src/lib/authValidations.ts",
+     "src/pages/Auth.tsx",
+     "src/pages/Shop.tsx",
+     "src/test/regraDeNomeELimiteDeLogin.test.ts"
+    ]
+   },
    {
     "sha": "d061b8d",
     "date": "2026-12-03",
@@ -168757,26 +168831,19 @@
     "files": [
      "supabase/migrations/20261232030000_progresso_de_trilha_no_servidor.sql"
     ]
-   },
-   {
-    "sha": "b19293f",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "ci(e2e): rodar o build no CI e o E2E contra o bundle de produção (#288)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "playwright.config.ts",
-     "test-results/.last-run.json"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/pages/Shop.tsx",
+    3
+   ],
    [
     "src/services/shopService.ts",
     3
    ],
    [
-    "src/pages/Shop.tsx",
+    "src/pages/Auth.tsx",
     2
    ],
    [
@@ -168808,16 +168875,24 @@
     2
    ],
    [
-    ".github/workflows/ci.yml",
-    2
-   ],
-   [
     "src/lib/redirecionamentoSeguro.ts",
     2
    ],
    [
     "src/App.tsx",
     2
+   ],
+   [
+    "src/components/shop/PurchaseHistory.tsx",
+    1
+   ],
+   [
+    "src/lib/authValidations.ts",
+    1
+   ],
+   [
+    "src/test/regraDeNomeELimiteDeLogin.test.ts",
+    1
    ],
    [
     "src/components/LeagueCard.tsx",
@@ -168837,18 +168912,6 @@
    ],
    [
     "src/test/semanaLiga.test.ts",
-    1
-   ],
-   [
-    "src/components/shop-admin/PurchasesManager.tsx",
-    1
-   ],
-   [
-    "src/components/MobileDrawer.tsx",
-    1
-   ],
-   [
-    "src/components/manager/ManagerComponents.tsx",
     1
    ]
   ]
