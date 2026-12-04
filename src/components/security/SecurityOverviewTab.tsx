@@ -31,7 +31,7 @@ export function SecurityOverviewTab({
     <>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card className="lg:col-span-1">
-          <CardHeader><CardTitle className="flex items-center gap-2"><ShieldCheck className="w-5 h-5 text-primary" />Pontuação de Segurança</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="flex items-center gap-2"><ShieldCheck className="w-5 h-5 text-primary" />Pontuação de segurança</CardTitle></CardHeader>
           <CardContent className="flex flex-col items-center justify-center space-y-4">
             <div className="relative w-32 h-32">
               <svg className="w-32 h-32 transform -rotate-90">
@@ -48,7 +48,7 @@ export function SecurityOverviewTab({
         </Card>
 
         <Card className="lg:col-span-2">
-          <CardHeader><CardTitle>Status de Segurança</CardTitle><CardDescription>Resumo das configurações de proteção</CardDescription></CardHeader>
+          <CardHeader><CardTitle>Status de segurança</CardTitle><CardDescription>Resumo das configurações de proteção</CardDescription></CardHeader>
           <CardContent>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="p-4 rounded-lg border bg-card">
@@ -63,7 +63,7 @@ export function SecurityOverviewTab({
               </div>
               <div className="p-4 rounded-lg border bg-card">
                 <div className="flex items-center gap-2 mb-2"><div className="p-2 rounded-full bg-purple-500/10"><Users className="w-4 h-4 text-purple-500" /></div></div>
-                <p className="text-sm font-medium">Sessões Ativas</p>
+                <p className="text-sm font-medium">Sessões ativas</p>
                 <p className="text-xs text-muted-foreground">{statsLoading ? <Skeleton className="h-4 w-16" /> : `${stats?.active_sessions || 0} online`}</p>
               </div>
               <div className="p-4 rounded-lg border bg-card">
@@ -77,7 +77,7 @@ export function SecurityOverviewTab({
       </div>
 
       <Card>
-        <CardHeader><CardTitle className="flex items-center gap-2"><TrendingUp className="w-5 h-5 text-primary" />Recomendações de Segurança</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="flex items-center gap-2"><TrendingUp className="w-5 h-5 text-primary" />Recomendações de segurança</CardTitle></CardHeader>
         <CardContent>
           <div className="space-y-3">
             {!hasPasskeys && (
@@ -105,7 +105,7 @@ export function SecurityOverviewTab({
               <div className="flex items-center gap-3 p-3 rounded-lg bg-red-500/10 border border-red-500/20">
                 <AlertTriangle className="w-5 h-5 text-red-500" />
                 <div className="flex-1"><p className="text-sm font-medium">Alertas de segurança pendentes</p><p className="text-xs text-muted-foreground">Você tem {stats.unresolved_alerts} alerta(s) que precisam de atenção</p></div>
-                <Button size="sm" variant="outline" onClick={() => setActiveTab("alerts")}>Ver Alertas</Button>
+                <Button size="sm" variant="outline" onClick={() => setActiveTab("alerts")}>Ver alertas</Button>
               </div>
             )}
             {is2FAEnabled && hasPasskeys && (!devices || devices.filter(d => !d.is_trusted).length === 0) && !stats?.unresolved_alerts && (
@@ -120,7 +120,7 @@ export function SecurityOverviewTab({
 
       {deviceAlerts && deviceAlerts.length > 0 && (
         <Card>
-          <CardHeader><CardTitle className="flex items-center gap-2"><Fingerprint className="w-5 h-5 text-primary" />Acessos Recentes de Novos Dispositivos</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="flex items-center gap-2"><Fingerprint className="w-5 h-5 text-primary" />Acessos recentes de novos dispositivos</CardTitle></CardHeader>
           <CardContent>
             <div className="space-y-3">
               {deviceAlerts.map((alert) => (
@@ -141,10 +141,10 @@ export function SecurityOverviewTab({
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
         {[
           { label: "Violações Rate Limit", value: stats?.rate_limit_violations, icon: <div className="p-3 bg-orange-500/10 rounded-full"><AlertTriangle className="w-6 h-6 text-orange-500" /></div>, sub: "Últimas 24h" },
-          { label: "IPs Bloqueados", value: stats?.blocked_ips, icon: <div className="p-3 bg-red-500/10 rounded-full"><AlertTriangle className="w-6 h-6 text-red-500" /></div>, sub: "Ativos agora" },
-          { label: "Logins Falhados", value: stats?.failed_logins, icon: <div className="p-3 bg-yellow-500/10 rounded-full"><ShieldAlert className="w-6 h-6 text-yellow-500" /></div>, sub: "Últimas 24h" },
-          { label: "Sessões Ativas", value: stats?.active_sessions, icon: <div className="p-3 bg-green-500/10 rounded-full"><Users className="w-6 h-6 text-green-500" /></div>, sub: "Usuários online" },
-          { label: "Alertas Pendentes", value: stats?.unresolved_alerts, icon: <div className="p-3 bg-purple-500/10 rounded-full"><AlertTriangle className="w-6 h-6 text-purple-500" /></div>, sub: "Não resolvidos" },
+          { label: "IPs bloqueados", value: stats?.blocked_ips, icon: <div className="p-3 bg-red-500/10 rounded-full"><AlertTriangle className="w-6 h-6 text-red-500" /></div>, sub: "Ativos agora" },
+          { label: "Logins falhados", value: stats?.failed_logins, icon: <div className="p-3 bg-yellow-500/10 rounded-full"><ShieldAlert className="w-6 h-6 text-yellow-500" /></div>, sub: "Últimas 24h" },
+          { label: "Sessões ativas", value: stats?.active_sessions, icon: <div className="p-3 bg-green-500/10 rounded-full"><Users className="w-6 h-6 text-green-500" /></div>, sub: "Usuários online" },
+          { label: "Alertas pendentes", value: stats?.unresolved_alerts, icon: <div className="p-3 bg-purple-500/10 rounded-full"><AlertTriangle className="w-6 h-6 text-purple-500" /></div>, sub: "Não resolvidos" },
         ].map((item) => (
           <Card key={item.label}>
             <CardContent className="pt-6">

@@ -98,7 +98,7 @@ export default function RateLimitDashboard() {
   return (
     <RequireAdmin showAccessDenied>
     <PageShell
-      title="Central de Segurança"
+      title="Central de segurança"
       subtitle="Monitoramento de rate limiting e IPs bloqueados"
       icon={<Lock className="h-6 w-6" />}
       backFallback="/admin"
@@ -149,7 +149,7 @@ export default function RateLimitDashboard() {
               <CardContent className="pt-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-muted-foreground">IPs Bloqueados</p>
+                    <p className="text-sm text-muted-foreground">IPs bloqueados</p>
                     <p className="text-2xl font-bold">
                       {statsLoading ? <Skeleton className="h-8 w-16" /> : stats?.blocked_ips || 0}
                     </p>
@@ -166,7 +166,7 @@ export default function RateLimitDashboard() {
               <CardContent className="pt-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-muted-foreground">Logins Falhados</p>
+                    <p className="text-sm text-muted-foreground">Logins falhados</p>
                     <p className="text-2xl font-bold">
                       {statsLoading ? <Skeleton className="h-8 w-16" /> : stats?.failed_logins || 0}
                     </p>
@@ -183,7 +183,7 @@ export default function RateLimitDashboard() {
               <CardContent className="pt-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-muted-foreground">Sessões Ativas</p>
+                    <p className="text-sm text-muted-foreground">Sessões ativas</p>
                     <p className="text-2xl font-bold">
                       {statsLoading ? <Skeleton className="h-8 w-16" /> : stats?.active_sessions || 0}
                     </p>
@@ -200,7 +200,7 @@ export default function RateLimitDashboard() {
               <CardContent className="pt-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-muted-foreground">Alertas Pendentes</p>
+                    <p className="text-sm text-muted-foreground">Alertas pendentes</p>
                     <p className="text-2xl font-bold">
                       {statsLoading ? <Skeleton className="h-8 w-16" /> : stats?.unresolved_alerts || 0}
                     </p>
@@ -220,7 +220,7 @@ export default function RateLimitDashboard() {
               <CardHeader>
                 <CardTitle className="text-lg flex items-center gap-2">
                   <Ban className="w-5 h-5 text-red-500" />
-                  Top IPs Bloqueados
+                  Top iPs bloqueados
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -255,11 +255,11 @@ export default function RateLimitDashboard() {
               </TabsTrigger>
               <TabsTrigger value="blocked" className="flex items-center gap-2">
                 <Ban className="w-4 h-4" />
-                IPs Bloqueados
+                IPs bloqueados
               </TabsTrigger>
               <TabsTrigger value="attempts" className="flex items-center gap-2">
                 <ShieldAlert className="w-4 h-4" />
-                Tentativas Login
+                Tentativas login
               </TabsTrigger>
               <TabsTrigger value="sessions" className="flex items-center gap-2">
                 <Users className="w-4 h-4" />

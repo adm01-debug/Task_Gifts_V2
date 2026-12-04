@@ -104,7 +104,7 @@ export function IpAccessGuard({ children }: IpAccessGuardProps) {
               <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-destructive/10 flex items-center justify-center">
                 <ShieldX className="w-8 h-8 text-destructive" />
               </div>
-              <CardTitle className="text-destructive">Acesso Negado</CardTitle>
+              <CardTitle className="text-destructive">Acesso negado</CardTitle>
               <CardDescription>
                 Seu endereço IP não está autorizado
               </CardDescription>

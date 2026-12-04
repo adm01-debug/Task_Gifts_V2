@@ -138,7 +138,7 @@ export const ProfileCard: StoryObj = {
           <div className="flex justify-around pt-2">
             <div className="text-center">
               <p className="text-2xl font-bold text-xp">12.5K</p>
-              <p className="text-xs text-muted-foreground">XP Total</p>
+              <p className="text-xs text-muted-foreground">XP total</p>
             </div>
             <div className="text-center">
               <p className="text-2xl font-bold text-coins">850</p>

@@ -305,7 +305,7 @@ export const attendanceService = {
       if (streakMilestoneReached) {
         await notificationsService.create({
           user_id: userId,
-          title: '🔥 Streak de Pontualidade!',
+          title: '🔥 Streak de pontualidade!',
           message: `Incrível! Você atingiu ${newStreak} dias consecutivos de pontualidade!`,
           type: 'achievement',
           data: { streak: newStreak, xp_earned: xpEarned }

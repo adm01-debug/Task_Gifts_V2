@@ -41,7 +41,7 @@ const getReadinessLabel = (readiness: string) => {
     case "ready_now": return "Pronto Agora";
     case "ready_1_year": return "1 Ano";
     case "ready_2_years": return "2 Anos";
-    default: return "Em Desenvolvimento";
+    default: return "Em desenvolvimento";
   }
 };
 
@@ -68,10 +68,10 @@ export function SuccessionPanel() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {[
-          { label: "Posições Críticas", value: healthData?.criticalPositions || 0, icon: Briefcase, color: "primary" },
+          { label: "Posições críticas", value: healthData?.criticalPositions || 0, icon: Briefcase, color: "primary" },
           { label: "Cobertas", value: healthData?.coveredPositions || 0, icon: Shield, color: "green-500" },
           { label: "Descobertas", value: uncoveredPositions, icon: AlertTriangle, color: "red-500" },
-          { label: "Bench Strength", value: `${healthData?.benchStrength || 0}%`, icon: TrendingUp, color: "blue-500" },
+          { label: "Bench strength", value: `${healthData?.benchStrength || 0}%`, icon: TrendingUp, color: "blue-500" },
         ].map((stat) => (
           <Card key={stat.label} className={`bg-gradient-to-br from-${stat.color}/10 to-${stat.color}/5`}>
             <CardContent className="p-4">
@@ -91,7 +91,7 @@ export function SuccessionPanel() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2"><Crown className="h-5 w-5 text-primary" />Posições Críticas e Planos de Sucessão</CardTitle>
+          <CardTitle className="flex items-center gap-2"><Crown className="h-5 w-5 text-primary" />Posições críticas e planos de sucessão</CardTitle>
         </CardHeader>
         <CardContent>
           <Tabs defaultValue="all">
@@ -116,7 +116,7 @@ export function SuccessionPanel() {
       <Dialog open={isDialogOpen} onOpenChange={handleCloseDialog}>
         <DialogContent className="max-w-4xl">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2"><Target className="h-5 w-5 text-primary" />Plano de Sucessão</DialogTitle>
+            <DialogTitle className="flex items-center gap-2"><Target className="h-5 w-5 text-primary" />Plano de sucessão</DialogTitle>
           </DialogHeader>
           {loadingPlan ? (
             <div className="space-y-4 p-4"><Skeleton className="h-20 w-full" /><Skeleton className="h-40 w-full" /></div>

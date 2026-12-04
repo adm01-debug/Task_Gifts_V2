@@ -221,13 +221,13 @@ export default function ErrorBudget() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <BudgetCard
-                title="Webhooks"
+                title="Integrações"
                 icon={<Webhook className="w-4 h-4 text-primary" />}
                 slo={data.webhook_slo_pct}
                 block={data.webhooks}
               />
               <BudgetCard
-                title="API Externa"
+                title="API externa"
                 icon={<Zap className="w-4 h-4 text-primary" />}
                 slo={data.api_slo_pct}
                 block={data.external_api}
@@ -250,7 +250,7 @@ export default function ErrorBudget() {
                         <Legend wrapperStyle={{ fontSize: 11 }} />
                         <ReferenceLine y={0} stroke="hsl(var(--border))" />
                         <Area type="monotone" dataKey="webhook_fail" name="Webhooks (falhas)" stroke="hsl(var(--destructive))" fill="hsl(var(--destructive) / 0.25)" strokeWidth={2} />
-                        <Area type="monotone" dataKey="api_fail" name="API Externa (falhas)" stroke="hsl(var(--primary))" fill="hsl(var(--primary) / 0.20)" strokeWidth={2} />
+                        <Area type="monotone" dataKey="api_fail" name="API externa (falhas)" stroke="hsl(var(--primary))" fill="hsl(var(--primary) / 0.20)" strokeWidth={2} />
                       </AreaChart>
                     </ResponsiveContainer>
                   </div>

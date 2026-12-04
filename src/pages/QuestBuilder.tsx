@@ -198,7 +198,7 @@ export default function QuestBuilder() {
 
   if (editId && isLoadingQuest) {
     return (
-      <PageShell title="Editar Quest" backFallback="/manager">
+      <PageShell title="Editar quest" backFallback="/manager">
         <div className="flex items-center justify-center gap-2 py-24 text-muted-foreground">
           <Spinner className="h-5 w-5" />
           <span>Carregando quest...</span>
@@ -209,7 +209,7 @@ export default function QuestBuilder() {
 
   if (loadFailed) {
     return (
-      <PageShell title="Editar Quest" backFallback="/manager">
+      <PageShell title="Editar quest" backFallback="/manager">
         <div className="mx-auto max-w-lg px-4 py-16 text-center">
           <AlertTriangle className="mx-auto mb-4 h-10 w-10 text-destructive" />
           <h1 className="text-xl font-semibold">Quest n\u00e3o encontrada</h1>
@@ -222,7 +222,7 @@ export default function QuestBuilder() {
     );
   }
 
-  const pageTitle = isEditing ? "Editar Quest" : "Criar Nova Quest";
+  const pageTitle = isEditing ? "Editar quest" : "Criar Nova quest";
 
   return (
     <PageShell title={pageTitle} subtitle="Monte uma trilha de aprendizado para sua equipe" backFallback="/manager">
@@ -250,7 +250,7 @@ export default function QuestBuilder() {
           <AnimatePresence>
             {showPreview && (
               <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="lg:sticky lg:top-24 lg:self-start">
-                <div className="mb-4 flex items-center gap-2"><Eye className="h-5 w-5 text-muted-foreground" /><h2 className="font-semibold text-foreground">Preview da Quest</h2></div>
+                <div className="mb-4 flex items-center gap-2"><Eye className="h-5 w-5 text-muted-foreground" /><h2 className="font-semibold text-foreground">Preview da quest</h2></div>
                 <QuestPreview title={title} description={description} icon={icon} difficulty={difficulty} xpReward={xpReward} coinReward={coinReward} deadlineDays={hasDeadline ? deadlineDays : null} maxParticipants={hasMaxParticipants ? maxParticipants : null} tags={tags} steps={steps} />
               </motion.div>
             )}

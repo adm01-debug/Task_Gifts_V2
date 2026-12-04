@@ -186,7 +186,7 @@ export default function Runbook() {
   if (!rb) {
     return (
       <div className="container mx-auto p-6 max-w-3xl">
-        <BackLink to="/admin/security-runbook" label="Security Runbook" />
+        <BackLink to="/admin/security-runbook" label="Security runbook" />
         <Card className="mt-4">
           <CardContent className="p-8 text-center space-y-3">
             <BookOpen className="w-10 h-10 mx-auto text-muted-foreground" />

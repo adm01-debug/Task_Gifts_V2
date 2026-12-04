@@ -211,7 +211,7 @@ export const gamifiedToast = {
     triggerHaptic("light");
     toast.custom(() => (
       <ToastContent
-        title={`+${amount} XP Ganhos!`}
+        title={`+${amount} XP ganhos!`}
         description={description || "Continue assim!"}
         type="xp"
         amount={amount}

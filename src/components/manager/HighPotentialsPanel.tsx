@@ -46,7 +46,7 @@ export function HighPotentialsPanel({ initialDepartmentId }: HighPotentialsPanel
   const getRiskBadge = (risk: 'low' | 'medium' | 'high') => {
     switch (risk) {
       case 'high':
-        return <Badge variant="destructive" className="gap-1"><AlertTriangle className="h-3 w-3" />Alto Risco</Badge>;
+        return <Badge variant="destructive" className="gap-1"><AlertTriangle className="h-3 w-3" />Alto risco</Badge>;
       case 'medium':
         return <Badge variant="secondary" className="bg-amber-500/10 text-amber-600 border-amber-500/30 gap-1"><Shield className="h-3 w-3" />Médio</Badge>;
       case 'low':
@@ -136,7 +136,7 @@ export function HighPotentialsPanel({ initialDepartmentId }: HighPotentialsPanel
               {/* Strengths */}
               {hipo.strengths.length > 0 && (
                 <div>
-                  <p className="text-xs font-medium text-muted-foreground mb-2">Pontos Fortes</p>
+                  <p className="text-xs font-medium text-muted-foreground mb-2">Pontos fortes</p>
                   <div className="flex flex-wrap gap-1">
                     {hipo.strengths.map((strength, idx) => (
                       <Badge key={idx} variant="outline" className="text-xs">
@@ -151,7 +151,7 @@ export function HighPotentialsPanel({ initialDepartmentId }: HighPotentialsPanel
               {/* Ready For */}
               {hipo.readyFor.length > 0 && (
                 <div>
-                  <p className="text-xs font-medium text-muted-foreground mb-2">Pronto Para</p>
+                  <p className="text-xs font-medium text-muted-foreground mb-2">Pronto para</p>
                   <div className="flex flex-wrap gap-1">
                     {hipo.readyFor.map((item, idx) => (
                       <Badge key={idx} className="text-xs bg-primary/10 text-primary border-primary/30">
@@ -191,7 +191,7 @@ export function HighPotentialsPanel({ initialDepartmentId }: HighPotentialsPanel
               <Crown className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <CardTitle className="text-lg">Identificação de High Potentials</CardTitle>
+              <CardTitle className="text-lg">Identificação de high potentials</CardTitle>
               <CardDescription>Análise automática de talentos de alto potencial</CardDescription>
             </div>
           </div>
@@ -246,19 +246,19 @@ export function HighPotentialsPanel({ initialDepartmentId }: HighPotentialsPanel
                   <div className="text-2xl font-bold text-green-600">
                     {hiPos.filter(h => h.overallScore >= 80).length}
                   </div>
-                  <div className="text-xs text-muted-foreground">Star Players</div>
+                  <div className="text-xs text-muted-foreground">Star players</div>
                 </Card>
                 <Card className="p-3 text-center bg-amber-500/10 border-amber-500/30">
                   <div className="text-2xl font-bold text-amber-600">
                     {hiPos.filter(h => h.overallScore >= 60 && h.overallScore < 80).length}
                   </div>
-                  <div className="text-xs text-muted-foreground">Alto Potencial</div>
+                  <div className="text-xs text-muted-foreground">Alto potencial</div>
                 </Card>
                 <Card className="p-3 text-center bg-red-500/10 border-red-500/30">
                   <div className="text-2xl font-bold text-red-600">
                     {hiPos.filter(h => h.riskOfLeaving === 'high').length}
                   </div>
-                  <div className="text-xs text-muted-foreground">Risco de Saída</div>
+                  <div className="text-xs text-muted-foreground">Risco de saída</div>
                 </Card>
               </div>
 

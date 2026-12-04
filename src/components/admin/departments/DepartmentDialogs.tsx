@@ -80,7 +80,7 @@ export function DeleteConfirmDialog({ department, onClose, onDelete }: DeleteCon
     <AlertDialog open={!!department} onOpenChange={onClose}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Excluir Departamento</AlertDialogTitle>
+          <AlertDialogTitle>Excluir departamento</AlertDialogTitle>
           <AlertDialogDescription>Tem certeza que deseja excluir o departamento "{department?.name}"? Todos os membros serão removidos. Esta ação não pode ser desfeita.</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -107,7 +107,7 @@ export function AddMemberDialog({ open, onClose, selectedUserId, setSelectedUser
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Adicionar Membro</DialogTitle>
+          <DialogTitle>Adicionar membro</DialogTitle>
           <DialogDescription>Selecione um usuário para adicionar ao departamento</DialogDescription>
         </DialogHeader>
         <div className="space-y-4 py-4">

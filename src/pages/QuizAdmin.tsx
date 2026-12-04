@@ -41,8 +41,8 @@ const difficultyConfig = {
 };
 
 const quizTypeConfig = {
-  magic_cards: { label: 'Cartas Mágicas', icon: Sparkles, color: 'text-primary' },
-  millionaire: { label: 'Show do Milhão', icon: Trophy, color: 'text-amber-500' },
+  magic_cards: { label: 'Cartas mágicas', icon: Sparkles, color: 'text-primary' },
+  millionaire: { label: 'Show do milhão', icon: Trophy, color: 'text-amber-500' },
 };
 
 function QuizAdminContent() {
@@ -116,13 +116,13 @@ function QuizAdminContent() {
           <BackLink compacto to="/" />
           <div className="flex items-center justify-between flex-wrap gap-4">
             <div>
-              <div className="flex items-center gap-3 mb-2"><div className="p-2 rounded-xl bg-primary/10"><HelpCircle className="h-6 w-6 text-primary" /></div><h1 className="text-3xl font-bold">Administrar Perguntas</h1></div>
+              <div className="flex items-center gap-3 mb-2"><div className="p-2 rounded-xl bg-primary/10"><HelpCircle className="h-6 w-6 text-primary" /></div><h1 className="text-3xl font-bold">Administrar perguntas</h1></div>
               <p className="text-muted-foreground">Gerencie as perguntas dos quizzes</p>
             </div>
             <div className="flex gap-2">
               <Button variant={showStats ? "default" : "outline"} onClick={() => { setShowStats(!showStats); setShowAIGenerator(false); }} className="gap-2"><BarChart3 className="w-4 h-4" />Estatísticas</Button>
               <Button variant={showAIGenerator ? "default" : "outline"} onClick={() => { setShowAIGenerator(!showAIGenerator); setShowStats(false); }} className="gap-2"><Wand2 className="w-4 h-4" />Gerar com IA</Button>
-              <Button onClick={handleOpenCreate} className="gap-2"><Plus className="w-4 h-4" />Nova Pergunta</Button>
+              <Button onClick={handleOpenCreate} className="gap-2"><Plus className="w-4 h-4" />Nova pergunta</Button>
             </div>
           </div>
         </motion.div>
@@ -132,7 +132,7 @@ function QuizAdminContent() {
 
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="flex flex-wrap gap-4 mb-6">
           <div className="relative flex-1 min-w-[200px]"><Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" /><Input placeholder="Buscar perguntas..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="pl-10" /></div>
-          <Select value={filterType} onValueChange={setFilterType}><SelectTrigger className="w-[180px]"><Filter className="w-4 h-4 mr-2" /><SelectValue placeholder="Tipo de Quiz" /></SelectTrigger><SelectContent><AllSelectItem label="Todos os tipos" /><SelectItem value="magic_cards">Cartas Mágicas</SelectItem><SelectItem value="millionaire">Show do Milhão</SelectItem></SelectContent></Select>
+          <Select value={filterType} onValueChange={setFilterType}><SelectTrigger className="w-[180px]"><Filter className="w-4 h-4 mr-2" /><SelectValue placeholder="Tipo de quiz" /></SelectTrigger><SelectContent><AllSelectItem label="Todos os tipos" /><SelectItem value="magic_cards">Cartas mágicas</SelectItem><SelectItem value="millionaire">Show do milhão</SelectItem></SelectContent></Select>
           {categories.length > 0 && <Select value={filterCategory} onValueChange={setFilterCategory}><SelectTrigger className="w-[180px]"><SelectValue placeholder="Categoria" /></SelectTrigger><SelectContent><AllSelectItem label="Todas categorias" />{categories.map((cat) => <SelectItem key={cat} value={cat as string}>{cat}</SelectItem>)}</SelectContent></Select>}
         </motion.div>
 

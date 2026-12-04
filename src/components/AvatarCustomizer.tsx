@@ -114,7 +114,7 @@ export function AvatarCustomizer({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Wand2 className="w-5 h-5 text-secondary" />
-            Personalizar Avatar
+            Personalizar avatar
           </DialogTitle>
         </DialogHeader>
 
@@ -289,7 +289,7 @@ export function AvatarCustomizer({
 
         <div className="pt-4 border-t border-border">
           <Button onClick={onClose} className="w-full">
-            Salvar e Fechar
+            Salvar e fechar
           </Button>
         </div>
       </DialogContent>

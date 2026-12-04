@@ -147,7 +147,7 @@ describe("ClimateSurveyForm", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Criar pesquisa" }));
 
-    expect(screen.getByRole("alert")).toHaveTextContent("Informe um título para a pesquisa.");
+    expect(screen.getByRole("alert")).toHaveTextContent("Título da pesquisa é obrigatório.");
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
@@ -234,7 +234,7 @@ describe("ClimateSurveyQuestions", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Adicionar pergunta" }));
 
-    expect(screen.getByRole("alert")).toHaveTextContent("Escreva o texto da pergunta.");
+    expect(screen.getByRole("alert")).toHaveTextContent("Texto da pergunta é obrigatório.");
     expect(onAdd).not.toHaveBeenCalled();
   });
 

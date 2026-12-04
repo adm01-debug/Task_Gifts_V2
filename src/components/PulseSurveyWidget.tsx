@@ -71,9 +71,9 @@ export function PulseSurveyWidget() {
               step={1}
             />
             <div className="flex justify-between text-xs text-muted-foreground">
-              <span>Muito Insatisfeito</span>
+              <span>Muito insatisfeito</span>
               <span className="font-bold text-lg text-primary">{currentAnswer || 5}</span>
-              <span>Muito Satisfeito</span>
+              <span>Muito satisfeito</span>
             </div>
           </div>
         )}
@@ -150,7 +150,7 @@ export function PulseSurveyWidget() {
         <CardHeader className="pb-2">
           <CardTitle className="text-base flex items-center gap-2">
             <ClipboardList className="h-4 w-4 text-primary" />
-            Pesquisas Pendentes
+            Pesquisas pendentes
             <Badge variant="secondary">{pendingSurveys.length}</Badge>
           </CardTitle>
         </CardHeader>

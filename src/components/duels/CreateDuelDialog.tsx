@@ -27,7 +27,7 @@ export const CreateDuelDialog = forwardRef<HTMLDivElement, CreateDuelDialogProps
   return (
     <div className="space-y-6">
       <div>
-        <label className="text-sm font-medium mb-2 block">Duração do Duelo</label>
+        <label className="text-sm font-medium mb-2 block">Duração do duelo</label>
         <div className="grid grid-cols-3 gap-2">
           {[12, 24, 48].map(hours => (
             <Button key={hours} variant={duration === hours ? "default" : "outline"} onClick={() => setDuration(hours)} className="flex items-center gap-2"><Clock className="w-4 h-4" />{hours}h</Button>
@@ -41,7 +41,7 @@ export const CreateDuelDialog = forwardRef<HTMLDivElement, CreateDuelDialogProps
       </div>
 
       <div>
-        <label className="text-sm font-medium mb-2 block">Escolha seu Oponente</label>
+        <label className="text-sm font-medium mb-2 block">Escolha seu oponente</label>
         <div className="space-y-2 max-h-[300px] overflow-y-auto">
           {isLoading ? (
             <div className="text-center py-4 text-muted-foreground">Carregando…</div>

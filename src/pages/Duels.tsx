@@ -53,13 +53,13 @@ const Duels = () => {
     setConfirmDialog({ open: false, type: null, duelId: null, opponentName: "" });
   };
 
-  const fabActions = [{ icon: Swords, label: "Novo Duelo", onClick: () => setDialogOpen(true), color: "primary" as const }];
+  const fabActions = [{ icon: Swords, label: "Novo duelo", onClick: () => setDialogOpen(true), color: "primary" as const }];
 
   const seo = useSEO();
 
   if (loading) {
     return (
-      <PageShell title="Duelos Diretos" subtitle="Desafie colegas para competições 1v1" icon={<Swords className="h-6 w-6" />}>
+      <PageShell title="Duelos diretos" subtitle="Desafie colegas para competições 1v1" icon={<Swords className="h-6 w-6" />}>
         <PageWrapper pageName="Duelos" className="pb-24">
           <SkeletonDuelList items={2} />
         </PageWrapper>
@@ -79,8 +79,8 @@ const Duels = () => {
            <FloatingActionButton actions={fabActions} />
           <header className="px-4 py-6 border-b border-border/50 mb-6 flex items-center justify-end">
             <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-              <DialogTrigger asChild><Button className="gap-2"><Target className="w-4 h-4" />Novo Duelo</Button></DialogTrigger>
-              <DialogContent className="max-w-md"><DialogHeader><DialogTitle className="flex items-center gap-2"><Swords className="w-5 h-5 text-destructive" />Criar Desafio</DialogTitle></DialogHeader>{user && <CreateDuelDialog userId={user.id} onClose={() => setDialogOpen(false)} />}</DialogContent>
+              <DialogTrigger asChild><Button className="gap-2"><Target className="w-4 h-4" />Novo duelo</Button></DialogTrigger>
+              <DialogContent className="max-w-md"><DialogHeader><DialogTitle className="flex items-center gap-2"><Swords className="w-5 h-5 text-destructive" />Criar desafio</DialogTitle></DialogHeader>{user && <CreateDuelDialog userId={user.id} onClose={() => setDialogOpen(false)} />}</DialogContent>
             </Dialog>
           </header>
            <main className="container max-w-4xl mx-auto px-6 py-8 space-y-8">
@@ -88,7 +88,7 @@ const Duels = () => {
                <section>
                  <h2 className="text-lg font-bold mb-4 flex items-center gap-2"><Shield className="w-5 h-5 text-success" />Duelos Ativos{activeDuels.length > 0 && <span className="text-sm font-normal text-muted-foreground">({activeDuels.length})</span>}</h2>
                  {loadingDuels ? <div className="text-center py-8 text-muted-foreground">Carregando…</div> : activeDuels.length === 0 ? (
-                   <div className="text-center py-12 bg-card rounded-2xl border border-border"><Swords className="w-12 h-12 mx-auto text-muted-foreground mb-4" /><p className="text-muted-foreground mb-4">Nenhum duelo ativo</p><Button onClick={() => setDialogOpen(true)}>Criar Primeiro Duelo</Button></div>
+                   <div className="text-center py-12 bg-card rounded-2xl border border-border"><Swords className="w-12 h-12 mx-auto text-muted-foreground mb-4" /><p className="text-muted-foreground mb-4">Nenhum duelo ativo</p><Button onClick={() => setDialogOpen(true)}>Criar primeiro duelo</Button></div>
                  ) : (
                    <div className="grid gap-4 md:grid-cols-2">
                      {activeDuels.map(duel => {

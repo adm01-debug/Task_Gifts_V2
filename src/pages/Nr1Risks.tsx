@@ -176,14 +176,14 @@ export default function Nr1Risks() {
 
   return (
     <PageShell
-      title="Riscos Psicossociais (NR-1)"
+      title="Riscos psicossociais (NR-1)"
       subtitle="Inventário de riscos derivado da pesquisa contínua, com grau calculado por probabilidade x severidade conforme NR-1 e ISO 45003."
       icon={<ShieldAlert className="h-6 w-6" />}
       hideHeader
     >
       {isMobile ? (
         <MobilePageLayout
-          title="Riscos Psicossociais"
+          title="Riscos psicossociais"
           icon={ShieldAlert}
           backPath="/engajamento/diagnostico"
           subtitle="Inventário NR-1 / ISO 45003"

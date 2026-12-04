@@ -103,7 +103,7 @@ export const PromotionsManager = forwardRef<HTMLDivElement>(function PromotionsM
         <h2 className="text-lg font-semibold">Promoções ({promotions?.length || 0})</h2>
         <Button onClick={handleCreate}>
           <Plus className="w-4 h-4 mr-2" />
-          Nova Promoção
+          Nova promoção
         </Button>
       </div>
 

@@ -26,7 +26,7 @@ export function ActivityByTypeCard({ activityByType }: ActivityByTypeCardProps) 
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Activity className="w-5 h-5 text-primary" />
-            Atividade por Categoria
+            Atividade por categoria
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">

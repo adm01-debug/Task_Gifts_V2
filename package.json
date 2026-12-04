@@ -14,6 +14,7 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "lint:a11y": "node scripts/ci/check-botoes-icone.mjs",
+    "lint:copy": "node scripts/ci/check-copy.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
     "test:guard-env": "node --test scripts/ci/check-supabase-env.unit.mjs",
     "test": "vitest run",

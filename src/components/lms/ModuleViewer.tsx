@@ -169,7 +169,7 @@ function idDoYoutube(url: string): string | null {
             animate={{ opacity: 1, y: 0 }}
             className="absolute bottom-12 text-white font-bold tracking-widest uppercase text-xs"
           >
-            Clique para Iniciar
+            Clique para iniciar
           </motion.p>
         </div>
       ) : null}
@@ -476,7 +476,7 @@ function FlashcardsContent({
             </div>
             <h4 className="text-3xl font-black leading-tight text-foreground tracking-tight">{cards[currentCard].front}</h4>
             <div className="flex flex-col items-center gap-2 mt-8 animate-bounce">
-              <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Toque para Girar</span>
+              <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Toque para girar</span>
               <ChevronRight className="h-4 w-4 rotate-90 text-primary" />
             </div>
           </div>
@@ -521,7 +521,7 @@ function FlashcardsContent({
              className="flex-1 h-12 font-black tracking-widest uppercase text-xs shadow-lg shadow-primary/20 rounded-xl gap-2"
            >
              <CheckCircle2 className="h-4 w-4" />
-             Protocolo Concluído
+             Protocolo concluído
            </Button>
          ) : (
           <Button onClick={handleNext} disabled={currentCard === cards.length - 1}>
@@ -601,7 +601,7 @@ function ChecklistContent({
          className="w-full h-14 font-black uppercase tracking-widest text-xs gap-3 shadow-lg shadow-emerald-500/20 rounded-xl"
        >
          <CheckCircle2 className="h-5 w-5" />
-         Validar Checklist
+         Validar checklist
        </Button>
     </div>
   );
@@ -739,7 +739,7 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
                className="w-full h-14 font-black uppercase tracking-widest text-xs gap-3 shadow-lg shadow-emerald-500/20 rounded-xl"
              >
                <CheckCircle2 className="h-5 w-5" />
-               Validar Visualização
+               Validar visualização
              </Button>
           </div>
         );
@@ -755,7 +755,7 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
                className="w-full h-14 font-black uppercase tracking-widest text-xs gap-3 shadow-lg shadow-emerald-500/20 rounded-xl"
              >
                <CheckCircle2 className="h-5 w-5" />
-               Confirmar Leitura
+               Confirmar leitura
              </Button>
           </div>
         );
@@ -798,7 +798,7 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
           <div className="text-center py-8">
             <p className="text-muted-foreground">Tipo de conteúdo não suportado</p>
             <Button onClick={() => handleComplete()} className="mt-4">
-              Pular Módulo
+              Pular módulo
             </Button>
           </div>
         );
@@ -827,7 +827,7 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
              <div>
                <div className="flex items-center gap-2 mb-1">
                  <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary bg-primary/10 px-2 py-0.5 rounded-sm">
-                   Módulo em Curso
+                   Módulo em curso
                  </span>
                </div>
                <h2 id="module-viewer-title" className="text-2xl font-black tracking-tight">{module.title}</h2>
@@ -953,7 +953,7 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
                      <div className="w-10 h-10 rounded-full bg-amber-500/10 flex items-center justify-center">
                        <Star className="h-5 w-5 text-amber-500 fill-amber-500" />
                      </div>
-                     <span className="text-sm font-bold">XP Bonus</span>
+                     <span className="text-sm font-bold">XP bonus</span>
                    </div>
                    <span className="text-xl font-black text-amber-500">+{module.xp_reward}</span>
                  </div>
@@ -975,7 +975,7 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
                  <div className="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center">
                    <CheckCircle2 className="h-5 w-5" />
                  </div>
-                 <span className="font-bold text-emerald-500">Foco Total</span>
+                 <span className="font-bold text-emerald-500">Foco total</span>
                </div>
                <p className="text-xs text-emerald-600/80 leading-relaxed font-medium">
                  Você está no modo de aprendizagem profunda. Complete as atividades para validar seu progresso na trilha.

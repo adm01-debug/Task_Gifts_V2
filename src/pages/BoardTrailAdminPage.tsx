@@ -184,13 +184,13 @@ export default function BoardTrailAdminPage() {
 
   return (
     <PageShell
-      title="Trilhas de Tabuleiro"
+      title="Trilhas de tabuleiro"
       subtitle="Monte o tabuleiro, valide as regras e simule o custo antes de publicar."
       backFallback="/admin"
       icon={<Dices className="h-5 w-5" />}
     >
       <SEOHead
-        title="Admin — Trilhas de Tabuleiro"
+        title="Admin — trilhas de tabuleiro"
         description="Autoria de trilhas do jogo de tabuleiro com validação e simulação de economia."
       />
 
@@ -225,7 +225,7 @@ export default function BoardTrailAdminPage() {
                   id="trail-title"
                   value={draft.title}
                   onChange={(event) => setDraft((prev) => ({ ...prev, title: event.target.value }))}
-                  placeholder="Ex.: Trilha de Onboarding"
+                  placeholder="Ex.: trilha de Onboarding"
                 />
               </div>
 

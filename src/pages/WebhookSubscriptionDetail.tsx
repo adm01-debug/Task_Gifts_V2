@@ -156,7 +156,7 @@ export default function WebhookSubscriptionDetail() {
         body: { subscription_id: id, event_type: eventType, payload: data },
       });
       if (error) throw new Error(error.message);
-      toast.success("Webhook reenviado", { id: t });
+      toast.success("Teste reenviado", { id: t });
       setTimeout(() => refetch(), 1500);
       return true;
     } catch (e) {
@@ -480,7 +480,7 @@ function TimelineItem({ log, onResend }: { log: DeliveryLog; onResend: () => Pro
                 className="h-7 px-2"
                 onClick={handleResend}
                 disabled={resending}
-                title="Reenviar este payload"
+                title="Reenviar este corpo"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${resending ? "animate-spin" : ""}`} />
                 <span className="ml-1 hidden sm:inline">Reenviar</span>
@@ -499,7 +499,7 @@ function TimelineItem({ log, onResend }: { log: DeliveryLog; onResend: () => Pro
           )}
           <CollapsibleContent className="mt-3 space-y-3">
             <details className="text-xs">
-              <summary className="cursor-pointer text-muted-foreground">Payload</summary>
+              <summary className="cursor-pointer text-muted-foreground">Corpo enviado</summary>
               <pre className="mt-2 p-2 rounded bg-muted/50 overflow-x-auto max-h-64 text-[11px]">
                 {JSON.stringify(log.payload, null, 2)}
               </pre>

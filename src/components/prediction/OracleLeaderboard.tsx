@@ -115,7 +115,7 @@ export function OracleLeaderboard({ limit = 10, className }: OracleLeaderboardPr
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 text-base">
           <Award className="h-4 w-4 text-primary" aria-hidden />
-          Ranking Oráculo
+          Ranking oráculo
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger

@@ -44,19 +44,19 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
     },
     {
       icon: "⭐",
-      title: "Ganhe XP e Suba de Nível",
+      title: "Ganhe XP e suba de nível",
       description:
         "Complete missões, faça check-in pontual e participe de treinamentos para acumular XP e evoluir seu perfil.",
     },
     {
       icon: "🪙",
-      title: "Acumule Moedas",
+      title: "Acumule moedas",
       description:
         "Suas conquistas rendem moedas que podem ser trocadas por benefícios reais na loja de recompensas.",
     },
     {
       icon: "🏆",
-      title: "Compita e Colabore",
+      title: "Compita e colabore",
       description:
         "Participe dos rankings, envie kudos para colegas e ajude seu departamento a alcançar o topo!",
     },
@@ -175,7 +175,7 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
                     </>
                   ) : (
                     <>
-                      Começar Jornada
+                      Começar jornada
                       <Sparkles className="w-4 h-4 ml-2" />
                     </>
                   )}
@@ -193,7 +193,7 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
               <DialogHeader className="p-6 pb-4 border-b">
                 <DialogTitle className="flex items-center gap-2">
                   <Trophy className="w-5 h-5 text-amber-500" />
-                  Primeiros Passos
+                  Primeiros passos
                 </DialogTitle>
                 <div className="mt-3">
                   <div className="flex justify-between text-sm mb-1">
@@ -310,7 +310,7 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
                       className="mt-3"
                       onClick={() => onOpenChange(false)}
                     >
-                      Começar a Explorar
+                      Começar a explorar
                     </Button>
                   </div>
                 </motion.div>

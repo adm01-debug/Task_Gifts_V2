@@ -37,7 +37,7 @@ export function TaskTemplateFormDialog({ open, onOpenChange, form, onFormChange,
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl">
         <DialogHeader>
-          <DialogTitle>{isEditing ? "Editar Tarefa" : "Nova Tarefa"}</DialogTitle>
+          <DialogTitle>{isEditing ? "Editar Tarefa" : "Nova tarefa"}</DialogTitle>
           <DialogDescription>Configure a tarefa e suas recompensas/penalidades</DialogDescription>
         </DialogHeader>
         <div className="grid grid-cols-2 gap-4">
@@ -66,8 +66,8 @@ export function TaskTemplateFormDialog({ open, onOpenChange, form, onFormChange,
           </div>
           <div><Label>Prazo (horas)</Label><Input type="number" value={form.deadline_hours} onChange={(e) => onFormChange({ ...form, deadline_hours: parseInt(e.target.value) || 24 })} /></div>
           <div><Label>Duração Estimada (min)</Label><Input type="number" value={form.expected_duration_minutes} onChange={(e) => onFormChange({ ...form, expected_duration_minutes: parseInt(e.target.value) || 60 })} /></div>
-          <div><Label>XP Recompensa</Label><Input type="number" value={form.xp_reward} onChange={(e) => onFormChange({ ...form, xp_reward: parseInt(e.target.value) || 0 })} /></div>
-          <div><Label>Coins Recompensa</Label><Input type="number" value={form.coin_reward} onChange={(e) => onFormChange({ ...form, coin_reward: parseInt(e.target.value) || 0 })} /></div>
+          <div><Label>XP recompensa</Label><Input type="number" value={form.xp_reward} onChange={(e) => onFormChange({ ...form, xp_reward: parseInt(e.target.value) || 0 })} /></div>
+          <div><Label>Coins recompensa</Label><Input type="number" value={form.coin_reward} onChange={(e) => onFormChange({ ...form, coin_reward: parseInt(e.target.value) || 0 })} /></div>
           <div><Label>XP Penalidade (atraso)</Label><Input type="number" value={form.xp_penalty_late} onChange={(e) => onFormChange({ ...form, xp_penalty_late: parseInt(e.target.value) || 0 })} /></div>
           <div><Label>XP Penalidade (retrabalho)</Label><Input type="number" value={form.xp_penalty_rework} onChange={(e) => onFormChange({ ...form, xp_penalty_rework: parseInt(e.target.value) || 0 })} /></div>
           <div className="col-span-2 flex items-center gap-2"><Switch checked={form.is_active} onCheckedChange={(c) => onFormChange({ ...form, is_active: c })} /><Label>Tarefa ativa</Label></div>

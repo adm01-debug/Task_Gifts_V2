@@ -41,13 +41,13 @@ export default function EngagementReports() {
     const sections: ReportSection[] = [];
     if (metrics) {
       sections.push({
-        title: "Métricas Gerais",
+        title: "Métricas gerais",
         type: "summary",
         data: [
-          { metrica: "Horas de Treinamento", valor: metrics.totalTrainingHours },
-          { metrica: "Taxa de Conclusão", valor: `${metrics.avgCompletionRate}%` },
-          { metrica: "Certificações Emitidas", valor: metrics.totalCertifications },
-          { metrica: "Score de Engajamento", valor: metrics.engagementScore },
+          { metrica: "Horas de treinamento", valor: metrics.totalTrainingHours },
+          { metrica: "Taxa de conclusão", valor: `${metrics.avgCompletionRate}%` },
+          { metrica: "Certificações emitidas", valor: metrics.totalCertifications },
+          { metrica: "Score de engajamento", valor: metrics.engagementScore },
         ],
         columns: [
           { key: "metrica", label: "Métrica" },
@@ -57,45 +57,45 @@ export default function EngagementReports() {
     }
     if ((departmentPerformance ?? []).length > 0) {
       sections.push({
-        title: "Desempenho por Departamento",
+        title: "Desempenho por departamento",
         type: "table",
         data: (departmentPerformance ?? []) as unknown as Record<string, unknown>[],
         columns: [
           { key: "name", label: "Departamento" },
           { key: "completion", label: "Conclusão (%)" },
-          { key: "avgTime", label: "Tempo Médio (min)" },
+          { key: "avgTime", label: "Tempo médio (min)" },
           { key: "engagement", label: "Engajamento" },
         ],
       });
     }
     if ((topQuests ?? []).length > 0) {
       sections.push({
-        title: "Top Quests",
+        title: "Top quests",
         type: "table",
         data: (topQuests ?? []) as unknown as Record<string, unknown>[],
         columns: [
           { key: "name", label: "Quest" },
           { key: "completions", label: "Conclusões" },
-          { key: "avgTime", label: "Tempo Médio (min)" },
+          { key: "avgTime", label: "Tempo médio (min)" },
         ],
       });
     }
     if ((strugglingAreas ?? []).length > 0) {
       sections.push({
-        title: "Áreas Críticas",
+        title: "Áreas críticas",
         type: "table",
         data: (strugglingAreas ?? []) as unknown as Record<string, unknown>[],
         columns: [
           { key: "name", label: "Área" },
-          { key: "dropRate", label: "Taxa de Abandono (%)" },
-          { key: "avgAttempts", label: "Tentativas Médias" },
+          { key: "dropRate", label: "Taxa de abandono (%)" },
+          { key: "avgAttempts", label: "Tentativas médias" },
           { key: "difficulty", label: "Dificuldade" },
         ],
       });
     }
     if ((completionTrend ?? []).length > 0) {
       sections.push({
-        title: "Tendência de Conclusão",
+        title: "Tendência de conclusão",
         type: "table",
         data: (completionTrend ?? []) as unknown as Record<string, unknown>[],
         columns: [
@@ -114,7 +114,7 @@ export default function EngagementReports() {
       period === "1m" ? "último mês" : period === "3m" ? "últimos 3 meses" : period === "6m" ? "últimos 6 meses" : "último ano";
     exportReport(
       {
-        title: "Relatório de Engajamento",
+        title: "Relatório de engajamento",
         subtitle: `Período: ${periodLabel}`,
         generatedAt: new Date(),
         generatedBy: user?.email ?? "Sistema",
@@ -126,7 +126,7 @@ export default function EngagementReports() {
   };
 
    return (
-     <PageShell title="Relatórios de Engajamento" subtitle="Métricas e ROI do treinamento corporativo">
+     <PageShell title="Relatórios de engajamento" subtitle="Métricas e ROI do treinamento corporativo">
        <div className="bg-background">
          <div className="max-w-7xl mx-auto px-4 py-4">
            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -155,22 +155,22 @@ export default function EngagementReports() {
  
          <main className="max-w-7xl mx-auto px-4 py-6 space-y-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <StatCard icon={Clock} label="Horas de Treinamento" value={formatNumber(metrics?.totalTrainingHours) || "0"} subValue="horas investidas" color="#6366f1" delay={0} loading={loadingMetrics} />
-          <StatCard icon={Target} label="Taxa de Conclusão" value={`${metrics?.avgCompletionRate || 0}%`} subValue="média geral" color="#10b981" delay={0.1} loading={loadingMetrics} />
-          <StatCard icon={Award} label="Certificações Emitidas" value={metrics?.totalCertifications.toString() || "0"} subValue="no período" color="#f59e0b" delay={0.2} loading={loadingMetrics} />
-          <StatCard icon={Activity} label="Score de Engajamento" value={`${metrics?.engagementScore || 0}/100`} subValue={metrics?.engagementScore && metrics.engagementScore >= 70 ? "excelente" : "em desenvolvimento"} color="#8b5cf6" delay={0.3} loading={loadingMetrics} />
+          <StatCard icon={Clock} label="Horas de treinamento" value={formatNumber(metrics?.totalTrainingHours) || "0"} subValue="horas investidas" color="#6366f1" delay={0} loading={loadingMetrics} />
+          <StatCard icon={Target} label="Taxa de conclusão" value={`${metrics?.avgCompletionRate || 0}%`} subValue="média geral" color="#10b981" delay={0.1} loading={loadingMetrics} />
+          <StatCard icon={Award} label="Certificações emitidas" value={metrics?.totalCertifications.toString() || "0"} subValue="no período" color="#f59e0b" delay={0.2} loading={loadingMetrics} />
+          <StatCard icon={Activity} label="Score de engajamento" value={`${metrics?.engagementScore || 0}/100`} subValue={metrics?.engagementScore && metrics.engagementScore >= 70 ? "excelente" : "em desenvolvimento"} color="#8b5cf6" delay={0.3} loading={loadingMetrics} />
         </div>
 
         <Tabs defaultValue="overview" className="space-y-6">
           <TabsList className="bg-muted/50">
-            <TabsTrigger value="overview" className="gap-2"><BarChart3 className="h-4 w-4" />Visão Geral</TabsTrigger>
-            <TabsTrigger value="departments" className="gap-2"><Users className="h-4 w-4" />Por Departamento</TabsTrigger>
-            <TabsTrigger value="difficulty" className="gap-2"><AlertTriangle className="h-4 w-4" />Áreas Críticas</TabsTrigger>
+            <TabsTrigger value="overview" className="gap-2"><BarChart3 className="h-4 w-4" />Visão geral</TabsTrigger>
+            <TabsTrigger value="departments" className="gap-2"><Users className="h-4 w-4" />Por departamento</TabsTrigger>
+            <TabsTrigger value="difficulty" className="gap-2"><AlertTriangle className="h-4 w-4" />Áreas críticas</TabsTrigger>
           </TabsList>
 
           <TabsContent value="overview" className="space-y-6">
             <div className="grid lg:grid-cols-2 gap-6">
-              <ChartCard title="Tendência de Conclusões" subtitle="Trilhas completadas vs iniciadas" delay={0.1} loading={loadingTrend}>
+              <ChartCard title="Tendência de conclusões" subtitle="Trilhas completadas vs iniciadas" delay={0.1} loading={loadingTrend}>
                 <div className="h-72">
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={completionTrend || []}>
@@ -187,7 +187,7 @@ export default function EngagementReports() {
                 </div>
               </ChartCard>
 
-              <ChartCard title="Engajamento Semanal" subtitle="Distribuição por dia da semana" delay={0.2} loading={loadingWeekly}>
+              <ChartCard title="Engajamento semanal" subtitle="Distribuição por dia da semana" delay={0.2} loading={loadingWeekly}>
                 <div className="h-72">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={weeklyEngagement || []}>
@@ -200,7 +200,7 @@ export default function EngagementReports() {
               </ChartCard>
             </div>
 
-            <ChartCard title="Quests Mais Populares" subtitle="Ranking por conclusões" delay={0.3} loading={loadingTop}>
+            <ChartCard title="Quests mais populares" subtitle="Ranking por conclusões" delay={0.3} loading={loadingTop}>
               <div className="space-y-3">
                 {(topQuests || []).length === 0 ? (
                   <p className="text-sm text-muted-foreground text-center py-8">Nenhuma quest completada ainda.</p>
@@ -219,7 +219,7 @@ export default function EngagementReports() {
           <TabsContent value="departments" className="space-y-6">
             <div className="grid lg:grid-cols-3 gap-6">
               <div className="lg:col-span-2">
-                <ChartCard title="Performance por Departamento" subtitle="Taxa de conclusão comparativa" delay={0.1} loading={loadingDepts}>
+                <ChartCard title="Performance por departamento" subtitle="Taxa de conclusão comparativa" delay={0.1} loading={loadingDepts}>
                   <div className="h-80">
                     {(departmentPerformance || []).length === 0 ? (
                       <EmptyState
@@ -241,7 +241,7 @@ export default function EngagementReports() {
                 </ChartCard>
               </div>
 
-              <ChartCard title="Distribuição por Dificuldade" delay={0.2} loading={loadingDiff}>
+              <ChartCard title="Distribuição por dificuldade" delay={0.2} loading={loadingDiff}>
                 <div className="h-80">
                   {(difficultyDistribution || []).every(d => d.value === 0) ? (
                     <div className="flex items-center justify-center h-full text-muted-foreground">Nenhuma quest ativa.</div>

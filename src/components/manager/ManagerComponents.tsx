@@ -66,7 +66,7 @@ export const TeamMemberRow = ({ member, index }: { member: TeamMember; index: nu
           </div>
           <div className="hidden md:flex items-center gap-6">
             <div className="text-center"><div className="flex items-center gap-1 text-amber-400"><Flame className="w-4 h-4" /><span className="font-bold">{member.streak}</span></div><p className="text-xs text-muted-foreground">Streak</p></div>
-            <div className="text-center"><p className="font-bold text-foreground">{formatNumber(member.xp)}</p><p className="text-xs text-muted-foreground">XP Total</p></div>
+            <div className="text-center"><p className="font-bold text-foreground">{formatNumber(member.xp)}</p><p className="text-xs text-muted-foreground">XP total</p></div>
           </div>
           <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
         </div>
@@ -91,8 +91,8 @@ export const DepartmentCard = ({ department, members, index }: { department: { i
           <Badge variant="secondary" className="text-xs" style={{ backgroundColor: `${department.color || "#6366f1"}20`, color: department.color || "#6366f1" }}>{deptMembers.length} membros</Badge>
         </div>
         <div className="space-y-3">
-          <div><div className="flex justify-between text-xs mb-1"><span className="text-muted-foreground">Progresso Médio</span><span className="text-foreground font-medium">{avgProgress === null ? "—" : `${avgProgress}%`}</span></div><Progress value={avgProgress ?? 0} className="h-2" /></div>
-          <div className="flex items-center justify-between pt-2 border-t border-border/30"><span className="text-xs text-muted-foreground">Taxa de Conclusão</span><span className="text-sm font-bold" style={{ color: department.color || "#6366f1" }}>{completionRate}%</span></div>
+          <div><div className="flex justify-between text-xs mb-1"><span className="text-muted-foreground">Progresso médio</span><span className="text-foreground font-medium">{avgProgress === null ? "—" : `${avgProgress}%`}</span></div><Progress value={avgProgress ?? 0} className="h-2" /></div>
+          <div className="flex items-center justify-between pt-2 border-t border-border/30"><span className="text-xs text-muted-foreground">Taxa de conclusão</span><span className="text-sm font-bold" style={{ color: department.color || "#6366f1" }}>{completionRate}%</span></div>
         </div>
       </Card>
     </motion.div>
@@ -109,11 +109,11 @@ export const AtRiskAlert = ({ members }: { members: TeamMember[] }) => {
         <div className="flex items-start gap-3">
           <div className="p-2 rounded-lg bg-red-500/20"><AlertTriangle className="w-5 h-5 text-red-400" /></div>
           <div className="flex-1">
-            <h4 className="font-semibold text-red-400">Atenção Necessária</h4>
+            <h4 className="font-semibold text-red-400">Atenção necessária</h4>
             <p className="text-sm text-muted-foreground mt-1">{atRiskMembers.length} membro{atRiskMembers.length > 1 ? "s" : ""} com baixo engajamento nos últimos 7 dias</p>
             <div className="flex flex-wrap gap-2 mt-2">{atRiskMembers.map(member => <Badge key={member.id} variant="outline" className="border-red-500/30 text-red-400">{member.name}</Badge>)}</div>
           </div>
-          <Button size="sm" variant="outline" className="border-red-500/30 text-red-400 hover:bg-red-500/10">Ver Detalhes</Button>
+          <Button size="sm" variant="outline" className="border-red-500/30 text-red-400 hover:bg-red-500/10">Ver detalhes</Button>
         </div>
       </Card>
     </motion.div>

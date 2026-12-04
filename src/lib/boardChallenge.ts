@@ -1,5 +1,5 @@
 /**
- * Motor puro de resolução das casas de desafio da Trilha Tabuleiro.
+ * Motor puro de resolução das casas de desafio da Trilha tabuleiro.
  *
  * Invariantes de negócio (replicados na RPC `resolve_board_challenge`):
  *  - Recompensa só existe em acerto; erro nunca credita nem debita.

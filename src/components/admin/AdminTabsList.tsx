@@ -6,12 +6,12 @@ import {
 } from "lucide-react";
 
 const tabs = [
-  { value: "overview", label: "Visão Geral", icon: LayoutDashboard },
+  { value: "overview", label: "Visão geral", icon: LayoutDashboard },
   { value: "metrics", label: "Métricas", icon: TrendingUp },
   { value: "users", label: "Usuários", icon: Users },
   { value: "departments", label: "Departamentos", icon: Building2 },
   { value: "organization", label: "Organização", icon: Palette },
-  { value: "alerts", label: "Alertas Sistema", icon: AlertTriangle },
+  { value: "alerts", label: "Alertas sistema", icon: AlertTriangle },
   { value: "pdi-alerts", label: "Alertas PDI", icon: AlertTriangle },
   { value: "history", label: "Histórico", icon: History },
   { value: "leagues", label: "Ligas", icon: Trophy },
@@ -25,9 +25,9 @@ const tabs = [
   { value: "ninebox", label: "9-Box", icon: Grid3X3 },
   { value: "pdi", label: "PDI", icon: FileText },
   { value: "enps", label: "eNPS", icon: Gauge },
-  { value: "ip-whitelist", label: "IP Whitelist", icon: Globe },
+  { value: "ip-whitelist", label: "IP whitelist", icon: Globe },
   { value: "rbac", label: "RBAC", icon: Shield },
-  { value: "password-reset", label: "Reset Senha", icon: Key },
+  { value: "password-reset", label: "Reset senha", icon: Key },
 ] as const;
 
 export function AdminTabsList() {

@@ -104,14 +104,14 @@ export function TrailRecommendations() {
               <Brain className="w-8 h-8 text-white" />
             </div>
             <div>
-              <h3 className="text-lg font-bold">Recomendações Inteligentes</h3>
+              <h3 className="text-lg font-bold">Recomendações inteligentes</h3>
               <p className="text-sm text-muted-foreground mt-1">
                 Nossa IA analisa seu perfil, cargo e gaps de competência para sugerir as melhores trilhas para você.
               </p>
             </div>
             <Button onClick={fetchRecommendations} className="gap-2">
               <Sparkles className="w-4 h-4" />
-              Gerar Recomendações
+              Gerar recomendações
             </Button>
           </motion.div>
         </CardContent>
@@ -173,7 +173,7 @@ export function TrailRecommendations() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Lightbulb className="w-5 h-5 text-amber-500" />
-                  <CardTitle className="text-lg">Análise do Perfil</CardTitle>
+                  <CardTitle className="text-lg">Análise do perfil</CardTitle>
                 </div>
                 <Button
                   variant="ghost"
@@ -189,7 +189,7 @@ export function TrailRecommendations() {
             <CardContent className="space-y-3">
               {recommendations.analysis.strengths.length > 0 && (
                 <div>
-                  <p className="text-xs text-muted-foreground mb-1">Pontos Fortes</p>
+                  <p className="text-xs text-muted-foreground mb-1">Pontos fortes</p>
                   <div className="flex flex-wrap gap-1">
                     {recommendations.analysis.strengths.map((s, i) => (
                       <Badge key={i} variant="outline" className="text-green-500 border-green-500/30 bg-green-500/10">
@@ -201,7 +201,7 @@ export function TrailRecommendations() {
               )}
               {recommendations.analysis.gaps.length > 0 && (
                 <div>
-                  <p className="text-xs text-muted-foreground mb-1">Gaps Identificados</p>
+                  <p className="text-xs text-muted-foreground mb-1">Gaps identificados</p>
                   <div className="flex flex-wrap gap-1">
                     {recommendations.analysis.gaps.map((g, i) => (
                       <Badge key={i} variant="outline" className="text-amber-500 border-amber-500/30 bg-amber-500/10">
@@ -224,7 +224,7 @@ export function TrailRecommendations() {
         <CardHeader className="pb-2">
           <div className="flex items-center gap-2">
             <Target className="w-5 h-5 text-primary" />
-            <CardTitle className="text-lg">Trilhas Recomendadas</CardTitle>
+            <CardTitle className="text-lg">Trilhas recomendadas</CardTitle>
           </div>
         </CardHeader>
         <CardContent className="space-y-3">

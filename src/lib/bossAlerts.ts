@@ -1,5 +1,5 @@
 /**
- * Motor puro dos **alertas de fase do Chefão Departamental**.
+ * Motor puro dos **alertas de fase do Chefão departamental**.
  *
  * O objetivo é comunicar urgência sem virar spam: um chefão que cai de 100%
  * para 5% em um único golpe deve gerar UM alerta (o da fase final atingida),

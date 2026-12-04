@@ -27,18 +27,18 @@ export function useKeyboardShortcuts() {
 
   // Navigation shortcuts (G + key)
   const navigationShortcuts: KeyboardShortcut[] = [
-    { key: "h", description: "Ir para Home", action: () => navigate("/") },
-    { key: "q", description: "Ir para Quests", action: () => navigate("/quest-builder") },
-    { key: "t", description: "Ir para Trilhas", action: () => navigate("/trails") },
-    { key: "p", description: "Ir para Perfil", action: () => navigate("/profile") },
-    { key: "l", description: "Ir para Loja", action: () => navigate("/loja") },
-    { key: "d", description: "Ir para Duelos", action: () => navigate("/duelos") },
-    { key: "f", description: "Ir para Feed", action: () => navigate("/feed") },
-    { key: "c", description: "Ir para Conquistas", action: () => navigate("/conquistas") },
-    { key: "m", description: "Ir para Mentoria", action: () => navigate("/mentoria") },
-    { key: "z", description: "Ir para Quiz", action: () => navigate("/quiz") },
-    { key: "e", description: "Ir para Estatísticas", action: () => navigate("/estatisticas") },
-    { key: "a", description: "Ir para Ponto", action: () => navigate("/ponto") },
+    { key: "h", description: "Ir para home", action: () => navigate("/") },
+    { key: "q", description: "Ir para quests", action: () => navigate("/quest-builder") },
+    { key: "t", description: "Ir para trilhas", action: () => navigate("/trails") },
+    { key: "p", description: "Ir para perfil", action: () => navigate("/profile") },
+    { key: "l", description: "Ir para loja", action: () => navigate("/loja") },
+    { key: "d", description: "Ir para duelos", action: () => navigate("/duelos") },
+    { key: "f", description: "Ir para feed", action: () => navigate("/feed") },
+    { key: "c", description: "Ir para conquistas", action: () => navigate("/conquistas") },
+    { key: "m", description: "Ir para mentoria", action: () => navigate("/mentoria") },
+    { key: "z", description: "Ir para quiz", action: () => navigate("/quiz") },
+    { key: "e", description: "Ir para estatísticas", action: () => navigate("/estatisticas") },
+    { key: "a", description: "Ir para ponto", action: () => navigate("/ponto") },
     { key: "b", description: "Voltar", action: goBack },
   ];
 

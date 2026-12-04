@@ -188,7 +188,7 @@ export async function exportSequenceStatsPdf(
   const doc = new jsPDF({ orientation: "landscape" });
 
   doc.setFontSize(14);
-  doc.text("Relatório do Procedimento — Ordene a Sequência", 14, 14);
+  doc.text("Relatório do Procedimento — Ordene a sequência", 14, 14);
   doc.setFontSize(9);
   doc.text(
     `${meta.procedureTitle} · Janela: ${meta.days} dia(s) · Gerado em ${generatedAt.toLocaleString("pt-BR")}`,

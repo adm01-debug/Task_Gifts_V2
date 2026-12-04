@@ -73,7 +73,7 @@ export function QuestsList() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-foreground">Quests Criadas</h2>
+          <h2 className="text-lg font-semibold text-foreground">Quests criadas</h2>
           <p className="text-sm text-muted-foreground">{activeCount} ativas, {draftCount} rascunhos</p>
         </div>
         <div className="flex items-center gap-2">
@@ -87,7 +87,7 @@ export function QuestsList() {
           </div>
           <Button onClick={() => navigate("/quest-builder")} className="gap-2">
             <Plus className="h-4 w-4" />
-            Nova Quest
+            Nova quest
           </Button>
         </div>
       </div>
@@ -103,7 +103,7 @@ export function QuestsList() {
             variant={statusFilter === "all" ? "no-data" : "no-results"}
             title={statusFilter === "all" ? "Nenhuma quest ainda" : `Nenhuma quest ${statusFilter === "active" ? "ativa" : statusFilter === "draft" ? "em rascunho" : "arquivada"}`}
             description={statusFilter === "all" ? "Crie sua primeira trilha de aprendizado com o construtor de quests." : "Troque o filtro para ver as quests de outros status."}
-            action={statusFilter === "all" ? { label: "Criar Quest", onClick: () => navigate("/quest-builder") } : undefined}
+            action={statusFilter === "all" ? { label: "Criar missão", onClick: () => navigate("/quest-builder") } : undefined}
           />
         </Card>
       ) : (

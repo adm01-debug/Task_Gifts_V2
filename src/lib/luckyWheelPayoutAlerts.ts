@@ -1,5 +1,5 @@
 /**
- * Decisão de alerta estatístico da Roleta da Sorte.
+ * Decisão de alerta estatístico da Roleta da sorte.
  *
  * Motor PURO: não toca no banco, não dispara nada. Ele apenas decide, a partir
  * de um `PayoutReport` já reconciliado, se o desvio observado justifica abrir

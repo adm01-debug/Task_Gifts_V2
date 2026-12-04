@@ -4,7 +4,7 @@ import { normalizeWarDraft, reviewWarDraft, type WarConfigDraft } from "@/lib/de
 import type { DepartmentWarStatus } from "./departmentWarService";
 
 /**
- * Operacoes administrativas da Guerra de Departamentos.
+ * Operacoes administrativas da Guerra de departamentos.
  *
  * Defesa em camadas:
  *   1. `reviewWarDraft` (aqui e na UI) bloqueia configuracao invalida.

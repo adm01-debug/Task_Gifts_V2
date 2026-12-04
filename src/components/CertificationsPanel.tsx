@@ -237,7 +237,7 @@ export function CertificationsPanel() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Award className="w-5 h-5 text-primary" />
-            Minhas Certificações
+            Minhas certificações
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -258,7 +258,7 @@ export function CertificationsPanel() {
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2">
             <Award className="w-5 h-5 text-primary" />
-            Minhas Certificações
+            Minhas certificações
           </CardTitle>
           
           {(expiringCerts?.length || 0) + (expiredCerts?.length || 0) > 0 && (
@@ -274,7 +274,7 @@ export function CertificationsPanel() {
         {/* Compliance Progress */}
         <div className="p-4 rounded-xl bg-primary/5 border border-primary/20">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm font-medium">Conformidade - Certificações Obrigatórias</span>
+            <span className="text-sm font-medium">Conformidade - certificações obrigatórias</span>
             <span className="text-sm text-muted-foreground">
               {completedMandatory}/{totalMandatory}
             </span>

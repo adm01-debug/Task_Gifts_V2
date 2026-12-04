@@ -31,12 +31,12 @@ import { ChurnPrediction } from "@/services/churnPredictionService";
 const RiskBadge = ({ level }: { level: "high" | "medium" }) => {
   const config = {
     high: {
-      label: "Alto Risco",
+      label: "Alto risco",
       className: "bg-red-500/20 text-red-400 border-red-500/30",
       icon: AlertTriangle,
     },
     medium: {
-      label: "Médio Risco",
+      label: "Médio risco",
       className: "bg-yellow-500/20 text-yellow-400 border-yellow-500/30",
       icon: TrendingDown,
     },
@@ -153,7 +153,7 @@ const PredictionCard = ({
             <div>
               <h5 className="text-sm font-medium text-foreground flex items-center gap-2 mb-2">
                 <AlertTriangle className="w-4 h-4 text-red-400" />
-                Indicadores de Risco
+                Indicadores de risco
               </h5>
               <ul className="space-y-1">
                 {prediction.riskIndicators.map((indicator, i) => (
@@ -175,7 +175,7 @@ const PredictionCard = ({
             <div>
               <h5 className="text-sm font-medium text-foreground flex items-center gap-2 mb-2">
                 <Lightbulb className="w-4 h-4 text-yellow-400" />
-                Sugestões de Intervenção
+                Sugestões de intervenção
               </h5>
               <ul className="space-y-1">
                 {prediction.interventionSuggestions.map((suggestion, i) => (
@@ -241,7 +241,7 @@ export function ChurnPredictionPanel() {
           </div>
           <div>
             <h2 className="text-lg font-bold text-foreground">
-              Predição de Churn IA
+              Predição de churn IA
             </h2>
             <p className="text-sm text-muted-foreground">
               Colaboradores em risco de desengajamento
@@ -280,21 +280,21 @@ export function ChurnPredictionPanel() {
             <p className="text-xl font-bold text-red-400 mt-1">
               {summary.highRiskCount}
             </p>
-            <p className="text-xs text-muted-foreground">Alto Risco</p>
+            <p className="text-xs text-muted-foreground">Alto risco</p>
           </div>
           <div className="p-3 rounded-lg bg-yellow-500/10 text-center">
             <TrendingDown className="w-5 h-5 mx-auto text-yellow-400" />
             <p className="text-xl font-bold text-yellow-400 mt-1">
               {summary.mediumRiskCount}
             </p>
-            <p className="text-xs text-muted-foreground">Médio Risco</p>
+            <p className="text-xs text-muted-foreground">Médio risco</p>
           </div>
           <div className="p-3 rounded-lg bg-green-500/10 text-center">
             <Shield className="w-5 h-5 mx-auto text-green-400" />
             <p className="text-xl font-bold text-green-400 mt-1">
               {summary.overallHealthScore}%
             </p>
-            <p className="text-xs text-muted-foreground">Saúde Geral</p>
+            <p className="text-xs text-muted-foreground">Saúde geral</p>
           </div>
         </motion.div>
       )}
@@ -304,7 +304,7 @@ export function ChurnPredictionPanel() {
         <div className="mb-6">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm text-muted-foreground">
-              Índice de Saúde da Equipe
+              Índice de saúde da equipe
             </span>
             <span className="text-sm font-medium text-foreground">
               {summary.overallHealthScore}%
@@ -327,7 +327,7 @@ export function ChurnPredictionPanel() {
             Erro ao carregar predições. Tente novamente.
           </p>
           <Button variant="outline" size="sm" onClick={handleRefresh} className="mt-4">
-            Tentar Novamente
+            Tentar novamente
           </Button>
         </div>
       ) : predictions.length === 0 ? (

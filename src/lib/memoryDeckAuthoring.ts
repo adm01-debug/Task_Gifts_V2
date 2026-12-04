@@ -1,5 +1,5 @@
 /**
- * Validação pura da autoria de baralhos do Jogo da Memória.
+ * Validação pura da autoria de baralhos do Jogo da memória.
  *
  * Regra de negócio: um baralho só é jogável com pares suficientes e sem
  * ambiguidade — dois pares com o mesmo texto tornariam o pareamento

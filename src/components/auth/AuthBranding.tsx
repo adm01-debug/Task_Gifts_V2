@@ -16,7 +16,7 @@ export function AuthBranding() {
             </div>
             <div>
               <h1 className="text-2xl font-display font-bold">Task Gifts</h1>
-              <p className="text-sm text-muted-foreground">Gamify your work</p>
+              <p className="text-sm text-muted-foreground">Gamifique o seu trabalho</p>
             </div>
           </div>
 

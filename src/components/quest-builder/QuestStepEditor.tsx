@@ -43,7 +43,7 @@ export function QuestStepEditor({ steps, onStepsChange }: QuestStepEditorProps) 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <Label className="text-base font-semibold">Etapas da Trilha</Label>
+        <Label className="text-base font-semibold">Etapas da trilha</Label>
         <Button
           type="button"
           variant="outline"
@@ -52,7 +52,7 @@ export function QuestStepEditor({ steps, onStepsChange }: QuestStepEditorProps) 
           className="gap-2"
         >
           <Plus className="h-4 w-4" />
-          Adicionar Etapa
+          Adicionar etapa
         </Button>
       </div>
 
@@ -73,7 +73,7 @@ export function QuestStepEditor({ steps, onStepsChange }: QuestStepEditorProps) 
           </p>
           <Button type="button" variant="default" onClick={addStep} className="gap-2">
             <Plus className="h-4 w-4" />
-            Criar Primeira Etapa
+            Criar primeira etapa
           </Button>
         </motion.div>
       ) : (

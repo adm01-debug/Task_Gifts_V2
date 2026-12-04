@@ -160,7 +160,7 @@ export function PasskeysPanel() {
             </div>
             <Button onClick={() => setAddDialogOpen(true)} disabled={isRegistering || !canAddPasskey}>
               <Plus className="h-4 w-4 mr-2" />
-              Adicionar Passkey
+              Adicionar passkey
             </Button>
           </div>
         </CardHeader>
@@ -279,7 +279,7 @@ export function PasskeysPanel() {
 
           {/* Informações */}
           <div className="p-4 rounded-lg bg-muted/30 space-y-2 text-sm">
-            <p className="font-medium">Sobre Passkeys</p>
+            <p className="font-medium">Sobre passkeys</p>
             <ul className="space-y-1 text-muted-foreground list-disc list-inside">
               <li>Mais seguro que senhas tradicionais</li>
               <li>Não pode ser roubado por phishing</li>
@@ -296,7 +296,7 @@ export function PasskeysPanel() {
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Fingerprint className="h-5 w-5" />
-              Adicionar Passkey
+              Adicionar passkey
             </DialogTitle>
             <DialogDescription>
               Configure uma passkey para fazer login usando biometria
@@ -332,7 +332,7 @@ export function PasskeysPanel() {
       <Dialog open={renameDialogOpen} onOpenChange={setRenameDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Renomear Passkey</DialogTitle>
+            <DialogTitle>Renomear passkey</DialogTitle>
           </DialogHeader>
           <div className="py-4">
             <Input

@@ -42,7 +42,7 @@ function getRankChangeMessage(data: RankChangeData): {
   if (direction === "up") {
     if (currentRank === 1) {
       return {
-        title: "VOCÊ É O CAMPEÃO!",
+        title: "Você é o campeão!",
         message: `Incrível! Você alcançou o 1º lugar no ranking! Continue assim!`,
         emoji: "🏆",
       };
@@ -60,7 +60,7 @@ function getRankChangeMessage(data: RankChangeData): {
       };
     } else {
       return {
-        title: "Ranking Atualizado",
+        title: "Ranking atualizado",
         message: `Você subiu ${positions} posição${positions > 1 ? "es" : ""} e agora está no #${currentRank}!`,
         emoji: "📈",
       };
@@ -68,19 +68,19 @@ function getRankChangeMessage(data: RankChangeData): {
   } else {
     if (data.previousRank === 1) {
       return {
-        title: "Posição de Campeão Perdida",
+        title: "Posição de campeão perdida",
         message: `Você perdeu o 1º lugar e agora está no #${currentRank}. Hora de recuperar!`,
         emoji: "👑",
       };
     } else if (data.previousRank <= 3 && currentRank > 3) {
       return {
-        title: "Saiu do Top 3",
+        title: "Saiu do top 3",
         message: `Você desceu ${positions} posição${positions > 1 ? "es" : ""} e agora está no #${currentRank}. Não desanime!`,
         emoji: "⚠️",
       };
     } else {
       return {
-        title: "Ranking Atualizado",
+        title: "Ranking atualizado",
         message: `Você desceu ${positions} posição${positions > 1 ? "es" : ""} e agora está no #${currentRank}. Continue se esforçando!`,
         emoji: "📉",
       };

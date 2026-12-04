@@ -80,7 +80,7 @@ const pair = {
 
 const mission = (overrides: Row = {}) => ({
   id: "mission-1",
-  title: "Superar Desafio",
+  title: "Superar desafio",
   description: null,
   icon: "🏆",
   xp_reward: 150,

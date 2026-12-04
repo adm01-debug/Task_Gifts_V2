@@ -45,8 +45,8 @@ export default function PermissionsAdmin() {
 
    return (
      <PageShell
-       title="Gestão de Permissões"
-       subtitle="Controle de acesso e roles do sistema"
+       title="Gestão de permissões"
+       subtitle="Cargos de acesso e permissões do sistema"
        icon={<Shield className="h-6 w-6" />}
        backFallback="/admin"
      >
@@ -58,7 +58,7 @@ export default function PermissionsAdmin() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-muted-foreground">Roles</p>
+                  <p className="text-sm text-muted-foreground">Perfis de acesso</p>
                   <p className="text-2xl font-bold">
                     {isLoading ? <Skeleton className="h-8 w-12" /> : roles.length}
                   </p>
@@ -110,7 +110,7 @@ export default function PermissionsAdmin() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-muted-foreground">Usuários com Role</p>
+                  <p className="text-sm text-muted-foreground">Usuários com perfil</p>
                   <p className="text-2xl font-bold">
                     {roleCounts ? (
                       Object.values(roleCounts).reduce((a, b) => a + b, 0)
@@ -133,7 +133,7 @@ export default function PermissionsAdmin() {
             <div className="flex items-start gap-3">
               <Info className="h-5 w-5 text-primary mt-0.5" />
               <div className="space-y-1">
-                <p className="font-medium">Sistema de Permissões Granulares</p>
+                <p className="font-medium">Sistema de permissões granulares</p>
                 <p className="text-sm text-muted-foreground">
                   As permissões são organizadas por módulos e podem ser atribuídas individualmente a cada role.
                   Usuários herdam todas as permissões das roles que possuem.
@@ -148,11 +148,11 @@ export default function PermissionsAdmin() {
           <TabsList className="grid w-full grid-cols-2 max-w-md">
             <TabsTrigger value="roles" className="flex items-center gap-2">
               <Users className="h-4 w-4" />
-              Permissões por Role
+              Permissões por perfil de acesso
             </TabsTrigger>
             <TabsTrigger value="all" className="flex items-center gap-2">
               <Lock className="h-4 w-4" />
-              Todas Permissões
+              Todas permissões
             </TabsTrigger>
           </TabsList>
 
