@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { MobileBottomNav } from "@/components/mobile/MobileBottomNav";
 
@@ -44,6 +44,28 @@ describe("MobileBottomNav - trocar de aba nao empilha historico", () => {
 
     // Com push, o Voltar cairia em /trails (aba anterior); com replace, sai do app.
     expect(screen.getByTestId("rota")).not.toHaveTextContent("trilhas");
+  });
+
+  it("a gaveta Mais e anunciada como dialogo modal e o Esc fecha", async () => {
+    render(
+      <MemoryRouter initialEntries={["/goals"]} initialIndex={0}>
+        <Routes>
+          <Route path="/" element={<Tela nome="dashboard" />} />
+          <Route path="/goals" element={<Tela nome="metas" />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: /Mais/i }));
+
+    // O gesto de voltar pela borda ignora overlay so com role=dialog + aria-modal;
+    // o Esc fecha a gaveta por teclado.
+    const gaveta = screen.getByRole("dialog");
+    expect(gaveta).toHaveAttribute("aria-modal", "true");
+    expect(gaveta).toHaveTextContent("Menu rápido");
+    fireEvent.keyDown(gaveta, { key: "Escape" });
+    // AnimatePresence mantem o painel montado durante a animacao de saida.
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 
   it("tocar na aba atual nao navega de novo", () => {

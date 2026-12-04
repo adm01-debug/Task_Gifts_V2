@@ -5,6 +5,18 @@ interface EstadoDaPagina {
   [chave: string]: unknown;
 }
 
+/** Quando o Voltar fechou um overlay (ver consumiuGestoDeVoltar). */
+let consumidoEm = 0;
+
+/**
+ * True quando o Voltar acabou de ser consumido por um overlay (ex.: a gaveta
+ * "Mais"). O `useSwipeNavigation` usa isso para fechar a gaveta sem tambem
+ * sair da pagina no mesmo gesto.
+ */
+export function consumiuGestoDeVoltar(): boolean {
+  return consumidoEm > 0 && Date.now() - consumidoEm < 500;
+}
+
 function pilhaDeOverlays(): string[] {
   const usr = (window.history.state as EstadoDaPagina | null)?.usr;
   return usr?.overlayBack ?? [];
@@ -17,12 +29,20 @@ function pilhaDeOverlays(): string[] {
  * `idx`/`key` e quebra navigate(-1) e a restauracao de scroll.
  *
  * Overlays empilhados: cada nivel consome a sua propria entrada. Fechar por
- * X/ESC desfaz so a entrada ainda viva e so se continuar na mesma pagina
- * (fechar e navegar nao deve voltar).
+ * X/ESC desfaz so a entrada ainda viva: se a pessoa continua na mesma pagina,
+ * com `history.back()`; se ja navegou (fechar e trocar de tela no mesmo
+ * clique), tirando a marcacao do estado, para nao voltar depois da navegacao.
  */
 export function useOverlayHistory(aberto: boolean, aoFechar: () => void, id?: string) {
   const fecharRef = useRef(aoFechar);
   const marcador = useRef<string | null>(null);
+  // Fechamento ja tratado (limpeza do effect ou Voltar). O unmount logo depois
+  // (ex.: fechar por Esc desmonta o MobileBottomNav) nao repete o trabalho.
+  const saidaFeita = useRef(false);
+  // O que o effect atual ja fez: o cleanup pode rodar antes do commit da nova
+  // abertura (navegacao no mesmo clique), entao ele nao pode depender de refs
+  // compartilhadas entre aberturas.
+  const pilhaNaAbertura = useRef<string[]>([]);
 
   useEffect(() => {
     fecharRef.current = aoFechar;
@@ -32,9 +52,11 @@ export function useOverlayHistory(aberto: boolean, aoFechar: () => void, id?: st
     if (!aberto) return;
     const minhaMarcacao = id ?? `overlay-${Math.random().toString(36).slice(2)}`;
     const caminhoAbertura = window.location.pathname + window.location.search;
+    saidaFeita.current = false;
     const estadoAtual = (window.history.state ?? {}) as EstadoDaPagina;
+    pilhaNaAbertura.current = pilhaDeOverlays();
     window.history.pushState(
-      { ...estadoAtual, usr: { ...(estadoAtual.usr ?? {}), overlayBack: [...pilhaDeOverlays(), minhaMarcacao] } },
+      { ...estadoAtual, usr: { ...(estadoAtual.usr ?? {}), overlayBack: [...pilhaNaAbertura.current, minhaMarcacao] } },
       "",
     );
     marcador.current = minhaMarcacao;
@@ -43,6 +65,9 @@ export function useOverlayHistory(aberto: boolean, aoFechar: () => void, id?: st
     // a nossa marcacao continua na pilha: nada a fechar neste nivel.
     const aoVoltar = () => {
       if (pilhaDeOverlays().includes(minhaMarcacao)) return;
+      // A entrada ja saiu: a limpeza do effect nao precisa desfazer nada.
+      saidaFeita.current = true;
+      consumidoEm = Date.now();
       marcador.current = null;
       fecharRef.current();
     };
@@ -52,10 +77,34 @@ export function useOverlayHistory(aberto: boolean, aoFechar: () => void, id?: st
       window.removeEventListener("popstate", aoVoltar);
       const vivo = marcador.current === minhaMarcacao;
       marcador.current = null;
-      const naMesmaPagina = window.location.pathname + window.location.search === caminhoAbertura;
-      if (vivo && naMesmaPagina && pilhaDeOverlays().includes(minhaMarcacao)) {
+      // Rede de seguranca do effect de fechamento (rodada em outro commit):
+      // fechar e navegar na mesma acao tira a entrada do estado da rota nova,
+      // senao o proximo Voltar cai numa rota ja coberta pelo overlay.
+      const estado = window.history.state as EstadoDaPagina | null;
+      if (!vivo || !pilhaDeOverlays().includes(minhaMarcacao)) return;
+      if (saidaFeita.current) return;
+      saidaFeita.current = true;
+      if (window.location.pathname + window.location.search === caminhoAbertura) {
         window.history.back();
+        return;
       }
+      if (!estado) return;
+      window.history.replaceState(
+        { ...estado, usr: { ...(estado.usr ?? {}), overlayBack: pilhaNaAbertura.current } },
+        "",
+      );
     };
   }, [aberto, id]);
+
+  // Overlay fechado por qualquer via (X, backdrop, Esc, arrastar): a entrada
+  // sai agora, no mesmo passo. Esperar o cleanup do effect nao serve: se o
+  // mesmo clique tambem navega, o unico `history.back` possivel chega depois
+  // da navegacao e tira a pessoa da tela nova.
+  useEffect(() => {
+    if (aberto || saidaFeita.current) return;
+    const marcadorVivo = marcador.current;
+    if (!marcadorVivo || !pilhaDeOverlays().includes(marcadorVivo)) return;
+    saidaFeita.current = true;
+    window.history.back();
+  }, [aberto]);
 }

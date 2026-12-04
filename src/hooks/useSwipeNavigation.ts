@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 import { useSmartBack } from "./useNavigationHelpers";
 import { useHapticFeedback } from "./useHaptics";
+import { consumiuGestoDeVoltar } from "./useOverlayHistory";
 
 const SELETOR_OVERLAY = '[role="dialog"][aria-modal="true"], [role="alertdialog"][aria-modal="true"]';
 
@@ -65,6 +66,9 @@ export function useSwipeNavigation(threshold = 80, edgeSize = 30) {
       // Horizontal swipe to the right, com angulo claramente horizontal
       if (deltaX <= threshold) return;
       if (deltaY >= Math.abs(deltaX) / 2) return;
+      // O Voltar ja fechou um overlay neste gesto (ex.: gaveta "Mais"): nao
+      // pode tambem sair da pagina.
+      if (consumiuGestoDeVoltar()) return;
       if (gestoBloqueado(inicio.alvo) || gestoBloqueado(e.target)) return;
 
       // Raiz (Dashboard) ou primeira tela da sessao: o gesto nativo do iOS e

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import { renderHook, act } from "@testing-library/react";
-import { useOverlayHistory } from "@/hooks/useOverlayHistory";
+import { useOverlayHistory, consumiuGestoDeVoltar } from "@/hooks/useOverlayHistory";
 
 describe("useOverlayHistory: Voltar do sistema fecha o overlay", () => {
   const voltar = vi.fn();
@@ -13,6 +13,7 @@ describe("useOverlayHistory: Voltar do sistema fecha o overlay", () => {
   afterEach(() => {
     vi.restoreAllMocks();
     voltar.mockClear();
+    window.history.replaceState(null, "", "/");
   });
 
   it("abrir empilha uma entrada preservando o estado do router", () => {
@@ -55,6 +56,32 @@ describe("useOverlayHistory: Voltar do sistema fecha o overlay", () => {
 
     expect(pai).not.toHaveBeenCalled();
     expect(voltar).toHaveBeenCalledTimes(1);
+  });
+
+  it("fechar e navegar no mesmo passo nao deixa Voltar fantasma", () => {
+    // Usado pelo item da gaveta "Mais": a entrada do overlay sai antes da
+    // navegacao, senao o proximo Voltar cairia numa rota ja coberta.
+    const { rerender } = renderHook(({ aberto }) => useOverlayHistory(aberto, voltar, "nav"), {
+      initialProps: { aberto: true },
+    });
+    expect(window.history.state.usr.overlayBack).toEqual(["nav"]);
+
+    // O router ja trocou para a rota nova quando o efeito de fechamento roda.
+    window.history.replaceState(
+      { usr: { overlayBack: ["nav"] }, key: "k9", idx: 1, navegou: true },
+      "",
+      "/goals",
+    );
+    rerender({ aberto: false });
+
+    // jsdom nao anda o history: a entrada do overlay sai direto do estado do
+    // router, preservando idx/key e a rota nova (sem back atrasado).
+    expect(window.history.back).not.toHaveBeenCalled();
+    expect(window.history.state).toMatchObject({ idx: 1, navegou: true });
+    expect(window.history.state.usr.overlayBack).toEqual([]);
+
+    // Voltar consumido pela entrada do overlay: o swipe nao sai da pagina.
+    expect(consumiuGestoDeVoltar()).toBe(true);
   });
 
   it("fechar pelo X desfaz a entrada criada", () => {
