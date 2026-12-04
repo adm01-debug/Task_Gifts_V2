@@ -8,8 +8,6 @@ import { LeagueCard } from "@/components/LeagueCard";
 import type { LeagueHistory } from "@/services/leaguesService";
  import { PageWrapper } from "@/components/PageWrapper";
  import { SEOHead } from "@/components/SEOHead";
- import { useIsMobile } from "@/hooks/use-mobile";
-  import { MobilePageLayout } from "@/components/mobile";
   import { PageShell } from "@/components/navigation";
    import { EmptyState } from "@/components/ui/empty-state";
    import { Skeleton } from "@/components/ui/skeleton";
@@ -18,14 +16,14 @@ import { metaDoCiclo, percentoDoCiclo } from "@/lib/ligaBarra";
  
  export default function Leagues() {
    const navigate = useNavigate();
-   const isMobile = useIsMobile();
-   const { leagues, myLeague, leaderboard, history, isLoading, error } = useLeagues();
+    const { leagues, myLeague, leaderboard, history, isLoading, error } = useLeagues();
  
    return (
      <PageShell 
        title="Ligas & Divisões" 
        subtitle="Suba nas divisões e prove sua maestria competindo com outros usuários"
        icon={<Shield className="w-6 h-6 text-primary" />}
+       hideHeader
      >
        <PageWrapper pageName="Ligas">
          <SEOHead

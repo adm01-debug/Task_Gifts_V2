@@ -161,7 +161,7 @@ const Attendance = () => {
    );
  
    return (
-     <PageShell title="Ponto">
+     <PageShell title="Ponto" hideHeader>
        <PageWrapper pageName="Ponto" className="min-h-screen bg-background">
          <SEOHead {...seoData} />
          {isMobile ? (

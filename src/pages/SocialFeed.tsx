@@ -146,7 +146,7 @@ export default function SocialFeedPage() {
    }
 
    return (
-     <PageShell title="Feed Social">
+     <PageShell title="Feed Social" hideHeader>
        <SEOHead {...seoData} />
        <header className="px-4 py-6 border-b border-border/50 mb-6 flex items-center justify-between">
          <div className="flex items-center gap-3">

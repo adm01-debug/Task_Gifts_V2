@@ -1,6 +1,5 @@
  import { memo, ReactNode, useEffect, useCallback } from "react";
- import { Sparkles } from "lucide-react";
-import { useIsMobile } from "@/hooks/use-mobile";
+ import { useIsMobile } from "@/hooks/use-mobile";
 import { GlobalBreadcrumbs } from "./GlobalBreadcrumbs";
 import { DesktopBackButton } from "./DesktopBackButton";
 import { MobileHeader } from "../MobileHeader";
@@ -32,8 +31,6 @@ interface PageShellProps {
   hideBreadcrumbs?: boolean;
   /** Hide the entire header section */
   hideHeader?: boolean;
-  /** Custom header background gradient */
-  headerGradient?: string;
 }
 
 /**
@@ -56,7 +53,6 @@ export const PageShell = memo(function PageShell({
    hideBackButton = false,
    hideBreadcrumbs = false,
    hideHeader = false,
-   headerGradient,
  }: PageShellProps) {
   const isMobile = useIsMobile();
 
@@ -86,8 +82,11 @@ export const PageShell = memo(function PageShell({
  
          {!hideHeader && (
           <header className={cn(
-            "px-6 md:px-12 pt-8 pb-8 border-b border-border/30 mb-8 sticky top-0 z-20 transition-all duration-500 shadow-xl shadow-black/5",
-            headerGradient || "bg-background/60 backdrop-blur-2xl"
+            "px-6 md:px-12 border-b border-border/30 shadow-xl shadow-black/5",
+            // No celular o MobileHeader ja e o unico elemento fixo do topo; o titulo rola com o conteudo.
+            isMobile
+              ? "py-4 mb-4"
+              : "pt-8 pb-8 mb-8 sticky top-0 z-20 transition-all duration-500 bg-background/60 backdrop-blur-2xl"
           )}>
             <div className="max-w-7xl mx-auto w-full">
               <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
@@ -97,11 +96,6 @@ export const PageShell = memo(function PageShell({
                   )}
                   <div className="flex flex-col">
                     {!isMobile && !hideBreadcrumbs && <GlobalBreadcrumbs className="mb-3 opacity-70" />}
-                    {isMobile && !hideBreadcrumbs && (
-                      <span className="text-[10px] uppercase tracking-[0.2em] text-primary/80 font-black mb-1.5 ml-0.5">
-                        Visualizando {title}
-                      </span>
-                    )}
                     <div className="flex items-center gap-4">
                       {icon && (
                         <div className="p-3 rounded-2xl bg-primary/10 text-primary shadow-glow-sm ring-1 ring-primary/30 backdrop-blur-md">
@@ -118,12 +112,6 @@ export const PageShell = memo(function PageShell({
                       </p>
                     )}
                   </div>
-                </div>
-                <div className="hidden lg:flex items-center gap-3 bg-primary/5 backdrop-blur-xl px-4 py-2.5 rounded-2xl border border-primary/20 shadow-glow-sm shrink-0">
-                  <Sparkles className="w-5 h-5 text-primary animate-pulse" />
-                  <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary/90">
-                    Protocolo de Treinamento Elite
-                  </span>
                 </div>
               </div>
             </div>

@@ -250,7 +250,7 @@ export default function ClimateSurveyAdmin() {
   );
 
   return (
-    <PageShell title="Pesquisa de Clima — Gestão">
+    <PageShell title="Pesquisa de Clima — Gestão" hideHeader>
       <PageWrapper pageName="Gestão de Clima" className="min-h-screen bg-background">
         <SEOHead {...seoData} />
         {isMobile ? (
