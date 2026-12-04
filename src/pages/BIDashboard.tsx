@@ -2,7 +2,7 @@
 import { useNavigate } from "react-router-dom";
 import { 
   BarChart3, Users, Target, Award, Clock, Zap,
-  ArrowLeft, RefreshCw, Download, Calendar, GraduationCap,
+  RefreshCw, Download, Calendar, GraduationCap,
   Trophy, Flame, Activity
 } from "lucide-react";
 import { Button } from "@/components/ui/button";

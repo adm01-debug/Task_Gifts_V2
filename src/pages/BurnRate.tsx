@@ -5,11 +5,12 @@ import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Flame, Webhook, Zap, RefreshCw, AlertTriangle, BookOpen } from "lucide-react";
+import { Flame, Webhook, Zap, RefreshCw, AlertTriangle, BookOpen } from "lucide-react";
 import { CheckCircle2 } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { toCSV, downloadCSV } from "@/lib/csvExport";
+import { BackLink } from "@/components/navigation/BackLink";
 
 interface BurnResp {
   window_minutes: number;
@@ -107,9 +108,7 @@ export default function BurnRate() {
     <div className="container mx-auto p-6 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <Link to="/admin/reliability" className="text-sm text-muted-foreground inline-flex items-center gap-1 hover:underline">
-            <ArrowLeft className="w-4 h-4" /> Reliability SLO
-          </Link>
+          <BackLink to="/admin/reliability" label="Reliability SLO" />
           <h1 className="text-3xl font-bold mt-1 flex items-center gap-2">
             <Flame className="w-7 h-7 text-orange-500" /> Burn Rate — Multi-Window (SRE)
           </h1>

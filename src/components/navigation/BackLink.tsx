@@ -1,0 +1,65 @@
+import { memo, type MouseEvent, type ReactNode } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { useHapticFeedback } from "@/hooks/useHaptics";
+import { useBreadcrumbLabels } from "@/contexts/BreadcrumbLabelContext";
+import { encontrarRota } from "@/lib/routes";
+
+interface BackLinkProps {
+  /** Destino do Voltar. Sem ele, usa o pai da tela no manifesto de rotas. */
+  to?: string;
+  /** Rotulo do destino ("Webhooks"). Vira "Voltar para Webhooks". */
+  label?: string;
+  /** Rotulo completo, quando "Voltar para X" nao serve. */
+  children?: ReactNode;
+  className?: string;
+}
+
+/**
+ * Voltar padrao do app: mesmo icone, mesma posicao, alvo de toque >= 44px.
+ *
+ * O destino vem do manifesto de rotas (src/lib/routes.ts), entao breadcrumb e
+ * Voltar nunca divergem. A navegacao e feita pelo link (PUSH), que e previsivel
+ * e mantem a URL compartilhavel; o botao Voltar do navegador continua intacto.
+ */
+export const BackLink = memo(function BackLink({ to, label, children, className }: BackLinkProps) {
+  const location = useLocation();
+  const { registrados } = useBreadcrumbLabels() ?? {};
+  const haptic = useHapticFeedback();
+
+  const rota = encontrarRota(location.pathname)?.rota;
+  const destino = to ?? rota?.parent ?? "/";
+  const nomeDoDestino = label ?? rota?.backLabel ?? registrados?.[destino] ?? encontrarRota(destino)?.rota.label;
+  const rotulo =
+    typeof children === "string"
+      ? children
+      : nomeDoDestino && nomeDoDestino !== "Dashboard"
+        ? `Voltar para ${nomeDoDestino}`
+        : "Voltar";
+  const texto = children ?? rotulo;
+
+  const handleClick = (evento: MouseEvent<HTMLAnchorElement>) => {
+    // Clique com modificador abre em nova aba: nao haptic, nao intercepta.
+    if (evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey || evento.button !== 0) return;
+    haptic.buttonPress();
+  };
+
+  return (
+    <Link
+      to={destino}
+      onClick={handleClick}
+      className={cn(
+        "inline-flex min-h-11 items-center gap-2 rounded-lg px-3 py-2",
+        "text-sm font-medium text-muted-foreground",
+        "hover:bg-muted/60 hover:text-foreground transition-colors",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        className
+      )}
+      aria-label={rotulo}
+    >
+      <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <span>{texto}</span>
+    </Link>
+  );
+});

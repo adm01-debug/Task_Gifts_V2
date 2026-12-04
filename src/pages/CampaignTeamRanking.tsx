@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Coins, HandCoins, Sparkles, Trophy, Users } from "lucide-react";
+import { Coins, HandCoins, Sparkles, Trophy, Users } from "lucide-react";
 
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -23,6 +23,7 @@ import { useCampaignTeams } from "@/hooks/useCampaignTeams";
 import { campaignImportService } from "@/services/campaignImportService";
 import { previewTeamShares } from "@/lib/campaignTeamSplit";
 import { cn } from "@/lib/utils";
+import { BackLink } from "@/components/navigation/BackLink";
 
 /** Estética de pódio para as três primeiras equipes. */
 const PODIUM = [
@@ -181,10 +182,7 @@ export default function CampaignTeamRanking() {
     <div className="container mx-auto max-w-6xl px-4 py-8 pb-24">
       <header className="mb-6">
         <Button asChild variant="ghost" size="sm" className="mb-3 -ml-2">
-          <Link to={id ? `/campanhas/${id}` : "/campanhas"}>
-            <ArrowLeft className="mr-1 h-4 w-4" />
-            Voltar para a campanha
-          </Link>
+          <BackLink to={id ? `/campanhas/${id}` : "/campanhas"} label="a campanha" />
         </Button>
         <div className="flex items-center gap-2 text-sm font-semibold text-primary">
           <Sparkles className="h-4 w-4" />

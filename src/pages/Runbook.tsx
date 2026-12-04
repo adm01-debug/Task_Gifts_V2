@@ -1,5 +1,5 @@
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { ArrowLeft, BookOpen, ShieldAlert, Wrench, LifeBuoy, ClipboardList, ExternalLink, CheckCircle2, Loader2, Download, Filter } from "lucide-react";
+import { BookOpen, ShieldAlert, Wrench, LifeBuoy, ClipboardList, ExternalLink, CheckCircle2, Loader2, Download, Filter } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { getRunbook, type RunbookStep } from "@/lib/runbooks";
+import { BackLink } from "@/components/navigation/BackLink";
 
 const SEV_STYLE: Record<string, string> = {
   critical: "bg-destructive/15 text-destructive border-destructive/30",
@@ -183,9 +184,7 @@ export default function Runbook() {
   if (!rb) {
     return (
       <div className="container mx-auto p-6 max-w-3xl">
-        <Link to="/admin/security-runbook" className="text-sm text-muted-foreground inline-flex items-center gap-1 hover:underline">
-          <ArrowLeft className="w-4 h-4" /> Security Runbook
-        </Link>
+        <BackLink to="/admin/security-runbook" label="Security Runbook" />
         <Card className="mt-4">
           <CardContent className="p-8 text-center space-y-3">
             <BookOpen className="w-10 h-10 mx-auto text-muted-foreground" />
@@ -201,9 +200,7 @@ export default function Runbook() {
     <div className="container mx-auto p-6 max-w-5xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <Link to="/admin/security-runbook" className="text-sm text-muted-foreground inline-flex items-center gap-1 hover:underline">
-            <ArrowLeft className="w-4 h-4" /> Voltar
-          </Link>
+          <BackLink to="/admin/security-runbook" />
           <h1 className="text-3xl font-bold mt-1 flex items-center gap-2">
             <BookOpen className="w-7 h-7 text-primary" /> {rb.title}
           </h1>

@@ -13,7 +13,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useSeasonalEventDetail, useClaimSeasonalReward } from "@/hooks/useSeasonalEvents";
 import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
-import { DesktopBackButton } from "@/components/navigation";
+import { BackLink } from "@/components/navigation/BackLink";
 import confetti from "canvas-confetti";
 
 export default function SeasonalEventDetail() {
@@ -111,7 +111,7 @@ export default function SeasonalEventDetail() {
         animate={{ opacity: 1, y: 0 }}
         className="mb-6"
       >
-        <DesktopBackButton label="Voltar" className="mb-4" />
+        <BackLink to="/conquistas" label="Conquistas" className="mb-4" />
       </motion.div>
 
       {/* Event Banner */}

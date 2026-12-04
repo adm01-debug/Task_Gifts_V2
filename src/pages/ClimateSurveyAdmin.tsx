@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ClipboardList, Play, Plus, Square } from "lucide-react";
+import { ClipboardList, Play, Plus, Square } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -24,6 +24,7 @@ import {
   useSurveyQuestions,
   useUpdateClimateSurvey,
 } from "@/hooks/useClimateSurveys";
+import { BackLink } from "@/components/navigation/BackLink";
 
 const STATUS_LABELS: Record<string, string> = {
   draft: "Rascunho",
@@ -85,12 +86,7 @@ export default function ClimateSurveyAdmin() {
             <ClipboardList className="h-6 w-6 text-primary" aria-hidden />
             <h1 className="text-xl font-bold">Pesquisa de Clima — Gestão</h1>
           </div>
-          <Button variant="outline" size="sm" asChild>
-            <Link to="/clima">
-              <ArrowLeft className="mr-2 h-4 w-4" aria-hidden />
-              Área do colaborador
-            </Link>
-          </Button>
+          <BackLink to="/clima" label="Area do colaborador" />
         </header>
       )}
 

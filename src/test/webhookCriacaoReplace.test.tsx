@@ -11,6 +11,16 @@ vi.mock("react-router-dom", async (orig) => {
 
 const maybeSingle = vi.fn();
 const toastError = vi.fn();
+// O app inteiro roda sob AccessibilityProvider (Providers.tsx:54): o Button dispara
+// haptic/som antes do onClick e o BackLink tambem usa haptic.
+vi.mock("@/hooks/useSoundFeedback", () => ({ useSoundFeedback: () => ({ playSound: vi.fn() }) }));
+// O app inteiro roda sob AccessibilityProvider (Providers.tsx:54) e o BackLink
+// usa feedback haptico; o teste precisa do mesmo ambiente.
+// O Button tambem usa triggerHaptic (export estatico de useHaptics).
+vi.mock("@/hooks/useHaptics", () => ({
+  useHapticFeedback: () => ({ buttonPress: vi.fn(), trigger: vi.fn() }),
+  triggerHaptic: vi.fn(),
+}));
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: (m: string) => toastError(m) } }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {

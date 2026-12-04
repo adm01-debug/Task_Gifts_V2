@@ -1,17 +1,17 @@
 import { useMemo } from "react";
 import { useLocation, Link } from "react-router-dom";
-import { useSmartBack } from "@/hooks/useNavigationHelpers";
 import { motion } from "framer-motion";
 import { Home, ArrowLeft, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SEOHead } from "@/components/SEOHead";
 import { rotaSemelhante } from "@/lib/rotaSemelhante";
+import { useSmartBack } from "@/hooks/useNavigationHelpers";
 
 const NotFound = () => {
   const location = useLocation();
+  const { goBack, canGoBack } = useSmartBack("/");
   // window.history.back() não faz nada quando o 404 é a primeira página da aba
   // (link compartilhado, push, atalho) e, quando faz, pode sair do app.
-  const { goBack, canGoBack } = useSmartBack("/");
   const sugestao = useMemo(() => rotaSemelhante(location.pathname), [location.pathname]);
 
   // Log 404 only in development

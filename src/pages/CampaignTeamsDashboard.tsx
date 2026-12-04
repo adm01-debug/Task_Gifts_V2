@@ -1,7 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowLeft,
   BarChart3,
   Coins,
   HandCoins,
@@ -35,6 +34,7 @@ import {
 import { useCampaignTeamsDashboard } from "@/hooks/useCampaignTeamsDashboard";
 import { PERIOD_OPTIONS } from "@/lib/campaignTeamMetrics";
 import { cn } from "@/lib/utils";
+import { BackLink } from "@/components/navigation/BackLink";
 
 const PODIUM = [
   "bg-gradient-to-br from-yellow-300 to-amber-500 text-yellow-950",
@@ -103,10 +103,7 @@ export default function CampaignTeamsDashboard() {
     <div className="container mx-auto max-w-7xl px-4 py-8 pb-24">
       <header className="mb-6">
         <Button asChild variant="ghost" size="sm" className="-ml-2 mb-3">
-          <Link to="/campanhas">
-            <ArrowLeft className="mr-1 h-4 w-4" />
-            Voltar para campanhas
-          </Link>
+          <BackLink to="/campanhas" label="campanhas" />
         </Button>
         <div className="flex items-center gap-2 text-sm font-semibold text-primary">
           <Sparkles className="h-4 w-4" />

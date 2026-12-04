@@ -5,9 +5,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Activity, Webhook, ShieldAlert, Zap, Download } from "lucide-react";
+import { Activity, Webhook, ShieldAlert, Zap, Download } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend, AreaChart, Area } from "recharts";
 import { toCSV, downloadCSV } from "@/lib/csvExport";
+import { BackLink } from "@/components/navigation/BackLink";
 
 interface SLOData {
   window_hours: number;
@@ -99,12 +100,7 @@ export default function ReliabilitySLO() {
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-3">
-            <Link to="/admin/security-runbook">
-              <Button variant="ghost" size="sm">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Runbook
-              </Button>
-            </Link>
+            <BackLink to="/admin/security-runbook" label="Runbook" />
             <div>
               <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
                 <Activity className="w-7 h-7 text-primary" />

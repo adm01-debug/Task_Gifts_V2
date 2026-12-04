@@ -9,7 +9,8 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
-import { ArrowLeft, KeyRound, RefreshCw, Save, Webhook, Copy, Check } from "lucide-react";
+import { KeyRound, RefreshCw, Save, Webhook, Copy, Check } from "lucide-react";
+import { BackLink } from "@/components/navigation/BackLink";
 
 const COMMON_EVENTS = [
   "task.completed",
@@ -118,9 +119,7 @@ export default function WebhookSubscriptionNew() {
   return (
     <main className="container mx-auto px-4 py-8 max-w-3xl space-y-6">
       <div className="flex items-center justify-between">
-        <Button variant="ghost" size="sm" onClick={() => navigate("/admin/webhooks")}>
-          <ArrowLeft className="w-4 h-4 mr-2" /> Voltar
-        </Button>
+        <BackLink to="/admin/webhooks" />
       </div>
 
       <header className="flex items-center gap-3">
