@@ -251,11 +251,12 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/navigation/DesktopBackButton.tsx",
     "src/components/navigation/PageShell.tsx",
-    "src/components/navigation/index.ts"
+    "src/components/navigation/index.ts",
+    "src/lib/rotaSemelhante.ts"
    ],
    "coberto_por_testes": 0
   },
@@ -2658,7 +2659,7 @@
     "useScrollRestoration",
     "useSmartBack"
    ],
-   "linhas": 64,
+   "linhas": 65,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

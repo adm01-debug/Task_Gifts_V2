@@ -3176,6 +3176,7 @@
    },
    "importado_por_outros_modulos": [
     "components",
+    "lib",
     "pages"
    ],
    "depende_de_modulos": [
@@ -4739,7 +4740,7 @@
    "modulo": "components/ui",
    "arquivos": 67,
    "testes": 0,
-   "linhas": 9834,
+   "linhas": 9836,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5241,7 +5242,7 @@
    "modulo": "hooks",
    "arquivos": 132,
    "testes": 0,
-   "linhas": 15204,
+   "linhas": 15205,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6825,14 +6826,17 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 114,
+   "arquivos": 115,
    "testes": 0,
-   "linhas": 22694,
+   "linhas": 22739,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useCurrentRoute",
+    "useParentRoute"
+   ],
    "hooks_definidos": [],
    "edges": [],
    "tabelas": [
@@ -6888,7 +6892,10 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "link",
+    "presentation"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [
@@ -6944,6 +6951,7 @@
     "services"
    ],
    "depende_de_modulos": [
+    "components/navigation",
     "integrations/supabase",
     "services"
    ],
@@ -6965,7 +6973,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25338,
+   "linhas": 25367,
    "itens_menu": [
     "Admin Loja",
     "Admin Quiz",
@@ -9007,7 +9015,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 180,
+   "testes": 182,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

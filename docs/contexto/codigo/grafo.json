@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1041,
- "arestas": 4591,
+ "nos": 1042,
+ "arestas": 4593,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -253,7 +253,7 @@
   },
   {
    "modulo": "lib",
-   "depende_de": 2,
+   "depende_de": 3,
    "importado_por": 42
   },
   {
@@ -277,6 +277,11 @@
    "importado_por": 1
   },
   {
+   "modulo": "components/navigation",
+   "depende_de": 5,
+   "importado_por": 3
+  },
+  {
    "modulo": "components/campaigns",
    "depende_de": 6,
    "importado_por": 1
@@ -290,11 +295,6 @@
    "modulo": "components/mobile",
    "depende_de": 3,
    "importado_por": 4
-  },
-  {
-   "modulo": "components/navigation",
-   "depende_de": 5,
-   "importado_por": 2
   },
   {
    "modulo": "components/trails",

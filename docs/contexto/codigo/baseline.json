@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3223fcbdfcf518f0547adeb82c25cea7185ed320",
+  "commit": "4d793bbab517ed065ee6fceeedfa5e341d4d79c8",
   "branch": "main",
-  "data_commit": "2026-12-04T01:33:57-03:00",
+  "data_commit": "2026-12-04T01:52:07-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "4d793bb",
+    "data": "2026-12-04",
+    "assunto": "fix(navegacao): 404 com Voltar so quando ha historico, caminho e sugestao (etapa 15) (#336)"
+   },
+   {
+    "sha": "61a386c",
+    "data": "2026-12-04",
+    "assunto": "fix(webhooks): criacao navega com replace e trata identificador ausente (etapa 14) (#335)"
+   },
    {
     "sha": "3223fcb",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "cbbde27",
     "data": "2026-12-03",
     "assunto": "fix(observabilidade): crash de render chega ao Sentry e vídeo roda em sandbox (#313)"
-   },
-   {
-    "sha": "fd5a016",
-    "data": "2026-12-03",
-    "assunto": "fix(functions): burn-rate-monitor usa o tipo SupabaseClient no lugar de any (#310)"
-   },
-   {
-    "sha": "603aa41",
-    "data": "2026-12-03",
-    "assunto": "fix(migrations): troca CRLF do ramo de missao em economy_reward_source (#308)"
    }
   ],
-  "arquivos_mudados_7d": 310,
+  "arquivos_mudados_7d": 314,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -148,12 +148,12 @@
     "mudancas": 22
    },
    {
-    "pasta": "src/tests/unit",
+    "pasta": "src/components/ui",
     "mudancas": 20
    },
    {
-    "pasta": "src/components/ui",
-    "mudancas": 19
+    "pasta": "src/tests/unit",
+    "mudancas": 20
    },
    {
     "pasta": "docs/agentes/mapa-repo.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "src/App.tsx",
@@ -228,10 +228,6 @@
    {
     "arquivo": "AGENTS.md",
     "mudancas": 13
-   },
-   {
-    "arquivo": "bun.lock",
-    "mudancas": 12
    },
    {
     "arquivo": "docs/prod-readiness.md",
@@ -244,6 +240,10 @@
    {
     "arquivo": "src/pages/Profile.tsx",
     "mudancas": 12
+   },
+   {
+    "arquivo": "bun.lock",
+    "mudancas": 11
    },
    {
     "arquivo": "src/pages/Auth.tsx",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 287
+    "commits": 289
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1714,
-  "arquivos_codigo": 1262,
-  "linhas_codigo": 246322,
+  "arquivos_total": 1717,
+  "arquivos_codigo": 1265,
+  "linhas_codigo": 246516,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 223,
+  "testes": 225,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 61
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 474,
-   "linhas": 81816
+   "linhas": 81818
   },
   "src/constants": {
    "arquivos": 1,
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 132,
-   "linhas": 15204
+   "linhas": 15205
   },
   "src/i18n": {
    "arquivos": 1,
@@ -419,8 +419,8 @@
    "linhas": 13141
   },
   "src/lib": {
-   "arquivos": 114,
-   "linhas": 22694
+   "arquivos": 115,
+   "linhas": 22739
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25338
+   "linhas": 25367
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 180,
-   "linhas": 28223
+   "arquivos": 182,
+   "linhas": 28340
   },
   "src/tests": {
    "arquivos": 21,

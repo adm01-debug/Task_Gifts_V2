@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3223fcbdfc` · branch `main` · 2026-12-04 04:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4d793bbab5` · branch `main` · 2026-12-04 05:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3664,7 +3664,7 @@ _nenhum item encontrado_
 | Seu navegador não suporta notificações | `src/hooks/usePushNotifications.ts` |
 | Falha no enrollment | `src/hooks/useSalesCampaigns.ts` |
 | Erro ao coletar recompensa | `src/hooks/useSeasonalEvents.ts` |
-| … +241 linhas — lista completa em `context.json` | |
+| … +242 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3735,7 +3735,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2417 testes em 208 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2425 testes em 210 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3896,6 +3896,7 @@ _nenhum item encontrado_
 | `src/test/luckyWheelBudget.simulation.test.ts` | 5 | luckyWheelBudget · rejeita entradas hostis · aceita vírgula decimal e arredonda em 2 casas · mantém limites em 500 cenários aleatórios … |
 | `src/test/luckyWheelBudgetWhatIf.simulation.test.ts` | 5 | simulateBudgetScenarios · é monotônico: teto maior nunca gera mais alertas (300 cenários) · break-even silencia o estouro e um centavo abaixo dispara (150 cenários) · tolera entradas hostis sem lançar … |
 | `src/test/luckyWheelWhatIfSignature.simulation.test.ts` | 5 | what-if — assinatura de auditoria · é determinística para a mesma entrada · muda quando janela, teto ou grade mudam · tolera comparação nula sem lançar … |
+| `src/test/notFoundVoltaSegura.test.tsx` | 5 | Pagina 404 · sem historico interno nao mostra o botao Voltar · mostra o caminho digitado · com historico interno mostra o Voltar e ele sai da pagina … |
 | `src/test/nr1ActionPlan.simulation.test.ts` | 5 | NR-1 → plano de tratativa (simulação combinatória) · gera prazo legal coerente para todos os graus possíveis · prazo é monotonicamente menor conforme o risco cresce · meta de score nunca ultrapassa 10 nem regride … |
 | `src/test/overlayHistory.test.ts` | 5 | useOverlayHistory: Voltar do sistema fecha o overlay · abrir empilha uma entrada preservando o estado do router · popstate sem a marcacao fecha o overlay · overlay aninhado: o popstate do filho nao fecha o pai … |
 | `src/test/predictionRunbooks.test.ts` | 5 | cobertura de runbooks para os alertas de previsão · gera exatamente um alerta de cada tipo no cenário base · todo alerta emitido resolve para um runbook existente · os runbooks de previsão têm as quatro fases preenchidas … |
@@ -3939,6 +3940,7 @@ _nenhum item encontrado_
 | `src/test/trocaConta.test.tsx` | 3 | AuthProvider: troca de conta limpa o cache · sair e entrar com outra conta nao deixa saldo nem historico do anterior · renovacao de token da mesma conta mantem o cache |
 | `src/test/useFuseSearchIndice.test.tsx` | 3 | índice do Fuse · não é reconstruído quando o chamador recria keys/options iguais · reconstrói quando as chaves de busca mudam de verdade |
 | `src/test/voltarMobileRespeitaDestino.test.tsx` | 3 | Voltar no cabecalho do celular · usa o destino declarado pela pagina · nao mostra a seta numa aba principal |
+| `src/test/webhookCriacaoReplace.test.tsx` | 3 | criacao de webhook · depois de criar vai para a assinatura com replace · sem identificador nao navega para url invalida |
 | `src/tests/unit/checkins.test.ts` | 3 | checkinsService · toggleActionItem · should flip completed status of the correct action item |
 | `src/tests/unit/kudos.test.ts` | 3 | kudosService · giveKudos · should award XP to recipient and register combo action |
 | `src/tests/unit/logger.test.ts` | 3 | LoggingService · should store logs and keep them under max limit · should format message with context correctly |
@@ -4237,6 +4239,7 @@ _nenhum item encontrado_
 | apenas fallback caso o tipo ainda não esteja cadastrado em sla_targets. | `src/pages/SecurityRunbook.tsx` |
 | o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhookSubscriptionDetail.tsx` |
 | o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhookSubscriptionDetail.tsx` |
+| replace: o formulario de criacao nao deve voltar com o Voltar. | `src/pages/WebhookSubscriptionNew.tsx` |
 | o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhooksAdmin.tsx` |
 | * A autorização é feita no banco: apenas admin/manager conseguem executar a RPC. | `src/services/actionPlanGeneratorService.ts` |
 | * Chaves que passaram do prazo de rotação recomendado. */ | `src/services/apiKeysService.ts` |
@@ -4303,5 +4306,4 @@ _nenhum item encontrado_
 | comportamento cai para wildcard apenas em dev local (deno serve). | `supabase/functions/_shared/security.ts` |
 | expõe a mensagem de exceções inesperadas (mantidas apenas no log). | `supabase/functions/_shared/security.ts` |
 | * FORMATO ÚNICO de erro de validação (HTTP 422) de TODAS as edge functions. | `supabase/functions/_shared/validation.ts` |
-| * Validação pura: `{ success, data }` ou `{ success:false, error }`. */ | `supabase/functions/_shared/validation.ts` |
-| … +39 linhas — lista completa em `context.json` | |
+| … +40 linhas — lista completa em `context.json` | |

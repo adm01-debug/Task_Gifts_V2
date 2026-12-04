@@ -4173,6 +4173,9 @@
    "src/lib/edgeAvailability.ts",
    "src/lib/edgeErrors.ts"
   ],
+  "src/lib/rotaSemelhante.ts": [
+   "src/components/navigation/GlobalBreadcrumbs.tsx"
+  ],
   "src/lib/semanaLiga.ts": [
    "src/lib/diaLocal.ts"
   ],
@@ -5004,7 +5007,8 @@
   "src/pages/NotFound.tsx": [
    "src/components/SEOHead.tsx",
    "src/components/ui/button.tsx",
-   "src/hooks/useNavigationHelpers.ts"
+   "src/hooks/useNavigationHelpers.ts",
+   "src/lib/rotaSemelhante.ts"
   ],
   "src/pages/Nr1Risks.tsx": [
    "src/components/engagement/diagnostics/AnonymityGuardNotice.tsx",

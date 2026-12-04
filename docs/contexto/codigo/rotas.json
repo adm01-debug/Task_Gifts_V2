@@ -537,9 +537,12 @@
     "useAccessibility",
     "useCallback",
     "useContext",
+    "useCurrentRoute",
     "useEffect",
     "useLocation",
+    "useMemo",
     "useNavigate",
+    "useParentRoute",
     "useRef",
     "useScrollRestoration",
     "useSmartBack",
@@ -547,6 +550,8 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useCurrentRoute",
+    "useParentRoute",
     "useScrollRestoration",
     "useSmartBack",
     "useSoundFeedback"
@@ -556,8 +561,11 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 7
+   "papeis": [
+    "link",
+    "presentation"
+   ],
+   "arquivos_puxados": 10
   },
   {
    "protegida": true,

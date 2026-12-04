@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3223fcbdfcf518f0547adeb82c25cea7185ed320",
+  "sha": "4d793bbab517ed065ee6fceeedfa5e341d4d79c8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 04:51 UTC",
-  "files_total": 1724,
-  "code_files": 1608,
-  "code_lines": 293233
+  "generated_at": "2026-12-04 05:14 UTC",
+  "files_total": 1727,
+  "code_files": 1611,
+  "code_lines": 293427
  },
  "version": "1.3.2",
- "facts_hash": "7f978745e8944bf1",
+ "facts_hash": "de62e84924226832",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,8 +201,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 631,
-   ".tsx": 603,
+   ".ts": 632,
+   ".tsx": 605,
    ".sql": 340,
    ".mjs": 25,
    ".py": 5,
@@ -49923,15 +49923,6 @@
    },
    {
     "path": "",
-    "file": "src/pages/NotFound.tsx",
-    "component": "NotFound",
-    "tables_transitive": [],
-    "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 7
-   },
-   {
-    "path": "",
     "file": "src/pages/Nr1Risks.tsx",
     "component": "Nr1Risks",
     "tables_transitive": [
@@ -50790,15 +50781,6 @@
    },
    {
     "path": "",
-    "file": "src/pages/WebhookSubscriptionNew.tsx",
-    "component": "WebhookSubscriptionNew",
-    "tables_transitive": [],
-    "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 13
-   },
-   {
-    "path": "",
     "file": "src/pages/WebhooksAdmin.tsx",
     "component": "WebhooksAdmin",
     "tables_transitive": [],
@@ -50819,6 +50801,24 @@
     "invokes_transitive": [],
     "rpc_transitive": [],
     "deps_count": 11
+   },
+   {
+    "path": "/admin/webhooks/new",
+    "file": "src/pages/WebhookSubscriptionNew.tsx",
+    "component": "WebhookSubscriptionNew",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 13
+   },
+   {
+    "path": "/resgates, /x",
+    "file": "src/pages/NotFound.tsx",
+    "component": "NotFound",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 10
    }
   ],
   "edge_functions": [
@@ -51728,6 +51728,13 @@
     "file": "src/App.tsx"
    },
    {
+    "path": "/admin/webhooks/new",
+    "component": "WebhookSubscriptionNew",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/webhookCriacaoReplace.test.tsx"
+   },
+   {
     "path": "/album",
     "component": "PageTransition",
     "guard": "ProtectedRoute",
@@ -51996,6 +52003,13 @@
     "file": "src/App.tsx"
    },
    {
+    "path": "/inicio",
+    "component": "EspiaoNavegacao",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/notFoundVoltaSegura.test.tsx"
+   },
+   {
     "path": "/leagues",
     "component": "PageTransition",
     "guard": "ProtectedRoute",
@@ -52086,6 +52100,13 @@
     "guard": "",
     "roles": [],
     "file": "scripts/ai-context/gerar.unit.mjs"
+   },
+   {
+    "path": "/outro",
+    "component": "EspiaoNavegacao",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/notFoundVoltaSegura.test.tsx"
    },
    {
     "path": "/pdi",
@@ -52205,6 +52226,13 @@
     "file": "src/App.tsx"
    },
    {
+    "path": "/resgates",
+    "component": "NotFound",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/notFoundVoltaSegura.test.tsx"
+   },
+   {
     "path": "/roleta",
     "component": "PageTransition",
     "guard": "ProtectedRoute",
@@ -52318,6 +52346,13 @@
     "guard": "",
     "roles": [],
     "file": "scripts/ai-context/cenarios.mjs"
+   },
+   {
+    "path": "/x",
+    "component": "NotFound",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/notFoundVoltaSegura.test.tsx"
    },
    {
     "path": "b",
@@ -55135,7 +55170,7 @@
   {
    "module": "src/components",
    "files": 474,
-   "lines": 81816,
+   "lines": 81818,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55368,7 +55403,7 @@
   {
    "module": "src/hooks",
    "files": 132,
-   "lines": 15204,
+   "lines": 15205,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -55575,8 +55610,8 @@
   },
   {
    "module": "src/lib",
-   "files": 114,
-   "lines": 22694,
+   "files": 115,
+   "lines": 22739,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -55642,6 +55677,7 @@
     "zod"
    ],
    "imports_modules": [
+    "src/components",
     "src/integrations",
     "src/services"
    ],
@@ -55731,7 +55767,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25338,
+   "lines": 25367,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56292,8 +56328,8 @@
   },
   {
    "module": "src/test",
-   "files": 180,
-   "lines": 28223,
+   "files": 182,
+   "lines": 28340,
    "tables": [
     "kudos",
     "profiles"
@@ -64999,6 +65035,10 @@
    },
    {
     "file": "src/pages/WebhookSubscriptionNew.tsx",
+    "msg": "A assinatura foi criada, mas o identificador nao retornou. Recarregue a lista de webhooks."
+   },
+   {
+    "file": "src/pages/WebhookSubscriptionNew.tsx",
     "msg": "Falha ao criar: ${(e as Error).message}"
    },
    {
@@ -66688,6 +66728,10 @@
    {
     "file": "src/pages/WebhookSubscriptionDetail.tsx",
     "text": "o dispatcher ja controla o limite de tentativas da assinatura"
+   },
+   {
+    "file": "src/pages/WebhookSubscriptionNew.tsx",
+    "text": "replace: o formulario de criacao nao deve voltar com o Voltar."
    },
    {
     "file": "src/pages/WebhooksAdmin.tsx",
@@ -93716,6 +93760,26 @@
     "name": "cai no caminho antigo enquanto a função não existe no banco"
    },
    {
+    "file": "src/test/notFoundVoltaSegura.test.tsx",
+    "name": "Pagina 404"
+   },
+   {
+    "file": "src/test/notFoundVoltaSegura.test.tsx",
+    "name": "sem historico interno nao mostra o botao Voltar"
+   },
+   {
+    "file": "src/test/notFoundVoltaSegura.test.tsx",
+    "name": "mostra o caminho digitado"
+   },
+   {
+    "file": "src/test/notFoundVoltaSegura.test.tsx",
+    "name": "com historico interno mostra o Voltar e ele sai da pagina"
+   },
+   {
+    "file": "src/test/notFoundVoltaSegura.test.tsx",
+    "name": "sugere a rota parecida quando o link quebrado quase existe"
+   },
+   {
     "file": "src/test/notificationCenterKeyboard.test.tsx",
     "name": "NotificationCenter com aviso sem data.url"
    },
@@ -97534,6 +97598,18 @@
    {
     "file": "src/test/webauthnService.test.ts",
     "name": "não restringe o cadastro ao autenticador de plataforma (chave externa)"
+   },
+   {
+    "file": "src/test/webhookCriacaoReplace.test.tsx",
+    "name": "criacao de webhook"
+   },
+   {
+    "file": "src/test/webhookCriacaoReplace.test.tsx",
+    "name": "depois de criar vai para a assinatura com replace"
+   },
+   {
+    "file": "src/test/webhookCriacaoReplace.test.tsx",
+    "name": "sem identificador nao navega para url invalida"
    },
    {
     "file": "src/test/xpBalancing.test.ts",
@@ -139474,7 +139550,7 @@
   },
   "src/components/ui/button.tsx": {
    "path": "src/components/ui/button.tsx",
-   "lines": 113,
+   "lines": 115,
    "exports": [
     "interface ButtonProps"
    ]
@@ -142232,7 +142308,7 @@
   },
   "src/hooks/useNavigationHelpers.ts": {
    "path": "src/hooks/useNavigationHelpers.ts",
-   "lines": 64,
+   "lines": 65,
    "exports": [
     "function useSmartBack",
     "function useScrollRestoration"
@@ -147874,6 +147950,13 @@
     "const jitter = exponential * 0.25 * Math.random();"
    ]
   },
+  "src/lib/rotaSemelhante.ts": {
+   "path": "src/lib/rotaSemelhante.ts",
+   "lines": 45,
+   "exports": [
+    "function rotaSemelhante"
+   ]
+  },
   "src/lib/runbooks.ts": {
    "path": "src/lib/runbooks.ts",
    "lines": 262,
@@ -150282,7 +150365,7 @@
   },
   "src/pages/NotFound.tsx": {
    "path": "src/pages/NotFound.tsx",
-   "lines": 89,
+   "lines": 116,
    "exports": [
     "default NotFound"
    ],
@@ -151221,7 +151304,7 @@
   },
   "src/pages/WebhookSubscriptionNew.tsx": {
    "path": "src/pages/WebhookSubscriptionNew.tsx",
-   "lines": 256,
+   "lines": 258,
    "exports": [
     "function WebhookSubscriptionNew"
    ],
@@ -151236,6 +151319,7 @@
     "/admin/webhooks/"
    ],
    "errors": [
+    "A assinatura foi criada, mas o identificador nao retornou. Recarregue a lista de webhooks.",
     "Falha ao criar: ${(e as Error).message}"
    ],
    "html_constraints": [
@@ -151247,6 +151331,9 @@
      "field": "retry",
      "rules": "type=number, min=0, max=10"
     }
+   ],
+   "rule_comments": [
+    "replace: o formulario de criacao nao deve voltar com o Voltar."
    ],
    "calc_fns": [
     {
@@ -161858,6 +161945,44 @@
     "cai no caminho antigo enquanto a função não existe no banco"
    ]
   },
+  "src/test/notFoundVoltaSegura.test.tsx": {
+   "path": "src/test/notFoundVoltaSegura.test.tsx",
+   "lines": 58,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/x",
+     "component": "NotFound",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/resgates",
+     "component": "NotFound",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/inicio",
+     "component": "EspiaoNavegacao",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/outro",
+     "component": "EspiaoNavegacao",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "Pagina 404",
+    "sem historico interno nao mostra o botao Voltar",
+    "mostra o caminho digitado",
+    "com historico interno mostra o Voltar e ele sai da pagina",
+    "sugere a rota parecida quando o link quebrado quase existe"
+   ]
+  },
   "src/test/notificationCenterKeyboard.test.tsx": {
    "path": "src/test/notificationCenterKeyboard.test.tsx",
    "lines": 87,
@@ -163599,6 +163724,24 @@
     "mantém a mensagem genérica no 422 quando nenhum e-mail foi informado",
     "webauthnService.generateRegistrationOptions — cadastro de passkey",
     "não restringe o cadastro ao autenticador de plataforma (chave externa)"
+   ]
+  },
+  "src/test/webhookCriacaoReplace.test.tsx": {
+   "path": "src/test/webhookCriacaoReplace.test.tsx",
+   "lines": 59,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/admin/webhooks/new",
+     "component": "WebhookSubscriptionNew",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "criacao de webhook",
+    "depois de criar vai para a assinatura com replace",
+    "sem identificador nao navega para url invalida"
    ]
   },
   "src/test/xpBalancing.test.ts": {
@@ -169165,10 +169308,33 @@
   }
  },
  "git": {
-  "sha": "3223fcbdfcf518f0547adeb82c25cea7185ed320",
+  "sha": "4d793bbab517ed065ee6fceeedfa5e341d4d79c8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "4d793bb",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(navegacao): 404 com Voltar so quando ha historico, caminho e sugestao (etapa 15) (#336)",
+    "files": [
+     "src/components/ui/button.tsx",
+     "src/hooks/useNavigationHelpers.ts",
+     "src/lib/rotaSemelhante.ts",
+     "src/pages/NotFound.tsx",
+     "src/test/notFoundVoltaSegura.test.tsx"
+    ]
+   },
+   {
+    "sha": "61a386c",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(webhooks): criacao navega com replace e trata identificador ausente (etapa 14) (#335)",
+    "files": [
+     "src/pages/WebhookSubscriptionNew.tsx",
+     "src/test/webhookCriacaoReplace.test.tsx"
+    ]
+   },
    {
     "sha": "3223fcb",
     "date": "2026-12-04",
@@ -169548,29 +169714,6 @@
      "src/services/loggingService.ts",
      "src/test/loggingRedacao.test.ts"
     ]
-   },
-   {
-    "sha": "709de4b",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): so navegar para destino interno vindo de data.url da notificacao (#305)",
-    "files": [
-     "src/components/NotificationCenter.tsx",
-     "src/lib/notificationUrl.ts",
-     "src/lib/redirecionamentoSeguro.ts",
-     "src/test/notificationUrl.test.ts"
-    ]
-   },
-   {
-    "sha": "2186c02",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "security(sentry): tirar o token de reset da url antes de mandar o erro (#306)",
-    "files": [
-     "src/lib/sentryPrivacidade.ts",
-     "src/main.tsx",
-     "src/test/sentryTokenReset.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -169597,6 +169740,10 @@
    [
     "src/pages/Auth.tsx",
     3
+   ],
+   [
+    "src/components/ui/button.tsx",
+    2
    ],
    [
     "src/components/MobileHeader.tsx",
@@ -169640,10 +169787,6 @@
    ],
    [
     "src/services/quizService.ts",
-    2
-   ],
-   [
-    "src/lib/redirecionamentoSeguro.ts",
     2
    ],
    [
