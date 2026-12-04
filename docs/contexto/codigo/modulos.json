@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 18798,
+   "linhas": 18801,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1046,7 +1046,9 @@
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "NODE_ENV"
+   ],
    "flags": [],
    "papeis": [],
    "diretos": {
@@ -1089,7 +1091,9 @@
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "NODE_ENV"
+   ],
    "flags": [],
    "papeis": [],
    "diretos": {
@@ -1114,7 +1118,7 @@
    "modulo": "components/admin",
    "arquivos": 48,
    "testes": 0,
-   "linhas": 10715,
+   "linhas": 10722,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2079,7 +2083,9 @@
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "NODE_ENV"
+   ],
    "flags": [],
    "papeis": [],
    "diretos": {
@@ -2140,7 +2146,7 @@
    "modulo": "components/auction",
    "arquivos": 7,
    "testes": 0,
-   "linhas": 773,
+   "linhas": 775,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2232,13 +2238,15 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "status"
    ],
    "diretos": {
     "edges": [],
@@ -2290,6 +2298,7 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -2322,7 +2331,7 @@
    "modulo": "components/auth",
    "arquivos": 7,
    "testes": 0,
-   "linhas": 916,
+   "linhas": 919,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2357,6 +2366,7 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -2364,7 +2374,8 @@
    "flags": [],
    "papeis": [
     "alert",
-    "separator"
+    "separator",
+    "status"
    ],
    "diretos": {
     "edges": [],
@@ -2411,7 +2422,8 @@
    "buckets": [],
    "canais_realtime": [],
    "env": [
-    "DEV"
+    "DEV",
+    "NODE_ENV"
    ],
    "flags": [],
    "papeis": [],
@@ -2437,7 +2449,7 @@
    "modulo": "components/board",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 848,
+   "linhas": 849,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2483,6 +2495,7 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -2491,7 +2504,8 @@
     "list",
     "listitem",
     "radio",
-    "radiogroup"
+    "radiogroup",
+    "status"
    ],
    "diretos": {
     "edges": [],
@@ -2516,7 +2530,7 @@
    "modulo": "components/boss",
    "arquivos": 9,
    "testes": 0,
-   "linhas": 1859,
+   "linhas": 1860,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2581,12 +2595,15 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "status"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -2611,7 +2628,7 @@
    "modulo": "components/campaigns",
    "arquivos": 11,
    "testes": 0,
-   "linhas": 2294,
+   "linhas": 2295,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2720,6 +2737,7 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -2727,7 +2745,8 @@
    "flags": [],
    "papeis": [
     "alert",
-    "group"
+    "group",
+    "status"
    ],
    "diretos": {
     "edges": [],
@@ -2762,7 +2781,7 @@
    "modulo": "components/cards",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 472,
+   "linhas": 473,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2807,12 +2826,15 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "status"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -2836,7 +2858,7 @@
    "modulo": "components/certifications",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 88,
+   "linhas": 89,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2902,12 +2924,15 @@
    ],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "status"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -2972,6 +2997,7 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -3047,6 +3073,7 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -3093,7 +3120,9 @@
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "NODE_ENV"
+   ],
    "flags": [],
    "papeis": [],
    "diretos": {
@@ -3375,6 +3404,7 @@
    ],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -3388,6 +3418,7 @@
     "contentinfo",
     "menu",
     "menuitem",
+    "status",
     "tab",
     "user"
    ],
@@ -3447,6 +3478,7 @@
     "duels:${userId}"
    ],
    "env": [
+    "NODE_ENV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -3514,7 +3546,7 @@
    "modulo": "components/engagement",
    "arquivos": 19,
    "testes": 0,
-   "linhas": 2180,
+   "linhas": 2182,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3577,6 +3609,7 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -3584,7 +3617,8 @@
    "papeis": [
     "button",
     "radio",
-    "radiogroup"
+    "radiogroup",
+    "status"
    ],
    "diretos": {
     "edges": [],
@@ -3708,6 +3742,7 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -3762,6 +3797,7 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -3809,7 +3845,9 @@
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "NODE_ENV"
+   ],
    "flags": [],
    "papeis": [],
    "diretos": {
@@ -3893,6 +3931,7 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -3928,7 +3967,7 @@
    "modulo": "components/luckywheel",
    "arquivos": 7,
    "testes": 0,
-   "linhas": 1371,
+   "linhas": 1372,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3978,6 +4017,7 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -3985,7 +4025,8 @@
    "flags": [],
    "papeis": [
     "alert",
-    "img"
+    "img",
+    "status"
    ],
    "diretos": {
     "edges": [],
@@ -4012,7 +4053,7 @@
    "modulo": "components/manager",
    "arquivos": 10,
    "testes": 0,
-   "linhas": 1881,
+   "linhas": 1879,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4136,12 +4177,15 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "status"
+   ],
    "diretos": {
     "edges": [
      "trail-recommendations"
@@ -4243,7 +4287,7 @@
    "modulo": "components/mobile",
    "arquivos": 16,
    "testes": 0,
-   "linhas": 1958,
+   "linhas": 1959,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6262,7 +6306,9 @@
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "NODE_ENV"
+   ],
    "flags": [],
    "papeis": [],
    "diretos": {
@@ -6321,6 +6367,7 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -6371,7 +6418,9 @@
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "NODE_ENV"
+   ],
    "flags": [],
    "papeis": [],
    "diretos": {
@@ -6475,6 +6524,7 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -6580,6 +6630,7 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -6650,12 +6701,15 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "status"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -6694,7 +6748,9 @@
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "NODE_ENV"
+   ],
    "flags": [],
    "papeis": [],
    "diretos": {
@@ -6717,7 +6773,7 @@
    "modulo": "components/quiz",
    "arquivos": 9,
    "testes": 0,
-   "linhas": 1778,
+   "linhas": 1779,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6821,13 +6877,15 @@
    ],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "status"
    ],
    "diretos": {
     "edges": [
@@ -6858,7 +6916,7 @@
    "modulo": "components/rbac",
    "arquivos": 9,
    "testes": 0,
-   "linhas": 932,
+   "linhas": 937,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6912,6 +6970,7 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -7002,7 +7061,9 @@
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "NODE_ENV"
+   ],
    "flags": [],
    "papeis": [],
    "diretos": {
@@ -7027,7 +7088,7 @@
    "modulo": "components/security",
    "arquivos": 16,
    "testes": 0,
-   "linhas": 3362,
+   "linhas": 3369,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7098,13 +7159,15 @@
    ],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "status"
    ],
    "diretos": {
     "edges": [],
@@ -7187,6 +7250,7 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -7289,6 +7353,7 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -7400,12 +7465,15 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "status"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -8385,7 +8453,9 @@
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "NODE_ENV"
+   ],
    "flags": [],
    "papeis": [],
    "diretos": {
@@ -8494,6 +8564,7 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -8601,6 +8672,7 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -8627,7 +8699,7 @@
    "modulo": "components/trails",
    "arquivos": 5,
    "testes": 0,
-   "linhas": 1174,
+   "linhas": 1176,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8707,6 +8779,7 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -8746,7 +8819,7 @@
    "modulo": "components/ui",
    "arquivos": 68,
    "testes": 0,
-   "linhas": 10066,
+   "linhas": 10072,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8779,7 +8852,9 @@
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "NODE_ENV"
+   ],
    "flags": [],
    "papeis": [
     "alert",
@@ -8960,6 +9035,7 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -8992,7 +9068,7 @@
    "modulo": "components/war",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 682,
+   "linhas": 683,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9046,12 +9122,15 @@
    ],
    "env": [
     "DEV",
+    "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "status"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -9101,6 +9180,7 @@
    "buckets": [],
    "canais_realtime": [],
    "env": [
+    "NODE_ENV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -9235,7 +9315,9 @@
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "NODE_ENV"
+   ],
    "flags": [],
    "papeis": [],
    "diretos": {
@@ -11859,7 +11941,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25745,
+   "linhas": 25753,
    "itens_menu": [
     "Dashboard"
    ],
@@ -13734,7 +13816,7 @@
    "modulo": "stories",
    "arquivos": 30,
    "testes": 0,
-   "linhas": 7252,
+   "linhas": 7221,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14672,7 +14754,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 243,
+   "testes": 244,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 546,
- "orfaos": 21,
+ "orfaos": 20,
  "nomes_duplicados": {
   "CopilotAlert": [
    "src/components/copilot/CopilotAlertCard.tsx",
@@ -389,7 +389,7 @@
     "DepartmentMembersList"
    ],
    "export_default": null,
-   "linhas": 113,
+   "linhas": 114,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -521,7 +521,7 @@
     "GoalsManager"
    ],
    "export_default": null,
-   "linhas": 421,
+   "linhas": 422,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAuth"
@@ -630,7 +630,7 @@
     "BoxDetailView"
    ],
    "export_default": null,
-   "linhas": 166,
+   "linhas": 167,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAuth"
@@ -754,7 +754,7 @@
     "PDIAlertsPanel"
    ],
    "export_default": null,
-   "linhas": 232,
+   "linhas": 233,
    "dominio": "components/admin",
    "hooks_locais": [
     "usePDIAlerts"
@@ -803,7 +803,7 @@
     "PermissionsManager"
    ],
    "export_default": null,
-   "linhas": 133,
+   "linhas": 134,
    "dominio": "components/admin",
    "hooks_locais": [
     "usePermissions"
@@ -878,7 +878,7 @@
     "SurveyCreator"
    ],
    "export_default": null,
-   "linhas": 403,
+   "linhas": 404,
    "dominio": "components/admin",
    "hooks_locais": [
     "usePulseSurveys"
@@ -985,7 +985,7 @@
     "UserRow"
    ],
    "export_default": null,
-   "linhas": 172,
+   "linhas": 173,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -1233,7 +1233,7 @@
     "AuctionAdminForm"
    ],
    "export_default": null,
-   "linhas": 231,
+   "linhas": 232,
    "dominio": "components/auction",
    "hooks_locais": [
     "useCreateAuction",
@@ -1250,7 +1250,7 @@
     "AuctionAdminTable"
    ],
    "export_default": null,
-   "linhas": 162,
+   "linhas": 163,
    "dominio": "components/auction",
    "hooks_locais": [
     "useCancelAuction",
@@ -1374,7 +1374,7 @@
     "AuthFormContent"
    ],
    "export_default": null,
-   "linhas": 240,
+   "linhas": 241,
    "dominio": "components/auth",
    "hooks_locais": [],
    "tabelas": [],
@@ -1390,7 +1390,7 @@
     "IpCheckingScreen"
    ],
    "export_default": null,
-   "linhas": 102,
+   "linhas": 103,
    "dominio": "components/auth",
    "hooks_locais": [],
    "tabelas": [],
@@ -1418,7 +1418,7 @@
     "PasskeyLogin"
    ],
    "export_default": null,
-   "linhas": 99,
+   "linhas": 100,
    "dominio": "components/auth",
    "hooks_locais": [],
    "tabelas": [],
@@ -1606,7 +1606,7 @@
     "BoardChallengeDialogProps"
    ],
    "export_default": null,
-   "linhas": 145,
+   "linhas": 146,
    "dominio": "components/board",
    "hooks_locais": [
     "useBoardChallenge",
@@ -1723,7 +1723,7 @@
     "BossConsolidatedReportCardProps"
    ],
    "export_default": null,
-   "linhas": 217,
+   "linhas": 218,
    "dominio": "components/boss",
    "hooks_locais": [
     "useDepartments"
@@ -1911,7 +1911,7 @@
     "CampaignImportDialogProps"
    ],
    "export_default": null,
-   "linhas": 404,
+   "linhas": 405,
    "dominio": "components/campaigns",
    "hooks_locais": [],
    "tabelas": [],
@@ -2102,7 +2102,7 @@
     "SetRewardsPanelProps"
    ],
    "export_default": null,
-   "linhas": 150,
+   "linhas": 151,
    "dominio": "components/cards",
    "hooks_locais": [],
    "tabelas": [],
@@ -2164,7 +2164,7 @@
     "CertificateActionsProps"
    ],
    "export_default": null,
-   "linhas": 88,
+   "linhas": 89,
    "dominio": "components/certifications",
    "hooks_locais": [
     "useCurrentProfile",
@@ -2181,7 +2181,7 @@
     "CertificationsPanel"
    ],
    "export_default": null,
-   "linhas": 392,
+   "linhas": 393,
    "dominio": "components",
    "hooks_locais": [
     "useCertifications",
@@ -2825,7 +2825,7 @@
     "FactorRankingProps"
    ],
    "export_default": null,
-   "linhas": 117,
+   "linhas": 118,
    "dominio": "components/engagement",
    "hooks_locais": [],
    "tabelas": [],
@@ -2978,7 +2978,7 @@
     "OpinionTreatmentDialogProps"
    ],
    "export_default": null,
-   "linhas": 176,
+   "linhas": 177,
    "dominio": "components/engagement",
    "hooks_locais": [
     "useGenerateOpinionActionPlan",
@@ -3434,7 +3434,7 @@
     "LuckyWheelAuditTrailProps"
    ],
    "export_default": null,
-   "linhas": 180,
+   "linhas": 181,
    "dominio": "components/luckywheel",
    "hooks_locais": [
     "useLuckyWheelAudit"
@@ -3535,7 +3535,7 @@
     "CompetencyRecommendationsDialog"
    ],
    "export_default": null,
-   "linhas": 166,
+   "linhas": 164,
    "dominio": "components/manager",
    "hooks_locais": [],
    "tabelas": [],
@@ -3850,7 +3850,7 @@
     "PullToRefresh"
    ],
    "export_default": null,
-   "linhas": 127,
+   "linhas": 128,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useAtualizacao",
@@ -3966,7 +3966,7 @@
     "MobilePullToRefresh"
    ],
    "export_default": null,
-   "linhas": 61,
+   "linhas": 62,
    "dominio": "components",
    "hooks_locais": [
     "usePullToRefresh"
@@ -4854,7 +4854,7 @@
     "PushNotificationToggle"
    ],
    "export_default": null,
-   "linhas": 181,
+   "linhas": 182,
    "dominio": "components",
    "hooks_locais": [
     "usePushDevice",
@@ -4945,7 +4945,7 @@
     "AIQuestionGenerator"
    ],
    "export_default": "AIQuestionGenerator",
-   "linhas": 283,
+   "linhas": 284,
    "dominio": "components/quiz",
    "hooks_locais": [
     "useCreateQuizQuestion",
@@ -5118,7 +5118,7 @@
     "RequireRole"
    ],
    "export_default": null,
-   "linhas": 209,
+   "linhas": 210,
    "dominio": "components/rbac",
    "hooks_locais": [
     "useRBAC"
@@ -5134,7 +5134,7 @@
     "PermissionMatrixTab"
    ],
    "export_default": null,
-   "linhas": 93,
+   "linhas": 94,
    "dominio": "components/rbac",
    "hooks_locais": [],
    "tabelas": [],
@@ -5148,7 +5148,7 @@
     "PermissionsTab"
    ],
    "export_default": null,
-   "linhas": 56,
+   "linhas": 57,
    "dominio": "components/rbac",
    "hooks_locais": [
     "useFuseSearch"
@@ -5214,7 +5214,7 @@
     "RolesTab"
    ],
    "export_default": null,
-   "linhas": 128,
+   "linhas": 129,
    "dominio": "components/rbac",
    "hooks_locais": [
     "useFuseSearch"
@@ -5230,7 +5230,7 @@
     "UserRolesTab"
    ],
    "export_default": null,
-   "linhas": 150,
+   "linhas": 151,
    "dominio": "components/rbac",
    "hooks_locais": [
     "useAuth",
@@ -5353,7 +5353,7 @@
     "BlockedIPsPanel"
    ],
    "export_default": null,
-   "linhas": 287,
+   "linhas": 288,
    "dominio": "components/security",
    "hooks_locais": [],
    "tabelas": [],
@@ -5416,7 +5416,7 @@
     "PushOutboxHealthPanel"
    ],
    "export_default": null,
-   "linhas": 274,
+   "linhas": 275,
    "dominio": "components/security",
    "hooks_locais": [],
    "tabelas": [
@@ -5446,7 +5446,7 @@
     "RateLimitRulesPanel"
    ],
    "export_default": null,
-   "linhas": 274,
+   "linhas": 275,
    "dominio": "components/security",
    "hooks_locais": [],
    "tabelas": [],
@@ -5460,7 +5460,7 @@
     "ReauthProvider"
    ],
    "export_default": null,
-   "linhas": 245,
+   "linhas": 246,
    "dominio": "components/security",
    "hooks_locais": [
     "useAuth",
@@ -5478,7 +5478,7 @@
     "SecurityAdminTab"
    ],
    "export_default": null,
-   "linhas": 69,
+   "linhas": 70,
    "dominio": "components/security",
    "hooks_locais": [],
    "tabelas": [],
@@ -5492,7 +5492,7 @@
     "SecurityAlertsPanel"
    ],
    "export_default": null,
-   "linhas": 417,
+   "linhas": 418,
    "dominio": "components/security",
    "hooks_locais": [],
    "tabelas": [
@@ -5538,7 +5538,7 @@
     "SessionsPanel"
    ],
    "export_default": null,
-   "linhas": 244,
+   "linhas": 245,
    "dominio": "components/security",
    "hooks_locais": [
     "useAuth",
@@ -6074,7 +6074,7 @@
     "AICourseBuilderDialog"
    ],
    "export_default": null,
-   "linhas": 224,
+   "linhas": 225,
    "dominio": "components/trails",
    "hooks_locais": [],
    "tabelas": [],
@@ -6103,7 +6103,7 @@
     "TrailCard"
    ],
    "export_default": null,
-   "linhas": 135,
+   "linhas": 136,
    "dominio": "components/trails",
    "hooks_locais": [],
    "tabelas": [],
@@ -6276,14 +6276,14 @@
     "ButtonProps"
    ],
    "export_default": null,
-   "linhas": 175,
+   "linhas": 181,
    "dominio": "components/ui",
    "hooks_locais": [
     "useSoundFeedback"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 308,
+   "usado_por": 309,
    "orfao": false
   },
   {
@@ -7160,8 +7160,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 61,
+   "orfao": false
   },
   {
    "arquivo": "src/components/ui/streak-tracker.tsx",
@@ -7416,7 +7416,7 @@
     "DepartmentWarConfigDialogProps"
    ],
    "export_default": null,
-   "linhas": 489,
+   "linhas": 490,
    "dominio": "components/war",
    "hooks_locais": [
     "useCreateDepartmentWar",
@@ -8084,7 +8084,7 @@
     "CertificateVerify"
    ],
    "export_default": "CertificateVerify",
-   "linhas": 183,
+   "linhas": 184,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -8347,7 +8347,7 @@
     "ExecutiveDashboard"
    ],
    "export_default": "ExecutiveDashboard",
-   "linhas": 174,
+   "linhas": 175,
    "dominio": "pages",
    "hooks_locais": [
     "useDepartmentMetrics",
@@ -8401,7 +8401,7 @@
     "ForgotPassword"
    ],
    "export_default": "ForgotPassword",
-   "linhas": 166,
+   "linhas": 167,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth"
@@ -8723,7 +8723,7 @@
     "Pdi"
    ],
    "export_default": "Pdi",
-   "linhas": 788,
+   "linhas": 789,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8863,7 +8863,7 @@
     "QuestBuilder"
    ],
    "export_default": "QuestBuilder",
-   "linhas": 279,
+   "linhas": 280,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8907,7 +8907,7 @@
     "RateLimitDashboard"
    ],
    "export_default": "RateLimitDashboard",
-   "linhas": 298,
+   "linhas": 299,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -8953,7 +8953,7 @@
     "ResetPassword"
    ],
    "export_default": "ResetPassword",
-   "linhas": 379,
+   "linhas": 380,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth"
@@ -8969,7 +8969,7 @@
     "Runbook"
    ],
    "export_default": "Runbook",
-   "linhas": 328,
+   "linhas": 329,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -9058,7 +9058,7 @@
     "SecurityDashboard"
    ],
    "export_default": "SecurityDashboard",
-   "linhas": 160,
+   "linhas": 159,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9247,7 +9247,7 @@
     "TrailDetail"
    ],
    "export_default": "TrailDetail",
-   "linhas": 630,
+   "linhas": 631,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

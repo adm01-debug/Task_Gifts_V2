@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `602d415d78` · branch `main` · 2026-12-04 20:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `efe5b77997` · branch `main` · 2026-12-04 21:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3501,7 +3501,7 @@ _nenhum item encontrado_
 | Não foi possível gerar o PDF | `src/components/boss/BossConsolidatedReportCard.tsx` |
 | Não foi possível exportar o comparativo. | `src/components/boss/BossDepartmentComparisonCard.tsx` |
 | Não foi possível exportar o histórico. | `src/components/boss/BossHistoryCard.tsx` |
-| ; import { AlertTriangle, CheckCircle2, FileSpreadsheet, Loader2, Upload } from  | `src/components/campaigns/CampaignImportDialog.tsx` |
+| ; import { AlertTriangle, CheckCircle2, FileSpreadsheet, Upload } from  | `src/components/campaigns/CampaignImportDialog.tsx` |
 | Não foi possível reverter o rateio. Verifique suas permissões. | `src/components/campaigns/CampaignTeamSplitTrail.tsx` |
 | Falha ao abrir o pacote. Tente novamente. | `src/components/cards/PackList.tsx` |
 | Não foi possível abrir o pacote agora. | `src/components/cards/PackList.tsx` |
@@ -3549,12 +3549,12 @@ _nenhum item encontrado_
 | Este IP já está bloqueado | `src/components/security/BlockedIPsPanel.tsx` |
 | Erro ao marcar dispositivo como confiável | `src/components/security/DevicesPanel.tsx` |
 | Erro ao remover dispositivo | `src/components/security/DevicesPanel.tsx` |
-| ; import { AlertTriangle, BellRing, CheckCircle2, Loader2, RefreshCw, RotateCcw } from  | `src/components/security/PushOutboxHealthPanel.tsx` |
+| ; import { AlertTriangle, BellRing, CheckCircle2, RefreshCw, RotateCcw } from  | `src/components/security/PushOutboxHealthPanel.tsx` |
 | Não foi possível reenfileirar as notificações. | `src/components/security/PushOutboxHealthPanel.tsx` |
 | ; import { Badge } from  | `src/components/security/PushOutboxHealthTrend.tsx` |
 | Erro ao excluir regra | `src/components/security/RateLimitRulesPanel.tsx` |
 | Erro ao salvar regra | `src/components/security/RateLimitRulesPanel.tsx` |
-| ; import { Loader2, Shield, Lock, AlertTriangle } from  | `src/components/security/ReauthProvider.tsx` |
+| ; import { Shield, Lock, AlertTriangle } from  | `src/components/security/ReauthProvider.tsx` |
 | useReauth must be used within a ReauthProvider | `src/components/security/ReauthProvider.tsx` |
 | Erro ao resolver alerta | `src/components/security/SecurityAlertsPanel.tsx` |
 | Novo alerta: ${(payload.new as SecurityAlert).title} | `src/components/security/SecurityAlertsPanel.tsx` |
@@ -3573,6 +3573,7 @@ _nenhum item encontrado_
 | Não foi possível duplicar o módulo | `src/components/trails/TrailModuleEditor.tsx` |
 | Revise os campos destacados antes de salvar | `src/components/trails/TrailModuleEditor.tsx` |
 |  className={cn(alertVariants({ variant }), className)} {...props} /> )); Alert.displayName =  | `src/components/ui/alert.tsx` |
+| Button:  | `src/components/ui/button.tsx` |
 | useCarousel must be used within a <Carousel /> | `src/components/ui/carousel.tsx` |
 | useChart must be used within a <ChartContainer /> | `src/components/ui/chart.tsx` |
 |  className={cn( | `src/components/ui/form.tsx` |
@@ -3687,8 +3688,7 @@ _nenhum item encontrado_
 | Erro ao solicitar permissão de notificações | `src/hooks/usePushNotifications.ts` |
 | Notificações foram bloqueadas. Habilite nas configurações do navegador. | `src/hooks/usePushNotifications.ts` |
 | Seu navegador não suporta notificações | `src/hooks/usePushNotifications.ts` |
-| Falha no enrollment | `src/hooks/useSalesCampaigns.ts` |
-| … +246 linhas — lista completa em `context.json` | |
+| … +247 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3759,7 +3759,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2714 testes em 270 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2716 testes em 271 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3932,7 +3932,6 @@ _nenhum item encontrado_
 | `src/test/bossDepartmentComparisonExport.simulation.test.ts` | 5 | buildBossComparisonCsv — simulação massiva · mantém integridade em 600 cenários · escapa aspas, vírgulas e fórmulas nos rótulos · gera nomes de arquivo seguros e estáveis … |
 | `src/test/bossHistoryExport.simulation.test.ts` | 5 | buildBossHistoryCsv — simulação massiva · mantém invariantes em 600 cenários · ignora rascunhos e batalhas em andamento · escapa aspas duplicando-as … |
 | `src/test/bossHistoryTrend.simulation.test.ts` | 5 | buildBossHistoryTrend — simulação massiva · mantém invariantes em 700 cenários · preenche meses vazios entre extremos · calcula delta em pontos percentuais entre meses ativos … |
-| `src/test/botaoCarregando.test.tsx` | 5 | feedback de botao em acao assincrona (etapa 64) · carregando: mostra spinner + loadingText, aria-busy e sem segundo clique · mede o rotulo final para travar a largura (min-width) do botao · sem medida (fonte ainda nao carregada) nao trava largura zero … |
 | `src/test/breadcrumbManifesto.test.tsx` | 5 | breadcrumb a partir do manifesto de rotas · mostra a hierarquia de uma rota profunda do admin · rota /clima/admin exibe Clima e a gestao do clima · detalhe dinamico usa rotulo generico antes e o titulo real depois … |
 | `src/test/cabecalhoMobile.test.ts` | 5 | cabecalho no celular · o header do PageShell so e sticky no desktop · a barra do app e o cabecalho do fluxo mobile ficam fixos, sem depender um do outro · toda pagina que usa MobilePageLayout esconde o header do PageShell … |
 | `src/test/cargaUnica.test.ts` | 5 | carga unica do primeiro acesso (etapa 59) · auth e RBAC usam o mesmo esqueleto, sem Loader2 proprio · o Suspense de rota cai no esqueleto, nao no splash de tela cheia · as paginas com spinner proprio passam pelo esqueleto … |
@@ -3966,6 +3965,7 @@ _nenhum item encontrado_
 | `src/components/shop/__tests__/ProductGridLoading.test.tsx` | 4 | Shop Skeleton and Loading State · should display skeletons while rewards are loading · should transition from skeletons to content smoothly · should maintain layout stability during search/filtering loading |
 | `src/test/acessoNegadoRecuperacao.test.tsx` | 4 | acesso negado · diz qual papel a rota exige · explica permissao e nivel minimo quando e o caso · oferece sair da tela sem historico e pedir acesso |
 | `src/test/atalhosVoltar.test.tsx` | 4 | Atalhos de teclado (etapa 27) · G seguido de B volta uma vez (history back) e a ajuda nao mente sobre o Esc · Esc sem painel aberto nao navega · Esc fecha a ajuda quando ela esta aberta |
+| `src/test/carregamentoPadronizado.test.tsx` | 4 | carregamento padronizado · nenhum Loader2 do lucide fora do ui/ · roda de carregamento sai do Spinner, nunca de div/borda manual · reticencias de carregamento usam o caractere unico |
 | `src/test/demographicValuesPanel.test.tsx` | 4 | DemographicValuesPanel · esconde o valor restrito do gestor e mostra o liberado · mostra o valor restrito para o administrador · trata a resposta sem metadado como uso interno e a mantem na lista |
 | `src/test/destinoRedefinirSenha.test.tsx` | 4 | Destino depois da redefinição de senha (etapa 31) · helper aceita só destino interno e descarta URL externa · o destino guardado pelo Google mantém a query do deep link · link inválido oferece  |
 | `src/test/dialogRolagem.test.tsx` | 4 | dialog com altura maxima e rolagem interna (etapa 76) · o no tem teto e esconde o excesso; o corpo rola e o X fica fora da rolagem · no celular o mesmo conteudo vira folha inferior com titulo e alca · o ponto de troca para folha inferior e o mesmo do resto do app (768px) |
@@ -4003,6 +4003,7 @@ _nenhum item encontrado_
 | `src/test/auditoriaAtualizando.test.tsx` | 3 | tabela de auditoria com atualizacao em curso (etapa 66) · mantem as linhas anteriores e anuncia que esta atualizando · sem atualizacao nao mostra barra nem esmaece |
 | `src/test/backLinkCelular.test.tsx` | 3 | trilha de contexto no celular (etapa 33) · mostra o pai imediato como link acima do titulo · no desktop nao repete o link (o breadcrumb completo ja mostra a trilha) |
 | `src/test/barraDeProgressoReal.test.tsx` | 3 | barra de topo guiada por carregamento real (etapa 60) · aparece só depois de 100 ms quando o chunk da rota está baixando · uma query sem dados mantém a barra; refetch com dados não acende |
+| `src/test/botaoCarregando.test.tsx` | 3 | Button loading · troca o rotulo pelo loadingText sem perder a largura reservada · falha explicita quando pede loading com asChild |
 | `src/test/buscaGlobalDestino.test.tsx` | 3 | busca global leva ao resultado certo · usuario encontrado abre o perfil DELE, nao o de quem busca · quest abre o painel com a quest escolhida |
 | `src/test/buscaGlobalQuestDestacada.test.tsx` | 3 | QuestsList com ?quest= vindo da busca global · destaca a quest escolhida mesmo quando o filtro de status a esconderia · rola a quest destacada para a area visivel |
 | `src/test/eventoSazonalRedirect.test.tsx` | 3 | Detalhe de evento sazonal (etapa 28) · sem sessão redireciona para /auth lembrando o evento (replace) · evento inexistente oferece Voltar seguro para Conquistas |

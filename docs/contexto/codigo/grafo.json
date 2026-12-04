@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1064,
- "arestas": 4794,
+ "arestas": 4856,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 310
+   "importado_por": 311
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -59,6 +59,10 @@
   {
    "arquivo": "src/components/navigation/index.ts",
    "importado_por": 64
+  },
+  {
+   "arquivo": "src/components/ui/spinner.tsx",
+   "importado_por": 61
   },
   {
    "arquivo": "src/components/ui/empty-state.tsx",
@@ -159,10 +163,6 @@
   {
    "arquivo": "supabase/functions/_shared/validation.ts",
    "importado_por": 21
-  },
-  {
-   "arquivo": "src/lib/routes.ts",
-   "importado_por": 20
   }
  ],
  "ciclos": {
@@ -225,7 +225,6 @@
   "src/components/ui/micro-interactions.tsx",
   "src/components/ui/navigation-menu.tsx",
   "src/components/ui/sidebar.tsx",
-  "src/components/ui/spinner.tsx",
   "src/components/ui/toast.tsx",
   "src/components/ui/toaster.tsx",
   "src/components/weekly/WeeklyMetricCards.tsx",

@@ -419,7 +419,7 @@
    "hooks_exportados": [
     "useReauth"
    ],
-   "linhas": 245,
+   "linhas": 246,
    "dominio": "components/security",
    "tabelas": [],
    "rpcs": [],

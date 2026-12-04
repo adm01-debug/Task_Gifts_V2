@@ -48,6 +48,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/scroll-area.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useAICoach.ts",
    "src/hooks/useHaptics.ts",
@@ -185,6 +186,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/useCertifications.ts",
@@ -429,6 +431,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/MobilePullToRefresh.tsx": [
+   "src/components/ui/spinner.tsx",
    "src/hooks/usePullToRefresh.ts",
    "src/lib/utils.ts"
   ],
@@ -496,6 +499,7 @@
   ],
   "src/components/PasswordStrengthIndicator.tsx": [
    "src/components/ui/badge.tsx",
+   "src/components/ui/spinner.tsx",
    "src/lib/authValidations.ts",
    "src/lib/utils.ts"
   ],
@@ -586,6 +590,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/switch.tsx",
    "src/hooks/usePushDevice.ts",
    "src/hooks/usePushSubscription.ts",
@@ -925,6 +930,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts"
@@ -999,6 +1005,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/select.tsx",
+   "src/components/ui/spinner.tsx",
    "src/hooks/usePDIAlerts.ts"
   ],
   "src/components/admin/PasswordResetApprovalPanel.tsx": [
@@ -1009,6 +1016,7 @@
    "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/scroll-area.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/textarea.tsx",
@@ -1034,6 +1042,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/usePermissions.ts"
@@ -1080,6 +1089,7 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/usePulseSurveys.ts",
@@ -1119,7 +1129,8 @@
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
-   "src/components/ui/close-button.tsx"
+   "src/components/ui/close-button.tsx",
+   "src/components/ui/spinner.tsx"
   ],
   "src/components/admin/enps/ENPSSubComponents.tsx": [
    "src/components/ui/badge.tsx",
@@ -1148,6 +1159,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/spinner.tsx",
    "src/hooks/useAuth.tsx",
    "src/services/nineBoxService.ts",
    "src/services/pdiGeneratorService.ts"
@@ -1243,6 +1255,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/checkbox.tsx",
    "src/components/ui/dropdown-menu.tsx",
+   "src/components/ui/spinner.tsx",
    "src/hooks/useRBAC.ts"
   ],
   "src/components/admin/users/index.ts": [
@@ -1280,6 +1293,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useAuctions.ts",
    "src/hooks/useShop.ts",
@@ -1292,6 +1306,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/empty-state.tsx",
+   "src/components/ui/spinner.tsx",
    "src/hooks/useAuctions.ts",
    "src/lib/auctionAdmin.ts",
    "src/services/auctionService.ts"
@@ -1351,19 +1366,23 @@
    "src/components/PasswordStrengthIndicator.tsx",
    "src/components/auth/TwoFactorVerify.tsx",
    "src/components/ui/alert.tsx",
-   "src/components/ui/button.tsx"
+   "src/components/ui/button.tsx",
+   "src/components/ui/spinner.tsx"
   ],
   "src/components/auth/AuthScreens.tsx": [
    "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx"
+   "src/components/ui/card.tsx",
+   "src/components/ui/spinner.tsx"
   ],
   "src/components/auth/GoogleOAuthButton.tsx": [
-   "src/components/ui/button.tsx"
+   "src/components/ui/button.tsx",
+   "src/components/ui/spinner.tsx"
   ],
   "src/components/auth/PasskeyLogin.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/components/ui/spinner.tsx",
    "src/integrations/supabase/client.ts",
    "src/services/loggingService.ts",
    "src/services/webauthnService.ts"
@@ -1417,6 +1436,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/components/ui/spinner.tsx",
    "src/hooks/useBoardTrail.ts",
    "src/lib/boardChallenge.ts",
    "src/lib/errorMessages.ts",
@@ -1485,6 +1505,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/select.tsx",
+   "src/components/ui/spinner.tsx",
    "src/hooks/useDepartments.ts",
    "src/lib/bossHistory.ts",
    "src/lib/bossReport.ts",
@@ -1586,6 +1607,7 @@
    "src/components/ui/progress.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/sonner.tsx",
+   "src/components/ui/spinner.tsx",
    "src/lib/campaignImport.ts",
    "src/lib/utils.ts",
    "src/services/campaignImportService.ts"
@@ -1680,6 +1702,7 @@
   "src/components/cards/SetRewardsPanel.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/progress.tsx",
+   "src/components/ui/spinner.tsx",
    "src/lib/cardSetRewards.ts",
    "src/lib/utils.ts",
    "src/services/tradingCardsService.ts"
@@ -1700,6 +1723,7 @@
   "src/components/certifications/CertificateActions.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/sonner.tsx",
+   "src/components/ui/spinner.tsx",
    "src/hooks/useOrganization.ts",
    "src/hooks/useProfiles.ts",
    "src/lib/certificatePdf.ts",
@@ -1930,6 +1954,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
+   "src/components/ui/spinner.tsx",
    "src/services/climateSurveyService.ts",
    "src/services/engagementDiagnosticsService.ts"
   ],
@@ -1991,6 +2016,7 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useOpinions.ts",
@@ -2075,6 +2101,7 @@
    "src/services/trailsService.ts"
   ],
   "src/components/luckywheel/LuckyWheel.tsx": [
+   "src/components/ui/spinner.tsx",
    "src/lib/utils.ts",
    "src/services/luckyWheelService.ts"
   ],
@@ -2083,6 +2110,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/components/ui/spinner.tsx",
    "src/hooks/useLuckyWheel.ts",
    "src/lib/luckyWheelAudit.ts",
    "src/lib/utils.ts"
@@ -2171,6 +2199,7 @@
    "src/components/ui/progress.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/select.tsx",
+   "src/components/ui/spinner.tsx",
    "src/hooks/useDepartments.ts",
    "src/hooks/useHighPotentials.ts",
    "src/services/highPotentialService.ts"
@@ -2236,6 +2265,7 @@
    "src/components/ui/collapsible.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/components/ui/spinner.tsx",
    "src/lib/requestId.ts",
    "src/services/competencyService.ts",
    "src/services/profilesService.ts"
@@ -2306,6 +2336,7 @@
   ],
   "src/components/mobile/PullToRefresh.tsx": [
    "src/components/mobile/useAtualizacao.ts",
+   "src/components/ui/spinner.tsx",
    "src/hooks/useHaptics.ts"
   ],
   "src/components/mobile/ScrollToTopFAB.tsx": [
@@ -2637,6 +2668,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/components/ui/spinner.tsx",
    "src/hooks/usePushDevice.ts",
    "src/lib/pushDevices.ts",
    "src/lib/utils.ts"
@@ -2679,6 +2711,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/slider.tsx",
+   "src/components/ui/spinner.tsx",
    "src/hooks/useQuizQuestions.ts",
    "src/hooks/useTrails.ts",
    "src/integrations/supabase/client.ts",
@@ -2749,17 +2782,20 @@
    "src/hooks/useQuizScores.ts"
   ],
   "src/components/rbac/AccessControl.tsx": [
+   "src/components/ui/spinner.tsx",
    "src/hooks/useRBAC.ts"
   ],
   "src/components/rbac/PermissionMatrixTab.tsx": [
    "src/components/ui/card.tsx",
    "src/components/ui/scroll-area.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/services/rbacService.ts"
   ],
   "src/components/rbac/PermissionsTab.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/useFuseSearch.ts",
    "src/services/rbacService.ts"
@@ -2794,6 +2830,7 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/separator.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/switch.tsx",
    "src/hooks/useFuseSearch.ts",
    "src/services/rbacService.ts"
@@ -2804,6 +2841,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/select.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useFuseSearch.ts",
@@ -2854,6 +2892,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/services/securityService.ts"
   ],
@@ -2893,6 +2932,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/components/ui/spinner.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/pushOutboxHealth.ts",
    "src/lib/utils.ts"
@@ -2912,6 +2952,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/table.tsx",
    "src/services/securityService.ts"
@@ -2922,6 +2963,7 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/components/ui/spinner.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useTwoFactor.ts",
    "src/integrations/supabase/client.ts",
@@ -2936,6 +2978,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/tabs.tsx"
   ],
   "src/components/security/SecurityAlertsPanel.tsx": [
@@ -2945,6 +2988,7 @@
    "src/components/ui/collapsible.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/textarea.tsx",
    "src/integrations/supabase/client.ts"
@@ -2969,6 +3013,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useFuseSearch.ts",
@@ -3043,6 +3088,7 @@
    "src/components/ui/progress.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/separator.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/usePurchaseGovernance.ts",
    "src/lib/purchaseRisk.ts",
@@ -3188,6 +3234,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/progress.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/textarea.tsx",
    "src/services/aiCourseBuilderService.ts"
   ],
@@ -3204,6 +3251,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/tooltip.tsx",
    "src/services/trailsService.ts"
   ],
@@ -3534,6 +3582,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/slider.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useDepartmentWars.ts",
    "src/lib/departmentWarConfig.ts",
@@ -4578,6 +4627,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/components/ui/spinner.tsx",
    "src/hooks/useBingo.ts",
    "src/hooks/useHaptics.ts",
    "src/lib/bingoEngine.ts",
@@ -4713,6 +4763,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
+   "src/components/ui/spinner.tsx",
    "src/services/certificationsService.ts",
    "src/services/loggingService.ts"
   ],
@@ -4918,6 +4969,7 @@
    "src/components/ui/empty-state.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useExecutiveMetrics.ts",
    "src/hooks/useSEO.ts"
@@ -4961,6 +5013,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/form.tsx",
    "src/components/ui/input.tsx",
+   "src/components/ui/spinner.tsx",
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts"
   ],
@@ -5182,6 +5235,7 @@
    "src/components/ui/progress.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/textarea.tsx",
@@ -5240,6 +5294,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useAuth.tsx",
@@ -5380,6 +5435,7 @@
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/sonner.tsx",
+   "src/components/ui/spinner.tsx",
    "src/contexts/NavigationGuardContext.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useQuests.ts",
@@ -5420,6 +5476,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
    "src/integrations/supabase/client.ts"
@@ -5454,6 +5511,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/form.tsx",
    "src/components/ui/input.tsx",
+   "src/components/ui/spinner.tsx",
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/redirecionamentoSeguro.ts",
@@ -5465,6 +5523,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/select.tsx",
+   "src/components/ui/spinner.tsx",
    "src/components/ui/textarea.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/format.ts",
@@ -5691,6 +5750,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/components/ui/spinner.tsx",
    "src/contexts/BreadcrumbLabelContext.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useRBAC.ts",
@@ -6301,8 +6361,10 @@
    "src/components/ui/empty-state.tsx"
   ],
   "src/stories/feedback/LoadingStates.stories.tsx": [
+   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
-   "src/components/ui/skeleton.tsx"
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/spinner.tsx"
   ],
   "src/stories/feedback/Notifications.stories.tsx": [
    "src/components/ui/avatar.tsx",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "602d415d783ea497824e0b61d669b4e3fb4fbeca",
+  "commit": "efe5b77997ed35436df094b11dae66515877235b",
   "branch": "main",
-  "data_commit": "2026-12-04T17:53:31-03:00",
+  "data_commit": "2026-12-04T18:22:24-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "efe5b77",
+    "data": "2026-12-04",
+    "assunto": "feat: carregamento de botao e de pagina padronizados (etapa 84) (#401)"
+   },
    {
     "sha": "602d415",
     "data": "2026-12-04",
@@ -126,22 +131,17 @@
     "sha": "87c6c0b",
     "data": "2026-12-04",
     "assunto": "feat(carga): um unico esqueleto do splash ao conteudo (etapa 59) (#374)"
-   },
-   {
-    "sha": "481553b",
-    "data": "2026-12-04",
-    "assunto": "fix(navegacao): recuperar de falha de chunk depois de deploy (etapa 58) (#373)"
    }
   ],
-  "arquivos_mudados_7d": 560,
+  "arquivos_mudados_7d": 618,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 106
+    "mudancas": 109
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 89
+    "mudancas": 106
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -157,6 +157,10 @@
    },
    {
     "pasta": "src/components/mobile",
+    "mudancas": 36
+   },
+   {
+    "pasta": "src/components/security",
     "mudancas": 34
    },
    {
@@ -168,32 +172,28 @@
     "mudancas": 26
    },
    {
-    "pasta": "src/components/security",
+    "pasta": "src/components/manager",
     "mudancas": 26
    },
    {
-    "pasta": "src/components/manager",
-    "mudancas": 23
+    "pasta": "src/components/engagement",
+    "mudancas": 24
    },
    {
     "pasta": "src/components/prediction",
-    "mudancas": 21
+    "mudancas": 24
+   },
+   {
+    "pasta": "src/components/rbac",
+    "mudancas": 22
    },
    {
     "pasta": "docs/agentes/banco.md",
     "mudancas": 20
    },
    {
-    "pasta": "src/components/engagement",
-    "mudancas": 20
-   },
-   {
     "pasta": "src/components/campaigns",
-    "mudancas": 17
-   },
-   {
-    "pasta": "src/components/rbac",
-    "mudancas": 17
+    "mudancas": 20
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -239,7 +239,15 @@
    },
    {
     "arquivo": "src/pages/Auth.tsx",
-    "mudancas": 11
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/pages/QuestBuilder.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/pages/TrailDetail.tsx",
+    "mudancas": 10
    },
    {
     "arquivo": "src/services/shopService.ts",
@@ -250,11 +258,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/QuestBuilder.tsx",
+    "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/TrailDetail.tsx",
+    "arquivo": "src/pages/Checkins.tsx",
     "mudancas": 9
    },
    {
@@ -288,14 +296,6 @@
    {
     "arquivo": "src/components/MobileDrawer.tsx",
     "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/shop/RewardCard.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/pages/Checkins.tsx",
-    "mudancas": 8
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1801,
-  "arquivos_codigo": 1348,
-  "linhas_codigo": 254672,
+  "arquivos_total": 1802,
+  "arquivos_codigo": 1349,
+  "linhas_codigo": 254708,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 286,
+  "testes": 287,
   "workflows": 7,
   "scripts": 32,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 484,
-   "linhas": 83146
+   "linhas": 83190
   },
   "src/constants": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25745
+   "linhas": 25753
   },
   "src/services": {
    "arquivos": 101,
@@ -436,11 +436,11 @@
   },
   "src/stories": {
    "arquivos": 30,
-   "linhas": 7252
+   "linhas": 7221
   },
   "src/test": {
-   "arquivos": 243,
-   "linhas": 33328
+   "arquivos": 244,
+   "linhas": 33343
   },
   "src/tests": {
    "arquivos": 21,
@@ -530,7 +530,7 @@
   },
   {
    "arquivo": "src/pages/Pdi.tsx",
-   "linhas": 788
+   "linhas": 789
   },
   {
    "arquivo": "src/pages/ExecutiveMonthlyReport.tsx",
@@ -558,7 +558,7 @@
   },
   {
    "arquivo": "src/pages/TrailDetail.tsx",
-   "linhas": 630
+   "linhas": 631
   },
   {
    "arquivo": "src/components/admin/DemographicAttributesManager.tsx",
@@ -668,7 +668,6 @@
    "src/components/ui/micro-interactions.tsx",
    "src/components/ui/navigation-menu.tsx",
    "src/components/ui/sidebar.tsx",
-   "src/components/ui/spinner.tsx",
    "src/components/ui/toast.tsx",
    "src/components/weekly/WeeklyMetricCards.tsx"
   ],
