@@ -1,12 +1,13 @@
-import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useState, useEffect, useCallback, useMemo } from "react";
+import { useParams, useSearchParams, useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import { useBreadcrumbLabel } from "@/contexts/BreadcrumbLabelContext";
 import { BackLink } from "@/components/navigation/BackLink";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
    BookOpen, Clock, Star, Trophy, Play, TrendingUp,
   CheckCircle2, Video, FileText, HelpCircle, Layers,
-  ChevronRight, Lock, Sparkles, Award, Pencil
+  ChevronRight, Lock, Sparkles, Award, Pencil, Loader2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -36,12 +37,15 @@ function ModuleCard({
   progress,
   isLocked,
   isActive,
+  isOpening = false,
   onClick,
 }: {
   module: TrailModule;
   progress?: ModuleProgress;
   isLocked: boolean;
   isActive: boolean;
+  /** Enquanto o servidor marca o modulo como iniciado (POST). */
+  isOpening?: boolean;
   onClick: () => void;
 }) {
   const config = contentTypeConfig[module.content_type];
@@ -63,7 +67,18 @@ function ModuleCard({
                 ? "opacity-60 cursor-not-allowed"
                 : "hover:border-primary/30"
         }`}
-        onClick={!isLocked ? onClick : undefined}
+        onClick={!isLocked && !isOpening ? onClick : undefined}
+        aria-busy={isOpening || undefined}
+        role="button"
+        tabIndex={isLocked ? -1 : 0}
+        aria-label={module.title}
+        onKeyDown={(evento) => {
+          if (isLocked || isOpening) return;
+          if (evento.key === "Enter" || evento.key === " ") {
+            evento.preventDefault();
+            onClick();
+          }
+        }}
       >
         <CardContent className="p-4 flex items-center gap-4">
           <div className={`p-3 rounded-xl ${
@@ -104,8 +119,12 @@ function ModuleCard({
               <Star className="h-3 w-3 text-amber-400" />
               {module.xp_reward}
             </Badge>
-            {!isLocked && !isCompleted && (
-              <ChevronRight className="h-5 w-5 text-muted-foreground" />
+            {isOpening ? (
+              <Loader2 className="h-5 w-5 animate-spin text-primary" aria-label="Abrindo módulo" />
+            ) : (
+              !isLocked && !isCompleted && (
+                <ChevronRight className="h-5 w-5 text-muted-foreground" />
+              )
             )}
           </div>
         </CardContent>
@@ -128,9 +147,15 @@ export default function TrailDetail() {
   const startModuleMutation = useStartModule();
   const completeModuleMutation = useCompleteModule();
 
-  const [activeModuleId, setActiveModuleId] = useState<string | null>(null);
-  const [showViewer, setShowViewer] = useState(false);
+  // Modulo aberto e estado da URL (?modulo=id): Voltar do sistema fecha o
+  // viewer, recarregar reabre o mesmo modulo e links de "continuar" funcionam.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const moduloNaUrl = searchParams.get("modulo");
+  const [activeModuleId, setActiveModuleId] = useState<string | null>(moduloNaUrl);
+  const [abrindoModuloId, setAbrindoModuloId] = useState<string | null>(null);
   const [showEditor, setShowEditor] = useState(false);
+  const showViewer = !!moduloNaUrl;
 
   const { isAdmin, isManager } = useRBAC();
   const canAuthor = isAdmin || isManager;
@@ -146,8 +171,12 @@ export default function TrailDetail() {
     ? Math.round((completedModules / totalModules) * 100) 
     : 0;
 
-  // Find first incomplete module
+  // Sem modulo na URL, sugere o primeiro incompleto (nao abre o viewer).
   useEffect(() => {
+    if (moduloNaUrl) {
+      if (moduloNaUrl !== activeModuleId) setActiveModuleId(moduloNaUrl);
+      return;
+    }
     if (trail?.modules && isEnrolled && !activeModuleId) {
       const firstIncomplete = trail.modules.find(
         m => !progressMap.get(m.id)?.completed_at
@@ -156,7 +185,7 @@ export default function TrailDetail() {
         setActiveModuleId(firstIncomplete.id);
       }
     }
-  }, [trail, isEnrolled, progressMap, activeModuleId]);
+  }, [trail, isEnrolled, progressMap, activeModuleId, moduloNaUrl]);
 
   const handleEnroll = async () => {
     if (id) {
@@ -164,10 +193,30 @@ export default function TrailDetail() {
     }
   };
 
+  /** Fecha o viewer. Se o modulo foi aberto por push, o Voltar do sistema
+   *  tambem fecha; aqui o botao Fechar apenas remove o parametro. */
+  const fecharViewer = useCallback(() => {
+    const proximo = new URLSearchParams(searchParams);
+    proximo.delete("modulo");
+    setSearchParams(proximo, { replace: true });
+  }, [searchParams, setSearchParams]);
+
   const handleModuleClick = async (module: TrailModule) => {
+    if (startModuleMutation.isPending) return;
+    setAbrindoModuloId(module.id);
+    try {
+      await startModuleMutation.mutateAsync(module.id);
+    } catch (erro) {
+      toast.error("Não foi possível abrir o módulo. Tente novamente.");
+      console.error("Falha ao iniciar módulo", erro);
+      return;
+    } finally {
+      setAbrindoModuloId(null);
+    }
     setActiveModuleId(module.id);
-    await startModuleMutation.mutateAsync(module.id);
-    setShowViewer(true);
+    const proximo = new URLSearchParams(searchParams);
+    proximo.set("modulo", module.id);
+    setSearchParams(proximo);
   };
 
   const handleModuleComplete = async (score?: number) => {
@@ -187,7 +236,7 @@ export default function TrailDetail() {
       completedModules,
     });
 
-    setShowViewer(false);
+    fecharViewer();
 
     // Move to next module
     const currentIndex = trail.modules.findIndex(m => m.id === activeModuleId);
@@ -219,7 +268,7 @@ export default function TrailDetail() {
     );
   }
 
-  const activeModule = trail.modules.find(m => m.id === activeModuleId);
+  const activeModule = trail.modules.find(m => m.id === moduloNaUrl);
 
   return (
     <PageShell title={trail.title} backFallback="/trails">
@@ -360,6 +409,7 @@ export default function TrailDetail() {
                         progress={progress}
                         isLocked={isLocked}
                         isActive={activeModuleId === module.id}
+                        isOpening={abrindoModuloId === module.id}
                         onClick={() => handleModuleClick(module)}
                       />
                     </motion.div>
@@ -529,13 +579,17 @@ export default function TrailDetail() {
             <ModuleViewer
               module={activeModule}
               onComplete={handleModuleComplete}
-              onClose={() => setShowViewer(false)}
+              onClose={fecharViewer}
               nextModuleTitle={
                 trail.modules[trail.modules.findIndex(m => m.id === activeModule.id) + 1]?.title
               }
               onNext={() => {
                 const proximo = trail.modules[trail.modules.findIndex(m => m.id === activeModule.id) + 1];
-                if (proximo) setActiveModuleId(proximo.id);
+                if (!proximo) return;
+                setActiveModuleId(proximo.id);
+                const params = new URLSearchParams(searchParams);
+                params.set("modulo", proximo.id);
+                setSearchParams(params, { replace: true });
               }}
             />
           </SectionErrorBoundary>
