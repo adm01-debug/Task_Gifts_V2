@@ -1375,6 +1375,7 @@
   "src/components/audit/AuditTable.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/pagination.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/table.tsx",
@@ -4390,6 +4391,7 @@
    "src/components/ui/card.tsx",
    "src/hooks/useAudit.ts",
    "src/hooks/useProfiles.ts",
+   "src/hooks/useUrlState.ts",
    "src/services/savedFiltersService.ts"
   ],
   "src/pages/Auth.tsx": [

@@ -25,7 +25,7 @@
     "src/components/accessibility/index.ts",
     "src/hooks/useHaptics.ts"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/components/accessibility/index.ts",
@@ -4331,9 +4331,10 @@
   {
    "arquivo": "src/hooks/useUrlState.ts",
    "hooks_exportados": [
+    "usePaginaUrl",
     "useUrlState"
    ],
-   "linhas": 39,
+   "linhas": 86,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4343,9 +4344,10 @@
     "useSearchParams"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/pages/AdminPanel.tsx",
+    "src/pages/AuditLogs.tsx",
     "src/pages/LearningTrails.tsx",
     "src/pages/Shop.tsx"
    ],

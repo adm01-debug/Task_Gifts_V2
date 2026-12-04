@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1049,
- "arestas": 4642,
+ "arestas": 4644,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -215,7 +215,6 @@
   "src/components/ui/menubar.tsx",
   "src/components/ui/micro-interactions.tsx",
   "src/components/ui/navigation-menu.tsx",
-  "src/components/ui/pagination.tsx",
   "src/components/ui/responsive-dialog.tsx",
   "src/components/ui/sidebar.tsx",
   "src/components/ui/spinner.tsx",

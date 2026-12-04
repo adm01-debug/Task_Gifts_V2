@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9801a1dccd63a6170acbb39bd6a2098e383342ef",
+  "commit": "08abd12da1302b80ef4592d994db123ee3aa8b5c",
   "branch": "main",
-  "data_commit": "2026-12-04T06:20:52-03:00",
+  "data_commit": "2026-12-04T06:36:13-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "08abd12",
+    "data": "2026-12-04",
+    "assunto": "feat(auditoria): paginacao em ?page= preservada no F5 e no Voltar (etapa 42) (#360)"
+   },
    {
     "sha": "9801a1d",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "61a386c",
     "data": "2026-12-04",
     "assunto": "fix(webhooks): criacao navega com replace e trata identificador ausente (etapa 14) (#335)"
-   },
-   {
-    "sha": "3223fcb",
-    "data": "2026-12-04",
-    "assunto": "fix(navegacao): Voltar do cabecalho mobile respeita o destino da pagina (etapa 12) (#333)"
    }
   ],
-  "arquivos_mudados_7d": 366,
+  "arquivos_mudados_7d": 368,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -218,10 +218,6 @@
     "mudancas": 14
    },
    {
-    "arquivo": "docs/prod-readiness.md",
-    "mudancas": 12
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 12
    },
@@ -231,6 +227,10 @@
    },
    {
     "arquivo": "bun.lock",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "docs/prod-readiness.md",
     "mudancas": 11
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1746,
-  "arquivos_codigo": 1293,
-  "linhas_codigo": 249486,
+  "arquivos_total": 1747,
+  "arquivos_codigo": 1294,
+  "linhas_codigo": 249738,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 246,
+  "testes": 247,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 477,
-   "linhas": 81983
+   "linhas": 82056
   },
   "src/constants": {
    "arquivos": 1,
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 133,
-   "linhas": 15360
+   "linhas": 15407
   },
   "src/i18n": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25651
+   "linhas": 25677
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 203,
-   "linhas": 30268
+   "arquivos": 204,
+   "linhas": 30374
   },
   "src/tests": {
    "arquivos": 21,
@@ -667,7 +667,6 @@
    "src/components/ui/menubar.tsx",
    "src/components/ui/micro-interactions.tsx",
    "src/components/ui/navigation-menu.tsx",
-   "src/components/ui/pagination.tsx",
    "src/components/ui/responsive-dialog.tsx",
    "src/components/ui/sidebar.tsx",
    "src/components/ui/spinner.tsx",

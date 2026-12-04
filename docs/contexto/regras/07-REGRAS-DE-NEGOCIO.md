@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9801a1dccd` · branch `main` · 2026-12-04 09:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `08abd12da1` · branch `main` · 2026-12-04 09:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3046,6 +3046,7 @@ _nenhum item encontrado_
 | `THREAT_MIN_SCORE` | `1` | `src/lib/warLeadership.ts` |
 | `BOM` | `"\uFEFF"` | `src/pages/AdminTelemetria.tsx` |
 | `ENTITY_TYPE` | `"audit_logs"` | `src/pages/AuditLogs.tsx` |
+| `POR_PAGINA` | `25` | `src/pages/AuditLogs.tsx` |
 | `NEW_TRAIL` | `"__new__"` | `src/pages/BoardTrailAdminPage.tsx` |
 | `NO_DEPARTMENT` | `"__none__"` | `src/pages/BoardTrailAdminPage.tsx` |
 | `ALL_DEPARTMENTS` | `"all"` | `src/pages/ClimateDiagnostics.tsx` |
@@ -3741,7 +3742,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2526 testes em 231 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2532 testes em 232 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3879,6 +3880,7 @@ _nenhum item encontrado_
 | `src/test/useUnsavedChanges.test.tsx` | 7 | useUnsavedChanges · bloqueia beforeunload quando ha alteracoes nao salvas · nao bloqueia beforeunload quando o formulario esta limpo · remove o listener ao desmontar … |
 | `src/tests/unit/shop.test.ts` | 7 | shopService · purchaseReward · registra a compra no servidor e não debita moedas pelo cliente · reconhece a repeticao da operacao e nao repete auditoria nem notificacao … |
 | `tests/e2e/happy-paths.spec.ts` | 7 | Happy Paths - Task Gifts · 1. Fluxo de login redireciona para a dashboard · 2. Rota protegida /profile redireciona para /auth sem sessao · 3. Rota protegida /trails redireciona para /auth sem sessao … |
+| `src/test/auditLogsPaginacaoUrl.test.tsx` | 6 | Auditoria com paginacao na URL · abre direto na pagina pedida e mostra o intervalo · link Proxima aponta para ?page= e troca de pagina sem empilhar historico · pagina acima do total cai na ultima … |
 | `src/test/bossReport.simulation.test.ts` | 6 | buildBossReport — simulação massiva · mantém coerência entre seções em 600 cenários · gera CSV multi-seção seguro contra injeção de fórmula · sem janela, o resumo equivale ao motor de histórico … |
 | `src/test/bossWinRateGoals.simulation.test.ts` | 6 | evaluateWinRateGoals — simulação massiva · mantém invariantes em 800 cenários · não sobrepõe janelas: batalha do limite entra em apenas uma · detecta queda crítica de aproveitamento … |
 | `src/test/certificates.simulation.test.ts` | 6 | certificados verificáveis — simulação · gera códigos sempre no formato público esperado (500 cenários) · nunca usa caracteres ambíguos (0, O, 1, I) · monta URL de verificação absoluta e sem barras duplicadas … |

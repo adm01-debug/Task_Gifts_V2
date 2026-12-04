@@ -1042,7 +1042,7 @@
    "modulo": "components/audit",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 221,
+   "linhas": 294,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1069,7 +1069,9 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "navigation"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -1086,7 +1088,8 @@
    "pacotes_externos": [
     "date-fns",
     "framer-motion",
-    "lucide-react"
+    "lucide-react",
+    "react-router-dom"
    ]
   },
   {
@@ -5279,7 +5282,7 @@
    "modulo": "hooks",
    "arquivos": 133,
    "testes": 0,
-   "linhas": 15360,
+   "linhas": 15407,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5591,6 +5594,7 @@
     "usePDIAlertCounts",
     "usePDIAlerts",
     "usePWAInstall",
+    "usePaginaUrl",
     "usePairProgress",
     "usePasswordResetRealtime",
     "usePenaltyRules",
@@ -6295,6 +6299,7 @@
     "useTypePreferences",
     "useFormDirtyState",
     "useUnsavedChanges",
+    "usePaginaUrl",
     "useUrlState",
     "useUserRank",
     "useViewTransition",
@@ -7016,7 +7021,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25651,
+   "linhas": 25677,
    "itens_menu": [
     "Admin Loja",
     "Admin Quiz",
@@ -7475,6 +7480,7 @@
     "usePDI",
     "usePDIAlertCounts",
     "usePDIAlerts",
+    "usePaginaUrl",
     "usePairProgress",
     "useParentRoute",
     "usePasswordResetRealtime",
@@ -9063,7 +9069,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 203,
+   "testes": 204,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9801a1dccd63a6170acbb39bd6a2098e383342ef",
+  "sha": "08abd12da1302b80ef4592d994db123ee3aa8b5c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 09:39 UTC",
-  "files_total": 1756,
-  "code_files": 1639,
-  "code_lines": 296397
+  "generated_at": "2026-12-04 09:53 UTC",
+  "files_total": 1757,
+  "code_files": 1640,
+  "code_lines": 296649
  },
  "version": "1.3.2",
- "facts_hash": "62e48cb62b059a6b",
+ "facts_hash": "736315341cb34b6f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,7 +202,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 636,
-   ".tsx": 629,
+   ".tsx": 630,
    ".sql": 340,
    ".mjs": 25,
    ".py": 5,
@@ -48919,31 +48919,6 @@
    },
    {
     "path": "",
-    "file": "src/pages/AuditLogs.tsx",
-    "component": "AuditLogs",
-    "tables_transitive": [
-     "audit_logs",
-     "new_device_alerts",
-     "notifications",
-     "profiles",
-     "profiles_public",
-     "saved_filters",
-     "user_devices"
-    ],
-    "invokes_transitive": [],
-    "rpc_transitive": [
-     "add_coins",
-     "add_xp",
-     "claim_seasonal_reward",
-     "complete_quest_assignment",
-     "get_my_profile_private",
-     "increment_quests_completed",
-     "increment_streak"
-    ],
-    "deps_count": 75
-   },
-   {
-    "path": "",
     "file": "src/pages/Auth.tsx",
     "component": "Auth",
     "tables_transitive": [
@@ -50734,6 +50709,31 @@
     "deps_count": 20
    },
    {
+    "path": "/audit",
+    "file": "src/pages/AuditLogs.tsx",
+    "component": "AuditLogs",
+    "tables_transitive": [
+     "audit_logs",
+     "new_device_alerts",
+     "notifications",
+     "profiles",
+     "profiles_public",
+     "saved_filters",
+     "user_devices"
+    ],
+    "invokes_transitive": [],
+    "rpc_transitive": [
+     "add_coins",
+     "add_xp",
+     "claim_seasonal_reward",
+     "complete_quest_assignment",
+     "get_my_profile_private",
+     "increment_quests_completed",
+     "increment_streak"
+    ],
+    "deps_count": 77
+   },
+   {
     "path": "/eventos/:eventId",
     "file": "src/pages/SeasonalEventDetail.tsx",
     "component": "SeasonalEventDetail",
@@ -51511,6 +51511,13 @@
    },
    {
     "path": "*",
+    "component": "div",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/auditLogsPaginacaoUrl.test.tsx"
+   },
+   {
+    "path": "*",
     "component": "PageShell",
     "guard": "",
     "roles": [],
@@ -51863,6 +51870,13 @@
      "admin"
     ],
     "file": "src/App.tsx"
+   },
+   {
+    "path": "/audit",
+    "component": "AuditLogs",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/auditLogsPaginacaoUrl.test.tsx"
    },
    {
     "path": "/auth",
@@ -54756,6 +54770,10 @@
     "file": "src/hooks/useUrlState.ts"
    },
    {
+    "name": "usePaginaUrl",
+    "file": "src/hooks/useUrlState.ts"
+   },
+   {
     "name": "useUserRank",
     "file": "src/hooks/useUserRank.ts"
    },
@@ -55435,7 +55453,7 @@
   {
    "module": "src/components",
    "files": 477,
-   "lines": 81983,
+   "lines": 82056,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55672,7 +55690,7 @@
   {
    "module": "src/hooks",
    "files": 133,
-   "lines": 15360,
+   "lines": 15407,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -56037,7 +56055,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25651,
+   "lines": 25677,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56598,8 +56616,8 @@
   },
   {
    "module": "src/test",
-   "files": 203,
-   "lines": 30268,
+   "files": 204,
+   "lines": 30374,
    "tables": [
     "kudos",
     "profiles"
@@ -56644,6 +56662,7 @@
     "src/test/auctionAdmin.simulation.test.ts",
     "src/test/auctionDelivery.simulation.test.ts",
     "src/test/auctionNotifications.simulation.test.ts",
+    "src/test/auditLogsPaginacaoUrl.test.tsx",
     "src/test/backLink.test.tsx",
     "src/test/backLinkCelular.test.tsx",
     "src/test/bingo.simulation.test.ts",
@@ -56716,8 +56735,7 @@
     "src/test/goalBetUrlState.test.ts",
     "src/test/goalBetting.test.ts",
     "src/test/i18n.test.ts",
-    "src/test/invokeEdgeSafe.simulation.test.ts",
-    "src/test/kudosRealtime.test.ts"
+    "src/test/invokeEdgeSafe.simulation.test.ts"
    ]
   },
   {
@@ -79263,6 +79281,11 @@
     "value": "\"audit_logs\""
    },
    {
+    "file": "src/pages/AuditLogs.tsx",
+    "name": "POR_PAGINA",
+    "value": "25"
+   },
+   {
     "file": "src/pages/BoardTrailAdminPage.tsx",
     "name": "NEW_TRAIL",
     "value": "\"__new__\""
@@ -89281,6 +89304,30 @@
    {
     "file": "src/test/auctionNotifications.simulation.test.ts",
     "name": "mantém invariantes em 600 cenários aleatórios"
+   },
+   {
+    "file": "src/test/auditLogsPaginacaoUrl.test.tsx",
+    "name": "Auditoria com paginacao na URL"
+   },
+   {
+    "file": "src/test/auditLogsPaginacaoUrl.test.tsx",
+    "name": "abre direto na pagina pedida e mostra o intervalo"
+   },
+   {
+    "file": "src/test/auditLogsPaginacaoUrl.test.tsx",
+    "name": "link Proxima aponta para ?page= e troca de pagina sem empilhar historico"
+   },
+   {
+    "file": "src/test/auditLogsPaginacaoUrl.test.tsx",
+    "name": "pagina acima do total cai na ultima"
+   },
+   {
+    "file": "src/test/auditLogsPaginacaoUrl.test.tsx",
+    "name": "mudar o filtro volta para a primeira pagina"
+   },
+   {
+    "file": "src/test/auditLogsPaginacaoUrl.test.tsx",
+    "name": "sem resultados nao mostra paginacao"
    },
    {
     "file": "src/test/backLink.test.tsx",
@@ -136160,8 +136207,9 @@
   },
   "src/components/audit/AuditTable.tsx": {
    "path": "src/components/audit/AuditTable.tsx",
-   "lines": 122,
+   "lines": 195,
    "exports": [
+    "function AuditPagination",
     "function AuditTable"
    ]
   },
@@ -144491,12 +144539,15 @@
   },
   "src/hooks/useUrlState.ts": {
    "path": "src/hooks/useUrlState.ts",
-   "lines": 39,
+   "lines": 86,
    "exports": [
-    "function useUrlState"
+    "function useUrlState",
+    "function usePaginaUrl",
+    "function paginar"
    ],
    "hooks": [
-    "useUrlState"
+    "useUrlState",
+    "usePaginaUrl"
    ]
   },
   "src/hooks/useUserRank.ts": {
@@ -150070,7 +150121,7 @@
   },
   "src/pages/AuditLogs.tsx": {
    "path": "src/pages/AuditLogs.tsx",
-   "lines": 164,
+   "lines": 190,
    "exports": [
     "function AuditLogs"
    ],
@@ -150078,6 +150129,10 @@
     {
      "name": "ENTITY_TYPE",
      "value": "\"audit_logs\""
+    },
+    {
+     "name": "POR_PAGINA",
+     "value": "25"
     }
    ]
   },
@@ -160880,6 +160935,33 @@
     "mantém invariantes em 600 cenários aleatórios"
    ]
   },
+  "src/test/auditLogsPaginacaoUrl.test.tsx": {
+   "path": "src/test/auditLogsPaginacaoUrl.test.tsx",
+   "lines": 106,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/audit",
+     "component": "AuditLogs",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "*",
+     "component": "div",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "Auditoria com paginacao na URL",
+    "abre direto na pagina pedida e mostra o intervalo",
+    "link Proxima aponta para ?page= e troca de pagina sem empilhar historico",
+    "pagina acima do total cai na ultima",
+    "mudar o filtro volta para a primeira pagina",
+    "sem resultados nao mostra paginacao"
+   ]
+  },
   "src/test/backLink.test.tsx": {
    "path": "src/test/backLink.test.tsx",
    "lines": 108,
@@ -170738,10 +170820,22 @@
   }
  },
  "git": {
-  "sha": "9801a1dccd63a6170acbb39bd6a2098e383342ef",
+  "sha": "08abd12da1302b80ef4592d994db123ee3aa8b5c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "08abd12",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(auditoria): paginacao em ?page= preservada no F5 e no Voltar (etapa 42) (#360)",
+    "files": [
+     "src/components/audit/AuditTable.tsx",
+     "src/hooks/useUrlState.ts",
+     "src/pages/AuditLogs.tsx",
+     "src/test/auditLogsPaginacaoUrl.test.tsx"
+    ]
+   },
    {
     "sha": "9801a1d",
     "date": "2026-12-04",
@@ -171109,43 +171203,12 @@
      "src/pages/QuestBuilder.tsx",
      "src/test/questBuilderEdicao.test.tsx"
     ]
-   },
-   {
-    "sha": "c8e0ce7",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(ux): cabecalho compacto no celular e motivo do bloqueio legivel no card (etapas 6 e 7) (#328)",
-    "files": [
-     "src/components/MobileHeader.tsx",
-     "src/components/mobile/MobilePageLayout.tsx",
-     "src/components/navigation/PageShell.tsx",
-     "src/components/shop/RewardCard.tsx",
-     "src/pages/ActionPlans.tsx",
-     "src/pages/Announcements.tsx",
-     "src/pages/Attendance.tsx",
-     "src/pages/Checkins.tsx",
-     "src/pages/ClimateDiagnostics.tsx",
-     "src/pages/ClimateSurveyAdmin.tsx",
-     "src/pages/ClimateSurveys.tsx",
-     "src/pages/ContinuousEngagement.tsx",
-     "src/pages/DailyQuiz.tsx",
-     "src/pages/Leagues.tsx",
-     "src/pages/Nr1Risks.tsx",
-     "src/pages/OpinionChannel.tsx",
-     "src/pages/PersonalStats.tsx",
-     "src/pages/Profile.tsx",
-     "src/pages/Shop.tsx",
-     "src/pages/SocialFeed.tsx",
-     "src/pages/Surveys.tsx",
-     "src/test/cabecalhoMobile.test.ts",
-     "src/test/rewardCard.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/components/navigation/PageShell.tsx",
-    6
+    5
    ],
    [
     "src/pages/TrailDetail.tsx",
@@ -171164,19 +171227,15 @@
     4
    ],
    [
-    "src/pages/Shop.tsx",
-    4
-   ],
-   [
     "src/pages/WebhookSubscriptionNew.tsx",
     3
    ],
    [
-    "src/components/MobileHeader.tsx",
+    "src/components/navigation/DesktopBackButton.tsx",
     3
    ],
    [
-    "src/components/navigation/DesktopBackButton.tsx",
+    "src/pages/Shop.tsx",
     3
    ],
    [
@@ -171188,11 +171247,23 @@
     3
    ],
    [
+    "src/hooks/useUrlState.ts",
+    2
+   ],
+   [
+    "src/pages/AuditLogs.tsx",
+    2
+   ],
+   [
     "src/contexts/NavigationGuardContext.tsx",
     2
    ],
    [
     "src/test/questBuilderDescarte.test.tsx",
+    2
+   ],
+   [
+    "src/components/MobileHeader.tsx",
     2
    ],
    [
@@ -171212,15 +171283,7 @@
     2
    ],
    [
-    "src/pages/ClimateSurveyAdmin.tsx",
-    2
-   ],
-   [
     "src/pages/NotFound.tsx",
-    2
-   ],
-   [
-    "src/pages/SalesCampaignDetail.tsx",
     2
    ]
   ]
