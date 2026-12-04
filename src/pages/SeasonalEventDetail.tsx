@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useLocation, Navigate } from "react-router-dom";
 import { useBreadcrumbLabel } from "@/contexts/BreadcrumbLabelContext";
 import { motion, AnimatePresence } from "framer-motion";
 import { differenceInDays, differenceInHours, format } from "date-fns";
@@ -19,6 +19,7 @@ import confetti from "canvas-confetti";
 export default function SeasonalEventDetail() {
   const { eventId } = useParams<{ eventId: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
   const { user } = useAuth();
   const { event, isLoading } = useSeasonalEventDetail(eventId || "");
   const claimReward = useClaimSeasonalReward();
@@ -70,9 +71,10 @@ export default function SeasonalEventDetail() {
     return { completedChallenges, totalChallenges, overallProgress };
   }, [event?.challenges]);
 
+  // Redirecionar durante o render disparava aviso do React e um push sem
+  // lembrar a pagina: apos relogar a pessoa nao voltava ao evento.
   if (!user) {
-    navigate("/auth");
-    return null;
+    return <Navigate to={`/auth?redirect=${encodeURIComponent(location.pathname + location.search)}`} replace />;
   }
 
   if (isLoading) {
@@ -93,9 +95,10 @@ export default function SeasonalEventDetail() {
     return (
       <div className="container mx-auto px-4 py-8 text-center">
         <p className="text-muted-foreground">Evento não encontrado</p>
-        <Button onClick={() => navigate("/")} className="mt-4">
-          Voltar ao início
-        </Button>
+        <div className="mt-4 flex items-center justify-center gap-3">
+          <BackLink to="/conquistas" label="Conquistas" />
+          <Button onClick={() => navigate("/")}>Voltar ao início</Button>
+        </div>
       </div>
     );
   }
