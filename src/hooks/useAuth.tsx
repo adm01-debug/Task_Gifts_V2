@@ -1,4 +1,5 @@
-import { useState, useEffect, createContext, useContext, ReactNode, useCallback } from "react";
+import { useState, useEffect, useRef, createContext, useContext, ReactNode, useCallback } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { User, Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { useDeviceDetection } from "./useDeviceDetection";
@@ -21,9 +22,26 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
   const { showMessage } = useGlobalMessage();
+  const queryClient = useQueryClient();
+  const idAnterior = useRef<string | null>(null);
 
+  // O cache do React Query nao carrega o id do usuario na chave (saldo, nivel,
+  // lista de perfis). Sem limpar na troca de conta, quem entra depois no mesmo
+  // navegador ve nome/coins do usuario anterior ate o staleTime.
   useEffect(() => {
     let mounted = true;
+
+    const trocarIdentidade = (novoId: string | null) => {
+      const anterior = idAnterior.current;
+      idAnterior.current = novoId;
+      if (anterior === null || anterior === novoId) return;
+      queryClient.clear();
+      try {
+        localStorage.removeItem("global-search-history");
+      } catch {
+        // localStorage indisponivel (modo privado/iframe): nada a limpar
+      }
+    };
 
     // 1. Get initial session
     // Sem catch/finally, uma falha de rede no getSession deixava o app preso no
@@ -32,6 +50,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       .getSession()
       .then(({ data: { session } }) => {
         if (mounted) {
+          idAnterior.current = session?.user?.id ?? null;
           setSession(session);
           setUser(session?.user ?? null);
         }
@@ -50,6 +69,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (_event, session) => {
         if (mounted) {
+          trocarIdentidade(session?.user?.id ?? null);
           setSession(session);
           setUser(session?.user ?? null);
           setLoading(false);
