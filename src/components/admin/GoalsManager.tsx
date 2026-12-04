@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+﻿import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Target, Plus, Edit2, Trash2, Save, X, Copy, Loader2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -22,9 +22,12 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
+import { showUndoToast } from "@/components/UndoToast";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+
+const CHAVE_TEMPLATES = ["goal_templates"] as const;
 
 interface GoalTemplate {
   id: string;
@@ -44,7 +47,7 @@ export function GoalsManager() {
   const [editingId, setEditingId] = useState<string | null>(null);
 
   const { data: templates = [], isLoading } = useQuery<GoalTemplate[]>({
-    queryKey: ["goal_templates"],
+    queryKey: CHAVE_TEMPLATES,
     queryFn: async () => {
       const { data, error } = await supabase
         .from("goal_templates" as never)
@@ -87,7 +90,7 @@ export function GoalsManager() {
     },
     onSuccess: (_, variables) => {
       toast.success(variables.id ? "Template atualizado!" : "Template criado!");
-      qc.invalidateQueries({ queryKey: ["goal_templates"] });
+      qc.invalidateQueries({ queryKey: CHAVE_TEMPLATES });
     },
     onError: (e) => toast.error(`Erro: ${(e as Error).message}`),
   });
@@ -100,11 +103,15 @@ export function GoalsManager() {
         .eq("id", id);
       if (error) throw error;
     },
+    // O aviso com "Desfazer" ja confirma a acao; aqui so trata falha.
     onSuccess: () => {
-      toast.success("Template removido!");
-      qc.invalidateQueries({ queryKey: ["goal_templates"] });
+      qc.invalidateQueries({ queryKey: CHAVE_TEMPLATES });
     },
-    onError: (e) => toast.error(`Erro ao remover: ${(e as Error).message}`),
+    onError: (e) => {
+      toast.error(`Erro ao remover: ${(e as Error).message}`);
+      // Falhou no banco: devolve o card para a lista.
+      qc.invalidateQueries({ queryKey: CHAVE_TEMPLATES });
+    },
   });
 
   const duplicateMutation = useMutation({
@@ -124,7 +131,7 @@ export function GoalsManager() {
     },
     onSuccess: () => {
       toast.success("Template duplicado!");
-      qc.invalidateQueries({ queryKey: ["goal_templates"] });
+      qc.invalidateQueries({ queryKey: CHAVE_TEMPLATES });
     },
     onError: (e) => toast.error(`Erro ao duplicar: ${(e as Error).message}`),
   });
@@ -143,8 +150,56 @@ export function GoalsManager() {
     setIsDialogOpen(true);
   };
 
-  const handleDelete = (id: string) => {
-    deleteMutation.mutate(id);
+  // Etapa 71: a lixeira fica ao lado de Duplicar numa grade densa — apagar na
+  // hora e irreversivel. O card some na hora (cache), aparece "Desfazer" por
+  // 6 s e a exclusao so vai ao banco quando o prazo termina ou ao sair da tela.
+  const pendencia = useRef<{ id: string; template: GoalTemplate } | null>(null);
+
+  const executarExclusao = useCallback(
+    (id: string) => {
+      deleteMutation.mutate(id);
+    },
+    [deleteMutation],
+  );
+
+  const confirmarPendente = useCallback(() => {
+    const p = pendencia.current;
+    if (!p) return;
+    pendencia.current = null;
+    executarExclusao(p.id);
+  }, [executarExclusao]);
+
+  const restaurar = useCallback((template: GoalTemplate) => {
+    pendencia.current = null;
+    qc.setQueryData<GoalTemplate[]>(CHAVE_TEMPLATES, (atual = []) =>
+      atual.some((t) => t.id === template.id) ? atual : [...atual, template],
+    );
+  }, [qc]);
+
+  useEffect(() => {
+    // Sair da aba Metas antes dos 6 s: aplica a exclusao pendente.
+    return () => {
+      const p = pendencia.current;
+      if (!p) return;
+      pendencia.current = null;
+      executarExclusao(p.id);
+    };
+  }, [executarExclusao]);
+
+  const handleDelete = (template: GoalTemplate) => {
+    const anterior = qc.getQueryData<GoalTemplate[]>(CHAVE_TEMPLATES);
+    qc.setQueryData<GoalTemplate[]>(CHAVE_TEMPLATES, (atual = []) => atual.filter((t) => t.id !== template.id));
+    pendencia.current = { id: template.id, template };
+
+    showUndoToast({
+      message: `Template "${template.title}" removido`,
+      duration: 6000,
+      onUndo: async () => {
+        restaurar(template);
+        await qc.invalidateQueries({ queryKey: CHAVE_TEMPLATES });
+        if (!qc.getQueryData(CHAVE_TEMPLATES) && anterior) qc.setQueryData(CHAVE_TEMPLATES, anterior);
+      },
+    });
   };
 
   const handleDuplicate = (template: GoalTemplate) => {
@@ -312,16 +367,26 @@ export function GoalsManager() {
                 <CardHeader className="pb-3">
                   <div className="flex items-start justify-between gap-2">
                     <CardTitle className="text-base leading-tight">{template.title}</CardTitle>
-                    <div className="flex gap-1 shrink-0">
-                      <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => handleEdit(template)}>
+                    <div className="flex items-center gap-1 shrink-0">
+                      <Button variant="ghost" size="icon" className="h-8 w-8" aria-label={`Editar ${template.title}`} onClick={() => handleEdit(template)}>
                         <Edit2 className="w-3.5 h-3.5" />
                       </Button>
-                      <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => handleDuplicate(template)} disabled={duplicateMutation.isPending}>
+                      <Button variant="ghost" size="icon" className="h-8 w-8" aria-label={`Duplicar ${template.title}`} onClick={() => handleDuplicate(template)} disabled={duplicateMutation.isPending}>
                         <Copy className="w-3.5 h-3.5" />
                       </Button>
-                      <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive hover:text-destructive" onClick={() => handleDelete(template.id)} disabled={deleteMutation.isPending}>
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </Button>
+                      {/* Separada das demais: miss-clique aqui apagaria o template. */}
+                      <div className="ml-2 pl-2 border-l border-border/60">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+                          aria-label={`Excluir ${template.title}`}
+                          onClick={() => handleDelete(template)}
+                          disabled={deleteMutation.isPending}
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </Button>
+                      </div>
                     </div>
                   </div>
                   <div className="flex gap-1.5 flex-wrap">
