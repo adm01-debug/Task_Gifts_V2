@@ -11,7 +11,7 @@ import { OfflineIndicator } from "@/components/OfflineIndicator";
 import { PWAInstallPrompt } from "@/components/PWAInstallPrompt";
 import { AtualizacaoDoApp } from "@/components/AtualizacaoDoApp";
 import { MobileBottomNav, NetworkStatusBar } from "@/components/mobile";
-import { ScrollToTopFABDaRota, AppShellSkeleton } from "@/components/navigation";
+import { ScrollToTopFABDaRota, AppShellSkeleton, IndicadorAtrasado } from "@/components/navigation";
 import { AccessibilityProvider, SkipLinks, useAccessibilityOpcoes } from "@/components/accessibility";
 import { TourSpotlight, TourLauncher } from "@/components/onboarding";
 import { CommandPalette } from "@/components/CommandPalette";
@@ -126,10 +126,19 @@ const CampaignTeamRanking = lazyComCarregador("CampaignTeamRanking");
 const CampaignTeamsDashboard = lazyComCarregador("CampaignTeamsDashboard");
 const CampaignHistory = lazyComCarregador("CampaignHistory");
 
-/** Fallback do Suspense de rota: avisa a TopLoadingBar e cobre o miolo. */
+/**
+ * Fallback do Suspense de rota: avisa a TopLoadingBar e cobre o miolo.
+ * Nada aparece nos primeiros 150 ms (rota em cache abre sem piscar); o
+ * esqueleto, quando aparece, usa a barra de carregamento com duracao minima
+ * de 400 ms (etapa 70).
+ */
 function FallbackDaRota() {
   useAvisarSuspensao();
-  return <AppShellSkeleton />;
+  return (
+    <IndicadorAtrasado>
+      <AppShellSkeleton />
+    </IndicadorAtrasado>
+  );
 }
 
 /**
@@ -333,7 +342,13 @@ function Rotas() {
               cobre o que nao esta dentro de PageTransition. As rotas trocadas
               tem key do pathname; desmontar a raiz jogaria fora a cromia e a
               TopLoadingBar. */}
-          <Suspense fallback={<AppShellSkeleton />}>
+          <Suspense
+            fallback={
+              <IndicadorAtrasado>
+                <AppShellSkeleton />
+              </IndicadorAtrasado>
+            }
+          >
             <AnimatedRoutes />
           </Suspense>
           </BreadcrumbLabelProvider>
