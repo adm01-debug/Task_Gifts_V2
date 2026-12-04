@@ -226,6 +226,27 @@ export function caminhoDoPai(padrao: string, pai: string | null, pathname: strin
 }
 
 /**
+ * `true` quando o caminho tem um segmento que nao esta declarado no manifesto
+ * (/loja/historico). Um link assim nunca existe em App.tsx: e 404.
+ */
+export function caminhoDesconhecido(pathname: string): boolean {
+  const partes = pathname.replace(/\/+$/, "").split("/").filter(Boolean);
+  if (partes.length <= 1) return false;
+  for (let i = 1; i <= partes.length; i++) {
+    const prefixo = "/" + partes.slice(0, i).join("/");
+    if (routeManifest[prefixo]) continue;
+    // Pode ser um parametro (/trails/abc em /trails/:id).
+    const casaParametro = Object.keys(routeManifest).some((padrao) => {
+      const segmentos = padrao.split("/");
+      if (segmentos.length < i + 1) return false;
+      return comoRegex("/" + segmentos.slice(1, i + 1).join("/")).test(prefixo);
+    });
+    if (!casaParametro) return true;
+  }
+  return false;
+}
+
+/**
  * Titulo da aba para um caminho. Especifico primeiro (`Trilhas | Task Gifts`):
  * e o que diferencia as abas e aparece na lista do Voltar longo.
  *
@@ -234,8 +255,12 @@ export function caminhoDoPai(padrao: string, pai: string | null, pathname: strin
  * desconhecida (404) e recebe o titulo padrao.
  */
 export function tituloDaRota(pathname: string, tituloRegistrado?: string | null): string {
+  // Link quebrado (segmento inexistente) nunca herda rotulo nem titulo
+  // registrado: o 404 diz que a tela nao existe.
+  if (caminhoDesconhecido(pathname)) return `${MARCA_APP} - Gamificacao Corporativa`;
   const encontrada = encontrarRota(pathname);
-  if (!encontrada) return `${MARCA_APP} - Gamificacao Corporativa`;
-  const rotulo = tituloRegistrado?.trim() || encontrada.rota.label;
+  const registrado = tituloRegistrado?.trim();
+  if (!encontrada) return registrado ? `${registrado} | ${MARCA_APP}` : `${MARCA_APP} - Gamificacao Corporativa`;
+  const rotulo = registrado || encontrada.rota.label;
   return `${rotulo} | ${MARCA_APP}`;
 }
