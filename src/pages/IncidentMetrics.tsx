@@ -450,7 +450,7 @@ function SlaTargetsDrawer({
                         <Button size="sm" variant="outline" disabled={!dirty || saveMutation.isPending} onClick={() => saveMutation.mutate(t)}>
                           <Save className="w-3.5 h-3.5 mr-1" /> Salvar
                         </Button>
-                        <Button size="sm" variant="ghost" className="text-destructive hover:text-destructive"
+                        <Button size="sm" variant="ghost" aria-label={`Remover meta de ${t.alert_type}`} className="text-destructive hover:text-destructive"
                           onClick={() => { if (confirm(`Remover meta para ${t.alert_type}?`)) deleteMutation.mutate(t.id); }}>
                           <Trash2 className="w-3.5 h-3.5" />
                         </Button>

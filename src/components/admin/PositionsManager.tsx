@@ -229,10 +229,10 @@ export const PositionsManager = () => {
                           <Badge variant={position.is_active ? "default" : "secondary"}>
                             {position.is_active ? "Ativo" : "Inativo"}
                           </Badge>
-                          <Button variant="ghost" size="icon" onClick={() => openEditPosition(position)}>
+                          <Button variant="ghost" size="icon" aria-label={`Editar cargo ${position.name}`} onClick={() => openEditPosition(position)}>
                             <Edit className="h-4 w-4" />
                           </Button>
-                          <Button variant="ghost" size="icon" onClick={() => deletePosition.mutate(position.id)}>
+                          <Button variant="ghost" size="icon" aria-label={`Excluir cargo ${position.name}`} onClick={() => deletePosition.mutate(position.id)}>
                             <Trash2 className="h-4 w-4 text-destructive" />
                           </Button>
                         </div>
@@ -373,10 +373,10 @@ export const PositionsManager = () => {
                           <p className="text-green-400">+{template.xp_reward} XP / +{template.coin_reward} 🪙</p>
                           <p className="text-red-400">-{template.xp_penalty_late} atraso / -{template.xp_penalty_rework} retrab.</p>
                         </div>
-                        <Button variant="ghost" size="icon" onClick={() => openEditTemplate(template)}>
+                        <Button variant="ghost" size="icon" aria-label={`Editar template ${template.title}`} onClick={() => openEditTemplate(template)}>
                           <Edit className="h-4 w-4" />
                         </Button>
-                        <Button variant="ghost" size="icon" onClick={() => deleteTemplate.mutate(template.id)}>
+                        <Button variant="ghost" size="icon" aria-label={`Excluir template ${template.title}`} onClick={() => deleteTemplate.mutate(template.id)}>
                           <Trash2 className="h-4 w-4 text-destructive" />
                         </Button>
                       </div>

@@ -235,6 +235,7 @@ export function LeaguesManager() {
                     <Button
                       variant="ghost"
                       size="icon"
+                      aria-label={`Editar liga ${league.name}`}
                       onClick={() => handleEdit(league)}
                     >
                       <Edit2 className="w-4 h-4" />
@@ -242,6 +243,7 @@ export function LeaguesManager() {
                     <Button
                       variant="ghost"
                       size="icon"
+                      aria-label={`Excluir liga ${league.name}`}
                       onClick={() => handleDelete(league.id)}
                     >
                       <Trash2 className="w-4 h-4 text-destructive" />

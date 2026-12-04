@@ -180,6 +180,7 @@ export const DevicesPanel = () => {
                         variant="destructive"
                         size="sm"
                         onClick={() => handleRemove(device.id)}
+                        aria-label="Remover dispositivo"
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>

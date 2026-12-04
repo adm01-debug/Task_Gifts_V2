@@ -283,6 +283,7 @@ export function SurveyCreator() {
                         <Button
                           variant="ghost"
                           size="icon"
+                          aria-label={survey.status === "active" ? `Pausar pesquisa ${survey.title}` : `Ativar pesquisa ${survey.title}`}
                           onClick={() => handleToggleStatus(survey.id, survey.status)}
                         >
                           <Pause className="w-4 h-4" />
@@ -291,6 +292,7 @@ export function SurveyCreator() {
                         <Button
                           variant="ghost"
                           size="icon"
+                          aria-label={`Ativar pesquisa ${survey.title}`}
                           onClick={() => handleToggleStatus(survey.id, survey.status)}
                         >
                           <Play className="w-4 h-4" />

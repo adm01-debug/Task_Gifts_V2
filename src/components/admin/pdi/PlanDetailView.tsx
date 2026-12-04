@@ -195,6 +195,7 @@ export function PlanDetailInline({ planId }: { planId: string }) {
           return (
             <div key={action.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-muted/50 transition-colors group">
               <Button variant="ghost" size="icon" className="h-6 w-6 shrink-0"
+                aria-label={action.status === "completed" ? "Reabrir ação" : "Concluir ação"}
                 onClick={() => updateAction.mutate({ id: action.id, status: action.status === "completed" ? "pending" : "completed" })}>
                 <StatusIcon className={`w-4 h-4 ${action.status === "completed" ? "text-green-500" : "text-muted-foreground"}`} />
               </Button>
@@ -204,7 +205,7 @@ export function PlanDetailInline({ planId }: { planId: string }) {
                 {action.due_date && <p className="text-xs text-muted-foreground">{format(new Date(action.due_date), "dd/MM/yyyy")}</p>}
               </div>
               <Badge className={`text-xs ${PRIORITY_COLORS[action.priority]}`}>{action.priority}</Badge>
-              <Button variant="ghost" size="icon" className="h-6 w-6 opacity-0 group-hover:opacity-100" onClick={() => deleteAction.mutate(action.id)}>
+              <Button variant="ghost" size="icon" className="h-6 w-6 opacity-0 group-hover:opacity-100" aria-label="Excluir ação" onClick={() => deleteAction.mutate(action.id)}>
                 <Trash2 className="w-3 h-3 text-destructive" />
               </Button>
             </div>
