@@ -8728,16 +8728,17 @@
     "QuestBuilder"
    ],
    "export_default": "QuestBuilder",
-   "linhas": 119,
+   "linhas": 190,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
-    "useToast"
+    "useCreateQuest",
+    "useQuest",
+    "useRBAC",
+    "useToast",
+    "useUpdateQuest"
    ],
-   "tabelas": [
-    "custom_quests",
-    "quest_steps"
-   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false

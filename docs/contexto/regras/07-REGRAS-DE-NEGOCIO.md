@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c8e0ce75e2` · branch `main` · 2026-12-04 03:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f43d934469` · branch `main` · 2026-12-04 04:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3202,7 +3202,8 @@ _nenhum item encontrado_
 | `case "custom": return customStart ? customStart.toISOString() : new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString();` | `src/pages/AdminTelemetria.tsx` |
 | `const cleanupThreshold = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `src/pages/AdminTelemetria.tsx` |
 | `const t2 = window.setTimeout(() => setFlashActive(false), 2400);` | `src/pages/Postmortems.tsx` |
-| `setTimeout(() => navigate("/manager"), 1500);` | `src/pages/QuestBuilder.tsx` |
+| `else setTimeout(() => setSaveSuccess(false), 1500);` | `src/pages/QuestBuilder.tsx` |
+| `if (status === "active") setTimeout(() => navigate("/manager"), 1500);` | `src/pages/QuestBuilder.tsx` |
 | `const days = eachDayOfInterval({ start: subDays(now, 6), end: now });` | `src/pages/RealTimeAnalytics.tsx` |
 | `const hours = eachHourOfInterval({ start: subDays(now, 1), end: now });` | `src/pages/RealTimeAnalytics.tsx` |
 | `setTimeout(() => navigate("/auth"), 3000);` | `src/pages/ResetPassword.tsx` |
@@ -3686,6 +3687,7 @@ _nenhum item encontrado_
 | `admin` | `src/pages/LuckyWheelPage.tsx` |
 | `admin` | `src/pages/MemoryGamePage.tsx` |
 | `mentor` | `src/pages/Mentoria.tsx` |
+| `admin` | `src/pages/QuestBuilder.tsx` |
 | `manager` | `src/pages/SalesCampaignDetail.tsx` |
 | `admin` | `src/pages/SalesCampaigns.tsx` |
 | `manager` | `src/pages/SalesCampaigns.tsx` |
@@ -3732,7 +3734,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2390 testes em 203 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2396 testes em 204 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3871,6 +3873,7 @@ _nenhum item encontrado_
 | `src/test/notificationPrefsCrossModule.simulation.test.ts` | 6 | preferencias compartilhadas entre modulos · nao perde tipos de outros modulos em 400 sequencias aleatorias · preserva a prioridade do modulo executivo apos escritas de outros modulos · silenciar push em lote nos jogos nao altera campanhas nem executivo … |
 | `src/test/pontoNoServidor.test.ts` | 6 | ponto decidido no servidor · usa a RPC e devolve a pontualidade que o servidor decidiu, não a do relógio · a RPC grava o streak: o cliente não sobrescreve attendance_streaks · volta ao fluxo antigo quando a RPC ainda não existe no banco … |
 | `src/test/predictionOddsHistory.simulation.test.ts` | 6 | histórico de cotações — simulação massiva · preserva conservação do pote, normalização e coerência dos multiplicadores · é determinístico e imune à ordem de chegada das linhas · descarta linhas órfãs sem corromper a série … |
+| `src/test/questBuilderEdicao.test.tsx` | 6 | QuestBuilder em modo edicao · carrega a quest do banco e atualiza o mesmo id ao salvar · id inexistente mostra erro com volta para quests, sem formulario · quest de outro gestor nao abre para edicao, a menos que seja admin … |
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 6 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
 | `src/test/rewardCard.test.tsx` | 6 | RewardCard · sem saldo: mostra quanto falta, progresso e liga o motivo ao botao · saldo carregando: nao acusa saldo insuficiente · sem estoque: explica o motivo em fluxo … |
 | `src/test/rpcAccess.test.ts` | 6 | anon deve receber 42501 ao chamar ${fn} · anon deve receber erro ao chamar get_leaderboard_api · anon deve receber erro ao chamar get_user_stats_api · anon deve receber erro ao chamar get_2fa_status de outro usuário … |

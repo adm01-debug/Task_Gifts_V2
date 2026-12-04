@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c8e0ce75e25a145f2606029890e713ca421aeb8f",
+  "sha": "f43d9344699f13fe6bf886e51c1afc9f2b4b8f3a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 03:38 UTC",
-  "files_total": 1718,
-  "code_files": 1602,
-  "code_lines": 292385
+  "generated_at": "2026-12-04 04:17 UTC",
+  "files_total": 1719,
+  "code_files": 1603,
+  "code_lines": 292599
  },
  "version": "1.3.2",
- "facts_hash": "5c15befb23c18eba",
+ "facts_hash": "f462f6aceb6baabb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,7 +202,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 631,
-   ".tsx": 598,
+   ".tsx": 599,
    ".sql": 339,
    ".mjs": 25,
    ".py": 5,
@@ -50188,12 +50188,39 @@
     "file": "src/pages/QuestBuilder.tsx",
     "component": "QuestBuilder",
     "tables_transitive": [
+     "achievements",
+     "audit_logs",
+     "custom_quests",
+     "department_missions",
+     "department_rankings",
+     "kudos",
      "new_device_alerts",
-     "user_devices"
+     "notifications",
+     "profiles",
+     "profiles_public",
+     "quest_assignments",
+     "quest_steps",
+     "role_permissions",
+     "roles",
+     "trail_enrollments",
+     "user_achievements",
+     "user_combos",
+     "user_devices",
+     "user_mission_progress",
+     "user_roles"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 42
+    "rpc_transitive": [
+     "add_coins",
+     "add_xp",
+     "claim_mission_reward",
+     "claim_seasonal_reward",
+     "complete_quest_assignment",
+     "get_my_profile_private",
+     "increment_quests_completed",
+     "increment_streak"
+    ],
+    "deps_count": 52
    },
    {
     "path": "",
@@ -55655,11 +55682,10 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25222,
+   "lines": 25293,
    "tables": [
     "audit_logs",
     "campaign_participants",
-    "custom_quests",
     "direct_duels",
     "executive_monthly_reports",
     "new_device_alerts",
@@ -55667,7 +55693,6 @@
     "postmortems",
     "profiles",
     "quest_assignments",
-    "quest_steps",
     "runbook_executions",
     "security_alerts",
     "sla_targets",
@@ -56218,8 +56243,8 @@
   },
   {
    "module": "src/test",
-   "files": 175,
-   "lines": 27756,
+   "files": 176,
+   "lines": 27899,
    "tables": [
     "kudos",
     "profiles"
@@ -57142,13 +57167,11 @@
     ]
    },
    "custom_quests": {
-    "insert": [
-     "src/pages/QuestBuilder.tsx",
+    "select": [
+     "src/services/engagementReportsService.ts",
      "src/services/questsService.ts"
     ],
-    "select": [
-     "src/pages/QuestBuilder.tsx",
-     "src/services/engagementReportsService.ts",
+    "insert": [
      "src/services/questsService.ts"
     ],
     "update": [
@@ -58066,9 +58089,6 @@
     ]
    },
    "quest_steps": {
-    "ref": [
-     "src/pages/QuestBuilder.tsx"
-    ],
     "select": [
      "src/services/questsService.ts"
     ],
@@ -64806,7 +64826,7 @@
    },
    {
     "file": "src/pages/QuestBuilder.tsx",
-    "msg": "Campo obrigatório"
+    "msg": "Campo obrigat\\u00f3rio"
    },
    {
     "file": "src/pages/QuestBuilder.tsx",
@@ -64814,7 +64834,7 @@
    },
    {
     "file": "src/pages/QuestBuilder.tsx",
-    "msg": "Você precisa estar logado."
+    "msg": "Voc\\u00ea precisa estar logado."
    },
    {
     "file": "src/pages/QuizAdmin.tsx",
@@ -65501,6 +65521,10 @@
    {
     "file": "src/pages/Mentoria.tsx",
     "value": "mentor"
+   },
+   {
+    "file": "src/pages/QuestBuilder.tsx",
+    "value": "admin"
    },
    {
     "file": "src/pages/SalesCampaignDetail.tsx",
@@ -83484,6 +83508,18 @@
    {
     "file": "src/pages/QuestBuilder.tsx",
     "field": "status",
+    "value": "draft",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/QuestBuilder.tsx",
+    "field": "status",
+    "value": "active",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/QuestBuilder.tsx",
+    "field": "status",
     "value": "active",
     "kind": "compara"
    },
@@ -87227,7 +87263,11 @@
    },
    {
     "file": "src/pages/QuestBuilder.tsx",
-    "line": "setTimeout(() => navigate(\"/manager\"), 1500);"
+    "line": "else setTimeout(() => setSaveSuccess(false), 1500);"
+   },
+   {
+    "file": "src/pages/QuestBuilder.tsx",
+    "line": "if (status === \"active\") setTimeout(() => navigate(\"/manager\"), 1500);"
    },
    {
     "file": "src/pages/RealTimeAnalytics.tsx",
@@ -95028,6 +95068,30 @@
    {
     "file": "src/test/queryKeysInvalidacao.test.ts",
     "name": "a raiz das queries de perfil é a do profileKeys"
+   },
+   {
+    "file": "src/test/questBuilderEdicao.test.tsx",
+    "name": "QuestBuilder em modo edicao"
+   },
+   {
+    "file": "src/test/questBuilderEdicao.test.tsx",
+    "name": "carrega a quest do banco e atualiza o mesmo id ao salvar"
+   },
+   {
+    "file": "src/test/questBuilderEdicao.test.tsx",
+    "name": "id inexistente mostra erro com volta para quests, sem formulario"
+   },
+   {
+    "file": "src/test/questBuilderEdicao.test.tsx",
+    "name": "quest de outro gestor nao abre para edicao, a menos que seja admin"
+   },
+   {
+    "file": "src/test/questBuilderEdicao.test.tsx",
+    "name": "admin edita quest de outro gestor"
+   },
+   {
+    "file": "src/test/questBuilderEdicao.test.tsx",
+    "name": "sem edit na URL continua criando uma quest nova"
    },
    {
     "file": "src/test/questCreditadaUmaVez.test.ts",
@@ -113007,6 +113071,7 @@
       "compara:src/lib/predictionWatchdog.ts",
       "compara:src/pages/BossBattlePage.tsx",
       "compara:src/pages/DepartmentWarPage.tsx",
+      "compara:src/pages/QuestBuilder.tsx",
       "escreve:src/components/auction/AuctionAdminForm.tsx",
       "escreve:src/components/boss/BossBattleAdminDialog.tsx",
       "escreve:src/components/campaigns/CreateCampaignDialog.tsx",
@@ -150364,27 +150429,17 @@
   },
   "src/pages/QuestBuilder.tsx": {
    "path": "src/pages/QuestBuilder.tsx",
-   "lines": 119,
+   "lines": 190,
    "exports": [
     "function QuestBuilder"
-   ],
-   "tables": [
-    {
-     "table": "custom_quests",
-     "op": "insert,select"
-    },
-    {
-     "table": "quest_steps",
-     "op": "ref"
-    }
    ],
    "navigates": [
     "/manager"
    ],
    "errors": [
-    "Campo obrigatório",
+    "Campo obrigat\\u00f3rio",
     "Erro ao salvar",
-    "Você precisa estar logado."
+    "Voc\\u00ea precisa estar logado."
    ],
    "status_values": [
     {
@@ -150394,6 +150449,16 @@
     },
     {
      "field": "status",
+     "value": "draft",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
      "value": "active",
      "kind": "compara"
     },
@@ -150403,6 +150468,9 @@
      "kind": "compara"
     }
    ],
+   "role_checks": [
+    "admin"
+   ],
    "calc_fns": [
     {
      "name": "calculateTotalXP",
@@ -150411,7 +150479,8 @@
     }
    ],
    "temporal": [
-    "setTimeout(() => navigate(\"/manager\"), 1500);"
+    "else setTimeout(() => setSaveSuccess(false), 1500);",
+    "if (status === \"active\") setTimeout(() => navigate(\"/manager\"), 1500);"
    ]
   },
   "src/pages/QuizAdmin.tsx": {
@@ -162297,6 +162366,19 @@
     "a raiz das queries de perfil é a do profileKeys"
    ]
   },
+  "src/test/questBuilderEdicao.test.tsx": {
+   "path": "src/test/questBuilderEdicao.test.tsx",
+   "lines": 143,
+   "is_test": true,
+   "tests": [
+    "QuestBuilder em modo edicao",
+    "carrega a quest do banco e atualiza o mesmo id ao salvar",
+    "id inexistente mostra erro com volta para quests, sem formulario",
+    "quest de outro gestor nao abre para edicao, a menos que seja admin",
+    "admin edita quest de outro gestor",
+    "sem edit na URL continua criando uma quest nova"
+   ]
+  },
   "src/test/questCreditadaUmaVez.test.ts": {
    "path": "src/test/questCreditadaUmaVez.test.ts",
    "lines": 103,
@@ -168841,10 +168923,20 @@
   }
  },
  "git": {
-  "sha": "c8e0ce75e25a145f2606029890e713ca421aeb8f",
+  "sha": "f43d9344699f13fe6bf886e51c1afc9f2b4b8f3a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "f43d934",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(quests): Editar Quest atualiza a quest existente em vez de duplicar (etapa 8) (#329)",
+    "files": [
+     "src/pages/QuestBuilder.tsx",
+     "src/test/questBuilderEdicao.test.tsx"
+    ]
+   },
    {
     "sha": "c8e0ce7",
     "date": "2026-12-04",
@@ -169228,26 +169320,11 @@
      "src/index.css",
      "src/test/contrasteTokens.test.ts"
     ]
-   },
-   {
-    "sha": "9b41c37",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): anunciar carregamento e queda de conexão; PWA também no desktop (#298)",
-    "files": [
-     "src/App.tsx",
-     "src/components/OfflineIndicator.tsx",
-     "src/test/appAriaPwa.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/Shop.tsx",
-    4
-   ],
-   [
-    "src/App.tsx",
     4
    ],
    [
@@ -169264,6 +169341,10 @@
    ],
    [
     "src/test/contrasteTokens.test.ts",
+    3
+   ],
+   [
+    "src/App.tsx",
     3
    ],
    [
@@ -169319,7 +169400,7 @@
     2
    ],
    [
-    "src/components/MobileHeader.tsx",
+    "src/pages/QuestBuilder.tsx",
     1
    ]
   ]

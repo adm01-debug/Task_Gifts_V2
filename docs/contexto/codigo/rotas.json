@@ -14295,6 +14295,7 @@
     "useAssignQuest",
     "useAuth",
     "useCallback",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -14321,6 +14322,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useIncrementStreak",
     "useIsMobile",
     "useIsMobileWithHydration",
@@ -14344,11 +14346,13 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useRef",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
     "useScrollRestoration",
+    "useSearchParams",
     "useSetManager",
     "useSmartBack",
     "useSoundEffects",
@@ -14381,6 +14385,7 @@
     "useArchiveQuest",
     "useAssignQuest",
     "useAuth",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -14405,6 +14410,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useIncrementStreak",
     "useIsMobile",
     "useIsMobileWithHydration",
@@ -14422,6 +14428,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
@@ -14464,6 +14471,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -14472,7 +14481,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -14493,6 +14503,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
     "assistant",
     "link",
@@ -14500,7 +14511,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 87
+   "arquivos_puxados": 88
   },
   {
    "protegida": true,

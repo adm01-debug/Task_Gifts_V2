@@ -5174,7 +5174,8 @@
    "src/components/ui/button.tsx",
    "src/hooks/use-toast.ts",
    "src/hooks/useAuth.tsx",
-   "src/integrations/supabase/client.ts",
+   "src/hooks/useQuests.ts",
+   "src/hooks/useRBAC.ts",
    "src/services/loggingService.ts"
   ],
   "src/pages/QuizAdmin.tsx": [

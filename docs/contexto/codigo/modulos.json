@@ -6958,7 +6958,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25222,
+   "linhas": 25293,
    "itens_menu": [
     "Admin Loja",
     "Admin Quiz",
@@ -8056,7 +8056,6 @@
     "tabelas": [
      "audit_logs",
      "campaign_participants",
-     "custom_quests",
      "direct_duels",
      "executive_monthly_reports",
      "new_device_alerts",
@@ -8065,7 +8064,6 @@
      "profiles",
      "query_telemetry",
      "quest_assignments",
-     "quest_steps",
      "runbook_executions",
      "security_alerts",
      "sla_targets",
@@ -9001,7 +8999,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 175,
+   "testes": 176,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

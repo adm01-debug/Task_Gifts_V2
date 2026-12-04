@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 218,
+ "total": 219,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 209
+  "unit": 210
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 198
+   "arquivos": 199
   },
   {
    "padrao": "outro",
@@ -1335,6 +1335,16 @@
    "casos": 4
   },
   {
+   "arquivo": "src/test/questBuilderEdicao.test.tsx",
+   "tipo": "unit",
+   "linhas": 143,
+   "testa": [
+    "src/components/accessibility/AccessibilityProvider.tsx",
+    "src/pages/QuestBuilder.tsx"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/test/questCreditadaUmaVez.test.ts",
    "tipo": "unit",
    "linhas": 103,
@@ -2051,6 +2061,7 @@
   "src/components/NotificationQuietHoursCard.tsx": 1,
   "src/components/PushNotificationGlobalToggle.tsx": 1,
   "src/components/SurveyNotificationPreferences.tsx": 1,
+  "src/components/accessibility/AccessibilityProvider.tsx": 1,
   "src/components/accessibility/index.ts": 1,
   "src/components/admin/DemographicValuesPanel.tsx": 1,
   "src/components/admin/telemetry/TelemetryCharts.tsx": 1,
@@ -2193,6 +2204,7 @@
   "src/lib/warLeadership.ts": 1,
   "src/main.tsx": 2,
   "src/pages/ClimateSurveys.tsx": 1,
+  "src/pages/QuestBuilder.tsx": 1,
   "src/pages/Shop.tsx": 1,
   "src/services/achievementsService.ts": 1,
   "src/services/attendanceService.ts": 1,
@@ -2306,7 +2318,6 @@
    "src/pages/PredictionAdminPage.tsx",
    "src/pages/PredictionMarketsPage.tsx",
    "src/pages/Profile.tsx",
-   "src/pages/QuestBuilder.tsx",
    "src/pages/QuizAdmin.tsx",
    "src/pages/RateLimitDashboard.tsx",
    "src/pages/RealTimeAnalytics.tsx",
@@ -2334,7 +2345,6 @@
    "src/pages/WebhooksExecutive.tsx"
   ],
   "hooks": [
-   "src/components/accessibility/AccessibilityProvider.tsx",
    "src/components/AchievementSystem.tsx",
    "src/components/ActivityHeatmap.tsx",
    "src/components/ConfirmDialog.tsx",

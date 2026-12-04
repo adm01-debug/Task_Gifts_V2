@@ -25,7 +25,7 @@
     "src/components/accessibility/index.ts",
     "src/hooks/useHaptics.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/components/accessibility/index.ts",
@@ -3430,10 +3430,11 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/GlobalSearch.tsx",
-    "src/pages/ManagerDashboard.tsx"
+    "src/pages/ManagerDashboard.tsx",
+    "src/pages/QuestBuilder.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -3548,7 +3549,7 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 32,
+   "usado_por": 33,
    "usado_por_arquivos": [
     "src/components/ExecutiveReportPreferenceToggle.tsx",
     "src/components/admin/UsersManager.tsx",
@@ -3576,10 +3577,10 @@
     "src/pages/Mentoria.tsx",
     "src/pages/OpinionChannel.tsx",
     "src/pages/Pdi.tsx",
+    "src/pages/QuestBuilder.tsx",
     "src/pages/SalesCampaignDetail.tsx",
     "src/pages/SalesCampaigns.tsx",
-    "src/pages/SecurityRunbook.tsx",
-    "src/pages/TournamentsPage.tsx"
+    "src/pages/SecurityRunbook.tsx"
    ],
    "coberto_por_testes": 1
   },

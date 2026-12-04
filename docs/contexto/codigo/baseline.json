@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c8e0ce75e25a145f2606029890e713ca421aeb8f",
+  "commit": "f43d9344699f13fe6bf886e51c1afc9f2b4b8f3a",
   "branch": "main",
-  "data_commit": "2026-12-04T00:31:02-03:00",
+  "data_commit": "2026-12-04T00:58:40-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "f43d934",
+    "data": "2026-12-04",
+    "assunto": "fix(quests): Editar Quest atualiza a quest existente em vez de duplicar (etapa 8) (#329)"
+   },
    {
     "sha": "c8e0ce7",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "709de4b",
     "data": "2026-12-02",
     "assunto": "fix(seguranca): so navegar para destino interno vindo de data.url da notificacao (#305)"
-   },
-   {
-    "sha": "2186c02",
-    "data": "2026-12-02",
-    "assunto": "security(sentry): tirar o token de reset da url antes de mandar o erro (#306)"
    }
   ],
-  "arquivos_mudados_7d": 300,
+  "arquivos_mudados_7d": 302,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
@@ -222,15 +222,15 @@
     "mudancas": 15
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 14
-   },
-   {
     "arquivo": "src/App.tsx",
     "mudancas": 14
    },
    {
     "arquivo": "AGENTS.md",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "bun.lock",
     "mudancas": 13
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 282
+    "commits": 283
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1708,
-  "arquivos_codigo": 1257,
-  "linhas_codigo": 245641,
+  "arquivos_total": 1709,
+  "arquivos_codigo": 1258,
+  "linhas_codigo": 245855,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 327,
   "cron_jobs": 41,
-  "testes": 218,
+  "testes": 219,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 61
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25222
+   "linhas": 25293
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 175,
-   "linhas": 27756
+   "arquivos": 176,
+   "linhas": 27899
   },
   "src/tests": {
    "arquivos": 21,
