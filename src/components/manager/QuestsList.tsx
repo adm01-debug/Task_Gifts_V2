@@ -10,6 +10,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { questsService, type Quest } from "@/services/questsService";
 import { QuestStatsModal } from "./QuestStatsModal";
 import { QuestCard } from "./QuestCard";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export function QuestsList() {
   const navigate = useNavigate();
@@ -96,13 +97,14 @@ export function QuestsList() {
           {[1, 2, 3, 4].map((i) => <Card key={i} className="h-32 animate-pulse bg-muted/50" />)}
         </div>
       ) : filteredQuests.length === 0 ? (
-        <Card className="flex flex-col items-center justify-center p-12 text-center">
-          <div className="mb-4 rounded-full bg-primary/10 p-4"><Target className="h-8 w-8 text-primary" /></div>
-          <h3 className="text-lg font-semibold">Nenhuma quest encontrada</h3>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {statusFilter === "all" ? "Crie sua primeira trilha de aprendizado" : `Nenhuma quest ${statusFilter === "active" ? "ativa" : statusFilter === "draft" ? "em rascunho" : "arquivada"}`}
-          </p>
-          <Button onClick={() => navigate("/quest-builder")} className="mt-4 gap-2"><Plus className="h-4 w-4" />Criar Quest</Button>
+        <Card>
+          <EmptyState
+            icon={Target}
+            variant={statusFilter === "all" ? "no-data" : "no-results"}
+            title={statusFilter === "all" ? "Nenhuma quest ainda" : `Nenhuma quest ${statusFilter === "active" ? "ativa" : statusFilter === "draft" ? "em rascunho" : "arquivada"}`}
+            description={statusFilter === "all" ? "Crie sua primeira trilha de aprendizado com o construtor de quests." : "Troque o filtro para ver as quests de outros status."}
+            action={statusFilter === "all" ? { label: "Criar Quest", onClick: () => navigate("/quest-builder") } : undefined}
+          />
         </Card>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">

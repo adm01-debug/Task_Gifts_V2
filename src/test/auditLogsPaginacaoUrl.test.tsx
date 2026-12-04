@@ -100,6 +100,6 @@ describe("Auditoria com paginacao na URL", () => {
   it("sem resultados nao mostra paginacao", () => {
     montar("/audit?q=ninguem-acha-isso");
     expect(screen.queryByText(/Página \d+ de/)).toBeNull();
-    expect(screen.getByText(/Nenhum log encontrado/i)).toBeInTheDocument();
+    expect(screen.getByText(/Nenhum registro com esses filtros/i)).toBeInTheDocument();
   });
 });

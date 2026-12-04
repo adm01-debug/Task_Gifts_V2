@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2, MessageSquareText } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,6 +18,7 @@ import {
   type ClimateSurvey,
   type ClimateSurveyQuestion,
 } from "@/services/climateSurveyService";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const QUESTION_TYPES = [
   { value: "likert_5", label: "Escala 1 a 5" },
@@ -98,9 +99,14 @@ export function ClimateSurveyQuestions({
       </div>
 
       {orderedQuestions.length === 0 ? (
-        <p className="rounded-lg border border-dashed p-4 text-center text-xs text-muted-foreground">
-          Nenhuma pergunta cadastrada ainda.
-        </p>
+        <div className="rounded-lg border border-dashed">
+          <EmptyState
+            compact
+            icon={MessageSquareText}
+            title="Nenhuma pergunta ainda"
+            description="Adicione as perguntas da pesquisa antes de publicar."
+          />
+        </div>
       ) : (
         <ul className="space-y-2">
           {orderedQuestions.map((question, index) => (

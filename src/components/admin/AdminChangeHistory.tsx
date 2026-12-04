@@ -37,6 +37,7 @@ import { useProfiles } from "@/hooks/useProfiles";
 import { formatDistanceToNow, format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import type { Database } from "@/integrations/supabase/types";
+import { EmptyState } from "@/components/ui/empty-state";
 
 type AuditAction = Database["public"]["Enums"]["audit_action"];
 
@@ -246,7 +247,7 @@ export function AdminChangeHistory() {
           {logs?.length === 0 ? (
             <div className="p-8 text-center text-muted-foreground">
               <History className="w-12 h-12 mx-auto mb-4 opacity-30" />
-              <p>Nenhuma alteração registrada</p>
+              <EmptyState compact icon={History} title="Nenhuma alteração registrada" description="Mudanças de configuração e permissões aparecem aqui." />
             </div>
           ) : (
             <div className="divide-y divide-border/50">

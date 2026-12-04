@@ -47,6 +47,7 @@ import { ptBR } from "date-fns/locale";
 import { passwordResetService, type PasswordResetRequest } from "@/services/passwordResetService";
 import { toast } from "sonner";
 import { usePasswordResetRealtime } from "@/hooks/usePasswordResetRealtime";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export function PasswordResetApprovalPanel() {
   // Enable realtime notifications
@@ -156,8 +157,8 @@ export function PasswordResetApprovalPanel() {
       <TableBody>
         {requests.length === 0 ? (
           <TableRow>
-            <TableCell colSpan={showActions ? 5 : 5} className="text-center py-8 text-muted-foreground">
-              Nenhuma solicitação encontrada
+            <TableCell colSpan={showActions ? 5 : 5} className="p-0">
+              <EmptyState compact title="Nenhuma solicitação de troca de senha" description="Pedidos de redefinição aparecem aqui para o seu perfil." />
             </TableCell>
           </TableRow>
         ) : (

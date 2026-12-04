@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 import { logger } from "@/services/loggingService";
 import { invokeEdgeSafe } from "@/lib/requestId";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface GeneratedQuestion {
   question: string;
@@ -272,7 +273,7 @@ export default function AIQuestionGenerator({ onQuestionsGenerated }: AIQuestion
         {!selectedTrail && trails?.length === 0 && (
           <div role="alert" className="flex items-center gap-2 p-3 rounded-lg bg-destructive/10 text-destructive">
             <AlertCircle className="h-4 w-4" />
-            <span className="text-sm">Nenhuma trilha publicada encontrada</span>
+            <span className="text-sm">Nenhuma trilha publicada. Publique uma trilha para gerar perguntas a partir dela.</span>
           </div>
         )}
       </CardContent>
