@@ -16,7 +16,6 @@ import { SEOHead } from "@/components/SEOHead";
 import { useSEO } from "@/hooks/useSEO";
  import { MobilePageLayout } from "@/components/mobile";
  import { PageShell } from "@/components/navigation";
-import { useIsMobile } from "@/hooks/use-mobile";
 
 // Transform database questions to MagicCardQuiz format (sem gabarito no cliente)
 function transformToMagicQuestions(dbQuestions: QuizPlayQuestion[]): QuizQuestion[] {
@@ -66,7 +65,6 @@ function shuffleArray<T>(array: T[]): T[] {
 export default function DailyQuiz() {
   const seoConfig = useSEO();
   const navigate = useNavigate();
-  const isMobile = useIsMobile();
   const [activeQuiz, setActiveQuiz] = useState<"magic" | "millionaire" | null>(null);
   const saveScore = useSaveQuizScore();
   const { data: todayScores } = useUserTodayScores();
@@ -130,7 +128,7 @@ export default function DailyQuiz() {
   const hasMillionaireQuestions = millionaireQuestions.length >= 5;
 
    return (
-     <PageShell title="Quiz Diário">
+     <PageShell title="Quiz Diário" hideHeader>
        <SEOHead title={seoConfig.title} description={seoConfig.description} keywords={seoConfig.keywords} />
        <div className="container max-w-5xl mx-auto px-4 pb-24">
          <header className="py-6 border-b border-border/50 mb-6 flex items-center justify-between">

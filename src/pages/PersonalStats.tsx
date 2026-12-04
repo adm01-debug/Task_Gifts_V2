@@ -157,6 +157,7 @@ export default function PersonalStats() {
        title="Estatísticas" 
        subtitle="Visualize sua evolução detalhada e progresso no sistema"
        icon={<TrendingUp className="w-6 h-6 text-primary" />}
+       hideHeader
      >
        <SEOHead title={seoData.title} description={seoData.description} keywords={seoData.keywords} />
        <div className="container max-w-7xl mx-auto pb-24">

@@ -104,7 +104,8 @@ export const MobilePageLayout = memo(function MobilePageLayout({
       {/* Sticky Header */}
       <header
         className={cn(
-          "sticky top-0 z-40 transition-all duration-300",
+          // fixed: a pagina pode renderizar MobileHeader (PageShell) e este cabecalho; sticky com offset do outro nao funciona.
+          "fixed inset-x-0 top-0 z-40 transition-all duration-300",
           headerGradient || "bg-background/80 backdrop-blur-2xl border-b border-border/30 shadow-sm",
           isScrolled && "shadow-md bg-background/95",
           headerGradient && "text-white"

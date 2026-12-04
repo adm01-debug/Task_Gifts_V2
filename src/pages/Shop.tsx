@@ -26,7 +26,7 @@ export default function Shop() {
   const seoConfig = useSEO();
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { data: profile } = useProfile(user?.id ?? "");
+  const { data: profile, isLoading: profileLoading } = useProfile(user?.id ?? "");
   const { data: rewards, isLoading, isError, refetch } = useShopRewards();
   const purchaseMutation = usePurchaseReward();
   const { playEpicCelebrationSound, playLegendaryCelebrationSound } = useSoundEffects();
@@ -196,7 +196,14 @@ export default function Shop() {
                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                    <AnimatePresence mode="popLayout">
                       {filteredRewards.map((reward) => (
-                       <RewardCard key={reward.id} reward={reward} userCoins={userCoins} onPurchase={handlePurchase} purchasingRewardId={purchasingRewardId} />
+                       <RewardCard
+                        key={reward.id}
+                        reward={reward}
+                        userCoins={userCoins}
+                        coinsLoading={profileLoading}
+                        onPurchase={handlePurchase}
+                        purchasingRewardId={purchasingRewardId}
+                      />
                      ))}
                    </AnimatePresence>
                  </div>

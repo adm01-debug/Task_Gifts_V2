@@ -151,7 +151,7 @@ export default function OpinionChannel() {
   );
 
   return (
-    <PageShell title="Canal de Opiniões">
+    <PageShell title="Canal de Opiniões" hideHeader>
       {isMobile ? (
         <MobilePageLayout
           title="Canal de Opiniões"

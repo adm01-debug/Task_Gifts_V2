@@ -151,7 +151,7 @@ const Profile = () => {
   ];
 
    return (
-     <PageShell title="Perfil">
+     <PageShell title="Perfil" hideHeader>
        <MobilePageLayout
          title="Meu Perfil"
          icon={User}

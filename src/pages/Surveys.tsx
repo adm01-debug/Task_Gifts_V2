@@ -25,7 +25,7 @@ export default function Surveys() {
    );
  
    return (
-     <PageShell title="Pulse Surveys">
+     <PageShell title="Pulse Surveys" hideHeader>
        <PageWrapper pageName="Pesquisas" className="min-h-screen bg-background">
          <SEOHead {...seoData} />
          {isMobile ? (
