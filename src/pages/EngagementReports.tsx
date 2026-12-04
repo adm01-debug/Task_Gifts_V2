@@ -127,14 +127,10 @@ export default function EngagementReports() {
   };
 
    return (
-     <PageShell title="Relatórios de Engajamento">
-       <div className="min-h-screen bg-background">
+     <PageShell title="Relatórios de Engajamento" subtitle="Métricas e ROI do treinamento corporativo">
+       <div className="bg-background">
          <div className="max-w-7xl mx-auto px-4 py-4">
            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-             <div className="flex flex-col">
-               <h1 className="text-2xl font-bold text-foreground">Relatórios de Engajamento</h1>
-               <p className="text-sm text-muted-foreground">Métricas e ROI do treinamento corporativo</p>
-             </div>
              <div className="flex items-center gap-3">
                <Select value={period} onValueChange={setPeriod}>
                  <SelectTrigger className="w-36"><Calendar className="w-4 h-4 mr-2" /><SelectValue /></SelectTrigger>

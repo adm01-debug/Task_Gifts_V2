@@ -175,7 +175,12 @@ export default function Nr1Risks() {
   );
 
   return (
-    <PageShell title="Riscos Psicossociais (NR-1)" hideHeader>
+    <PageShell
+      title="Riscos Psicossociais (NR-1)"
+      subtitle="Inventário de riscos derivado da pesquisa contínua, com grau calculado por probabilidade x severidade conforme NR-1 e ISO 45003."
+      icon={<ShieldAlert className="h-6 w-6" />}
+      hideHeader
+    >
       {isMobile ? (
         <MobilePageLayout
           title="Riscos Psicossociais"
@@ -187,13 +192,6 @@ export default function Nr1Risks() {
         </MobilePageLayout>
       ) : (
         <div className="space-y-6">
-          <header>
-            <h1 className="text-2xl font-bold">Riscos Psicossociais (NR-1)</h1>
-            <p className="text-sm text-muted-foreground">
-              Inventário de riscos derivado da pesquisa contínua, com grau calculado por
-              probabilidade x severidade conforme NR-1 e ISO 45003.
-            </p>
-          </header>
           {content}
         </div>
       )}

@@ -80,15 +80,9 @@ export default function ClimateSurveyAdmin() {
 
   const content = (
     <main className="mx-auto max-w-5xl space-y-6 p-4 pb-24 md:p-6">
-      {!isMobile && (
-        <header className="mb-4 flex h-16 shrink-0 items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <ClipboardList className="h-6 w-6 text-primary" aria-hidden />
-            <h1 className="text-xl font-bold">Pesquisa de Clima — Gestão</h1>
-          </div>
-          <BackLink to="/clima" label="Area do colaborador" />
-        </header>
-      )}
+      <div className="flex justify-end">
+        <BackLink to="/clima" label="Area do colaborador" />
+      </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-muted-foreground">
@@ -246,8 +240,8 @@ export default function ClimateSurveyAdmin() {
   );
 
   return (
-    <PageShell title="Pesquisa de Clima — Gestão" hideHeader>
-      <PageWrapper pageName="Gestão de Clima" className="min-h-screen bg-background">
+    <PageShell title="Pesquisa de Clima — Gestão" icon={<ClipboardList className="h-6 w-6" />} hideHeader>
+      <PageWrapper pageName="Gestão de Clima" className="bg-background">
         <SEOHead {...seoData} />
         {isMobile ? (
           <MobilePageLayout title="Gestão de Clima" icon={ClipboardList} backPath="/clima">

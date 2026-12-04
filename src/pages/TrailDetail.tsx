@@ -327,7 +327,7 @@ export default function TrailDetail() {
                       </div>
                     )}
                     
-                    <h1 className="text-4xl md:text-5xl font-black tracking-tight mb-4 text-foreground">{trail.title}</h1>
+                     <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-2 text-foreground">{trail.title}</h2>
                     <p className="text-lg text-muted-foreground max-w-2xl mb-8 leading-relaxed">
                       {trail.description}
                     </p>
