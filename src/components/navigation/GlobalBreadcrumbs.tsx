@@ -100,6 +100,23 @@ const routeConfig: Record<string, RouteConfig> = {
   
 };
 
+/**
+ * Pai hierarquico de uma rota (unica fonte, usada pelo botao Voltar).
+ * Para rota dinamica (ex.: /trails/:id) devolve o pai do nivel anterior.
+ */
+export function useParentRoute(path: string): { parent: string; label: string } | null {
+  if (routeConfig[path]?.parent) {
+    const parent = routeConfig[path].parent as string;
+    return { parent, label: routeConfig[parent]?.label ?? "Inicio" };
+  }
+  const segmentos = path.split("/").filter(Boolean);
+  if (segmentos.length < 2) return null;
+  const paiDoNivel = "/" + segmentos.slice(0, -1).join("/");
+  const config = routeConfig[paiDoNivel];
+  if (!config) return null;
+  return { parent: paiDoNivel, label: config.label };
+}
+
 // Group labels for organization
 const groupLabels: Record<string, string> = {
   principal: "Principal",
