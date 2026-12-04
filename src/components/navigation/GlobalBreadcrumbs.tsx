@@ -9,125 +9,77 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import {
-  Home,
-  User,
-  Trophy,
-  Target,
-  BookOpen,
-  BarChart3,
-  Users,
-  Settings,
-  Shield,
-  Gift,
-  Calendar,
-  MessageCircle,
-  Zap,
-  Award,
-  TrendingUp,
-  FileText,
-  Bell,
-  Swords,
-  Brain,
-    HelpCircle,
-  Building2,
-  type LucideIcon,
-} from "lucide-react";
+import { Home, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-// Route configuration with labels and icons
-interface RouteConfig {
-  label: string;
-  icon?: LucideIcon;
-  parent?: string;
-  group?: string;
-}
-
-const routeConfig: Record<string, RouteConfig> = {
-  // Dashboard Principal
-  "/": { label: "Dashboard", icon: Home, group: "principal" },
-  
-  // Perfil e Usuário
-  "/profile": { label: "Perfil", icon: User, parent: "/", group: "usuario" },
-  "/estatisticas": { label: "Estatísticas", icon: BarChart3, parent: "/", group: "usuario" },
-  
-  // Gamificação
-  "/conquistas": { label: "Conquistas", icon: Trophy, parent: "/", group: "gamificacao" },
-  "/leagues": { label: "Ligas", icon: Award, parent: "/", group: "gamificacao" },
-  "/duelos": { label: "Duelos", icon: Swords, parent: "/", group: "gamificacao" },
-  "/chefao": { label: "Chefão", icon: Swords, parent: "/", group: "gamificacao" },
-  "/pergunta-do-dia": { label: "Pergunta do Dia", icon: HelpCircle, parent: "/", group: "gamificacao" },
-  "/previsoes": { label: "Previsões", icon: TrendingUp, parent: "/", group: "gamificacao" },
-   "/loja": { label: "Marketplace", icon: Gift, parent: "/", group: "gamificacao" },
-   "/loja/admin": { label: "Administrar Loja", icon: Settings, parent: "/loja", group: "gamificacao" },
-  
-  // Desenvolvimento
-  "/goals": { label: "Metas", icon: Target, parent: "/", group: "desenvolvimento" },
-   "/trails": { label: "Trilhas", icon: BookOpen, parent: "/", group: "desenvolvimento" },
-   "/mentoria": { label: "Mentoria", icon: Users, parent: "/", group: "desenvolvimento" },
-  "/quiz": { label: "Quiz Diário", icon: Brain, parent: "/", group: "desenvolvimento" },
-  "/quiz/admin": { label: "Administrar Quiz", icon: Settings, parent: "/quiz", group: "desenvolvimento" },
-  
-   // Engajamento
-   "/feed": { label: "Social", icon: MessageCircle, parent: "/", group: "engajamento" },
-  "/announcements": { label: "Anúncios", icon: Bell, parent: "/", group: "engajamento" },
-  "/feedback": { label: "Feedback", icon: FileText, parent: "/", group: "engajamento" },
-  "/surveys": { label: "Pesquisas", icon: FileText, parent: "/", group: "engajamento" },
-  "/checkins": { label: "Check-ins", icon: Calendar, parent: "/", group: "engajamento" },
-  "/pdi": { label: "PDI", icon: Target, parent: "/", group: "engajamento" },
-  "/engajamento": { label: "Engajamento", icon: TrendingUp, parent: "/", group: "engajamento" },
-  "/engajamento/diagnostico": { label: "Diagnóstico de Clima", icon: BarChart3, parent: "/engajamento", group: "engajamento" },
-  "/planos-acao": { label: "Planos de Ação", icon: FileText, parent: "/engajamento/diagnostico", group: "engajamento" },
-  "/engajamento/nr1": { label: "Riscos Psicossociais (NR-1)", icon: BarChart3, parent: "/engajamento/diagnostico", group: "engajamento" },
-  
-   // Operações
-   "/ponto": { label: "Registro de Ponto", icon: Calendar, parent: "/", group: "operacoes" },
-  
-  // Analytics & BI
-  "/analytics": { label: "Analytics", icon: TrendingUp, parent: "/", group: "analytics" },
-  "/reports": { label: "Relatórios", icon: BarChart3, parent: "/", group: "analytics" },
-  "/bi": { label: "Business Intelligence", icon: TrendingUp, parent: "/", group: "analytics" },
-  "/executivo": { label: "Dashboard Executivo", icon: BarChart3, parent: "/", group: "analytics" },
-  
-  // Administração
-  "/admin": { label: "Painel Admin", icon: Settings, parent: "/", group: "admin" },
-  "/admin/permissions": { label: "Permissões", icon: Shield, parent: "/admin", group: "admin" },
-  "/admin/api-keys": { label: "Chaves de API", icon: Shield, parent: "/admin", group: "admin" },
-  "/manager": { label: "Painel Gestor", icon: Building2, parent: "/", group: "admin" },
-  "/quest-builder": { label: "Criar Quest", icon: Zap, parent: "/manager", group: "admin" },
-  "/audit": { label: "Logs de Auditoria", icon: FileText, parent: "/admin", group: "admin" },
-  "/security": { label: "Segurança", icon: Shield, parent: "/", group: "admin" },
-  
-};
+import { useBreadcrumbLabels, type TitulosRegistrados } from "@/contexts/BreadcrumbLabelContext";
+import {
+  caminhoDoPai,
+  encontrarRota,
+  groupLabels,
+  routeManifest,
+  type RotaManifesto,
+} from "@/lib/routes";
 
 /**
- * Pai hierarquico de uma rota (unica fonte, usada pelo botao Voltar).
- * Para rota dinamica (ex.: /trails/:id) devolve o pai do nivel anterior.
+ * Compatibilidade: telas antigas importavam `routeConfig` daqui.
+ * A fonte agora e src/lib/routes.ts.
  */
-export function useParentRoute(path: string): { parent: string; label: string } | null {
-  if (routeConfig[path]?.parent) {
-    const parent = routeConfig[path].parent as string;
-    return { parent, label: routeConfig[parent]?.label ?? "Inicio" };
-  }
-  const segmentos = path.split("/").filter(Boolean);
-  if (segmentos.length < 2) return null;
-  const paiDoNivel = "/" + segmentos.slice(0, -1).join("/");
-  const config = routeConfig[paiDoNivel];
-  if (!config) return null;
-  return { parent: paiDoNivel, label: config.label };
+export const routeConfig: Record<string, Omit<RotaManifesto, "parent" | "nivel"> & { parent?: string; label: string }> =
+  Object.fromEntries(
+    Object.entries(routeManifest).map(([path, rota]) => [
+      path,
+      {
+        label: rota.label,
+        icon: rota.icon,
+        parent: rota.parent ?? undefined,
+        group: rota.group,
+      },
+    ])
+  );
+
+export { groupLabels };
+
+const registrosVazios: TitulosRegistrados = {};
+
+interface ItemTrilha {
+  path: string;
+  label: string;
+  icon?: LucideIcon;
+  isLast: boolean;
 }
 
-// Group labels for organization
-const groupLabels: Record<string, string> = {
-  principal: "Principal",
-  usuario: "Usuário",
-  gamificacao: "Gamificação",
-  desenvolvimento: "Desenvolvimento",
-  engajamento: "Engajamento",
-  operacoes: "Operações",
-  analytics: "Analytics",
-  admin: "Administração",
-};
+/**
+ * Cadeia de pais da rota: ["/", "/admin", "/admin/webhooks", "/admin/webhooks/:id"].
+ * Rotas dinamicas usam o caminho real (substituindo :id pelo valor da URL).
+ */
+export function useRouteChain(pathname: string): { path: string; label: string; icon?: LucideIcon }[] {
+  const registrados = useBreadcrumbLabels()?.registrados ?? registrosVazios;
+
+  return useMemo(() => {
+    const atual = encontrarRota(pathname);
+    if (!atual) return [];
+    const chain: { padrao: string; real: string }[] = [];
+    let padrao: string | null = atual.padrao;
+    const vistos = new Set<string>();
+    while (padrao && routeManifest[padrao] && !vistos.has(padrao)) {
+      vistos.add(padrao);
+      chain.unshift({
+        padrao,
+        real: caminhoDoPai(padrao, padrao, pathname) ?? (padrao.includes(":") ? pathname : padrao),
+      });
+      padrao = routeManifest[padrao].parent;
+    }
+    return chain.map(({ padrao, real }) => {
+      const rota = routeManifest[padrao];
+      const registrado = registrados[real];
+      return {
+        path: real,
+        label: registrado ?? (padrao.includes(":") ? rota.placeholder ?? rota.label : rota.label),
+        icon: registrado ? undefined : rota.icon,
+      };
+    });
+  }, [pathname, registrados]);
+}
 
 interface GlobalBreadcrumbsProps {
   className?: string;
@@ -135,103 +87,34 @@ interface GlobalBreadcrumbsProps {
   showGroup?: boolean;
 }
 
-export function GlobalBreadcrumbs({ 
-  className, 
-  showHome = true,
-  showGroup = false 
-}: GlobalBreadcrumbsProps) {
+/** Caminho da tela atual com todos os pais, mais o rotulo do grupo (opcional). */
+export function GlobalBreadcrumbs({ className, showHome = true, showGroup = false }: GlobalBreadcrumbsProps) {
   const location = useLocation();
+  const chain = useRouteChain(location.pathname);
 
-  const breadcrumbs = useMemo(() => {
-    const path = location.pathname;
-    const items: { path: string; label: string; icon?: LucideIcon; isLast: boolean }[] = [];
-    
-    // Handle dynamic routes (e.g., /trails/:id, /eventos/:eventId)
-    const pathSegments = path.split("/").filter(Boolean);
-    let currentPath = "";
-    
-    // Check for exact match first
-    const exactConfig = routeConfig[path];
-    
-    if (exactConfig) {
-      // Build breadcrumb chain from parent references
-      let configPath = path;
-      const chain: string[] = [];
-      
-      while (configPath && routeConfig[configPath]) {
-        chain.unshift(configPath);
-        configPath = routeConfig[configPath].parent || "";
-      }
-      
-      // If showHome and root isn't in chain, add it
-      if (showHome && chain[0] !== "/") {
-        chain.unshift("/");
-      }
-      
-      chain.forEach((p, index) => {
-        const config = routeConfig[p];
-        if (config) {
-          items.push({
-            path: p,
-            label: config.label,
-            icon: config.icon,
-            isLast: index === chain.length - 1,
-          });
-        }
-      });
-    } else {
-      // Handle dynamic routes - build path progressively
-      if (showHome) {
-        items.push({
-          path: "/",
-          label: "Dashboard",
-          icon: Home,
-          isLast: pathSegments.length === 0,
-        });
-      }
-      
-      pathSegments.forEach((segment, index) => {
-        currentPath += `/${segment}`;
-        const config = routeConfig[currentPath];
-        
-        if (config) {
-          items.push({
-            path: currentPath,
-            label: config.label,
-            icon: config.icon,
-            isLast: index === pathSegments.length - 1,
-          });
-        } else if (index === pathSegments.length - 1) {
-          // Last segment might be a dynamic ID
-          const parentPath = "/" + pathSegments.slice(0, -1).join("/");
-          const parentConfig = routeConfig[parentPath];
-          
-          if (parentConfig) {
-            // Check if segment looks like an ID (UUID or number)
-            const isId = /^[0-9a-f-]{36}$|^\d+$/.test(segment);
-            items.push({
-              path: currentPath,
-              label: isId ? "Detalhes" : segment,
-              isLast: true,
-            });
-          }
-        }
-      });
-    }
-    
-    return items;
-  }, [location.pathname, showHome]);
+  const breadcrumbs = useMemo<ItemTrilha[]>(
+    () =>
+      chain.map((item, index) => ({
+        ...item,
+        isLast: index === chain.length - 1,
+      })),
+    [chain]
+  );
 
-  // Don't render if only home or empty
+  // Nada a orientar quando so existe o Dashboard.
   if (breadcrumbs.length <= 1) {
     return null;
   }
 
-  const currentConfig = routeConfig[location.pathname];
-  const groupLabel = currentConfig?.group ? groupLabels[currentConfig.group] : null;
+  const atual = encontrarRota(location.pathname);
+  const groupLabel = atual?.rota.group ? groupLabels[atual.rota.group] : null;
+  const exibidas = showHome ? breadcrumbs : breadcrumbs.filter((item) => item.path !== "/");
+
+  if (exibidas.length === 0) return null;
 
   return (
     <motion.nav
+      aria-label="Trilha de navegacao"
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2 }}
@@ -249,13 +132,13 @@ export function GlobalBreadcrumbs({
               <BreadcrumbSeparator />
             </>
           )}
-          
-          {breadcrumbs.map((item, index) => (
+
+          {exibidas.map((item, index) => (
             <Fragment key={item.path}>
               <BreadcrumbItem>
                 {item.isLast ? (
                   <BreadcrumbPage className="flex items-center gap-1.5">
-                    {item.icon && <item.icon className="h-3.5 w-3.5" />}
+                    {item.icon && <item.icon className="h-3.5 w-3.5" aria-hidden="true" />}
                     <span>{item.label}</span>
                   </BreadcrumbPage>
                 ) : (
@@ -264,13 +147,13 @@ export function GlobalBreadcrumbs({
                       to={item.path}
                       className="flex items-center gap-1.5 hover:text-foreground transition-colors"
                     >
-                      {item.icon && <item.icon className="h-3.5 w-3.5" />}
+                      {item.icon && <item.icon className="h-3.5 w-3.5" aria-hidden="true" />}
                       <span>{item.label}</span>
                     </Link>
                   </BreadcrumbLink>
                 )}
               </BreadcrumbItem>
-              {index < breadcrumbs.length - 1 && <BreadcrumbSeparator />}
+              {index < exibidas.length - 1 && <BreadcrumbSeparator />}
             </Fragment>
           ))}
         </BreadcrumbList>
@@ -279,21 +162,34 @@ export function GlobalBreadcrumbs({
   );
 }
 
+/**
+ * Pai hierarquico de uma rota (unica fonte, usada pelo botao Voltar).
+ * Devolve o caminho real do pai (parametros preenchidos) e como o botao deve nomea-lo.
+ */
+export function useParentRoute(path: string): { parent: string; label: string } | null {
+  const registrados = useBreadcrumbLabels()?.registrados ?? registrosVazios;
+  const atual = encontrarRota(path);
+  if (!atual || !atual.rota.parent) return null;
+  const parent = caminhoDoPai(atual.padrao, atual.rota.parent, path);
+  if (!parent) return null;
+  const parentRota = encontrarRota(parent);
+  const rotulo = registrados[parent] ?? (parentRota ? parentRota.rota.label : "Inicio");
+  return { parent, label: rotulo };
+}
+
 // Hook to get current route info
 export function useCurrentRoute() {
   const location = useLocation();
-  
+  const registrados = useBreadcrumbLabels()?.registrados ?? registrosVazios;
+
   return useMemo(() => {
-    const config = routeConfig[location.pathname];
+    const rota = encontrarRota(location.pathname)?.rota;
     return {
       path: location.pathname,
-      label: config?.label || "Página",
-      icon: config?.icon,
-      group: config?.group,
-      groupLabel: config?.group ? groupLabels[config.group] : undefined,
+      label: registrados[location.pathname] ?? rota?.label ?? "Pagina",
+      icon: rota?.icon,
+      group: rota?.group,
+      groupLabel: rota?.group ? groupLabels[rota.group] : undefined,
     };
-  }, [location.pathname]);
+  }, [location.pathname, registrados]);
 }
-
-// Export route config for external use
-export { routeConfig, groupLabels };

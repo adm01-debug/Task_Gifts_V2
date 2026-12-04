@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { useBreadcrumbLabel } from "@/contexts/BreadcrumbLabelContext";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
    ArrowLeft, BookOpen, Clock, Star, Trophy, Play, TrendingUp,

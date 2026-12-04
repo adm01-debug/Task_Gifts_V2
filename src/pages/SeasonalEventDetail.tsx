@@ -1,5 +1,6 @@
 import { useState, useMemo, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { useBreadcrumbLabel } from "@/contexts/BreadcrumbLabelContext";
 import { motion, AnimatePresence } from "framer-motion";
 import { differenceInDays, differenceInHours, format } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -22,6 +23,8 @@ export default function SeasonalEventDetail() {
   const { event, isLoading } = useSeasonalEventDetail(eventId || "");
   const claimReward = useClaimSeasonalReward();
   const [claimingIds, setClaimingIds] = useState<Set<string>>(new Set());
+  // Breadcrumb mostra o nome real do evento em vez de "Evento".
+  useBreadcrumbLabel(event?.title);
 
   // Memoize handleClaim
   const handleClaim = useCallback(async (challengeId: string) => {

@@ -1,0 +1,57 @@
+import { createContext, useContext, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
+
+/**
+ * Titulos dinamicos (nome real de uma trilha, campanha, assinatura) registrados
+ * pela propria pagina de detalhe. O breadcrumb e o Voltar leem daqui antes de
+ * cair no rotulo generico do manifesto.
+ */
+export type TitulosRegistrados = Record<string, string>;
+
+interface BreadcrumbLabelContextValue {
+  registrados: TitulosRegistrados;
+  registrar: (path: string, label: string) => void;
+  esquecer: (path: string) => void;
+}
+
+const BreadcrumbLabelContext = createContext<BreadcrumbLabelContextValue | null>(null);
+
+export function BreadcrumbLabelProvider({ children }: { children: ReactNode }) {
+  const [registrados, setRegistrados] = useState<TitulosRegistrados>({});
+
+  const valor = useMemo<BreadcrumbLabelContextValue>(
+    () => ({
+      registrados,
+      registrar: (path, label) =>
+        setRegistrados((atual) => (atual[path] === label ? atual : { ...atual, [path]: label })),
+      esquecer: (path) =>
+        setRegistrados((atual) => {
+          if (!(path in atual)) return atual;
+          const proximo = { ...atual };
+          delete proximo[path];
+          return proximo;
+        }),
+    }),
+    [registrados]
+  );
+
+  return <BreadcrumbLabelContext.Provider value={valor}>{children}</BreadcrumbLabelContext.Provider>;
+}
+
+export function useBreadcrumbLabels() {
+  return useContext(BreadcrumbLabelContext);
+}
+
+/**
+ * Registra o titulo real da tela atual. Passar null/undefined volta ao rotulo
+ * generico do manifesto (usado enquanto os dados ainda carregam).
+ */
+export function useBreadcrumbLabel(label: string | null | undefined) {
+  const ctx = useBreadcrumbLabels();
+  const path = typeof window !== "undefined" ? window.location.pathname : "";
+
+  useLayoutEffect(() => {
+    if (!ctx || !path) return;
+    if (label && label.trim()) ctx.registrar(path, label.trim());
+    else ctx.esquecer(path);
+  }, [ctx, path, label]);
+}
