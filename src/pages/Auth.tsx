@@ -258,7 +258,8 @@ const Auth = () => {
     setGoogleLoading(true);
     try {
       // O OAuth volta para o origin, sem `?redirect=`: guarda o destino para o App ler.
-      const destino = caminhoInternoSeguro(new URLSearchParams(window.location.search).get("redirect"));
+      // Caminho completo (com ? e #) para nao perder filtro/aba do deep link.
+      const destino = destinoSeguro(new URLSearchParams(window.location.search).get("redirect"), "");
       try {
         if (destino) sessionStorage.setItem(CHAVE_DESTINO_POS_LOGIN, destino);
         else sessionStorage.removeItem(CHAVE_DESTINO_POS_LOGIN);
