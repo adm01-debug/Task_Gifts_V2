@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Home, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useBreadcrumbLabels } from "@/contexts/BreadcrumbLabelContext";
+import { useBreadcrumbLabels, type Registro } from "@/contexts/BreadcrumbLabelContext";
 import {
   caminhoDoPai,
   encontrarRota,
@@ -39,6 +39,8 @@ export const routeConfig: Record<string, Omit<RotaManifesto, "parent" | "nivel">
 
 export { groupLabels };
 
+const registrosVazios: Registro = {};
+
 interface ItemTrilha {
   path: string;
   label: string;
@@ -51,7 +53,7 @@ interface ItemTrilha {
  * Rotas dinamicas usam o caminho real (substituindo :id pelo valor da URL).
  */
 export function useRouteChain(pathname: string): { path: string; label: string; icon?: LucideIcon }[] {
-  const { registrados } = useBreadcrumbLabels() ?? { registrados: {} };
+  const { registrados } = useBreadcrumbLabels() ?? registrosVazios;
 
   return useMemo(() => {
     const atual = encontrarRota(pathname);
@@ -165,7 +167,7 @@ export function GlobalBreadcrumbs({ className, showHome = true, showGroup = fals
  * Devolve o caminho real do pai (parametros preenchidos) e como o botao deve nomea-lo.
  */
 export function useParentRoute(path: string): { parent: string; label: string } | null {
-  const { registrados } = useBreadcrumbLabels() ?? { registrados: {} };
+  const { registrados } = useBreadcrumbLabels() ?? registrosVazios;
   const atual = encontrarRota(path);
   if (!atual || !atual.rota.parent) return null;
   const parent = caminhoDoPai(atual.padrao, atual.rota.parent, path);
@@ -178,7 +180,7 @@ export function useParentRoute(path: string): { parent: string; label: string } 
 // Hook to get current route info
 export function useCurrentRoute() {
   const location = useLocation();
-  const { registrados } = useBreadcrumbLabels() ?? { registrados: {} };
+  const { registrados } = useBreadcrumbLabels() ?? registrosVazios;
 
   return useMemo(() => {
     const rota = encontrarRota(location.pathname)?.rota;

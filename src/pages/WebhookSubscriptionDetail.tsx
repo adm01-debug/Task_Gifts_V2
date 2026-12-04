@@ -63,8 +63,6 @@ export default function WebhookSubscriptionDetail() {
     document.title = "Detalhes da Assinatura — Webhooks";
   }, []);
 
-  // Breadcrumb mostra o nome real da assinatura em vez de "Assinatura".
-  useBreadcrumbLabel(sub?.name ?? undefined);
   const { data: sub, isLoading: subLoading } = useQuery<Subscription | null>({
     queryKey: ["webhook-subscription", id],
     enabled: !!id,
@@ -123,6 +121,9 @@ export default function WebhookSubscriptionDetail() {
     const t = setInterval(() => setTick((n) => n + 1), 30_000);
     return () => clearInterval(t);
   }, [sub?.secret_next_expires_at]);
+
+  // Breadcrumb mostra o nome real da assinatura em vez de "Assinatura".
+  useBreadcrumbLabel(sub?.name ?? undefined);
 
   const { data: logs, isLoading, error, refetch, isFetching } = useQuery<DeliveryLog[]>({
     queryKey: ["webhook-delivery-logs", id],

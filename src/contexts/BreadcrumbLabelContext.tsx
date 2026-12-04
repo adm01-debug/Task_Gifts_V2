@@ -5,7 +5,7 @@ import { createContext, useContext, useLayoutEffect, useMemo, useState, type Rea
  * pela propria pagina de detalhe. O breadcrumb e o Voltar leem daqui antes de
  * cair no rotulo generico do manifesto.
  */
-type Registro = Record<string, string>;
+export type Registro = Record<string, string>;
 
 interface BreadcrumbLabelContextValue {
   registrados: Registro;
