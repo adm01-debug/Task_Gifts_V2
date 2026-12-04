@@ -36,3 +36,50 @@ export function useUrlState<T extends string>(
 
   return [valor, definir];
 }
+
+/**
+ * usePaginaUrl - pagina atual de uma lista longa em `?page=N` (1 = sem
+ * parametro, para o link limpo continuar sendo o topo da lista).
+ *
+ * `replace` para trocar de pagina nao empilhar historico; `paginaValida`
+ * corrige o que vem digitado a mao (pagina 0, negativa ou acima do total) para
+ * a ultima pagina existente.
+ */
+export function usePaginaUrl(chave = "page"): [number, (pagina: number) => void] {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const bruto = Number(searchParams.get(chave));
+  const pagina = Number.isInteger(bruto) && bruto > 0 ? bruto : 1;
+
+  const definir = useCallback(
+    (nova: number) => {
+      const proximos = new URLSearchParams(searchParams);
+      if (nova <= 1) {
+        proximos.delete(chave);
+      } else {
+        proximos.set(chave, String(nova));
+      }
+      setSearchParams(proximos, { replace: true });
+    },
+    [searchParams, setSearchParams, chave],
+  );
+
+  return [pagina, definir];
+}
+
+/**
+ * Divide a lista em paginas e devolve a pagina ajustada ao total: page maior
+ * que o total abre a ultima; lista vazia fica na 1.
+ */
+export function paginar<T>(itens: T[], pagina: number, porPagina: number) {
+  const totalPaginas = Math.max(1, Math.ceil(itens.length / porPagina));
+  const atual = Math.min(Math.max(1, pagina), totalPaginas);
+  const inicio = (atual - 1) * porPagina;
+  return {
+    pagina: atual,
+    totalPaginas,
+    total: itens.length,
+    itens: itens.slice(inicio, inicio + porPagina),
+    primeiro: itens.length === 0 ? 0 : inicio + 1,
+    ultimo: Math.min(inicio + porPagina, itens.length),
+  };
+}
