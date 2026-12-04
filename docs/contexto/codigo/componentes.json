@@ -44,7 +44,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 431,
+   "linhas": 436,
    "dominio": null,
    "hooks_locais": [
     "useAccessibilityOpcoes",
@@ -3185,7 +3185,7 @@
     "GlobalErrorBoundary"
    ],
    "export_default": null,
-   "linhas": 92,
+   "linhas": 145,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],

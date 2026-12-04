@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b18f6327a10fa4e665b6e51776cb5c947e0b29e8` (2026-12-04T08:46:41-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `481553b5ca9e826b1abad7169fc0dccc16cc47e7` (2026-12-04T09:13:33-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1289), SQL (340), Markdown (62), JavaScript (26), JSON (15), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1291), SQL (340), Markdown (62), JavaScript (26), JSON (15), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1772 |
-| arquivos_codigo | 1319 |
-| linhas_codigo | 251889 |
+| arquivos_total | 1774 |
+| arquivos_codigo | 1321 |
+| linhas_codigo | 252140 |
 | rotas | 89 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 241 |
 | migrations | 328 |
 | cron_jobs | 41 |
-| testes | 264 |
+| testes | 265 |
 | workflows | 7 |
 | scripts | 31 |
 | docs_md | 62 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (86), src/components (1)
 - componentes: src/components (449), src/pages (87), src/contexts (6)
 - hooks: src/hooks (134), src/components (23), src/contexts (6)
-- servicos_logica: src/lib (118), src/services (101), src/integrations (3)
-- testes: co-localizado (*.test) (244), outro (13), tests/ (3)
+- servicos_logica: src/lib (119), src/services (101), src/integrations (3)
+- testes: co-localizado (*.test) (245), outro (13), tests/ (3)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (10), scripts/ci (4), scripts/db-audit (4)
@@ -98,7 +98,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/ui | 0 | 0 | 67 | 14 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 15 | 0 | 0 |
 | hooks | 0 | 0 | 134 | 513 | 10 | 161 |
-| lib | 0 | 0 | 118 | 0 | 0 | 19 |
+| lib | 0 | 0 | 119 | 0 | 0 | 19 |
 | pages | 48 | 87 | 87 | 527 | 15 | 180 |
 | services | 0 | 0 | 98 | 8 | 9 | 165 |
 | stories | 0 | 0 | 29 | 14 | 1 | 5 |
@@ -297,14 +297,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12298 nós · 32586 arestas · 926 comunidades · grafo do commit `b18f6327`
-- comunidades maiores: lucide-react (393), App.tsx (296), react (273), client.ts (204), sonner (188), cn (150), vitest (139), useAuth (135), AdminPanel.tsx (127), skeleton.tsx (103), StatsGrid.tsx (101), contracts/index.ts (89)
+- 12307 nós · 32616 arestas · 922 comunidades · grafo do commit `481553b5`
+- comunidades maiores: react (289), lucide-react (283), badge.tsx (171), vitest (147), client.ts (140), cn (136), App.tsx (132), navigation/index.ts (127), skeleton.tsx (115), useProfiles.ts (113), profilesService.ts (100), requestId.ts (94)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), useIsMobile() (src/hooks/use-mobile.tsx), useRBAC() (src/hooks/useRBAC.ts), useDepartments() (src/hooks/useDepartments.ts), useToast() (src/hooks/use-toast.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/db-audit/consultas.sql (37)
-- src/App.tsx (21)
+- src/App.tsx (22)
 - docs/agentes/banco.md (20)
 - docs/estado/05-edge-functions.md (16)
 - docs/agentes/mapa-repo.md (14)
@@ -387,6 +387,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `481553b` fix(navegacao): recuperar de falha de chunk depois de deploy (etapa 58) (#373)
 - 2026-12-04 `b18f632` feat(feedback): acao sem efeito sonoro/vibratorio e puxar-para-atualizar com resultado (etapas 56/57) (#372)
 - 2026-12-04 `05b5d3a` fix(navegacao): transicao sem espera de saida em <=150 ms (etapas 52/53) (#371)
 - 2026-12-04 `e12185e` chore(acessibilidade): respeitar menos movimento tambem no framer-motion (etapa 54) (#370)
@@ -401,7 +402,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `0203d1a` feat(navegacao): Voltar do celular fecha a gaveta "Mais" em vez de sair da tela (etapa 41) (#359)
 - 2026-12-04 `c36b081` feat: titulo da aba unico por rota em todas as telas (#361)
 - 2026-12-04 `08abd12` feat(auditoria): paginacao em ?page= preservada no F5 e no Voltar (etapa 42) (#360)
-- 2026-12-04 `9801a1d` feat: confirmar ao sair de formulario tambem por link e Voltar do navegador (#358)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

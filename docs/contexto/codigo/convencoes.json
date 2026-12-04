@@ -17,12 +17,12 @@
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (118)",
+   "src/lib (119)",
    "src/services (101)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (244)",
+   "co-localizado (*.test) (245)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(navegacao): recuperar de falha de chunk depois de deploy (etapa 58) (#373)",
    "feat(feedback): acao sem efeito sonoro/vibratorio e puxar-para-atualizar com resultado (etapas 56/57) (#372)",
    "fix(navegacao): transicao sem espera de saida em <=150 ms (etapas 52/53) (#371)",
    "chore(acessibilidade): respeitar menos movimento tambem no framer-motion (etapa 54) (#370)",
-   "feat(navegacao): manifesto decide o papel de cada rota e o filtro dos menus (etapa 48) (#368)",
-   "fix(navegacao): navegacao em transicao para a tela antiga nao piscar o fallback (etapa 51) (#369)"
+   "feat(navegacao): manifesto decide o papel de cada rota e o filtro dos menus (etapa 48) (#368)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

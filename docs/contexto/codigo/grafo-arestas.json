@@ -34,6 +34,7 @@
    "src/hooks/useNavigationHelpers.ts",
    "src/hooks/useRouteTitle.ts",
    "src/hooks/useSwipeNavigation.ts",
+   "src/lib/lazyWithRetry.ts",
    "src/lib/pendingTwoFactor.ts",
    "src/lib/redirecionamentoSeguro.ts",
    "src/pages/Achievements.tsx",
@@ -387,6 +388,7 @@
   ],
   "src/components/GlobalErrorBoundary.tsx": [
    "src/components/ui/button.tsx",
+   "src/lib/lazyWithRetry.ts",
    "src/services/loggingService.ts"
   ],
   "src/components/GlobalMessageProvider.tsx": [
@@ -4199,6 +4201,9 @@
   ],
   "src/lib/goalBetting.ts": [
    "src/lib/predictionAdmin.ts"
+  ],
+  "src/lib/lazyWithRetry.ts": [
+   "src/services/loggingService.ts"
   ],
   "src/lib/ligaBarra.ts": [
    "src/services/leaguesService.ts"

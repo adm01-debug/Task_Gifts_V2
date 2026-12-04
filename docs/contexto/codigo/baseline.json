@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b18f6327a10fa4e665b6e51776cb5c947e0b29e8",
+  "commit": "481553b5ca9e826b1abad7169fc0dccc16cc47e7",
   "branch": "main",
-  "data_commit": "2026-12-04T08:46:41-03:00",
+  "data_commit": "2026-12-04T09:13:33-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "481553b",
+    "data": "2026-12-04",
+    "assunto": "fix(navegacao): recuperar de falha de chunk depois de deploy (etapa 58) (#373)"
+   },
    {
     "sha": "b18f632",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "8c0619a",
     "data": "2026-12-04",
     "assunto": "fix(eventos): redirecionamento sem side effect no render e Voltar seguro (etapa 28) (#349)"
-   },
-   {
-    "sha": "cb91b83",
-    "data": "2026-12-04",
-    "assunto": "feat(atalhos): G seguido de B volta e Esc deixa de prometer o que nao faz (etapa 27) (#348)"
    }
   ],
-  "arquivos_mudados_7d": 395,
+  "arquivos_mudados_7d": 397,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/App.tsx",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "pasta": "docs/agentes/banco.md",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -262,10 +262,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 8
-   },
-   {
     "arquivo": "AGENTS.md",
     "mudancas": 8
    },
@@ -284,6 +280,10 @@
    {
     "arquivo": "scripts/db-audit/migration-baseline.json",
     "mudancas": 8
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 7
    },
    {
     "arquivo": "scripts/db-audit/apply-migrations.mjs",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1772,
-  "arquivos_codigo": 1319,
-  "linhas_codigo": 251889,
+  "arquivos_total": 1774,
+  "arquivos_codigo": 1321,
+  "linhas_codigo": 252140,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 264,
+  "testes": 265,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 62
@@ -392,11 +392,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 431
+   "linhas": 436
   },
   "src/components": {
    "arquivos": 482,
-   "linhas": 82573
+   "linhas": 82626
   },
   "src/constants": {
    "arquivos": 1,
@@ -419,12 +419,12 @@
    "linhas": 13141
   },
   "src/lib": {
-   "arquivos": 118,
-   "linhas": 23120
+   "arquivos": 119,
+   "linhas": 23202
   },
   "src/main.tsx": {
    "arquivos": 1,
-   "linhas": 135
+   "linhas": 139
   },
   "src/pages": {
    "arquivos": 87,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 221,
-   "linhas": 31640
+   "arquivos": 222,
+   "linhas": 31747
   },
   "src/tests": {
    "arquivos": 21,

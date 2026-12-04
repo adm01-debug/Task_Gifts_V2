@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b18f6327a10fa4e665b6e51776cb5c947e0b29e8",
+  "sha": "481553b5ca9e826b1abad7169fc0dccc16cc47e7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 11:49 UTC",
-  "files_total": 1782,
-  "code_files": 1665,
-  "code_lines": 298800
+  "generated_at": "2026-12-04 12:21 UTC",
+  "files_total": 1784,
+  "code_files": 1667,
+  "code_lines": 299051
  },
  "version": "1.3.2",
- "facts_hash": "d11b5a7479430d5b",
+ "facts_hash": "bddd78f1035c2ab7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,8 +201,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 649,
-   ".ts": 642,
+   ".tsx": 650,
+   ".ts": 643,
    ".sql": 340,
    ".mjs": 25,
    ".py": 5,
@@ -55597,7 +55597,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 568,
+   "lines": 577,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -55631,7 +55631,7 @@
   {
    "module": "src/components",
    "files": 482,
-   "lines": 82573,
+   "lines": 82626,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56075,8 +56075,8 @@
   },
   {
    "module": "src/lib",
-   "files": 118,
-   "lines": 23120,
+   "files": 119,
+   "lines": 23202,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56138,6 +56138,7 @@
     "clsx",
     "date-fns",
     "lucide-react",
+    "react",
     "sonner",
     "tailwind-merge",
     "zod"
@@ -56206,6 +56207,7 @@
     "src/lib/goalBetStakePreview.ts",
     "src/lib/goalBetUrlState.ts",
     "src/lib/goalBetting.ts",
+    "src/lib/lazyWithRetry.ts",
     "src/lib/levels.ts",
     "src/lib/ligaBarra.ts",
     "src/lib/lightningQuizScoring.ts",
@@ -56225,8 +56227,7 @@
     "src/lib/notificationUrl.ts",
     "src/lib/npsHistory.ts",
     "src/lib/nr1Export.ts",
-    "src/lib/opinionChannel.ts",
-    "src/lib/pendingTwoFactor.ts"
+    "src/lib/opinionChannel.ts"
    ]
   },
   {
@@ -56793,8 +56794,8 @@
   },
   {
    "module": "src/test",
-   "files": 221,
-   "lines": 31640,
+   "files": 222,
+   "lines": 31747,
    "tables": [
     "kudos",
     "profiles"
@@ -56878,6 +56879,7 @@
     "src/test/cardPackTriggers.simulation.test.ts",
     "src/test/cardSetRewards.simulation.test.ts",
     "src/test/certificates.simulation.test.ts",
+    "src/test/chunkComRetry.test.tsx",
     "src/test/clientUpdatePayloads.test.ts",
     "src/test/climateBenchmark.simulation.test.ts",
     "src/test/climateBenchmarkSegments.simulation.test.ts",
@@ -56911,8 +56913,7 @@
     "src/test/goalBetOrdering.test.ts",
     "src/test/goalBetPosition.test.ts",
     "src/test/goalBetSearch.test.ts",
-    "src/test/goalBetSettlement.test.ts",
-    "src/test/goalBetShowcase.test.ts"
+    "src/test/goalBetSettlement.test.ts"
    ]
   },
   {
@@ -78981,6 +78982,16 @@
     "value": "24"
    },
    {
+    "file": "src/lib/lazyWithRetry.ts",
+    "name": "CHAVE_RECARGA",
+    "value": "\"recarga-por-chunk\""
+   },
+   {
+    "file": "src/lib/lazyWithRetry.ts",
+    "name": "ESPERA_RETRY_MS",
+    "value": "800"
+   },
+   {
     "file": "src/lib/levels.ts",
     "name": "XP_PER_LEVEL",
     "value": "1000"
@@ -91364,6 +91375,30 @@
    {
     "file": "src/test/certificates.simulation.test.ts",
     "name": "produz nomes de arquivo seguros para títulos arbitrários (300 cenários)"
+   },
+   {
+    "file": "src/test/chunkComRetry.test.tsx",
+    "name": "recuperacao de falha de chunk (etapa 58)"
+   },
+   {
+    "file": "src/test/chunkComRetry.test.tsx",
+    "name": "reconhece o erro de chunk e ignora erro comum"
+   },
+   {
+    "file": "src/test/chunkComRetry.test.tsx",
+    "name": "tenta o import de novo apos 800 ms antes de desistir"
+   },
+   {
+    "file": "src/test/chunkComRetry.test.tsx",
+    "name": "a tela de falha de chunk oferece atualizar, sem falar em equipe notificada"
+   },
+   {
+    "file": "src/test/chunkComRetry.test.tsx",
+    "name": "offline mostra aviso de conexao em vez de recarregar"
+   },
+   {
+    "file": "src/test/chunkComRetry.test.tsx",
+    "name": "erro comum continua na tela generica com Tentar novamente"
    },
    {
     "file": "src/test/clientUpdatePayloads.test.ts",
@@ -133362,7 +133397,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 431,
+   "lines": 436,
    "exports": [
     "default App"
    ],
@@ -134071,7 +134106,7 @@
   },
   "src/main.tsx": {
    "path": "src/main.tsx",
-   "lines": 135,
+   "lines": 139,
    "env": [
     "MODE",
     "VITE_APP_VERSION",
@@ -134771,7 +134806,7 @@
   },
   "src/components/GlobalErrorBoundary.tsx": {
    "path": "src/components/GlobalErrorBoundary.tsx",
-   "lines": 92,
+   "lines": 145,
    "exports": [
     "function GlobalErrorBoundary"
    ],
@@ -147941,6 +147976,26 @@
    "temporal": [
     "const fallback = now + 7 * 24 * 60 * 60 * 1000;",
     "export const LOCK_BUFFER_MS = 24 * 60 * 60 * 1000;"
+   ]
+  },
+  "src/lib/lazyWithRetry.ts": {
+   "path": "src/lib/lazyWithRetry.ts",
+   "lines": 82,
+   "exports": [
+    "const erroDeChunk",
+    "const limparMarcaLiberadaPorChunk",
+    "function lazyWithRetry",
+    "function monitorarPreloadQuebrado"
+   ],
+   "params": [
+    {
+     "name": "CHAVE_RECARGA",
+     "value": "\"recarga-por-chunk\""
+    },
+    {
+     "name": "ESPERA_RETRY_MS",
+     "value": "800"
+    }
    ]
   },
   "src/lib/levels.ts": {
@@ -162530,6 +162585,19 @@
     "produz nomes de arquivo seguros para títulos arbitrários (300 cenários)"
    ]
   },
+  "src/test/chunkComRetry.test.tsx": {
+   "path": "src/test/chunkComRetry.test.tsx",
+   "lines": 107,
+   "is_test": true,
+   "tests": [
+    "recuperacao de falha de chunk (etapa 58)",
+    "reconhece o erro de chunk e ignora erro comum",
+    "tenta o import de novo apos 800 ms antes de desistir",
+    "a tela de falha de chunk oferece atualizar, sem falar em equipe notificada",
+    "offline mostra aviso de conexao em vez de recarregar",
+    "erro comum continua na tela generica com Tentar novamente"
+   ]
+  },
   "src/test/clientUpdatePayloads.test.ts": {
    "path": "src/test/clientUpdatePayloads.test.ts",
    "lines": 86,
@@ -171867,10 +171935,23 @@
   }
  },
  "git": {
-  "sha": "b18f6327a10fa4e665b6e51776cb5c947e0b29e8",
+  "sha": "481553b5ca9e826b1abad7169fc0dccc16cc47e7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "481553b",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(navegacao): recuperar de falha de chunk depois de deploy (etapa 58) (#373)",
+    "files": [
+     "src/App.tsx",
+     "src/components/GlobalErrorBoundary.tsx",
+     "src/lib/lazyWithRetry.ts",
+     "src/main.tsx",
+     "src/test/chunkComRetry.test.tsx"
+    ]
+   },
    {
     "sha": "b18f632",
     "date": "2026-12-04",
@@ -172265,24 +172346,6 @@
      "src/test/backLink.test.tsx",
      "src/test/webhookCriacaoReplace.test.tsx"
     ]
-   },
-   {
-    "sha": "09b7dea",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(navegacao): manifesto unico de rotas alimenta breadcrumb e Voltar (etapa 22) (#343)",
-    "files": [
-     "src/App.tsx",
-     "src/components/navigation/GlobalBreadcrumbs.tsx",
-     "src/contexts/BreadcrumbLabelContext.tsx",
-     "src/lib/routes.ts",
-     "src/pages/SalesCampaignDetail.tsx",
-     "src/pages/SeasonalEventDetail.tsx",
-     "src/pages/TrailDetail.tsx",
-     "src/pages/WebhookSubscriptionDetail.tsx",
-     "src/test/breadcrumbManifesto.test.tsx",
-     "src/test/manifestoRotas.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -172300,18 +172363,6 @@
    ],
    [
     "src/lib/routes.ts",
-    4
-   ],
-   [
-    "src/pages/TrailDetail.tsx",
-    4
-   ],
-   [
-    "src/pages/SalesCampaignDetail.tsx",
-    3
-   ],
-   [
-    "src/pages/WebhookSubscriptionDetail.tsx",
     3
    ],
    [
@@ -172319,7 +172370,7 @@
     3
    ],
    [
-    "src/pages/SeasonalEventDetail.tsx",
+    "src/pages/TrailDetail.tsx",
     3
    ],
    [
@@ -172364,6 +172415,18 @@
    ],
    [
     "src/pages/CampaignHistory.tsx",
+    2
+   ],
+   [
+    "src/pages/CampaignTeamRanking.tsx",
+    2
+   ],
+   [
+    "src/pages/CampaignTeamsDashboard.tsx",
+    2
+   ],
+   [
+    "src/pages/SalesCampaignDetail.tsx",
     2
    ]
   ]
