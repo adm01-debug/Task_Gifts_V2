@@ -12,14 +12,22 @@ export function diaLocal(quando: Date = new Date()): string {
   return FORMATADOR.format(quando);
 }
 
+/**
+ * Soma dias ao calendário antes de formatar. Somar 24h ao instante erra na
+ * virada com horário de verão, quando o dia local tem 23h ou 25h.
+ */
+function deslocarDia(quando: Date, dias: number): string {
+  return FORMATADOR.format(new Date(quando.getTime() + dias * 12 * 60 * 60 * 1000));
+}
+
 /** O dia seguinte a `quando`, no mesmo formato. */
 export function diaSeguinte(quando: Date = new Date()): string {
-  return diaLocal(new Date(quando.getTime() + 24 * 60 * 60 * 1000));
+  return deslocarDia(quando, 2);
 }
 
 /** O dia anterior a `quando`, no mesmo formato. */
 export function diaAnterior(quando: Date = new Date()): string {
-  return diaLocal(new Date(quando.getTime() - 24 * 60 * 60 * 1000));
+  return deslocarDia(quando, -2);
 }
 
 /**
