@@ -4135,7 +4135,7 @@
     "useUpdateTrail",
     "useUserEnrollments"
    ],
-   "linhas": 276,
+   "linhas": 288,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

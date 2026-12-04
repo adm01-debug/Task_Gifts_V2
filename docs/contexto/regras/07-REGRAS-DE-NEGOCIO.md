@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5bc5dd2f59` · branch `main` · 2026-12-04 01:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a66c628041` · branch `main` · 2026-12-04 01:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2774,6 +2774,7 @@ _nenhum item encontrado_
 | `coinGain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.18);` | `src/hooks/useSoundEffects.tsx` |
 | `coinGain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.15);` | `src/hooks/useSoundEffects.tsx` |
 | `coinGain.gain.linearRampToValueAtTime(0.08, now + i * 0.06 + 0.01);` | `src/hooks/useSoundEffects.tsx` |
+| `// estava contado e passaria de 100%.` | `src/hooks/useTrails.ts` |
 | `* (`cancel`) devolve 100%. Nenhuma das duas é possível após estado terminal.` | `src/lib/auctionAdmin.ts` |
 | `/** Cancelamento devolve 100% da caução ativa. */` | `src/lib/auctionEngine.ts` |
 | `* O objetivo é comunicar urgência sem virar spam: um chefão que cai de 100%` | `src/lib/bossAlerts.ts` |
@@ -3242,6 +3243,7 @@ _nenhum item encontrado_
 | `target_date: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString(), // 90 days` | `src/services/pdiGeneratorService.ts` |
 | `tenure = Math.floor((new Date().getTime() - createdAt.getTime()) / (1000 * 60 * 60 * 24 * 365));` | `src/services/successionService.ts` |
 | `timeout: 60000,` | `src/services/webauthnService.ts` |
+| `const alvo = new Date(meioDiaLocal.getTime() + (offsetDias - recuo) * 24 * 60 * 60 * 1000);` | `src/services/weeklyChallengesService.ts` |
 | `await new Promise((resolve) => setTimeout(resolve, 2000));` | `src/stories/mobile/MobileComponents.stories.tsx` |
 | `timeout: 60000,` | `supabase/functions/_shared/contracts/_fixtures/responses.ts` |
 | `{ nome: "challenge sem rpId", payload: { ok: true, challenge: "abc", allowCredentials: [], timeout: 60000, userVerification: "required" } },` | `supabase/functions/_shared/contracts/_fixtures/responses.ts` |
@@ -3358,6 +3360,7 @@ _nenhum item encontrado_
 | 50 | `src/services/predictionMarketService.ts` |
 | 50 | `src/services/scratchCardService.ts` |
 | 50 | `src/services/tradingCardsService.ts` |
+| 1 | `src/services/trailsService.ts` |
 | 1 | `supabase/functions/burn-rate-monitor/index.ts` |
 | 1 | `supabase/functions/competency-alerts/index.ts` |
 | 1 | `supabase/functions/error-budget-monitor/index.ts` |
@@ -3670,7 +3673,7 @@ _nenhum item encontrado_
 | Sessão expirada. Entre novamente para continuar. | `src/hooks/useSeasonalEvents.ts` |
 | ,          alertId: alert.id,         url:  | `src/hooks/useSecurityPushNotifications.ts` |
 | useTheme must be used within a ThemeProvider | `src/hooks/useTheme.tsx` |
-| … +235 linhas — lista completa em `context.json` | |
+| … +236 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3740,7 +3743,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2352 testes em 195 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2357 testes em 195 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3877,6 +3880,7 @@ _nenhum item encontrado_
 | `src/test/levels.test.ts` | 6 | levelProgress · começa zerado no nível 1 · conta XP dentro do nível atual · vira o nível exatamente em 1000 XP … |
 | `src/test/manifestPwa.test.ts` | 6 | ícones do manifest PWA · pwa-192x192.png é PNG, tem 192x192 de verdade e não pesa como um 1024 · pwa-512x512.png é PNG de verdade (era JPEG renomeado) e tem 512x512 · existe um ícone maskable próprio, não o mesmo arquivo do  … |
 | `src/test/notificationPrefsCrossModule.simulation.test.ts` | 6 | preferencias compartilhadas entre modulos · nao perde tipos de outros modulos em 400 sequencias aleatorias · preserva a prioridade do modulo executivo apos escritas de outros modulos · silenciar push em lote nos jogos nao altera campanhas nem executivo … |
+| `src/test/pontoNoServidor.test.ts` | 6 | ponto decidido no servidor · usa a RPC e devolve a pontualidade que o servidor decidiu, não a do relógio · a RPC grava o streak: o cliente não sobrescreve attendance_streaks · volta ao fluxo antigo quando a RPC ainda não existe no banco … |
 | `src/test/predictionOddsHistory.simulation.test.ts` | 6 | histórico de cotações — simulação massiva · preserva conservação do pote, normalização e coerência dos multiplicadores · é determinístico e imune à ordem de chegada das linhas · descarta linhas órfãs sem corromper a série … |
 | `src/test/redirecionamentoSeguro.test.ts` | 6 | destino seguro do ?redirect= · aceita caminho interno, com query e hash · recusa URL absoluta e protocol-relative · recusa esquema perigoso e barra invertida … |
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 6 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
@@ -3896,14 +3900,15 @@ _nenhum item encontrado_
 | `src/test/luckyWheelBudgetWhatIf.simulation.test.ts` | 5 | simulateBudgetScenarios · é monotônico: teto maior nunca gera mais alertas (300 cenários) · break-even silencia o estouro e um centavo abaixo dispara (150 cenários) · tolera entradas hostis sem lançar … |
 | `src/test/luckyWheelWhatIfSignature.simulation.test.ts` | 5 | what-if — assinatura de auditoria · é determinística para a mesma entrada · muda quando janela, teto ou grade mudam · tolera comparação nula sem lançar … |
 | `src/test/nr1ActionPlan.simulation.test.ts` | 5 | NR-1 → plano de tratativa (simulação combinatória) · gera prazo legal coerente para todos os graus possíveis · prazo é monotonicamente menor conforme o risco cresce · meta de score nunca ultrapassa 10 nem regride … |
-| `src/test/pontoNoServidor.test.ts` | 5 | ponto decidido no servidor · usa a RPC e devolve a pontualidade que o servidor decidiu, não a do relógio · a RPC grava o streak: o cliente não sobrescreve attendance_streaks · volta ao fluxo antigo quando a RPC ainda não existe no banco … |
 | `src/test/predictionRunbooks.test.ts` | 5 | cobertura de runbooks para os alertas de previsão · gera exatamente um alerta de cada tipo no cenário base · todo alerta emitido resolve para um runbook existente · os runbooks de previsão têm as quatro fases preenchidas … |
 | `src/test/pushServiceWorker.test.ts` | 5 | service worker de push · o serviço de push não registra um service worker próprio · o SW do PWA importa os handlers de push · push-handlers.js tem push e notificationclick, sem install/activate … |
 | `src/test/suspensePorRota.test.ts` | 5 | Suspense por rota em src/App.tsx · há exatamente um Suspense no App · as rotas estão dentro do Suspense · nenhum componente da cromia global está dentro do Suspense … |
 | `src/test/uiLibraryContracts.test.tsx` | 5 | contratos das bibliotecas de UI instaladas · calendário seleciona uma data e navega para o próximo mês · painéis preservam orientação e tamanhos percentuais da API anterior · tooltip entrega o payload inteiro como quinto argumento do formatter … |
 | `src/test/youtubeEmbed.test.ts` | 5 | id de vídeo do YouTube · aceita as formas legítimas · recusa domínio que apenas contém  · recusa id fora do formato, inclusive tentativa de injetar parâmetro ou caminho … |
+| `src/tests/unit/leagues.test.ts` | 5 | leaguesService · addWeeklyXP · should update weekly XP if user league exists · ordem do ranking é estável … |
 | `src/tests/unit/notifications.test.ts` | 5 | notificationsService · create · should insert a notification and return it · markAsRead … |
 | `src/tests/unit/onboarding.test.ts` | 5 | onboardingService · completeStep · should return true on success · isOnboardingComplete … |
+| `src/tests/unit/trails.test.ts` | 5 | trailsService · completeModule · should register action in comboService and add XP to profile · completeModule repetido … |
 | `src/tests/unit/weeklyChallenge.test.tsx` | 5 | useWeeklyChallenge - notificacao do desafio · inclui o id do desafio no payload das notificacoes · mantem o desafio quando o aviso ao oponente e recusado pela RLS · gera payloads distintos em desafios de semanas diferentes (nao colide no indice unico) … |
 | `src/components/shop/__tests__/ProductGridLoading.test.tsx` | 4 | Shop Skeleton and Loading State · should display skeletons while rewards are loading · should transition from skeletons to content smoothly · should maintain layout stability during search/filtering loading |
 | `src/test/demographicValuesPanel.test.tsx` | 4 | DemographicValuesPanel · esconde o valor restrito do gestor e mostra o liberado · mostra o valor restrito para o administrador · trata a resposta sem metadado como uso interno e a mantem na lista |
@@ -3934,9 +3939,7 @@ _nenhum item encontrado_
 | `src/test/useFuseSearchIndice.test.tsx` | 3 | índice do Fuse · não é reconstruído quando o chamador recria keys/options iguais · reconstrói quando as chaves de busca mudam de verdade |
 | `src/tests/unit/checkins.test.ts` | 3 | checkinsService · toggleActionItem · should flip completed status of the correct action item |
 | `src/tests/unit/kudos.test.ts` | 3 | kudosService · giveKudos · should award XP to recipient and register combo action |
-| `src/tests/unit/leagues.test.ts` | 3 | leaguesService · addWeeklyXP · should update weekly XP if user league exists |
 | `src/tests/unit/logger.test.ts` | 3 | LoggingService · should store logs and keep them under max limit · should format message with context correctly |
-| `src/tests/unit/trails.test.ts` | 3 | trailsService · completeModule · should register action in comboService and add XP to profile |
 | `src/test/mensagensPtBr.test.ts` | 2 | mensagens de erro que chegam ao usuário · services e hooks não lançam Error com texto em inglês |
 | `src/test/sentryPrivacy.test.ts` | 1 | configuração Sentry 11 mantém coleta restritiva sem corpos ou entradas de IA |
 

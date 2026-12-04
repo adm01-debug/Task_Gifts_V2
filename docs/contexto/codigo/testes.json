@@ -1156,11 +1156,11 @@
   {
    "arquivo": "src/test/pontoNoServidor.test.ts",
    "tipo": "unit",
-   "linhas": 121,
+   "linhas": 155,
    "testa": [
     "src/services/attendanceService.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/test/predictionAdmin.simulation.test.ts",
@@ -1830,12 +1830,12 @@
   {
    "arquivo": "src/tests/unit/leagues.test.ts",
    "tipo": "unit",
-   "linhas": 65,
+   "linhas": 86,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/leaguesService.ts"
    ],
-   "casos": 1
+   "casos": 2
   },
   {
    "arquivo": "src/tests/unit/logger.test.ts",
@@ -1890,14 +1890,14 @@
   {
    "arquivo": "src/tests/unit/trails.test.ts",
    "tipo": "unit",
-   "linhas": 78,
+   "linhas": 106,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/comboService.ts",
     "src/services/profilesService.ts",
     "src/services/trailsService.ts"
    ],
-   "casos": 1
+   "casos": 2
   },
   {
    "arquivo": "src/tests/unit/weeklyChallenge.test.tsx",

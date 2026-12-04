@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5bc5dd2f594799d64b49692728315fa7d29b8a41",
+  "commit": "a66c6280413a40464b3cd05f24cc5a4dd82fc1df",
   "branch": "main",
-  "data_commit": "2026-12-03T22:09:14-03:00",
+  "data_commit": "2026-12-03T22:51:36-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "a66c628",
+    "data": "2026-12-03",
+    "assunto": "fix(fuso): dia, semana e quiz seguem o fuso de Sao Paulo (#320)"
+   },
    {
     "sha": "5bc5dd2",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "c6a4389",
     "data": "2026-12-02",
     "assunto": "fix(seguranca): validar o vídeo do YouTube antes de montar o iframe (#295)"
-   },
-   {
-    "sha": "a17e7b8",
-    "data": "2026-12-02",
-    "assunto": "perf: índice de busca estável, mobile sem salto de layout e rota sem blur (#294)"
    }
   ],
-  "arquivos_mudados_7d": 260,
+  "arquivos_mudados_7d": 267,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -164,15 +164,15 @@
     "mudancas": 15
    },
    {
+    "pasta": "src/tests/unit",
+    "mudancas": 15
+   },
+   {
     "pasta": "src/components/admin",
     "mudancas": 14
    },
    {
     "pasta": ".github/workflows/ci.yml",
-    "mudancas": 13
-   },
-   {
-    "pasta": "src/tests/unit",
     "mudancas": 13
    },
    {
@@ -203,15 +203,11 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "docs/agentes/banco.md",
     "mudancas": 22
-   },
-   {
-    "arquivo": "bun.lock",
-    "mudancas": 17
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
@@ -219,6 +215,10 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "bun.lock",
     "mudancas": 16
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 273
+    "commits": 274
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1699,
   "arquivos_codigo": 1248,
-  "linhas_codigo": 244623,
+  "linhas_codigo": 244793,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 474,
-   "linhas": 81578
+   "linhas": 81593
   },
   "src/constants": {
    "arquivos": 1,
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 131,
-   "linhas": 15076
+   "linhas": 15088
   },
   "src/i18n": {
    "arquivos": 1,
@@ -428,11 +428,11 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25156
+   "linhas": 25158
   },
   "src/services": {
    "arquivos": 101,
-   "linhas": 22949
+   "linhas": 23007
   },
   "src/stories": {
    "arquivos": 29,
@@ -440,11 +440,11 @@
   },
   "src/test": {
    "arquivos": 171,
-   "linhas": 27449
+   "linhas": 27483
   },
   "src/tests": {
    "arquivos": 17,
-   "linhas": 1457
+   "linhas": 1506
   },
   "src/types": {
    "arquivos": 2,
@@ -569,20 +569,20 @@
    "linhas": 569
   },
   {
-   "arquivo": "src/lib/exportReports.ts",
-   "linhas": 546
+   "arquivo": "src/services/trailsService.ts",
+   "linhas": 567
   },
   {
    "arquivo": "src/pages/TrailDetail.tsx",
-   "linhas": 546
+   "linhas": 548
   },
   {
-   "arquivo": "src/components/admin/RolePermissionsManager.tsx",
-   "linhas": 544
+   "arquivo": "src/lib/exportReports.ts",
+   "linhas": 546
   }
  ],
  "qualidade": {
-  "any": 83,
+  "any": 87,
   "console_log": 84,
   "ts_ignore": 0,
   "eslint_disable": 0,

@@ -3339,7 +3339,7 @@
     "LeagueCard"
    ],
    "export_default": null,
-   "linhas": 347,
+   "linhas": 362,
    "dominio": "components",
    "hooks_locais": [
     "useLeagues",
@@ -9103,7 +9103,7 @@
     "TrailDetail"
    ],
    "export_default": "TrailDetail",
-   "linhas": 546,
+   "linhas": 548,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

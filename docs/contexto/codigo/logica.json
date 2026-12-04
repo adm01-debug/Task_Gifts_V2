@@ -1720,7 +1720,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 8,
    "usado_por_modulos": [
     "components",
     "lib",
@@ -4514,7 +4514,7 @@
     "attendanceService"
    ],
    "export_default": null,
-   "linhas": 428,
+   "linhas": 435,
    "tabelas": [
     "attendance_records",
     "attendance_settings",
@@ -5015,7 +5015,7 @@
     "celebrationsService"
    ],
    "export_default": null,
-   "linhas": 192,
+   "linhas": 193,
    "tabelas": [
     "celebrations",
     "profiles"
@@ -5185,7 +5185,7 @@
     "comboService"
    ],
    "export_default": null,
-   "linhas": 155,
+   "linhas": 156,
    "tabelas": [
     "user_combos"
    ],
@@ -5852,7 +5852,7 @@
     "leaguesService"
    ],
    "export_default": null,
-   "linhas": 325,
+   "linhas": 333,
    "tabelas": [
     "league_history",
     "leagues",
@@ -6133,7 +6133,7 @@
     "moodTrackerService"
    ],
    "export_default": null,
-   "linhas": 208,
+   "linhas": 209,
    "tabelas": [
     "mood_entries",
     "team_members"
@@ -6899,7 +6899,7 @@
     "quizService"
    ],
    "export_default": null,
-   "linhas": 136,
+   "linhas": 138,
    "tabelas": [
     "profiles",
     "quiz_scores"
@@ -7393,7 +7393,7 @@
     "trailsService"
    ],
    "export_default": null,
-   "linhas": 535,
+   "linhas": 567,
    "tabelas": [
     "certifications",
     "learning_trails",
@@ -7617,7 +7617,7 @@
     "weeklyChallengesService"
    ],
    "export_default": null,
-   "linhas": 157,
+   "linhas": 163,
    "tabelas": [
     "profiles",
     "weekly_challenges"

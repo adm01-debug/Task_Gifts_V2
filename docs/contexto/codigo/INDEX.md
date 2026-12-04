@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5bc5dd2f594799d64b49692728315fa7d29b8a41` (2026-12-03T22:09:14-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a66c6280413a40464b3cd05f24cc5a4dd82fc1df` (2026-12-03T22:51:36-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1699 |
 | arquivos_codigo | 1248 |
-| linhas_codigo | 244623 |
+| linhas_codigo | 244793 |
 | rotas | 88 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -295,18 +295,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 11966 nós · 31529 arestas · 925 comunidades · grafo do commit `5bc5dd2f`
-- comunidades maiores: card.tsx (313), select.tsx (197), react (185), framer-motion (180), cn (130), AdminPanel.tsx (92), useToast (91), lucide-react (86), contracts/index.ts (85), mobile/index.ts (85), client.ts (80), gerar.mjs (79)
+- 11968 nós · 31544 arestas · 917 comunidades · grafo do commit `a66c6280`
+- comunidades maiores: lucide-react (275), react (263), AdminPanel.tsx (178), cn (144), utils.ts (139), badge.tsx (103), WagerQuestionAdminPage.tsx (95), navigation/index.ts (94), PageShell (93), @tanstack/react-query (91), client.ts (85), contracts/index.ts (85)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), useRBAC() (src/hooks/useRBAC.ts), useProfiles() (src/hooks/useProfiles.ts), useToast() (src/hooks/use-toast.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/db-audit/consultas.sql (37)
-- package.json (24)
+- package.json (23)
 - docs/agentes/banco.md (22)
-- bun.lock (17)
 - docs/agentes/mapa-repo.md (17)
 - .github/workflows/ci.yml (16)
+- bun.lock (16)
 - docs/estado/05-edge-functions.md (16)
 - AGENTS.md (13)
 - docs/prod-readiness.md (12)
@@ -385,6 +385,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-03 `a66c628` fix(fuso): dia, semana e quiz seguem o fuso de Sao Paulo (#320)
 - 2026-12-03 `5bc5dd2` fix(auth): nome com hifen/apostrofo/ponto e tentativas de login pelo limite do banco (#318)
 - 2026-12-03 `d061b8d` fix(liga): prazo do ciclo calculado e barra da loja sem dado falso (#317)
 - 2026-12-03 `58d4f7a` fix(loja): pedido esperando 2ª aprovação aparece no painel admin (#316)
@@ -399,7 +400,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `4fb1b00` ci(workflows): cancela run de CI superado na mesma ref (#300)
 - 2026-12-02 `9ccf9ec` test(banco): provar as 3 migrations de servidor em Postgres descartavel (#303)
 - 2026-12-02 `506de0c` security(log): console de producao recebe o log redigido, nao o objeto cru (#307)
-- 2026-12-02 `709de4b` fix(seguranca): so navegar para destino interno vindo de data.url da notificacao (#305)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

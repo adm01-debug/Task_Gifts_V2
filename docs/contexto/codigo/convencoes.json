@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(fuso): dia, semana e quiz seguem o fuso de Sao Paulo (#320)",
    "fix(auth): nome com hifen/apostrofo/ponto e tentativas de login pelo limite do banco (#318)",
    "fix(liga): prazo do ciclo calculado e barra da loja sem dado falso (#317)",
    "fix(loja): pedido esperando 2ª aprovação aparece no painel admin (#316)",
-   "fix(nivel): curva de XP igual à do servidor e quest creditada não repete efeito (#315)",
-   "fix(migrations): ponto no servidor nao divide a versao com a migration da loja (#314)"
+   "fix(nivel): curva de XP igual à do servidor e quest creditada não repete efeito (#315)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

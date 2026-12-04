@@ -5647,7 +5647,8 @@
   ],
   "src/services/celebrationsService.ts": [
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/types.ts"
+   "src/integrations/supabase/types.ts",
+   "src/lib/diaLocal.ts"
   ],
   "src/services/certificationsService.ts": [
    "src/integrations/supabase/client.ts",
@@ -5668,6 +5669,7 @@
   ],
   "src/services/comboService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/diaLocal.ts",
    "src/services/loggingService.ts"
   ],
   "src/services/competencyService.ts": [
@@ -5783,7 +5785,8 @@
    "src/services/profilesService.ts"
   ],
   "src/services/moodTrackerService.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/diaLocal.ts"
   ],
   "src/services/nineBoxService.ts": [
    "src/integrations/supabase/client.ts"
@@ -5885,7 +5888,8 @@
    "src/integrations/supabase/types.ts"
   ],
   "src/services/quizService.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/diaLocal.ts"
   ],
   "src/services/quizStatsService.ts": [
    "src/integrations/supabase/client.ts",
@@ -5993,7 +5997,8 @@
    "src/services/loggingService.ts"
   ],
   "src/services/weeklyChallengesService.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/diaLocal.ts"
   ],
   "src/services/xpBalancingService.ts": [
    "src/services/loggingService.ts"
