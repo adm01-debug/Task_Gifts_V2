@@ -55,6 +55,7 @@
     "useArchiveQuest",
     "useAssignQuest",
     "useAttendanceSettings",
+    "useAtualizacao",
     "useAuth",
     "useAutoChallenges",
     "useBeforeUnload",
@@ -269,6 +270,7 @@
     "useArchiveQuest",
     "useAssignQuest",
     "useAttendanceSettings",
+    "useAtualizacao",
     "useAuth",
     "useAutoChallenges",
     "useBreadcrumbLabel",
@@ -551,7 +553,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 245
+   "arquivos_puxados": 246
   },
   {
    "protegida": false,
@@ -666,6 +668,7 @@
     "useAssignRole",
     "useAssignUserPosition",
     "useAttendanceStats",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -882,6 +885,7 @@
     "useAssignQuest",
     "useAssignRole",
     "useAssignUserPosition",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -1174,7 +1178,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 215
+   "arquivos_puxados": 216
   },
   {
    "protegida": true,
@@ -1203,6 +1207,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -1313,6 +1318,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -1457,7 +1463,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 115
+   "arquivos_puxados": 116
   },
   {
    "protegida": true,
@@ -1487,6 +1493,7 @@
     "useAllDemographicValues",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -1609,6 +1616,7 @@
     "useAllDemographicValues",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -1763,7 +1771,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 118
+   "arquivos_puxados": 119
   },
   {
    "protegida": true,
@@ -2008,6 +2016,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -2119,6 +2128,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -2260,7 +2270,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 114
+   "arquivos_puxados": 115
   },
   {
    "protegida": true,
@@ -2560,6 +2570,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -2671,6 +2682,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -2813,7 +2825,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 117
+   "arquivos_puxados": 118
   },
   {
    "protegida": true,
@@ -3056,6 +3068,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -3174,6 +3187,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -3330,7 +3344,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 119
+   "arquivos_puxados": 120
   },
   {
    "protegida": true,
@@ -3359,6 +3373,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuditLogsByAction",
     "useAuditLogsByEntity",
     "useAuditLogsByUser",
@@ -3477,6 +3492,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuditLogsByAction",
     "useAuditLogsByEntity",
     "useAuditLogsByUser",
@@ -3628,7 +3644,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 118
+   "arquivos_puxados": 119
   },
   {
    "protegida": true,
@@ -3658,6 +3674,7 @@
     "useAnnouncements",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -3773,6 +3790,7 @@
     "useAnnouncements",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -3920,7 +3938,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 119
+   "arquivos_puxados": 120
   },
   {
    "protegida": true,
@@ -3949,6 +3967,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuditLogsByAction",
     "useAuditLogsByEntity",
     "useAuditLogsByUser",
@@ -4070,6 +4089,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuditLogsByAction",
     "useAuditLogsByEntity",
     "useAuditLogsByUser",
@@ -4221,7 +4241,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 123
+   "arquivos_puxados": 124
   },
   {
    "protegida": true,
@@ -4285,6 +4305,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -4408,6 +4429,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -4564,7 +4586,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 121
+   "arquivos_puxados": 122
   },
   {
    "protegida": true,
@@ -4593,6 +4615,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBingoCard",
@@ -4706,6 +4729,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBingoCard",
     "useBingoMarks",
@@ -4853,7 +4877,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 112
+   "arquivos_puxados": 113
   },
   {
    "protegida": true,
@@ -5406,6 +5430,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -5519,6 +5544,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -5668,7 +5694,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 118
+   "arquivos_puxados": 119
   },
   {
    "protegida": true,
@@ -5697,6 +5723,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -5818,6 +5845,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBossBattles",
     "useBossLeaderboard",
@@ -5975,7 +6003,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 139
+   "arquivos_puxados": 140
   },
   {
    "protegida": true,
@@ -6004,6 +6032,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -6130,6 +6159,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -6299,7 +6329,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 121
+   "arquivos_puxados": 122
   },
   {
    "protegida": true,
@@ -6328,6 +6358,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -6454,6 +6485,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -6623,7 +6655,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 127
+   "arquivos_puxados": 128
   },
   {
    "protegida": true,
@@ -6653,6 +6685,7 @@
     "useAllAchievements",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBehavioralBadges",
@@ -6772,6 +6805,7 @@
     "useAllAchievements",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBehavioralBadges",
     "useBreadcrumbLabel",
@@ -6928,7 +6962,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 122
+   "arquivos_puxados": 123
   },
   {
    "protegida": true,
@@ -6960,6 +6994,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -7083,6 +7118,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -7235,7 +7271,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 121
+   "arquivos_puxados": 122
   },
   {
    "protegida": true,
@@ -7265,6 +7301,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -7379,6 +7416,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -7541,7 +7579,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 117
+   "arquivos_puxados": 118
   },
   {
    "protegida": true,
@@ -7570,6 +7608,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -7688,6 +7727,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -7850,7 +7890,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 127
+   "arquivos_puxados": 128
   },
   {
    "protegida": true,
@@ -7879,6 +7919,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -7992,6 +8033,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -8151,7 +8193,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 119
+   "arquivos_puxados": 120
   },
   {
    "protegida": true,
@@ -8180,6 +8222,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -8297,6 +8340,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -8450,7 +8494,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 117
+   "arquivos_puxados": 118
   },
   {
    "protegida": true,
@@ -8481,6 +8525,7 @@
     "useAllAchievements",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -8608,6 +8653,7 @@
     "useAllAchievements",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -8767,7 +8813,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 131
+   "arquivos_puxados": 132
   },
   {
    "protegida": true,
@@ -8882,6 +8928,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -8999,6 +9046,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -9148,7 +9196,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 117
   },
   {
    "protegida": true,
@@ -9177,6 +9225,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -9292,6 +9341,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -9438,7 +9488,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 115
+   "arquivos_puxados": 116
   },
   {
    "protegida": true,
@@ -9467,6 +9517,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -9582,6 +9633,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -9729,7 +9781,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 121
+   "arquivos_puxados": 122
   },
   {
    "protegida": false,
@@ -9824,6 +9876,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -9939,6 +9992,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -10086,7 +10140,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 121
+   "arquivos_puxados": 122
   },
   {
    "protegida": true,
@@ -10115,6 +10169,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -10239,6 +10294,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -10402,7 +10458,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 125
+   "arquivos_puxados": 126
   },
   {
    "protegida": true,
@@ -10431,6 +10487,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -10543,6 +10600,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -10689,7 +10747,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 118
+   "arquivos_puxados": 119
   },
   {
    "protegida": true,
@@ -10723,6 +10781,7 @@
     "useAdminRewards",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuctionAdminEvents",
     "useAuctionSummary",
     "useAuctions",
@@ -10857,6 +10916,7 @@
     "useAdminRewards",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuctionAdminEvents",
     "useAuctionSummary",
     "useAuctions",
@@ -11029,7 +11089,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 126
+   "arquivos_puxados": 127
   },
   {
    "protegida": true,
@@ -11063,6 +11123,7 @@
     "useAdminRewards",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuctionAdminEvents",
     "useAuctionSummary",
     "useAuctions",
@@ -11197,6 +11258,7 @@
     "useAdminRewards",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuctionAdminEvents",
     "useAuctionSummary",
     "useAuctions",
@@ -11369,7 +11431,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 126
+   "arquivos_puxados": 127
   },
   {
    "protegida": true,
@@ -11402,6 +11464,7 @@
     "useAdminRewards",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -11532,6 +11595,7 @@
     "useAdminRewards",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -11692,7 +11756,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 117
   },
   {
    "protegida": true,
@@ -11726,6 +11790,7 @@
     "useAnalyzePurchaseRisk",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -11853,6 +11918,7 @@
     "useAnalyzePurchaseRisk",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -12012,7 +12078,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 125
+   "arquivos_puxados": 126
   },
   {
    "protegida": true,
@@ -12045,6 +12111,7 @@
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -12214,6 +12281,7 @@
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -12433,7 +12501,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 154
+   "arquivos_puxados": 155
   },
   {
    "protegida": true,
@@ -12463,6 +12531,7 @@
     "useAdminMemoryDecks",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -12583,6 +12652,7 @@
     "useAdminMemoryDecks",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -12738,7 +12808,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 115
+   "arquivos_puxados": 116
   },
   {
    "protegida": true,
@@ -12768,6 +12838,7 @@
     "useAdminMemoryDecks",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -12888,6 +12959,7 @@
     "useAdminMemoryDecks",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -13041,7 +13113,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 117
   },
   {
    "protegida": true,
@@ -13071,6 +13143,7 @@
     "useAllMentorshipMissions",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -13198,6 +13271,7 @@
     "useAllMentorshipMissions",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -13358,7 +13432,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 122
+   "arquivos_puxados": 123
   },
   {
    "protegida": true,
@@ -13387,6 +13461,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -13508,6 +13583,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -13664,7 +13740,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 114
+   "arquivos_puxados": 115
   },
   {
    "protegida": true,
@@ -13693,6 +13769,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -13807,6 +13884,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -13954,7 +14032,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 114
+   "arquivos_puxados": 115
   },
   {
    "protegida": true,
@@ -13984,6 +14062,7 @@
     "useAdminWagerQuestions",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -14107,6 +14186,7 @@
     "useAdminWagerQuestions",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -14270,7 +14350,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 134
+   "arquivos_puxados": 135
   },
   {
    "protegida": true,
@@ -14301,6 +14381,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -14416,6 +14497,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -14574,7 +14656,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 117
   },
   {
    "protegida": true,
@@ -14604,6 +14686,7 @@
     "useArchiveQuest",
     "useAssignQuest",
     "useAttendanceSettings",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -14726,6 +14809,7 @@
     "useArchiveQuest",
     "useAssignQuest",
     "useAttendanceSettings",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -14880,7 +14964,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 118
+   "arquivos_puxados": 119
   },
   {
    "protegida": true,
@@ -14909,6 +14993,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -15034,6 +15119,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -15204,7 +15290,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 158
+   "arquivos_puxados": 159
   },
   {
    "protegida": true,
@@ -15233,6 +15319,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -15355,6 +15442,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -15523,7 +15611,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 153
+   "arquivos_puxados": 154
   },
   {
    "protegida": true,
@@ -15554,6 +15642,7 @@
     "useAllDemographicValues",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuditLogsByAction",
     "useAuditLogsByEntity",
     "useAuditLogsByUser",
@@ -15735,6 +15824,7 @@
     "useAllDemographicValues",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuditLogsByAction",
     "useAuditLogsByEntity",
     "useAuditLogsByUser",
@@ -15976,7 +16066,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 180
+   "arquivos_puxados": 181
   },
   {
    "protegida": true,
@@ -16005,6 +16095,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -16116,6 +16207,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -16256,7 +16348,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 117
+   "arquivos_puxados": 118
   },
   {
    "protegida": true,
@@ -16285,6 +16377,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -16413,6 +16506,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -16581,7 +16675,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 121
+   "arquivos_puxados": 122
   },
   {
    "protegida": true,
@@ -16610,6 +16704,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -16732,6 +16827,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -16893,7 +16989,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 123
+   "arquivos_puxados": 124
   },
   {
    "protegida": true,
@@ -16922,6 +17018,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -17035,6 +17132,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -17181,7 +17279,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 112
+   "arquivos_puxados": 113
   },
   {
    "protegida": true,
@@ -17211,6 +17309,7 @@
     "useAnswerLightningQuestion",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -17325,6 +17424,7 @@
     "useAnswerLightningQuestion",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -17471,7 +17571,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 112
+   "arquivos_puxados": 113
   },
   {
    "protegida": true,
@@ -17500,6 +17600,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -17617,6 +17718,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -17764,7 +17866,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 112
+   "arquivos_puxados": 113
   },
   {
    "protegida": false,
@@ -17853,6 +17955,7 @@
     "useAnimation",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -17974,6 +18077,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -18136,7 +18240,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 131
+   "arquivos_puxados": 132
   },
   {
    "protegida": true,
@@ -18166,6 +18270,7 @@
     "useAnimation",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -18287,6 +18392,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -18448,7 +18554,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 133
+   "arquivos_puxados": 134
   },
   {
    "protegida": true,
@@ -18477,6 +18583,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -18587,6 +18694,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -18736,7 +18844,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 120
+   "arquivos_puxados": 121
   },
   {
    "protegida": true,
@@ -18871,6 +18979,7 @@
     "useAdminSequenceProcedures",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -18990,6 +19099,7 @@
     "useAdminSequenceProcedures",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -19142,7 +19252,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 114
+   "arquivos_puxados": 115
   },
   {
    "protegida": true,
@@ -19173,6 +19283,7 @@
     "useAdminSequenceProcedures",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -19292,6 +19403,7 @@
     "useAdminSequenceProcedures",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -19444,7 +19556,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 122
+   "arquivos_puxados": 123
   },
   {
    "protegida": true,
@@ -19473,6 +19585,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -19588,6 +19701,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -19734,7 +19848,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 120
+   "arquivos_puxados": 121
   },
   {
    "protegida": true,
@@ -19765,6 +19879,7 @@
     "useAdvanceBoardTrail",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -19888,6 +20003,7 @@
     "useAdvanceBoardTrail",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBoardChallenge",
     "useBoardChallengeStats",
@@ -20055,7 +20171,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 121
+   "arquivos_puxados": 122
   },
   {
    "protegida": true,
@@ -20086,6 +20202,7 @@
     "useAdvanceBoardTrail",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -20217,6 +20334,7 @@
     "useAdvanceBoardTrail",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBoardChallenge",
     "useBoardChallengeStats",
@@ -20391,7 +20509,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 121
+   "arquivos_puxados": 122
   },
   {
    "protegida": true,
@@ -20420,6 +20538,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -20536,6 +20655,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -20685,7 +20805,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 114
+   "arquivos_puxados": 115
   },
   {
    "protegida": true,
@@ -20714,6 +20834,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -20839,6 +20960,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -20995,7 +21117,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 123
+   "arquivos_puxados": 124
   },
   {
    "protegida": true,
@@ -21024,6 +21146,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBeforeUnload",
     "useBlocker",
@@ -21137,6 +21260,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -21278,7 +21402,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 121
+   "arquivos_puxados": 122
   },
   {
    "protegida": false,

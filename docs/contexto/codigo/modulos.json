@@ -557,6 +557,7 @@
     "useAssignQuest",
     "useAssignRole",
     "useAssignUserPosition",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -3006,9 +3007,9 @@
   },
   {
    "modulo": "components/mobile",
-   "arquivos": 15,
+   "arquivos": 16,
    "testes": 0,
-   "linhas": 1857,
+   "linhas": 1949,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3016,6 +3017,7 @@
    "hooks_locais": [
     "useAccessibility",
     "useAccessibilityOpcoes",
+    "useAtualizacao",
     "useAuth",
     "useCanAccess",
     "useDeviceDetection",
@@ -3039,7 +3041,8 @@
    "hooks_definidos": [
     "useSwipeBack",
     "useHapticClick",
-    "useHapticClick"
+    "useHapticClick",
+    "useAtualizacao"
    ],
    "edges": [
     "detect-new-device"
@@ -3062,7 +3065,8 @@
    ],
    "flags": [],
    "papeis": [
-    "dialog"
+    "dialog",
+    "status"
    ],
    "diretos": {
     "edges": [],
@@ -3091,7 +3095,7 @@
    "modulo": "components/navigation",
    "arquivos": 10,
    "testes": 0,
-   "linhas": 794,
+   "linhas": 795,
    "itens_menu": [],
    "telas": [
     "/auth"
@@ -3110,6 +3114,7 @@
     "useAddXp",
     "useArchiveQuest",
     "useAssignQuest",
+    "useAtualizacao",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
@@ -4877,7 +4882,7 @@
    "modulo": "components/ui",
    "arquivos": 67,
    "testes": 0,
-   "linhas": 9836,
+   "linhas": 9837,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7322,6 +7327,7 @@
     "useAssignRole",
     "useAssignUserPosition",
     "useAttendanceSettings",
+    "useAtualizacao",
     "useAuctionAdminEvents",
     "useAuctionSummary",
     "useAuctions",
@@ -9139,6 +9145,7 @@
    "hooks_locais": [
     "useAccessibility",
     "useAccessibilityOpcoes",
+    "useAtualizacao",
     "useAuth",
     "useCanAccess",
     "useDeviceDetection",
@@ -9176,7 +9183,8 @@
     "alert",
     "dialog",
     "link",
-    "presentation"
+    "presentation",
+    "status"
    ],
    "diretos": {
     "edges": [],
@@ -9199,7 +9207,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 219,
+   "testes": 221,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

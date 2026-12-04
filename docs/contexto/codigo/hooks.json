@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 162,
+ "total": 163,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -47,7 +47,7 @@
     "src/App.tsx",
     "src/components/Providers.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/components/AchievementSystem.tsx",
@@ -238,6 +238,28 @@
     "src/pages/Surveys.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/components/mobile/useAtualizacao.ts",
+   "hooks_exportados": [
+    "useAtualizacao"
+   ],
+   "linhas": 68,
+   "dominio": "components/mobile",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useRef"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/mobile/PullToRefresh.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/components/navigation/GlobalBreadcrumbs.tsx",
@@ -2289,7 +2311,7 @@
     "useCallback"
    ],
    "canais_realtime": [],
-   "usado_por": 31,
+   "usado_por": 32,
    "usado_por_arquivos": [
     "src/components/AICoachDialog.tsx",
     "src/components/AchievementSystem.tsx",
@@ -2301,6 +2323,7 @@
     "src/components/mobile/ScrollToTopFAB.tsx",
     "src/components/mobile/SwipeableCard.tsx",
     "src/components/mobile/SwipeableListItem.tsx",
+    "src/components/mobile/useAtualizacao.ts",
     "src/components/navigation/BackLink.tsx",
     "src/components/navigation/DesktopBackButton.tsx",
     "src/components/navigation/MobileBackButton.tsx",
@@ -2319,8 +2342,7 @@
     "src/pages/LuckyWheelPage.tsx",
     "src/pages/MemoryGamePage.tsx",
     "src/pages/ScratchCardPage.tsx",
-    "src/pages/SequenceGamePage.tsx",
-    "src/pages/TournamentsPage.tsx"
+    "src/pages/SequenceGamePage.tsx"
    ],
    "coberto_por_testes": 0
   },

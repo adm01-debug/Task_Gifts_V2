@@ -2337,6 +2337,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/mobile/PullToRefresh.tsx": [
+   "src/components/mobile/useAtualizacao.ts",
    "src/hooks/useHaptics.ts"
   ],
   "src/components/mobile/ScrollToTopFAB.tsx": [
@@ -2372,6 +2373,9 @@
    "src/components/mobile/SwipeableCard.tsx",
    "src/components/mobile/SwipeableListItem.tsx",
    "src/components/mobile/SwipeablePage.tsx"
+  ],
+  "src/components/mobile/useAtualizacao.ts": [
+   "src/hooks/useHaptics.ts"
   ],
   "src/components/navigation/BackLink.tsx": [
    "src/contexts/BreadcrumbLabelContext.tsx",

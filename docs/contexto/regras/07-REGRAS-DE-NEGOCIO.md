@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `05b5d3a732` · branch `main` · 2026-12-04 11:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b18f6327a1` · branch `main` · 2026-12-04 11:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1301,6 +1301,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `state` | `on_track` | escreve | `src/lib/opinionChannel.ts` |
 | `state` | `overdue` | compara, escreve | `src/lib/opinionChannel.ts` |
 | `state` | `unavailable` | escreve | `supabase/functions/_shared/webhookSecurity.ts` |
+| `estado` | `falha` | compara | `src/components/mobile/PullToRefresh.tsx` |
+| `estado` | `idle` | compara | `src/components/mobile/PullToRefresh.tsx` |
+| `estado` | `sucesso` | compara | `src/components/mobile/PullToRefresh.tsx` |
 | `step` | `password` | compara | `src/components/security/ReauthProvider.tsx` |
 | `phase` | `diagnose` | escreve | `src/pages/Runbook.tsx` |
 | `phase` | `idle` | compara | `src/pages/LightningQuizPage.tsx` |
@@ -1344,6 +1347,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ConfirmVariant | danger \| warning \| default | `src/components/ConfirmDialog.tsx` |
 | MessageType | error \| success \| info \| warning | `src/components/GlobalMessageProvider.tsx` |
 | RankTier | master \| champion \| top3 \| top10 \| top50 \| rising | `src/components/RankingBadge.tsx` |
+| EstadoAtualizacao | idle \| sucesso \| falha | `src/components/mobile/useAtualizacao.ts` |
 | CategoryFilter | all \| trails \| quests \| users | `src/components/search/SearchFilters.tsx` |
 | DifficultyFilter | all \| easy \| medium \| hard \| expert | `src/components/search/SearchFilters.tsx` |
 | ActivityType | all \| xp_gained \| level_up \| quest_completed \| kudos_given \| kudos_received \| achievement_unlocked \| streak_updated | `src/components/social/FeedFilters.tsx` |
@@ -3743,7 +3747,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2598 testes em 247 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2606 testes em 249 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3921,6 +3925,7 @@ _nenhum item encontrado_
 | `src/test/nr1ActionPlan.simulation.test.ts` | 5 | NR-1 → plano de tratativa (simulação combinatória) · gera prazo legal coerente para todos os graus possíveis · prazo é monotonicamente menor conforme o risco cresce · meta de score nunca ultrapassa 10 nem regride … |
 | `src/test/pagina404Recuperacao.test.tsx` | 5 | 404 com recuperacao · mostra o caminho pedido e as rotas parecidas · mostra ate tres sugestoes para um link antigo de loja · aplica o titulo de aba da pagina nao encontrada … |
 | `src/test/predictionRunbooks.test.ts` | 5 | cobertura de runbooks para os alertas de previsão · gera exatamente um alerta de cada tipo no cenário base · todo alerta emitido resolve para um runbook existente · os runbooks de previsão têm as quatro fases preenchidas … |
+| `src/test/pullToRefreshResultado.test.tsx` | 5 | PullToRefresh mostra o resultado (etapa 57) · falha na atualização aparece com opção de tentar de novo · sucesso confirma que a página foi atualizada · o indicador de confirmação some sozinho depois de um instante … |
 | `src/test/pushServiceWorker.test.ts` | 5 | service worker de push · o serviço de push não registra um service worker próprio · o SW do PWA importa os handlers de push · push-handlers.js tem push e notificationclick, sem install/activate … |
 | `src/test/suspensePorRota.test.ts` | 5 | Suspense por rota em src/App.tsx · há exatamente um Suspense no App · as rotas estão dentro do Suspense · nenhum componente da cromia global está dentro do Suspense … |
 | `src/test/tituloAbaRota.test.tsx` | 5 | titulo da aba por rota · TODA rota do App.tsx abre com titulo proprio terminando na marca · aplica o titulo ao navegar e troca quando a rota muda · usa o nome real registrado pela pagina de detalhe … |
@@ -3966,6 +3971,7 @@ _nenhum item encontrado_
 | `tests/auth-flow.spec.ts` | 4 | Autenticação e Proteção de Rotas 10/10 · redirecionamento de não autenticado para /auth · página /auth exibe formulário de login · acesso à página de recuperar senha |
 | `src/components/shop/__tests__/RewardCardImage.test.tsx` | 3 | RewardCard imagem do premio · mostra a foto quando o premio tem image_url · cai no icone da categoria quando nao ha image_url |
 | `src/test/backLinkCelular.test.tsx` | 3 | trilha de contexto no celular (etapa 33) · mostra o pai imediato como link acima do titulo · no desktop nao repete o link (o breadcrumb completo ja mostra a trilha) |
+| `src/test/botaoFeedbackNeutro.test.tsx` | 3 | Button não promete sucesso no clique (etapa 56) · variante hero toca feedback neutro, não comemoração · som explícito declarado por quem conhece o resultado continua valendo |
 | `src/test/buscaGlobalDestino.test.tsx` | 3 | busca global leva ao resultado certo · usuario encontrado abre o perfil DELE, nao o de quem busca · quest abre o painel com a quest escolhida |
 | `src/test/buscaGlobalQuestDestacada.test.tsx` | 3 | QuestsList com ?quest= vindo da busca global · destaca a quest escolhida mesmo quando o filtro de status a esconderia · rola a quest destacada para a area visivel |
 | `src/test/eventoSazonalRedirect.test.tsx` | 3 | Detalhe de evento sazonal (etapa 28) · sem sessão redireciona para /auth lembrando o evento (replace) · evento inexistente oferece Voltar seguro para Conquistas |

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "05b5d3a732a47e30282e257af87913cec7b5f53c",
+  "commit": "b18f6327a10fa4e665b6e51776cb5c947e0b29e8",
   "branch": "main",
-  "data_commit": "2026-12-04T08:18:11-03:00",
+  "data_commit": "2026-12-04T08:46:41-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b18f632",
+    "data": "2026-12-04",
+    "assunto": "feat(feedback): acao sem efeito sonoro/vibratorio e puxar-para-atualizar com resultado (etapas 56/57) (#372)"
+   },
    {
     "sha": "05b5d3a",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "cb91b83",
     "data": "2026-12-04",
     "assunto": "feat(atalhos): G seguido de B volta e Esc deixa de prometer o que nao faz (etapa 27) (#348)"
-   },
-   {
-    "sha": "4acdd73",
-    "data": "2026-12-04",
-    "assunto": "feat(navegacao): transicao direcional, curta no Voltar e sem camada dupla (etapa 26) (#347)"
    }
   ],
-  "arquivos_mudados_7d": 392,
+  "arquivos_mudados_7d": 395,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 84
+    "mudancas": 85
    },
    {
     "pasta": "src/components/admin",
@@ -157,11 +157,11 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 29
+    "mudancas": 31
    },
    {
     "pasta": "src/App.tsx",
@@ -246,6 +246,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/components/navigation/PageShell.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
     "mudancas": 9
    },
@@ -255,10 +259,6 @@
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/navigation/PageShell.tsx",
     "mudancas": 9
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1769,
-  "arquivos_codigo": 1316,
-  "linhas_codigo": 251670,
+  "arquivos_total": 1772,
+  "arquivos_codigo": 1319,
+  "linhas_codigo": 251889,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 65,
   "modulos": 74,
   "componentes": 545,
-  "hooks": 162,
+  "hooks": 163,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 262,
+  "testes": 264,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 62
@@ -395,8 +395,8 @@
    "linhas": 431
   },
   "src/components": {
-   "arquivos": 481,
-   "linhas": 82479
+   "arquivos": 482,
+   "linhas": 82573
   },
   "src/constants": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 219,
-   "linhas": 31515
+   "arquivos": 221,
+   "linhas": 31640
   },
   "src/tests": {
    "arquivos": 21,

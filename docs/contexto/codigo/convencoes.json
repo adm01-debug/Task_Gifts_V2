@@ -13,7 +13,7 @@
   ],
   "hooks": [
    "src/hooks (134)",
-   "src/components (22)",
+   "src/components (23)",
    "src/contexts (6)"
   ],
   "servicos_logica": [
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (242)",
+   "co-localizado (*.test) (244)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(feedback): acao sem efeito sonoro/vibratorio e puxar-para-atualizar com resultado (etapas 56/57) (#372)",
    "fix(navegacao): transicao sem espera de saida em <=150 ms (etapas 52/53) (#371)",
    "chore(acessibilidade): respeitar menos movimento tambem no framer-motion (etapa 54) (#370)",
    "feat(navegacao): manifesto decide o papel de cada rota e o filtro dos menus (etapa 48) (#368)",
-   "fix(navegacao): navegacao em transicao para a tela antiga nao piscar o fallback (etapa 51) (#369)",
-   "fix(navegacao): transicao de pagina respeita Voltar/Avancar e reduzir movimento (etapa 50) (#367)"
+   "fix(navegacao): navegacao em transicao para a tela antiga nao piscar o fallback (etapa 51) (#369)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

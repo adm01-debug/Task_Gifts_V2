@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "05b5d3a732a47e30282e257af87913cec7b5f53c",
+  "sha": "b18f6327a10fa4e665b6e51776cb5c947e0b29e8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 11:23 UTC",
-  "files_total": 1779,
-  "code_files": 1662,
-  "code_lines": 298581
+  "generated_at": "2026-12-04 11:49 UTC",
+  "files_total": 1782,
+  "code_files": 1665,
+  "code_lines": 298800
  },
  "version": "1.3.2",
- "facts_hash": "f638ba5de290bd07",
+ "facts_hash": "d11b5a7479430d5b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,8 +201,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 647,
-   ".ts": 641,
+   ".tsx": 649,
+   ".ts": 642,
    ".sql": 340,
    ".mjs": 25,
    ".py": 5,
@@ -48646,7 +48646,7 @@
      "add_coins",
      "add_xp"
     ],
-    "deps_count": 78
+    "deps_count": 79
    },
    {
     "path": "",
@@ -48678,7 +48678,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 70
+    "deps_count": 71
    },
    {
     "path": "",
@@ -48781,7 +48781,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 194
+    "deps_count": 195
    },
    {
     "path": "",
@@ -48796,7 +48796,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 68
+    "deps_count": 69
    },
    {
     "path": "",
@@ -48814,7 +48814,7 @@
     "rpc_transitive": [
      "increment_announcement_views"
     ],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "",
@@ -48833,7 +48833,7 @@
      "rotate_external_api_secret",
      "set_external_api_key_active"
     ],
-    "deps_count": 60
+    "deps_count": 61
    },
    {
     "path": "",
@@ -48874,7 +48874,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 80
+    "deps_count": 81
    },
    {
     "path": "",
@@ -48904,7 +48904,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -48934,7 +48934,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 79
+    "deps_count": 80
    },
    {
     "path": "",
@@ -48980,7 +48980,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 67
+    "deps_count": 68
    },
    {
     "path": "",
@@ -48999,7 +48999,7 @@
      "get_or_create_bingo_card",
      "sync_bingo_card"
     ],
-    "deps_count": 62
+    "deps_count": 63
    },
    {
     "path": "",
@@ -49031,7 +49031,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 69
+    "deps_count": 70
    },
    {
     "path": "",
@@ -49058,7 +49058,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "",
@@ -49083,7 +49083,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "",
@@ -49206,7 +49206,7 @@
      "propose_card_trade",
      "respond_card_trade"
     ],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "",
@@ -49258,7 +49258,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -49291,7 +49291,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -49321,7 +49321,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -49351,7 +49351,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -49385,7 +49385,7 @@
      "get_engagement_pillar_scores",
      "submit_engagement_answer"
     ],
-    "deps_count": 71
+    "deps_count": 72
    },
    {
     "path": "",
@@ -49411,7 +49411,7 @@
      "grade_quiz_answer",
      "quiz_fifty_fifty"
     ],
-    "deps_count": 78
+    "deps_count": 79
    },
    {
     "path": "",
@@ -49431,7 +49431,7 @@
      "get_wager_leaderboard",
      "submit_daily_wager"
     ],
-    "deps_count": 65
+    "deps_count": 66
    },
    {
     "path": "",
@@ -49462,7 +49462,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -49488,7 +49488,7 @@
      "settle_department_war",
      "sync_department_war_headcount"
     ],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -49504,7 +49504,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 73
+    "deps_count": 74
    },
    {
     "path": "",
@@ -49528,7 +49528,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 65
+    "deps_count": 66
    },
    {
     "path": "",
@@ -49554,7 +49554,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 62
+    "deps_count": 63
    },
    {
     "path": "",
@@ -49593,7 +49593,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 80
+    "deps_count": 81
    },
    {
     "path": "",
@@ -49621,7 +49621,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 68
+    "deps_count": 69
    },
    {
     "path": "",
@@ -49686,7 +49686,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 223
+    "deps_count": 224
    },
    {
     "path": "",
@@ -49703,7 +49703,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 68
+    "deps_count": 69
    },
    {
     "path": "",
@@ -49749,7 +49749,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "",
@@ -49769,7 +49769,7 @@
      "finish_lightning_round",
      "start_lightning_round"
     ],
-    "deps_count": 62
+    "deps_count": 63
    },
    {
     "path": "",
@@ -49796,7 +49796,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -49823,7 +49823,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 81
+    "deps_count": 82
    },
    {
     "path": "",
@@ -49890,7 +49890,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 133
+    "deps_count": 134
    },
    {
     "path": "",
@@ -49912,7 +49912,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 66
+    "deps_count": 67
    },
    {
     "path": "",
@@ -49934,7 +49934,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 66
+    "deps_count": 67
    },
    {
     "path": "",
@@ -49965,7 +49965,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 79
+    "deps_count": 80
    },
    {
     "path": "",
@@ -49998,7 +49998,7 @@
      "get_nr1_risk_matrix",
      "get_nr1_summary"
     ],
-    "deps_count": 71
+    "deps_count": 72
    },
    {
     "path": "",
@@ -50021,7 +50021,7 @@
      "set_opinion_status",
      "toggle_opinion_support"
     ],
-    "deps_count": 73
+    "deps_count": 74
    },
    {
     "path": "",
@@ -50054,7 +50054,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 76
+    "deps_count": 77
    },
    {
     "path": "",
@@ -50069,7 +50069,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 67
+    "deps_count": 68
    },
    {
     "path": "",
@@ -50100,7 +50100,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -50151,7 +50151,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 111
+    "deps_count": 112
    },
    {
     "path": "",
@@ -50194,7 +50194,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 120
+    "deps_count": 121
    },
    {
     "path": "",
@@ -50264,7 +50264,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 153
+    "deps_count": 154
    },
    {
     "path": "",
@@ -50317,7 +50317,7 @@
      "quiz_fifty_fifty",
      "verify_certificate"
     ],
-    "deps_count": 90
+    "deps_count": 91
    },
    {
     "path": "",
@@ -50337,7 +50337,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 73
+    "deps_count": 74
    },
    {
     "path": "",
@@ -50364,7 +50364,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -50491,7 +50491,7 @@
      "grant_scratch_card",
      "reveal_scratch_card"
     ],
-    "deps_count": 62
+    "deps_count": 63
    },
    {
     "path": "",
@@ -50569,7 +50569,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 64
+    "deps_count": 65
    },
    {
     "path": "",
@@ -50593,7 +50593,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 74
+    "deps_count": 75
    },
    {
     "path": "",
@@ -50625,7 +50625,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 81
+    "deps_count": 82
    },
    {
     "path": "",
@@ -50651,7 +50651,7 @@
      "purchase_shop_reward",
      "review_purchase"
     ],
-    "deps_count": 78
+    "deps_count": 79
    },
    {
     "path": "",
@@ -50668,7 +50668,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 70
+    "deps_count": 71
    },
    {
     "path": "",
@@ -50683,7 +50683,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 70
+    "deps_count": 71
    },
    {
     "path": "",
@@ -50704,7 +50704,7 @@
      "report_tournament_match",
      "start_tournament"
     ],
-    "deps_count": 64
+    "deps_count": 65
    },
    {
     "path": "",
@@ -50748,7 +50748,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 86
+    "deps_count": 87
    },
    {
     "path": "",
@@ -50775,7 +50775,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 86
+    "deps_count": 87
    },
    {
     "path": "",
@@ -50853,7 +50853,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "/eventos/:eventId",
@@ -50919,7 +50919,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 78
+    "deps_count": 79
    },
    {
     "path": "/reset-password",
@@ -52829,7 +52829,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 486,
+  "components_count": 487,
   "hooks": [
    {
     "name": "useContacts",
@@ -52870,6 +52870,10 @@
    {
     "name": "useHapticClick",
     "file": "src/components/mobile/HapticWrapper.tsx"
+   },
+   {
+    "name": "useAtualizacao",
+    "file": "src/components/mobile/useAtualizacao.ts"
    },
    {
     "name": "useRouteChain",
@@ -55626,8 +55630,8 @@
   },
   {
    "module": "src/components",
-   "files": 481,
-   "lines": 82479,
+   "files": 482,
+   "lines": 82573,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56789,8 +56793,8 @@
   },
   {
    "module": "src/test",
-   "files": 219,
-   "lines": 31515,
+   "files": 221,
+   "lines": 31640,
    "tables": [
     "kudos",
     "profiles"
@@ -56860,6 +56864,7 @@
     "src/test/bossReport.edgecases.test.ts",
     "src/test/bossReport.simulation.test.ts",
     "src/test/bossWinRateGoals.simulation.test.ts",
+    "src/test/botaoFeedbackNeutro.test.tsx",
     "src/test/breadcrumbManifesto.test.tsx",
     "src/test/buscaGlobalDestino.test.tsx",
     "src/test/buscaGlobalQuestDestacada.test.tsx",
@@ -56907,8 +56912,7 @@
     "src/test/goalBetPosition.test.ts",
     "src/test/goalBetSearch.test.ts",
     "src/test/goalBetSettlement.test.ts",
-    "src/test/goalBetShowcase.test.ts",
-    "src/test/goalBetStakePreview.test.ts"
+    "src/test/goalBetShowcase.test.ts"
    ]
   },
   {
@@ -63088,6 +63092,11 @@
     "file": "src/components/RankingBadge.tsx",
     "name": "RankTier",
     "values": "master | champion | top3 | top10 | top50 | rising"
+   },
+   {
+    "file": "src/components/mobile/useAtualizacao.ts",
+    "name": "EstadoAtualizacao",
+    "values": "idle | sucesso | falha"
    },
    {
     "file": "src/components/search/SearchFilters.tsx",
@@ -81575,6 +81584,36 @@
     "kind": "escreve"
    },
    {
+    "file": "src/components/mobile/PullToRefresh.tsx",
+    "field": "estado",
+    "value": "idle",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/mobile/PullToRefresh.tsx",
+    "field": "estado",
+    "value": "sucesso",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/mobile/PullToRefresh.tsx",
+    "field": "estado",
+    "value": "sucesso",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/mobile/PullToRefresh.tsx",
+    "field": "estado",
+    "value": "sucesso",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/mobile/PullToRefresh.tsx",
+    "field": "estado",
+    "value": "falha",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/mobile/SwipeablePage.tsx",
     "field": "type",
     "value": "tween",
@@ -90639,6 +90678,18 @@
     "name": "usa tolerância para classificar risco"
    },
    {
+    "file": "src/test/botaoFeedbackNeutro.test.tsx",
+    "name": "Button não promete sucesso no clique (etapa 56)"
+   },
+   {
+    "file": "src/test/botaoFeedbackNeutro.test.tsx",
+    "name": "variante hero toca feedback neutro, não comemoração"
+   },
+   {
+    "file": "src/test/botaoFeedbackNeutro.test.tsx",
+    "name": "som explícito declarado por quem conhece o resultado continua valendo"
+   },
+   {
     "file": "src/test/breadcrumbManifesto.test.tsx",
     "name": "breadcrumb a partir do manifesto de rotas"
    },
@@ -95785,6 +95836,26 @@
    {
     "file": "src/test/profilesServiceEconomyKind.test.ts",
     "name": "addXp com evento respeita o kind informado"
+   },
+   {
+    "file": "src/test/pullToRefreshResultado.test.tsx",
+    "name": "PullToRefresh mostra o resultado (etapa 57)"
+   },
+   {
+    "file": "src/test/pullToRefreshResultado.test.tsx",
+    "name": "falha na atualização aparece com opção de tentar de novo"
+   },
+   {
+    "file": "src/test/pullToRefreshResultado.test.tsx",
+    "name": "sucesso confirma que a página foi atualizada"
+   },
+   {
+    "file": "src/test/pullToRefreshResultado.test.tsx",
+    "name": "o indicador de confirmação some sozinho depois de um instante"
+   },
+   {
+    "file": "src/test/pullToRefreshResultado.test.tsx",
+    "name": "tentar de novo depois da falha volta a chamar a atualização"
    },
    {
     "file": "src/test/purchaseRisk.simulation.test.ts",
@@ -115038,6 +115109,17 @@
      ],
      "unavailable": [
       "escreve:supabase/functions/_shared/webhookSecurity.ts"
+     ]
+    },
+    "estado": {
+     "idle": [
+      "compara:src/components/mobile/PullToRefresh.tsx"
+     ],
+     "sucesso": [
+      "compara:src/components/mobile/PullToRefresh.tsx"
+     ],
+     "falha": [
+      "compara:src/components/mobile/PullToRefresh.tsx"
      ]
     },
     "step": {
@@ -139070,7 +139152,7 @@
   },
   "src/components/mobile/PullToRefresh.tsx": {
    "path": "src/components/mobile/PullToRefresh.tsx",
-   "lines": 103,
+   "lines": 127,
    "exports": [
     "const PullToRefresh"
    ],
@@ -139094,6 +139176,31 @@
      "field": "type",
      "value": "tween",
      "kind": "escreve"
+    },
+    {
+     "field": "estado",
+     "value": "idle",
+     "kind": "compara"
+    },
+    {
+     "field": "estado",
+     "value": "sucesso",
+     "kind": "compara"
+    },
+    {
+     "field": "estado",
+     "value": "sucesso",
+     "kind": "compara"
+    },
+    {
+     "field": "estado",
+     "value": "sucesso",
+     "kind": "compara"
+    },
+    {
+     "field": "estado",
+     "value": "falha",
+     "kind": "compara"
     }
    ],
    "percents": [
@@ -139146,6 +139253,23 @@
    "path": "src/components/mobile/index.ts",
    "lines": 24,
    "doc": "Mobile-specific components"
+  },
+  "src/components/mobile/useAtualizacao.ts": {
+   "path": "src/components/mobile/useAtualizacao.ts",
+   "lines": 68,
+   "exports": [
+    "type EstadoAtualizacao",
+    "const useAtualizacao"
+   ],
+   "enums": [
+    {
+     "name": "EstadoAtualizacao",
+     "values": "idle | sucesso | falha"
+    }
+   ],
+   "hooks": [
+    "useAtualizacao"
+   ]
   },
   "src/components/navigation/BackLink.tsx": {
    "path": "src/components/navigation/BackLink.tsx",
@@ -139203,7 +139327,7 @@
   },
   "src/components/navigation/PageShell.tsx": {
    "path": "src/components/navigation/PageShell.tsx",
-   "lines": 147,
+   "lines": 148,
    "exports": [
     "const PageShell"
    ],
@@ -140981,7 +141105,7 @@
   },
   "src/components/ui/button.tsx": {
    "path": "src/components/ui/button.tsx",
-   "lines": 115,
+   "lines": 116,
    "exports": [
     "interface ButtonProps"
    ]
@@ -162105,6 +162229,19 @@
     "usa tolerância para classificar risco"
    ]
   },
+  "src/test/botaoFeedbackNeutro.test.tsx": {
+   "path": "src/test/botaoFeedbackNeutro.test.tsx",
+   "lines": 34,
+   "is_test": true,
+   "rule_comments": [
+    "insuficiente, ação bloqueada). Botão não pode tocar som/háptico de sucesso"
+   ],
+   "tests": [
+    "Button não promete sucesso no clique (etapa 56)",
+    "variante hero toca feedback neutro, não comemoração",
+    "som explícito declarado por quem conhece o resultado continua valendo"
+   ]
+  },
   "src/test/breadcrumbManifesto.test.tsx": {
    "path": "src/test/breadcrumbManifesto.test.tsx",
    "lines": 78,
@@ -164583,6 +164720,21 @@
     "addXp sem evento usa kind aceito pela RPC",
     "addCoins sem evento usa kind aceito pela RPC",
     "addXp com evento respeita o kind informado"
+   ]
+  },
+  "src/test/pullToRefreshResultado.test.tsx": {
+   "path": "src/test/pullToRefreshResultado.test.tsx",
+   "lines": 91,
+   "is_test": true,
+   "rule_comments": [
+    "gesto é coberto pela regra em si: o hook de atualização que ele aciona."
+   ],
+   "tests": [
+    "PullToRefresh mostra o resultado (etapa 57)",
+    "falha na atualização aparece com opção de tentar de novo",
+    "sucesso confirma que a página foi atualizada",
+    "o indicador de confirmação some sozinho depois de um instante",
+    "tentar de novo depois da falha volta a chamar a atualização"
    ]
   },
   "src/test/purchaseRisk.simulation.test.ts": {
@@ -171715,10 +171867,24 @@
   }
  },
  "git": {
-  "sha": "05b5d3a732a47e30282e257af87913cec7b5f53c",
+  "sha": "b18f6327a10fa4e665b6e51776cb5c947e0b29e8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "b18f632",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(feedback): acao sem efeito sonoro/vibratorio e puxar-para-atualizar com resultado (etapas 56/57) (#372)",
+    "files": [
+     "src/components/mobile/PullToRefresh.tsx",
+     "src/components/mobile/useAtualizacao.ts",
+     "src/components/navigation/PageShell.tsx",
+     "src/components/ui/button.tsx",
+     "src/test/botaoFeedbackNeutro.test.tsx",
+     "src/test/pullToRefreshResultado.test.tsx"
+    ]
+   },
    {
     "sha": "05b5d3a",
     "date": "2026-12-04",
@@ -172117,29 +172283,16 @@
      "src/test/breadcrumbManifesto.test.tsx",
      "src/test/manifestoRotas.test.ts"
     ]
-   },
-   {
-    "sha": "fe628ee",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(formularios): Voltar do QuestBuilder com alteracoes pede confirmacao (etapa 20) (#341)",
-    "files": [
-     "src/App.tsx",
-     "src/contexts/NavigationGuardContext.tsx",
-     "src/hooks/useNavigationHelpers.ts",
-     "src/pages/QuestBuilder.tsx",
-     "src/test/questBuilderDescarte.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/App.tsx",
-    8
+    7
    ],
    [
     "src/components/navigation/PageShell.tsx",
-    5
+    6
    ],
    [
     "src/components/mobile/MobileBottomNav.tsx",
@@ -172166,12 +172319,12 @@
     3
    ],
    [
-    "src/hooks/useNavigationHelpers.ts",
+    "src/pages/SeasonalEventDetail.tsx",
     3
    ],
    [
-    "src/pages/SeasonalEventDetail.tsx",
-    3
+    "src/components/mobile/PullToRefresh.tsx",
+    2
    ],
    [
     "src/components/navigation/PageTransition.tsx",

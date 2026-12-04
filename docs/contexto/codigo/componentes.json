@@ -3846,9 +3846,10 @@
     "PullToRefresh"
    ],
    "export_default": null,
-   "linhas": 103,
+   "linhas": 127,
    "dominio": "components/mobile",
    "hooks_locais": [
+    "useAtualizacao",
     "useHapticFeedback"
    ],
    "tabelas": [],
@@ -4115,7 +4116,7 @@
     "PageShell"
    ],
    "export_default": null,
-   "linhas": 147,
+   "linhas": 148,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
@@ -6288,7 +6289,7 @@
     "ButtonProps"
    ],
    "export_default": null,
-   "linhas": 115,
+   "linhas": 116,
    "dominio": "components/ui",
    "hooks_locais": [
     "useSoundFeedback"

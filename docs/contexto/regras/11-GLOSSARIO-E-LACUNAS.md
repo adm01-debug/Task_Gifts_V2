@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `05b5d3a732` · branch `main` · 2026-12-04 11:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b18f6327a1` · branch `main` · 2026-12-04 11:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -271,6 +271,7 @@
 | `ConfirmVariant` (TS) | danger \| warning \| default |  | `src/components/ConfirmDialog.tsx` |
 | `MessageType` (TS) | error \| success \| info \| warning |  | `src/components/GlobalMessageProvider.tsx` |
 | `RankTier` (TS) | master \| champion \| top3 \| top10 \| top50 \| rising |  | `src/components/RankingBadge.tsx` |
+| `EstadoAtualizacao` (TS) | idle \| sucesso \| falha |  | `src/components/mobile/useAtualizacao.ts` |
 | `CategoryFilter` (TS) | all \| trails \| quests \| users |  | `src/components/search/SearchFilters.tsx` |
 | `DifficultyFilter` (TS) | all \| easy \| medium \| hard \| expert |  | `src/components/search/SearchFilters.tsx` |
 | `ActivityType` (TS) | all \| xp_gained \| level_up \| quest_completed \| kudos_given \| kudos_received \| achievement_unlocked \| streak_updated |  | `src/components/social/FeedFilters.tsx` |
@@ -306,8 +307,7 @@
 | `TeamHealthCode` (TS) | team_without_members \| team_without_target \| team_zero_progress \| duplicate_team_name \| member_in_multiple_teams \| unassigned_participants \| team_already_awarded |  | `src/lib/campaignTeamHealth.ts` |
 | `PeriodPreset` (TS) | all \| 30d \| 90d \| 180d \| 365d \| year |  | `src/lib/campaignTeamMetrics.ts` |
 | `TeamShareMode` (TS) | proportional \| equal |  | `src/lib/campaignTeamSplit.ts` |
-| `RevertFailure` (TS) | batch_not_found \| already_reverted \| nothing_to_revert |  | `src/lib/campaignTeamSplitRevert.ts` |
-| … +114 linhas — lista completa em `context.json` | | | |
+| … +115 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
