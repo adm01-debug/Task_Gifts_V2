@@ -131,7 +131,12 @@ export interface ShopPurchase {
 export type CreateRewardInput = Omit<ShopReward, "id" | "created_at" | "updated_at">;
 export type UpdateRewardInput = Partial<CreateRewardInput>;
 
-export type CreatePromotionInput = Omit<ShopPromotion, "id" | "created_at" | "updated_at" | "current_claims" | "reward">;
+// Colunas reais de shop_promotions: o tipo gerado do banco rejeita chaves extras.
+type PromotionColumns = Pick<
+  PromotionQueryResult,
+  "reward_id" | "title" | "description" | "discount_percent" | "discount_coins" | "starts_at" | "ends_at" | "is_active" | "max_claims"
+>;
+export type CreatePromotionInput = PromotionColumns;
 export type UpdatePromotionInput = Partial<Omit<CreatePromotionInput, "reward_id">>;
 
 // Query result types for supabase joins
