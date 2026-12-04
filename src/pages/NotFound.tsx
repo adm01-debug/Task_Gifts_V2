@@ -1,10 +1,11 @@
 import { useEffect, useMemo } from "react";
 import { useLocation, Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Home, ArrowLeft, Search } from "lucide-react";
+import { Home, Search } from "lucide-react";
 import { tituloDaRota } from "@/lib/routes";
 import { Button } from "@/components/ui/button";
 import { SEOHead } from "@/components/SEOHead";
+import { BackLink } from "@/components/navigation/BackLink";
 import { rotasSemelhantes } from "@/lib/rotaSemelhante";
 import { useSmartBack } from "@/hooks/useNavigationHelpers";
 
@@ -132,12 +133,7 @@ const NotFound = () => {
             <Search className="w-4 h-4" />
             Buscar o que eu queria
           </Button>
-          {canGoBack && (
-            <Button variant="outline" className="gap-2" onClick={goBack}>
-              <ArrowLeft className="w-4 h-4" />
-              Voltar
-            </Button>
-          )}
+          {canGoBack && <BackLink to="/" compacto onBack={goBack} />}
         </motion.div>
       </motion.div>
     </div>

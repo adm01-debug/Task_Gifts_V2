@@ -11,6 +11,11 @@ import { tituloDaRota } from "@/lib/routes";
  * historico interno) e busca pre-preenchida com o ultimo trecho do link.
  */
 
+vi.mock("@/hooks/useHaptics", () => {
+  const haptics = { buttonPress: vi.fn(), trigger: vi.fn(), triggerHaptic: vi.fn() };
+  return { ...haptics, useHapticFeedback: () => haptics, useHaptics: () => haptics };
+});
+
 vi.mock("@/components/SEOHead", () => ({ SEOHead: () => null }));
 
 function Sonda() {

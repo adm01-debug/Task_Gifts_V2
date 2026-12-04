@@ -22,7 +22,7 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { toast } from "sonner";
-import { DesktopBackButton } from "@/components/navigation";
+import { BackLink } from "@/components/navigation";
 import { 
   useQuizQuestions, useCreateQuizQuestion, useUpdateQuizQuestion,
   useDeleteQuizQuestion, useToggleQuizQuestionActive, useQuizQuestion
@@ -112,7 +112,7 @@ function QuizAdminContent() {
     <div className="min-h-screen bg-background">
       <div className="container max-w-6xl mx-auto px-4 py-8">
         <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-          <DesktopBackButton label="Voltar" />
+          <BackLink compacto to="/" />
           <div className="flex items-center justify-between flex-wrap gap-4">
             <div>
               <div className="flex items-center gap-3 mb-2"><div className="p-2 rounded-xl bg-primary/10"><HelpCircle className="h-6 w-6 text-primary" /></div><h1 className="text-3xl font-bold">Administrar Perguntas</h1></div>

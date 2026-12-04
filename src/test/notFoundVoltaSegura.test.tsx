@@ -6,6 +6,10 @@ import { rotaSemelhante } from "@/lib/rotaSemelhante";
 
 vi.mock("@/components/SEOHead", () => ({ SEOHead: () => null }));
 
+vi.mock("@/hooks/useHaptics", () => ({
+  useHapticFeedback: () => ({ buttonPress: vi.fn(), trigger: vi.fn() }),
+}));
+
 const voltarDisparado = vi.fn();
 
 function EspiaoNavegacao() {
@@ -31,7 +35,7 @@ describe("Pagina 404", () => {
 
   it("sem historico interno nao mostra o botao Voltar", () => {
     montar(["/resgates"]);
-    expect(screen.queryByRole("button", { name: /voltar/i })).toBeNull();
+    expect(screen.queryByRole("link", { name: /^voltar/i })).toBeNull();
     expect(screen.getByRole("link", { name: /ir para o dashboard/i })).toBeInTheDocument();
   });
 
@@ -43,7 +47,7 @@ describe("Pagina 404", () => {
   it("com historico interno mostra o Voltar e ele sai da pagina", () => {
     const navigateSpy = vi.spyOn(window.history, "back");
     montar(["/inicio", "/outro", "/resgates"]);
-    fireEvent.click(screen.getByRole("button", { name: /voltar/i }));
+    fireEvent.click(screen.getByRole("link", { name: /^voltar/i }));
     // react-router navega pelo history; o que importa e ter saido para -1 em vez do fallback
     expect(screen.queryByText("404")).toBeNull();
     navigateSpy.mockRestore();

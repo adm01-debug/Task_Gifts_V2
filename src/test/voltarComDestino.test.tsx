@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
-import { DesktopBackButton } from "@/components/navigation/DesktopBackButton";
+import { BackLink } from "@/components/navigation/BackLink";
 
 /**
  * Etapa 11: pagina filha nomeia o destino no Voltar (/loja/admin ->
@@ -16,7 +16,7 @@ vi.mock("@/hooks/useHaptics", () => ({
 function montar(rota: string) {
   return render(
     <MemoryRouter initialEntries={[rota]}>
-      <DesktopBackButton />
+      <BackLink compacto />
     </MemoryRouter>,
   );
 }
@@ -24,24 +24,24 @@ function montar(rota: string) {
 describe("Voltar com destino", () => {
   it("nomeia o pai em /loja/admin", () => {
     montar("/loja/admin");
-    const botao = screen.getByRole("button", { name: "Voltar para Loja" });
+    const botao = screen.getByRole("link", { name: "Voltar para Loja" });
     expect(botao).toBeTruthy();
-    expect(screen.getByText("Voltar para Loja")).toBeTruthy();
+    expect(screen.getByText("Voltar")).toBeTruthy();
   });
 
   it("nomeia o pai em /quest-builder", () => {
     montar("/quest-builder");
-    expect(screen.getByRole("button", { name: "Voltar para Painel Gestor" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Voltar para Painel Gestor" })).toBeTruthy();
   });
 
   it("respeita o destino explicito da pagina mantendo o nome", () => {
     montar("/audit");
-    expect(screen.getByRole("button", { name: "Voltar para Painel Admin" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Voltar para Painel Admin" })).toBeTruthy();
   });
 
   it("nomeia o nivel anterior em rota dinamica", () => {
     montar("/trails/abc123");
-    expect(screen.getByRole("button", { name: /^Voltar para / })).toBeTruthy();
+    expect(screen.getByRole("link", { name: /^Voltar para / })).toBeTruthy();
   });
 
   it("nao aparece na pagina inicial", () => {

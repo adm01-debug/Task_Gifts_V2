@@ -78,7 +78,7 @@ describe("QuestBuilder - alteracoes nao salvas", () => {
   it("Voltar sem alteracao sai direto", async () => {
     montar();
     expect(await screen.findByText("Monte uma trilha de aprendizado para sua equipe")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /voltar/i }));
+    fireEvent.click(screen.getByRole("link", { name: /voltar/i }));
     expect(await screen.findByText("painel do gestor")).toBeInTheDocument();
     expect(screen.queryByText("Voce tem alteracoes nao salvas")).toBeNull();
   });
@@ -88,7 +88,7 @@ describe("QuestBuilder - alteracoes nao salvas", () => {
     expect(await screen.findByText("Monte uma trilha de aprendizado para sua equipe")).toBeInTheDocument();
     fireEvent.change(titulo(), { target: { value: "Quest pela metade" } });
 
-    fireEvent.click(screen.getByRole("button", { name: /voltar/i }));
+    fireEvent.click(screen.getByRole("link", { name: /voltar/i }));
 
     expect(await screen.findByText("Voce tem alteracoes nao salvas")).toBeInTheDocument();
     expect(screen.queryByText("painel do gestor")).toBeNull();
@@ -98,7 +98,7 @@ describe("QuestBuilder - alteracoes nao salvas", () => {
     montar();
     expect(await screen.findByText("Monte uma trilha de aprendizado para sua equipe")).toBeInTheDocument();
     fireEvent.change(titulo(), { target: { value: "Quest pela metade" } });
-    fireEvent.click(screen.getByRole("button", { name: /voltar/i }));
+    fireEvent.click(screen.getByRole("link", { name: /voltar/i }));
 
     fireEvent.click(await screen.findByRole("button", { name: /^Descartar$/i }));
 
@@ -111,7 +111,7 @@ describe("QuestBuilder - alteracoes nao salvas", () => {
     expect(await screen.findByText("Monte uma trilha de aprendizado para sua equipe")).toBeInTheDocument();
     fireEvent.change(titulo(), { target: { value: "Quest pela metade" } });
     fireEvent.change(screen.getByLabelText(/Descri\u00e7\u00e3o/) as HTMLTextAreaElement, { target: { value: "Quase pronta" } });
-    fireEvent.click(screen.getByRole("button", { name: /voltar/i }));
+    fireEvent.click(screen.getByRole("link", { name: /voltar/i }));
 
     fireEvent.click(await screen.findByRole("button", { name: /Salvar rascunho e sair/i }));
 
@@ -125,7 +125,7 @@ describe("QuestBuilder - alteracoes nao salvas", () => {
     await screen.findByText("Monte uma trilha de aprendizado para sua equipe");
     fireEvent.change(titulo(), { target: { value: "Quest pela metade" } });
 
-    fireEvent.click(screen.getByRole("button", { name: /voltar para painel gestor/i }));
+    fireEvent.click(screen.getByRole("link", { name: /voltar para painel gestor/i }));
 
     expect(await screen.findByText("Voce tem alteracoes nao salvas")).toBeInTheDocument();
     expect(screen.queryByText("painel do gestor")).toBeNull();
@@ -140,7 +140,7 @@ describe("QuestBuilder - alteracoes nao salvas", () => {
     await screen.findByText("Monte uma trilha de aprendizado para sua equipe");
     fireEvent.change(titulo(), { target: { value: "Quest pela metade" } });
 
-    fireEvent.click(screen.getByRole("button", { name: /voltar para painel gestor/i }));
+    fireEvent.click(screen.getByRole("link", { name: /voltar para painel gestor/i }));
     await screen.findByText("Voce tem alteracoes nao salvas");
     fireEvent.keyDown(screen.getByRole("alertdialog"), { key: "Escape" });
 

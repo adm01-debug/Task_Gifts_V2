@@ -1,7 +1,7 @@
 import { memo, ReactNode, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ChevronLeft, LucideIcon } from "lucide-react";
+import { ChevronLeft, LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useScrollHeader } from "@/hooks/useScrollHeader";
@@ -9,6 +9,7 @@ import { useSwipeBack } from "@/hooks/useSwipeBack";
 import { PullToRefresh } from "./PullToRefresh";
 import { useHapticFeedback } from "@/hooks/useHaptics";
 import { useSmartBack } from "@/hooks/useNavigationHelpers";
+import { BackLink } from "@/components/navigation/BackLink";
 
 interface MobilePageLayoutProps {
   children: ReactNode;
@@ -113,19 +114,17 @@ export const MobilePageLayout = memo(function MobilePageLayout({
           {/* Left: Back button */}
           <div className="flex items-center gap-3 flex-1 min-w-0">
             {showBackButton ? (
-              <motion.button
-                whileTap={{ scale: 0.9 }}
-                onClick={handleBack}
+              <BackLink
+                to={backPath ?? "/"}
+                compacto
+                onBack={handleBack}
                 className={cn(
-                  "flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-xl transition-all duration-200",
-                  headerGradient 
-                    ? "bg-white/10 hover:bg-white/20 active:bg-white/30" 
+                  "flex-shrink-0 justify-center px-0 rounded-xl transition-all duration-200",
+                  headerGradient
+                    ? "bg-white/10 text-white hover:bg-white/20 active:bg-white/30"
                     : "bg-muted/50 hover:bg-muted active:bg-muted/80 border border-border/50"
                 )}
-                aria-label="Voltar"
-              >
-                <ArrowLeft className="w-5 h-5" />
-              </motion.button>
+              />
             ) : (
               <div className="w-10 flex-shrink-0" />
             )}

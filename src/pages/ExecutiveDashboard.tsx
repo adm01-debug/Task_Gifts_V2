@@ -19,7 +19,7 @@ import {
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useExecutiveMetrics, useMonthlyTrends, useDepartmentMetrics } from "@/hooks/useExecutiveMetrics";
-import { DesktopBackButton } from "@/components/navigation";
+import { BackLink } from "@/components/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { MetricCard } from "@/components/executive/ExecutiveMetricCard";
 
@@ -91,7 +91,7 @@ const ExecutiveDashboard = () => {
           <div className="container mx-auto px-4 py-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
-                <DesktopBackButton />
+                <BackLink compacto />
                 <div>
                   <h1 className="text-2xl font-bold">Dashboard Executivo</h1>
                   <p className="text-sm text-muted-foreground">Visão C-Level • {format(new Date(), "MMMM yyyy", { locale: ptBR })}</p>
