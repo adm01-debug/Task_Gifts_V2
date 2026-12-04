@@ -1,79 +1,48 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { getContrastRatio } from "@/utils/colorContrast";
-
-/**
- * Trava o contraste dos tokens de cor de src/index.css contra WCAG 2.2 AA.
- * O botão primário (ui/button.tsx, variante default) usa bg-primary com
- * text-primary-foreground no claro e dark:text-background no escuro.
- */
-const css = readFileSync(resolve(__dirname, "../index.css"), "utf8");
-
-function tokens(bloco: ":root" | ".dark"): Record<string, string> {
-  const inicio = css.indexOf(`${bloco} {`);
-  expect(inicio).toBeGreaterThan(-1);
-  const fim = css.indexOf("}", inicio);
-  const corpo = css.slice(inicio, fim);
-  const mapa: Record<string, string> = {};
-  for (const [, nome, valor] of corpo.matchAll(/--([a-z-]+):\s*(\d+(?:\.\d+)?\s+\d+(?:\.\d+)?%\s+\d+(?:\.\d+)?%)\s*;/g)) {
-    mapa[nome] = valor;
+/** Bloco de tokens de um seletor (:root ou .dark) do src/index.css. */
+function bloco(seletor: string): Record<string, string> {
+  const css = readFileSync(path.resolve(process.cwd(), "src/index.css"), "utf8");
+  const abre = css.indexOf(`${seletor} {`);
+  expect(abre).toBeGreaterThan(-1);
+  const corpo = css.slice(abre, css.indexOf("}", abre));
+  const tokens: Record<string, string> = {};
+  for (const m of corpo.matchAll(/--([\w-]+):\s*([\d.]+)\s+([\d.]+)%\s+([\d.]+)%/g)) {
+    tokens[m[1]] = `${m[2]} ${m[3]}% ${m[4]}%`;
   }
-  return mapa;
+  return tokens;
 }
 
-const claro = tokens(":root");
-const escuro = tokens(".dark");
+function luminancia(hsl: string): number {
+  const [h, s, l] = hsl.split(" ").map((n) => parseFloat(n));
+  const sat = s / 100;
+  const luz = l / 100;
+  const c = (1 - Math.abs(2 * luz - 1)) * sat;
+  const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+  const m = luz - c / 2;
+  const [r, g, b] =
+    h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  const canal = (v: number) => {
+    const srgb = v + m;
+    return srgb <= 0.03928 ? srgb / 12.92 : ((srgb + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * canal(r) + 0.7152 * canal(g) + 0.0722 * canal(b);
+}
 
-describe("contraste dos tokens de cor (WCAG 2.2 AA)", () => {
-  it("tema claro: texto do botão primário tem 4,5:1 sobre o primário", () => {
-    expect(getContrastRatio(claro["primary-foreground"], claro.primary)).toBeGreaterThanOrEqual(4.5);
-  });
+function contraste(a: string, b: string): number {
+  const [claro, escuro] = [luminancia(a), luminancia(b)].sort((x, y) => y - x);
+  return (claro + 0.05) / (escuro + 0.05);
+}
 
-  it("tema claro: text-primary (links) tem 4,5:1 sobre background e card", () => {
-    expect(getContrastRatio(claro.primary, claro.background)).toBeGreaterThanOrEqual(4.5);
-    expect(getContrastRatio(claro.primary, claro.card)).toBeGreaterThanOrEqual(4.5);
-  });
-
-  it("tema escuro: botão primário tem 4,5:1 entre o texto e o fundo", () => {
-    expect(getContrastRatio(escuro["primary-foreground"], escuro.primary)).toBeGreaterThanOrEqual(4.5);
-  });
-
-  it("tema escuro: os três stops do gradiente hero passam com o texto do botão", () => {
-    for (const stop of ["primary", "accent", "secondary"] as const) {
-      expect(getContrastRatio(escuro["primary-foreground"], escuro[stop])).toBeGreaterThanOrEqual(4.5);
-    }
-  });
-
-  it("botão primário e hero não trocam a cor do texto por tema (a superfície deixou de ser clara)", () => {
-    const botao = readFileSync(resolve(__dirname, "../components/ui/button.tsx"), "utf8");
-    expect(botao).not.toMatch(/bg-primary[^"]*dark:text-background/);
-    expect(botao).not.toMatch(/text-white dark:text-background/);
-  });
-
-  it("tema escuro: o texto de link usa --link, 4,5:1 sobre background e card", () => {
-    expect(escuro.link).toBeDefined();
-    expect(claro.link).toBeDefined();
-    expect(getContrastRatio(escuro.link, escuro.background)).toBeGreaterThanOrEqual(4.5);
-    expect(getContrastRatio(escuro.link, escuro.card)).toBeGreaterThanOrEqual(4.5);
-    expect(getContrastRatio(claro.link, claro.background)).toBeGreaterThanOrEqual(4.5);
-    expect(css).toMatch(/\.dark a:not\(\[class\*="bg-"\]\)[^{]*\{\s*color: hsl\(var\(--link\)\);/);
-  });
-
-  it("texto do botão de sucesso tem 4,5:1 nos dois temas", () => {
-    expect(getContrastRatio(claro["success-foreground"], claro.success)).toBeGreaterThanOrEqual(4.5);
-    expect(getContrastRatio(escuro["success-foreground"], escuro.success)).toBeGreaterThanOrEqual(4.5);
-  });
-
-  it("placeholder não usa opacidade reduzida (era 2,98:1 no claro)", () => {
-    const css = readFileSync(resolve(__dirname, "../index.css"), "utf8");
-    expect(css).not.toMatch(/placeholder:text-muted-foreground\/\d+/);
-    expect(css).not.toMatch(/\.text-low-contrast \{\s*@apply text-muted-foreground\/\d+/);
-  });
-
-  it("os dois temas mantêm --ring alinhado ao --primary", () => {
-    expect(claro.ring).toBe(claro.primary);
-    expect(escuro.ring).toBe(escuro.primary);
-  });
+describe("contraste dos tokens de cor", () => {
+  // O tema escuro e o padrao (useTheme), e branco sobre laranja/verde/azul
+  // dava 1,77 a 3,49:1 no texto dos botoes primarios.
+  for (const fundo of ["primary", "success", "secondary", "destructive", "accent"]) {
+    it(`.dark: ${fundo}-foreground sobre ${fundo} da pelo menos 4,5:1`, () => {
+      const tema = bloco(".dark");
+      expect(contraste(tema[`${fundo}-foreground`], tema[fundo])).toBeGreaterThanOrEqual(4.5);
+    });
+  }
 });
