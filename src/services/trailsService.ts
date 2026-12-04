@@ -235,6 +235,7 @@ export const trailsService = {
   async completeModule(userId: string, moduleId: string, score?: number, moduleXpReward: number = 25): Promise<{
     progress: ModuleProgress;
     comboResult: { finalXp: number; bonusXp: number; multiplier: number };
+    already?: boolean;
   }> {
     const { data, error } = await supabase
       .from("module_progress")
@@ -244,10 +245,30 @@ export const trailsService = {
       })
       .eq("user_id", userId)
       .eq("module_id", moduleId)
+      // Só a primeira conclusão conta: reabrir um módulo não reescreve a data
+      // (nem a nota já registrada) e não repete XP, missão e auditoria.
+      .is("completed_at", null)
       .select()
-      .single();
+      .maybeSingle();
 
     if (error) throw error;
+
+    if (!data) {
+      const { data: linhas, error: erroLeitura } = await supabase
+        .from("module_progress")
+        .select("*")
+        .eq("user_id", userId)
+        .eq("module_id", moduleId)
+        .limit(1);
+      if (erroLeitura) throw erroLeitura;
+      const existente = linhas?.[0];
+      if (!existente) throw new Error("Progresso do módulo não encontrado.");
+      return {
+        progress: existente as ModuleProgress,
+        comboResult: { finalXp: 0, bonusXp: 0, multiplier: 1.0 },
+        already: true,
+      };
+    }
 
     // Apply combo multiplier to module XP reward
     let comboResult = { finalXp: moduleXpReward, bonusXp: 0, multiplier: 1.0 };
@@ -276,9 +297,20 @@ export const trailsService = {
 
   // Update enrollment progress
   async updateEnrollmentProgress(userId: string, trailId: string, progressPercent: number): Promise<TrailEnrollment> {
-    const updates: Partial<TrailEnrollment> = { progress_percent: progressPercent };
-    
-    if (progressPercent >= 100) {
+    const percentual = Math.max(0, Math.min(100, Math.round(progressPercent)));
+    const updates: Partial<TrailEnrollment> = { progress_percent: percentual };
+
+    // Conclusão da trilha é feita uma vez só. Sem este filtro, reabrir um
+    // módulo reescrevia completed_at e repetia auditoria, missão e certificado.
+    const { data: jaConcluida } = await supabase
+      .from("trail_enrollments")
+      .select("completed_at")
+      .eq("user_id", userId)
+      .eq("trail_id", trailId)
+      .maybeSingle();
+
+    const concluindoAgora = percentual >= 100 && !jaConcluida?.completed_at;
+    if (concluindoAgora) {
       updates.completed_at = new Date().toISOString();
     }
 
@@ -292,7 +324,7 @@ export const trailsService = {
 
     if (error) throw error;
 
-    if (progressPercent >= 100) {
+    if (concluindoAgora) {
       await auditService.log({
         user_id: userId,
         action: "quest_completed",

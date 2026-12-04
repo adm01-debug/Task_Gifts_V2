@@ -100,25 +100,37 @@ export function useCompleteModule() {
     }) => {
       // Complete the module with XP reward (combo is applied inside the service)
       const result = await trailsService.completeModule(user!.id, moduleId, score, xpReward);
-      
+
+      // Módulo já concluído: o serviço devolveu a linha existente sem creditar
+      // nada. Recalcular progresso daqui somaria +1 em cima de um módulo que já
+      // estava contado e passaria de 100%.
+      if (result.already) {
+        return { progress: result.progress, progressPercent: null, comboResult: result.comboResult, already: true };
+      }
+
       // Calculate new progress percentage
       const newCompletedCount = completedModules + 1;
-      const progressPercent = Math.round((newCompletedCount / totalModules) * 100);
+      const progressPercent = Math.min(100, Math.round((newCompletedCount / totalModules) * 100));
       
       // Update enrollment progress
       await trailsService.updateEnrollmentProgress(user!.id, trailId, progressPercent);
       
-      return { progress: result.progress, progressPercent, comboResult: result.comboResult };
+      return { progress: result.progress, progressPercent, comboResult: result.comboResult, already: false };
     },
-    onSuccess: ({ progressPercent, comboResult }) => {
+    onSuccess: ({ progressPercent, comboResult, already }) => {
       queryClient.invalidateQueries({ queryKey: trailKeys.all });
       queryClient.invalidateQueries({ queryKey: ['combo'] });
+
+      if (already) {
+        toast.info("Este módulo já estava concluído.");
+        return;
+      }
       
       const comboText = comboResult.bonusXp > 0 
         ? ` (${comboResult.finalXp - comboResult.bonusXp} + ${comboResult.bonusXp} combo ${comboResult.multiplier}x)`
         : '';
       
-      if (progressPercent >= 100) {
+      if ((progressPercent ?? 0) >= 100) {
         toast.success(`🎉 Parabéns! Você completou a trilha! +${comboResult.finalXp} XP${comboText}`);
       } else {
         toast.success(`✅ Módulo concluído! +${comboResult.finalXp} XP${comboText}`);

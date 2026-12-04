@@ -171,6 +171,8 @@ export default function TrailDetail() {
 
   const handleModuleComplete = async (score?: number) => {
     if (!activeModuleId || !trail) return;
+    // Dois cliques em "Concluir" chamavam o serviço duas vezes, sem guarda.
+    if (completeModuleMutation.isPending) return;
 
     const module = trail.modules.find(m => m.id === activeModuleId);
     if (!module) return;

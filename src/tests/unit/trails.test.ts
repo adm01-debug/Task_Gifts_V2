@@ -4,17 +4,25 @@ import { supabase } from '../../integrations/supabase/client';
 import { comboService } from '../../services/comboService';
 import { profilesService } from '../../services/profilesService';
 
-const mockSelect = vi.fn().mockReturnThis();
-const mockEq = vi.fn().mockReturnThis();
 const mockSingle = vi.fn();
-const mockUpdate = vi.fn().mockReturnThis();
+const mockMaybeSingle = vi.fn();
+// Cadeia única: eq/is/limit devolvem a si próprios e select expõe as
+// terminações (maybeSingle/single) — é o formato que o serviço consome.
+const encadeavel: any = {};
+encadeavel.eq = () => encadeavel;
+encadeavel.is = vi.fn(() => encadeavel);
+// O serviço relê a linha existente com limit(1), que devolve lista.
+encadeavel.limit = vi.fn(async () => ({ data: [], error: null }));
+encadeavel.select = () => ({ maybeSingle: mockMaybeSingle, single: mockSingle });
+const mockEq: any = () => encadeavel;
+const mockSelect = () => encadeavel;
 
 vi.mock('../../integrations/supabase/client', () => ({
   supabase: {
     from: vi.fn(() => ({
-      select: mockSelect,
+      select: () => encadeavel,
       eq: mockEq,
-      update: mockUpdate,
+      update: () => encadeavel,
       single: mockSingle,
     })),
   },
@@ -53,6 +61,7 @@ vi.mock('../../services/auditService', () => ({
 describe('trailsService', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    encadeavel.limit.mockResolvedValue({ data: [], error: null });
   });
 
   describe('completeModule', () => {
@@ -61,7 +70,7 @@ describe('trailsService', () => {
       const moduleId = 'm1';
       const xpReward = 100;
 
-      mockSingle.mockResolvedValueOnce({ data: { id: 'p1', completed_at: new Date().toISOString() }, error: null });
+      mockMaybeSingle.mockResolvedValueOnce({ data: { id: 'p1', completed_at: new Date().toISOString() }, error: null });
       (comboService.registerAction as any).mockResolvedValue({ finalXp: 150, bonusXp: 50, combo: { current_multiplier: 1.5 } });
 
       const result = await trailsService.completeModule(userId, moduleId, undefined, xpReward);
@@ -72,6 +81,25 @@ describe('trailsService', () => {
         sourceId: moduleId,
       });
       expect(result.comboResult.multiplier).toBe(1.5);
+    });
+  });
+
+  describe('completeModule repetido', () => {
+    it('módulo já concluído devolve a linha existente sem creditar XP nem missão', async () => {
+      // O update filtra completed_at IS NULL: a reconclusão não acha linha.
+      mockMaybeSingle.mockResolvedValueOnce({ data: null, error: null });
+      encadeavel.limit.mockResolvedValueOnce({
+        data: [{ id: 'p1', module_id: 'm1', completed_at: '2026-12-01T10:00:00Z' }],
+        error: null,
+      });
+
+      const result = await trailsService.completeModule('u1', 'm1', 90, 100);
+
+      expect(encadeavel.is).toHaveBeenCalledWith('completed_at', null);
+      expect(result.already).toBe(true);
+      expect(result.comboResult.finalXp).toBe(0);
+      expect(comboService.registerAction).not.toHaveBeenCalled();
+      expect(profilesService.addXp).not.toHaveBeenCalled();
     });
   });
 });
