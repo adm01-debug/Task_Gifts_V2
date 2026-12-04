@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b1e3f3b9efb3d5362b12744f2a7ff65fb21862a2",
+  "sha": "3b41282bb2917cba81d3af805cf2e15f1f2aa1fe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 12:51 UTC",
-  "files_total": 1792,
-  "code_files": 1674,
-  "code_lines": 299392
+  "generated_at": "2026-12-04 12:56 UTC",
+  "files_total": 1793,
+  "code_files": 1675,
+  "code_lines": 299479
  },
  "version": "1.3.2",
- "facts_hash": "d8f1956001386907",
+ "facts_hash": "adc7873017d5ef19",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,7 +202,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 654,
-   ".ts": 646,
+   ".ts": 647,
    ".sql": 340,
    ".mjs": 25,
    ".py": 5,
@@ -49504,7 +49504,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 76
+    "deps_count": 77
    },
    {
     "path": "",
@@ -50748,7 +50748,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 89
+    "deps_count": 90
    },
    {
     "path": "",
@@ -56245,7 +56245,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25771,
+   "lines": 25810,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56806,8 +56806,8 @@
   },
   {
    "module": "src/test",
-   "files": 227,
-   "lines": 32034,
+   "files": 228,
+   "lines": 32082,
    "tables": [
     "kudos",
     "profiles"
@@ -97157,6 +97157,14 @@
    {
     "file": "src/test/shopPurchaseRpc.test.ts",
     "name": "compra sem id de registro é tratada como falha"
+   },
+   {
+    "file": "src/test/skeletonNasTelas.test.ts",
+    "name": "esqueleto dentro do PageShell (etapa 63)"
+   },
+   {
+    "file": "src/test/skeletonNasTelas.test.ts",
+    "name": "%s nao tem spinner de tela cheia"
    },
    {
     "file": "src/test/slaTargets.simulation.test.ts",
@@ -151148,7 +151156,7 @@
   },
   "src/pages/BIDashboard.tsx": {
    "path": "src/pages/BIDashboard.tsx",
-   "lines": 160,
+   "lines": 161,
    "exports": [
     "function BIDashboard"
    ]
@@ -151610,7 +151618,7 @@
   },
   "src/pages/Duels.tsx": {
    "path": "src/pages/Duels.tsx",
-   "lines": 119,
+   "lines": 125,
    "exports": [
     "default Duels"
    ],
@@ -151924,7 +151932,7 @@
   },
   "src/pages/Feedback.tsx": {
    "path": "src/pages/Feedback.tsx",
-   "lines": 221,
+   "lines": 224,
    "exports": [
     "function Feedback"
    ],
@@ -152353,7 +152361,7 @@
   },
   "src/pages/Pdi.tsx": {
    "path": "src/pages/Pdi.tsx",
-   "lines": 779,
+   "lines": 781,
    "exports": [
     "function Pdi"
    ],
@@ -152597,7 +152605,7 @@
   },
   "src/pages/Profile.tsx": {
    "path": "src/pages/Profile.tsx",
-   "lines": 303,
+   "lines": 318,
    "exports": [
     "default Profile"
    ],
@@ -153145,7 +153153,7 @@
   },
   "src/pages/TrailDetail.tsx": {
    "path": "src/pages/TrailDetail.tsx",
-   "lines": 618,
+   "lines": 630,
    "exports": [
     "function TrailDetail"
    ],
@@ -162771,7 +162779,7 @@
   },
   "src/test/cargaUnica.test.ts": {
    "path": "src/test/cargaUnica.test.ts",
-   "lines": 43,
+   "lines": 45,
    "is_test": true,
    "tests": [
     "carga unica do primeiro acesso (etapa 59)",
@@ -165715,6 +165723,18 @@
     "estoque insuficiente também é traduzido",
     "reconhece a repeticao da chave e nao repete efeitos colaterais",
     "compra sem id de registro é tratada como falha"
+   ]
+  },
+  "src/test/skeletonNasTelas.test.ts": {
+   "path": "src/test/skeletonNasTelas.test.ts",
+   "lines": 46,
+   "is_test": true,
+   "rule_comments": [
+    "* Etapa 63: o loading das telas nao pode mais sair do PageShell. Antes o"
+   ],
+   "tests": [
+    "esqueleto dentro do PageShell (etapa 63)",
+    "%s nao tem spinner de tela cheia"
    ]
   },
   "src/test/slaTargets.simulation.test.ts": {
@@ -172173,10 +172193,26 @@
   }
  },
  "git": {
-  "sha": "b1e3f3b9efb3d5362b12744f2a7ff65fb21862a2",
+  "sha": "3b41282bb2917cba81d3af805cf2e15f1f2aa1fe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "3b41282",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat: esqueleto dentro do PageShell em vez de spinner de tela cheia (etapa 63) (#379)",
+    "files": [
+     "src/pages/BIDashboard.tsx",
+     "src/pages/Duels.tsx",
+     "src/pages/Feedback.tsx",
+     "src/pages/Pdi.tsx",
+     "src/pages/Profile.tsx",
+     "src/pages/TrailDetail.tsx",
+     "src/test/cargaUnica.test.ts",
+     "src/test/skeletonNasTelas.test.ts"
+    ]
+   },
    {
     "sha": "b1e3f3b",
     "date": "2026-12-04",
@@ -172563,17 +172599,6 @@
      "src/pages/SeasonalEventDetail.tsx",
      "src/test/eventoSazonalRedirect.test.tsx"
     ]
-   },
-   {
-    "sha": "cb91b83",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(atalhos): G seguido de B volta e Esc deixa de prometer o que nao faz (etapa 27) (#348)",
-    "files": [
-     "src/components/navigation/DesktopBackButton.tsx",
-     "src/hooks/useKeyboardShortcuts.ts",
-     "src/test/atalhosVoltar.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -172590,8 +172615,24 @@
     4
    ],
    [
+    "src/pages/Profile.tsx",
+    3
+   ],
+   [
     "src/lib/routes.ts",
     3
+   ],
+   [
+    "src/pages/Duels.tsx",
+    2
+   ],
+   [
+    "src/pages/TrailDetail.tsx",
+    2
+   ],
+   [
+    "src/test/cargaUnica.test.ts",
+    2
    ],
    [
     "src/components/navigation/index.ts",
@@ -172599,10 +172640,6 @@
    ],
    [
     "src/components/rbac/ProtectedRoute.tsx",
-    2
-   ],
-   [
-    "src/pages/Profile.tsx",
     2
    ],
    [
@@ -172644,18 +172681,6 @@
    [
     "src/pages/AuditLogs.tsx",
     2
-   ],
-   [
-    "src/components/navigation/DesktopBackButton.tsx",
-    2
-   ],
-   [
-    "src/test/backLinkCelular.test.tsx",
-    2
-   ],
-   [
-    "src/components/PageTransition.tsx",
-    1
    ]
   ]
  }

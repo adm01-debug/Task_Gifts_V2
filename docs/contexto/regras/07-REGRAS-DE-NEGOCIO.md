@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b1e3f3b9ef` · branch `main` · 2026-12-04 12:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3b41282bb2` · branch `main` · 2026-12-04 12:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3756,7 +3756,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2629 testes em 254 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2631 testes em 255 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4013,6 +4013,7 @@ _nenhum item encontrado_
 | `src/test/contrasteTokens.test.ts` | 2 | contraste dos tokens de cor · .dark: ${fundo}-foreground sobre ${fundo} da pelo menos 4,5:1 |
 | `src/test/mensagensPtBr.test.ts` | 2 | mensagens de erro que chegam ao usuário · services e hooks não lançam Error com texto em inglês |
 | `src/test/notificacaoVoltarOrigem.test.tsx` | 2 | notificacao abre o destino com a origem registrada · navega para a loja guardando backTo da tela do sino |
+| `src/test/skeletonNasTelas.test.ts` | 2 | esqueleto dentro do PageShell (etapa 63) · %s nao tem spinner de tela cheia |
 | `src/test/sentryPrivacy.test.ts` | 1 | configuração Sentry 11 mantém coleta restritiva sem corpos ou entradas de IA |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

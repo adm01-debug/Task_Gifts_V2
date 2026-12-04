@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (249)",
+   "co-localizado (*.test) (250)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: esqueleto dentro do PageShell em vez de spinner de tela cheia (etapa 63) (#379)",
    "fix: remove PageTransition duplicado (etapa 72) (#378)",
    "feat(ux): avisar atualizacao do PWA antes de recarregar (etapa 61) (#376)",
    "feat(ux): barra de progresso guiada por carregamento real (etapa 60) (#375)",
-   "feat(carga): um unico esqueleto do splash ao conteudo (etapa 59) (#374)",
-   "fix(navegacao): recuperar de falha de chunk depois de deploy (etapa 58) (#373)"
+   "feat(carga): um unico esqueleto do splash ao conteudo (etapa 59) (#374)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

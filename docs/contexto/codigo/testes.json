@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 270,
+ "total": 271,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 261
+  "unit": 262
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 249
+   "arquivos": 250
   },
   {
    "padrao": "outro",
@@ -587,7 +587,7 @@
   {
    "arquivo": "src/test/cargaUnica.test.ts",
    "tipo": "unit",
-   "linhas": 43,
+   "linhas": 45,
    "testa": [],
    "casos": 4
   },
@@ -1863,6 +1863,13 @@
     "src/services/shopService.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/test/skeletonNasTelas.test.ts",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [],
+   "casos": 2
   },
   {
    "arquivo": "src/test/slaTargets.simulation.test.ts",

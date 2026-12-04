@@ -4046,7 +4046,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -7128,7 +7128,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 165,
+   "usado_por": 170,
    "orfao": false
   },
   {
@@ -7920,7 +7920,7 @@
     "BIDashboard"
    ],
    "export_default": "BIDashboard",
-   "linhas": 160,
+   "linhas": 161,
    "dominio": "pages",
    "hooks_locais": [
     "useCompletionTrend",
@@ -8317,7 +8317,7 @@
     "Duels"
    ],
    "export_default": "Duels",
-   "linhas": 119,
+   "linhas": 125,
    "dominio": "pages",
    "hooks_locais": [
     "useAcceptDuel",
@@ -8413,7 +8413,7 @@
     "Feedback"
    ],
    "export_default": "Feedback",
-   "linhas": 221,
+   "linhas": 224,
    "dominio": "pages",
    "hooks_locais": [
     "useFeedback360",
@@ -8754,7 +8754,7 @@
     "Pdi"
    ],
    "export_default": "Pdi",
-   "linhas": 779,
+   "linhas": 781,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8871,7 +8871,7 @@
     "Profile"
    ],
    "export_default": "Profile",
-   "linhas": 303,
+   "linhas": 318,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9280,7 +9280,7 @@
     "TrailDetail"
    ],
    "export_default": "TrailDetail",
-   "linhas": 618,
+   "linhas": 630,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

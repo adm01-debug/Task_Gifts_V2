@@ -7140,7 +7140,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25771,
+   "linhas": 25810,
    "itens_menu": [
     "Admin Loja",
     "Admin Quiz",
@@ -9217,7 +9217,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 227,
+   "testes": 228,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
