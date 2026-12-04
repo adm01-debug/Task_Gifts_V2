@@ -76,10 +76,21 @@ const GiveKudosForm = forwardRef<HTMLDivElement, GiveKudosFormProps>(({ onSucces
 
   return (
     <div ref={ref} className="space-y-4">
-      <div className="grid grid-cols-4 gap-2">
-        {badges.slice(0, 4).map((badge) => (
-          <button key={badge.id} onClick={() => setSelectedBadge(badge)} className={cn("p-2 rounded border text-center", selectedBadge?.id === badge.id ? "bg-primary/10 border-primary" : "border-border")}>
+      <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-44 overflow-y-auto pr-1">
+        {badges.map((badge) => (
+          <button
+            key={badge.id}
+            type="button"
+            onClick={() => setSelectedBadge(badge)}
+            title={`${badge.name} · +${badge.xp_value} XP`}
+            className={cn(
+              "p-2 rounded border text-center flex flex-col items-center gap-1",
+              selectedBadge?.id === badge.id ? "bg-primary/10 border-primary" : "border-border hover:border-primary/50",
+            )}
+          >
             <span className="text-xl">{badge.icon}</span>
+            <span className="text-[9px] leading-tight text-muted-foreground line-clamp-2">{badge.name}</span>
+            <span className="text-[9px] font-semibold text-primary">+{badge.xp_value} XP</span>
           </button>
         ))}
       </div>
