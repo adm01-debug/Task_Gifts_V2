@@ -19,7 +19,7 @@ describe("carga unica do primeiro acesso (etapa 59)", () => {
 
   it("o Suspense de rota cai no esqueleto, nao no splash de tela cheia", () => {
     const app = ler("src/App.tsx");
-    expect(app).toMatch(/<Suspense fallback=\{<AppShellSkeleton \/>\}>/);
+    expect(app).toMatch(/<Suspense\s+fallback=\{\s*<IndicadorAtrasado>\s*<AppShellSkeleton \/>/);
     expect(app).not.toMatch(/function PageLoader/);
     expect(app).not.toMatch(/Preparando sua experiência/);
   });

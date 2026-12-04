@@ -48,7 +48,7 @@ describe("Suspense por rota em src/App.tsx", () => {
 
   it("as rotas estão dentro do Suspense da raiz", () => {
     // O Suspense da raiz é o que envolve AnimatedRoutes (o outro é o da rota).
-    expect(app).toMatch(/<Suspense fallback=\{<AppShellSkeleton \/>\}>\s*<AnimatedRoutes \/>\s*<\/Suspense>/);
+    expect(app).toMatch(/<Suspense[\s\S]*?>\s*<AnimatedRoutes \/>\s*<\/Suspense>/);
   });
 
   it("nenhum componente da cromia global está dentro do Suspense", () => {

@@ -4,6 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useRBAC, type AccessCheckOptions } from "@/hooks/useRBAC";
 import { ShieldX } from "lucide-react";
 import { AppShellSkeleton } from "@/components/navigation/AppShellSkeleton";
+import { IndicadorAtrasado } from "@/components/navigation/IndicadorAtrasado";
 import { Button } from "@/components/ui/button";
 import { BackLink } from "@/components/navigation/BackLink";
 import { useParentRoute } from "@/components/navigation/GlobalBreadcrumbs";
@@ -78,8 +79,13 @@ export function ProtectedRoute({
 
   // Autenticação e RBAC compartilham o mesmo esqueleto (etapa 59): antes eram
   // dois blocos byte a byte iguais e cada um piscava um loader diferente.
+  // Sessão guardada responde em <50 ms: nada aparece antes de 150 ms (etapa 70).
   if (authLoading) {
-    return <AppShellSkeleton />;
+    return (
+      <IndicadorAtrasado>
+        <AppShellSkeleton />
+      </IndicadorAtrasado>
+    );
   }
 
   // Redirect to auth if not logged in
@@ -104,7 +110,11 @@ export function ProtectedRoute({
 
   // Mesmo quadro da checagem de auth: a carga continua sem trocar de visual.
   if (rbacLoading) {
-    return <AppShellSkeleton />;
+    return (
+      <IndicadorAtrasado>
+        <AppShellSkeleton />
+      </IndicadorAtrasado>
+    );
   }
 
   // Build access check options

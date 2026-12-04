@@ -14,7 +14,7 @@ describe("avisos que o leitor de tela precisa ouvir", () => {
     expect(esqueleto).toMatch(/role="status"/);
     expect(esqueleto).toMatch(/aria-live="polite"/);
     expect(esqueleto).toMatch(/aria-label="Carregando a página"/);
-    expect(app).toMatch(/<Suspense fallback=\{<AppShellSkeleton \/>\}/);
+    expect(app).toMatch(/<Suspense\s+fallback=\{\s*<IndicadorAtrasado>\s*<AppShellSkeleton \/>\s*<\/IndicadorAtrasado>/);
   });
 
   it("o banner de offline se anuncia sozinho", () => {

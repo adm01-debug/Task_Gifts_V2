@@ -7,6 +7,9 @@ import { cn } from "@/lib/utils";
  *
  * `aria-hidden` nas formas + texto só para leitor de tela: antes nenhum dos
  * loaders anunciava nada e a pessoa ficava no silêncio.
+ *
+ * Aparece só depois de 150 ms e fica pelo menos 400 ms (etapa 70), via
+ * `IndicadorAtrasado`.
  */
 export function AppShellSkeleton({ className, linhas = 3 }: { className?: string; linhas?: number }) {
   return (
