@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { kudosService, type KudosInsert, type KudosWithDetails } from "@/services/kudosService";
 import { useAuth } from "./useAuth";
-import { useToast } from "./use-toast";
+import { toast } from "./use-toast";
 
 export const kudosKeys = {
   all: ["kudos"] as const,
@@ -71,7 +71,6 @@ function assinaturaDeKudos(userId: string, invalidar: () => void, avisar: () => 
 }
 
 export function useRecentKudos(limit = 20) {
-  const { toast } = useToast();
   const queryClient = useQueryClient();
   const { user } = useAuth();
 
@@ -126,7 +125,6 @@ export function useKudosCount(userId: string) {
 
 export function useGiveKudos() {
   const queryClient = useQueryClient();
-  const { toast } = useToast();
 
   return useMutation({
     mutationFn: (kudos: KudosInsert) => kudosService.giveKudos(kudos),

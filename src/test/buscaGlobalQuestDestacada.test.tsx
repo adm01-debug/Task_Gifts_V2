@@ -11,7 +11,7 @@ const quests = [
 ];
 
 vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: { id: "u1" } }) }));
-vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast: vi.fn() }) }));
+vi.mock("@/hooks/use-toast", () => ({ toast: vi.fn() }));
 vi.mock("@/services/questsService", () => ({
   questsService: {
     getByCreator: () => Promise.resolve(quests),

@@ -1,9 +1,8 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { pulseSurveysService, SurveyInsert } from "@/services/pulseSurveysService";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "@/hooks/use-toast";
 
 export function usePulseSurveys() {
-  const { toast } = useToast();
   const queryClient = useQueryClient();
 
   const activeSurveysQuery = useQuery({

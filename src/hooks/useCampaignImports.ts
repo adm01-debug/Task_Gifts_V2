@@ -1,10 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { campaignImportService } from "@/services/campaignImportService";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "@/hooks/use-toast";
 
 export function useCampaignImports(campaignId: string | undefined) {
   const qc = useQueryClient();
-  const { toast } = useToast();
 
   const imports = useQuery({
     queryKey: ["campaign-imports", campaignId],

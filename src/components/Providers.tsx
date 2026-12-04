@@ -9,7 +9,6 @@ import { ThemeProvider } from "@/hooks/useTheme";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { IpAccessGuard } from "@/components/IpAccessGuard";
 import { AccessibilityProvider, MotionProvider } from "@/components/accessibility";
-import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { GlobalMessageProvider } from "@/components/GlobalMessageProvider";
 import { I18nProvider, useI18n } from "@/hooks/useI18n";
@@ -65,7 +64,6 @@ export function Providers({ children }: ProvidersProps) {
                         <TooltipProvider>
                           <I18nBridge>
                             <ThemeInjector />
-                            <Toaster />
                             <Sonner />
                             {children}
                           </I18nBridge>

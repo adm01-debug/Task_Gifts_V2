@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { showErrorToast } from "@/lib/errorMessages";
 import { notificationsService, type Notification } from "@/services/notificationsService";
 import { useAuth } from "./useAuth";
-import { useToast } from "./use-toast";
+import { toast } from "./use-toast";
 
 export const notificationKeys = {
   all: ["notifications"] as const,
@@ -15,7 +15,6 @@ export const notificationKeys = {
 
 export function useNotifications(limit = 50) {
   const { user } = useAuth();
-  const { toast } = useToast();
   const queryClient = useQueryClient();
   const [realtimeEnabled, setRealtimeEnabled] = useState(false);
 
