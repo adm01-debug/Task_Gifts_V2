@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { goalsService, GoalInsert, KeyResultInsert } from "@/services/goalsService";
-import { toast } from "@/hooks/use-toast";
+import { toast } from "@/components/ui/sonner";
 
 export function useGoals(departmentId?: string) {
   const queryClient = useQueryClient();

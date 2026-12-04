@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { moodTrackerService, MoodInsert } from "@/services/moodTrackerService";
-import { toast } from "@/hooks/use-toast";
+import { toast } from "@/components/ui/sonner";
 
 export function useMoodTracker() {
   const queryClient = useQueryClient();

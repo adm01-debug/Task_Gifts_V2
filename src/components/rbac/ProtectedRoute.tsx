@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { BackLink } from "@/components/navigation/BackLink";
 import { useParentRoute } from "@/components/navigation/GlobalBreadcrumbs";
 import { useSmartBack } from "@/hooks/useNavigationHelpers";
-import { toast } from "@/hooks/use-toast";
+import { toast } from "@/components/ui/sonner";
 import { MARCA_APP } from "@/lib/routes";
 
 const NOME_DO_PAPEL: Record<string, string> = {

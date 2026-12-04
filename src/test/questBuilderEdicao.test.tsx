@@ -34,7 +34,7 @@ vi.mock("@/hooks/useQuests", () => ({
   useUpdateQuest: () => ({ mutateAsync: mutateUpdate, isPending: false }),
 }));
 
-vi.mock("@/hooks/use-toast", () => ({
+vi.mock("@/components/ui/sonner", () => ({
   toast: vi.fn(),
 }));
 

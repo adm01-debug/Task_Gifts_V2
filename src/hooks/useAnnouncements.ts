@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { announcementsService, AnnouncementInsert } from "@/services/announcementsService";
-import { toast } from "@/hooks/use-toast";
+import { toast } from "@/components/ui/sonner";
 
 export function useAnnouncements() {
   const queryClient = useQueryClient();
