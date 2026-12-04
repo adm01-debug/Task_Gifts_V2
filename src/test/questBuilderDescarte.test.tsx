@@ -1,5 +1,5 @@
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { MemoryRouter, Routes, Route } from "react-router-dom";
+import { Routes, Route, Link, createMemoryRouter, RouterProvider } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import QuestBuilder from "@/pages/QuestBuilder";
@@ -28,20 +28,42 @@ vi.mock("@/hooks/useQuests", () => ({
 
 vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast: vi.fn() }) }));
 
+/**
+ * Data router de teste: o useBlocker da guarda so existe dentro de uma rota
+ * do router, que e como o App monta em producao. Rota unica "*", como no App:
+ * o <Routes> interno resolve os caminhos.
+ */
+function criarRouter(initialEntries: string[]) {
+  return createMemoryRouter(
+    [
+      {
+        path: "*",
+        element: (
+          <NavigationGuardProvider>
+            <AccessibilityProvider>
+              <Routes>
+                <Route path="/manager" element={<><Link to="/quest-builder">criar quest</Link><p>painel do gestor</p></>} />
+                <Route path="/quest-builder" element={<QuestBuilder />} />
+              </Routes>
+            </AccessibilityProvider>
+          </NavigationGuardProvider>
+        ),
+      },
+    ],
+    { initialEntries },
+  );
+}
+
+function montarComRouter() {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return render(<QueryClientProvider client={client}><RouterProvider router={criarRouter(["/manager"])} /></QueryClientProvider>);
+}
+
 function montar() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={client}>
-      <MemoryRouter initialEntries={["/manager", "/quest-builder"]} initialIndex={1}>
-        <NavigationGuardProvider>
-          <AccessibilityProvider>
-            <Routes>
-              <Route path="/manager" element={<p>painel do gestor</p>} />
-              <Route path="/quest-builder" element={<QuestBuilder />} />
-            </Routes>
-          </AccessibilityProvider>
-        </NavigationGuardProvider>
-      </MemoryRouter>
+      <RouterProvider router={criarRouter(["/manager", "/quest-builder"])} />
     </QueryClientProvider>,
   );
 }
@@ -95,5 +117,35 @@ describe("QuestBuilder - alteracoes nao salvas", () => {
 
     await waitFor(() => expect(mutateCreate).toHaveBeenCalledTimes(1));
     expect(await screen.findByText("painel do gestor")).toBeInTheDocument();
+  });
+
+  it("Voltar do cabecalho com alteracao pendente abre o dialogo e so sai ao Descartar", async () => {
+    montarComRouter();
+    fireEvent.click(await screen.findByRole("link", { name: "criar quest" }));
+    await screen.findByText("Monte uma trilha de aprendizado para sua equipe");
+    fireEvent.change(titulo(), { target: { value: "Quest pela metade" } });
+
+    fireEvent.click(screen.getByRole("button", { name: /voltar para painel gestor/i }));
+
+    expect(await screen.findByText("Voce tem alteracoes nao salvas")).toBeInTheDocument();
+    expect(screen.queryByText("painel do gestor")).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: /^Descartar$/i }));
+    expect(await screen.findByText("painel do gestor")).toBeInTheDocument();
+  });
+
+  it("Esc no dialogo cancela a navegacao e mantem o formulario", async () => {
+    montarComRouter();
+    fireEvent.click(await screen.findByRole("link", { name: "criar quest" }));
+    await screen.findByText("Monte uma trilha de aprendizado para sua equipe");
+    fireEvent.change(titulo(), { target: { value: "Quest pela metade" } });
+
+    fireEvent.click(screen.getByRole("button", { name: /voltar para painel gestor/i }));
+    await screen.findByText("Voce tem alteracoes nao salvas");
+    fireEvent.keyDown(screen.getByRole("alertdialog"), { key: "Escape" });
+
+    await waitFor(() => expect(screen.queryByText("Voce tem alteracoes nao salvas")).toBeNull());
+    expect(titulo().value).toBe("Quest pela metade");
+    expect(screen.queryByText("painel do gestor")).toBeNull();
   });
 });
