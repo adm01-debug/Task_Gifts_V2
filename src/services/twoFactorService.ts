@@ -25,9 +25,18 @@ class TwoFactorService {
 
   private generateBackupCodes(count: number = 8): string[] {
     const codes: string[] = [];
-    for (let i = 0; i < count; i++) {
-      const code = Math.random().toString(36).substring(2, 8).toUpperCase();
-      codes.push(code);
+    const alfabeto = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    while (codes.length < count) {
+      const bytes = new Uint8Array(10);
+      crypto.getRandomValues(bytes);
+      // Rejeicao: 320 nao e multiplo de 32, aceitar tudo enviesaria o sorteio.
+      let codigo = "";
+      for (const byte of bytes) {
+        if (byte >= 256 - (256 % alfabeto.length)) continue;
+        codigo += alfabeto[byte % alfabeto.length];
+        if (codigo.length === 8) break;
+      }
+      if (codigo.length === 8 && !codes.includes(codigo)) codes.push(codigo);
     }
     return codes;
   }
@@ -134,15 +143,29 @@ class TwoFactorService {
     return true;
   }
 
-  async verifyToken(userId: string, token: string): Promise<boolean> {
+  /**
+   * @param padraoSem2FA resultado quando a conta nao tem 2FA ativo.
+   *  - "liberar" (login por senha): sem 2FA, a senha ja basta;
+   *  - "negar" (reautenticacao, troca de senha): sem 2FA ativo o codigo
+   *    nao existe, entao aceitar qualquer coisa abriria a acao sensivel.
+   */
+  async verifyToken(
+    userId: string,
+    token: string,
+    padraoSem2FA: "liberar" | "negar" = "negar",
+  ): Promise<boolean> {
     const { data, error } = await supabase
       .from("user_two_factor")
       .select("totp_secret, backup_codes, is_enabled")
       .eq("user_id", userId)
-      .single();
+      .maybeSingle();
 
-    if (error || !data?.is_enabled) {
-      return true; // 2FA not enabled, allow access
+    if (error) {
+      logger.apiError("verifyToken", error, "twoFactorService");
+      return false;
+    }
+    if (!data || !data.is_enabled) {
+      return padraoSem2FA === "liberar";
     }
 
     // Check if it's a backup code

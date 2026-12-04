@@ -103,6 +103,9 @@ export default function DailyQuiz() {
       onSuccess: () => {
         toast.success("Pontuação salva no ranking!");
       },
+      onError: () => {
+        toast.error("Não foi possível salvar sua pontuação. Tente de novo em instantes.");
+      },
     });
   };
 
@@ -115,6 +118,9 @@ export default function DailyQuiz() {
     }, {
       onSuccess: () => {
         toast.success("Pontuação salva no ranking!");
+      },
+      onError: () => {
+        toast.error("Não foi possível salvar sua pontuação. Tente de novo em instantes.");
       },
     });
   };

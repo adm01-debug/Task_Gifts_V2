@@ -123,12 +123,18 @@
   }
 }
 
-/* Keyboard navigation indicator */
-body.keyboard-navigation *:focus {
-  outline: 2px solid hsl(var(--primary));
-  outline-offset: 2px;
-}
-
-body:not(.keyboard-navigation) *:focus {
-  outline: none;
+/*
+ * Keyboard navigation indicator.
+ * A classe `keyboard-navigation` nunca é aplicada em runtime (a marcacao vem do
+ * `.focus-visible-enabled`, acima), então a regra negativa so servia para apagar
+ * o `outline: 2px solid transparent` que o Tailwind gera a partir de
+ * `outline-none` -- e esse contorno transparente é o que o modo de cores
+ * forcadas do Windows usa para desenhar o foco. Removida: o indicador visível
+ * continua vindo do `:focus-visible`.
+ */
+@media (forced-colors: active) {
+  *:focus-visible {
+    outline: 2px solid CanvasText !important;
+    outline-offset: 2px !important;
+  }
 }
