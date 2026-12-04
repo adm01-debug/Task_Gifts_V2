@@ -1,4 +1,4 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   shopService,
   type RewardCategory,
@@ -88,6 +88,7 @@ export function useAdminPurchases() {
   return useQuery({
     queryKey: shopKeys.adminPurchases(),
     queryFn: () => shopService.getAllPurchasesAdmin(),
+    placeholderData: keepPreviousData,
     staleTime: 30000,
   });
 }
