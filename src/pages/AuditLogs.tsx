@@ -120,19 +120,13 @@ export default function AuditLogs() {
   }, [setSelectedAction, setSelectedUserId, setSearchQuery, setStartDate, setEndDate]);
 
   return (
-    <PageShell title="Logs de Auditoria" backFallback="/admin">
+    <PageShell
+      title="Logs de Auditoria"
+      subtitle="Histórico completo de ações do sistema"
+      icon={<Settings className="h-6 w-6" />}
+      backFallback="/admin"
+    >
       <div className="max-w-7xl mx-auto space-y-6 p-4 md:p-6 lg:p-8 pb-24">
-        <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-primary/10">
-              <Settings className="h-6 w-6 text-primary" />
-            </div>
-            <div>
-              <h1 className="text-3xl font-bold">Logs de Auditoria</h1>
-              <p className="text-muted-foreground">Histórico completo de ações do sistema</p>
-            </div>
-          </div>
-        </header>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[

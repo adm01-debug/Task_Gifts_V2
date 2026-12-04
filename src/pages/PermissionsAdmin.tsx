@@ -44,19 +44,13 @@ export default function PermissionsAdmin() {
   });
 
    return (
-     <PageShell title="Gestão de Permissões" backFallback="/admin">
+     <PageShell
+       title="Gestão de Permissões"
+       subtitle="Controle de acesso e roles do sistema"
+       icon={<Shield className="h-6 w-6" />}
+       backFallback="/admin"
+     >
        <div className="max-w-7xl mx-auto space-y-6 p-4 md:p-6 lg:p-8 pb-24">
-         <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
-           <div className="flex items-center gap-3">
-             <div className="p-2 rounded-xl bg-primary/10">
-               <Shield className="h-6 w-6 text-primary" />
-             </div>
-             <div>
-               <h1 className="text-3xl font-bold">Gestão de Permissões</h1>
-               <p className="text-muted-foreground">Controle de acesso e roles do sistema</p>
-             </div>
-           </div>
-         </header>
 
         {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">

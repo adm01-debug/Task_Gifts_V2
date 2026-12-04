@@ -212,19 +212,15 @@ function AdminTelemetriaContent() {
   };
 
    return (
-     <PageShell title="Telemetria de Queries" backFallback="/admin">
+     <PageShell
+       title="Telemetria de Queries"
+       subtitle="Monitoramento de performance do banco externo"
+       icon={<Activity className="h-6 w-6" />}
+       backFallback="/admin"
+     >
        <PageWrapper pageName="Telemetria de Queries">
          <div className="max-w-7xl mx-auto space-y-6 p-4 md:p-6 lg:p-8 pb-24">
            <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
-             <div className="flex items-center gap-3">
-               <div className="p-2 rounded-xl bg-primary/10">
-                 <Activity className="h-6 w-6 text-primary" />
-               </div>
-               <div>
-                 <h1 className="text-3xl font-bold">Telemetria de Queries</h1>
-                 <p className="text-muted-foreground">Monitoramento de performance do banco externo</p>
-               </div>
-             </div>
              <div className="flex items-center gap-2">
                <Button variant="outline" size="sm" onClick={() => exportTelemetryCSV(rows)} disabled={rows.length === 0}>
                  <Download className="h-3.5 w-3.5 mr-1.5" />

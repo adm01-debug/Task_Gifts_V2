@@ -107,21 +107,19 @@ export default function RealTimeAnalytics() {
   const seo = useSEO();
 
    return (
-     <PageShell title="Analytics em Tempo Real" backFallback="/admin">
+     <PageShell
+       title="Analytics em Tempo Real"
+       subtitle="Monitoramento de atividade do sistema"
+       icon={<BarChart3 className="h-6 w-6" />}
+       backFallback="/admin"
+     >
        <PageWrapper pageName="Analytics em Tempo Real">
          <SEOHead {...seo} />
          <div className="max-w-7xl mx-auto space-y-6 p-4 md:p-6 lg:p-8 pb-24">
            <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
              <div className="flex items-center gap-3">
-               <div className="p-2 rounded-xl bg-primary/10">
-                 <BarChart3 className="h-6 w-6 text-primary" />
-               </div>
                <div>
-                 <div className="flex items-center gap-2">
-                   <h1 className="text-3xl font-bold">Analytics em Tempo Real</h1>
-                   {isLive && <Badge variant="outline" className="bg-success/10 text-success border-success/30 animate-pulse"><Radio className="w-3 h-3 mr-1" />AO VIVO</Badge>}
-                 </div>
-                 <p className="text-muted-foreground">Monitoramento de atividade do sistema</p>
+                 {isLive && <Badge variant="outline" className="bg-success/10 text-success border-success/30 animate-pulse mb-1"><Radio className="w-3 h-3 mr-1" />AO VIVO</Badge>}
                </div>
              </div>
              <div className="flex items-center gap-3">

@@ -112,7 +112,7 @@ export const PageShell = memo(function PageShell({
                           {icon}
                         </div>
                       )}
-                      <h1 className="text-3xl md:text-5xl font-black tracking-tight text-foreground leading-none drop-shadow-sm">
+                      <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground leading-tight">
                         {title}
                       </h1>
                     </div>
