@@ -1,13 +1,17 @@
+import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { badgeVariants } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { UserCog, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 import { rbacService } from "@/services/rbacService";
 import type { AppRole } from "@/hooks/useRBAC";
+import { useAuth } from "@/hooks/useAuth";
 import { useFuseSearch, SEARCH_PRESETS } from "@/hooks/useFuseSearch";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { showUndoToast } from "@/components/UndoToast";
 
 interface UserWithRoles {
   id: string;
@@ -18,6 +22,8 @@ interface UserWithRoles {
 
 export function UserRolesTab({ searchTerm }: { searchTerm: string }) {
   const queryClient = useQueryClient();
+  const { user: usuarioAtual } = useAuth();
+  const [remocaoPendente, setRemocaoPendente] = useState<{ userId: string; role: AppRole; nome: string } | null>(null);
 
   const { data: users = [], isLoading: usersLoading } = useQuery<UserWithRoles[]>({
     queryKey: ["rbac-users-with-roles"],
@@ -32,12 +38,45 @@ export function UserRolesTab({ searchTerm }: { searchTerm: string }) {
 
   const removeMutation = useMutation({
     mutationFn: ({ userId, role }: { userId: string; role: AppRole }) => rbacService.removeRoleFromUser(userId, role),
-    onSuccess: () => { queryClient.invalidateQueries({ queryKey: ["rbac-users-with-roles"] }); toast.success("Role removida!"); },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["rbac-users-with-roles"] }),
     onError: () => toast.error("Erro ao remover role"),
   });
 
   const searchResults = useFuseSearch(users, ['display_name', 'email'], searchTerm, { ...SEARCH_PRESETS.loose, limit: 50 });
   const filteredUsers = searchResults.map(r => r.item);
+  const admins = users.filter((u) => u.user_roles?.some((r) => r.role === "admin"));
+
+  // Papel e acesso: remover sem rede de seguranca deixava o admin sem acesso
+  // proprio (ou o sistema sem nenhum admin) por um clique errado no chip.
+  const pedirRemocao = (user: UserWithRoles, role: AppRole) => {
+    const nome = user.display_name ?? "usuário sem nome";
+    if (user.id === usuarioAtual?.id) {
+      toast.error(`Você não pode remover o seu próprio papel ${role}. Peça a outro admin.`);
+      return;
+    }
+    if (role === "admin" && admins.length <= 1) {
+      toast.error("Este é o único admin. Promova outra pessoa antes de remover.");
+      return;
+    }
+    if (role === "admin") {
+      setRemocaoPendente({ userId: user.id, role, nome });
+      return;
+    }
+    confirmarRemocao(user.id, role, nome);
+  };
+
+  const confirmarRemocao = (userId: string, role: AppRole, nome: string) => {
+    const vars = { userId, role };
+    removeMutation.mutate(vars, {
+      onSuccess: () => {
+        showUndoToast({
+          message: `Papel ${role} removido de ${nome}`,
+          onUndo: async () => { await assignMutation.mutateAsync(vars); },
+        });
+        if (role === "admin") toast.warning(`${nome} não é mais admin.`);
+      },
+    });
+  };
 
   if (usersLoading) {
     return <div className="flex items-center justify-center py-12"><Loader2 className="h-8 w-8 animate-spin text-muted-foreground" /></div>;
@@ -63,9 +102,17 @@ export function UserRolesTab({ searchTerm }: { searchTerm: string }) {
                   <TableCell>
                     <div className="flex flex-wrap gap-1">
                       {userRoles.length > 0 ? userRoles.map((role: string) => (
-                        <Badge key={role} variant={role === "admin" ? "default" : "secondary"} className="cursor-pointer" onClick={() => removeMutation.mutate({ userId: user.id, role: role as AppRole })}>
+                        <button
+                          key={role}
+                          type="button"
+                          className={badgeVariants({ variant: role === "admin" ? "default" : "secondary" })}
+                          aria-label={`Remover papel ${role} de ${user.display_name || user.email || "usuário sem nome"}`}
+                          title={`Remover papel ${role}`}
+                          disabled={removeMutation.isPending}
+                          onClick={() => pedirRemocao(user, role as AppRole)}
+                        >
                           {role}<X className="h-3 w-3 ml-1" />
-                        </Badge>
+                        </button>
                       )) : <span className="text-xs text-muted-foreground">Sem roles</span>}
                     </div>
                   </TableCell>
@@ -85,6 +132,18 @@ export function UserRolesTab({ searchTerm }: { searchTerm: string }) {
           </TableBody>
         </Table>
       </CardContent>
+      <ConfirmDialog
+        open={remocaoPendente !== null}
+        onOpenChange={(aberto) => { if (!aberto) setRemocaoPendente(null); }}
+        variant="danger"
+        title="Remover papel admin"
+        description={remocaoPendente ? `${remocaoPendente.nome} perde acesso total ao painel administrativo. Você pode desfazer em alguns segundos.` : ""}
+        confirmText="Remover admin"
+        onConfirm={() => {
+          if (remocaoPendente) confirmarRemocao(remocaoPendente.userId, remocaoPendente.role, remocaoPendente.nome);
+          setRemocaoPendente(null);
+        }}
+      />
     </Card>
   );
 }
