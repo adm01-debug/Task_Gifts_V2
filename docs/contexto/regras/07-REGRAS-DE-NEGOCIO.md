@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9f85f7bb36` · branch `main` · 2026-12-04 04:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3223fcbdfc` · branch `main` · 2026-12-04 04:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3735,7 +3735,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2408 testes em 206 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2417 testes em 208 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3882,6 +3882,7 @@ _nenhum item encontrado_
 | `src/test/rpcAccess.test.ts` | 6 | anon deve receber 42501 ao chamar ${fn} · anon deve receber erro ao chamar get_leaderboard_api · anon deve receber erro ao chamar get_user_stats_api · anon deve receber erro ao chamar get_2fa_status de outro usuário … |
 | `src/test/savedFiltersService.test.ts` | 6 | savedFiltersService · salva usando o usuario da sessao e conflito unico por usuario+entidade+nome · recusa salvar sem sessao · ao tornar padrao, faz uma unica escrita — o gatilho do banco desmarca o anterior … |
 | `src/test/swipeNavigationOverlay.test.tsx` | 6 | gesto de voltar · volta quando o deslize comeca na borda e nao ha overlay · ignora o gesto com um dialogo modal aberto · ignora o gesto dentro de area marcada para rolagem horizontal … |
+| `src/test/voltarComDestino.test.tsx` | 6 | Voltar com destino · nomeia o pai em /loja/admin · nomeia o pai em /quest-builder · respeita o destino explicito da pagina mantendo o nome … |
 | `src/tests/unit/gestor.test.ts` | 6 | risco da equipe no dashboard do gestor · acesso hoje nao vira risco alto, mesmo com streak zerado e updated_at antigo · sem data de acesso cai em risco medio, nao alto · mais de 7 dias sem acessar e risco alto … |
 | `src/test/appAriaPwa.test.ts` | 5 | avisos que o leitor de tela precisa ouvir · a tela de carregamento de rota tem role e aria-live · o banner de offline se anuncia sozinho · instalação do PWA e aviso de rede no desktop … |
 | `src/test/auctionNotifications.simulation.test.ts` | 5 | notificações de apuração de leilão · não notifica ninguém quando não há lances · avisa o vencedor de item esgotado em vez de vitória · respeita a preferência desligada sem suprimir o estorno … |
@@ -3937,6 +3938,7 @@ _nenhum item encontrado_
 | `src/test/rotasRegistradas.test.ts` | 3 | rotas referenciadas no código · todo link/navigate literal aponta para uma rota registrada em App.tsx · as chaves do mapa de SEO são rotas registradas |
 | `src/test/trocaConta.test.tsx` | 3 | AuthProvider: troca de conta limpa o cache · sair e entrar com outra conta nao deixa saldo nem historico do anterior · renovacao de token da mesma conta mantem o cache |
 | `src/test/useFuseSearchIndice.test.tsx` | 3 | índice do Fuse · não é reconstruído quando o chamador recria keys/options iguais · reconstrói quando as chaves de busca mudam de verdade |
+| `src/test/voltarMobileRespeitaDestino.test.tsx` | 3 | Voltar no cabecalho do celular · usa o destino declarado pela pagina · nao mostra a seta numa aba principal |
 | `src/tests/unit/checkins.test.ts` | 3 | checkinsService · toggleActionItem · should flip completed status of the correct action item |
 | `src/tests/unit/kudos.test.ts` | 3 | kudosService · giveKudos · should award XP to recipient and register combo action |
 | `src/tests/unit/logger.test.ts` | 3 | LoggingService · should store logs and keep them under max limit · should format message with context correctly |

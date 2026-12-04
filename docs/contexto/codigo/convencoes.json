@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (201)",
+   "co-localizado (*.test) (203)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(navegacao): Voltar do cabecalho mobile respeita o destino da pagina (etapa 12) (#333)",
+   "feat(navegacao): botao Voltar nomeia o destino hierarquico (etapa 11) (#332)",
    "fix(navegacao): gesto de voltar ignorado com overlay aberto ou rolagem lateral (etapa 10) (#331)",
    "fix(loja): insert/update de promocao tipados com as colunas reais da tabela (#334)",
-   "fix(quests): Editar Quest atualiza a quest existente em vez de duplicar (etapa 8) (#329)",
-   "feat(ux): cabecalho compacto no celular e motivo do bloqueio legivel no card (etapas 6 e 7) (#328)",
-   "feat(ux): contraste AA, confirmacao no RBAC, limpeza na troca de conta e Voltar fecha overlay (etapas 2 a 5) (#327)"
+   "fix(quests): Editar Quest atualiza a quest existente em vez de duplicar (etapa 8) (#329)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

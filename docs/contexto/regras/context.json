@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9f85f7bb36082235ba178c664e656db3f4fffbab",
+  "sha": "3223fcbdfcf518f0547adeb82c25cea7185ed320",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 04:38 UTC",
-  "files_total": 1722,
-  "code_files": 1606,
-  "code_lines": 293092
+  "generated_at": "2026-12-04 04:51 UTC",
+  "files_total": 1724,
+  "code_files": 1608,
+  "code_lines": 293233
  },
  "version": "1.3.2",
- "facts_hash": "b0b227b88a62e169",
+ "facts_hash": "7f978745e8944bf1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,7 +202,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 631,
-   ".tsx": 601,
+   ".tsx": 603,
    ".sql": 340,
    ".mjs": 25,
    ".py": 5,
@@ -48643,7 +48643,7 @@
      "add_coins",
      "add_xp"
     ],
-    "deps_count": 51
+    "deps_count": 52
    },
    {
     "path": "",
@@ -48778,7 +48778,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 169
+    "deps_count": 170
    },
    {
     "path": "",
@@ -48793,7 +48793,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 41
+    "deps_count": 42
    },
    {
     "path": "",
@@ -48823,7 +48823,7 @@
      "rotate_external_api_secret",
      "set_external_api_key_active"
     ],
-    "deps_count": 34
+    "deps_count": 35
    },
    {
     "path": "",
@@ -48888,7 +48888,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 51
+    "deps_count": 52
    },
    {
     "path": "",
@@ -48915,7 +48915,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 53
+    "deps_count": 54
    },
    {
     "path": "",
@@ -48940,7 +48940,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 55
+    "deps_count": 56
    },
    {
     "path": "",
@@ -48983,7 +48983,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 40
+    "deps_count": 41
    },
    {
     "path": "",
@@ -48999,7 +48999,7 @@
      "get_or_create_bingo_card",
      "sync_bingo_card"
     ],
-    "deps_count": 35
+    "deps_count": 36
    },
    {
     "path": "",
@@ -49028,7 +49028,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 42
+    "deps_count": 43
    },
    {
     "path": "",
@@ -49055,7 +49055,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 50
+    "deps_count": 51
    },
    {
     "path": "",
@@ -49080,7 +49080,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 67
+    "deps_count": 68
    },
    {
     "path": "",
@@ -49200,7 +49200,7 @@
      "propose_card_trade",
      "respond_card_trade"
     ],
-    "deps_count": 45
+    "deps_count": 46
    },
    {
     "path": "",
@@ -49416,7 +49416,7 @@
      "get_wager_leaderboard",
      "submit_daily_wager"
     ],
-    "deps_count": 38
+    "deps_count": 39
    },
    {
     "path": "",
@@ -49447,7 +49447,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 51
+    "deps_count": 52
    },
    {
     "path": "",
@@ -49473,7 +49473,7 @@
      "settle_department_war",
      "sync_department_war_headcount"
     ],
-    "deps_count": 52
+    "deps_count": 53
    },
    {
     "path": "",
@@ -49486,7 +49486,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 47
+    "deps_count": 48
    },
    {
     "path": "",
@@ -49507,7 +49507,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 38
+    "deps_count": 39
    },
    {
     "path": "",
@@ -49529,7 +49529,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 35
+    "deps_count": 36
    },
    {
     "path": "",
@@ -49568,7 +49568,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 56
+    "deps_count": 57
    },
    {
     "path": "",
@@ -49593,7 +49593,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 43
+    "deps_count": 44
    },
    {
     "path": "",
@@ -49655,7 +49655,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 197
+    "deps_count": 198
    },
    {
     "path": "",
@@ -49669,7 +49669,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 42
+    "deps_count": 43
    },
    {
     "path": "",
@@ -49712,7 +49712,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 65
+    "deps_count": 66
    },
    {
     "path": "",
@@ -49729,7 +49729,7 @@
      "finish_lightning_round",
      "start_lightning_round"
     ],
-    "deps_count": 35
+    "deps_count": 36
    },
    {
     "path": "",
@@ -49753,7 +49753,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 56
+    "deps_count": 57
    },
    {
     "path": "",
@@ -49780,7 +49780,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 55
+    "deps_count": 56
    },
    {
     "path": "",
@@ -49847,7 +49847,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "",
@@ -49866,7 +49866,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 39
+    "deps_count": 40
    },
    {
     "path": "",
@@ -49888,7 +49888,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 40
+    "deps_count": 41
    },
    {
     "path": "",
@@ -49919,7 +49919,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 54
+    "deps_count": 55
    },
    {
     "path": "",
@@ -50014,7 +50014,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 51
+    "deps_count": 52
    },
    {
     "path": "",
@@ -50029,7 +50029,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 41
+    "deps_count": 42
    },
    {
     "path": "",
@@ -50105,7 +50105,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 86
+    "deps_count": 87
    },
    {
     "path": "",
@@ -50145,7 +50145,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -50215,7 +50215,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 130
+    "deps_count": 131
    },
    {
     "path": "",
@@ -50254,7 +50254,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 52
+    "deps_count": 53
    },
    {
     "path": "",
@@ -50307,7 +50307,7 @@
      "quiz_fifty_fifty",
      "verify_certificate"
     ],
-    "deps_count": 64
+    "deps_count": 65
    },
    {
     "path": "",
@@ -50327,7 +50327,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 48
+    "deps_count": 49
    },
    {
     "path": "",
@@ -50351,7 +50351,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 50
+    "deps_count": 51
    },
    {
     "path": "",
@@ -50487,7 +50487,7 @@
      "grant_scratch_card",
      "reveal_scratch_card"
     ],
-    "deps_count": 35
+    "deps_count": 36
    },
    {
     "path": "",
@@ -50514,7 +50514,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 37
+    "deps_count": 38
    },
    {
     "path": "",
@@ -50589,7 +50589,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 37
+    "deps_count": 38
    },
    {
     "path": "",
@@ -50610,7 +50610,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 47
+    "deps_count": 48
    },
    {
     "path": "",
@@ -50639,7 +50639,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 53
+    "deps_count": 54
    },
    {
     "path": "",
@@ -50662,7 +50662,7 @@
      "purchase_shop_reward",
      "review_purchase"
     ],
-    "deps_count": 52
+    "deps_count": 53
    },
    {
     "path": "",
@@ -50676,7 +50676,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 45
+    "deps_count": 46
    },
    {
     "path": "",
@@ -50709,7 +50709,7 @@
      "report_tournament_match",
      "start_tournament"
     ],
-    "deps_count": 38
+    "deps_count": 39
    },
    {
     "path": "",
@@ -50753,7 +50753,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 60
+    "deps_count": 61
    },
    {
     "path": "",
@@ -50777,7 +50777,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 60
+    "deps_count": 61
    },
    {
     "path": "",
@@ -51501,6 +51501,13 @@
     "guard": "",
     "roles": [],
     "file": "src/App.tsx"
+   },
+   {
+    "path": "*",
+    "component": "PageShell",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/voltarMobileRespeitaDestino.test.tsx"
    },
    {
     "path": "/",
@@ -52403,6 +52410,10 @@
    {
     "name": "useHapticClick",
     "file": "src/components/mobile/HapticWrapper.tsx"
+   },
+   {
+    "name": "useParentRoute",
+    "file": "src/components/navigation/GlobalBreadcrumbs.tsx"
    },
    {
     "name": "useCurrentRoute",
@@ -55124,7 +55135,7 @@
   {
    "module": "src/components",
    "files": 474,
-   "lines": 81791,
+   "lines": 81816,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56281,8 +56292,8 @@
   },
   {
    "module": "src/test",
-   "files": 178,
-   "lines": 28107,
+   "files": 180,
+   "lines": 28223,
    "tables": [
     "kudos",
     "profiles"
@@ -96463,6 +96474,42 @@
    {
     "file": "src/test/validationLibraryContracts.test.ts",
     "name": "XLSX preserva fórmulas/rich text e rejeita erros/booleanos como crédito"
+   },
+   {
+    "file": "src/test/voltarComDestino.test.tsx",
+    "name": "Voltar com destino"
+   },
+   {
+    "file": "src/test/voltarComDestino.test.tsx",
+    "name": "nomeia o pai em /loja/admin"
+   },
+   {
+    "file": "src/test/voltarComDestino.test.tsx",
+    "name": "nomeia o pai em /quest-builder"
+   },
+   {
+    "file": "src/test/voltarComDestino.test.tsx",
+    "name": "respeita o destino explicito da pagina mantendo o nome"
+   },
+   {
+    "file": "src/test/voltarComDestino.test.tsx",
+    "name": "nomeia o nivel anterior em rota dinamica"
+   },
+   {
+    "file": "src/test/voltarComDestino.test.tsx",
+    "name": "nao aparece na pagina inicial"
+   },
+   {
+    "file": "src/test/voltarMobileRespeitaDestino.test.tsx",
+    "name": "Voltar no cabecalho do celular"
+   },
+   {
+    "file": "src/test/voltarMobileRespeitaDestino.test.tsx",
+    "name": "usa o destino declarado pela pagina"
+   },
+   {
+    "file": "src/test/voltarMobileRespeitaDestino.test.tsx",
+    "name": "nao mostra a seta numa aba principal"
    },
    {
     "file": "src/test/wagerAuthoring.test.ts",
@@ -137504,8 +137551,9 @@
   },
   "src/components/mobile/MobileBottomNav.tsx": {
    "path": "src/components/mobile/MobileBottomNav.tsx",
-   "lines": 286,
+   "lines": 287,
    "exports": [
+    "const mainNavItems",
     "const MobileBottomNav"
    ],
    "status_values": [
@@ -137673,19 +137721,21 @@
   },
   "src/components/navigation/DesktopBackButton.tsx": {
    "path": "src/components/navigation/DesktopBackButton.tsx",
-   "lines": 61,
+   "lines": 68,
    "exports": [
     "const DesktopBackButton"
    ]
   },
   "src/components/navigation/GlobalBreadcrumbs.tsx": {
    "path": "src/components/navigation/GlobalBreadcrumbs.tsx",
-   "lines": 283,
+   "lines": 300,
    "exports": [
+    "function useParentRoute",
     "function GlobalBreadcrumbs",
     "function useCurrentRoute"
    ],
    "hooks": [
+    "useParentRoute",
     "useCurrentRoute"
    ]
   },
@@ -163171,6 +163221,37 @@
     "XLSX preserva fórmulas/rich text e rejeita erros/booleanos como crédito"
    ]
   },
+  "src/test/voltarComDestino.test.tsx": {
+   "path": "src/test/voltarComDestino.test.tsx",
+   "lines": 52,
+   "is_test": true,
+   "tests": [
+    "Voltar com destino",
+    "nomeia o pai em /loja/admin",
+    "nomeia o pai em /quest-builder",
+    "respeita o destino explicito da pagina mantendo o nome",
+    "nomeia o nivel anterior em rota dinamica",
+    "nao aparece na pagina inicial"
+   ]
+  },
+  "src/test/voltarMobileRespeitaDestino.test.tsx": {
+   "path": "src/test/voltarMobileRespeitaDestino.test.tsx",
+   "lines": 64,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "*",
+     "component": "PageShell",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "Voltar no cabecalho do celular",
+    "usa o destino declarado pela pagina",
+    "nao mostra a seta numa aba principal"
+   ]
+  },
   "src/test/wagerAuthoring.test.ts": {
    "path": "src/test/wagerAuthoring.test.ts",
    "lines": 121,
@@ -169084,10 +169165,33 @@
   }
  },
  "git": {
-  "sha": "9f85f7bb36082235ba178c664e656db3f4fffbab",
+  "sha": "3223fcbdfcf518f0547adeb82c25cea7185ed320",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "3223fcb",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(navegacao): Voltar do cabecalho mobile respeita o destino da pagina (etapa 12) (#333)",
+    "files": [
+     "src/components/MobileHeader.tsx",
+     "src/components/mobile/MobileBottomNav.tsx",
+     "src/components/navigation/PageShell.tsx",
+     "src/test/voltarMobileRespeitaDestino.test.tsx"
+    ]
+   },
+   {
+    "sha": "6ee5cb8",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(navegacao): botao Voltar nomeia o destino hierarquico (etapa 11) (#332)",
+    "files": [
+     "src/components/navigation/DesktopBackButton.tsx",
+     "src/components/navigation/GlobalBreadcrumbs.tsx",
+     "src/test/voltarComDestino.test.tsx"
+    ]
+   },
    {
     "sha": "9f85f7b",
     "date": "2026-12-04",
@@ -169467,25 +169571,6 @@
      "src/main.tsx",
      "src/test/sentryTokenReset.test.ts"
     ]
-   },
-   {
-    "sha": "6a6cece",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(app): Suspense so em volta das rotas, nao da cromia global (#302)",
-    "files": [
-     "src/App.tsx",
-     "src/test/suspensePorRota.test.ts"
-    ]
-   },
-   {
-    "sha": "6ecfc06",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(automacao): registrar scripts/db-tests/rodar.sh no doctor (#304)",
-    "files": [
-     "scripts/automation.config.json"
-    ]
    }
   ],
   "hot_files": [
@@ -169510,12 +169595,20 @@
     3
    ],
    [
-    "src/App.tsx",
+    "src/pages/Auth.tsx",
     3
    ],
    [
-    "src/pages/Auth.tsx",
-    3
+    "src/components/MobileHeader.tsx",
+    2
+   ],
+   [
+    "src/components/mobile/MobileBottomNav.tsx",
+    2
+   ],
+   [
+    "src/components/navigation/PageShell.tsx",
+    2
    ],
    [
     "src/components/lms/ModuleViewer.tsx",
@@ -169542,6 +169635,10 @@
     2
    ],
    [
+    "src/App.tsx",
+    2
+   ],
+   [
     "src/services/quizService.ts",
     2
    ],
@@ -169555,18 +169652,6 @@
    ],
    [
     "src/pages/ManagerDashboard.tsx",
-    2
-   ],
-   [
-    "src/services/questsService.ts",
-    2
-   ],
-   [
-    "src/components/LeagueCard.tsx",
-    2
-   ],
-   [
-    "src/services/attendanceService.ts",
     2
    ]
   ]

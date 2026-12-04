@@ -104,6 +104,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useENPSResponses",
     "useENPSSurvey",
     "useENPSSurveyStats",
@@ -149,6 +150,7 @@
     "useOnboardingTour",
     "useOrganization",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "usePotentialOpponents",
     "useProfile",
@@ -334,6 +336,7 @@
     "useOnboardingTour",
     "useOrganization",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "usePotentialOpponents",
     "useProfile",
@@ -514,7 +517,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 218
+   "arquivos_puxados": 219
   },
   {
    "protegida": false,
@@ -650,6 +653,7 @@
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
+    "useDragControls",
     "useENPSResponses",
     "useENPSSurvey",
     "useENPSSurveyStats",
@@ -689,6 +693,7 @@
     "useOverlayHistory",
     "usePDIAlertCounts",
     "usePDIAlerts",
+    "useParentRoute",
     "usePasswordResetRealtime",
     "usePenaltyRules",
     "usePerformanceTrack",
@@ -875,6 +880,7 @@
     "useOverlayHistory",
     "usePDIAlertCounts",
     "usePDIAlerts",
+    "useParentRoute",
     "usePasswordResetRealtime",
     "usePenaltyRules",
     "usePerformanceTrack",
@@ -1068,7 +1074,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 186
+   "arquivos_puxados": 187
   },
   {
    "protegida": true,
@@ -1118,6 +1124,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -1136,6 +1143,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -1215,6 +1223,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -1306,7 +1315,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 84
+   "arquivos_puxados": 85
   },
   {
    "protegida": true,
@@ -1361,6 +1370,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -1381,6 +1391,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "usePermissions",
     "useProfile",
     "useProfiles",
@@ -1471,6 +1482,7 @@
     "useMyDemographicValues",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "usePermissions",
     "useProfile",
     "useProfiles",
@@ -1570,7 +1582,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 87
+   "arquivos_puxados": 88
   },
   {
    "protegida": true,
@@ -1796,6 +1808,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -1814,6 +1827,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "usePermissions",
     "useProfile",
     "useProfiles",
@@ -1894,6 +1908,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "usePermissions",
     "useProfile",
     "useProfiles",
@@ -1985,7 +2000,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 83
+   "arquivos_puxados": 84
   },
   {
    "protegida": true,
@@ -2265,6 +2280,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -2284,6 +2300,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "useProfile",
     "useProfiles",
@@ -2367,6 +2384,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "useProfile",
     "useProfiles",
@@ -2460,7 +2478,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 87
+   "arquivos_puxados": 88
   },
   {
    "protegida": true,
@@ -2685,6 +2703,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -2705,6 +2724,7 @@
     "useOpenCardPack",
     "useOverlayHistory",
     "useOwnedCards",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -2792,6 +2812,7 @@
     "useOpenCardPack",
     "useOverlayHistory",
     "useOwnedCards",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -2888,7 +2909,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 88
+   "arquivos_puxados": 89
   },
   {
    "protegida": true,
@@ -2942,6 +2963,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -2960,6 +2982,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "useProfile",
     "useProfiles",
@@ -3047,6 +3070,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "useProfile",
     "useProfiles",
@@ -3141,7 +3165,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 87
+   "arquivos_puxados": 88
   },
   {
    "protegida": true,
@@ -3216,6 +3240,7 @@
     "useNetworkPendingIndicator",
     "useNetworkStatus",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "useProfile",
     "useProfiles",
@@ -3309,6 +3334,7 @@
     "useNetworkPendingIndicator",
     "useNetworkStatus",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "useProfile",
     "useProfiles",
@@ -3462,6 +3488,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -3480,6 +3507,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -3568,6 +3596,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -3659,7 +3688,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 90
+   "arquivos_puxados": 91
   },
   {
    "protegida": true,
@@ -3744,6 +3773,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEngagementMetrics",
     "useEnrollInTrail",
@@ -3765,6 +3795,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -3857,6 +3888,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -3953,7 +3985,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 90
+   "arquivos_puxados": 91
   },
   {
    "protegida": true,
@@ -4005,6 +4037,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -4023,6 +4056,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -4105,6 +4139,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -4197,7 +4232,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 81
+   "arquivos_puxados": 82
   },
   {
    "protegida": true,
@@ -4757,6 +4792,7 @@
     "useOneOnOnePreparation",
     "useOneOnOnePreparationManual",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -4848,6 +4884,7 @@
     "useOneOnOnePreparation",
     "useOneOnOnePreparationManual",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -5001,6 +5038,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useExpireBossBattle",
@@ -5022,6 +5060,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -5115,6 +5154,7 @@
     "useMyBossDamage",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -5217,7 +5257,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 109
+   "arquivos_puxados": 110
   },
   {
    "protegida": true,
@@ -5300,6 +5340,7 @@
     "useNetworkPendingIndicator",
     "useNetworkStatus",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "usePillarScores",
     "useProfile",
@@ -5406,6 +5447,7 @@
     "useNetworkPendingIndicator",
     "useNetworkStatus",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "usePillarScores",
     "useProfile",
@@ -5605,6 +5647,7 @@
     "useNetworkPendingIndicator",
     "useNetworkStatus",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "usePillarScores",
     "useProfile",
@@ -5711,6 +5754,7 @@
     "useNetworkPendingIndicator",
     "useNetworkStatus",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "usePillarScores",
     "useProfile",
@@ -5881,6 +5925,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -5899,6 +5944,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "useProfile",
     "useProfiles",
@@ -5987,6 +6033,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "useProfile",
     "useProfiles",
@@ -6087,7 +6134,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 91
+   "arquivos_puxados": 92
   },
   {
    "protegida": true,
@@ -6145,6 +6192,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -6163,6 +6211,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "usePotentialOpponents",
     "useProfile",
@@ -6255,6 +6304,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "usePotentialOpponents",
     "useProfile",
@@ -6349,7 +6399,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 90
+   "arquivos_puxados": 91
   },
   {
    "protegida": true,
@@ -6427,6 +6477,7 @@
     "useNetworkPendingIndicator",
     "useNetworkStatus",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -6521,6 +6572,7 @@
     "useNetworkPendingIndicator",
     "useNetworkStatus",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -6719,6 +6771,7 @@
     "useNetworkPendingIndicator",
     "useNetworkStatus",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -6817,6 +6870,7 @@
     "useNetworkPendingIndicator",
     "useNetworkStatus",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -7002,6 +7056,7 @@
     "useNr1RiskMatrix",
     "useNr1Summary",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -7092,6 +7147,7 @@
     "useNr1RiskMatrix",
     "useNr1Summary",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -7278,6 +7334,7 @@
     "useOpinionFeed",
     "useOpinionResponses",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -7375,6 +7432,7 @@
     "useOpinionFeed",
     "useOpinionResponses",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -7562,6 +7620,7 @@
     "useNetworkStatus",
     "useOrganization",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "useProfile",
     "useProfiles",
@@ -7664,6 +7723,7 @@
     "useNetworkStatus",
     "useOrganization",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "useProfile",
     "useProfiles",
@@ -7820,6 +7880,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -7838,6 +7899,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -7920,6 +7982,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -8013,7 +8076,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 78
+   "arquivos_puxados": 79
   },
   {
    "protegida": true,
@@ -8065,6 +8128,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useExecutiveMetrics",
@@ -8085,6 +8149,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "useProfile",
     "useProfiles",
@@ -8171,6 +8236,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "useProfile",
     "useProfiles",
@@ -8263,7 +8329,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 85
+   "arquivos_puxados": 86
   },
   {
    "protegida": true,
@@ -8314,6 +8380,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -8332,6 +8399,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -8419,6 +8487,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -8514,7 +8583,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 88
+   "arquivos_puxados": 89
   },
   {
    "protegida": true,
@@ -8566,6 +8635,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFeedback360",
@@ -8587,6 +8657,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -8675,6 +8746,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -8771,7 +8843,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 93
+   "arquivos_puxados": 94
   },
   {
    "protegida": false,
@@ -8878,6 +8950,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -8897,6 +8970,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "useProfile",
     "useProfiles",
@@ -8982,6 +9056,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "useProfile",
     "useProfiles",
@@ -9075,7 +9150,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 92
+   "arquivos_puxados": 93
   },
   {
    "protegida": true,
@@ -9131,6 +9206,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -9153,6 +9229,7 @@
     "useMyWarContributions",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -9248,6 +9325,7 @@
     "useMyQuests",
     "useMyWarContributions",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -9355,7 +9433,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 95
+   "arquivos_puxados": 96
   },
   {
    "protegida": true,
@@ -9405,6 +9483,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -9424,6 +9503,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "useProfile",
     "useProfiles",
@@ -9506,6 +9586,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "useProfile",
     "useProfiles",
@@ -9599,7 +9680,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 89
+   "arquivos_puxados": 90
   },
   {
    "protegida": true,
@@ -9664,6 +9745,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -9683,6 +9765,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "usePlaceBid",
     "useProfile",
     "useProfiles",
@@ -9786,6 +9869,7 @@
     "useMyAuctionBids",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "usePlaceBid",
     "useProfile",
     "useProfiles",
@@ -9894,7 +9978,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 95
+   "arquivos_puxados": 96
   },
   {
    "protegida": true,
@@ -9959,6 +10043,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -9978,6 +10063,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "usePlaceBid",
     "useProfile",
     "useProfiles",
@@ -10081,6 +10167,7 @@
     "useMyAuctionBids",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "usePlaceBid",
     "useProfile",
     "useProfiles",
@@ -10189,7 +10276,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 95
+   "arquivos_puxados": 96
   },
   {
    "protegida": true,
@@ -10248,6 +10335,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -10266,6 +10354,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -10363,6 +10452,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -10464,7 +10554,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 85
+   "arquivos_puxados": 86
   },
   {
    "protegida": true,
@@ -10523,6 +10613,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -10541,6 +10632,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -10637,6 +10729,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -10739,7 +10832,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 94
+   "arquivos_puxados": 95
   },
   {
    "protegida": true,
@@ -10812,6 +10905,7 @@
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useExpiredCertifications",
@@ -10850,6 +10944,7 @@
     "useOverlayHistory",
     "usePDIAlertCounts",
     "usePDIAlerts",
+    "useParentRoute",
     "usePasswordResetRealtime",
     "useProfile",
     "useProfiles",
@@ -10992,6 +11087,7 @@
     "useOverlayHistory",
     "usePDIAlertCounts",
     "usePDIAlerts",
+    "useParentRoute",
     "usePasswordResetRealtime",
     "useProfile",
     "useProfiles",
@@ -11127,7 +11223,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 127
+   "arquivos_puxados": 128
   },
   {
    "protegida": true,
@@ -11180,6 +11276,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFinishMemorySession",
@@ -11205,6 +11302,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -11296,6 +11394,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -11396,7 +11495,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 85
+   "arquivos_puxados": 86
   },
   {
    "protegida": true,
@@ -11448,6 +11547,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFinishMemorySession",
@@ -11472,6 +11572,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -11560,6 +11661,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -11654,7 +11756,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 85
+   "arquivos_puxados": 86
   },
   {
    "protegida": true,
@@ -11710,6 +11812,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFormDirtyState",
@@ -11736,6 +11839,7 @@
     "useNavigate",
     "useOverlayHistory",
     "usePairProgress",
+    "useParentRoute",
     "usePerformanceTrack",
     "useProfile",
     "useProfiles",
@@ -11835,6 +11939,7 @@
     "useMyQuests",
     "useOverlayHistory",
     "usePairProgress",
+    "useParentRoute",
     "usePerformanceTrack",
     "useProfile",
     "useProfiles",
@@ -11936,7 +12041,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 92
+   "arquivos_puxados": 93
   },
   {
    "protegida": true,
@@ -11994,6 +12099,7 @@
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -12015,6 +12121,7 @@
     "useNavigate",
     "useOverlayHistory",
     "usePDI",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -12108,6 +12215,7 @@
     "useMyQuests",
     "useOverlayHistory",
     "usePDI",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -12206,7 +12314,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 84
+   "arquivos_puxados": 85
   },
   {
    "protegida": true,
@@ -12257,6 +12365,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -12275,6 +12384,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -12358,6 +12468,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -12451,7 +12562,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 83
+   "arquivos_puxados": 84
   },
   {
    "protegida": true,
@@ -12505,6 +12616,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -12523,6 +12635,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -12615,6 +12728,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -12722,7 +12836,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 103
+   "arquivos_puxados": 104
   },
   {
    "protegida": true,
@@ -12799,6 +12913,7 @@
     "useNetworkPendingIndicator",
     "useNetworkStatus",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -12894,6 +13009,7 @@
     "useNetworkPendingIndicator",
     "useNetworkStatus",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -13084,6 +13200,7 @@
     "useNetworkPendingIndicator",
     "useNetworkStatus",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "useProfile",
     "useProfiles",
@@ -13183,6 +13300,7 @@
     "useNetworkPendingIndicator",
     "useNetworkStatus",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "useProfile",
     "useProfiles",
@@ -13336,6 +13454,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -13359,6 +13478,7 @@
     "useNavigate",
     "useOracleAggregates",
     "useOverlayHistory",
+    "useParentRoute",
     "usePlacePredictionStake",
     "usePredictionAdminEvents",
     "usePredictionMarkets",
@@ -13454,6 +13574,7 @@
     "useMyQuests",
     "useOracleAggregates",
     "useOverlayHistory",
+    "useParentRoute",
     "usePlacePredictionStake",
     "usePredictionAdminEvents",
     "usePredictionMarkets",
@@ -13566,7 +13687,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 129
+   "arquivos_puxados": 130
   },
   {
    "protegida": true,
@@ -13617,6 +13738,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -13638,6 +13760,7 @@
     "useNavigate",
     "useOracleAggregates",
     "useOverlayHistory",
+    "useParentRoute",
     "usePlacePredictionStake",
     "usePredictionAdminEvents",
     "usePredictionMarkets",
@@ -13730,6 +13853,7 @@
     "useMyQuests",
     "useOracleAggregates",
     "useOverlayHistory",
+    "useParentRoute",
     "usePlacePredictionStake",
     "usePredictionAdminEvents",
     "usePredictionMarkets",
@@ -13842,7 +13966,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 124
+   "arquivos_puxados": 125
   },
   {
    "protegida": true,
@@ -13917,6 +14041,7 @@
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useExpiredCertifications",
@@ -13953,6 +14078,7 @@
     "useNineBoxPeriods",
     "useOrganization",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -14108,6 +14234,7 @@
     "useNineBoxPeriods",
     "useOrganization",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -14265,7 +14392,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 155
+   "arquivos_puxados": 156
   },
   {
    "protegida": true,
@@ -14316,6 +14443,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -14335,6 +14463,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -14419,6 +14548,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -14511,7 +14641,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 88
+   "arquivos_puxados": 89
   },
   {
    "protegida": true,
@@ -14590,6 +14720,7 @@
     "useNetworkPendingIndicator",
     "useNetworkStatus",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -14695,6 +14826,7 @@
     "useNetworkPendingIndicator",
     "useNetworkStatus",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -14862,6 +14994,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -14882,6 +15015,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -14976,6 +15110,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -15084,7 +15219,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 93
+   "arquivos_puxados": 94
   },
   {
    "protegida": true,
@@ -15134,6 +15269,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -15153,6 +15289,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -15235,6 +15372,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -15327,7 +15465,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 81
+   "arquivos_puxados": 82
   },
   {
    "protegida": true,
@@ -15378,6 +15516,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFinishLightningRound",
@@ -15398,6 +15537,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -15481,6 +15621,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -15572,7 +15713,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 81
+   "arquivos_puxados": 82
   },
   {
    "protegida": true,
@@ -15624,6 +15765,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEngagementMetrics",
     "useEnrollInTrail",
@@ -15643,6 +15785,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -15729,6 +15872,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -15820,7 +15964,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 81
+   "arquivos_puxados": 82
   },
   {
    "protegida": false,
@@ -15931,6 +16075,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -15957,6 +16102,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -16050,6 +16196,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -16154,7 +16301,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 101
+   "arquivos_puxados": 102
   },
   {
    "protegida": true,
@@ -16207,6 +16354,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -16232,6 +16380,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -16322,6 +16471,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -16421,7 +16571,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 102
+   "arquivos_puxados": 103
   },
   {
    "protegida": true,
@@ -16472,6 +16622,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -16491,6 +16642,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -16573,6 +16725,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -16673,7 +16826,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 90
+   "arquivos_puxados": 91
   },
   {
    "protegida": true,
@@ -16828,6 +16981,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -16846,6 +17000,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -16934,6 +17089,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -17032,7 +17188,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 83
+   "arquivos_puxados": 84
   },
   {
    "protegida": true,
@@ -17085,6 +17241,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -17103,6 +17260,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -17191,6 +17349,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -17289,7 +17448,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 91
+   "arquivos_puxados": 92
   },
   {
    "protegida": true,
@@ -17363,6 +17522,7 @@
     "useNetworkPendingIndicator",
     "useNetworkStatus",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "useProfile",
     "useProfiles",
@@ -17456,6 +17616,7 @@
     "useNetworkPendingIndicator",
     "useNetworkStatus",
     "useOverlayHistory",
+    "useParentRoute",
     "usePerformanceTrack",
     "useProfile",
     "useProfiles",
@@ -17613,6 +17774,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -17632,6 +17794,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -17727,6 +17890,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -17838,7 +18002,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 91
+   "arquivos_puxados": 92
   },
   {
    "protegida": true,
@@ -17899,6 +18063,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -17917,6 +18082,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -18017,6 +18183,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -18129,7 +18296,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 90
+   "arquivos_puxados": 91
   },
   {
    "protegida": true,
@@ -18180,6 +18347,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -18201,6 +18369,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -18288,6 +18457,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -18387,7 +18557,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 84
+   "arquivos_puxados": 85
   },
   {
    "protegida": true,
@@ -18440,6 +18610,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useExpiredCertifications",
@@ -18462,6 +18633,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -18553,6 +18725,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -18647,7 +18820,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 91
+   "arquivos_puxados": 92
   },
   {
    "protegida": true,
@@ -18700,6 +18873,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDeviceDetection",
+    "useDragControls",
     "useEffect",
     "useEnrollInTrail",
     "useFuseSearch",
@@ -18719,6 +18893,7 @@
     "useMyQuests",
     "useNavigate",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -18802,6 +18977,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -18894,7 +19070,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 91
+   "arquivos_puxados": 92
   },
   {
    "protegida": false,

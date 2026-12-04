@@ -238,9 +238,10 @@
   {
    "arquivo": "src/components/navigation/GlobalBreadcrumbs.tsx",
    "hooks_exportados": [
-    "useCurrentRoute"
+    "useCurrentRoute",
+    "useParentRoute"
    ],
-   "linhas": 283,
+   "linhas": 300,
    "dominio": "components/navigation",
    "tabelas": [],
    "rpcs": [],
@@ -250,8 +251,9 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
+    "src/components/navigation/DesktopBackButton.tsx",
     "src/components/navigation/PageShell.tsx",
     "src/components/navigation/index.ts"
    ],

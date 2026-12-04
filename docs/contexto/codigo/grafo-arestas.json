@@ -480,6 +480,7 @@
   ],
   "src/components/MobileHeader.tsx": [
    "src/components/MobileDrawer.tsx",
+   "src/components/mobile/MobileBottomNav.tsx",
    "src/components/navigation/MobileBackButton.tsx",
    "src/hooks/use-mobile.tsx",
    "src/lib/utils.ts"
@@ -2353,6 +2354,7 @@
    "src/components/mobile/SwipeablePage.tsx"
   ],
   "src/components/navigation/DesktopBackButton.tsx": [
+   "src/components/navigation/GlobalBreadcrumbs.tsx",
    "src/hooks/useHaptics.ts",
    "src/hooks/useNavigationHelpers.ts",
    "src/lib/utils.ts"

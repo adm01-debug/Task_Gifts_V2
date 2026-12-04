@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9f85f7bb36082235ba178c664e656db3f4fffbab",
+  "commit": "3223fcbdfcf518f0547adeb82c25cea7185ed320",
   "branch": "main",
-  "data_commit": "2026-12-04T01:33:46-03:00",
+  "data_commit": "2026-12-04T01:33:57-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "3223fcb",
+    "data": "2026-12-04",
+    "assunto": "fix(navegacao): Voltar do cabecalho mobile respeita o destino da pagina (etapa 12) (#333)"
+   },
+   {
+    "sha": "6ee5cb8",
+    "data": "2026-12-04",
+    "assunto": "feat(navegacao): botao Voltar nomeia o destino hierarquico (etapa 11) (#332)"
+   },
    {
     "sha": "9f85f7b",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "603aa41",
     "data": "2026-12-03",
     "assunto": "fix(migrations): troca CRLF do ramo de missao em economy_reward_source (#308)"
-   },
-   {
-    "sha": "4fb1b00",
-    "data": "2026-12-03",
-    "assunto": "ci(workflows): cancela run de CI superado na mesma ref (#300)"
-   },
-   {
-    "sha": "9ccf9ec",
-    "data": "2026-12-02",
-    "assunto": "test(banco): provar as 3 migrations de servidor em Postgres descartavel (#303)"
    }
   ],
-  "arquivos_mudados_7d": 306,
+  "arquivos_mudados_7d": 310,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "docs/prod-readiness.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 285
+    "commits": 287
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1712,
-  "arquivos_codigo": 1260,
-  "linhas_codigo": 246181,
+  "arquivos_total": 1714,
+  "arquivos_codigo": 1262,
+  "linhas_codigo": 246322,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 221,
+  "testes": 223,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 61
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 474,
-   "linhas": 81791
+   "linhas": 81816
   },
   "src/constants": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 178,
-   "linhas": 28107
+   "arquivos": 180,
+   "linhas": 28223
   },
   "src/tests": {
    "arquivos": 21,

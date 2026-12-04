@@ -3717,14 +3717,14 @@
     "MobileBottomNav"
    ],
    "export_default": null,
-   "linhas": 286,
+   "linhas": 287,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useHapticFeedback"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -4002,10 +4002,11 @@
     "DesktopBackButton"
    ],
    "export_default": null,
-   "linhas": 61,
+   "linhas": 68,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
+    "useParentRoute",
     "useSmartBack"
    ],
    "tabelas": [],
@@ -4019,14 +4020,15 @@
     "GlobalBreadcrumbs"
    ],
    "export_default": null,
-   "linhas": 283,
+   "linhas": 300,
    "dominio": "components/navigation",
    "hooks_locais": [
-    "useCurrentRoute"
+    "useCurrentRoute",
+    "useParentRoute"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {

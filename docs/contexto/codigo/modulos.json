@@ -408,6 +408,7 @@
     "components/accessibility",
     "components/certifications",
     "components/effects",
+    "components/mobile",
     "components/navigation",
     "components/notifications",
     "components/search",
@@ -629,6 +630,7 @@
     "useOverlayHistory",
     "usePDIAlertCounts",
     "usePDIAlerts",
+    "useParentRoute",
     "usePasswordResetRealtime",
     "usePenaltyRules",
     "usePerformanceTrack",
@@ -2960,7 +2962,7 @@
    "modulo": "components/mobile",
    "arquivos": 15,
    "testes": 0,
-   "linhas": 1823,
+   "linhas": 1824,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2997,6 +2999,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components",
     "components/navigation",
     "pages",
     "stories"
@@ -3016,7 +3019,7 @@
    "modulo": "components/navigation",
    "arquivos": 7,
    "testes": 0,
-   "linhas": 689,
+   "linhas": 713,
    "itens_menu": [],
    "telas": [
     "/auth"
@@ -3067,6 +3070,7 @@
     "useMyAssignments",
     "useMyQuests",
     "useOverlayHistory",
+    "useParentRoute",
     "useProfile",
     "useProfiles",
     "useProfilesPublic",
@@ -3100,6 +3104,7 @@
    ],
    "hooks_definidos": [
     "useCurrentRoute",
+    "useParentRoute",
     "useCurrentRoute"
    ],
    "edges": [
@@ -7417,6 +7422,7 @@
     "usePDIAlertCounts",
     "usePDIAlerts",
     "usePairProgress",
+    "useParentRoute",
     "usePasswordResetRealtime",
     "usePenaltyRules",
     "usePerformanceTrack",
@@ -9001,7 +9007,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 178,
+   "testes": 180,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
