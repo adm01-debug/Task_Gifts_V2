@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 32,
+ "total": 33,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -48,6 +48,17 @@
    "workflows": [
     "ci.yml"
    ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-copy.mjs",
+   "descricao": "* Lint de copy PT-BR (etapa 86 do PLANO-200-ETAPAS).",
+   "linhas": 139,
+   "env": [],
+   "npm_scripts": [
+    "lint:copy"
+   ],
+   "workflows": [],
    "orfao": false
   },
   {

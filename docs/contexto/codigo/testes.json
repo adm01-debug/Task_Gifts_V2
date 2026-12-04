@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 287,
+ "total": 289,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 278
+  "unit": 280
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 266
+   "arquivos": 268
   },
   {
    "padrao": "outro",
@@ -727,6 +727,13 @@
     "src/components/navigation/CopiarLink.tsx"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/test/copyBotoes.test.ts",
+   "tipo": "unit",
+   "linhas": 38,
+   "testa": [],
+   "casos": 6
   },
   {
    "arquivo": "src/test/dailyWager.test.ts",
@@ -2247,6 +2254,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/test/vocabularioUnico.test.ts",
+   "tipo": "unit",
+   "linhas": 51,
+   "testa": [
+    "src/lib/copy.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/test/voltarComDestino.test.tsx",
    "tipo": "unit",
    "linhas": 52,
@@ -2800,6 +2816,7 @@
   "src/lib/cardSetRewards.ts": 1,
   "src/lib/certificatePdf.ts": 1,
   "src/lib/climateBenchmark.ts": 3,
+  "src/lib/copy.ts": 1,
   "src/lib/dailyWager.ts": 1,
   "src/lib/departmentWar.ts": 1,
   "src/lib/departmentWarConfig.ts": 1,

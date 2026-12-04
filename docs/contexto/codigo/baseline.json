@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f2dd2cd2fa07985b06be3ef6d5f5b1202dd1373a",
+  "commit": "3b47f4defe29734b603a33487739444a47668956",
   "branch": "main",
-  "data_commit": "2026-12-04T19:54:39-03:00",
+  "data_commit": "2026-12-04T20:05:47-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "3b47f4d",
+    "data": "2026-12-04",
+    "assunto": "feat: vocabulario unico e copy de botoes em linguagem de usuario (etapas 85-86) (#402)"
+   },
    {
     "sha": "f2dd2cd",
     "data": "2026-12-04",
@@ -126,22 +131,17 @@
     "sha": "8425e38",
     "data": "2026-12-04",
     "assunto": "feat(ux): avisar atualizacao do PWA antes de recarregar (etapa 61) (#376)"
-   },
-   {
-    "sha": "68a499d",
-    "data": "2026-12-04",
-    "assunto": "feat(ux): barra de progresso guiada por carregamento real (etapa 60) (#375)"
    }
   ],
-  "arquivos_mudados_7d": 621,
+  "arquivos_mudados_7d": 809,
   "pastas_mais_mudadas_30d": [
    {
-    "pasta": "src/components/ui",
-    "mudancas": 109
+    "pasta": "src/components/admin",
+    "mudancas": 147
    },
    {
-    "pasta": "src/components/admin",
-    "mudancas": 106
+    "pasta": "src/components/ui",
+    "mudancas": 112
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -152,48 +152,48 @@
     "mudancas": 49
    },
    {
+    "pasta": "src/components/security",
+    "mudancas": 46
+   },
+   {
     "pasta": "scripts/db-audit/consultas.sql",
     "mudancas": 37
    },
    {
     "pasta": "src/components/mobile",
+    "mudancas": 37
+   },
+   {
+    "pasta": "src/components/manager",
     "mudancas": 36
    },
    {
     "pasta": "src/tests/unit",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
-    "pasta": "src/components/security",
-    "mudancas": 34
+    "pasta": "src/components/rbac",
+    "mudancas": 27
    },
    {
     "pasta": "src/App.tsx",
     "mudancas": 26
    },
    {
-    "pasta": "src/components/manager",
-    "mudancas": 26
-   },
-   {
     "pasta": "src/components/engagement",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "pasta": "src/components/prediction",
+    "mudancas": 25
+   },
+   {
+    "pasta": "src/components/quiz",
     "mudancas": 24
    },
    {
-    "pasta": "src/components/rbac",
-    "mudancas": 22
-   },
-   {
-    "pasta": "docs/agentes/banco.md",
-    "mudancas": 20
-   },
-   {
     "pasta": "src/components/campaigns",
-    "mudancas": 20
+    "mudancas": 22
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -211,11 +211,11 @@
    },
    {
     "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "src/pages/Profile.tsx",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
@@ -235,18 +235,22 @@
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "src/pages/Auth.tsx",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "src/pages/QuestBuilder.tsx",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "src/pages/TrailDetail.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/pages/Checkins.tsx",
     "mudancas": 10
    },
    {
@@ -258,11 +262,15 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/components/MobileDrawer.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/Checkins.tsx",
+    "arquivo": "src/pages/ManagerDashboard.tsx",
     "mudancas": 9
    },
    {
@@ -282,19 +290,11 @@
     "mudancas": 8
    },
    {
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 8
+   },
+   {
     "arquivo": "scripts/db-audit/check-migration-drift.mjs",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "scripts/db-audit/consultar-sql.mjs",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "scripts/db-audit/migration-baseline.json",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/MobileDrawer.tsx",
     "mudancas": 8
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1803,
-  "arquivos_codigo": 1349,
-  "linhas_codigo": 254602,
+  "arquivos_total": 1807,
+  "arquivos_codigo": 1353,
+  "linhas_codigo": 254848,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,9 +328,9 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 287,
+  "testes": 289,
   "workflows": 7,
-  "scripts": 32,
+  "scripts": 33,
   "docs_md": 62
  },
  "por_pasta": {
@@ -359,8 +359,8 @@
    "linhas": 710
   },
   "scripts/ci": {
-   "arquivos": 12,
-   "linhas": 1882
+   "arquivos": 13,
+   "linhas": 2021
   },
   "scripts/db-audit": {
    "arquivos": 3,
@@ -419,8 +419,8 @@
    "linhas": 13141
   },
   "src/lib": {
-   "arquivos": 121,
-   "linhas": 23574
+   "arquivos": 122,
+   "linhas": 23592
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7221
   },
   "src/test": {
-   "arquivos": 244,
-   "linhas": 33330
+   "arquivos": 246,
+   "linhas": 33419
   },
   "src/tests": {
    "arquivos": 21,
@@ -583,7 +583,7 @@
  ],
  "qualidade": {
   "any": 89,
-  "console_log": 85,
+  "console_log": 87,
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 2,
@@ -609,22 +609,22 @@
   ],
   "componentes_ambiguos": [],
   "menu_sem_destino": [
-   "Ações Rápidas -> quick-actions",
-   "Acompanhe o Progresso -> goal-progress",
+   "Ações rápidas -> quick-actions",
+   "Acompanhe o progresso -> goal-progress",
    "Bem-vindo ao Dashboard! 🎉 -> welcome",
-   "Criar Nova Meta -> create-goal",
-   "Desafios Diários 🎯 -> daily-challenges",
-   "Lucky Drops 🎁 -> lucky-drops",
-   "Menu de Navegação -> sidebar",
-   "Micro Quests ⚡ -> micro-quests",
-   "Missões do Dia -> missions",
-   "Progresso nas Trilhas -> trail-progress",
-   "Quests Ativas -> quests",
-   "Ranking & Ligas -> leaderboard",
-   "Sistema de Metas -> goals-intro",
-   "Streak de Fogo 🔥 -> streak-tracker",
-   "Suas Estatísticas -> stats",
-   "Trilhas de Aprendizado -> trails-intro",
+   "Criar nova meta -> create-goal",
+   "Desafios diários 🎯 -> daily-challenges",
+   "Lucky drops 🎁 -> lucky-drops",
+   "Menu de navegação -> sidebar",
+   "Micro quests ⚡ -> micro-quests",
+   "Missões do dia -> missions",
+   "Progresso nas trilhas -> trail-progress",
+   "Quests ativas -> quests",
+   "Ranking & ligas -> leaderboard",
+   "Sistema de metas -> goals-intro",
+   "Streak de fogo 🔥 -> streak-tracker",
+   "Suas estatísticas -> stats",
+   "Trilhas de aprendizado -> trails-intro",
    "Tudo Pronto! 🚀 -> complete"
   ],
   "edges_orfas": [],

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f2dd2cd2fa07985b06be3ef6d5f5b1202dd1373a",
+  "sha": "3b47f4defe29734b603a33487739444a47668956",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 23:00 UTC",
-  "files_total": 1814,
-  "code_files": 1696,
-  "code_lines": 301796
+  "generated_at": "2026-12-04 23:10 UTC",
+  "files_total": 1818,
+  "code_files": 1700,
+  "code_lines": 302042
  },
  "version": "1.3.2",
- "facts_hash": "41c5a61beb723ec1",
+ "facts_hash": "837484ec2c520f05",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -102,6 +102,7 @@
    "build:dev": "vite build --mode development",
    "lint": "eslint .",
    "lint:a11y": "node scripts/ci/check-botoes-icone.mjs",
+   "lint:copy": "node scripts/ci/check-copy.mjs",
    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
    "test:guard-env": "node --test scripts/ci/check-supabase-env.unit.mjs",
    "test": "vitest run",
@@ -203,9 +204,9 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 670,
-   ".ts": 650,
+   ".ts": 653,
    ".sql": 341,
-   ".mjs": 26,
+   ".mjs": 27,
    ".py": 5,
    ".js": 3,
    ".cjs": 1
@@ -55581,8 +55582,8 @@
   },
   {
    "module": "scripts",
-   "files": 42,
-   "lines": 17709,
+   "files": 43,
+   "lines": 17848,
    "tables": [
     "a",
     "contacts",
@@ -55674,6 +55675,7 @@
     "scripts/ai-context/gerar.unit.mjs",
     "scripts/ci/check-botoes-icone.mjs",
     "scripts/ci/check-claude-md-integrity.mjs",
+    "scripts/ci/check-copy.mjs",
     "scripts/ci/check-mcp-secret.mjs",
     "scripts/ci/check-mcp-secret.unit.mjs",
     "scripts/ci/check-migration-drift.unit.mjs",
@@ -56189,8 +56191,8 @@
   },
   {
    "module": "src/lib",
-   "files": 121,
-   "lines": 23574,
+   "files": 122,
+   "lines": 23592,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56232,20 +56234,20 @@
     "cardSetRewards.ts: SET_MILESTONES, SetMilestone, COINS_PER_VALUE_POINT, XP_PER_VALUE_POINT, SetMilestoneReward, SetProgress",
     "certificatePdf.ts: CertificatePdfInput, buildVerificationUrl, buildCertificateFileName, generateCertificatePdf, downloadCertificatePdf",
     "climateBenchmark.ts: PillarBenchmarkRow, BenchmarkPosition, PillarBenchmarkComparison, BenchmarkSummary, BENCHMARK_POSITION_LABEL, BENCHMARK_POSITION_CLASS",
+    "copy.ts: TERMS, Term",
     "csvExport.ts: toCSV, downloadCSV",
     "dailyWager.ts: WagerOption, DailyWagerQuestion, DailyWagerEntry, DailyWagerState, parseWagerOptions, parseDailyWager",
     "departmentWar.ts: WarMetricWeight, WarContributionInput, WarDepartmentInput, WarScoringConfig, WarStanding, WarRewardConfig",
     "departmentWarConfig.ts: WarMetricDraft, WarDepartmentDraft, WarConfigDraft, WarConfigIssueLevel, WarConfigIssue, WarCostProjection",
-    "deviceFingerprint.ts: FingerprintSignals, FINGERPRINT_LENGTH, computeDeviceFingerprint, collectFingerprintSignals, getDeviceFingerprint",
-    "deviceLabel.ts: DEVICE_LABEL_MAX_LENGTH, normalizeDeviceLabel, isValidDeviceLabel, suggestDeviceLabel, displayDeviceLabel, PushSyncEventType"
+    "deviceFingerprint.ts: FingerprintSignals, FINGERPRINT_LENGTH, computeDeviceFingerprint, collectFingerprintSignals, getDeviceFingerprint"
    ],
    "docs": [
-    "auctionAdmin.ts: Motor puro de governança do Leilão de Recompensas. Espelha, no cliente, as regras que o servidor aplica nas RPCs `close_auction` / `cancel_auction` / `settle_auction`. Nenhuma decisão econômica acontece aqui — este módulo só valida rascunhos e projeta indicadores, de modo que a UI nunca ofereça uma …",
+    "auctionAdmin.ts: Motor puro de governança do Leilão de recompensas. Espelha, no cliente, as regras que o servidor aplica nas RPCs `close_auction` / `cancel_auction` / `settle_auction`. Nenhuma decisão econômica acontece aqui — este módulo só valida rascunhos e projeta indicadores, de modo que a UI nunca ofereça uma …",
     "auctionEngine.ts: Espelho puro das regras econômicas do leilão implementadas na RPC `place_auction_bid` / `settle_auction`. Serve para simulação e testes: qualquer divergência aqui indica risco de fraude ou vazamento de moedas.",
-    "bingoEngine.ts: Motor puro do Bingo de Missões. IMPORTANTE: a fonte de verdade da marcação e do crédito é a RPC `sync_bingo_card` (SECURITY DEFINER). Este módulo é um espelho determinístico usado para (a) renderizar linhas destacadas na UI e (b) permitir simulação exaustiva de cenários em teste. Nada aqui gera moed …",
-    "boardChallenge.ts: Motor puro de resolução das casas de desafio da Trilha Tabuleiro. Invariantes de negócio (replicados na RPC `resolve_board_challenge`): - Recompensa só existe em acerto; erro nunca credita nem debita. - A segunda tentativa vale metade da recompensa (piso), nunca negativa. - Após esgotar as tentativa …",
-    "boardStats.ts: Camada pura de análise da Trilha Tabuleiro. Responsabilidades: - Classificar a dificuldade de cada desafio a partir da taxa de acerto real. - Sinalizar desafios que precisam de recalibração (muito fáceis, muito difíceis, com amostra insuficiente ou com jogadores travados). - Derivar medalhas e desta …",
-    "boardStatsPdf.ts: PDF de auditoria do relatório de calibração da Trilha Tabuleiro. Premissas explícitas: - reaproveita `buildChallengeReport` como fonte única da verdade — PDF, CSV e tela mostram exatamente os mesmos números; - jsPDF é importado sob demanda para não pesar o bundle inicial; - a seção \"Prioridades\" rep …"
+    "bingoEngine.ts: Motor puro do Bingo de missões. IMPORTANTE: a fonte de verdade da marcação e do crédito é a RPC `sync_bingo_card` (SECURITY DEFINER). Este módulo é um espelho determinístico usado para (a) renderizar linhas destacadas na UI e (b) permitir simulação exaustiva de cenários em teste. Nada aqui gera moed …",
+    "boardChallenge.ts: Motor puro de resolução das casas de desafio da Trilha tabuleiro. Invariantes de negócio (replicados na RPC `resolve_board_challenge`): - Recompensa só existe em acerto; erro nunca credita nem debita. - A segunda tentativa vale metade da recompensa (piso), nunca negativa. - Após esgotar as tentativa …",
+    "boardStats.ts: Camada pura de análise da Trilha tabuleiro. Responsabilidades: - Classificar a dificuldade de cada desafio a partir da taxa de acerto real. - Sinalizar desafios que precisam de recalibração (muito fáceis, muito difíceis, com amostra insuficiente ou com jogadores travados). - Derivar medalhas e desta …",
+    "boardStatsPdf.ts: PDF de auditoria do relatório de calibração da Trilha tabuleiro. Premissas explícitas: - reaproveita `buildChallengeReport` como fonte única da verdade — PDF, CSV e tela mostram exatamente os mesmos números; - jsPDF é importado sob demanda para não pesar o bundle inicial; - a seção \"Prioridades\" rep …"
    ],
    "deps": [
     "@sentry/react",
@@ -56296,6 +56298,7 @@
     "src/lib/cardSetRewards.ts",
     "src/lib/certificatePdf.ts",
     "src/lib/climateBenchmark.ts",
+    "src/lib/copy.ts",
     "src/lib/csvExport.ts",
     "src/lib/dailyWager.ts",
     "src/lib/departmentWar.ts",
@@ -56340,8 +56343,7 @@
     "src/lib/navegacaoAtiva.ts",
     "src/lib/notificationTypePrefs.ts",
     "src/lib/notificationUrl.ts",
-    "src/lib/npsHistory.ts",
-    "src/lib/nr1Export.ts"
+    "src/lib/npsHistory.ts"
    ]
   },
   {
@@ -56912,8 +56914,8 @@
   },
   {
    "module": "src/test",
-   "files": 244,
-   "lines": 33330,
+   "files": 246,
+   "lines": 33419,
    "tables": [
     "kudos",
     "profiles"
@@ -56924,7 +56926,7 @@
    "docs": [
     "bossReport.edgecases.test.ts: Casos-limite do relatório consolidado do Chefão. Foco em branches que a simulação aleatória raramente cobre: fronteiras exatas da janela, datas inválidas, meses vazios, virada de ano, saneamento de parâmetros e contagem de batalhas sem data.",
     "campaignImport.simulation.test.ts: Simulacao exaustiva do motor de ingestao de resultados de campanhas. Objetivo: provar que nenhuma planilha hostil produz credito indevido, duplicidade silenciosa ou excecao nao tratada.",
-    "departmentWarConfig.simulation.test.ts: Simulacao massiva do motor de configuracao da Guerra de Departamentos. Objetivo: provar, antes de qualquer gestor tocar na tela, que nenhuma combinacao de entradas (inclusive hostis) produz configuracao que estoure a economia, quebre invariantes ou lance excecao.",
+    "departmentWarConfig.simulation.test.ts: Simulacao massiva do motor de configuracao da Guerra de departamentos. Objetivo: provar, antes de qualquer gestor tocar na tela, que nenhuma combinacao de entradas (inclusive hostis) produz configuracao que estoure a economia, quebre invariantes ou lance excecao.",
     "edgeErrors.simulation.test.ts: Simulação exaustiva do classificador de erros de Edge Functions. Cobre ~1.000 combinações de status x corpo x header x erro local.",
     "invokeEdgeSafe.simulation.test.ts: Simulação do backoff exponencial e da política de retry do invokeEdgeSafe.",
     "luckyWheelPayoutHistory.simulation.test.ts: Simulação massiva da série histórica de payout da Roleta. Estratégia: gerador determinístico (LCG) produz centenas de janelas com lacunas, duplicatas, valores hostis (NaN, negativos, strings, datas inválidas) e verificamos as invariantes do motor puro."
@@ -57017,6 +57019,7 @@
     "src/test/continuousEngagement.simulation.test.ts",
     "src/test/contrasteTokens.test.ts",
     "src/test/copiarLinkTela.test.tsx",
+    "src/test/copyBotoes.test.ts",
     "src/test/dailyWager.test.ts",
     "src/test/demographicValuesPanel.test.tsx",
     "src/test/demographicsService.test.ts",
@@ -57034,8 +57037,7 @@
     "src/test/eventoSazonalRedirect.test.tsx",
     "src/test/exportReports.test.ts",
     "src/test/external-db-bridge.test.ts",
-    "src/test/feedback360Flow.test.tsx",
-    "src/test/filtrosNaUrl.test.tsx"
+    "src/test/feedback360Flow.test.tsx"
    ]
   },
   {
@@ -63431,7 +63433,7 @@
    {
     "file": "src/lib/climateBenchmark.ts",
     "name": "BENCHMARK_INDUSTRIES",
-    "values": "{ value: \"geral\", label: \"Todos os setores\" }, { value: \"tecnologia\", label: \"Tecnologia\" }, { value: \"industria\", label: \"Indústria\" }, { value: \"comercio\", label: \"Comércio / Varejo\" }, { value: \"servicos\", label: \"Serviços\" }, { value: \"saude\", label: \"Saúde\" }, { value: \"educacao\", label: \"Educa …"
+    "values": "{ value: \"geral\", label: \"Todos os setores\" }, { value: \"tecnologia\", label: \"Tecnologia\" }, { value: \"industria\", label: \"Indústria\" }, { value: \"comercio\", label: \"Comércio / varejo\" }, { value: \"servicos\", label: \"Serviços\" }, { value: \"saude\", label: \"Saúde\" }, { value: \"educacao\", label: \"Educa …"
    },
    {
     "file": "src/lib/climateBenchmark.ts",
@@ -64190,7 +64192,7 @@
    },
    {
     "file": "src/components/OfflineIndicator.tsx",
-    "msg": "Ainda sem conexão. Tente novamente."
+    "msg": "Ainda sem conexão. tentar novamente."
    },
    {
     "file": "src/components/OfflineIndicator.tsx",
@@ -64354,14 +64356,6 @@
    },
    {
     "file": "src/components/admin/UsersManager.tsx",
-    "msg": "Erro ao atribuir role"
-   },
-   {
-    "file": "src/components/admin/UsersManager.tsx",
-    "msg": "Erro ao atribuir roles"
-   },
-   {
-    "file": "src/components/admin/UsersManager.tsx",
     "msg": "Erro ao remover do departamento"
    },
    {
@@ -64370,11 +64364,19 @@
    },
    {
     "file": "src/components/admin/UsersManager.tsx",
-    "msg": "Erro ao remover role"
+    "msg": "Não foi possível atribuir o perfil de acesso"
    },
    {
     "file": "src/components/admin/UsersManager.tsx",
-    "msg": "Erro ao remover roles"
+    "msg": "Não foi possível atribuir os perfis de acesso"
+   },
+   {
+    "file": "src/components/admin/UsersManager.tsx",
+    "msg": "Não foi possível remover o cargo de acesso"
+   },
+   {
+    "file": "src/components/admin/UsersManager.tsx",
+    "msg": "Não foi possível remover os perfis de acesso"
    },
    {
     "file": "src/components/admin/ninebox/BoxDetailView.tsx",
@@ -64386,7 +64388,7 @@
    },
    {
     "file": "src/components/auction/BidDialog.tsx",
-    "msg": "Falha de comunicação. Tente novamente."
+    "msg": "Falha de comunicação. tentar novamente."
    },
    {
     "file": "src/components/auth/AuthFormContent.tsx",
@@ -64590,19 +64592,19 @@
    },
    {
     "file": "src/components/rbac/UserRolesTab.tsx",
-    "msg": "Erro ao atribuir role"
-   },
-   {
-    "file": "src/components/rbac/UserRolesTab.tsx",
-    "msg": "Erro ao remover role"
-   },
-   {
-    "file": "src/components/rbac/UserRolesTab.tsx",
     "msg": "Este é o único admin. Promova outra pessoa antes de remover."
    },
    {
     "file": "src/components/rbac/UserRolesTab.tsx",
-    "msg": "Você não pode remover o seu próprio papel ${role}. Peça a outro admin."
+    "msg": "Não foi possível atribuir o perfil de acesso"
+   },
+   {
+    "file": "src/components/rbac/UserRolesTab.tsx",
+    "msg": "Não foi possível remover o cargo de acesso"
+   },
+   {
+    "file": "src/components/rbac/UserRolesTab.tsx",
+    "msg": "Você não pode remover o seu próprio cargo de acesso. Peça a outra pessoa administradora."
    },
    {
     "file": "src/components/security/BlockedIPsPanel.tsx",
@@ -64686,7 +64688,7 @@
    },
    {
     "file": "src/components/trails/AICourseBuilderDialog.tsx",
-    "msg": "Arquivo muito grande. Máximo 10 MB."
+    "msg": "Arquivo muito grande. máximo 10 MB."
    },
    {
     "file": "src/components/trails/AICourseBuilderDialog.tsx",
@@ -64854,7 +64856,7 @@
    },
    {
     "file": "src/hooks/useAttendance.ts",
-    "msg": "⏰ Check-in atrasado (${result.lateMinutes} min). Streak reiniciado."
+    "msg": "⏰ Check-in atrasado (${result.lateMinutes} min). streak reiniciado."
    },
    {
     "file": "src/hooks/useAuth.tsx",
@@ -65282,7 +65284,7 @@
    },
    {
     "file": "src/pages/Auth.tsx",
-    "msg": "Algo deu errado. Tente novamente."
+    "msg": "Algo deu errado. tentar novamente."
    },
    {
     "file": "src/pages/Auth.tsx",
@@ -65290,7 +65292,7 @@
    },
    {
     "file": "src/pages/Auth.tsx",
-    "msg": "Conta bloqueada. Tente em ${Math.ceil(lockoutStatus.remaining_seconds / 60)} min."
+    "msg": "Conta bloqueada. tente em ${Math.ceil(lockoutStatus.remaining_seconds / 60)} min."
    },
    {
     "file": "src/pages/Auth.tsx",
@@ -65386,7 +65388,7 @@
    },
    {
     "file": "src/pages/ForgotPassword.tsx",
-    "msg": "Muitas tentativas. Aguarde alguns minutos."
+    "msg": "Muitas tentativas. aguarde alguns minutos."
    },
    {
     "file": "src/pages/Goals.tsx",
@@ -67106,7 +67108,7 @@
    },
    {
     "file": "src/lib/memoryDeckAuthoring.ts",
-    "text": "* Validação pura da autoria de baralhos do Jogo da Memória."
+    "text": "* Validação pura da autoria de baralhos do Jogo da memória."
    },
    {
     "file": "src/lib/memoryDeckAuthoring.ts",
@@ -67290,7 +67292,7 @@
    },
    {
     "file": "src/lib/sequenceProcedureAuthoring.ts",
-    "text": "* Validação pura da autoria de procedimentos do jogo \"Ordene a Sequência\"."
+    "text": "* Validação pura da autoria de procedimentos do jogo \"Ordene a sequência\"."
    },
    {
     "file": "src/lib/sequenceProcedureAuthoring.ts",
@@ -67354,7 +67356,7 @@
    },
    {
     "file": "src/lib/wagerAuthoring.ts",
-    "text": "* Validação pura da autoria da \"Pergunta do Dia com Aposta\"."
+    "text": "* Validação pura da autoria da \"Pergunta do dia com Aposta\"."
    },
    {
     "file": "src/lib/wagerBulkImport.ts",
@@ -92252,6 +92254,22 @@
     "name": "sem clipboard avisa em vez de fingir que copiou"
    },
    {
+    "file": "src/test/copyBotoes.test.ts",
+    "name": "copy de botoes e mensagens"
+   },
+   {
+    "file": "src/test/copyBotoes.test.ts",
+    "name": "nao usa Abortar nem SINCRONIZANDO na interface"
+   },
+   {
+    "file": "src/test/copyBotoes.test.ts",
+    "name": "usa Cancelar como rotulo de acao de saida"
+   },
+   {
+    "file": "src/test/copyBotoes.test.ts",
+    "name": "retry em frase e Tente novamente, nao Tentar novamente"
+   },
+   {
     "file": "src/test/dailyWager.test.ts",
     "name": "parseWagerOptions"
    },
@@ -92425,7 +92443,7 @@
    },
    {
     "file": "src/test/departmentWar.simulation.test.ts",
-    "name": "Guerra de Departamentos - simulacao massiva"
+    "name": "Guerra de departamentos - simulacao massiva"
    },
    {
     "file": "src/test/departmentWar.simulation.test.ts",
@@ -92441,7 +92459,7 @@
    },
    {
     "file": "src/test/departmentWar.simulation.test.ts",
-    "name": "Guerra de Departamentos - justica entre tamanhos"
+    "name": "Guerra de departamentos - justica entre tamanhos"
    },
    {
     "file": "src/test/departmentWar.simulation.test.ts",
@@ -92457,7 +92475,7 @@
    },
    {
     "file": "src/test/departmentWar.simulation.test.ts",
-    "name": "Guerra de Departamentos - anti-fraude e bordas"
+    "name": "Guerra de departamentos - anti-fraude e bordas"
    },
    {
     "file": "src/test/departmentWar.simulation.test.ts",
@@ -98177,7 +98195,7 @@
    },
    {
     "file": "src/test/tradingCards.simulation.test.ts",
-    "name": "Álbum de Cartas — simulação massiva"
+    "name": "Álbum de cartas — simulação massiva"
    },
    {
     "file": "src/test/tradingCards.simulation.test.ts",
@@ -98566,6 +98584,22 @@
    {
     "file": "src/test/validationLibraryContracts.test.ts",
     "name": "XLSX preserva fórmulas/rich text e rejeita erros/booleanos como crédito"
+   },
+   {
+    "file": "src/test/vocabularioUnico.test.ts",
+    "name": "vocabulario unico"
+   },
+   {
+    "file": "src/test/vocabularioUnico.test.ts",
+    "name": "fonte e marca nao usam vocabulario antigo nem marca trocada"
+   },
+   {
+    "file": "src/test/vocabularioUnico.test.ts",
+    "name": "telas de admin nao mostram role em ingles"
+   },
+   {
+    "file": "src/test/vocabularioUnico.test.ts",
+    "name": "glossario publicado bate com o codigo"
    },
    {
     "file": "src/test/voltarComDestino.test.tsx",
@@ -133396,6 +133430,29 @@
     "// com >= 50% do tamanho de la. CLAUDE.md fica de fora: e so `@AGENTS.md` por design."
    ]
   },
+  "scripts/ci/check-copy.mjs": {
+   "path": "scripts/ci/check-copy.mjs",
+   "lines": 139,
+   "params": [
+    {
+     "name": "LETRA",
+     "value": "\"A-Za-zÀ-ÖØ-öø-ÿ\""
+    }
+   ],
+   "rule_comments": [
+    "5. validação = \"{Campo} é obrigatório\" (nunca imperativo);",
+    "Erro de validação = frase curta, começando pelo verbo, ligada a setError/toast.error.",
+    "Instrução de tela (\"Selecione um usuário para ver os detalhes\") não é validação."
+   ],
+   "doc": "!/usr/bin/env node",
+   "calc_fns": [
+    {
+     "name": "ehValidacao",
+     "params": "t, ctx",
+     "body": "ehImperativo(t) && /set(?:Error|Errors)/.test(ctx);"
+    }
+   ]
+  },
   "scripts/ci/check-mcp-secret.mjs": {
    "path": "scripts/ci/check-mcp-secret.mjs",
    "lines": 47,
@@ -135982,7 +136039,7 @@
    ],
    "errors": [
     "\n          aria-live=",
-    "Ainda sem conexão. Tente novamente.",
+    "Ainda sem conexão. tentar novamente.",
     "Você está offline. Alguns recursos podem estar limitados."
    ],
    "status_values": [
@@ -137188,12 +137245,12 @@
    ],
    "errors": [
     "Erro ao adicionar ao departamento",
-    "Erro ao atribuir role",
-    "Erro ao atribuir roles",
     "Erro ao remover do departamento",
     "Erro ao remover dos departamentos",
-    "Erro ao remover role",
-    "Erro ao remover roles"
+    "Não foi possível atribuir o perfil de acesso",
+    "Não foi possível atribuir os perfis de acesso",
+    "Não foi possível remover o cargo de acesso",
+    "Não foi possível remover os perfis de acesso"
    ],
    "params": [
     {
@@ -137565,7 +137622,7 @@
     "function BidDialog"
    ],
    "errors": [
-    "Falha de comunicação. Tente novamente."
+    "Falha de comunicação. tentar novamente."
    ],
    "html_constraints": [
     {
@@ -140838,10 +140895,10 @@
    ],
    "errors": [
     "${nome} não é mais admin.",
-    "Erro ao atribuir role",
-    "Erro ao remover role",
     "Este é o único admin. Promova outra pessoa antes de remover.",
-    "Você não pode remover o seu próprio papel ${role}. Peça a outro admin."
+    "Não foi possível atribuir o perfil de acesso",
+    "Não foi possível remover o cargo de acesso",
+    "Você não pode remover o seu próprio cargo de acesso. Peça a outra pessoa administradora."
    ],
    "status_values": [
     {
@@ -141703,7 +141760,7 @@
     "/trails/"
    ],
    "errors": [
-    "Arquivo muito grande. Máximo 10 MB.",
+    "Arquivo muito grande. máximo 10 MB.",
     "Falha ao enviar",
     "Falha ao iniciar processamento",
     "Falha na geração",
@@ -143350,7 +143407,7 @@
     "Erro ao registrar check-in",
     "Erro ao registrar check-out",
     "Sessão expirada. Entre novamente para continuar.",
-    "⏰ Check-in atrasado (${result.lateMinutes} min). Streak reiniciado."
+    "⏰ Check-in atrasado (${result.lateMinutes} min). streak reiniciado."
    ],
    "hooks": [
     "useAttendanceSettings",
@@ -146447,7 +146504,7 @@
     "- cada participante recebe no máximo UMA notificação;",
     "- preferências desligadas suprimem a notificação, nunca o estorno;"
    ],
-   "doc": "Motor puro de governança do Leilão de Recompensas. Espelha, no cliente, as regras que o servidor aplica nas RPCs `close_auction` / `cancel_auction` / `settle_auction`. Nenhuma decisão econômica acontece aqui — este módulo só valida rascunhos e projeta indicadores, de modo que a UI nunca ofereça uma …",
+   "doc": "Motor puro de governança do Leilão de recompensas. Espelha, no cliente, as regras que o servidor aplica nas RPCs `close_auction` / `cancel_auction` / `settle_auction`. Nenhuma decisão econômica acontece aqui — este módulo só valida rascunhos e projeta indicadores, de modo que a UI nunca ofereça uma …",
    "calc_fns": [
     {
      "name": "validateAuctionDraft",
@@ -146639,7 +146696,7 @@
    "rule_comments": [
     "* Espelha `sync_bingo_card`: credita apenas as linhas novas"
    ],
-   "doc": "Motor puro do Bingo de Missões. IMPORTANTE: a fonte de verdade da marcação e do crédito é a RPC `sync_bingo_card` (SECURITY DEFINER). Este módulo é um espelho determinístico usado para (a) renderizar linhas destacadas na UI e (b) permitir simulação exaustiva de cenários em teste. Nada aqui gera moed …",
+   "doc": "Motor puro do Bingo de missões. IMPORTANTE: a fonte de verdade da marcação e do crédito é a RPC `sync_bingo_card` (SECURITY DEFINER). Este módulo é um espelho determinístico usado para (a) renderizar linhas destacadas na UI e (b) permitir simulação exaustiva de cenários em teste. Nada aqui gera moed …",
    "calc_fns": [
     {
      "name": "calculateBingoAward",
@@ -146668,7 +146725,7 @@
    "rule_comments": [
     "* Invariantes de negócio (replicados na RPC `resolve_board_challenge`):"
    ],
-   "doc": "Motor puro de resolução das casas de desafio da Trilha Tabuleiro. Invariantes de negócio (replicados na RPC `resolve_board_challenge`): - Recompensa só existe em acerto; erro nunca credita nem debita. - A segunda tentativa vale metade da recompensa (piso), nunca negativa. - Após esgotar as tentativa …"
+   "doc": "Motor puro de resolução das casas de desafio da Trilha tabuleiro. Invariantes de negócio (replicados na RPC `resolve_board_challenge`): - Recompensa só existe em acerto; erro nunca credita nem debita. - A segunda tentativa vale metade da recompensa (piso), nunca negativa. - Após esgotar as tentativa …"
   },
   "src/lib/boardStats.ts": {
    "path": "src/lib/boardStats.ts",
@@ -146708,7 +146765,7 @@
      "value": "5"
     }
    ],
-   "doc": "Camada pura de análise da Trilha Tabuleiro. Responsabilidades: - Classificar a dificuldade de cada desafio a partir da taxa de acerto real. - Sinalizar desafios que precisam de recalibração (muito fáceis, muito difíceis, com amostra insuficiente ou com jogadores travados). - Derivar medalhas e desta …"
+   "doc": "Camada pura de análise da Trilha tabuleiro. Responsabilidades: - Classificar a dificuldade de cada desafio a partir da taxa de acerto real. - Sinalizar desafios que precisam de recalibração (muito fáceis, muito difíceis, com amostra insuficiente ou com jogadores travados). - Derivar medalhas e desta …"
   },
   "src/lib/boardStatsExport.ts": {
    "path": "src/lib/boardStatsExport.ts",
@@ -146739,7 +146796,7 @@
     "- a seção \"Prioridades\" repete apenas o subconjunto já classificado pelo",
     "motor (`needsAttention`), sem nenhuma regra estatística nova aqui;"
    ],
-   "doc": "PDF de auditoria do relatório de calibração da Trilha Tabuleiro. Premissas explícitas: - reaproveita `buildChallengeReport` como fonte única da verdade — PDF, CSV e tela mostram exatamente os mesmos números; - jsPDF é importado sob demanda para não pesar o bundle inicial; - a seção \"Prioridades\" rep …"
+   "doc": "PDF de auditoria do relatório de calibração da Trilha tabuleiro. Premissas explícitas: - reaproveita `buildChallengeReport` como fonte única da verdade — PDF, CSV e tela mostram exatamente os mesmos números; - jsPDF é importado sob demanda para não pesar o bundle inicial; - a seção \"Prioridades\" rep …"
   },
   "src/lib/boardTrail.ts": {
    "path": "src/lib/boardTrail.ts",
@@ -147960,7 +148017,7 @@
     },
     {
      "name": "BENCHMARK_INDUSTRIES",
-     "values": "{ value: \"geral\", label: \"Todos os setores\" }, { value: \"tecnologia\", label: \"Tecnologia\" }, { value: \"industria\", label: \"Indústria\" }, { value: \"comercio\", label: \"Comércio / Varejo\" }, { value: \"servicos\", label: \"Serviços\" }, { value: \"saude\", label: \"Saúde\" }, { value: \"educacao\", label: \"Educa …"
+     "values": "{ value: \"geral\", label: \"Todos os setores\" }, { value: \"tecnologia\", label: \"Tecnologia\" }, { value: \"industria\", label: \"Indústria\" }, { value: \"comercio\", label: \"Comércio / varejo\" }, { value: \"servicos\", label: \"Serviços\" }, { value: \"saude\", label: \"Saúde\" }, { value: \"educacao\", label: \"Educa …"
     },
     {
      "name": "BENCHMARK_COMPANY_SIZES",
@@ -147985,6 +148042,15 @@
      "body": "const sign = value < 0 ? -1 : 1; return (sign * Math.round(Math.abs(value) * 10)) / 10;"
     }
    ]
+  },
+  "src/lib/copy.ts": {
+   "path": "src/lib/copy.ts",
+   "lines": 18,
+   "exports": [
+    "const TERMS",
+    "type Term"
+   ],
+   "doc": "Vocabulario unico de gamificacao (etapa 85). Texto de tela sai daqui; ao mudar um termo, mude tambem docs/agentes/regras-dominio.md."
   },
   "src/lib/csvExport.ts": {
    "path": "src/lib/csvExport.ts",
@@ -148017,7 +148083,7 @@
     "Aqui apenas saneamos o payload e derivamos números para a interface —",
     "* Teto real da aposta: limite da pergunta cruzado com o saldo disponível. */"
    ],
-   "doc": "Motor puro da \"Pergunta do Dia com Aposta\". Toda a lógica de premiação real vive no servidor (RPC `submit_daily_wager`). Aqui apenas saneamos o payload e derivamos números para a interface — usando exatamente as mesmas regras de arredondamento do banco para que a prévia mostrada ao usuário nunca div …",
+   "doc": "Motor puro da \"Pergunta do dia com Aposta\". Toda a lógica de premiação real vive no servidor (RPC `submit_daily_wager`). Aqui apenas saneamos o payload e derivamos números para a interface — usando exatamente as mesmas regras de arredondamento do banco para que a prévia mostrada ao usuário nunca div …",
    "percents": [
     "/** Sugestões rápidas de aposta (25%, 50%, 100% do teto), sem duplicatas. */",
     "const raw = [Math.floor(max * 0.25), Math.floor(max * 0.5), max];"
@@ -148943,7 +149009,7 @@
    "rule_comments": [
     "feito por trigger no servidor, de onde o cliente apenas LÊ. Assim o histórico"
    ],
-   "doc": "Motor puro de auditoria de calibração da Roleta da Sorte. Responsabilidades: - normalizar registros da trilha imutável (`lucky_wheel_prize_audit`); - derivar o diff campo a campo entre o estado anterior e o novo; - medir o impacto econômico de cada alteração (moedas/XP esperados por giro). Este módu …",
+   "doc": "Motor puro de auditoria de calibração da Roleta da sorte. Responsabilidades: - normalizar registros da trilha imutável (`lucky_wheel_prize_audit`); - derivar o diff campo a campo entre o estado anterior e o novo; - medir o impacto econômico de cada alteração (moedas/XP esperados por giro). Este módu …",
    "percents": [
     "* Este módulo é 100% determinístico e não toca o banco: o registro da trilha é"
    ]
@@ -149008,7 +149074,7 @@
     "O localStorage vira apenas cache otimista para leitura offline.",
     "Nunca lança: falhas de permissão/rede devolvem lista vazia."
    ],
-   "doc": "Configuração do teto de moedas por giro da Roleta da Sorte. Motor PURO + persistência local tolerante a falhas. Nunca lança: entradas hostis (NaN, negativos, texto, storage indisponível) caem no padrão seguro."
+   "doc": "Configuração do teto de moedas por giro da Roleta da sorte. Motor PURO + persistência local tolerante a falhas. Nunca lança: entradas hostis (NaN, negativos, texto, storage indisponível) caem no padrão seguro."
   },
   "src/lib/luckyWheelBudgetWhatIf.ts": {
    "path": "src/lib/luckyWheelBudgetWhatIf.ts",
@@ -149057,7 +149123,7 @@
     "* Apenas o alerta de estouro de teto dispararia? */",
     "Teto ausente (0) => decideComparisonAlerts ignora a regra de estouro."
    ],
-   "doc": "Simulação \"E se?\" do teto de moedas por giro da Roleta da Sorte. Motor PURO (sem I/O, nunca lança): reaproveita `decideComparisonAlerts` para responder \"quantos alertas dispariam se o teto fosse X?\" e qual é o teto mínimo que mantém a janela atual silenciosa (break-even).",
+   "doc": "Simulação \"E se?\" do teto de moedas por giro da Roleta da sorte. Motor PURO (sem I/O, nunca lança): reaproveita `decideComparisonAlerts` para responder \"quantos alertas dispariam se o teto fosse X?\" e qual é o teto mínimo que mantém a janela atual silenciosa (break-even).",
    "percents": [
     "base * 0.5,",
     "base * 0.75,"
@@ -149083,7 +149149,7 @@
     "* Orçamento máximo de moedas por giro. Quando informado (> 0) e a janela",
     "* Efeito mínimo (Cohen's d) para considerar a variação relevante. Padrão: 0,5. */"
    ],
-   "doc": "Decisão de alerta a partir da comparação de janelas da Roleta da Sorte. Motor PURO (sem I/O, nunca lança): recebe o `WindowComparison` já calculado por `comparePayoutWindows` e decide quais alertas devem ser abertos — variação estatisticamente significativa de custo, estouro de orçamento por giro e …"
+   "doc": "Decisão de alerta a partir da comparação de janelas da Roleta da sorte. Motor PURO (sem I/O, nunca lança): recebe o `WindowComparison` já calculado por `comparePayoutWindows` e decide quais alertas devem ser abertos — variação estatisticamente significativa de custo, estouro de orçamento por giro e …"
   },
   "src/lib/luckyWheelOdds.ts": {
    "path": "src/lib/luckyWheelOdds.ts",
@@ -149124,7 +149190,7 @@
     "acontece exclusivamente no servidor. Aqui é apenas projeção/validação.",
     "* Número máximo de setores legíveis na roleta. */"
    ],
-   "doc": "Motor puro de odds da Roleta da Sorte. Espelha a lógica de sorteio da RPC `spin_lucky_wheel` (`SECURITY DEFINER`), permitindo: - simular centenas de cenários em teste sem tocar no banco; - projetar o custo econômico antes de o admin salvar novos pesos. IMPORTANTE: este módulo NUNCA decide prêmio em …",
+   "doc": "Motor puro de odds da Roleta da sorte. Espelha a lógica de sorteio da RPC `spin_lucky_wheel` (`SECURITY DEFINER`), permitindo: - simular centenas de cenários em teste sem tocar no banco; - projetar o custo econômico antes de o admin salvar novos pesos. IMPORTANTE: este módulo NUNCA decide prêmio em …",
    "calc_fns": [
     {
      "name": "validateWheelConfig",
@@ -149202,7 +149268,7 @@
    "rule_comments": [
     "negativo como -2.5 não pode ser prefixado, senão vira texto na planilha."
    ],
-   "doc": "Motor puro de reconciliação de payout da Roleta da Sorte. Responde à pergunta de governança econômica: **o que a roleta realmente pagou bate com o que a calibração projetou?** Nenhuma função aqui toca no banco nem decide prêmio — recebe os giros já lidos (`lucky_wheel_spins`) e a projeção de `projec …"
+   "doc": "Motor puro de reconciliação de payout da Roleta da sorte. Responde à pergunta de governança econômica: **o que a roleta realmente pagou bate com o que a calibração projetou?** Nenhuma função aqui toca no banco nem decide prêmio — recebe os giros já lidos (`lucky_wheel_spins`) e a projeção de `projec …"
   },
   "src/lib/luckyWheelPayoutAlerts.ts": {
    "path": "src/lib/luckyWheelPayoutAlerts.ts",
@@ -149226,7 +149292,7 @@
     "um registro em `security_alerts`. A mesma regra é reimplementada na função",
     "especificação executável e testável dessa regra."
    ],
-   "doc": "Decisão de alerta estatístico da Roleta da Sorte. Motor PURO: não toca no banco, não dispara nada. Ele apenas decide, a partir de um `PayoutReport` já reconciliado, se o desvio observado justifica abrir um registro em `security_alerts`. A mesma regra é reimplementada na função SQL agendada (`raise_l …"
+   "doc": "Decisão de alerta estatístico da Roleta da sorte. Motor PURO: não toca no banco, não dispara nada. Ele apenas decide, a partir de um `PayoutReport` já reconciliado, se o desvio observado justifica abrir um registro em `security_alerts`. A mesma regra é reimplementada na função SQL agendada (`raise_l …"
   },
   "src/lib/luckyWheelPayoutComparison.ts": {
    "path": "src/lib/luckyWheelPayoutComparison.ts",
@@ -149325,7 +149391,7 @@
     "* Limite crítico de χ². */",
     "* Aceita apenas datas ISO válidas de calendário (rejeita 2024-02-31). */"
    ],
-   "doc": "Série histórica de payout da Roleta da Sorte. Motor PURO (sem I/O): recebe as linhas de `lucky_wheel_payout_snapshots` geradas pelo cron diário e devolve uma série densa (dias sem snapshot viram lacunas explícitas), com o valor crítico de χ² por dia, o desvio de custo e a tendência linear — tudo pro …"
+   "doc": "Série histórica de payout da Roleta da sorte. Motor PURO (sem I/O): recebe as linhas de `lucky_wheel_payout_snapshots` geradas pelo cron diário e devolve uma série densa (dias sem snapshot viram lacunas explícitas), com o valor crítico de χ² por dia, o desvio de custo e a tendência linear — tudo pro …"
   },
   "src/lib/memoryDeckAuthoring.ts": {
    "path": "src/lib/memoryDeckAuthoring.ts",
@@ -149369,11 +149435,11 @@
     }
    ],
    "rule_comments": [
-    "* Validação pura da autoria de baralhos do Jogo da Memória.",
+    "* Validação pura da autoria de baralhos do Jogo da memória.",
     "* Regra de negócio: um baralho só é jogável com pares suficientes e sem",
     "* Diff mínimo entre o estado persistido e o rascunho — evita reescrever a"
    ],
-   "doc": "Validação pura da autoria de baralhos do Jogo da Memória. Regra de negócio: um baralho só é jogável com pares suficientes e sem ambiguidade — dois pares com o mesmo texto tornariam o pareamento indeterminado (duas cartas \"corretas\" para a mesma face).",
+   "doc": "Validação pura da autoria de baralhos do Jogo da memória. Regra de negócio: um baralho só é jogável com pares suficientes e sem ambiguidade — dois pares com o mesmo texto tornariam o pareamento indeterminado (duas cartas \"corretas\" para a mesma face).",
    "calc_fns": [
     {
      "name": "validateDeckDraft",
@@ -149455,7 +149521,7 @@
     "(SECURITY DEFINER). Este módulo apenas (a) monta o tabuleiro embaralhado de",
     "* Tempo máximo por par para o bônus de velocidade. */"
    ],
-   "doc": "Motor puro do Jogo da Memória (pareamento). IMPORTANTE: a fonte de verdade do crédito é a RPC `finish_memory_session` (SECURITY DEFINER). Este módulo apenas (a) monta o tabuleiro embaralhado de forma determinística e (b) espelha a fórmula de recompensa para prever o resultado na UI e permitir simula …",
+   "doc": "Motor puro do Jogo da memória (pareamento). IMPORTANTE: a fonte de verdade do crédito é a RPC `finish_memory_session` (SECURITY DEFINER). Este módulo apenas (a) monta o tabuleiro embaralhado de forma determinística e (b) espelha a fórmula de recompensa para prever o resultado na UI e permitir simula …",
    "calc_fns": [
     {
      "name": "calculateMemoryReward",
@@ -150646,7 +150712,7 @@
     "Usado no cliente apenas para variar a disposição entre tentativas.",
     "* Espelha a validação da RPC: mesma cardinalidade, sem repetição, sem intruso. */"
    ],
-   "doc": "Motor puro do jogo \"Ordene a Sequência\" (procedimentos operacionais). A fonte de verdade da correção e do crédito é a RPC `submit_sequence_attempt` (SECURITY DEFINER). Aqui apenas (a) embaralhamos as etapas de forma determinística, (b) espelhamos a pontuação para prever o resultado na UI e (c) valid …",
+   "doc": "Motor puro do jogo \"Ordene a sequência\" (procedimentos operacionais). A fonte de verdade da correção e do crédito é a RPC `submit_sequence_attempt` (SECURITY DEFINER). Aqui apenas (a) embaralhamos as etapas de forma determinística, (b) espelhamos a pontuação para prever o resultado na UI e (c) valid …",
    "calc_fns": [
     {
      "name": "validateOrder",
@@ -150708,11 +150774,11 @@
     }
    ],
    "rule_comments": [
-    "* Validação pura da autoria de procedimentos do jogo \"Ordene a Sequência\".",
+    "* Validação pura da autoria de procedimentos do jogo \"Ordene a sequência\".",
     "* Regra crítica de negócio: rótulos duplicados tornariam a correção ambígua",
     "* Prévia das mudanças que a RPC aplicará — usada apenas para informar o autor"
    ],
-   "doc": "Validação pura da autoria de procedimentos do jogo \"Ordene a Sequência\". A fonte de verdade continua sendo a RPC `save_sequence_procedure` (SECURITY DEFINER, transacional). Aqui espelhamos exatamente as mesmas regras para dar feedback imediato e evitar idas ao servidor fadadas a falhar. Regra crític …",
+   "doc": "Validação pura da autoria de procedimentos do jogo \"Ordene a sequência\". A fonte de verdade continua sendo a RPC `save_sequence_procedure` (SECURITY DEFINER, transacional). Aqui espelhamos exatamente as mesmas regras para dar feedback imediato e evitar idas ao servidor fadadas a falhar. Regra crític …",
    "calc_fns": [
     {
      "name": "validateProcedureDraft",
@@ -150858,7 +150924,7 @@
     "* Menor potência de 2 >= n (mínimo 2). */",
     "`wins` conta apenas vitórias efetivas (byes não pagam), evitando inflação"
    ],
-   "doc": "Motor puro do Torneio Mata-Mata (single elimination). IMPORTANTE: a fonte de verdade das partidas e do crédito de recompensas é o banco (RPCs SECURITY DEFINER). Este módulo é um espelho determinístico usado para (a) montar/renderizar o chaveamento na UI e (b) permitir simulação exaustiva de cenários …",
+   "doc": "Motor puro do Torneio mata-Mata (single elimination). IMPORTANTE: a fonte de verdade das partidas e do crédito de recompensas é o banco (RPCs SECURITY DEFINER). Este módulo é um espelho determinístico usado para (a) montar/renderizar o chaveamento na UI e (b) permitir simulação exaustiva de cenários …",
    "calc_fns": [
     {
      "name": "bracketRounds",
@@ -150932,7 +150998,7 @@
     "* Pool sorteável: apenas cartas ativas, em ordem canônica.",
     "* Regra central: só se troca **duplicata**. Sem isso um colaborador poderia"
    ],
-   "doc": "Motor puro do Álbum de Cartas Colecionáveis (Onda 3 — Economia). Espelha as regras de sorteio de pacote e de troca executadas pelas RPCs `open_card_pack` / `respond_card_trade` (`SECURITY DEFINER`), permitindo simular milhares de cenários em teste sem tocar no banco. IMPORTANTE: este módulo NUNCA de …",
+   "doc": "Motor puro do Álbum de cartas Colecionáveis (Onda 3 — Economia). Espelha as regras de sorteio de pacote e de troca executadas pelas RPCs `open_card_pack` / `respond_card_trade` (`SECURITY DEFINER`), permitindo simular milhares de cenários em teste sem tocar no banco. IMPORTANTE: este módulo NUNCA de …",
    "percents": [
     "* A garantia existe para eliminar o pior caso motivacional (pacote 100% comum),"
    ]
@@ -151310,9 +151376,9 @@
     }
    ],
    "rule_comments": [
-    "* Validação pura da autoria da \"Pergunta do Dia com Aposta\"."
+    "* Validação pura da autoria da \"Pergunta do dia com Aposta\"."
    ],
-   "doc": "Validação pura da autoria da \"Pergunta do Dia com Aposta\". A fonte de verdade continua sendo a RPC `save_wager_question` (SECURITY DEFINER, transacional). Aqui espelhamos exatamente as mesmas regras para dar feedback imediato e impedir requisições fadadas a falhar.",
+   "doc": "Validação pura da autoria da \"Pergunta do dia com Aposta\". A fonte de verdade continua sendo a RPC `save_wager_question` (SECURITY DEFINER, transacional). Aqui espelhamos exatamente as mesmas regras para dar feedback imediato e impedir requisições fadadas a falhar.",
    "calc_fns": [
     {
      "name": "validateWagerDraft",
@@ -151341,7 +151407,7 @@
    "rule_comments": [
     "* Erros estruturais (arquivo vazio, cabeçalho ausente, limite excedido). */"
    ],
-   "doc": "Importação em lote (CSV) das Perguntas do Dia com aposta. Motor puro: faz o parse RFC 4180 (com detecção de delimitador `,` `;` ou TAB), normaliza cada linha para `WagerQuestionDraft` e reaproveita EXATAMENTE as mesmas regras de `validateWagerDraft`. Nada é enviado ao banco antes do usuário revisar …"
+   "doc": "Importação em lote (CSV) das Perguntas do dia com aposta. Motor puro: faz o parse RFC 4180 (com detecção de delimitador `,` `;` ou TAB), normaliza cada linha para `WagerQuestionDraft` e reaproveita EXATAMENTE as mesmas regras de `validateWagerDraft`. Nada é enviado ao banco antes do usuário revisar …"
   },
   "src/lib/wagerIntegrity.ts": {
    "path": "src/lib/wagerIntegrity.ts",
@@ -151415,7 +151481,7 @@
    "rule_comments": [
     "apenas que o payload chegue tipado, íntegro e sem valores impossíveis."
    ],
-   "doc": "Motor de saneamento e formatação do ranking de apostadores (Pergunta do Dia). O cálculo pesado (agregações e sequências) roda no banco; aqui garantimos apenas que o payload chegue tipado, íntegro e sem valores impossíveis."
+   "doc": "Motor de saneamento e formatação do ranking de apostadores (Pergunta do dia). O cálculo pesado (agregações e sequências) roda no banco; aqui garantimos apenas que o payload chegue tipado, íntegro e sem valores impossíveis."
   },
   "src/lib/wagerMonthlyExposure.ts": {
    "path": "src/lib/wagerMonthlyExposure.ts",
@@ -151450,7 +151516,7 @@
    "rule_comments": [
     "* Premissa central: o arquivo gerado aqui DEVE ser reimportável por"
    ],
-   "doc": "Exportação CSV da agenda de Perguntas do Dia (round-trip). Premissa central: o arquivo gerado aqui DEVE ser reimportável por `parseWagerImportCsv` sem edição manual. Por isso o cabeçalho é exatamente o do modelo oficial (delimitador `;`), e as colunas de telemetria (apostas, acertos, saldo) vêm depo …"
+   "doc": "Exportação CSV da agenda de Perguntas do dia (round-trip). Premissa central: o arquivo gerado aqui DEVE ser reimportável por `parseWagerImportCsv` sem edição manual. Por isso o cabeçalho é exatamente o do modelo oficial (delimitador `;`), e as colunas de telemetria (apostas, acertos, saldo) vêm depo …"
   },
   "src/lib/warAutoHooks.ts": {
    "path": "src/lib/warAutoHooks.ts",
@@ -151566,7 +151632,7 @@
    "rule_comments": [
     "* O banco e a fonte de verdade dos dados; este modulo apenas normaliza a"
    ],
-   "doc": "Motor puro do feed ao vivo da Guerra de Departamentos. O banco e a fonte de verdade dos dados; este modulo apenas normaliza a resposta (que vem de um `jsonb`, portanto sem garantia de tipo) e deriva apresentacao. Nenhuma funcao aqui faz IO — sao todas puras e deterministicas, o que permite simular c …",
+   "doc": "Motor puro do feed ao vivo da Guerra de departamentos. O banco e a fonte de verdade dos dados; este modulo apenas normaliza a resposta (que vem de um `jsonb`, portanto sem garantia de tipo) e deriva apresentacao. Nenhuma funcao aqui faz IO — sao todas puras e deterministicas, o que permite simular c …",
    "calc_fns": [
     {
      "name": "normalizeFeedItem",
@@ -151619,7 +151685,7 @@
     "* O placar vem do banco (fonte de verdade). Este modulo apenas compara dois",
     "* Momento da captura (ISO). Usado apenas para exibicao/debug. */"
    ],
-   "doc": "Motor puro de vigilancia de lideranca da Guerra de Departamentos. O placar vem do banco (fonte de verdade). Este modulo apenas compara dois snapshots consecutivos e deriva eventos narrativos (\"voce perdeu a lideranca\", \"foi ultrapassado por X\", \"esta a 12 pts do 2o lugar\"). Todas as funcoes sao pura …",
+   "doc": "Motor puro de vigilancia de lideranca da Guerra de departamentos. O placar vem do banco (fonte de verdade). Este modulo apenas compara dois snapshots consecutivos e deriva eventos narrativos (\"voce perdeu a lideranca\", \"foi ultrapassado por X\", \"esta a 12 pts do 2o lugar\"). Todas as funcoes sao pura …",
    "calc_fns": [
     {
      "name": "round",
@@ -151790,9 +151856,9 @@
    ],
    "errors": [
     "Acesso bloqueado: IP não autorizado",
-    "Algo deu errado. Tente novamente.",
+    "Algo deu errado. tentar novamente.",
     "Conta bloqueada por ${Math.ceil(lr.remaining_seconds / 60)} min.",
-    "Conta bloqueada. Tente em ${Math.ceil(lockoutStatus.remaining_seconds / 60)} min.",
+    "Conta bloqueada. tente em ${Math.ceil(lockoutStatus.remaining_seconds / 60)} min.",
     "Email ou senha incorretos",
     "Erro ao fazer login com Google",
     "Erro ao finalizar login",
@@ -152611,7 +152677,7 @@
    "errors": [
     ";\nimport { Mail, CheckCircle2, Shield } from ",
     "Erro ao processar solicitação",
-    "Muitas tentativas. Aguarde alguns minutos."
+    "Muitas tentativas. aguarde alguns minutos."
    ],
    "zod": [
     {
@@ -163764,6 +163830,17 @@
     "sem clipboard avisa em vez de fingir que copiou"
    ]
   },
+  "src/test/copyBotoes.test.ts": {
+   "path": "src/test/copyBotoes.test.ts",
+   "lines": 38,
+   "is_test": true,
+   "tests": [
+    "copy de botoes e mensagens",
+    "nao usa Abortar nem SINCRONIZANDO na interface",
+    "usa Cancelar como rotulo de acao de saida",
+    "retry em frase e Tente novamente, nao Tentar novamente"
+   ]
+  },
   "src/test/dailyWager.test.ts": {
    "path": "src/test/dailyWager.test.ts",
    "lines": 212,
@@ -163843,15 +163920,15 @@
    "lines": 304,
    "is_test": true,
    "tests": [
-    "Guerra de Departamentos - simulacao massiva",
+    "Guerra de departamentos - simulacao massiva",
     "mantem invariantes em 400 cenarios aleatorios",
     "e deterministico independentemente da ordem das contribuicoes",
     "nunca distribui mais do que o pool configurado (300 cenarios)",
-    "Guerra de Departamentos - justica entre tamanhos",
+    "Guerra de departamentos - justica entre tamanhos",
     "alpha=0 (soma bruta) favorece o departamento grande",
     "alpha=1 (por capita) favorece o departamento pequeno",
     "participacao total gera bonus maximo",
-    "Guerra de Departamentos - anti-fraude e bordas",
+    "Guerra de departamentos - anti-fraude e bordas",
     "aplica teto por colaborador e registra o excedente",
     "ignora contribuicoes negativas, zeradas e nao numericas",
     "ignora contribuicoes de departamentos fora da guerra",
@@ -163867,7 +163944,7 @@
    "path": "src/test/departmentWarConfig.simulation.test.ts",
    "lines": 375,
    "is_test": true,
-   "doc": "Simulacao massiva do motor de configuracao da Guerra de Departamentos. Objetivo: provar, antes de qualquer gestor tocar na tela, que nenhuma combinacao de entradas (inclusive hostis) produz configuracao que estoure a economia, quebre invariantes ou lance excecao.",
+   "doc": "Simulacao massiva do motor de configuracao da Guerra de departamentos. Objetivo: provar, antes de qualquer gestor tocar na tela, que nenhuma combinacao de entradas (inclusive hostis) produz configuracao que estoure a economia, quebre invariantes ou lance excecao.",
    "tests": [
     "departmentWarConfig — normalizacao",
     "nunca lanca e sempre devolve estrutura valida em 600 cenarios aleatorios",
@@ -166875,7 +166952,7 @@
    "lines": 237,
    "is_test": true,
    "tests": [
-    "Álbum de Cartas — simulação massiva",
+    "Álbum de cartas — simulação massiva",
     "preserva invariantes de sorteio, garantia e contabilidade em 800 cenários",
     "é determinístico e indiferente à ordem de chegada do pool",
     "resiste a pool corrompido sem lançar exceção",
@@ -167117,6 +167194,17 @@
     "mantém mensagem obrigatória em entrada ausente",
     "validateData retorna mensagens Zod 4 sem lançar exceção",
     "XLSX preserva fórmulas/rich text e rejeita erros/booleanos como crédito"
+   ]
+  },
+  "src/test/vocabularioUnico.test.ts": {
+   "path": "src/test/vocabularioUnico.test.ts",
+   "lines": 51,
+   "is_test": true,
+   "tests": [
+    "vocabulario unico",
+    "fonte e marca nao usam vocabulario antigo nem marca trocada",
+    "telas de admin nao mostram role em ingles",
+    "glossario publicado bate com o codigo"
    ]
   },
   "src/test/voltarComDestino.test.tsx": {
@@ -173127,10 +173215,421 @@
   }
  },
  "git": {
-  "sha": "f2dd2cd2fa07985b06be3ef6d5f5b1202dd1373a",
+  "sha": "3b47f4defe29734b603a33487739444a47668956",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "3b47f4d",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat: vocabulario unico e copy de botoes em linguagem de usuario (etapas 85-86) (#402)",
+    "files": [
+     "docs/agentes/regras-dominio.md",
+     "package.json",
+     "scripts/automation.config.json",
+     "scripts/ci/check-copy.mjs",
+     "src/components/AICoachDialog.tsx",
+     "src/components/AchievementSystem.tsx",
+     "src/components/AnalyticsWidget.tsx",
+     "src/components/AnnouncementsBoard.tsx",
+     "src/components/AttendanceCalendar.tsx",
+     "src/components/AttendanceModule.tsx",
+     "src/components/AutoChallengesWidget.tsx",
+     "src/components/AvatarCustomizer.tsx",
+     "src/components/BehavioralBadgesWidget.tsx",
+     "src/components/CampaignNotificationPreferences.tsx",
+     "src/components/CertificationsPanel.tsx",
+     "src/components/ChurnPredictionPanel.tsx",
+     "src/components/ComboHistory.tsx",
+     "src/components/ComboIndicator.tsx",
+     "src/components/CommandPalette.tsx",
+     "src/components/CompetencyRadar.tsx",
+     "src/components/DailyQuests.tsx",
+     "src/components/DepartmentMissions.tsx",
+     "src/components/DepartmentRankings.tsx",
+     "src/components/ENPSSurveyWidget.tsx",
+     "src/components/FlashSalesBanner.tsx",
+     "src/components/GoalsWidget.tsx",
+     "src/components/IpAccessGuard.tsx",
+     "src/components/KeyboardShortcutsHelp.tsx",
+     "src/components/KudosRanking.tsx",
+     "src/components/LeagueCard.tsx",
+     "src/components/LiveLeaderboard.tsx",
+     "src/components/MobileDrawer.tsx",
+     "src/components/MyDevelopmentPlanWidget.tsx",
+     "src/components/MyNineBoxWidget.tsx",
+     "src/components/OfflineIndicator.tsx",
+     "src/components/PWAInstallPrompt.tsx",
+     "src/components/PeerRecognition.tsx",
+     "src/components/ProfileAvatarSection.tsx",
+     "src/components/ProfileKudosSection.tsx",
+     "src/components/PulseSurveyWidget.tsx",
+     "src/components/PushNotificationHistory.tsx",
+     "src/components/RankingBadge.tsx",
+     "src/components/SeasonalEventBanner.tsx",
+     "src/components/SocialFeed.tsx",
+     "src/components/SoundSettingsCard.tsx",
+     "src/components/StatsGrid.tsx",
+     "src/components/TeamCertificationsPanel.tsx",
+     "src/components/TeamChallenges.tsx",
+     "src/components/TrailDependencyTree.tsx",
+     "src/components/TrailRecommendations.tsx",
+     "src/components/WeeklyChallengeCard.tsx",
+     "src/components/WeeklyPerformanceComparison.tsx",
+     "src/components/admin/AdminAlertsPanel.tsx",
+     "src/components/admin/AdminChangeHistory.tsx",
+     "src/components/admin/AdminMetricsDashboard.tsx",
+     "src/components/admin/AdminTabsList.tsx",
+     "src/components/admin/AnnouncementPublisher.tsx",
+     "src/components/admin/CelebrationManager.tsx",
+     "src/components/admin/CreateApiKeyDialog.tsx",
+     "src/components/admin/DepartmentsManager.tsx",
+     "src/components/admin/DevelopmentPlanManager.tsx",
+     "src/components/admin/ENPSDashboard.tsx",
+     "src/components/admin/ENPSTrendChart.tsx",
+     "src/components/admin/FeedbackCycleManager.tsx",
+     "src/components/admin/GoalsManager.tsx",
+     "src/components/admin/IpWhitelistManager.tsx",
+     "src/components/admin/LeaguesManager.tsx",
+     "src/components/admin/MoodAnalytics.tsx",
+     "src/components/admin/NineBoxMatrix.tsx",
+     "src/components/admin/OrganizationSettings.tsx",
+     "src/components/admin/PDIAlertsPanel.tsx",
+     "src/components/admin/PenaltyRulesManager.tsx",
+     "src/components/admin/PermissionsManager.tsx",
+     "src/components/admin/PositionsManager.tsx",
+     "src/components/admin/RolePermissionsManager.tsx",
+     "src/components/admin/SurveyCreator.tsx",
+     "src/components/admin/UsersManager.tsx",
+     "src/components/admin/departments/DepartmentDialogs.tsx",
+     "src/components/admin/enps/ENPSSubComponents.tsx",
+     "src/components/admin/metrics/AdminMetricsCharts.tsx",
+     "src/components/admin/metrics/MetricsCharts.tsx",
+     "src/components/admin/ninebox/BoxDetailView.tsx",
+     "src/components/admin/ninebox/CreateEvaluationForm.tsx",
+     "src/components/admin/pdi/CreatePlanForm.tsx",
+     "src/components/admin/pdi/PlanDetailView.tsx",
+     "src/components/admin/positions/AssignmentsTab.tsx",
+     "src/components/admin/telemetry/TelemetryCharts.tsx",
+     "src/components/admin/telemetry/TelemetryStatsCards.tsx",
+     "src/components/admin/telemetry/TelemetryTable.tsx",
+     "src/components/admin/telemetry/TopOffendersCard.tsx",
+     "src/components/admin/users/BulkActionsBar.tsx",
+     "src/components/admin/users/UserDialogs.tsx",
+     "src/components/admin/users/UserRow.tsx",
+     "src/components/analytics/ActivityByTypeCard.tsx",
+     "src/components/analytics/AnalyticsBottomSection.tsx",
+     "src/components/analytics/AnalyticsStatsCards.tsx",
+     "src/components/analytics/MostActiveUsersCard.tsx",
+     "src/components/attendance/AttendanceCharts.tsx",
+     "src/components/auction/AuctionAdminForm.tsx",
+     "src/components/auction/BidDialog.tsx",
+     "src/components/audit/AuditFilters.tsx",
+     "src/components/audit/AuditTable.tsx",
+     "src/components/auth/AuthBranding.tsx",
+     "src/components/auth/AuthScreens.tsx",
+     "src/components/auth/TwoFactorSetup.tsx",
+     "src/components/auth/TwoFactorVerify.tsx",
+     "src/components/bi/BIDepartmentsTab.tsx",
+     "src/components/bi/BIOKRsTab.tsx",
+     "src/components/bi/BIOverviewTab.tsx",
+     "src/components/bi/BITrainingTab.tsx",
+     "src/components/boss/BossBattleAdminDialog.tsx",
+     "src/components/boss/BossConsolidatedReportCard.tsx",
+     "src/components/boss/BossHistoryCard.tsx",
+     "src/components/campaigns/CampaignTeamsPanel.tsx",
+     "src/components/campaigns/CreateCampaignDialog.tsx",
+     "src/components/certifications/CertificateActions.tsx",
+     "src/components/checkins/CheckinCard.tsx",
+     "src/components/checkins/OneOnOnePreparationPanel.tsx",
+     "src/components/climate/ClimateSurveyForm.tsx",
+     "src/components/climate/ClimateSurveyQuestions.tsx",
+     "src/components/copilot/CopilotSuggestions.tsx",
+     "src/components/dashboard/DashboardFooter.tsx",
+     "src/components/dashboard/DashboardHeader.tsx",
+     "src/components/dashboard/DashboardLeftColumn.tsx",
+     "src/components/dashboard/DashboardRightColumn.tsx",
+     "src/components/dashboard/DashboardTabs.tsx",
+     "src/components/duels/CreateDuelDialog.tsx",
+     "src/components/effects/WeeklyChallengeVictory.tsx",
+     "src/components/engagement/EngagementCharts.tsx",
+     "src/components/feedback/FeedbackRequestForm.tsx",
+     "src/components/goals/GoalCard.tsx",
+     "src/components/lms/ModuleViewer.tsx",
+     "src/components/manager/AICopilotDashboard.tsx",
+     "src/components/manager/CompetencyRecommendationsDialog.tsx",
+     "src/components/manager/HighPotentialsPanel.tsx",
+     "src/components/manager/ManagerComponents.tsx",
+     "src/components/manager/ManagerConsolidatedDashboard.tsx",
+     "src/components/manager/QuestCard.tsx",
+     "src/components/manager/QuestStatsModal.tsx",
+     "src/components/manager/QuestsList.tsx",
+     "src/components/manager/SuccessionPanel.tsx",
+     "src/components/manager/TeamCompetencyDashboard.tsx",
+     "src/components/mobile/MobileBottomNav.tsx",
+     "src/components/onboarding/OnboardingModal.tsx",
+     "src/components/onboarding/OnboardingWidget.tsx",
+     "src/components/onboarding/tours/dashboardTour.ts",
+     "src/components/positions/PositionFormDialog.tsx",
+     "src/components/positions/TaskTemplateFormDialog.tsx",
+     "src/components/prediction/OracleLeaderboard.tsx",
+     "src/components/profile/ProfileAchievements.tsx",
+     "src/components/profile/ProfileActivityTimeline.tsx",
+     "src/components/quest-builder/QuestFormSections.tsx",
+     "src/components/quest-builder/QuestPreview.tsx",
+     "src/components/quest-builder/QuestStepEditor.tsx",
+     "src/components/quiz/AIQuestionGenerator.tsx",
+     "src/components/quiz/HardestQuestionsRanking.tsx",
+     "src/components/quiz/MagicCardQuiz.tsx",
+     "src/components/quiz/MillionaireHelpers.tsx",
+     "src/components/quiz/MillionaireQuiz.tsx",
+     "src/components/quiz/QuestionFormDialog.tsx",
+     "src/components/quiz/QuizCategoryStats.tsx",
+     "src/components/quiz/QuizDailyRanking.tsx",
+     "src/components/rbac/PermissionMatrixTab.tsx",
+     "src/components/rbac/ProtectedRoute.tsx",
+     "src/components/rbac/RBACDashboard.tsx",
+     "src/components/rbac/RolesTab.tsx",
+     "src/components/rbac/UserRolesTab.tsx",
+     "src/components/search/SearchResultsList.tsx",
+     "src/components/security/BlockedIPsPanel.tsx",
+     "src/components/security/DevicesPanel.tsx",
+     "src/components/security/LoginAttemptsPanel.tsx",
+     "src/components/security/PasskeysPanel.tsx",
+     "src/components/security/PushOutboxHealthPanel.tsx",
+     "src/components/security/RateLimitRulesPanel.tsx",
+     "src/components/security/ReauthProvider.tsx",
+     "src/components/security/SecurityAdminTab.tsx",
+     "src/components/security/SecurityAlertsPanel.tsx",
+     "src/components/security/SecurityNotificationsToggle.tsx",
+     "src/components/security/SecurityOverviewTab.tsx",
+     "src/components/security/SessionsPanel.tsx",
+     "src/components/shop-admin/PromotionFormDialog.tsx",
+     "src/components/shop-admin/PromotionsManager.tsx",
+     "src/components/shop-admin/RewardFormDialog.tsx",
+     "src/components/shop-admin/RewardsManager.tsx",
+     "src/components/shop/PurchaseHistory.tsx",
+     "src/components/sidebar/SidebarLogo.tsx",
+     "src/components/sidebar/SidebarUserStats.tsx",
+     "src/components/sidebar/menus.tsx",
+     "src/components/social/FeedFilters.tsx",
+     "src/components/social/FeedStatsBar.tsx",
+     "src/components/stats/PersonalStatsCharts.tsx",
+     "src/components/succession/SuccessionPlanDetails.tsx",
+     "src/components/trails/AICourseBuilderDialog.tsx",
+     "src/components/trails/TrailCard.tsx",
+     "src/components/ui/gamified-toast.tsx",
+     "src/components/ui/level-up-celebration.tsx",
+     "src/components/ui/weekly-goals-tracker.tsx",
+     "src/components/wager/WagerIntegrityCard.tsx",
+     "src/components/war/DepartmentWarConfigDialog.tsx",
+     "src/components/webhooks/EditWebhookDialog.tsx",
+     "src/constants/texts.ts",
+     "src/contexts/GamificationContext.tsx",
+     "src/hooks/useAttendance.ts",
+     "src/hooks/useENPS.ts",
+     "src/hooks/useKeyboardShortcuts.ts",
+     "src/hooks/useKudos.ts",
+     "src/hooks/useListenToRankChanges.ts",
+     "src/hooks/useOpinions.ts",
+     "src/hooks/usePDIAlerts.ts",
+     "src/hooks/usePermissions.ts",
+     "src/hooks/useSEO.ts",
+     "src/hooks/useWagerAdmin.ts",
+     "src/hooks/useWeeklyChallenge.ts",
+     "src/i18n/translations.ts",
+     "src/lib/auctionAdmin.ts",
+     "src/lib/bingoEngine.ts",
+     "src/lib/boardChallenge.ts",
+     "src/lib/boardStats.ts",
+     "src/lib/boardStatsExport.ts",
+     "src/lib/boardStatsPdf.ts",
+     "src/lib/bossAlerts.ts",
+     "src/lib/bossAutoHooks.ts",
+     "src/lib/bossExecutiveSummary.ts",
+     "src/lib/bossHistory.ts",
+     "src/lib/bossHistoryExport.ts",
+     "src/lib/bossHistoryTrend.ts",
+     "src/lib/bossReport.ts",
+     "src/lib/bossReportPdf.ts",
+     "src/lib/cardSetRewards.ts",
+     "src/lib/climateBenchmark.ts",
+     "src/lib/copy.ts",
+     "src/lib/dailyWager.ts",
+     "src/lib/departmentWar.ts",
+     "src/lib/departmentWarConfig.ts",
+     "src/lib/deviceLabel.ts",
+     "src/lib/exportReports.ts",
+     "src/lib/luckyWheelAudit.ts",
+     "src/lib/luckyWheelBudget.ts",
+     "src/lib/luckyWheelBudgetWhatIf.ts",
+     "src/lib/luckyWheelComparisonAlerts.ts",
+     "src/lib/luckyWheelOdds.ts",
+     "src/lib/luckyWheelPayout.ts",
+     "src/lib/luckyWheelPayoutAlerts.ts",
+     "src/lib/luckyWheelPayoutComparison.ts",
+     "src/lib/luckyWheelPayoutHistory.ts",
+     "src/lib/memoryDeckAuthoring.ts",
+     "src/lib/memoryGame.ts",
+     "src/lib/notificationTypePrefs.ts",
+     "src/lib/nr1Export.ts",
+     "src/lib/opinionChannel.ts",
+     "src/lib/predictionAdmin.ts",
+     "src/lib/predictionMarket.ts",
+     "src/lib/predictionWatchdog.ts",
+     "src/lib/pushDevices.ts",
+     "src/lib/routes.ts",
+     "src/lib/runbooks.ts",
+     "src/lib/sequenceGame.ts",
+     "src/lib/sequenceProcedureAuthoring.ts",
+     "src/lib/sequenceProcedureStatsExport.ts",
+     "src/lib/tournamentBracket.ts",
+     "src/lib/tradingCards.ts",
+     "src/lib/wagerAuthoring.ts",
+     "src/lib/wagerBulkImport.ts",
+     "src/lib/wagerIntegrity.ts",
+     "src/lib/wagerIntegrityExport.ts",
+     "src/lib/wagerLeaderboard.ts",
+     "src/lib/wagerMonthlyExposure.ts",
+     "src/lib/wagerScheduleExport.ts",
+     "src/lib/warAutoHooks.ts",
+     "src/lib/warFeed.ts",
+     "src/lib/warLeadership.ts",
+     "src/pages/Achievements.tsx",
+     "src/pages/ActionPlans.tsx",
+     "src/pages/AdminPanel.tsx",
+     "src/pages/AdminTelemetria.tsx",
+     "src/pages/Announcements.tsx",
+     "src/pages/ApiKeysAdmin.tsx",
+     "src/pages/Attendance.tsx",
+     "src/pages/AuctionsAdmin.tsx",
+     "src/pages/AuctionsPage.tsx",
+     "src/pages/AuditLogs.tsx",
+     "src/pages/Auth.tsx",
+     "src/pages/BIDashboard.tsx",
+     "src/pages/BingoPage.tsx",
+     "src/pages/BoardTrailAdminPage.tsx",
+     "src/pages/BoardTrailPage.tsx",
+     "src/pages/BossBattlePage.tsx",
+     "src/pages/BurnRate.tsx",
+     "src/pages/CampaignHistory.tsx",
+     "src/pages/CardAlbumPage.tsx",
+     "src/pages/Checkins.tsx",
+     "src/pages/ClimateDiagnostics.tsx",
+     "src/pages/ClimateSurveyAdmin.tsx",
+     "src/pages/ClimateSurveys.tsx",
+     "src/pages/ContinuousEngagement.tsx",
+     "src/pages/DailyQuiz.tsx",
+     "src/pages/DailyWagerPage.tsx",
+     "src/pages/DepartmentWarPage.tsx",
+     "src/pages/Duels.tsx",
+     "src/pages/EngagementReports.tsx",
+     "src/pages/ErrorBudget.tsx",
+     "src/pages/ExecutiveDashboard.tsx",
+     "src/pages/ExecutiveMonthlyReport.tsx",
+     "src/pages/Feedback.tsx",
+     "src/pages/ForgotPassword.tsx",
+     "src/pages/Goals.tsx",
+     "src/pages/IncidentMetrics.tsx",
+     "src/pages/Index.tsx",
+     "src/pages/Leagues.tsx",
+     "src/pages/LearningTrails.tsx",
+     "src/pages/LightningQuizPage.tsx",
+     "src/pages/LuckyWheelAdmin.tsx",
+     "src/pages/LuckyWheelPage.tsx",
+     "src/pages/ManagerDashboard.tsx",
+     "src/pages/MemoryDeckAdminPage.tsx",
+     "src/pages/MemoryGamePage.tsx",
+     "src/pages/Mentoria.tsx",
+     "src/pages/Nr1Risks.tsx",
+     "src/pages/OpinionChannel.tsx",
+     "src/pages/Pdi.tsx",
+     "src/pages/PermissionsAdmin.tsx",
+     "src/pages/PersonalStats.tsx",
+     "src/pages/Postmortems.tsx",
+     "src/pages/PredictionAdminPage.tsx",
+     "src/pages/PredictionMarketsPage.tsx",
+     "src/pages/Profile.tsx",
+     "src/pages/QuestBuilder.tsx",
+     "src/pages/QuizAdmin.tsx",
+     "src/pages/RateLimitDashboard.tsx",
+     "src/pages/RealTimeAnalytics.tsx",
+     "src/pages/ReliabilitySLO.tsx",
+     "src/pages/ResetPassword.tsx",
+     "src/pages/Runbook.tsx",
+     "src/pages/SalesCampaigns.tsx",
+     "src/pages/ScratchCardPage.tsx",
+     "src/pages/SeasonalEventDetail.tsx",
+     "src/pages/SecurityDashboard.tsx",
+     "src/pages/SecurityDigests.tsx",
+     "src/pages/SecurityRunbook.tsx",
+     "src/pages/SequenceGamePage.tsx",
+     "src/pages/SequenceProcedureAdminPage.tsx",
+     "src/pages/Shop.tsx",
+     "src/pages/ShopAdmin.tsx",
+     "src/pages/SocialFeed.tsx",
+     "src/pages/TournamentsPage.tsx",
+     "src/pages/TrailDetail.tsx",
+     "src/pages/WagerQuestionAdminPage.tsx",
+     "src/pages/WebhookSubscriptionDetail.tsx",
+     "src/pages/WebhookSubscriptionNew.tsx",
+     "src/pages/WebhooksAdmin.tsx",
+     "src/pages/WebhooksExecutive.tsx",
+     "src/services/achievementsService.ts",
+     "src/services/attendanceService.ts",
+     "src/services/autoChallengesService.ts",
+     "src/services/bingoService.ts",
+     "src/services/certificationsService.ts",
+     "src/services/departmentWarAdminService.ts",
+     "src/services/memoryGameService.ts",
+     "src/services/mentorshipService.ts",
+     "src/services/nineBoxService.ts",
+     "src/services/notificationsService.ts",
+     "src/services/onboardingService.ts",
+     "src/services/opinionsService.ts",
+     "src/services/pdiGeneratorService.ts",
+     "src/services/scratchCardService.ts",
+     "src/services/tournamentService.ts",
+     "src/services/tradingCardsService.ts",
+     "src/services/wagerAdminService.ts",
+     "src/services/wagerBudgetService.ts",
+     "src/stories/animations/FramerMotion.stories.tsx",
+     "src/stories/components/PageShell.stories.tsx",
+     "src/stories/data-display/Charts.stories.tsx",
+     "src/stories/data-display/StatsAndTables.stories.tsx",
+     "src/stories/feedback/Notifications.stories.tsx",
+     "src/stories/foundations/Typography.stories.tsx",
+     "src/stories/gamification/Quests.stories.tsx",
+     "src/stories/gamification/XPRewards.stories.tsx",
+     "src/stories/layout/Cards.stories.tsx",
+     "src/stories/navigation/TabsAndBreadcrumbs.stories.tsx",
+     "src/stories/overlays/Modals.stories.tsx",
+     "src/stories/user/AvatarAndProfile.stories.tsx",
+     "src/test/acessoNegadoRecuperacao.test.tsx",
+     "src/test/backLink.test.tsx",
+     "src/test/breadcrumbManifesto.test.tsx",
+     "src/test/climateSurveysFlow.test.tsx",
+     "src/test/copyBotoes.test.ts",
+     "src/test/departmentWar.simulation.test.ts",
+     "src/test/departmentWarConfig.simulation.test.ts",
+     "src/test/deviceLabel.simulation.test.ts",
+     "src/test/exportReports.test.ts",
+     "src/test/feedback360Flow.test.tsx",
+     "src/test/mapaRotasPapel.test.tsx",
+     "src/test/mentorshipService.test.ts",
+     "src/test/navegacaoAtiva.test.ts",
+     "src/test/notFoundVoltaSegura.test.tsx",
+     "src/test/pagina404Recuperacao.test.tsx",
+     "src/test/questBuilderEdicao.test.tsx",
+     "src/test/telemetry.test.tsx",
+     "src/test/tituloUnico.test.tsx",
+     "src/test/tradingCards.simulation.test.ts",
+     "src/test/vocabularioUnico.test.ts",
+     "src/test/voltarComDestino.test.tsx",
+     "src/tests/unit/access.test.tsx"
+    ]
+   },
    {
     "sha": "f2dd2cd",
     "date": "2026-12-04",
@@ -173895,106 +174394,88 @@
      "src/pages/Index.tsx",
      "src/test/transicaoRapida.test.ts"
     ]
-   },
-   {
-    "sha": "e12185e",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "chore(acessibilidade): respeitar menos movimento tambem no framer-motion (etapa 54) (#370)",
-    "files": [
-     "src/App.tsx",
-     "src/components/Providers.tsx",
-     "src/components/accessibility/AccessibilityProvider.tsx",
-     "src/components/accessibility/MotionProvider.tsx",
-     "src/components/accessibility/index.ts",
-     "src/components/auth/AuthBranding.tsx",
-     "src/components/auth/AuthScreens.tsx",
-     "src/components/mobile/PullToRefresh.tsx",
-     "src/test/movimentoReduzido.test.tsx",
-     "src/test/reducedMotion.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/App.tsx",
-    8
-   ],
-   [
     "src/pages/Checkins.tsx",
-    6
+    7
    ],
    [
     "src/pages/Shop.tsx",
+    7
+   ],
+   [
+    "src/App.tsx",
+    7
+   ],
+   [
+    "src/pages/QuestBuilder.tsx",
     6
+   ],
+   [
+    "src/components/MobileDrawer.tsx",
+    5
+   ],
+   [
+    "src/components/admin/DevelopmentPlanManager.tsx",
+    5
+   ],
+   [
+    "src/components/rbac/ProtectedRoute.tsx",
+    5
+   ],
+   [
+    "src/pages/Duels.tsx",
+    5
    ],
    [
     "src/components/campaigns/CampaignImportDialog.tsx",
     5
    ],
    [
-    "src/pages/QuestBuilder.tsx",
-    5
-   ],
-   [
-    "src/components/admin/DevelopmentPlanManager.tsx",
-    4
-   ],
-   [
-    "src/components/shop/RewardCard.tsx",
-    4
-   ],
-   [
-    "src/components/ui/button.tsx",
-    4
-   ],
-   [
-    "src/pages/Duels.tsx",
-    4
-   ],
-   [
-    "src/components/navigation/PageShell.tsx",
-    4
-   ],
-   [
-    "src/components/MobileDrawer.tsx",
-    4
-   ],
-   [
-    "src/components/rbac/ProtectedRoute.tsx",
+    "src/components/AvatarCustomizer.tsx",
     4
    ],
    [
     "src/components/PeerRecognition.tsx",
-    3
-   ],
-   [
-    "src/hooks/useKudos.ts",
-    3
-   ],
-   [
-    "src/components/AvatarCustomizer.tsx",
-    3
+    4
    ],
    [
     "src/components/admin/ENPSDashboard.tsx",
-    3
+    4
    ],
    [
     "src/components/admin/GoalsManager.tsx",
-    3
-   ],
-   [
-    "src/components/admin/PasswordResetApprovalPanel.tsx",
-    3
+    4
    ],
    [
     "src/components/admin/SurveyCreator.tsx",
-    3
+    4
    ],
    [
     "src/components/certifications/CertificateActions.tsx",
-    3
+    4
+   ],
+   [
+    "src/components/manager/QuestsList.tsx",
+    4
+   ],
+   [
+    "src/hooks/useKudos.ts",
+    4
+   ],
+   [
+    "src/pages/BIDashboard.tsx",
+    4
+   ],
+   [
+    "src/pages/EngagementReports.tsx",
+    4
+   ],
+   [
+    "src/pages/ExecutiveDashboard.tsx",
+    4
    ]
   ]
  }

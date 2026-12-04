@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f2dd2cd2fa` · branch `main` · 2026-12-04 23:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3b47f4defe` · branch `main` · 2026-12-04 23:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1387,7 +1387,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SetClaimRejection | unknown_set \| empty_set \| not_reached \| already_claimed | `src/lib/cardSetRewards.ts` |
 | SET_MILESTONES | 25, 50, 75, 100 | `src/lib/cardSetRewards.ts` |
 | BenchmarkPosition | top_10 \| top_quartile \| above_average \| below_average \| unknown | `src/lib/climateBenchmark.ts` |
-| BENCHMARK_INDUSTRIES | { value: "geral", label: "Todos os setores" }, { value: "tecnologia", label: "Tecnologia" }, { value: "industria", label: "Indústria" }, { value: "comercio", label: "Comércio / Varejo" }, { value: "servicos", label: "Serviços" }, { value: "saude", label: "Saúde" }, { value: "educacao", label: "Educa … | `src/lib/climateBenchmark.ts` |
+| BENCHMARK_INDUSTRIES | { value: "geral", label: "Todos os setores" }, { value: "tecnologia", label: "Tecnologia" }, { value: "industria", label: "Indústria" }, { value: "comercio", label: "Comércio / varejo" }, { value: "servicos", label: "Serviços" }, { value: "saude", label: "Saúde" }, { value: "educacao", label: "Educa … | `src/lib/climateBenchmark.ts` |
 | BENCHMARK_COMPANY_SIZES | { value: "all", label: "Todos os portes" }, { value: "small", label: "Pequena (até 99)" }, { value: "medium", label: "Média (100–499)" }, { value: "large", label: "Grande (500–1999)" }, { value: "enterprise", label: "Corporação (2000+)" }, | `src/lib/climateBenchmark.ts` |
 | WarConfigIssueLevel | error \| warning | `src/lib/departmentWarConfig.ts` |
 | PushSyncEventType | subscribed \| refreshed \| renamed \| disabled \| revoked \| failed | `src/lib/deviceLabel.ts` |
@@ -3441,7 +3441,7 @@ _nenhum item encontrado_
 |              className= | `src/components/NotificationQuietHoursCard.tsx` |
 | Nao foi possivel salvar a janela de silencio | `src/components/NotificationQuietHoursCard.tsx` |
 |            aria-live= | `src/components/OfflineIndicator.tsx` |
-| Ainda sem conexão. Tente novamente. | `src/components/OfflineIndicator.tsx` |
+| Ainda sem conexão. tentar novamente. | `src/components/OfflineIndicator.tsx` |
 | Você está offline. Alguns recursos podem estar limitados. | `src/components/OfflineIndicator.tsx` |
 |  className= | `src/components/PeerRecognition.tsx` |
 |              className= | `src/components/PushNotificationGlobalToggle.tsx` |
@@ -3482,15 +3482,15 @@ _nenhum item encontrado_
 | Erro ao criar pesquisa | `src/components/admin/SurveyCreator.tsx` |
 | Título é obrigatório | `src/components/admin/SurveyCreator.tsx` |
 | Erro ao adicionar ao departamento | `src/components/admin/UsersManager.tsx` |
-| Erro ao atribuir role | `src/components/admin/UsersManager.tsx` |
-| Erro ao atribuir roles | `src/components/admin/UsersManager.tsx` |
 | Erro ao remover do departamento | `src/components/admin/UsersManager.tsx` |
 | Erro ao remover dos departamentos | `src/components/admin/UsersManager.tsx` |
-| Erro ao remover role | `src/components/admin/UsersManager.tsx` |
-| Erro ao remover roles | `src/components/admin/UsersManager.tsx` |
+| Não foi possível atribuir o perfil de acesso | `src/components/admin/UsersManager.tsx` |
+| Não foi possível atribuir os perfis de acesso | `src/components/admin/UsersManager.tsx` |
+| Não foi possível remover o cargo de acesso | `src/components/admin/UsersManager.tsx` |
+| Não foi possível remover os perfis de acesso | `src/components/admin/UsersManager.tsx` |
 | Erro ao gerar PDI | `src/components/admin/ninebox/BoxDetailView.tsx` |
 | ; import { Button } from  | `src/components/auction/AuctionAdminForm.tsx` |
-| Falha de comunicação. Tente novamente. | `src/components/auction/BidDialog.tsx` |
+| Falha de comunicação. tentar novamente. | `src/components/auction/BidDialog.tsx` |
 | ; import { PasswordStrengthIndicator } from  | `src/components/auth/AuthFormContent.tsx` |
 | >{errors.password}</p>}         {view ===  | `src/components/auth/AuthFormContent.tsx` |
 | Passkey validada, mas a sessão não foi criada. Entre com e-mail e senha. | `src/components/auth/PasskeyLogin.tsx` |
@@ -3541,10 +3541,10 @@ _nenhum item encontrado_
 | Erro ao atribuir permissão | `src/components/rbac/RolesTab.tsx` |
 | Erro ao remover permissão | `src/components/rbac/RolesTab.tsx` |
 | ${nome} não é mais admin. | `src/components/rbac/UserRolesTab.tsx` |
-| Erro ao atribuir role | `src/components/rbac/UserRolesTab.tsx` |
-| Erro ao remover role | `src/components/rbac/UserRolesTab.tsx` |
 | Este é o único admin. Promova outra pessoa antes de remover. | `src/components/rbac/UserRolesTab.tsx` |
-| Você não pode remover o seu próprio papel ${role}. Peça a outro admin. | `src/components/rbac/UserRolesTab.tsx` |
+| Não foi possível atribuir o perfil de acesso | `src/components/rbac/UserRolesTab.tsx` |
+| Não foi possível remover o cargo de acesso | `src/components/rbac/UserRolesTab.tsx` |
+| Você não pode remover o seu próprio cargo de acesso. Peça a outra pessoa administradora. | `src/components/rbac/UserRolesTab.tsx` |
 | Erro ao bloquear IP | `src/components/security/BlockedIPsPanel.tsx` |
 | Erro ao desbloquear IP | `src/components/security/BlockedIPsPanel.tsx` |
 | Este IP já está bloqueado | `src/components/security/BlockedIPsPanel.tsx` |
@@ -3565,7 +3565,7 @@ _nenhum item encontrado_
 | Erro ao encerrar sessões | `src/components/security/SessionsPanel.tsx` |
 | Não foi possível gerar o CSV | `src/components/sequence/SequenceProcedureStatsCard.tsx` |
 | Não foi possível gerar o PDF | `src/components/sequence/SequenceProcedureStatsCard.tsx` |
-| Arquivo muito grande. Máximo 10 MB. | `src/components/trails/AICourseBuilderDialog.tsx` |
+| Arquivo muito grande. máximo 10 MB. | `src/components/trails/AICourseBuilderDialog.tsx` |
 | Falha ao enviar | `src/components/trails/AICourseBuilderDialog.tsx` |
 | Falha ao iniciar processamento | `src/components/trails/AICourseBuilderDialog.tsx` |
 | Falha na geração | `src/components/trails/AICourseBuilderDialog.tsx` |
@@ -3607,7 +3607,7 @@ _nenhum item encontrado_
 | Erro ao registrar check-in | `src/hooks/useAttendance.ts` |
 | Erro ao registrar check-out | `src/hooks/useAttendance.ts` |
 | Sessão expirada. Entre novamente para continuar. | `src/hooks/useAttendance.ts` |
-| ⏰ Check-in atrasado (${result.lateMinutes} min). Streak reiniciado. | `src/hooks/useAttendance.ts` |
+| ⏰ Check-in atrasado (${result.lateMinutes} min). streak reiniciado. | `src/hooks/useAttendance.ts` |
 | useAuth must be used within an AuthProvider | `src/hooks/useAuth.tsx` |
 | Sessão expirada. Entre novamente para continuar. | `src/hooks/useAutoChallenges.ts` |
 | Erro ao atualizar avatar | `src/hooks/useAvatar.ts` |
@@ -3760,7 +3760,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2717 testes em 271 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2725 testes em 273 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3798,7 +3798,7 @@ _nenhum item encontrado_
 | `src/test/purchaseRisk.simulation.test.ts` | 19 | purchaseRisk — invariantes fundamentais · mantém a pontuação sempre entre 0 e 100 em 500 cenários aleatórios · é determinístico: mesma entrada produz sempre a mesma saída · é monotônico no valor do resgate (mantendo os demais sinais) … |
 | `src/test/climateBenchmark.simulation.test.ts` | 18 | normalizeThresholds — monotonicidade garantida · corrige limiares invertidos em centenas de combinações · tolera nulos e lixo · benchmarkPosition — simulação exaustiva score × limiares … |
 | `src/test/demographicsService.test.ts` | 18 | helpers de atributo demografico · le opcoes em lista de strings e no formato {value,label} do Studio · reconhece a marca de preferir nao responder · so tipos de selecao usam a lista de opcoes … |
-| `src/test/departmentWar.simulation.test.ts` | 18 | Guerra de Departamentos - simulacao massiva · mantem invariantes em 400 cenarios aleatorios · e deterministico independentemente da ordem das contribuicoes · nunca distribui mais do que o pool configurado (300 cenarios) … |
+| `src/test/departmentWar.simulation.test.ts` | 18 | Guerra de departamentos - simulacao massiva · mantem invariantes em 400 cenarios aleatorios · e deterministico independentemente da ordem das contribuicoes · nunca distribui mais do que o pool configurado (300 cenarios) … |
 | `src/test/deviceLabel.simulation.test.ts` | 18 | normalizeDeviceLabel · descarta entradas não textuais ou vazias · colapsa espaços e remove caracteres de controle · trunca respeitando o limite e sem deixar espaço final … |
 | `src/test/luckyWheelPayoutHistory.simulation.test.ts` | 18 | buildPayoutTrend — invariantes estruturais · devolve série vazia sem linhas utilizáveis · descarta datas inválidas sem lançar · valida o calendário em isValidDay … |
 | `src/test/nr1Risk.simulation.test.ts` | 18 | NR-1 :: matriz probabilidade x severidade · grau permanece dentro do domínio teórico 0..30 em todas as combinações · é monotonicamente decrescente em relação ao score · é monotonicamente crescente em relação à severidade … |
@@ -3854,7 +3854,7 @@ _nenhum item encontrado_
 | `src/test/predictiveFeedback.test.ts` | 11 | predictiveFeedbackService — pure logic · returns a bounded score between 0 and 100 · classifies critical when inactive for a week or more · classifies critical for very low score regardless of inactivity … |
 | `src/test/pushOutboxHealth.simulation.test.ts` | 11 | pushOutboxHealth — invariantes · fila saudável recebe score 100 e severidade ok · fila vazia sem histórico não acusa despachante parado · backlog crítico rebaixa severidade e score … |
 | `src/test/redirecionamentoSeguro.test.ts` | 11 | destino seguro do ?redirect= · aceita caminho interno, com query e hash · recusa URL absoluta e protocol-relative · recusa esquema perigoso e barra invertida … |
-| `src/test/tradingCards.simulation.test.ts` | 11 | Álbum de Cartas — simulação massiva · preserva invariantes de sorteio, garantia e contabilidade em 800 cenários · é determinístico e indiferente à ordem de chegada do pool · resiste a pool corrompido sem lançar exceção … |
+| `src/test/tradingCards.simulation.test.ts` | 11 | Álbum de cartas — simulação massiva · preserva invariantes de sorteio, garantia e contabilidade em 800 cenários · é determinístico e indiferente à ordem de chegada do pool · resiste a pool corrompido sem lançar exceção … |
 | `src/test/xpBalancing.test.ts` | 11 | xpBalancingService · computeGini retorna 0 para distribuição uniforme · computeGini retorna alto para distribuição desigual · median e mean funcionam … |
 | `tests/e2e/smoke.spec.ts` | 11 | Smoke — bootstrap da aplicação · carrega /auth sem erros de console críticos · rota protegida redireciona para /auth quando deslogado · rota /previsoes da gamificacao e protegida e navega de verdade … |
 | `src/test/boardChallenge.simulation.test.ts` | 10 | resolveChallenge · credita a recompensa integral no acerto de primeira · credita metade na segunda tentativa · mantém travado com tentativa restante … |
@@ -3967,6 +3967,7 @@ _nenhum item encontrado_
 | `src/test/acessoNegadoRecuperacao.test.tsx` | 4 | acesso negado · diz qual papel a rota exige · explica permissao e nivel minimo quando e o caso · oferece sair da tela sem historico e pedir acesso |
 | `src/test/atalhosVoltar.test.tsx` | 4 | Atalhos de teclado (etapa 27) · G seguido de B volta uma vez (history back) e a ajuda nao mente sobre o Esc · Esc sem painel aberto nao navega · Esc fecha a ajuda quando ela esta aberta |
 | `src/test/carregamentoPadronizado.test.tsx` | 4 | carregamento padronizado · nenhum Loader2 do lucide fora do ui/ · roda de carregamento sai do Spinner, nunca de div/borda manual · reticencias de carregamento usam o caractere unico |
+| `src/test/copyBotoes.test.ts` | 4 | copy de botoes e mensagens · nao usa Abortar nem SINCRONIZANDO na interface · usa Cancelar como rotulo de acao de saida · retry em frase e Tente novamente, nao Tentar novamente |
 | `src/test/demographicValuesPanel.test.tsx` | 4 | DemographicValuesPanel · esconde o valor restrito do gestor e mostra o liberado · mostra o valor restrito para o administrador · trata a resposta sem metadado como uso interno e a mantem na lista |
 | `src/test/destinoRedefinirSenha.test.tsx` | 4 | Destino depois da redefinição de senha (etapa 31) · helper aceita só destino interno e descarta URL externa · o destino guardado pelo Google mantém a query do deep link · link inválido oferece  |
 | `src/test/dialogRolagem.test.tsx` | 4 | dialog com altura maxima e rolagem interna (etapa 76) · o no tem teto e esconde o excesso; o corpo rola e o X fica fora da rolagem · no celular o mesmo conteudo vira folha inferior com titulo e alca · o ponto de troca para folha inferior e o mesmo do resto do app (768px) |
@@ -3993,6 +3994,7 @@ _nenhum item encontrado_
 | `src/test/transicaoUnica.test.ts` | 4 | transicao de pagina unica (etapa 72) · existe um unico arquivo PageTransition no repositorio · o PageShell nao embrulha o conteudo em PageTransition · com movimento reduzido a rota nao desliza nem desfoca |
 | `src/test/useDemographicValuesCache.test.tsx` | 4 | useAllDemographicValues · guarda o resultado na chave do usuario logado · nao reaproveita o cache do admin quando outra conta entra · sem sessao nao consulta o painel |
 | `src/test/validationLibraryContracts.test.ts` | 4 | migração de validação preserva mensagens e resultados · mantém mensagem obrigatória em entrada ausente · validateData retorna mensagens Zod 4 sem lançar exceção · XLSX preserva fórmulas/rich text e rejeita erros/booleanos como crédito |
+| `src/test/vocabularioUnico.test.ts` | 4 | vocabulario unico · fonte e marca nao usam vocabulario antigo nem marca trocada · telas de admin nao mostram role em ingles · glossario publicado bate com o codigo |
 | `src/test/webhookNovaAssinaturaDescarte.test.tsx` | 4 | WebhookSubscriptionNew - alteracoes nao salvas · Cancelar com formulario preenchido pede confirmacao · Cancelar com formulario vazio sai direto · continuar editando mantem o que foi digitado |
 | `src/tests/unit/access.test.tsx` | 4 | ProtectedRoute · should redirect to login if not authenticated · should show content if authenticated and no RBAC check needed · should show access denied if RBAC check fails |
 | `src/tests/unit/achievements.test.ts` | 4 | achievementsService · unlockAchievement · should award rewards and create notification if not already unlocked · should return alreadyUnlocked if already has it |
@@ -4262,7 +4264,7 @@ _nenhum item encontrado_
 | * Limite de atenção de χ² para os graus de liberdade do dia (0 se indefinido). */ | `src/lib/luckyWheelPayoutHistory.ts` |
 | * Limite crítico de χ². */ | `src/lib/luckyWheelPayoutHistory.ts` |
 | * Aceita apenas datas ISO válidas de calendário (rejeita 2024-02-31). */ | `src/lib/luckyWheelPayoutHistory.ts` |
-| * Validação pura da autoria de baralhos do Jogo da Memória. | `src/lib/memoryDeckAuthoring.ts` |
+| * Validação pura da autoria de baralhos do Jogo da memória. | `src/lib/memoryDeckAuthoring.ts` |
 | * Regra de negócio: um baralho só é jogável com pares suficientes e sem | `src/lib/memoryDeckAuthoring.ts` |
 | * Diff mínimo entre o estado persistido e o rascunho — evita reescrever a | `src/lib/memoryDeckAuthoring.ts` |
 | (SECURITY DEFINER). Este módulo apenas (a) monta o tabuleiro embaralhado de | `src/lib/memoryGame.ts` |
@@ -4308,7 +4310,7 @@ _nenhum item encontrado_
 | (SECURITY DEFINER). Aqui apenas (a) embaralhamos as etapas de forma | `src/lib/sequenceGame.ts` |
 | Usado no cliente apenas para variar a disposição entre tentativas. | `src/lib/sequenceGame.ts` |
 | * Espelha a validação da RPC: mesma cardinalidade, sem repetição, sem intruso. */ | `src/lib/sequenceGame.ts` |
-| * Validação pura da autoria de procedimentos do jogo "Ordene a Sequência". | `src/lib/sequenceProcedureAuthoring.ts` |
+| * Validação pura da autoria de procedimentos do jogo "Ordene a sequência". | `src/lib/sequenceProcedureAuthoring.ts` |
 | * Regra crítica de negócio: rótulos duplicados tornariam a correção ambígua | `src/lib/sequenceProcedureAuthoring.ts` |
 | * Prévia das mudanças que a RPC aplicará — usada apenas para informar o autor | `src/lib/sequenceProcedureAuthoring.ts` |
 | em insights determinísticos que a UI apenas renderiza. | `src/lib/sequenceProcedureStats.ts` |
@@ -4324,7 +4326,7 @@ _nenhum item encontrado_
 | * Centralized Zod validation schemas for the entire application | `src/lib/validations.ts` |
 | All forms should use these schemas for consistent validation | `src/lib/validations.ts` |
 | * Get first validation error message | `src/lib/validations.ts` |
-| * Validação pura da autoria da "Pergunta do Dia com Aposta". | `src/lib/wagerAuthoring.ts` |
+| * Validação pura da autoria da "Pergunta do dia com Aposta". | `src/lib/wagerAuthoring.ts` |
 | * Erros estruturais (arquivo vazio, cabeçalho ausente, limite excedido). */ | `src/lib/wagerBulkImport.ts` |
 | apenas observado, nunca sinalizado por acurácia. | `src/lib/wagerIntegrity.ts` |
 | * Mínimo de apostas para avaliar acurácia estatisticamente. */ | `src/lib/wagerIntegrity.ts` |

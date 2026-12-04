@@ -4691,7 +4691,7 @@
  "vistas": [],
  "menu": [
   {
-   "rotulo": "Ações Rápidas",
+   "rotulo": "Ações rápidas",
    "destino": "quick-actions",
    "grupo": null,
    "papeis": [],
@@ -4700,7 +4700,7 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Acompanhe o Progresso",
+   "rotulo": "Acompanhe o progresso",
    "destino": "goal-progress",
    "grupo": null,
    "papeis": [],
@@ -4727,7 +4727,7 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Canal de Opiniões",
+   "rotulo": "Canal de opiniões",
    "destino": "/engajamento/opinioes",
    "grupo": null,
    "papeis": [],
@@ -4745,7 +4745,7 @@
    "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
-   "rotulo": "Criar Nova Meta",
+   "rotulo": "Criar nova meta",
    "destino": "create-goal",
    "grupo": null,
    "papeis": [],
@@ -4763,7 +4763,7 @@
    "resolve_para": "src/pages/Index.tsx"
   },
   {
-   "rotulo": "Desafios Diários 🎯",
+   "rotulo": "Desafios diários 🎯",
    "destino": "daily-challenges",
    "grupo": null,
    "papeis": [],
@@ -4799,7 +4799,7 @@
    "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
-   "rotulo": "Guerra de Departamentos",
+   "rotulo": "Guerra de departamentos",
    "destino": "/guerra-departamentos",
    "grupo": null,
    "papeis": [],
@@ -4817,7 +4817,7 @@
    "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
-   "rotulo": "Lucky Drops 🎁",
+   "rotulo": "Lucky drops 🎁",
    "destino": "lucky-drops",
    "grupo": null,
    "papeis": [],
@@ -4835,7 +4835,7 @@
    "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
-   "rotulo": "Menu de Navegação",
+   "rotulo": "Menu de navegação",
    "destino": "sidebar",
    "grupo": null,
    "papeis": [],
@@ -4844,7 +4844,7 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Micro Quests ⚡",
+   "rotulo": "Micro quests ⚡",
    "destino": "micro-quests",
    "grupo": null,
    "papeis": [],
@@ -4853,7 +4853,7 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Missões do Dia",
+   "rotulo": "Missões do dia",
    "destino": "missions",
    "grupo": null,
    "papeis": [],
@@ -4871,7 +4871,7 @@
    "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
-   "rotulo": "Progresso nas Trilhas",
+   "rotulo": "Progresso nas trilhas",
    "destino": "trail-progress",
    "grupo": null,
    "papeis": [],
@@ -4880,7 +4880,7 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Quests Ativas",
+   "rotulo": "Quests ativas",
    "destino": "quests",
    "grupo": null,
    "papeis": [],
@@ -4889,7 +4889,7 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Quiz Diário",
+   "rotulo": "Quiz diário",
    "destino": "/quiz",
    "grupo": null,
    "papeis": [],
@@ -4898,7 +4898,7 @@
    "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
-   "rotulo": "Ranking & Ligas",
+   "rotulo": "Ranking & ligas",
    "destino": "leaderboard",
    "grupo": null,
    "papeis": [],
@@ -4916,7 +4916,7 @@
    "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
-   "rotulo": "Sistema de Metas",
+   "rotulo": "Sistema de metas",
    "destino": "goals-intro",
    "grupo": null,
    "papeis": [],
@@ -4925,7 +4925,7 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Streak de Fogo 🔥",
+   "rotulo": "Streak de fogo 🔥",
    "destino": "streak-tracker",
    "grupo": null,
    "papeis": [],
@@ -4934,7 +4934,7 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Suas Estatísticas",
+   "rotulo": "Suas estatísticas",
    "destino": "stats",
    "grupo": null,
    "papeis": [],
@@ -4952,7 +4952,7 @@
    "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
-   "rotulo": "Trilhas de Aprendizado",
+   "rotulo": "Trilhas de aprendizado",
    "destino": "trails-intro",
    "grupo": null,
    "papeis": [],

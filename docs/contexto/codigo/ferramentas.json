@@ -3,10 +3,10 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1318)",
+   "TypeScript (1321)",
    "SQL (341)",
    "Markdown (62)",
-   "JavaScript (27)",
+   "JavaScript (28)",
    "JSON (15)",
    "YAML (10)",
    "Shell (6)",
@@ -65,6 +65,7 @@
    "graph:setup": "bash scripts/graphify/setup.sh",
    "lint": "eslint .",
    "lint:a11y": "node scripts/ci/check-botoes-icone.mjs",
+   "lint:copy": "node scripts/ci/check-copy.mjs",
    "maintenance:check": "sh scripts/maintenance/run.sh check --root . --ref origin/main",
    "maintenance:doctor": "sh scripts/maintenance/run.sh doctor --root .",
    "maintenance:heal": "sh scripts/maintenance/run.sh heal --root . --ref origin/main",
