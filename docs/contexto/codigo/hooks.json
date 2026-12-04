@@ -300,7 +300,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 63,
+   "usado_por": 64,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/pages/Achievements.tsx",

@@ -6236,6 +6236,10 @@
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx"
   ],
+  "src/stories/components/PageShell.stories.tsx": [
+   "src/components/navigation/index.ts",
+   "src/components/ui/button.tsx"
+  ],
   "src/stories/components/Progress.stories.tsx": [
    "src/components/ui/progress.tsx"
   ],

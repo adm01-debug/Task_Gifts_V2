@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2fbdac39193d5d31faa1d2eb97d65a6a9f516deb",
+  "commit": "5f92b8bdc534b9f40cabe58e6f6102e414f994ed",
   "branch": "main",
-  "data_commit": "2026-12-04T13:22:23-03:00",
+  "data_commit": "2026-12-04T14:19:14-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "5f92b8b",
+    "data": "2026-12-04",
+    "assunto": "fix(ui): PageShell como dono unico do h1, sem titulo duplicado nas telas (etapa 78) (#394)"
+   },
    {
     "sha": "2fbdac3",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "abf52f3",
     "data": "2026-12-04",
     "assunto": "feat(navegacao): manifesto decide o papel de cada rota e o filtro dos menus (etapa 48) (#368)"
-   },
-   {
-    "sha": "40c61b9",
-    "data": "2026-12-04",
-    "assunto": "fix(navegacao): navegacao em transicao para a tela antiga nao piscar o fallback (etapa 51) (#369)"
    }
   ],
-  "arquivos_mudados_7d": 497,
+  "arquivos_mudados_7d": 506,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "pasta": "scripts/db-audit/consultas.sql",
@@ -214,10 +214,6 @@
     "mudancas": 16
    },
    {
-    "arquivo": "docs/estado/05-edge-functions.md",
-    "mudancas": 15
-   },
-   {
     "arquivo": "src/pages/Profile.tsx",
     "mudancas": 15
    },
@@ -226,12 +222,16 @@
     "mudancas": 14
    },
    {
+    "arquivo": "docs/estado/05-edge-functions.md",
+    "mudancas": 14
+   },
+   {
     "arquivo": "scripts/db-audit/README.md",
     "mudancas": 12
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "src/pages/Auth.tsx",
@@ -246,11 +246,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/estado/03-hooks-services-lib.md",
+    "arquivo": "scripts/supabase_snapshot/snapshot.py",
     "mudancas": 9
    },
    {
-    "arquivo": "scripts/supabase_snapshot/snapshot.py",
+    "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 9
    },
    {
@@ -259,6 +259,10 @@
    },
    {
     "arquivo": "bun.lock",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "docs/estado/03-hooks-services-lib.md",
     "mudancas": 8
    },
    {
@@ -286,16 +290,12 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/TrailDetail.tsx",
+    "arquivo": "src/pages/ManagerDashboard.tsx",
     "mudancas": 8
    },
    {
-    "arquivo": "scripts/db-audit/apply-migrations.mjs",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/MobileDrawer.tsx",
-    "mudancas": 7
+    "arquivo": "src/pages/QuestBuilder.tsx",
+    "mudancas": 8
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1796,
-  "arquivos_codigo": 1343,
-  "linhas_codigo": 254133,
+  "arquivos_total": 1798,
+  "arquivos_codigo": 1345,
+  "linhas_codigo": 254121,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 282,
+  "testes": 283,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 485,
-   "linhas": 83073
+   "linhas": 83074
   },
   "src/constants": {
    "arquivos": 1,
@@ -428,19 +428,19 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25830
+   "linhas": 25690
   },
   "src/services": {
    "arquivos": 101,
    "linhas": 23066
   },
   "src/stories": {
-   "arquivos": 29,
-   "linhas": 7140
+   "arquivos": 30,
+   "linhas": 7209
   },
   "src/test": {
-   "arquivos": 239,
-   "linhas": 33010
+   "arquivos": 240,
+   "linhas": 33068
   },
   "src/tests": {
    "arquivos": 21,

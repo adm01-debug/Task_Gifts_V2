@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2fbdac39193d5d31faa1d2eb97d65a6a9f516deb",
+  "sha": "5f92b8bdc534b9f40cabe58e6f6102e414f994ed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 16:23 UTC",
-  "files_total": 1807,
-  "code_files": 1689,
-  "code_lines": 301047
+  "generated_at": "2026-12-04 17:21 UTC",
+  "files_total": 1809,
+  "code_files": 1691,
+  "code_lines": 301035
  },
  "version": "1.3.2",
- "facts_hash": "9e49db855a9df899",
+ "facts_hash": "cd408793d38be8db",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,7 +201,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 666,
+   ".tsx": 668,
    ".ts": 649,
    ".sql": 340,
    ".mjs": 25,
@@ -52855,7 +52855,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 490,
+  "components_count": 491,
   "hooks": [
    {
     "name": "useContacts",
@@ -55677,7 +55677,7 @@
   {
    "module": "src/components",
    "files": 485,
-   "lines": 83073,
+   "lines": 83074,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56279,7 +56279,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25830,
+   "lines": 25690,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56761,8 +56761,8 @@
   },
   {
    "module": "src/stories",
-   "files": 29,
-   "lines": 7140,
+   "files": 30,
+   "lines": 7209,
    "tables": [],
    "exports": [
     "Accessibility.stories.tsx: SkipLinksDemo, AccessibilitySettingsDemo, KeyboardNavigation, ColorContrast, ReducedMotion, meta",
@@ -56773,6 +56773,7 @@
     "Badge.stories.tsx: Default, AllVariants, RankBadges, AchievementRarity, StatusBadges, GamificationBadges",
     "Button.stories.tsx: Default, WithIcon, AllVariants, AllSizes, Loading, GamificationCTAs",
     "Card.stories.tsx: Default, QuestCard, AchievementCard, StatsCard, GlassCard, meta",
+    "PageShell.stories.tsx: Padrao, ComAcaoNoConteudo, Mobile, meta",
     "Progress.stories.tsx: Default, XPBar, QuestProgress, TrailProgress, ProgressSizes, ColorVariants",
     "Charts.stories.tsx: LineChartXP, BarChartDepartments, PieChartTasks, AreaChartEngagement, RadarChartCompetencies, meta",
     "StatsAndTables.stories.tsx: StatCards, MiniStats, ProgressStats, DataTable, ActivityTimeline, ComparisonStats",
@@ -56801,6 +56802,7 @@
     "framer-motion",
     "lucide-react",
     "react",
+    "react-router-dom",
     "recharts"
    ],
    "imports_modules": [
@@ -56816,6 +56818,7 @@
     "src/stories/components/Badge.stories.tsx",
     "src/stories/components/Button.stories.tsx",
     "src/stories/components/Card.stories.tsx",
+    "src/stories/components/PageShell.stories.tsx",
     "src/stories/components/Progress.stories.tsx",
     "src/stories/data-display/Charts.stories.tsx",
     "src/stories/data-display/StatsAndTables.stories.tsx",
@@ -56841,8 +56844,8 @@
   },
   {
    "module": "src/test",
-   "files": 239,
-   "lines": 33010,
+   "files": 240,
+   "lines": 33068,
    "tables": [
     "kudos",
     "profiles"
@@ -97886,6 +97889,26 @@
     "name": "rota desconhecida (404) volta ao titulo padrao da marca"
    },
    {
+    "file": "src/test/tituloUnico.test.tsx",
+    "name": "titulo unico por pagina"
+   },
+   {
+    "file": "src/test/tituloUnico.test.tsx",
+    "name": "paginas dentro do PageShell nao renderizam h1 proprio"
+   },
+   {
+    "file": "src/test/tituloUnico.test.tsx",
+    "name": "o PageShell e o dono do h1 e aceita subtitle e icon"
+   },
+   {
+    "file": "src/test/tituloUnico.test.tsx",
+    "name": "as telas do aceite nao repetem o titulo no corpo"
+   },
+   {
+    "file": "src/test/tituloUnico.test.tsx",
+    "name": "paginas com MobilePageLayout nao empilham o header do shell"
+   },
+   {
     "file": "src/test/tournamentBracket.simulation.test.ts",
     "name": "tournamentBracket — tamanho e rodadas"
    },
@@ -138386,7 +138409,7 @@
   },
   "src/components/dashboard/DashboardHeader.tsx": {
    "path": "src/components/dashboard/DashboardHeader.tsx",
-   "lines": 285,
+   "lines": 286,
    "exports": [
     "const DashboardHeader"
    ],
@@ -151363,14 +151386,14 @@
   },
   "src/pages/ActionPlans.tsx": {
    "path": "src/pages/ActionPlans.tsx",
-   "lines": 190,
+   "lines": 189,
    "exports": [
     "function ActionPlans"
    ]
   },
   "src/pages/AdminPanel.tsx": {
    "path": "src/pages/AdminPanel.tsx",
-   "lines": 230,
+   "lines": 223,
    "exports": [
     "function AdminPanel"
    ],
@@ -151380,7 +151403,7 @@
   },
   "src/pages/AdminTelemetria.tsx": {
    "path": "src/pages/AdminTelemetria.tsx",
-   "lines": 400,
+   "lines": 396,
    "exports": [
     "interface TelemetryRow",
     "type SeverityFilter",
@@ -151428,14 +151451,14 @@
   },
   "src/pages/Announcements.tsx": {
    "path": "src/pages/Announcements.tsx",
-   "lines": 42,
+   "lines": 38,
    "exports": [
     "function Announcements"
    ]
   },
   "src/pages/ApiKeysAdmin.tsx": {
    "path": "src/pages/ApiKeysAdmin.tsx",
-   "lines": 238,
+   "lines": 232,
    "exports": [
     "function ApiKeysAdmin"
    ],
@@ -151452,7 +151475,7 @@
   },
   "src/pages/Attendance.tsx": {
    "path": "src/pages/Attendance.tsx",
-   "lines": 205,
+   "lines": 197,
    "exports": [
     "default Attendance"
    ],
@@ -151493,7 +151516,7 @@
   },
   "src/pages/AuditLogs.tsx": {
    "path": "src/pages/AuditLogs.tsx",
-   "lines": 190,
+   "lines": 184,
    "exports": [
     "function AuditLogs"
    ],
@@ -151534,7 +151557,7 @@
   },
   "src/pages/BIDashboard.tsx": {
    "path": "src/pages/BIDashboard.tsx",
-   "lines": 161,
+   "lines": 154,
    "exports": [
     "function BIDashboard"
    ]
@@ -151803,7 +151826,7 @@
   },
   "src/pages/Checkins.tsx": {
    "path": "src/pages/Checkins.tsx",
-   "lines": 199,
+   "lines": 194,
    "exports": [
     "function Checkins"
    ],
@@ -151831,7 +151854,7 @@
   },
   "src/pages/ClimateDiagnostics.tsx": {
    "path": "src/pages/ClimateDiagnostics.tsx",
-   "lines": 350,
+   "lines": 349,
    "exports": [
     "function ClimateDiagnostics"
    ],
@@ -151847,7 +151870,7 @@
   },
   "src/pages/ClimateSurveyAdmin.tsx": {
    "path": "src/pages/ClimateSurveyAdmin.tsx",
-   "lines": 262,
+   "lines": 256,
    "exports": [
     "function ClimateSurveyAdmin"
    ],
@@ -151881,7 +151904,7 @@
   },
   "src/pages/ClimateSurveys.tsx": {
    "path": "src/pages/ClimateSurveys.tsx",
-   "lines": 207,
+   "lines": 200,
    "exports": [
     "function ClimateSurveyCard",
     "function ClimateSurveys"
@@ -151889,14 +151912,14 @@
   },
   "src/pages/ContinuousEngagement.tsx": {
    "path": "src/pages/ContinuousEngagement.tsx",
-   "lines": 88,
+   "lines": 84,
    "exports": [
     "function ContinuousEngagement"
    ]
   },
   "src/pages/DailyQuiz.tsx": {
    "path": "src/pages/DailyQuiz.tsx",
-   "lines": 347,
+   "lines": 338,
    "exports": [
     "function DailyQuiz"
    ],
@@ -151924,7 +151947,7 @@
   },
   "src/pages/DemographicAttributesAdmin.tsx": {
    "path": "src/pages/DemographicAttributesAdmin.tsx",
-   "lines": 58,
+   "lines": 52,
    "exports": [
     "function DemographicAttributesAdmin"
    ],
@@ -151996,7 +152019,7 @@
   },
   "src/pages/Duels.tsx": {
    "path": "src/pages/Duels.tsx",
-   "lines": 125,
+   "lines": 116,
    "exports": [
     "default Duels"
    ],
@@ -152095,7 +152118,7 @@
   },
   "src/pages/EngagementReports.tsx": {
    "path": "src/pages/EngagementReports.tsx",
-   "lines": 287,
+   "lines": 283,
    "exports": [
     "function EngagementReports"
    ],
@@ -152310,7 +152333,7 @@
   },
   "src/pages/Feedback.tsx": {
    "path": "src/pages/Feedback.tsx",
-   "lines": 224,
+   "lines": 222,
    "exports": [
     "function Feedback"
    ],
@@ -152418,7 +152441,7 @@
   },
   "src/pages/Index.tsx": {
    "path": "src/pages/Index.tsx",
-   "lines": 227,
+   "lines": 228,
    "exports": [
     "default Index"
    ],
@@ -152529,7 +152552,7 @@
   },
   "src/pages/ManagerDashboard.tsx": {
    "path": "src/pages/ManagerDashboard.tsx",
-   "lines": 313,
+   "lines": 309,
    "exports": [
     "function ManagerDashboard"
    ],
@@ -152706,7 +152729,7 @@
   },
   "src/pages/Nr1Risks.tsx": {
    "path": "src/pages/Nr1Risks.tsx",
-   "lines": 231,
+   "lines": 229,
    "exports": [
     "function Nr1Risks"
    ],
@@ -152726,7 +152749,7 @@
   },
   "src/pages/OpinionChannel.tsx": {
    "path": "src/pages/OpinionChannel.tsx",
-   "lines": 180,
+   "lines": 178,
    "exports": [
     "function OpinionChannel"
    ],
@@ -152774,7 +152797,7 @@
   },
   "src/pages/PermissionsAdmin.tsx": {
    "path": "src/pages/PermissionsAdmin.tsx",
-   "lines": 177,
+   "lines": 171,
    "exports": [
     "function PermissionsAdmin"
    ],
@@ -153013,7 +153036,7 @@
   },
   "src/pages/QuestBuilder.tsx": {
    "path": "src/pages/QuestBuilder.tsx",
-   "lines": 285,
+   "lines": 281,
    "exports": [
     "function QuestBuilder"
    ],
@@ -153086,7 +153109,7 @@
   },
   "src/pages/RateLimitDashboard.tsx": {
    "path": "src/pages/RateLimitDashboard.tsx",
-   "lines": 302,
+   "lines": 298,
    "exports": [
     "function RateLimitDashboard"
    ],
@@ -153100,7 +153123,7 @@
   },
   "src/pages/RealTimeAnalytics.tsx": {
    "path": "src/pages/RealTimeAnalytics.tsx",
-   "lines": 146,
+   "lines": 144,
    "exports": [
     "function RealTimeAnalytics"
    ],
@@ -153418,14 +153441,14 @@
   },
   "src/pages/ShopAdmin.tsx": {
    "path": "src/pages/ShopAdmin.tsx",
-   "lines": 57,
+   "lines": 51,
    "exports": [
     "function ShopAdmin"
    ]
   },
   "src/pages/SocialFeed.tsx": {
    "path": "src/pages/SocialFeed.tsx",
-   "lines": 461,
+   "lines": 452,
    "exports": [
     "function SocialFeedPage"
    ],
@@ -153474,7 +153497,7 @@
   },
   "src/pages/Surveys.tsx": {
    "path": "src/pages/Surveys.tsx",
-   "lines": 42,
+   "lines": 36,
    "exports": [
     "function Surveys"
    ]
@@ -161738,6 +161761,16 @@
     "↑ 12% este mês"
    ]
   },
+  "src/stories/components/PageShell.stories.tsx": {
+   "path": "src/stories/components/PageShell.stories.tsx",
+   "lines": 69,
+   "exports": [
+    "const Padrao",
+    "const ComAcaoNoConteudo",
+    "const Mobile",
+    "default meta"
+   ]
+  },
   "src/stories/components/Progress.stories.tsx": {
    "path": "src/stories/components/Progress.stories.tsx",
    "lines": 185,
@@ -166462,6 +166495,18 @@
     "aplica o titulo ao navegar e troca quando a rota muda",
     "usa o nome real registrado pela pagina de detalhe",
     "rota desconhecida (404) volta ao titulo padrao da marca"
+   ]
+  },
+  "src/test/tituloUnico.test.tsx": {
+   "path": "src/test/tituloUnico.test.tsx",
+   "lines": 58,
+   "is_test": true,
+   "tests": [
+    "titulo unico por pagina",
+    "paginas dentro do PageShell nao renderizam h1 proprio",
+    "o PageShell e o dono do h1 e aceita subtitle e icon",
+    "as telas do aceite nao repetem o titulo no corpo",
+    "paginas com MobilePageLayout nao empilham o header do shell"
    ]
   },
   "src/test/tournamentBracket.simulation.test.ts": {
@@ -172742,10 +172787,53 @@
   }
  },
  "git": {
-  "sha": "2fbdac39193d5d31faa1d2eb97d65a6a9f516deb",
+  "sha": "5f92b8bdc534b9f40cabe58e6f6102e414f994ed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "5f92b8b",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(ui): PageShell como dono unico do h1, sem titulo duplicado nas telas (etapa 78) (#394)",
+    "files": [
+     "src/components/dashboard/DashboardHeader.tsx",
+     "src/components/navigation/PageShell.tsx",
+     "src/components/sidebar/SidebarLogo.tsx",
+     "src/pages/ActionPlans.tsx",
+     "src/pages/AdminPanel.tsx",
+     "src/pages/AdminTelemetria.tsx",
+     "src/pages/Announcements.tsx",
+     "src/pages/ApiKeysAdmin.tsx",
+     "src/pages/Attendance.tsx",
+     "src/pages/AuditLogs.tsx",
+     "src/pages/BIDashboard.tsx",
+     "src/pages/Checkins.tsx",
+     "src/pages/ClimateDiagnostics.tsx",
+     "src/pages/ClimateSurveyAdmin.tsx",
+     "src/pages/ClimateSurveys.tsx",
+     "src/pages/ContinuousEngagement.tsx",
+     "src/pages/DailyQuiz.tsx",
+     "src/pages/DemographicAttributesAdmin.tsx",
+     "src/pages/Duels.tsx",
+     "src/pages/EngagementReports.tsx",
+     "src/pages/Feedback.tsx",
+     "src/pages/Index.tsx",
+     "src/pages/ManagerDashboard.tsx",
+     "src/pages/Nr1Risks.tsx",
+     "src/pages/OpinionChannel.tsx",
+     "src/pages/PermissionsAdmin.tsx",
+     "src/pages/QuestBuilder.tsx",
+     "src/pages/RateLimitDashboard.tsx",
+     "src/pages/RealTimeAnalytics.tsx",
+     "src/pages/ShopAdmin.tsx",
+     "src/pages/SocialFeed.tsx",
+     "src/pages/Surveys.tsx",
+     "src/pages/TrailDetail.tsx",
+     "src/stories/components/PageShell.stories.tsx",
+     "src/test/tituloUnico.test.tsx"
+    ]
+   },
    {
     "sha": "2fbdac3",
     "date": "2026-12-04",
@@ -173247,20 +173335,6 @@
      "src/test/acessoNegadoRecuperacao.test.tsx",
      "src/test/pagina404Recuperacao.test.tsx"
     ]
-   },
-   {
-    "sha": "728a721",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(busca): resultado leva ao usuario e a quest escolhidos (#363)",
-    "files": [
-     "src/components/GlobalSearch.tsx",
-     "src/components/manager/QuestsList.tsx",
-     "src/components/profile/PerfilDeOutraPessoa.tsx",
-     "src/pages/Profile.tsx",
-     "src/test/buscaGlobalDestino.test.tsx",
-     "src/test/buscaGlobalQuestDestacada.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -173277,8 +173351,20 @@
     5
    ],
    [
-    "src/pages/Profile.tsx",
+    "src/components/navigation/PageShell.tsx",
     4
+   ],
+   [
+    "src/pages/Checkins.tsx",
+    4
+   ],
+   [
+    "src/pages/Duels.tsx",
+    3
+   ],
+   [
+    "src/pages/QuestBuilder.tsx",
+    3
    ],
    [
     "src/components/MobileDrawer.tsx",
@@ -173289,11 +173375,11 @@
     3
    ],
    [
-    "src/components/campaigns/CampaignImportDialog.tsx",
+    "src/pages/Profile.tsx",
     3
    ],
    [
-    "src/components/manager/QuestsList.tsx",
+    "src/components/campaigns/CampaignImportDialog.tsx",
     3
    ],
    [
@@ -173301,15 +173387,7 @@
     3
    ],
    [
-    "src/pages/Checkins.tsx",
-    3
-   ],
-   [
     "src/test/acessoNegadoRecuperacao.test.tsx",
-    3
-   ],
-   [
-    "src/test/buscaGlobalQuestDestacada.test.tsx",
     3
    ],
    [
@@ -173333,15 +173411,11 @@
     3
    ],
    [
-    "src/components/navigation/PageShell.tsx",
-    3
-   ],
-   [
-    "src/components/AvatarCustomizer.tsx",
+    "src/pages/Attendance.tsx",
     2
    ],
    [
-    "src/components/profile/PerfilDeOutraPessoa.tsx",
+    "src/pages/AuditLogs.tsx",
     2
    ]
   ]

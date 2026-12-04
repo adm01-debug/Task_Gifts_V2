@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (261)",
+   "co-localizado (*.test) (262)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ui): PageShell como dono unico do h1, sem titulo duplicado nas telas (etapa 78) (#394)",
    "feat: formatacao unica de numeros e datas em pt-BR (#393)",
    "fix: sistema unico de aviso com toast do Sonner (#392)",
    "fix(ui): dialog com teto de altura e corpo rolavel, X e botoes sempre visiveis (etapa 76) (#391)",
-   "fix(ui): som e haptico do botao so com resultado real, nao por variante (etapa 74) (#390)",
-   "feat(campanhas): progresso com contagem e cancelar na importacao de resultados (etapa 69) (#388)"
+   "fix(ui): som e haptico do botao so com resultado real, nao por variante (etapa 74) (#390)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2468,7 +2468,7 @@
     "DashboardHeader"
    ],
    "export_default": null,
-   "linhas": 285,
+   "linhas": 286,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useAuth",
@@ -6317,7 +6317,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 306,
+   "usado_por": 307,
    "orfao": false
   },
   {
@@ -7722,7 +7722,7 @@
     "ActionPlans"
    ],
    "export_default": "ActionPlans",
-   "linhas": 190,
+   "linhas": 189,
    "dominio": "pages",
    "hooks_locais": [
     "useActionPlanItems",
@@ -7743,7 +7743,7 @@
     "AdminPanel"
    ],
    "export_default": "AdminPanel",
-   "linhas": 230,
+   "linhas": 223,
    "dominio": "pages",
    "hooks_locais": [
     "useAdminRewards",
@@ -7769,7 +7769,7 @@
     "TimeFilter"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 400,
+   "linhas": 396,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -7785,7 +7785,7 @@
     "Announcements"
    ],
    "export_default": "Announcements",
-   "linhas": 42,
+   "linhas": 38,
    "dominio": "pages",
    "hooks_locais": [
     "useIsMobile",
@@ -7802,7 +7802,7 @@
     "ApiKeysAdmin"
    ],
    "export_default": "ApiKeysAdmin",
-   "linhas": 238,
+   "linhas": 232,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -7816,7 +7816,7 @@
     "Attendance"
    ],
    "export_default": "Attendance",
-   "linhas": 205,
+   "linhas": 197,
    "dominio": "pages",
    "hooks_locais": [
     "useAttendanceSettings",
@@ -7873,7 +7873,7 @@
     "AuditLogs"
    ],
    "export_default": "AuditLogs",
-   "linhas": 190,
+   "linhas": 184,
    "dominio": "pages",
    "hooks_locais": [
     "usePaginaUrl",
@@ -7910,7 +7910,7 @@
     "BIDashboard"
    ],
    "export_default": "BIDashboard",
-   "linhas": 161,
+   "linhas": 154,
    "dominio": "pages",
    "hooks_locais": [
     "useCompletionTrend",
@@ -8117,7 +8117,7 @@
     "Checkins"
    ],
    "export_default": "Checkins",
-   "linhas": 199,
+   "linhas": 194,
    "dominio": "pages",
    "hooks_locais": [
     "useCheckins",
@@ -8136,7 +8136,7 @@
     "ClimateDiagnostics"
    ],
    "export_default": "ClimateDiagnostics",
-   "linhas": 350,
+   "linhas": 349,
    "dominio": "pages",
    "hooks_locais": [
     "useDepartments",
@@ -8162,7 +8162,7 @@
     "ClimateSurveyAdmin"
    ],
    "export_default": "ClimateSurveyAdmin",
-   "linhas": 262,
+   "linhas": 256,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8188,7 +8188,7 @@
     "ClimateSurveys"
    ],
    "export_default": "ClimateSurveys",
-   "linhas": 207,
+   "linhas": 200,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8211,7 +8211,7 @@
     "ContinuousEngagement"
    ],
    "export_default": "ContinuousEngagement",
-   "linhas": 88,
+   "linhas": 84,
    "dominio": "pages",
    "hooks_locais": [
     "useActiveEngagementCycle",
@@ -8229,7 +8229,7 @@
     "DailyQuiz"
    ],
    "export_default": "DailyQuiz",
-   "linhas": 347,
+   "linhas": 338,
    "dominio": "pages",
    "hooks_locais": [
     "useQuizPlaySet",
@@ -8267,7 +8267,7 @@
     "DemographicAttributesAdmin"
    ],
    "export_default": "DemographicAttributesAdmin",
-   "linhas": 58,
+   "linhas": 52,
    "dominio": "pages",
    "hooks_locais": [
     "usePermissions"
@@ -8306,7 +8306,7 @@
     "Duels"
    ],
    "export_default": "Duels",
-   "linhas": 125,
+   "linhas": 116,
    "dominio": "pages",
    "hooks_locais": [
     "useAcceptDuel",
@@ -8329,7 +8329,7 @@
     "EngagementReports"
    ],
    "export_default": "EngagementReports",
-   "linhas": 287,
+   "linhas": 283,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8402,7 +8402,7 @@
     "Feedback"
    ],
    "export_default": "Feedback",
-   "linhas": 224,
+   "linhas": 222,
    "dominio": "pages",
    "hooks_locais": [
     "useFeedback360",
@@ -8470,7 +8470,7 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 227,
+   "linhas": 228,
    "dominio": "pages",
    "hooks_locais": [
     "useAchievements",
@@ -8590,7 +8590,7 @@
     "ManagerDashboard"
    ],
    "export_default": "ManagerDashboard",
-   "linhas": 313,
+   "linhas": 309,
    "dominio": "pages",
    "hooks_locais": [
     "useAllTeamMembers",
@@ -8703,7 +8703,7 @@
     "Nr1Risks"
    ],
    "export_default": "Nr1Risks",
-   "linhas": 231,
+   "linhas": 229,
    "dominio": "pages",
    "hooks_locais": [
     "useDepartments",
@@ -8723,7 +8723,7 @@
     "OpinionChannel"
    ],
    "export_default": "OpinionChannel",
-   "linhas": 180,
+   "linhas": 178,
    "dominio": "pages",
    "hooks_locais": [
     "useIsMobile",
@@ -8762,7 +8762,7 @@
     "PermissionsAdmin"
    ],
    "export_default": "PermissionsAdmin",
-   "linhas": 177,
+   "linhas": 171,
    "dominio": "pages",
    "hooks_locais": [
     "usePermissions"
@@ -8882,7 +8882,7 @@
     "QuestBuilder"
    ],
    "export_default": "QuestBuilder",
-   "linhas": 285,
+   "linhas": 281,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8926,7 +8926,7 @@
     "RateLimitDashboard"
    ],
    "export_default": "RateLimitDashboard",
-   "linhas": 302,
+   "linhas": 298,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -8940,7 +8940,7 @@
     "RealTimeAnalytics"
    ],
    "export_default": "RealTimeAnalytics",
-   "linhas": 146,
+   "linhas": 144,
    "dominio": "pages",
    "hooks_locais": [
     "useProfiles",
@@ -9195,7 +9195,7 @@
     "ShopAdmin"
    ],
    "export_default": "ShopAdmin",
-   "linhas": 57,
+   "linhas": 51,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -9209,7 +9209,7 @@
     "SocialFeedPage"
    ],
    "export_default": "SocialFeedPage",
-   "linhas": 461,
+   "linhas": 452,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9227,7 +9227,7 @@
     "Surveys"
    ],
    "export_default": "Surveys",
-   "linhas": 42,
+   "linhas": 36,
    "dominio": "pages",
    "hooks_locais": [
     "useIsMobile",
