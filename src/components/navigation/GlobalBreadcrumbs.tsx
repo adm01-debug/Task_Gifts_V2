@@ -53,7 +53,7 @@ interface ItemTrilha {
  * Rotas dinamicas usam o caminho real (substituindo :id pelo valor da URL).
  */
 export function useRouteChain(pathname: string): { path: string; label: string; icon?: LucideIcon }[] {
-  const { registrados } = useBreadcrumbLabels() ?? registrosVazios;
+  const registrados = useBreadcrumbLabels()?.registrados ?? registrosVazios;
 
   return useMemo(() => {
     const atual = encontrarRota(pathname);
@@ -167,7 +167,7 @@ export function GlobalBreadcrumbs({ className, showHome = true, showGroup = fals
  * Devolve o caminho real do pai (parametros preenchidos) e como o botao deve nomea-lo.
  */
 export function useParentRoute(path: string): { parent: string; label: string } | null {
-  const { registrados } = useBreadcrumbLabels() ?? registrosVazios;
+  const registrados = useBreadcrumbLabels()?.registrados ?? registrosVazios;
   const atual = encontrarRota(path);
   if (!atual || !atual.rota.parent) return null;
   const parent = caminhoDoPai(atual.padrao, atual.rota.parent, path);
@@ -180,7 +180,7 @@ export function useParentRoute(path: string): { parent: string; label: string } 
 // Hook to get current route info
 export function useCurrentRoute() {
   const location = useLocation();
-  const { registrados } = useBreadcrumbLabels() ?? registrosVazios;
+  const registrados = useBreadcrumbLabels()?.registrados ?? registrosVazios;
 
   return useMemo(() => {
     const rota = encontrarRota(location.pathname)?.rota;
