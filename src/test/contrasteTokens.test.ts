@@ -35,7 +35,6 @@ function contraste(a: string, b: string): number {
   const [claro, escuro] = [luminancia(a), luminancia(b)].sort((x, y) => y - x);
   return (claro + 0.05) / (escuro + 0.05);
 }
-<<<<<<< HEAD
 
 describe("contraste dos tokens de cor", () => {
   // Etapa 94: no tema claro o laranja era claro demais para branco por cima e
