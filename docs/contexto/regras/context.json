@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8425e3836b459723effc4c5ff1182aa1fe3db7de",
+  "sha": "b1e3f3b9efb3d5362b12744f2a7ff65fb21862a2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 12:42 UTC",
+  "generated_at": "2026-12-04 12:51 UTC",
   "files_total": 1792,
   "code_files": 1674,
-  "code_lines": 299455
+  "code_lines": 299392
  },
  "version": "1.3.2",
- "facts_hash": "0d2c14c9c6f54aa6",
+ "facts_hash": "d8f1956001386907",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,8 +201,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 655,
-   ".ts": 645,
+   ".tsx": 654,
+   ".ts": 646,
    ".sql": 340,
    ".mjs": 25,
    ".py": 5,
@@ -52829,7 +52829,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 490,
+  "components_count": 489,
   "hooks": [
    {
     "name": "useContacts",
@@ -55642,8 +55642,8 @@
   },
   {
    "module": "src/components",
-   "files": 485,
-   "lines": 82825,
+   "files": 484,
+   "lines": 82729,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55803,7 +55803,6 @@
     "src/components/NotificationQuietHoursCard.tsx",
     "src/components/OfflineIndicator.tsx",
     "src/components/PWAInstallPrompt.tsx",
-    "src/components/PageTransition.tsx",
     "src/components/PageWrapper.tsx",
     "src/components/PasswordStrengthIndicator.tsx",
     "src/components/PeerRecognition.tsx",
@@ -55826,7 +55825,8 @@
     "src/components/SurveyNotificationPreferences.tsx",
     "src/components/TeamCertificationsPanel.tsx",
     "src/components/TeamChallenges.tsx",
-    "src/components/ThemeToggle.tsx"
+    "src/components/ThemeToggle.tsx",
+    "src/components/TrailDependencyTree.tsx"
    ]
   },
   {
@@ -56806,8 +56806,8 @@
   },
   {
    "module": "src/test",
-   "files": 226,
-   "lines": 32001,
+   "files": 227,
+   "lines": 32034,
    "tables": [
     "kudos",
     "profiles"
@@ -97787,6 +97787,22 @@
     "name": "a entrada do app fica em <=150 ms"
    },
    {
+    "file": "src/test/transicaoUnica.test.ts",
+    "name": "transicao de pagina unica (etapa 72)"
+   },
+   {
+    "file": "src/test/transicaoUnica.test.ts",
+    "name": "existe um unico arquivo PageTransition no repositorio"
+   },
+   {
+    "file": "src/test/transicaoUnica.test.ts",
+    "name": "o PageShell nao embrulha o conteudo em PageTransition"
+   },
+   {
+    "file": "src/test/transicaoUnica.test.ts",
+    "name": "com movimento reduzido a rota nao desliza nem desfoca"
+   },
+   {
     "file": "src/test/trocaConta.test.tsx",
     "name": "AuthProvider: troca de conta limpa o cache"
    },
@@ -135433,13 +135449,6 @@
     "transition={{ delay: 0.3 + i * 0.1 }}"
    ]
   },
-  "src/components/PageTransition.tsx": {
-   "path": "src/components/PageTransition.tsx",
-   "lines": 96,
-   "exports": [
-    "const PageTransition"
-   ]
-  },
   "src/components/PageWrapper.tsx": {
    "path": "src/components/PageWrapper.tsx",
    "lines": 51,
@@ -166006,6 +166015,17 @@
     "a entrada do app fica em <=150 ms"
    ]
   },
+  "src/test/transicaoUnica.test.ts": {
+   "path": "src/test/transicaoUnica.test.ts",
+   "lines": 33,
+   "is_test": true,
+   "tests": [
+    "transicao de pagina unica (etapa 72)",
+    "existe um unico arquivo PageTransition no repositorio",
+    "o PageShell nao embrulha o conteudo em PageTransition",
+    "com movimento reduzido a rota nao desliza nem desfoca"
+   ]
+  },
   "src/test/trocaConta.test.tsx": {
    "path": "src/test/trocaConta.test.tsx",
    "lines": 79,
@@ -172153,10 +172173,20 @@
   }
  },
  "git": {
-  "sha": "8425e3836b459723effc4c5ff1182aa1fe3db7de",
+  "sha": "b1e3f3b9efb3d5362b12744f2a7ff65fb21862a2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "b1e3f3b",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix: remove PageTransition duplicado (etapa 72) (#378)",
+    "files": [
+     "src/components/PageTransition.tsx",
+     "src/test/transicaoUnica.test.ts"
+    ]
+   },
    {
     "sha": "8425e38",
     "date": "2026-12-04",
@@ -172544,17 +172574,6 @@
      "src/hooks/useKeyboardShortcuts.ts",
      "src/test/atalhosVoltar.test.tsx"
     ]
-   },
-   {
-    "sha": "4acdd73",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(navegacao): transicao direcional, curta no Voltar e sem camada dupla (etapa 26) (#347)",
-    "files": [
-     "src/components/navigation/PageShell.tsx",
-     "src/components/navigation/PageTransition.tsx",
-     "src/test/transicaoPagina.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -172564,7 +172583,7 @@
    ],
    [
     "src/components/navigation/PageShell.tsx",
-    6
+    5
    ],
    [
     "src/components/mobile/MobileBottomNav.tsx",
@@ -172592,10 +172611,6 @@
    ],
    [
     "src/components/mobile/PullToRefresh.tsx",
-    2
-   ],
-   [
-    "src/components/navigation/PageTransition.tsx",
     2
    ],
    [
@@ -172637,6 +172652,10 @@
    [
     "src/test/backLinkCelular.test.tsx",
     2
+   ],
+   [
+    "src/components/PageTransition.tsx",
+    1
    ]
   ]
  }

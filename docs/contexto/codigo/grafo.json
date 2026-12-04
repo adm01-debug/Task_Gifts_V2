@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1061,
+ "nos": 1060,
  "arestas": 4695,
  "hubs": [
   {
@@ -196,7 +196,6 @@
  "orfaos": [
   "public/push-handlers.js",
   "src/components/MobilePullToRefresh.tsx",
-  "src/components/PageTransition.tsx",
   "src/components/admin/metrics/AdminMetricsCharts.tsx",
   "src/components/admin/permissions/PermissionModuleAccordion.tsx",
   "src/components/admin/telemetry/TelemetryTable.tsx",

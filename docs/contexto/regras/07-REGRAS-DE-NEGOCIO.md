@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8425e3836b` · branch `main` · 2026-12-04 12:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b1e3f3b9ef` · branch `main` · 2026-12-04 12:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3756,7 +3756,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2625 testes em 253 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2629 testes em 254 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3972,6 +3972,7 @@ _nenhum item encontrado_
 | `src/test/surveyNotificationPreferences.test.tsx` | 4 | SurveyNotificationPreferences · mostra in-app e push dos dois lembretes, ligados por padrao · hidrata o que ja esta salvo sem alterar o outro lembrete · desligar um canal grava so aquele tipo e preserva os demais modulos |
 | `src/test/transicaoPagina.test.tsx` | 4 | Transição de página (etapa 26) · uma única animação por rota: o PageShell não monta uma segunda transição · anuncia a nova rota na região viva e mantém uma transição só · respeita prefers-reduced-motion (sem deslocamento) |
 | `src/test/transicaoRapida.test.ts` | 4 | transição de rota sem espera de saída (etapas 52/53) · o App não usa AnimatePresence mode=\ · a transição anima só a entrada e não passa de 150 ms · a entrada do app fica em <=150 ms |
+| `src/test/transicaoUnica.test.ts` | 4 | transicao de pagina unica (etapa 72) · existe um unico arquivo PageTransition no repositorio · o PageShell nao embrulha o conteudo em PageTransition · com movimento reduzido a rota nao desliza nem desfoca |
 | `src/test/useDemographicValuesCache.test.tsx` | 4 | useAllDemographicValues · guarda o resultado na chave do usuario logado · nao reaproveita o cache do admin quando outra conta entra · sem sessao nao consulta o painel |
 | `src/test/validationLibraryContracts.test.ts` | 4 | migração de validação preserva mensagens e resultados · mantém mensagem obrigatória em entrada ausente · validateData retorna mensagens Zod 4 sem lançar exceção · XLSX preserva fórmulas/rich text e rejeita erros/booleanos como crédito |
 | `src/test/webhookNovaAssinaturaDescarte.test.tsx` | 4 | WebhookSubscriptionNew - alteracoes nao salvas · Cancelar com formulario preenchido pede confirmacao · Cancelar com formulario vazio sai direto · continuar editando mantem o que foi digitado |

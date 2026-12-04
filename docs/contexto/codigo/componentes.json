@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 548,
- "orfaos": 21,
+ "total": 547,
+ "orfaos": 20,
  "nomes_duplicados": {
   "CopilotAlert": [
    "src/components/copilot/CopilotAlertCard.tsx",
@@ -11,10 +11,6 @@
   "LevelUpCelebration": [
    "src/components/AchievementSystem.tsx",
    "src/components/ui/level-up-celebration.tsx"
-  ],
-  "PageTransition": [
-   "src/components/navigation/PageTransition.tsx",
-   "src/components/PageTransition.tsx"
   ],
   "SidebarFooter": [
    "src/components/sidebar/SidebarFooter.tsx",
@@ -4356,20 +4352,6 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/PageTransition.tsx",
-   "exports": [
-    "PageTransition"
-   ],
-   "export_default": null,
-   "linhas": 96,
-   "dominio": "components",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/PageWrapper.tsx",

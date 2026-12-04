@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8425e3836b459723effc4c5ff1182aa1fe3db7de",
+  "commit": "b1e3f3b9efb3d5362b12744f2a7ff65fb21862a2",
   "branch": "main",
-  "data_commit": "2026-12-04T09:31:12-03:00",
+  "data_commit": "2026-12-04T09:46:53-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b1e3f3b",
+    "data": "2026-12-04",
+    "assunto": "fix: remove PageTransition duplicado (etapa 72) (#378)"
+   },
    {
     "sha": "8425e38",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "83eb39f",
     "data": "2026-12-04",
     "assunto": "feat(navegacao): regra unica de historico no menu e na lateral (etapa 35) (#353)"
-   },
-   {
-    "sha": "aa75cca",
-    "data": "2026-12-04",
-    "assunto": "feat(navegacao): celular mostra a trilha de contexto em vez de so o titulo (etapa 33) (#352)"
    }
   ],
-  "arquivos_mudados_7d": 408,
+  "arquivos_mudados_7d": 409,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -316,19 +316,19 @@
  "contagens": {
   "arquivos_total": 1781,
   "arquivos_codigo": 1328,
-  "linhas_codigo": 252541,
+  "linhas_codigo": 252478,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 65,
   "modulos": 74,
-  "componentes": 548,
+  "componentes": 547,
   "hooks": 164,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 269,
+  "testes": 270,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 62
@@ -395,8 +395,8 @@
    "linhas": 373
   },
   "src/components": {
-   "arquivos": 485,
-   "linhas": 82825
+   "arquivos": 484,
+   "linhas": 82729
   },
   "src/constants": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 226,
-   "linhas": 32001
+   "arquivos": 227,
+   "linhas": 32034
   },
   "src/tests": {
    "arquivos": 21,
@@ -657,7 +657,6 @@
    "src/components/copilot/CopilotAlertCard.tsx",
    "src/components/dashboard/DashboardTabs.tsx",
    "src/components/MobilePullToRefresh.tsx",
-   "src/components/PageTransition.tsx",
    "src/components/social/ActivityItem.tsx",
    "src/components/social/FeedFilters.tsx",
    "src/components/social/FeedStatsBar.tsx",
@@ -675,7 +674,6 @@
   "componentes_com_nome_duplicado": [
    "CopilotAlert",
    "LevelUpCelebration",
-   "PageTransition",
    "SidebarFooter",
    "SkeletonList",
    "StatCard",

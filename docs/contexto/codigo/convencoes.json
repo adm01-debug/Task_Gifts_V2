@@ -7,7 +7,7 @@
    "src/components (1)"
   ],
   "componentes": [
-   "src/components (452)",
+   "src/components (451)",
    "src/pages (87)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (248)",
+   "co-localizado (*.test) (249)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (548)"
+  ".tsx (547)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: remove PageTransition duplicado (etapa 72) (#378)",
    "feat(ux): avisar atualizacao do PWA antes de recarregar (etapa 61) (#376)",
    "feat(ux): barra de progresso guiada por carregamento real (etapa 60) (#375)",
    "feat(carga): um unico esqueleto do splash ao conteudo (etapa 59) (#374)",
-   "fix(navegacao): recuperar de falha de chunk depois de deploy (etapa 58) (#373)",
-   "feat(feedback): acao sem efeito sonoro/vibratorio e puxar-para-atualizar com resultado (etapas 56/57) (#372)"
+   "fix(navegacao): recuperar de falha de chunk depois de deploy (etapa 58) (#373)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

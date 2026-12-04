@@ -5,13 +5,13 @@
  "modulos": [
   {
    "modulo": "components",
-   "arquivos": 85,
+   "arquivos": 84,
    "testes": 0,
-   "linhas": 18885,
+   "linhas": 18789,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 83,
+   "componentes": 82,
    "hooks_locais": [
     "useAICoach",
     "useAcceptDuel",
@@ -9217,7 +9217,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 226,
+   "testes": 227,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
