@@ -189,15 +189,11 @@ export default function ManagerDashboard() {
   };
 
   return (
-     <PageShell title="Dashboard do Gestor">
+     <PageShell title="Dashboard do Gestor" subtitle="Acompanhe o progresso da sua equipe">
        <SEOHead {...seo} />
-       <div className="min-h-screen bg-background">
+       <div className="bg-background">
          <div className="max-w-7xl mx-auto px-4 py-4">
            <div className="flex items-center justify-between">
-             <div className="flex flex-col">
-               <h1 className="text-2xl font-bold text-foreground">Dashboard do Gestor</h1>
-               <p className="text-sm text-muted-foreground">Acompanhe o progresso da sua equipe</p>
-             </div>
              <Select value={selectedDepartment} onValueChange={setSelectedDepartment}>
                <SelectTrigger className="w-40">
                  <Filter className="w-4 h-4 mr-2" />

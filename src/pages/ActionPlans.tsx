@@ -163,7 +163,12 @@ export default function ActionPlans() {
   );
 
   return (
-    <PageShell title="Planos de Ação" hideHeader>
+    <PageShell
+      title="Planos de Ação"
+      subtitle="Ações 5W2H derivadas dos fatores críticos do diagnóstico de engajamento."
+      icon={<ClipboardList className="h-6 w-6" />}
+      hideHeader
+    >
       {isMobile ? (
         <MobilePageLayout
           title="Planos de Ação"
@@ -175,12 +180,6 @@ export default function ActionPlans() {
         </MobilePageLayout>
       ) : (
         <div className="space-y-6">
-          <header>
-            <h1 className="text-2xl font-bold">Planos de Ação</h1>
-            <p className="text-sm text-muted-foreground">
-              Ações 5W2H derivadas dos fatores críticos do diagnóstico de engajamento.
-            </p>
-          </header>
           {content}
         </div>
       )}

@@ -83,20 +83,14 @@ export default function ApiKeysAdmin() {
   });
 
   return (
-    <PageShell title="Chaves de API" backFallback="/admin">
+    <PageShell
+      title="Chaves de API"
+      subtitle="Credenciais de integrações externas — segredos armazenados apenas como hash"
+      icon={<KeyRound className="h-6 w-6" />}
+      backFallback="/admin"
+    >
       <div className="mx-auto max-w-7xl space-y-6 p-4 pb-24 md:p-6 lg:p-8">
         <header className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-primary/10 p-2">
-              <KeyRound className="h-6 w-6 text-primary" />
-            </div>
-            <div>
-              <h1 className="text-3xl font-bold">Chaves de API</h1>
-              <p className="text-muted-foreground">
-                Credenciais de integrações externas — segredos armazenados apenas como hash
-              </p>
-            </div>
-          </div>
           <CreateApiKeyDialog onIssued={setIssued} />
         </header>
 

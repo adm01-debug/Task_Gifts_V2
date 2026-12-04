@@ -68,12 +68,7 @@ const Attendance = () => {
    const pageContent = (
      <main className="container mx-auto px-4 py-6 space-y-6 max-w-7xl pb-24">
        {!isMobile && (
-         <div className="flex items-center justify-between mb-4">
-           <div>
-             <h1 className="text-3xl font-bold">Controle de Ponto</h1>
-             <p className="text-muted-foreground">{format(new Date(), "EEEE, d 'de' MMMM", { locale: ptBR })}</p>
-           </div>
-         </div>
+         <p className="text-muted-foreground mb-4">{format(new Date(), "EEEE, d 'de' MMMM", { locale: ptBR })}</p>
        )}
        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
@@ -178,8 +173,8 @@ const Attendance = () => {
    );
  
    return (
-     <PageShell title="Ponto" hideHeader>
-       <PageWrapper pageName="Ponto" className="min-h-screen bg-background">
+     <PageShell title="Controle de Ponto" subtitle="Registro de jornada e banco de horas" icon={<Clock className="h-6 w-6" />} hideHeader>
+       <PageWrapper pageName="Ponto" className="bg-background">
          <SEOHead {...seoData} />
          {isMobile ? (
            <MobilePageLayout title="Controle de Ponto" icon={Clock} backPath="/" subtitle={format(new Date(), "EEEE, d 'de' MMMM", { locale: ptBR })}>
@@ -188,10 +183,7 @@ const Attendance = () => {
          ) : (
            <div className="container mx-auto px-4 py-6 space-y-6 max-w-7xl pb-24">
              <div className="flex items-center justify-between mb-4">
-               <div>
-                 <h1 className="text-3xl font-bold">Controle de Ponto</h1>
-                 <p className="text-muted-foreground">{format(new Date(), "EEEE, d 'de' MMMM", { locale: ptBR })}</p>
-               </div>
+               <p className="text-muted-foreground">{format(new Date(), "EEEE, d 'de' MMMM", { locale: ptBR })}</p>
              </div>
              {pageContent}
            </div>

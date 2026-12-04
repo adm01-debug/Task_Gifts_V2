@@ -59,7 +59,7 @@ const Duels = () => {
 
   if (loading) {
     return (
-      <PageShell title="Duelos">
+      <PageShell title="Duelos Diretos" subtitle="Desafie colegas para competições 1v1" icon={<Swords className="h-6 w-6" />}>
         <PageWrapper pageName="Duelos" className="pb-24">
           <SkeletonDuelList items={2} />
         </PageWrapper>
@@ -74,24 +74,15 @@ const Duels = () => {
      <PageShell title="Duelos">
        <PageWrapper pageName="Duelos" className="pb-24">
          <SEOHead {...seo} />
-         <div className="min-h-screen bg-background pb-24">
+         <div className="bg-background pb-24">
            <ConfirmDialog open={confirmDialog.open} onOpenChange={(open) => setConfirmDialog(prev => ({ ...prev, open }))} title={confirmDialog.type === "decline" ? "Recusar Duelo?" : "Cancelar Duelo?"} description={confirmDialog.type === "decline" ? `Tem certeza que deseja recusar o desafio de ${confirmDialog.opponentName}?` : `Tem certeza que deseja cancelar o duelo com ${confirmDialog.opponentName}?`} confirmText={confirmDialog.type === "decline" ? "Recusar" : "Cancelar Duelo"} variant={confirmDialog.type === "decline" ? "warning" : "danger"} onConfirm={handleConfirmAction} />
            <FloatingActionButton actions={fabActions} />
-           <header className="px-4 py-6 border-b border-border/50 mb-6 flex items-center justify-between">
-             <div className="flex items-center gap-3">
-               <div className="p-3 rounded-xl bg-destructive/10">
-                 <Swords className="w-8 h-8 text-destructive" />
-               </div>
-               <div>
-                 <h1 className="text-3xl font-bold">Duelos Diretos</h1>
-                 <p className="text-muted-foreground text-sm">Desafie colegas para competições 1v1</p>
-               </div>
-             </div>
-             <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-               <DialogTrigger asChild><Button className="gap-2"><Target className="w-4 h-4" />Novo Duelo</Button></DialogTrigger>
-               <DialogContent className="max-w-md"><DialogHeader><DialogTitle className="flex items-center gap-2"><Swords className="w-5 h-5 text-destructive" />Criar Desafio</DialogTitle></DialogHeader>{user && <CreateDuelDialog userId={user.id} onClose={() => setDialogOpen(false)} />}</DialogContent>
-             </Dialog>
-           </header>
+          <header className="px-4 py-6 border-b border-border/50 mb-6 flex items-center justify-end">
+            <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+              <DialogTrigger asChild><Button className="gap-2"><Target className="w-4 h-4" />Novo Duelo</Button></DialogTrigger>
+              <DialogContent className="max-w-md"><DialogHeader><DialogTitle className="flex items-center gap-2"><Swords className="w-5 h-5 text-destructive" />Criar Desafio</DialogTitle></DialogHeader>{user && <CreateDuelDialog userId={user.id} onClose={() => setDialogOpen(false)} />}</DialogContent>
+            </Dialog>
+          </header>
            <main className="container max-w-4xl mx-auto px-6 py-8 space-y-8">
              <SectionErrorBoundary sectionName="Duelos Ativos">
                <section>
