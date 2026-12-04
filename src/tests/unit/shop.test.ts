@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { shopService } from '../../services/shopService';
 import { supabase } from '../../integrations/supabase/client';
 import { notificationsService } from '../../services/notificationsService';
+import { auditService } from '../../services/auditService';
 
 const mockSelect = vi.fn().mockReturnThis();
 const mockEq = vi.fn().mockReturnThis();
@@ -28,6 +29,7 @@ vi.mock('../../services/notificationsService', () => ({
     create: vi.fn().mockResolvedValue({}),
   },
 }));
+
 
 vi.mock('../../services/auditService', () => ({
   auditService: {
@@ -58,13 +60,28 @@ describe('shopService', () => {
       mockMaybeSingle.mockResolvedValueOnce({ data: compra, error: null });
       mockMaybeSingle.mockResolvedValueOnce({ data: { name: 'Caneca' }, error: null }); // nome para auditoria/notificação
 
-      const result = await shopService.purchaseReward('u1', 'r1');
+      const result = await shopService.purchaseReward('u1', 'r1', 1, 'chave-idem');
 
-      expect(result).toEqual(compra);
-      expect(mockRpc).toHaveBeenCalledWith('purchase_shop_reward', { p_reward_id: 'r1', p_quantity: 1 });
+      expect(result.purchase).toEqual(compra);
+      expect(result.alreadyProcessed).toBe(false);
+      // A chave de idempotencia viaja junto: repetir a operacao nao cobra duas vezes.
+      expect(mockRpc).toHaveBeenCalledWith('purchase_shop_reward', { p_reward_id: 'r1', p_quantity: 1, p_request_id: 'chave-idem' });
       expect(mockRpc).not.toHaveBeenCalledWith('spend_coins', expect.anything());
       expect(mockUpdate).not.toHaveBeenCalled();
       expect(mockInsert).not.toHaveBeenCalled();
+    });
+
+    it('reconhece a repeticao da operacao e nao repete auditoria nem notificacao', async () => {
+      const compra = { id: 'p1', user_id: 'u1', reward_id: 'r1', quantity: 1, total_coins: 80, status: 'pending' };
+      rpcResponde([{ purchase_id: 'p1', total_coins: 80, unit_price: 80, coins_restantes: 20, promotion_id: null, already_processed: true }]);
+      mockMaybeSingle.mockResolvedValueOnce({ data: compra, error: null });
+      const auditLog = vi.mocked(auditService.log);
+
+      const result = await shopService.purchaseReward('u1', 'r1', 1, 'chave-idem');
+
+      expect(result.alreadyProcessed).toBe(true);
+      expect(result.purchase.id).toBe('p1');
+      expect(auditLog).not.toHaveBeenCalled();
     });
 
     it('propaga o motivo do servidor quando falta estoque', async () => {

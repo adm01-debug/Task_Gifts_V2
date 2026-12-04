@@ -6,7 +6,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
  * quantidade — o caminho antigo (spend_coins + UPDATE de estoque + INSERT de
  * compra pelo browser) foi removido, porque com ele qualquer usuário autenticado
  * comprava pelo preço que quisesse.
- */const chamadas: Array<{ nome: string; args: unknown }> = [];
+ */
+const chamadas: Array<{ nome: string; args: unknown }> = [];
 const estado = vi.hoisted(() => ({
   rpc: null as null | ((nome: string, args: unknown) => Promise<{ data: unknown; error: unknown }>),
 }));
@@ -53,12 +54,13 @@ describe("compra da loja", () => {
       error: null,
     });
 
-    const compra = await shopService.purchaseReward("u1", "r1", 1);
+    const compra = await shopService.purchaseReward("u1", "r1", 1, "chave-123");
 
-    expect(compra.id).toBe("p1");
-    expect(compra.total_coins).toBe(40);
+    expect(compra.purchase.id).toBe("p1");
+    expect(compra.purchase.total_coins).toBe(40);
+    expect(compra.alreadyProcessed).toBe(false);
     const rpc = chamadas.find((c) => c.nome === "rpc:purchase_shop_reward");
-    expect(rpc?.args).toEqual({ p_reward_id: "r1", p_quantity: 1 });
+    expect(rpc?.args).toEqual({ p_reward_id: "r1", p_quantity: 1, p_request_id: "chave-123" });
     const rpcs = chamadas.filter((c) => c.nome.startsWith("rpc:")).map((c) => c.nome);
     expect(rpcs).not.toContain("rpc:spend_coins");
     expect(chamadas.some((c) => c.nome === "shop_rewards.update")).toBe(false);
@@ -71,23 +73,37 @@ describe("compra da loja", () => {
       error: { code: "42883", message: "function public.purchase_shop_reward(uuid, integer) does not exist" },
     });
 
-    await expect(shopService.purchaseReward("u1", "r1", 1)).rejects.toThrow(/N.o foi poss.*concluir o resgate/);
+    await expect(shopService.purchaseReward("u1", "r1", 1, "chave-123")).rejects.toThrow(/N.o foi poss.*concluir o resgate/);
     expect(chamadas.some((c) => c.nome === "rpc:spend_coins")).toBe(false);
     expect(chamadas.some((c) => c.nome === "shop_purchases.insert")).toBe(false);
   });
 
   it("erro de negócio da RPC vira mensagem em português", async () => {
     estado.rpc = async () => ({ data: null, error: { code: "P0001", message: "coins insuficientes" } });
-    await expect(shopService.purchaseReward("u1", "r1", 1)).rejects.toThrow("Moedas insuficientes.");
+    await expect(shopService.purchaseReward("u1", "r1", 1, "chave-123")).rejects.toThrow("Moedas insuficientes.");
   });
 
   it("estoque insuficiente também é traduzido", async () => {
     estado.rpc = async () => ({ data: null, error: { code: "P0001", message: "estoque insuficiente" } });
-    await expect(shopService.purchaseReward("u1", "r1", 1)).rejects.toThrow("Estoque insuficiente.");
+    await expect(shopService.purchaseReward("u1", "r1", 1, "chave-123")).rejects.toThrow("Estoque insuficiente.");
+  });
+
+  it("reconhece a repeticao da chave e nao repete efeitos colaterais", async () => {
+    estado.rpc = async () => ({
+      data: [{ purchase_id: "p1", total_coins: 40, unit_price: 40, coins_restantes: 10, promotion_id: null, already_processed: true }],
+      error: null,
+    });
+
+    const resultado = await shopService.purchaseReward("u1", "r1", 1, "chave-123");
+
+    expect(resultado.alreadyProcessed).toBe(true);
+    expect(resultado.purchase.id).toBe("p1");
+    // Sem nova notificacao: a primeira execucao ja registrou tudo.
+    expect(chamadas.filter((c) => c.nome === "notifications.insert")).toHaveLength(0);
   });
 
   it("compra sem id de registro é tratada como falha", async () => {
     estado.rpc = async () => ({ data: [], error: null });
-    await expect(shopService.purchaseReward("u1", "r1", 1)).rejects.toThrow(/N.o foi poss.*registrar o resgate/);
+    await expect(shopService.purchaseReward("u1", "r1", 1, "chave-123")).rejects.toThrow(/N.o foi poss.*registrar o resgate/);
   });
 });
