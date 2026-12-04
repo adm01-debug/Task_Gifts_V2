@@ -432,7 +432,7 @@ export function buildRevocationBroadcast(
     type: "security_device_revoked",
     title: "🔐 Dispositivo removido da sua conta",
     message: `O aparelho "${label}" deixou de receber notificações desta conta. Se não foi você, troque sua senha imediatamente.`,
-    url: "/security?tab=devices",
+    url: "/profile#dispositivos",
     exclude_subscription_id: notice.data.subscription_id,
     data: notice.data,
   };

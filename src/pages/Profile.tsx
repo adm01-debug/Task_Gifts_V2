@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -63,6 +63,7 @@ interface ProfileData {
 const Profile = () => {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [profile, setProfile] = useState<ProfileData | null>(null);
   const [loadingProfile, setLoadingProfile] = useState(true);
   const [avatarOpen, setAvatarOpen] = useState(false);
@@ -78,6 +79,14 @@ const Profile = () => {
     if (!loading && !user) { navigate("/auth"); return; }
     if (user) fetchProfile();
   }, [user, loading, navigate]);
+
+  // Push de "dispositivo removido" aponta para /profile#dispositivos; o hash
+  // so pode ser rolado depois que o perfil sai do estado de carregamento.
+  useEffect(() => {
+    if (loading || loadingProfile || !location.hash) return;
+    const alvo = document.getElementById(location.hash.slice(1));
+    alvo?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [loading, loadingProfile, location.hash]);
 
   const fetchProfile = async () => {
     if (!user) return;
@@ -239,7 +248,9 @@ const Profile = () => {
                 <SectionErrorBoundary sectionName="Push global"><PushNotificationGlobalToggle /></SectionErrorBoundary>
         <SectionErrorBoundary sectionName="Perfil demográfico"><MyDemographicValuesCard /></SectionErrorBoundary>
         <SectionErrorBoundary sectionName="Horario de silencio"><NotificationQuietHoursCard /></SectionErrorBoundary>
-        <SectionErrorBoundary sectionName="Dispositivos"><PushDeviceList /></SectionErrorBoundary>
+        <div id="dispositivos" className="scroll-mt-24">
+          <SectionErrorBoundary sectionName="Dispositivos"><PushDeviceList /></SectionErrorBoundary>
+        </div>
         <SectionErrorBoundary sectionName="Sincronizações"><PushSyncHistory /></SectionErrorBoundary>
         <SectionErrorBoundary sectionName="Histórico de Push"><PushNotificationHistory /></SectionErrorBoundary>
         <InAppNotificationToggle />
