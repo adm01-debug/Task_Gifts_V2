@@ -110,26 +110,52 @@ export default function QuestBuilder() {
   // sai. O interruptor fica no useSmartBack, entao este dialogo cobre Voltar
   // do desktop, do mobile e o swipe.
   const [dialogoDescarteAberto, setDialogoDescarteAberto] = useState(false);
-  const { registrarInterceptador } = useNavigationGuardContext();
+  const { registrarInterceptador, continuarNavegacao, cancelarNavegacao, registrarSaidaPendente } = useNavigationGuardContext();
   // Sai sem passar pela guarda (ja respondida no dialogo) e prefere a tela de
   // origem, como o Voltar do cabecalho.
   const navegarParaOrigem = useCallback(() => {
     if (location.key !== "default") navigate(-1);
     else navigate("/manager", { replace: true });
   }, [navigate, location.key]);
+
+  const fecharDialogoDescarte = useCallback((aberto: boolean) => {
+    setDialogoDescarteAberto(aberto);
+    // Esc e clique fora "cancelam" a navegacao que o router interceptou.
+    if (!aberto) cancelarNavegacao();
+  }, [cancelarNavegacao]);
   useEffect(() => {
     if (!isDirty) return;
     return registrarInterceptador(() => setDialogoDescarteAberto(true));
   }, [isDirty, registrarInterceptador]);
 
+  // Dialogo aberto libera a saida: o Voltar do app ja foi barrado antes
+  // (tentarSaida) e o link/sidebar ja teve a rota guardada pelo router.
+  useEffect(() => {
+    registrarSaidaPendente(dialogoDescarteAberto);
+  }, [dialogoDescarteAberto, registrarSaidaPendente]);
+
+  // Saida confirmada no dialogo.
+  const [saindo, setSaindo] = useState(false);
   const descartarESair = () => {
     setDialogoDescarteAberto(false);
     setRetrato(snapshotFormulario);
-    navegarParaOrigem();
+    setSaindo(true);
   };
+
+  // Limpar a sujeira no mesmo clique que fecha o dialogo ainda deixa o router
+  // com o bloqueio antigo ate o proximo render; por isso a saida acontece
+  // depois, ja sem nada para barrar. Link/sidebar/Voltar do navegador deixam
+  // a rota pedida guardada, que continuaNavegacao refaz; sem bloqueio, segue
+  // para a tela de origem.
+  useEffect(() => {
+    if (!saindo) return;
+    continuarNavegacao();
+    navegarParaOrigem();
+  }, [saindo, continuarNavegacao, navegarParaOrigem]);
 
   const rascunhoESair = async () => {
     setDialogoDescarteAberto(false);
+    setRetrato(snapshotFormulario);
     await handleSave("draft");
     navegarParaOrigem();
   };
@@ -237,7 +263,7 @@ export default function QuestBuilder() {
           </AnimatePresence>
         </div>
       </div>
-      <AlertDialog open={dialogoDescarteAberto} onOpenChange={setDialogoDescarteAberto}>
+      <AlertDialog open={dialogoDescarteAberto} onOpenChange={fecharDialogoDescarte}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Voce tem alteracoes nao salvas</AlertDialogTitle>
