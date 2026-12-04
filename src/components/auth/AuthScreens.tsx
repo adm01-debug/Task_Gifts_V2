@@ -24,8 +24,9 @@ export function IpCheckingScreen() {
           </div>
           <motion.div
             className="absolute inset-0 w-16 h-16 mx-auto rounded-full border-2 border-primary/30"
-            animate={{ scale: [1, 1.2, 1], opacity: [1, 0, 1] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
+            initial={{ opacity: 0, scale: 0.75 }}
+            animate={{ opacity: 0.6, scale: 1 }}
+            style={{ willChange: "auto" }}
           />
         </div>
         <h2 className="text-lg font-semibold text-foreground mb-2">Verificando acesso...</h2>
