@@ -9,13 +9,14 @@ export function useSmartBack(fallbackPath = "/") {
   const navigate = useNavigate();
   const location = useLocation();
   const hasHistory = useRef(false);
+  // Derivado do location (sem effect): quem esconde/mostra botao precisa
+  // re-renderizar quando o historico interno aparece.
+  const podeVoltar = location.key !== "default";
 
   useEffect(() => {
     // After first navigation, we know there's history
-    if (location.key !== "default") {
-      hasHistory.current = true;
-    }
-  }, [location.key]);
+    if (podeVoltar) hasHistory.current = true;
+  }, [podeVoltar]);
 
   const goBack = useCallback(() => {
     if (hasHistory.current && window.history.length > 2) {
@@ -25,7 +26,7 @@ export function useSmartBack(fallbackPath = "/") {
     }
   }, [navigate, fallbackPath]);
 
-  return { goBack, canGoBack: hasHistory.current };
+  return { goBack, canGoBack: podeVoltar };
 }
 
 /**
