@@ -377,7 +377,7 @@ export default function Mentoria() {
     >
       <PageWrapper pageName="Mentoria">
         <SEOHead
-          title="Mentoria | Gamify"
+          title="Mentoria | Task Gifts"
           description="Encontre um mentor ou mentorado, cumpra missões em dupla e ganhe XP e moedas."
         />
 

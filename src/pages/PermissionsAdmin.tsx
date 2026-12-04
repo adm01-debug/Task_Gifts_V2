@@ -58,7 +58,7 @@ export default function PermissionsAdmin() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-muted-foreground">Roles</p>
+                  <p className="text-sm text-muted-foreground">Perfis de acesso</p>
                   <p className="text-2xl font-bold">
                     {isLoading ? <Skeleton className="h-8 w-12" /> : roles.length}
                   </p>
@@ -110,7 +110,7 @@ export default function PermissionsAdmin() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-muted-foreground">Usuários com Role</p>
+                  <p className="text-sm text-muted-foreground">Usuários com perfil</p>
                   <p className="text-2xl font-bold">
                     {roleCounts ? (
                       Object.values(roleCounts).reduce((a, b) => a + b, 0)
@@ -148,7 +148,7 @@ export default function PermissionsAdmin() {
           <TabsList className="grid w-full grid-cols-2 max-w-md">
             <TabsTrigger value="roles" className="flex items-center gap-2">
               <Users className="h-4 w-4" />
-              Permissões por Role
+              Permissões por perfil de acesso
             </TabsTrigger>
             <TabsTrigger value="all" className="flex items-center gap-2">
               <Lock className="h-4 w-4" />

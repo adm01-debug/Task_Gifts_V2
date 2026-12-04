@@ -75,12 +75,12 @@ export function AssignRoleDialog({ open, onClose, selectedRole, onRoleChange, on
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Atribuir Role</DialogTitle>
-          <DialogDescription>Selecione o role a ser atribuído ao usuário</DialogDescription>
+          <DialogTitle>Atribuir perfil de acesso</DialogTitle>
+          <DialogDescription>Selecione o perfil de acesso do usuário</DialogDescription>
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label>Role</Label>
+            <Label>Perfil de acesso</Label>
             <Select value={selectedRole} onValueChange={(v) => onRoleChange(v as AppRole)}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <RoleSelectContent />
@@ -154,9 +154,9 @@ export function RemoveRoleConfirm({ open, onClose, role, onConfirm }: RemoveRole
     <AlertDialog open={open} onOpenChange={onClose}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Remover Role</AlertDialogTitle>
+          <AlertDialogTitle>Remover perfil de acesso</AlertDialogTitle>
           <AlertDialogDescription>
-            Tem certeza que deseja remover o role{" "}
+            Tem certeza que deseja remover o perfil de acesso{" "}
             <strong>{role && roleConfig[role].label}</strong>?
             Esta ação pode afetar as permissões do usuário.
           </AlertDialogDescription>
@@ -188,14 +188,14 @@ export function BulkAssignRoleDialog({ open, onClose, selectedCount, role, onRol
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Atribuir Role em Lote</DialogTitle>
+          <DialogTitle>Atribuir perfil de acesso em lote</DialogTitle>
           <DialogDescription>
-            Atribuir role para {selectedCount} usuário{selectedCount > 1 ? "s" : ""} selecionado{selectedCount > 1 ? "s" : ""}
+            Atribuir perfil de acesso para {selectedCount} usuário{selectedCount > 1 ? "s" : ""} selecionado{selectedCount > 1 ? "s" : ""}
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label>Role</Label>
+            <Label>Perfil de acesso</Label>
             <Select value={role} onValueChange={(v) => onRoleChange(v as AppRole)}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <RoleSelectContent />
@@ -273,9 +273,9 @@ export function BulkRemoveRoleConfirm({ open, onClose, role, selectedCount, onCo
     <AlertDialog open={open} onOpenChange={onClose}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Remover Role em Lote</AlertDialogTitle>
+          <AlertDialogTitle>Remover perfil de acesso em lote</AlertDialogTitle>
           <AlertDialogDescription>
-            Tem certeza que deseja remover o role{" "}
+            Tem certeza que deseja remover o perfil de acesso{" "}
             <strong>{role && roleConfig[role].label}</strong>{" "}
             de {selectedCount} usuário{selectedCount > 1 ? "s" : ""}?
           </AlertDialogDescription>

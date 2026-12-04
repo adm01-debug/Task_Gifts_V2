@@ -121,7 +121,7 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
               </div>
               <div>
                 <DrawerTitle className="text-left">Task Gifts</DrawerTitle>
-                <p className="text-xs text-muted-foreground">Gamify your work</p>
+                <p className="text-xs text-muted-foreground">Gamifique o seu trabalho</p>
               </div>
             </div>
             <DrawerClose asChild>

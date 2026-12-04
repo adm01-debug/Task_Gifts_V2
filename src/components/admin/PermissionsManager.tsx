@@ -44,7 +44,7 @@ export const PermissionsManager = () => {
     <div className="space-y-6">
       <Tabs defaultValue="roles" className="space-y-4">
         <TabsList>
-          <TabsTrigger value="roles"><Users className="h-4 w-4 mr-2" />Roles</TabsTrigger>
+          <TabsTrigger value="roles"><Users className="h-4 w-4 mr-2" />Perfis de acesso</TabsTrigger>
           <TabsTrigger value="permissions"><Lock className="h-4 w-4 mr-2" />Permissões</TabsTrigger>
         </TabsList>
 

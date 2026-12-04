@@ -33,8 +33,8 @@ export function UserRolesTab({ searchTerm }: { searchTerm: string }) {
 
   const assignMutation = useMutation({
     mutationFn: ({ userId, role }: { userId: string; role: AppRole }) => rbacService.assignRoleToUser(userId, role),
-    onSuccess: () => { queryClient.invalidateQueries({ queryKey: ["rbac-users-with-roles"] }); toast.success("Role atribuída!"); },
-    onError: () => toast.error("Erro ao atribuir role"),
+    onSuccess: () => { queryClient.invalidateQueries({ queryKey: ["rbac-users-with-roles"] }); toast.success("Perfil de acesso atribuído"); },
+    onError: () => toast.error("Não foi possível atribuir o perfil de acesso"),
   });
 
   const removeMutation = useMutation({
@@ -86,12 +86,12 @@ export function UserRolesTab({ searchTerm }: { searchTerm: string }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Usuários e Roles</CardTitle>
+        <CardTitle>Usuários e perfis de acesso</CardTitle>
         <CardDescription>Gerencie as roles atribuídas a cada usuário</CardDescription>
       </CardHeader>
       <CardContent>
         <Table>
-          <TableHeader><TableRow><TableHead>Usuário</TableHead><TableHead>Email</TableHead><TableHead>Roles</TableHead><TableHead className="text-right">Ações</TableHead></TableRow></TableHeader>
+          <TableHeader><TableRow><TableHead>Usuário</TableHead><TableHead>Email</TableHead><TableHead>Perfis de acesso</TableHead><TableHead className="text-right">Ações</TableHead></TableRow></TableHeader>
           <TableBody>
             {filteredUsers.map((user) => {
               interface UserRoleItem { role: string }

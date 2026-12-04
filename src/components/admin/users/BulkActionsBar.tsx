@@ -46,7 +46,7 @@ export function BulkActionsBar({
             <div className="h-4 w-px bg-border" />
             <Button variant="outline" size="sm" onClick={onBulkAssignRole} disabled={isPendingAssignRole}>
               <Shield className="w-4 h-4 mr-2" />
-              Atribuir Role
+              Atribuir perfil de acesso
             </Button>
             <Button variant="outline" size="sm" onClick={onBulkAssignDept} disabled={isPendingAssignDept}>
               <Building2 className="w-4 h-4 mr-2" />
@@ -57,7 +57,7 @@ export function BulkActionsBar({
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" size="sm" className="text-destructive hover:text-destructive" disabled={isPendingRemoveRole}>
                   <Trash2 className="w-4 h-4 mr-2" />
-                  Remover Role
+                  Remover perfil de acesso
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent>

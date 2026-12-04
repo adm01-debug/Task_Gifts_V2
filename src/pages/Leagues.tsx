@@ -27,7 +27,7 @@ import { metaDoCiclo, percentoDoCiclo } from "@/lib/ligaBarra";
      >
        <PageWrapper pageName="Ligas">
          <SEOHead
-           title="Ligas & Divisões | Gamify"
+           title="Ligas & Divisões | Task Gifts"
            description="Participe das ligas semanais e avance nas divisões competindo com outros usuários."
          />
          

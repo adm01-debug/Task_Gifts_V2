@@ -212,7 +212,7 @@ export default function Shop() {
                 </div>
                 
                 <div className="text-center md:text-left">
-                  <p className="text-[10px] md:text-xs font-black uppercase tracking-[0.4em] text-amber-500/80 mb-2">Seu Tesouro Acumulado</p>
+                  <p className="text-[10px] md:text-xs font-black uppercase tracking-[0.4em] text-amber-500/80 mb-2">Seu saldo de moedas</p>
                   <div className="flex items-baseline gap-2">
                     <h2 className="text-5xl md:text-7xl font-black italic tracking-tighter text-white drop-shadow-2xl">
                       {formatNumber(userCoins)}
