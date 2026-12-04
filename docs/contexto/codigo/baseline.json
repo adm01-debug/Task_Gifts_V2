@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "08abd12da1302b80ef4592d994db123ee3aa8b5c",
+  "commit": "0203d1a1ad4691d9c53dc30f90224b4976066dad",
   "branch": "main",
-  "data_commit": "2026-12-04T06:36:13-03:00",
+  "data_commit": "2026-12-04T06:45:17-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "0203d1a",
+    "data": "2026-12-04",
+    "assunto": "feat(navegacao): Voltar do celular fecha a gaveta \"Mais\" em vez de sair da tela (etapa 41) (#359)"
+   },
+   {
+    "sha": "c36b081",
+    "data": "2026-12-04",
+    "assunto": "feat: titulo da aba unico por rota em todas as telas (#361)"
+   },
    {
     "sha": "08abd12",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "76fce34",
     "data": "2026-12-04",
     "assunto": "fix(navegacao): trocar de aba na barra inferior nao empilha historico (etapa 17) (#338)"
-   },
-   {
-    "sha": "4d793bb",
-    "data": "2026-12-04",
-    "assunto": "fix(navegacao): 404 com Voltar so quando ha historico, caminho e sugestao (etapa 15) (#336)"
-   },
-   {
-    "sha": "61a386c",
-    "data": "2026-12-04",
-    "assunto": "fix(webhooks): criacao navega com replace e trata identificador ausente (etapa 14) (#335)"
    }
   ],
-  "arquivos_mudados_7d": 368,
+  "arquivos_mudados_7d": 374,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "pasta": "docs/agentes/banco.md",
@@ -172,16 +172,16 @@
     "mudancas": 19
    },
    {
+    "pasta": "src/App.tsx",
+    "mudancas": 18
+   },
+   {
     "pasta": "src/components/prediction",
     "mudancas": 18
    },
    {
     "pasta": "src/components/security",
     "mudancas": 18
-   },
-   {
-    "pasta": "src/App.tsx",
-    "mudancas": 17
    },
    {
     "pasta": "docs/estado/05-edge-functions.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "docs/estado/05-edge-functions.md",
@@ -227,10 +227,6 @@
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "docs/prod-readiness.md",
     "mudancas": 11
    },
    {
@@ -255,6 +251,10 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "docs/prod-readiness.md",
     "mudancas": 9
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1747,
-  "arquivos_codigo": 1294,
-  "linhas_codigo": 249738,
+  "arquivos_total": 1750,
+  "arquivos_codigo": 1297,
+  "linhas_codigo": 250112,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 65,
   "modulos": 74,
   "componentes": 542,
-  "hooks": 161,
+  "hooks": 162,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 247,
+  "testes": 249,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 62
@@ -392,11 +392,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 394
+   "linhas": 402
   },
   "src/components": {
    "arquivos": 477,
-   "linhas": 82056
+   "linhas": 82069
   },
   "src/constants": {
    "arquivos": 1,
@@ -407,8 +407,8 @@
    "linhas": 705
   },
   "src/hooks": {
-   "arquivos": 133,
-   "linhas": 15407
+   "arquivos": 134,
+   "linhas": 15490
   },
   "src/i18n": {
    "arquivos": 1,
@@ -420,7 +420,7 @@
   },
   "src/lib": {
    "arquivos": 116,
-   "linhas": 22965
+   "linhas": 22989
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25677
+   "linhas": 25648
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 204,
-   "linhas": 30374
+   "arquivos": 206,
+   "linhas": 30649
   },
   "src/tests": {
    "arquivos": 21,

@@ -12,7 +12,7 @@
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (133)",
+   "src/hooks (134)",
    "src/components (22)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (227)",
+   "co-localizado (*.test) (229)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(navegacao): Voltar do celular fecha a gaveta \"Mais\" em vez de sair da tela (etapa 41) (#359)",
+   "feat: titulo da aba unico por rota em todas as telas (#361)",
    "feat(auditoria): paginacao em ?page= preservada no F5 e no Voltar (etapa 42) (#360)",
    "feat: confirmar ao sair de formulario tambem por link e Voltar do navegador (#358)",
-   "feat: Voltar fecha o modulo aberto antes de sair da trilha (etapa 39) (#357)",
-   "feat: filtros da Loja, Trilhas e Auditoria na URL (etapa 38) (#356)",
-   "chore: desliga a restauracao nativa de rolagem (etapa 37, ponto 5) (#355)"
+   "feat: Voltar fecha o modulo aberto antes de sair da trilha (etapa 39) (#357)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

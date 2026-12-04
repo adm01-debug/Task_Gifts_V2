@@ -531,6 +531,7 @@
     "banner",
     "button",
     "contentinfo",
+    "dialog",
     "link",
     "menu",
     "menuitem",
@@ -1166,6 +1167,7 @@
     "admin",
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -1435,6 +1437,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -1730,6 +1733,7 @@
     "admin",
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -2208,6 +2212,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -2746,6 +2751,7 @@
     "admin",
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -3241,6 +3247,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -3524,6 +3531,7 @@
     "Cargos",
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "role_assigned",
@@ -3805,6 +3813,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -4091,6 +4100,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "navigation",
     "presentation",
@@ -4421,6 +4431,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -4694,6 +4705,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "grid",
     "gridcell",
     "link",
@@ -5489,6 +5501,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -5791,6 +5804,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -6110,6 +6124,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -6429,6 +6444,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -6720,6 +6736,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -7013,6 +7030,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -7312,6 +7330,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "radio",
@@ -7618,6 +7637,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -7905,6 +7925,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -8199,6 +8220,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -8501,6 +8523,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "navigation",
     "presentation",
@@ -8867,6 +8890,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -9143,6 +9167,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -9431,6 +9456,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -9774,6 +9800,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -10085,6 +10112,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -10360,6 +10388,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -10686,6 +10715,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -11012,6 +11042,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -11320,6 +11351,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "progressbar",
@@ -11627,6 +11659,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -12044,6 +12077,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -12343,6 +12377,7 @@
     "admin",
     "alert",
     "assistant",
+    "dialog",
     "grid",
     "link",
     "presentation",
@@ -12633,6 +12668,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -12944,6 +12980,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "mentor",
     "presentation",
@@ -13246,6 +13283,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -13522,6 +13560,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -13823,6 +13862,7 @@
     "alert",
     "assistant",
     "button",
+    "dialog",
     "group",
     "link",
     "presentation",
@@ -14123,6 +14163,7 @@
     "alert",
     "assistant",
     "button",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -14415,6 +14456,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -14726,6 +14768,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "group",
     "link",
     "presentation",
@@ -15033,6 +15076,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "group",
     "link",
     "presentation",
@@ -15482,6 +15526,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -15759,6 +15804,7 @@
     "admin",
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -16070,6 +16116,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -16376,6 +16423,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "manager",
     "presentation",
@@ -16651,6 +16699,7 @@
     "alert",
     "assistant",
     "button",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -16927,6 +16976,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -17206,6 +17256,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -17570,6 +17621,7 @@
     "admin",
     "alert",
     "assistant",
+    "dialog",
     "img",
     "link",
     "presentation",
@@ -17868,6 +17920,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "img",
     "link",
     "presentation",
@@ -18152,6 +18205,7 @@
     "admin",
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -18542,6 +18596,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -18830,6 +18885,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -19108,6 +19164,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -19419,6 +19476,7 @@
     "admin",
     "alert",
     "assistant",
+    "dialog",
     "link",
     "list",
     "listitem",
@@ -19746,6 +19804,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -20035,6 +20094,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -20331,6 +20391,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",

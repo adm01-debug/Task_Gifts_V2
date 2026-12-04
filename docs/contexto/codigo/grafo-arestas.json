@@ -32,6 +32,7 @@
    "src/hooks/use-mobile.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useNavigationHelpers.ts",
+   "src/hooks/useRouteTitle.ts",
    "src/hooks/useSwipeNavigation.ts",
    "src/lib/pendingTwoFactor.ts",
    "src/lib/redirecionamentoSeguro.ts",
@@ -662,6 +663,9 @@
    "src/hooks/useProfiles.ts",
    "src/hooks/useShop.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/SEOHead.tsx": [
+   "src/lib/routes.ts"
   ],
   "src/components/SeasonalEventBanner.tsx": [
    "src/components/ui/button.tsx",
@@ -2296,6 +2300,7 @@
   "src/components/mobile/MobileBottomNav.tsx": [
    "src/components/sidebar/sidebarNavigation.tsx",
    "src/hooks/useHaptics.ts",
+   "src/hooks/useOverlayHistory.ts",
    "src/lib/utils.ts"
   ],
   "src/components/mobile/MobileHidingHeader.tsx": [
@@ -3147,6 +3152,7 @@
   ],
   "src/components/theme/ThemeInjector.tsx": [
    "src/hooks/useOrganization.ts",
+   "src/lib/routes.ts",
    "src/utils/colorContrast.ts"
   ],
   "src/components/tournament/TournamentBracketView.tsx": [
@@ -3925,6 +3931,11 @@
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/useRouteTitle.ts": [
+   "src/contexts/BreadcrumbLabelContext.tsx",
+   "src/hooks/useOrganization.ts",
+   "src/lib/routes.ts"
+  ],
   "src/hooks/useSalesCampaigns.ts": [
    "src/hooks/use-toast.ts",
    "src/hooks/useHaptics.ts",
@@ -3970,7 +3981,8 @@
   ],
   "src/hooks/useSwipeNavigation.ts": [
    "src/hooks/useHaptics.ts",
-   "src/hooks/useNavigationHelpers.ts"
+   "src/hooks/useNavigationHelpers.ts",
+   "src/hooks/useOverlayHistory.ts"
   ],
   "src/hooks/useTournaments.ts": [
    "src/hooks/useAuth.tsx",

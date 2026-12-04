@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 18784,
+   "linhas": 18782,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -375,6 +375,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "navigation",
     "status",
     "user"
@@ -831,6 +832,7 @@
     "admin",
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -2978,7 +2980,7 @@
    "modulo": "components/mobile",
    "arquivos": 15,
    "testes": 0,
-   "linhas": 1835,
+   "linhas": 1847,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2992,6 +2994,7 @@
     "useNavigationGuardContext",
     "useNetworkPendingIndicator",
     "useNetworkStatus",
+    "useOverlayHistory",
     "useScrollDirection",
     "useScrollHeader",
     "useScrollRestoration",
@@ -3010,7 +3013,9 @@
    "canais_realtime": [],
    "env": [],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "dialog"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -3195,6 +3200,7 @@
    "papeis": [
     "alert",
     "assistant",
+    "dialog",
     "link",
     "presentation",
     "status",
@@ -4552,7 +4558,7 @@
    "modulo": "components/theme",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 38,
+   "linhas": 41,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4599,6 +4605,7 @@
    ],
    "depende_de_modulos": [
     "hooks",
+    "lib",
     "utils"
    ],
    "pacotes_externos": []
@@ -5280,9 +5287,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 133,
+   "arquivos": 134,
    "testes": 0,
-   "linhas": 15407,
+   "linhas": 15490,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5359,6 +5366,8 @@
     "useBossBattles",
     "useBossLeaderboard",
     "useBossWinRateGoals",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useBulkAssignDepartment",
     "useBulkAssignRole",
     "useBulkImportWagerQuestions",
@@ -5658,6 +5667,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRouteTitle",
     "useRunBossWinRateAlerts",
     "useSEO",
     "useSalesCampaign",
@@ -6210,6 +6220,7 @@
     "useHasPermission",
     "useRBAC",
     "useReducedMotion",
+    "useRouteTitle",
     "useSalesCampaign",
     "useSalesCampaigns",
     "useDefaultSavedFilter",
@@ -6872,7 +6883,7 @@
    "modulo": "lib",
    "arquivos": 116,
    "testes": 0,
-   "linhas": 22965,
+   "linhas": 22989,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6988,6 +6999,7 @@
     "components/shop-admin",
     "components/sidebar",
     "components/social",
+    "components/theme",
     "components/tournament",
     "components/trails",
     "components/ui",
@@ -7021,7 +7033,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25677,
+   "linhas": 25648,
    "itens_menu": [
     "Admin Loja",
     "Admin Quiz",
@@ -9045,6 +9057,7 @@
    "flags": [],
    "papeis": [
     "alert",
+    "dialog",
     "link",
     "presentation"
    ],
@@ -9069,7 +9082,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 204,
+   "testes": 206,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

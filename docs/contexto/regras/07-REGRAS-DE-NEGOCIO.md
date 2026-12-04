@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `08abd12da1` · branch `main` · 2026-12-04 09:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0203d1a1ad` · branch `main` · 2026-12-04 09:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2846,7 +2846,6 @@ _nenhum item encontrado_
 | `EXECUTIVE_REPORT_TYPE` | `"executive_report"` | `src/components/ExecutiveReportPreferenceToggle.tsx` |
 | `PADRAO_INICIO` | `"22:00"` | `src/components/NotificationQuietHoursCard.tsx` |
 | `PADRAO_FIM` | `"08:00"` | `src/components/NotificationQuietHoursCard.tsx` |
-| `DEFAULT_TITLE` | `'Task Gifts - Gamificação Corporativa'` | `src/components/SEOHead.tsx` |
 | `ITEMS_PER_PAGE` | `10` | `src/components/admin/UsersManager.tsx` |
 | `NO_REWARD` | `"none"` | `src/components/auction/AuctionAdminForm.tsx` |
 | `MIN_HOURS` | `1` | `src/components/board/BoardStuckPlayersPanel.tsx` |
@@ -3742,7 +3741,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2532 testes em 232 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2545 testes em 234 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3887,8 +3886,10 @@ _nenhum item encontrado_
 | `src/test/invokeEdgeSafe.simulation.test.ts` | 6 | backoffDelayMs · cresce exponencialmente e respeita o teto (500 amostras) · normaliza tentativas inválidas para a primeira · política de retry … |
 | `src/test/levels.test.ts` | 6 | levelProgress · começa zerado no nível 1 · conta XP dentro do nível atual · vira o nível exatamente em 1000 XP … |
 | `src/test/manifestPwa.test.ts` | 6 | ícones do manifest PWA · pwa-192x192.png é PNG, tem 192x192 de verdade e não pesa como um 1024 · pwa-512x512.png é PNG de verdade (era JPEG renomeado) e tem 512x512 · existe um ícone maskable próprio, não o mesmo arquivo do  … |
+| `src/test/mobileBottomNavGavetaVoltar.test.tsx` | 6 | MobileBottomNav - Voltar do celular fecha a gaveta Mais · a gaveta e um dialogo modal e o Esc a fecha · abrir a gaveta empilha uma entrada e fechar pelo backdrop a desfaz · tocar um item do menu fecha a gaveta, navega e nao deixa entrada orfa … |
 | `src/test/navigationGuardRouter.test.tsx` | 6 | NavigationGuardProvider com data router · formulario limpo navega pelo link sem perguntar · link do router com alteracao pendente abre a confirmacao e nao navega · Voltar do navegador com alteracao pendente abre a confirmacao … |
 | `src/test/notificationPrefsCrossModule.simulation.test.ts` | 6 | preferencias compartilhadas entre modulos · nao perde tipos de outros modulos em 400 sequencias aleatorias · preserva a prioridade do modulo executivo apos escritas de outros modulos · silenciar push em lote nos jogos nao altera campanhas nem executivo … |
+| `src/test/overlayHistory.test.ts` | 6 | useOverlayHistory: Voltar do sistema fecha o overlay · abrir empilha uma entrada preservando o estado do router · popstate sem a marcacao fecha o overlay · overlay aninhado: o popstate do filho nao fecha o pai … |
 | `src/test/pontoNoServidor.test.ts` | 6 | ponto decidido no servidor · usa a RPC e devolve a pontualidade que o servidor decidiu, não a do relógio · a RPC grava o streak: o cliente não sobrescreve attendance_streaks · volta ao fluxo antigo quando a RPC ainda não existe no banco … |
 | `src/test/predictionOddsHistory.simulation.test.ts` | 6 | histórico de cotações — simulação massiva · preserva conservação do pote, normalização e coerência dos multiplicadores · é determinístico e imune à ordem de chegada das linhas · descarta linhas órfãs sem corromper a série … |
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 6 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
@@ -3913,10 +3914,10 @@ _nenhum item encontrado_
 | `src/test/luckyWheelWhatIfSignature.simulation.test.ts` | 5 | what-if — assinatura de auditoria · é determinística para a mesma entrada · muda quando janela, teto ou grade mudam · tolera comparação nula sem lançar … |
 | `src/test/notFoundVoltaSegura.test.tsx` | 5 | Pagina 404 · sem historico interno nao mostra o botao Voltar · mostra o caminho digitado · com historico interno mostra o Voltar e ele sai da pagina … |
 | `src/test/nr1ActionPlan.simulation.test.ts` | 5 | NR-1 → plano de tratativa (simulação combinatória) · gera prazo legal coerente para todos os graus possíveis · prazo é monotonicamente menor conforme o risco cresce · meta de score nunca ultrapassa 10 nem regride … |
-| `src/test/overlayHistory.test.ts` | 5 | useOverlayHistory: Voltar do sistema fecha o overlay · abrir empilha uma entrada preservando o estado do router · popstate sem a marcacao fecha o overlay · overlay aninhado: o popstate do filho nao fecha o pai … |
 | `src/test/predictionRunbooks.test.ts` | 5 | cobertura de runbooks para os alertas de previsão · gera exatamente um alerta de cada tipo no cenário base · todo alerta emitido resolve para um runbook existente · os runbooks de previsão têm as quatro fases preenchidas … |
 | `src/test/pushServiceWorker.test.ts` | 5 | service worker de push · o serviço de push não registra um service worker próprio · o SW do PWA importa os handlers de push · push-handlers.js tem push e notificationclick, sem install/activate … |
 | `src/test/suspensePorRota.test.ts` | 5 | Suspense por rota em src/App.tsx · há exatamente um Suspense no App · as rotas estão dentro do Suspense · nenhum componente da cromia global está dentro do Suspense … |
+| `src/test/tituloAbaRota.test.tsx` | 5 | titulo da aba por rota · TODA rota do App.tsx abre com titulo proprio terminando na marca · aplica o titulo ao navegar e troca quando a rota muda · usa o nome real registrado pela pagina de detalhe … |
 | `src/test/uiLibraryContracts.test.tsx` | 5 | contratos das bibliotecas de UI instaladas · calendário seleciona uma data e navega para o próximo mês · painéis preservam orientação e tamanhos percentuais da API anterior · tooltip entrega o payload inteiro como quinto argumento do formatter … |
 | `src/test/useUrlState.test.tsx` | 5 | useUrlState · abre na aba da URL (deep link) · valor invalido na URL cai no padrao · trocar de aba atualiza a query … |
 | `src/test/youtubeEmbed.test.ts` | 5 | id de vídeo do YouTube · aceita as formas legítimas · recusa domínio que apenas contém  · recusa id fora do formato, inclusive tentativa de injetar parâmetro ou caminho … |
@@ -3934,6 +3935,7 @@ _nenhum item encontrado_
 | `src/test/filtrosNaUrl.test.tsx` | 4 | filtro na URL · useUrlState le o valor da query string · valor fora da lista valida cai no padrao · trocar o filtro escreve na URL sem empilhar historico |
 | `src/test/lojaResgateIdempotente.test.tsx` | 4 | resgate da loja · manda uma chave de operacao junto com a recompensa · recarregar a pagina e tentar de novo reusa a mesma chave · depois do sucesso a proxima compra usa outra chave |
 | `src/test/missionClaimRpc.test.ts` | 4 | resgate de recompensa de missão · usa a RPC quando existe e não faz UPDATE pelo cliente · recusa o segundo resgate com mensagem clara, sem cair no caminho antigo · cai no caminho antigo enquanto a função não existe no banco |
+| `src/test/mobileBottomNavHistorico.test.tsx` | 4 | MobileBottomNav - trocar de aba nao empilha historico · quatro abas seguidas e um Voltar terminam no Dashboard · a gaveta Mais e anunciada como dialogo modal e o Esc fecha · tocar na aba atual nao navega de novo |
 | `src/test/notificationCenterKeyboard.test.tsx` | 4 | NotificationCenter com aviso sem data.url · navega para o leilao ao acionar o aviso · Enter no botao Excluir exclui, nao navega · Enter no proprio aviso navega |
 | `src/test/nr1Export.simulation.test.ts` | 4 | Exportação NR-1 (simulação combinatória) · nunca emite célula vazia ou  · marca plano obrigatório exatamente para riscos alto e crítico · gera nome de arquivo seguro para recortes com acentos e símbolos |
 | `src/test/passkeysPanel.test.tsx` | 4 | PasskeysPanel — cadastro so quando o login por passkey funciona · libera o cadastro quando a funcao esta publicada e a conta nao exige segundo fator · bloqueia o cadastro e explica quando a conta exige verificacao em duas etapas · bloqueia o cadastro quando a funcao nao esta liberada no ambiente |
@@ -3956,7 +3958,6 @@ _nenhum item encontrado_
 | `src/test/backLinkCelular.test.tsx` | 3 | trilha de contexto no celular (etapa 33) · mostra o pai imediato como link acima do titulo · no desktop nao repete o link (o breadcrumb completo ja mostra a trilha) |
 | `src/test/eventoSazonalRedirect.test.tsx` | 3 | Detalhe de evento sazonal (etapa 28) · sem sessão redireciona para /auth lembrando o evento (replace) · evento inexistente oferece Voltar seguro para Conquistas |
 | `src/test/kudosRealtime.test.ts` | 3 | assinatura de kudos compartilhada · duas montagens usam UM canal só e o toast dispara uma vez · usuários diferentes têm canais diferentes |
-| `src/test/mobileBottomNavHistorico.test.tsx` | 3 | MobileBottomNav - trocar de aba nao empilha historico · quatro abas seguidas e um Voltar terminam no Dashboard · tocar na aba atual nao navega de novo |
 | `src/test/mobilePageLayoutVolta.test.tsx` | 3 | MobilePageLayout - Voltar respeita a origem · volta para a tela anterior (Perfil), nao para o Dashboard · sem historico interno cai no backPath |
 | `src/test/pushRevocationBroadcast.simulation.test.ts` | 3 | buildRevocationBroadcast — simulação combinatória · cobre id × apelido × atual × relógio · resiste a entradas inválidas |
 | `src/test/pushRevocationNotice.simulation.test.ts` | 3 | buildRevocationNotice — simulação combinatória · cobre todas as combinações id × apelido × atual × relógio · é resiliente a entradas inválidas |
@@ -4097,7 +4098,7 @@ _nenhum item encontrado_
 | (conteudo curto) nao pode segurar a restauracao ate o timeout. | `src/hooks/useNavigationHelpers.ts` |
 | - Restaura somente quando a navegacao e POP (Voltar/Avancar do navegador ou | `src/hooks/useNavigationHelpers.ts` |
 | Restaura apenas no Voltar/Avancar. | `src/hooks/useNavigationHelpers.ts` |
-| (fechar e navegar nao deve voltar). | `src/hooks/useOverlayHistory.ts` |
+| abertura (navegacao no mesmo clique), entao ele nao pode depender de refs | `src/hooks/useOverlayHistory.ts` |
 | * Trilha auditável das ações administrativas (RLS: apenas admin). */ | `src/hooks/usePredictionMarkets.ts` |
 | If requireAll, all checks must pass; otherwise any check passing is enough | `src/hooks/useRBAC.ts` |
 | mais externo que deve bloquear o gesto. | `src/hooks/useSwipeNavigation.ts` |

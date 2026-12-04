@@ -3386,15 +3386,18 @@
    "arquivo": "src/lib/routes.ts",
    "camada": "lib",
    "exports": [
+    "MARCA_APP",
     "NivelRota",
     "RotaManifesto",
     "caminhoDoPai",
+    "definirMarcaApp",
     "encontrarRota",
     "groupLabels",
-    "routeManifest"
+    "routeManifest",
+    "tituloDaRota"
    ],
    "export_default": null,
-   "linhas": 218,
+   "linhas": 242,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3405,11 +3408,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 5,
    "usado_por_modulos": [
-    "components/navigation"
+    "components",
+    "components/navigation",
+    "components/theme",
+    "hooks"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

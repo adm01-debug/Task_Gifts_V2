@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 161,
+ "total": 162,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -558,17 +558,18 @@
     "useLayoutEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/navigation/BackLink.tsx",
     "src/components/navigation/GlobalBreadcrumbs.tsx",
+    "src/hooks/useRouteTitle.ts",
     "src/pages/SalesCampaignDetail.tsx",
     "src/pages/SeasonalEventDetail.tsx",
     "src/pages/TrailDetail.tsx",
     "src/pages/WebhookSubscriptionDetail.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/contexts/GamificationContext.tsx",
@@ -2979,12 +2980,13 @@
    "canais_realtime": [
     "org-${query.data.id}"
    ],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/components/admin/OrganizationSettings.tsx",
     "src/components/certifications/CertificateActions.tsx",
     "src/components/sidebar/SidebarLogo.tsx",
-    "src/components/theme/ThemeInjector.tsx"
+    "src/components/theme/ThemeInjector.tsx",
+    "src/hooks/useRouteTitle.ts"
    ],
    "coberto_por_testes": 0
   },
@@ -2993,7 +2995,7 @@
    "hooks_exportados": [
     "useOverlayHistory"
    ],
-   "linhas": 62,
+   "linhas": 111,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3003,12 +3005,14 @@
     "useRef"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 6,
    "usado_por_arquivos": [
+    "src/components/mobile/MobileBottomNav.tsx",
     "src/components/ui/alert-dialog.tsx",
     "src/components/ui/dialog.tsx",
     "src/components/ui/drawer.tsx",
-    "src/components/ui/sheet.tsx"
+    "src/components/ui/sheet.tsx",
+    "src/hooks/useSwipeNavigation.ts"
    ],
    "coberto_por_testes": 1
   },
@@ -3671,6 +3675,29 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useRouteTitle.ts",
+   "hooks_exportados": [
+    "useRouteTitle"
+   ],
+   "linhas": 30,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useBreadcrumbLabels",
+    "useEffect",
+    "useLocation",
+    "useOrganization"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/App.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useSalesCampaigns.ts",
    "hooks_exportados": [
     "useSalesCampaign",
@@ -4099,7 +4126,7 @@
    "hooks_exportados": [
     "useSwipeNavigation"
    ],
-   "linhas": 87,
+   "linhas": 91,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

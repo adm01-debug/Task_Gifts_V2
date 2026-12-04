@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1049,
- "arestas": 4644,
+ "nos": 1050,
+ "arestas": 4652,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -254,7 +254,7 @@
   {
    "modulo": "lib",
    "depende_de": 3,
-   "importado_por": 42
+   "importado_por": 43
   },
   {
    "modulo": "services",

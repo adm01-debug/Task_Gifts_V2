@@ -44,11 +44,12 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 394,
+   "linhas": 402,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
     "useIsMobile",
+    "useRouteTitle",
     "useScrollRestoration",
     "useSwipeNavigation"
    ],
@@ -3718,10 +3719,11 @@
     "MobileBottomNav"
    ],
    "export_default": null,
-   "linhas": 291,
+   "linhas": 303,
    "dominio": "components/mobile",
    "hooks_locais": [
-    "useHapticFeedback"
+    "useHapticFeedback",
+    "useOverlayHistory"
    ],
    "tabelas": [],
    "edges": [],
@@ -7515,7 +7517,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "orfao": false
   },
   {
@@ -7721,7 +7723,7 @@
     "ApiKeysAdmin"
    ],
    "export_default": "ApiKeysAdmin",
-   "linhas": 241,
+   "linhas": 238,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -7949,7 +7951,7 @@
     "CampaignHistory"
    ],
    "export_default": "CampaignHistory",
-   "linhas": 216,
+   "linhas": 213,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth"
@@ -7967,7 +7969,7 @@
     "CampaignTeamRanking"
    ],
    "export_default": "CampaignTeamRanking",
-   "linhas": 394,
+   "linhas": 389,
    "dominio": "pages",
    "hooks_locais": [
     "useCampaignTeams",
@@ -7984,7 +7986,7 @@
     "CampaignTeamsDashboard"
    ],
    "export_default": "CampaignTeamsDashboard",
-   "linhas": 302,
+   "linhas": 299,
    "dominio": "pages",
    "hooks_locais": [
     "useCampaignTeamsDashboard"
@@ -8925,7 +8927,7 @@
     "SalesCampaignDetail"
    ],
    "export_default": "SalesCampaignDetail",
-   "linhas": 388,
+   "linhas": 385,
    "dominio": "pages",
    "hooks_locais": [
     "useBreadcrumbLabel",
@@ -8943,7 +8945,7 @@
     "SalesCampaigns"
    ],
    "export_default": "SalesCampaigns",
-   "linhas": 121,
+   "linhas": 118,
    "dominio": "pages",
    "hooks_locais": [
     "useDepartments",
@@ -9230,7 +9232,7 @@
     "WebhooksAdmin"
    ],
    "export_default": "WebhooksAdmin",
-   "linhas": 430,
+   "linhas": 427,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -9262,7 +9264,7 @@
     "WebhookSubscriptionDetail"
    ],
    "export_default": "WebhookSubscriptionDetail",
-   "linhas": 523,
+   "linhas": 520,
    "dominio": "pages",
    "hooks_locais": [
     "useBreadcrumbLabel"
@@ -9283,7 +9285,7 @@
     "WebhookSubscriptionNew"
    ],
    "export_default": "WebhookSubscriptionNew",
-   "linhas": 317,
+   "linhas": 314,
    "dominio": "pages",
    "hooks_locais": [
     "useNavigationGuardContext",
