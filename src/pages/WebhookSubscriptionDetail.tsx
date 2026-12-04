@@ -486,7 +486,7 @@ function TimelineItem({ log, onResend }: { log: DeliveryLog; onResend: () => Pro
                 <span className="ml-1 hidden sm:inline">Reenviar</span>
               </Button>
               <CollapsibleTrigger asChild>
-                <Button variant="ghost" size="sm" className="h-7 px-2">
+                <Button variant="ghost" size="sm" aria-label="Detalhes da tentativa" aria-expanded={open} className="h-7 px-2">
                   <ChevronDown
                     className={`w-4 h-4 transition-transform ${open ? "rotate-180" : ""}`}
                   />

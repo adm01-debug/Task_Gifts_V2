@@ -278,9 +278,10 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
                 variant="ghost"
                 size="icon"
                 onClick={clearMessages}
+                aria-label="Limpar conversa"
                 className="h-8 w-8 text-muted-foreground hover:text-destructive"
               >
-                <Trash2 className="w-4 h-4" />
+                <Trash2 className="w-4 h-4" aria-hidden="true" />
               </Button>
             )}
           </div>

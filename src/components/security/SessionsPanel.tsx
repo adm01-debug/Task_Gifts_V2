@@ -223,6 +223,7 @@ export function SessionsPanel() {
                             variant="ghost"
                             size="icon"
                             onClick={() => terminateMutation.mutate(session.id)}
+                            aria-label="Encerrar sessão"
                             disabled={terminateMutation.isPending}
                           >
                             <LogOut className="w-4 h-4 text-destructive" />

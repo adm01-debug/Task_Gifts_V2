@@ -144,8 +144,8 @@ export function DepartmentsManager() {
                             <div className="flex items-center gap-2"><Users className="w-4 h-4 text-muted-foreground" /><span className="text-sm text-muted-foreground">{members.length}</span></div>
                             {managers.length > 0 && <Badge variant="outline" className="text-xs gap-1"><Crown className="w-3 h-3 text-amber-500" />{managers.length} gestor{managers.length > 1 ? "es" : ""}</Badge>}
                             <div className="flex items-center gap-1">
-                              <Button variant="ghost" size="icon" onClick={(e) => { e.stopPropagation(); handleEdit(dept); }}><Pencil className="w-4 h-4" /></Button>
-                              <Button variant="ghost" size="icon" onClick={(e) => { e.stopPropagation(); setDeleteConfirm(dept); }} className="text-destructive hover:text-destructive"><Trash2 className="w-4 h-4" /></Button>
+                              <Button variant="ghost" size="icon" aria-label={`Editar departamento ${dept.name}`} onClick={(e) => { e.stopPropagation(); handleEdit(dept); }}><Pencil className="w-4 h-4" /></Button>
+                              <Button variant="ghost" size="icon" aria-label={`Excluir departamento ${dept.name}`} onClick={(e) => { e.stopPropagation(); setDeleteConfirm(dept); }} className="text-destructive hover:text-destructive"><Trash2 className="w-4 h-4" /></Button>
                               {isExpanded ? <ChevronUp className="w-5 h-5 text-muted-foreground" /> : <ChevronDown className="w-5 h-5 text-muted-foreground" />}
                             </div>
                           </div>

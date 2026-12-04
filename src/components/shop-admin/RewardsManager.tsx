@@ -158,6 +158,7 @@ export const RewardsManager = forwardRef<HTMLDivElement>(function RewardsManager
                           variant="ghost"
                           size="sm"
                           onClick={() => handleEdit(reward)}
+                          aria-label="Editar recompensa"
                         >
                           <Pencil className="w-4 h-4" />
                         </Button>
@@ -165,6 +166,7 @@ export const RewardsManager = forwardRef<HTMLDivElement>(function RewardsManager
                           variant="ghost"
                           size="sm"
                           onClick={() => setDeleteConfirm(reward)}
+                          aria-label="Excluir recompensa"
                           className="text-destructive hover:text-destructive"
                         >
                           <Trash2 className="w-4 h-4" />

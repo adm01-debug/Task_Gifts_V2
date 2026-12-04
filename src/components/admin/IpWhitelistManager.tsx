@@ -251,13 +251,14 @@ export function IpWhitelistManager() {
                           <Button
                             variant="ghost"
                             size="icon"
+                            aria-label={`Editar endereço ${entry.ip_address}`}
                             onClick={() => setEditingId(entry.id)}
                           >
                             <Edit className="h-4 w-4" />
                           </Button>
                           <AlertDialog>
                             <AlertDialogTrigger asChild>
-                              <Button variant="ghost" size="icon" className="text-destructive">
+                              <Button variant="ghost" size="icon" className="text-destructive" aria-label={`Remover endereço ${entry.ip_address}`}>
                                 <Trash2 className="h-4 w-4" />
                               </Button>
                             </AlertDialogTrigger>

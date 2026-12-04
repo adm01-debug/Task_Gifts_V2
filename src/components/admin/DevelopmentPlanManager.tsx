@@ -132,7 +132,7 @@ export function DevelopmentPlanManager() {
                         <CardContent className="p-4">
                           <div className="flex items-center gap-4">
                             <CollapsibleTrigger asChild>
-                              <Button variant="ghost" size="icon" className="shrink-0">{isExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}</Button>
+                              <Button variant="ghost" size="icon" className="shrink-0" aria-label={isExpanded ? "Recolher plano" : "Expandir plano"} aria-expanded={isExpanded}>{isExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}</Button>
                             </CollapsibleTrigger>
                             <Avatar className="w-10 h-10"><AvatarImage src={profile?.avatar_url || ""} /><AvatarFallback>{profile?.display_name?.charAt(0)}</AvatarFallback></Avatar>
                             <div className="flex-1 min-w-0">
@@ -140,7 +140,7 @@ export function DevelopmentPlanManager() {
                               <p className="text-sm text-muted-foreground">{profile?.display_name} • Início: {format(new Date(plan.start_date), "dd/MM/yyyy")}{plan.target_date && ` • Meta: ${format(new Date(plan.target_date), "dd/MM/yyyy")}`}</p>
                             </div>
                             <DropdownMenu>
-                              <DropdownMenuTrigger asChild><Button variant="ghost" size="icon"><MoreVertical className="w-4 h-4" /></Button></DropdownMenuTrigger>
+                              <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label={`Ações do plano ${plan.title}`}><MoreVertical className="w-4 h-4" /></Button></DropdownMenuTrigger>
                               <DropdownMenuContent align="end">
                                 <DropdownMenuItem onClick={() => setSelectedPlan(plan.id)}><Eye className="w-4 h-4 mr-2" />Ver Detalhes</DropdownMenuItem>
                                 <DropdownMenuItem className="text-destructive" onClick={() => deletePlan.mutate(plan.id)}><Trash2 className="w-4 h-4 mr-2" />Excluir</DropdownMenuItem>

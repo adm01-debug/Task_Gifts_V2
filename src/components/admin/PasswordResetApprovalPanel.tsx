@@ -345,6 +345,7 @@ export function PasswordResetApprovalPanel() {
                   <Input readOnly value={approvedLink} className="text-xs" />
                   <Button
                     variant="outline"
+                    aria-label="Copiar link aprovado"
                     onClick={() => {
                       navigator.clipboard.writeText(approvedLink);
                       toast.success("Link copiado!");
@@ -392,6 +393,7 @@ export function PasswordResetApprovalPanel() {
             <Input readOnly value={linkDialog || ""} className="text-xs" />
             <Button
               variant="outline"
+              aria-label="Copiar link"
               onClick={() => {
                 navigator.clipboard.writeText(linkDialog || "");
                 toast.success("Link copiado!");

@@ -282,6 +282,7 @@ export function DailyChallengesWidget({
             size="icon" 
             className="h-8 w-8"
             onClick={onRefresh}
+            aria-label="Atualizar desafios"
           >
             <RefreshCw className="w-4 h-4" />
           </Button>
