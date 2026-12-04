@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 18779,
+   "linhas": 18787,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3411,7 +3411,7 @@
    "modulo": "components/duels",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 201,
+   "linhas": 202,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3458,6 +3458,7 @@
    "depende_de_modulos": [
     "components/ui",
     "hooks",
+    "lib",
     "services"
    ],
    "pacotes_externos": [
@@ -4006,7 +4007,7 @@
    "modulo": "components/manager",
    "arquivos": 10,
    "testes": 0,
-   "linhas": 1878,
+   "linhas": 1879,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6535,7 +6536,7 @@
    "modulo": "components/profile",
    "arquivos": 4,
    "testes": 0,
-   "linhas": 934,
+   "linhas": 935,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6742,7 +6743,7 @@
    "modulo": "components/quiz",
    "arquivos": 9,
    "testes": 0,
-   "linhas": 1775,
+   "linhas": 1776,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7242,7 +7243,7 @@
    "modulo": "components/shop",
    "arquivos": 2,
    "testes": 2,
-   "linhas": 409,
+   "linhas": 411,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7455,7 +7456,7 @@
    "modulo": "components/sidebar",
    "arquivos": 7,
    "testes": 0,
-   "linhas": 703,
+   "linhas": 704,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8393,7 +8394,7 @@
    "modulo": "components/social",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 246,
+   "linhas": 247,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8433,7 +8434,7 @@
    "modulo": "components/stats",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 142,
+   "linhas": 143,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8457,7 +8458,8 @@
     "pages"
    ],
    "depende_de_modulos": [
-    "components/ui"
+    "components/ui",
+    "lib"
    ],
    "pacotes_externos": [
     "framer-motion",
@@ -8765,7 +8767,7 @@
    "modulo": "components/ui",
    "arquivos": 67,
    "testes": 0,
-   "linhas": 9982,
+   "linhas": 9986,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10879,9 +10881,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 120,
+   "arquivos": 121,
    "testes": 0,
-   "linhas": 23466,
+   "linhas": 23549,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11818,6 +11820,7 @@
     "components/cards",
     "components/certifications",
     "components/dashboard",
+    "components/duels",
     "components/engagement",
     "components/goals",
     "components/lms",
@@ -11841,6 +11844,7 @@
     "components/shop-admin",
     "components/sidebar",
     "components/social",
+    "components/stats",
     "components/theme",
     "components/tournament",
     "components/trails",
@@ -11849,7 +11853,8 @@
     "components/war",
     "hooks",
     "pages",
-    "services"
+    "services",
+    "stories"
    ],
    "depende_de_modulos": [
     "integrations/supabase",
@@ -11875,7 +11880,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25824,
+   "linhas": 25830,
    "itens_menu": [
     "Dashboard"
    ],
@@ -13750,7 +13755,7 @@
    "modulo": "stories",
    "arquivos": 29,
    "testes": 0,
-   "linhas": 7136,
+   "linhas": 7140,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14673,7 +14678,8 @@
    "depende_de_modulos": [
     "components/accessibility",
     "components/mobile",
-    "components/ui"
+    "components/ui",
+    "lib"
    ],
    "pacotes_externos": [
     "@storybook/react",
@@ -14685,7 +14691,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 238,
+   "testes": 239,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

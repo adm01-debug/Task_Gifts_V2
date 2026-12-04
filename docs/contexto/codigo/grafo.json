@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1062,
- "arestas": 4717,
+ "nos": 1063,
+ "arestas": 4748,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -101,6 +101,10 @@
    "importado_por": 32
   },
   {
+   "arquivo": "src/lib/format.ts",
+   "importado_por": 32
+  },
+  {
    "arquivo": "src/services/predictionMarketService.ts",
    "importado_por": 30
   },
@@ -158,10 +162,6 @@
   },
   {
    "arquivo": "src/lib/requestId.ts",
-   "importado_por": 19
-  },
-  {
-   "arquivo": "src/services/climateSurveyService.ts",
    "importado_por": 19
   }
  ],
@@ -263,7 +263,7 @@
   {
    "modulo": "lib",
    "depende_de": 3,
-   "importado_por": 44
+   "importado_por": 47
   },
   {
    "modulo": "services",

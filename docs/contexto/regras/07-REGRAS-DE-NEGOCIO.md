@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6b486013ef` · branch `main` · 2026-12-04 15:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2fbdac3919` · branch `main` · 2026-12-04 16:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1394,6 +1394,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | EdgeErrorKind | rate_limited \| payment_required \| unauthorized \| forbidden \| not_found \| bad_request \| server_error \| network \| unknown | `src/lib/edgeErrors.ts` |
 | InsightSeverity | critical \| high \| medium \| info \| positive | `src/lib/engagementInsights.ts` |
 | InsightKind | pillar_critical \| factor_weak \| market_gap \| nps_decline \| low_participation \| strength | `src/lib/engagementInsights.ts` |
+| EstiloDeData | short \| long \| datetime \| time | `src/lib/format.ts` |
 | CountdownUrgency | none \| calm \| soon \| urgent \| closed | `src/lib/goalBetCountdown.ts` |
 | ExposureLevel | none \| safe \| attention \| high | `src/lib/goalBetExposure.ts` |
 | GoalBetFilter | all \| open \| mine \| closed | `src/lib/goalBetFilter.ts` |
@@ -2936,6 +2937,7 @@ _nenhum item encontrado_
 | `INSIGHT_MIN_RESPONDENTS` | `5` | `src/lib/engagementInsights.ts` |
 | `INSIGHT_MIN_BENCHMARK_SAMPLE` | `30` | `src/lib/engagementInsights.ts` |
 | `BOM` | `"\uFEFF"` | `src/lib/exportReports.ts` |
+| `LOCALE` | `"pt-BR"` | `src/lib/format.ts` |
 | `COUNTDOWN_URGENT_MS` | `60` | `src/lib/goalBetCountdown.ts` |
 | `COUNTDOWN_SOON_MS` | `24` | `src/lib/goalBetCountdown.ts` |
 | `MINUTE` | `60` | `src/lib/goalBetCountdown.ts` |
@@ -3757,7 +3759,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2685 testes em 265 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2691 testes em 266 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3903,6 +3905,7 @@ _nenhum item encontrado_
 | `src/test/botaoFeedbackNeutro.test.tsx` | 6 | Button não promete sucesso no clique (etapa 56) · variante hero não toca som nenhum no clique (o resultado decide) · Excluir (destructive) não soa erro enquanto a ação ainda pode dar certo (etapa 74) · asChild (link) tem o mesmo toque do botão normal … |
 | `src/test/certificates.simulation.test.ts` | 6 | certificados verificáveis — simulação · gera códigos sempre no formato público esperado (500 cenários) · nunca usa caracteres ambíguos (0, O, 1, I) · monta URL de verificação absoluta e sem barras duplicadas … |
 | `src/test/chunkComRetry.test.tsx` | 6 | recuperacao de falha de chunk (etapa 58) · reconhece o erro de chunk e ignora erro comum · tenta o import de novo apos 800 ms antes de desistir · a tela de falha de chunk oferece atualizar, sem falar em equipe notificada … |
+| `src/test/formatacaoPtBr.test.tsx` | 6 | formatacao unica em pt-BR (etapa 75) · usa ponto de milhar e virgula decimal mesmo com o aparelho em en-US · formatCoins concorda singular e plural · formatDate cobre curta, longa, data e hora … |
 | `src/test/invokeEdgeSafe.simulation.test.ts` | 6 | backoffDelayMs · cresce exponencialmente e respeita o teto (500 amostras) · normaliza tentativas inválidas para a primeira · política de retry … |
 | `src/test/levels.test.ts` | 6 | levelProgress · começa zerado no nível 1 · conta XP dentro do nível atual · vira o nível exatamente em 1000 XP … |
 | `src/test/manifestPwa.test.ts` | 6 | ícones do manifest PWA · pwa-192x192.png é PNG, tem 192x192 de verdade e não pesa como um 1024 · pwa-512x512.png é PNG de verdade (era JPEG renomeado) e tem 512x512 · existe um ícone maskable próprio, não o mesmo arquivo do  … |

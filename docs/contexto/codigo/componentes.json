@@ -1118,7 +1118,7 @@
     "AnalyticsWidget"
    ],
    "export_default": null,
-   "linhas": 325,
+   "linhas": 326,
    "dominio": "components",
    "hooks_locais": [
     "useLeaderboard"
@@ -1478,7 +1478,7 @@
     "AvatarCustomizer"
    ],
    "export_default": null,
-   "linhas": 298,
+   "linhas": 299,
    "dominio": "components",
    "hooks_locais": [
     "useAvatarConfig",
@@ -2564,7 +2564,7 @@
     "DepartmentRankings"
    ],
    "export_default": "DepartmentRankings",
-   "linhas": 362,
+   "linhas": 363,
    "dominio": "components",
    "hooks_locais": [
     "useDepartments",
@@ -2581,7 +2581,7 @@
     "CreateDuelDialog"
    ],
    "export_default": null,
-   "linhas": 72,
+   "linhas": 73,
    "dominio": "components/duels",
    "hooks_locais": [
     "useCreateDuel",
@@ -3368,7 +3368,7 @@
     "LeagueCard"
    ],
    "export_default": null,
-   "linhas": 362,
+   "linhas": 363,
    "dominio": "components",
    "hooks_locais": [
     "useLeagues",
@@ -3385,7 +3385,7 @@
     "LiveLeaderboard"
    ],
    "export_default": null,
-   "linhas": 318,
+   "linhas": 319,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -3571,7 +3571,7 @@
     "TeamMemberRow"
    ],
    "export_default": null,
-   "linhas": 153,
+   "linhas": 154,
    "dominio": "components/manager",
    "hooks_locais": [],
    "tabelas": [],
@@ -3933,7 +3933,7 @@
     "MobileDrawer"
    ],
    "export_default": null,
-   "linhas": 300,
+   "linhas": 301,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -4706,7 +4706,7 @@
     "PerfilDeOutraPessoa"
    ],
    "export_default": null,
-   "linhas": 99,
+   "linhas": 100,
    "dominio": "components/profile",
    "hooks_locais": [],
    "tabelas": [],
@@ -5098,7 +5098,7 @@
     "QuizCategoryStats"
    ],
    "export_default": "QuizCategoryStats",
-   "linhas": 217,
+   "linhas": 218,
    "dominio": "components/quiz",
    "hooks_locais": [
     "useCategoryStats"
@@ -5281,7 +5281,7 @@
     "RewardsShop"
    ],
    "export_default": null,
-   "linhas": 228,
+   "linhas": 229,
    "dominio": "components",
    "hooks_locais": [
     "useCurrentProfile",
@@ -5742,7 +5742,7 @@
     "PurchaseHistory"
    ],
    "export_default": null,
-   "linhas": 177,
+   "linhas": 178,
    "dominio": "components/shop",
    "hooks_locais": [
     "useUserPurchases"
@@ -5758,7 +5758,7 @@
     "RewardCard"
    ],
    "export_default": null,
-   "linhas": 232,
+   "linhas": 233,
    "dominio": "components/shop",
    "hooks_locais": [],
    "tabelas": [],
@@ -5816,7 +5816,7 @@
     "SidebarUserStats"
    ],
    "export_default": null,
-   "linhas": 195,
+   "linhas": 196,
    "dominio": "components/sidebar",
    "hooks_locais": [
     "useCurrentProfile"
@@ -5848,7 +5848,7 @@
     "PeriodType"
    ],
    "export_default": null,
-   "linhas": 115,
+   "linhas": 116,
    "dominio": "components/social",
    "hooks_locais": [],
    "tabelas": [],
@@ -5929,7 +5929,7 @@
     "PersonalStatsCharts"
    ],
    "export_default": null,
-   "linhas": 142,
+   "linhas": 143,
    "dominio": "components/stats",
    "hooks_locais": [],
    "tabelas": [],
@@ -5944,7 +5944,7 @@
     "StatsGrid"
    ],
    "export_default": null,
-   "linhas": 460,
+   "linhas": 461,
    "dominio": "components",
    "hooks_locais": [
     "useCurrentProfile",
@@ -6385,7 +6385,7 @@
     "ChartTooltipContent"
    ],
    "export_default": null,
-   "linhas": 304,
+   "linhas": 305,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -6804,7 +6804,7 @@
     "StaggerItem"
    ],
    "export_default": null,
-   "linhas": 472,
+   "linhas": 473,
    "dominio": "components/ui",
    "hooks_locais": [
     "useHaptics",
@@ -6896,7 +6896,7 @@
     "PowerUps"
    ],
    "export_default": null,
-   "linhas": 367,
+   "linhas": 368,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -7256,7 +7256,7 @@
     "TeamChallenges"
    ],
    "export_default": null,
-   "linhas": 335,
+   "linhas": 336,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -8329,7 +8329,7 @@
     "EngagementReports"
    ],
    "export_default": "EngagementReports",
-   "linhas": 286,
+   "linhas": 287,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8780,7 +8780,7 @@
     "PersonalStats"
    ],
    "export_default": "PersonalStats",
-   "linhas": 171,
+   "linhas": 172,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8859,7 +8859,7 @@
     "Profile"
    ],
    "export_default": "Profile",
-   "linhas": 318,
+   "linhas": 319,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8988,7 +8988,7 @@
     "Runbook"
    ],
    "export_default": "Runbook",
-   "linhas": 327,
+   "linhas": 328,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -9171,7 +9171,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 420,
+   "linhas": 421,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",
@@ -9209,7 +9209,7 @@
     "SocialFeedPage"
    ],
    "export_default": "SocialFeedPage",
-   "linhas": 460,
+   "linhas": 461,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6b486013ef7e5fa07e9b815c26d9eb3c99cd287a",
+  "sha": "2fbdac39193d5d31faa1d2eb97d65a6a9f516deb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 15:32 UTC",
-  "files_total": 1805,
-  "code_files": 1687,
-  "code_lines": 300876
+  "generated_at": "2026-12-04 16:23 UTC",
+  "files_total": 1807,
+  "code_files": 1689,
+  "code_lines": 301047
  },
  "version": "1.3.2",
- "facts_hash": "43ff4607e882ff7a",
+ "facts_hash": "9e49db855a9df899",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,8 +201,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 665,
-   ".ts": 648,
+   ".tsx": 666,
+   ".ts": 649,
    ".sql": 340,
    ".mjs": 25,
    ".py": 5,
@@ -49522,7 +49522,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 81
+    "deps_count": 82
    },
    {
     "path": "",
@@ -49546,7 +49546,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "",
@@ -49704,7 +49704,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 231
+    "deps_count": 232
    },
    {
     "path": "",
@@ -49721,7 +49721,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 73
+    "deps_count": 74
    },
    {
     "path": "",
@@ -49908,7 +49908,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 139
+    "deps_count": 140
    },
    {
     "path": "",
@@ -50118,7 +50118,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 101
+    "deps_count": 102
    },
    {
     "path": "",
@@ -50282,7 +50282,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 158
+    "deps_count": 159
    },
    {
     "path": "",
@@ -50335,7 +50335,7 @@
      "quiz_fifty_fifty",
      "verify_certificate"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -50400,7 +50400,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 17
+    "deps_count": 18
    },
    {
     "path": "",
@@ -50643,7 +50643,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 87
+    "deps_count": 88
    },
    {
     "path": "",
@@ -50694,7 +50694,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -55677,7 +55677,7 @@
   {
    "module": "src/components",
    "files": 485,
-   "lines": 83052,
+   "lines": 83073,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56121,8 +56121,8 @@
   },
   {
    "module": "src/lib",
-   "files": 120,
-   "lines": 23466,
+   "files": 121,
+   "lines": 23549,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56240,6 +56240,7 @@
     "src/lib/engagementInsights.ts",
     "src/lib/errorMessages.ts",
     "src/lib/exportReports.ts",
+    "src/lib/format.ts",
     "src/lib/goalBetCountdown.ts",
     "src/lib/goalBetExposure.ts",
     "src/lib/goalBetFilter.ts",
@@ -56272,14 +56273,13 @@
     "src/lib/notificationTypePrefs.ts",
     "src/lib/notificationUrl.ts",
     "src/lib/npsHistory.ts",
-    "src/lib/nr1Export.ts",
-    "src/lib/opinionChannel.ts"
+    "src/lib/nr1Export.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25824,
+   "lines": 25830,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56762,7 +56762,7 @@
   {
    "module": "src/stories",
    "files": 29,
-   "lines": 7136,
+   "lines": 7140,
    "tables": [],
    "exports": [
     "Accessibility.stories.tsx: SkipLinksDemo, AccessibilitySettingsDemo, KeyboardNavigation, ColorContrast, ReducedMotion, meta",
@@ -56804,7 +56804,8 @@
     "recharts"
    ],
    "imports_modules": [
-    "src/components"
+    "src/components",
+    "src/lib"
    ],
    "file_list": [
     "src/stories/accessibility/Accessibility.stories.tsx",
@@ -56840,8 +56841,8 @@
   },
   {
    "module": "src/test",
-   "files": 238,
-   "lines": 32953,
+   "files": 239,
+   "lines": 33010,
    "tables": [
     "kudos",
     "profiles"
@@ -56960,8 +56961,8 @@
     "src/test/external-db-bridge.test.ts",
     "src/test/feedback360Flow.test.tsx",
     "src/test/filtrosNaUrl.test.tsx",
-    "src/test/goalBetCountdown.test.ts",
-    "src/test/goalBetExposure.test.ts"
+    "src/test/formatacaoPtBr.test.tsx",
+    "src/test/goalBetCountdown.test.ts"
    ]
   },
   {
@@ -63391,6 +63392,11 @@
     "file": "src/lib/engagementInsights.ts",
     "name": "InsightKind",
     "values": "pillar_critical | factor_weak | market_gap | nps_decline | low_participation | strength"
+   },
+   {
+    "file": "src/lib/format.ts",
+    "name": "EstiloDeData",
+    "values": "short | long | datetime | time"
    },
    {
     "file": "src/lib/goalBetCountdown.ts",
@@ -79016,6 +79022,11 @@
     "value": "\"\\uFEFF\""
    },
    {
+    "file": "src/lib/format.ts",
+    "name": "LOCALE",
+    "value": "\"pt-BR\""
+   },
+   {
     "file": "src/lib/goalBetCountdown.ts",
     "name": "COUNTDOWN_URGENT_MS",
     "value": "60"
@@ -93325,6 +93336,30 @@
    {
     "file": "src/test/filtrosNaUrl.test.tsx",
     "name": "trocar o filtro escreve na URL sem empilhar historico"
+   },
+   {
+    "file": "src/test/formatacaoPtBr.test.tsx",
+    "name": "formatacao unica em pt-BR (etapa 75)"
+   },
+   {
+    "file": "src/test/formatacaoPtBr.test.tsx",
+    "name": "usa ponto de milhar e virgula decimal mesmo com o aparelho em en-US"
+   },
+   {
+    "file": "src/test/formatacaoPtBr.test.tsx",
+    "name": "formatCoins concorda singular e plural"
+   },
+   {
+    "file": "src/test/formatacaoPtBr.test.tsx",
+    "name": "formatDate cobre curta, longa, data e hora"
+   },
+   {
+    "file": "src/test/formatacaoPtBr.test.tsx",
+    "name": "formatRelative fala em portugues"
+   },
+   {
+    "file": "src/test/formatacaoPtBr.test.tsx",
+    "name": "nenhum arquivo do app formata numero ou data sem locale"
    },
    {
     "file": "src/test/goalBetCountdown.test.ts",
@@ -134698,7 +134733,7 @@
   },
   "src/components/AnalyticsWidget.tsx": {
    "path": "src/components/AnalyticsWidget.tsx",
-   "lines": 325,
+   "lines": 326,
    "exports": [
     "const AnalyticsWidget"
    ],
@@ -134922,7 +134957,7 @@
   },
   "src/components/AvatarCustomizer.tsx": {
    "path": "src/components/AvatarCustomizer.tsx",
-   "lines": 298,
+   "lines": 299,
    "exports": [
     "function AvatarCustomizer"
    ]
@@ -135127,7 +135162,7 @@
   },
   "src/components/DepartmentRankings.tsx": {
    "path": "src/components/DepartmentRankings.tsx",
-   "lines": 362,
+   "lines": 363,
    "exports": [
     "function DepartmentRankings"
    ],
@@ -135485,7 +135520,7 @@
   },
   "src/components/LeagueCard.tsx": {
    "path": "src/components/LeagueCard.tsx",
-   "lines": 362,
+   "lines": 363,
    "exports": [
     "const LeagueCard"
    ],
@@ -135505,7 +135540,7 @@
   },
   "src/components/LiveLeaderboard.tsx": {
    "path": "src/components/LiveLeaderboard.tsx",
-   "lines": 318,
+   "lines": 319,
    "exports": [
     "const LiveLeaderboard"
    ],
@@ -135532,7 +135567,7 @@
   },
   "src/components/MobileDrawer.tsx": {
    "path": "src/components/MobileDrawer.tsx",
-   "lines": 300,
+   "lines": 301,
    "exports": [
     "const MobileDrawer"
    ],
@@ -135919,7 +135954,7 @@
   },
   "src/components/RewardsShop.tsx": {
    "path": "src/components/RewardsShop.tsx",
-   "lines": 228,
+   "lines": 229,
    "exports": [
     "const RewardsShop"
    ],
@@ -136028,7 +136063,7 @@
   },
   "src/components/StatsGrid.tsx": {
    "path": "src/components/StatsGrid.tsx",
-   "lines": 460,
+   "lines": 461,
    "exports": [
     "const StatsGrid",
     "const QuickActions"
@@ -138413,7 +138448,7 @@
   },
   "src/components/duels/CreateDuelDialog.tsx": {
    "path": "src/components/duels/CreateDuelDialog.tsx",
-   "lines": 72,
+   "lines": 73,
    "exports": [
     "const CreateDuelDialog"
    ]
@@ -139272,7 +139307,7 @@
   },
   "src/components/manager/ManagerComponents.tsx": {
    "path": "src/components/manager/ManagerComponents.tsx",
-   "lines": 153,
+   "lines": 154,
    "exports": [
     "interface TeamMember",
     "const StatCard",
@@ -140217,7 +140252,7 @@
   },
   "src/components/profile/PerfilDeOutraPessoa.tsx": {
    "path": "src/components/profile/PerfilDeOutraPessoa.tsx",
-   "lines": 99,
+   "lines": 100,
    "exports": [
     "function PerfilDeOutraPessoa"
    ]
@@ -140422,7 +140457,7 @@
   },
   "src/components/quiz/QuizCategoryStats.tsx": {
    "path": "src/components/quiz/QuizCategoryStats.tsx",
-   "lines": 217,
+   "lines": 218,
    "exports": [
     "function QuizCategoryStats"
    ]
@@ -141025,7 +141060,7 @@
   },
   "src/components/shop/PurchaseHistory.tsx": {
    "path": "src/components/shop/PurchaseHistory.tsx",
-   "lines": 177,
+   "lines": 178,
    "exports": [
     "function PurchaseHistory"
    ],
@@ -141038,7 +141073,7 @@
   },
   "src/components/shop/RewardCard.tsx": {
    "path": "src/components/shop/RewardCard.tsx",
-   "lines": 232
+   "lines": 233
   },
   "src/components/shop/__tests__/ProductGridLoading.test.tsx": {
    "path": "src/components/shop/__tests__/ProductGridLoading.test.tsx",
@@ -141230,7 +141265,7 @@
   },
   "src/components/sidebar/SidebarUserStats.tsx": {
    "path": "src/components/sidebar/SidebarUserStats.tsx",
-   "lines": 195,
+   "lines": 196,
    "exports": [
     "const SidebarUserStats"
    ],
@@ -141288,7 +141323,7 @@
   },
   "src/components/social/FeedFilters.tsx": {
    "path": "src/components/social/FeedFilters.tsx",
-   "lines": 115,
+   "lines": 116,
    "exports": [
     "type ActivityType",
     "type PeriodType",
@@ -141333,7 +141368,7 @@
   },
   "src/components/stats/PersonalStatsCharts.tsx": {
    "path": "src/components/stats/PersonalStatsCharts.tsx",
-   "lines": 142,
+   "lines": 143,
    "exports": [
     "function PersonalStatsCharts"
    ]
@@ -141661,7 +141696,7 @@
   },
   "src/components/ui/chart.tsx": {
    "path": "src/components/ui/chart.tsx",
-   "lines": 304,
+   "lines": 305,
    "exports": [
     "type ChartConfig"
    ],
@@ -141985,7 +142020,7 @@
   },
   "src/components/ui/micro-interactions.tsx": {
    "path": "src/components/ui/micro-interactions.tsx",
-   "lines": 472,
+   "lines": 473,
    "exports": [
     "const Ripple",
     "const useRipple",
@@ -142067,7 +142102,7 @@
   },
   "src/components/ui/power-ups.tsx": {
    "path": "src/components/ui/power-ups.tsx",
-   "lines": 367,
+   "lines": 368,
    "exports": [
     "function PowerUps",
     "function ActivePowerUpBanner",
@@ -142258,7 +142293,7 @@
   },
   "src/components/ui/team-challenges.tsx": {
    "path": "src/components/ui/team-challenges.tsx",
-   "lines": 335,
+   "lines": 336,
    "exports": [
     "function TeamChallenges",
     "function MiniTeamChallenge"
@@ -148055,6 +148090,31 @@
     }
    ]
   },
+  "src/lib/format.ts": {
+   "path": "src/lib/format.ts",
+   "lines": 83,
+   "exports": [
+    "function formatNumber",
+    "function formatCoins",
+    "function formatCompacto",
+    "type EstiloDeData",
+    "function formatDate",
+    "function formatRelative"
+   ],
+   "enums": [
+    {
+     "name": "EstiloDeData",
+     "values": "short | long | datetime | time"
+    }
+   ],
+   "params": [
+    {
+     "name": "LOCALE",
+     "value": "\"pt-BR\""
+    }
+   ],
+   "doc": "Formatacao unica de numeros e datas em pt-BR. O navegador do colaborador pode estar em en-US; sem locale fixo o mesmo saldo aparece como \"12,450\" numa tela e \"12.450\" em outra. Tudo que o usuario le passa por aqui."
+  },
   "src/lib/goalBetCountdown.ts": {
    "path": "src/lib/goalBetCountdown.ts",
    "lines": 89,
@@ -152035,7 +152095,7 @@
   },
   "src/pages/EngagementReports.tsx": {
    "path": "src/pages/EngagementReports.tsx",
-   "lines": 286,
+   "lines": 287,
    "exports": [
     "function EngagementReports"
    ],
@@ -152732,7 +152792,7 @@
   },
   "src/pages/PersonalStats.tsx": {
    "path": "src/pages/PersonalStats.tsx",
-   "lines": 171,
+   "lines": 172,
    "exports": [
     "function PersonalStats"
    ],
@@ -152923,7 +152983,7 @@
   },
   "src/pages/Profile.tsx": {
    "path": "src/pages/Profile.tsx",
-   "lines": 318,
+   "lines": 319,
    "exports": [
     "default Profile"
    ],
@@ -153105,7 +153165,7 @@
   },
   "src/pages/Runbook.tsx": {
    "path": "src/pages/Runbook.tsx",
-   "lines": 327,
+   "lines": 328,
    "exports": [
     "function Runbook"
    ],
@@ -153328,7 +153388,7 @@
   },
   "src/pages/Shop.tsx": {
    "path": "src/pages/Shop.tsx",
-   "lines": 420,
+   "lines": 421,
    "exports": [
     "function Shop"
    ],
@@ -153365,7 +153425,7 @@
   },
   "src/pages/SocialFeed.tsx": {
    "path": "src/pages/SocialFeed.tsx",
-   "lines": 460,
+   "lines": 461,
    "exports": [
     "function SocialFeedPage"
    ],
@@ -161715,7 +161775,7 @@
   },
   "src/stories/data-display/StatsAndTables.stories.tsx": {
    "path": "src/stories/data-display/StatsAndTables.stories.tsx",
-   "lines": 269,
+   "lines": 270,
    "exports": [
     "const StatCards",
     "const MiniStats",
@@ -161907,7 +161967,7 @@
   },
   "src/stories/gamification/Leaderboard.stories.tsx": {
    "path": "src/stories/gamification/Leaderboard.stories.tsx",
-   "lines": 219,
+   "lines": 220,
    "exports": [
     "const WeeklyLeaderboard",
     "const MonthlyLeaderboard",
@@ -161991,7 +162051,7 @@
   },
   "src/stories/gamification/XPRewards.stories.tsx": {
    "path": "src/stories/gamification/XPRewards.stories.tsx",
-   "lines": 268,
+   "lines": 269,
    "exports": [
     "const XPBar",
     "const Coins",
@@ -162090,7 +162150,7 @@
   },
   "src/stories/user/AvatarAndProfile.stories.tsx": {
    "path": "src/stories/user/AvatarAndProfile.stories.tsx",
-   "lines": 266,
+   "lines": 267,
    "exports": [
     "const AvatarSizes",
     "const AvatarWithRank",
@@ -163920,6 +163980,19 @@
     "useUrlState le o valor da query string",
     "valor fora da lista valida cai no padrao",
     "trocar o filtro escreve na URL sem empilhar historico"
+   ]
+  },
+  "src/test/formatacaoPtBr.test.tsx": {
+   "path": "src/test/formatacaoPtBr.test.tsx",
+   "lines": 57,
+   "is_test": true,
+   "tests": [
+    "formatacao unica em pt-BR (etapa 75)",
+    "usa ponto de milhar e virgula decimal mesmo com o aparelho em en-US",
+    "formatCoins concorda singular e plural",
+    "formatDate cobre curta, longa, data e hora",
+    "formatRelative fala em portugues",
+    "nenhum arquivo do app formata numero ou data sem locale"
    ]
   },
   "src/test/goalBetCountdown.test.ts": {
@@ -172669,10 +172742,51 @@
   }
  },
  "git": {
-  "sha": "6b486013ef7e5fa07e9b815c26d9eb3c99cd287a",
+  "sha": "2fbdac39193d5d31faa1d2eb97d65a6a9f516deb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "2fbdac3",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat: formatacao unica de numeros e datas em pt-BR (#393)",
+    "files": [
+     "src/components/AnalyticsWidget.tsx",
+     "src/components/AvatarCustomizer.tsx",
+     "src/components/DepartmentRankings.tsx",
+     "src/components/LeagueCard.tsx",
+     "src/components/LiveLeaderboard.tsx",
+     "src/components/MobileDrawer.tsx",
+     "src/components/RewardsShop.tsx",
+     "src/components/StatsGrid.tsx",
+     "src/components/duels/CreateDuelDialog.tsx",
+     "src/components/manager/ManagerComponents.tsx",
+     "src/components/profile/PerfilDeOutraPessoa.tsx",
+     "src/components/quiz/QuizCategoryStats.tsx",
+     "src/components/shop/PurchaseHistory.tsx",
+     "src/components/shop/RewardCard.tsx",
+     "src/components/sidebar/SidebarUserStats.tsx",
+     "src/components/social/FeedFilters.tsx",
+     "src/components/stats/PersonalStatsCharts.tsx",
+     "src/components/ui/chart.tsx",
+     "src/components/ui/micro-interactions.tsx",
+     "src/components/ui/power-ups.tsx",
+     "src/components/ui/team-challenges.tsx",
+     "src/lib/format.ts",
+     "src/pages/EngagementReports.tsx",
+     "src/pages/PersonalStats.tsx",
+     "src/pages/Profile.tsx",
+     "src/pages/Runbook.tsx",
+     "src/pages/Shop.tsx",
+     "src/pages/SocialFeed.tsx",
+     "src/stories/data-display/StatsAndTables.stories.tsx",
+     "src/stories/gamification/Leaderboard.stories.tsx",
+     "src/stories/gamification/XPRewards.stories.tsx",
+     "src/stories/user/AvatarAndProfile.stories.tsx",
+     "src/test/formatacaoPtBr.test.tsx"
+    ]
+   },
    {
     "sha": "6b48601",
     "date": "2026-12-04",
@@ -173147,20 +173261,6 @@
      "src/test/buscaGlobalDestino.test.tsx",
      "src/test/buscaGlobalQuestDestacada.test.tsx"
     ]
-   },
-   {
-    "sha": "26b1c84",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(notificacoes): clique no sino abre o destino com a origem guardada (#362)",
-    "files": [
-     "src/components/NotificationCenter.tsx",
-     "src/components/navigation/BackLink.tsx",
-     "src/lib/voltarPara.ts",
-     "src/test/notificacaoVoltarOrigem.test.tsx",
-     "src/test/notificationCenterKeyboard.test.tsx",
-     "src/test/origemVoltarRegistrada.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -173169,12 +173269,24 @@
     9
    ],
    [
+    "src/pages/Shop.tsx",
+    6
+   ],
+   [
     "src/components/rbac/ProtectedRoute.tsx",
     5
    ],
    [
-    "src/pages/Shop.tsx",
-    5
+    "src/pages/Profile.tsx",
+    4
+   ],
+   [
+    "src/components/MobileDrawer.tsx",
+    3
+   ],
+   [
+    "src/components/shop/RewardCard.tsx",
+    3
    ],
    [
     "src/components/campaigns/CampaignImportDialog.tsx",
@@ -173221,27 +173333,15 @@
     3
    ],
    [
-    "src/pages/Profile.tsx",
-    3
-   ],
-   [
     "src/components/navigation/PageShell.tsx",
     3
    ],
    [
-    "src/components/certifications/CertificateActions.tsx",
+    "src/components/AvatarCustomizer.tsx",
     2
    ],
    [
-    "src/components/ui/sonner.tsx",
-    2
-   ],
-   [
-    "src/hooks/use-toast.ts",
-    2
-   ],
-   [
-    "src/hooks/useAnnouncements.ts",
+    "src/components/profile/PerfilDeOutraPessoa.tsx",
     2
    ]
   ]

@@ -89,6 +89,7 @@
   "src/components/AnalyticsWidget.tsx": [
    "src/components/ui/skeleton.tsx",
    "src/hooks/useProfiles.ts",
+   "src/lib/format.ts",
    "src/types/charts.ts"
   ],
   "src/components/AnnouncementsBoard.tsx": [
@@ -145,6 +146,7 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useAvatar.ts",
+   "src/lib/format.ts",
    "src/lib/utils.ts",
    "src/services/avatarService.ts"
   ],
@@ -267,7 +269,8 @@
    "src/components/ui/tabs.tsx",
    "src/hooks/useDepartments.ts",
    "src/hooks/useMissions.ts",
-   "src/hooks/useProfiles.ts"
+   "src/hooks/useProfiles.ts",
+   "src/lib/format.ts"
   ],
   "src/components/ENPSSurveyWidget.tsx": [
    "src/components/ui/badge.tsx",
@@ -391,13 +394,15 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/useLeagues.ts",
    "src/hooks/useSoundEffects.tsx",
+   "src/lib/format.ts",
    "src/lib/semanaLiga.ts"
   ],
   "src/components/LiveLeaderboard.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useAuth.tsx",
-   "src/hooks/useProfiles.ts"
+   "src/hooks/useProfiles.ts",
+   "src/lib/format.ts"
   ],
   "src/components/MobileDrawer.tsx": [
    "src/components/AICoachDialog.tsx",
@@ -407,6 +412,7 @@
    "src/components/ui/drawer.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useProfiles.ts",
+   "src/lib/format.ts",
    "src/lib/levels.ts",
    "src/lib/routeChunks.ts",
    "src/lib/utils.ts"
@@ -591,6 +597,7 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/useProfiles.ts",
    "src/hooks/useShop.ts",
+   "src/lib/format.ts",
    "src/lib/utils.ts"
   ],
   "src/components/SEOHead.tsx": [
@@ -646,6 +653,7 @@
    "src/hooks/useProfiles.ts",
    "src/hooks/useSoundEffects.tsx",
    "src/hooks/useUserRank.ts",
+   "src/lib/format.ts",
    "src/lib/utils.ts"
   ],
   "src/components/SurveyNotificationPreferences.tsx": [
@@ -1827,7 +1835,8 @@
   "src/components/duels/CreateDuelDialog.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
-   "src/hooks/useDuels.ts"
+   "src/hooks/useDuels.ts",
+   "src/lib/format.ts"
   ],
   "src/components/duels/DuelCard.tsx": [
    "src/components/ui/button.tsx",
@@ -2150,6 +2159,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
+   "src/lib/format.ts",
    "src/lib/levels.ts"
   ],
   "src/components/manager/ManagerConsolidatedDashboard.tsx": [
@@ -2593,6 +2603,7 @@
   "src/components/profile/PerfilDeOutraPessoa.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/lib/format.ts",
    "src/lib/levels.ts",
    "src/services/profilesService.ts"
   ],
@@ -2711,7 +2722,8 @@
   "src/components/quiz/QuizCategoryStats.tsx": [
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
-   "src/hooks/useQuizStats.ts"
+   "src/hooks/useQuizStats.ts",
+   "src/lib/format.ts"
   ],
   "src/components/quiz/QuizDailyRanking.tsx": [
    "src/components/ui/avatar.tsx",
@@ -3064,6 +3076,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useShop.ts",
+   "src/lib/format.ts",
    "src/lib/utils.ts",
    "src/services/shopService.ts"
   ],
@@ -3072,6 +3085,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/lib/format.ts",
    "src/lib/utils.ts",
    "src/services/shopService.ts"
   ],
@@ -3089,6 +3103,7 @@
   ],
   "src/components/sidebar/SidebarUserStats.tsx": [
    "src/hooks/useProfiles.ts",
+   "src/lib/format.ts",
    "src/lib/levels.ts",
    "src/lib/utils.ts"
   ],
@@ -3114,11 +3129,13 @@
    "src/components/ui/card.tsx",
    "src/components/ui/popover.tsx",
    "src/components/ui/select.tsx",
+   "src/lib/format.ts",
    "src/lib/utils.ts"
   ],
   "src/components/stats/PersonalStatsCharts.tsx": [
    "src/components/ui/card.tsx",
-   "src/components/ui/chart.tsx"
+   "src/components/ui/chart.tsx",
+   "src/lib/format.ts"
   ],
   "src/components/succession/PositionsList.tsx": [
    "src/components/ui/badge.tsx",
@@ -3226,6 +3243,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/chart.tsx": [
+   "src/lib/format.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/checkbox.tsx": [
@@ -3310,6 +3328,7 @@
   ],
   "src/components/ui/micro-interactions.tsx": [
    "src/hooks/useHaptics.ts",
+   "src/lib/format.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/micro-quest-card.tsx": [
@@ -3330,6 +3349,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
+   "src/lib/format.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/progress.tsx": [
@@ -3404,6 +3424,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
+   "src/lib/format.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/textarea.tsx": [
@@ -4844,7 +4865,8 @@
    "src/components/ui/tabs.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useEngagementReports.ts",
-   "src/lib/exportReports.ts"
+   "src/lib/exportReports.ts",
+   "src/lib/format.ts"
   ],
   "src/pages/ErrorBudget.tsx": [
    "src/components/navigation/BackLink.tsx",
@@ -5220,6 +5242,7 @@
    "src/hooks/useProfiles.ts",
    "src/hooks/useSEO.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/format.ts",
    "src/types/charts.ts"
   ],
   "src/pages/Postmortems.tsx": [
@@ -5307,6 +5330,7 @@
    "src/hooks/useScrollHeader.ts",
    "src/hooks/useUserRank.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/format.ts",
    "src/lib/levels.ts",
    "src/lib/utils.ts",
    "src/services/loggingService.ts",
@@ -5405,6 +5429,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/textarea.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/format.ts",
    "src/lib/runbooks.ts"
   ],
   "src/pages/SalesCampaignDetail.tsx": [
@@ -5557,6 +5582,7 @@
    "src/hooks/useShop.ts",
    "src/hooks/useSoundEffects.tsx",
    "src/hooks/useUrlState.ts",
+   "src/lib/format.ts",
    "src/lib/utils.ts",
    "src/services/shopService.ts"
   ],
@@ -5584,6 +5610,7 @@
    "src/hooks/useAuth.tsx",
    "src/hooks/useSEO.ts",
    "src/hooks/useSocialFeed.ts",
+   "src/lib/format.ts",
    "src/lib/utils.ts"
   ],
   "src/pages/Surveys.tsx": [
@@ -6220,7 +6247,8 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
-   "src/components/ui/table.tsx"
+   "src/components/ui/table.tsx",
+   "src/lib/format.ts"
   ],
   "src/stories/feedback/EmptyAndErrorStates.stories.tsx": [
    "src/components/ui/button.tsx",
@@ -6260,7 +6288,8 @@
   "src/stories/gamification/Leaderboard.stories.tsx": [
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
-   "src/components/ui/card.tsx"
+   "src/components/ui/card.tsx",
+   "src/lib/format.ts"
   ],
   "src/stories/gamification/Quests.stories.tsx": [
    "src/components/ui/badge.tsx",
@@ -6271,7 +6300,8 @@
   "src/stories/gamification/XPRewards.stories.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
-   "src/components/ui/progress.tsx"
+   "src/components/ui/progress.tsx",
+   "src/lib/format.ts"
   ],
   "src/stories/layout/Cards.stories.tsx": [
    "src/components/ui/avatar.tsx",
@@ -6317,7 +6347,8 @@
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
-   "src/components/ui/progress.tsx"
+   "src/components/ui/progress.tsx",
+   "src/lib/format.ts"
   ],
   "supabase/functions/_shared/campaignPush_test.ts": [
    "supabase/functions/_shared/campaignPush.ts"

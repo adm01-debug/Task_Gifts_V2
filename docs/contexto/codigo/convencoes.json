@@ -17,12 +17,12 @@
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (120)",
+   "src/lib (121)",
    "src/services (101)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (260)",
+   "co-localizado (*.test) (261)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: formatacao unica de numeros e datas em pt-BR (#393)",
    "fix: sistema unico de aviso com toast do Sonner (#392)",
    "fix(ui): dialog com teto de altura e corpo rolavel, X e botoes sempre visiveis (etapa 76) (#391)",
    "fix(ui): som e haptico do botao so com resultado real, nao por variante (etapa 74) (#390)",
-   "feat(campanhas): progresso com contagem e cancelar na importacao de resultados (etapa 69) (#388)",
-   "feat(ui): botao de fechar unico, com alvo de 44px e nome em portugues (etapa 73) (#389)"
+   "feat(campanhas): progresso com contagem e cancelar na importacao de resultados (etapa 69) (#388)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
