@@ -47,6 +47,7 @@ import {
   type ProcedureDraft,
   type StepDraft,
 } from "@/lib/sequenceProcedureAuthoring";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const NO_DEPARTMENT = "__none__";
 
@@ -203,9 +204,12 @@ export default function SequenceProcedureAdminPage() {
                     <Skeleton key={i} className="h-14 w-full rounded-lg" />
                   ))
                 ) : (procedures ?? []).length === 0 ? (
-                  <p className="text-sm text-muted-foreground">
-                    Nenhum procedimento cadastrado ainda.
-                  </p>
+                  <EmptyState
+                    compact
+                    icon={ListOrdered}
+                    title="Nenhum procedimento ainda"
+                    description="Cadastre o primeiro procedimento para padronizar a sequência das etapas."
+                  />
                 ) : (
                   (procedures ?? []).map((procedure) => (
                     <div

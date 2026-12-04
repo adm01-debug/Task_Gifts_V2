@@ -21,7 +21,6 @@ import { formatDate } from "@/lib/format";
    CheckCircle,
    SearchX,
  } from "lucide-react";
- import { EmptyState } from "@/components/ui/empty-state";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -48,6 +47,7 @@ import { useSEO } from "@/hooks/useSEO";
 import { useSocialFeed } from "@/hooks/useSocialFeed";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
+import { EmptyState } from "@/components/ui/empty-state";
 
 type ActivityType = "all" | "xp_gained" | "level_up" | "quest_completed" | "kudos_given" | "kudos_received" | "achievement_unlocked" | "streak_updated";
 type PeriodType = "today" | "week" | "month" | "all" | "custom";
@@ -332,7 +332,8 @@ export default function SocialFeedPage() {
             ) : filteredActivities.length === 0 ? (
                <EmptyState 
                  icon={SearchX}
-                 title="Nenhuma atividade encontrada"
+                 variant="no-results"
+                 title="Nenhuma atividade nesse filtro"
                  description="Ajuste os filtros ou selecione outro período para ver mais resultados do time."
                  action={{ label: "Limpar Filtros", onClick: () => { setActivityType("all"); setPeriod("all"); } }}
                />

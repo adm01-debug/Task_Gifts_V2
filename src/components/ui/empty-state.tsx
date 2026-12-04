@@ -1,28 +1,55 @@
-import { forwardRef } from "react";
+import { forwardRef, type ReactNode } from "react";
 import { motion } from "framer-motion";
-import { LucideIcon, Inbox } from "lucide-react";
+import { Link } from "react-router-dom";
+import { LucideIcon, Inbox, SearchX, AlertTriangle } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+type EmptyStateVariant = "no-data" | "no-results" | "error";
+
+interface EmptyStateAction {
+  label: string;
+  onClick?: () => void;
+  /** Destino interno; a acao vira link. */
+  to?: string;
+}
+
 interface EmptyStateProps {
+  variant?: EmptyStateVariant;
   icon?: LucideIcon;
   title: string;
-  description?: string;
-  action?: {
-    label: string;
-    onClick: () => void;
-  };
-  secondaryAction?: {
-    label: string;
-    onClick: () => void;
-  };
+  description?: ReactNode;
+  action?: EmptyStateAction;
+  secondaryAction?: EmptyStateAction;
   className?: string;
   compact?: boolean;
 }
 
+const VARIANT_ICON: Record<EmptyStateVariant, LucideIcon> = {
+  "no-data": Inbox,
+  "no-results": SearchX,
+  error: AlertTriangle,
+};
+
+function ActionButton({ action, variant, size }: { action: EmptyStateAction; variant: "outline" | "ghost"; size: "sm" | "default" }) {
+  if (action.to) {
+    return (
+      <Button asChild variant={variant} size={size}>
+        <Link to={action.to}>{action.label}</Link>
+      </Button>
+    );
+  }
+  return (
+    <Button onClick={action.onClick} variant={variant} size={size}>
+      {action.label}
+    </Button>
+  );
+}
+
 export const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(function EmptyState({
-  icon: Icon = Inbox,
+  variant = "no-data",
+  icon,
   title,
   description,
   action,
@@ -30,14 +57,18 @@ export const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(function E
   className,
   compact = false,
 }, ref) {
+  const Icon = icon ?? VARIANT_ICON[variant];
   return (
     <motion.div
+      ref={ref}
+      role={variant === "error" ? "alert" : "status"}
+      data-empty-variant={variant}
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
       className={cn(
         "flex flex-col items-center justify-center text-center",
-        compact ? "py-6 px-4" : "py-12 px-6",
+        compact ? "py-6 px-4 min-h-[12rem]" : "py-12 px-6",
         className
       )}
     >
@@ -47,7 +78,7 @@ export const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(function E
         transition={{ duration: 0.3, delay: 0.1 }}
         className={cn(
           "rounded-full bg-muted flex items-center justify-center mb-4",
-          compact ? "w-10 h-10" : "w-16 h-16"
+          compact ? "w-10 h-10 mb-2" : "w-16 h-16"
         )}
       >
         <Icon
@@ -82,30 +113,14 @@ export const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(function E
         </motion.p>
       )}
       {(action || secondaryAction) && (
-        <motion.div 
+        <motion.div
           className="flex flex-wrap gap-2 justify-center"
           initial={{ opacity: 0, y: 5 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.25 }}
         >
-          {action && (
-            <Button
-              onClick={action.onClick}
-              variant="outline"
-              size={compact ? "sm" : "default"}
-            >
-              {action.label}
-            </Button>
-          )}
-          {secondaryAction && (
-            <Button
-              onClick={secondaryAction.onClick}
-              variant="ghost"
-              size={compact ? "sm" : "default"}
-            >
-              {secondaryAction.label}
-            </Button>
-          )}
+          {action && <ActionButton action={action} variant="outline" size={compact ? "sm" : "default"} />}
+          {secondaryAction && <ActionButton action={secondaryAction} variant="ghost" size={compact ? "sm" : "default"} />}
         </motion.div>
       )}
     </motion.div>
@@ -125,4 +140,3 @@ export function EmptyStateCard({ cardClassName, ...props }: EmptyStateCardProps)
     </Card>
   );
 }
-

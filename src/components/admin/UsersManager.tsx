@@ -26,6 +26,7 @@ import {
 } from "./users";
 import { UserRow } from "./users/UserRow";
 import { BulkActionsBar } from "./users/BulkActionsBar";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const ITEMS_PER_PAGE = 10;
 
@@ -93,6 +94,9 @@ export function UsersManager() {
     const matchesDept = filterDepartment === "all" || userDepts.some((d) => d.name === filterDepartment);
     return matchesRole && matchesDept;
   });
+
+  const hasActiveFilters = debouncedSearchQuery.trim() !== "" || filterRole !== "all" || filterDepartment !== "all";
+  const handleClearFilters = () => { setSearchQuery(""); setFilterRole("all"); setFilterDepartment("all"); setCurrentPage(1); };
 
   const totalPages = Math.ceil(filteredUsers.length / ITEMS_PER_PAGE);
   const paginatedUsers = filteredUsers.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
@@ -243,10 +247,20 @@ export function UsersManager() {
             })}
           </AnimatePresence>
           {paginatedUsers.length === 0 && (
-            <div className="p-8 text-center text-muted-foreground">
-              <Users className="w-12 h-12 mx-auto mb-4 opacity-50" />
-              <p>Nenhum usuário encontrado</p>
-            </div>
+            hasActiveFilters ? (
+              <EmptyState
+                variant="no-results"
+                title="Nenhum colaborador com esses filtros"
+                description="Ajuste a busca, o perfil ou o departamento para ver mais pessoas."
+                action={{ label: "Limpar filtros", onClick: handleClearFilters }}
+              />
+            ) : (
+              <EmptyState
+                icon={Users}
+                title="Nenhum colaborador ainda"
+                description="Os colaboradores aparecem aqui assim que fizerem o primeiro acesso."
+              />
+            )
           )}
         </CardContent>
       </Card>

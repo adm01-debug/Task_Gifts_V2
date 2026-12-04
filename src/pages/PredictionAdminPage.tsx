@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Plus, ShieldCheck, Target } from "lucide-react";
+import { Plus, ShieldCheck, Target, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -21,6 +21,7 @@ import {
 import { summarizeMarkets, type PredictionStateView } from "@/lib/predictionAdmin";
 import { runWatchdog, type WatchedMarket } from "@/lib/predictionWatchdog";
 import type { PredictionMarketRow } from "@/services/predictionMarketService";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const EVENT_LABEL: Record<string, string> = {
   created: "Mercado criado",
@@ -121,10 +122,22 @@ export default function PredictionAdminPage() {
                   </TabsList>
                 </Tabs>
                 {visibleRows.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-border/60 p-10 text-center text-sm text-muted-foreground">
-                    {rows.length === 0
-                      ? "Nenhum mercado cadastrado. Comece criando um rascunho."
-                      : "Nenhum mercado neste status."}
+                  <div className="rounded-xl border border-dashed border-border/60">
+                    {rows.length === 0 ? (
+                      <EmptyState
+                        compact
+                        icon={TrendingUp}
+                        title="Nenhum mercado de aposta ainda"
+                        description="Crie um rascunho de mercado para o time começar a palpitar."
+                      />
+                    ) : (
+                      <EmptyState
+                        compact
+                        variant="no-results"
+                        title="Nenhum mercado neste status"
+                        description="Troque a aba para ver os mercados de outro status."
+                      />
+                    )}
                   </div>
                 ) : (
                   visibleRows.map((market) => (

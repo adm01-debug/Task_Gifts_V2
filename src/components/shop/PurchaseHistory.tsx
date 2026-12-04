@@ -10,6 +10,7 @@ import { useUserPurchases } from "@/hooks/useShop";
 import { shopService } from "@/services/shopService";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { EmptyState } from "@/components/ui/empty-state";
  import { cn } from "@/lib/utils";
  import { SkeletonPurchaseHistory } from "@/components/ui/skeleton";
 
@@ -72,12 +73,12 @@ export function PurchaseHistory() {
            <div className="w-20 h-20 rounded-3xl bg-white/5 flex items-center justify-center mx-auto ring-1 ring-white/10">
              <ShoppingBag className="w-10 h-10 text-muted-foreground/40" />
            </div>
-           <div className="space-y-2">
-             <h3 className="text-xl font-black uppercase tracking-tight italic">Nenhum Registro Encontrado</h3>
-             <p className="text-xs text-muted-foreground uppercase tracking-widest max-w-[280px] mx-auto leading-relaxed">
-               Seu histórico de aquisições táticas está vazio. Visite a loja para equipar novos módulos.
-             </p>
-           </div>
+           <EmptyState
+             icon={ShoppingBag}
+             title="Você ainda não resgatou nada"
+             description="Visite a loja e troque seus pontos pelos primeiros brindes."
+             action={{ label: "Ver a loja", to: "/shop" }}
+           />
         </CardContent>
       </Card>
     );
@@ -168,9 +169,13 @@ export function PurchaseHistory() {
        </div>
  
        {filteredPurchases.length === 0 && searchTerm && (
-         <div className="text-center py-10">
-           <p className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground">Nenhum registro encontrado para sua busca.</p>
-         </div>
+         <EmptyState
+           compact
+           variant="no-results"
+           title="Nenhum resgate com essa busca"
+           description="Tente o nome do brinde ou o status do pedido."
+           action={{ label: "Limpar busca", onClick: () => setSearchTerm("") }}
+         />
        )}
     </div>
   );

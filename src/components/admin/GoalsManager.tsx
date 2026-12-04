@@ -26,6 +26,7 @@ import { showUndoToast } from "@/components/UndoToast";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const CHAVE_TEMPLATES = ["goal_templates"] as const;
 
@@ -348,10 +349,13 @@ export function GoalsManager() {
         </div>
       ) : templates.length === 0 ? (
         <Card>
-          <CardContent className="flex flex-col items-center justify-center p-12 text-center">
-            <Target className="w-12 h-12 text-muted-foreground mb-4" />
-            <p className="text-muted-foreground">Nenhum template cadastrado.</p>
-            <p className="text-sm text-muted-foreground">Clique em "Novo Template" para começar.</p>
+          <CardContent>
+            <EmptyState
+              icon={Target}
+              title="Nenhum template de meta ainda"
+              description="Use Novo template para definir as metas que o time vai acompanhar."
+              action={{ label: "Criar primeiro template", onClick: () => { setFormData({}); setEditingId(null); setIsDialogOpen(true); } }}
+            />
           </CardContent>
         </Card>
       ) : (
