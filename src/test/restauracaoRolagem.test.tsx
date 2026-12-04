@@ -1,0 +1,129 @@
+import { useEffect } from "react";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { render, act, screen } from "@testing-library/react";
+import { MemoryRouter, Route, Routes, useLocation, useNavigate, type NavigateFunction } from "react-router-dom";
+import { useScrollRestoration } from "@/hooks/useNavigationHelpers";
+
+// O store fica no modulo; o teste limpa entre casos e usa as MESMAS chaves.
+type Store = Map<string, { window: number; container: number }>;
+const globalComMap = globalThis as unknown as { __posicoesRolagem?: Store };
+
+let navegar: NavigateFunction;
+
+function Tela({ nome }: { nome: string }) {
+  const { key } = useLocation();
+  useScrollRestoration();
+  return <div data-testid={nome} data-chave={key}>{nome}</div>;
+}
+
+function Rotas() {
+  // O teste precisa do navigate fora da arvore; guardar em ref evita assinar
+  // a variavel durante o render (regra react-hooks).
+  const nav = useNavigate();
+  useEffect(() => {
+    navegar = nav;
+  }, [nav]);
+  return (
+    <Routes>
+      <Route path="/" element={<Tela nome="loja" />} />
+      <Route path="/item" element={<Tela nome="item" />} />
+    </Routes>
+  );
+}
+
+const proximoFrame = () =>
+  act(async () => {
+    for (let i = 0; i < 3; i += 1) {
+      await new Promise((r) => requestAnimationFrame(() => r(null)));
+    }
+  });
+
+describe("restauracao de rolagem", () => {
+  let scrollTo: ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    globalComMap.__posicoesRolagem?.clear();
+    scrollTo = vi.fn();
+    Object.defineProperty(window, "scrollTo", { value: scrollTo, writable: true, configurable: true });
+    Object.defineProperty(window, "scrollY", { value: 0, writable: true, configurable: true });
+    Object.defineProperty(document.documentElement, "scrollHeight", { value: 5000, writable: true, configurable: true });
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("abre no topo quando a navegacao e nova (PUSH)", async () => {
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <Rotas />
+      </MemoryRouter>,
+    );
+    scrollTo.mockClear();
+
+    await act(async () => {
+      navegar("/item");
+    });
+    await proximoFrame();
+
+    expect(scrollTo).toHaveBeenCalledWith(0, 0);
+  });
+
+  it("salva a posicao de cada entrada do historico", async () => {
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <Rotas />
+      </MemoryRouter>,
+    );
+    Object.defineProperty(window, "scrollY", { value: 640, writable: true, configurable: true });
+
+    await act(async () => {
+      window.dispatchEvent(new Event("scroll"));
+    });
+    await proximoFrame();
+
+    const salvas = [...(globalComMap.__posicoesRolagem?.values() ?? [])];
+    expect(salvas.some((p) => p.window === 640)).toBe(true);
+  });
+
+  it("ao Voltar (POP) restaura a posicao salva daquela entrada", async () => {
+    const { createMemoryRouter, RouterProvider } = await import("react-router-dom");
+    const router = createMemoryRouter(
+      [
+        { path: "/", element: <Tela nome="loja" /> },
+        { path: "/item", element: <Tela nome="item" /> },
+      ],
+      { initialEntries: ["/", "/item"], initialIndex: 1 },
+    );
+
+    render(<RouterProvider router={router} />);
+    await proximoFrame();
+
+    // A entrada da Loja fica no historico atras do item; guarda a posicao nela.
+    const item = screen.getByTestId("item");
+    expect(item).toBeTruthy();
+
+    await act(async () => {
+      await router.navigate(-1);
+    });
+    await proximoFrame();
+
+    const chaveLoja = screen.getByTestId("loja").getAttribute("data-chave");
+    expect(chaveLoja).toBeTruthy();
+
+    // Volta para o item e depois para a Loja, agora com posicao salva.
+    await act(async () => {
+      await router.navigate(1);
+    });
+    await proximoFrame();
+    globalComMap.__posicoesRolagem?.set(chaveLoja as string, { window: 1500, container: 0 });
+    scrollTo.mockClear();
+
+    await act(async () => {
+      await router.navigate(-1);
+    });
+    await proximoFrame();
+
+    expect(scrollTo).toHaveBeenCalledWith(0, 1500);
+  });
+});

@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useCallback, useEffect } from "react";
+import { useNavigate, useLocation, useNavigationType } from "react-router-dom";
 import { useNavigationGuardContext } from "@/contexts/NavigationGuardContext";
 
 /**
@@ -31,35 +31,125 @@ export function useSmartBack(fallbackPath = "/") {
 }
 
 /**
- * useScrollRestoration - Restores scroll position on back navigation
+ * Posicoes de rolagem por entrada do historico.
+ *
+ * Fica no modulo (nao dentro do hook) porque o hook roda em mais de um lugar e
+ * instancias montadas depois nao podem zerar o que ja foi salvo. `window` evita
+ * erro se o modulo for avaliado no servidor.
+ */
+const posicoesRolagem: Map<string, RolagemSalva> =
+  (globalThis as { __posicoesRolagem?: Map<string, RolagemSalva> }).__posicoesRolagem ??
+  new Map<string, RolagemSalva>();
+(globalThis as { __posicoesRolagem?: Map<string, RolagemSalva> }).__posicoesRolagem = posicoesRolagem;
+
+interface RolagemSalva {
+  window: number;
+  /** scrollTop da area rolavel principal, quando a pagina roda em container (desktop com sidebar). */
+  container: number;
+}
+
+/** Tempo maximo esperando o conteudo assincrono (react-query) crescer o suficiente. */
+const ESPERA_CONTEUDO_MS = 1000;
+
+function containerRolavel(): HTMLElement | null {
+  if (typeof document === "undefined") return null;
+  const el = document.querySelector<HTMLElement>("[data-scroll-container]");
+  return el && el.scrollHeight > el.clientHeight ? el : null;
+}
+
+function podeRolar(alvoWindow: number, alvoContainer: number): boolean {
+  // O conteudo chegou quando a pagina ja tem altura para a posicao salva.
+  if (alvoWindow > 0 && document.documentElement.scrollHeight < alvoWindow + window.innerHeight) {
+    return false;
+  }
+  const container = containerRolavel();
+  if (alvoContainer > 0 && container && container.scrollHeight < alvoContainer + container.clientHeight) {
+    return false;
+  }
+  return true;
+}
+
+/**
+ * useScrollRestoration - Restaura a rolagem so ao Voltar (POP) e a mantem
+ * entre visitas.
+ *
+ * - Salva a cada scroll (com throttle) indexado por `location.key`, entao cada
+ *   entrada do historico tem a sua posicao.
+ * - Restaura somente quando a navegacao e POP (Voltar/Avancar do navegador ou
+ *   do app). Em PUSH/REPLACE abre no topo, para uma tela nova nao "nascer rolada".
+ * - Espera ate ~1s o conteudo assincrono crescer o suficiente antes de rolar.
  */
 export function useScrollRestoration() {
   const location = useLocation();
-  const scrollPositions = useRef<Map<string, number>>(new Map());
+  const tipoNavegacao = useNavigationType();
 
-  // Save scroll position before leaving
+  // Salva: no scroll (throttle por frame) e ao sair da entrada.
   useEffect(() => {
-    const saveScroll = () => {
-      scrollPositions.current.set(location.pathname, window.scrollY);
-    };
+    const chave = location.key;
+    let frame = 0;
+    let pendente = false;
 
-    window.addEventListener("beforeunload", saveScroll);
-    
-    return () => {
-      saveScroll();
-      window.removeEventListener("beforeunload", saveScroll);
-    };
-  }, [location.pathname]);
-
-  // Restore scroll position on navigation
-  useEffect(() => {
-    const savedPosition = scrollPositions.current.get(location.pathname);
-    if (savedPosition !== undefined) {
-      requestAnimationFrame(() => {
-        window.scrollTo(0, savedPosition);
+    const salvar = () => {
+      pendente = false;
+      posicoesRolagem.set(chave, {
+        window: window.scrollY,
+        container: containerRolavel()?.scrollTop ?? 0,
       });
-    } else {
+    };
+    const aoRolar = () => {
+      if (pendente) return;
+      pendente = true;
+      frame = requestAnimationFrame(salvar);
+    };
+
+    window.addEventListener("scroll", aoRolar, { passive: true });
+    document.addEventListener("scroll", aoRolar, { passive: true, capture: true });
+
+    // Sem salvar no unmount: ao sair por troca de entrada o scrollY ja e o da
+    // pagina nova (ou 0) e sobrescreveria a posicao da entrada que ficou para
+    // tras. O ultimo evento de scroll ja guardou o valor certo.
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", aoRolar);
+      document.removeEventListener("scroll", aoRolar, { capture: true });
+    };
+  }, [location.key]);
+
+  // Restaura apenas no Voltar/Avancar.
+  useEffect(() => {
+    if (tipoNavegacao !== "POP") {
       window.scrollTo(0, 0);
+      return;
     }
-  }, [location.pathname]);
+
+    const salvo = posicoesRolagem.get(location.key);
+    const alvoWindow = salvo?.window ?? 0;
+    const alvoContainer = salvo?.container ?? 0;
+    if (alvoWindow === 0 && alvoContainer === 0) {
+      // Entrada que nunca foi rolada (formulario, detalhe recem-aberto) volta ao topo.
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    let cancelado = false;
+    const inicio = Date.now();
+    let frame = 0;
+
+    const tentar = () => {
+      if (cancelado) return;
+      if (podeRolar(alvoWindow, alvoContainer) || Date.now() - inicio > ESPERA_CONTEUDO_MS) {
+        window.scrollTo(0, alvoWindow);
+        const container = containerRolavel();
+        if (container && alvoContainer) container.scrollTop = alvoContainer;
+        return;
+      }
+      frame = requestAnimationFrame(tentar);
+    };
+    frame = requestAnimationFrame(tentar);
+
+    return () => {
+      cancelado = true;
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [location.key, tipoNavegacao]);
 }

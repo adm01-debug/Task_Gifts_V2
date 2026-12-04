@@ -1,4 +1,4 @@
- import { memo, ReactNode, useEffect, useCallback } from "react";
+ import { memo, ReactNode, useCallback } from "react";
  import { useIsMobile } from "@/hooks/use-mobile";
 import { GlobalBreadcrumbs } from "./GlobalBreadcrumbs";
 import { DesktopBackButton } from "./DesktopBackButton";
@@ -6,7 +6,6 @@ import { MobileHeader } from "../MobileHeader";
 import { PageTransition } from "./PageTransition";
 import { TopLoadingBar } from "./TopLoadingBar";
 import { cn } from "@/lib/utils";
-import { useScrollRestoration } from "@/hooks/useNavigationHelpers";
  import { PullToRefresh } from "../mobile/PullToRefresh";
  import { useQueryClient } from "@tanstack/react-query";
  import { useHapticFeedback } from "@/hooks/useHaptics";
@@ -56,13 +55,8 @@ export const PageShell = memo(function PageShell({
  }: PageShellProps) {
   const isMobile = useIsMobile();
 
-  // Apply scroll restoration to all pages using PageShell
-  useScrollRestoration();
-
-  // Focus management: scroll to top on mount for level 2+ pages
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+  // A rolagem (salvar e restaurar so no Voltar) fica no App, em um unico
+  // lugar: aqui o hook desmontava a cada troca de rota e zerava o topo.
 
    const queryClient = useQueryClient();
    const haptic = useHapticFeedback();
