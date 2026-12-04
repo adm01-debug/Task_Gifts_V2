@@ -129,6 +129,7 @@ export function BehavioralBadgesWidget() {
             variant="ghost" 
             size="icon" 
             onClick={triggerCheck}
+            aria-label="Verificar selos novamente"
             disabled={isChecking}
             className="hover:bg-white/5 text-slate-400 hover:text-white transition-all rounded-xl"
           >

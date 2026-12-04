@@ -269,6 +269,7 @@ export function BlockedIPsPanel() {
                       variant="ghost"
                       size="icon"
                       onClick={() => unblockMutation.mutate(ip.id)}
+                      aria-label="Desbloquear IP"
                       disabled={unblockMutation.isPending}
                     >
                       <Trash2 className="w-4 h-4 text-destructive" />

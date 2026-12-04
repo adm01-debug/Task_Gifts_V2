@@ -250,6 +250,7 @@ export function PasskeysPanel() {
                     <Button
                       variant="ghost"
                       size="icon"
+                      aria-label="Renomear passkey"
                       onClick={() => {
                         setSelectedCredential(credential.id);
                         setNewName(credential.device_name || "");
@@ -261,6 +262,7 @@ export function PasskeysPanel() {
                     <Button
                       variant="ghost"
                       size="icon"
+                      aria-label="Excluir passkey"
                       className="text-destructive hover:text-destructive"
                       onClick={() => {
                         setSelectedCredential(credential.id);

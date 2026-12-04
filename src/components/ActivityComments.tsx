@@ -164,6 +164,7 @@ export const ActivityComments = forwardRef<
                     size="icon"
                     variant="ghost"
                     className="h-7 w-7"
+                    aria-label="Enviar comentário"
                     disabled={!newComment.trim() || addComment.isPending}
                   >
                     <Send className="h-3.5 w-3.5" />

@@ -132,6 +132,7 @@ export function ENPSTrendChart() {
           <Button
             variant="outline"
             size="icon"
+            aria-label="Gerar novo retrato do eNPS"
             onClick={() => generateSnapshot.mutate({ departmentId: selectedDepartment || undefined })}
             disabled={generateSnapshot.isPending}
           >
