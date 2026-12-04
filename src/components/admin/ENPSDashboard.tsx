@@ -1,16 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import {
-  BarChart3,
-  Plus,
-  TrendingUp,
-  TrendingDown,
-  Send,
-  MessageSquare,
-  Filter,
-  RefreshCw,
-  LineChart,
-} from "lucide-react";
+import { BarChart3, Plus, TrendingUp, TrendingDown, Send, MessageSquare, Filter, RefreshCw, LineChart, ClipboardList } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -54,6 +44,7 @@ import {
   SurveyResultsCard,
   SurveyDetailView,
 } from "./enps/ENPSSubComponents";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export function ENPSDashboard() {
   const [activeTab, setActiveTab] = useState("overview");
@@ -181,7 +172,13 @@ export function ENPSDashboard() {
             {isLoading ? (
               <div className="text-center py-8 text-muted-foreground">Carregando...</div>
             ) : surveys?.length === 0 ? (
-              <div className="text-center py-8 text-muted-foreground">Nenhuma pesquisa encontrada</div>
+              <EmptyState
+                compact
+                icon={ClipboardList}
+                title="Nenhuma pesquisa ainda"
+                description="Crie uma pesquisa de clima para ouvir o time e acompanhar o eNPS."
+                action={{ label: "Criar pesquisa", onClick: () => setShowCreateDialog(true) }}
+              />
             ) : (
               surveys?.map((survey, index) => (
                 <motion.div key={survey.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.03 }}>

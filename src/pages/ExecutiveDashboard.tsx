@@ -1,8 +1,5 @@
 ﻿import { motion } from "framer-motion";
-import {
-  TrendingUp, Users, DollarSign, Target, Award, Clock, BookOpen,
-  BarChart3, Activity, Smile, RefreshCw, Loader2
-} from "lucide-react";
+import { TrendingUp, Users, DollarSign, Target, Award, Clock, BookOpen, BarChart3, Activity, Smile, RefreshCw, Loader2, Building2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -22,6 +19,7 @@ import { useExecutiveMetrics, useMonthlyTrends, useDepartmentMetrics } from "@/h
 import { BackLink } from "@/components/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { MetricCard } from "@/components/executive/ExecutiveMetricCard";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface ExecutiveMetricsData {
   totalUsers: number; activeUsersToday: number; activeUsersWeek: number; level5Plus: number;
@@ -151,7 +149,7 @@ const ExecutiveDashboard = () => {
                 <MetricCard title="Conclusão Treinamentos" value={operationalMetrics.trainingCompletion.value} target={operationalMetrics.trainingCompletion.target} unit="%" icon={BookOpen} loading={metricsLoading} />
               </div>
               <Card className="border-border/50 bg-card/50"><CardHeader><CardTitle className="flex items-center gap-2"><BarChart3 className="w-5 h-5 text-primary" />Performance por Departamento</CardTitle><CardDescription>Score de engajamento - dados reais</CardDescription></CardHeader>
-                 <CardContent>{departmentsLoading ? <div className="h-[300px] space-y-4 p-4">{[...Array(5)].map((_, i) => <div key={i} className="flex items-center gap-4"><Skeleton className="h-4 w-20" /><Skeleton className="h-6 flex-1" style={{ width: `${Math.random() * 40 + 40}%` }} /></div>)}</div> : departmentChartData.length > 0 ? <div className="h-[300px]"><ResponsiveContainer width="100%" height="100%"><BarChart data={departmentChartData} layout="vertical"><CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis type="number" domain={[0, 100]} stroke="hsl(var(--muted-foreground))" fontSize={12} /><YAxis dataKey="name" type="category" stroke="hsl(var(--muted-foreground))" fontSize={12} width={80} /><Tooltip contentStyle={{ backgroundColor: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: '8px' }} formatter={(value, _name, props) => [`${value} pts (${props?.payload?.employees || 0} colaboradores)`, 'Score']} /><Bar dataKey="score" radius={[0, 4, 4, 0]}>{departmentChartData.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.score >= 70 ? 'hsl(var(--success))' : entry.score >= 50 ? 'hsl(var(--primary))' : 'hsl(var(--warning))'} />)}</Bar></BarChart></ResponsiveContainer></div> : <div className="h-[200px] flex items-center justify-center text-muted-foreground">Nenhum departamento cadastrado</div>}</CardContent>
+                 <CardContent>{departmentsLoading ? <div className="h-[300px] space-y-4 p-4">{[...Array(5)].map((_, i) => <div key={i} className="flex items-center gap-4"><Skeleton className="h-4 w-20" /><Skeleton className="h-6 flex-1" style={{ width: `${Math.random() * 40 + 40}%` }} /></div>)}</div> : departmentChartData.length > 0 ? <div className="h-[300px]"><ResponsiveContainer width="100%" height="100%"><BarChart data={departmentChartData} layout="vertical"><CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis type="number" domain={[0, 100]} stroke="hsl(var(--muted-foreground))" fontSize={12} /><YAxis dataKey="name" type="category" stroke="hsl(var(--muted-foreground))" fontSize={12} width={80} /><Tooltip contentStyle={{ backgroundColor: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: '8px' }} formatter={(value, _name, props) => [`${value} pts (${props?.payload?.employees || 0} colaboradores)`, 'Score']} /><Bar dataKey="score" radius={[0, 4, 4, 0]}>{departmentChartData.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.score >= 70 ? 'hsl(var(--success))' : entry.score >= 50 ? 'hsl(var(--primary))' : 'hsl(var(--warning))'} />)}</Bar></BarChart></ResponsiveContainer></div> : <EmptyState compact icon={Building2} title="Sem dados por departamento" description="O gráfico aparece quando houver departamentos com colaboradores ativos." />}</CardContent>
               </Card>
             </TabsContent>
 

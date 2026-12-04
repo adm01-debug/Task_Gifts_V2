@@ -2,9 +2,10 @@ import { useCategoryStats } from "@/hooks/useQuizStats";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "recharts";
-import { TrendingUp, TrendingDown, Target, Clock, HelpCircle } from "lucide-react";
+import { TrendingUp, TrendingDown, Target, Clock, HelpCircle, BarChart3 } from "lucide-react";
 import { motion } from "framer-motion";
 import { formatNumber } from "@/lib/format";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const COLORS = {
   high: "hsl(var(--chart-1))",
@@ -158,7 +159,7 @@ export default function QuizCategoryStats() {
         ) : (
           <div className="flex flex-col items-center justify-center py-12 text-muted-foreground">
             <HelpCircle className="h-12 w-12 mb-4 opacity-50" />
-            <p>Nenhuma resposta registrada ainda</p>
+            <EmptyState compact icon={BarChart3} title="Nenhuma resposta ainda" description="As estatísticas aparecem quando o time começar a responder." />
             <p className="text-sm">As estatísticas aparecerão conforme os quizzes forem jogados</p>
           </div>
         )}

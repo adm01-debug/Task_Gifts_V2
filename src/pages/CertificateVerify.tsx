@@ -10,6 +10,7 @@ import { certificationsService, type CertificateVerification } from "@/services/
 import { logger } from "@/services/loggingService";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { EmptyState } from "@/components/ui/empty-state";
 
 type VerifyState =
   | { kind: "idle" }
@@ -157,11 +158,14 @@ export default function CertificateVerify() {
 
           {state.kind === "not-found" && (
             <Card className="border-destructive/40">
-              <CardContent className="flex items-center gap-3 py-5 text-sm">
-                <ShieldAlert className="h-5 w-5 text-destructive" aria-hidden="true" />
-                <span className="text-foreground">
-                  Nenhum certificado encontrado para este código. Confira os caracteres e tente novamente.
-                </span>
+              <CardContent>
+                <EmptyState
+                  compact
+                  variant="error"
+                  icon={ShieldAlert}
+                  title="Certificado não localizado"
+                  description="Confira os caracteres do código e tente novamente."
+                />
               </CardContent>
             </Card>
           )}

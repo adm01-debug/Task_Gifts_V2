@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CheckCircle2, Loader2, Play, XCircle } from "lucide-react";
+import { CheckCircle2, Loader2, Play, XCircle, Gavel } from "lucide-react";
 import { toast } from "sonner";
 
 import {
@@ -19,6 +19,7 @@ import { AuctionCountdown } from "./AuctionCountdown";
 import { useCancelAuction, useCloseAuction, usePublishAuction } from "@/hooks/useAuctions";
 import { canPerform, describeAction, type AdminAction } from "@/lib/auctionAdmin";
 import type { Auction } from "@/services/auctionService";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const STATUS_LABEL: Record<Auction["status"], string> = {
   draft: "Rascunho",
@@ -62,8 +63,13 @@ export function AuctionAdminTable({ auctions }: AuctionAdminTableProps) {
 
   if (auctions.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-border/60 p-10 text-center">
-        <p className="text-sm text-muted-foreground">Nenhum leilão cadastrado ainda.</p>
+      <div className="rounded-xl border border-dashed border-border/60">
+        <EmptyState
+          compact
+          icon={Gavel}
+          title="Nenhum leilão ainda"
+          description="Crie o primeiro leilão para o time disputar brindes com os pontos."
+        />
       </div>
     );
   }

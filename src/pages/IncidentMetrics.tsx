@@ -4,7 +4,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Activity, Clock, Timer, Download, TrendingDown, Settings2, Save, Trash2, Plus } from "lucide-react";
@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { BackLink } from "@/components/navigation/BackLink";
+import { EmptyState } from "@/components/ui/empty-state";
 
 type SlaTarget = {
   id: string;
@@ -437,7 +438,12 @@ function SlaTargetsDrawer({
             {isLoading ? (
               <div className="text-sm text-muted-foreground text-center py-6">Carregando…</div>
             ) : targets.length === 0 ? (
-              <div className="text-sm text-muted-foreground text-center py-6">Nenhuma meta cadastrada.</div>
+              <EmptyState
+                compact
+                icon={Target}
+                title="Nenhuma meta de incidentes ainda"
+                description="Defina metas de SLA para acompanhar a resposta e a resolução."
+              />
             ) : targets.map((t) => {
               const d = drafts[t.id] ?? {};
               const dirty = Object.keys(d).length > 0;

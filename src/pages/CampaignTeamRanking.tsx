@@ -24,6 +24,7 @@ import { campaignImportService } from "@/services/campaignImportService";
 import { previewTeamShares } from "@/lib/campaignTeamSplit";
 import { cn } from "@/lib/utils";
 import { BackLink } from "@/components/navigation/BackLink";
+import { EmptyState } from "@/components/ui/empty-state";
 
 /** Estética de pódio para as três primeiras equipes. */
 const PODIUM = [
@@ -225,12 +226,12 @@ export default function CampaignTeamRanking() {
           </div>
 
           {ranking.length === 0 ? (
-            <Card className="border-dashed p-10 text-center">
-              <Users className="mx-auto mb-3 h-10 w-10 text-muted-foreground" />
-              <h2 className="text-lg font-semibold">Nenhuma equipe cadastrada</h2>
-              <p className="mt-1 text-muted-foreground">
-                Crie equipes na página da campanha para acompanhar o ranking coletivo.
-              </p>
+            <Card className="border-dashed">
+              <EmptyState
+                icon={Users}
+                title="Nenhuma equipe ainda"
+                description="Crie equipes na página da campanha para acompanhar o ranking coletivo."
+              />
             </Card>
           ) : (
             <div className="space-y-6">
