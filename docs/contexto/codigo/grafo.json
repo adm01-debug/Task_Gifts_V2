@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1043,
- "arestas": 4595,
+ "nos": 1044,
+ "arestas": 4601,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -141,6 +141,10 @@
    "importado_por": 21
   },
   {
+   "arquivo": "src/components/ui/tooltip.tsx",
+   "importado_por": 19
+  },
+  {
    "arquivo": "src/lib/requestId.ts",
    "importado_por": 19
   },
@@ -153,15 +157,11 @@
    "importado_por": 19
   },
   {
-   "arquivo": "src/components/ui/tooltip.tsx",
+   "arquivo": "src/components/ui/alert-dialog.tsx",
    "importado_por": 18
   },
   {
    "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 17
-  },
-  {
-   "arquivo": "src/hooks/useSoundEffects.tsx",
    "importado_por": 17
   }
  ],

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 159,
+ "total": 160,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -25,7 +25,7 @@
     "src/components/accessibility/index.ts",
     "src/hooks/useHaptics.ts"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/components/accessibility/index.ts",
@@ -561,6 +561,29 @@
     "src/components/Providers.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/contexts/NavigationGuardContext.tsx",
+   "hooks_exportados": [
+    "useNavigationGuardContext"
+   ],
+   "linhas": 57,
+   "dominio": "contexts",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useContext"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/App.tsx",
+    "src/hooks/useNavigationHelpers.ts",
+    "src/pages/QuestBuilder.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/contexts/OnboardingTourContext.tsx",
@@ -2659,7 +2682,7 @@
     "useScrollRestoration",
     "useSmartBack"
    ],
-   "linhas": 60,
+   "linhas": 66,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2668,7 +2691,8 @@
     "useCallback",
     "useEffect",
     "useLocation",
-    "useNavigate"
+    "useNavigate",
+    "useNavigationGuardContext"
    ],
    "canais_realtime": [],
    "usado_por": 7,

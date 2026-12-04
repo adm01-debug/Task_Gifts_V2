@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `51376c6afe` · branch `main` · 2026-12-04 05:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fe628ee60d` · branch `main` · 2026-12-04 05:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3734,7 +3734,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2438 testes em 213 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2450 testes em 215 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3859,6 +3859,7 @@ _nenhum item encontrado_
 | `src/test/goalBetHistoryCsv.test.ts` | 7 | buildGoalBetHistoryCsv · gera cabeçalho, linhas e totais · neutraliza injeção de fórmula e escapa separador · data inválida vira campo vazio e anulado é rotulado … |
 | `src/test/goalBetOrdering.test.ts` | 7 | sortMarketsByUrgency · coloca abertos antes de travados, apurados, anulados e rascunhos · dentro dos abertos, quem fecha antes vem primeiro · encerrados saem do mais recente para o mais antigo … |
 | `src/test/goalBetting.test.ts` | 7 | goalBetting · ordena por percentual e ignora quem recusou a meta · gera rótulos únicos para homônimos (B1) · respeita o teto de opções do servidor (B2) … |
+| `src/test/moduleViewerVoltar.test.tsx` | 7 | ModuleViewer - Voltar a trilha · o botao de fechar tem nome acessivel e atalho Esc declarado · concluir mostra a tela final com Proximo e nao fecha sozinho · sem proximo modulo a tela final so oferece voltar a trilha … |
 | `src/test/pendingTwoFactor.test.ts` | 7 | login aguardando segundo fator · começa limpo · segura o redirecionamento desde ANTES de saber se há 2FA · sem 2FA, limpar libera o redirecionamento … |
 | `src/test/predictionOracle.simulation.test.ts` | 7 | ranking Oráculo — simulação massiva · preserva invariantes de pontuação, ordenação e elegibilidade · é indiferente à ordem de chegada dos aportes · não recompensa quem apenas copia o consenso … |
 | `src/test/scratchCardOdds.simulation.test.ts` | 7 | Raspadinha — grade semeada · soma 100% de probabilidade e não tem prêmio inalcançável · não produz problemas bloqueantes de configuração · mapeia todos os rolls possíveis para um prêmio válido e contíguo … |
@@ -3900,6 +3901,7 @@ _nenhum item encontrado_
 | `src/test/overlayHistory.test.ts` | 5 | useOverlayHistory: Voltar do sistema fecha o overlay · abrir empilha uma entrada preservando o estado do router · popstate sem a marcacao fecha o overlay · overlay aninhado: o popstate do filho nao fecha o pai … |
 | `src/test/predictionRunbooks.test.ts` | 5 | cobertura de runbooks para os alertas de previsão · gera exatamente um alerta de cada tipo no cenário base · todo alerta emitido resolve para um runbook existente · os runbooks de previsão têm as quatro fases preenchidas … |
 | `src/test/pushServiceWorker.test.ts` | 5 | service worker de push · o serviço de push não registra um service worker próprio · o SW do PWA importa os handlers de push · push-handlers.js tem push e notificationclick, sem install/activate … |
+| `src/test/questBuilderDescarte.test.tsx` | 5 | QuestBuilder - alteracoes nao salvas · Voltar sem alteracao sai direto · Voltar com titulo digitado abre o dialogo e nao navega · Descartar navega para a origem … |
 | `src/test/suspensePorRota.test.ts` | 5 | Suspense por rota em src/App.tsx · há exatamente um Suspense no App · as rotas estão dentro do Suspense · nenhum componente da cromia global está dentro do Suspense … |
 | `src/test/uiLibraryContracts.test.tsx` | 5 | contratos das bibliotecas de UI instaladas · calendário seleciona uma data e navega para o próximo mês · painéis preservam orientação e tamanhos percentuais da API anterior · tooltip entrega o payload inteiro como quinto argumento do formatter … |
 | `src/test/useUrlState.test.tsx` | 5 | useUrlState · abre na aba da URL (deep link) · valor invalido na URL cai no padrao · trocar de aba atualiza a query … |

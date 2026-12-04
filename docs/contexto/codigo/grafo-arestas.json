@@ -25,6 +25,7 @@
    "src/components/onboarding/index.ts",
    "src/components/rbac/ProtectedRoute.tsx",
    "src/components/ui/command-trigger.tsx",
+   "src/contexts/NavigationGuardContext.tsx",
    "src/contexts/OnboardingTourContext.tsx",
    "src/hooks/use-mobile.tsx",
    "src/hooks/useAuth.tsx",
@@ -2086,12 +2087,14 @@
    "src/types/goals.ts"
   ],
   "src/components/lms/ModuleViewer.tsx": [
+   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/checkbox.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/radio-group.tsx",
+   "src/components/ui/tooltip.tsx",
    "src/hooks/useAuth.tsx",
    "src/lib/playerResume.ts",
    "src/services/trailsService.ts"
@@ -3796,6 +3799,9 @@
    "src/hooks/use-toast.ts",
    "src/services/moodTrackerService.ts"
   ],
+  "src/hooks/useNavigationHelpers.ts": [
+   "src/contexts/NavigationGuardContext.tsx"
+  ],
   "src/hooks/useNineBox.ts": [
    "src/hooks/useAuth.tsx",
    "src/services/nineBoxService.ts"
@@ -5178,7 +5184,9 @@
    "src/components/navigation/index.ts",
    "src/components/quest-builder/QuestFormSections.tsx",
    "src/components/quest-builder/QuestPreview.tsx",
+   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx",
+   "src/contexts/NavigationGuardContext.tsx",
    "src/hooks/use-toast.ts",
    "src/hooks/useAuth.tsx",
    "src/hooks/useQuests.ts",

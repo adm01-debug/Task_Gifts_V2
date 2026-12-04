@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1239)",
+   "TypeScript (1242)",
    "SQL (340)",
    "Markdown (61)",
    "JavaScript (26)",
@@ -978,7 +978,8 @@
    "src/components/IpAccessGuard.tsx",
    "src/components/engagement/diagnostics/AnonymityGuardNotice.tsx",
    "src/components/rbac/AccessControl.tsx",
-   "src/components/rbac/ProtectedRoute.tsx"
+   "src/components/rbac/ProtectedRoute.tsx",
+   "src/contexts/NavigationGuardContext.tsx"
   ],
   "rotas_protegidas": 83,
   "rotas_publicas": [
@@ -1009,6 +1010,7 @@
   "providers": [
    "BrowserRouter",
    "GlobalErrorBoundary",
+   "NavigationGuardProvider",
    "OnboardingTourProvider",
    "ScrollRestorationProvider"
   ]

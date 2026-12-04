@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 538,
+ "total": 539,
  "orfaos": 22,
  "nomes_duplicados": {
   "CopilotAlert": [
@@ -44,7 +44,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 367,
+   "linhas": 371,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -3373,7 +3373,7 @@
     "ModuleViewer"
    ],
    "export_default": "ModuleViewer",
-   "linhas": 893,
+   "linhas": 1015,
    "dominio": "components/lms",
    "hooks_locais": [
     "useAuth"
@@ -6104,7 +6104,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 16,
+   "usado_por": 18,
    "orfao": false
   },
   {
@@ -7226,7 +7226,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 18,
+   "usado_por": 19,
    "orfao": false
   },
   {
@@ -7480,6 +7480,22 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/contexts/NavigationGuardContext.tsx",
+   "exports": [
+    "NavigationGuardProvider"
+   ],
+   "export_default": null,
+   "linhas": 57,
+   "dominio": "contexts",
+   "hooks_locais": [
+    "useNavigationGuardContext"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -8731,11 +8747,12 @@
     "QuestBuilder"
    ],
    "export_default": "QuestBuilder",
-   "linhas": 196,
+   "linhas": 260,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
     "useCreateQuest",
+    "useNavigationGuardContext",
     "useQuest",
     "useRBAC",
     "useToast",
@@ -9112,7 +9129,7 @@
     "TrailDetail"
    ],
    "export_default": "TrailDetail",
-   "linhas": 548,
+   "linhas": 555,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

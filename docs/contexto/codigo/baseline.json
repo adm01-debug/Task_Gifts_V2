@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "51376c6afe72c3d6bef9f51452a298873d550a8f",
+  "commit": "fe628ee60d5c06bb48f09fdd1402213f8161144f",
   "branch": "main",
-  "data_commit": "2026-12-04T02:31:03-03:00",
+  "data_commit": "2026-12-04T02:43:07-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "fe628ee",
+    "data": "2026-12-04",
+    "assunto": "feat(formularios): Voltar do QuestBuilder com alteracoes pede confirmacao (etapa 20) (#341)"
+   },
+   {
+    "sha": "c9e0735",
+    "data": "2026-12-04",
+    "assunto": "fix(lms): saida do modulo avisa antes de perder respostas e concluir mostra o proximo passo (etapa 21) (#342)"
+   },
    {
     "sha": "51376c6",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "58d4f7a",
     "data": "2026-12-03",
     "assunto": "fix(loja): pedido esperando 2ª aprovação aparece no painel admin (#316)"
-   },
-   {
-    "sha": "c7acf12",
-    "data": "2026-12-03",
-    "assunto": "fix(nivel): curva de XP igual à do servidor e quest creditada não repete efeito (#315)"
-   },
-   {
-    "sha": "f640792",
-    "data": "2026-12-03",
-    "assunto": "fix(migrations): ponto no servidor nao divide a versao com a migration da loja (#314)"
    }
   ],
-  "arquivos_mudados_7d": 319,
+  "arquivos_mudados_7d": 322,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/agentes/banco.md",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "pasta": "src/components/engagement",
@@ -176,15 +176,7 @@
     "mudancas": 19
    },
    {
-    "pasta": "docs/agentes/mapa-repo.md",
-    "mudancas": 16
-   },
-   {
     "pasta": "docs/estado/05-edge-functions.md",
-    "mudancas": 16
-   },
-   {
-    "pasta": "package.json",
     "mudancas": 16
    },
    {
@@ -194,6 +186,14 @@
    {
     "pasta": "src/components/navigation",
     "mudancas": 16
+   },
+   {
+    "pasta": "docs/agentes/mapa-repo.md",
+    "mudancas": 15
+   },
+   {
+    "pasta": "src/App.tsx",
+    "mudancas": 15
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,27 +203,23 @@
    },
    {
     "arquivo": "docs/agentes/banco.md",
-    "mudancas": 22
-   },
-   {
-    "arquivo": "docs/agentes/mapa-repo.md",
-    "mudancas": 16
+    "mudancas": 21
    },
    {
     "arquivo": "docs/estado/05-edge-functions.md",
     "mudancas": 16
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 16
+    "arquivo": "docs/agentes/mapa-repo.md",
+    "mudancas": 15
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 12
+    "arquivo": "package.json",
+    "mudancas": 14
    },
    {
     "arquivo": "docs/prod-readiness.md",
@@ -238,7 +234,7 @@
     "mudancas": 12
    },
    {
-    "arquivo": "AGENTS.md",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 11
    },
    {
@@ -254,20 +250,24 @@
     "mudancas": 11
    },
    {
-    "arquivo": "scripts/supabase_snapshot/snapshot.py",
+    "arquivo": "AGENTS.md",
     "mudancas": 10
-   },
-   {
-    "arquivo": ".github/workflows/contexto.yml",
-    "mudancas": 9
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
     "mudancas": 9
    },
    {
+    "arquivo": "scripts/supabase_snapshot/snapshot.py",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/pages/Shop.tsx",
     "mudancas": 9
+   },
+   {
+    "arquivo": ".github/workflows/contexto.yml",
+    "mudancas": 8
    },
    {
     "arquivo": "scripts/db-audit/check-migration-drift.mjs",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1721,
-  "arquivos_codigo": 1269,
-  "linhas_codigo": 246814,
+  "arquivos_total": 1724,
+  "arquivos_codigo": 1272,
+  "linhas_codigo": 247303,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 65,
   "modulos": 74,
-  "componentes": 538,
-  "hooks": 159,
+  "componentes": 539,
+  "hooks": 160,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 228,
+  "testes": 230,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 61
@@ -392,23 +392,23 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 367
+   "linhas": 371
   },
   "src/components": {
    "arquivos": 474,
-   "linhas": 81819
+   "linhas": 81941
   },
   "src/constants": {
    "arquivos": 1,
    "linhas": 61
   },
   "src/contexts": {
-   "arquivos": 4,
-   "linhas": 520
+   "arquivos": 5,
+   "linhas": 577
   },
   "src/hooks": {
    "arquivos": 133,
-   "linhas": 15239
+   "linhas": 15245
   },
   "src/i18n": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25408
+   "linhas": 25479
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 185,
-   "linhas": 28562
+   "arquivos": 187,
+   "linhas": 28791
   },
   "src/tests": {
    "arquivos": 21,
@@ -505,6 +505,10 @@
    "linhas": 1063
   },
   {
+   "arquivo": "src/components/lms/ModuleViewer.tsx",
+   "linhas": 1015
+  },
+  {
    "arquivo": "src/pages/Mentoria.tsx",
    "linhas": 963
   },
@@ -519,10 +523,6 @@
   {
    "arquivo": "scripts/maintenance/run.mjs",
    "linhas": 899
-  },
-  {
-   "arquivo": "src/components/lms/ModuleViewer.tsx",
-   "linhas": 893
   },
   {
    "arquivo": "src/pages/Pdi.tsx",
@@ -574,7 +574,7 @@
   },
   {
    "arquivo": "src/pages/TrailDetail.tsx",
-   "linhas": 548
+   "linhas": 555
   },
   {
    "arquivo": "src/lib/exportReports.ts",
