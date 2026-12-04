@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 327,
+ "migrations": 328,
  "seeds": [],
  "avisos": [
   "17 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -28183,6 +28183,13 @@
      "default": "1",
      "ref": null
     },
+    "request_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "requires_dual_approval": {
      "tipo": "boolean",
      "nn": true,
@@ -28290,6 +28297,11 @@
      "nome": "idx_shop_purchases_user_id",
      "colunas": "user_id",
      "unico": false
+    },
+    {
+     "nome": "shop_purchases_user_request_id_key",
+     "colunas": "user_id, request_id",
+     "unico": true
     }
    ],
    "fks": [
@@ -28323,7 +28335,8 @@
      "approval_status",
      "approved_by",
      "approval_reason",
-     "risk_flags"
+     "risk_flags",
+     "request_id"
     ],
     "so_no_types": []
    },

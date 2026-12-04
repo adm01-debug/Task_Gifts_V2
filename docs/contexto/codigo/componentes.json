@@ -3373,7 +3373,7 @@
     "ModuleViewer"
    ],
    "export_default": "ModuleViewer",
-   "linhas": 892,
+   "linhas": 893,
    "dominio": "components/lms",
    "hooks_locais": [
     "useAuth"
@@ -9015,7 +9015,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 314,
+   "linhas": 359,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",

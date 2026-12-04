@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7289a9970d4ecdb9085bf9b35d856b4a2256eda5",
+  "commit": "9f85f7bb36082235ba178c664e656db3f4fffbab",
   "branch": "main",
-  "data_commit": "2026-12-04T01:18:03-03:00",
+  "data_commit": "2026-12-04T01:33:46-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "9f85f7b",
+    "data": "2026-12-04",
+    "assunto": "fix(navegacao): gesto de voltar ignorado com overlay aberto ou rolagem lateral (etapa 10) (#331)"
+   },
    {
     "sha": "7289a99",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "9ccf9ec",
     "data": "2026-12-02",
     "assunto": "test(banco): provar as 3 migrations de servidor em Postgres descartavel (#303)"
-   },
-   {
-    "sha": "506de0c",
-    "data": "2026-12-02",
-    "assunto": "security(log): console de producao recebe o log redigido, nao o objeto cru (#307)"
    }
   ],
-  "arquivos_mudados_7d": 302,
+  "arquivos_mudados_7d": 306,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -148,11 +148,11 @@
     "mudancas": 22
    },
    {
-    "pasta": "src/components/ui",
-    "mudancas": 19
+    "pasta": "src/tests/unit",
+    "mudancas": 20
    },
    {
-    "pasta": "src/tests/unit",
+    "pasta": "src/components/ui",
     "mudancas": 19
    },
    {
@@ -250,11 +250,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "scripts/supabase_snapshot/snapshot.py",
-    "mudancas": 10
+    "arquivo": "src/services/shopService.ts",
+    "mudancas": 11
    },
    {
-    "arquivo": "src/services/shopService.ts",
+    "arquivo": "scripts/supabase_snapshot/snapshot.py",
     "mudancas": 10
    },
    {
@@ -282,6 +282,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/pages/Shop.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 7
    },
@@ -292,16 +296,12 @@
    {
     "arquivo": "src/pages/ManagerDashboard.tsx",
     "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 284
+    "commits": 285
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1709,
-  "arquivos_codigo": 1258,
-  "linhas_codigo": 245860,
+  "arquivos_total": 1712,
+  "arquivos_codigo": 1260,
+  "linhas_codigo": 246181,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 158,
   "edge_functions": 22,
   "tabelas": 241,
-  "migrations": 327,
+  "migrations": 328,
   "cron_jobs": 41,
-  "testes": 219,
+  "testes": 221,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 61
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 474,
-   "linhas": 81790
+   "linhas": 81791
   },
   "src/constants": {
    "arquivos": 1,
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 132,
-   "linhas": 15170
+   "linhas": 15204
   },
   "src/i18n": {
    "arquivos": 1,
@@ -428,23 +428,23 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25293
+   "linhas": 25338
   },
   "src/services": {
    "arquivos": 101,
-   "linhas": 23045
+   "linhas": 23061
   },
   "src/stories": {
    "arquivos": 29,
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 176,
-   "linhas": 27899
+   "arquivos": 178,
+   "linhas": 28107
   },
   "src/tests": {
    "arquivos": 21,
-   "linhas": 1675
+   "linhas": 1692
   },
   "src/types": {
    "arquivos": 2,
@@ -522,7 +522,7 @@
   },
   {
    "arquivo": "src/components/lms/ModuleViewer.tsx",
-   "linhas": 892
+   "linhas": 893
   },
   {
    "arquivo": "src/pages/Pdi.tsx",

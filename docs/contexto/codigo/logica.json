@@ -4617,7 +4617,7 @@
     "hooks",
     "services"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -7195,6 +7195,7 @@
    "exports": [
     "CreatePromotionInput",
     "CreateRewardInput",
+    "PurchaseResult",
     "PurchaseStatus",
     "RewardCategory",
     "RewardRarity",
@@ -7206,7 +7207,7 @@
     "shopService"
    ],
    "export_default": null,
-   "linhas": 451,
+   "linhas": 467,
    "tabelas": [
     "shop_promotions",
     "shop_purchases",

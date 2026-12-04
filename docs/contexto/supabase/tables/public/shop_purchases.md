@@ -39,6 +39,7 @@
 | 19 | `risk_analyzed_at` | `timestamp with time zone` | sim |  |  |  |
 | 20 | `requires_dual_approval` | `boolean` | não | `false` |  |  |
 | 21 | `first_approver_id` | `uuid` | sim |  |  |  |
+| 22 | `request_id` | `uuid` | sim |  |  | Chave de idempotencia enviada por purchase_shop_reward: repetir a mesma chave devolve a compra original em vez de cobrar de novo. |
 
 
 ## Constraints
@@ -69,6 +70,7 @@
 | idx_shop_purchases_status_risk | btree | status, risk_score | não | sim |  | `CREATE INDEX idx_shop_purchases_status_risk ON public.shop_purchases USING btree (status, risk_score DESC)` |
 | idx_shop_purchases_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_shop_purchases_user_id ON public.shop_purchases USING btree (user_id)` |
 | shop_purchases_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX shop_purchases_pkey ON public.shop_purchases USING btree (id)` |
+| shop_purchases_user_request_id_key | btree | user_id, request_id | sim | sim | `(request_id IS NOT NULL)` | `CREATE UNIQUE INDEX shop_purchases_user_request_id_key ON public.shop_purchases USING btree (user_id, request_id) WHERE (request_id IS NOT NULL)` |
 
 
 ## Policies (RLS)

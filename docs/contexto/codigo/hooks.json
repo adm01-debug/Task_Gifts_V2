@@ -25,7 +25,7 @@
     "src/components/accessibility/index.ts",
     "src/hooks/useHaptics.ts"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/components/accessibility/index.ts",
@@ -3890,7 +3890,7 @@
     "useUpdateReward",
     "useUserPurchases"
    ],
-   "linhas": 202,
+   "linhas": 207,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4032,7 +4032,7 @@
    "hooks_exportados": [
     "useSwipeNavigation"
    ],
-   "linhas": 50,
+   "linhas": 79,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4048,7 +4048,7 @@
    "usado_por_arquivos": [
     "src/App.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useTheme.tsx",

@@ -331,3 +331,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261232030000 | [progresso_de_trilha_no_servidor](migrations/20261232030000_progresso_de_trilha_no_servidor.sql) | 0 |
 | 20261232040000 | [compra_da_loja_so_pelo_servidor](migrations/20261232040000_compra_da_loja_so_pelo_servidor.sql) | 15 |
 | 20261232050000 | [ponto_decidido_no_servidor](migrations/20261232050000_ponto_decidido_no_servidor.sql) | 0 |
+| 20261232060000 | [resgate_idempotente_da_loja](migrations/20261232060000_resgate_idempotente_da_loja.sql) | 8 |

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7289a9970d` · branch `main` · 2026-12-04 04:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9f85f7bb36` · branch `main` · 2026-12-04 04:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -207,7 +207,7 @@
 | `sequence_steps` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `session_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `shop_promotions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `shop_purchases` | Compras da loja. Só a função purchase_shop_reward (SECURITY DEFINER) escreve; o cliente não insere/edita/apaga. | 18 colunas | migration |
+| `shop_purchases` | Compras da loja. Só a função purchase_shop_reward (SECURITY DEFINER) escreve; o cliente não insere/edita/apaga. | 19 colunas | migration |
 | `shop_rewards` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `sla_targets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `task_penalties` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |

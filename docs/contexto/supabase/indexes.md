@@ -639,6 +639,7 @@ Uso e tamanho em `stats.md`.
 | public.shop_purchases | idx_shop_purchases_status_risk | btree | status, risk_score | não | sim |  |
 | public.shop_purchases | idx_shop_purchases_user_id | btree | user_id | não | sim |  |
 | public.shop_purchases | shop_purchases_pkey | btree | id | sim | sim |  |
+| public.shop_purchases | shop_purchases_user_request_id_key | btree | user_id, request_id | sim | sim | `(request_id IS NOT NULL)` |
 | public.shop_rewards | shop_rewards_pkey | btree | id | sim | sim |  |
 | public.sla_targets | sla_targets_alert_type_key | btree | alert_type | sim | sim |  |
 | public.sla_targets | sla_targets_pkey | btree | id | sim | sim |  |

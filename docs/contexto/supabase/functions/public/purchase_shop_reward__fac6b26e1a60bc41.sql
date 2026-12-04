@@ -1,5 +1,5 @@
-CREATE OR REPLACE FUNCTION public.purchase_shop_reward(p_reward_id uuid, p_quantity integer DEFAULT 1)
- RETURNS TABLE(purchase_id uuid, total_coins integer, unit_price integer, coins_restantes integer, promotion_id uuid)
+CREATE OR REPLACE FUNCTION public.purchase_shop_reward(p_reward_id uuid, p_quantity integer, p_request_id uuid DEFAULT NULL::uuid)
+ RETURNS TABLE(purchase_id uuid, total_coins integer, unit_price integer, coins_restantes integer, promotion_id uuid, already_processed boolean)
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
@@ -12,6 +12,7 @@ DECLARE
   v_total      integer;
   v_coins      integer;
   v_purchase   uuid;
+  v_ja         public.shop_purchases%ROWTYPE;
 BEGIN
   IF v_user_id IS NULL THEN
     RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000';
@@ -21,7 +22,28 @@ BEGIN
     RAISE EXCEPTION 'quantidade invalida' USING ERRCODE = '22023';
   END IF;
 
-  -- Trava a recompensa: duas compras simultâneas do último item serializam aqui.
+  -- Repeticao da mesma operacao: devolve o que ja aconteceu, sem cobrar de novo
+  -- e sem passar pelo preco/estoque (que podem ter mudado desde a 1a chamada).
+  IF p_request_id IS NOT NULL THEN
+    SELECT * INTO v_ja
+      FROM public.shop_purchases
+     WHERE user_id = v_user_id
+       AND request_id = p_request_id;
+
+    IF FOUND THEN
+      SELECT pr.coins INTO v_coins FROM public.profiles pr WHERE pr.id = v_user_id;
+      RETURN QUERY
+        SELECT v_ja.id,
+               v_ja.total_coins,
+               CASE WHEN v_ja.quantity > 0 THEN v_ja.total_coins / v_ja.quantity ELSE v_ja.total_coins END,
+               COALESCE(v_coins, 0),
+               NULL::uuid,
+               true;
+      RETURN;
+    END IF;
+  END IF;
+
+  -- Trava a recompensa: duas compras simultaneas do ultimo item serializam aqui.
   SELECT * INTO v_reward
     FROM public.shop_rewards
    WHERE id = p_reward_id
@@ -39,8 +61,6 @@ BEGIN
     RAISE EXCEPTION 'estoque insuficiente' USING ERRCODE = '22023';
   END IF;
 
-  -- Preço decidido no banco. A promoção relâmpago é lida aqui, não aceita do
-  -- cliente, e também é travada para o contador de resgates não furar o limite.
   v_unit := v_reward.price_coins;
 
   SELECT * INTO v_promo
@@ -64,7 +84,6 @@ BEGIN
 
   v_total := v_unit * p_quantity;
 
-  -- Debita com a mesma guarda do spend_coins: saldo suficiente e dono da conta.
   UPDATE public.profiles AS pr
      SET coins = pr.coins - v_total
    WHERE pr.id = v_user_id
@@ -82,8 +101,8 @@ BEGIN
      WHERE id = p_reward_id;
   END IF;
 
-  INSERT INTO public.shop_purchases (user_id, reward_id, quantity, total_coins)
-  VALUES (v_user_id, p_reward_id, p_quantity, v_total)
+  INSERT INTO public.shop_purchases (user_id, reward_id, quantity, total_coins, request_id)
+  VALUES (v_user_id, p_reward_id, p_quantity, v_total, p_request_id)
   RETURNING id INTO v_purchase;
 
   IF v_promo.id IS NOT NULL THEN
@@ -93,6 +112,6 @@ BEGIN
      WHERE id = v_promo.id;
   END IF;
 
-  RETURN QUERY SELECT v_purchase, v_total, v_unit, v_coins, v_promo.id;
+  RETURN QUERY SELECT v_purchase, v_total, v_unit, v_coins, v_promo.id, false;
 END;
 $function$

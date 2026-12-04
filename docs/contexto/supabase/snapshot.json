@@ -29310,6 +29310,19 @@
         "type": "uuid"
       },
       {
+        "comment": "Chave de idempotencia enviada por purchase_shop_reward: repetir a mesma chave devolve a compra original em vez de cobrar de novo.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "request_id",
+        "nullable": true,
+        "position": 22,
+        "schema": "public",
+        "table": "shop_purchases",
+        "type": "uuid"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -59302,7 +59315,7 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_reward_id uuid, p_quantity integer",
+        "args": "p_reward_id uuid, p_quantity integer, p_request_id uuid",
         "callers": {
           "code": [
             {
@@ -59316,20 +59329,24 @@
             {
               "file": "supabase/migrations/20261232040000_compra_da_loja_so_pelo_servidor.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": "Compra na loja numa transação só: trava a recompensa, calcula preço e promoção no servidor, debita coins, baixa estoque, registra a compra e incrementa o contador da promoção.",
+        "comment": "Compra da loja numa transacao so: preco/promocao/estoque/debito no servidor, registrada com request_id para repetir a mesma operacao sem cobrar duas vezes.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "61f61c3b38d56835",
+        "definition_sha": "74c8fcd7f0392c05",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -59338,7 +59355,7 @@
         "leakproof": false,
         "name": "purchase_shop_reward",
         "owner": "postgres",
-        "returns": "TABLE(purchase_id uuid, total_coins integer, unit_price integer, coins_restantes integer, promotion_id uuid)",
+        "returns": "TABLE(purchase_id uuid, total_coins integer, unit_price integer, coins_restantes integer, promotion_id uuid, already_processed boolean)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -75535,6 +75552,21 @@
       },
       {
         "columns": [
+          "user_id",
+          "request_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX shop_purchases_user_request_id_key ON public.shop_purchases USING btree (user_id, request_id) WHERE (request_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "shop_purchases_user_request_id_key",
+        "predicate": "(request_id IS NOT NULL)",
+        "schema": "public",
+        "table": "shop_purchases"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX shop_rewards_pkey ON public.shop_rewards USING btree (id)",
@@ -82396,6 +82428,12 @@
         "name": "ponto_decidido_no_servidor",
         "statements": null,
         "version": "20261232050000"
+      },
+      {
+        "name": "resgate_idempotente_da_loja",
+        "statements": 8,
+        "statements_sha": "b7ce1dd3cdab3803",
+        "version": "20261232060000"
       }
     ],
     "policies": [

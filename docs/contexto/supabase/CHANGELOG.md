@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-04 04:38 UTC
+
+- **colunas** adicionado (1): `public.shop_purchases.request_id`
+- **functions** adicionado (1): `public.purchase_shop_reward(p_reward_id uuid, p_quantity integer, p_request_id uuid)`
+- **functions** removido (1): `public.purchase_shop_reward(p_reward_id uuid, p_quantity integer)`
+- **indexes** adicionado (1): `public.shop_purchases_user_request_id_key`
+- **migrations** adicionado (1): `20261232060000_resgate_idempotente_da_loja`
+
 ## 2026-12-03 21:37 UTC
 
 - **functions** alterado (2): `public.attendance_check_in()`, `public.attendance_check_out()`
