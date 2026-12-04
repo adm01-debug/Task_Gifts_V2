@@ -1,5 +1,6 @@
 import { useState, useCallback, useMemo, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { formatNumber } from "@/lib/format";
  import { Coins, Package, Star, Target, ShoppingBag, History, Sparkles, ShoppingCart, LayoutGrid, List, Search, Filter, AlertTriangle } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useUrlState } from "@/hooks/useUrlState";
@@ -234,7 +235,7 @@ export default function Shop() {
                   <p className="text-[10px] md:text-xs font-black uppercase tracking-[0.4em] text-amber-500/80 mb-2">Seu Tesouro Acumulado</p>
                   <div className="flex items-baseline gap-2">
                     <h2 className="text-5xl md:text-7xl font-black italic tracking-tighter text-white drop-shadow-2xl">
-                      {userCoins.toLocaleString()}
+                      {formatNumber(userCoins)}
                     </h2>
                     <span className="text-lg md:text-2xl font-black text-amber-500 uppercase tracking-tighter italic">Moedas</span>
                   </div>
@@ -443,9 +444,9 @@ export default function Shop() {
                         <Coins className="w-4 h-4 text-amber-500" />
                         <span className="text-xl font-black italic tracking-tighter text-white">
                           {selectedPromotion && selectedPromotion.discount_coins == null && selectedPromotion.discount_percent != null && (
-                            <span className="text-sm text-zinc-500 line-through mr-2">{selectedReward.price_coins.toLocaleString()}</span>
+                            <span className="text-sm text-zinc-500 line-through mr-2">{formatNumber(selectedReward.price_coins)}</span>
                           )}
-                          {selectedPrice.toLocaleString()}
+                          {formatNumber(selectedPrice)}
                         </span>
                       </div>
                     </div>
@@ -454,7 +455,7 @@ export default function Shop() {
                       <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Saldo Remanescente</span>
                       <div className="flex items-center gap-2">
                         <Coins className="w-4 h-4 text-zinc-600" />
-                        <span className={cn("text-xl font-black italic tracking-tighter", saldoInsuficiente ? "text-red-400" : "text-zinc-400")}>{(userCoins - selectedPrice).toLocaleString()}</span>
+                        <span className={cn("text-xl font-black italic tracking-tighter", saldoInsuficiente ? "text-red-400" : "text-zinc-400")}>{formatNumber(userCoins - selectedPrice)}</span>
                       </div>
                     </div>
                   </div>

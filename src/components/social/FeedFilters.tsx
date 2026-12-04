@@ -6,6 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
+import { formatDate } from "@/lib/format";
 
 export type ActivityType = "all" | "xp_gained" | "level_up" | "quest_completed" | "kudos_given" | "kudos_received" | "achievement_unlocked" | "streak_updated";
 export type PeriodType = "today" | "week" | "month" | "all" | "custom";
@@ -82,8 +83,8 @@ export function FeedFilters({ activityType, setActivityType, period, setPeriod, 
                   <Calendar className="w-4 h-4" />
                   {customDateRange.from
                     ? customDateRange.to
-                      ? `${customDateRange.from.toLocaleDateString()} - ${customDateRange.to.toLocaleDateString()}`
-                      : customDateRange.from.toLocaleDateString()
+                      ? `${formatDate(customDateRange.from)} - ${formatDate(customDateRange.to)}`
+                      : formatDate(customDateRange.from)
                     : "Selecionar datas"}
                 </Button>
               </PopoverTrigger>

@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { profilesService } from "@/services/profilesService";
 import { levelProgress } from "@/lib/levels";
+import { formatNumber } from "@/lib/format";
 
 /**
  * Perfil de outra pessoa, aberto pela busca global (`/profile?user=<id>`).
@@ -60,7 +61,7 @@ export function PerfilDeOutraPessoa({ userId }: { userId: string }) {
         <div className="flex-1 text-center md:text-left">
           <h2 className="text-2xl font-bold">{perfil.display_name || "Jogador"}</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Nível {perfil.level ?? 1} · {perfil.xp?.toLocaleString() ?? 0} XP
+            Nível {perfil.level ?? 1} · {formatNumber(perfil.xp ?? 0)} XP
           </p>
           <div className="mt-3 h-3 overflow-hidden rounded-full bg-muted">
             <div

@@ -16,6 +16,7 @@ import {
 } from "@/hooks/useAvatar";
 import { AvatarCategory, AvatarItemWithOwnership, AvatarRarity } from "@/services/avatarService";
 import { cn } from "@/lib/utils";
+import { formatNumber } from "@/lib/format";
 
 interface AvatarCustomizerProps {
   userId: string;
@@ -181,7 +182,7 @@ export function AvatarCustomizer({
 
             <div className="flex items-center gap-2 mt-2 text-sm">
               <Coins className="w-4 h-4 text-gold" />
-              <span className="font-semibold">{userCoins.toLocaleString()}</span>
+              <span className="font-semibold">{formatNumber(userCoins)}</span>
             </div>
           </div>
 

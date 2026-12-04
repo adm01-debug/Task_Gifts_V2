@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Trophy, Star, Zap, Flame, Award, Target } from "lucide-react";
+import { formatNumber } from "@/lib/format";
 
 const meta: Meta = {
   title: "Gamification/XP & Rewards",
@@ -25,7 +26,7 @@ const XPProgressBar = ({ current, max, level }: { current: number; max: number; 
   <div className="w-80 space-y-2">
     <div className="flex items-center justify-between">
       <span className="text-sm font-medium text-muted-foreground">Nível {level}</span>
-      <span className="text-sm font-bold text-xp">{current.toLocaleString()} / {max.toLocaleString()} XP</span>
+      <span className="text-sm font-bold text-xp">{formatNumber(current)} / {formatNumber(max)} XP</span>
     </div>
     <div className="relative h-4 rounded-full bg-muted overflow-hidden">
       <div 
@@ -34,7 +35,7 @@ const XPProgressBar = ({ current, max, level }: { current: number; max: number; 
       />
     </div>
     <p className="text-xs text-muted-foreground text-center">
-      Faltam {(max - current).toLocaleString()} XP para o próximo nível
+      Faltam {formatNumber(max - current)} XP para o próximo nível
     </p>
   </div>
 );
@@ -56,7 +57,7 @@ const CoinDisplay = ({ amount, change }: { amount: number; change?: number }) =>
       <span className="text-white font-bold text-sm">$</span>
     </div>
     <div>
-      <span className="font-bold text-coins text-lg">{amount.toLocaleString()}</span>
+      <span className="font-bold text-coins text-lg">{formatNumber(amount)}</span>
       {change && (
         <span className={`ml-2 text-sm ${change > 0 ? 'text-success' : 'text-destructive'}`}>
           {change > 0 ? '+' : ''}{change}

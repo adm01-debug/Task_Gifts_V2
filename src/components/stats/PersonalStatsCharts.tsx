@@ -7,6 +7,7 @@ import {
   ResponsiveContainer, PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, LineChart, Line,
 } from "recharts";
 import { Trophy, Target, Calendar, Award } from "lucide-react";
+import { formatNumber } from "@/lib/format";
 
 interface RarityDataItem {
   name: string;
@@ -130,7 +131,7 @@ export function PersonalStatsCharts({ rarityData, difficultyData, achievementHis
                 <div className="text-center p-4 rounded-lg bg-muted/50"><div className="text-3xl font-bold text-primary">{questStats.total}</div><div className="text-sm text-muted-foreground">Total Atribuídas</div></div>
                 <div className="text-center p-4 rounded-lg bg-green-500/10"><div className="text-3xl font-bold text-green-500">{questStats.completed}</div><div className="text-sm text-muted-foreground">Completadas</div></div>
                 <div className="text-center p-4 rounded-lg bg-yellow-500/10"><div className="text-3xl font-bold text-yellow-500">{questStats.inProgress}</div><div className="text-sm text-muted-foreground">Em Progresso</div></div>
-                <div className="text-center p-4 rounded-lg bg-purple-500/10"><div className="text-3xl font-bold text-purple-500">{questStats.totalXpFromQuests.toLocaleString()}</div><div className="text-sm text-muted-foreground">XP de Quests</div></div>
+                <div className="text-center p-4 rounded-lg bg-purple-500/10"><div className="text-3xl font-bold text-purple-500">{formatNumber(questStats.totalXpFromQuests)}</div><div className="text-sm text-muted-foreground">XP de Quests</div></div>
               </div>
             </CardContent>
           </Card>

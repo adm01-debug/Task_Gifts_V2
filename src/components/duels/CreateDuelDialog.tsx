@@ -4,6 +4,7 @@ import { Clock, Check, Swords } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { usePotentialOpponents, useCreateDuel } from "@/hooks/useDuels";
+import { formatNumber } from "@/lib/format";
 
 interface CreateDuelDialogProps {
   userId: string;
@@ -53,7 +54,7 @@ export const CreateDuelDialog = forwardRef<HTMLDivElement, CreateDuelDialogProps
                 <div className="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-secondary flex items-center justify-center text-sm font-bold">{opp.display_name?.charAt(0).toUpperCase() || "?"}</div>
                 <div className="flex-1 min-w-0">
                   <p className="font-medium truncate">{opp.display_name || "Jogador"}</p>
-                  <p className="text-xs text-muted-foreground">Nível {opp.level} • {opp.xp.toLocaleString()} XP</p>
+                  <p className="text-xs text-muted-foreground">Nível {opp.level} • {formatNumber(opp.xp)} XP</p>
                 </div>
                 {selectedOpponent === opp.id && <Check className="w-5 h-5 text-primary" />}
               </motion.button>

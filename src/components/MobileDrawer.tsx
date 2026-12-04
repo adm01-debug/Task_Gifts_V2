@@ -8,6 +8,7 @@ import { prefetchRoute } from "@/lib/routeChunks";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { AICoachDialog } from "@/components/AICoachDialog";
 import { GlobalSearch } from "@/components/GlobalSearch";
+import { formatNumber } from "@/lib/format";
  import { useCurrentProfile } from "@/hooks/useProfiles";
  import { useAuth } from "@/hooks/useAuth";
 import {
@@ -153,7 +154,7 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
             <div className="flex justify-between text-sm">
               <span className="text-muted-foreground">XP até Nível {level + 1}</span>
               <span className="text-success font-semibold">
-                {xpInCurrentLevel.toLocaleString()} / {xpNeededForNext.toLocaleString()}
+                {formatNumber(xpInCurrentLevel)} / {formatNumber(xpNeededForNext)}
               </span>
             </div>
             <div className="h-3 rounded-full bg-muted overflow-hidden">
@@ -219,14 +220,14 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
                 <Zap className="w-4 h-4 text-success" />
                 <span className="text-sm text-muted-foreground">XP Total</span>
               </div>
-              <p className="text-xl font-bold text-success">{xp.toLocaleString()}</p>
+              <p className="text-xl font-bold text-success">{formatNumber(xp)}</p>
             </div>
             <div className="bg-muted/50 rounded-xl p-3 text-center">
               <div className="flex items-center justify-center gap-2 mb-1">
                 <Medal className="w-4 h-4 text-warning coin-shine" />
                 <span className="text-sm text-muted-foreground">Coins</span>
               </div>
-              <p className="text-xl font-bold text-warning">{coins.toLocaleString()}</p>
+              <p className="text-xl font-bold text-warning">{formatNumber(coins)}</p>
             </div>
           </div>
         </div>

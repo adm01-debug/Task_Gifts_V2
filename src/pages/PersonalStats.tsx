@@ -5,6 +5,7 @@ import { useCurrentProfile } from "@/hooks/useProfiles";
 import { useUserAchievements } from "@/hooks/useAchievements";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { formatNumber } from "@/lib/format";
  import { AppSidebar } from "@/components/AppSidebar";
 import { PageShell } from "@/components/navigation";
 import { MobilePageLayout } from "@/components/mobile";
@@ -93,12 +94,12 @@ export default function PersonalStats() {
   const rarityData = Object.entries(achievementsByRarity).map(([rarity, count]) => ({ name: rarity.charAt(0).toUpperCase() + rarity.slice(1), value: count, color: RARITY_COLORS[rarity as keyof typeof RARITY_COLORS] }));
   const difficultyData = questStats ? Object.entries(questStats.byDifficulty).map(([diff, count]) => ({ name: diff.charAt(0).toUpperCase() + diff.slice(1), value: count, color: DIFFICULTY_COLORS[diff as keyof typeof DIFFICULTY_COLORS] })) : [];
   const stats = [
-    { label: "XP Total", value: profile?.xp?.toLocaleString() || "0", icon: Zap, color: "from-yellow-500 to-orange-500" },
+    { label: "XP Total", value: formatNumber(profile?.xp) || "0", icon: Zap, color: "from-yellow-500 to-orange-500" },
     { label: "Nível Atual", value: profile?.level || 1, icon: TrendingUp, color: "from-blue-500 to-cyan-500" },
     { label: "Conquistas", value: userAchievements?.length || 0, icon: Trophy, color: "from-purple-500 to-pink-500" },
     { label: "Quests Completas", value: questStats?.completed || 0, icon: Target, color: "from-green-500 to-emerald-500" },
     { label: "Melhor Streak", value: profile?.best_streak || 0, icon: Flame, color: "from-red-500 to-orange-500" },
-    { label: "Moedas", value: profile?.coins?.toLocaleString() || "0", icon: Star, color: "from-amber-400 to-yellow-500" },
+    { label: "Moedas", value: formatNumber(profile?.coins) || "0", icon: Star, color: "from-amber-400 to-yellow-500" },
   ];
 
    const content = (

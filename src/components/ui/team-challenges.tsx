@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { formatNumber } from "@/lib/format";
 
 interface TeamMember {
   id: string;
@@ -168,7 +169,7 @@ export function TeamChallenges({
                     <div className="space-y-1">
                       <div className="flex items-center justify-between text-xs">
                         <span className="text-muted-foreground">
-                          {challenge.current.toLocaleString()} / {challenge.target.toLocaleString()} {challenge.unit}
+                          {formatNumber(challenge.current)} / {formatNumber(challenge.target)} {challenge.unit}
                         </span>
                         <span className={cn(
                           "font-medium",
@@ -269,7 +270,7 @@ export function TeamChallenges({
 
                               {/* Contribution */}
                               <span className="text-xs font-medium text-muted-foreground">
-                                {member.contribution.toLocaleString()} {challenge.unit}
+                                {formatNumber(member.contribution)} {challenge.unit}
                               </span>
                             </motion.div>
                           ))}

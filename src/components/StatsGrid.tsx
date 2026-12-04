@@ -15,6 +15,7 @@ import { MiniConfetti } from "@/components/effects/MiniConfetti";
 import { HelpTooltip, helpTexts } from "@/components/HelpTooltip";
 import { useFirstTimeIndicator } from "@/hooks/useFirstTimeIndicator";
 import { useSoundEffects } from "@/hooks/useSoundEffects";
+import { formatNumber } from "@/lib/format";
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -292,7 +293,7 @@ export const StatsGrid = () => {
      {
        icon: Zap,
        label: "Power XP",
-       value: profile?.xp?.toLocaleString() || "0",
+       value: formatNumber(profile?.xp) || "0",
        change: profile?.xp ? `Lvl ${profile.level}` : undefined,
        changeType: "positive" as const,
        color: "success" as const,

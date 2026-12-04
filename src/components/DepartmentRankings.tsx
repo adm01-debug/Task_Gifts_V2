@@ -16,6 +16,7 @@ import { useProfiles } from "@/hooks/useProfiles";
 import { useAllMissions } from "@/hooks/useMissions";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
+import { formatNumber } from "@/lib/format";
 
 interface RankingMetric {
   key: string;
@@ -26,7 +27,7 @@ interface RankingMetric {
 
 const departmentMetrics: Record<string, RankingMetric[]> = {
   comercial: [
-    { key: "sales_value", label: "Valor em Vendas", icon: "💰", format: (v) => `R$ ${v.toLocaleString()}` },
+    { key: "sales_value", label: "Valor em Vendas", icon: "💰", format: (v) => `R$ ${formatNumber(v)}` },
     { key: "orders_closed", label: "Pedidos Fechados", icon: "📦", format: (v) => `${v} pedidos` },
     { key: "conversion_rate", label: "Taxa Conversão", icon: "📈", format: (v) => `${v}%` },
     { key: "response_time", label: "Tempo Resposta", icon: "⚡", format: (v) => `${v}min` },
@@ -130,7 +131,7 @@ function RankingCard({
               <div className="flex items-center gap-3 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1">
                   <Star className="h-3 w-3 text-amber-400" />
-                  {user.xp.toLocaleString()} XP
+                  {formatNumber(user.xp)} XP
                 </span>
                 <span className="flex items-center gap-1">
                   <Trophy className="h-3 w-3 text-primary" />

@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { formatNumber } from "@/lib/format";
  import { Input } from "@/components/ui/input";
  import { useState, useMemo } from "react";
 import { useUserPurchases } from "@/hooks/useShop";
@@ -146,7 +147,7 @@ export function PurchaseHistory() {
                            <p className="text-[8px] font-black text-zinc-500 uppercase tracking-widest">INVESTIMENTO</p>
                            <div className="flex items-center gap-2 text-amber-500">
                              <Coins className="w-4 h-4 fill-amber-500/20" />
-                             <span className="text-xl font-black italic tracking-tighter">{purchase.total_coins.toLocaleString()}</span>
+                             <span className="text-xl font-black italic tracking-tighter">{formatNumber(purchase.total_coins)}</span>
                            </div>
                          </div>
  
