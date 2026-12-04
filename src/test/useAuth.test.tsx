@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderHook, waitFor, act } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 /**
  * useAuth decide se o app mostra o conteúdo ou o spinner, e nunca teve teste.
@@ -31,8 +32,14 @@ const sessaoFalsa = { access_token: "t", user: { id: "u1", email: "pessoa@empres
 let aoMudarAuth: ((evento: string, sessao: unknown) => void) | null = null;
 
 function montar() {
+  // useAuth limpa o cache na troca de conta, logo precisa do provider.
+  const queryClient = new QueryClient();
   return renderHook(() => useAuth(), {
-    wrapper: ({ children }: { children: ReactNode }) => <AuthProvider>{children}</AuthProvider>,
+    wrapper: ({ children }: { children: ReactNode }) => (
+      <QueryClientProvider client={queryClient}>
+        <AuthProvider>{children}</AuthProvider>
+      </QueryClientProvider>
+    ),
   });
 }
 
