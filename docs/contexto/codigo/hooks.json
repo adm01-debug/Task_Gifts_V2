@@ -2384,7 +2384,7 @@
    "hooks_exportados": [
     "useKeyboardShortcuts"
    ],
-   "linhas": 145,
+   "linhas": 150,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2393,6 +2393,7 @@
     "useCallback",
     "useEffect",
     "useNavigate",
+    "useSmartBack",
     "useState"
    ],
    "canais_realtime": [],
@@ -2400,7 +2401,7 @@
    "usado_por_arquivos": [
     "src/components/KeyboardShortcutsHelp.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useKudos.ts",
@@ -2726,12 +2727,13 @@
     "useNavigationType"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/mobile/MobilePageLayout.tsx",
     "src/components/navigation/DesktopBackButton.tsx",
     "src/components/navigation/MobileBackButton.tsx",
+    "src/hooks/useKeyboardShortcuts.ts",
     "src/hooks/useSwipeNavigation.ts",
     "src/pages/NotFound.tsx"
    ],

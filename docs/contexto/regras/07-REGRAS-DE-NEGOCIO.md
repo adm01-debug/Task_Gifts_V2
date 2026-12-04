@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8142bf85ed` · branch `main` · 2026-12-04 08:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0241bd7197` · branch `main` · 2026-12-04 08:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3212,8 +3212,8 @@ _nenhum item encontrado_
 | `else { navegacaoTimer.current = window.setTimeout(() => setSaveSuccess(false), 1500); }` | `src/pages/QuestBuilder.tsx` |
 | `const days = eachDayOfInterval({ start: subDays(now, 6), end: now });` | `src/pages/RealTimeAnalytics.tsx` |
 | `const hours = eachHourOfInterval({ start: subDays(now, 1), end: now });` | `src/pages/RealTimeAnalytics.tsx` |
-| `setTimeout(() => navigate("/auth"), 3000);` | `src/pages/ResetPassword.tsx` |
-| `setTimeout(async () => { await supabase.auth.signOut(); navigate("/auth"); }, 3000);` | `src/pages/ResetPassword.tsx` |
+| `setTimeout(() => navigate(loginComDestino), 3000);` | `src/pages/ResetPassword.tsx` |
+| `setTimeout(async () => { await supabase.auth.signOut(); navigate(loginComDestino); }, 3000);` | `src/pages/ResetPassword.tsx` |
 | `staleTime: 5 * 60 * 1000,` | `src/pages/SecurityDigests.tsx` |
 | `const t = setTimeout(() => setHighlighted(null), 2500);` | `src/pages/SecurityRunbook.tsx` |
 | `staleTime: 10 * 60 * 1000,` | `src/pages/SecurityRunbook.tsx` |
@@ -3669,7 +3669,7 @@ _nenhum item encontrado_
 | Seu navegador não suporta notificações | `src/hooks/usePushNotifications.ts` |
 | Falha no enrollment | `src/hooks/useSalesCampaigns.ts` |
 | Erro ao coletar recompensa | `src/hooks/useSeasonalEvents.ts` |
-| … +242 linhas — lista completa em `context.json` | |
+| … +243 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3740,7 +3740,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2474 testes em 219 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2496 testes em 224 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3872,6 +3872,7 @@ _nenhum item encontrado_
 | `src/test/predictionOracle.simulation.test.ts` | 7 | ranking Oráculo — simulação massiva · preserva invariantes de pontuação, ordenação e elegibilidade · é indiferente à ordem de chegada dos aportes · não recompensa quem apenas copia o consenso … |
 | `src/test/scratchCardOdds.simulation.test.ts` | 7 | Raspadinha — grade semeada · soma 100% de probabilidade e não tem prêmio inalcançável · não produz problemas bloqueantes de configuração · mapeia todos os rolls possíveis para um prêmio válido e contíguo … |
 | `src/test/shopPurchaseRpc.test.ts` | 7 | compra da loja · usa a RPC transacional e manda só recompensa e quantidade · sem a RPC no banco, a compra falha em vez de cair no caminho inseguro · erro de negócio da RPC vira mensagem em português … |
+| `src/test/trailModuloNaUrl.test.tsx` | 7 | modulo ativo na URL da trilha · abre o viewer direto quando a URL traz ?modulo= · sem ?modulo= a pagina abre sem viewer · clicar no modulo abre e coloca ?modulo= na URL … |
 | `src/test/useAuth.test.tsx` | 7 | useAuth · sem sessão: user nulo e loading termina · com sessão: expõe user e session · getSession falhando NÃO deixa o app preso no spinner … |
 | `src/test/useUnsavedChanges.test.tsx` | 7 | useUnsavedChanges · bloqueia beforeunload quando ha alteracoes nao salvas · nao bloqueia beforeunload quando o formulario esta limpo · remove o listener ao desmontar … |
 | `src/tests/unit/shop.test.ts` | 7 | shopService · purchaseReward · registra a compra no servidor e não debita moedas pelo cliente · reconhece a repeticao da operacao e nao repete auditoria nem notificacao … |
@@ -3922,7 +3923,9 @@ _nenhum item encontrado_
 | `src/tests/unit/twoFactor.test.ts` | 5 | twoFactorService.verifyToken · libera o login quando a conta nao tem 2FA (padrao liberar) · nega a reautenticacao quando a conta nao tem 2FA · nega quando a leitura da configuracao falha … |
 | `src/tests/unit/weeklyChallenge.test.tsx` | 5 | useWeeklyChallenge - notificacao do desafio · inclui o id do desafio no payload das notificacoes · mantem o desafio quando o aviso ao oponente e recusado pela RLS · gera payloads distintos em desafios de semanas diferentes (nao colide no indice unico) … |
 | `src/components/shop/__tests__/ProductGridLoading.test.tsx` | 4 | Shop Skeleton and Loading State · should display skeletons while rewards are loading · should transition from skeletons to content smoothly · should maintain layout stability during search/filtering loading |
+| `src/test/atalhosVoltar.test.tsx` | 4 | Atalhos de teclado (etapa 27) · G seguido de B volta uma vez (history back) e a ajuda nao mente sobre o Esc · Esc sem painel aberto nao navega · Esc fecha a ajuda quando ela esta aberta |
 | `src/test/demographicValuesPanel.test.tsx` | 4 | DemographicValuesPanel · esconde o valor restrito do gestor e mostra o liberado · mostra o valor restrito para o administrador · trata a resposta sem metadado como uso interno e a mantem na lista |
+| `src/test/destinoRedefinirSenha.test.tsx` | 4 | Destino depois da redefinição de senha (etapa 31) · helper aceita só destino interno e descarta URL externa · o destino guardado pelo Google mantém a query do deep link · link inválido oferece  |
 | `src/test/edgeAvailability.test.ts` | 4 | isFunctionDeployed — allowlist compilada · allowlist vazia bloqueia todas as funções (kill switch documentado) · passkey-auth é reconhecida mesmo quando a env do Vercel não a lista · função fora da lista continua bloqueada |
 | `src/test/lojaResgateIdempotente.test.tsx` | 4 | resgate da loja · manda uma chave de operacao junto com a recompensa · recarregar a pagina e tentar de novo reusa a mesma chave · depois do sucesso a proxima compra usa outra chave |
 | `src/test/missionClaimRpc.test.ts` | 4 | resgate de recompensa de missão · usa a RPC quando existe e não faz UPDATE pelo cliente · recusa o segundo resgate com mensagem clara, sem cair no caminho antigo · cai no caminho antigo enquanto a função não existe no banco |
@@ -3933,6 +3936,7 @@ _nenhum item encontrado_
 | `src/test/reducedMotion.test.ts` | 4 | preferência de menos movimento · o app inteiro está sob MotionConfig reducedMotion=\ · o CSS continua cobrindo animação declarativa · a barra inferior mobile é montada num lugar só |
 | `src/test/restauracaoRolagem.test.tsx` | 4 | restauracao de rolagem · abre no topo quando a navegacao e nova (PUSH) · salva a posicao de cada entrada do historico · ao Voltar (POP) restaura a posicao salva daquela entrada |
 | `src/test/surveyNotificationPreferences.test.tsx` | 4 | SurveyNotificationPreferences · mostra in-app e push dos dois lembretes, ligados por padrao · hidrata o que ja esta salvo sem alterar o outro lembrete · desligar um canal grava so aquele tipo e preserva os demais modulos |
+| `src/test/transicaoPagina.test.tsx` | 4 | Transição de página (etapa 26) · uma única animação por rota: o PageShell não monta uma segunda transição · anuncia a nova rota na região viva e mantém uma transição só · respeita prefers-reduced-motion (sem deslocamento) |
 | `src/test/useDemographicValuesCache.test.tsx` | 4 | useAllDemographicValues · guarda o resultado na chave do usuario logado · nao reaproveita o cache do admin quando outra conta entra · sem sessao nao consulta o painel |
 | `src/test/validationLibraryContracts.test.ts` | 4 | migração de validação preserva mensagens e resultados · mantém mensagem obrigatória em entrada ausente · validateData retorna mensagens Zod 4 sem lançar exceção · XLSX preserva fórmulas/rich text e rejeita erros/booleanos como crédito |
 | `src/tests/unit/access.test.tsx` | 4 | ProtectedRoute · should redirect to login if not authenticated · should show content if authenticated and no RBAC check needed · should show access denied if RBAC check fails |
@@ -3942,6 +3946,7 @@ _nenhum item encontrado_
 | `src/tests/unit/device.test.ts` | 4 | useDeviceDetection · generateFingerprint · should generate a consistent fingerprint string · should correctly identify browser and OS from user agent |
 | `tests/auth-flow.spec.ts` | 4 | Autenticação e Proteção de Rotas 10/10 · redirecionamento de não autenticado para /auth · página /auth exibe formulário de login · acesso à página de recuperar senha |
 | `src/components/shop/__tests__/RewardCardImage.test.tsx` | 3 | RewardCard imagem do premio · mostra a foto quando o premio tem image_url · cai no icone da categoria quando nao ha image_url |
+| `src/test/eventoSazonalRedirect.test.tsx` | 3 | Detalhe de evento sazonal (etapa 28) · sem sessão redireciona para /auth lembrando o evento (replace) · evento inexistente oferece Voltar seguro para Conquistas |
 | `src/test/kudosRealtime.test.ts` | 3 | assinatura de kudos compartilhada · duas montagens usam UM canal só e o toast dispara uma vez · usuários diferentes têm canais diferentes |
 | `src/test/mobileBottomNavHistorico.test.tsx` | 3 | MobileBottomNav - trocar de aba nao empilha historico · quatro abas seguidas e um Voltar terminam no Dashboard · tocar na aba atual nao navega de novo |
 | `src/test/mobilePageLayoutVolta.test.tsx` | 3 | MobilePageLayout - Voltar respeita a origem · volta para a tela anterior (Perfil), nao para o Dashboard · sem historico interno cai no backPath |
@@ -4255,6 +4260,7 @@ _nenhum item encontrado_
 | Isolado do bloco de mercados: uma falha no ranking não pode | `src/pages/PredictionMarketsPage.tsx` |
 | ").eq("user_id", user?.id as string).order("created_at", { ascending: false }).limit(5); | `src/pages/SecurityDashboard.tsx` |
 | apenas fallback caso o tipo ainda não esteja cadastrado em sla_targets. | `src/pages/SecurityRunbook.tsx` |
+| tambem fecha; aqui o botao Fechar apenas remove o parametro. */ | `src/pages/TrailDetail.tsx` |
 | o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhookSubscriptionDetail.tsx` |
 | o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhookSubscriptionDetail.tsx` |
 | replace: o formulario de criacao nao deve voltar com o Voltar. | `src/pages/WebhookSubscriptionNew.tsx` |
@@ -4319,5 +4325,4 @@ _nenhum item encontrado_
 | resultado é marcado como não confiável e a decisão de segurança deve | `supabase/functions/_shared/clientIp.ts` |
 | * true somente quando veio de um header sobrescrito pelo proxy. */ | `supabase/functions/_shared/clientIp.ts` |
 | * Cadeia bruta, apenas para auditoria/diagnóstico — nunca para decisão. */ | `supabase/functions/_shared/clientIp.ts` |
-| TTL 0 = expira em menos de um segundo; anunciar a janela inteira faria a | `supabase/functions/_shared/rate-limit.ts` |
-| … +44 linhas — lista completa em `context.json` | |
+| … +45 linhas — lista completa em `context.json` | |

@@ -3303,11 +3303,12 @@
    "exports": [
     "CHAVE_DESTINO_POS_LOGIN",
     "caminhoInternoSeguro",
+    "destinoAposRedefinirSenha",
     "destinoPosLogin",
     "destinoSeguro"
    ],
    "export_default": null,
-   "linhas": 75,
+   "linhas": 83,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3316,12 +3317,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

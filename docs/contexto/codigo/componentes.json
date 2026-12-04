@@ -4019,7 +4019,7 @@
     "DesktopBackButton"
    ],
    "export_default": null,
-   "linhas": 68,
+   "linhas": 69,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
@@ -4073,7 +4073,7 @@
     "PageShell"
    ],
    "export_default": null,
-   "linhas": 134,
+   "linhas": 125,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
@@ -4090,12 +4090,14 @@
     "PageTransition"
    ],
    "export_default": null,
-   "linhas": 88,
+   "linhas": 94,
    "dominio": "components/navigation",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useReducedMotion"
+   ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -7792,7 +7794,7 @@
     "Auth"
    ],
    "export_default": "Auth",
-   "linhas": 359,
+   "linhas": 360,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8874,7 +8876,7 @@
     "ResetPassword"
    ],
    "export_default": "ResetPassword",
-   "linhas": 372,
+   "linhas": 379,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth"
@@ -8960,7 +8962,7 @@
     "SeasonalEventDetail"
    ],
    "export_default": "SeasonalEventDetail",
-   "linhas": 341,
+   "linhas": 344,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9167,7 +9169,7 @@
     "TrailDetail"
    ],
    "export_default": "TrailDetail",
-   "linhas": 556,
+   "linhas": 610,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

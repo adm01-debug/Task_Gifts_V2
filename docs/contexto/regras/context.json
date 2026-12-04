@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8142bf85edf3615628bab08b34c0a1a40833c1c0",
+  "sha": "0241bd71972c9f241d95835d0b0c7229c720fd62",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 08:00 UTC",
-  "files_total": 1741,
-  "code_files": 1625,
-  "code_lines": 294918
+  "generated_at": "2026-12-04 08:41 UTC",
+  "files_total": 1746,
+  "code_files": 1630,
+  "code_lines": 295420
  },
  "version": "1.3.2",
- "facts_hash": "f88d242074a92404",
+ "facts_hash": "f5ce484f253dc1a2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,7 +202,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 635,
-   ".tsx": 616,
+   ".tsx": 621,
    ".sql": 340,
    ".mjs": 25,
    ".py": 5,
@@ -50316,18 +50316,6 @@
    },
    {
     "path": "",
-    "file": "src/pages/ResetPassword.tsx",
-    "component": "ResetPassword",
-    "tables_transitive": [
-     "new_device_alerts",
-     "user_devices"
-    ],
-    "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 23
-   },
-   {
-    "path": "",
     "file": "src/pages/Runbook.tsx",
     "component": "Runbook",
     "tables_transitive": [],
@@ -50440,33 +50428,6 @@
      "reveal_scratch_card"
     ],
     "deps_count": 40
-   },
-   {
-    "path": "",
-    "file": "src/pages/SeasonalEventDetail.tsx",
-    "component": "SeasonalEventDetail",
-    "tables_transitive": [
-     "audit_logs",
-     "new_device_alerts",
-     "notifications",
-     "profiles",
-     "profiles_public",
-     "seasonal_challenges",
-     "seasonal_events",
-     "user_devices",
-     "user_seasonal_progress"
-    ],
-    "invokes_transitive": [],
-    "rpc_transitive": [
-     "add_coins",
-     "add_xp",
-     "claim_seasonal_reward",
-     "complete_quest_assignment",
-     "get_my_profile_private",
-     "increment_quests_completed",
-     "increment_streak"
-    ],
-    "deps_count": 27
    },
    {
     "path": "",
@@ -50773,6 +50734,33 @@
     "deps_count": 16
    },
    {
+    "path": "/eventos/:eventId",
+    "file": "src/pages/SeasonalEventDetail.tsx",
+    "component": "SeasonalEventDetail",
+    "tables_transitive": [
+     "audit_logs",
+     "new_device_alerts",
+     "notifications",
+     "profiles",
+     "profiles_public",
+     "seasonal_challenges",
+     "seasonal_events",
+     "user_devices",
+     "user_seasonal_progress"
+    ],
+    "invokes_transitive": [],
+    "rpc_transitive": [
+     "add_coins",
+     "add_xp",
+     "claim_seasonal_reward",
+     "complete_quest_assignment",
+     "get_my_profile_private",
+     "increment_quests_completed",
+     "increment_streak"
+    ],
+    "deps_count": 27
+   },
+   {
     "path": "/quest-builder",
     "file": "src/pages/QuestBuilder.tsx",
     "component": "QuestBuilder",
@@ -50810,6 +50798,18 @@
      "increment_streak"
     ],
     "deps_count": 59
+   },
+   {
+    "path": "/reset-password",
+    "file": "src/pages/ResetPassword.tsx",
+    "component": "ResetPassword",
+    "tables_transitive": [
+     "new_device_alerts",
+     "user_devices"
+    ],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 24
    },
    {
     "path": "/resgates, /x",
@@ -51532,6 +51532,13 @@
    },
    {
     "path": "/",
+    "component": "Sonda",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/atalhosVoltar.test.tsx"
+   },
+   {
+    "path": "/",
     "component": "Tela",
     "guard": "",
     "roles": [],
@@ -51550,6 +51557,13 @@
     "guard": "",
     "roles": [],
     "file": "src/test/restauracaoRolagem.test.tsx"
+   },
+   {
+    "path": "/",
+    "component": "Inicial",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/transicaoPagina.test.tsx"
    },
    {
     "path": "/${pick([",
@@ -51816,6 +51830,20 @@
     "file": "src/App.tsx"
    },
    {
+    "path": "/auth",
+    "component": "Destino",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/destinoRedefinirSenha.test.tsx"
+   },
+   {
+    "path": "/auth",
+    "component": "Destino",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/eventoSazonalRedirect.test.tsx"
+   },
+   {
     "path": "/ação",
     "component": "Acao",
     "guard": "",
@@ -51941,11 +51969,32 @@
     "file": "src/App.tsx"
    },
    {
+    "path": "/conquistas",
+    "component": "Destino",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/eventoSazonalRedirect.test.tsx"
+   },
+   {
+    "path": "/destino",
+    "component": "Sonda",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/atalhosVoltar.test.tsx"
+   },
+   {
     "path": "/destino",
     "component": "Destino",
     "guard": "",
     "roles": [],
     "file": "src/test/backLink.test.tsx"
+   },
+   {
+    "path": "/destino",
+    "component": "Inicial",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/transicaoPagina.test.tsx"
    },
    {
     "path": "/duelos",
@@ -51999,6 +52048,13 @@
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/App.tsx"
+   },
+   {
+    "path": "/eventos/:eventId",
+    "component": "SeasonalEventDetail",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/eventoSazonalRedirect.test.tsx"
    },
    {
     "path": "/executivo",
@@ -52187,6 +52243,13 @@
    },
    {
     "path": "/origem",
+    "component": "Pagina",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/atalhosVoltar.test.tsx"
+   },
+   {
+    "path": "/origem",
     "component": "Origem",
     "guard": "",
     "roles": [],
@@ -52331,6 +52394,13 @@
     "file": "src/App.tsx"
    },
    {
+    "path": "/reset-password",
+    "component": "ResetPassword",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/destinoRedefinirSenha.test.tsx"
+   },
+   {
     "path": "/resgates",
     "component": "NotFound",
     "guard": "",
@@ -52437,6 +52507,13 @@
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/App.tsx"
+   },
+   {
+    "path": "/trails/:id",
+    "component": "",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/trailModuloNaUrl.test.tsx"
    },
    {
     "path": "/verificar",
@@ -55302,7 +55379,7 @@
   {
    "module": "src/components",
    "files": 475,
-   "lines": 81898,
+   "lines": 81896,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55539,7 +55616,7 @@
   {
    "module": "src/hooks",
    "files": 133,
-   "lines": 15335,
+   "lines": 15340,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -55747,7 +55824,7 @@
   {
    "module": "src/lib",
    "files": 116,
-   "lines": 22957,
+   "lines": 22965,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -55904,7 +55981,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25444,
+   "lines": 25509,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56465,8 +56542,8 @@
   },
   {
    "module": "src/test",
-   "files": 191,
-   "lines": 29204,
+   "files": 196,
+   "lines": 29630,
    "tables": [
     "kudos",
     "profiles"
@@ -56506,6 +56583,7 @@
    ],
    "file_list": [
     "src/test/appAriaPwa.test.ts",
+    "src/test/atalhosVoltar.test.tsx",
     "src/test/auction.simulation.test.ts",
     "src/test/auctionAdmin.simulation.test.ts",
     "src/test/auctionDelivery.simulation.test.ts",
@@ -56555,12 +56633,14 @@
     "src/test/demographicsService.test.ts",
     "src/test/departmentWar.simulation.test.ts",
     "src/test/departmentWarConfig.simulation.test.ts",
+    "src/test/destinoRedefinirSenha.test.tsx",
     "src/test/deviceLabel.simulation.test.ts",
     "src/test/diaLocal.test.ts",
     "src/test/edgeAvailability.test.ts",
     "src/test/edgeErrors.simulation.test.ts",
     "src/test/engagementDiagnostics.simulation.test.ts",
     "src/test/engagementInsights.simulation.test.ts",
+    "src/test/eventoSazonalRedirect.test.tsx",
     "src/test/exportReports.test.ts",
     "src/test/external-db-bridge.test.ts",
     "src/test/feedback360Flow.test.tsx",
@@ -56581,10 +56661,7 @@
     "src/test/invokeEdgeSafe.simulation.test.ts",
     "src/test/kudosRealtime.test.ts",
     "src/test/levels.test.ts",
-    "src/test/lightningQuiz.simulation.test.ts",
-    "src/test/loggingRedacao.test.ts",
-    "src/test/lojaResgateIdempotente.test.tsx",
-    "src/test/luckyWheelAudit.simulation.test.ts"
+    "src/test/lightningQuiz.simulation.test.ts"
    ]
   },
   {
@@ -65157,6 +65234,10 @@
     "msg": "Não foi possível registrar o placar."
    },
    {
+    "file": "src/pages/TrailDetail.tsx",
+    "msg": "Não foi possível abrir o módulo. Tente novamente."
+   },
+   {
     "file": "src/pages/WagerQuestionAdminPage.tsx",
     "msg": "Não há perguntas agendadas para exportar."
    },
@@ -66879,6 +66960,10 @@
    {
     "file": "src/pages/SecurityRunbook.tsx",
     "text": "apenas fallback caso o tipo ainda não esteja cadastrado em sla_targets."
+   },
+   {
+    "file": "src/pages/TrailDetail.tsx",
+    "text": "tambem fecha; aqui o botao Fechar apenas remove o parametro. */"
    },
    {
     "file": "src/pages/WebhookSubscriptionDetail.tsx",
@@ -87547,11 +87632,11 @@
    },
    {
     "file": "src/pages/ResetPassword.tsx",
-    "line": "setTimeout(() => navigate(\"/auth\"), 3000);"
+    "line": "setTimeout(() => navigate(loginComDestino), 3000);"
    },
    {
     "file": "src/pages/ResetPassword.tsx",
-    "line": "setTimeout(async () => { await supabase.auth.signOut(); navigate(\"/auth\"); }, 3000);"
+    "line": "setTimeout(async () => { await supabase.auth.signOut(); navigate(loginComDestino); }, 3000);"
    },
    {
     "file": "src/pages/SecurityDigests.tsx",
@@ -88920,6 +89005,22 @@
    {
     "file": "src/test/appAriaPwa.test.ts",
     "name": "NetworkStatusBar e PWAInstallPrompt não dependem mais de isMobile"
+   },
+   {
+    "file": "src/test/atalhosVoltar.test.tsx",
+    "name": "Atalhos de teclado (etapa 27)"
+   },
+   {
+    "file": "src/test/atalhosVoltar.test.tsx",
+    "name": "G seguido de B volta uma vez (history back) e a ajuda nao mente sobre o Esc"
+   },
+   {
+    "file": "src/test/atalhosVoltar.test.tsx",
+    "name": "Esc sem painel aberto nao navega"
+   },
+   {
+    "file": "src/test/atalhosVoltar.test.tsx",
+    "name": "Esc fecha a ajuda quando ela esta aberta"
    },
    {
     "file": "src/test/auction.simulation.test.ts",
@@ -91550,6 +91651,22 @@
     "name": "e deterministico: mesma entrada, mesmo parecer"
    },
    {
+    "file": "src/test/destinoRedefinirSenha.test.tsx",
+    "name": "Destino depois da redefinição de senha (etapa 31)"
+   },
+   {
+    "file": "src/test/destinoRedefinirSenha.test.tsx",
+    "name": "helper aceita só destino interno e descarta URL externa"
+   },
+   {
+    "file": "src/test/destinoRedefinirSenha.test.tsx",
+    "name": "o destino guardado pelo Google mantém a query do deep link"
+   },
+   {
+    "file": "src/test/destinoRedefinirSenha.test.tsx",
+    "name": "link inválido oferece "
+   },
+   {
     "file": "src/test/deviceLabel.simulation.test.ts",
     "name": "normalizeDeviceLabel"
    },
@@ -91968,6 +92085,18 @@
    {
     "file": "src/test/engagementInsights.simulation.test.ts",
     "name": "summarizeInsights tolera entrada inválida"
+   },
+   {
+    "file": "src/test/eventoSazonalRedirect.test.tsx",
+    "name": "Detalhe de evento sazonal (etapa 28)"
+   },
+   {
+    "file": "src/test/eventoSazonalRedirect.test.tsx",
+    "name": "sem sessão redireciona para /auth lembrando o evento (replace)"
+   },
+   {
+    "file": "src/test/eventoSazonalRedirect.test.tsx",
+    "name": "evento inexistente oferece Voltar seguro para Conquistas"
    },
    {
     "file": "src/test/exportReports.test.ts",
@@ -96644,6 +96773,50 @@
    {
     "file": "src/test/tradingCards.simulation.test.ts",
     "name": "é simétrico: inverter as pontas nunca muda o veredito de equilíbrio"
+   },
+   {
+    "file": "src/test/trailModuloNaUrl.test.tsx",
+    "name": "modulo ativo na URL da trilha"
+   },
+   {
+    "file": "src/test/trailModuloNaUrl.test.tsx",
+    "name": "abre o viewer direto quando a URL traz ?modulo="
+   },
+   {
+    "file": "src/test/trailModuloNaUrl.test.tsx",
+    "name": "sem ?modulo= a pagina abre sem viewer"
+   },
+   {
+    "file": "src/test/trailModuloNaUrl.test.tsx",
+    "name": "clicar no modulo abre e coloca ?modulo= na URL"
+   },
+   {
+    "file": "src/test/trailModuloNaUrl.test.tsx",
+    "name": "modulo bloqueado nao abre o viewer"
+   },
+   {
+    "file": "src/test/trailModuloNaUrl.test.tsx",
+    "name": "fechar o viewer remove ?modulo= da URL"
+   },
+   {
+    "file": "src/test/trailModuloNaUrl.test.tsx",
+    "name": "falha ao iniciar o modulo nao abre o viewer"
+   },
+   {
+    "file": "src/test/transicaoPagina.test.tsx",
+    "name": "Transição de página (etapa 26)"
+   },
+   {
+    "file": "src/test/transicaoPagina.test.tsx",
+    "name": "uma única animação por rota: o PageShell não monta uma segunda transição"
+   },
+   {
+    "file": "src/test/transicaoPagina.test.tsx",
+    "name": "anuncia a nova rota na região viva e mantém uma transição só"
+   },
+   {
+    "file": "src/test/transicaoPagina.test.tsx",
+    "name": "respeita prefers-reduced-motion (sem deslocamento)"
    },
    {
     "file": "src/test/trocaConta.test.tsx",
@@ -138166,7 +138339,7 @@
   },
   "src/components/navigation/DesktopBackButton.tsx": {
    "path": "src/components/navigation/DesktopBackButton.tsx",
-   "lines": 68,
+   "lines": 69,
    "exports": [
     "const DesktopBackButton"
    ]
@@ -138199,14 +138372,14 @@
   },
   "src/components/navigation/PageShell.tsx": {
    "path": "src/components/navigation/PageShell.tsx",
-   "lines": 134,
+   "lines": 125,
    "exports": [
     "const PageShell"
    ]
   },
   "src/components/navigation/PageTransition.tsx": {
    "path": "src/components/navigation/PageTransition.tsx",
-   "lines": 88,
+   "lines": 94,
    "exports": [
     "const PageTransition"
    ]
@@ -142439,7 +142612,7 @@
   },
   "src/hooks/useKeyboardShortcuts.ts": {
    "path": "src/hooks/useKeyboardShortcuts.ts",
-   "lines": 145,
+   "lines": 150,
    "exports": [
     "function useKeyboardShortcuts"
    ],
@@ -148332,12 +148505,13 @@
   },
   "src/lib/redirecionamentoSeguro.ts": {
    "path": "src/lib/redirecionamentoSeguro.ts",
-   "lines": 75,
+   "lines": 83,
    "exports": [
     "function caminhoInternoSeguro",
     "function destinoSeguro",
     "const CHAVE_DESTINO_POS_LOGIN",
-    "function destinoPosLogin"
+    "function destinoPosLogin",
+    "function destinoAposRedefinirSenha"
    ],
    "params": [
     {
@@ -149636,7 +149810,7 @@
   },
   "src/pages/Auth.tsx": {
    "path": "src/pages/Auth.tsx",
-   "lines": 359,
+   "lines": 360,
    "exports": [
     "default Auth"
    ],
@@ -151244,7 +151418,7 @@
   },
   "src/pages/ResetPassword.tsx": {
    "path": "src/pages/ResetPassword.tsx",
-   "lines": 372,
+   "lines": 379,
    "exports": [
     "function ResetPassword"
    ],
@@ -151252,8 +151426,7 @@
     "reset_password_with_token"
    ],
    "navigates": [
-    "/",
-    "/auth"
+    "/"
    ],
    "errors": [
     ";\nimport { Lock, CheckCircle2, Loader2, Eye, EyeOff, Shield, XCircle } from ",
@@ -151283,8 +151456,8 @@
     }
    ],
    "temporal": [
-    "setTimeout(() => navigate(\"/auth\"), 3000);",
-    "setTimeout(async () => { await supabase.auth.signOut(); navigate(\"/auth\"); }, 3000);"
+    "setTimeout(() => navigate(loginComDestino), 3000);",
+    "setTimeout(async () => { await supabase.auth.signOut(); navigate(loginComDestino); }, 3000);"
    ]
   },
   "src/pages/Runbook.tsx": {
@@ -151388,13 +151561,12 @@
   },
   "src/pages/SeasonalEventDetail.tsx": {
    "path": "src/pages/SeasonalEventDetail.tsx",
-   "lines": 341,
+   "lines": 344,
    "exports": [
     "function SeasonalEventDetail"
    ],
    "navigates": [
-    "/",
-    "/auth"
+    "/"
    ],
    "percents": [
     "transition={{ delay: index * 0.1 }}"
@@ -151653,9 +151825,15 @@
   },
   "src/pages/TrailDetail.tsx": {
    "path": "src/pages/TrailDetail.tsx",
-   "lines": 556,
+   "lines": 610,
    "exports": [
     "function TrailDetail"
+   ],
+   "errors": [
+    "Não foi possível abrir o módulo. Tente novamente."
+   ],
+   "rule_comments": [
+    "tambem fecha; aqui o botao Fechar apenas remove o parametro. */"
    ],
    "percents": [
     "transition={{ delay: index * 0.05 }}"
@@ -160316,6 +160494,37 @@
     "NetworkStatusBar e PWAInstallPrompt não dependem mais de isMobile"
    ]
   },
+  "src/test/atalhosVoltar.test.tsx": {
+   "path": "src/test/atalhosVoltar.test.tsx",
+   "lines": 69,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/",
+     "component": "Sonda",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/destino",
+     "component": "Sonda",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/origem",
+     "component": "Pagina",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "Atalhos de teclado (etapa 27)",
+    "G seguido de B volta uma vez (history back) e a ajuda nao mente sobre o Esc",
+    "Esc sem painel aberto nao navega",
+    "Esc fecha a ajuda quando ela esta aberta"
+   ]
+  },
   "src/test/auction.simulation.test.ts": {
    "path": "src/test/auction.simulation.test.ts",
    "lines": 155,
@@ -161439,6 +161648,34 @@
     "e deterministico: mesma entrada, mesmo parecer"
    ]
   },
+  "src/test/destinoRedefinirSenha.test.tsx": {
+   "path": "src/test/destinoRedefinirSenha.test.tsx",
+   "lines": 62,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/reset-password",
+     "component": "ResetPassword",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/auth",
+     "component": "Destino",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "temporal": [
+    "const voltar = await screen.findByRole(\"link\", { name: /Voltar ao login/ }, { timeout: 5000 });"
+   ],
+   "tests": [
+    "Destino depois da redefinição de senha (etapa 31)",
+    "helper aceita só destino interno e descarta URL externa",
+    "o destino guardado pelo Google mantém a query do deep link",
+    "link inválido oferece "
+   ]
+  },
   "src/test/deviceLabel.simulation.test.ts": {
    "path": "src/test/deviceLabel.simulation.test.ts",
    "lines": 183,
@@ -161597,6 +161834,36 @@
     "cenário combinatório completo mantém invariantes",
     "ordenação é determinística e idempotente",
     "summarizeInsights tolera entrada inválida"
+   ]
+  },
+  "src/test/eventoSazonalRedirect.test.tsx": {
+   "path": "src/test/eventoSazonalRedirect.test.tsx",
+   "lines": 69,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/eventos/:eventId",
+     "component": "SeasonalEventDetail",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/auth",
+     "component": "Destino",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/conquistas",
+     "component": "Destino",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "Detalhe de evento sazonal (etapa 28)",
+    "sem sessão redireciona para /auth lembrando o evento (replace)",
+    "evento inexistente oferece Voltar seguro para Conquistas"
    ]
   },
   "src/test/exportReports.test.ts": {
@@ -163889,6 +164156,56 @@
     "bloqueia lavagem de lendária por comum",
     "bloqueia autotroca e carta idêntica",
     "é simétrico: inverter as pontas nunca muda o veredito de equilíbrio"
+   ]
+  },
+  "src/test/trailModuloNaUrl.test.tsx": {
+   "path": "src/test/trailModuloNaUrl.test.tsx",
+   "lines": 132,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/trails/:id",
+     "component": "",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "modulo ativo na URL da trilha",
+    "abre o viewer direto quando a URL traz ?modulo=",
+    "sem ?modulo= a pagina abre sem viewer",
+    "clicar no modulo abre e coloca ?modulo= na URL",
+    "modulo bloqueado nao abre o viewer",
+    "fechar o viewer remove ?modulo= da URL",
+    "falha ao iniciar o modulo nao abre o viewer"
+   ]
+  },
+  "src/test/transicaoPagina.test.tsx": {
+   "path": "src/test/transicaoPagina.test.tsx",
+   "lines": 94,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/",
+     "component": "Inicial",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/destino",
+     "component": "Inicial",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "navigates": [
+    "/destino"
+   ],
+   "tests": [
+    "Transição de página (etapa 26)",
+    "uma única animação por rota: o PageShell não monta uma segunda transição",
+    "anuncia a nova rota na região viva e mantém uma transição só",
+    "respeita prefers-reduced-motion (sem deslocamento)"
    ]
   },
   "src/test/trocaConta.test.tsx": {
@@ -170001,10 +170318,64 @@
   }
  },
  "git": {
-  "sha": "8142bf85edf3615628bab08b34c0a1a40833c1c0",
+  "sha": "0241bd71972c9f241d95835d0b0c7229c720fd62",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "0241bd7",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(auth): destino de deep link sobrevive ao Google e a redefinicao de senha (etapa 31) (#350)",
+    "files": [
+     "src/lib/redirecionamentoSeguro.ts",
+     "src/pages/Auth.tsx",
+     "src/pages/ResetPassword.tsx",
+     "src/test/destinoRedefinirSenha.test.tsx"
+    ]
+   },
+   {
+    "sha": "8c0619a",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(eventos): redirecionamento sem side effect no render e Voltar seguro (etapa 28) (#349)",
+    "files": [
+     "src/pages/SeasonalEventDetail.tsx",
+     "src/test/eventoSazonalRedirect.test.tsx"
+    ]
+   },
+   {
+    "sha": "cb91b83",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(atalhos): G seguido de B volta e Esc deixa de prometer o que nao faz (etapa 27) (#348)",
+    "files": [
+     "src/components/navigation/DesktopBackButton.tsx",
+     "src/hooks/useKeyboardShortcuts.ts",
+     "src/test/atalhosVoltar.test.tsx"
+    ]
+   },
+   {
+    "sha": "4acdd73",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(navegacao): transicao direcional, curta no Voltar e sem camada dupla (etapa 26) (#347)",
+    "files": [
+     "src/components/navigation/PageShell.tsx",
+     "src/components/navigation/PageTransition.tsx",
+     "src/test/transicaoPagina.test.tsx"
+    ]
+   },
+   {
+    "sha": "501412d",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(trilhas): modulo ativo na URL e viewer controlado pelo historico (etapa 25) (#346)",
+    "files": [
+     "src/pages/TrailDetail.tsx",
+     "src/test/trailModuloNaUrl.test.tsx"
+    ]
+   },
    {
     "sha": "8142bf8",
     "date": "2026-12-04",
@@ -170367,84 +170738,19 @@
      "src/tests/unit/leagues.test.ts",
      "src/tests/unit/trails.test.ts"
     ]
-   },
-   {
-    "sha": "5bc5dd2",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(auth): nome com hifen/apostrofo/ponto e tentativas de login pelo limite do banco (#318)",
-    "files": [
-     "src/components/shop/PurchaseHistory.tsx",
-     "src/lib/authValidations.ts",
-     "src/pages/Auth.tsx",
-     "src/pages/Shop.tsx",
-     "src/test/regraDeNomeELimiteDeLogin.test.ts"
-    ]
-   },
-   {
-    "sha": "d061b8d",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(liga): prazo do ciclo calculado e barra da loja sem dado falso (#317)",
-    "files": [
-     "src/components/LeagueCard.tsx",
-     "src/lib/ligaBarra.ts",
-     "src/lib/semanaLiga.ts",
-     "src/pages/Leagues.tsx",
-     "src/pages/Shop.tsx",
-     "src/test/semanaLiga.test.ts"
-    ]
-   },
-   {
-    "sha": "58d4f7a",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(loja): pedido esperando 2ª aprovação aparece no painel admin (#316)",
-    "files": [
-     "src/components/shop-admin/PurchasesManager.tsx",
-     "src/hooks/useShop.ts",
-     "src/services/shopService.ts"
-    ]
-   },
-   {
-    "sha": "c7acf12",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(nivel): curva de XP igual à do servidor e quest creditada não repete efeito (#315)",
-    "files": [
-     "src/components/MobileDrawer.tsx",
-     "src/components/manager/ManagerComponents.tsx",
-     "src/components/sidebar/SidebarUserStats.tsx",
-     "src/lib/levels.ts",
-     "src/pages/ManagerDashboard.tsx",
-     "src/pages/Profile.tsx",
-     "src/services/questsService.ts",
-     "src/test/levels.test.ts",
-     "src/test/questCreditadaUmaVez.test.ts"
-    ]
-   },
-   {
-    "sha": "f640792",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(migrations): ponto no servidor nao divide a versao com a migration da loja (#314)",
-    "files": [
-     "docs/agentes/banco.md",
-     "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/pages/Shop.tsx",
+    "src/pages/TrailDetail.tsx",
     5
    ],
    [
-    "src/hooks/useNavigationHelpers.ts",
+    "src/components/navigation/PageShell.tsx",
     4
    ],
    [
-    "src/pages/TrailDetail.tsx",
+    "src/hooks/useNavigationHelpers.ts",
     4
    ],
    [
@@ -170452,7 +170758,11 @@
     4
    ],
    [
-    "src/components/navigation/PageShell.tsx",
+    "src/pages/Auth.tsx",
+    3
+   ],
+   [
+    "src/pages/SeasonalEventDetail.tsx",
     3
    ],
    [
@@ -170460,24 +170770,24 @@
     3
    ],
    [
+    "src/pages/Shop.tsx",
+    3
+   ],
+   [
     "src/components/mobile/MobileBottomNav.tsx",
     3
    ],
    [
-    "src/services/shopService.ts",
-    3
+    "src/lib/redirecionamentoSeguro.ts",
+    2
    ],
    [
-    "src/pages/Leagues.tsx",
-    3
+    "src/components/navigation/DesktopBackButton.tsx",
+    2
    ],
    [
-    "src/pages/Profile.tsx",
-    3
-   ],
-   [
-    "src/pages/Auth.tsx",
-    3
+    "src/components/navigation/PageTransition.tsx",
+    2
    ],
    [
     "src/pages/ClimateSurveyAdmin.tsx",
@@ -170489,10 +170799,6 @@
    ],
    [
     "src/pages/SalesCampaignDetail.tsx",
-    2
-   ],
-   [
-    "src/pages/SeasonalEventDetail.tsx",
     2
    ],
    [

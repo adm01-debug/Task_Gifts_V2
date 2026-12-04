@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (214)",
+   "co-localizado (*.test) (219)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(navegacao): restaura rolagem so ao Voltar e mantem a posicao entre telas (etapa 24) (#345)",
-   "feat(navegacao): BackLink unico com destino vindo do manifesto (etapa 23) (#344)",
-   "feat(navegacao): manifesto unico de rotas alimenta breadcrumb e Voltar (etapa 22) (#343)",
-   "feat(formularios): Voltar do QuestBuilder com alteracoes pede confirmacao (etapa 20) (#341)",
-   "fix(lms): saida do modulo avisa antes de perder respostas e concluir mostra o proximo passo (etapa 21) (#342)"
+   "fix(auth): destino de deep link sobrevive ao Google e a redefinicao de senha (etapa 31) (#350)",
+   "fix(eventos): redirecionamento sem side effect no render e Voltar seguro (etapa 28) (#349)",
+   "feat(atalhos): G seguido de B volta e Esc deixa de prometer o que nao faz (etapa 27) (#348)",
+   "feat(navegacao): transicao direcional, curta no Voltar e sem camada dupla (etapa 26) (#347)",
+   "feat(trilhas): modulo ativo na URL e viewer controlado pelo historico (etapa 25) (#346)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

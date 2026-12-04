@@ -2385,7 +2385,6 @@
    "src/components/mobile/PullToRefresh.tsx",
    "src/components/navigation/DesktopBackButton.tsx",
    "src/components/navigation/GlobalBreadcrumbs.tsx",
-   "src/components/navigation/PageTransition.tsx",
    "src/components/navigation/TopLoadingBar.tsx",
    "src/hooks/use-mobile.tsx",
    "src/hooks/useHaptics.ts",
@@ -3760,6 +3759,9 @@
   ],
   "src/hooks/useIpWhitelist.ts": [
    "src/services/ipWhitelistService.ts"
+  ],
+  "src/hooks/useKeyboardShortcuts.ts": [
+   "src/hooks/useNavigationHelpers.ts"
   ],
   "src/hooks/useKudos.ts": [
    "src/hooks/use-toast.ts",
@@ -5281,6 +5283,7 @@
    "src/components/ui/input.tsx",
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/redirecionamentoSeguro.ts",
    "src/services/loggingService.ts"
   ],
   "src/pages/Runbook.tsx": [
