@@ -1,4 +1,5 @@
 import * as React from "react";
+import { flushSync } from "react-dom";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Loader2 } from "lucide-react";
@@ -53,10 +54,44 @@ export interface ButtonProps
   sound?: "click" | "success" | "error" | "achievement";
 }
 
+/** Mede o rotulo final (com o texto de loading) para o botao nao pular de largura. */
+function useLarguraEstavel(rotulo: React.ReactNode) {
+  const [largura, setLargura] = React.useState<number | undefined>(undefined);
+  const medidor = React.useRef<HTMLSpanElement | null>(null);
+
+  React.useLayoutEffect(() => {
+    const node = medidor.current;
+    if (!node) return;
+    // Arredonda para cima: subpixel em fontes variaveis deixava 1 px de salto.
+    const medida = Math.ceil(node.getBoundingClientRect().width);
+    // Sem fontes carregadas a medida e 0: min-width: 0px so criaria um salto.
+    if (medida > 0) setLargura((atual) => (atual === medida ? atual : medida));
+  });
+
+  const elemento = (
+    <span
+      ref={medidor}
+      aria-hidden="true"
+      className="pointer-events-none invisible absolute whitespace-nowrap"
+      style={{ position: "absolute" }}
+    >
+      {rotulo}
+    </span>
+  );
+  return { largura, elemento };
+}
+
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, loading = false, loadingText, haptic, sound, children, disabled, onClick, ...props }, ref) => {
     const Comp = asChild ? Slot : "button";
     const { playSound } = useSoundFeedback();
+    // `disabled` tira o foco do botao (e some a referencia do leitor de tela);
+    // em carregamento o botao fica inerte mas continua focavel (WCAG 3.3.1/4.1.3).
+    const { largura, elemento: medidor } = useLarguraEstavel(loading ? loadingText || children : null);
+    const [travado, setTravado] = React.useState(false);
+    React.useEffect(() => {
+      if (!loading) setTravado(false);
+    }, [loading]);
     
     if (asChild) {
       // Slot repassa as props ao filho unico; sem `children` aqui o conteudo do
@@ -87,21 +122,34 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         playSound("click");
       }
 
+      if (loading || travado) {
+        // Dois cliques no mesmo quadro nao disparam duas mutacoes: o travamento
+        // vale ja no clique seguinte, mesmo se quem chama demora a marcar
+        // `loading`. Foca o proprio botao em vez de perder a posicao.
+        flushSync(() => setTravado(true));
+        e.preventDefault();
+        e.currentTarget.focus?.();
+        return;
+      }
       onClick?.(e);
     };
 
     return (
-      <Comp 
-        className={cn(buttonVariants({ variant, size, className }))} 
-        ref={ref} 
-        disabled={disabled || loading}
+      <Comp
+        className={cn(buttonVariants({ variant, size, className }))}
+        ref={ref}
+        disabled={disabled}
+        aria-disabled={loading || travado || undefined}
+        aria-busy={loading || undefined}
         onClick={handleClick}
         {...props}
+        style={largura ? { ...props.style, minWidth: largura, position: "relative" } : props.style}
       >
         {loading ? (
           <>
-            <Loader2 className="h-4 w-4 animate-spin" />
+            <Loader2 className="h-4 w-4 motion-safe:animate-spin" aria-hidden="true" />
             {loadingText || children}
+            {medidor}
           </>
         ) : (
           children
