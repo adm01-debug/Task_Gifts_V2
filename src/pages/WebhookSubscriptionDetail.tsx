@@ -60,9 +60,6 @@ export default function WebhookSubscriptionDetail() {
   const [eventFilter, setEventFilter] = useState<string>("all");
   const [bulkResending, setBulkResending] = useState(false);
 
-  useEffect(() => {
-    document.title = "Detalhes da Assinatura — Webhooks";
-  }, []);
 
   const { data: sub, isLoading: subLoading } = useQuery<Subscription | null>({
     queryKey: ["webhook-subscription", id],

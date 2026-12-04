@@ -70,11 +70,6 @@ export default function CampaignTeamRanking() {
     staleTime: 1000 * 30,
   });
 
-  useEffect(() => {
-    document.title = campaign
-      ? `Ranking por equipe · ${campaign.name}`
-      : "Ranking por equipe | Campanhas";
-  }, [campaign]);
 
   const unit = campaign?.metric_unit ?? "un";
 

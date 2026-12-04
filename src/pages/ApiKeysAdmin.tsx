@@ -39,9 +39,6 @@ export default function ApiKeysAdmin() {
   const queryClient = useQueryClient();
   const [issued, setIssued] = useState<IssuedApiCredential | null>(null);
 
-  useEffect(() => {
-    document.title = "Chaves de API — Administração";
-  }, []);
 
   const { data, isLoading, error } = useQuery<ExternalApiKeySummary[]>({
     queryKey: ["external-api-keys"],
