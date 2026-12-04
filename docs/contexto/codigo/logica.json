@@ -4431,7 +4431,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 6,
    "usado_por_modulos": [
     "hooks",
     "services",
@@ -4737,7 +4737,7 @@
     "attendanceService"
    ],
    "export_default": null,
-   "linhas": 435,
+   "linhas": 432,
    "tabelas": [
     "attendance_records",
     "attendance_settings",
@@ -5408,7 +5408,7 @@
     "comboService"
    ],
    "export_default": null,
-   "linhas": 156,
+   "linhas": 121,
    "tabelas": [
     "user_combos"
    ],
@@ -5419,13 +5419,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components",
-    "hooks",
-    "services"
+    "hooks"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -6044,13 +6043,15 @@
     "kudosService"
    ],
    "export_default": null,
-   "linhas": 278,
+   "linhas": 279,
    "tabelas": [
     "kudos",
     "kudos_badges",
     "profiles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "give_kudos"
+   ],
    "edges": [],
    "env": [],
    "externos": [],
@@ -6872,7 +6873,7 @@
     "profilesService"
    ],
    "export_default": null,
-   "linhas": 258,
+   "linhas": 267,
    "tabelas": [
     "profiles",
     "profiles_public"
@@ -6900,7 +6901,7 @@
     "pages",
     "services"
    ],
-   "coberto_por_testes": 5,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -7050,7 +7051,7 @@
     "questsService"
    ],
    "export_default": null,
-   "linhas": 318,
+   "linhas": 317,
    "tabelas": [
     "custom_quests",
     "quest_assignments",
@@ -7619,7 +7620,7 @@
     "trailsService"
    ],
    "export_default": null,
-   "linhas": 567,
+   "linhas": 565,
    "tabelas": [
     "certifications",
     "learning_trails",

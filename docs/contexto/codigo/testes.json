@@ -1580,7 +1580,7 @@
   {
    "arquivo": "src/test/pontoNoServidor.test.ts",
    "tipo": "unit",
-   "linhas": 155,
+   "linhas": 152,
    "testa": [
     "src/services/attendanceService.ts"
    ],
@@ -1796,7 +1796,7 @@
   {
    "arquivo": "src/test/questCreditadaUmaVez.test.ts",
    "tipo": "unit",
-   "linhas": 103,
+   "linhas": 93,
    "testa": [
     "src/services/questsService.ts"
    ],
@@ -2470,7 +2470,7 @@
   {
    "arquivo": "src/tests/unit/combo.test.ts",
    "tipo": "unit",
-   "linhas": 115,
+   "linhas": 104,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/comboService.ts"
@@ -2507,14 +2507,12 @@
   {
    "arquivo": "src/tests/unit/kudos.test.ts",
    "tipo": "unit",
-   "linhas": 93,
+   "linhas": 100,
    "testa": [
     "src/integrations/supabase/client.ts",
-    "src/services/comboService.ts",
-    "src/services/kudosService.ts",
-    "src/services/profilesService.ts"
+    "src/services/kudosService.ts"
    ],
-   "casos": 1
+   "casos": 2
   },
   {
    "arquivo": "src/tests/unit/leagues.test.ts",
@@ -2598,10 +2596,9 @@
   {
    "arquivo": "src/tests/unit/trails.test.ts",
    "tipo": "unit",
-   "linhas": 106,
+   "linhas": 100,
    "testa": [
     "src/integrations/supabase/client.ts",
-    "src/services/comboService.ts",
     "src/services/profilesService.ts",
     "src/services/trailsService.ts"
    ],
@@ -2906,7 +2903,7 @@
   "src/services/celebrationsService.ts": 1,
   "src/services/checkinsService.ts": 1,
   "src/services/climateSurveyService.ts": 3,
-  "src/services/comboService.ts": 3,
+  "src/services/comboService.ts": 1,
   "src/services/continuousEngagementService.ts": 1,
   "src/services/demographicsService.ts": 1,
   "src/services/developmentPlanService.ts": 1,
@@ -2925,7 +2922,7 @@
   "src/services/positionsService.ts": 1,
   "src/services/predictionMarketService.ts": 8,
   "src/services/predictiveFeedbackService.ts": 1,
-  "src/services/profilesService.ts": 5,
+  "src/services/profilesService.ts": 4,
   "src/services/questsService.ts": 1,
   "src/services/quizQuestionsService.ts": 1,
   "src/services/savedFiltersService.ts": 1,

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `efe5b77997` · branch `main` · 2026-12-04 21:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f2dd2cd2fa` · branch `main` · 2026-12-04 23:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -955,23 +955,23 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `review_purchase` | Pedido de risco elevado exige um segundo aprovador distinto | `supabase/migrations/20261228290000_paridade_de_triggers_e_retextos_funcionais.sql` |
 | `review_purchase` | Somente pedidos aprovados podem ser entregues | `supabase/migrations/20261228290000_paridade_de_triggers_e_retextos_funcionais.sql` |
 | `economy_reward_source` | evento de economia desconhecido: % | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
-| `economy_credit` | credito invalido: % | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
-| `economy_credit` | perfil nao encontrado | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
-| `add_xp` | add_xp so credita na propria economia | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
 | `add_coins` | add_coins so credita na propria economia | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
 | `complete_quest_assignment` | atribuicao de quest nao encontrada | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
 | `claim_seasonal_reward` | progresso do desafio nao encontrado | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
 | `claim_mission_reward` | nao autenticado | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
 | `claim_mission_reward` | missao nao concluida ou recompensa ja resgatada | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
-| `give_kudos` | nao autenticado | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
-| `give_kudos` | destinatario invalido | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
-| `give_kudos` | mensagem muito curta | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
-| `give_kudos` | mensagem muito longa | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
-| `give_kudos` | limite diario de kudos atingido (%) | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
-| `give_kudos` | limite semanal de kudos para esta pessoa atingido (%) | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
 | `attendance_check_in` | sessao obrigatoria | `supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql` |
 | `attendance_check_in` | Você já registrou o ponto de hoje. | `supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql` |
 | `attendance_check_out` | sessao obrigatoria | `supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql` |
+| `economy_credit` | credito invalido: % | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
+| `economy_credit` | perfil nao encontrado | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
+| `add_xp` | add_xp so credita na propria economia | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
+| `give_kudos` | nao autenticado | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
+| `give_kudos` | destinatario invalido | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
+| `give_kudos` | mensagem muito curta | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
+| `give_kudos` | mensagem muito longa | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
+| `give_kudos` | limite diario de kudos atingido (%) | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
+| `give_kudos` | limite semanal de kudos para esta pessoa atingido (%) | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
 | `purchase_shop_reward` | nao autenticado | `supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql` |
 | `purchase_shop_reward` | quantidade invalida | `supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql` |
 | `purchase_shop_reward` | recompensa nao encontrada | `supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql` |
@@ -3328,6 +3328,7 @@ _nenhum item encontrado_
 | `AND updated_at < now() - interval '10 minutes';` | `supabase/migrations/20261229000000_janela_de_silencio_dos_avisos.sql` |
 | `v_dow := EXTRACT(ISODOW FROM (v_local - interval '1 day'))::integer;` | `supabase/migrations/20261229000000_janela_de_silencio_dos_avisos.sql` |
 | `AND k.created_at >= now() - interval '7 days';` | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
+| `AND k.created_at >= now() - interval '7 days';` | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
 
 ### H.3 Limites de paginação
 
@@ -3630,7 +3631,6 @@ _nenhum item encontrado_
 | Erro ao criar pesquisa de clima | `src/hooks/useClimateSurveys.ts` |
 | Erro ao recalcular resultados | `src/hooks/useClimateSurveys.ts` |
 | Erro ao remover pergunta | `src/hooks/useClimateSurveys.ts` |
-| Sessão expirada. Entre novamente para continuar. | `src/hooks/useCombo.ts` |
 | ${error.message} (requestId=${requestId}) | `src/hooks/useCompetencyAlerts.ts` |
 | Erro ao analisar competências | `src/hooks/useCompetencyAlerts.ts` |
 | Não foi possível registrar sua resposta | `src/hooks/useContinuousEngagement.ts` |
@@ -3688,7 +3688,8 @@ _nenhum item encontrado_
 | Erro ao solicitar permissão de notificações | `src/hooks/usePushNotifications.ts` |
 | Notificações foram bloqueadas. Habilite nas configurações do navegador. | `src/hooks/usePushNotifications.ts` |
 | Seu navegador não suporta notificações | `src/hooks/usePushNotifications.ts` |
-| … +247 linhas — lista completa em `context.json` | |
+| Falha no enrollment | `src/hooks/useSalesCampaigns.ts` |
+| … +246 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3759,7 +3760,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2716 testes em 271 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2717 testes em 271 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3959,7 +3960,7 @@ _nenhum item encontrado_
 | `src/tests/unit/leagues.test.ts` | 5 | leaguesService · addWeeklyXP · should update weekly XP if user league exists · ordem do ranking é estável … |
 | `src/tests/unit/notifications.test.ts` | 5 | notificationsService · create · should insert a notification and return it · markAsRead … |
 | `src/tests/unit/onboarding.test.ts` | 5 | onboardingService · completeStep · should return true on success · isOnboardingComplete … |
-| `src/tests/unit/trails.test.ts` | 5 | trailsService · completeModule · should register action in comboService and add XP to profile · completeModule repetido … |
+| `src/tests/unit/trails.test.ts` | 5 | trailsService · completeModule · usa o XP devolvido pelo servidor, com o bônus de combo já aplicado · completeModule repetido … |
 | `src/tests/unit/twoFactor.test.ts` | 5 | twoFactorService.verifyToken · libera o login quando a conta nao tem 2FA (padrao liberar) · nega a reautenticacao quando a conta nao tem 2FA · nega quando a leitura da configuracao falha … |
 | `src/tests/unit/weeklyChallenge.test.tsx` | 5 | useWeeklyChallenge - notificacao do desafio · inclui o id do desafio no payload das notificacoes · mantem o desafio quando o aviso ao oponente e recusado pela RLS · gera payloads distintos em desafios de semanas diferentes (nao colide no indice unico) … |
 | `src/components/shop/__tests__/ProductGridLoading.test.tsx` | 4 | Shop Skeleton and Loading State · should display skeletons while rewards are loading · should transition from skeletons to content smoothly · should maintain layout stability during search/filtering loading |
@@ -3998,6 +3999,7 @@ _nenhum item encontrado_
 | `src/tests/unit/audit.test.ts` | 4 | auditService · log · should insert an audit log into the database · should silently handle errors |
 | `src/tests/unit/badges.test.ts` | 4 | Behavioral Badges Conditions · Feedback Champion Bronze condition should pass with 10 feedbacks · Check-in Regular condition should pass with 4 consecutive weeks · Goal Perfectionist should only pass if totalGoals > 0 and all are on track |
 | `src/tests/unit/device.test.ts` | 4 | useDeviceDetection · generateFingerprint · should generate a consistent fingerprint string · should correctly identify browser and OS from user agent |
+| `src/tests/unit/kudos.test.ts` | 4 | kudosService · giveKudos · usa a RPC give_kudos e devolve o XP efetivo creditado pelo banco · propaga o erro de limite diário vindo do banco |
 | `tests/auth-flow.spec.ts` | 4 | Autenticação e Proteção de Rotas 10/10 · redirecionamento de não autenticado para /auth · página /auth exibe formulário de login · acesso à página de recuperar senha |
 | `src/components/shop/__tests__/RewardCardImage.test.tsx` | 3 | RewardCard imagem do premio · mostra a foto quando o premio tem image_url · cai no icone da categoria quando nao ha image_url |
 | `src/test/auditoriaAtualizando.test.tsx` | 3 | tabela de auditoria com atualizacao em curso (etapa 66) · mantem as linhas anteriores e anuncia que esta atualizando · sem atualizacao nao mostra barra nem esmaece |
@@ -4025,7 +4027,6 @@ _nenhum item encontrado_
 | `src/test/voltarMobileRespeitaDestino.test.tsx` | 3 | Voltar no cabecalho do celular · usa o destino declarado pela pagina (seta do cabecalho no celular) · nao mostra a seta numa aba principal (seta do cabecalho no celular) |
 | `src/test/webhookCriacaoReplace.test.tsx` | 3 | criacao de webhook · depois de criar vai para a assinatura com replace · sem identificador nao navega para url invalida |
 | `src/tests/unit/checkins.test.ts` | 3 | checkinsService · toggleActionItem · should flip completed status of the correct action item |
-| `src/tests/unit/kudos.test.ts` | 3 | kudosService · giveKudos · should award XP to recipient and register combo action |
 | `src/tests/unit/logger.test.ts` | 3 | LoggingService · should store logs and keep them under max limit · should format message with context correctly |
 | `src/tests/unit/missoes.test.ts` | 3 | missionsService.getUserProgress · ordena por period_start para a linha do periodo atual vencer no Map · nao consulta quando nao ha missoes |
 | `src/tests/unit/rotas.test.ts` | 3 | rotas usadas em navegacao por string · cada passo do onboarding aponta para uma rota registrada no App · os atalhos da busca global apontam para rotas registradas no App |
@@ -4391,4 +4392,4 @@ _nenhum item encontrado_
 | telemetria de apoio e não pode derrubar o fluxo de inscrição. | `src/services/pushSubscriptionService.ts` |
 | Avisa a conta (todos os aparelhos veem o alerta in-app) apenas quando | `src/services/pushSubscriptionService.ts` |
 | houve mudança real de estado — reprocessar não deve gerar ruído. | `src/services/pushSubscriptionService.ts` |
-| … +64 linhas — lista completa em `context.json` | |
+| … +65 linhas — lista completa em `context.json` | |

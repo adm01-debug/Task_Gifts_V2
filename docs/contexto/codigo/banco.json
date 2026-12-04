@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 328,
+ "migrations": 329,
  "seeds": [],
  "avisos": [
   "17 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -33981,6 +33981,11 @@
   },
   {
    "nome": "get_webhook_executive_metrics_7d",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "give_kudos",
    "definida": true,
    "usada_em": 1
   },

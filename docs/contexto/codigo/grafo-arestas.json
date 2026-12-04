@@ -3758,8 +3758,6 @@
   ],
   "src/hooks/useCombo.ts": [
    "src/hooks/useAuth.tsx",
-   "src/hooks/useSoundEffects.tsx",
-   "src/services/achievementsService.ts",
    "src/services/comboService.ts"
   ],
   "src/hooks/useCompetencies.ts": [
@@ -5873,7 +5871,6 @@
    "src/lib/diaLocal.ts",
    "src/services/achievementsService.ts",
    "src/services/auditService.ts",
-   "src/services/comboService.ts",
    "src/services/loggingService.ts",
    "src/services/missionsService.ts",
    "src/services/notificationsService.ts",
@@ -6044,7 +6041,6 @@
    "src/integrations/supabase/client.ts",
    "src/services/achievementsService.ts",
    "src/services/auditService.ts",
-   "src/services/comboService.ts",
    "src/services/loggingService.ts",
    "src/services/missionsService.ts",
    "src/services/notificationsService.ts",
@@ -6174,7 +6170,6 @@
    "src/integrations/supabase/types.ts",
    "src/services/achievementsService.ts",
    "src/services/auditService.ts",
-   "src/services/comboService.ts",
    "src/services/loggingService.ts",
    "src/services/missionsService.ts",
    "src/services/notificationsService.ts",
@@ -6255,7 +6250,6 @@
    "src/services/achievementsService.ts",
    "src/services/auditService.ts",
    "src/services/certificationsService.ts",
-   "src/services/comboService.ts",
    "src/services/loggingService.ts",
    "src/services/missionsService.ts",
    "src/services/profilesService.ts"

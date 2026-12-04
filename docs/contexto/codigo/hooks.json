@@ -1578,20 +1578,16 @@
    "arquivo": "src/hooks/useCombo.ts",
    "hooks_exportados": [
     "useComboHistory",
-    "useRegisterComboAction",
     "useTodayCombo"
    ],
-   "linhas": 115,
+   "linhas": 52,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useAuth",
-    "useMutation",
-    "useQuery",
-    "useQueryClient",
-    "useSoundEffects"
+    "useQuery"
    ],
    "canais_realtime": [],
    "usado_por": 2,
@@ -2413,7 +2409,7 @@
     "useKudosReceived",
     "useRecentKudos"
    ],
-   "linhas": 167,
+   "linhas": 165,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4054,7 +4050,7 @@
     "useCallback"
    ],
    "canais_realtime": [],
-   "usado_por": 17,
+   "usado_por": 16,
    "usado_por_arquivos": [
     "src/components/AICoachDialog.tsx",
     "src/components/AchievementSystem.tsx",
@@ -4068,7 +4064,6 @@
     "src/components/effects/AnimatedTrophyIndicator.tsx",
     "src/hooks/useAchievements.ts",
     "src/hooks/useBehavioralBadges.ts",
-    "src/hooks/useCombo.ts",
     "src/hooks/useListenToRankChanges.ts",
     "src/hooks/useProfiles.ts",
     "src/hooks/useSalesCampaigns.ts",

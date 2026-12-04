@@ -54134,9 +54134,13 @@
             {
               "file": "supabase/migrations/20261230000000_economia_valor_no_servidor.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.add_coins",
@@ -54174,9 +54178,13 @@
             {
               "file": "supabase/migrations/20261230000000_economia_valor_no_servidor.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.economy_credit"
@@ -57440,9 +57448,13 @@
             {
               "file": "scripts/db-tests/missao-e-kudos.sql",
               "hits": 12
+            },
+            {
+              "file": "src/services/kudosService.ts",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],

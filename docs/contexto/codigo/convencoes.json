@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(economia): combo e kudos decididos no servidor (#319)",
    "feat: carregamento de botao e de pagina padronizados (etapa 84) (#401)",
    "feat: um unico vazio no app (etapa 83) (#400)",
    "feat(ui): IconButton com nome acessível obrigatório e guarda no CI (etapa 81) (#397)",
-   "fix: um unico Voltar no app (etapa 82) (#398)",
-   "feat(navegacao): nome de tela vindo de uma fonte unica (etapa 79) (#395)"
+   "fix: um unico Voltar no app (etapa 82) (#398)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
