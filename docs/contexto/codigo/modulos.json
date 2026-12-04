@@ -2718,7 +2718,7 @@
    "modulo": "components/manager",
    "arquivos": 10,
    "testes": 0,
-   "linhas": 1826,
+   "linhas": 1853,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6922,7 +6922,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25158,
+   "linhas": 25195,
    "itens_menu": [
     "Admin Loja",
     "Admin Quiz",
@@ -8990,7 +8990,7 @@
   {
    "modulo": "tests",
    "arquivos": 0,
-   "testes": 17,
+   "testes": 18,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

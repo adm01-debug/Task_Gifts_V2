@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a66c6280413a40464b3cd05f24cc5a4dd82fc1df",
+  "sha": "2c14d4a45be97f9024dc86a0640beb8385aa14cf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 01:55 UTC",
-  "files_total": 1709,
-  "code_files": 1593,
-  "code_lines": 291537
+  "generated_at": "2026-12-04 02:40 UTC",
+  "files_total": 1710,
+  "code_files": 1594,
+  "code_lines": 291631
  },
  "version": "1.3.2",
- "facts_hash": "0b43a041cc530c4d",
+ "facts_hash": "330a953fb58dcfcc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,7 +201,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 624,
+   ".ts": 625,
    ".tsx": 596,
    ".sql": 339,
    ".mjs": 25,
@@ -55055,7 +55055,7 @@
   {
    "module": "src/components",
    "files": 474,
-   "lines": 81593,
+   "lines": 81620,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55651,7 +55651,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25158,
+   "lines": 25195,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56338,8 +56338,8 @@
   },
   {
    "module": "src/tests",
-   "files": 17,
-   "lines": 1506,
+   "files": 18,
+   "lines": 1536,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -56366,6 +56366,7 @@
     "src/tests/unit/combo.test.ts",
     "src/tests/unit/device.test.ts",
     "src/tests/unit/feedback.test.ts",
+    "src/tests/unit/gestor.test.ts",
     "src/tests/unit/kudos.test.ts",
     "src/tests/unit/leagues.test.ts",
     "src/tests/unit/logger.test.ts",
@@ -66550,6 +66551,10 @@
    {
     "file": "src/pages/LightningQuizPage.tsx",
     "text": "Cronômetro server-authoritative: a UI apenas espelha o prazo persistido."
+   },
+   {
+    "file": "src/pages/ManagerDashboard.tsx",
+    "text": "acumulado e não pode ser dividido pela contagem atual de quests ativas."
    },
    {
     "file": "src/pages/MemoryGamePage.tsx",
@@ -85925,8 +85930,8 @@
    {
     "file": "src/components/manager/ManagerComponents.tsx",
     "name": "calculateRiskLevel",
-    "params": "streak: number, updatedAt: string",
-    "body": "const daysSinceActive = Math.floor((Date.now() - new Date(updatedAt).getTime()) / (1000 * 60 * 60 * 24)); if (daysSinceActive > 7 || streak === 0) return \"high\"; if (daysSinceActive > 3 || streak < 3) return \"medium\"; return \"low\";"
+    "params": "{ streak, lastAccessAt, hireDate }: RiscoInput",
+    "body": "const diasAcesso = diasDesdeAcesso(lastAccessAt); const diasDeCasa = diasDesdeAcesso(hireDate); if (diasDeCasa !== null && diasDeCasa < 7) return \"low\"; if (diasAcesso === null) return \"medium\"; if (diasAcesso > 7 || (streak === 0 && diasAcesso > 7)) return \"high\"; if (diasAcesso > 3 || streak < 3) return \"medium\"; return \"low\";"
    },
    {
     "file": "src/components/manager/ManagerComponents.tsx",
@@ -86900,7 +86905,7 @@
    },
    {
     "file": "src/components/manager/ManagerComponents.tsx",
-    "line": "const daysSinceActive = Math.floor((Date.now() - new Date(updatedAt).getTime()) / (1000 * 60 * 60 * 24));"
+    "line": "return Math.floor((Date.now() - ms) / (1000 * 60 * 60 * 24));"
    },
    {
     "file": "src/components/quiz/MillionaireQuiz.tsx",
@@ -97509,6 +97514,30 @@
    {
     "file": "src/tests/unit/feedback.test.ts",
     "name": "restringe o tipo de avaliacao conforme o tipo do ciclo"
+   },
+   {
+    "file": "src/tests/unit/gestor.test.ts",
+    "name": "risco da equipe no dashboard do gestor"
+   },
+   {
+    "file": "src/tests/unit/gestor.test.ts",
+    "name": "acesso hoje nao vira risco alto, mesmo com streak zerado e updated_at antigo"
+   },
+   {
+    "file": "src/tests/unit/gestor.test.ts",
+    "name": "sem data de acesso cai em risco medio, nao alto"
+   },
+   {
+    "file": "src/tests/unit/gestor.test.ts",
+    "name": "mais de 7 dias sem acessar e risco alto"
+   },
+   {
+    "file": "src/tests/unit/gestor.test.ts",
+    "name": "quem entrou ha menos de 7 dias e tratado como novo"
+   },
+   {
+    "file": "src/tests/unit/gestor.test.ts",
+    "name": "data invalida nao derruba a pagina"
    },
    {
     "file": "src/tests/unit/kudos.test.ts",
@@ -136929,7 +136958,7 @@
   },
   "src/components/manager/ManagerComponents.tsx": {
    "path": "src/components/manager/ManagerComponents.tsx",
-   "lines": 126,
+   "lines": 153,
    "exports": [
     "interface TeamMember",
     "const StatCard",
@@ -136937,6 +136966,8 @@
     "const DepartmentCard",
     "const AtRiskAlert",
     "const calculateXpToNext",
+    "const diasDesdeAcesso",
+    "interface RiscoInput",
     "const calculateRiskLevel",
     "const calculateTrend"
    ],
@@ -136948,8 +136979,8 @@
     },
     {
      "name": "calculateRiskLevel",
-     "params": "streak: number, updatedAt: string",
-     "body": "const daysSinceActive = Math.floor((Date.now() - new Date(updatedAt).getTime()) / (1000 * 60 * 60 * 24)); if (daysSinceActive > 7 || streak === 0) return \"high\"; if (daysSinceActive > 3 || streak < 3) return \"medium\"; return \"low\";"
+     "params": "{ streak, lastAccessAt, hireDate }: RiscoInput",
+     "body": "const diasAcesso = diasDesdeAcesso(lastAccessAt); const diasDeCasa = diasDesdeAcesso(hireDate); if (diasDeCasa !== null && diasDeCasa < 7) return \"low\"; if (diasAcesso === null) return \"medium\"; if (diasAcesso > 7 || (streak === 0 && diasAcesso > 7)) return \"high\"; if (diasAcesso > 3 || streak < 3) return \"medium\"; return \"low\";"
     },
     {
      "name": "calculateTrend",
@@ -136958,7 +136989,7 @@
     }
    ],
    "temporal": [
-    "const daysSinceActive = Math.floor((Date.now() - new Date(updatedAt).getTime()) / (1000 * 60 * 60 * 24));"
+    "return Math.floor((Date.now() - ms) / (1000 * 60 * 60 * 24));"
    ]
   },
   "src/components/manager/ManagerConsolidatedDashboard.tsx": {
@@ -149696,7 +149727,7 @@
   },
   "src/pages/ManagerDashboard.tsx": {
    "path": "src/pages/ManagerDashboard.tsx",
-   "lines": 276,
+   "lines": 313,
    "exports": [
     "function ManagerDashboard"
    ],
@@ -149718,6 +149749,9 @@
      "value": "table",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "acumulado e não pode ser dividido pela contagem atual de quests ativas."
    ]
   },
   "src/pages/MemoryDeckAdminPage.tsx": {
@@ -163190,6 +163224,22 @@
     "restringe o tipo de avaliacao conforme o tipo do ciclo"
    ]
   },
+  "src/tests/unit/gestor.test.ts": {
+   "path": "src/tests/unit/gestor.test.ts",
+   "lines": 30,
+   "is_test": true,
+   "temporal": [
+    "const diasAtras = (d: number) => new Date(Date.now() - d * 24 * 60 * 60 * 1000).toISOString();"
+   ],
+   "tests": [
+    "risco da equipe no dashboard do gestor",
+    "acesso hoje nao vira risco alto, mesmo com streak zerado e updated_at antigo",
+    "sem data de acesso cai em risco medio, nao alto",
+    "mais de 7 dias sem acessar e risco alto",
+    "quem entrou ha menos de 7 dias e tratado como novo",
+    "data invalida nao derruba a pagina"
+   ]
+  },
   "src/tests/unit/kudos.test.ts": {
    "path": "src/tests/unit/kudos.test.ts",
    "lines": 93,
@@ -168553,10 +168603,22 @@
   }
  },
  "git": {
-  "sha": "a66c6280413a40464b3cd05f24cc5a4dd82fc1df",
+  "sha": "2c14d4a45be97f9024dc86a0640beb8385aa14cf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "2c14d4a",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(gestor): conclusao de equipe por quests atribuidas e risco baseado em acesso (#321)",
+    "files": [
+     "src/components/manager/ManagerComponents.tsx",
+     "src/pages/ManagerDashboard.tsx",
+     "src/services/questsService.ts",
+     "src/tests/unit/gestor.test.ts"
+    ]
+   },
    {
     "sha": "a66c628",
     "date": "2026-12-03",
@@ -168898,17 +168960,6 @@
     "files": [
      "src/test/useAuth.test.tsx"
     ]
-   },
-   {
-    "sha": "3b45db6",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "feat(loja): compra passa pela RPC transacional, com fallback até a migration subir (#291)",
-    "files": [
-     "src/services/shopService.ts",
-     "src/test/shopPurchaseRpc.test.ts",
-     "src/tests/unit/shop.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -168917,8 +168968,16 @@
     3
    ],
    [
-    "src/services/shopService.ts",
-    3
+    "src/components/manager/ManagerComponents.tsx",
+    2
+   ],
+   [
+    "src/pages/ManagerDashboard.tsx",
+    2
+   ],
+   [
+    "src/services/questsService.ts",
+    2
    ],
    [
     "src/components/LeagueCard.tsx",
@@ -168941,15 +169000,11 @@
     2
    ],
    [
+    "src/services/shopService.ts",
+    2
+   ],
+   [
     "docs/agentes/banco.md",
-    2
-   ],
-   [
-    "src/test/shopPurchaseRpc.test.ts",
-    2
-   ],
-   [
-    "src/tests/unit/shop.test.ts",
     2
    ],
    [
@@ -168973,6 +169028,10 @@
     2
    ],
    [
+    "src/tests/unit/gestor.test.ts",
+    1
+   ],
+   [
     "src/hooks/useTrails.ts",
     1
    ],
@@ -168982,14 +169041,6 @@
    ],
    [
     "src/services/celebrationsService.ts",
-    1
-   ],
-   [
-    "src/services/comboService.ts",
-    1
-   ],
-   [
-    "src/services/leaguesService.ts",
     1
    ]
   ]

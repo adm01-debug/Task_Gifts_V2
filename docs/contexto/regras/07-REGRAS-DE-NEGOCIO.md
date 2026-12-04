@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a66c628041` · branch `main` · 2026-12-04 01:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2c14d4a45b` · branch `main` · 2026-12-04 02:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2061,9 +2061,9 @@ _nenhum item encontrado_
   ```
   XP_PER_LEVEL;
   ```
-- **calculateRiskLevel(streak: number, updatedAt: string)** — `src/components/manager/ManagerComponents.tsx`
+- **calculateRiskLevel({ streak, lastAccessAt, hireDate }: RiscoInput)** — `src/components/manager/ManagerComponents.tsx`
   ```
-  const daysSinceActive = Math.floor((Date.now() - new Date(updatedAt).getTime()) / (1000 * 60 * 60 * 24)); if (daysSinceActive > 7 || streak === 0) return "high"; if (daysSinceActive > 3 || streak < 3) return "medium"; return "low";
+  const diasAcesso = diasDesdeAcesso(lastAccessAt); const diasDeCasa = diasDesdeAcesso(hireDate); if (diasDeCasa !== null && diasDeCasa < 7) return "low"; if (diasAcesso === null) return "medium"; if (diasAcesso > 7 || (streak === 0 && diasAcesso > 7)) return "high"; if (diasAcesso > 3 || streak < 3) return "medium"; return "low";
   ```
 - **calculateTrend(streak: number, questsCompleted: number)** — `src/components/manager/ManagerComponents.tsx`
   ```
@@ -3140,7 +3140,7 @@ _nenhum item encontrado_
 | `const timer = setTimeout(() => { setShowGlow(false); setParticles([]); onComplete?.(); }, 2500);` | `src/components/effects/MiniConfetti.tsx` |
 | `const timer3 = setTimeout(() => setStage(3), 1500);` | `src/components/effects/WeeklyChallengeVictory.tsx` |
 | `const timer4 = setTimeout(() => setStage(4), 2200);` | `src/components/effects/WeeklyChallengeVictory.tsx` |
-| `const daysSinceActive = Math.floor((Date.now() - new Date(updatedAt).getTime()) / (1000 * 60 * 60 * 24));` | `src/components/manager/ManagerComponents.tsx` |
+| `return Math.floor((Date.now() - ms) / (1000 * 60 * 60 * 24));` | `src/components/manager/ManagerComponents.tsx` |
 | `const timer = setTimeout(() => setTimeLeft(t => t - 1), 1000);` | `src/components/quiz/MillionaireQuiz.tsx` |
 | `staleTime: 10 * 60 * 1000,` | `src/components/security/AlertHeatmap.tsx` |
 | `const limite = new Date(Date.now() - 5 * 60 * 1000).toISOString();` | `src/components/security/PushOutboxHealthPanel.tsx` |
@@ -3743,7 +3743,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2357 testes em 195 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2363 testes em 196 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3887,6 +3887,7 @@ _nenhum item encontrado_
 | `src/test/rpcAccess.test.ts` | 6 | anon deve receber 42501 ao chamar ${fn} · anon deve receber erro ao chamar get_leaderboard_api · anon deve receber erro ao chamar get_user_stats_api · anon deve receber erro ao chamar get_2fa_status de outro usuário … |
 | `src/test/savedFiltersService.test.ts` | 6 | savedFiltersService · salva usando o usuario da sessao e conflito unico por usuario+entidade+nome · recusa salvar sem sessao · ao tornar padrao, faz uma unica escrita — o gatilho do banco desmarca o anterior … |
 | `src/test/shopPurchaseRpc.test.ts` | 6 | compra da loja · usa a RPC transacional e manda só recompensa e quantidade · sem a RPC no banco, a compra falha em vez de cair no caminho inseguro · erro de negócio da RPC vira mensagem em português … |
+| `src/tests/unit/gestor.test.ts` | 6 | risco da equipe no dashboard do gestor · acesso hoje nao vira risco alto, mesmo com streak zerado e updated_at antigo · sem data de acesso cai em risco medio, nao alto · mais de 7 dias sem acessar e risco alto … |
 | `src/tests/unit/shop.test.ts` | 6 | shopService · purchaseReward · registra a compra no servidor e não debita moedas pelo cliente · propaga o motivo do servidor quando falta estoque … |
 | `src/test/appAriaPwa.test.ts` | 5 | avisos que o leitor de tela precisa ouvir · a tela de carregamento de rota tem role e aria-live · o banner de offline se anuncia sozinho · instalação do PWA e aviso de rede no desktop … |
 | `src/test/auctionNotifications.simulation.test.ts` | 5 | notificações de apuração de leilão · não notifica ninguém quando não há lances · avisa o vencedor de item esgotado em vez de vitória · respeita a preferência desligada sem suprimir o estorno … |
@@ -4223,6 +4224,7 @@ _nenhum item encontrado_
 | Aposta inicial sugerida: 25% do teto (ou o mínimo possível). | `src/pages/DailyWagerPage.tsx` |
 | Gestor apenas consulta, e nao ve valor de atributo marcado como restrito. | `src/pages/DemographicAttributesAdmin.tsx` |
 | Cronômetro server-authoritative: a UI apenas espelha o prazo persistido. | `src/pages/LightningQuizPage.tsx` |
+| acumulado e não pode ser dividido pela contagem atual de quests ativas. | `src/pages/ManagerDashboard.tsx` |
 | Cronômetro apenas informativo: a duração oficial é medida no servidor. | `src/pages/MemoryGamePage.tsx` |
 | Isolado do bloco de mercados: uma falha no ranking não pode | `src/pages/PredictionMarketsPage.tsx` |
 | ").eq("user_id", user?.id as string).order("created_at", { ascending: false }).limit(5); | `src/pages/SecurityDashboard.tsx` |
@@ -4298,5 +4300,4 @@ _nenhum item encontrado_
 | * Validação pura: `{ success, data }` ou `{ success:false, error }`. */ | `supabase/functions/_shared/validation.ts` |
 | Testes Deno dos helpers de validação (formato único 422). Rodam no CI pelo workflow deno.yml | `supabase/functions/_shared/validation_test.ts` |
 | usa somente WebCrypto. | `supabase/functions/_shared/webauthn.ts` |
-| * Restrição adicional de origem; vazio significa "apenas o rpId manda". */ | `supabase/functions/_shared/webauthn.ts` |
-| … +36 linhas — lista completa em `context.json` | |
+| … +37 linhas — lista completa em `context.json` | |

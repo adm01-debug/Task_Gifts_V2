@@ -3536,12 +3536,13 @@
    "exports": [
     "AtRiskAlert",
     "DepartmentCard",
+    "RiscoInput",
     "StatCard",
     "TeamMember",
     "TeamMemberRow"
    ],
    "export_default": null,
-   "linhas": 126,
+   "linhas": 153,
    "dominio": "components/manager",
    "hooks_locais": [],
    "tabelas": [],
@@ -8432,7 +8433,7 @@
     "ManagerDashboard"
    ],
    "export_default": "ManagerDashboard",
-   "linhas": 276,
+   "linhas": 313,
    "dominio": "pages",
    "hooks_locais": [
     "useAllTeamMembers",

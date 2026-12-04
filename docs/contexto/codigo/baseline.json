@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a66c6280413a40464b3cd05f24cc5a4dd82fc1df",
+  "commit": "2c14d4a45be97f9024dc86a0640beb8385aa14cf",
   "branch": "main",
-  "data_commit": "2026-12-03T22:51:36-03:00",
+  "data_commit": "2026-12-03T23:22:52-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "2c14d4a",
+    "data": "2026-12-03",
+    "assunto": "fix(gestor): conclusao de equipe por quests atribuidas e risco baseado em acesso (#321)"
+   },
    {
     "sha": "a66c628",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "67afbc3",
     "data": "2026-12-02",
     "assunto": "fix(auth): validar o ?redirect= e traduzir o erro do Supabase (#297)"
-   },
-   {
-    "sha": "c6a4389",
-    "data": "2026-12-02",
-    "assunto": "fix(seguranca): validar o vídeo do YouTube antes de montar o iframe (#295)"
    }
   ],
-  "arquivos_mudados_7d": 267,
+  "arquivos_mudados_7d": 268,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -156,15 +156,15 @@
     "mudancas": 17
    },
    {
+    "pasta": "src/tests/unit",
+    "mudancas": 16
+   },
+   {
     "pasta": "docs/estado/05-edge-functions.md",
     "mudancas": 15
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 15
-   },
-   {
-    "pasta": "src/tests/unit",
     "mudancas": 15
    },
    {
@@ -290,18 +290,18 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/_shared/contracts/_fixtures/index.ts",
+    "arquivo": "src/pages/ManagerDashboard.tsx",
     "mudancas": 7
    },
    {
-    "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 6
+    "arquivo": "supabase/functions/_shared/contracts/_fixtures/index.ts",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 274
+    "commits": 275
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1699,
-  "arquivos_codigo": 1248,
-  "linhas_codigo": 244793,
+  "arquivos_total": 1700,
+  "arquivos_codigo": 1249,
+  "linhas_codigo": 244887,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 327,
   "cron_jobs": 41,
-  "testes": 210,
+  "testes": 211,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 61
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 474,
-   "linhas": 81593
+   "linhas": 81620
   },
   "src/constants": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25158
+   "linhas": 25195
   },
   "src/services": {
    "arquivos": 101,
@@ -443,8 +443,8 @@
    "linhas": 27483
   },
   "src/tests": {
-   "arquivos": 17,
-   "linhas": 1506
+   "arquivos": 18,
+   "linhas": 1536
   },
   "src/types": {
    "arquivos": 2,
