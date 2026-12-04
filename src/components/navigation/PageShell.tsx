@@ -78,7 +78,7 @@ export const PageShell = memo(function PageShell({
      <div className={cn("min-h-screen", className)}>
        <TopLoadingBar />
        
-       {isMobile && !hideHeader && <MobileHeader title={title} />}
+       {isMobile && !hideHeader && <MobileHeader title={title} backFallback={backPath || backFallback} />}
  
          {!hideHeader && (
           <header className={cn(
