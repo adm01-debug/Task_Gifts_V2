@@ -40,7 +40,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 373,
+   "linhas": 381,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -3753,7 +3753,7 @@
     "MobileBottomNav"
    ],
    "export_default": null,
-   "linhas": 314,
+   "linhas": 321,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useHapticFeedback",
@@ -3941,7 +3941,7 @@
     "MobileDrawer"
    ],
    "export_default": null,
-   "linhas": 300,
+   "linhas": 304,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -5769,7 +5769,7 @@
     "RewardCard"
    ],
    "export_default": null,
-   "linhas": 228,
+   "linhas": 230,
    "dominio": "components/shop",
    "hooks_locais": [],
    "tabelas": [],
@@ -5813,7 +5813,7 @@
     "SidebarNavGroup"
    ],
    "export_default": null,
-   "linhas": 182,
+   "linhas": 192,
    "dominio": "components/sidebar",
    "hooks_locais": [],
    "tabelas": [],
@@ -6321,7 +6321,7 @@
     "ButtonProps"
    ],
    "export_default": null,
-   "linhas": 116,
+   "linhas": 164,
    "dominio": "components/ui",
    "hooks_locais": [
     "useSoundFeedback"
@@ -7826,7 +7826,7 @@
     "Attendance"
    ],
    "export_default": "Attendance",
-   "linhas": 188,
+   "linhas": 205,
    "dominio": "pages",
    "hooks_locais": [
     "useAttendanceSettings",
@@ -8706,7 +8706,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 0,
    "orfao": false
   },
   {
@@ -9026,7 +9026,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 0,
    "orfao": false
   },
   {
@@ -9044,7 +9044,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 0,
    "orfao": false
   },
   {
@@ -9294,7 +9294,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 0,
    "orfao": false
   },
   {
@@ -9367,7 +9367,7 @@
    "edges": [
     "webhook-ping"
    ],
-   "usado_por": 1,
+   "usado_por": 0,
    "orfao": false
   },
   {

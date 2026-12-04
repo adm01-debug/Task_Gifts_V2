@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3b41282bb2` · branch `main` · 2026-12-04 12:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0c5b0a55f0` · branch `main` · 2026-12-04 13:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3217,6 +3217,8 @@ _nenhum item encontrado_
 | `const staleBefore = nowTs - STALE_DEVICE_DAYS * 24 * 60 * 60 * 1000;` | `src/lib/pushDevices.ts` |
 | `const DAY_MS = 24 * 60 * 60 * 1000;` | `src/lib/pushOutbox.ts` |
 | `const SAO_PAULO_OFFSET_MS = -3 * 60 * 60 * 1000;` | `src/lib/pushOutbox.ts` |
+| `const id = janela.requestIdleCallback(rodar, { timeout: 4000 });` | `src/lib/routeChunks.ts` |
+| `const timer = window.setTimeout(rodar, 2000);` | `src/lib/routeChunks.ts` |
 | `return new Date(inicio.getTime() + 7 * 24 * 60 * 60 * 1000);` | `src/lib/semanaLiga.ts` |
 | `case "1h": return new Date(now.getTime() - 60 * 60 * 1000).toISOString();` | `src/pages/AdminTelemetria.tsx` |
 | `case "24h": return new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString();` | `src/pages/AdminTelemetria.tsx` |
@@ -3756,7 +3758,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2631 testes em 255 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2642 testes em 257 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3910,6 +3912,7 @@ _nenhum item encontrado_
 | `src/test/overlayHistory.test.ts` | 6 | useOverlayHistory: Voltar do sistema fecha o overlay · abrir empilha uma entrada preservando o estado do router · popstate sem a marcacao fecha o overlay · overlay aninhado: o popstate do filho nao fecha o pai … |
 | `src/test/pontoNoServidor.test.ts` | 6 | ponto decidido no servidor · usa a RPC e devolve a pontualidade que o servidor decidiu, não a do relógio · a RPC grava o streak: o cliente não sobrescreve attendance_streaks · volta ao fluxo antigo quando a RPC ainda não existe no banco … |
 | `src/test/predictionOddsHistory.simulation.test.ts` | 6 | histórico de cotações — simulação massiva · preserva conservação do pote, normalização e coerência dos multiplicadores · é determinístico e imune à ordem de chegada das linhas · descarta linhas órfãs sem corromper a série … |
+| `src/test/prefetchPorIntencao.test.ts` | 6 | pre-carregamento por intencao (etapa 62) · o mapa cobre todas as rotas com chunk e aponta para paginas existentes · a sidebar e as barras mobile disparam prefetch no hover/foco/touch · o App pre-carrega as rotas mais usadas em ociosidade … |
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 6 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
 | `src/test/rewardCard.test.tsx` | 6 | RewardCard · sem saldo: mostra quanto falta, progresso e liga o motivo ao botao · saldo carregando: nao acusa saldo insuficiente · sem estoque: explica o motivo em fluxo … |
 | `src/test/rpcAccess.test.ts` | 6 | anon deve receber 42501 ao chamar ${fn} · anon deve receber erro ao chamar get_leaderboard_api · anon deve receber erro ao chamar get_user_stats_api · anon deve receber erro ao chamar get_2fa_status de outro usuário … |
@@ -3924,6 +3927,7 @@ _nenhum item encontrado_
 | `src/test/bossDepartmentComparisonExport.simulation.test.ts` | 5 | buildBossComparisonCsv — simulação massiva · mantém integridade em 600 cenários · escapa aspas, vírgulas e fórmulas nos rótulos · gera nomes de arquivo seguros e estáveis … |
 | `src/test/bossHistoryExport.simulation.test.ts` | 5 | buildBossHistoryCsv — simulação massiva · mantém invariantes em 600 cenários · ignora rascunhos e batalhas em andamento · escapa aspas duplicando-as … |
 | `src/test/bossHistoryTrend.simulation.test.ts` | 5 | buildBossHistoryTrend — simulação massiva · mantém invariantes em 700 cenários · preenche meses vazios entre extremos · calcula delta em pontos percentuais entre meses ativos … |
+| `src/test/botaoCarregando.test.tsx` | 5 | feedback de botao em acao assincrona (etapa 64) · carregando: mostra spinner + loadingText, aria-busy e sem segundo clique · mede o rotulo final para travar a largura (min-width) do botao · sem medida (fonte ainda nao carregada) nao trava largura zero … |
 | `src/test/breadcrumbManifesto.test.tsx` | 5 | breadcrumb a partir do manifesto de rotas · mostra a hierarquia de uma rota profunda do admin · rota /clima/admin exibe Clima e a gestao do clima · detalhe dinamico usa rotulo generico antes e o titulo real depois … |
 | `src/test/cabecalhoMobile.test.ts` | 5 | cabecalho no celular · o header do PageShell so e sticky no desktop · a barra do app e o cabecalho do fluxo mobile ficam fixos, sem depender um do outro · toda pagina que usa MobilePageLayout esconde o header do PageShell … |
 | `src/test/cargaUnica.test.ts` | 5 | carga unica do primeiro acesso (etapa 59) · auth e RBAC usam o mesmo esqueleto, sem Loader2 proprio · o Suspense de rota cai no esqueleto, nao no splash de tela cheia · as paginas com spinner proprio passam pelo esqueleto … |

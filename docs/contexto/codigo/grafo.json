@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1060,
- "arestas": 4699,
+ "nos": 1061,
+ "arestas": 4698,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 307
+   "importado_por": 308
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -169,11 +169,20 @@
   "total": 3,
   "maiores": [
    {
-    "tamanho": 3,
+    "tamanho": 73,
     "arquivos": [
+     "src/components/AppSidebar.tsx",
+     "src/components/MobileDrawer.tsx",
+     "src/components/MobileHeader.tsx",
      "src/components/admin/telemetry/TelemetryStatsCards.tsx",
      "src/components/admin/telemetry/TopOffendersCard.tsx",
-     "src/pages/AdminTelemetria.tsx"
+     "src/components/mobile/MobileBottomNav.tsx",
+     "src/components/mobile/index.ts",
+     "src/components/navigation/PageShell.tsx",
+     "src/components/navigation/ScrollToTopFABDaRota.tsx",
+     "src/components/navigation/index.ts",
+     "src/components/sidebar/SidebarNavGroup.tsx",
+     "src/components/sidebar/index.ts"
     ]
    },
    {
@@ -243,7 +252,7 @@
   {
    "modulo": "pages",
    "depende_de": 54,
-   "importado_por": 1
+   "importado_por": 2
   },
   {
    "modulo": "hooks",
@@ -252,7 +261,7 @@
   },
   {
    "modulo": "lib",
-   "depende_de": 2,
+   "depende_de": 3,
    "importado_por": 44
   },
   {

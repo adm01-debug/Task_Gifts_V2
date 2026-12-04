@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3b41282bb2917cba81d3af805cf2e15f1f2aa1fe",
+  "commit": "0c5b0a55f023b47eff78bba19381fd276d8da0e7",
   "branch": "main",
-  "data_commit": "2026-12-04T09:46:58-03:00",
+  "data_commit": "2026-12-04T09:53:22-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "0c5b0a5",
+    "data": "2026-12-04",
+    "assunto": "feat: botao com aria-busy, largura estavel e sem clique duplo (etapa 64) (#380)"
+   },
+   {
+    "sha": "e3d8221",
+    "data": "2026-12-04",
+    "assunto": "feat(carga): pre-carregar chunks por intencao e em ociosidade (etapa 62) (#377)"
+   },
    {
     "sha": "3b41282",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "c3002c0",
     "data": "2026-12-04",
     "assunto": "feat: filtros da Loja, Trilhas e Auditoria na URL (etapa 38) (#356)"
-   },
-   {
-    "sha": "63a281c",
-    "data": "2026-12-04",
-    "assunto": "chore: desliga a restauracao nativa de rolagem (etapa 37, ponto 5) (#355)"
-   },
-   {
-    "sha": "4b22ee7",
-    "data": "2026-12-04",
-    "assunto": "fix: gesto de borda nao volta quando a tela e a primeira da sessao (etapa 36) (#354)"
    }
   ],
-  "arquivos_mudados_7d": 412,
+  "arquivos_mudados_7d": 415,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 85
+    "mudancas": 86
    },
    {
     "pasta": "src/components/admin",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "pasta": "src/App.tsx",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "pasta": "docs/agentes/banco.md",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -250,15 +250,15 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
     "mudancas": 9
    },
    {
     "arquivo": "scripts/supabase_snapshot/snapshot.py",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
     "mudancas": 9
    },
    {
@@ -286,15 +286,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 7
-   },
-   {
     "arquivo": "scripts/db-audit/apply-migrations.mjs",
     "mudancas": 7
    },
    {
     "arquivo": "src/pages/ManagerDashboard.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/config.toml",
     "mudancas": 7
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1782,
-  "arquivos_codigo": 1329,
-  "linhas_codigo": 252565,
+  "arquivos_total": 1785,
+  "arquivos_codigo": 1332,
+  "linhas_codigo": 252969,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 271,
+  "testes": 273,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 62
@@ -392,11 +392,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 373
+   "linhas": 381
   },
   "src/components": {
    "arquivos": 484,
-   "linhas": 82729
+   "linhas": 82800
   },
   "src/constants": {
    "arquivos": 1,
@@ -419,8 +419,8 @@
    "linhas": 13141
   },
   "src/lib": {
-   "arquivos": 119,
-   "linhas": 23202
+   "arquivos": 120,
+   "linhas": 23365
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25810
+   "linhas": 25827
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 228,
-   "linhas": 32082
+   "arquivos": 230,
+   "linhas": 32227
   },
   "src/tests": {
    "arquivos": 21,

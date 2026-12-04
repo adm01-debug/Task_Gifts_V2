@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3b41282bb2917cba81d3af805cf2e15f1f2aa1fe` (2026-12-04T09:46:58-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0c5b0a55f023b47eff78bba19381fd276d8da0e7` (2026-12-04T09:53:22-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1299), SQL (340), Markdown (62), JavaScript (26), JSON (15), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1302), SQL (340), Markdown (62), JavaScript (26), JSON (15), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1782 |
-| arquivos_codigo | 1329 |
-| linhas_codigo | 252565 |
+| arquivos_total | 1785 |
+| arquivos_codigo | 1332 |
+| linhas_codigo | 252969 |
 | rotas | 89 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,17 +48,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 241 |
 | migrations | 328 |
 | cron_jobs | 41 |
-| testes | 271 |
+| testes | 273 |
 | workflows | 7 |
 | scripts | 31 |
 | docs_md | 62 |
 
 ## Onde ficam as coisas
-- telas: src/pages (86), src/components (1)
+- telas: src/components (1), src/pages (1)
 - componentes: src/components (451), src/pages (87), src/contexts (6)
 - hooks: src/hooks (134), src/components (24), src/contexts (6)
-- servicos_logica: src/lib (119), src/services (101), src/integrations (3)
-- testes: co-localizado (*.test) (250), outro (14), tests/ (3)
+- servicos_logica: src/lib (120), src/services (101), src/integrations (3)
+- testes: co-localizado (*.test) (252), outro (14), tests/ (3)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (10), scripts/ci (4), scripts/db-audit (4)
@@ -69,9 +69,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components | 0 | 0 | 84 | 218 | 8 | 76 |
+| components | 0 | 0 | 84 | 524 | 15 | 179 |
 | components/accessibility | 0 | 0 | 6 | 3 | 0 | 0 |
-| components/admin | 0 | 0 | 48 | 177 | 4 | 70 |
+| components/admin | 0 | 0 | 48 | 495 | 14 | 177 |
 | components/analytics | 0 | 0 | 5 | 0 | 0 | 0 |
 | components/auction | 0 | 0 | 7 | 31 | 2 | 10 |
 | components/auth | 0 | 0 | 7 | 8 | 2 | 5 |
@@ -85,114 +85,114 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/engagement | 0 | 0 | 19 | 15 | 0 | 8 |
 | components/luckywheel | 0 | 0 | 7 | 17 | 1 | 10 |
 | components/manager | 0 | 0 | 10 | 57 | 4 | 35 |
-| components/mobile | 0 | 0 | 16 | 22 | 1 | 5 |
-| components/navigation | 0 | 1 | 12 | 93 | 3 | 30 |
+| components/mobile | 0 | 0 | 16 | 495 | 14 | 177 |
+| components/navigation | 47 | 87 | 12 | 495 | 14 | 177 |
 | components/onboarding | 0 | 0 | 6 | 13 | 1 | 3 |
 | components/prediction | 0 | 0 | 17 | 33 | 3 | 14 |
 | components/quiz | 0 | 0 | 9 | 41 | 3 | 25 |
 | components/rbac | 0 | 0 | 9 | 23 | 1 | 7 |
 | components/security | 0 | 0 | 16 | 16 | 4 | 15 |
 | components/shop-admin | 0 | 0 | 7 | 24 | 3 | 9 |
-| components/sidebar | 0 | 0 | 7 | 21 | 2 | 9 |
+| components/sidebar | 0 | 0 | 7 | 495 | 14 | 177 |
 | components/trails | 0 | 0 | 5 | 27 | 3 | 22 |
 | components/ui | 0 | 0 | 67 | 14 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 15 | 0 | 0 |
 | hooks | 0 | 0 | 134 | 513 | 10 | 161 |
-| lib | 0 | 0 | 119 | 0 | 0 | 19 |
-| pages | 48 | 87 | 87 | 529 | 15 | 180 |
+| lib | 0 | 0 | 120 | 495 | 14 | 177 |
+| pages | 1 | 1 | 87 | 529 | 15 | 180 |
 | services | 0 | 0 | 98 | 8 | 9 | 165 |
-| stories | 0 | 0 | 29 | 14 | 1 | 5 |
+| stories | 0 | 0 | 29 | 495 | 14 | 177 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/Index.tsx (protegida)
-- `/*` [tela] → src/pages/NotFound.tsx
+- `/*` [tela] → src/components/navigation/PageTransition.tsx
 - `/*` [tela] → **ARQUIVO NÃO RESOLVIDO**
-- `/admin` [tela] → src/pages/AdminPanel.tsx (protegida)
-- `/admin/api-keys` [tela] → src/pages/ApiKeysAdmin.tsx (protegida)
-- `/admin/atributos-demograficos` [tela] → src/pages/DemographicAttributesAdmin.tsx (protegida)
-- `/admin/burn-rate` [tela] → src/pages/BurnRate.tsx (protegida)
-- `/admin/error-budget` [tela] → src/pages/ErrorBudget.tsx (protegida)
-- `/admin/executive-report` [tela] → src/pages/ExecutiveMonthlyReport.tsx (protegida)
-- `/admin/incident-metrics` [tela] → src/pages/IncidentMetrics.tsx (protegida)
-- `/admin/permissions` [tela] → src/pages/PermissionsAdmin.tsx (protegida)
-- `/admin/postmortems` [tela] → src/pages/Postmortems.tsx (protegida)
-- `/admin/reliability` [tela] → src/pages/ReliabilitySLO.tsx (protegida)
-- `/admin/runbook/:type` [tela] → src/pages/Runbook.tsx (protegida)
-- `/admin/security-digests` [tela] → src/pages/SecurityDigests.tsx (protegida)
-- `/admin/security-runbook` [tela] → src/pages/SecurityRunbook.tsx (protegida)
-- `/admin/telemetria` [tela] → src/pages/AdminTelemetria.tsx (protegida)
-- `/admin/webhooks` [tela] → src/pages/WebhooksAdmin.tsx (protegida)
-- `/admin/webhooks/:id` [tela] → src/pages/WebhookSubscriptionDetail.tsx (protegida)
-- `/admin/webhooks/executive` [tela] → src/pages/WebhooksExecutive.tsx (protegida)
-- `/admin/webhooks/new` [tela] → src/pages/WebhookSubscriptionNew.tsx (protegida)
-- `/album` [tela] → src/pages/CardAlbumPage.tsx (protegida)
-- `/analytics` [tela] → src/pages/RealTimeAnalytics.tsx (protegida)
-- `/announcements` [tela] → src/pages/Announcements.tsx (protegida)
-- `/audit` [tela] → src/pages/AuditLogs.tsx (protegida)
+- `/admin` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/admin/api-keys` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/admin/atributos-demograficos` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/admin/burn-rate` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/admin/error-budget` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/admin/executive-report` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/admin/incident-metrics` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/admin/permissions` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/admin/postmortems` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/admin/reliability` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/admin/runbook/:type` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/admin/security-digests` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/admin/security-runbook` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/admin/telemetria` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/admin/webhooks` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/admin/webhooks/:id` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/admin/webhooks/executive` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/admin/webhooks/new` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/album` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/analytics` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/announcements` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/audit` [tela] → src/components/navigation/PageTransition.tsx (protegida)
 - `/auth` [tela] → src/components/navigation/PageTransition.tsx (protegida)
-- `/bi` [tela] → src/pages/BIDashboard.tsx (protegida)
-- `/bingo` [tela] → src/pages/BingoPage.tsx (protegida)
-- `/campanhas` [tela] → src/pages/SalesCampaigns.tsx (protegida)
-- `/campanhas/:id` [tela] → src/pages/SalesCampaignDetail.tsx (protegida)
-- `/campanhas/:id/ranking-equipes` [tela] → src/pages/CampaignTeamRanking.tsx (protegida)
-- `/campanhas/equipes` [tela] → src/pages/CampaignTeamsDashboard.tsx (protegida)
-- `/campanhas/historico` [tela] → src/pages/CampaignHistory.tsx (protegida)
-- `/checkins` [tela] → src/pages/Checkins.tsx (protegida)
-- `/chefao` [tela] → src/pages/BossBattlePage.tsx (protegida)
-- `/clima` [tela] → src/pages/ClimateSurveys.tsx (protegida)
-- `/clima/admin` [tela] → src/pages/ClimateSurveyAdmin.tsx (protegida)
-- `/conquistas` [tela] → src/pages/Achievements.tsx (protegida)
-- `/duelos` [tela] → src/pages/Duels.tsx (protegida)
-- `/engajamento` [tela] → src/pages/ContinuousEngagement.tsx (protegida)
-- `/engajamento/diagnostico` [tela] → src/pages/ClimateDiagnostics.tsx (protegida)
-- `/engajamento/nr1` [tela] → src/pages/Nr1Risks.tsx (protegida)
-- `/engajamento/opinioes` [tela] → src/pages/OpinionChannel.tsx (protegida)
-- `/estatisticas` [tela] → src/pages/PersonalStats.tsx (protegida)
-- `/eventos/:eventId` [tela] → src/pages/SeasonalEventDetail.tsx (protegida)
-- `/executivo` [tela] → src/pages/ExecutiveDashboard.tsx (protegida)
-- `/feed` [tela] → src/pages/SocialFeed.tsx (protegida)
-- `/feedback` [tela] → src/pages/Feedback.tsx (protegida)
-- `/forgot-password` [tela] → src/pages/ForgotPassword.tsx
-- `/goals` [tela] → src/pages/Goals.tsx (protegida)
-- `/guerra-departamentos` [tela] → src/pages/DepartmentWarPage.tsx (protegida)
-- `/leagues` [tela] → src/pages/Leagues.tsx (protegida)
-- `/leilao` [tela] → src/pages/AuctionsPage.tsx (protegida)
-- `/leilao/admin` [tela] → src/pages/AuctionsAdmin.tsx (protegida)
-- `/loja` [tela] → src/pages/Shop.tsx (protegida)
-- `/loja/admin` [tela] → src/pages/ShopAdmin.tsx (protegida)
-- `/manager` [tela] → src/pages/ManagerDashboard.tsx (protegida)
-- `/memoria` [tela] → src/pages/MemoryGamePage.tsx (protegida)
-- `/memoria/admin` [tela] → src/pages/MemoryDeckAdminPage.tsx (protegida)
-- `/mentoria` [tela] → src/pages/Mentoria.tsx (protegida)
-- `/pdi` [tela] → src/pages/Pdi.tsx (protegida)
-- `/pergunta-do-dia` [tela] → src/pages/DailyWagerPage.tsx (protegida)
-- `/pergunta-do-dia/admin` [tela] → src/pages/WagerQuestionAdminPage.tsx (protegida)
-- `/planos-acao` [tela] → src/pages/ActionPlans.tsx (protegida)
-- `/ponto` [tela] → src/pages/Attendance.tsx (protegida)
-- `/previsoes` [tela] → src/pages/PredictionMarketsPage.tsx (protegida)
-- `/previsoes/admin` [tela] → src/pages/PredictionAdminPage.tsx (protegida)
-- `/profile` [tela] → src/pages/Profile.tsx (protegida)
-- `/quest-builder` [tela] → src/pages/QuestBuilder.tsx (protegida)
-- `/quiz` [tela] → src/pages/DailyQuiz.tsx (protegida)
-- `/quiz/admin` [tela] → src/pages/QuizAdmin.tsx (protegida)
-- `/raspadinha` [tela] → src/pages/ScratchCardPage.tsx (protegida)
-- `/relampago` [tela] → src/pages/LightningQuizPage.tsx (protegida)
-- `/reports` [tela] → src/pages/EngagementReports.tsx (protegida)
-- `/reset-password` [tela] → src/pages/ResetPassword.tsx
-- `/roleta` [tela] → src/pages/LuckyWheelPage.tsx (protegida)
-- `/roleta/admin` [tela] → src/pages/LuckyWheelAdmin.tsx (protegida)
-- `/security` [tela] → src/pages/RateLimitDashboard.tsx (protegida)
-- `/security-dashboard` [tela] → src/pages/SecurityDashboard.tsx (protegida)
-- `/sequencia` [tela] → src/pages/SequenceGamePage.tsx (protegida)
-- `/sequencia/admin` [tela] → src/pages/SequenceProcedureAdminPage.tsx (protegida)
-- `/surveys` [tela] → src/pages/Surveys.tsx (protegida)
-- `/tabuleiro` [tela] → src/pages/BoardTrailPage.tsx (protegida)
-- `/tabuleiro/admin` [tela] → src/pages/BoardTrailAdminPage.tsx (protegida)
-- `/torneios` [tela] → src/pages/TournamentsPage.tsx (protegida)
-- `/trails` [tela] → src/pages/LearningTrails.tsx (protegida)
-- `/trails/:id` [tela] → src/pages/TrailDetail.tsx (protegida)
-- `/verificar` [tela] → src/pages/CertificateVerify.tsx
-- `/verificar/:code` [tela] → src/pages/CertificateVerify.tsx
+- `/bi` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/bingo` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/campanhas` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/campanhas/:id` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/campanhas/:id/ranking-equipes` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/campanhas/equipes` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/campanhas/historico` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/checkins` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/chefao` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/clima` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/clima/admin` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/conquistas` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/duelos` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/engajamento` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/engajamento/diagnostico` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/engajamento/nr1` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/engajamento/opinioes` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/estatisticas` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/eventos/:eventId` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/executivo` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/feed` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/feedback` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/forgot-password` [tela] → src/components/navigation/PageTransition.tsx
+- `/goals` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/guerra-departamentos` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/leagues` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/leilao` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/leilao/admin` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/loja` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/loja/admin` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/manager` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/memoria` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/memoria/admin` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/mentoria` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/pdi` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/pergunta-do-dia` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/pergunta-do-dia/admin` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/planos-acao` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/ponto` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/previsoes` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/previsoes/admin` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/profile` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/quest-builder` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/quiz` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/quiz/admin` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/raspadinha` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/relampago` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/reports` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/reset-password` [tela] → src/components/navigation/PageTransition.tsx
+- `/roleta` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/roleta/admin` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/security` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/security-dashboard` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/sequencia` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/sequencia/admin` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/surveys` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/tabuleiro` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/tabuleiro/admin` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/torneios` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/trails` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/trails/:id` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/verificar` [tela] → src/components/navigation/PageTransition.tsx
+- `/verificar/:code` [tela] → src/components/navigation/PageTransition.tsx
 
 ## Rotas HTTP de backend
 - (nenhum)
@@ -297,14 +297,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12335 nós · 32692 arestas · 909 comunidades · grafo do commit `3b41282b`
-- comunidades maiores: lucide-react (275), react (241), badge.tsx (149), client.ts (145), skeleton.tsx (139), cn (127), vitest (123), AdminPanel.tsx (120), date-fns (110), requestId.ts (99), useProfiles.ts (98), useAuth (98)
+- 12351 nós · 32643 arestas · 927 comunidades · grafo do commit `0c5b0a55`
+- comunidades maiores: lucide-react (294), react (282), react-router-dom (192), badge.tsx (175), client.ts (155), cn (130), Skeleton (114), useAuth (108), Mentoria.tsx (108), mobile/index.ts (101), DashboardRightColumn.tsx (89), @testing-library/react (89)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), useIsMobile() (src/hooks/use-mobile.tsx), useRBAC() (src/hooks/useRBAC.ts), useDepartments() (src/hooks/useDepartments.ts), useToast() (src/hooks/use-toast.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/db-audit/consultas.sql (37)
-- src/App.tsx (24)
+- src/App.tsx (25)
 - docs/agentes/banco.md (20)
 - docs/estado/05-edge-functions.md (16)
 - docs/agentes/mapa-repo.md (14)
@@ -316,8 +316,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/Auth.tsx (11)
 - src/pages/Shop.tsx (11)
 - src/services/shopService.ts (11)
+- src/components/mobile/MobileBottomNav.tsx (10)
 - docs/estado/03-hooks-services-lib.md (9)
-- scripts/supabase_snapshot/snapshot.py (9)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -387,6 +387,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `0c5b0a5` feat: botao com aria-busy, largura estavel e sem clique duplo (etapa 64) (#380)
+- 2026-12-04 `e3d8221` feat(carga): pre-carregar chunks por intencao e em ociosidade (etapa 62) (#377)
 - 2026-12-04 `3b41282` feat: esqueleto dentro do PageShell em vez de spinner de tela cheia (etapa 63) (#379)
 - 2026-12-04 `b1e3f3b` fix: remove PageTransition duplicado (etapa 72) (#378)
 - 2026-12-04 `8425e38` feat(ux): avisar atualizacao do PWA antes de recarregar (etapa 61) (#376)
@@ -400,8 +402,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `40c61b9` fix(navegacao): navegacao em transicao para a tela antiga nao piscar o fallback (etapa 51) (#369)
 - 2026-12-04 `caeb8e5` fix(navegacao): transicao de pagina respeita Voltar/Avancar e reduzir movimento (etapa 50) (#367)
 - 2026-12-04 `fe8a4db` fix(navegacao): item ativo unico, por segmento, no menu lateral e na barra inferior (etapa 49) (#366)
-- 2026-12-04 `023b22d` feat(navegacao): botao Copiar link no cabecalho e item da loja na URL (etapa 47) (#365)
-- 2026-12-04 `1d462e9` fix(navegacao): 404 e acesso negado com caminho de recuperacao (etapa 46) (#364)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

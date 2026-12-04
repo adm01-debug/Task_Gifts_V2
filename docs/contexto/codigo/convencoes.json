@@ -3,8 +3,8 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (86)",
-   "src/components (1)"
+   "src/components (1)",
+   "src/pages (1)"
   ],
   "componentes": [
    "src/components (451)",
@@ -17,12 +17,12 @@
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (119)",
+   "src/lib (120)",
    "src/services (101)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (250)",
+   "co-localizado (*.test) (252)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: botao com aria-busy, largura estavel e sem clique duplo (etapa 64) (#380)",
+   "feat(carga): pre-carregar chunks por intencao e em ociosidade (etapa 62) (#377)",
    "feat: esqueleto dentro do PageShell em vez de spinner de tela cheia (etapa 63) (#379)",
    "fix: remove PageTransition duplicado (etapa 72) (#378)",
-   "feat(ux): avisar atualizacao do PWA antes de recarregar (etapa 61) (#376)",
-   "feat(ux): barra de progresso guiada por carregamento real (etapa 60) (#375)",
-   "feat(carga): um unico esqueleto do splash ao conteudo (etapa 59) (#374)"
+   "feat(ux): avisar atualizacao do PWA antes de recarregar (etapa 61) (#376)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
