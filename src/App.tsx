@@ -1,6 +1,6 @@
 import { TopLoadingBar } from "@/components/navigation/TopLoadingBar";
 import { Routes, Route, useLocation, useNavigate, Navigate, createBrowserRouter, RouterProvider } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { PageTransition } from "@/components/navigation/PageTransition";
 import { OnboardingTourProvider } from "@/contexts/OnboardingTourContext";
 import { NavigationGuardProvider } from "@/contexts/NavigationGuardContext";
@@ -16,7 +16,7 @@ import { CommandPalette } from "@/components/CommandPalette";
 import { FloatingCommandHint } from "@/components/ui/command-trigger";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { lazy, Suspense } from "react";
-import { motion } from "framer-motion";
+
 import { Shield } from "lucide-react";
 import { useScrollRestoration } from "@/hooks/useNavigationHelpers";
  import { useSwipeNavigation } from "@/hooks/useSwipeNavigation";
@@ -237,13 +237,15 @@ function ScrollRestorationProvider({ children }: { children: React.ReactNode }) 
   return <>{children}</>;
 }
 
-const AnimatedRoutes = () => {
+const RotasDoApp = () => {
   const { user } = useAuth();
   const location = useLocation();
-  
+
+  // Sem AnimatePresence/mode="wait": com ele a tela nova só montava depois da
+  // saída (250 ms) e ainda animava a entrada. A rota nova monta na hora e
+  // anima só a entrada, em <=150 ms (etapa 53).
   return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
+    <Routes location={location} key={location.pathname}>
         <Route path="/" element={<ProtectedRoute><PageTransition><Index /></PageTransition></ProtectedRoute>} />
         {/* Durante a verificação do segundo fator a sessão já existe, mas o
             login ainda não está concluído: navegar para "/" aqui deixaria o
@@ -336,8 +338,7 @@ const AnimatedRoutes = () => {
         <Route path="/campanhas/:id" element={<ProtectedRoute><PageTransition><SalesCampaignDetail /></PageTransition></ProtectedRoute>} />
         <Route path="/campanhas/:id/ranking-equipes" element={<ProtectedRoute><PageTransition><CampaignTeamRanking /></PageTransition></ProtectedRoute>} />
         <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
-      </Routes>
-    </AnimatePresence>
+    </Routes>
   );
 };
 
@@ -345,6 +346,19 @@ const AnimatedRoutes = () => {
 function TituloDaAba() {
   useRouteTitle();
   return null;
+}
+
+function AnimatedRoutes() {
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.12, ease: "easeOut" }}
+      className="min-h-screen"
+    >
+      <RotasDoApp />
+    </motion.div>
+  );
 }
 
 function Rotas() {

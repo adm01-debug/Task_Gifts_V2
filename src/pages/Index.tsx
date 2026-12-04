@@ -161,7 +161,12 @@ function Index() {
             No mobile o wrapper externo ja rola a pagina inteira. */}
         <div
           data-scroll-container={isMobile ? undefined : ""}
-          className={`flex-1 overflow-auto relative z-10 ${isMobile ? 'pb-24' : ''}`}
+          // O espaco da barra inferior vem do CSS (pb-24 md:pb-0) e nao depende
+          // do JS: antes o padding so entrava depois do primeiro render e o
+          // conteudo inteiro pulava (etapa 55). A area segura do aparelho entra
+          // como padding extra: 6rem (a altura real da barra, h-24) + a area
+          // segura. Tudo em CSS, entao ja vale no primeiro paint do celular.
+          className="flex-1 overflow-auto relative z-10 [padding-bottom:calc(6rem+env(safe-area-inset-bottom,0px))] md:[padding-bottom:0px]"
         >
          {/* Top Header */}
          <DashboardHeader onMenuClick={handleMenuClick} />
