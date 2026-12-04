@@ -3,10 +3,11 @@ import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { ChevronRight, Sparkles, X } from "lucide-react";
+import { ChevronRight, Sparkles } from "lucide-react";
 import { useOnboardingProgress, useSkipOnboarding, ONBOARDING_STEPS } from "@/hooks/useOnboarding";
 import { onboardingService } from "@/services/onboardingService";
 import { OnboardingModal } from "./OnboardingModal";
+import { CloseButton } from "@/components/ui/close-button";
 
 export function OnboardingWidget() {
   const { data: progress, isLoading } = useOnboardingProgress();
@@ -36,16 +37,7 @@ export function OnboardingWidget() {
       >
         <Card className="bg-gradient-to-br from-violet-500/10 via-background to-purple-500/5 border-violet-500/20 relative overflow-hidden shadow-xl ring-1 ring-violet-500/10">
           <div className="absolute top-0 right-0 w-32 h-32 bg-violet-500/10 blur-[60px] rounded-full -mr-16 -mt-16" />
-          <Button
-            variant="ghost"
-            size="icon"
-            className="absolute top-2 right-2 h-6 w-6 text-muted-foreground hover:text-foreground"
-            onClick={() => skipOnboarding.mutate()}
-            disabled={skipOnboarding.isPending}
-            title="Pular onboarding"
-          >
-            <X className="w-4 h-4" />
-          </Button>
+          <CloseButton className="absolute right-1 top-1" label="Pular onboarding" onClick={() => skipOnboarding.mutate()} disabled={skipOnboarding.isPending} />
 
           <CardContent className="p-5">
             <div className="flex items-center justify-between mb-4">
