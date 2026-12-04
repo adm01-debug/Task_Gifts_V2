@@ -384,7 +384,12 @@ function Rotas() {
  * e no BrowserRouter declarativo ele lanca. As rotas do app continuam num
  * <Routes> proprio, montado na rota "*" unica.
  */
-const roteadorApp = createBrowserRouter([{ path: "*", element: <RootLayout /> }]);
+const roteadorApp = createBrowserRouter(
+  [{ path: "*", element: <RootLayout /> }],
+  // startTransition: a navegacao roda em transicao, entao a tela atual fica
+  // na tela enquanto o chunk da tela nova baixa (sem piscar o fallback).
+  { future: { v7_startTransition: true, v7_relativeSplatPath: true } },
+);
 
 function RootLayout() {
   const location = useLocation();
