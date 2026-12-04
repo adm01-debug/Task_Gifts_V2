@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 547,
+ "total": 545,
  "orfaos": 20,
  "nomes_duplicados": {
   "CopilotAlert": [
@@ -3794,7 +3794,7 @@
     "MobilePageLayout"
    ],
    "export_default": "MobilePageLayout",
-   "linhas": 198,
+   "linhas": 197,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useHapticFeedback",
@@ -4047,15 +4047,16 @@
     "BackLink"
    ],
    "export_default": null,
-   "linhas": 74,
+   "linhas": 105,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useBreadcrumbLabels",
-    "useHapticFeedback"
+    "useHapticFeedback",
+    "useNavigationGuardContext"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 23,
+   "usado_por": 26,
    "orfao": false
   },
   {
@@ -4070,24 +4071,6 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/navigation/DesktopBackButton.tsx",
-   "exports": [
-    "DesktopBackButton"
-   ],
-   "export_default": null,
-   "linhas": 73,
-   "dominio": "components/navigation",
-   "hooks_locais": [
-    "useHapticFeedback",
-    "useParentRoute",
-    "useSmartBack"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 2,
    "orfao": false
   },
   {
@@ -4106,24 +4089,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/navigation/MobileBackButton.tsx",
-   "exports": [
-    "MobileBackButton"
-   ],
-   "export_default": null,
-   "linhas": 49,
-   "dominio": "components/navigation",
-   "hooks_locais": [
-    "useHapticFeedback",
-    "useSmartBack"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -4132,7 +4098,7 @@
     "PageShell"
    ],
    "export_default": null,
-   "linhas": 146,
+   "linhas": 147,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
@@ -7629,7 +7595,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "orfao": false
   },
   {
@@ -7769,7 +7735,7 @@
     "TimeFilter"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 396,
+   "linhas": 395,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -8687,7 +8653,7 @@
     "NotFound"
    ],
    "export_default": "NotFound",
-   "linhas": 148,
+   "linhas": 144,
    "dominio": "pages",
    "hooks_locais": [
     "useSmartBack"
@@ -8882,7 +8848,7 @@
     "QuestBuilder"
    ],
    "export_default": "QuestBuilder",
-   "linhas": 281,
+   "linhas": 279,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

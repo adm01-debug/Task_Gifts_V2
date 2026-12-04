@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "78549aac1d661f370b1173979f32e9c94ed94b39",
+  "commit": "d558ca391c6d2f3c7bdc8e95ff0446f5825ea097",
   "branch": "main",
-  "data_commit": "2026-12-04T16:06:17-03:00",
+  "data_commit": "2026-12-04T16:40:27-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "d558ca3",
+    "data": "2026-12-04",
+    "assunto": "fix: um unico Voltar no app (etapa 82) (#398)"
+   },
    {
     "sha": "78549aa",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "05b5d3a",
     "data": "2026-12-04",
     "assunto": "fix(navegacao): transicao sem espera de saida em <=150 ms (etapas 52/53) (#371)"
-   },
-   {
-    "sha": "e12185e",
-    "data": "2026-12-04",
-    "assunto": "chore(acessibilidade): respeitar menos movimento tambem no framer-motion (etapa 54) (#370)"
    }
   ],
-  "arquivos_mudados_7d": 506,
+  "arquivos_mudados_7d": 507,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 44
+    "mudancas": 49
    },
    {
     "pasta": "scripts/db-audit/consultas.sql",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "pasta": "src/tests/unit",
@@ -226,11 +226,11 @@
     "mudancas": 13
    },
    {
-    "arquivo": "scripts/db-audit/README.md",
-    "mudancas": 12
+    "arquivo": "src/components/navigation/PageShell.tsx",
+    "mudancas": 13
    },
    {
-    "arquivo": "src/components/navigation/PageShell.tsx",
+    "arquivo": "scripts/db-audit/README.md",
     "mudancas": 12
    },
    {
@@ -250,6 +250,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/pages/QuestBuilder.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 9
    },
@@ -258,19 +262,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 8
-   },
-   {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
     "mudancas": 8
    },
    {
     "arquivo": "docs/prod-readiness.md",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "package.json",
     "mudancas": 8
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/pages/ManagerDashboard.tsx",
     "mudancas": 8
+   },
+   {
+    "arquivo": "bun.lock",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -314,15 +314,15 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1799,
-  "arquivos_codigo": 1346,
-  "linhas_codigo": 254222,
+  "arquivos_total": 1797,
+  "arquivos_codigo": 1344,
+  "linhas_codigo": 254219,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 74,
-  "componentes": 547,
+  "componentes": 545,
   "hooks": 163,
   "edge_functions": 22,
   "tabelas": 241,
@@ -395,8 +395,8 @@
    "linhas": 396
   },
   "src/components": {
-   "arquivos": 485,
-   "linhas": 83080
+   "arquivos": 483,
+   "linhas": 82987
   },
   "src/constants": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25692
+   "linhas": 25685
   },
   "src/services": {
    "arquivos": 101,
@@ -440,7 +440,7 @@
   },
   "src/test": {
    "arquivos": 241,
-   "linhas": 33136
+   "linhas": 33233
   },
   "src/tests": {
    "arquivos": 21,

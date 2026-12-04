@@ -423,7 +423,7 @@
   "src/components/MobileHeader.tsx": [
    "src/components/MobileDrawer.tsx",
    "src/components/mobile/MobileBottomNav.tsx",
-   "src/components/navigation/MobileBackButton.tsx",
+   "src/components/navigation/BackLink.tsx",
    "src/hooks/use-mobile.tsx",
    "src/lib/utils.ts"
   ],
@@ -2269,6 +2269,7 @@
   ],
   "src/components/mobile/MobilePageLayout.tsx": [
    "src/components/mobile/PullToRefresh.tsx",
+   "src/components/navigation/BackLink.tsx",
    "src/hooks/use-mobile.tsx",
    "src/hooks/useHaptics.ts",
    "src/hooks/useNavigationHelpers.ts",
@@ -2330,6 +2331,7 @@
   ],
   "src/components/navigation/BackLink.tsx": [
    "src/contexts/BreadcrumbLabelContext.tsx",
+   "src/contexts/NavigationGuardContext.tsx",
    "src/hooks/useHaptics.ts",
    "src/lib/routes.ts",
    "src/lib/utils.ts",
@@ -2340,21 +2342,10 @@
    "src/components/ui/sonner.tsx",
    "src/lib/utils.ts"
   ],
-  "src/components/navigation/DesktopBackButton.tsx": [
-   "src/components/navigation/GlobalBreadcrumbs.tsx",
-   "src/hooks/useHaptics.ts",
-   "src/hooks/useNavigationHelpers.ts",
-   "src/lib/utils.ts"
-  ],
   "src/components/navigation/GlobalBreadcrumbs.tsx": [
    "src/components/ui/breadcrumb.tsx",
    "src/contexts/BreadcrumbLabelContext.tsx",
    "src/lib/routes.ts",
-   "src/lib/utils.ts"
-  ],
-  "src/components/navigation/MobileBackButton.tsx": [
-   "src/hooks/useHaptics.ts",
-   "src/hooks/useNavigationHelpers.ts",
    "src/lib/utils.ts"
   ],
   "src/components/navigation/PageShell.tsx": [
@@ -2363,7 +2354,6 @@
    "src/components/mobile/PullToRefresh.tsx",
    "src/components/navigation/BackLink.tsx",
    "src/components/navigation/CopiarLink.tsx",
-   "src/components/navigation/DesktopBackButton.tsx",
    "src/components/navigation/GlobalBreadcrumbs.tsx",
    "src/hooks/use-mobile.tsx",
    "src/hooks/useHaptics.ts",
@@ -2378,10 +2368,8 @@
   "src/components/navigation/index.ts": [
    "src/components/navigation/AppShellSkeleton.tsx",
    "src/components/navigation/BackLink.tsx",
-   "src/components/navigation/DesktopBackButton.tsx",
    "src/components/navigation/GlobalBreadcrumbs.tsx",
    "src/components/navigation/IndicadorAtrasado.tsx",
-   "src/components/navigation/MobileBackButton.tsx",
    "src/components/navigation/PageShell.tsx",
    "src/components/navigation/PageTransition.tsx",
    "src/components/navigation/ScrollToTopFABDaRota.tsx",
@@ -5163,6 +5151,7 @@
   ],
   "src/pages/NotFound.tsx": [
    "src/components/SEOHead.tsx",
+   "src/components/navigation/BackLink.tsx",
    "src/components/ui/button.tsx",
    "src/hooks/useNavigationHelpers.ts",
    "src/lib/rotaSemelhante.ts",

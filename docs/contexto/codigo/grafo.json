@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1064,
- "arestas": 4756,
+ "nos": 1062,
+ "arestas": 4749,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 219
+   "importado_por": 217
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -97,16 +97,20 @@
    "importado_por": 32
   },
   {
-   "arquivo": "src/hooks/useHaptics.ts",
-   "importado_por": 32
-  },
-  {
    "arquivo": "src/lib/format.ts",
    "importado_por": 32
   },
   {
+   "arquivo": "src/hooks/useHaptics.ts",
+   "importado_por": 30
+  },
+  {
    "arquivo": "src/services/predictionMarketService.ts",
    "importado_por": 30
+  },
+  {
+   "arquivo": "src/components/navigation/BackLink.tsx",
+   "importado_por": 28
   },
   {
    "arquivo": "src/hooks/useDepartments.ts",
@@ -118,11 +122,7 @@
   },
   {
    "arquivo": "src/hooks/use-mobile.tsx",
-   "importado_por": 25
-  },
-  {
-   "arquivo": "src/components/navigation/BackLink.tsx",
-   "importado_por": 24
+   "importado_por": 26
   },
   {
    "arquivo": "supabase/functions/_shared/contracts/common.ts",
@@ -283,7 +283,7 @@
   {
    "modulo": "components/navigation",
    "depende_de": 6,
-   "importado_por": 5
+   "importado_por": 6
   },
   {
    "modulo": "components/admin",
@@ -292,7 +292,7 @@
   },
   {
    "modulo": "components/mobile",
-   "depende_de": 4,
+   "depende_de": 5,
    "importado_por": 4
   },
   {

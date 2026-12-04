@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `78549aac1d` · branch `main` · 2026-12-04 19:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d558ca391c` · branch `main` · 2026-12-04 19:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3759,7 +3759,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2702 testes em 268 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2706 testes em 268 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3841,6 +3841,7 @@ _nenhum item encontrado_
 | `src/test/goalBetStakePreview.test.ts` | 13 | computeGoalBetStakePreview · bloqueia sem mercado · bloqueia opção inexistente · bloqueia mercado fora de  … |
 | `src/test/memoryGame.simulation.test.ts` | 13 | buildMemoryBoard · gera duas cartas por par e limita o tamanho do tabuleiro · é determinístico para o mesmo seed e varia entre seeds · descarta pares com texto vazio e tolera baralhos menores que o limite … |
 | `src/test/auction.simulation.test.ts` | 12 | auctionEngine — regras de lance · exige o lance inicial no primeiro lance · exige incremento mínimo ao aumentar o próprio lance · retém apenas a diferença ao aumentar (caução incremental) … |
+| `src/test/backLink.test.tsx` | 12 | BackLink · nomeia o destino no rotulo e no aria-label · sem label usa o rotulo do manifesto para o destino · sem destino usa o pai da tela atual segundo o manifesto … |
 | `src/test/bossHistory.simulation.test.ts` | 12 | bossHistory — regras determinísticas · ignora rascunhos e batalhas em andamento · limita HP destruído entre 0 e o total mesmo com dados inconsistentes · descarta duração de abate negativa ou ausente … |
 | `src/test/campaignTeamMetrics.test.ts` | 12 | resolvePeriod · retorna janela aberta para todo o histórico · calcula janelas relativas sem deslocamento de fuso · campaignInPeriod … |
 | `src/test/goalBetFilter.test.ts` | 12 | filterMarkets · all preserva a ordem recebida · open traz somente mercados abertos · closed traz apurados e anulados … |
@@ -3873,7 +3874,6 @@ _nenhum item encontrado_
 | `src/test/sequenceProcedureStats.test.ts` | 9 | parseSequenceProcedureStats · devolve estrutura vazia para payloads inválidos · sanea números negativos, NaN e acertos maiores que a amostra · ordena a série diária e descarta linhas sem chave … |
 | `src/test/sequenceProcedureStatsExport.test.ts` | 9 | buildSequenceStatsCsv · emite todas as seções na ordem esperada · usa CRLF e aspas em todas as células (RFC 4180) · neutraliza fórmulas e escapa aspas/vírgulas … |
 | `src/test/useTypePreferences.test.tsx` | 9 | useTypePreferences · aplica defaults quando o banco esta vazio · hidrata valores existentes do banco · escreve de forma aditiva, preservando tipos de outros modulos … |
-| `src/test/backLink.test.tsx` | 8 | BackLink · nomeia o destino no rotulo e no aria-label · sem label usa o rotulo do manifesto para o destino · sem destino usa o pai da tela atual segundo o manifesto … |
 | `src/test/exportReports.test.ts` | 8 | exportReports · gera CSV com cabeçalho, título das seções e colunas declaradas · formata percentual e marca valores ausentes com - · infere colunas da primeira linha quando não declaradas … |
 | `src/test/loggingRedacao.test.ts` | 8 | logger: redação de PII e envio ao Sentry · não guarda e-mail, senha nem token no buffer em memória · reporta o erro ao Sentry com o contexto como tag · envolve mensagem sem Error num Error, para o Sentry ter stack … |
 | `src/test/luckyWheelPayoutTrendCsv.simulation.test.ts` | 8 | buildPayoutTrendCsv — simulação massiva · mantém uma linha por dia da janela em 200 cenários aleatórios · nunca emite quebras de linha extras dentro das células · neutraliza tentativas de CSV injection no rótulo do período … |
@@ -4019,7 +4019,7 @@ _nenhum item encontrado_
 | `src/test/transicaoDirecional.test.tsx` | 3 | Transição direcional (etapa 50) · Voltar/Avançar (POP) entra pela esquerda; navegar (PUSH) pela direita · com prefers-reduced-motion nenhum deslocamento é aplicado |
 | `src/test/trocaConta.test.tsx` | 3 | AuthProvider: troca de conta limpa o cache · sair e entrar com outra conta nao deixa saldo nem historico do anterior · renovacao de token da mesma conta mantem o cache |
 | `src/test/useFuseSearchIndice.test.tsx` | 3 | índice do Fuse · não é reconstruído quando o chamador recria keys/options iguais · reconstrói quando as chaves de busca mudam de verdade |
-| `src/test/voltarMobileRespeitaDestino.test.tsx` | 3 | Voltar no cabecalho do celular · usa o destino declarado pela pagina · nao mostra a seta numa aba principal |
+| `src/test/voltarMobileRespeitaDestino.test.tsx` | 3 | Voltar no cabecalho do celular · usa o destino declarado pela pagina (seta do cabecalho no celular) · nao mostra a seta numa aba principal (seta do cabecalho no celular) |
 | `src/test/webhookCriacaoReplace.test.tsx` | 3 | criacao de webhook · depois de criar vai para a assinatura com replace · sem identificador nao navega para url invalida |
 | `src/tests/unit/checkins.test.ts` | 3 | checkinsService · toggleActionItem · should flip completed status of the correct action item |
 | `src/tests/unit/kudos.test.ts` | 3 | kudosService · giveKudos · should award XP to recipient and register combo action |
@@ -4118,6 +4118,8 @@ _nenhum item encontrado_
 | `comparePayoutWindows` — este componente apenas apresenta. | `src/components/luckywheel/LuckyWheelWindowComparison.tsx` |
 | Aba ja ativa: nao navega, so volta ao topo (regra unica de navegacao). | `src/components/mobile/MobileBottomNav.tsx` |
 | Regra unica de item ativo (etapa 49): so o caminho mais longo que casa | `src/components/mobile/MobileBottomNav.tsx` |
+| link nao pode seguir por conta propria. | `src/components/navigation/BackLink.tsx` |
+| ?modulo=). Ela manda: fechar o modulo nao pode empilhar outra rota. O | `src/components/navigation/BackLink.tsx` |
 | Devolve o caminho real do pai (parametros preenchidos) e como o botao deve nomea-lo. | `src/components/navigation/GlobalBreadcrumbs.tsx` |
 | Fora das abas o MobileHeader ja mostra Voltar (mesma regra, mesmo manifesto). | `src/components/navigation/PageShell.tsx` |
 | * Criação de mercado com validação espelhada do servidor (falha antes do RPC). */ | `src/components/prediction/CreateMarketDialog.tsx` |
@@ -4386,6 +4388,4 @@ _nenhum item encontrado_
 | telemetria de apoio e não pode derrubar o fluxo de inscrição. | `src/services/pushSubscriptionService.ts` |
 | Avisa a conta (todos os aparelhos veem o alerta in-app) apenas quando | `src/services/pushSubscriptionService.ts` |
 | houve mudança real de estado — reprocessar não deve gerar ruído. | `src/services/pushSubscriptionService.ts` |
-| * Corrige a resposta no servidor e devolve o gabarito somente após o envio. */ | `src/services/quizQuestionsService.ts` |
-| Extract unique permission keys | `src/services/rbacService.ts` |
-| … +62 linhas — lista completa em `context.json` | |
+| … +64 linhas — lista completa em `context.json` | |

@@ -279,9 +279,8 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 3,
    "usado_por_arquivos": [
-    "src/components/navigation/DesktopBackButton.tsx",
     "src/components/navigation/PageShell.tsx",
     "src/components/navigation/index.ts",
     "src/components/rbac/ProtectedRoute.tsx"
@@ -293,7 +292,7 @@
    "hooks_exportados": [
     "useCurrentRoute"
    ],
-   "linhas": 11,
+   "linhas": 9,
    "dominio": "components/navigation",
    "tabelas": [],
    "rpcs": [],
@@ -649,15 +648,16 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/AtualizacaoDoApp.tsx",
+    "src/components/navigation/BackLink.tsx",
     "src/hooks/useNavigationHelpers.ts",
     "src/pages/QuestBuilder.tsx",
     "src/pages/WebhookSubscriptionNew.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/contexts/OnboardingTourContext.tsx",
@@ -754,7 +754,7 @@
     "src/pages/PersonalStats.tsx",
     "src/pages/Surveys.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useAchievements.ts",
@@ -2273,7 +2273,7 @@
     "useCallback"
    ],
    "canais_realtime": [],
-   "usado_por": 32,
+   "usado_por": 30,
    "usado_por_arquivos": [
     "src/components/AICoachDialog.tsx",
     "src/components/AchievementSystem.tsx",
@@ -2287,8 +2287,6 @@
     "src/components/mobile/SwipeableListItem.tsx",
     "src/components/mobile/useAtualizacao.ts",
     "src/components/navigation/BackLink.tsx",
-    "src/components/navigation/DesktopBackButton.tsx",
-    "src/components/navigation/MobileBackButton.tsx",
     "src/components/navigation/PageShell.tsx",
     "src/components/ui/button.tsx",
     "src/components/ui/gamified-toast.tsx",
@@ -2304,7 +2302,9 @@
     "src/pages/LuckyWheelPage.tsx",
     "src/pages/MemoryGamePage.tsx",
     "src/pages/ScratchCardPage.tsx",
-    "src/pages/SequenceGamePage.tsx"
+    "src/pages/SequenceGamePage.tsx",
+    "src/pages/TournamentsPage.tsx",
+    "src/services/behavioralBadges/index.ts"
    ],
    "coberto_por_testes": 0
   },
@@ -2742,12 +2742,10 @@
     "useNavigationType"
    ],
    "canais_realtime": [],
-   "usado_por": 9,
+   "usado_por": 7,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/mobile/MobilePageLayout.tsx",
-    "src/components/navigation/DesktopBackButton.tsx",
-    "src/components/navigation/MobileBackButton.tsx",
     "src/components/rbac/ProtectedRoute.tsx",
     "src/hooks/useKeyboardShortcuts.ts",
     "src/hooks/useSwipeNavigation.ts",

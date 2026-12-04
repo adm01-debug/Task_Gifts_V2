@@ -4238,7 +4238,7 @@
    "modulo": "components/mobile",
    "arquivos": 16,
    "testes": 0,
-   "linhas": 1959,
+   "linhas": 1958,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5169,6 +5169,7 @@
     "stories"
    ],
    "depende_de_modulos": [
+    "components/navigation",
     "components/sidebar",
     "components/ui",
     "hooks",
@@ -5182,9 +5183,9 @@
   },
   {
    "modulo": "components/navigation",
-   "arquivos": 13,
+   "arquivos": 11,
    "testes": 0,
-   "linhas": 909,
+   "linhas": 817,
    "itens_menu": [
     "Analytics",
     "Canal de Opiniões",
@@ -5290,7 +5291,7 @@
     "/verificar/:code"
    ],
    "rotas_http": [],
-   "componentes": 11,
+   "componentes": 9,
    "hooks_locais": [
     "useAICoach",
     "useAcceptDuel",
@@ -6214,6 +6215,7 @@
    },
    "importado_por_outros_modulos": [
     "components",
+    "components/mobile",
     "components/rbac",
     "hooks",
     "pages",
@@ -11847,7 +11849,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25692,
+   "linhas": 25685,
    "itens_menu": [
     "Dashboard"
    ],

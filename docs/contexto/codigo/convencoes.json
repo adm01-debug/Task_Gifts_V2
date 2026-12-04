@@ -7,7 +7,7 @@
    "src/pages (1)"
   ],
   "componentes": [
-   "src/components (451)",
+   "src/components (449)",
    "src/pages (87)",
    "src/contexts (6)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (547)"
+  ".tsx (545)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: um unico Voltar no app (etapa 82) (#398)",
    "feat(navegacao): nome de tela vindo de uma fonte unica (etapa 79) (#395)",
    "fix(ui): PageShell como dono unico do h1, sem titulo duplicado nas telas (etapa 78) (#394)",
    "feat: formatacao unica de numeros e datas em pt-BR (#393)",
-   "fix: sistema unico de aviso com toast do Sonner (#392)",
-   "fix(ui): dialog com teto de altura e corpo rolavel, X e botoes sempre visiveis (etapa 76) (#391)"
+   "fix: sistema unico de aviso com toast do Sonner (#392)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
