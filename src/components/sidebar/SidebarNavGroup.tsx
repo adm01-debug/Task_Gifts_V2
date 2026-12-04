@@ -4,6 +4,11 @@ import { ChevronDown } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { navegarComoAba } from "./sidebarNavigation";
+import {
+  ariaCurrentDoItem,
+  itemAtivo,
+  itemCobreCaminho,
+} from "@/lib/navegacaoAtiva";
 
 interface NavItem {
   icon: React.ElementType;
@@ -32,10 +37,9 @@ export const SidebarNavGroup = memo(function SidebarNavGroup({
   const location = useLocation();
   const currentPath = location.pathname;
 
-  // Check if any item in this group is active
-  const hasActiveItem = items.some(
-    (item) => currentPath === item.path || (item.path !== "/" && currentPath.startsWith(item.path))
-  );
+  // Item ativo do grupo: o de caminho mais longo que casa (regra unica).
+  const ativoDoGrupo = itemAtivo(currentPath, items);
+  const hasActiveItem = items.some((item) => itemCobreCaminho(currentPath, item.path));
 
   // Auto-expand if has active item
   const effectiveOpen = isOpen || hasActiveItem;
@@ -56,7 +60,8 @@ export const SidebarNavGroup = memo(function SidebarNavGroup({
     return (
       <div className="space-y-1">
         {items.map((item) => {
-          const isActive = currentPath === item.path || (item.path !== "/" && currentPath.startsWith(item.path));
+          const ariaCurrent = ariaCurrentDoItem(currentPath, item.path, ativoDoGrupo);
+          const isActive = ariaCurrent !== null;
           return (
             <div key={item.label} className="relative group/sidebar-item">
               <motion.button
@@ -64,7 +69,7 @@ export const SidebarNavGroup = memo(function SidebarNavGroup({
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 aria-label={item.label}
-                aria-current={isActive ? "page" : undefined}
+                aria-current={ariaCurrent ?? undefined}
                 className={cn(
                   "w-full flex items-center justify-center p-3 rounded-xl transition-all duration-300",
                   "hover:bg-sidebar-accent hover:shadow-glow-primary/10",
@@ -131,7 +136,8 @@ export const SidebarNavGroup = memo(function SidebarNavGroup({
           >
             <div className="pl-2 space-y-0.5">
               {items.map((item) => {
-                const isActive = currentPath === item.path || (item.path !== "/" && currentPath.startsWith(item.path));
+                const ariaCurrent = ariaCurrentDoItem(currentPath, item.path, ativoDoGrupo);
+                const isActive = ariaCurrent !== null;
                 return (
                   <motion.button
                     key={item.label}
@@ -139,7 +145,7 @@ export const SidebarNavGroup = memo(function SidebarNavGroup({
                     whileHover={{ x: 4 }}
                     whileTap={{ scale: 0.98 }}
                     aria-label={item.label}
-                    aria-current={isActive ? "page" : undefined}
+                    aria-current={ariaCurrent ?? undefined}
                     className={cn(
                       "w-full flex items-center gap-3 px-3 py-2 rounded-lg transition-all duration-200",
                       "hover:bg-sidebar-accent",

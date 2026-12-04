@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { useHapticFeedback } from "@/hooks/useHaptics";
 import { navegarComoAba } from "@/components/sidebar/sidebarNavigation";
 import { useOverlayHistory } from "@/hooks/useOverlayHistory";
+import { itemAtivo } from "@/lib/navegacaoAtiva";
 
 interface NavItem {
   icon: React.ElementType;
@@ -69,12 +70,13 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
     setShowMore(prev => !prev);
   }, [haptic]);
 
+  // Regra unica de item ativo (barra e aba "Mais"): so o caminho mais longo
+  // que casa aparece marcado, por segmento.
+  const itensDaBarra = [...mainNavItems, ...moreNavItems];
+  const ativoDaBarra = itemAtivo(location.pathname, itensDaBarra);
   const isActive = useCallback((path: string) => {
-    if (path === "/") {
-      return location.pathname === "/";
-    }
-    return location.pathname.startsWith(path);
-  }, [location.pathname]);
+    return ativoDaBarra?.path === path;
+  }, [ativoDaBarra?.path]);
 
   const isMoreActive = moreNavItems.some(item => isActive(item.path));
 
