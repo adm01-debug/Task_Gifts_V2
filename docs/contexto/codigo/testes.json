@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 280,
+ "total": 281,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 271
+  "unit": 272
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 259
+   "arquivos": 260
   },
   {
    "padrao": "outro",
@@ -792,6 +792,17 @@
     "src/lib/diaLocal.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/test/dialogRolagem.test.tsx",
+   "tipo": "unit",
+   "linhas": 82,
+   "testa": [
+    "src/components/ui/dialog.tsx",
+    "src/components/ui/responsive-dialog.tsx",
+    "src/hooks/use-mobile.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/test/edgeAvailability.test.ts",
@@ -2674,10 +2685,13 @@
   "src/components/ui/button.tsx": 2,
   "src/components/ui/calendar.tsx": 1,
   "src/components/ui/chart.tsx": 1,
+  "src/components/ui/dialog.tsx": 1,
   "src/components/ui/resizable.tsx": 1,
+  "src/components/ui/responsive-dialog.tsx": 1,
   "src/contexts/BreadcrumbLabelContext.tsx": 3,
   "src/contexts/NavigationGuardContext.tsx": 3,
   "src/contexts/SoundSettingsContext.tsx": 1,
+  "src/hooks/use-mobile.tsx": 1,
   "src/hooks/use-toast.ts": 1,
   "src/hooks/useAuth.tsx": 5,
   "src/hooks/useDemographics.ts": 1,
@@ -2903,7 +2917,6 @@
    "src/contexts/AchievementNotificationContext.tsx",
    "src/contexts/GamificationContext.tsx",
    "src/contexts/OnboardingTourContext.tsx",
-   "src/hooks/use-mobile.tsx",
    "src/hooks/useAchievements.ts",
    "src/hooks/useActionPlanGenerator.ts",
    "src/hooks/useActionPlans.ts",

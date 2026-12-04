@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "85a848a35831edb8d6974a45bf2c9581d8ae9c7c",
+  "sha": "7ae289669f100fcb5c8878730522f6a435bc4319",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 15:01 UTC",
-  "files_total": 1806,
-  "code_files": 1688,
-  "code_lines": 300776
+  "generated_at": "2026-12-04 15:14 UTC",
+  "files_total": 1807,
+  "code_files": 1689,
+  "code_lines": 300884
  },
  "version": "1.3.2",
- "facts_hash": "fb6edb463b54ddd7",
+ "facts_hash": "7710dd9f46d772a6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,7 +201,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 664,
+   ".tsx": 665,
    ".ts": 650,
    ".sql": 340,
    ".mjs": 25,
@@ -49704,7 +49704,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 230
+    "deps_count": 231
    },
    {
     "path": "",
@@ -55681,7 +55681,7 @@
   {
    "module": "src/components",
    "files": 486,
-   "lines": 82976,
+   "lines": 83001,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55918,7 +55918,7 @@
   {
    "module": "src/hooks",
    "files": 135,
-   "lines": 15462,
+   "lines": 15463,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -55935,7 +55935,7 @@
     "user_roles"
    ],
    "exports": [
-    "use-mobile.tsx: useIsMobile, useIsMobileWithHydration",
+    "use-mobile.tsx: MOBILE_BREAKPOINT, useIsMobile, useIsMobileWithHydration",
     "use-toast.ts: ToastTone, ToastVariant, ToastOptions, toast, Toast, useToast",
     "useAICoach.ts: useAICoach",
     "useAchievements.ts: useAllAchievements, useUserAchievements, useUnlockAchievement, useCheckComboAchievements",
@@ -56844,8 +56844,8 @@
   },
   {
    "module": "src/test",
-   "files": 237,
-   "lines": 32854,
+   "files": 238,
+   "lines": 32936,
    "tables": [
     "kudos",
     "profiles"
@@ -56954,6 +56954,7 @@
     "src/test/destinoRedefinirSenha.test.tsx",
     "src/test/deviceLabel.simulation.test.ts",
     "src/test/diaLocal.test.ts",
+    "src/test/dialogRolagem.test.tsx",
     "src/test/edgeAvailability.test.ts",
     "src/test/edgeErrors.simulation.test.ts",
     "src/test/engagementDiagnostics.simulation.test.ts",
@@ -56964,8 +56965,7 @@
     "src/test/feedback360Flow.test.tsx",
     "src/test/filtrosNaUrl.test.tsx",
     "src/test/goalBetCountdown.test.ts",
-    "src/test/goalBetExposure.test.ts",
-    "src/test/goalBetFilter.test.ts"
+    "src/test/goalBetExposure.test.ts"
    ]
   },
   {
@@ -66576,6 +66576,10 @@
    {
     "file": "src/components/sidebar/menus.tsx",
     "text": "* Remove itens (e categorias que ficariam vazias) que o papel nao pode abrir. */"
+   },
+   {
+    "file": "src/components/ui/alert-dialog.tsx",
+    "text": "Etapa 76: mesma regra do dialog — teto no no, rolagem so no corpo."
    },
    {
     "file": "src/components/ui/close-button.tsx",
@@ -92566,6 +92570,22 @@
    {
     "file": "src/test/diaLocal.test.ts",
     "name": "nao devolve valor negativo"
+   },
+   {
+    "file": "src/test/dialogRolagem.test.tsx",
+    "name": "dialog com altura maxima e rolagem interna (etapa 76)"
+   },
+   {
+    "file": "src/test/dialogRolagem.test.tsx",
+    "name": "o no tem teto e esconde o excesso; o corpo rola e o X fica fora da rolagem"
+   },
+   {
+    "file": "src/test/dialogRolagem.test.tsx",
+    "name": "no celular o mesmo conteudo vira folha inferior com titulo e alca"
+   },
+   {
+    "file": "src/test/dialogRolagem.test.tsx",
+    "name": "o ponto de troca para folha inferior e o mesmo do resto do app (768px)"
    },
    {
     "file": "src/test/edgeAvailability.test.ts",
@@ -135723,7 +135743,7 @@
   },
   "src/components/PeerRecognition.tsx": {
    "path": "src/components/PeerRecognition.tsx",
-   "lines": 157,
+   "lines": 168,
    "exports": [
     "const PeerRecognitionLazy",
     "const PeerRecognition"
@@ -141574,7 +141594,10 @@
   },
   "src/components/ui/alert-dialog.tsx": {
    "path": "src/components/ui/alert-dialog.tsx",
-   "lines": 126
+   "lines": 127,
+   "rule_comments": [
+    "Etapa 76: mesma regra do dialog — teto no no, rolagem so no corpo."
+   ]
   },
   "src/components/ui/alert.tsx": {
    "path": "src/components/ui/alert.tsx",
@@ -141725,7 +141748,7 @@
   },
   "src/components/ui/dialog.tsx": {
    "path": "src/components/ui/dialog.tsx",
-   "lines": 117
+   "lines": 128
   },
   "src/components/ui/drawer.tsx": {
    "path": "src/components/ui/drawer.tsx",
@@ -142069,7 +142092,7 @@
   },
   "src/components/ui/responsive-dialog.tsx": {
    "path": "src/components/ui/responsive-dialog.tsx",
-   "lines": 212,
+   "lines": 214,
    "exports": [
     "function ResponsiveDialog",
     "function ResponsiveDialogTrigger",
@@ -142656,8 +142679,9 @@
   },
   "src/hooks/use-mobile.tsx": {
    "path": "src/hooks/use-mobile.tsx",
-   "lines": 56,
+   "lines": 57,
    "exports": [
+    "const MOBILE_BREAKPOINT",
     "function useIsMobile",
     "function useIsMobileWithHydration"
    ],
@@ -163569,6 +163593,17 @@
     "nao devolve valor negativo"
    ]
   },
+  "src/test/dialogRolagem.test.tsx": {
+   "path": "src/test/dialogRolagem.test.tsx",
+   "lines": 82,
+   "is_test": true,
+   "tests": [
+    "dialog com altura maxima e rolagem interna (etapa 76)",
+    "o no tem teto e esconde o excesso; o corpo rola e o X fica fora da rolagem",
+    "no celular o mesmo conteudo vira folha inferior com titulo e alca",
+    "o ponto de troca para folha inferior e o mesmo do resto do app (768px)"
+   ]
+  },
   "src/test/edgeAvailability.test.ts": {
    "path": "src/test/edgeAvailability.test.ts",
    "lines": 24,
@@ -172652,10 +172687,45 @@
   }
  },
  "git": {
-  "sha": "85a848a35831edb8d6974a45bf2c9581d8ae9c7c",
+  "sha": "7ae289669f100fcb5c8878730522f6a435bc4319",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "7ae2896",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(ui): dialog com teto de altura e corpo rolavel, X e botoes sempre visiveis (etapa 76) (#391)",
+    "files": [
+     "src/components/AvatarCustomizer.tsx",
+     "src/components/PeerRecognition.tsx",
+     "src/components/TrailDependencyTree.tsx",
+     "src/components/admin/DemographicAttributesManager.tsx",
+     "src/components/admin/DevelopmentPlanManager.tsx",
+     "src/components/admin/ENPSDashboard.tsx",
+     "src/components/admin/NineBoxMatrix.tsx",
+     "src/components/admin/SurveyCreator.tsx",
+     "src/components/boss/BossBattleAdminDialog.tsx",
+     "src/components/campaigns/CreateCampaignDialog.tsx",
+     "src/components/engagement/opinions/OpinionTreatmentDialog.tsx",
+     "src/components/manager/CompetencyRecommendationsDialog.tsx",
+     "src/components/manager/SuccessionPanel.tsx",
+     "src/components/onboarding/OnboardingModal.tsx",
+     "src/components/prediction/CreateMarketDialog.tsx",
+     "src/components/prediction/GoalBetDialog.tsx",
+     "src/components/quiz/QuestionFormDialog.tsx",
+     "src/components/rbac/RolesTab.tsx",
+     "src/components/shop-admin/PromotionFormDialog.tsx",
+     "src/components/shop-admin/PurchaseGovernanceDialog.tsx",
+     "src/components/ui/alert-dialog.tsx",
+     "src/components/ui/dialog.tsx",
+     "src/components/ui/responsive-dialog.tsx",
+     "src/hooks/use-mobile.tsx",
+     "src/pages/Checkins.tsx",
+     "src/pages/Shop.tsx",
+     "src/test/dialogRolagem.test.tsx"
+    ]
+   },
    {
     "sha": "85a848a",
     "date": "2026-12-04",
@@ -173082,35 +173152,16 @@
      "src/test/mobileBottomNavHistorico.test.tsx",
      "src/test/overlayHistory.test.ts"
     ]
-   },
-   {
-    "sha": "c36b081",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat: titulo da aba unico por rota em todas as telas (#361)",
-    "files": [
-     "src/App.tsx",
-     "src/components/SEOHead.tsx",
-     "src/components/theme/ThemeInjector.tsx",
-     "src/hooks/useRouteTitle.ts",
-     "src/lib/routes.ts",
-     "src/pages/ApiKeysAdmin.tsx",
-     "src/pages/CampaignHistory.tsx",
-     "src/pages/CampaignTeamRanking.tsx",
-     "src/pages/CampaignTeamsDashboard.tsx",
-     "src/pages/SalesCampaignDetail.tsx",
-     "src/pages/SalesCampaigns.tsx",
-     "src/pages/WebhookSubscriptionDetail.tsx",
-     "src/pages/WebhookSubscriptionNew.tsx",
-     "src/pages/WebhooksAdmin.tsx",
-     "src/test/tituloAbaRota.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/App.tsx",
-    10
+    9
+   ],
+   [
+    "src/pages/Shop.tsx",
+    4
    ],
    [
     "src/components/rbac/ProtectedRoute.tsx",
@@ -173129,10 +173180,6 @@
     3
    ],
    [
-    "src/pages/Shop.tsx",
-    3
-   ],
-   [
     "src/pages/Profile.tsx",
     3
    ],
@@ -173141,8 +173188,16 @@
     3
    ],
    [
-    "src/lib/routes.ts",
-    3
+    "src/components/admin/DemographicAttributesManager.tsx",
+    2
+   ],
+   [
+    "src/components/ui/dialog.tsx",
+    2
+   ],
+   [
+    "src/pages/Checkins.tsx",
+    2
    ],
    [
     "src/test/botaoFeedbackNeutro.test.tsx",
@@ -173178,14 +173233,6 @@
    ],
    [
     "src/components/manager/QuestsList.tsx",
-    2
-   ],
-   [
-    "src/components/navigation/CopiarLink.tsx",
-    2
-   ],
-   [
-    "src/test/acessoNegadoRecuperacao.test.tsx",
     2
    ]
   ]

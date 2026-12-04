@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "85a848a35831edb8d6974a45bf2c9581d8ae9c7c",
+  "commit": "7ae289669f100fcb5c8878730522f6a435bc4319",
   "branch": "main",
-  "data_commit": "2026-12-04T11:55:14-03:00",
+  "data_commit": "2026-12-04T12:08:33-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "7ae2896",
+    "data": "2026-12-04",
+    "assunto": "fix(ui): dialog com teto de altura e corpo rolavel, X e botoes sempre visiveis (etapa 76) (#391)"
+   },
    {
     "sha": "85a848a",
     "data": "2026-12-04",
@@ -126,18 +131,13 @@
     "sha": "fe8a4db",
     "data": "2026-12-04",
     "assunto": "fix(navegacao): item ativo unico, por segmento, no menu lateral e na barra inferior (etapa 49) (#366)"
-   },
-   {
-    "sha": "023b22d",
-    "data": "2026-12-04",
-    "assunto": "feat(navegacao): botao Copiar link no cabecalho e item da loja na URL (etapa 47) (#365)"
    }
   ],
-  "arquivos_mudados_7d": 458,
+  "arquivos_mudados_7d": 478,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 93
+    "mudancas": 96
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 58
+    "mudancas": 63
    },
    {
     "pasta": "src/components/navigation",
@@ -173,15 +173,15 @@
    },
    {
     "pasta": "src/components/engagement",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "pasta": "src/components/manager",
-    "mudancas": 18
+    "mudancas": 20
    },
    {
     "pasta": "src/components/prediction",
-    "mudancas": 18
+    "mudancas": 20
    },
    {
     "pasta": "src/components/security",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/rbac",
-    "mudancas": 15
+    "mudancas": 16
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "scripts/db-audit/README.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1795,
-  "arquivos_codigo": 1342,
-  "linhas_codigo": 253862,
+  "arquivos_total": 1796,
+  "arquivos_codigo": 1343,
+  "linhas_codigo": 253970,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 280,
+  "testes": 281,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 486,
-   "linhas": 82976
+   "linhas": 83001
   },
   "src/constants": {
    "arquivos": 1,
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 135,
-   "linhas": 15462
+   "linhas": 15463
   },
   "src/i18n": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 237,
-   "linhas": 32854
+   "arquivos": 238,
+   "linhas": 32936
   },
   "src/tests": {
    "arquivos": 21,
@@ -666,7 +666,6 @@
    "src/components/ui/menubar.tsx",
    "src/components/ui/micro-interactions.tsx",
    "src/components/ui/navigation-menu.tsx",
-   "src/components/ui/responsive-dialog.tsx",
    "src/components/ui/sidebar.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/weekly/WeeklyMetricCards.tsx"

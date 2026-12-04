@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 547,
- "orfaos": 20,
+ "orfaos": 19,
  "nomes_duplicados": {
   "CopilotAlert": [
    "src/components/copilot/CopilotAlertCard.tsx",
@@ -4381,7 +4381,7 @@
     "PeerRecognitionLazy"
    ],
    "export_default": null,
-   "linhas": 157,
+   "linhas": 168,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -6212,7 +6212,7 @@
     "AlertDialogTrigger"
    ],
    "export_default": null,
-   "linhas": 126,
+   "linhas": 127,
    "dominio": "components/ui",
    "hooks_locais": [
     "useOverlayHistory"
@@ -6532,14 +6532,14 @@
     "DialogTrigger"
    ],
    "export_default": null,
-   "linhas": 117,
+   "linhas": 128,
    "dominio": "components/ui",
    "hooks_locais": [
     "useOverlayHistory"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 80,
+   "usado_por": 79,
    "orfao": false
   },
   {
@@ -6962,15 +6962,15 @@
     "ResponsiveDialogTrigger"
    ],
    "export_default": null,
-   "linhas": 212,
+   "linhas": 214,
    "dominio": "components/ui",
    "hooks_locais": [
     "useIsMobile"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",

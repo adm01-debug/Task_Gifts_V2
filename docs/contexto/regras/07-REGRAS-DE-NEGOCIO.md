@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `85a848a358` · branch `main` · 2026-12-04 15:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7ae289669f` · branch `main` · 2026-12-04 15:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3758,7 +3758,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2679 testes em 264 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2683 testes em 265 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3964,6 +3964,7 @@ _nenhum item encontrado_
 | `src/test/atalhosVoltar.test.tsx` | 4 | Atalhos de teclado (etapa 27) · G seguido de B volta uma vez (history back) e a ajuda nao mente sobre o Esc · Esc sem painel aberto nao navega · Esc fecha a ajuda quando ela esta aberta |
 | `src/test/demographicValuesPanel.test.tsx` | 4 | DemographicValuesPanel · esconde o valor restrito do gestor e mostra o liberado · mostra o valor restrito para o administrador · trata a resposta sem metadado como uso interno e a mantem na lista |
 | `src/test/destinoRedefinirSenha.test.tsx` | 4 | Destino depois da redefinição de senha (etapa 31) · helper aceita só destino interno e descarta URL externa · o destino guardado pelo Google mantém a query do deep link · link inválido oferece  |
+| `src/test/dialogRolagem.test.tsx` | 4 | dialog com altura maxima e rolagem interna (etapa 76) · o no tem teto e esconde o excesso; o corpo rola e o X fica fora da rolagem · no celular o mesmo conteudo vira folha inferior com titulo e alca · o ponto de troca para folha inferior e o mesmo do resto do app (768px) |
 | `src/test/edgeAvailability.test.ts` | 4 | isFunctionDeployed — allowlist compilada · allowlist vazia bloqueia todas as funções (kill switch documentado) · passkey-auth é reconhecida mesmo quando a env do Vercel não a lista · função fora da lista continua bloqueada |
 | `src/test/filtrosNaUrl.test.tsx` | 4 | filtro na URL · useUrlState le o valor da query string · valor fora da lista valida cai no padrao · trocar o filtro escreve na URL sem empilhar historico |
 | `src/test/lojaItemNaUrl.test.tsx` | 4 | item da loja na URL · abre direto o item pedido no link · abrir uma recompensa grava o id na URL · link com item inexistente avisa e limpa a URL |
@@ -4138,6 +4139,7 @@ _nenhum item encontrado_
 | Mesma regra da barra inferior: trocar de area nao empilha historico. | `src/components/sidebar/SidebarNavGroup.tsx` |
 | * A pessoa tem o papel minimo que a rota declara no manifesto? */ | `src/components/sidebar/menus.tsx` |
 | * Remove itens (e categorias que ficariam vazias) que o papel nao pode abrir. */ | `src/components/sidebar/menus.tsx` |
+| Etapa 76: mesma regra do dialog — teto no no, rolagem so no corpo. | `src/components/ui/alert-dialog.tsx` |
 | visível. Por padrão é apenas o ícone dentro de um `button`; use `asChild` | `src/components/ui/close-button.tsx` |
 | Triagem: o filtro afeta apenas a exibição; a exportação segue completa | `src/components/wager/WagerIntegrityCard.tsx` |
 | * Persiste orçamento e participantes esperados (somente admin). */ | `src/components/wager/WagerMonthlyExposureCard.tsx` |
@@ -4382,5 +4384,4 @@ _nenhum item encontrado_
 | houve mudança real de estado — reprocessar não deve gerar ruído. | `src/services/pushSubscriptionService.ts` |
 | * Corrige a resposta no servidor e devolve o gabarito somente após o envio. */ | `src/services/quizQuestionsService.ts` |
 | Extract unique permission keys | `src/services/rbacService.ts` |
-| Milestone notifications (25/50/75%) — disparadas apenas na transição | `src/services/salesCampaignsService.ts` |
-| … +61 linhas — lista completa em `context.json` | |
+| … +62 linhas — lista completa em `context.json` | |

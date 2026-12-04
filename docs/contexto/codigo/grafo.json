@@ -109,15 +109,15 @@
    "importado_por": 27
   },
   {
+   "arquivo": "src/hooks/use-mobile.tsx",
+   "importado_por": 25
+  },
+  {
    "arquivo": "src/hooks/use-toast.ts",
    "importado_por": 25
   },
   {
    "arquivo": "src/components/navigation/BackLink.tsx",
-   "importado_por": 24
-  },
-  {
-   "arquivo": "src/hooks/use-mobile.tsx",
    "importado_por": 24
   },
   {
@@ -223,7 +223,6 @@
   "src/components/ui/menubar.tsx",
   "src/components/ui/micro-interactions.tsx",
   "src/components/ui/navigation-menu.tsx",
-  "src/components/ui/responsive-dialog.tsx",
   "src/components/ui/sidebar.tsx",
   "src/components/ui/spinner.tsx",
   "src/components/ui/toaster.tsx",

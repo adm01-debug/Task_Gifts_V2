@@ -733,7 +733,7 @@
     "useIsMobile",
     "useIsMobileWithHydration"
    ],
-   "linhas": 56,
+   "linhas": 57,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -770,7 +770,7 @@
     "src/pages/PersonalStats.tsx",
     "src/pages/Surveys.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
