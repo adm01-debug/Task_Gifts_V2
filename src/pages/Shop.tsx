@@ -2,6 +2,8 @@ import { useState, useCallback, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
  import { Coins, Package, Star, Target, ShoppingBag, History, Sparkles, ShoppingCart, LayoutGrid, List, Search, Filter, AlertTriangle } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useUrlState } from "@/hooks/useUrlState";
+
 import { CelebrationEffect } from "@/components/CelebrationEffect";
 import { FlashSalesBanner } from "@/components/FlashSalesBanner";
 import { Button } from "@/components/ui/button";
@@ -51,6 +53,8 @@ function esquecerChaveDoResgate(rewardId: string, coins: number): void {
   }
 }
 
+const CATEGORIAS_LOJA = ["all", "product", "benefit", "experience"] as const;
+
 export default function Shop() {
   const seoConfig = useSEO();
   const navigate = useNavigate();
@@ -61,7 +65,9 @@ export default function Shop() {
   const { playEpicCelebrationSound, playLegendaryCelebrationSound } = useSoundEffects();
   const [selectedReward, setSelectedReward] = useState<ShopReward | null>(null);
   
-  const [activeCategory, setActiveCategory] = useState<"all" | RewardCategory>("all");
+  // Categoria na URL (?categoria=experience): abrir uma recompensa e voltar
+  // nao joga o colaborador de novo no in?cio da loja.
+  const [activeCategory, setActiveCategory] = useUrlState<"all" | RewardCategory>("categoria", "all", CATEGORIAS_LOJA);
   const [celebration, setCelebration] = useState<{ active: boolean; type: "epic" | "legendary" } | null>(null);
   const [purchasingRewardId, setPurchasingRewardId] = useState<string | null>(null);
   const isScrolled = useScrollHeader(10);
@@ -234,7 +240,7 @@ export default function Shop() {
                      key={cat.id}
                      variant={activeCategory === cat.id ? "default" : "ghost"} 
                      size="sm" 
-                     onClick={() => setActiveCategory(cat.id as any)}
+                     onClick={() => setActiveCategory(cat.id as "all" | RewardCategory)}
                      className={cn(
                        "h-10 px-6 rounded-xl font-black text-[10px] tracking-widest gap-2 transition-all",
                        activeCategory === cat.id ? "shadow-lg shadow-primary/20" : "text-zinc-500 hover:text-white hover:bg-white/5"
