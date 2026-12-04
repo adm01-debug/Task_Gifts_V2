@@ -91,7 +91,22 @@ export default function Shop() {
   const podeConfirmar = !!selectedReward && !semEstoque && !saldoInsuficiente;
 
   const chaveDaCompraRef = useRef<string | null>(null);
+  // Comprovante do resgate: mostra status, saldo novo e para onde ir em seguida.
+  const [recibo, setRecibo] = useState<{ id: string; saldo: number; nome: string; aprovacao: boolean } | null>(null);
+  const [abaAtiva, setAbaAtiva] = useState("shop");
+  const [selecionadoParaRecibo, setSelecionadoParaRecibo] = useState<ShopReward | null>(null);
+  const [celebracaoPendente, setCelebracaoPendente] = useState<string | null>(null);
   const saldoDaCompraRef = useRef<number>(0);
+
+  const fecharRecibo = useCallback(() => {
+    setRecibo(null);
+    setSelecionadoParaRecibo(null);
+    setSelectedReward(null);
+    if (celebracaoPendente) {
+      triggerCelebration(celebracaoPendente);
+      setCelebracaoPendente(null);
+    }
+  }, [celebracaoPendente, triggerCelebration]);
 
   const handlePurchase = (reward: ShopReward) => {
     // Abre o dialogo com a chave da operacao; repetir o clique reusa a mesma.
@@ -108,12 +123,19 @@ export default function Shop() {
     const requestId = chaveDaCompraRef.current ?? chaveDoResgate(rewardId, saldoDaCompraRef.current);
     chaveDaCompraRef.current = requestId;
     purchaseMutation.mutate({ rewardId, requestId }, {
-      onSuccess: () => {
+      onSuccess: ({ purchase }) => {
         // Resgate efetivado: o proximo resgate da mesma recompensa e outra operacao.
         esquecerChaveDoResgate(rewardId, saldoDaCompraRef.current);
         chaveDaCompraRef.current = null;
-        setSelectedReward(null);
-        triggerCelebration(rewardRarity);
+        setSelecionadoParaRecibo(selectedReward);
+        setRecibo({
+          id: purchase.id,
+          saldo: Math.max(0, saldoDaCompraRef.current - selectedPrice),
+          nome: selectedReward.name,
+          aprovacao: purchase.status === "pending",
+        });
+        // A celebracao so entra depois que o colaborador fecha o comprovante.
+        setCelebracaoPendente(rewardRarity);
       },
       onSettled: () => setPurchasingRewardId(null),
     });
@@ -181,7 +203,7 @@ export default function Shop() {
          <div className="space-y-12">
            <FlashSalesBanner onPurchase={(rewardId) => { const reward = rewards?.find(r => r.id === rewardId); if (reward) handlePurchase(reward); }} />
            
-           <Tabs defaultValue="shop" className="space-y-8">
+           <Tabs value={abaAtiva} onValueChange={setAbaAtiva} className="space-y-8">
              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
                <TabsList className="h-16 p-2 bg-zinc-900/80 backdrop-blur-md rounded-2xl border border-white/5 w-fit">
                  <TabsTrigger value="shop" className="px-8 h-12 rounded-xl data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-black uppercase text-[10px] tracking-widest gap-3 transition-all">
@@ -269,10 +291,61 @@ export default function Shop() {
            </Tabs>
          </div>
        </div>
-        <Dialog open={!!selectedReward} onOpenChange={() => setSelectedReward(null)}>
+        <Dialog open={!!selectedReward || !!recibo} onOpenChange={() => { if (recibo) fecharRecibo(); else setSelectedReward(null); }}>
           <DialogContent className="max-w-md bg-[#0d0e14] border-white/10 p-0 overflow-hidden rounded-[2rem] shadow-[0_0_50px_rgba(0,0,0,0.8)]">
             <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent pointer-events-none" />
             
+            {recibo ? (
+              <div className="p-8 space-y-8 relative">
+                <DialogHeader className="space-y-2">
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="w-2 h-2 rounded-full bg-emerald-400" />
+                    <span className="text-[10px] font-black text-emerald-400 uppercase tracking-[0.4em]">Resgate registrado</span>
+                  </div>
+                  <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter text-white">Resgate enviado</DialogTitle>
+                  <DialogDescription className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+                    {recibo.nome} ? protocolo {recibo.id.slice(0, 8)}
+                  </DialogDescription>
+                </DialogHeader>
+
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between p-4 rounded-2xl bg-zinc-900/50 border border-white/5">
+                    <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Status</span>
+                    <span className="text-sm font-black uppercase tracking-widest text-emerald-400">
+                      {recibo.aprovacao ? "Aguardando aprovacao" : "Confirmado"}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between p-4 rounded-2xl bg-zinc-900/50 border border-white/5">
+                    <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Saldo atual</span>
+                    <div className="flex items-center gap-2">
+                      <Coins className="w-4 h-4 text-amber-500" />
+                      <span className="text-xl font-black italic tracking-tighter text-white">{recibo.saldo.toLocaleString()}</span>
+                    </div>
+                  </div>
+                  {recibo.aprovacao && (
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">
+                      Proximo passo: a equipe de RH avalia o pedido e voce acompanha em Meus resgates.
+                    </p>
+                  )}
+                </div>
+
+                <DialogFooter className="flex flex-col sm:flex-row gap-4 pt-4">
+                  <Button
+                    variant="ghost"
+                    onClick={fecharRecibo}
+                    className="h-14 rounded-2xl font-black uppercase text-[10px] tracking-widest text-zinc-500 hover:text-white hover:bg-white/5"
+                  >
+                    Continuar na loja
+                  </Button>
+                  <Button
+                    onClick={() => { setAbaAtiva("history"); fecharRecibo(); }}
+                    className="h-14 flex-1 rounded-2xl font-black uppercase text-[10px] tracking-[0.3em] bg-white text-black hover:bg-zinc-200"
+                  >
+                    Ver meus resgates
+                  </Button>
+                </DialogFooter>
+              </div>
+            ) : (
             <div className="p-8 space-y-8 relative">
               <DialogHeader className="space-y-2">
                 <div className="flex items-center gap-2 mb-2">
@@ -351,6 +424,7 @@ export default function Shop() {
                 </Button>
               </DialogFooter>
             </div>
+            )}
           </DialogContent>
           </Dialog>
      </PageShell>

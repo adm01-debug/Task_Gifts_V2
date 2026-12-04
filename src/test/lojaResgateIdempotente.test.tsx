@@ -86,7 +86,7 @@ describe("resgate da loja", () => {
     const primeira = montar();
     confirmar();
     const chave1 = mutate.mock.calls[0][0].requestId;
-    mutate.mock.calls[0][1].onSuccess();
+    mutate.mock.calls[0][1].onSuccess({ purchase: { id: "p1", status: "pending", total_coins: 10 }, alreadyProcessed: false });
     mutate.mock.calls[0][1].onSettled();
     primeira.unmount();
 
