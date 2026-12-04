@@ -419,7 +419,7 @@ export interface RevocationBroadcast {
  *    é sempre redigido na terceira pessoa e traz a orientação de contestação;
  *  - carrega `exclude_subscription_id` para o servidor nunca tentar entregar
  *    ao aparelho que acabou de ser desligado (entrega garantida a falhar);
- *  - `url` aponta para a aba de dispositivos da Central de Segurança.
+ *  - `url` aponta para a aba de dispositivos da Central de segurança.
  */
 export function buildRevocationBroadcast(
   entry: Pick<PushDeviceEntry, "id" | "label" | "isCurrent"> | null | undefined,

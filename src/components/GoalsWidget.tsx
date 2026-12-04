@@ -110,18 +110,18 @@ export function GoalsWidget() {
       <CardHeader className="flex-row items-center justify-between pb-2">
         <div className="flex items-center gap-2">
           <Target className="h-5 w-5 text-primary" />
-          <CardTitle className="text-lg">Metas & OKRs</CardTitle>
+          <CardTitle className="text-lg">Metas & oKRs</CardTitle>
         </div>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
             <Button size="sm">
               <Plus className="h-4 w-4 mr-1" />
-              Nova Meta
+              Nova meta
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Criar Nova Meta</DialogTitle>
+              <DialogTitle>Criar nova meta</DialogTitle>
             </DialogHeader>
             <div className="space-y-4">
               <Input
@@ -184,7 +184,7 @@ export function GoalsWidget() {
                 disabled={isCreating || !newGoal.title}
                 className="w-full"
               >
-                Criar Meta
+                Criar meta
               </Button>
             </div>
           </DialogContent>

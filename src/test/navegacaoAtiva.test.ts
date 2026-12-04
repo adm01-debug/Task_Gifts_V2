@@ -7,9 +7,9 @@ import {
 
 const menu = [
   { label: "Engajamento", path: "/engajamento" },
-  { label: "Canal de Opiniões", path: "/engajamento/opinioes" },
+  { label: "Canal de opiniões", path: "/engajamento/opinioes" },
   { label: "Loja", path: "/loja" },
-  { label: "Administrar Loja", path: "/loja/admin" },
+  { label: "Administrar loja", path: "/loja/admin" },
   { label: "Ligas", path: "/leagues" },
   { label: "Dashboard", path: "/" },
 ];

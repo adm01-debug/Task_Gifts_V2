@@ -59,7 +59,7 @@ export const SocialFeed = memo(function SocialFeed({ limit = 30, compact = false
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-lg">
             <Activity className="h-5 w-5 text-primary" />
-            Feed da Equipe
+            Feed da equipe
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -80,7 +80,7 @@ export const SocialFeed = memo(function SocialFeed({ limit = 30, compact = false
       <CardHeader className="pb-3 border-b border-border/40">
         <CardTitle className="flex items-center gap-2 text-lg">
           <Activity className="h-5 w-5 text-primary" />
-          Feed da Equipe
+          Feed da equipe
           <motion.span
             className="ml-auto text-xs font-normal text-muted-foreground bg-muted px-2 py-0.5 rounded-full"
             initial={{ scale: 0 }}

@@ -30,10 +30,10 @@ const alertTypeConfig: Record<
   PDIAlert["type"],
   { icon: typeof AlertTriangle; color: string; label: string }
 > = {
-  pdi_overdue: { icon: Clock, color: "text-red-500", label: "PDI Vencido" },
-  pdi_expiring: { icon: Clock, color: "text-amber-500", label: "PDI Vencendo" },
-  low_performance: { icon: TrendingDown, color: "text-red-500", label: "Baixo Desempenho" },
-  competency_gap: { icon: Target, color: "text-orange-500", label: "Gap de Competência" },
+  pdi_overdue: { icon: Clock, color: "text-red-500", label: "PDI vencido" },
+  pdi_expiring: { icon: Clock, color: "text-amber-500", label: "PDI vencendo" },
+  low_performance: { icon: TrendingDown, color: "text-red-500", label: "Baixo desempenho" },
+  competency_gap: { icon: Target, color: "text-orange-500", label: "Gap de competência" },
   certification_expiring: { icon: Award, color: "text-blue-500", label: "Certificação" },
 };
 
@@ -127,7 +127,7 @@ export function PDIAlertsPanel() {
         <div>
           <h2 className="text-2xl font-bold flex items-center gap-2">
             <Bell className="w-6 h-6 text-primary" />
-            Central de Alertas
+            Central de alertas
           </h2>
           <p className="text-muted-foreground">
             Monitore PDIs, competências e certificações da equipe
@@ -154,9 +154,9 @@ export function PDIAlertsPanel() {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todos os tipos</SelectItem>
-              <SelectItem value="pdi_overdue">PDI Vencido</SelectItem>
-              <SelectItem value="pdi_expiring">PDI Vencendo</SelectItem>
-              <SelectItem value="low_performance">Baixo Desempenho</SelectItem>
+              <SelectItem value="pdi_overdue">PDI vencido</SelectItem>
+              <SelectItem value="pdi_expiring">PDI vencendo</SelectItem>
+              <SelectItem value="low_performance">Baixo desempenho</SelectItem>
               <SelectItem value="certification_expiring">Certificação</SelectItem>
             </SelectContent>
           </Select>
@@ -196,7 +196,7 @@ export function PDIAlertsPanel() {
       {/* Alerts List */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg">Alertas Ativos</CardTitle>
+          <CardTitle className="text-lg">Alertas ativos</CardTitle>
           <CardDescription>
             {filteredAlerts?.length || 0} alertas encontrados
           </CardDescription>

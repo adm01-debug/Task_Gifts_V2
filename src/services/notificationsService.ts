@@ -132,7 +132,7 @@ export const notificationsService = {
     return this.create({
       user_id: userId,
       type: "quest",
-      title: "📋 Nova Quest Atribuída!",
+      title: "📋 nova quest atribuída!",
       message: `Você recebeu a quest: ${questTitle}`,
       data: { questId, questTitle },
     });
@@ -142,7 +142,7 @@ export const notificationsService = {
     return this.create({
       user_id: userId,
       type: "level_up",
-      title: "⬆️ Level Up!",
+      title: "⬆️ level up!",
       message: `Parabéns! Você chegou ao nível ${newLevel}!`,
       data: { level: newLevel },
     });
@@ -152,7 +152,7 @@ export const notificationsService = {
     return this.create({
       user_id: userId,
       type: "xp",
-      title: "✨ XP Ganho!",
+      title: "✨ XP ganho!",
       message: `+${amount} XP de ${source}`,
       data: { amount, source },
     });
@@ -163,7 +163,7 @@ export const notificationsService = {
     return this.create({
       user_id: userId,
       type: "competency_gap",
-      title: "⚠️ Gaps de Competência Detectados",
+      title: "⚠️ gaps de competência detectados",
       message: `Áreas que precisam de atenção: ${gapAreas}`,
       data: { gaps },
     });
@@ -173,7 +173,7 @@ export const notificationsService = {
     return this.create({
       user_id: userId,
       type: "development_tip",
-      title: "💡 Dica de Desenvolvimento",
+      title: "💡 dica de desenvolvimento",
       message: `Desenvolva sua competência em ${icon} ${area}`,
       data: { area, recommendation },
     });

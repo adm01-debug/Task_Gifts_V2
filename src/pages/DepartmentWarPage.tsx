@@ -129,11 +129,11 @@ export default function DepartmentWarPage() {
 
   return (
     <PageShell
-      title="Guerra de Departamentos"
+      title="Guerra de departamentos"
       subtitle="Times competem por pontos ponderados — com equilíbrio automático entre áreas grandes e pequenas."
     >
       <SEOHead
-        title="Guerra de Departamentos | Task Gifts"
+        title="Guerra de departamentos | task gifts"
         description="Competição entre áreas com pontuação ponderada, normalização por tamanho de equipe e prêmios em moedas e XP."
       />
 
@@ -152,7 +152,7 @@ export default function DepartmentWarPage() {
         onCreated={(warId) => setSelectedId(warId)}
       />
 
-      <SectionErrorBoundary sectionName="Guerra de Departamentos">
+      <SectionErrorBoundary sectionName="Guerra de departamentos">
         {isLoading ? (
           <div className="space-y-4">
             <Skeleton className="h-28 w-full rounded-xl" />

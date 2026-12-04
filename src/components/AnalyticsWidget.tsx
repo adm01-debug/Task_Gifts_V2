@@ -106,14 +106,14 @@ export const AnalyticsWidget = () => {
 
   const metrics = [
     {
-      label: "Usuários Ativos",
+      label: "Usuários ativos",
       value: activeUsers.toString(),
       change: totalUsers > 0 ? `${totalUsers} total` : "0",
       positive: true,
       icon: Users,
     },
     {
-      label: "Taxa de Engajamento",
+      label: "Taxa de engajamento",
       value: `${engagementRate}%`,
       change: activeUsers > 0 ? "+ativo" : "-",
       positive: engagementRate > 50,
@@ -127,7 +127,7 @@ export const AnalyticsWidget = () => {
       icon: Target,
     },
     {
-      label: "XP Distribuído",
+      label: "XP distribuído",
       value:
         totalXp >= 1000
           ? `${(totalXp / 1000).toFixed(1)}K`
@@ -252,7 +252,7 @@ export const AnalyticsWidget = () => {
       {/* Chart */}
       {engagementData.length > 0 && (
         <div className="p-4">
-          <p className="text-sm font-medium mb-3">Top Usuários por XP</p>
+          <p className="text-sm font-medium mb-3">Top usuários por XP</p>
           <div className="h-32">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={engagementData}>
@@ -295,7 +295,7 @@ export const AnalyticsWidget = () => {
       {/* Level Distribution */}
       {levelGroups.length > 0 && (
         <div className="p-4 border-t border-border">
-          <p className="text-sm font-medium mb-3">XP por Nível</p>
+          <p className="text-sm font-medium mb-3">XP por nível</p>
           <div className="h-24">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={levelGroups} layout="vertical">
@@ -313,7 +313,7 @@ export const AnalyticsWidget = () => {
                   dataKey="score"
                   fill="hsl(var(--secondary))"
                   radius={[0, 4, 4, 0]}
-                  name="XP Total"
+                  name="XP total"
                 />
               </BarChart>
             </ResponsiveContainer>

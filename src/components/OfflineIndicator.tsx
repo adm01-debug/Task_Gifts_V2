@@ -41,7 +41,7 @@ export function OfflineIndicator() {
       await fetch("/favicon.ico", { cache: "no-store" });
       // If successful, the online event will trigger automatically
     } catch {
-      toast.error("Ainda sem conexão. Tente novamente.", { duration: 3000 });
+      toast.error("Ainda sem conexão. tentar novamente.", { duration: 3000 });
     } finally {
       setIsRetrying(false);
     }
@@ -78,7 +78,7 @@ export function OfflineIndicator() {
                   </div>
                   <div className="flex flex-col min-w-0">
                     <span className="text-sm font-semibold text-warning-foreground">
-                      Modo Offline
+                      Modo offline
                     </span>
                     <span className="text-xs text-warning-foreground/80 truncate">
                       Dados em cache disponíveis

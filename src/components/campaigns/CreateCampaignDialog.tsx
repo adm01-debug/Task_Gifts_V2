@@ -58,13 +58,13 @@ export function CreateCampaignDialog({ trigger }: CreateCampaignDialogProps) {
       <DialogTrigger asChild>
         {trigger ?? (
           <Button className="gap-2">
-            <Plus className="h-4 w-4" /> Nova Campanha
+            <Plus className="h-4 w-4" /> Nova campanha
           </Button>
         )}
       </DialogTrigger>
       <DialogContent className="max-w-2xl overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Nova Campanha de Vendas</DialogTitle>
+          <DialogTitle>Nova campanha de vendas</DialogTitle>
         </DialogHeader>
         <div className="grid gap-4 py-4">
           <div className="grid gap-2">
@@ -72,7 +72,7 @@ export function CreateCampaignDialog({ trigger }: CreateCampaignDialogProps) {
             <Input
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              placeholder="Ex: Blitz Fevereiro — Upsell Premium"
+              placeholder="Ex: blitz Fevereiro — Upsell Premium"
             />
           </div>
           <div className="grid gap-2">
@@ -87,7 +87,7 @@ export function CreateCampaignDialog({ trigger }: CreateCampaignDialogProps) {
           <div className="grid grid-cols-2 gap-3">
             <div className="grid gap-2">
               <Label>Produto</Label>
-              <Input value={form.product_name} onChange={(e) => setForm({ ...form, product_name: e.target.value })} placeholder="Ex: Kit Premium" />
+              <Input value={form.product_name} onChange={(e) => setForm({ ...form, product_name: e.target.value })} placeholder="Ex: kit Premium" />
             </div>
             <div className="grid gap-2">
               <Label>SKU</Label>
@@ -124,11 +124,11 @@ export function CreateCampaignDialog({ trigger }: CreateCampaignDialogProps) {
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="grid gap-2">
-              <Label>Meta Global</Label>
+              <Label>Meta global</Label>
               <Input type="number" value={form.target_global} onChange={(e) => setForm({ ...form, target_global: Number(e.target.value) })} />
             </div>
             <div className="grid gap-2">
-              <Label>Meta Individual Padrão</Label>
+              <Label>Meta individual padrão</Label>
               <Input type="number" value={form.target_individual_default} onChange={(e) => setForm({ ...form, target_individual_default: Number(e.target.value) })} />
             </div>
           </div>
@@ -184,7 +184,7 @@ export function CreateCampaignDialog({ trigger }: CreateCampaignDialogProps) {
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="grid gap-2">
-              <Label>Departamento / Segmento</Label>
+              <Label>Departamento / segmento</Label>
               <Select
                 value={form.department_id}
                 onValueChange={(v) => setForm({ ...form, department_id: v })}

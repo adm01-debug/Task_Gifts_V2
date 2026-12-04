@@ -1,5 +1,5 @@
 /**
- * Motor puro de governança do Leilão de Recompensas.
+ * Motor puro de governança do Leilão de recompensas.
  *
  * Espelha, no cliente, as regras que o servidor aplica nas RPCs
  * `close_auction` / `cancel_auction` / `settle_auction`. Nenhuma decisão

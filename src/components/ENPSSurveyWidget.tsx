@@ -104,7 +104,7 @@ export function ENPSSurveyWidget() {
           <div className="flex items-center justify-between">
             <CardTitle className="text-base flex items-center gap-2">
               <BarChart3 className="w-4 h-4 text-primary" />
-              Pesquisa de Satisfação
+              Pesquisa de satisfação
             </CardTitle>
             {daysLeft > 0 && (
               <Badge variant="outline" className="text-xs">
@@ -216,7 +216,7 @@ export function ENPSSurveyWidget() {
                   ) : (
                     <>
                       <Send className="w-4 h-4 mr-2" />
-                      Enviar Resposta
+                      Enviar resposta
                     </>
                   )}
                 </Button>

@@ -72,7 +72,7 @@ export function useCheckIn() {
           : '';
         
         if (result.streakMilestoneReached) {
-          toast.success(`🔥 Check-in pontual! Streak de ${result.newStreak} dias! +${result.xpEarned} XP${comboText}`, {
+          toast.success(`🔥 Check-in pontual! streak de ${result.newStreak} dias! +${result.xpEarned} XP${comboText}`, {
             duration: 5000,
           });
         } else {
@@ -81,7 +81,7 @@ export function useCheckIn() {
           });
         }
       } else {
-        toast.warning(`⏰ Check-in atrasado (${result.lateMinutes} min). Streak reiniciado.`, {
+        toast.warning(`⏰ Check-in atrasado (${result.lateMinutes} min). streak reiniciado.`, {
           duration: 4000,
         });
       }

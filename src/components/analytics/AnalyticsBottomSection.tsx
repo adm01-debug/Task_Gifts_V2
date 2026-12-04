@@ -29,7 +29,7 @@ export function AnalyticsBottomSection({ activityByType, mostActiveUsers }: Anal
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
         <Card className="border-border/50">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2"><Activity className="w-5 h-5 text-primary" />Atividade por Categoria</CardTitle>
+            <CardTitle className="flex items-center gap-2"><Activity className="w-5 h-5 text-primary" />Atividade por categoria</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             {activityByType.map((item, index) => (
@@ -53,7 +53,7 @@ export function AnalyticsBottomSection({ activityByType, mostActiveUsers }: Anal
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
         <Card className="border-border/50">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2"><Users className="w-5 h-5 text-primary" />Usuários Mais Ativos</CardTitle>
+            <CardTitle className="flex items-center gap-2"><Users className="w-5 h-5 text-primary" />Usuários mais ativos</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             {mostActiveUsers.length === 0 ? (

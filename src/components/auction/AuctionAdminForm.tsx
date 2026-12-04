@@ -115,7 +115,7 @@ export function AuctionAdminForm() {
             id="auction-title"
             value={title}
             onChange={(event) => setTitle(event.target.value)}
-            placeholder="Ex.: Fone Bluetooth Premium"
+            placeholder="Ex.: fone Bluetooth Premium"
             maxLength={120}
           />
         </div>

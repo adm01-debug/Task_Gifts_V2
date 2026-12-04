@@ -1,5 +1,5 @@
 /**
- * Vigilância operacional do Mercado de Previsões.
+ * Vigilância operacional do Mercado de previsões.
  *
  * Por que existe: entre o travamento e a apuração as moedas dos participantes
  * ficam imobilizadas. Se o cron de travamento falhar (mercado vencido ainda

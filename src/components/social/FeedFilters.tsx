@@ -13,11 +13,11 @@ export type PeriodType = "today" | "week" | "month" | "all" | "custom";
 
 export const activityTypeConfig: Record<string, { label: string; icon: React.ElementType; color: string }> = {
   all: { label: "Todas", icon: Activity, color: "text-primary" },
-  xp_gained: { label: "XP Ganho", icon: Zap, color: "text-yellow-500" },
-  level_up: { label: "Level Up", icon: Trophy, color: "text-purple-500" },
+  xp_gained: { label: "XP ganho", icon: Zap, color: "text-yellow-500" },
+  level_up: { label: "Level up", icon: Trophy, color: "text-purple-500" },
   quest_completed: { label: "Quests", icon: CheckCircle, color: "text-green-500" },
-  kudos_given: { label: "Kudos Enviados", icon: Star, color: "text-amber-500" },
-  kudos_received: { label: "Kudos Recebidos", icon: Gift, color: "text-pink-500" },
+  kudos_given: { label: "Kudos enviados", icon: Star, color: "text-amber-500" },
+  kudos_received: { label: "Kudos recebidos", icon: Gift, color: "text-pink-500" },
   achievement_unlocked: { label: "Conquistas", icon: Trophy, color: "text-orange-500" },
   streak_updated: { label: "Streaks", icon: Flame, color: "text-red-500" },
 };

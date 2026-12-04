@@ -113,18 +113,18 @@ export function UsersManager() {
     if (!roleDialogUser) return;
     try {
       await assignRole.mutateAsync({ userId: roleDialogUser, role: selectedRole });
-      toast.success(`Role ${roleConfig[selectedRole].label} atribuído`);
+      toast.success("Perfil de acesso atribuído");
       setRoleDialogUser(null);
-    } catch { toast.error("Erro ao atribuir role"); }
+    } catch { toast.error("Não foi possível atribuir o perfil de acesso"); }
   }, [roleDialogUser, selectedRole, assignRole]);
 
   const handleRemoveRole = useCallback(async () => {
     if (!removeRoleConfirm) return;
     try {
       await removeRole.mutateAsync(removeRoleConfirm);
-      toast.success("Role removido");
+      toast.success("Perfil de acesso removido");
       setRemoveRoleConfirm(null);
-    } catch { toast.error("Erro ao remover role"); }
+    } catch { toast.error("Não foi possível remover o cargo de acesso"); }
   }, [removeRoleConfirm, removeRole]);
 
   const handleAssignDepartment = useCallback(async () => {
@@ -167,9 +167,9 @@ export function UsersManager() {
               <Input placeholder="Buscar por nome ou email..." value={searchQuery} onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }} className="pl-10" />
             </div>
             <Select value={filterRole} onValueChange={(v) => { setFilterRole(v); setCurrentPage(1); }}>
-              <SelectTrigger className="w-[150px]"><Filter className="w-4 h-4 mr-2" /><SelectValue placeholder="Role" /></SelectTrigger>
+              <SelectTrigger className="w-[150px]"><Filter className="w-4 h-4 mr-2" /><SelectValue placeholder="Cargo de acesso" /></SelectTrigger>
               <SelectContent>
-                <AllSelectItem label="Todos os Roles" />
+                <AllSelectItem label="Todos os cargos de acesso" />
                 <SelectItem value="admin">Admin</SelectItem>
                 <SelectItem value="manager">Gestor</SelectItem>
                 <SelectItem value="employee">Colaborador</SelectItem>
@@ -178,7 +178,7 @@ export function UsersManager() {
             <Select value={filterDepartment} onValueChange={(v) => { setFilterDepartment(v); setCurrentPage(1); }}>
               <SelectTrigger className="w-[180px]"><Building2 className="w-4 h-4 mr-2" /><SelectValue placeholder="Departamento" /></SelectTrigger>
               <SelectContent>
-                <AllSelectItem label="Todos os Deptos" />
+                <AllSelectItem label="Todos os deptos" />
                 {departments?.map((dept) => (<SelectItem key={dept.id} value={dept.name}>{dept.name}</SelectItem>))}
               </SelectContent>
             </Select>
@@ -212,7 +212,7 @@ export function UsersManager() {
               <Checkbox checked={selectedUsers.length === paginatedUsers.length && paginatedUsers.length > 0} onCheckedChange={handleSelectAll} />
             </div>
             <div className="col-span-3">Usuário</div>
-            <div className="col-span-2">Roles</div>
+            <div className="col-span-2">Perfis de acesso</div>
             <div className="col-span-2">Departamentos</div>
             <div className="col-span-2">Stats</div>
             <div className="col-span-2 text-right">Ações</div>
@@ -278,9 +278,9 @@ export function UsersManager() {
       <AssignRoleDialog open={!!roleDialogUser} onClose={() => setRoleDialogUser(null)} selectedRole={selectedRole} onRoleChange={setSelectedRole} onAssign={handleAssignRole} isPending={assignRole.isPending} />
       <AssignDeptDialog open={!!deptDialogUser} onClose={() => setDeptDialogUser(null)} selectedDept={selectedDept} onDeptChange={setSelectedDept} departments={departments || []} onAssign={handleAssignDepartment} isPending={assignDepartment.isPending} />
       <RemoveRoleConfirm open={!!removeRoleConfirm} onClose={() => setRemoveRoleConfirm(null)} role={removeRoleConfirm?.role || null} onConfirm={handleRemoveRole} />
-      <BulkAssignRoleDialog open={bulkRoleDialog} onClose={() => setBulkRoleDialog(false)} selectedCount={selectedUsers.length} role={bulkRole} onRoleChange={setBulkRole} onAssign={async () => { try { const result = await bulkAssignRole.mutateAsync({ userIds: selectedUsers, role: bulkRole }); toast.success(`Role atribuído para ${result.successful} usuário(s)`); setBulkRoleDialog(false); setSelectedUsers([]); } catch { toast.error("Erro ao atribuir roles"); } }} isPending={bulkAssignRole.isPending} />
+      <BulkAssignRoleDialog open={bulkRoleDialog} onClose={() => setBulkRoleDialog(false)} selectedCount={selectedUsers.length} role={bulkRole} onRoleChange={setBulkRole} onAssign={async () => { try { const result = await bulkAssignRole.mutateAsync({ userIds: selectedUsers, role: bulkRole }); toast.success(`Perfil de acesso atribuído para ${result.successful} usuário(s)`); setBulkRoleDialog(false); setSelectedUsers([]); } catch { toast.error("Não foi possível atribuir os perfis de acesso"); } }} isPending={bulkAssignRole.isPending} />
       <BulkAssignDeptDialog open={bulkDeptDialog} onClose={() => setBulkDeptDialog(false)} selectedCount={selectedUsers.length} dept={bulkDept} onDeptChange={setBulkDept} departments={departments || []} onAssign={async () => { try { const result = await bulkAssignDepartment.mutateAsync({ userIds: selectedUsers, departmentId: bulkDept }); toast.success(`${result.successful} usuário(s) adicionado(s) ao departamento`); setBulkDeptDialog(false); setBulkDept(""); setSelectedUsers([]); } catch { toast.error("Erro ao adicionar ao departamento"); } }} isPending={bulkAssignDepartment.isPending} />
-      <BulkRemoveRoleConfirm open={!!bulkRemoveRoleConfirm} onClose={() => setBulkRemoveRoleConfirm(null)} role={bulkRemoveRoleConfirm} selectedCount={selectedUsers.length} onConfirm={async () => { if (!bulkRemoveRoleConfirm) return; try { const result = await bulkRemoveRole.mutateAsync({ userIds: selectedUsers, role: bulkRemoveRoleConfirm }); toast.success(`Role removido de ${result.successful} usuário(s)`); setBulkRemoveRoleConfirm(null); setSelectedUsers([]); } catch { toast.error("Erro ao remover roles"); } }} />
+      <BulkRemoveRoleConfirm open={!!bulkRemoveRoleConfirm} onClose={() => setBulkRemoveRoleConfirm(null)} role={bulkRemoveRoleConfirm} selectedCount={selectedUsers.length} onConfirm={async () => { if (!bulkRemoveRoleConfirm) return; try { const result = await bulkRemoveRole.mutateAsync({ userIds: selectedUsers, role: bulkRemoveRoleConfirm }); toast.success(`Perfil de acesso removido de ${result.successful} usuário(s)`); setBulkRemoveRoleConfirm(null); setSelectedUsers([]); } catch { toast.error("Não foi possível remover os perfis de acesso"); } }} />
       <BulkRemoveDeptsConfirm open={bulkRemoveDeptsConfirm} onClose={setBulkRemoveDeptsConfirm} selectedCount={selectedUsers.length} onConfirm={async () => { try { const result = await bulkRemoveFromDepartments.mutateAsync(selectedUsers); toast.success(`${result.successful} usuário(s) removido(s) dos departamentos`); setBulkRemoveDeptsConfirm(false); setSelectedUsers([]); } catch { toast.error("Erro ao remover dos departamentos"); } }} />
     </div>
   );

@@ -61,7 +61,7 @@ export function SecurityNotificationsToggle() {
       navigator.serviceWorker.controller.postMessage({
         type: 'SHOW_NOTIFICATION',
         payload: {
-          title: '🔐 Teste de Notificação de Segurança',
+          title: '🔐 teste de notificação de segurança',
           options: {
             body: 'Se você está vendo isso, as notificações estão funcionando corretamente!',
             tag: 'security-test',
@@ -73,7 +73,7 @@ export function SecurityNotificationsToggle() {
       toast.success('Notificação de teste enviada!');
     } else {
       // Fallback to regular notification
-      new Notification('🔐 Teste de Notificação de Segurança', {
+      new Notification('🔐 teste de notificação de segurança', {
         body: 'Se você está vendo isso, as notificações estão funcionando corretamente!',
         icon: '/favicon.ico',
       });
@@ -85,7 +85,7 @@ export function SecurityNotificationsToggle() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <BellRing className="h-5 w-5 text-primary" />
-          Notificações Push de Segurança
+          Notificações push de segurança
         </CardTitle>
         <CardDescription>
           Receba alertas em tempo real sobre eventos de segurança importantes
@@ -105,7 +105,7 @@ export function SecurityNotificationsToggle() {
               </div>
             )}
             <div>
-              <p className="font-medium">Notificações Push</p>
+              <p className="font-medium">Notificações push</p>
               <p className="text-sm text-muted-foreground">
                 {isGranted 
                   ? 'Ativadas - você receberá alertas em tempo real'
@@ -128,7 +128,7 @@ export function SecurityNotificationsToggle() {
         {/* Notification type toggles */}
         {isGranted && (
           <div className="space-y-4">
-            <h4 className="text-sm font-medium text-muted-foreground">Tipos de Notificação</h4>
+            <h4 className="text-sm font-medium text-muted-foreground">Tipos de notificação</h4>
             
             <div className="space-y-3">
               {/* Security Alerts */}
@@ -136,7 +136,7 @@ export function SecurityNotificationsToggle() {
                 <div className="flex items-center gap-3">
                   <AlertTriangle className="h-4 w-4 text-red-500" />
                   <div>
-                    <p className="text-sm font-medium">Alertas de Segurança</p>
+                    <p className="text-sm font-medium">Alertas de segurança</p>
                     <p className="text-xs text-muted-foreground">
                       Ataques, violações e atividades suspeitas
                     </p>
@@ -153,7 +153,7 @@ export function SecurityNotificationsToggle() {
                 <div className="flex items-center gap-3">
                   <Info className="h-4 w-4 text-blue-500" />
                   <div>
-                    <p className="text-sm font-medium">Novos Dispositivos</p>
+                    <p className="text-sm font-medium">Novos dispositivos</p>
                     <p className="text-xs text-muted-foreground">
                       Logins de dispositivos desconhecidos
                     </p>
@@ -170,7 +170,7 @@ export function SecurityNotificationsToggle() {
                 <div className="flex items-center gap-3">
                   <AlertTriangle className="h-4 w-4 text-orange-500" />
                   <div>
-                    <p className="text-sm font-medium">IPs Bloqueados</p>
+                    <p className="text-sm font-medium">IPs bloqueados</p>
                     <p className="text-xs text-muted-foreground">
                       Quando um IP é bloqueado automaticamente
                     </p>
@@ -187,7 +187,7 @@ export function SecurityNotificationsToggle() {
                 <div className="flex items-center gap-3">
                   <AlertTriangle className="h-4 w-4 text-yellow-500" />
                   <div>
-                    <p className="text-sm font-medium">Tentativas de Login Falhas</p>
+                    <p className="text-sm font-medium">Tentativas de login falhas</p>
                     <p className="text-xs text-muted-foreground">
                       Tentativas suspeitas de acesso
                     </p>
@@ -204,7 +204,7 @@ export function SecurityNotificationsToggle() {
             <div className="pt-4 border-t">
               <Button variant="outline" size="sm" onClick={handleTestNotification}>
                 <Bell className="h-4 w-4 mr-2" />
-                Testar Notificação
+                Testar notificação
               </Button>
             </div>
           </div>

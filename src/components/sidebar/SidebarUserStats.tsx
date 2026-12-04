@@ -105,7 +105,7 @@ export const SidebarUserStats = memo(function SidebarUserStats({
          </div>
          
          <div className="flex-1 min-w-0">
-           <p className="font-black text-xs uppercase tracking-widest text-muted-foreground/60 leading-none mb-1">Elite Member</p>
+           <p className="font-black text-xs uppercase tracking-widest text-muted-foreground/60 leading-none mb-1">Elite member</p>
            <p className="font-black text-lg tracking-tighter truncate italic">{displayName.toUpperCase()}</p>
            <div className="flex items-center gap-2 mt-1">
              <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-orange-500/10 border border-orange-500/20">
@@ -177,7 +177,7 @@ export const SidebarUserStats = memo(function SidebarUserStats({
             <Zap className="w-4 h-4 text-blue-500" />
           </div>
           <p className="font-bold text-sm text-blue-600 dark:text-blue-400">{formatNumber(xp)}</p>
-          <p className="text-[10px] text-muted-foreground">XP Total</p>
+          <p className="text-[10px] text-muted-foreground">XP total</p>
         </motion.div>
         <motion.div 
           whileHover={{ scale: 1.03, y: -2 }}

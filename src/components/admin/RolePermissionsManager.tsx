@@ -301,10 +301,10 @@ export function RolePermissionsManager() {
         <div>
           <h2 className="text-2xl font-bold flex items-center gap-2">
             <Shield className="h-6 w-6 text-primary" />
-            Gerenciador de Permissões
+            Gerenciador de permissões
           </h2>
           <p className="text-muted-foreground">
-            Configure permissões granulares para cada role do sistema
+            Configure permissões granulares para cada cargo de acesso do sistema
           </p>
         </div>
         {hasChanges && (
@@ -510,9 +510,9 @@ export function RolePermissionsManager() {
         <Card className="py-12">
           <CardContent className="flex flex-col items-center justify-center text-center">
             <Shield className="h-16 w-16 text-muted-foreground/50 mb-4" />
-            <h3 className="text-lg font-medium">Selecione uma Role</h3>
+            <h3 className="text-lg font-medium">Selecione um perfil de acesso</h3>
             <p className="text-muted-foreground max-w-md">
-              Clique em uma das roles acima para visualizar e editar suas permissões
+              Clique em um dos perfis acima para visualizar e editar as permissões
             </p>
           </CardContent>
         </Card>
@@ -533,7 +533,7 @@ export function RolePermissionsManager() {
               Cancelar
             </Button>
             <Button variant="destructive" onClick={handleConfirmSwitch}>
-              Descartar e Mudar
+              Descartar e mudar
             </Button>
           </DialogFooter>
         </DialogContent>

@@ -1,5 +1,5 @@
 /**
- * Prévia de exposição financeira agregada por mês da agenda de Perguntas do Dia.
+ * Prévia de exposição financeira agregada por mês da agenda de Perguntas do dia.
  *
  * Objetivo: permitir que a chefia enxergue, antes do mês começar, quanto de
  * moeda pode sair do caixa gamificado (pior caso) e quanto já saiu de fato.

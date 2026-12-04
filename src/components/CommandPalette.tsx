@@ -245,7 +245,7 @@ export function CommandPalette() {
         )}
         
         {groupedResults.actions.length > 0 && (
-          <CommandGroup heading="Ações Rápidas">
+          <CommandGroup heading="Ações rápidas">
             {groupedResults.actions.map((result) => {
               const command = result.item;
               const labelMatch = result.matches?.find(m => m.key === 'label');

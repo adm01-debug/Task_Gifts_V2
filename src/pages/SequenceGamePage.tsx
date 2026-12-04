@@ -121,12 +121,12 @@ export default function SequenceGamePage() {
 
   return (
     <PageShell
-      title="Ordene a Sequência"
+      title="Ordene a sequência"
       subtitle="Coloque as etapas do procedimento na ordem correta e ganhe moedas."
       icon={<ListOrdered className="h-5 w-5" aria-hidden />}
     >
       <SEOHead
-        title="Ordene a Sequência | Task Gifts"
+        title="Ordene a sequência | task gifts"
         description="Treine os procedimentos operacionais ordenando as etapas na sequência correta."
       />
 

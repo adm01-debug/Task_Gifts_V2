@@ -20,14 +20,14 @@ import { metaDoCiclo, percentoDoCiclo } from "@/lib/ligaBarra";
  
    return (
      <PageShell 
-       title="Ligas & Divisões" 
+       title="Ligas & divisões" 
        subtitle="Suba nas divisões e prove sua maestria competindo com outros usuários"
        icon={<Shield className="w-6 h-6 text-primary" />}
        hideHeader
      >
        <PageWrapper pageName="Ligas">
          <SEOHead
-           title="Ligas & Divisões | Gamify"
+           title="Ligas & divisões | task gifts"
            description="Participe das ligas semanais e avance nas divisões competindo com outros usuários."
          />
          
@@ -71,13 +71,13 @@ import { metaDoCiclo, percentoDoCiclo } from "@/lib/ligaBarra";
                     <div className="space-y-6">
                       <div className="flex items-center gap-3 px-2">
                         <Shield className="w-5 h-5 text-primary" />
-                        <h3 className="text-sm font-black uppercase tracking-[0.3em] text-foreground">Divisional Perks</h3>
+                        <h3 className="text-sm font-black uppercase tracking-[0.3em] text-foreground">Divisional perks</h3>
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {[
-                          { icon: Zap, title: "XP Multiplier", desc: "Protocolo de aceleração de crescimento. Ganhe até 20% mais XP em todas as atividades.", color: "primary" },
-                          { icon: Crown, title: "Elite Badges", desc: "Reconhecimento visual de alto escalão. Insígnias holográficas exclusivas no perfil.", color: "amber-500" },
-                          { icon: Award, title: "Store Discounts", desc: "Mercado negro corporativo. Receba descontos em itens raros na Loja.", color: "purple-500" }
+                          { icon: Zap, title: "XP multiplier", desc: "Protocolo de aceleração de crescimento. Ganhe até 20% mais XP em todas as atividades.", color: "primary" },
+                          { icon: Crown, title: "Elite badges", desc: "Reconhecimento visual de alto escalão. Insígnias holográficas exclusivas no perfil.", color: "amber-500" },
+                          { icon: Award, title: "Store discounts", desc: "Mercado negro corporativo. Receba descontos em itens raros na Loja.", color: "purple-500" }
                         ].map((benefit, i) => (
                           <motion.div 
                             key={i}
@@ -108,7 +108,7 @@ import { metaDoCiclo, percentoDoCiclo } from "@/lib/ligaBarra";
                         <div className="flex items-center justify-between">
                           <CardTitle className="text-xs font-black uppercase tracking-[0.3em] flex items-center gap-3 text-primary">
                             <History className="h-4 w-4" />
-                            Field Reports
+                            Field reports
                           </CardTitle>
                           <Badge variant="outline" className="border-primary/20 text-[8px] font-black uppercase tracking-widest text-primary/60">Archive v2.0</Badge>
                         </div>
@@ -117,7 +117,7 @@ import { metaDoCiclo, percentoDoCiclo } from "@/lib/ligaBarra";
                        {history.length === 0 ? (
                          <EmptyState 
                            icon={History}
-                           title="Início da Carreira"
+                           title="Início da carreira"
                            description="Suas conquistas e promoções semanais serão eternizadas aqui."
                            compact
                          />
@@ -133,12 +133,12 @@ import { metaDoCiclo, percentoDoCiclo } from "@/lib/ligaBarra";
                                     <span className={`text-[11px] font-black uppercase tracking-[0.15em] italic ${entry.change_type === 'promotion' ? 'text-emerald-500' : 'text-red-500'}`}>
                                       {entry.change_type === "promotion" ? "PROMOTION" : entry.change_type === "demotion" ? "REASSIGNED" : "MAINTAINED"}
                                    </span>
-                                    <span className="text-[9px] font-black text-muted-foreground uppercase tracking-widest">PREVIOUS CYCLE</span>
+                                    <span className="text-[9px] font-black text-muted-foreground uppercase tracking-widest">Ciclo anterior</span>
                                  </div>
                                   <div className="flex flex-col gap-3">
                                     <div className="flex items-center justify-between">
                                       <Badge variant="secondary" className="text-[10px] font-black bg-primary/20 text-primary border-primary/30 py-1 px-3 italic">{entry.weekly_xp} INTEL</Badge>
-                                      <span className="text-[9px] text-muted-foreground font-black uppercase tracking-tighter">Elite Performance</span>
+                                      <span className="text-[9px] text-muted-foreground font-black uppercase tracking-tighter">Elite performance</span>
                                    </div>
                                     <div className="relative h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
                                       <motion.div 
@@ -163,17 +163,17 @@ import { metaDoCiclo, percentoDoCiclo } from "@/lib/ligaBarra";
                             <Star className="w-6 h-6 text-white fill-white" />
                          </div>
                           <div className="space-y-1">
-                            <h4 className="font-black uppercase text-sm tracking-[0.2em] text-foreground">Premium Status</h4>
-                            <p className="text-[10px] text-primary/70 font-black uppercase tracking-widest">Active Protocols</p>
+                            <h4 className="font-black uppercase text-sm tracking-[0.2em] text-foreground">Premium status</h4>
+                            <p className="text-[10px] text-primary/70 font-black uppercase tracking-widest">Active protocols</p>
                          </div>
                        </div>
                         <div className="space-y-3">
                           <div className="flex items-center justify-between p-4 rounded-2xl bg-black/20 border border-white/10 backdrop-blur-md">
-                            <span className="text-[11px] font-black uppercase tracking-widest">Daily XP Yield</span>
+                            <span className="text-[11px] font-black uppercase tracking-widest">Daily XP yield</span>
                            <Badge className="bg-green-500 font-black">+10%</Badge>
                          </div>
                           <div className="flex items-center justify-between p-4 rounded-2xl bg-black/20 border border-white/10 backdrop-blur-md">
-                            <span className="text-[11px] font-black uppercase tracking-widest">Tournament Fee</span>
+                            <span className="text-[11px] font-black uppercase tracking-widest">Tournament fee</span>
                            <Badge className="bg-primary font-black">GRÁTIS</Badge>
                          </div>
                        </div>

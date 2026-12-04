@@ -77,7 +77,7 @@ export function TopOffenders({ offenders }: TopOffendersProps) {
     <Card>
       <div className="p-4 pb-3">
         <h3 className="text-base font-semibold flex items-center gap-2">
-          <Database className="h-4 w-4" />Tabelas Mais Problemáticas
+          <Database className="h-4 w-4" />Tabelas mais problemáticas
         </h3>
       </div>
       <CardContent className="pt-0">

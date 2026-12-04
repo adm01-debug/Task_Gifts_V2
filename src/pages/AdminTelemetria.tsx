@@ -95,7 +95,7 @@ export function exportTelemetryCSV(rows: TelemetryRow[]) {
 export function exportTelemetryPDF(rows: TelemetryRow[]) {
   const doc = new jsPDF({ orientation: "landscape", format: "a4" });
   doc.setFontSize(16);
-  doc.text("Telemetria de Queries — Relatório", 14, 15);
+  doc.text("Telemetria de queries — Relatório", 14, 15);
   doc.setFontSize(9);
   doc.text(`Gerado em: ${format(new Date(), "dd/MM/yyyy HH:mm")} · ${rows.length} registros`, 14, 22);
 
@@ -212,12 +212,12 @@ function AdminTelemetriaContent() {
 
    return (
      <PageShell
-       title="Telemetria de Queries"
+       title="Telemetria de queries"
        subtitle="Monitoramento de performance do banco externo"
        icon={<Activity className="h-6 w-6" />}
        backFallback="/admin"
      >
-       <PageWrapper pageName="Telemetria de Queries">
+       <PageWrapper pageName="Telemetria de queries">
          <div className="max-w-7xl mx-auto space-y-6 p-4 md:p-6 lg:p-8 pb-24">
            <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
              <div className="flex items-center gap-2">

@@ -94,19 +94,19 @@ export function LeaguesManager() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Gerenciar Ligas</h2>
+          <h2 className="text-2xl font-bold">Gerenciar ligas</h2>
           <p className="text-muted-foreground">Configure as ligas e regras de promoção/rebaixamento</p>
         </div>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
             <Button className="gap-2">
               <Plus className="w-4 h-4" />
-              Nova Liga
+              Nova liga
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>{editingId ? "Editar Liga" : "Nova Liga"}</DialogTitle>
+              <DialogTitle>{editingId ? "Editar Liga" : "Nova liga"}</DialogTitle>
               <DialogDescription>
                 {editingId ? "Atualize os detalhes da liga." : "Crie uma nova liga para o sistema de rankings."}
               </DialogDescription>
@@ -153,7 +153,7 @@ export function LeaguesManager() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="min_xp">XP Mínimo Semanal</Label>
+                  <Label htmlFor="min_xp">XP mínimo semanal</Label>
                   <Input
                     id="min_xp"
                     type="number"
@@ -173,7 +173,7 @@ export function LeaguesManager() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="promotion">Vagas Promoção</Label>
+                  <Label htmlFor="promotion">Vagas promoção</Label>
                   <Input
                     id="promotion"
                     type="number"
@@ -183,7 +183,7 @@ export function LeaguesManager() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="demotion">Vagas Rebaixamento</Label>
+                  <Label htmlFor="demotion">Vagas rebaixamento</Label>
                   <Input
                     id="demotion"
                     type="number"

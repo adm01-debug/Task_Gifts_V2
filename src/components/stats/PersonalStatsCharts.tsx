@@ -47,7 +47,7 @@ export function PersonalStatsCharts({ rarityData, difficultyData, achievementHis
       <div className="grid md:grid-cols-2 gap-6">
         <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5 }}>
           <Card>
-            <CardHeader><CardTitle className="flex items-center gap-2"><Trophy className="h-5 w-5 text-purple-500" />Conquistas por Raridade</CardTitle></CardHeader>
+            <CardHeader><CardTitle className="flex items-center gap-2"><Trophy className="h-5 w-5 text-purple-500" />Conquistas por raridade</CardTitle></CardHeader>
             <CardContent>
               {rarityData.length > 0 ? (
                 <div className="h-64">
@@ -77,7 +77,7 @@ export function PersonalStatsCharts({ rarityData, difficultyData, achievementHis
 
         <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5 }}>
           <Card>
-            <CardHeader><CardTitle className="flex items-center gap-2"><Target className="h-5 w-5 text-green-500" />Quests por Dificuldade</CardTitle></CardHeader>
+            <CardHeader><CardTitle className="flex items-center gap-2"><Target className="h-5 w-5 text-green-500" />Quests por dificuldade</CardTitle></CardHeader>
             <CardContent>
               {difficultyData.some((d) => d.value > 0) ? (
                 <div className="h-64">
@@ -101,7 +101,7 @@ export function PersonalStatsCharts({ rarityData, difficultyData, achievementHis
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="md:col-span-2">
           <Card>
-            <CardHeader><CardTitle className="flex items-center gap-2"><Calendar className="h-5 w-5 text-blue-500" />Conquistas ao Longo do Tempo</CardTitle></CardHeader>
+            <CardHeader><CardTitle className="flex items-center gap-2"><Calendar className="h-5 w-5 text-blue-500" />Conquistas ao longo do tempo</CardTitle></CardHeader>
             <CardContent>
               {achievementHistory && achievementHistory.length > 0 ? (
                 <ChartContainer config={{ count: { label: "Conquistas", color: "hsl(var(--primary))" } }} className="h-64">
@@ -125,13 +125,13 @@ export function PersonalStatsCharts({ rarityData, difficultyData, achievementHis
       {questStats && (
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }}>
           <Card>
-            <CardHeader><CardTitle className="flex items-center gap-2"><Award className="h-5 w-5 text-amber-500" />Resumo de Quests</CardTitle></CardHeader>
+            <CardHeader><CardTitle className="flex items-center gap-2"><Award className="h-5 w-5 text-amber-500" />Resumo de quests</CardTitle></CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="text-center p-4 rounded-lg bg-muted/50"><div className="text-3xl font-bold text-primary">{questStats.total}</div><div className="text-sm text-muted-foreground">Total Atribuídas</div></div>
+                <div className="text-center p-4 rounded-lg bg-muted/50"><div className="text-3xl font-bold text-primary">{questStats.total}</div><div className="text-sm text-muted-foreground">Total atribuídas</div></div>
                 <div className="text-center p-4 rounded-lg bg-green-500/10"><div className="text-3xl font-bold text-green-500">{questStats.completed}</div><div className="text-sm text-muted-foreground">Completadas</div></div>
-                <div className="text-center p-4 rounded-lg bg-yellow-500/10"><div className="text-3xl font-bold text-yellow-500">{questStats.inProgress}</div><div className="text-sm text-muted-foreground">Em Progresso</div></div>
-                <div className="text-center p-4 rounded-lg bg-purple-500/10"><div className="text-3xl font-bold text-purple-500">{formatNumber(questStats.totalXpFromQuests)}</div><div className="text-sm text-muted-foreground">XP de Quests</div></div>
+                <div className="text-center p-4 rounded-lg bg-yellow-500/10"><div className="text-3xl font-bold text-yellow-500">{questStats.inProgress}</div><div className="text-sm text-muted-foreground">Em progresso</div></div>
+                <div className="text-center p-4 rounded-lg bg-purple-500/10"><div className="text-3xl font-bold text-purple-500">{formatNumber(questStats.totalXpFromQuests)}</div><div className="text-sm text-muted-foreground">XP de quests</div></div>
               </div>
             </CardContent>
           </Card>

@@ -35,7 +35,7 @@ export function AdminMetricsCharts({ departmentDistribution, levelDistribution, 
     <div className="grid md:grid-cols-3 gap-6">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
         <Card className="border-border/50">
-          <CardHeader className="pb-2"><CardTitle className="flex items-center gap-2 text-base">Distribuição por Departamento</CardTitle></CardHeader>
+          <CardHeader className="pb-2"><CardTitle className="flex items-center gap-2 text-base">Distribuição por departamento</CardTitle></CardHeader>
           <CardContent>
             <div className="h-[250px]">
               {departmentDistribution.length > 0 ? (
@@ -58,7 +58,7 @@ export function AdminMetricsCharts({ departmentDistribution, levelDistribution, 
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
         <Card className="border-border/50">
-          <CardHeader className="pb-2"><CardTitle className="flex items-center gap-2 text-base"><Award className="w-4 h-4 text-primary" />Distribuição por Nível</CardTitle></CardHeader>
+          <CardHeader className="pb-2"><CardTitle className="flex items-center gap-2 text-base"><Award className="w-4 h-4 text-primary" />Distribuição por nível</CardTitle></CardHeader>
           <CardContent>
             <div className="h-[250px]">
               <ResponsiveContainer width="100%" height="100%">
@@ -79,7 +79,7 @@ export function AdminMetricsCharts({ departmentDistribution, levelDistribution, 
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
         <Card className="border-border/50">
-          <CardHeader className="pb-2"><CardTitle className="flex items-center gap-2 text-base"><Flame className="w-4 h-4 text-primary" />Atividade de Quiz</CardTitle></CardHeader>
+          <CardHeader className="pb-2"><CardTitle className="flex items-center gap-2 text-base"><Flame className="w-4 h-4 text-primary" />Atividade de quiz</CardTitle></CardHeader>
           <CardContent>
             <div className="h-[250px]">
               <ResponsiveContainer width="100%" height="100%">

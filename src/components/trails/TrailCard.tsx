@@ -96,7 +96,7 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
           )}
           {enrollment && (
             <div className="space-y-2 py-1">
-              <div className="flex justify-between text-[10px] font-black uppercase tracking-widest"><span className="text-muted-foreground">Sync Progress</span><span className="text-primary">{progress}%</span></div>
+              <div className="flex justify-between text-[10px] font-black uppercase tracking-widest"><span className="text-muted-foreground">Sync progress</span><span className="text-primary">{progress}%</span></div>
               <div className="h-1.5 w-full bg-muted/30 rounded-full overflow-hidden">
                 <motion.div 
                   initial={{ width: 0 }}

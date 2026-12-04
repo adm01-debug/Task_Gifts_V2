@@ -1,5 +1,5 @@
 /**
- * Motor de saneamento e formatação do ranking de apostadores (Pergunta do Dia).
+ * Motor de saneamento e formatação do ranking de apostadores (Pergunta do dia).
  * O cálculo pesado (agregações e sequências) roda no banco; aqui garantimos
  * apenas que o payload chegue tipado, íntegro e sem valores impossíveis.
  */

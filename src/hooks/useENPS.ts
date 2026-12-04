@@ -107,7 +107,7 @@ export function useSubmitENPSResponse() {
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["enps"] });
-      toast.success("Resposta enviada! Obrigado pelo feedback.");
+      toast.success("Resposta enviada! obrigado pelo feedback.");
     },
     onError: (error: Error) => {
       toast.error(`Erro ao enviar: ${error.message}`);

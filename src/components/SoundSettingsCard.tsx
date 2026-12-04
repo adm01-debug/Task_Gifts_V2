@@ -10,7 +10,7 @@ import { useSoundEffects } from "@/hooks/useSoundEffects";
 
 const SOUND_OPTIONS = [
   { value: "achievement", label: "🏆 Conquista", icon: "🏆" },
-  { value: "levelUp", label: "⬆️ Level Up", icon: "⬆️" },
+  { value: "levelUp", label: "⬆️ level up", icon: "⬆️" },
   { value: "coins", label: "💰 Moedas", icon: "💰" },
   { value: "combo", label: "🔥 Combo", icon: "🔥" },
   { value: "quest", label: "🎯 Quest", icon: "🎯" },
@@ -63,7 +63,7 @@ export const SoundSettingsCard = () => {
     >
       <h3 className="text-lg font-bold flex items-center gap-2 mb-6">
         <Music className="w-5 h-5 text-primary" />
-        Configurações de Som
+        Configurações de som
       </h3>
 
       <div className="space-y-6">
@@ -81,7 +81,7 @@ export const SoundSettingsCard = () => {
               )}
             </div>
             <div>
-              <p className="font-medium">Efeitos Sonoros</p>
+              <p className="font-medium">Efeitos sonoros</p>
               <p className="text-sm text-muted-foreground">
                 Sons de conquistas, níveis e ações
               </p>

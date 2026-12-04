@@ -50,7 +50,7 @@ export default function ForgotPassword() {
 
       if (error) {
         if (error.message.includes("rate limit")) {
-          toast.error("Muitas tentativas. Aguarde alguns minutos.");
+          toast.error("Muitas tentativas. aguarde alguns minutos.");
           return;
         }
         throw error;

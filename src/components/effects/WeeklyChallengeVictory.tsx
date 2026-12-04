@@ -214,7 +214,7 @@ export function WeeklyChallengeVictory({
                 transition={{ delay: 0.2 }}
               >
                 <h2 className="text-2xl font-bold text-white mb-2">
-                  Você Venceu o Desafio!
+                  Você venceu o desafio!
                 </h2>
                 <p className="text-yellow-200/80">
                   Parabéns! Você superou <span className="font-semibold text-yellow-300">{opponentName}</span>
@@ -253,7 +253,7 @@ export function WeeklyChallengeVictory({
                 animate={stage >= 4 ? { y: 0, opacity: 1 } : {}}
                 className="space-y-3"
               >
-                <p className="text-sm text-yellow-200/80">Recompensas Conquistadas</p>
+                <p className="text-sm text-yellow-200/80">Recompensas conquistadas</p>
                 <div className="flex items-center justify-center gap-6">
                   <motion.div
                     animate={{ scale: [1, 1.1, 1] }}

@@ -54,7 +54,7 @@ describe("Pagina 404", () => {
   });
 
   it("sugere a rota parecida quando o link quebrado quase existe", () => {
-    expect(rotaSemelhante("/loja-admin")).toEqual({ path: "/loja/admin", label: "Administrar Loja" });
+    expect(rotaSemelhante("/loja-admin")).toEqual({ path: "/loja/admin", label: "Administrar loja" });
     expect(rotaSemelhante("/trail")).toEqual({ path: "/trails", label: "Trilhas" });
     expect(rotaSemelhante("/zzzzzzzzzzzz")).toBeNull();
   });

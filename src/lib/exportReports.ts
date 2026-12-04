@@ -454,13 +454,13 @@ export function createTeamPerformanceReport(
     generatedBy,
     sections: [
       {
-        title: "Resumo Geral",
+        title: "Resumo geral",
         type: "summary",
         data: [
           { metric: "Total de Membros", value: members.length },
-          { metric: "XP Total da Equipe", value: totalXP },
-          { metric: "Nível Médio", value: avgLevel.toFixed(1) },
-          { metric: "Quests Completadas", value: members.reduce((sum, m) => sum + m.questsCompleted, 0) },
+          { metric: "XP total da Equipe", value: totalXP },
+          { metric: "Nível médio", value: avgLevel.toFixed(1) },
+          { metric: "Quests completadas", value: members.reduce((sum, m) => sum + m.questsCompleted, 0) },
         ],
         columns: [
           { key: "metric", label: "Métrica" },
@@ -468,7 +468,7 @@ export function createTeamPerformanceReport(
         ],
       },
       {
-        title: "Performance Individual",
+        title: "Performance individual",
         type: "table",
         data: members.map((m) => ({
           nome: m.name,
@@ -503,19 +503,19 @@ export function createEngagementReport(
   }
 ): ReportData {
   return {
-    title: "Relatório de Engajamento",
+    title: "Relatório de engajamento",
     subtitle: "Análise de uso e participação na plataforma",
     generatedAt: new Date(),
     generatedBy,
     sections: [
       {
-        title: "Métricas de Usuários Ativos",
+        title: "Métricas de usuários ativos",
         type: "summary",
         data: [
           { metric: "DAU (Diário)", value: data.dailyActiveUsers },
           { metric: "WAU (Semanal)", value: data.weeklyActiveUsers },
           { metric: "MAU (Mensal)", value: data.monthlyActiveUsers },
-          { metric: "Tempo Médio de Sessão", value: `${data.avgSessionDuration} min` },
+          { metric: "Tempo médio de Sessão", value: `${data.avgSessionDuration} min` },
         ],
         columns: [
           { key: "metric", label: "Métrica" },
@@ -523,7 +523,7 @@ export function createEngagementReport(
         ],
       },
       {
-        title: "Conquistas Mais Desbloqueadas",
+        title: "Conquistas mais desbloqueadas",
         type: "table",
         data: data.topAchievements,
         columns: [
@@ -532,7 +532,7 @@ export function createEngagementReport(
         ],
       },
       {
-        title: "Trilhas Mais Completadas",
+        title: "Trilhas mais completadas",
         type: "table",
         data: data.topTrails,
         columns: [

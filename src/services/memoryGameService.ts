@@ -61,7 +61,7 @@ export interface MemoryLeaderboardEntry {
 }
 
 /**
- * Camada de acesso do Jogo da Memória.
+ * Camada de acesso do Jogo da memória.
  * A criação da partida e o crédito de moedas/XP acontecem exclusivamente em
  * RPCs SECURITY DEFINER — o cliente apenas relata o desempenho.
  */

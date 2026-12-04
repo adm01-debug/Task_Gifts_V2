@@ -93,7 +93,7 @@ export default function ActionPlans() {
       {!plans.isLoading && (plans.data ?? []).length === 0 && (
         <p className="rounded-lg border border-dashed p-8 text-center text-sm text-muted-foreground">
           Nenhum plano de ação neste filtro. Gere um plano automaticamente a partir de um fator
-          crítico no Diagnóstico de Clima.
+          crítico no Diagnóstico de clima.
         </p>
       )}
 
@@ -164,14 +164,14 @@ export default function ActionPlans() {
 
   return (
     <PageShell
-      title="Planos de Ação"
+      title="Planos de ação"
       subtitle="Ações 5W2H derivadas dos fatores críticos do diagnóstico de engajamento."
       icon={<ClipboardList className="h-6 w-6" />}
       hideHeader
     >
       {isMobile ? (
         <MobilePageLayout
-          title="Planos de Ação"
+          title="Planos de ação"
           icon={ClipboardList}
           backPath="/engajamento/diagnostico"
           subtitle="Ações 5W2H para elevar o clima"

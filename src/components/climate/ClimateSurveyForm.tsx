@@ -55,11 +55,11 @@ export function ClimateSurveyForm({ creatorId, isSubmitting, onSubmit, onCancel 
 
   const handleSubmit = () => {
     if (!title.trim()) {
-      setError("Informe um título para a pesquisa.");
+      setError("Título da pesquisa é obrigatório.");
       return;
     }
     if (!startsAt || !endsAt) {
-      setError("Informe o período da pesquisa.");
+      setError("Período da pesquisa é obrigatório.");
       return;
     }
     if (endsAt <= startsAt) {

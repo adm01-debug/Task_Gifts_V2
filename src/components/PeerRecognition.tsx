@@ -148,10 +148,10 @@ const PeerRecognitionComponent = () => {
           <CardTitle className="text-sm">Kudos</CardTitle>
         </div>
         <ResponsiveDialog open={dialogOpen} onOpenChange={setDialogOpen}>
-          <ResponsiveDialogTrigger asChild><Button size="icon-xs" variant="ghost" className="h-7 w-auto px-2 text-[10px]">Dar Kudos</Button></ResponsiveDialogTrigger>
+          <ResponsiveDialogTrigger asChild><Button size="icon-xs" variant="ghost" className="h-7 w-auto px-2 text-[10px]">Dar kudos</Button></ResponsiveDialogTrigger>
           <ResponsiveDialogContent>
             <ResponsiveDialogHeader>
-              <ResponsiveDialogTitle>Dar Kudos</ResponsiveDialogTitle>
+              <ResponsiveDialogTitle>Dar kudos</ResponsiveDialogTitle>
             </ResponsiveDialogHeader>
             <GiveKudosForm onSuccess={() => setDialogOpen(false)} />
           </ResponsiveDialogContent>

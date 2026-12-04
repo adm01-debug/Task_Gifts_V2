@@ -101,7 +101,7 @@ export default function Checkins() {
 
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-          <DialogTrigger asChild><Button><Plus className="h-4 w-4 mr-2" />Novo Check-in</Button></DialogTrigger>
+          <DialogTrigger asChild><Button><Plus className="h-4 w-4 mr-2" />Novo check-in</Button></DialogTrigger>
           <DialogContent className="sm:max-w-[500px]">
             <DialogHeader><DialogTitle>Agendar Check-in 1:1</DialogTitle></DialogHeader>
             <div className="space-y-4">
@@ -143,7 +143,7 @@ export default function Checkins() {
       {/* Detail Dialog */}
       <Dialog open={!!selectedCheckin} onOpenChange={() => setSelectedCheckin(null)}>
         <DialogContent className="sm:max-w-[600px] overflow-y-auto">
-          <DialogHeader><DialogTitle>Detalhes do Check-in</DialogTitle></DialogHeader>
+          <DialogHeader><DialogTitle>Detalhes do check-in</DialogTitle></DialogHeader>
           {selectedCheckin && (
             <div className="space-y-6">
               <div className="flex items-center justify-between">
@@ -157,7 +157,7 @@ export default function Checkins() {
                 <div><Label className="mb-2 block">Como você está se sentindo?</Label><div className="flex gap-2">{moodEmojis.map((emoji, i) => <Button key={i} variant={moodRating === i + 1 ? "default" : "outline"} size="lg" onClick={() => setMoodRating(i + 1)} className="text-2xl">{emoji}</Button>)}</div></div>
               )}
               <div>
-                <Label className="mb-2 block">Ações de Acompanhamento</Label>
+                <Label className="mb-2 block">Ações de acompanhamento</Label>
                 <div className="space-y-2 mb-3">{(selectedCheckin.action_items as ActionItem[] | null)?.map((item) => (<div key={item.id} className="flex items-center gap-2"><Checkbox checked={item.completed} onCheckedChange={() => toggleActionItem({ checkinId: selectedCheckin.id, itemId: item.id })} /><span className={item.completed ? "line-through text-muted-foreground" : ""}>{item.text}</span></div>))}</div>
                 <div className="flex gap-2"><Input placeholder="Nova ação..." value={newActionItem} onChange={(e) => setNewActionItem(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleAddActionItem()} /><Button onClick={handleAddActionItem} size="icon" aria-label="Adicionar item de ação"><Plus className="h-4 w-4" /></Button></div>
               </div>

@@ -71,7 +71,7 @@ export const DevicesPanel = () => {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Dispositivos Conectados</CardTitle>
+          <CardTitle>Dispositivos conectados</CardTitle>
           <CardDescription>Gerencie os dispositivos que acessaram sua conta</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -88,7 +88,7 @@ export const DevicesPanel = () => {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Shield className="h-5 w-5" />
-          Dispositivos Conectados
+          Dispositivos conectados
         </CardTitle>
         <CardDescription>
           Gerencie os dispositivos que acessaram sua conta. Remova dispositivos desconhecidos.

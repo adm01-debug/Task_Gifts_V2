@@ -304,7 +304,7 @@ export const StatsGrid = () => {
      },
      {
        icon: Flame,
-       label: "On Fire",
+       label: "On fire",
        value: `${profile?.streak || 0} dias`,
        change: profile?.best_streak ? `Recorde: ${profile.best_streak}` : undefined,
        changeType: "neutral" as const,
@@ -316,7 +316,7 @@ export const StatsGrid = () => {
      },
      {
        icon: Trophy,
-       label: "Global Rank",
+       label: "Global rank",
        value: rankData?.rank ? `#${rankData.rank}` : "-",
        change: rankData?.tier || "Recruta",
        changeType: "positive" as const,
@@ -402,7 +402,7 @@ export const QuickActions = memo(function QuickActions() {
   const goToTrails = useCallback(() => navigate("/trails"), [navigate]);
   
   const actions = useMemo(() => [
-    { icon: Target, label: "Nova Quest", color: "primary", onClick: goToQuestBuilder },
+    { icon: Target, label: "Nova quest", color: "primary", onClick: goToQuestBuilder },
     { icon: Users, label: "Desafio", color: "secondary", onClick: goToDuels },
     { icon: Clock, label: "Evento", color: "accent", onClick: goToTrails },
   ], [goToQuestBuilder, goToDuels, goToTrails]);
