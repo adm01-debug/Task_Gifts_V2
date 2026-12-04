@@ -103,7 +103,7 @@ export default function BIDashboard() {
                     <SelectItem value="12m">Últimos 12 meses</SelectItem>
                   </SelectContent>
                 </Select>
-                <Button variant="outline" size="icon" onClick={handleRefresh} disabled={isRefreshing}>
+                <Button variant="outline" size="icon" onClick={handleRefresh} aria-label="Atualizar indicadores" disabled={isRefreshing}>
                   <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
                 </Button>
                 <Button variant="outline" size="sm"><Download className="h-4 w-4 mr-2" />Exportar</Button>

@@ -257,6 +257,7 @@ export function PushOutboxHealthPanel() {
                     variant="ghost"
                     size="sm"
                     onClick={() => requeueMutation.mutate([f.id])}
+                    aria-label="Reenfileirar envio"
                     disabled={requeueMutation.isPending}
                   >
                     <RotateCcw className="h-4 w-4" />

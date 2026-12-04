@@ -164,13 +164,14 @@ export const PromotionsManager = forwardRef<HTMLDivElement>(function PromotionsM
                         </div>
 
                         <div className="flex items-center gap-2">
-                          <Button variant="ghost" size="sm" onClick={() => handleEdit(promo)}>
+                          <Button variant="ghost" size="sm" aria-label="Editar promoção" onClick={() => handleEdit(promo)}>
                             <Pencil className="w-4 h-4" />
                           </Button>
                           <Button
                             variant="ghost"
                             size="sm"
                             onClick={() => setDeleteConfirm(promo)}
+                            aria-label="Excluir promoção"
                             className="text-destructive hover:text-destructive"
                           >
                             <Trash2 className="w-4 h-4" />

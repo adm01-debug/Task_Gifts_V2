@@ -288,7 +288,7 @@ export const PenaltyRulesManager = () => {
                         checked={rule.is_active} 
                         onCheckedChange={() => toggleRuleActive(rule)}
                       />
-                      <Button variant="ghost" size="icon" onClick={() => openEditDialog(rule)}>
+                      <Button variant="ghost" size="icon" aria-label={`Editar regra ${rule.name}`} onClick={() => openEditDialog(rule)}>
                         <Edit className="h-4 w-4" />
                       </Button>
                     </div>

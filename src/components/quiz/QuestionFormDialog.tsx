@@ -136,7 +136,7 @@ export function QuestionFormDialog({
                 </Button>
                 <Input value={opt.text} onChange={(e) => updateOption(index, 'text', e.target.value)} placeholder={`Alternativa ${index + 1}`} className="flex-1" />
                 {form.options.length > 2 && (
-                  <Button variant="ghost" size="icon" onClick={() => removeOption(index)}><Trash2 className="w-4 h-4 text-destructive" /></Button>
+                  <Button variant="ghost" size="icon" aria-label="Remover alternativa" onClick={() => removeOption(index)}><Trash2 className="w-4 h-4 text-destructive" /></Button>
                 )}
               </div>
             ))}

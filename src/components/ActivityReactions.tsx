@@ -78,6 +78,7 @@ export const ActivityReactions = memo(function ActivityReactions({
               variant="ghost"
               size="icon"
               className="h-6 w-6 rounded-full opacity-50 hover:opacity-100 transition-opacity"
+              aria-label="Reagir"
             >
               <Smile className="h-3.5 w-3.5" />
             </Button>

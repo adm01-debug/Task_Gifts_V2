@@ -184,8 +184,8 @@ export function SurveyCard({
               <p className="text-xs text-muted-foreground">{survey.response_count || 0} respostas</p>
             </div>
             <div className="flex gap-1">
-              <Button variant="ghost" size="icon" onClick={onView}><Eye className="w-4 h-4" /></Button>
-              <Button variant="ghost" size="icon" onClick={onDelete}><Trash2 className="w-4 h-4 text-destructive" /></Button>
+              <Button variant="ghost" size="icon" onClick={onView} aria-label="Ver pesquisa"><Eye className="w-4 h-4" /></Button>
+              <Button variant="ghost" size="icon" onClick={onDelete} aria-label="Excluir pesquisa"><Trash2 className="w-4 h-4 text-destructive" /></Button>
             </div>
           </div>
         </div>

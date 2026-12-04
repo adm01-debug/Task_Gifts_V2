@@ -821,7 +821,7 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
                     className="text-sm font-medium border-0 px-0 focus-visible:ring-0 h-auto"
                     placeholder="Título da ação"
                   />
-                  <Button size="sm" variant="ghost" onClick={() => remove.mutate(it.id)} className="h-7 w-7 p-0">
+                  <Button size="sm" variant="ghost" aria-label="Remover item" onClick={() => remove.mutate(it.id)} className="h-7 w-7 p-0">
                     <Trash2 className="w-3.5 h-3.5 text-destructive" />
                   </Button>
                 </div>

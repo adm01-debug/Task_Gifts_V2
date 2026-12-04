@@ -248,13 +248,14 @@ export function RateLimitRulesPanel() {
                   </TableCell>
                   <TableCell>
                     <div className="flex gap-1">
-                      <Button variant="ghost" size="icon" onClick={() => openEditDialog(rule)}>
+                      <Button variant="ghost" size="icon" aria-label="Editar regra" onClick={() => openEditDialog(rule)}>
                         <Pencil className="w-4 h-4" />
                       </Button>
                       <Button
                         variant="ghost"
                         size="icon"
                         onClick={() => deleteMutation.mutate(rule.id)}
+                        aria-label="Excluir regra"
                         disabled={deleteMutation.isPending}
                       >
                         <Trash2 className="w-4 h-4 text-destructive" />

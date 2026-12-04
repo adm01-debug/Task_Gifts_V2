@@ -265,6 +265,7 @@ export function EditWebhookDialog({ subscriptionId, open, onOpenChange }: EditWe
                       <Button
                         variant="outline"
                         size="sm"
+                        aria-label="Copiar segredo"
                         onClick={() => {
                           navigator.clipboard.writeText(newSecretVisible);
                           toast.success("Copiado");

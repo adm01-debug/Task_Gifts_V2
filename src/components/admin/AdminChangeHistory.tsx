@@ -232,6 +232,7 @@ export function AdminChangeHistory() {
             <Button
               variant="outline"
               size="icon"
+              aria-label="Atualizar histórico"
               onClick={() => refetch()}
               disabled={isFetching}
             >

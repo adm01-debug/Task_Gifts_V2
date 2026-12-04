@@ -58,7 +58,7 @@ export const QuestCard: StoryObj = {
               </div>
             </div>
           </div>
-          <Button variant="ghost" size="icon">
+          <Button variant="ghost" size="icon" aria-label="Mais opções">
             <MoreHorizontal className="w-4 h-4" />
           </Button>
         </div>
@@ -229,7 +229,7 @@ export const SocialCard: StoryObj = {
             <MessageCircle className="w-4 h-4" />
             <span>8</span>
           </Button>
-          <Button variant="ghost" size="sm" className="gap-2 ml-auto">
+          <Button variant="ghost" size="sm" aria-label="Compartilhar" className="gap-2 ml-auto">
             <Share className="w-4 h-4" />
           </Button>
         </div>

@@ -261,7 +261,7 @@ export const BreadcrumbWithIcons: Story = {
 // Pagination
 const Pagination = ({ current, total }: { current: number; total: number }) => (
   <div className="flex items-center gap-2">
-    <Button variant="outline" size="icon" disabled={current === 1}>
+    <Button variant="outline" size="icon" aria-label="Página anterior" disabled={current === 1}>
       <ChevronLeft className="h-4 w-4" />
     </Button>
     {Array.from({ length: Math.min(5, total) }, (_, i) => {
@@ -285,7 +285,7 @@ const Pagination = ({ current, total }: { current: number; total: number }) => (
         </Button>
       </>
     )}
-    <Button variant="outline" size="icon" disabled={current === total}>
+    <Button variant="outline" size="icon" aria-label="Próxima página" disabled={current === total}>
       <ChevronRight className="h-4 w-4" />
     </Button>
   </div>

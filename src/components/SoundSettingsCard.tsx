@@ -130,6 +130,7 @@ export const SoundSettingsCard = () => {
                 variant="outline"
                 size="sm"
                 onClick={handleTestSound}
+                aria-label="Testar som"
                 className="shrink-0 gap-1.5"
               >
                 <Play className="w-3.5 h-3.5" />

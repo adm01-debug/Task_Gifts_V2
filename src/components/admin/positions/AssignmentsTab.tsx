@@ -100,7 +100,7 @@ export function AssignmentsTab({ userPositions, positions, profiles, onAssign, o
                 </div>
                 <div className="flex items-center gap-2">
                   {up.is_primary && <Badge>Principal</Badge>}
-                  <Button variant="ghost" size="icon" onClick={() => onRemove(up.id)}>
+                  <Button variant="ghost" size="icon" aria-label="Remover atribuição" onClick={() => onRemove(up.id)}>
                     <Trash2 className="h-4 w-4 text-destructive" />
                   </Button>
                 </div>

@@ -159,7 +159,7 @@ export default function Checkins() {
               <div>
                 <Label className="mb-2 block">Ações de Acompanhamento</Label>
                 <div className="space-y-2 mb-3">{(selectedCheckin.action_items as ActionItem[] | null)?.map((item) => (<div key={item.id} className="flex items-center gap-2"><Checkbox checked={item.completed} onCheckedChange={() => toggleActionItem({ checkinId: selectedCheckin.id, itemId: item.id })} /><span className={item.completed ? "line-through text-muted-foreground" : ""}>{item.text}</span></div>))}</div>
-                <div className="flex gap-2"><Input placeholder="Nova ação..." value={newActionItem} onChange={(e) => setNewActionItem(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleAddActionItem()} /><Button onClick={handleAddActionItem} size="icon"><Plus className="h-4 w-4" /></Button></div>
+                <div className="flex gap-2"><Input placeholder="Nova ação..." value={newActionItem} onChange={(e) => setNewActionItem(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleAddActionItem()} /><Button onClick={handleAddActionItem} size="icon" aria-label="Adicionar item de ação"><Plus className="h-4 w-4" /></Button></div>
               </div>
               {selectedCheckin.notes && <div><Label>Notas</Label><p className="text-sm text-muted-foreground mt-1">{selectedCheckin.notes}</p></div>}
               {selectedCheckin.status !== "completed" && <Button onClick={handleCompleteCheckin} className="w-full"><CheckCircle2 className="h-4 w-4 mr-2" />Concluir Check-in (+{selectedCheckin.xp_reward} XP)</Button>}

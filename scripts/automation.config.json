@@ -305,6 +305,14 @@
       "reason": "Checagem SQL do motor de clima em container Postgres efemero; exige Docker, entao roda so por comando manual do desenvolvedor. O dispatcher nao executa esta operacao."
     },
     {
+      "id": "guarda-botoes-icone",
+      "kind": "legacy",
+      "files": ["scripts/ci/check-botoes-icone.mjs"],
+      "manual": ["node", "scripts/ci/check-botoes-icone.mjs"],
+      "triggers": ["manual"],
+      "reason": "Guarda de botoes so de icone sem nome acessivel; chamada por lint:a11y no package.json, fora do dispatcher."
+    },
+    {
       "id": "legacy-db-tests",
       "kind": "legacy",
       "files": ["scripts/db-tests/rodar.sh"],

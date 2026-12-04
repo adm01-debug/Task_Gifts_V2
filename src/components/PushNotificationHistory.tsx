@@ -62,8 +62,8 @@ export function PushNotificationHistory() {
             Últimos envios por dispositivo — status, horário e erro retornado pelo servidor de push.
           </CardDescription>
         </div>
-        <Button variant="ghost" size="sm" onClick={refetch} className="shrink-0">
-          <RefreshCw className="h-4 w-4" />
+        <Button variant="ghost" size="sm" onClick={refetch} aria-label="Atualizar histórico" className="shrink-0">
+          <RefreshCw className="h-4 w-4" aria-hidden="true" />
         </Button>
       </CardHeader>
       <CardContent className="space-y-4">
