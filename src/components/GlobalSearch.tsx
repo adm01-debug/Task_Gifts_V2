@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
+import { rotuloDoMenu } from "@/lib/routes";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Search, Filter, Command } from "lucide-react";
@@ -120,12 +121,12 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
   const userSearchResults = useFuseSearch(profiles || [], ['display_name', 'email'], debouncedSearchQuery, { ...SEARCH_PRESETS.loose, limit: 8 });
 
   const quickActions = [
-    { id: "dashboard", label: "Dashboard", icon: "🏠", route: "/" },
-    { id: "trails", label: "Trilhas de Aprendizado", icon: "📚", route: "/trails" },
-    { id: "quiz", label: "Quiz Diário", icon: "🎯", route: "/quiz" },
-    { id: "shop", label: "Loja de Recompensas", icon: "🛍️", route: "/loja" },
-    { id: "achievements", label: "Conquistas", icon: "🏆", route: "/conquistas" },
-    { id: "profile", label: "Perfil", icon: "👤", route: "/profile" },
+    { id: "dashboard", label: rotuloDoMenu("/"), icon: "🏠", route: "/" },
+    { id: "trails", label: rotuloDoMenu("/trails"), icon: "📚", route: "/trails" },
+    { id: "quiz", label: rotuloDoMenu("/quiz"), icon: "🎯", route: "/quiz" },
+    { id: "shop", label: rotuloDoMenu("/loja"), icon: "🛍️", route: "/loja" },
+    { id: "achievements", label: rotuloDoMenu("/conquistas"), icon: "🏆", route: "/conquistas" },
+    { id: "profile", label: rotuloDoMenu("/profile"), icon: "👤", route: "/profile" },
   ];
 
   const handleQuickAction = (action: typeof quickActions[0]) => {

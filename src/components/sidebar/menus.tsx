@@ -40,7 +40,7 @@ import {
   ShoppingBag,
   type LucideIcon,
 } from "lucide-react";
-import { routeManifest } from "@/lib/routes";
+import { rotuloDoMenu, routeManifest } from "@/lib/routes";
 
 export interface ItemMenu {
   icon: LucideIcon;
@@ -92,9 +92,9 @@ export const navCategories = [
     icon: LayoutDashboard,
     defaultOpen: true,
     items: [
-      { icon: Home, label: "Dashboard", path: "/" },
-      { icon: TrendingUp, label: "Estatísticas", path: "/estatisticas" },
-      { icon: Trophy, label: "Conquistas", path: "/conquistas" },
+      { icon: Home, label: rotuloDoMenu("/"), path: "/" },
+      { icon: TrendingUp, label: rotuloDoMenu("/estatisticas"), path: "/estatisticas" },
+      { icon: Trophy, label: rotuloDoMenu("/conquistas"), path: "/conquistas" },
     ],
   },
   {
@@ -102,9 +102,9 @@ export const navCategories = [
     icon: Target,
     defaultOpen: true,
     items: [
-      { icon: Target, label: "Metas & OKRs", path: "/goals" },
-      { icon: ClipboardCheck, label: "Check-ins 1:1", path: "/checkins" },
-      { icon: Clock, label: "Ponto", path: "/ponto" },
+      { icon: Target, label: rotuloDoMenu("/goals"), path: "/goals" },
+      { icon: ClipboardCheck, label: rotuloDoMenu("/checkins"), path: "/checkins" },
+      { icon: Clock, label: rotuloDoMenu("/ponto"), path: "/ponto" },
     ],
   },
   {
@@ -112,9 +112,9 @@ export const navCategories = [
     icon: GraduationCap,
     defaultOpen: false,
     items: [
-      { icon: BookOpen, label: "Trilhas", path: "/trails" },
-      { icon: Gamepad2, label: "Quiz Diário", path: "/quiz" },
-      { icon: Heart, label: "Mentoria", path: "/mentoria" },
+      { icon: BookOpen, label: rotuloDoMenu("/trails"), path: "/trails" },
+      { icon: Gamepad2, label: rotuloDoMenu("/quiz"), path: "/quiz" },
+      { icon: Heart, label: rotuloDoMenu("/mentoria"), path: "/mentoria" },
     ],
   },
   {
@@ -122,27 +122,27 @@ export const navCategories = [
     icon: Sparkles,
     defaultOpen: false,
     items: [
-      { icon: Award, label: "Ligas", path: "/leagues" },
-      { icon: Swords, label: "Duelos", path: "/duelos" },
-      { icon: Dices, label: "Roleta da Sorte", path: "/roleta" },
-      { icon: Gift, label: "Raspadinha", path: "/raspadinha" },
-      { icon: Layers, label: "Álbum de Cartas", path: "/album" },
-      { icon: Zap, label: "V ou F Relâmpago", path: "/relampago" },
-      { icon: Grid3X3, label: "Bingo de Missões", path: "/bingo" },
-      { icon: Brain, label: "Jogo da Memória", path: "/memoria" },
-      { icon: ListOrdered, label: "Ordene a Sequência", path: "/sequencia" },
-      { icon: Dices, label: "Trilha Tabuleiro", path: "/tabuleiro" },
-      { icon: Swords, label: "Torneio Mata-Mata", path: "/torneios" },
+      { icon: Award, label: rotuloDoMenu("/leagues"), path: "/leagues" },
+      { icon: Swords, label: rotuloDoMenu("/duelos"), path: "/duelos" },
+      { icon: Dices, label: rotuloDoMenu("/roleta"), path: "/roleta" },
+      { icon: Gift, label: rotuloDoMenu("/raspadinha"), path: "/raspadinha" },
+      { icon: Layers, label: rotuloDoMenu("/album"), path: "/album" },
+      { icon: Zap, label: rotuloDoMenu("/relampago"), path: "/relampago" },
+      { icon: Grid3X3, label: rotuloDoMenu("/bingo"), path: "/bingo" },
+      { icon: Brain, label: rotuloDoMenu("/memoria"), path: "/memoria" },
+      { icon: ListOrdered, label: rotuloDoMenu("/sequencia"), path: "/sequencia" },
+      { icon: Dices, label: rotuloDoMenu("/tabuleiro"), path: "/tabuleiro" },
+      { icon: Swords, label: rotuloDoMenu("/torneios"), path: "/torneios" },
       {
         icon: Flag,
         label: "Guerra de Departamentos",
         path: "/guerra-departamentos",
       },
-      { icon: Gavel, label: "Leilão de Recompensas", path: "/leilao" },
-      { icon: Rocket, label: "Campanhas", path: "/campanhas" },
-            { icon: TrendingUp, label: "Previsões", path: "/previsoes" },
-            { icon: Swords, label: "Chefão", path: "/chefao" },
-            { icon: HelpCircle, label: "Pergunta do Dia", path: "/pergunta-do-dia" },
+      { icon: Gavel, label: rotuloDoMenu("/leilao"), path: "/leilao" },
+      { icon: Rocket, label: rotuloDoMenu("/campanhas"), path: "/campanhas" },
+            { icon: TrendingUp, label: rotuloDoMenu("/previsoes"), path: "/previsoes" },
+            { icon: Swords, label: rotuloDoMenu("/chefao"), path: "/chefao" },
+            { icon: HelpCircle, label: rotuloDoMenu("/pergunta-do-dia"), path: "/pergunta-do-dia" },
     ],
   },
   {
@@ -150,23 +150,23 @@ export const navCategories = [
     icon: Users,
     defaultOpen: false,
     items: [
-      { icon: Activity, label: "Engajamento", path: "/engajamento" },
+      { icon: Activity, label: rotuloDoMenu("/engajamento"), path: "/engajamento" },
       {
         icon: MessageSquare,
         label: "Canal de Opiniões",
         path: "/engajamento/opinioes",
       },
-      { icon: BarChart3, label: "Pulse Surveys", path: "/surveys" },
-      { icon: Gauge, label: "Pesquisa de Clima", path: "/clima" },
-      { icon: MessageSquare, label: "Feedback 360°", path: "/feedback" },
-      { icon: Megaphone, label: "Anúncios", path: "/announcements" },
+      { icon: BarChart3, label: rotuloDoMenu("/surveys"), path: "/surveys" },
+      { icon: Gauge, label: rotuloDoMenu("/clima"), path: "/clima" },
+      { icon: MessageSquare, label: rotuloDoMenu("/feedback"), path: "/feedback" },
+      { icon: Megaphone, label: rotuloDoMenu("/announcements"), path: "/announcements" },
     ],
   },
   {
     title: "Recompensas",
     icon: ShoppingBag,
     defaultOpen: false,
-    items: [{ icon: ShoppingBag, label: "Loja", path: "/loja" }],
+    items: [{ icon: ShoppingBag, label: rotuloDoMenu("/loja"), path: "/loja" }],
   },
 ];
 

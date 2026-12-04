@@ -1,6 +1,7 @@
 import { useState, useCallback, useMemo, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { formatNumber } from "@/lib/format";
+import { rotuloDoMenu } from "@/lib/routes";
  import { Coins, Package, Star, Target, ShoppingBag, History, Sparkles, ShoppingCart, LayoutGrid, List, Search, Filter, AlertTriangle } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useUrlState } from "@/hooks/useUrlState";
@@ -203,7 +204,7 @@ export default function Shop() {
 
    return (
      <PageShell 
-       title="Loja de Recompensas" 
+       title={rotuloDoMenu("/loja")} 
        subtitle="Troque suas moedas por produtos e benefícios exclusivos"
        icon={<Sparkles className="w-6 h-6 text-amber-500" />}
      >

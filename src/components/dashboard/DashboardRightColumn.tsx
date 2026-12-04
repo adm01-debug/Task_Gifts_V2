@@ -170,7 +170,7 @@ export const DashboardRightColumn = memo(function DashboardRightColumn() {
       {/* Rewards Shop - Bottom of page */}
       <StaggeredItemRight>
         <LazyWidget fallbackHeight="360px" variant="card">
-          <SectionErrorBoundary sectionName="Loja de Recompensas">
+          <SectionErrorBoundary sectionName="Loja">
             <RewardsShop />
           </SectionErrorBoundary>
         </LazyWidget>

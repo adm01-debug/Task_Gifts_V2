@@ -55,6 +55,15 @@ export interface RotaManifesto {
   /** Nome generico usado enquanto o titulo real nao e registrado pela pagina. */
   placeholder?: string;
   /**
+   * Nome curto no menu (Loja, Ponto). Fica so no menu; titulo, breadcrumb e
+   * busca usam `label`, para a tela ter um nome so.
+   */
+  shortLabel?: string;
+  /** O item aparece na barra inferior do celular. */
+  bottomNav?: boolean;
+  /** Sinonimos aceitos na busca (nome antigo, apelido, tema). */
+  keywords?: string[];
+  /**
    * Papel minimo para a rota aparecer nos menus e abrir. Ausente = qualquer
    * pessoa logada. Uma unica fonte para o ProtectedRoute da rota e para os itens
    * de menu (sidebar e barra "Mais").
@@ -71,14 +80,14 @@ export const routeManifest: Record<string, RotaManifesto> = {
 
   // Gamificacao
   "/conquistas": { label: "Conquistas", parent: "/", nivel: "tab", icon: Trophy, group: "gamificacao" },
-  "/leagues": { label: "Ligas", parent: "/", nivel: "tab", icon: Award, group: "gamificacao" },
+  "/leagues": { label: "Ligas", bottomNav: true, parent: "/", nivel: "tab", icon: Award, group: "gamificacao" },
   "/duelos": { label: "Duelos", parent: "/", nivel: "tab", icon: Swords, group: "gamificacao" },
   "/chefao": { label: "Chefao", parent: "/", nivel: "tab", icon: Swords, group: "gamificacao" },
   "/pergunta-do-dia": { label: "Pergunta do Dia", parent: "/", nivel: "tab", icon: HelpCircle, group: "gamificacao" },
   "/pergunta-do-dia/admin": { label: "Administrar Pergunta do Dia", parent: "/pergunta-do-dia", nivel: "section", icon: Settings, group: "gamificacao", minRole: "admin" },
   "/previsoes": { label: "Previsoes", parent: "/", nivel: "tab", icon: TrendingUp, group: "gamificacao" },
   "/previsoes/admin": { label: "Administrar Previsoes", parent: "/previsoes", nivel: "section", icon: Settings, group: "gamificacao", minRole: "admin" },
-  "/loja": { label: "Marketplace", parent: "/", nivel: "tab", icon: Gift, group: "gamificacao" },
+  "/loja": { label: "Loja", shortLabel: "Loja", keywords: ["marketplace", "recompensas", "comprar", "coins"], parent: "/", nivel: "tab", icon: Gift, group: "gamificacao" },
   "/loja/admin": { label: "Administrar Loja", parent: "/loja", nivel: "section", icon: Settings, group: "gamificacao", minRole: "admin" },
 
   // Jogos e eventos
@@ -101,17 +110,17 @@ export const routeManifest: Record<string, RotaManifesto> = {
   "/eventos/:eventId": { label: "Evento", parent: "/", nivel: "detail", icon: Sparkles, group: "gamificacao", placeholder: "Evento" },
 
   // Desenvolvimento
-  "/goals": { label: "Metas", parent: "/", nivel: "tab", icon: Target, group: "desenvolvimento" },
-  "/trails": { label: "Trilhas", parent: "/", nivel: "tab", icon: BookOpen, group: "desenvolvimento" },
+  "/goals": { label: "Metas", shortLabel: "Metas", keywords: ["okr", "objetivos"], bottomNav: true, parent: "/", nivel: "tab", icon: Target, group: "desenvolvimento" },
+  "/trails": { label: "Trilhas", keywords: ["cursos", "aprendizado", "learning"], bottomNav: true, parent: "/", nivel: "tab", icon: BookOpen, group: "desenvolvimento" },
   "/trails/:id": { label: "Trilha", parent: "/trails", nivel: "detail", icon: BookOpen, group: "desenvolvimento", placeholder: "Detalhes da trilha" },
   "/mentoria": { label: "Mentoria", parent: "/", nivel: "tab", icon: Users, group: "desenvolvimento" },
-  "/quiz": { label: "Quiz Diario", parent: "/", nivel: "tab", icon: Brain, group: "desenvolvimento" },
+  "/quiz": { label: "Quiz Diário", shortLabel: "Quiz", keywords: ["perguntas", "game", "quiz diario"], bottomNav: true, parent: "/", nivel: "tab", icon: Brain, group: "desenvolvimento" },
   "/quiz/admin": { label: "Administrar Quiz", parent: "/quiz", nivel: "section", icon: Settings, group: "desenvolvimento", minRole: "manager" },
   "/verificar": { label: "Validar Certificado", parent: "/", nivel: "section", icon: Shield, group: "desenvolvimento" },
   "/verificar/:code": { label: "Certificado", parent: "/", nivel: "detail", icon: Shield, group: "desenvolvimento", placeholder: "Certificado" },
 
   // Engajamento
-  "/feed": { label: "Social", parent: "/", nivel: "tab", icon: MessageCircle, group: "engajamento" },
+  "/feed": { label: "Feed Social", shortLabel: "Social", keywords: ["social", "feed"], bottomNav: true, parent: "/", nivel: "tab", icon: MessageCircle, group: "engajamento" },
   "/announcements": { label: "Anuncios", parent: "/", nivel: "section", icon: Bell, group: "engajamento" },
   "/feedback": { label: "Feedback", parent: "/", nivel: "section", icon: FileText, group: "engajamento" },
   "/surveys": { label: "Pesquisas", parent: "/", nivel: "section", icon: FileText, group: "engajamento" },
@@ -126,7 +135,7 @@ export const routeManifest: Record<string, RotaManifesto> = {
   "/clima/admin": { label: "Gestao do Clima", parent: "/clima", nivel: "section", icon: Settings, group: "engajamento", minRole: "manager" },
 
   // Operacoes
-  "/ponto": { label: "Registro de Ponto", parent: "/", nivel: "tab", icon: Calendar, group: "operacoes" },
+  "/ponto": { label: "Ponto", shortLabel: "Ponto", keywords: ["registro de ponto", "registro", "jornada", "horas"], parent: "/", nivel: "tab", icon: Calendar, group: "operacoes" },
 
   // Analytics e BI
   "/analytics": { label: "Analytics", parent: "/", nivel: "tab", icon: TrendingUp, group: "analytics", minRole: "admin" },
@@ -269,4 +278,20 @@ export function tituloDaRota(pathname: string, tituloRegistrado?: string | null)
   if (!encontrada) return registrado ? `${registrado} | ${MARCA_APP}` : `${MARCA_APP} - Gamificacao Corporativa`;
   const rotulo = registrado || encontrada.rota.label;
   return `${rotulo} | ${MARCA_APP}`;
+}
+
+/** Rotulo curto do menu; sem ele o menu usa o nome completo da tela. */
+export function rotuloDoMenu(path: string): string {
+  const rota = encontrarRota(path)?.rota;
+  return rota?.shortLabel ?? rota?.label ?? path;
+}
+
+/**
+ * Itens que a barra inferior do celular mostra. A ordem e a da declaracao do
+ * manifesto, a mesma do menu lateral.
+ */
+export function rotasDaBarraInferior(): { path: string; label: string; icon?: LucideIcon }[] {
+  return Object.entries(routeManifest)
+    .filter(([, rota]) => rota.bottomNav)
+    .map(([path, rota]) => ({ path, label: rota.shortLabel ?? rota.label, icon: rota.icon }));
 }
