@@ -1,6 +1,7 @@
 import { useEffect, useCallback, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
+import { useSmartBack } from "@/hooks/useNavigationHelpers";
 
 interface KeyboardShortcut {
   key: string;
@@ -20,6 +21,7 @@ interface ShortcutGroup {
  */
 export function useKeyboardShortcuts() {
   const navigate = useNavigate();
+  const { goBack } = useSmartBack();
   const [isEnabled, setIsEnabled] = useState(true);
   const [showHelp, setShowHelp] = useState(false);
 
@@ -37,6 +39,7 @@ export function useKeyboardShortcuts() {
     { key: "z", description: "Ir para Quiz", action: () => navigate("/quiz") },
     { key: "e", description: "Ir para Estatísticas", action: () => navigate("/estatisticas") },
     { key: "a", description: "Ir para Ponto", action: () => navigate("/ponto") },
+    { key: "b", description: "Voltar", action: goBack },
   ];
 
   // Action shortcuts (single key or with modifier)
@@ -46,13 +49,12 @@ export function useKeyboardShortcuts() {
       description: "Mostrar atalhos", 
       action: () => setShowHelp(prev => !prev) 
     },
-    { 
-      key: "Escape", 
-      description: "Fechar modal/voltar", 
-      action: () => {
-        setShowHelp(false);
-        // Could also trigger navigation back
-      }
+    {
+      key: "Escape",
+      // Na pagina, sem painel aberto, o Esc nao navega: voltar de surpresa
+      // poderia descartar formulario. Quem volta e o G + B ou Alt + Seta esquerda.
+      description: "Fechar painel aberto",
+      action: () => setShowHelp(false),
     },
   ];
 
@@ -86,9 +88,12 @@ export function useKeyboardShortcuts() {
       return;
     }
 
-    // Handle Escape
+    // Handle Escape: so fecha o que estiver aberto (navegar fica no G + B)
     if (event.key === "Escape") {
-      setShowHelp(false);
+      if (showHelp) {
+        event.preventDefault();
+        setShowHelp(false);
+      }
       setGPressed(false);
       return;
     }
@@ -121,7 +126,7 @@ export function useKeyboardShortcuts() {
         }
       }
     }
-  }, [gPressed, gPressedTimeout, isEnabled, navigate, navigationShortcuts]);
+  }, [gPressed, gPressedTimeout, isEnabled, navigate, navigationShortcuts, showHelp]);
 
   useEffect(() => {
     window.addEventListener("keydown", handleKeyDown);
