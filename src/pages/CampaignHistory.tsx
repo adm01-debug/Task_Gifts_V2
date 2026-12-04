@@ -2,7 +2,7 @@ import { useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Trophy, Coins, Sparkles, Calendar, ArrowLeft, Medal } from "lucide-react";
+import { Trophy, Coins, Sparkles, Calendar, Medal } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { logger } from "@/services/loggingService";
+import { BackLink } from "@/components/navigation/BackLink";
 
 interface CompletedCampaignRow {
   id: string;
@@ -92,10 +93,7 @@ export default function CampaignHistory() {
     <div className="container mx-auto max-w-5xl px-4 py-8 pb-24">
       <header className="mb-8">
         <Button variant="ghost" size="sm" asChild className="mb-4 -ml-2">
-          <Link to="/campanhas">
-            <ArrowLeft className="h-4 w-4 mr-1" />
-            Voltar para campanhas
-          </Link>
+          <BackLink to="/campanhas" label="campanhas" />
         </Button>
         <div className="flex items-center gap-2 text-primary text-sm font-semibold mb-1">
           <Sparkles className="h-4 w-4" />

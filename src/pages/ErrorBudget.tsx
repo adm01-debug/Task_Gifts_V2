@@ -5,9 +5,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { ArrowLeft, Flame, Webhook, Zap, Download, AlertTriangle, BookOpen } from "lucide-react";
+import { Flame, Webhook, Zap, Download, AlertTriangle, BookOpen } from "lucide-react";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend, ReferenceLine } from "recharts";
 import { toCSV, downloadCSV } from "@/lib/csvExport";
+import { BackLink } from "@/components/navigation/BackLink";
 
 type BudgetStatus = "healthy" | "warning" | "high" | "critical";
 
@@ -171,12 +172,7 @@ export default function ErrorBudget() {
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-3">
-            <Link to="/admin/reliability">
-              <Button variant="ghost" size="sm">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Reliability
-              </Button>
-            </Link>
+            <BackLink to="/admin/reliability" label="Reliability" />
             <div>
               <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
                 <Flame className="w-7 h-7 text-primary" />
