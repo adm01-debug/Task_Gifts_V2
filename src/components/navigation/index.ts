@@ -5,3 +5,4 @@ export { BackLink } from "./BackLink";
  export { PageTransition } from "./PageTransition";
  export { TopLoadingBar } from "./TopLoadingBar";
 export { PageShell } from "./PageShell";
+export { ScrollToTopFABDaRota } from "./ScrollToTopFABDaRota";

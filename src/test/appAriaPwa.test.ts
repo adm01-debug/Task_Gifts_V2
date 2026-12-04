@@ -26,7 +26,7 @@ describe("instalação do PWA e aviso de rede no desktop", () => {
     expect(bloco).not.toMatch(/if \(!isMobile\) return null;/);
     // a barra inferior e o FAB seguem só no celular
     expect(bloco).toMatch(/\{isMobile && !hideBottomNav && <MobileBottomNav \/>\}/);
-    expect(bloco).toMatch(/\{isMobile && <ScrollToTopFAB \/>\}/);
+    expect(bloco).toMatch(/\{isMobile && <ScrollToTopFABDaRota \/>\}/);
     // estes dois valem para todo mundo
     expect(bloco).toMatch(/\n\s*<NetworkStatusBar \/>/);
     expect(bloco).toMatch(/\n\s*<PWAInstallPrompt \/>/);
