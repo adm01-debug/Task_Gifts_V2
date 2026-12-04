@@ -330,6 +330,7 @@ export default function Shop() {
                         coinsLoading={profileLoading}
                         onPurchase={handlePurchase}
                         purchasingRewardId={purchasingRewardId}
+                        resgateEmAndamento={!!purchasingRewardId}
                       />
                      ))}
                    </AnimatePresence>

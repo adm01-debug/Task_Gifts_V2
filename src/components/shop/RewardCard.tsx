@@ -15,10 +15,12 @@ interface RewardCardProps {
   coinsLoading?: boolean;
   onPurchase: (reward: ShopReward) => void;
   purchasingRewardId: string | null;
+  /** Outra recompensa esta sendo resgatada: evita gastar o saldo duas vezes. */
+  resgateEmAndamento?: boolean;
 }
 
  export const RewardCard = forwardRef<HTMLDivElement, RewardCardProps>(function RewardCard(
-   { reward, userCoins, coinsLoading = false, onPurchase, purchasingRewardId },
+   { reward, userCoins, coinsLoading = false, onPurchase, purchasingRewardId, resgateEmAndamento = false },
    ref
  ) {
     const [isHovered, setIsHovered] = useState(false);
@@ -201,7 +203,7 @@ interface RewardCardProps {
               <div className="relative">
                 <Button
                   onClick={() => onPurchase(reward)}
-                  disabled={!canAfford || !inStock}
+                  disabled={!canAfford || !inStock || resgateEmAndamento}
                   loading={canAfford && inStock && isPurchasing}
                   loadingText="Resgatando..."
                   aria-describedby={!inStock || bloqueadoSemSaldo || coinsLoading ? motivoId : undefined}
