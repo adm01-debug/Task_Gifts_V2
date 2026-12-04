@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 273,
+ "total": 274,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 264
+  "unit": 265
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 252
+   "arquivos": 253
   },
   {
    "padrao": "outro",
@@ -1733,6 +1733,18 @@
    "casos": 4
   },
   {
+   "arquivo": "src/test/resgateSaldoImediato.test.tsx",
+   "tipo": "unit",
+   "linhas": 83,
+   "testa": [
+    "src/hooks/useProfiles.ts",
+    "src/hooks/useShop.ts",
+    "src/services/profilesService.ts",
+    "src/services/shopService.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/test/restauracaoRolagem.test.tsx",
    "tipo": "unit",
    "linhas": 130,
@@ -2614,10 +2626,10 @@
   "src/hooks/useKudos.ts": 1,
   "src/hooks/useNavigationHelpers.ts": 2,
   "src/hooks/useOverlayHistory.ts": 1,
-  "src/hooks/useProfiles.ts": 1,
+  "src/hooks/useProfiles.ts": 2,
   "src/hooks/useRBAC.ts": 2,
   "src/hooks/useRouteTitle.ts": 1,
-  "src/hooks/useShop.ts": 1,
+  "src/hooks/useShop.ts": 2,
   "src/hooks/useSwipeNavigation.ts": 2,
   "src/hooks/useTypePreferences.ts": 1,
   "src/hooks/useUnsavedChanges.ts": 1,
@@ -2778,11 +2790,11 @@
   "src/services/positionsService.ts": 1,
   "src/services/predictionMarketService.ts": 8,
   "src/services/predictiveFeedbackService.ts": 1,
-  "src/services/profilesService.ts": 4,
+  "src/services/profilesService.ts": 5,
   "src/services/questsService.ts": 1,
   "src/services/quizQuestionsService.ts": 1,
   "src/services/savedFiltersService.ts": 1,
-  "src/services/shopService.ts": 4,
+  "src/services/shopService.ts": 5,
   "src/services/trailsService.ts": 2,
   "src/services/twoFactorService.ts": 1,
   "src/services/wagerAdminService.ts": 2,

@@ -3306,7 +3306,7 @@
     "useSoundEffects"
    ],
    "canais_realtime": [],
-   "usado_por": 37,
+   "usado_por": 38,
    "usado_por_arquivos": [
     "src/components/AICoachDialog.tsx",
     "src/components/AnalyticsWidget.tsx",
@@ -3336,10 +3336,10 @@
     "src/components/prediction/OracleLeaderboard.tsx",
     "src/components/sidebar/SidebarUserStats.tsx",
     "src/hooks/useAICoach.ts",
-    "src/pages/AdminPanel.tsx",
-    "src/pages/AuditLogs.tsx"
+    "src/hooks/useShop.ts",
+    "src/pages/AdminPanel.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/usePullToRefresh.ts",
@@ -4040,7 +4040,7 @@
     "useUpdateReward",
     "useUserPurchases"
    ],
-   "linhas": 207,
+   "linhas": 241,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4065,7 +4065,7 @@
     "src/pages/AdminPanel.tsx",
     "src/pages/Shop.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useSocialFeed.ts",

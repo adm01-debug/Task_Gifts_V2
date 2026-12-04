@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (252)",
+   "co-localizado (*.test) (253)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: saldo da loja cai na hora do resgate e volta em erro (etapa 65) (#381)",
    "feat: botao com aria-busy, largura estavel e sem clique duplo (etapa 64) (#380)",
    "feat(carga): pre-carregar chunks por intencao e em ociosidade (etapa 62) (#377)",
    "feat: esqueleto dentro do PageShell em vez de spinner de tela cheia (etapa 63) (#379)",
-   "fix: remove PageTransition duplicado (etapa 72) (#378)",
-   "feat(ux): avisar atualizacao do PWA antes de recarregar (etapa 61) (#376)"
+   "fix: remove PageTransition duplicado (etapa 72) (#378)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

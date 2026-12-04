@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1061,
- "arestas": 4698,
+ "arestas": 4700,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -82,7 +82,7 @@
   },
   {
    "arquivo": "src/hooks/useProfiles.ts",
-   "importado_por": 38
+   "importado_por": 40
   },
   {
    "arquivo": "src/hooks/useRBAC.ts",
@@ -133,6 +133,10 @@
    "importado_por": 22
   },
   {
+   "arquivo": "src/services/profilesService.ts",
+   "importado_por": 22
+  },
+  {
    "arquivo": "src/hooks/useSEO.ts",
    "importado_por": 21
   },
@@ -143,10 +147,6 @@
   {
    "arquivo": "supabase/functions/_shared/validation.ts",
    "importado_por": 21
-  },
-  {
-   "arquivo": "src/services/profilesService.ts",
-   "importado_por": 20
   },
   {
    "arquivo": "src/components/ui/alert-dialog.tsx",

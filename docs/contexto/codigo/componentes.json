@@ -5769,7 +5769,7 @@
     "RewardCard"
    ],
    "export_default": null,
-   "linhas": 230,
+   "linhas": 232,
    "dominio": "components/shop",
    "hooks_locais": [],
    "tabelas": [],
@@ -9184,7 +9184,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 420,
+   "linhas": 421,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",

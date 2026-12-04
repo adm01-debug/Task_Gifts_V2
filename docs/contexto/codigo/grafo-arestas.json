@@ -3937,6 +3937,8 @@
   ],
   "src/hooks/useShop.ts": [
    "src/hooks/useAuth.tsx",
+   "src/hooks/useProfiles.ts",
+   "src/services/profilesService.ts",
    "src/services/shopService.ts"
   ],
   "src/hooks/useSocialFeed.ts": [
