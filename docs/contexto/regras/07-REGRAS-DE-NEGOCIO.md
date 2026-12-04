@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `40c61b93d0` · branch `main` · 2026-12-04 10:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `abf52f390d` · branch `main` · 2026-12-04 11:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3743,7 +3743,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2585 testes em 244 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2591 testes em 245 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3889,6 +3889,7 @@ _nenhum item encontrado_
 | `src/test/invokeEdgeSafe.simulation.test.ts` | 6 | backoffDelayMs · cresce exponencialmente e respeita o teto (500 amostras) · normaliza tentativas inválidas para a primeira · política de retry … |
 | `src/test/levels.test.ts` | 6 | levelProgress · começa zerado no nível 1 · conta XP dentro do nível atual · vira o nível exatamente em 1000 XP … |
 | `src/test/manifestPwa.test.ts` | 6 | ícones do manifest PWA · pwa-192x192.png é PNG, tem 192x192 de verdade e não pesa como um 1024 · pwa-512x512.png é PNG de verdade (era JPEG renomeado) e tem 512x512 · existe um ícone maskable próprio, não o mesmo arquivo do  … |
+| `src/test/mapaRotasPapel.test.tsx` | 6 | Manifesto de rotas como fonte unica de papel (etapa 48) · as rotas protegidas por papel declaram minRole no manifesto · rotaLiberadaPara respeita admin > manager > colaborador · o menu lateral nunca mostra item que o colaborador nao pode abrir … |
 | `src/test/mobileBottomNavGavetaVoltar.test.tsx` | 6 | MobileBottomNav - Voltar do celular fecha a gaveta Mais · a gaveta e um dialogo modal e o Esc a fecha · abrir a gaveta empilha uma entrada e fechar pelo backdrop a desfaz · tocar um item do menu fecha a gaveta, navega e nao deixa entrada orfa … |
 | `src/test/navigationGuardRouter.test.tsx` | 6 | NavigationGuardProvider com data router · formulario limpo navega pelo link sem perguntar · link do router com alteracao pendente abre a confirmacao e nao navega · Voltar do navegador com alteracao pendente abre a confirmacao … |
 | `src/test/notificationPrefsCrossModule.simulation.test.ts` | 6 | preferencias compartilhadas entre modulos · nao perde tipos de outros modulos em 400 sequencias aleatorias · preserva a prioridade do modulo executivo apos escritas de outros modulos · silenciar push em lote nos jogos nao altera campanhas nem executivo … |
@@ -4075,7 +4076,7 @@ _nenhum item encontrado_
 | componente apenas apresenta. | `src/components/luckywheel/LuckyWheelPayoutTrend.tsx` |
 | `comparePayoutWindows` — este componente apenas apresenta. | `src/components/luckywheel/LuckyWheelWindowComparison.tsx` |
 | Aba ja ativa: nao navega, so volta ao topo (regra unica de navegacao). | `src/components/mobile/MobileBottomNav.tsx` |
-| Regra unica de item ativo (barra e aba "Mais"): so o caminho mais longo | `src/components/mobile/MobileBottomNav.tsx` |
+| Regra unica de item ativo (etapa 49): so o caminho mais longo que casa | `src/components/mobile/MobileBottomNav.tsx` |
 | Devolve o caminho real do pai (parametros preenchidos) e como o botao deve nomea-lo. | `src/components/navigation/GlobalBreadcrumbs.tsx` |
 | Fora das abas o MobileHeader ja mostra Voltar (mesma regra, mesmo manifesto). | `src/components/navigation/PageShell.tsx` |
 | * Criação de mercado com validação espelhada do servidor (falha antes do RPC). */ | `src/components/prediction/CreateMarketDialog.tsx` |
@@ -4099,6 +4100,8 @@ _nenhum item encontrado_
 | registro é lido por tipo e um valor novo não pode virar "undefined.label". | `src/components/shop/PurchaseHistory.tsx` |
 | Item ativo do grupo: o de caminho mais longo que casa (regra unica). | `src/components/sidebar/SidebarNavGroup.tsx` |
 | Mesma regra da barra inferior: trocar de area nao empilha historico. | `src/components/sidebar/SidebarNavGroup.tsx` |
+| * A pessoa tem o papel minimo que a rota declara no manifesto? */ | `src/components/sidebar/menus.tsx` |
+| * Remove itens (e categorias que ficariam vazias) que o papel nao pode abrir. */ | `src/components/sidebar/menus.tsx` |
 | Triagem: o filtro afeta apenas a exibição; a exportação segue completa | `src/components/wager/WagerIntegrityCard.tsx` |
 | * Persiste orçamento e participantes esperados (somente admin). */ | `src/components/wager/WagerMonthlyExposureCard.tsx` |
 | equipes são buscadas apenas das campanhas visíveis, evitando payload inútil. | `src/hooks/useCampaignTeamsDashboard.ts` |
@@ -4252,6 +4255,7 @@ _nenhum item encontrado_
 | de negócio vindo do handler (assinatura/recurso inexistente) desabilitava | `src/lib/requestId.ts` |
 | * Curto demais e qualquer link "parece": /loja aceita no maximo 1 edicao. */ | `src/lib/rotaSemelhante.ts` |
 | * Ate `limite` rotas parecidas, da mais para a menos parecida. O 404 mostra | `src/lib/rotaSemelhante.ts` |
+| * Papel minimo para a rota aparecer nos menus e abrir. Ausente = qualquer | `src/lib/routes.ts` |
 | texto em vez de mostrar prazo inventado. | `src/lib/semanaLiga.ts` |
 | (SECURITY DEFINER). Aqui apenas (a) embaralhamos as etapas de forma | `src/lib/sequenceGame.ts` |
 | Usado no cliente apenas para variar a disposição entre tentativas. | `src/lib/sequenceGame.ts` |
@@ -4345,7 +4349,4 @@ _nenhum item encontrado_
 | * A regra de negocio do `is_default` e' aplicada no banco pelo gatilho | `src/services/savedFiltersService.ts` |
 | o cliente apenas dispara e exibe o resultado já persistido. | `src/services/scratchCardService.ts` |
 | * Índices (base 0) incorretos — revelados apenas após o envio. */ | `src/services/sequenceGameService.ts` |
-| * Ordem correta dos ids — revelada apenas após o envio. */ | `src/services/sequenceGameService.ts` |
-| Apenas admin/gestor consegue ler `sequence_steps` (RLS). | `src/services/sequenceGameService.ts` |
-| SECURITY DEFINER — o cliente apenas lê e dispara ações autorizadas. | `src/services/tournamentService.ts` |
-| … +55 linhas — lista completa em `context.json` | |
+| … +58 linhas — lista completa em `context.json` | |

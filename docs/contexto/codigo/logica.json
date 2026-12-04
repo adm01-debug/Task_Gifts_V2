@@ -3427,7 +3427,7 @@
     "tituloDaRota"
    ],
    "export_default": null,
-   "linhas": 267,
+   "linhas": 273,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3438,17 +3438,18 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_modulos": [
     "components",
     "components/navigation",
     "components/rbac",
+    "components/sidebar",
     "components/theme",
     "hooks",
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {

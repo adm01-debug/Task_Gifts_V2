@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 259,
+ "total": 260,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 250
+  "unit": 251
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 239
+   "arquivos": 240
   },
   {
    "padrao": "outro",
@@ -1143,6 +1143,17 @@
    "casos": 5
   },
   {
+   "arquivo": "src/test/mapaRotasPapel.test.tsx",
+   "tipo": "unit",
+   "linhas": 84,
+   "testa": [
+    "src/components/mobile/MobileBottomNav.tsx",
+    "src/components/sidebar/menus.tsx",
+    "src/lib/routes.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/test/memoryDeckAuthoring.simulation.test.ts",
    "tipo": "unit",
    "linhas": 154,
@@ -1188,7 +1199,7 @@
   {
    "arquivo": "src/test/mobileBottomNavGavetaVoltar.test.tsx",
    "tipo": "unit",
-   "linhas": 144,
+   "linhas": 148,
    "testa": [
     "src/components/mobile/MobileBottomNav.tsx"
    ],
@@ -1197,7 +1208,7 @@
   {
    "arquivo": "src/test/mobileBottomNavHistorico.test.tsx",
    "tipo": "unit",
-   "linhas": 84,
+   "linhas": 88,
    "testa": [
     "src/components/mobile/MobileBottomNav.tsx"
    ],
@@ -2456,7 +2467,7 @@
   "src/components/lms/ModuleViewer.tsx": 2,
   "src/components/manager/ManagerComponents.tsx": 1,
   "src/components/manager/QuestsList.tsx": 1,
-  "src/components/mobile/MobileBottomNav.tsx": 3,
+  "src/components/mobile/MobileBottomNav.tsx": 4,
   "src/components/mobile/MobilePageLayout.tsx": 1,
   "src/components/navigation/BackLink.tsx": 1,
   "src/components/navigation/CopiarLink.tsx": 1,
@@ -2467,6 +2478,7 @@
   "src/components/rbac/ProtectedRoute.tsx": 2,
   "src/components/security/PasskeysPanel.tsx": 1,
   "src/components/shop/RewardCard.tsx": 2,
+  "src/components/sidebar/menus.tsx": 1,
   "src/components/sidebar/sidebarNavigation.tsx": 1,
   "src/components/ui/calendar.tsx": 1,
   "src/components/ui/chart.tsx": 1,
@@ -2582,7 +2594,7 @@
   "src/lib/redirecionamentoSeguro.ts": 2,
   "src/lib/requestId.ts": 1,
   "src/lib/rotaSemelhante.ts": 2,
-  "src/lib/routes.ts": 3,
+  "src/lib/routes.ts": 4,
   "src/lib/runbooks.ts": 1,
   "src/lib/semanaLiga.ts": 1,
   "src/lib/sentryPrivacidade.ts": 1,

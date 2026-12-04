@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "40c61b93d06772819bee2d04c0917d151d8afc7a",
+  "sha": "abf52f390dc1674fae25ec3e025c1027930c72c0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 10:50 UTC",
-  "files_total": 1774,
-  "code_files": 1657,
-  "code_lines": 298240
+  "generated_at": "2026-12-04 11:08 UTC",
+  "files_total": 1776,
+  "code_files": 1659,
+  "code_lines": 298416
  },
  "version": "1.3.2",
- "facts_hash": "757dba8d822e859f",
+ "facts_hash": "2e4871336a6bcdc7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,7 +201,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 643,
+   ".tsx": 645,
    ".ts": 640,
    ".sql": 340,
    ".mjs": 25,
@@ -48634,16 +48634,19 @@
      "new_device_alerts",
      "notifications",
      "profiles",
+     "role_permissions",
+     "roles",
      "trail_enrollments",
      "user_achievements",
-     "user_devices"
+     "user_devices",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
      "add_xp"
     ],
-    "deps_count": 76
+    "deps_count": 78
    },
    {
     "path": "",
@@ -48675,7 +48678,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 69
+    "deps_count": 70
    },
    {
     "path": "",
@@ -48778,7 +48781,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 193
+    "deps_count": 194
    },
    {
     "path": "",
@@ -48793,7 +48796,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 67
+    "deps_count": 68
    },
    {
     "path": "",
@@ -48802,19 +48805,26 @@
     "tables_transitive": [
      "announcement_reactions",
      "announcement_reads",
-     "announcements"
+     "announcements",
+     "role_permissions",
+     "roles",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
      "increment_announcement_views"
     ],
-    "deps_count": 69
+    "deps_count": 72
    },
    {
     "path": "",
     "file": "src/pages/ApiKeysAdmin.tsx",
     "component": "ApiKeysAdmin",
-    "tables_transitive": [],
+    "tables_transitive": [
+     "role_permissions",
+     "roles",
+     "user_roles"
+    ],
     "invokes_transitive": [],
     "rpc_transitive": [
      "create_external_api_key",
@@ -48823,7 +48833,7 @@
      "rotate_external_api_secret",
      "set_external_api_key_active"
     ],
-    "deps_count": 58
+    "deps_count": 60
    },
    {
     "path": "",
@@ -48842,11 +48852,14 @@
      "notifications",
      "profiles",
      "profiles_public",
+     "role_permissions",
+     "roles",
      "trail_enrollments",
      "user_achievements",
      "user_combos",
      "user_devices",
-     "user_mission_progress"
+     "user_mission_progress",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -48861,7 +48874,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 78
+    "deps_count": 80
    },
    {
     "path": "",
@@ -48872,37 +48885,13 @@
      "auction_bids",
      "auctions",
      "new_device_alerts",
+     "role_permissions",
+     "roles",
      "shop_promotions",
      "shop_purchases",
      "shop_rewards",
-     "user_devices"
-    ],
-    "invokes_transitive": [],
-    "rpc_transitive": [
-     "admin_profile_directory",
-     "cancel_auction",
-     "close_auction",
-     "create_auction_draft",
-     "get_auction_summary",
-     "place_auction_bid",
-     "publish_auction",
-     "purchase_shop_reward"
-    ],
-    "deps_count": 75
-   },
-   {
-    "path": "",
-    "file": "src/pages/AuctionsPage.tsx",
-    "component": "AuctionsPage",
-    "tables_transitive": [
-     "auction_admin_events",
-     "auction_bids",
-     "auctions",
-     "new_device_alerts",
-     "shop_promotions",
-     "shop_purchases",
-     "shop_rewards",
-     "user_devices"
+     "user_devices",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -48916,6 +48905,36 @@
      "purchase_shop_reward"
     ],
     "deps_count": 77
+   },
+   {
+    "path": "",
+    "file": "src/pages/AuctionsPage.tsx",
+    "component": "AuctionsPage",
+    "tables_transitive": [
+     "auction_admin_events",
+     "auction_bids",
+     "auctions",
+     "new_device_alerts",
+     "role_permissions",
+     "roles",
+     "shop_promotions",
+     "shop_purchases",
+     "shop_rewards",
+     "user_devices",
+     "user_roles"
+    ],
+    "invokes_transitive": [],
+    "rpc_transitive": [
+     "admin_profile_directory",
+     "cancel_auction",
+     "close_auction",
+     "create_auction_draft",
+     "get_auction_summary",
+     "place_auction_bid",
+     "publish_auction",
+     "purchase_shop_reward"
+    ],
+    "deps_count": 79
    },
    {
     "path": "",
@@ -48948,9 +48967,12 @@
      "module_progress",
      "profiles",
      "quest_assignments",
+     "role_permissions",
+     "roles",
      "team_members",
      "trail_enrollments",
-     "user_certifications"
+     "user_certifications",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -48958,7 +48980,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 65
+    "deps_count": 67
    },
    {
     "path": "",
@@ -48967,14 +48989,17 @@
     "tables_transitive": [
      "bingo_marks",
      "new_device_alerts",
-     "user_devices"
+     "role_permissions",
+     "roles",
+     "user_devices",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
      "get_or_create_bingo_card",
      "sync_bingo_card"
     ],
-    "deps_count": 60
+    "deps_count": 62
    },
    {
     "path": "",
@@ -48986,7 +49011,10 @@
      "departments",
      "quiz_options",
      "quiz_questions",
-     "team_members"
+     "role_permissions",
+     "roles",
+     "team_members",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -49003,7 +49031,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 67
+    "deps_count": 69
    },
    {
     "path": "",
@@ -49030,7 +49058,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 74
+    "deps_count": 75
    },
    {
     "path": "",
@@ -49055,7 +49083,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -49164,8 +49192,11 @@
      "card_packs",
      "card_trades",
      "new_device_alerts",
+     "role_permissions",
+     "roles",
      "user_cards",
-     "user_devices"
+     "user_devices",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -49175,7 +49206,7 @@
      "propose_card_trade",
      "respond_card_trade"
     ],
-    "deps_count": 70
+    "deps_count": 72
    },
    {
     "path": "",
@@ -49212,7 +49243,10 @@
      "notifications",
      "profiles",
      "profiles_public",
-     "user_devices"
+     "role_permissions",
+     "roles",
+     "user_devices",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -49224,7 +49258,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 83
+    "deps_count": 85
    },
    {
     "path": "",
@@ -49257,7 +49291,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "",
@@ -49287,7 +49321,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "",
@@ -49317,7 +49351,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 76
+    "deps_count": 77
    },
    {
     "path": "",
@@ -49351,7 +49385,7 @@
      "get_engagement_pillar_scores",
      "submit_engagement_answer"
     ],
-    "deps_count": 70
+    "deps_count": 71
    },
    {
     "path": "",
@@ -49364,7 +49398,10 @@
      "quiz_options",
      "quiz_questions",
      "quiz_scores",
-     "user_devices"
+     "role_permissions",
+     "roles",
+     "user_devices",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -49374,7 +49411,7 @@
      "grade_quiz_answer",
      "quiz_fifty_fifty"
     ],
-    "deps_count": 76
+    "deps_count": 78
    },
    {
     "path": "",
@@ -49382,7 +49419,10 @@
     "component": "DailyWagerPage",
     "tables_transitive": [
      "new_device_alerts",
+     "role_permissions",
+     "roles",
      "user_devices",
+     "user_roles",
      "wager_entries"
     ],
     "invokes_transitive": [],
@@ -49391,7 +49431,7 @@
      "get_wager_leaderboard",
      "submit_daily_wager"
     ],
-    "deps_count": 63
+    "deps_count": 65
    },
    {
     "path": "",
@@ -49422,7 +49462,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 75
+    "deps_count": 77
    },
    {
     "path": "",
@@ -49448,7 +49488,7 @@
      "settle_department_war",
      "sync_department_war_headcount"
     ],
-    "deps_count": 76
+    "deps_count": 77
    },
    {
     "path": "",
@@ -49457,11 +49497,14 @@
     "tables_transitive": [
      "new_device_alerts",
      "profiles",
-     "user_devices"
+     "role_permissions",
+     "roles",
+     "user_devices",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 71
+    "deps_count": 73
    },
    {
     "path": "",
@@ -49475,14 +49518,17 @@
      "new_device_alerts",
      "profiles",
      "quest_assignments",
+     "role_permissions",
+     "roles",
      "team_members",
      "trail_enrollments",
      "user_certifications",
-     "user_devices"
+     "user_devices",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 63
+    "deps_count": 65
    },
    {
     "path": "",
@@ -49497,14 +49543,18 @@
     "path": "",
     "file": "src/pages/ExecutiveDashboard.tsx",
     "component": "ExecutiveDashboard",
-    "tables_transitive": [],
+    "tables_transitive": [
+     "role_permissions",
+     "roles",
+     "user_roles"
+    ],
     "invokes_transitive": [],
     "rpc_transitive": [
      "get_department_metrics",
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 60
+    "deps_count": 62
    },
    {
     "path": "",
@@ -49543,7 +49593,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 79
+    "deps_count": 80
    },
    {
     "path": "",
@@ -49564,11 +49614,14 @@
     "tables_transitive": [
      "goal_updates",
      "goals",
-     "key_results"
+     "key_results",
+     "role_permissions",
+     "roles",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 66
+    "deps_count": 68
    },
    {
     "path": "",
@@ -49607,6 +49660,8 @@
      "profiles_public",
      "quest_assignments",
      "quest_steps",
+     "role_permissions",
+     "roles",
      "seasonal_challenges",
      "seasonal_events",
      "team_members",
@@ -49616,6 +49671,7 @@
      "user_combos",
      "user_devices",
      "user_mission_progress",
+     "user_roles",
      "user_seasonal_progress"
     ],
     "invokes_transitive": [],
@@ -49630,7 +49686,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 221
+    "deps_count": 223
    },
    {
     "path": "",
@@ -49640,11 +49696,14 @@
      "league_history",
      "leagues",
      "profiles",
-     "user_leagues"
+     "role_permissions",
+     "roles",
+     "user_leagues",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 66
+    "deps_count": 68
    },
    {
     "path": "",
@@ -49665,6 +49724,8 @@
      "notifications",
      "profiles",
      "profiles_public",
+     "role_permissions",
+     "roles",
      "team_members",
      "trail_enrollments",
      "trail_modules",
@@ -49673,7 +49734,8 @@
      "user_certifications",
      "user_combos",
      "user_devices",
-     "user_mission_progress"
+     "user_mission_progress",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -49687,7 +49749,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 90
+    "deps_count": 92
    },
    {
     "path": "",
@@ -49696,7 +49758,10 @@
     "tables_transitive": [
      "lightning_quiz_sessions",
      "new_device_alerts",
-     "user_devices"
+     "role_permissions",
+     "roles",
+     "user_devices",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -49704,7 +49769,7 @@
      "finish_lightning_round",
      "start_lightning_round"
     ],
-    "deps_count": 60
+    "deps_count": 62
    },
    {
     "path": "",
@@ -49720,7 +49785,10 @@
      "lucky_wheel_whatif_snapshots",
      "new_device_alerts",
      "profiles_public",
-     "user_devices"
+     "role_permissions",
+     "roles",
+     "user_devices",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -49728,7 +49796,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 81
+    "deps_count": 83
    },
    {
     "path": "",
@@ -49755,7 +49823,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 80
+    "deps_count": 81
    },
    {
     "path": "",
@@ -49822,7 +49890,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 132
+    "deps_count": 133
    },
    {
     "path": "",
@@ -49833,7 +49901,10 @@
      "memory_pairs",
      "memory_sessions",
      "new_device_alerts",
-     "user_devices"
+     "role_permissions",
+     "roles",
+     "user_devices",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -49841,7 +49912,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 64
+    "deps_count": 66
    },
    {
     "path": "",
@@ -49863,7 +49934,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 65
+    "deps_count": 66
    },
    {
     "path": "",
@@ -49894,7 +49965,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 78
+    "deps_count": 79
    },
    {
     "path": "",
@@ -49906,7 +49977,10 @@
      "climate_survey_responses",
      "climate_surveys",
      "departments",
-     "team_members"
+     "role_permissions",
+     "roles",
+     "team_members",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -49924,7 +49998,7 @@
      "get_nr1_risk_matrix",
      "get_nr1_summary"
     ],
-    "deps_count": 68
+    "deps_count": 71
    },
    {
     "path": "",
@@ -49947,7 +50021,7 @@
      "set_opinion_status",
      "toggle_opinion_support"
     ],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "",
@@ -49980,7 +50054,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "",
@@ -49995,7 +50069,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 65
+    "deps_count": 67
    },
    {
     "path": "",
@@ -50009,9 +50083,12 @@
      "notifications",
      "profiles",
      "profiles_public",
+     "role_permissions",
+     "roles",
      "trail_enrollments",
      "user_combos",
-     "user_devices"
+     "user_devices",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -50023,7 +50100,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 93
+    "deps_count": 95
    },
    {
     "path": "",
@@ -50049,9 +50126,12 @@
      "prediction_stakes",
      "profiles",
      "profiles_public",
+     "role_permissions",
+     "roles",
      "sales_campaigns",
      "team_members",
-     "user_devices"
+     "user_devices",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -50071,7 +50151,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 109
+    "deps_count": 111
    },
    {
     "path": "",
@@ -50089,9 +50169,12 @@
      "prediction_stakes",
      "profiles",
      "profiles_public",
+     "role_permissions",
+     "roles",
      "sales_campaigns",
      "team_members",
-     "user_devices"
+     "user_devices",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -50111,7 +50194,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 118
+    "deps_count": 120
    },
    {
     "path": "",
@@ -50181,7 +50264,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 152
+    "deps_count": 153
    },
    {
     "path": "",
@@ -50234,7 +50317,7 @@
      "quiz_fifty_fifty",
      "verify_certificate"
     ],
-    "deps_count": 89
+    "deps_count": 90
    },
    {
     "path": "",
@@ -50254,7 +50337,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "",
@@ -50266,7 +50349,10 @@
      "notifications",
      "profiles",
      "profiles_public",
-     "user_devices"
+     "role_permissions",
+     "roles",
+     "user_devices",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -50278,7 +50364,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 75
+    "deps_count": 77
    },
    {
     "path": "",
@@ -50394,15 +50480,18 @@
     "component": "ScratchCardPage",
     "tables_transitive": [
      "new_device_alerts",
+     "role_permissions",
+     "roles",
      "scratch_cards",
-     "user_devices"
+     "user_devices",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
      "grant_scratch_card",
      "reveal_scratch_card"
     ],
-    "deps_count": 60
+    "deps_count": 62
    },
    {
     "path": "",
@@ -50466,9 +50555,12 @@
     "component": "SequenceGamePage",
     "tables_transitive": [
      "new_device_alerts",
+     "role_permissions",
+     "roles",
      "sequence_attempts",
      "sequence_procedures",
-     "user_devices"
+     "user_devices",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -50477,7 +50569,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 62
+    "deps_count": 64
    },
    {
     "path": "",
@@ -50486,10 +50578,13 @@
     "tables_transitive": [
      "departments",
      "new_device_alerts",
+     "role_permissions",
+     "roles",
      "sequence_attempts",
      "sequence_procedures",
      "team_members",
-     "user_devices"
+     "user_devices",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -50498,7 +50593,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 72
+    "deps_count": 74
    },
    {
     "path": "",
@@ -50510,10 +50605,13 @@
      "notifications",
      "profiles",
      "profiles_public",
+     "role_permissions",
+     "roles",
      "shop_promotions",
      "shop_purchases",
      "shop_rewards",
-     "user_devices"
+     "user_devices",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -50527,7 +50625,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 79
+    "deps_count": 81
    },
    {
     "path": "",
@@ -50539,10 +50637,13 @@
      "notifications",
      "profiles",
      "purchase_approvals",
+     "role_permissions",
+     "roles",
      "shop_promotions",
      "shop_purchases",
      "shop_rewards",
-     "user_devices"
+     "user_devices",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -50550,7 +50651,7 @@
      "purchase_shop_reward",
      "review_purchase"
     ],
-    "deps_count": 76
+    "deps_count": 78
    },
    {
     "path": "",
@@ -50560,11 +50661,14 @@
      "audit_logs",
      "new_device_alerts",
      "profiles",
-     "user_devices"
+     "role_permissions",
+     "roles",
+     "user_devices",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 68
+    "deps_count": 70
    },
    {
     "path": "",
@@ -50572,11 +50676,14 @@
     "component": "Surveys",
     "tables_transitive": [
      "pulse_responses",
-     "pulse_surveys"
+     "pulse_surveys",
+     "role_permissions",
+     "roles",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 67
+    "deps_count": 70
    },
    {
     "path": "",
@@ -50597,7 +50704,7 @@
      "report_tournament_match",
      "start_tournament"
     ],
-    "deps_count": 63
+    "deps_count": 64
    },
    {
     "path": "",
@@ -50641,7 +50748,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -50650,7 +50757,10 @@
     "tables_transitive": [
      "new_device_alerts",
      "profiles_public",
+     "role_permissions",
+     "roles",
      "user_devices",
+     "user_roles",
      "wager_budget_settings",
      "wager_entries",
      "wager_integrity_review_events",
@@ -50665,7 +50775,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 84
+    "deps_count": 86
    },
    {
     "path": "",
@@ -50727,8 +50837,11 @@
      "notifications",
      "profiles",
      "profiles_public",
+     "role_permissions",
+     "roles",
      "saved_filters",
-     "user_devices"
+     "user_devices",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -50740,7 +50853,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 81
+    "deps_count": 83
    },
    {
     "path": "/eventos/:eventId",
@@ -50806,7 +50919,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "/reset-password",
@@ -52716,7 +52829,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 484,
+  "components_count": 485,
   "hooks": [
    {
     "name": "useContacts",
@@ -55509,8 +55622,8 @@
   },
   {
    "module": "src/components",
-   "files": 479,
-   "lines": 82365,
+   "files": 480,
+   "lines": 82443,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55573,7 +55686,7 @@
     "DashboardHeader.tsx: Core & Libs",
     "index.ts: Mobile-specific components",
     "index.ts: Security module components",
-    "sidebarNavigation.tsx: Politica unica de historico da navegacao (etapa 35 do plano de UX). - Trocar de area (item da barra inferior ou da lateral) = replace: a sequencia de abas tocadas nao vira pilha de Voltar. - Tocar no item que ja esta ativo = nao navega; so volta ao topo da tela. - Selecionar item de lista e abrir de …"
+    "menus.tsx: Estrutura dos menus (lateral e barra \"Mais\"), visivel por papel. Titulo, icone e ordem do item ficam aqui; quem decide se a pessoa enxerga o item e o manifesto de rotas (`minRole` em src/lib/routes.ts), para menu e rota nunca discordarem."
    ],
    "deps": [
     "@radix-ui/react-accordion",
@@ -55955,7 +56068,7 @@
   {
    "module": "src/lib",
    "files": 118,
-   "lines": 23114,
+   "lines": 23120,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56672,8 +56785,8 @@
   },
   {
    "module": "src/test",
-   "files": 216,
-   "lines": 31323,
+   "files": 217,
+   "lines": 31415,
    "tables": [
     "kudos",
     "profiles"
@@ -66278,7 +66391,7 @@
    },
    {
     "file": "src/components/mobile/MobileBottomNav.tsx",
-    "text": "Regra unica de item ativo (barra e aba \"Mais\"): so o caminho mais longo"
+    "text": "Regra unica de item ativo (etapa 49): so o caminho mais longo que casa"
    },
    {
     "file": "src/components/navigation/GlobalBreadcrumbs.tsx",
@@ -66371,6 +66484,14 @@
    {
     "file": "src/components/sidebar/SidebarNavGroup.tsx",
     "text": "Mesma regra da barra inferior: trocar de area nao empilha historico."
+   },
+   {
+    "file": "src/components/sidebar/menus.tsx",
+    "text": "* A pessoa tem o papel minimo que a rota declara no manifesto? */"
+   },
+   {
+    "file": "src/components/sidebar/menus.tsx",
+    "text": "* Remove itens (e categorias que ficariam vazias) que o papel nao pode abrir. */"
    },
    {
     "file": "src/components/wager/WagerIntegrityCard.tsx",
@@ -66983,6 +67104,10 @@
    {
     "file": "src/lib/rotaSemelhante.ts",
     "text": "* Ate `limite` rotas parecidas, da mais para a menos parecida. O 404 mostra"
+   },
+   {
+    "file": "src/lib/routes.ts",
+    "text": "* Papel minimo para a rota aparecer nos menus e abrir. Ausente = qualquer"
    },
    {
     "file": "src/lib/semanaLiga.ts",
@@ -94288,6 +94413,30 @@
    {
     "file": "src/test/manifestoRotas.test.ts",
     "name": "rotas citadas no plano existem com pai correto"
+   },
+   {
+    "file": "src/test/mapaRotasPapel.test.tsx",
+    "name": "Manifesto de rotas como fonte unica de papel (etapa 48)"
+   },
+   {
+    "file": "src/test/mapaRotasPapel.test.tsx",
+    "name": "as rotas protegidas por papel declaram minRole no manifesto"
+   },
+   {
+    "file": "src/test/mapaRotasPapel.test.tsx",
+    "name": "rotaLiberadaPara respeita admin > manager > colaborador"
+   },
+   {
+    "file": "src/test/mapaRotasPapel.test.tsx",
+    "name": "o menu lateral nunca mostra item que o colaborador nao pode abrir"
+   },
+   {
+    "file": "src/test/mapaRotasPapel.test.tsx",
+    "name": "o filtro remove categorias que ficariam vazias, sem alterar a fonte"
+   },
+   {
+    "file": "src/test/mapaRotasPapel.test.tsx",
+    "name": "barra "
    },
    {
     "file": "src/test/memoryDeckAuthoring.simulation.test.ts",
@@ -134029,7 +134178,7 @@
   },
   "src/components/AppSidebar.tsx": {
    "path": "src/components/AppSidebar.tsx",
-   "lines": 177,
+   "lines": 66,
    "exports": [
     "const AppSidebar"
    ]
@@ -138785,7 +138934,7 @@
   },
   "src/components/mobile/MobileBottomNav.tsx": {
    "path": "src/components/mobile/MobileBottomNav.tsx",
-   "lines": 305,
+   "lines": 314,
    "exports": [
     "const mainNavItems",
     "const MobileBottomNav"
@@ -138824,7 +138973,7 @@
    ],
    "rule_comments": [
     "Aba ja ativa: nao navega, so volta ao topo (regra unica de navegacao).",
-    "Regra unica de item ativo (barra e aba \"Mais\"): so o caminho mais longo"
+    "Regra unica de item ativo (etapa 49): so o caminho mais longo que casa"
    ],
    "percents": [
     "transition={{ delay: index * 0.04, type: \"spring\", stiffness: 300, damping: 24 }}"
@@ -140401,7 +140550,25 @@
   },
   "src/components/sidebar/index.ts": {
    "path": "src/components/sidebar/index.ts",
-   "lines": 5
+   "lines": 7
+  },
+  "src/components/sidebar/menus.tsx": {
+   "path": "src/components/sidebar/menus.tsx",
+   "lines": 178,
+   "exports": [
+    "interface ItemMenu",
+    "interface CategoriaMenu",
+    "interface PapeisDoUsuario",
+    "function rotaLiberadaPara",
+    "function filtrarPorPapel",
+    "const navCategories",
+    "function categoriasDoMenu"
+   ],
+   "rule_comments": [
+    "* A pessoa tem o papel minimo que a rota declara no manifesto? */",
+    "* Remove itens (e categorias que ficariam vazias) que o papel nao pode abrir. */"
+   ],
+   "doc": "Estrutura dos menus (lateral e barra \"Mais\"), visivel por papel. Titulo, icone e ordem do item ficam aqui; quem decide se a pessoa enxerga o item e o manifesto de rotas (`minRole` em src/lib/routes.ts), para menu e rota nunca discordarem."
   },
   "src/components/sidebar/sidebarNavigation.tsx": {
    "path": "src/components/sidebar/sidebarNavigation.tsx",
@@ -149298,7 +149465,7 @@
   },
   "src/lib/routes.ts": {
    "path": "src/lib/routes.ts",
-   "lines": 267,
+   "lines": 273,
    "exports": [
     "type NivelRota",
     "interface RotaManifesto",
@@ -149316,6 +149483,9 @@
      "name": "NivelRota",
      "values": "tab | section | detail"
     }
+   ],
+   "rule_comments": [
+    "* Papel minimo para a rota aparecer nos menus e abrir. Ausente = qualquer"
    ],
    "doc": "Manifesto unico de rotas: rotulo, pai e nivel de cada tela. Fonte unica para breadcrumb, botao Voltar, titulo de aba e sugestao de link quebrado. Rota nova em App.tsx sem entrada aqui quebra o teste de contrato (src/test/manifestoRotas.test.ts), entao os dois nunca divergem."
   },
@@ -163524,6 +163694,19 @@
     "rotas citadas no plano existem com pai correto"
    ]
   },
+  "src/test/mapaRotasPapel.test.tsx": {
+   "path": "src/test/mapaRotasPapel.test.tsx",
+   "lines": 84,
+   "is_test": true,
+   "tests": [
+    "Manifesto de rotas como fonte unica de papel (etapa 48)",
+    "as rotas protegidas por papel declaram minRole no manifesto",
+    "rotaLiberadaPara respeita admin > manager > colaborador",
+    "o menu lateral nunca mostra item que o colaborador nao pode abrir",
+    "o filtro remove categorias que ficariam vazias, sem alterar a fonte",
+    "barra "
+   ]
+  },
   "src/test/memoryDeckAuthoring.simulation.test.ts": {
    "path": "src/test/memoryDeckAuthoring.simulation.test.ts",
    "lines": 154,
@@ -163617,7 +163800,7 @@
   },
   "src/test/mobileBottomNavGavetaVoltar.test.tsx": {
    "path": "src/test/mobileBottomNavGavetaVoltar.test.tsx",
-   "lines": 144,
+   "lines": 148,
    "is_test": true,
    "routes": [
     {
@@ -163674,7 +163857,7 @@
   },
   "src/test/mobileBottomNavHistorico.test.tsx": {
    "path": "src/test/mobileBottomNavHistorico.test.tsx",
-   "lines": 84,
+   "lines": 88,
    "is_test": true,
    "routes": [
     {
@@ -171470,10 +171653,26 @@
   }
  },
  "git": {
-  "sha": "40c61b93d06772819bee2d04c0917d151d8afc7a",
+  "sha": "abf52f390dc1674fae25ec3e025c1027930c72c0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "abf52f3",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(navegacao): manifesto decide o papel de cada rota e o filtro dos menus (etapa 48) (#368)",
+    "files": [
+     "src/components/AppSidebar.tsx",
+     "src/components/mobile/MobileBottomNav.tsx",
+     "src/components/sidebar/index.ts",
+     "src/components/sidebar/menus.tsx",
+     "src/lib/routes.ts",
+     "src/test/mapaRotasPapel.test.tsx",
+     "src/test/mobileBottomNavGavetaVoltar.test.tsx",
+     "src/test/mobileBottomNavHistorico.test.tsx"
+    ]
+   },
    {
     "sha": "40c61b9",
     "date": "2026-12-04",
@@ -171860,18 +172059,6 @@
      "src/pages/QuestBuilder.tsx",
      "src/test/questBuilderEdicao.test.tsx"
     ]
-   },
-   {
-    "sha": "3f28943",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(navegacao): aba do painel admin e categoria da loja na URL (etapa 18) (#339)",
-    "files": [
-     "src/hooks/useUrlState.ts",
-     "src/pages/AdminPanel.tsx",
-     "src/pages/Shop.tsx",
-     "src/test/useUrlState.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -171889,15 +172076,11 @@
    ],
    [
     "src/components/mobile/MobileBottomNav.tsx",
-    3
-   ],
-   [
-    "src/pages/Shop.tsx",
-    3
+    4
    ],
    [
     "src/lib/routes.ts",
-    3
+    4
    ],
    [
     "src/pages/SalesCampaignDetail.tsx",
@@ -171924,7 +172107,19 @@
     3
    ],
    [
+    "src/test/mobileBottomNavGavetaVoltar.test.tsx",
+    2
+   ],
+   [
+    "src/test/mobileBottomNavHistorico.test.tsx",
+    2
+   ],
+   [
     "src/components/sidebar/SidebarNavGroup.tsx",
+    2
+   ],
+   [
+    "src/pages/Shop.tsx",
     2
    ],
    [
@@ -171945,14 +172140,6 @@
    ],
    [
     "src/pages/CampaignTeamRanking.tsx",
-    2
-   ],
-   [
-    "src/pages/CampaignTeamsDashboard.tsx",
-    2
-   ],
-   [
-    "src/hooks/useUrlState.ts",
     2
    ]
   ]

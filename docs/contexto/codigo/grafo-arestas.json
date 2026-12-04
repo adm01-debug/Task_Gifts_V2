@@ -187,7 +187,8 @@
    "src/services/announcementsService.ts"
   ],
   "src/components/AppSidebar.tsx": [
-   "src/components/sidebar/index.ts"
+   "src/components/sidebar/index.ts",
+   "src/hooks/useRBAC.ts"
   ],
   "src/components/AttendanceCalendar.tsx": [
    "src/components/ui/badge.tsx",
@@ -2298,9 +2299,11 @@
    "src/lib/utils.ts"
   ],
   "src/components/mobile/MobileBottomNav.tsx": [
+   "src/components/sidebar/menus.tsx",
    "src/components/sidebar/sidebarNavigation.tsx",
    "src/hooks/useHaptics.ts",
    "src/hooks/useOverlayHistory.ts",
+   "src/hooks/useRBAC.ts",
    "src/lib/navegacaoAtiva.ts",
    "src/lib/utils.ts"
   ],
@@ -3138,7 +3141,11 @@
    "src/components/sidebar/SidebarFooter.tsx",
    "src/components/sidebar/SidebarLogo.tsx",
    "src/components/sidebar/SidebarNavGroup.tsx",
-   "src/components/sidebar/SidebarUserStats.tsx"
+   "src/components/sidebar/SidebarUserStats.tsx",
+   "src/components/sidebar/menus.tsx"
+  ],
+  "src/components/sidebar/menus.tsx": [
+   "src/lib/routes.ts"
   ],
   "src/components/social/ActivityItem.tsx": [
    "src/components/ui/avatar.tsx",

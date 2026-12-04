@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "40c61b93d06772819bee2d04c0917d151d8afc7a",
+  "commit": "abf52f390dc1674fae25ec3e025c1027930c72c0",
   "branch": "main",
-  "data_commit": "2026-12-04T07:47:26-03:00",
+  "data_commit": "2026-12-04T08:06:19-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "abf52f3",
+    "data": "2026-12-04",
+    "assunto": "feat(navegacao): manifesto decide o papel de cada rota e o filtro dos menus (etapa 48) (#368)"
+   },
    {
     "sha": "40c61b9",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "8142bf8",
     "data": "2026-12-04",
     "assunto": "fix(navegacao): restaura rolagem so ao Voltar e mantem a posicao entre telas (etapa 24) (#345)"
-   },
-   {
-    "sha": "34ed76b",
-    "data": "2026-12-04",
-    "assunto": "feat(navegacao): BackLink unico com destino vindo do manifesto (etapa 23) (#344)"
    }
   ],
-  "arquivos_mudados_7d": 381,
+  "arquivos_mudados_7d": 384,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "pasta": "docs/agentes/banco.md",
@@ -258,6 +258,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/components/navigation/PageShell.tsx",
     "mudancas": 9
    },
@@ -279,10 +283,6 @@
    },
    {
     "arquivo": "scripts/db-audit/migration-baseline.json",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
     "mudancas": 8
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1764,
-  "arquivos_codigo": 1311,
-  "linhas_codigo": 251329,
+  "arquivos_total": 1766,
+  "arquivos_codigo": 1313,
+  "linhas_codigo": 251505,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 259,
+  "testes": 260,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 62
@@ -395,8 +395,8 @@
    "linhas": 407
   },
   "src/components": {
-   "arquivos": 479,
-   "linhas": 82365
+   "arquivos": 480,
+   "linhas": 82443
   },
   "src/constants": {
    "arquivos": 1,
@@ -420,7 +420,7 @@
   },
   "src/lib": {
    "arquivos": 118,
-   "linhas": 23114
+   "linhas": 23120
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 216,
-   "linhas": 31323
+   "arquivos": 217,
+   "linhas": 31415
   },
   "src/tests": {
    "arquivos": 21,

@@ -61,6 +61,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCancelDuel",
     "useCanonicalUrl",
     "useCelebrations",
@@ -124,6 +125,7 @@
     "useGoals",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useI18n",
     "useI18nContext",
@@ -176,6 +178,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useRecentAttendance",
     "useRecentKudos",
     "useReducedMotion",
@@ -268,6 +271,7 @@
     "useAutoChallenges",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCancelDuel",
     "useCanonicalUrl",
     "useCelebrations",
@@ -327,6 +331,7 @@
     "useGoals",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useI18n",
     "useI18nContext",
@@ -369,6 +374,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useRecentAttendance",
     "useRecentKudos",
     "useReducedMotion",
@@ -469,6 +475,8 @@
     "pulse_surveys",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "seasonal_challenges",
     "seasonal_events",
     "shop_promotions",
@@ -485,6 +493,7 @@
     "user_devices",
     "user_leagues",
     "user_mission_progress",
+    "user_roles",
     "user_seasonal_progress",
     "weekly_challenges"
    ],
@@ -540,7 +549,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 243
+   "arquivos_puxados": 245
   },
   {
    "protegida": false,
@@ -1159,7 +1168,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 214
+   "arquivos_puxados": 215
   },
   {
    "protegida": true,
@@ -1193,6 +1202,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -1220,6 +1230,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -1251,6 +1262,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -1296,6 +1308,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -1320,6 +1333,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -1342,6 +1356,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -1389,6 +1404,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -1397,7 +1414,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -1431,7 +1449,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 113
+   "arquivos_puxados": 115
   },
   {
    "protegida": true,
@@ -1466,6 +1484,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useClearDemographicValue",
     "useCompetencies",
@@ -1497,6 +1516,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useInvalidarTudo",
@@ -1531,6 +1551,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -1581,6 +1602,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useClearDemographicValue",
     "useCompetencies",
@@ -1609,6 +1631,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -1633,6 +1656,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -1729,7 +1753,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 118
   },
   {
    "protegida": true,
@@ -1971,6 +1995,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -1998,6 +2023,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -2030,6 +2056,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -2075,6 +2102,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -2099,6 +2127,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -2122,6 +2151,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -2210,7 +2240,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 112
+   "arquivos_puxados": 114
   },
   {
    "protegida": true,
@@ -2751,7 +2781,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 117
   },
   {
    "protegida": true,
@@ -2991,6 +3021,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCardDefinitions",
     "useCardPacks",
     "useCardSetRewards",
@@ -3023,6 +3054,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -3056,6 +3088,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -3102,6 +3135,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCardDefinitions",
     "useCardPacks",
     "useCardSetRewards",
@@ -3131,6 +3165,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -3155,6 +3190,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -3206,6 +3242,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -3215,7 +3253,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -3249,7 +3288,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 117
+   "arquivos_puxados": 119
   },
   {
    "protegida": true,
@@ -3286,6 +3325,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCanonicalUrl",
     "useCheckPrerequisites",
     "useCompetencies",
@@ -3314,6 +3354,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -3346,6 +3387,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useRecentAuditLogs",
     "useReducedMotion",
     "useRef",
@@ -3397,6 +3439,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCanonicalUrl",
     "useCheckPrerequisites",
     "useCompetencies",
@@ -3422,6 +3465,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -3445,6 +3489,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useRecentAuditLogs",
     "useReducedMotion",
     "useRemovePrerequisite",
@@ -3495,6 +3540,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -3503,7 +3550,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -3536,7 +3584,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 118
   },
   {
    "protegida": true,
@@ -3571,6 +3619,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCanonicalUrl",
     "useCheckPrerequisites",
     "useCompetencies",
@@ -3599,6 +3648,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -3631,6 +3681,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -3679,6 +3730,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCanonicalUrl",
     "useCheckPrerequisites",
     "useCompetencies",
@@ -3704,6 +3756,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -3727,6 +3780,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -3779,6 +3833,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -3787,7 +3843,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -3817,7 +3874,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 117
+   "arquivos_puxados": 119
   },
   {
    "protegida": true,
@@ -3854,6 +3911,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -3883,6 +3941,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -3915,6 +3974,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useRecentAuditLogs",
     "useReducedMotion",
     "useRef",
@@ -3968,6 +4028,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -3994,6 +4055,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -4017,6 +4079,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useRecentAuditLogs",
     "useReducedMotion",
     "useRemovePrerequisite",
@@ -4068,6 +4131,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "saved_filters",
     "team_members",
     "trail_enrollments",
@@ -4077,7 +4142,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -4107,7 +4173,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 121
+   "arquivos_puxados": 123
   },
   {
    "protegida": true,
@@ -4176,6 +4242,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCanonicalUrl",
     "useCheckPrerequisites",
     "useCompetencies",
@@ -4209,6 +4276,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -4242,6 +4310,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -4292,6 +4361,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCanonicalUrl",
     "useCheckPrerequisites",
     "useCompetencies",
@@ -4322,6 +4392,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -4346,6 +4417,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -4399,6 +4471,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -4407,7 +4481,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -4439,7 +4514,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 119
+   "arquivos_puxados": 121
   },
   {
    "protegida": true,
@@ -4475,6 +4550,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -4502,6 +4578,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -4533,6 +4610,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -4581,6 +4659,7 @@
     "useBingoMarks",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -4605,6 +4684,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -4627,6 +4707,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -4676,6 +4757,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -4684,7 +4767,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -4717,7 +4801,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 110
+   "arquivos_puxados": 112
   },
   {
    "protegida": true,
@@ -5265,6 +5349,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCheckins",
     "useCompetencies",
@@ -5293,6 +5378,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -5326,6 +5412,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -5371,6 +5458,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCheckins",
     "useCompetencies",
@@ -5396,6 +5484,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -5420,6 +5509,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -5474,6 +5564,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -5482,7 +5574,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -5511,7 +5604,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 118
   },
   {
    "protegida": true,
@@ -5816,7 +5909,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 138
+   "arquivos_puxados": 139
   },
   {
    "protegida": true,
@@ -6138,7 +6231,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 120
+   "arquivos_puxados": 121
   },
   {
    "protegida": true,
@@ -6460,7 +6553,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 126
+   "arquivos_puxados": 127
   },
   {
    "protegida": true,
@@ -6496,6 +6589,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCanonicalUrl",
     "useCheckComboAchievements",
     "useCheckPrerequisites",
@@ -6525,6 +6619,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -6557,6 +6652,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -6608,6 +6704,7 @@
     "useBehavioralBadges",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCanonicalUrl",
     "useCheckComboAchievements",
     "useCheckPrerequisites",
@@ -6634,6 +6731,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -6657,6 +6755,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -6717,6 +6816,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -6725,7 +6826,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -6754,7 +6856,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 120
+   "arquivos_puxados": 122
   },
   {
    "protegida": true,
@@ -6791,6 +6893,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCancelDuel",
     "useCanonicalUrl",
     "useCheckPrerequisites",
@@ -6823,6 +6926,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -6856,6 +6960,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -6907,6 +7012,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCancelDuel",
     "useCanonicalUrl",
     "useCheckPrerequisites",
@@ -6936,6 +7042,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -6960,6 +7067,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -7011,6 +7119,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -7019,7 +7129,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -7050,7 +7161,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 119
+   "arquivos_puxados": 121
   },
   {
    "protegida": true,
@@ -7354,7 +7465,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 117
   },
   {
    "protegida": true,
@@ -7661,7 +7772,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 126
+   "arquivos_puxados": 127
   },
   {
    "protegida": true,
@@ -7695,6 +7806,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -7723,6 +7835,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -7756,6 +7869,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -7801,6 +7915,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -7826,6 +7941,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -7850,6 +7966,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -7901,6 +8018,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -7909,7 +8028,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -7951,7 +8071,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 117
+   "arquivos_puxados": 119
   },
   {
    "protegida": true,
@@ -8248,7 +8368,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 117
   },
   {
    "protegida": true,
@@ -8284,6 +8404,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCanonicalUrl",
     "useChart",
     "useCheckComboAchievements",
@@ -8315,6 +8436,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useI18n",
     "useI18nContext",
@@ -8351,6 +8473,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRegisterComboAction",
@@ -8404,6 +8527,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCanonicalUrl",
     "useCheckComboAchievements",
     "useCheckPrerequisites",
@@ -8431,6 +8555,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useI18n",
     "useI18nContext",
@@ -8457,6 +8582,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRegisterComboAction",
     "useRemovePrerequisite",
@@ -8514,6 +8640,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -8522,7 +8650,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -8554,7 +8683,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 129
+   "arquivos_puxados": 131
   },
   {
    "protegida": true,
@@ -8672,6 +8801,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCanonicalUrl",
     "useCheckPrerequisites",
     "useCompetencies",
@@ -8702,6 +8832,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -8735,6 +8866,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -8782,6 +8914,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCanonicalUrl",
     "useCheckPrerequisites",
     "useCompetencies",
@@ -8809,6 +8942,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -8833,6 +8967,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -8882,6 +9017,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -8890,7 +9027,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -8922,7 +9060,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 114
+   "arquivos_puxados": 116
   },
   {
    "protegida": true,
@@ -8956,6 +9094,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCanonicalUrl",
     "useCheckPrerequisites",
     "useCompetencies",
@@ -8984,6 +9123,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -9015,6 +9155,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -9064,6 +9205,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCanonicalUrl",
     "useCheckPrerequisites",
     "useCompetencies",
@@ -9089,6 +9231,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -9111,6 +9254,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -9162,6 +9306,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -9170,7 +9316,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -9201,7 +9348,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 113
+   "arquivos_puxados": 115
   },
   {
    "protegida": true,
@@ -9490,7 +9637,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 120
+   "arquivos_puxados": 121
   },
   {
    "protegida": false,
@@ -9588,6 +9735,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCanonicalUrl",
     "useCheckPrerequisites",
     "useCompetencies",
@@ -9617,6 +9765,7 @@
     "useGoals",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -9649,6 +9798,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -9696,6 +9846,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCanonicalUrl",
     "useCheckPrerequisites",
     "useCompetencies",
@@ -9722,6 +9873,7 @@
     "useGoals",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -9745,6 +9897,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -9797,6 +9950,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -9805,7 +9960,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -9834,7 +9990,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 119
+   "arquivos_puxados": 121
   },
   {
    "protegida": true,
@@ -10148,7 +10304,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 124
+   "arquivos_puxados": 125
   },
   {
    "protegida": true,
@@ -10182,6 +10338,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -10209,6 +10366,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -10242,6 +10400,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -10287,6 +10446,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -10311,6 +10471,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -10335,6 +10496,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -10384,6 +10546,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -10393,7 +10557,8 @@
     "user_combos",
     "user_devices",
     "user_leagues",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -10424,7 +10589,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 118
   },
   {
    "protegida": true,
@@ -10466,6 +10631,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCancelAuction",
     "useCheckPrerequisites",
     "useCloseAuction",
@@ -10500,6 +10666,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -10535,6 +10702,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -10593,6 +10761,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCancelAuction",
     "useCheckPrerequisites",
     "useCloseAuction",
@@ -10624,6 +10793,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -10650,6 +10820,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -10705,6 +10876,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "shop_promotions",
     "shop_purchases",
     "shop_rewards",
@@ -10716,7 +10889,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -10753,7 +10927,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 124
+   "arquivos_puxados": 126
   },
   {
    "protegida": true,
@@ -10795,6 +10969,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCancelAuction",
     "useCheckPrerequisites",
     "useCloseAuction",
@@ -10829,6 +11004,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -10864,6 +11040,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -10922,6 +11099,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCancelAuction",
     "useCheckPrerequisites",
     "useCloseAuction",
@@ -10953,6 +11131,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -10979,6 +11158,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -11034,6 +11214,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "shop_promotions",
     "shop_purchases",
     "shop_rewards",
@@ -11045,7 +11227,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -11082,7 +11265,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 124
+   "arquivos_puxados": 126
   },
   {
    "protegida": true,
@@ -11120,6 +11303,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCanonicalUrl",
     "useCheckPrerequisites",
     "useCompetencies",
@@ -11152,6 +11336,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -11185,6 +11370,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -11243,6 +11429,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCanonicalUrl",
     "useCheckPrerequisites",
     "useCompetencies",
@@ -11272,6 +11459,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -11296,6 +11484,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -11351,6 +11540,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "shop_promotions",
     "shop_purchases",
     "shop_rewards",
@@ -11362,7 +11553,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -11394,7 +11586,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 114
+   "arquivos_puxados": 116
   },
   {
    "protegida": true,
@@ -11433,6 +11625,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -11464,6 +11657,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -11497,6 +11691,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -11553,6 +11748,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -11581,6 +11777,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -11605,6 +11802,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -11659,6 +11857,8 @@
     "purchase_approvals",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "shop_promotions",
     "shop_purchases",
     "shop_rewards",
@@ -11670,7 +11870,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -11703,7 +11904,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 123
+   "arquivos_puxados": 125
   },
   {
    "protegida": true,
@@ -12122,7 +12323,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 153
+   "arquivos_puxados": 154
   },
   {
    "protegida": true,
@@ -12425,7 +12626,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 114
+   "arquivos_puxados": 115
   },
   {
    "protegida": true,
@@ -12460,6 +12661,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -12489,6 +12691,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useInvalidateDecks",
@@ -12525,6 +12728,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -12573,6 +12777,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -12599,6 +12804,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -12625,6 +12831,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -12677,6 +12884,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -12685,7 +12894,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -12717,7 +12927,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 114
+   "arquivos_puxados": 116
   },
   {
    "protegida": true,
@@ -13032,7 +13242,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 121
+   "arquivos_puxados": 122
   },
   {
    "protegida": true,
@@ -13336,7 +13546,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 113
+   "arquivos_puxados": 114
   },
   {
    "protegida": true,
@@ -13370,6 +13580,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -13398,6 +13609,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -13429,6 +13641,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -13477,6 +13690,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -13502,6 +13716,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -13524,6 +13739,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -13574,6 +13790,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -13583,6 +13801,7 @@
     "user_combos",
     "user_devices",
     "user_mission_progress",
+    "user_roles",
     "wager_entries"
    ],
    "rpcs": [
@@ -13615,7 +13834,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 112
+   "arquivos_puxados": 114
   },
   {
    "protegida": true,
@@ -13651,6 +13870,7 @@
     "useBreadcrumbLabels",
     "useBulkImportWagerQuestions",
     "useCallback",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -13680,6 +13900,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -13711,6 +13932,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -13767,6 +13989,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useBulkImportWagerQuestions",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -13793,6 +14016,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -13815,6 +14039,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -13871,6 +14096,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -13880,6 +14107,7 @@
     "user_combos",
     "user_devices",
     "user_mission_progress",
+    "user_roles",
     "wager_budget_settings",
     "wager_entries",
     "wager_integrity_review_events",
@@ -13920,7 +14148,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 132
+   "arquivos_puxados": 134
   },
   {
    "protegida": true,
@@ -14222,7 +14450,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 115
+   "arquivos_puxados": 116
   },
   {
    "protegida": true,
@@ -14257,6 +14485,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCanonicalUrl",
     "useCheckIn",
     "useCheckOut",
@@ -14287,6 +14516,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -14319,6 +14549,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useRecentAttendance",
     "useReducedMotion",
     "useRef",
@@ -14372,6 +14603,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCanonicalUrl",
     "useCheckIn",
     "useCheckOut",
@@ -14399,6 +14631,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -14422,6 +14655,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useRecentAttendance",
     "useReducedMotion",
     "useRemovePrerequisite",
@@ -14478,6 +14712,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -14486,7 +14722,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -14517,7 +14754,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 118
   },
   {
    "protegida": true,
@@ -14551,6 +14788,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -14582,6 +14820,7 @@
     "useGoalBetUrlSync",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -14619,6 +14858,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -14669,6 +14909,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -14697,6 +14938,7 @@
     "useGoalBetUrlSync",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -14725,6 +14967,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -14782,6 +15025,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "sales_campaigns",
     "team_members",
     "trail_enrollments",
@@ -14791,7 +15036,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -14830,7 +15076,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 156
+   "arquivos_puxados": 158
   },
   {
    "protegida": true,
@@ -14864,6 +15110,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -14893,6 +15140,7 @@
     "useGoalBetSuggestion",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -14930,6 +15178,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -14979,6 +15228,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -15005,6 +15255,7 @@
     "useGoalBetSuggestion",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -15033,6 +15284,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -15090,6 +15342,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "sales_campaigns",
     "team_members",
     "trail_enrollments",
@@ -15099,7 +15353,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -15138,7 +15393,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 151
+   "arquivos_puxados": 153
   },
   {
    "protegida": true,
@@ -15589,7 +15844,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 179
+   "arquivos_puxados": 180
   },
   {
    "protegida": true,
@@ -15867,7 +16122,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 117
   },
   {
    "protegida": true,
@@ -15901,6 +16156,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCanonicalUrl",
     "useCategoryStats",
     "useCheckPrerequisites",
@@ -15934,6 +16190,7 @@
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -15970,6 +16227,7 @@
     "useQuizQuestion",
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
+    "useRBAC",
     "useRecordAnswer",
     "useReducedMotion",
     "useRef",
@@ -16022,6 +16280,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCanonicalUrl",
     "useCategoryStats",
     "useCheckPrerequisites",
@@ -16052,6 +16311,7 @@
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -16079,6 +16339,7 @@
     "useQuizQuestion",
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
+    "useRBAC",
     "useRecordAnswer",
     "useReducedMotion",
     "useRemovePrerequisite",
@@ -16137,6 +16398,8 @@
     "quiz_options",
     "quiz_questions",
     "quiz_scores",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -16145,7 +16408,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -16181,7 +16445,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 119
+   "arquivos_puxados": 121
   },
   {
    "protegida": true,
@@ -16491,7 +16755,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 122
+   "arquivos_puxados": 123
   },
   {
    "protegida": true,
@@ -16525,6 +16789,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -16553,6 +16818,7 @@
     "useGrantScratchCard",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -16584,6 +16850,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -16631,6 +16898,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -16656,6 +16924,7 @@
     "useGrantScratchCard",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -16678,6 +16947,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -16727,6 +16997,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "scratch_cards",
     "team_members",
     "trail_enrollments",
@@ -16736,7 +17008,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -16768,7 +17041,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 110
+   "arquivos_puxados": 112
   },
   {
    "protegida": true,
@@ -16803,6 +17076,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -16831,6 +17105,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -16863,6 +17138,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -16910,6 +17186,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -16935,6 +17212,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -16958,6 +17236,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -17007,6 +17286,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -17015,7 +17296,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -17047,7 +17329,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 110
+   "arquivos_puxados": 112
   },
   {
    "protegida": true,
@@ -17081,6 +17363,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -17111,6 +17394,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -17143,6 +17427,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -17191,6 +17476,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -17218,6 +17504,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -17241,6 +17528,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -17292,6 +17580,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -17300,7 +17590,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -17329,7 +17620,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 110
+   "arquivos_puxados": 112
   },
   {
    "protegida": false,
@@ -17697,7 +17988,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 130
+   "arquivos_puxados": 131
   },
   {
    "protegida": true,
@@ -17732,6 +18023,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -17761,6 +18053,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -17799,6 +18092,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -17846,6 +18140,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -17872,6 +18167,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -17901,6 +18197,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -17957,6 +18254,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -17965,7 +18264,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -17998,7 +18298,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 131
+   "arquivos_puxados": 133
   },
   {
    "protegida": true,
@@ -18284,7 +18584,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 119
+   "arquivos_puxados": 120
   },
   {
    "protegida": true,
@@ -18422,6 +18722,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -18450,6 +18751,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -18481,6 +18783,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -18534,6 +18837,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -18559,6 +18863,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -18581,6 +18886,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -18634,6 +18940,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "sequence_attempts",
     "sequence_procedures",
     "team_members",
@@ -18644,7 +18952,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -18677,7 +18986,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 112
+   "arquivos_puxados": 114
   },
   {
    "protegida": true,
@@ -18713,6 +19022,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -18741,6 +19051,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -18772,6 +19083,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -18825,6 +19137,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -18850,6 +19163,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -18872,6 +19186,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -18925,6 +19240,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "sequence_attempts",
     "sequence_procedures",
     "team_members",
@@ -18935,7 +19252,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -18968,7 +19286,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 120
+   "arquivos_puxados": 122
   },
   {
    "protegida": true,
@@ -19002,6 +19320,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCanonicalUrl",
     "useCheckPrerequisites",
     "useCompetencies",
@@ -19030,6 +19349,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -19063,6 +19383,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -19110,6 +19431,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCanonicalUrl",
     "useCheckPrerequisites",
     "useCompetencies",
@@ -19135,6 +19457,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -19159,6 +19482,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -19210,6 +19534,8 @@
     "pulse_surveys",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -19218,7 +19544,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -19247,7 +19574,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 118
+   "arquivos_puxados": 120
   },
   {
    "protegida": true,
@@ -19566,7 +19893,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 120
+   "arquivos_puxados": 121
   },
   {
    "protegida": true,
@@ -19608,6 +19935,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -19638,6 +19966,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -19673,6 +20002,7 @@
     "useQuizQuestion",
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -19732,6 +20062,7 @@
     "useBoardTrails",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -19759,6 +20090,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -19785,6 +20117,7 @@
     "useQuizQuestion",
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -19842,6 +20175,8 @@
     "quest_steps",
     "quiz_options",
     "quiz_questions",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -19850,7 +20185,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -19891,7 +20227,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 119
+   "arquivos_puxados": 121
   },
   {
    "protegida": true,
@@ -20183,7 +20519,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 113
+   "arquivos_puxados": 114
   },
   {
    "protegida": true,
@@ -20217,6 +20553,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCanAccess",
     "useCanonicalUrl",
     "useCertifications",
     "useCheckExpiringCertifications",
@@ -20249,6 +20586,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -20283,6 +20621,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRef",
     "useRemovePrerequisite",
@@ -20335,6 +20674,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCanonicalUrl",
     "useCertifications",
     "useCheckExpiringCertifications",
@@ -20364,6 +20704,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -20389,6 +20730,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -20443,6 +20785,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -20451,7 +20795,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -20482,7 +20827,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 121
+   "arquivos_puxados": 123
   },
   {
    "protegida": true,
@@ -20763,7 +21108,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 120
+   "arquivos_puxados": 121
   },
   {
    "protegida": false,
@@ -20901,7 +21246,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/AppSidebar.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/CardAlbumPage.tsx"
   },
   {
@@ -20919,7 +21264,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/Announcements.tsx"
   },
   {
@@ -20955,7 +21300,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/AppSidebar.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/BingoPage.tsx"
   },
   {
@@ -20964,7 +21309,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/AppSidebar.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/SalesCampaigns.tsx"
   },
   {
@@ -20973,7 +21318,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/AppSidebar.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/OpinionChannel.tsx"
   },
   {
@@ -20982,7 +21327,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/Checkins.tsx"
   },
   {
@@ -20991,7 +21336,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/BossBattlePage.tsx"
   },
   {
@@ -21000,7 +21345,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/mobile/MobileBottomNav.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/Achievements.tsx"
   },
   {
@@ -21027,7 +21372,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/mobile/MobileBottomNav.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/Index.tsx"
   },
   {
@@ -21045,7 +21390,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/Duels.tsx"
   },
   {
@@ -21054,7 +21399,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/ContinuousEngagement.tsx"
   },
   {
@@ -21072,7 +21417,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/mobile/MobileBottomNav.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/PersonalStats.tsx"
   },
   {
@@ -21099,7 +21444,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/Feedback.tsx"
   },
   {
@@ -21108,7 +21453,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/AppSidebar.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/DepartmentWarPage.tsx"
   },
   {
@@ -21117,7 +21462,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/AppSidebar.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/MemoryGamePage.tsx"
   },
   {
@@ -21126,7 +21471,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/AppSidebar.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/AuctionsPage.tsx"
   },
   {
@@ -21135,7 +21480,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/mobile/MobileBottomNav.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/Leagues.tsx"
   },
   {
@@ -21144,7 +21489,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/Shop.tsx"
   },
   {
@@ -21162,7 +21507,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/Mentoria.tsx"
   },
   {
@@ -21189,7 +21534,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/Goals.tsx"
   },
   {
@@ -21216,7 +21561,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/AppSidebar.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/SequenceGamePage.tsx"
   },
   {
@@ -21243,7 +21588,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/DailyWagerPage.tsx"
   },
   {
@@ -21252,7 +21597,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/ClimateSurveys.tsx"
   },
   {
@@ -21270,7 +21615,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/Attendance.tsx"
   },
   {
@@ -21279,7 +21624,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/PredictionMarketsPage.tsx"
   },
   {
@@ -21297,7 +21642,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/Surveys.tsx"
   },
   {
@@ -21324,7 +21669,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/mobile/MobileBottomNav.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/DailyQuiz.tsx"
   },
   {
@@ -21342,7 +21687,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/AppSidebar.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/ScratchCardPage.tsx"
   },
   {
@@ -21360,7 +21705,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/AppSidebar.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/LuckyWheelPage.tsx"
   },
   {
@@ -21396,7 +21741,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/AppSidebar.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/TournamentsPage.tsx"
   },
   {
@@ -21405,7 +21750,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/AppSidebar.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/BoardTrailPage.tsx"
   },
   {
@@ -21414,7 +21759,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/mobile/MobileBottomNav.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/LearningTrails.tsx"
   },
   {
@@ -21441,7 +21786,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/AppSidebar.tsx",
+   "definido_em": "src/components/sidebar/menus.tsx",
    "resolve_para": "src/pages/LightningQuizPage.tsx"
   }
  ],

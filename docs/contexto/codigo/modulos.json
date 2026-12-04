@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 18818,
+   "linhas": 18707,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2980,14 +2980,19 @@
    "modulo": "components/mobile",
    "arquivos": 15,
    "testes": 0,
-   "linhas": 1849,
+   "linhas": 1858,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 13,
    "hooks_locais": [
     "useAccessibility",
+    "useAuth",
+    "useCanAccess",
+    "useDeviceDetection",
+    "useGlobalMessage",
     "useHapticFeedback",
+    "useHasPermission",
     "useHiddenHeader",
     "useIsMobile",
     "useIsMobileWithHydration",
@@ -2995,6 +3000,7 @@
     "useNetworkPendingIndicator",
     "useNetworkStatus",
     "useOverlayHistory",
+    "useRBAC",
     "useScrollDirection",
     "useScrollHeader",
     "useScrollRestoration",
@@ -3006,12 +3012,25 @@
     "useHapticClick",
     "useHapticClick"
    ],
-   "edges": [],
-   "tabelas": [],
+   "edges": [
+    "detect-new-device"
+   ],
+   "tabelas": [
+    "new_device_alerts",
+    "role_permissions",
+    "roles",
+    "user_devices",
+    "user_roles"
+   ],
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "DEV",
+    "VITE_DEPLOYED_EDGE_FUNCTIONS",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
    "flags": [],
    "papeis": [
     "dialog"
@@ -3064,6 +3083,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCanAccess",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -3088,6 +3108,7 @@
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
+    "useHasPermission",
     "useHiddenHeader",
     "useIncrementStreak",
     "useIsMobile",
@@ -3110,6 +3131,7 @@
     "useQuestStats",
     "useQuestSteps",
     "useQuests",
+    "useRBAC",
     "useReducedMotion",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -3168,6 +3190,8 @@
     "profiles_public",
     "quest_assignments",
     "quest_steps",
+    "role_permissions",
+    "roles",
     "team_members",
     "trail_enrollments",
     "trail_modules",
@@ -3176,7 +3200,8 @@
     "user_certifications",
     "user_combos",
     "user_devices",
-    "user_mission_progress"
+    "user_mission_progress",
+    "user_roles"
    ],
    "rpcs": [
     "add_coins",
@@ -4346,9 +4371,9 @@
   },
   {
    "modulo": "components/sidebar",
-   "arquivos": 6,
+   "arquivos": 7,
    "testes": 0,
-   "linhas": 513,
+   "linhas": 693,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6907,7 +6932,7 @@
    "modulo": "lib",
    "arquivos": 118,
    "testes": 0,
-   "linhas": 23114,
+   "linhas": 23120,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9056,19 +9081,38 @@
    "componentes": 0,
    "hooks_locais": [
     "useAccessibility",
+    "useAuth",
+    "useCanAccess",
+    "useDeviceDetection",
+    "useGlobalMessage",
     "useHapticFeedback",
+    "useHasPermission",
     "useNetworkPendingIndicator",
     "useNetworkStatus",
     "useOverlayHistory",
+    "useRBAC",
     "useSoundFeedback"
    ],
    "hooks_definidos": [],
-   "edges": [],
-   "tabelas": [],
+   "edges": [
+    "detect-new-device"
+   ],
+   "tabelas": [
+    "new_device_alerts",
+    "role_permissions",
+    "roles",
+    "user_devices",
+    "user_roles"
+   ],
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "DEV",
+    "VITE_DEPLOYED_EDGE_FUNCTIONS",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
    "flags": [],
    "papeis": [
     "alert",
@@ -9097,7 +9141,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 216,
+   "testes": 217,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
