@@ -178,6 +178,15 @@ export const groupLabels: Record<string, string> = {
   admin: "Administracao",
 };
 
+/** Suffixo do titulo da aba do navegador (unico ponto de troca da marca). */
+export let MARCA_APP = "Task Gifts";
+
+/** Marca branca: troca o sufixo do titulo da aba para TODAS as telas. */
+export function definirMarcaApp(marca: string | null | undefined) {
+  const limpa = marca?.trim();
+  if (limpa) MARCA_APP = limpa;
+}
+
 /** Converte rota declarada com parametros (":id") em regex de comparacao. */
 function comoRegex(padrao: string): RegExp {
   const corpo = padrao
@@ -214,4 +223,19 @@ export function caminhoDoPai(padrao: string, pai: string | null, pathname: strin
   const partesDoPai = pai.split("/").filter(Boolean);
   const preenchido = partesDoPai.map((parte, i) => (parte.startsWith(":") ? valores[i] ?? parte : parte));
   return "/" + preenchido.join("/");
+}
+
+/**
+ * Titulo da aba para um caminho. Especifico primeiro (`Trilhas | Task Gifts`):
+ * e o que diferencia as abas e aparece na lista do Voltar longo.
+ *
+ * `tituloRegistrado` e o nome real que a pagina de detalhe escreveu no
+ * breadcrumb (nome da campanha, da trilha). Sem entrada no manifesto a tela e
+ * desconhecida (404) e recebe o titulo padrao.
+ */
+export function tituloDaRota(pathname: string, tituloRegistrado?: string | null): string {
+  const encontrada = encontrarRota(pathname);
+  if (!encontrada) return `${MARCA_APP} - Gamificacao Corporativa`;
+  const rotulo = tituloRegistrado?.trim() || encontrada.rota.label;
+  return `${rotulo} | ${MARCA_APP}`;
 }

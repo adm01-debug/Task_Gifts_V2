@@ -47,9 +47,6 @@ export default function WebhookSubscriptionNew() {
   const [isActive, setIsActive] = useState(true);
   const [saving, setSaving] = useState(false);
 
-  useEffect(() => {
-    document.title = "Nova assinatura de Webhook";
-  }, []);
 
   // Assinatura ja criada: salvar de novo duplicaria o webhook, entao nada a
   // confirmar ao sair.

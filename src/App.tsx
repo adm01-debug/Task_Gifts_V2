@@ -23,6 +23,7 @@ import { useScrollRestoration } from "@/hooks/useNavigationHelpers";
 import { Providers } from "@/components/Providers";
 import { ProtectedRoute } from "@/components/rbac/ProtectedRoute";
 import { useAuth } from "@/hooks/useAuth";
+import { useRouteTitle } from "@/hooks/useRouteTitle";
 import { GlobalErrorBoundary } from "@/components/GlobalErrorBoundary";
 
 // Eagerly loaded routes (critical path)
@@ -330,6 +331,12 @@ const AnimatedRoutes = () => {
   );
 };
 
+/** Isolado num componente vazio: muda `document.title`, não renderiza nada. */
+function TituloDaAba() {
+  useRouteTitle();
+  return null;
+}
+
 function Rotas() {
   const location = useLocation();
   return (
@@ -350,6 +357,7 @@ function Rotas() {
               link da sidebar e Voltar do navegador. */}
           <NavigationGuardProvider>
           <BreadcrumbLabelProvider>
+          <TituloDaAba />
           <TopLoadingBar />
           <OfflineIndicator />
           <SkipLinks />

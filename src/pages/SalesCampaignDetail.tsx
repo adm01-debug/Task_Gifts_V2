@@ -50,9 +50,6 @@ export default function SalesCampaignDetail() {
 
   useBreadcrumbLabel(campaign?.name);
 
-  useEffect(() => {
-    document.title = campaign ? `${campaign.name} | Campanhas` : "Campanha";
-  }, [campaign]);
 
   if (isLoading || !campaign) {
     return (

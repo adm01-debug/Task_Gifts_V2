@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useOrganization } from "@/hooks/useOrganization";
+import { definirMarcaApp } from "@/lib/routes";
 import { hexToHslString } from "@/utils/colorContrast";
 
 function apply(varName: string, value: string | null) {
@@ -16,6 +17,8 @@ export function ThemeInjector() {
 
   useEffect(() => {
     if (!org) return;
+    // Marca branca: o mesmo sufixo do titulo da aba de todas as telas.
+    definirMarcaApp(org.name);
     apply("--primary", org.primary_color);
     apply("--secondary", org.secondary_color);
     apply("--accent", org.accent_color);

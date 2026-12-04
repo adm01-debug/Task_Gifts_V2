@@ -5,6 +5,7 @@
 
 import { useEffect, memo } from 'react';
 import { useLocation } from 'react-router-dom';
+import { tituloDaRota } from '@/lib/routes';
 
 interface SEOHeadProps {
   title?: string;
@@ -17,7 +18,6 @@ interface SEOHeadProps {
   jsonLd?: Record<string, unknown>;
 }
 
-const DEFAULT_TITLE = 'Task Gifts - Gamificação Corporativa';
 const DEFAULT_DESCRIPTION = 'Plataforma de gamificação e treinamento corporativo. Engaje sua equipe com quests, conquistas, ligas e recompensas.';
 const DEFAULT_KEYWORDS = [
   'gamificação',
@@ -64,16 +64,14 @@ export const SEOHead = memo(function SEOHead({
 }: SEOHeadProps) {
   const location = useLocation();
   
-  const fullTitle = title 
-    ? `${title} | Task Gifts` 
-    : DEFAULT_TITLE;
+  // Título da aba: documento único do useRouteTitle. Aqui o título da página
+  // só é usado no og:title/twitter:title (compartilhamento), para as duas
+  // fontes não brigarem pelo mesmo `document.title` com separadores diferentes.
+  const fullTitle = tituloDaRota(location.pathname, title);
   
   const currentUrl = canonical || `${BASE_URL}${location.pathname}`;
 
   useEffect(() => {
-    // Update title
-    document.title = fullTitle;
-
     // Helper to update or create meta tag
     const updateMeta = (name: string, content: string, property = false) => {
       const selector = property 

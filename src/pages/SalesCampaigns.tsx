@@ -27,9 +27,6 @@ export default function SalesCampaigns() {
   const { data: departments = [] } = useDepartments();
   const canCreate = hasRole("admin") || hasRole("manager");
 
-  useEffect(() => {
-    document.title = "Campanhas de Vendas | Gamificação";
-  }, []);
 
   const filteredCampaigns = campaigns.filter((c) => {
     if (departmentFilter === "all") return true;

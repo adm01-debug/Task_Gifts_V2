@@ -85,9 +85,6 @@ export default function CampaignTeamsDashboard() {
     isLoading,
   } = useCampaignTeamsDashboard();
 
-  useEffect(() => {
-    document.title = "Dashboard de equipes | Campanhas";
-  }, []);
 
   /** Unidade exibida: única quando o recorte é de uma só campanha. */
   const unit = useMemo(() => {
