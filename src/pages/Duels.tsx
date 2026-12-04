@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { Swords, Trophy, Target, Shield } from "lucide-react";
@@ -18,6 +17,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useUserDuels, useActiveDuel, useAcceptDuel, useDeclineDuel, useCancelDuel, duelKeys } from "@/hooks/useDuels";
 import { DuelCard } from "@/components/duels/DuelCard";
 import { CreateDuelDialog } from "@/components/duels/CreateDuelDialog";
+import { AppShellSkeleton } from "@/components/navigation/AppShellSkeleton";
 
 const Duels = () => {
   const navigate = useNavigate();
@@ -58,7 +58,7 @@ const Duels = () => {
   const seo = useSEO();
 
   if (loading) {
-    return <div className="min-h-screen flex items-center justify-center bg-background"><motion.div animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }} className="w-12 h-12 rounded-full border-4 border-primary border-t-transparent" /></div>;
+    return <AppShellSkeleton />;
   }
 
   const activeDuels = duels?.filter(d => ['pending', 'accepted', 'active'].includes(d.status)) || [];
