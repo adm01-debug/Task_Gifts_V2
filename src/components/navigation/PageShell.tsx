@@ -1,10 +1,13 @@
  import { memo, ReactNode, useCallback } from "react";
  import { useIsMobile } from "@/hooks/use-mobile";
+import { useLocation } from "react-router-dom";
 import { GlobalBreadcrumbs } from "./GlobalBreadcrumbs";
 import { DesktopBackButton } from "./DesktopBackButton";
+import { BackLink } from "./BackLink";
 import { MobileHeader } from "../MobileHeader";
 import { TopLoadingBar } from "./TopLoadingBar";
 import { cn } from "@/lib/utils";
+import { mainNavItems } from "../mobile/MobileBottomNav";
  import { PullToRefresh } from "../mobile/PullToRefresh";
  import { useQueryClient } from "@tanstack/react-query";
  import { useHapticFeedback } from "@/hooks/useHaptics";
@@ -53,6 +56,9 @@ export const PageShell = memo(function PageShell({
    hideHeader = false,
  }: PageShellProps) {
   const isMobile = useIsMobile();
+  const location = useLocation();
+  // Fora das abas o MobileHeader ja mostra Voltar (mesma regra, mesmo manifesto).
+  const rotaComVoltarProprio = !mainNavItems.some((item) => item.path === location.pathname);
 
   // A rolagem (salvar e restaurar so no Voltar) fica no App, em um unico
   // lugar: aqui o hook desmontava a cada troca de rota e zerava o topo.
@@ -89,6 +95,19 @@ export const PageShell = memo(function PageShell({
                   )}
                   <div className="flex flex-col">
                     {!isMobile && !hideBreadcrumbs && <GlobalBreadcrumbs className="mb-3 opacity-70" />}
+                    {/* Celular: a trilha vira um link compacto para o nivel de cima,
+                        acima do titulo. Alvo de toque do BackLink e >= 44px.
+                        Fica desligado quando a tela ja tem Voltar (o MobileHeader
+                        mostra um em toda rota que nao e aba; duas setas iguais
+                        na mesma tela confundem). */}
+                    {isMobile && !hideBreadcrumbs && !hideBackButton && !rotaComVoltarProprio && (
+                      <BackLink className="mb-2 -ml-3 w-fit" />
+                    )}
+                    {/* Celular: a trilha vira um link compacto para o nivel de cima,
+                        acima do titulo. Alvo de toque do BackLink e >= 44px. */}
+                    {isMobile && !hideBreadcrumbs && (
+                      <BackLink className="mb-2 -ml-3 w-fit" />
+                    )}
                     <div className="flex items-center gap-4">
                       {icon && (
                         <div className="p-3 rounded-2xl bg-primary/10 text-primary shadow-glow-sm ring-1 ring-primary/30 backdrop-blur-md">
