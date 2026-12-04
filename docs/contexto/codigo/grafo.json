@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1047,
- "arestas": 4631,
+ "nos": 1048,
+ "arestas": 4636,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -58,7 +58,7 @@
   },
   {
    "arquivo": "src/components/navigation/index.ts",
-   "importado_por": 62
+   "importado_por": 63
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
@@ -117,6 +117,10 @@
    "importado_por": 24
   },
   {
+   "arquivo": "src/components/navigation/BackLink.tsx",
+   "importado_por": 22
+  },
+  {
    "arquivo": "src/components/ui/table.tsx",
    "importado_por": 22
   },
@@ -127,10 +131,6 @@
   {
    "arquivo": "src/lib/bossHistory.ts",
    "importado_por": 22
-  },
-  {
-   "arquivo": "src/components/navigation/BackLink.tsx",
-   "importado_por": 21
   },
   {
    "arquivo": "src/hooks/useSEO.ts",

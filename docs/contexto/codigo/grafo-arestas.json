@@ -22,6 +22,7 @@
    "src/components/mobile/index.ts",
    "src/components/navigation/PageTransition.tsx",
    "src/components/navigation/TopLoadingBar.tsx",
+   "src/components/navigation/index.ts",
    "src/components/onboarding/index.ts",
    "src/components/rbac/ProtectedRoute.tsx",
    "src/components/ui/command-trigger.tsx",
@@ -2382,13 +2383,18 @@
   ],
   "src/components/navigation/PageShell.tsx": [
    "src/components/MobileHeader.tsx",
+   "src/components/mobile/MobileBottomNav.tsx",
    "src/components/mobile/PullToRefresh.tsx",
+   "src/components/navigation/BackLink.tsx",
    "src/components/navigation/DesktopBackButton.tsx",
    "src/components/navigation/GlobalBreadcrumbs.tsx",
    "src/components/navigation/TopLoadingBar.tsx",
    "src/hooks/use-mobile.tsx",
    "src/hooks/useHaptics.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/navigation/ScrollToTopFABDaRota.tsx": [
+   "src/components/mobile/index.ts"
   ],
   "src/components/navigation/index.ts": [
    "src/components/navigation/BackLink.tsx",
@@ -2397,6 +2403,7 @@
    "src/components/navigation/MobileBackButton.tsx",
    "src/components/navigation/PageShell.tsx",
    "src/components/navigation/PageTransition.tsx",
+   "src/components/navigation/ScrollToTopFABDaRota.tsx",
    "src/components/navigation/TopLoadingBar.tsx"
   ],
   "src/components/notifications/BulkChannelActions.tsx": [

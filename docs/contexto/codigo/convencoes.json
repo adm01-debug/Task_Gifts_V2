@@ -7,7 +7,7 @@
    "src/components (1)"
   ],
   "componentes": [
-   "src/components (445)",
+   "src/components (446)",
    "src/pages (87)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (219)",
+   "co-localizado (*.test) (221)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (541)"
+  ".tsx (542)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(navegacao): celular mostra a trilha de contexto em vez de so o titulo (etapa 33) (#352)",
+   "fix(navegacao): rolagem do Dashboard restaurada no Voltar e recupera trabalho perdido da etapa 24 (etapa 32) (#351)",
    "fix(auth): destino de deep link sobrevive ao Google e a redefinicao de senha (etapa 31) (#350)",
    "fix(eventos): redirecionamento sem side effect no render e Voltar seguro (etapa 28) (#349)",
-   "feat(atalhos): G seguido de B volta e Esc deixa de prometer o que nao faz (etapa 27) (#348)",
-   "feat(navegacao): transicao direcional, curta no Voltar e sem camada dupla (etapa 26) (#347)",
-   "feat(trilhas): modulo ativo na URL e viewer controlado pelo historico (etapa 25) (#346)"
+   "feat(atalhos): G seguido de B volta e Esc deixa de prometer o que nao faz (etapa 27) (#348)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

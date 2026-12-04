@@ -216,9 +216,10 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "usado_por_arquivos": [
     "src/App.tsx",
+    "src/components/navigation/ScrollToTopFABDaRota.tsx",
     "src/pages/ActionPlans.tsx",
     "src/pages/Announcements.tsx",
     "src/pages/Attendance.tsx",
@@ -267,15 +268,16 @@
    "hooks_exportados": [
     "useCurrentRoute"
    ],
-   "linhas": 8,
+   "linhas": 9,
    "dominio": "components/navigation",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 62,
+   "usado_por": 63,
    "usado_por_arquivos": [
+    "src/App.tsx",
     "src/pages/Achievements.tsx",
     "src/pages/ActionPlans.tsx",
     "src/pages/AdminPanel.tsx",
@@ -304,8 +306,7 @@
     "src/pages/Duels.tsx",
     "src/pages/EngagementReports.tsx",
     "src/pages/ExecutiveDashboard.tsx",
-    "src/pages/Feedback.tsx",
-    "src/pages/Goals.tsx"
+    "src/pages/Feedback.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -567,7 +568,7 @@
     "src/pages/TrailDetail.tsx",
     "src/pages/WebhookSubscriptionDetail.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/contexts/GamificationContext.tsx",
@@ -2713,7 +2714,7 @@
     "useScrollRestoration",
     "useSmartBack"
    ],
-   "linhas": 156,
+   "linhas": 163,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2737,7 +2738,7 @@
     "src/hooks/useSwipeNavigation.ts",
     "src/pages/NotFound.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useNetworkStatus.ts",
@@ -3749,7 +3750,7 @@
     "useHiddenHeader",
     "useScrollDirection"
    ],
-   "linhas": 84,
+   "linhas": 89,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

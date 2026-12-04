@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0241bd71972c9f241d95835d0b0c7229c720fd62",
+  "commit": "aa75cca7ec13eca9de77354f9e544d24eabaabad",
   "branch": "main",
-  "data_commit": "2026-12-04T05:03:33-03:00",
+  "data_commit": "2026-12-04T05:21:24-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "aa75cca",
+    "data": "2026-12-04",
+    "assunto": "feat(navegacao): celular mostra a trilha de contexto em vez de so o titulo (etapa 33) (#352)"
+   },
+   {
+    "sha": "9e41e33",
+    "data": "2026-12-04",
+    "assunto": "fix(navegacao): rolagem do Dashboard restaurada no Voltar e recupera trabalho perdido da etapa 24 (etapa 32) (#351)"
+   },
    {
     "sha": "0241bd7",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "8f622df",
     "data": "2026-12-04",
     "assunto": "feat(ux): contraste AA, confirmacao no RBAC, limpeza na troca de conta e Voltar fecha overlay (etapas 2 a 5) (#327)"
-   },
-   {
-    "sha": "cf19253",
-    "data": "2026-12-03",
-    "assunto": "fix(missoes): periodo e dia da missao em data de Sao Paulo (#326)"
-   },
-   {
-    "sha": "7b13fd0",
-    "data": "2026-12-03",
-    "assunto": "fix(navegacao): atalhos da busca e rotas do onboarding apontam para as rotas reais (#323)"
    }
   ],
-  "arquivos_mudados_7d": 351,
+  "arquivos_mudados_7d": 355,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -156,12 +156,12 @@
     "mudancas": 35
    },
    {
-    "pasta": "src/components/mobile",
-    "mudancas": 23
+    "pasta": "src/components/navigation",
+    "mudancas": 26
    },
    {
-    "pasta": "src/components/navigation",
-    "mudancas": 23
+    "pasta": "src/components/mobile",
+    "mudancas": 24
    },
    {
     "pasta": "docs/agentes/banco.md",
@@ -184,12 +184,12 @@
     "mudancas": 16
    },
    {
-    "pasta": "src/components/manager",
+    "pasta": "src/App.tsx",
     "mudancas": 16
    },
    {
-    "pasta": "src/App.tsx",
-    "mudancas": 15
+    "pasta": "src/components/manager",
+    "mudancas": 16
    },
    {
     "pasta": "docs/agentes/mapa-repo.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
@@ -294,7 +294,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/ManagerDashboard.tsx",
+    "arquivo": "src/components/navigation/PageShell.tsx",
     "mudancas": 7
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1736,
-  "arquivos_codigo": 1284,
-  "linhas_codigo": 248509,
+  "arquivos_total": 1739,
+  "arquivos_codigo": 1287,
+  "linhas_codigo": 248765,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 65,
   "modulos": 74,
-  "componentes": 541,
+  "componentes": 542,
   "hooks": 161,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 239,
+  "testes": 241,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 61
@@ -392,11 +392,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 374
+   "linhas": 375
   },
   "src/components": {
-   "arquivos": 475,
-   "linhas": 81896
+   "arquivos": 476,
+   "linhas": 81951
   },
   "src/constants": {
    "arquivos": 1,
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 133,
-   "linhas": 15340
+   "linhas": 15352
   },
   "src/i18n": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25509
+   "linhas": 25515
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 196,
-   "linhas": 29630
+   "arquivos": 198,
+   "linhas": 29812
   },
   "src/tests": {
    "arquivos": 21,

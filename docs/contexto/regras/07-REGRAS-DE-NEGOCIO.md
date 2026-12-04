@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0241bd7197` · branch `main` · 2026-12-04 08:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aa75cca7ec` · branch `main` · 2026-12-04 08:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2108,7 +2108,7 @@ _nenhum item encontrado_
   ```
 - **podeRolar(alvoWindow: number, alvoContainer: number)** — `src/hooks/useNavigationHelpers.ts`
   ```
-  // O conteudo chegou quando a pagina ja tem altura para a posicao salva. if (alvoWindow > 0 && document.documentElement.scrollHeight < alvoWindow + window.innerHeight) { return false; } const container = containerRolavel(); if (alvoContainer > 0 && container && container.scrollHeight < alvoContainer + container.clientHeight) { return false; } return true;
+  // O conteudo chegou quando a pagina ja tem altura para a posicao salva. if (alvoWindow > 0 && document.documentElement.scrollHeight < alvoWindow + window.innerHeight) { return false; } // So espera o container quando ele realmente rola; marcado mas sem sobra // (conteudo curto) nao pode segurar a restauracao ate o timeout. const container = containerRolavel(); if ( alvoContainer > 0 && container && container.scrollHeight > container.clientHeight && container.scrollHeight < alvoContainer + conta …
   ```
 - **invalidate()** — `src/hooks/useSalesCampaigns.ts`
   ```
@@ -3740,7 +3740,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2496 testes em 224 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2502 testes em 226 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3946,6 +3946,7 @@ _nenhum item encontrado_
 | `src/tests/unit/device.test.ts` | 4 | useDeviceDetection · generateFingerprint · should generate a consistent fingerprint string · should correctly identify browser and OS from user agent |
 | `tests/auth-flow.spec.ts` | 4 | Autenticação e Proteção de Rotas 10/10 · redirecionamento de não autenticado para /auth · página /auth exibe formulário de login · acesso à página de recuperar senha |
 | `src/components/shop/__tests__/RewardCardImage.test.tsx` | 3 | RewardCard imagem do premio · mostra a foto quando o premio tem image_url · cai no icone da categoria quando nao ha image_url |
+| `src/test/backLinkCelular.test.tsx` | 3 | trilha de contexto no celular (etapa 33) · mostra o pai imediato como link acima do titulo · no desktop nao repete o link (o breadcrumb completo ja mostra a trilha) |
 | `src/test/eventoSazonalRedirect.test.tsx` | 3 | Detalhe de evento sazonal (etapa 28) · sem sessão redireciona para /auth lembrando o evento (replace) · evento inexistente oferece Voltar seguro para Conquistas |
 | `src/test/kudosRealtime.test.ts` | 3 | assinatura de kudos compartilhada · duas montagens usam UM canal só e o toast dispara uma vez · usuários diferentes têm canais diferentes |
 | `src/test/mobileBottomNavHistorico.test.tsx` | 3 | MobileBottomNav - trocar de aba nao empilha historico · quatro abas seguidas e um Voltar terminam no Dashboard · tocar na aba atual nao navega de novo |
@@ -3955,6 +3956,7 @@ _nenhum item encontrado_
 | `src/test/queryKeysInvalidacao.test.ts` | 3 | chaves de invalidação do TanStack Query · toda invalidateQueries aponta para uma raiz de query que existe · a raiz das queries de perfil é a do profileKeys |
 | `src/test/questCreditadaUmaVez.test.ts` | 3 | questsService.completeQuest · primeira conclusão dispara os efeitos colaterais · conclusão repetida não repete efeito nenhum |
 | `src/test/rls.test.ts` | 3 | Anon user should be able to read public profile fields · Anon user should NOT be able to insert into profiles · Anon user should NOT be able to view private kudos |
+| `src/test/rolagemContainer.test.tsx` | 3 | restauracao de rolagem em container interno · volta para a posicao do container ao Voltar · abre no topo quando a tela e nova (PUSH) |
 | `src/test/rotasRegistradas.test.ts` | 3 | rotas referenciadas no código · todo link/navigate literal aponta para uma rota registrada em App.tsx · as chaves do mapa de SEO são rotas registradas |
 | `src/test/trocaConta.test.tsx` | 3 | AuthProvider: troca de conta limpa o cache · sair e entrar com outra conta nao deixa saldo nem historico do anterior · renovacao de token da mesma conta mantem o cache |
 | `src/test/useFuseSearchIndice.test.tsx` | 3 | índice do Fuse · não é reconstruído quando o chamador recria keys/options iguais · reconstrói quando as chaves de busca mudam de verdade |
@@ -4052,6 +4054,7 @@ _nenhum item encontrado_
 | componente apenas apresenta. | `src/components/luckywheel/LuckyWheelPayoutTrend.tsx` |
 | `comparePayoutWindows` — este componente apenas apresenta. | `src/components/luckywheel/LuckyWheelWindowComparison.tsx` |
 | Devolve o caminho real do pai (parametros preenchidos) e como o botao deve nomea-lo. | `src/components/navigation/GlobalBreadcrumbs.tsx` |
+| Fora das abas o MobileHeader ja mostra Voltar (mesma regra, mesmo manifesto). | `src/components/navigation/PageShell.tsx` |
 | * Criação de mercado com validação espelhada do servidor (falha antes do RPC). */ | `src/components/prediction/CreateMarketDialog.tsx` |
 | * Painel de saúde operacional. Destaca em tom de alerta apenas os estados que | `src/components/prediction/PredictionOverviewCards.tsx` |
 | Pré-seleciona apenas sugestões seguras; empates e casos ambíguos exigem | `src/components/prediction/SettleMarketDialog.tsx` |
@@ -4081,6 +4084,7 @@ _nenhum item encontrado_
 | Limite defensivo: evita URLs gigantes e buscas patológicas. | `src/hooks/useGoalBetUrlSync.ts` |
 | * Histórico imutável de calibração (somente admins conseguem ler via RLS). */ | `src/hooks/useLuckyWheel.ts` |
 | * Tempo maximo esperando o conteudo assincrono (react-query) crescer o suficiente. */ | `src/hooks/useNavigationHelpers.ts` |
+| (conteudo curto) nao pode segurar a restauracao ate o timeout. | `src/hooks/useNavigationHelpers.ts` |
 | - Restaura somente quando a navegacao e POP (Voltar/Avancar do navegador ou | `src/hooks/useNavigationHelpers.ts` |
 | Restaura apenas no Voltar/Avancar. | `src/hooks/useNavigationHelpers.ts` |
 | (fechar e navegar nao deve voltar). | `src/hooks/useOverlayHistory.ts` |
@@ -4323,6 +4327,4 @@ _nenhum item encontrado_
 | * Limite da base antes do sufixo: 150 + ':' + uuid (36) = 187 caracteres. */ | `supabase/functions/_shared/campaignPush.ts` |
 | (o proxy apenas ANEXA à cadeia existente, não a substitui). Usar o primeiro | `supabase/functions/_shared/clientIp.ts` |
 | resultado é marcado como não confiável e a decisão de segurança deve | `supabase/functions/_shared/clientIp.ts` |
-| * true somente quando veio de um header sobrescrito pelo proxy. */ | `supabase/functions/_shared/clientIp.ts` |
-| * Cadeia bruta, apenas para auditoria/diagnóstico — nunca para decisão. */ | `supabase/functions/_shared/clientIp.ts` |
-| … +45 linhas — lista completa em `context.json` | |
+| … +47 linhas — lista completa em `context.json` | |

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 541,
+ "total": 542,
  "orfaos": 22,
  "nomes_duplicados": {
   "CopilotAlert": [
@@ -44,7 +44,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 374,
+   "linhas": 375,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -3724,7 +3724,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -3836,7 +3836,7 @@
     "ScrollToTopFAB"
    ],
    "export_default": null,
-   "linhas": 55,
+   "linhas": 64,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useHapticFeedback",
@@ -4010,7 +4010,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 20,
+   "usado_por": 21,
    "orfao": false
   },
   {
@@ -4073,7 +4073,7 @@
     "PageShell"
    ],
    "export_default": null,
-   "linhas": 125,
+   "linhas": 144,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
@@ -4098,6 +4098,20 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/navigation/ScrollToTopFABDaRota.tsx",
+   "exports": [
+    "ScrollToTopFABDaRota"
+   ],
+   "export_default": null,
+   "linhas": 26,
+   "dominio": "components/navigation",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -8375,7 +8389,7 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 216,
+   "linhas": 222,
    "dominio": "pages",
    "hooks_locais": [
     "useAchievements",
