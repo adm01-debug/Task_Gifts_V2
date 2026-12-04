@@ -34,7 +34,7 @@ export const quizService = {
     time_bonus?: number;
   }): Promise<QuizScore | null> {
     const { data: { user } } = await supabase.auth.getUser();
-    // Sessao sem usuario e erro, nao sucesso: devolver null fazia o toast
+    // Sessão sem usuário é erro, não sucesso: devolver null fazia o toast
     // "Pontuação salva" aparecer sem nada ter sido gravado.
     if (!user) throw new Error("Sessão expirada. Entre novamente para salvar a pontuação.");
 
