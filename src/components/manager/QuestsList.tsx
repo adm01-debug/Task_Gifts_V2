@@ -1,6 +1,6 @@
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback, useMemo, useEffect, useRef } from "react";
 import { AnimatePresence } from "framer-motion";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Target, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -18,6 +18,11 @@ export function QuestsList() {
   const queryClient = useQueryClient();
   const [statsQuest, setStatsQuest] = useState<Quest | null>(null);
   const [statusFilter, setStatusFilter] = useState<"all" | "active" | "draft" | "archived">("all");
+  // Busca global abre /manager?quest=<id>: a quest escolhida precisa aparecer
+  // (mesmo se o filtro de status a esconderia) e ficar destacada.
+  const [searchParams] = useSearchParams();
+  const questDestacada = searchParams.get("quest");
+  const destacadaRef = useRef<HTMLDivElement>(null);
 
   const { data: quests, isLoading } = useQuery({
     queryKey: ["manager-quests", user?.id],
@@ -45,7 +50,18 @@ export function QuestsList() {
     onError: (error: Error) => { toast({ title: "Erro", description: error.message, variant: "destructive" }); },
   });
 
-  const filteredQuests = useMemo(() => quests?.filter(q => statusFilter === "all" || q.status === statusFilter) || [], [quests, statusFilter]);
+  const filteredQuests = useMemo(
+    () =>
+      quests?.filter(
+        (q) => statusFilter === "all" || q.status === statusFilter || q.id === questDestacada,
+      ) || [],
+    [quests, statusFilter, questDestacada],
+  );
+
+  useEffect(() => {
+    if (!questDestacada) return;
+    destacadaRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [questDestacada, filteredQuests]);
   const activeCount = useMemo(() => quests?.filter(q => q.status === "active").length || 0, [quests]);
   const draftCount = useMemo(() => quests?.filter(q => q.status === "draft").length || 0, [quests]);
 
@@ -92,9 +108,19 @@ export function QuestsList() {
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           <AnimatePresence mode="popLayout">
-            {filteredQuests.map((quest, index) => (
-              <QuestCard key={quest.id} quest={quest} index={index} onViewStats={setStatsQuest} onArchive={handleArchive} onActivate={handleActivate} onDelete={handleDelete} />
-            ))}
+            {filteredQuests.map((quest, index) =>
+              quest.id === questDestacada ? (
+                <div
+                  key={quest.id}
+                  ref={destacadaRef}
+                  className="rounded-xl ring-2 ring-primary/60 ring-offset-2 ring-offset-background"
+                >
+                  <QuestCard quest={quest} index={index} onViewStats={setStatsQuest} onArchive={handleArchive} onActivate={handleActivate} onDelete={handleDelete} />
+                </div>
+              ) : (
+                <QuestCard key={quest.id} quest={quest} index={index} onViewStats={setStatsQuest} onArchive={handleArchive} onActivate={handleActivate} onDelete={handleDelete} />
+              ),
+            )}
           </AnimatePresence>
         </div>
       )}

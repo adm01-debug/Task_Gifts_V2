@@ -69,8 +69,11 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
     setOpen(false);
     switch (type) {
       case "trail": navigate(`/trails/${id}`); break;
-      case "quest": navigate("/manager"); break;
-      case "user": navigate(`/profile`); break;
+      // O painel de gestao so' filtra por ?quest= se o filtro ler a URL; a
+      // quest escolhida abre destacada na lista de quests criadas.
+      case "quest": navigate(`/manager?quest=${encodeURIComponent(id)}`); break;
+      // Antes ia sempre para o PROPRIO perfil, ignorando quem foi escolhido.
+      case "user": navigate(`/profile?user=${encodeURIComponent(id)}`); break;
     }
   }, [navigate]);
 
@@ -80,8 +83,8 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
     const actionRoutes: Record<string, string> = { dashboard: "/", trails: "/trails", quiz: "/quiz", shop: "/loja", achievements: "/conquistas", profile: "/profile" };
     switch (recent.type) {
       case "trail": navigate(`/trails/${recent.id}`); break;
-      case "quest": navigate("/manager"); break;
-      case "user": navigate(`/profile`); break;
+      case "quest": navigate(`/manager?quest=${encodeURIComponent(recent.id)}`); break;
+      case "user": navigate(`/profile?user=${encodeURIComponent(recent.id)}`); break;
       case "action": if (actionRoutes[recent.id]) navigate(actionRoutes[recent.id]); break;
     }
   }, [navigate]);

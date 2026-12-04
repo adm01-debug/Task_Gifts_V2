@@ -1,11 +1,12 @@
 import { motion, AnimatePresence } from "framer-motion";
+import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { PROFILE_SAFE_COLUMNS } from "@/services/profilesService";
+import { PROFILE_SAFE_COLUMNS, profilesService } from "@/services/profilesService";
 import { Zap, Flame, Star, Target, Edit2 } from "lucide-react";
 import { RankingBadge } from "@/components/RankingBadge";
 import { AvatarPreview } from "@/components/AvatarPreview";
@@ -34,6 +35,7 @@ import { MyDevelopmentPlanWidget } from "@/components/MyDevelopmentPlanWidget";
 import { ProfileActivityTimeline } from "@/components/profile/ProfileActivityTimeline";
 import { ProfileAchievements } from "@/components/profile/ProfileAchievements";
 import { MyCampaignBadgeCard } from "@/components/campaigns/MyCampaignBadgeCard";
+import { PerfilDeOutraPessoa } from "@/components/profile/PerfilDeOutraPessoa";
 import { logger } from "@/services/loggingService";
 import { useAvatarConfig } from "@/hooks/useAvatar";
 import { useUserRank } from "@/hooks/useUserRank";
@@ -46,6 +48,21 @@ import { useSEO } from "@/hooks/useSEO";
  import { MobilePageLayout } from "@/components/mobile/MobilePageLayout";
 import { levelProgress } from "@/lib/levels";
 import { User, Settings } from "lucide-react";
+import { BackLink } from "@/components/navigation/BackLink";
+import { useBreadcrumbLabel } from "@/contexts/BreadcrumbLabelContext";
+
+/** Rotulo "Perfil de X" no breadcrumb e no titulo da aba. */
+function BreadcrumbLabelPerfilVisitado() {
+  const [searchParams] = useSearchParams();
+  const id = searchParams.get("user");
+  const { data } = useQuery({
+    queryKey: ["profile-publico", id],
+    queryFn: () => profilesService.getById(id as string),
+    enabled: !!id,
+  });
+  useBreadcrumbLabel(data?.display_name ? `Perfil de ${data.display_name}` : "Perfil");
+  return null;
+}
 
 interface ProfileData {
   id: string;
@@ -64,6 +81,9 @@ const Profile = () => {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  // `/profile?user=<id>` e o perfil de outra pessoa, aberto pela busca global.
+  const [searchParams] = useSearchParams();
+  const perfilVisitado = searchParams.get("user");
   const [profile, setProfile] = useState<ProfileData | null>(null);
   const [loadingProfile, setLoadingProfile] = useState(true);
   const [avatarOpen, setAvatarOpen] = useState(false);
@@ -149,6 +169,20 @@ const Profile = () => {
     { icon: Star, label: "Coins", value: profile?.coins?.toLocaleString() || "0", color: "warning" },
     { icon: Target, label: "Quests", value: profile?.quests_completed?.toLocaleString() || "0", color: "secondary" },
   ];
+
+   if (perfilVisitado) {
+     return (
+       <PageShell title="Perfil" hideHeader>
+         <MobilePageLayout title="Perfil" icon={User}>
+           <BreadcrumbLabelPerfilVisitado />
+           <div className="container max-w-4xl mx-auto px-4 md:px-6 py-4 md:py-8 space-y-6 relative z-10">
+             <BackLink />
+             <PerfilDeOutraPessoa userId={perfilVisitado} />
+           </div>
+         </MobilePageLayout>
+       </PageShell>
+     );
+   }
 
    return (
      <PageShell title="Perfil" hideHeader>
