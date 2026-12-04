@@ -90,7 +90,7 @@ export function PurchaseHistory() {
          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
          <Input 
            placeholder="Pesquisar no histórico de resgates…"
-           className="h-14 pl-12 bg-zinc-900/50 border-white/5 rounded-2xl font-black text-[10px] tracking-widest uppercase focus:ring-primary/20 transition-all"
+           className="h-14 pl-12 bg-zinc-900/50 border-white/5 rounded-2xl font-black text-caption tracking-widest uppercase focus:ring-primary/20 transition-all"
            value={searchTerm}
            onChange={(e) => setSearchTerm(e.target.value)}
          />
@@ -130,12 +130,12 @@ export function PurchaseHistory() {
                              {purchase.reward?.name || "RECOMPENSA_NÃO_IDENTIFICADA"}
                            </h4>
                            <div className="flex items-center gap-3">
-                             <div className="flex items-center gap-1.5 text-[9px] font-black text-zinc-500 uppercase tracking-widest">
+                             <div className="flex items-center gap-1.5 text-caption font-black text-zinc-500 uppercase tracking-widest">
                                <Calendar className="w-3 h-3" />
                                {format(new Date(purchase.created_at), "dd MMM yyyy", { locale: ptBR })}
                              </div>
                              <div className="w-1 h-1 rounded-full bg-zinc-800" />
-                             <div className="flex items-center gap-1.5 text-[9px] font-black text-zinc-500 uppercase tracking-widest">
+                             <div className="flex items-center gap-1.5 text-caption font-black text-zinc-500 uppercase tracking-widest">
                                <Clock className="w-3 h-3" />
                                {format(new Date(purchase.created_at), "HH:mm", { locale: ptBR })}
                              </div>
@@ -145,7 +145,7 @@ export function PurchaseHistory() {
  
                        <div className="flex items-center justify-between md:justify-end gap-6 border-t md:border-t-0 border-white/5 pt-4 md:pt-0">
                          <div className="space-y-1 text-right">
-                           <p className="text-[8px] font-black text-zinc-500 uppercase tracking-widest">INVESTIMENTO</p>
+                           <p className="text-caption font-black text-zinc-500 uppercase tracking-widest">INVESTIMENTO</p>
                            <div className="flex items-center gap-2 text-amber-500">
                              <Coins className="w-4 h-4 fill-amber-500/20" />
                              <span className="text-xl font-black italic tracking-tighter">{formatNumber(purchase.total_coins)}</span>
@@ -153,7 +153,7 @@ export function PurchaseHistory() {
                          </div>
  
                          <Badge variant="outline" className={cn(
-                           "h-10 px-4 rounded-xl text-[9px] font-black uppercase tracking-[0.2em] border-2",
+                           "h-10 px-4 rounded-xl text-caption font-black uppercase tracking-[0.2em] border-2",
                            statusDoPedido(purchase.status).color
                          )}>
                            {statusDoPedido(purchase.status).label}

@@ -293,11 +293,11 @@ export function WagerIntegrityCard({ className, limit = 50 }: WagerIntegrityCard
                         <span className="text-sm font-semibold text-foreground">
                           {anomaly.displayName}
                         </span>
-                        <Badge variant="outline" className="text-[10px]">
+                        <Badge variant="outline" className="text-caption">
                           {severityLabel(anomaly.severity)}
                         </Badge>
                         {reviewIndex.has(reviewKey(anomaly.userId, anomaly.code, days)) && (
-                          <Badge variant="secondary" className="text-[10px]">
+                          <Badge variant="secondary" className="text-caption">
                             {
                               REVIEW_LABEL[
                                 reviewIndex.get(reviewKey(anomaly.userId, anomaly.code, days))!

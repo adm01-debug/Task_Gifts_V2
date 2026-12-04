@@ -140,7 +140,7 @@ export function PushNotificationGlobalToggle() {
               <Label htmlFor="push-global" className="text-sm font-medium">
                 Receber push em todos os dispositivos
               </Label>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-caption text-muted-foreground">
                 {enabled
                   ? "Ligado. Cada tipo de aviso ainda respeita o proprio interruptor."
                   : "Desligado. Novos avisos e os que ainda estao na fila sao descartados antes do envio."}

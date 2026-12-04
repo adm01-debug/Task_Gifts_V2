@@ -156,7 +156,7 @@ export function AutoChallengesWidget() {
                         <p className="font-medium text-sm truncate">{challenge.title}</p>
                         <Badge
                           variant="outline"
-                          className={cn("text-[10px]", DIFFICULTY_COLORS[challenge.difficulty])}
+                          className={cn("text-caption", DIFFICULTY_COLORS[challenge.difficulty])}
                         >
                           {DIFFICULTY_LABELS[challenge.difficulty]}
                         </Badge>
@@ -173,7 +173,7 @@ export function AutoChallengesWidget() {
                     <div className="flex items-center gap-2">
                       <div className="text-right">
                         <p className="text-xs font-medium text-primary">+{challenge.xp_reward} XP</p>
-                        <p className="text-[10px] text-amber-500">+{challenge.coin_reward} 🪙</p>
+                        <p className="text-caption text-amber-500">+{challenge.coin_reward} 🪙</p>
                       </div>
                       <ChevronRight
                         className={cn(

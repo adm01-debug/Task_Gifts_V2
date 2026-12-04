@@ -210,7 +210,7 @@ function MiniStat({ label, value, hint }: MiniStatProps) {
     <div className="rounded-lg border border-border/60 bg-background/60 p-3">
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className="mt-0.5 text-lg font-semibold tabular-nums">{value}</p>
-      {hint && <p className="text-[11px] text-muted-foreground">{hint}</p>}
+      {hint && <p className="text-caption text-muted-foreground">{hint}</p>}
     </div>
   );
 }

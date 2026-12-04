@@ -96,7 +96,7 @@ export function SearchResultsList({
           <CommandGroup heading={
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-1.5"><History className="w-3 h-3" />Buscas recentes</span>
-              <Button variant="ghost" size="sm" onClick={handleClearAllRecent} className="h-5 px-1.5 text-[10px] text-muted-foreground hover:text-foreground">Limpar tudo</Button>
+              <Button variant="ghost" size="sm" onClick={handleClearAllRecent} className="h-5 px-1.5 text-caption text-muted-foreground hover:text-foreground">Limpar tudo</Button>
             </div>
           }>
             {recentSearches.map((recent) => (
@@ -165,7 +165,7 @@ export function SearchResultsList({
                   <div className="flex-1 min-w-0">
                     <p className="font-medium truncate"><HighlightText text={quest.title} indices={titleMatch?.indices as [number, number][] | undefined} /></p>
                     <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                      <Badge variant="secondary" className={cn("text-[10px] px-1.5 py-0", getDifficultyColor(quest.difficulty))}>{quest.difficulty}</Badge>
+                      <Badge variant="secondary" className={cn("text-caption px-1.5 py-0", getDifficultyColor(quest.difficulty))}>{quest.difficulty}</Badge>
                       <span className="flex items-center gap-1 text-primary"><Zap className="w-3 h-3" />{quest.xp_reward} XP</span>
                     </div>
                   </div>

@@ -176,7 +176,7 @@ export function BossWinRateGoalsCard({ battles, className }: BossWinRateGoalsCar
           {result.dropping} com queda em relação ao período anterior
           {config.global ? " · padrão carregado do banco" : ""}
         </p>
-        <p className="text-[11px] text-muted-foreground">
+        <p className="text-caption text-muted-foreground">
           Quedas críticas (≥ 20 p.p.) geram alerta push automático diário para
           administradores e gestores do departamento.
         </p>
@@ -199,11 +199,11 @@ export function BossWinRateGoalsCard({ battles, className }: BossWinRateGoalsCar
                   <span className="text-sm font-medium">{name}</span>
                   <div className="flex items-center gap-2">
                     {row.severity !== "none" && (
-                      <Badge variant="destructive" className="text-[10px]">
+                      <Badge variant="destructive" className="text-caption">
                         {SEVERITY_LABEL[row.severity]}
                       </Badge>
                     )}
-                    <Badge variant={STATUS_VARIANT[row.status]} className="text-[10px]">
+                    <Badge variant={STATUS_VARIANT[row.status]} className="text-caption">
                       {STATUS_LABEL[row.status]}
                     </Badge>
                   </div>

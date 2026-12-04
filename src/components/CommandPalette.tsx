@@ -287,15 +287,15 @@ export function CommandPalette() {
       
       <div className="border-t border-border px-3 py-2 text-xs text-muted-foreground flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <kbd className="px-1.5 py-0.5 bg-muted rounded text-[10px] font-mono">↵</kbd>
+          <kbd className="px-1.5 py-0.5 bg-muted rounded text-caption font-mono">↵</kbd>
           <span>selecionar</span>
         </div>
         <div className="flex items-center gap-2">
-          <kbd className="px-1.5 py-0.5 bg-muted rounded text-[10px] font-mono">↑↓</kbd>
+          <kbd className="px-1.5 py-0.5 bg-muted rounded text-caption font-mono">↑↓</kbd>
           <span>navegar</span>
         </div>
         <div className="flex items-center gap-2">
-          <kbd className="px-1.5 py-0.5 bg-muted rounded text-[10px] font-mono">esc</kbd>
+          <kbd className="px-1.5 py-0.5 bg-muted rounded text-caption font-mono">esc</kbd>
           <span>fechar</span>
         </div>
       </div>

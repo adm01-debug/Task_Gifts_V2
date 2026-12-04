@@ -159,7 +159,7 @@ export const RewardsShop = () => {
                   {/* Rarity badge */}
                   <div className="flex justify-between items-start mb-2">
                     <span className={cn(
-                      "px-1.5 py-0.5 rounded text-[10px] font-bold",
+                      "px-1.5 py-0.5 rounded text-caption font-bold",
                       config.badge
                     )}>
                       {config.label}
@@ -179,7 +179,7 @@ export const RewardsShop = () => {
 
                   {/* Info */}
                   <h4 className="font-semibold text-sm text-center mb-1 line-clamp-1">{reward.name}</h4>
-                  <p className="text-[10px] text-muted-foreground text-center mb-2 line-clamp-1">
+                  <p className="text-caption text-muted-foreground text-center mb-2 line-clamp-1">
                     {reward.description || "Recompensa especial"}
                   </p>
 

@@ -260,7 +260,7 @@ export const AnimatedLevelIndicator = ({ level, className = "", playSound = fals
 
       {/* Label badge */}
       <motion.div
-        className="absolute -bottom-1 -left-1 bg-success text-success-foreground text-[8px] font-bold px-1.5 py-0.5 rounded-full shadow-lg"
+        className="absolute -bottom-1 -left-1 bg-success text-success-foreground text-caption font-bold px-1.5 py-0.5 rounded-full shadow-lg"
         animate={{
           scale: [1, 1.05, 1],
         }}

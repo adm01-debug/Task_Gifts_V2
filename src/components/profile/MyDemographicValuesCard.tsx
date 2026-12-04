@@ -405,7 +405,7 @@ export function MyDemographicValuesCard() {
                         >
                           Prefiro não responder
                         </Label>
-                        <p className="text-[11px] text-muted-foreground">
+                        <p className="text-caption text-muted-foreground">
                           Registra a recusa em vez de deixar em branco.
                         </p>
                       </div>
@@ -427,7 +427,7 @@ export function MyDemographicValuesCard() {
                   )}
 
                   {ehTipoComOpcoes(atributo.attribute_type) && lerOpcoes(atributo.options).length === 0 && (
-                    <p className="text-[11px] text-destructive">
+                    <p className="text-caption text-destructive">
                       Este atributo está sem opções cadastradas — avise um administrador.
                     </p>
                   )}

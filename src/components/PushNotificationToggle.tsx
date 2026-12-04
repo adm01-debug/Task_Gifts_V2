@@ -60,7 +60,7 @@ function DeviceNicknameField() {
           {isSaving ? <Spinner className="h-4 w-4" /> : <Check className="h-4 w-4" />}
         </Button>
       </div>
-      <p id="device-nickname-help" className="text-[11px] text-muted-foreground">
+      <p id="device-nickname-help" className="text-caption text-muted-foreground">
         {device
           ? "Salvo na sua conta — o apelido aparece no histórico e nos alertas de segurança."
           : "Ative as notificações acima para dar um apelido a este dispositivo."}
@@ -171,7 +171,7 @@ export function PushNotificationToggle({ compact = false }: PushNotificationTogg
         </div>
         <DeviceNicknameField />
 
-        <p className="text-[11px] text-muted-foreground mt-3">
+        <p className="text-caption text-muted-foreground mt-3">
           Ative por dispositivo. Preferências por tipo (campanhas, marcos, etc.) ficam no bloco
           abaixo.
         </p>

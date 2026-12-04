@@ -148,7 +148,7 @@ export default function CertificateVerify() {
                     )}
                   </div>
                   {state.data.verification_hash && (
-                    <p className="break-all pt-1 font-mono text-[11px] text-muted-foreground">
+                    <p className="break-all pt-1 font-mono text-caption text-muted-foreground">
                       Assinatura: {state.data.verification_hash}
                     </p>
                   )}

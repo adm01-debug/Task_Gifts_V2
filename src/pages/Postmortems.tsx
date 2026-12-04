@@ -190,7 +190,7 @@ function IncidentTimeline({
                   {m.at ? new Date(m.at).toLocaleString("pt-BR") : "aguardando"}
                 </span>
                 {m.hint && (
-                  <Badge variant="outline" className="text-[10px] font-mono">
+                  <Badge variant="outline" className="text-caption font-mono">
                     {m.hint}
                   </Badge>
                 )}
@@ -458,7 +458,7 @@ export default function Postmortems() {
           <CardContent className="space-y-2">
             {(totalPendingActions > 0 || totalOverdueActions > 0 || noPlanCount > 0) && (
               <div
-                className="flex items-center justify-between gap-2 rounded border border-border/60 bg-muted/30 px-2.5 py-1.5 text-[11px] font-medium"
+                className="flex items-center justify-between gap-2 rounded border border-border/60 bg-muted/30 px-2.5 py-1.5 text-caption font-medium"
                 aria-label="Resumo agregado dos postmortems"
                 title="Somatório em todos os postmortems visíveis"
               >
@@ -488,7 +488,7 @@ export default function Postmortems() {
                 aria-keyshortcuts="/"
               />
               <kbd
-                className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 hidden sm:inline-flex items-center justify-center h-5 min-w-[20px] px-1.5 rounded border border-border bg-muted/60 text-[10px] font-mono text-muted-foreground"
+                className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 hidden sm:inline-flex items-center justify-center h-5 min-w-[20px] px-1.5 rounded border border-border bg-muted/60 text-caption font-mono text-muted-foreground"
                 aria-hidden
               >
                 /
@@ -518,7 +518,7 @@ export default function Postmortems() {
                 Criados a partir de anomalia
                 <Badge
                   variant="outline"
-                  className={`text-[10px] font-mono px-1.5 py-0 ${
+                  className={`text-caption font-mono px-1.5 py-0 ${
                     anomalyOnly ? "border-destructive/50 text-destructive" : ""
                   }`}
                 >
@@ -560,7 +560,7 @@ export default function Postmortems() {
                 Somente com pendências
                 <Badge
                   variant="outline"
-                  className={`text-[10px] font-mono px-1.5 py-0 ${
+                  className={`text-caption font-mono px-1.5 py-0 ${
                     pendingOnly ? "border-amber-500/50 text-amber-600 dark:text-amber-400" : ""
                   }`}
                 >
@@ -585,7 +585,7 @@ export default function Postmortems() {
                 Publicado sem plano
                 <Badge
                   variant="outline"
-                  className={`text-[10px] font-mono px-1.5 py-0 ${
+                  className={`text-caption font-mono px-1.5 py-0 ${
                     noPlanOnly ? "border-destructive/50 text-destructive" : ""
                   }`}
                 >
@@ -610,7 +610,7 @@ export default function Postmortems() {
                 SLA estourado
                 <Badge
                   variant="outline"
-                  className={`text-[10px] font-mono px-1.5 py-0 ${
+                  className={`text-caption font-mono px-1.5 py-0 ${
                     overdueOnly ? "border-destructive/50 text-destructive" : ""
                   }`}
                 >
@@ -650,7 +650,7 @@ export default function Postmortems() {
                         <div className="text-sm font-medium line-clamp-1 flex items-center gap-1">
                           {slaBoostedIds.has(p.id) && (
                             <span
-                              className="text-destructive text-[10px] font-bold leading-none flex-shrink-0"
+                              className="text-destructive text-caption font-bold leading-none flex-shrink-0"
                               title="Priorizado pelo desempate de SLA (ações vencidas)"
                               aria-label="Priorizado por SLA"
                             >
@@ -660,17 +660,17 @@ export default function Postmortems() {
                           <span className="truncate">{p.title}</span>
                         </div>
                         <div className="flex items-center flex-wrap gap-1.5 mt-1">
-                          <Badge variant="outline" className="text-[10px] font-mono">{STATUS_LABEL[p.status]}</Badge>
+                          <Badge variant="outline" className="text-caption font-mono">{STATUS_LABEL[p.status]}</Badge>
                           {sev && (
-                            <Badge variant="outline" className={`text-[10px] font-mono ${sev.badge}`}>
+                            <Badge variant="outline" className={`text-caption font-mono ${sev.badge}`}>
                               {sev.label}
                             </Badge>
                           )}
-                          {p.alert_type && <Badge variant="outline" className="text-[10px] font-mono">{p.alert_type}</Badge>}
+                          {p.alert_type && <Badge variant="outline" className="text-caption font-mono">{p.alert_type}</Badge>}
                           {(pendingByPostmortem[p.id] ?? 0) > 0 && (
                             <Badge
                               variant="outline"
-                              className="text-[10px] font-mono border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300"
+                              className="text-caption font-mono border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300"
                               title={`${pendingByPostmortem[p.id]} ação(ões) pendente(s)`}
                             >
                               {pendingByPostmortem[p.id]} pendente(s)
@@ -679,7 +679,7 @@ export default function Postmortems() {
                           {(overdueByPostmortem[p.id] ?? 0) > 0 && (
                             <Badge
                               variant="outline"
-                              className="text-[10px] font-mono border-destructive/50 bg-destructive/10 text-destructive animate-pulse"
+                              className="text-caption font-mono border-destructive/50 bg-destructive/10 text-destructive animate-pulse"
                               title={`${overdueByPostmortem[p.id]} ação(ões) vencida(s) por SLA`}
                             >
                               {overdueByPostmortem[p.id]} vencida(s)
@@ -688,13 +688,13 @@ export default function Postmortems() {
                           {p.status === "published" && (totalByPostmortem[p.id] ?? 0) === 0 && (
                             <Badge
                               variant="outline"
-                              className="text-[10px] font-mono border-destructive/50 bg-destructive/10 text-destructive"
+                              className="text-caption font-mono border-destructive/50 bg-destructive/10 text-destructive"
                               title="Postmortem publicado sem nenhum action item registrado — investigação incompleta"
                             >
                               Sem plano
                             </Badge>
                           )}
-                          <span className="text-[10px] text-muted-foreground ml-auto">
+                          <span className="text-caption text-muted-foreground ml-auto">
                             {new Date(p.created_at).toLocaleDateString("pt-BR")}
                           </span>
                         </div>
@@ -788,7 +788,7 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
         <CardTitle className="text-sm flex items-center gap-2">
           Itens de ação ({items.length})
           {overdueCount > 0 && (
-            <Badge variant="destructive" className="text-[10px] gap-1">
+            <Badge variant="destructive" className="text-caption gap-1">
               <AlertTriangle className="w-3 h-3" /> {overdueCount} atrasado(s)
             </Badge>
           )}
@@ -836,7 +836,7 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
                 />
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                   <div>
-                    <Label className="text-[10px] text-muted-foreground">Responsável</Label>
+                    <Label className="text-caption text-muted-foreground">Responsável</Label>
                     <Input
                       defaultValue={it.owner_label ?? ""}
                       onBlur={(e) => {
@@ -847,7 +847,7 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
                     />
                   </div>
                   <div>
-                    <Label className="text-[10px] text-muted-foreground">Prazo</Label>
+                    <Label className="text-caption text-muted-foreground">Prazo</Label>
                     <Input
                       type="date"
                       defaultValue={it.due_date ?? ""}
@@ -858,7 +858,7 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
                     />
                   </div>
                   <div>
-                    <Label className="text-[10px] text-muted-foreground">Prioridade</Label>
+                    <Label className="text-caption text-muted-foreground">Prioridade</Label>
                     <Select
                       value={it.priority}
                       onValueChange={(v) => update.mutate({ id: it.id, priority: v as ActionItem["priority"] })}
@@ -873,7 +873,7 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
                     </Select>
                   </div>
                   <div>
-                    <Label className="text-[10px] text-muted-foreground">Status</Label>
+                    <Label className="text-caption text-muted-foreground">Status</Label>
                     <Select
                       value={it.status}
                       onValueChange={(v) => update.mutate({ id: it.id, status: v as ActionItem["status"] })}
@@ -975,7 +975,7 @@ function Editor({ initial, onSaved }: { initial: Postmortem; onSaved: () => void
               return (
                 <Badge
                   variant="outline"
-                  className="text-[10px] gap-1 border-primary/40 bg-primary/10 text-primary"
+                  className="text-caption gap-1 border-primary/40 bg-primary/10 text-primary"
                 >
                   <Sparkles className="w-3 h-3" aria-hidden />
                   Criado a partir de anomalia
@@ -992,7 +992,7 @@ function Editor({ initial, onSaved }: { initial: Postmortem; onSaved: () => void
                 </Badge>
               );
             })()}
-            {draft.alert_type && <Badge variant="outline" className="text-[10px] font-mono">{draft.alert_type}</Badge>}
+            {draft.alert_type && <Badge variant="outline" className="text-caption font-mono">{draft.alert_type}</Badge>}
             <span>Início: {draft.incident_started_at ? new Date(draft.incident_started_at).toLocaleString("pt-BR") : "—"}</span>
             <span>·</span>
             <span>Duração: {fmtDur(draft.duration_seconds)}</span>

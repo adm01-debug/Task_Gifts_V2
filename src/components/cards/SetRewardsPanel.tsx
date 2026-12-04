@@ -110,7 +110,7 @@ export function SetRewardsPanel({
                         {entry.coins} moedas · {entry.xp} XP
                       </p>
                       {state === "locked" && (
-                        <p className="text-[11px] text-muted-foreground">
+                        <p className="text-caption text-muted-foreground">
                           Faltam {Math.max(entry.cards_required - set.owned_cards, 0)} carta
                           {entry.cards_required - set.owned_cards === 1 ? "" : "s"}
                         </p>

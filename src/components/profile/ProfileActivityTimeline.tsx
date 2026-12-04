@@ -47,10 +47,10 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
             <Activity className="w-5 h-5 text-primary animate-pulse" />
             {title}
           </h3>
-          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">Log de operações em tempo real</p>
+          <p className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground/60">Log de operações em tempo real</p>
         </div>
         <div className="flex items-center gap-2">
-          <Badge variant="outline" className="text-[9px] font-black uppercase tracking-widest bg-white/5 border-white/10 px-3 py-1">Histórico de elite</Badge>
+          <Badge variant="outline" className="text-caption font-black uppercase tracking-widest bg-white/5 border-white/10 px-3 py-1">Histórico de elite</Badge>
           <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
         </div>
       </div>
@@ -142,7 +142,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
                   {xpAmount > 0 && (
                     <motion.div
                       whileHover={{ scale: 1.1 }}
-                      className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 font-black italic text-[10px] tracking-tighter"
+                      className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 font-black italic text-caption tracking-tighter"
                     >
                       <Zap className="w-3 h-3 fill-current" />
                       +{xpAmount} XP
@@ -152,7 +152,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
                 
                 <div className="flex items-center gap-2 text-muted-foreground/60">
                   <Clock className="w-3 h-3" />
-                  <p className="text-[10px] font-black uppercase tracking-widest">
+                  <p className="text-caption font-black uppercase tracking-widest">
                     {formatDistanceToNow(new Date(log.created_at), { addSuffix: true, locale: ptBR })}
                   </p>
                 </div>
@@ -167,7 +167,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
       
       <motion.button 
         whileHover={{ x: 5 }}
-        className="mt-8 flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground hover:text-primary transition-colors duration-300 group"
+        className="mt-8 flex items-center gap-2 text-caption font-black uppercase tracking-[0.3em] text-muted-foreground hover:text-primary transition-colors duration-300 group"
       >
         Expandir log completo
         <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
