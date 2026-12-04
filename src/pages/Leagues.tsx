@@ -182,7 +182,7 @@ import { metaDoCiclo, percentoDoCiclo } from "@/lib/ligaBarra";
                         <motion.button 
                           whileHover={{ scale: 1.02, boxShadow: "0 0 28px rgba(var(--primary-rgb), 0.7)" }}
                           whileTap={{ scale: 0.98 }}
-                          className="w-full py-4 rounded-2xl bg-primary text-white font-black uppercase text-[10px] tracking-[0.3em] shadow-glow flex items-center justify-center gap-2 transition-all"
+                          className="w-full py-4 rounded-2xl bg-primary text-primary-foreground font-black uppercase text-[10px] tracking-[0.3em] shadow-glow flex items-center justify-center gap-2 transition-all"
                         >
                           Analyze All Divisions <ChevronRight className="w-4 h-4" />
                         </motion.button>

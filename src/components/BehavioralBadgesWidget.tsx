@@ -142,13 +142,13 @@ export function BehavioralBadgesWidget() {
           <TabsList className="grid grid-cols-2 w-full bg-white/[0.03] border border-white/5 p-1 rounded-xl h-11">
             <TabsTrigger 
               value="progress" 
-              className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-white font-black uppercase tracking-widest text-[10px]"
+              className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-black uppercase tracking-widest text-[10px]"
             >
               Objetivos Imediatos
             </TabsTrigger>
             <TabsTrigger 
               value="all"
-              className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-white font-black uppercase tracking-widest text-[10px]"
+              className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-black uppercase tracking-widest text-[10px]"
             >
               Arquivos de Conduta
             </TabsTrigger>

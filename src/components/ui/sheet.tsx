@@ -4,8 +4,29 @@ import { X } from "lucide-react";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
+import { useOverlayHistory } from "@/hooks/useOverlayHistory";
 
-const Sheet = SheetPrimitive.Root;
+interface SheetRaizProps extends React.ComponentPropsWithoutRef<typeof SheetPrimitive.Root> {
+  /** Desliga o Voltar do sistema fechando a folha. */
+  fecharNoVoltar?: boolean;
+}
+
+const Sheet = ({ open, defaultOpen, onOpenChange, fecharNoVoltar = true, ...props }: SheetRaizProps) => {
+  const [abertoInterno, setAbertoInterno] = React.useState(defaultOpen ?? false);
+  const aberto = open ?? abertoInterno;
+
+  const mudar = React.useCallback(
+    (valor: boolean) => {
+      setAbertoInterno(valor);
+      onOpenChange?.(valor);
+    },
+    [onOpenChange],
+  );
+
+  useOverlayHistory(aberto, () => mudar(false));
+
+  return <SheetPrimitive.Root open={open} defaultOpen={defaultOpen} onOpenChange={fecharNoVoltar ? mudar : onOpenChange} {...props} />;
+};
 
 const SheetTrigger = SheetPrimitive.Trigger;
 

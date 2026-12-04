@@ -2,9 +2,30 @@ import * as React from "react";
 import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog";
 
 import { cn } from "@/lib/utils";
+import { useOverlayHistory } from "@/hooks/useOverlayHistory";
 import { buttonVariants } from "@/components/ui/button";
 
-const AlertDialog = AlertDialogPrimitive.Root;
+interface AlertDialogRaizProps extends React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Root> {
+  /** Desliga o Voltar do sistema fechando a confirmacao. */
+  fecharNoVoltar?: boolean;
+}
+
+const AlertDialog = ({ open, defaultOpen, onOpenChange, fecharNoVoltar = true, ...props }: AlertDialogRaizProps) => {
+  const [abertoInterno, setAbertoInterno] = React.useState(defaultOpen ?? false);
+  const aberto = open ?? abertoInterno;
+
+  const mudar = React.useCallback(
+    (valor: boolean) => {
+      setAbertoInterno(valor);
+      onOpenChange?.(valor);
+    },
+    [onOpenChange],
+  );
+
+  useOverlayHistory(aberto, () => mudar(false));
+
+  return <AlertDialogPrimitive.Root open={open} defaultOpen={defaultOpen} onOpenChange={fecharNoVoltar ? mudar : onOpenChange} {...props} />;
+};
 
 const AlertDialogTrigger = AlertDialogPrimitive.Trigger;
 
