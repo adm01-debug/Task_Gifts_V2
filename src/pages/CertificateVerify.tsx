@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { BadgeCheck, ShieldAlert, ShieldCheck, Search, Loader2 } from "lucide-react";
+import { BadgeCheck, ShieldAlert, ShieldCheck, Search } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import { logger } from "@/services/loggingService";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Spinner } from "@/components/ui/spinner";
 
 type VerifyState =
   | { kind: "idle" }
@@ -92,7 +93,7 @@ export default function CertificateVerify() {
               />
               <Button type="submit" className="min-h-11 sm:w-40" disabled={state.kind === "loading"}>
                 {state.kind === "loading" ? (
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  <Spinner className="h-4 w-4" aria-hidden="true" />
                 ) : (
                   <Search className="h-4 w-4" aria-hidden="true" />
                 )}

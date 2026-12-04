@@ -170,7 +170,7 @@ export default function LuckyWheelAdmin() {
           </Button>
           <Button onClick={handleSave} disabled={!isDirty || blocked || saveMutation.isPending}>
             <Save className="mr-2 h-4 w-4" aria-hidden />
-            {saveMutation.isPending ? "Salvando..." : "Salvar calibração"}
+            {saveMutation.isPending ? "Salvando…" : "Salvar calibração"}
           </Button>
           </div>
 

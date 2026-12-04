@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { type AppRole } from "@/hooks/useRBAC";
 import { roleConfig } from "./index";
+import { Spinner } from "@/components/ui/spinner";
 
 interface UserRowProps {
   user: {
@@ -154,7 +155,7 @@ export function UserRow({
                 {userDepts.map((dept) => (
                   <DropdownMenuItem key={dept.id} onClick={() => onRemoveDeptMember(dept.id)} className="text-destructive" disabled={removingDeptMemberId === dept.id}>
                     {removingDeptMemberId === dept.id ? (
-                      <div className="w-4 h-4 mr-2 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                      <Spinner className="mr-2 h-4 w-4" />
                     ) : (
                       <Trash2 className="w-4 h-4 mr-2" />
                     )}

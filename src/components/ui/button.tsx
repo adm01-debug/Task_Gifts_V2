@@ -105,6 +105,12 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       if (sound) playSound(sound);
     };
 
+    if (process.env.NODE_ENV !== "production" && asChild && (loading || loadingText)) {
+      // `loading` com `asChild` nao tem efeito (o Slot repassa o filho), entao falha
+      // em vez de fingir que travou o clique.
+      throw new Error("Button: `loading` e `loadingText` nao funcionam com `asChild`.");
+    }
+
     if (asChild) {
       // Slot repassa as props ao filho unico; sem `children` aqui o conteudo do
       // link (ex.: <Button asChild><Link>Ir para o Dashboard</Link></Button>) sumia.

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Gavel, Loader2 } from "lucide-react";
+import { Gavel } from "lucide-react";
 import { toast } from "sonner";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -18,6 +18,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useCreateAuction } from "@/hooks/useAuctions";
 import { useShopRewards } from "@/hooks/useShop";
 import { hasBlockingIssues, validateAuctionDraft, type AuctionDraft } from "@/lib/auctionAdmin";
+import { Spinner } from "@/components/ui/spinner";
 
 /** Valor sentinela: Radix Select não aceita `value=""`. */
 const NO_REWARD = "none";
@@ -221,7 +222,7 @@ export function AuctionAdminForm() {
           className="w-full min-h-[44px]"
         >
           {createAuction.isPending ? (
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden />
+            <Spinner className="h-4 w-4" aria-hidden />
           ) : null}
           Criar rascunho
         </Button>

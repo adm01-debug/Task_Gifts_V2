@@ -10,9 +10,10 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Mail, CheckCircle2, Loader2, Shield } from "lucide-react";
+import { Mail, CheckCircle2, Shield } from "lucide-react";
 import { BackLink } from "@/components/navigation/BackLink";
 import { toast } from "sonner";
+import { Spinner } from "@/components/ui/spinner";
 
 const forgotPasswordSchema = z.object({
   email: z.string().trim().email("Email inválido").max(255, "Email muito longo"),
@@ -144,8 +145,8 @@ export default function ForgotPassword() {
               <Button type="submit" className="w-full" disabled={isLoading}>
                 {isLoading ? (
                   <>
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                    Enviando...
+                    <Spinner className="w-4 h-4" />
+                    Enviando…
                   </>
                 ) : (
                   <>

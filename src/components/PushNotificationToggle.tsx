@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Bell, BellOff, BellRing, Check, Loader2, Smartphone } from "lucide-react";
+import { Bell, BellOff, BellRing, Check, Smartphone } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
@@ -13,6 +13,7 @@ import {
   normalizeDeviceLabel,
   suggestDeviceLabel,
 } from "@/lib/deviceLabel";
+import { Spinner } from "@/components/ui/spinner";
 
 /**
  * Campo de apelido do dispositivo. O valor é gravado no perfil do usuário
@@ -56,7 +57,7 @@ function DeviceNicknameField() {
           aria-describedby="device-nickname-help"
         />
         <Button type="submit" variant="outline" size="icon" disabled={!device || isSaving || !isDirty} aria-label="Salvar apelido">
-          {isSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
+          {isSaving ? <Spinner className="h-4 w-4" /> : <Check className="h-4 w-4" />}
         </Button>
       </div>
       <p id="device-nickname-help" className="text-[11px] text-muted-foreground">
@@ -100,7 +101,7 @@ export function PushNotificationToggle({ compact = false }: PushNotificationTogg
     return (
       <div className="flex items-center gap-2">
         {loading ? (
-          <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />
+          <Spinner className="w-4 h-4 text-muted-foreground" />
         ) : subscribed ? (
           <BellRing className="w-4 h-4 text-success" />
         ) : (
@@ -144,7 +145,7 @@ export function PushNotificationToggle({ compact = false }: PushNotificationTogg
         <div className="flex items-center justify-between p-3 rounded-xl border border-border/60 bg-card/40">
           <div className="flex items-center gap-3">
             {loading ? (
-              <Loader2 className="w-5 h-5 text-muted-foreground animate-spin" />
+              <Spinner className="w-5 h-5 text-muted-foreground" />
             ) : subscribed ? (
               <BellRing className="w-5 h-5 text-success" />
             ) : (

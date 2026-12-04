@@ -7,10 +7,11 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { AlertTriangle, BellRing, CheckCircle2, Loader2, RefreshCw, RotateCcw } from "lucide-react";
+import { AlertTriangle, BellRing, CheckCircle2, RefreshCw, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { evaluateOutboxHealth, type OutboxHealthSnapshot } from "@/lib/pushOutboxHealth";
+import { Spinner } from "@/components/ui/spinner";
 
 interface RawHealth {
   window_hours: number;
@@ -181,7 +182,7 @@ export function PushOutboxHealthPanel() {
             disabled={requeueMutation.isPending || (data.failed === 0 && data.stuck === 0)}
           >
             {requeueMutation.isPending
-              ? <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              ? <Spinner className="h-4 w-4" />
               : <RotateCcw className="mr-2 h-4 w-4" />}
             Reenfileirar falhas
           </Button>

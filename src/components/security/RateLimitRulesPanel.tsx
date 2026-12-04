@@ -9,7 +9,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { 
-  Shield, Plus, Pencil, Trash2, Loader2, Save
+  Shield, Plus, Pencil, Trash2, Save
 } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -21,6 +21,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
+import { Spinner } from "@/components/ui/spinner";
 
 
 export function RateLimitRulesPanel() {
@@ -192,7 +193,7 @@ export function RateLimitRulesPanel() {
                   disabled={saveMutation.isPending || !formData.name || !formData.endpoint_pattern}
                 >
                   {saveMutation.isPending ? (
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    <Spinner className="w-4 h-4" />
                   ) : (
                     <Save className="w-4 h-4 mr-2" />
                   )}

@@ -7,9 +7,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Loader2, Shield, Lock, AlertTriangle } from "lucide-react";
+import { Shield, Lock, AlertTriangle } from "lucide-react";
 import { logger } from "@/services/loggingService";
 import { toast } from "sonner";
+import { Spinner } from "@/components/ui/spinner";
 
 interface ReauthContextType {
   requireReauth: (action: string, onSuccess: () => void | Promise<void>) => void;
@@ -190,7 +191,7 @@ export function ReauthProvider({ children }: ReauthProviderProps) {
                     className="flex-1"
                   >
                     {isLoading ? (
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      <Spinner className="w-4 h-4" />
                     ) : (
                       <Lock className="w-4 h-4 mr-2" />
                     )}
@@ -227,7 +228,7 @@ export function ReauthProvider({ children }: ReauthProviderProps) {
                     className="flex-1"
                   >
                     {isLoading ? (
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      <Spinner className="w-4 h-4" />
                     ) : (
                       <Shield className="w-4 h-4 mr-2" />
                     )}

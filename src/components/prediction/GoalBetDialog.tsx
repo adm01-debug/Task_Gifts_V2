@@ -326,7 +326,7 @@ export function GoalBetDialog({ open, onOpenChange }: GoalBetDialogProps) {
             Cancelar
           </Button>
           <Button onClick={handleSubmit} disabled={blocked}>
-            {createMarket.isPending ? "Criando..." : "Criar aposta de meta"}
+            {createMarket.isPending ? "Criando…" : "Criar aposta de meta"}
           </Button>
         </DialogFooter>
       </DialogContent>

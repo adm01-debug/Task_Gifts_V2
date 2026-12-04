@@ -1,10 +1,11 @@
-import { Coins, Gift, Loader2, Lock, Sparkles, Trophy } from "lucide-react";
+import { Coins, Gift, Lock, Sparkles, Trophy } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import { setLabel, type SetMilestone } from "@/lib/cardSetRewards";
 import type { SetMilestoneRow, SetRewardRow } from "@/services/tradingCardsService";
+import { Spinner } from "@/components/ui/spinner";
 
 export interface SetRewardsPanelProps {
   sets: readonly SetRewardRow[];
@@ -35,7 +36,7 @@ export function SetRewardsPanel({
     return (
       <div className={cn("rounded-xl border border-border bg-card/60 p-4", className)}>
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+          <Spinner className="h-4 w-4" aria-hidden />
           Carregando recompensas da coleção...
         </div>
       </div>
@@ -124,7 +125,7 @@ export function SetRewardsPanel({
                         onClick={() => onClaim(set.set_code, entry.milestone)}
                       >
                         {isClaiming ? (
-                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                          <Spinner className="h-4 w-4" aria-hidden />
                         ) : (
                           "Resgatar"
                         )}

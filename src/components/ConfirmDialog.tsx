@@ -99,7 +99,7 @@ export function ConfirmDialog({
             className={cn(config.confirmClass)}
             disabled={loading}
           >
-            {loading ? "Aguarde..." : confirmText}
+            {loading ? "Aguarde…" : confirmText}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

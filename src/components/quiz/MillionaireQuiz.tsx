@@ -144,7 +144,7 @@ export function MillionaireQuiz({ questions, title = "Show do Milhão", onComple
             {!isRevealed ? (
               <>
                 <Button variant="outline" onClick={() => { const prize = currentLevel > 0 ? PRIZE_LADDER[currentLevel - 1] : 0; setIsGameOver(true); setWonPrize(prize); onComplete?.(currentLevel, prize); }}>Parar (garantir {formatPrize(currentLevel > 0 ? PRIZE_LADDER[currentLevel - 1] : 0)})</Button>
-                <Button onClick={handleConfirm} disabled={!selectedOption || isGrading} size="lg" className="gap-2 bg-gradient-to-r from-amber-500 to-orange-500"><HelpCircle className="w-4 h-4" />{isGrading ? "Validando..." : "Confirmar Resposta"}</Button>
+                <Button onClick={handleConfirm} disabled={!selectedOption || isGrading} size="lg" className="gap-2 bg-gradient-to-r from-amber-500 to-orange-500"><HelpCircle className="w-4 h-4" />{isGrading ? "Validando…" : "Confirmar Resposta"}</Button>
               </>
             ) : <Button onClick={handleNext} size="lg" className="gap-2"><ChevronRight className="w-4 h-4" />{selectedOption === correctOptionId ? "Próxima Pergunta" : "Ver Resultado"}</Button>}
           </div>

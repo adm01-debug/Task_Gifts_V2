@@ -206,7 +206,7 @@ interface RewardCardProps {
                   onClick={() => onPurchase(reward)}
                   disabled={!canAfford || !inStock || resgateEmAndamento}
                   loading={canAfford && inStock && isPurchasing}
-                  loadingText="Resgatando..."
+                  loadingText="Resgatando…"
                   aria-describedby={!inStock || bloqueadoSemSaldo || coinsLoading ? motivoId : undefined}
                   className={cn(
                     "w-full h-14 rounded-2xl font-black uppercase tracking-[0.2em] text-xs shadow-2xl transition-all duration-300 relative overflow-hidden",

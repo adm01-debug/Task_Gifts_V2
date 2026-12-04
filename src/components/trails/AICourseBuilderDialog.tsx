@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Sparkles, Upload, Loader2, CheckCircle2, AlertCircle } from "lucide-react";
+import { Sparkles, Upload, CheckCircle2, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -18,6 +18,7 @@ import {
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { aiCourseBuilderService, type AICourseJob } from "@/services/aiCourseBuilderService";
+import { Spinner } from "@/components/ui/spinner";
 
 const ACCEPT = ".pdf,.txt,.md";
 const MAX_SIZE = 10 * 1024 * 1024; // 10 MB
@@ -176,7 +177,7 @@ export function AICourseBuilderDialog() {
               ) : job.status === "failed" ? (
                 <AlertCircle className="h-6 w-6 text-destructive" />
               ) : (
-                <Loader2 className="h-6 w-6 animate-spin text-primary" />
+                <Spinner className="h-6 w-6 text-primary" />
               )}
               <div>
                 <p className="font-semibold">
@@ -203,7 +204,7 @@ export function AICourseBuilderDialog() {
         <DialogFooter>
           {!job && (
             <Button onClick={handleSubmit} disabled={!file || submitting} className="gap-2">
-              {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
+              {submitting ? <Spinner className="h-4 w-4" /> : <Upload className="h-4 w-4" />}
               Enviar e gerar
             </Button>
           )}

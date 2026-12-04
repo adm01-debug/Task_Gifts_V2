@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Crown, UserPlus } from "lucide-react";
 import { CloseButton } from "@/components/ui/close-button";
+import { Spinner } from "@/components/ui/spinner";
 
 interface DeptMember {
   memberId: string;
@@ -89,7 +90,7 @@ export function DepartmentMembersList({
                   title={member.isManager ? "Remover como gestor" : "Definir como gestor"}
                 >
                   {togglingManagerIds.has(member.memberId) ? (
-                    <div className="w-4 h-4 border-2 border-amber-500 border-t-transparent rounded-full animate-spin" />
+                    <Spinner className="h-4 w-4 text-amber-500" />
                   ) : (
                     <Crown
                       className={`w-4 h-4 ${member.isManager ? "text-amber-500" : "text-muted-foreground"}`}

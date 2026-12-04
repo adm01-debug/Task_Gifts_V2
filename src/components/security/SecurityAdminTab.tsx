@@ -2,12 +2,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Ban, ShieldAlert, Shield, Trash2, Globe, Loader2, BellRing } from "lucide-react";
+import { Ban, ShieldAlert, Shield, Trash2, Globe, BellRing } from "lucide-react";
 import { BlockedIPsPanel } from "@/components/security/BlockedIPsPanel";
 import { LoginAttemptsPanel } from "@/components/security/LoginAttemptsPanel";
 import { RateLimitRulesPanel } from "@/components/security/RateLimitRulesPanel";
 import { PushOutboxHealthPanel } from "@/components/security/PushOutboxHealthPanel";
 import { PushOutboxHealthTrend } from "@/components/security/PushOutboxHealthTrend";
+import { Spinner } from "@/components/ui/spinner";
 
 interface SecurityAdminTabProps {
   stats: {
@@ -28,7 +29,7 @@ export function SecurityAdminTab({ stats, cleanupMutation }: SecurityAdminTabPro
           <p className="text-sm text-muted-foreground">Gerenciamento de rate limiting, IPs bloqueados e regras de segurança</p>
         </div>
         <Button variant="destructive" onClick={() => cleanupMutation.mutate()} disabled={cleanupMutation.isPending}>
-          {cleanupMutation.isPending ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Trash2 className="w-4 h-4 mr-2" />}
+          {cleanupMutation.isPending ? <Spinner className="w-4 h-4" /> : <Trash2 className="w-4 h-4 mr-2" />}
           Limpar Logs Antigos
         </Button>
       </div>
