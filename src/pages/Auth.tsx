@@ -12,7 +12,7 @@ import { logger } from "@/services/loggingService";
 
 import { twoFactorService } from "@/services/twoFactorService";
 import { aguardandoSegundoFator, iniciarVerificacao, limparPendencia, loginPendente, marcarPendente } from "@/lib/pendingTwoFactor";
-import { destinoSeguro } from "@/lib/redirecionamentoSeguro";
+import { CHAVE_DESTINO_POS_LOGIN, caminhoInternoSeguro, destinoPosLogin, destinoSeguro } from "@/lib/redirecionamentoSeguro";
 import { getErrorMessage } from "@/lib/errorMessages";
 import { lovable } from "@/integrations/lovable/index";
 import { loginSchema, signupSchema, checkPasswordLeaked, tentativasRestantes } from "@/lib/authValidations";
@@ -193,7 +193,7 @@ const Auth = () => {
           } else {
             limparPendencia();
             toast.success("Bem-vindo de volta! 🎮");
-            navigate("/");
+            navigate(destinoPosLogin(window.location.search), { replace: true });
           }
         }
       } else {
@@ -214,7 +214,7 @@ const Auth = () => {
           toast.error(getErrorMessage(error));
         } else {
           toast.success("Conta criada! Vamos jogar! 🚀");
-          navigate("/");
+          navigate(destinoPosLogin(window.location.search), { replace: true });
         }
       }
     } catch (err: unknown) {
@@ -235,7 +235,7 @@ const Auth = () => {
         const { error } = await signIn(email, password);
         if (error) { toast.error("Erro ao finalizar login"); return false; }
         toast.success("Bem-vindo de volta! 🎮");
-        navigate("/");
+        navigate(destinoPosLogin(window.location.search), { replace: true });
         return true;
       }
       return false;
@@ -257,6 +257,12 @@ const Auth = () => {
   const handleGoogleLogin = async () => {
     setGoogleLoading(true);
     try {
+      // O OAuth volta para o origin, sem `?redirect=`: guarda o destino para o App ler.
+      const destino = caminhoInternoSeguro(new URLSearchParams(window.location.search).get("redirect"));
+      try {
+        if (destino) sessionStorage.setItem(CHAVE_DESTINO_POS_LOGIN, destino);
+        else sessionStorage.removeItem(CHAVE_DESTINO_POS_LOGIN);
+      } catch { /* sessionStorage indispon?vel: cai no destino padr?o */ }
       const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
       if (result.error) { toast.error("Erro ao fazer login com Google"); logger.apiError("Google OAuth", result.error, "Auth"); }
     } catch (err: unknown) {
@@ -338,7 +344,7 @@ const Auth = () => {
                             {/* Login por passkey só aparece quando a edge function está publicada
                                 (VITE_DEPLOYED_EDGE_FUNCTIONS), evitando botão morto em produção. */}
                             {view === "login" && isFunctionDeployed("passkey-auth") && (
-                              <PasskeyLogin defaultEmail={email} onSuccess={() => navigate("/")} />
+                              <PasskeyLogin defaultEmail={email} onSuccess={() => navigate(destinoPosLogin(window.location.search), { replace: true })} />
                             )}
                           </>
             )}

@@ -26,6 +26,7 @@ import { GlobalErrorBoundary } from "@/components/GlobalErrorBoundary";
 import Index from "./pages/Index";
 import Auth from "./pages/Auth";
 import { aguardandoSegundoFator } from "@/lib/pendingTwoFactor";
+import { destinoPosLogin } from "@/lib/redirecionamentoSeguro";
 
 // Lazy loaded routes (code splitting)
 const Profile = lazy(() => import("./pages/Profile"));
@@ -233,7 +234,7 @@ const AnimatedRoutes = () => {
         {/* Durante a verificação do segundo fator a sessão já existe, mas o
             login ainda não está concluído: navegar para "/" aqui deixaria o
             usuário entrar sem o código e desmontaria a tela que o pede. */}
-        <Route path="/auth" element={user && !aguardandoSegundoFator() ? <Navigate to="/" replace /> : <PageTransition><Auth /></PageTransition>} />
+        <Route path="/auth" element={user && !aguardandoSegundoFator() ? <Navigate to={destinoPosLogin(location.search)} replace /> : <PageTransition><Auth /></PageTransition>} />
         <Route path="/forgot-password" element={user ? <Navigate to="/" replace /> : <PageTransition><ForgotPassword /></PageTransition>} />
         <Route path="/reset-password" element={user ? <Navigate to="/" replace /> : <PageTransition><ResetPassword /></PageTransition>} />
         {/* Verificação pública de certificados — acessível sem autenticação. */}
