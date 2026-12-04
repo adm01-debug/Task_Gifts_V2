@@ -4,6 +4,7 @@ import { useState, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { levelProgress } from "@/lib/levels";
+import { prefetchRoute } from "@/lib/routeChunks";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { AICoachDialog } from "@/components/AICoachDialog";
 import { GlobalSearch } from "@/components/GlobalSearch";
@@ -179,6 +180,9 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: index * 0.05 }}
               onClick={() => handleItemClick(item)}
+              onPointerEnter={() => item.path && prefetchRoute(item.path)}
+              onFocus={() => item.path && prefetchRoute(item.path)}
+              onTouchStart={() => item.path && prefetchRoute(item.path)}
               aria-label={item.label}
               aria-current={activeItem === item.label ? "page" : undefined}
               className={cn(
