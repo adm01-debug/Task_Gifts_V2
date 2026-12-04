@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import {
   CommandDialog,
   CommandEmpty,
@@ -57,49 +57,73 @@ function HighlightLabel({
 }
 
 export function CommandPalette() {
-  const [open, setOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
+  // ?busca=<termo> abre o painel de comandos ja preenchido (o 404 usa para
+  // transformar o link quebrado em busca).
+  const [searchParams, setSearchParams] = useSearchParams();
+  const termoDaUrl = searchParams.get("busca");
+  const [open, setOpen] = useState(termoDaUrl !== null);
+  const [searchQuery, setSearchQuery] = useState(termoDaUrl ?? "");
+  const [termoDaUrlAnterior, setTermoDaUrlAnterior] = useState(termoDaUrl);
+  if (termoDaUrl !== termoDaUrlAnterior) {
+    setTermoDaUrlAnterior(termoDaUrl);
+    if (termoDaUrl) {
+      setOpen(true);
+      setSearchQuery(termoDaUrl);
+    }
+  }
   const navigate = useNavigate();
   const { signOut } = useAuth();
   const { theme, setTheme } = useTheme();
+
+  const handleOpenChange = useCallback((novo: boolean) => {
+    setOpen(novo);
+    // Fecha limpando o termo da URL: senao o Voltar reabriria o painel.
+    if (!novo && termoDaUrl !== null) {
+      setSearchParams((atuais) => {
+        const proximos = new URLSearchParams(atuais);
+        proximos.delete("busca");
+        return proximos;
+      }, { replace: true });
+    }
+  }, [termoDaUrl, setSearchParams]);
 
   // Toggle with keyboard shortcut
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
       if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
-        setOpen((open) => !open);
+        handleOpenChange(!open);
       }
     };
 
     document.addEventListener("keydown", down);
     return () => document.removeEventListener("keydown", down);
-  }, []);
+  }, [handleOpenChange, open]);
 
-  // Reset search when dialog closes
-  useEffect(() => {
-    if (!open) {
-      setSearchQuery("");
-    }
-  }, [open]);
+  // Reset search when dialog closes (na propria renderizacao, sem efeito)
+  const [estavaAberto, setEstavaAberto] = useState(open);
+  if (estavaAberto !== open) {
+    setEstavaAberto(open);
+    if (!open && searchQuery) setSearchQuery("");
+  }
 
   const handleNavigate = useCallback((path: string) => {
     navigate(path);
-    setOpen(false);
-  }, [navigate]);
+    handleOpenChange(false);
+  }, [navigate, handleOpenChange]);
 
   const handleSignOut = useCallback(async () => {
     await signOut();
     toast.success("Até logo! 👋");
     navigate("/auth");
-    setOpen(false);
-  }, [signOut, navigate]);
+    handleOpenChange(false);
+  }, [signOut, navigate, handleOpenChange]);
 
   const handleToggleTheme = useCallback(() => {
     setTheme(theme === "dark" ? "light" : "dark");
     toast.success(`Tema ${theme === "dark" ? "claro" : "escuro"} ativado`);
-    setOpen(false);
-  }, [theme, setTheme]);
+    handleOpenChange(false);
+  }, [theme, setTheme, handleOpenChange]);
 
   const commands: CommandItemData[] = useMemo(() => [
     // Navigation
@@ -179,7 +203,7 @@ export function CommandPalette() {
   }, [searchResults]);
 
   return (
-    <CommandDialog open={open} onOpenChange={setOpen}>
+    <CommandDialog open={open} onOpenChange={handleOpenChange}>
       <CommandInput 
         placeholder="Digite um comando ou busque..." 
         value={searchQuery}

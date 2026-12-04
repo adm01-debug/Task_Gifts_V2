@@ -1,27 +1,50 @@
-import { useMemo } from "react";
-import { useLocation, Link } from "react-router-dom";
+import { useEffect, useMemo } from "react";
+import { useLocation, Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Home, ArrowLeft, Search } from "lucide-react";
+import { tituloDaRota } from "@/lib/routes";
 import { Button } from "@/components/ui/button";
 import { SEOHead } from "@/components/SEOHead";
-import { rotaSemelhante } from "@/lib/rotaSemelhante";
+import { rotasSemelhantes } from "@/lib/rotaSemelhante";
 import { useSmartBack } from "@/hooks/useNavigationHelpers";
 
 const NotFound = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   const { goBack, canGoBack } = useSmartBack("/");
   // window.history.back() não faz nada quando o 404 é a primeira página da aba
   // (link compartilhado, push, atalho) e, quando faz, pode sair do app.
-  const sugestao = useMemo(() => rotaSemelhante(location.pathname), [location.pathname]);
+  const sugestoes = useMemo(() => rotasSemelhantes(location.pathname, 3), [location.pathname]);
+  const caminhoPedido = location.pathname + location.search;
+
+  // Título da aba: a rota não existe no manifesto, então sem isto o 404
+  // herdaria o título da tela anterior (ou "Task Gifts" puro).
+  useEffect(() => {
+    document.title = tituloDaRota(location.pathname, "Página não encontrada");
+    // O useRouteTitle roda antes e não conhece esta rota; o SEOHead só cuida
+    // das metatags (og/twitter), por isso o title é aplicado aqui.
+  }, [location.pathname]);
 
   // Log 404 only in development
   if (import.meta.env.DEV) {
     console.warn("404 Error: User attempted to access non-existent route:", location.pathname);
   }
 
+  // Link quebrado (e-mail antigo, push) quase sempre aponta para algo que
+  // existe: a busca abre o painel de comandos já preenchido com o que a pessoa
+  // tentou abrir.
+  const buscar = () => {
+    const termo = decodeURIComponent(location.pathname.split("/").filter(Boolean).pop() ?? "").replace(/[-_]/g, " ");
+    navigate(`/?busca=${encodeURIComponent(termo)}`);
+  };
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-background p-4">
-      <SEOHead title="Página não encontrada" noindex />
+      <SEOHead
+        title="Página não encontrada"
+        description="O endereço não existe ou foi movido. Veja sugestões de páginas parecidas."
+        noindex
+      />
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -58,9 +81,9 @@ const NotFound = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4 }}
-          className="text-muted-foreground mb-8"
+          className="text-muted-foreground mb-4"
         >
-          A página que você está procurando não existe ou foi movida.
+          Não achamos este endereço. Ele pode ter sido movido ou o link está incompleto.
         </motion.p>
 
         <motion.p
@@ -69,19 +92,27 @@ const NotFound = () => {
           transition={{ delay: 0.45 }}
           className="font-mono text-xs text-muted-foreground/80 break-all mb-4"
         >
-          {location.pathname}
+          {caminhoPedido}
         </motion.p>
 
-        {sugestao && (
+        {sugestoes.length > 0 && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.48 }}
             className="mb-6"
+            data-testid="sugestoes-de-rota"
           >
-            <Button asChild variant="secondary" size="sm" className="gap-2">
-              <Link to={sugestao.path}>Voc? quis dizer {sugestao.label}?</Link>
-            </Button>
+            <p className="text-xs uppercase tracking-wide text-muted-foreground mb-2">
+              {sugestoes.length === 1 ? "Você quis dizer" : "Talvez você procurasse"}
+            </p>
+            <div className="flex flex-wrap gap-2 justify-center">
+              {sugestoes.map((sugestao) => (
+                <Button key={sugestao.path} asChild variant="secondary" size="sm" className="gap-2">
+                  <Link to={sugestao.path}>{sugestao.label}</Link>
+                </Button>
+              ))}
+            </div>
           </motion.div>
         )}
 
@@ -97,12 +128,12 @@ const NotFound = () => {
               Ir para o Dashboard
             </Link>
           </Button>
+          <Button variant="outline" className="gap-2" onClick={buscar}>
+            <Search className="w-4 h-4" />
+            Buscar o que eu queria
+          </Button>
           {canGoBack && (
-            <Button
-              variant="outline"
-              className="gap-2"
-              onClick={goBack}
-            >
+            <Button variant="outline" className="gap-2" onClick={goBack}>
               <ArrowLeft className="w-4 h-4" />
               Voltar
             </Button>
