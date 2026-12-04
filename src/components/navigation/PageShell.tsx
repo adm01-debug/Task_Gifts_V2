@@ -2,6 +2,7 @@
  import { useIsMobile } from "@/hooks/use-mobile";
 import { useLocation } from "react-router-dom";
 import { GlobalBreadcrumbs } from "./GlobalBreadcrumbs";
+import { CopiarLink } from "./CopiarLink";
 import { DesktopBackButton } from "./DesktopBackButton";
 import { BackLink } from "./BackLink";
 import { MobileHeader } from "../MobileHeader";
@@ -96,7 +97,7 @@ export const PageShell = memo(function PageShell({
                   {!isMobile && !hideBackButton && (
                     <DesktopBackButton fallbackPath={backPath || backFallback} onBack={onBack} />
                   )}
-                  <div className="flex flex-col">
+                  <div className="flex flex-col min-w-0">
                     {!isMobile && !hideBreadcrumbs && <GlobalBreadcrumbs className="mb-3 opacity-70" />}
                     {/* Celular: a trilha vira um link compacto para o nivel de cima,
                         acima do titulo. Alvo de toque do BackLink e >= 44px.
@@ -122,6 +123,11 @@ export const PageShell = memo(function PageShell({
                       </p>
                     )}
                   </div>
+                </div>
+                {/* Copiar o link da tela com o estado atual na URL (aba, filtros,
+                    item aberto) para colar no Teams/WhatsApp. */}
+                <div className="shrink-0 self-end lg:self-center">
+                  <CopiarLink />
                 </div>
               </div>
             </div>
