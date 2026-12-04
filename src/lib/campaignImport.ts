@@ -11,6 +11,45 @@
  * com motivo legivel para o operador corrigir a planilha.
  */
 import { z } from "zod";
+import { proximoQuadro } from "@/lib/utils";
+
+/** Avanco de uma operacao longa; devolvido `true` quando o usuario cancelou. */
+export interface Progresso {
+  /** Quantidade ja processada (linhas, blocos, etapas). */
+  feitas: number;
+  /** Total previsto; `null` quando ainda nao se sabe. */
+  total: number | null;
+}
+
+export interface OpcoesProgresso {
+  onProgress?: (progresso: Progresso) => void;
+  /** A operacao para no proximo ponto de checagem quando retornar `true`. */
+  cancelado?: () => boolean;
+  /** Intervalo (em itens) entre repintes da interface. */
+  granularidade?: number;
+}
+
+/** Erro lancado quando o usuario interrompe uma operacao longa. */
+export class OperacaoCancelada extends Error {
+  constructor() {
+    super("Operacao cancelada pelo usuario");
+    this.name = "Cancelada";
+  }
+}
+
+class ControleProgresso {
+  constructor(private readonly opcoes: OpcoesProgresso) {}
+
+  /** Cria o repassador de progresso de uma etapa com total conhecido. */
+  criarEtapa(): (feitas: number, total: number) => Promise<void> {
+    const opcoes = this.opcoes;
+    return async (feitas: number, total: number) => {
+      if (opcoes.cancelado?.()) throw new OperacaoCancelada();
+      opcoes.onProgress?.({ feitas: Math.min(feitas, total), total });
+      await proximoQuadro();
+    };
+  }
+}
 
 /** Linha canonica extraida do arquivo, antes da resolucao de colaborador. */
 export interface ParsedResultRow {
@@ -227,9 +266,9 @@ const rowSchema = z.object({
 export function buildResultRows(
   records: Array<Record<string, unknown>>,
   columns: DetectedColumns,
+  seen: Set<string> = new Set(),
 ): ParseResult {
   const rows: ParsedResultRow[] = [];
-  const seen = new Set<string>();
   let totalAmount = 0;
 
   const limited = records.slice(0, MAX_IMPORT_ROWS);
@@ -334,7 +373,7 @@ function excelCellToPrimitive(value: import("exceljs").CellValue): string | numb
  * Le um arquivo CSV ou XLSX no browser e devolve as linhas canonicas.
  * Bibliotecas pesadas sao carregadas sob demanda para nao inflar o bundle inicial.
  */
-export async function parseCampaignResultFile(file: File): Promise<ParseResult> {
+export async function parseCampaignResultFile(file: File, opcoes: OpcoesProgresso = {}): Promise<ParseResult> {
   const isExcel = /\.(xlsx|xls)$/i.test(file.name);
   let records: Array<Record<string, unknown>> = [];
   let headers: string[] = [];
@@ -388,7 +427,52 @@ export async function parseCampaignResultFile(file: File): Promise<ParseResult> 
   if (!columns.seller) throw new Error("Coluna de vendedor nao encontrada (ex.: email, matricula, vendedor).");
   if (!columns.amount) throw new Error("Coluna de valor nao encontrada (ex.: valor, quantidade, total).");
 
-  return buildResultRows(records, columns);
+  const reportar = new ControleProgresso(opcoes).criarEtapa();
+  const rows = await buildResultRowsIncremental(records, columns, reportar);
+  return rows;
+}
+
+const LOTE_DE_VALIDACAO = 200;
+
+async function buildResultRowsIncremental(
+  records: Array<Record<string, unknown>>,
+  columns: DetectedColumns,
+  reportar: (feitas: number, total: number) => Promise<void>,
+): Promise<ParseResult> {
+  const total = Math.min(records.length, MAX_IMPORT_ROWS);
+  const rows: ParsedResultRow[] = [];
+  const seen = new Set<string>();
+  let totalAmount = 0;
+
+  for (let inicio = 0; inicio < total; inicio += LOTE_DE_VALIDACAO) {
+    const parcial = buildResultRows(records.slice(inicio, inicio + LOTE_DE_VALIDACAO), columns, seen);
+    // No lote o dedupe ja foi conferido: repeticoes viram "invalida" (nao "duplicada")
+    // e nunca contam como linha valida, mesmo atravessando lotes.
+    parcial.rows.forEach((row) => {
+      const repetida = row.status === "invalid" && row.dedupeKey.startsWith("dup:");
+      rows.push({
+        ...row,
+        rowNumber: row.rowNumber + inicio,
+        issue: repetida ? "duplicate" : row.issue,
+        errorReason: repetida ? "Duplicada dentro do proprio arquivo" : row.errorReason,
+      });
+    });
+    totalAmount += parcial.totalAmount;
+    await reportar(Math.min(inicio + LOTE_DE_VALIDACAO, total), total);
+  }
+
+  // Campos derivados iguais aos do parser sincrono (o excedente e descartado).
+  const resumo = buildResultRows([], columns);
+  const validRows = rows.filter((r) => r.status === "valid").length;
+  return {
+    ...resumo,
+    rows,
+    totalRows: rows.length,
+    validRows,
+    errorRows: rows.length - validRows,
+    totalAmount,
+    detectedColumns: columns,
+  };
 }
 
 /** Modelo CSV para download, com os cabecalhos que o parser reconhece. */

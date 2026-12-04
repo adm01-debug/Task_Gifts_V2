@@ -1,6 +1,8 @@
 import { useCallback, useMemo, useRef, useState } from "react";
+import { toast as sonner } from "sonner";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -10,6 +12,7 @@ import { campaignImportService } from "@/services/campaignImportService";
 import {
   IMPORT_TEMPLATE_CSV,
   MAX_IMPORT_ROWS,
+  OperacaoCancelada,
   parseCampaignResultFile,
   reprocessWithOverrides,
   summarizeBySeller,
@@ -44,6 +47,8 @@ export function CampaignImportDialog({ campaignId, metricUnit, onApplied }: Camp
   const [directoryIndex, setDirectoryIndex] = useState<DirectoryIndex | null>(null);
   const [reconciledCount, setReconciledCount] = useState(0);
   const [fatalError, setFatalError] = useState<string | null>(null);
+  const [progresso, setProgresso] = useState<{ etapa: string; feitas: number; total: number } | null>(null);
+  const cancelado = useRef(false);
 
   const validRows = useMemo(() => rows.filter((r) => r.status === "valid"), [rows]);
   const errorRows = useMemo(() => rows.filter((r) => r.status !== "valid"), [rows]);
@@ -51,6 +56,8 @@ export function CampaignImportDialog({ campaignId, metricUnit, onApplied }: Camp
   const totalAmount = useMemo(() => validRows.reduce((acc, r) => acc + r.amount, 0), [validRows]);
 
   const reset = useCallback(() => {
+    cancelado.current = false;
+    setProgresso(null);
     setStage("idle");
     setParsed(null);
     setRows([]);
@@ -69,24 +76,41 @@ export function CampaignImportDialog({ campaignId, metricUnit, onApplied }: Camp
         setFatalError("Arquivo maior que 8 MB. Divida a planilha em lotes menores.");
         return;
       }
+      cancelado.current = false;
       setStage("parsing");
       setFileName(file.name);
+      setProgresso({ etapa: "Lendo o arquivo", feitas: 0, total: 0 });
       try {
-        const result = await parseCampaignResultFile(file);
+        const result = await parseCampaignResultFile(file, {
+          cancelado: () => cancelado.current,
+          onProgress: (p) =>
+            setProgresso((atual) => ({
+              etapa: "Lendo o arquivo",
+              feitas: p.feitas,
+              total: p.total ?? atual?.total ?? 0,
+            })),
+        });
+        setProgresso((p) => ({ etapa: "Conferindo colaboradores", feitas: 0, total: p?.total ?? 0 }));
         const resolved = await campaignImportService.resolveWithDirectory(result);
         setParsed(result);
         setRows(resolved.rows);
         setDirectory(resolved.directory);
         setDirectoryIndex(resolved.index);
         setReconciledCount(0);
+        setProgresso(null);
         setStage("preview");
       } catch (err: unknown) {
+        setProgresso(null);
+        if (err instanceof OperacaoCancelada) {
+          reset();
+          return;
+        }
         const msg = err instanceof Error ? err.message : "Nao foi possivel ler o arquivo.";
         setFatalError(msg);
         setStage("idle");
       }
     },
-    [],
+    [reset],
   );
 
   /** Reaplica a resolucao com as correcoes manuais, sem reenviar o arquivo. */
@@ -106,17 +130,27 @@ export function CampaignImportDialog({ campaignId, metricUnit, onApplied }: Camp
             : "Nenhuma linha adicional pôde ser recuperada com essas correções.",
       });
     },
-    [rows, directoryIndex, toast],
+    [rows, directoryIndex],
   );
 
   const handleApply = useCallback(async () => {
     if (validRows.length === 0) return;
     setStage("saving");
+    setProgresso({ etapa: "Gravando as linhas", feitas: 0, total: rows.length });
     try {
-      const importId = await campaignImportService.createImport({ campaignId, fileName, rows });
+      const importId = await campaignImportService.createImport({
+        campaignId,
+        fileName,
+        rows,
+        onProgress: (enviadas, total) => {
+          setProgresso({ etapa: "Gravando as linhas", feitas: enviadas, total });
+          sonner.loading("Gravando as linhas", { id: "importacao-campanha" });
+        },
+      });
+      setProgresso({ etapa: "Contabilizando", feitas: rows.length, total: rows.length });
       const res = await campaignImportService.applyImport(importId);
-      toast({
-        title: "Resultados importados",
+      sonner.success("Resultados importados", {
+        id: "importacao-campanha",
         description: `${res.applied} linha(s) contabilizada(s)${res.skipped ? `, ${res.skipped} ignorada(s) por duplicidade` : ""}.`,
       });
       onApplied?.();
@@ -124,10 +158,11 @@ export function CampaignImportDialog({ campaignId, metricUnit, onApplied }: Camp
       reset();
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Erro ao aplicar a importacao.";
-      toast({ title: "Falha na importação", description: msg, variant: "destructive" });
+      sonner.error("Falha na importação", { id: "importacao-campanha", description: msg });
+      setProgresso(null);
       setStage("preview");
     }
-  }, [campaignId, fileName, rows, validRows.length, toast, onApplied, reset]);
+  }, [campaignId, fileName, rows, validRows.length, onApplied, reset]);
 
   const downloadTemplate = useCallback(() => {
     const blob = new Blob([`\ufeff${IMPORT_TEMPLATE_CSV}`], { type: "text/csv;charset=utf-8" });
@@ -144,7 +179,16 @@ export function CampaignImportDialog({ campaignId, metricUnit, onApplied }: Camp
       open={open}
       onOpenChange={(next) => {
         setOpen(next);
-        if (!next) reset();
+        if (!next) {
+          if (stage === "parsing" || stage === "saving") {
+            // O trabalho segue ate o fim (ou ate cancelarem); o resultado
+            // aparece no aviso do canto da tela.
+            sonner.info("A importação continua em segundo plano", {
+              description: "Você recebe um aviso quando terminar.",
+            });
+          }
+          reset();
+        }
       }}
     >
       <DialogTrigger asChild>
@@ -204,6 +248,29 @@ export function CampaignImportDialog({ campaignId, metricUnit, onApplied }: Camp
                 }}
               />
             </label>
+            {stage === "parsing" && progresso && (
+              <div className="space-y-2">
+                <p className="text-sm font-medium" aria-live="polite">
+                  {progresso.etapa}
+                  {progresso.total > 0
+                    ? ` — ${progresso.feitas.toLocaleString("pt-BR")} de ${progresso.total.toLocaleString("pt-BR")} linha(s)`
+                    : "..."}
+                </p>
+                <Progress
+                  value={progresso.total > 0 ? (progresso.feitas / progresso.total) * 100 : undefined}
+                  aria-label="Progresso da importação"
+                />
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    cancelado.current = true;
+                  }}
+                >
+                  Cancelar
+                </Button>
+              </div>
+            )}
             <Button variant="ghost" size="sm" onClick={downloadTemplate} className="gap-2">
               <FileSpreadsheet className="h-4 w-4" />
               Baixar modelo de planilha
@@ -290,6 +357,16 @@ export function CampaignImportDialog({ campaignId, metricUnit, onApplied }: Camp
                     ))}
                   </ul>
                 </ScrollArea>
+              </div>
+            )}
+
+            {stage === "saving" && progresso && (
+              <div className="space-y-2" aria-live="polite">
+                <p className="text-sm font-medium">
+                  {progresso.etapa} — {progresso.feitas.toLocaleString("pt-BR")} de{" "}
+                  {progresso.total.toLocaleString("pt-BR")} linha(s)
+                </p>
+                <Progress value={progresso.total > 0 ? (progresso.feitas / progresso.total) * 100 : undefined} />
               </div>
             )}
 

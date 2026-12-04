@@ -61,10 +61,15 @@ export interface CampaignUserResult {
 const db = supabase as any;
 
 /** Insere linhas em blocos para nao estourar o limite de payload do PostgREST. */
-async function insertInChunks(rows: Record<string, unknown>[], chunkSize = 500): Promise<void> {
+async function insertInChunks(
+  rows: Record<string, unknown>[],
+  chunkSize = 500,
+  onProgress?: (enviadas: number, total: number) => void,
+): Promise<void> {
   for (let i = 0; i < rows.length; i += chunkSize) {
     const { error } = await db.from("campaign_result_rows").insert(rows.slice(i, i + chunkSize));
     if (error) throw error;
+    onProgress?.(Math.min(i + chunkSize, rows.length), rows.length);
   }
 }
 
@@ -108,6 +113,7 @@ export const campaignImportService = {
     fileName: string;
     rows: ResolvedResultRow[];
     source?: string;
+    onProgress?: (enviadas: number, total: number) => void;
   }): Promise<string> {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) throw new Error("Nao autenticado");
@@ -134,22 +140,21 @@ export const campaignImportService = {
     if (error) throw error;
     if (!imp?.id) throw new Error("Falha ao criar o lote de importacao");
 
+    const linhasGravadas = params.rows.map((r) => ({
+      import_id: imp.id,
+      campaign_id: params.campaignId,
+      row_number: r.rowNumber,
+      seller_identifier: r.sellerIdentifier.slice(0, 180),
+      user_id: r.userId,
+      amount: r.amount,
+      reference_date: r.referenceDate,
+      external_reference: r.externalReference,
+      dedupe_key: r.dedupeKey,
+      status: r.status === "valid" ? "valid" : "invalid",
+      error_reason: r.errorReason,
+    }));
     try {
-      await insertInChunks(
-        params.rows.map((r) => ({
-          import_id: imp.id,
-          campaign_id: params.campaignId,
-          row_number: r.rowNumber,
-          seller_identifier: r.sellerIdentifier.slice(0, 180),
-          user_id: r.userId,
-          amount: r.amount,
-          reference_date: r.referenceDate,
-          external_reference: r.externalReference,
-          dedupe_key: r.dedupeKey,
-          status: r.status === "valid" ? "valid" : "invalid",
-          error_reason: r.errorReason,
-        })),
-      );
+      await insertInChunks(linhasGravadas, 500, params.onProgress);
     } catch (err) {
       // Lote sem linhas e inutil: marca como falho para nao poluir a fila.
       await db
