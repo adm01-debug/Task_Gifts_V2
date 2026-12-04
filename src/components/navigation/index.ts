@@ -1,7 +1,5 @@
 export { GlobalBreadcrumbs, useCurrentRoute, routeConfig, groupLabels } from "./GlobalBreadcrumbs";
-export { DesktopBackButton } from "./DesktopBackButton";
 export { BackLink } from "./BackLink";
- export { MobileBackButton } from "./MobileBackButton";
  export { PageTransition } from "./PageTransition";
 export { AppShellSkeleton } from "./AppShellSkeleton";
 export { IndicadorAtrasado, ATRASO_PADRAO_MS, MINIMO_VISIVEL_PADRAO_MS } from "./IndicadorAtrasado";

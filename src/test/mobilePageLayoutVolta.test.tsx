@@ -1,12 +1,12 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, act, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { MobilePageLayout } from "@/components/mobile/MobilePageLayout";
 
 vi.mock("@/hooks/use-mobile", () => ({ useIsMobile: () => true }));
 
 vi.mock("@/hooks/useHaptics", () => ({
-  useHapticFeedback: () => ({ trigger: vi.fn() }),
+  useHapticFeedback: () => ({ trigger: vi.fn(), buttonPress: vi.fn() }),
 }));
 
 function Tela({ nome }: { nome: string }) {
@@ -51,15 +51,17 @@ describe("MobilePageLayout - Voltar respeita a origem", () => {
     vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   });
 
-  it("volta para a tela anterior (Perfil), nao para o Dashboard", () => {
+  it("volta para a tela anterior (Perfil), nao para o Dashboard", async () => {
     montar(["/profile", "/checkins"]);
-    fireEvent.click(screen.getByRole("button", { name: /voltar/i }));
-    expect(screen.getByTestId("rota")).toHaveTextContent("perfil:/profile");
+    const voltar = screen.getByRole("link", { name: /voltar/i });
+    act(() => { voltar.click(); });
+    await waitFor(() => expect(screen.getByTestId("rota")).toHaveTextContent("perfil:/profile"));
   });
 
   it("sem historico interno cai no backPath", () => {
     montar(["/checkins"]);
-    fireEvent.click(screen.getByRole("button", { name: /voltar/i }));
+    const voltar = screen.getByRole("link", { name: /voltar/i });
+    act(() => { voltar.click(); });
     expect(screen.getByTestId("rota")).toHaveTextContent("dashboard:/");
   });
 });

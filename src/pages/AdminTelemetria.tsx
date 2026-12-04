@@ -16,7 +16,6 @@ import { toast } from "sonner";
 import { PageShell } from "@/components/navigation";
  import { ProtectedRoute } from "@/components/rbac/ProtectedRoute";
 import { PageWrapper } from "@/components/PageWrapper";
-import { DesktopBackButton } from "@/components/navigation";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import jsPDF from "jspdf";

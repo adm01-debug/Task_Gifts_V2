@@ -3,7 +3,6 @@
 import { useLocation } from "react-router-dom";
 import { GlobalBreadcrumbs } from "./GlobalBreadcrumbs";
 import { CopiarLink } from "./CopiarLink";
-import { DesktopBackButton } from "./DesktopBackButton";
 import { BackLink } from "./BackLink";
 import { MobileHeader } from "../MobileHeader";
 import { cn } from "@/lib/utils";
@@ -80,7 +79,9 @@ export const PageShell = memo(function PageShell({
    const content = (
      <div className={cn("min-h-screen", className)}>
        
-       {isMobile && !hideHeader && <MobileHeader title={title} backFallback={backPath || backFallback} onBack={onBack} />}
+       {isMobile && !hideHeader && (
+        <MobileHeader title={title} backFallback={backPath || backFallback} onBack={onBack} />
+      )}
  
          {!hideHeader && (
           <header className={cn(
@@ -94,7 +95,7 @@ export const PageShell = memo(function PageShell({
               <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
                 <div className="flex items-center gap-4">
                   {!isMobile && !hideBackButton && (
-                    <DesktopBackButton fallbackPath={backPath || backFallback} onBack={onBack} />
+                    <BackLink to={backPath || backFallback} compacto onBack={onBack} />
                   )}
                   <div className="flex flex-col">
                     {!isMobile && !hideBreadcrumbs && <GlobalBreadcrumbs className="mb-3 opacity-70" />}
