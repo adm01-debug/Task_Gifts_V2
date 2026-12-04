@@ -1,5 +1,5 @@
 import { useState, useCallback, memo } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   Bell, 
@@ -183,6 +183,7 @@ NotificationItem.displayName = "NotificationItem";
 export const NotificationCenter = () => {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
   const { notifications, unreadCount, isLoading, realtimeEnabled } = useNotifications();
   const markAsRead = useMarkAsRead();
   const markAllAsRead = useMarkAllAsRead();
@@ -210,14 +211,22 @@ export const NotificationCenter = () => {
       const data = (notification.data ?? {}) as Record<string, unknown>;
       const url = resolveNotificationUrl(notification.type, data);
       if (!url) return;
-      if (!notification.read) markAsRead.mutate(notification.id);
       setOpen(false);
       // resolveNotificationUrl so' devolve caminho interno (URL absoluta do
       // proprio app ja volta convertida), entao nao existe mais o ramo que
       // abria qualquer http(s) de `data.url` em aba nova.
-      navigate(url);
+      //
+      // `backTo` guarda a tela de onde o sino foi aberto: o Voltar da pagina
+      // de destino (e o BackLink) devolve a pessoa ali, com a busca e a aba
+      // que ela estava usando, em vez de mandar para o Dashboard.
+      const origem = `${location.pathname}${location.search}`;
+      const mesmaTela = url.split("?")[0] === location.pathname;
+      navigate(url, mesmaTela ? { replace: true, state: { backTo: origem } } : { state: { backTo: origem } });
+      // So' depois de navegar: antes, uma notificacao de tela inexistente saia
+      // como lida sem a pessoa ter visto nada.
+      if (!notification.read) markAsRead.mutate(notification.id);
     },
-    [markAsRead, navigate],
+    [markAsRead, navigate, location.pathname, location.search],
   );
 
   return (
