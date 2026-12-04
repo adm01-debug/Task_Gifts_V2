@@ -1,15 +1,18 @@
+import { useMemo } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { useSmartBack } from "@/hooks/useNavigationHelpers";
 import { motion } from "framer-motion";
 import { Home, ArrowLeft, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SEOHead } from "@/components/SEOHead";
+import { rotaSemelhante } from "@/lib/rotaSemelhante";
 
 const NotFound = () => {
   const location = useLocation();
   // window.history.back() não faz nada quando o 404 é a primeira página da aba
   // (link compartilhado, push, atalho) e, quando faz, pode sair do app.
-  const { goBack } = useSmartBack("/");
+  const { goBack, canGoBack } = useSmartBack("/");
+  const sugestao = useMemo(() => rotaSemelhante(location.pathname), [location.pathname]);
 
   // Log 404 only in development
   if (import.meta.env.DEV) {
@@ -60,6 +63,28 @@ const NotFound = () => {
           A página que você está procurando não existe ou foi movida.
         </motion.p>
 
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.45 }}
+          className="font-mono text-xs text-muted-foreground/80 break-all mb-4"
+        >
+          {location.pathname}
+        </motion.p>
+
+        {sugestao && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.48 }}
+            className="mb-6"
+          >
+            <Button asChild variant="secondary" size="sm" className="gap-2">
+              <Link to={sugestao.path}>Voc? quis dizer {sugestao.label}?</Link>
+            </Button>
+          </motion.div>
+        )}
+
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -72,14 +97,16 @@ const NotFound = () => {
               Ir para o Dashboard
             </Link>
           </Button>
-          <Button
-            variant="outline"
-            className="gap-2"
-            onClick={goBack}
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Voltar
-          </Button>
+          {canGoBack && (
+            <Button
+              variant="outline"
+              className="gap-2"
+              onClick={goBack}
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Voltar
+            </Button>
+          )}
         </motion.div>
       </motion.div>
     </div>
