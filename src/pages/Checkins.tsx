@@ -142,7 +142,7 @@ export default function Checkins() {
 
       {/* Detail Dialog */}
       <Dialog open={!!selectedCheckin} onOpenChange={() => setSelectedCheckin(null)}>
-        <DialogContent className="sm:max-w-[600px] max-h-[80vh] overflow-y-auto">
+        <DialogContent className="sm:max-w-[600px] overflow-y-auto">
           <DialogHeader><DialogTitle>Detalhes do Check-in</DialogTitle></DialogHeader>
           {selectedCheckin && (
             <div className="space-y-6">
@@ -169,7 +169,7 @@ export default function Checkins() {
       </Dialog>
 
       <Dialog open={isPreparationDialogOpen} onOpenChange={(open) => { setIsPreparationDialogOpen(open); if (!open) clearPreparation(); }}>
-        <DialogContent className="sm:max-w-[700px] max-h-[90vh] overflow-y-auto">
+        <DialogContent className="sm:max-w-[700px] overflow-y-auto">
           <DialogHeader><DialogTitle className="flex items-center gap-2"><Brain className="h-5 w-5 text-primary" />Preparação Inteligente para 1:1</DialogTitle></DialogHeader>
           <OneOnOnePreparationPanel preparation={preparation} isLoading={isPreparationLoading} />
         </DialogContent>

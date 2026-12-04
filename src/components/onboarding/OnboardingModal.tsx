@@ -122,7 +122,7 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-lg max-h-[85vh] overflow-hidden p-0">
+      <DialogContent className="max-w-lg p-0">
         <AnimatePresence mode="wait">
           {currentView === "tutorial" ? (
             <motion.div

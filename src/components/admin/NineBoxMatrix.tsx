@@ -154,7 +154,7 @@ export function NineBoxMatrix() {
       </Card>
 
       <Dialog open={selectedBox !== null} onOpenChange={() => setSelectedBox(null)}>
-        <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+        <DialogContent className="max-w-2xl overflow-y-auto">
           {selectedBox && <BoxDetailView box={selectedBox} evaluations={evaluationsByBox[selectedBox] || []} profiles={profiles || []} />}
         </DialogContent>
       </Dialog>

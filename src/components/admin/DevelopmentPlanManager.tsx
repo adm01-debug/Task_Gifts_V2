@@ -160,7 +160,7 @@ export function DevelopmentPlanManager() {
       </Card>
 
       <Dialog open={selectedPlan !== null} onOpenChange={() => setSelectedPlan(null)}>
-        <DialogContent className="max-w-3xl max-h-[80vh] overflow-y-auto">
+        <DialogContent className="max-w-3xl overflow-y-auto">
           {selectedPlan && <PlanDetailView planId={selectedPlan} profiles={profiles || []} />}
         </DialogContent>
       </Dialog>

@@ -1,6 +1,7 @@
 import * as React from "react";
 
-const MOBILE_BREAKPOINT = 768;
+/** Um valor só para o produto inteiro (o dialog vira folha inferior abaixo dele). */
+export const MOBILE_BREAKPOINT = 768;
 
 /**
  * useIsMobile - Detects if viewport is mobile size

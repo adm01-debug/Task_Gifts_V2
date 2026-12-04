@@ -3,7 +3,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Heart, Send, Users, Sparkles, X, Search, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+  ResponsiveDialog,
+  ResponsiveDialogContent,
+  ResponsiveDialogHeader,
+  ResponsiveDialogTitle,
+  ResponsiveDialogTrigger,
+} from "@/components/ui/responsive-dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useKudosBadges, useRecentKudos, useGiveKudos } from "@/hooks/useKudos";
 import { useProfiles } from "@/hooks/useProfiles";
@@ -130,10 +136,15 @@ const PeerRecognitionComponent = () => {
           <Heart className="h-4 w-4 text-pink-500" />
           <CardTitle className="text-sm">Kudos</CardTitle>
         </div>
-        <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-           <DialogTrigger asChild><Button size="icon-xs" variant="ghost" className="h-7 w-auto px-2 text-[10px]">Dar Kudos</Button></DialogTrigger>
-          <DialogContent><GiveKudosForm onSuccess={() => setDialogOpen(false)} /></DialogContent>
-        </Dialog>
+        <ResponsiveDialog open={dialogOpen} onOpenChange={setDialogOpen}>
+          <ResponsiveDialogTrigger asChild><Button size="icon-xs" variant="ghost" className="h-7 w-auto px-2 text-[10px]">Dar Kudos</Button></ResponsiveDialogTrigger>
+          <ResponsiveDialogContent>
+            <ResponsiveDialogHeader>
+              <ResponsiveDialogTitle>Dar Kudos</ResponsiveDialogTitle>
+            </ResponsiveDialogHeader>
+            <GiveKudosForm onSuccess={() => setDialogOpen(false)} />
+          </ResponsiveDialogContent>
+        </ResponsiveDialog>
       </CardHeader>
       <CardContent className="p-0 flex-1 overflow-y-auto max-h-[300px]">
         {recentKudos.length === 0 ? <EmptyState icon={Users} title="Sem kudos" compact /> : (

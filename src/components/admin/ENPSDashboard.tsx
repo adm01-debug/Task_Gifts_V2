@@ -216,7 +216,7 @@ export function ENPSDashboard() {
       </Tabs>
 
       <Dialog open={selectedSurvey !== null} onOpenChange={() => setSelectedSurvey(null)}>
-        <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+        <DialogContent className="max-w-2xl overflow-y-auto">
           {selectedSurvey && <SurveyDetailView surveyId={selectedSurvey} />}
         </DialogContent>
       </Dialog>

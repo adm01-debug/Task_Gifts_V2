@@ -352,7 +352,7 @@ export default function Shop() {
          </div>
        </div>
         <Dialog open={!!selectedReward || !!recibo} onOpenChange={() => { if (recibo) fecharRecibo(); else setSelectedReward(null); }}>
-          <DialogContent className="max-w-md bg-[#0d0e14] border-white/10 p-0 overflow-hidden rounded-[2rem] shadow-[0_0_50px_rgba(0,0,0,0.8)]">
+          <DialogContent className="max-w-md bg-[#0d0e14] border-white/10 p-0 rounded-[2rem] shadow-[0_0_50px_rgba(0,0,0,0.8)]">
             <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent pointer-events-none" />
             
             {recibo ? (
