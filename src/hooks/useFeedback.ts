@@ -1,11 +1,25 @@
 import { useCallback } from "react";
+import { useSoundSettings } from "@/contexts/SoundSettingsContext";
+
+/** `sound_settings` do perfil (ligado/desligado + volume). Fora do provider, vale ligado. */
+const useAjusteDeSom = (): { enabled: boolean; volume: number } => {
+  try {
+    return useSoundSettings().settings;
+  } catch {
+    // Telas isoladas (toasts, testes, erro fora dos Providers) não têm o contexto.
+    return { enabled: true, volume: 0.7 };
+  }
+};
 
 export const useSoundFeedback = () => {
+  const { enabled, volume } = useAjusteDeSom();
   const playSound = useCallback((type: "success" | "click" | "error" | "achievement") => {
     // In a real app, these would be small encoded audio files or URL references
     // For now, we use the Web Audio API to synthesize feedback sounds
     type WebkitWindow = Window & { webkitAudioContext?: typeof AudioContext };
     const w = window as WebkitWindow;
+    // Respeita "Sons" desligado no perfil (WCAG 1.4.2: quem desligou não ouve nada).
+    if (!enabled || volume <= 0) return;
     if (typeof window !== "undefined" && (window.AudioContext || w.webkitAudioContext)) {
       try {
         const AudioContextClass = window.AudioContext || w.webkitAudioContext!;
@@ -23,7 +37,7 @@ export const useSoundFeedback = () => {
             osc.type = "sine";
             osc.frequency.setValueAtTime(800, now);
             osc.frequency.exponentialRampToValueAtTime(100, now + 0.1);
-            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.setValueAtTime(0.1 * volume, now);
             gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
             osc.start(now);
             osc.stop(now + 0.1);
@@ -32,7 +46,7 @@ export const useSoundFeedback = () => {
             osc.type = "sine";
             osc.frequency.setValueAtTime(400, now);
             osc.frequency.exponentialRampToValueAtTime(800, now + 0.2);
-            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.setValueAtTime(0.1 * volume, now);
             gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
             osc.start(now);
             osc.stop(now + 0.2);
@@ -41,7 +55,7 @@ export const useSoundFeedback = () => {
             osc.type = "square";
             osc.frequency.setValueAtTime(150, now);
             osc.frequency.setValueAtTime(100, now + 0.1);
-            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.setValueAtTime(0.1 * volume, now);
             gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
             osc.start(now);
             osc.stop(now + 0.2);
@@ -54,7 +68,7 @@ export const useSoundFeedback = () => {
               o.connect(g);
               g.connect(ctx.destination);
               o.frequency.setValueAtTime(freq, now + i * 0.1);
-              g.gain.setValueAtTime(0.05, now + i * 0.1);
+              g.gain.setValueAtTime(0.05 * volume, now + i * 0.1);
               g.gain.exponentialRampToValueAtTime(0.01, now + i * 0.1 + 0.2);
               o.start(now + i * 0.1);
               o.stop(now + i * 0.1 + 0.2);
@@ -65,7 +79,7 @@ export const useSoundFeedback = () => {
         // Silent fail if AudioContext is blocked
       }
     }
-  }, []);
+  }, [enabled, volume]);
 
   return { playSound };
 };

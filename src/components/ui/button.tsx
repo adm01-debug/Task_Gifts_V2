@@ -93,34 +93,45 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       if (!loading) setTravado(false);
     }, [loading]);
     
+    /**
+     * O clique ainda não é resultado: a API pode recusar (saldo insuficiente,
+     * ação bloqueada). Háptico leve e som só com `haptic`/`sound` explícitos —
+     * nunca por variante, senão "Excluir" já soa erro antes de a ação dar certo
+     * (etapas 56 e 74). O sucesso vai no onSuccess de quem sabe que deu certo.
+     */
+    const reagirAoClique = () => {
+      const estilo: HapticStyle = haptic && haptic !== "none" ? haptic : size === "xl" ? "medium" : "light";
+      triggerHaptic(estilo);
+      if (sound) playSound(sound);
+    };
+
     if (asChild) {
       // Slot repassa as props ao filho unico; sem `children` aqui o conteudo do
       // link (ex.: <Button asChild><Link>Ir para o Dashboard</Link></Button>) sumia.
-      return <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props}>{children}</Comp>;
+      // O haptico é o mesmo do botão normal e o onClick do filho continua rodando.
+      const aoClicarFilho = (e: React.MouseEvent<HTMLButtonElement>) => {
+        reagirAoClique();
+        if (disabled) {
+          e.preventDefault();
+          return;
+        }
+        onClick?.(e);
+      };
+      return (
+        <Comp
+          className={cn(buttonVariants({ variant, size, className }))}
+          ref={ref}
+          aria-disabled={disabled || undefined}
+          {...props}
+          onClick={aoClicarFilho}
+        >
+          {children}
+        </Comp>
+      );
     }
     
     const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-      // Priority haptic
-      if (haptic && haptic !== "none") {
-        triggerHaptic(haptic);
-      } else {
-        // O clique ainda não é resultado: a resposta da API pode ser um erro
-        // (saldo insuficiente, ação bloqueada). Por isso o padrão é neutro e o
-        // som/háptico de sucesso vai no onSuccess de quem sabe que deu certo
-        // (etapa 56).
-        if (size === "xl") triggerHaptic("medium");
-        else triggerHaptic("light");
-      }
-
-      // Sound feedback: `sound` explícito continua valendo (quem declara
-      // conhece o resultado); o padrão é só o clique, nunca "success".
-      if (sound) {
-        playSound(sound);
-      } else if (variant === "destructive" || variant === "warning") {
-        playSound("error");
-      } else {
-        playSound("click");
-      }
+      reagirAoClique();
 
       if (loading || travado) {
         // Dois cliques no mesmo quadro nao disparam duas mutacoes: o travamento
