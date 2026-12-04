@@ -377,7 +377,7 @@ export default function Shop() {
            </Tabs>
          </div>
        </div>
-        <Dialog open={!!selectedReward} onOpenChange={(aberto) => { if (!aberto && travadoPeloEnvio) return; if (!aberto) setSelectedReward(null); }}>
+        <Dialog open={!!selectedReward || !!recibo} onOpenChange={(aberto) => { if (!aberto && travadoPeloEnvio) return; if (!aberto) { if (recibo) fecharRecibo(); else setSelectedReward(null); } }}>
           <DialogContent
             aria-busy={purchaseMutation.isPending}
             showClose={!travadoPeloEnvio}
