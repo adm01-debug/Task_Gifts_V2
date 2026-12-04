@@ -173,6 +173,7 @@
    "src/lib/notificationTypePrefs.ts"
   ],
   "src/components/CelebrationsBanner.tsx": [
+   "src/components/ui/close-button.tsx",
    "src/hooks/useCelebrations.ts"
   ],
   "src/components/CertificationsPanel.tsx": [
@@ -314,6 +315,7 @@
    "src/services/loggingService.ts"
   ],
   "src/components/GlobalMessageProvider.tsx": [
+   "src/components/ui/close-button.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/GlobalSearch.tsx": [
@@ -401,6 +403,7 @@
    "src/components/AICoachDialog.tsx",
    "src/components/GlobalSearch.tsx",
    "src/components/ThemeToggle.tsx",
+   "src/components/ui/close-button.tsx",
    "src/components/ui/drawer.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useProfiles.ts",
@@ -473,6 +476,7 @@
   ],
   "src/components/PWAInstallPrompt.tsx": [
    "src/components/ui/button.tsx",
+   "src/components/ui/close-button.tsx",
    "src/hooks/usePWAInstall.ts"
   ],
   "src/components/PageWrapper.tsx": [
@@ -1093,7 +1097,8 @@
   "src/components/admin/departments/DepartmentMembersList.tsx": [
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx"
+   "src/components/ui/button.tsx",
+   "src/components/ui/close-button.tsx"
   ],
   "src/components/admin/enps/ENPSSubComponents.tsx": [
    "src/components/ui/badge.tsx",
@@ -1728,12 +1733,14 @@
   "src/components/copilot/CopilotAlertCard.tsx": [
    "src/components/ui/avatar.tsx",
    "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx"
+   "src/components/ui/card.tsx",
+   "src/components/ui/close-button.tsx"
   ],
   "src/components/copilot/CopilotAlertSection.tsx": [
    "src/components/ui/avatar.tsx",
    "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx"
+   "src/components/ui/card.tsx",
+   "src/components/ui/close-button.tsx"
   ],
   "src/components/copilot/CopilotSuggestions.tsx": [
    "src/components/ui/badge.tsx",
@@ -2381,6 +2388,7 @@
    "src/components/onboarding/OnboardingModal.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/close-button.tsx",
    "src/components/ui/progress.tsx",
    "src/hooks/useOnboarding.ts",
    "src/services/onboardingService.ts"
@@ -2394,6 +2402,7 @@
   ],
   "src/components/onboarding/TourSpotlight.tsx": [
    "src/components/ui/button.tsx",
+   "src/components/ui/close-button.tsx",
    "src/contexts/OnboardingTourContext.tsx",
    "src/lib/utils.ts"
   ],
@@ -2796,6 +2805,7 @@
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/close-button.tsx",
    "src/components/ui/command.tsx",
    "src/hooks/useFuseSearch.ts",
    "src/lib/utils.ts"
@@ -3220,6 +3230,9 @@
   "src/components/ui/checkbox.tsx": [
    "src/lib/utils.ts"
   ],
+  "src/components/ui/close-button.tsx": [
+   "src/lib/utils.ts"
+  ],
   "src/components/ui/command-trigger.tsx": [
    "src/lib/utils.ts"
   ],
@@ -3243,6 +3256,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/dialog.tsx": [
+   "src/components/ui/close-button.tsx",
    "src/hooks/useOverlayHistory.ts",
    "src/lib/utils.ts"
   ],
@@ -3342,6 +3356,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/sheet.tsx": [
+   "src/components/ui/close-button.tsx",
    "src/hooks/useOverlayHistory.ts",
    "src/lib/utils.ts"
   ],
@@ -3394,6 +3409,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/toast.tsx": [
+   "src/components/ui/close-button.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/toaster.tsx": [

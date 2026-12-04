@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 546,
+ "total": 547,
  "orfaos": 20,
  "nomes_duplicados": {
   "CopilotAlert": [
@@ -335,7 +335,7 @@
     "DemographicAttributesManager"
    ],
    "export_default": "DemographicAttributesManager",
-   "linhas": 592,
+   "linhas": 591,
    "dominio": "components/admin",
    "hooks_locais": [
     "useCreateDemographicAttribute",
@@ -389,7 +389,7 @@
     "DepartmentMembersList"
    ],
    "export_default": null,
-   "linhas": 119,
+   "linhas": 113,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -2147,7 +2147,7 @@
     "CelebrationsBanner"
    ],
    "export_default": null,
-   "linhas": 115,
+   "linhas": 109,
    "dominio": "components",
    "hooks_locais": [
     "useCelebrations"
@@ -2392,7 +2392,7 @@
     "CopilotAlertCard"
    ],
    "export_default": null,
-   "linhas": 116,
+   "linhas": 113,
    "dominio": "components/copilot",
    "hooks_locais": [],
    "tabelas": [],
@@ -2408,7 +2408,7 @@
     "UrgentAlertCard"
    ],
    "export_default": null,
-   "linhas": 152,
+   "linhas": 146,
    "dominio": "components/copilot",
    "hooks_locais": [],
    "tabelas": [],
@@ -3205,7 +3205,7 @@
     "MessageType"
    ],
    "export_default": null,
-   "linhas": 109,
+   "linhas": 105,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],
@@ -3933,7 +3933,7 @@
     "MobileDrawer"
    ],
    "export_default": null,
-   "linhas": 304,
+   "linhas": 300,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -4300,7 +4300,7 @@
     "OnboardingWidget"
    ],
    "export_default": null,
-   "linhas": 107,
+   "linhas": 99,
    "dominio": "components/onboarding",
    "hooks_locais": [
     "useOnboardingProgress",
@@ -4333,7 +4333,7 @@
     "TourSpotlight"
    ],
    "export_default": null,
-   "linhas": 320,
+   "linhas": 314,
    "dominio": "components/onboarding",
    "hooks_locais": [
     "useOnboardingTour"
@@ -4905,7 +4905,7 @@
     "PWAInstallPrompt"
    ],
    "export_default": null,
-   "linhas": 295,
+   "linhas": 286,
    "dominio": "components",
    "hooks_locais": [
     "usePWAInstall"
@@ -5329,7 +5329,7 @@
     "SearchResultsList"
    ],
    "export_default": null,
-   "linhas": 205,
+   "linhas": 206,
    "dominio": "components/search",
    "hooks_locais": [],
    "tabelas": [],
@@ -6408,6 +6408,21 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/ui/close-button.tsx",
+   "exports": [
+    "CloseButton",
+    "CloseButtonProps"
+   ],
+   "export_default": null,
+   "linhas": 41,
+   "dominio": "components/ui",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 13,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/ui/command-trigger.tsx",
    "exports": [
     "CommandTrigger",
@@ -6517,7 +6532,7 @@
     "DialogTrigger"
    ],
    "export_default": null,
-   "linhas": 118,
+   "linhas": 117,
    "dominio": "components/ui",
    "hooks_locais": [
     "useOverlayHistory"
@@ -7024,7 +7039,7 @@
     "SheetTrigger"
    ],
    "export_default": null,
-   "linhas": 131,
+   "linhas": 130,
    "dominio": "components/ui",
    "hooks_locais": [
     "useOverlayHistory"
@@ -7274,7 +7289,7 @@
     "ToastViewport"
    ],
    "export_default": null,
-   "linhas": 112,
+   "linhas": 104,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],

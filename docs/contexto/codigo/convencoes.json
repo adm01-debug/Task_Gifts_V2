@@ -7,7 +7,7 @@
    "src/pages (1)"
   ],
   "componentes": [
-   "src/components (450)",
+   "src/components (451)",
    "src/pages (87)",
    "src/contexts (6)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (546)"
+  ".tsx (547)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(ui): botao de fechar unico, com alvo de 44px e nome em portugues (etapa 73) (#389)",
    "fix: tela nova sempre abre no topo (rolagem da visita anterior descartada) (#387)",
    "feat(metas): desfazer exclusao de template de meta (etapa 71) (#386)",
    "feat: indicadores de carga so aparecem depois de 150 ms (#385)",
-   "feat: sistema unico de avisos (Sonner) acima da barra inferior (#383)",
-   "feat: tabela nao some ao trocar filtro; dados anteriores ficam visiveis (etapa 66) (#382)"
+   "feat: sistema unico de avisos (Sonner) acima da barra inferior (#383)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

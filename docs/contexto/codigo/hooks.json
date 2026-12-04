@@ -145,7 +145,7 @@
    "hooks_exportados": [
     "useGlobalMessage"
    ],
-   "linhas": 109,
+   "linhas": 105,
    "dominio": "components",
    "tabelas": [],
    "rpcs": [],

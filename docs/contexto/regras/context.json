@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d851448fd131d7560fd5f0c28cf737900ee1e0dc",
+  "sha": "9274019097f3cf49a19b9ed7ea1c8b97bad8e7e7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 13:59 UTC",
-  "files_total": 1803,
-  "code_files": 1685,
-  "code_lines": 300413
+  "generated_at": "2026-12-04 14:38 UTC",
+  "files_total": 1804,
+  "code_files": 1686,
+  "code_lines": 300392
  },
  "version": "1.3.2",
- "facts_hash": "ebc16d254a031feb",
+ "facts_hash": "fc0a463f5c7d3847",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,7 +201,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 661,
+   ".tsx": 662,
    ".ts": 650,
    ".sql": 340,
    ".mjs": 25,
@@ -48646,7 +48646,7 @@
      "add_coins",
      "add_xp"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -48678,7 +48678,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "",
@@ -48781,7 +48781,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 199
+    "deps_count": 200
    },
    {
     "path": "",
@@ -48796,7 +48796,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 73
+    "deps_count": 74
    },
    {
     "path": "",
@@ -48814,7 +48814,7 @@
     "rpc_transitive": [
      "increment_announcement_views"
     ],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -48833,7 +48833,7 @@
      "rotate_external_api_secret",
      "set_external_api_key_active"
     ],
-    "deps_count": 65
+    "deps_count": 66
    },
    {
     "path": "",
@@ -48874,7 +48874,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -48913,7 +48913,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 84
+    "deps_count": 85
    },
    {
     "path": "",
@@ -48952,7 +48952,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 86
+    "deps_count": 87
    },
    {
     "path": "",
@@ -48972,7 +48972,7 @@
      "reset_login_attempts",
      "user_has_passkeys"
     ],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "",
@@ -49017,7 +49017,7 @@
      "get_or_create_bingo_card",
      "sync_bingo_card"
     ],
-    "deps_count": 67
+    "deps_count": 68
    },
    {
     "path": "",
@@ -49076,7 +49076,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 80
+    "deps_count": 81
    },
    {
     "path": "",
@@ -49101,7 +49101,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 97
+    "deps_count": 98
    },
    {
     "path": "",
@@ -49122,7 +49122,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "",
@@ -49163,7 +49163,7 @@
      "revert_campaign_team_split",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 34
+    "deps_count": 35
    },
    {
     "path": "",
@@ -49224,7 +49224,7 @@
      "propose_card_trade",
      "respond_card_trade"
     ],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -49276,7 +49276,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 90
+    "deps_count": 91
    },
    {
     "path": "",
@@ -49309,7 +49309,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 88
+    "deps_count": 89
    },
    {
     "path": "",
@@ -49339,7 +49339,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 88
+    "deps_count": 89
    },
    {
     "path": "",
@@ -49369,7 +49369,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "",
@@ -49403,7 +49403,7 @@
      "get_engagement_pillar_scores",
      "submit_engagement_answer"
     ],
-    "deps_count": 76
+    "deps_count": 77
    },
    {
     "path": "",
@@ -49429,7 +49429,7 @@
      "grade_quiz_answer",
      "quiz_fifty_fifty"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -49449,7 +49449,7 @@
      "get_wager_leaderboard",
      "submit_daily_wager"
     ],
-    "deps_count": 70
+    "deps_count": 71
    },
    {
     "path": "",
@@ -49480,7 +49480,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "",
@@ -49506,7 +49506,7 @@
      "settle_department_war",
      "sync_department_war_headcount"
     ],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "",
@@ -49522,7 +49522,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 79
+    "deps_count": 80
    },
    {
     "path": "",
@@ -49546,7 +49546,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 70
+    "deps_count": 71
    },
    {
     "path": "",
@@ -49611,7 +49611,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -49623,7 +49623,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 25
    },
    {
     "path": "",
@@ -49639,7 +49639,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 73
+    "deps_count": 74
    },
    {
     "path": "",
@@ -49648,7 +49648,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 18
+    "deps_count": 19
    },
    {
     "path": "",
@@ -49704,7 +49704,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 228
+    "deps_count": 229
    },
    {
     "path": "",
@@ -49721,7 +49721,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 73
+    "deps_count": 74
    },
    {
     "path": "",
@@ -49767,7 +49767,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 97
+    "deps_count": 98
    },
    {
     "path": "",
@@ -49787,7 +49787,7 @@
      "finish_lightning_round",
      "start_lightning_round"
     ],
-    "deps_count": 67
+    "deps_count": 68
    },
    {
     "path": "",
@@ -49814,7 +49814,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 88
+    "deps_count": 89
    },
    {
     "path": "",
@@ -49841,7 +49841,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 86
+    "deps_count": 87
    },
    {
     "path": "",
@@ -49908,7 +49908,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 138
+    "deps_count": 139
    },
    {
     "path": "",
@@ -49930,7 +49930,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 71
+    "deps_count": 72
    },
    {
     "path": "",
@@ -49952,7 +49952,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 71
+    "deps_count": 72
    },
    {
     "path": "",
@@ -49983,7 +49983,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 84
+    "deps_count": 85
    },
    {
     "path": "",
@@ -50039,7 +50039,7 @@
      "set_opinion_status",
      "toggle_opinion_support"
     ],
-    "deps_count": 78
+    "deps_count": 79
    },
    {
     "path": "",
@@ -50072,7 +50072,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 81
+    "deps_count": 82
    },
    {
     "path": "",
@@ -50087,7 +50087,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "",
@@ -50118,7 +50118,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 100
+    "deps_count": 101
    },
    {
     "path": "",
@@ -50169,7 +50169,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 116
+    "deps_count": 117
    },
    {
     "path": "",
@@ -50212,7 +50212,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 125
+    "deps_count": 126
    },
    {
     "path": "",
@@ -50282,7 +50282,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 158
+    "deps_count": 159
    },
    {
     "path": "",
@@ -50335,7 +50335,7 @@
      "quiz_fifty_fifty",
      "verify_certificate"
     ],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -50355,7 +50355,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 78
+    "deps_count": 79
    },
    {
     "path": "",
@@ -50382,7 +50382,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "",
@@ -50455,7 +50455,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 100
+    "deps_count": 101
    },
    {
     "path": "",
@@ -50490,7 +50490,7 @@
      "recalc_campaign_progress",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 39
+    "deps_count": 40
    },
    {
     "path": "",
@@ -50509,7 +50509,7 @@
      "grant_scratch_card",
      "reveal_scratch_card"
     ],
-    "deps_count": 67
+    "deps_count": 68
    },
    {
     "path": "",
@@ -50539,7 +50539,7 @@
      "revoke_push_device",
      "user_has_passkeys"
     ],
-    "deps_count": 58
+    "deps_count": 59
    },
    {
     "path": "",
@@ -50565,7 +50565,7 @@
     "rpc_transitive": [
      "get_alert_heatmap_30d"
     ],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "",
@@ -50587,7 +50587,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 69
+    "deps_count": 70
    },
    {
     "path": "",
@@ -50611,7 +50611,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 79
+    "deps_count": 80
    },
    {
     "path": "",
@@ -50643,7 +50643,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 86
+    "deps_count": 87
    },
    {
     "path": "",
@@ -50677,7 +50677,7 @@
      "purchase_shop_reward",
      "review_purchase"
     ],
-    "deps_count": 87
+    "deps_count": 88
    },
    {
     "path": "",
@@ -50694,7 +50694,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "",
@@ -50730,7 +50730,7 @@
      "report_tournament_match",
      "start_tournament"
     ],
-    "deps_count": 69
+    "deps_count": 70
    },
    {
     "path": "",
@@ -50774,7 +50774,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "",
@@ -50801,7 +50801,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -50824,7 +50824,7 @@
      "promote_webhook_secret",
      "rotate_webhook_secret"
     ],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "",
@@ -50879,7 +50879,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 88
+    "deps_count": 89
    },
    {
     "path": "/eventos/:eventId",
@@ -50906,7 +50906,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 28
+    "deps_count": 29
    },
    {
     "path": "/quest-builder",
@@ -50945,7 +50945,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "/reset-password",
@@ -50957,7 +50957,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 25
    }
   ],
   "edge_functions": [
@@ -52855,7 +52855,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 490,
+  "components_count": 491,
   "hooks": [
    {
     "name": "useContacts",
@@ -55680,8 +55680,8 @@
   },
   {
    "module": "src/components",
-   "files": 485,
-   "lines": 82909,
+   "files": 486,
+   "lines": 82888,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -66580,6 +66580,10 @@
    {
     "file": "src/components/sidebar/menus.tsx",
     "text": "* Remove itens (e categorias que ficariam vazias) que o papel nao pode abrir. */"
+   },
+   {
+    "file": "src/components/ui/close-button.tsx",
+    "text": "visível. Por padrão é apenas o ícone dentro de um `button`; use `asChild`"
    },
    {
     "file": "src/components/wager/WagerIntegrityCard.tsx",
@@ -134878,7 +134882,7 @@
   },
   "src/components/CelebrationsBanner.tsx": {
    "path": "src/components/CelebrationsBanner.tsx",
-   "lines": 115,
+   "lines": 109,
    "exports": [
     "function CelebrationsBanner"
    ],
@@ -135104,7 +135108,7 @@
   },
   "src/components/GlobalMessageProvider.tsx": {
    "path": "src/components/GlobalMessageProvider.tsx",
-   "lines": 109,
+   "lines": 105,
    "exports": [
     "type MessageType",
     "function GlobalMessageProvider",
@@ -135401,7 +135405,7 @@
   },
   "src/components/MobileDrawer.tsx": {
    "path": "src/components/MobileDrawer.tsx",
-   "lines": 304,
+   "lines": 300,
    "exports": [
     "const MobileDrawer"
    ],
@@ -135566,7 +135570,7 @@
   },
   "src/components/PWAInstallPrompt.tsx": {
    "path": "src/components/PWAInstallPrompt.tsx",
-   "lines": 295,
+   "lines": 286,
    "exports": [
     "function PWAInstallPrompt"
    ],
@@ -136352,7 +136356,7 @@
   },
   "src/components/admin/DemographicAttributesManager.tsx": {
    "path": "src/components/admin/DemographicAttributesManager.tsx",
-   "lines": 592,
+   "lines": 591,
    "exports": [
     "function DemographicAttributesManager"
    ],
@@ -136781,7 +136785,7 @@
   },
   "src/components/admin/departments/DepartmentMembersList.tsx": {
    "path": "src/components/admin/departments/DepartmentMembersList.tsx",
-   "lines": 119,
+   "lines": 113,
    "exports": [
     "function DepartmentMembersList"
    ]
@@ -138064,7 +138068,7 @@
   },
   "src/components/copilot/CopilotAlertCard.tsx": {
    "path": "src/components/copilot/CopilotAlertCard.tsx",
-   "lines": 116,
+   "lines": 113,
    "exports": [
     "interface CopilotAlert",
     "function getAlertStyle",
@@ -138121,7 +138125,7 @@
   },
   "src/components/copilot/CopilotAlertSection.tsx": {
    "path": "src/components/copilot/CopilotAlertSection.tsx",
-   "lines": 152,
+   "lines": 146,
    "exports": [
     "interface CopilotAlert",
     "function getAlertStyle",
@@ -139747,7 +139751,7 @@
   },
   "src/components/onboarding/OnboardingWidget.tsx": {
    "path": "src/components/onboarding/OnboardingWidget.tsx",
-   "lines": 107,
+   "lines": 99,
    "exports": [
     "function OnboardingWidget"
    ]
@@ -139764,7 +139768,7 @@
   },
   "src/components/onboarding/TourSpotlight.tsx": {
    "path": "src/components/onboarding/TourSpotlight.tsx",
-   "lines": 320,
+   "lines": 314,
    "exports": [
     "const TourSpotlight"
    ],
@@ -140459,7 +140463,7 @@
   },
   "src/components/search/SearchResultsList.tsx": {
    "path": "src/components/search/SearchResultsList.tsx",
-   "lines": 205,
+   "lines": 206,
    "exports": [
     "function SearchResultsList"
    ],
@@ -141515,6 +141519,17 @@
    "path": "src/components/ui/checkbox.tsx",
    "lines": 27
   },
+  "src/components/ui/close-button.tsx": {
+   "path": "src/components/ui/close-button.tsx",
+   "lines": 41,
+   "exports": [
+    "interface CloseButtonProps",
+    "const CloseButton"
+   ],
+   "rule_comments": [
+    "visível. Por padrão é apenas o ícone dentro de um `button`; use `asChild`"
+   ]
+  },
   "src/components/ui/collapsible.tsx": {
    "path": "src/components/ui/collapsible.tsx",
    "lines": 10
@@ -141578,7 +141593,7 @@
   },
   "src/components/ui/dialog.tsx": {
    "path": "src/components/ui/dialog.tsx",
-   "lines": 118
+   "lines": 117
   },
   "src/components/ui/drawer.tsx": {
    "path": "src/components/ui/drawer.tsx",
@@ -141948,7 +141963,7 @@
   },
   "src/components/ui/sheet.tsx": {
    "path": "src/components/ui/sheet.tsx",
-   "lines": 131
+   "lines": 130
   },
   "src/components/ui/sidebar.tsx": {
    "path": "src/components/ui/sidebar.tsx",
@@ -142134,7 +142149,7 @@
   },
   "src/components/ui/toast.tsx": {
    "path": "src/components/ui/toast.tsx",
-   "lines": 112
+   "lines": 104
   },
   "src/components/ui/toaster.tsx": {
    "path": "src/components/ui/toaster.tsx",
@@ -172455,10 +172470,33 @@
   }
  },
  "git": {
-  "sha": "d851448fd131d7560fd5f0c28cf737900ee1e0dc",
+  "sha": "9274019097f3cf49a19b9ed7ea1c8b97bad8e7e7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "9274019",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(ui): botao de fechar unico, com alvo de 44px e nome em portugues (etapa 73) (#389)",
+    "files": [
+     "src/components/CelebrationsBanner.tsx",
+     "src/components/GlobalMessageProvider.tsx",
+     "src/components/MobileDrawer.tsx",
+     "src/components/PWAInstallPrompt.tsx",
+     "src/components/admin/DemographicAttributesManager.tsx",
+     "src/components/admin/departments/DepartmentMembersList.tsx",
+     "src/components/copilot/CopilotAlertCard.tsx",
+     "src/components/copilot/CopilotAlertSection.tsx",
+     "src/components/onboarding/OnboardingWidget.tsx",
+     "src/components/onboarding/TourSpotlight.tsx",
+     "src/components/search/SearchResultsList.tsx",
+     "src/components/ui/close-button.tsx",
+     "src/components/ui/dialog.tsx",
+     "src/components/ui/sheet.tsx",
+     "src/components/ui/toast.tsx"
+    ]
+   },
    {
     "sha": "d851448",
     "date": "2026-12-04",
@@ -172887,21 +172925,6 @@
      "src/test/questBuilderDescarte.test.tsx",
      "src/test/webhookNovaAssinaturaDescarte.test.tsx"
     ]
-   },
-   {
-    "sha": "70ee057",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat: Voltar fecha o modulo aberto antes de sair da trilha (etapa 39) (#357)",
-    "files": [
-     "src/components/MobileHeader.tsx",
-     "src/components/navigation/DesktopBackButton.tsx",
-     "src/components/navigation/MobileBackButton.tsx",
-     "src/components/navigation/PageShell.tsx",
-     "src/pages/TrailDetail.tsx",
-     "src/test/backLinkCelular.test.tsx",
-     "src/test/trailModuloNaUrl.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -172918,10 +172941,6 @@
     4
    ],
    [
-    "src/components/navigation/PageShell.tsx",
-    4
-   ],
-   [
     "src/test/cargaUnica.test.ts",
     3
    ],
@@ -172934,8 +172953,16 @@
     3
    ],
    [
+    "src/components/navigation/PageShell.tsx",
+    3
+   ],
+   [
     "src/lib/routes.ts",
     3
+   ],
+   [
+    "src/components/MobileDrawer.tsx",
+    2
    ],
    [
     "src/components/navigation/AppShellSkeleton.tsx",
@@ -172979,10 +173006,6 @@
    ],
    [
     "src/test/copiarLinkTela.test.tsx",
-    2
-   ],
-   [
-    "src/test/lojaItemNaUrl.test.tsx",
     2
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d851448fd131d7560fd5f0c28cf737900ee1e0dc",
+  "commit": "9274019097f3cf49a19b9ed7ea1c8b97bad8e7e7",
   "branch": "main",
-  "data_commit": "2026-12-04T10:53:57-03:00",
+  "data_commit": "2026-12-04T11:35:02-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "9274019",
+    "data": "2026-12-04",
+    "assunto": "feat(ui): botao de fechar unico, com alvo de 44px e nome em portugues (etapa 73) (#389)"
+   },
    {
     "sha": "d851448",
     "data": "2026-12-04",
@@ -126,18 +131,13 @@
     "sha": "728a721",
     "data": "2026-12-04",
     "assunto": "feat(busca): resultado leva ao usuario e a quest escolhidos (#363)"
-   },
-   {
-    "sha": "26b1c84",
-    "data": "2026-12-04",
-    "assunto": "feat(notificacoes): clique no sino abre o destino com a origem guardada (#362)"
    }
   ],
-  "arquivos_mudados_7d": 441,
+  "arquivos_mudados_7d": 452,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 88
+    "mudancas": 92
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 56
+    "mudancas": 58
    },
    {
     "pasta": "src/components/navigation",
@@ -314,15 +314,15 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1792,
-  "arquivos_codigo": 1339,
-  "linhas_codigo": 253499,
+  "arquivos_total": 1793,
+  "arquivos_codigo": 1340,
+  "linhas_codigo": 253478,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 65,
   "modulos": 74,
-  "componentes": 546,
+  "componentes": 547,
   "hooks": 165,
   "edge_functions": 22,
   "tabelas": 241,
@@ -395,8 +395,8 @@
    "linhas": 396
   },
   "src/components": {
-   "arquivos": 485,
-   "linhas": 82909
+   "arquivos": 486,
+   "linhas": 82888
   },
   "src/constants": {
    "arquivos": 1,
@@ -562,7 +562,7 @@
   },
   {
    "arquivo": "src/components/admin/DemographicAttributesManager.tsx",
-   "linhas": 592
+   "linhas": 591
   },
   {
    "arquivo": "src/pages/WagerQuestionAdminPage.tsx",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d851448fd1` · branch `main` · 2026-12-04 13:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9274019097` · branch `main` · 2026-12-04 14:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4134,6 +4134,7 @@ _nenhum item encontrado_
 | Mesma regra da barra inferior: trocar de area nao empilha historico. | `src/components/sidebar/SidebarNavGroup.tsx` |
 | * A pessoa tem o papel minimo que a rota declara no manifesto? */ | `src/components/sidebar/menus.tsx` |
 | * Remove itens (e categorias que ficariam vazias) que o papel nao pode abrir. */ | `src/components/sidebar/menus.tsx` |
+| visível. Por padrão é apenas o ícone dentro de um `button`; use `asChild` | `src/components/ui/close-button.tsx` |
 | Triagem: o filtro afeta apenas a exibição; a exportação segue completa | `src/components/wager/WagerIntegrityCard.tsx` |
 | * Persiste orçamento e participantes esperados (somente admin). */ | `src/components/wager/WagerMonthlyExposureCard.tsx` |
 | equipes são buscadas apenas das campanhas visíveis, evitando payload inútil. | `src/hooks/useCampaignTeamsDashboard.ts` |
@@ -4378,5 +4379,4 @@ _nenhum item encontrado_
 | Extract unique permission keys | `src/services/rbacService.ts` |
 | Milestone notifications (25/50/75%) — disparadas apenas na transição | `src/services/salesCampaignsService.ts` |
 | * A regra de negocio do `is_default` e' aplicada no banco pelo gatilho | `src/services/savedFiltersService.ts` |
-| o cliente apenas dispara e exibe o resultado já persistido. | `src/services/scratchCardService.ts` |
-| … +59 linhas — lista completa em `context.json` | |
+| … +60 linhas — lista completa em `context.json` | |
