@@ -26,7 +26,7 @@ vi.mock("@/hooks/useQuests", () => ({
   useUpdateQuest: () => ({ mutateAsync: vi.fn(), isPending: false }),
 }));
 
-vi.mock("@/hooks/use-toast", () => ({ toast: vi.fn() }));
+vi.mock("@/components/ui/sonner", () => ({ toast: vi.fn() }));
 
 /**
  * Data router de teste: o useBlocker da guarda so existe dentro de uma rota

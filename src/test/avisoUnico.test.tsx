@@ -59,9 +59,16 @@ describe("sistema unico de avisos (etapa 67)", () => {
     expect(consumidores).toEqual([]);
   });
 
+  it("a fachada hooks/use-toast nao existe mais (etapa 77)", () => {
+    expect(() => ler("src/hooks/use-toast.ts")).toThrow();
+    expect(() => ler("src/components/ui/use-toast.ts")).toThrow();
+    const restantes = todos(join(raiz, "src")).filter((f) => /use-toast/.test(readFileSync(f, "utf8")));
+    expect(restantes).toEqual([]);
+  });
+
   it("nenhum arquivo usa o hook useToast do Radix", () => {
     const restantes = todos(join(raiz, "src"))
-      .filter((f) => !f.endsWith("hooks/use-toast.ts"))
+      .filter((f) => !f.endsWith("hooks/use-toast.ts") && !f.endsWith("ui/sonner.tsx"))
       .filter((f) => /\buseToast\s*\(/.test(readFileSync(f, "utf8")));
     expect(restantes).toEqual([]);
   });
@@ -74,28 +81,38 @@ describe("sistema unico de avisos (etapa 67)", () => {
     expect(sonner).toContain("duration: 3000");
   });
 
-  describe("fachada use-toast", () => {
+  describe("fachada toast em ui/sonner", () => {
     beforeEach(() => {
       vi.resetModules();
       Object.values(sonnerModulo).forEach((f) => f.mockClear?.());
     });
 
     it("erro fica 6 s e sucesso 3 s", async () => {
-      const { toast } = await import("@/hooks/use-toast");
+      const { toast } = await import("@/components/ui/sonner");
       toast({ title: "Falhou", variant: "destructive" });
       expect(sonnerModulo.error).toHaveBeenCalledWith("Falhou", expect.objectContaining({ duration: 6000 }));
       toast({ title: "Salvo", variant: "default" });
       expect(sonnerModulo.fn).toHaveBeenCalledWith("Salvo", expect.any(Object));
     });
 
+    it("toast.success/error/info continuam disponiveis", async () => {
+      const { toast } = await import("@/components/ui/sonner");
+      toast.success("Salvo");
+      expect(sonnerModulo.success).toHaveBeenCalledWith("Salvo", undefined);
+      toast.error("Falhou", { description: "Tente de novo" });
+      expect(sonnerModulo.error).toHaveBeenCalledWith("Falhou", expect.objectContaining({ description: "Tente de novo" }));
+      toast.info("Aviso");
+      expect(sonnerModulo.info).toHaveBeenCalledWith("Aviso", undefined);
+    });
+
     it("title e description continuam aparecendo", async () => {
-      const { toast } = await import("@/hooks/use-toast");
+      const { toast } = await import("@/components/ui/sonner");
       toast({ title: "Titulo", description: "Detalhe" });
       expect(sonnerModulo.fn).toHaveBeenCalledWith("Titulo", expect.objectContaining({ description: "Detalhe" }));
     });
 
     it("action (desfazer) e repassada", async () => {
-      const { toast } = await import("@/hooks/use-toast");
+      const { toast } = await import("@/components/ui/sonner");
       const onClick = vi.fn();
       toast({ title: "Removido", action: { label: "Desfazer", onClick } });
       expect(sonnerModulo.fn).toHaveBeenCalledWith("Removido", expect.objectContaining({

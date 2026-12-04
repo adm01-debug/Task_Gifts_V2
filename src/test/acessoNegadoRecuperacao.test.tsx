@@ -14,7 +14,7 @@ import { useRBAC } from "@/hooks/useRBAC";
  */
 
 const toast = vi.hoisted(() => vi.fn());
-vi.mock("@/hooks/use-toast", () => ({ toast }));
+vi.mock("@/components/ui/sonner", () => ({ toast }));
 vi.mock("@/hooks/useAuth", () => ({ useAuth: vi.fn() }));
 vi.mock("@/hooks/useRBAC", () => ({ useRBAC: vi.fn() }));
 

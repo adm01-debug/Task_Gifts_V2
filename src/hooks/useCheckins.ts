@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { checkinsService, CheckinInsert } from "@/services/checkinsService";
-import { toast } from "@/hooks/use-toast";
+import { toast } from "@/components/ui/sonner";
 
 export function useCheckins() {
   const queryClient = useQueryClient();
