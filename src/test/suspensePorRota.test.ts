@@ -29,8 +29,8 @@ const CROMIA_GLOBAL = [
 
 /** O conteúdo entre <Suspense ...> e </Suspense>, sem comentários JSX. */
 function dentroDoSuspense(): string {
-  const abre = app.indexOf("<Suspense");
-  const fecha = app.indexOf("</Suspense>");
+  const fecha = app.lastIndexOf("</Suspense>");
+  const abre = app.lastIndexOf("<Suspense", fecha);
   expect(abre).toBeGreaterThan(-1);
   expect(fecha).toBeGreaterThan(abre);
   return app
@@ -39,12 +39,16 @@ function dentroDoSuspense(): string {
 }
 
 describe("Suspense por rota em src/App.tsx", () => {
-  it("há exatamente um Suspense no App", () => {
-    expect(app.match(/<Suspense/g)?.length).toBe(1);
+  it("há o Suspense da raiz e o de cada rota (etapa 60)", () => {
+    // Raiz: cobre só o que não está em PageTransition. Por rota: o fallback
+    // fica dentro da cromia, então a TopLoadingBar sobrevive à navegação.
+    expect(app.match(/<Suspense/g)?.length).toBe(2);
+    expect(app).toContain("<Suspense fallback={<FallbackDaRota />}>");
   });
 
-  it("as rotas estão dentro do Suspense", () => {
-    expect(dentroDoSuspense()).toContain("<AnimatedRoutes />");
+  it("as rotas estão dentro do Suspense da raiz", () => {
+    // O Suspense da raiz é o que envolve AnimatedRoutes (o outro é o da rota).
+    expect(app).toMatch(/<Suspense fallback=\{<AppShellSkeleton \/>\}>\s*<AnimatedRoutes \/>\s*<\/Suspense>/);
   });
 
   it("nenhum componente da cromia global está dentro do Suspense", () => {
