@@ -201,7 +201,9 @@ interface RewardCardProps {
               <div className="relative">
                 <Button
                   onClick={() => onPurchase(reward)}
-                  disabled={!canAfford || !inStock || isPurchasing}
+                  disabled={!canAfford || !inStock}
+                  loading={canAfford && inStock && isPurchasing}
+                  loadingText="Resgatando..."
                   aria-describedby={!inStock || bloqueadoSemSaldo || coinsLoading ? motivoId : undefined}
                   className={cn(
                     "w-full h-14 rounded-2xl font-black uppercase tracking-[0.2em] text-xs shadow-2xl transition-all duration-300 relative overflow-hidden",
@@ -214,7 +216,7 @@ interface RewardCardProps {
                 >
                    <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                    <span className="relative z-10 flex items-center justify-center gap-2">
-                     {!inStock ? "Esgotado" : coinsLoading ? "Verificando saldo" : canAfford && isPurchasing ? "Processando..." : "Resgatar"}
+                     {!inStock ? "Esgotado" : coinsLoading ? "Verificando saldo" : "Resgatar"}
                      {canAfford && inStock && <Zap className="w-3 h-3 fill-current" />}
                    </span>
                 </Button>
