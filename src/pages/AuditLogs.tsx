@@ -1,4 +1,5 @@
-import { useState, useMemo, useCallback } from "react";
+import { useMemo, useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Shield, User, Activity, Clock, FileText, Settings } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -18,12 +19,40 @@ const ENTITY_TYPE = "audit_logs";
 const paraData = (valor: unknown): Date | undefined =>
   typeof valor === "string" && valor ? new Date(`${valor}T00:00:00`) : undefined;
 
+/** Aceita so "yyyy-MM-dd" real (13/45 vira invalido); o resto e ignorado. */
+const dataDaUrl = (valor: string | null): Date | undefined => {
+  if (!valor || !/^\d{4}-\d{2}-\d{2}$/.test(valor)) return undefined;
+  const data = paraData(valor);
+  if (!data || Number.isNaN(data.getTime())) return undefined;
+  return format(data, "yyyy-MM-dd") === valor ? data : undefined;
+};
+
+const CHAVES_FILTRO = ["q", "acao", "usuario", "de", "ate"] as const;
+
 export default function AuditLogs() {
-  const [selectedAction, setSelectedAction] = useState<string>("all");
-  const [selectedUserId, setSelectedUserId] = useState<string>("all");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [startDate, setStartDate] = useState<Date | undefined>(undefined);
-  const [endDate, setEndDate] = useState<Date | undefined>(undefined);
+  // Filtros na URL (link do suporte + Voltar preservando a lista). A URL tem
+  // precedencia sobre o filtro salvo padrao: quem colou um link ve o link.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedAction = searchParams.get("acao") ?? "all";
+  const selectedUserId = searchParams.get("usuario") ?? "all";
+  const searchQuery = searchParams.get("q") ?? "";
+  const startDate = dataDaUrl(searchParams.get("de"));
+  const endDate = dataDaUrl(searchParams.get("ate"));
+
+  const definirFiltros = useCallback((parcial: Record<string, string | null>) => {
+    const proximos = new URLSearchParams(searchParams);
+    for (const [chave, valor] of Object.entries(parcial)) {
+      if (valor === null || valor === "") proximos.delete(chave);
+      else proximos.set(chave, valor);
+    }
+    setSearchParams(proximos, { replace: true });
+  }, [searchParams, setSearchParams]);
+
+  const setSelectedAction = useCallback((valor: string) => definirFiltros({ acao: valor }), [definirFiltros]);
+  const setSelectedUserId = useCallback((valor: string) => definirFiltros({ usuario: valor }), [definirFiltros]);
+  const setSearchQuery = useCallback((valor: string) => definirFiltros({ q: valor }), [definirFiltros]);
+  const setStartDate = useCallback((valor: Date | undefined) => definirFiltros({ de: valor ? format(valor, "yyyy-MM-dd") : null }), [definirFiltros]);
+  const setEndDate = useCallback((valor: Date | undefined) => definirFiltros({ ate: valor ? format(valor, "yyyy-MM-dd") : null }), [definirFiltros]);
 
   const { data: auditLogs = [], isLoading: logsLoading } = useRecentAuditLogs(500);
   const { data: profiles = [] } = useProfiles();
@@ -49,7 +78,11 @@ export default function AuditLogs() {
 
   const getUserName = (userId: string) => profiles.find((p) => p.id === userId)?.display_name || "Usuário desconhecido";
 
-  const clearFilters = () => { setSelectedAction("all"); setSelectedUserId("all"); setSearchQuery(""); setStartDate(undefined); setEndDate(undefined); };
+  const clearFilters = () => {
+    const proximos = new URLSearchParams(searchParams);
+    CHAVES_FILTRO.forEach((chave) => proximos.delete(chave));
+    setSearchParams(proximos, { replace: true });
+  };
   const hasActiveFilters = selectedAction !== "all" || selectedUserId !== "all" || !!searchQuery || !!startDate || !!endDate;
 
   const filtrosAtuais: SavedFilterPayload = useMemo(() => ({
@@ -66,7 +99,7 @@ export default function AuditLogs() {
     setSearchQuery(typeof f.searchQuery === "string" ? f.searchQuery : "");
     setStartDate(paraData(f.startDate));
     setEndDate(paraData(f.endDate));
-  }, []);
+  }, [setSelectedAction, setSelectedUserId, setSearchQuery, setStartDate, setEndDate]);
 
   return (
     <PageShell title="Logs de Auditoria" backFallback="/admin">
