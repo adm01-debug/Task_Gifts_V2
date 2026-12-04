@@ -7,6 +7,8 @@ import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
+import { useLocation, useSearchParams } from "react-router-dom";
 import { AuditAction } from "@/hooks/useAudit";
 
 const actionLabels: Record<AuditAction, string> = {
@@ -54,6 +56,77 @@ interface AuditLog {
   entity_type: string;
   entity_id: string | null;
   metadata: unknown;
+}
+
+/**
+ * Botoes da pagina anterior/proxima. Sao links de verdade (`href`): abrem em
+ * nova aba (botao do meio/Ctrl+clique) apontando para a URL da pagina; o
+ * clique normal usa `replace`, para trocar de pagina nao empilhar historico.
+ */
+export function AuditPagination({
+  pagina,
+  totalPaginas,
+  irParaPagina,
+}: {
+  pagina: number;
+  totalPaginas: number;
+  irParaPagina: (pagina: number) => void;
+}) {
+  const [searchParams] = useSearchParams();
+  const { pathname } = useLocation();
+  const link = (nova: number) => {
+    const proximos = new URLSearchParams(searchParams);
+    if (nova <= 1) proximos.delete("page");
+    else proximos.set("page", String(nova));
+    const query = proximos.toString();
+    return `${pathname}${query ? `?${query}` : ""}`;
+  };
+
+  return (
+    <Pagination>
+      <PaginationContent>
+        <PaginationItem>
+          {pagina > 1 ? (
+            <PaginationPrevious
+              className="gap-1 pl-2.5"
+              aria-label="Página anterior"
+              href={link(pagina - 1)}
+              onClick={(e) => {
+                e.preventDefault();
+                irParaPagina(pagina - 1);
+              }}
+            >
+              <span>Anterior</span>
+            </PaginationPrevious>
+          ) : (
+            <span aria-disabled="true" className="px-3 text-sm text-muted-foreground">Anterior</span>
+          )}
+        </PaginationItem>
+        <PaginationItem>
+          <span className="px-3 text-sm text-muted-foreground">
+            Página {pagina} de {totalPaginas}
+          </span>
+        </PaginationItem>
+        <PaginationItem>
+          {pagina < totalPaginas ? (
+            <PaginationNext
+              className="gap-1 pr-2.5"
+              aria-label="Próxima página"
+              href={link(pagina + 1)}
+              onClick={(e) => {
+                e.preventDefault();
+                irParaPagina(pagina + 1);
+              }}
+            >
+              <span>Próxima</span>
+            </PaginationNext>
+          ) : (
+            <span aria-disabled="true" className="px-3 text-sm text-muted-foreground">Próxima</span>
+          )}
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  );
 }
 
 interface AuditTableProps {

@@ -1,4 +1,4 @@
-import { useMemo, useCallback } from "react";
+import { useMemo, useCallback, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Shield, User, Activity, Clock, FileText, Settings } from "lucide-react";
@@ -7,10 +7,11 @@ import { useRecentAuditLogs } from "@/hooks/useAudit";
 import { useProfiles } from "@/hooks/useProfiles";
 import { PageShell } from "@/components/navigation";
 import { AuditFilters, actionLabels } from "@/components/audit/AuditFilters";
-import { AuditTable } from "@/components/audit/AuditTable";
+import { AuditPagination, AuditTable } from "@/components/audit/AuditTable";
 import { SavedFiltersBar } from "@/components/filters/SavedFiltersBar";
 import type { SavedFilterPayload } from "@/services/savedFiltersService";
 import { format, startOfDay } from "date-fns";
+import { paginar, usePaginaUrl } from "@/hooks/useUrlState";
 
 /** Entidade dos filtros salvos desta pagina (`saved_filters.entity_type`). */
 const ENTITY_TYPE = "audit_logs";
@@ -29,6 +30,9 @@ const dataDaUrl = (valor: string | null): Date | undefined => {
 
 const CHAVES_FILTRO = ["q", "acao", "usuario", "de", "ate"] as const;
 
+/** Linhas por pagina da tabela: evita rolar 500 registros para achar um. */
+const POR_PAGINA = 25;
+
 export default function AuditLogs() {
   // Filtros na URL (link do suporte + Voltar preservando a lista). A URL tem
   // precedencia sobre o filtro salvo padrao: quem colou um link ve o link.
@@ -45,6 +49,9 @@ export default function AuditLogs() {
       if (valor === null || valor === "") proximos.delete(chave);
       else proximos.set(chave, valor);
     }
+    // Mudar filtro volta para a primeira pagina: a pagina 7 do filtro antigo
+    // nao existe no novo.
+    proximos.delete("page");
     setSearchParams(proximos, { replace: true });
   }, [searchParams, setSearchParams]);
 
@@ -76,11 +83,22 @@ export default function AuditLogs() {
     });
   }, [auditLogs, selectedAction, selectedUserId, startDate, endDate, searchQuery, profiles]);
 
+  // `?page=N` na URL: o admin abre um perfil da pagina 7 e o Voltar (ou F5)
+  // devolve a mesma pagina.
+  const [paginaUrl, irParaPagina] = usePaginaUrl();
+  const resultado = useMemo(() => paginar(filteredLogs, paginaUrl, POR_PAGINA), [filteredLogs, paginaUrl]);
+
+  // URL digitada a mao com pagina inexistente cai na ultima.
+  useEffect(() => {
+    if (resultado.pagina !== paginaUrl) irParaPagina(resultado.pagina);
+  }, [resultado.pagina, paginaUrl, irParaPagina]);
+
   const getUserName = (userId: string) => profiles.find((p) => p.id === userId)?.display_name || "Usuário desconhecido";
 
   const clearFilters = () => {
     const proximos = new URLSearchParams(searchParams);
     CHAVES_FILTRO.forEach((chave) => proximos.delete(chave));
+    proximos.delete("page");
     setSearchParams(proximos, { replace: true });
   };
   const hasActiveFilters = selectedAction !== "all" || selectedUserId !== "all" || !!searchQuery || !!startDate || !!endDate;
@@ -155,7 +173,15 @@ export default function AuditLogs() {
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-          <AuditTable logs={filteredLogs} isLoading={logsLoading} getUserName={getUserName} />
+          <AuditTable logs={resultado.itens} isLoading={logsLoading} getUserName={getUserName} />
+          {!logsLoading && filteredLogs.length > 0 && (
+            <div className="mt-4 space-y-2">
+              <p className="text-center text-xs text-muted-foreground">
+                Exibindo {resultado.primeiro}-{resultado.ultimo} de {resultado.total}
+              </p>
+              <AuditPagination pagina={resultado.pagina} totalPaginas={resultado.totalPaginas} irParaPagina={irParaPagina} />
+            </div>
+          )}
         </motion.div>
       </div>
     </PageShell>
