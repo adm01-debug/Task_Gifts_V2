@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 543,
+ "total": 544,
  "orfaos": 21,
  "nomes_duplicados": {
   "CopilotAlert": [
@@ -4017,6 +4017,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/navigation/CopiarLink.tsx",
+   "exports": [
+    "CopiarLink"
+   ],
+   "export_default": null,
+   "linhas": 59,
+   "dominio": "components/navigation",
+   "hooks_locais": [
+    "useToast"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/navigation/DesktopBackButton.tsx",
    "exports": [
     "DesktopBackButton"
@@ -4076,7 +4092,7 @@
     "PageShell"
    ],
    "export_default": null,
-   "linhas": 142,
+   "linhas": 147,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
@@ -6256,7 +6272,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 304,
+   "usado_por": 305,
    "orfao": false
   },
   {
@@ -9112,7 +9128,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 369,
+   "linhas": 420,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",
@@ -9123,6 +9139,7 @@
     "useScrollHeader",
     "useShopRewards",
     "useSoundEffects",
+    "useToast",
     "useUrlState"
    ],
    "tabelas": [],

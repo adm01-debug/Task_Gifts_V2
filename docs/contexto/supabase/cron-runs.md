@@ -233,9 +233,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-04 10:29:00 | succeeded | 0.02 | 1 row |
+| 2026-12-04 10:28:00 | succeeded | 0.01 | 1 row |
 | 2026-12-04 10:27:00 | succeeded | 0.02 | 1 row |
-| 2026-12-04 10:26:00 | succeeded | 0.01 | 1 row |
-| 2026-12-04 10:25:00 | succeeded | 0.01 | 1 row |
 
 
 ## 31 · burn-rate-monitor-5min

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1d462e989ca1c0a5deb44aab49586b984190ffce",
+  "sha": "023b22d96979cbd08364ddcd25be3c6fb49f36c1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 10:27 UTC",
-  "files_total": 1768,
-  "code_files": 1651,
-  "code_lines": 297755
+  "generated_at": "2026-12-04 10:29 UTC",
+  "files_total": 1771,
+  "code_files": 1654,
+  "code_lines": 298025
  },
  "version": "1.3.2",
- "facts_hash": "686e64ba8eddeb53",
+ "facts_hash": "de885aa8befea493",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,7 +201,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 639,
+   ".tsx": 642,
    ".ts": 638,
    ".sql": 340,
    ".mjs": 25,
@@ -48643,7 +48643,7 @@
      "add_coins",
      "add_xp"
     ],
-    "deps_count": 73
+    "deps_count": 75
    },
    {
     "path": "",
@@ -48675,7 +48675,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 66
+    "deps_count": 68
    },
    {
     "path": "",
@@ -48778,7 +48778,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 191
+    "deps_count": 192
    },
    {
     "path": "",
@@ -48793,7 +48793,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 65
+    "deps_count": 66
    },
    {
     "path": "",
@@ -48808,7 +48808,7 @@
     "rpc_transitive": [
      "increment_announcement_views"
     ],
-    "deps_count": 67
+    "deps_count": 68
    },
    {
     "path": "",
@@ -48823,7 +48823,7 @@
      "rotate_external_api_secret",
      "set_external_api_key_active"
     ],
-    "deps_count": 55
+    "deps_count": 57
    },
    {
     "path": "",
@@ -48861,7 +48861,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 75
+    "deps_count": 77
    },
    {
     "path": "",
@@ -48888,7 +48888,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 72
+    "deps_count": 74
    },
    {
     "path": "",
@@ -48915,7 +48915,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 74
+    "deps_count": 76
    },
    {
     "path": "",
@@ -48958,7 +48958,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 62
+    "deps_count": 64
    },
    {
     "path": "",
@@ -48974,7 +48974,7 @@
      "get_or_create_bingo_card",
      "sync_bingo_card"
     ],
-    "deps_count": 57
+    "deps_count": 59
    },
    {
     "path": "",
@@ -49003,7 +49003,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 64
+    "deps_count": 66
    },
    {
     "path": "",
@@ -49030,7 +49030,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 71
+    "deps_count": 73
    },
    {
     "path": "",
@@ -49055,7 +49055,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 88
+    "deps_count": 90
    },
    {
     "path": "",
@@ -49175,7 +49175,7 @@
      "propose_card_trade",
      "respond_card_trade"
     ],
-    "deps_count": 67
+    "deps_count": 69
    },
    {
     "path": "",
@@ -49224,7 +49224,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 81
+    "deps_count": 82
    },
    {
     "path": "",
@@ -49257,7 +49257,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 79
+    "deps_count": 81
    },
    {
     "path": "",
@@ -49287,7 +49287,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 79
+    "deps_count": 81
    },
    {
     "path": "",
@@ -49317,7 +49317,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 73
+    "deps_count": 75
    },
    {
     "path": "",
@@ -49351,7 +49351,7 @@
      "get_engagement_pillar_scores",
      "submit_engagement_answer"
     ],
-    "deps_count": 67
+    "deps_count": 69
    },
    {
     "path": "",
@@ -49374,7 +49374,7 @@
      "grade_quiz_answer",
      "quiz_fifty_fifty"
     ],
-    "deps_count": 73
+    "deps_count": 75
    },
    {
     "path": "",
@@ -49391,7 +49391,7 @@
      "get_wager_leaderboard",
      "submit_daily_wager"
     ],
-    "deps_count": 60
+    "deps_count": 62
    },
    {
     "path": "",
@@ -49422,7 +49422,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 72
+    "deps_count": 74
    },
    {
     "path": "",
@@ -49448,7 +49448,7 @@
      "settle_department_war",
      "sync_department_war_headcount"
     ],
-    "deps_count": 73
+    "deps_count": 75
    },
    {
     "path": "",
@@ -49461,7 +49461,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 68
+    "deps_count": 70
    },
    {
     "path": "",
@@ -49482,7 +49482,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 60
+    "deps_count": 62
    },
    {
     "path": "",
@@ -49504,7 +49504,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 57
+    "deps_count": 59
    },
    {
     "path": "",
@@ -49543,7 +49543,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -49568,7 +49568,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 64
+    "deps_count": 65
    },
    {
     "path": "",
@@ -49630,7 +49630,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 218
+    "deps_count": 220
    },
    {
     "path": "",
@@ -49644,7 +49644,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 64
+    "deps_count": 65
    },
    {
     "path": "",
@@ -49687,7 +49687,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 87
+    "deps_count": 89
    },
    {
     "path": "",
@@ -49704,7 +49704,7 @@
      "finish_lightning_round",
      "start_lightning_round"
     ],
-    "deps_count": 57
+    "deps_count": 59
    },
    {
     "path": "",
@@ -49728,7 +49728,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 78
+    "deps_count": 80
    },
    {
     "path": "",
@@ -49755,7 +49755,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 77
+    "deps_count": 79
    },
    {
     "path": "",
@@ -49822,7 +49822,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 130
+    "deps_count": 131
    },
    {
     "path": "",
@@ -49841,7 +49841,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 61
+    "deps_count": 63
    },
    {
     "path": "",
@@ -49863,7 +49863,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 62
+    "deps_count": 64
    },
    {
     "path": "",
@@ -49894,7 +49894,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 75
+    "deps_count": 77
    },
    {
     "path": "",
@@ -49924,7 +49924,7 @@
      "get_nr1_risk_matrix",
      "get_nr1_summary"
     ],
-    "deps_count": 65
+    "deps_count": 67
    },
    {
     "path": "",
@@ -49947,7 +49947,7 @@
      "set_opinion_status",
      "toggle_opinion_support"
     ],
-    "deps_count": 69
+    "deps_count": 71
    },
    {
     "path": "",
@@ -49980,7 +49980,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 72
+    "deps_count": 74
    },
    {
     "path": "",
@@ -49995,7 +49995,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 62
+    "deps_count": 64
    },
    {
     "path": "",
@@ -50023,7 +50023,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 90
+    "deps_count": 92
    },
    {
     "path": "",
@@ -50071,7 +50071,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "",
@@ -50111,7 +50111,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 116
+    "deps_count": 117
    },
    {
     "path": "",
@@ -50181,7 +50181,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 150
+    "deps_count": 151
    },
    {
     "path": "",
@@ -50234,7 +50234,7 @@
      "quiz_fifty_fifty",
      "verify_certificate"
     ],
-    "deps_count": 87
+    "deps_count": 88
    },
    {
     "path": "",
@@ -50254,7 +50254,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 69
+    "deps_count": 71
    },
    {
     "path": "",
@@ -50278,7 +50278,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 72
+    "deps_count": 74
    },
    {
     "path": "",
@@ -50402,7 +50402,7 @@
      "grant_scratch_card",
      "reveal_scratch_card"
     ],
-    "deps_count": 57
+    "deps_count": 59
    },
    {
     "path": "",
@@ -50477,7 +50477,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 59
+    "deps_count": 61
    },
    {
     "path": "",
@@ -50498,7 +50498,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 69
+    "deps_count": 71
    },
    {
     "path": "",
@@ -50527,7 +50527,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 75
+    "deps_count": 78
    },
    {
     "path": "",
@@ -50550,7 +50550,7 @@
      "purchase_shop_reward",
      "review_purchase"
     ],
-    "deps_count": 73
+    "deps_count": 75
    },
    {
     "path": "",
@@ -50564,7 +50564,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 65
+    "deps_count": 67
    },
    {
     "path": "",
@@ -50576,7 +50576,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 65
+    "deps_count": 66
    },
    {
     "path": "",
@@ -50597,7 +50597,7 @@
      "report_tournament_match",
      "start_tournament"
     ],
-    "deps_count": 60
+    "deps_count": 62
    },
    {
     "path": "",
@@ -50641,7 +50641,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 82
+    "deps_count": 84
    },
    {
     "path": "",
@@ -50665,7 +50665,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 81
+    "deps_count": 83
    },
    {
     "path": "",
@@ -50740,7 +50740,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 78
+    "deps_count": 80
    },
    {
     "path": "/eventos/:eventId",
@@ -50806,7 +50806,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "/reset-password",
@@ -52716,7 +52716,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 483,
+  "components_count": 484,
   "hooks": [
    {
     "name": "useContacts",
@@ -55509,8 +55509,8 @@
   },
   {
    "module": "src/components",
-   "files": 478,
-   "lines": 82293,
+   "files": 479,
+   "lines": 82357,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56111,7 +56111,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25714,
+   "lines": 25765,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56672,8 +56672,8 @@
   },
   {
    "module": "src/test",
-   "files": 212,
-   "lines": 31024,
+   "files": 214,
+   "lines": 31179,
    "tables": [
     "kudos",
     "profiles"
@@ -56763,6 +56763,7 @@
     "src/test/climateSurveysFlow.test.tsx",
     "src/test/continuousEngagement.simulation.test.ts",
     "src/test/contrasteTokens.test.ts",
+    "src/test/copiarLinkTela.test.tsx",
     "src/test/dailyWager.test.ts",
     "src/test/demographicValuesPanel.test.tsx",
     "src/test/demographicsService.test.ts",
@@ -56790,8 +56791,7 @@
     "src/test/goalBetSearch.test.ts",
     "src/test/goalBetSettlement.test.ts",
     "src/test/goalBetShowcase.test.ts",
-    "src/test/goalBetStakePreview.test.ts",
-    "src/test/goalBetUrlState.test.ts"
+    "src/test/goalBetStakePreview.test.ts"
    ]
   },
   {
@@ -64248,6 +64248,14 @@
     "msg": "A IA não devolveu recomendações."
    },
    {
+    "file": "src/components/navigation/CopiarLink.tsx",
+    "msg": "Não foi possível copiar"
+   },
+   {
+    "file": "src/components/navigation/CopiarLink.tsx",
+    "msg": "sem clipboard"
+   },
+   {
     "file": "src/components/prediction/CreateMarketDialog.tsx",
     "msg": "Erro inesperado ao criar o mercado. Tente novamente."
    },
@@ -65346,6 +65354,10 @@
    {
     "file": "src/pages/SequenceProcedureAdminPage.tsx",
     "msg": "Não foi possível salvar o procedimento."
+   },
+   {
+    "file": "src/pages/Shop.tsx",
+    "msg": "Recompensa não encontrada"
    },
    {
     "file": "src/pages/TournamentsPage.tsx",
@@ -87541,6 +87553,10 @@
     "line": "return Math.floor((Date.now() - ms) / (1000 * 60 * 60 * 24));"
    },
    {
+    "file": "src/components/navigation/CopiarLink.tsx",
+    "line": "window.setTimeout(() => setCopiado(false), 2000);"
+   },
+   {
     "file": "src/components/quiz/MillionaireQuiz.tsx",
     "line": "const timer = setTimeout(() => setTimeLeft(t => t - 1), 1000);"
    },
@@ -91609,6 +91625,26 @@
     "name": ".dark: ${fundo}-foreground sobre ${fundo} da pelo menos 4,5:1"
    },
    {
+    "file": "src/test/copiarLinkTela.test.tsx",
+    "name": "copiar link da tela"
+   },
+   {
+    "file": "src/test/copiarLinkTela.test.tsx",
+    "name": "copia a URL atual, com a query, e confirma com toast"
+   },
+   {
+    "file": "src/test/copiarLinkTela.test.tsx",
+    "name": "no celular abre a share sheet em vez de copiar"
+   },
+   {
+    "file": "src/test/copiarLinkTela.test.tsx",
+    "name": "cancelar a share sheet nao tenta copiar nem avisa"
+   },
+   {
+    "file": "src/test/copiarLinkTela.test.tsx",
+    "name": "sem clipboard avisa em vez de fingir que copiou"
+   },
+   {
     "file": "src/test/dailyWager.test.ts",
     "name": "parseWagerOptions"
    },
@@ -93455,6 +93491,22 @@
    {
     "file": "src/test/loggingRedacao.test.ts",
     "name": "error com Error de verdade: console mantem mensagem e stack"
+   },
+   {
+    "file": "src/test/lojaItemNaUrl.test.tsx",
+    "name": "item da loja na URL"
+   },
+   {
+    "file": "src/test/lojaItemNaUrl.test.tsx",
+    "name": "abre direto o item pedido no link"
+   },
+   {
+    "file": "src/test/lojaItemNaUrl.test.tsx",
+    "name": "abrir uma recompensa grava o id na URL"
+   },
+   {
+    "file": "src/test/lojaItemNaUrl.test.tsx",
+    "name": "link com item inexistente avisa e limpa a URL"
    },
    {
     "file": "src/test/lojaResgateIdempotente.test.tsx",
@@ -138854,6 +138906,20 @@
     "const BackLink"
    ]
   },
+  "src/components/navigation/CopiarLink.tsx": {
+   "path": "src/components/navigation/CopiarLink.tsx",
+   "lines": 59,
+   "exports": [
+    "function CopiarLink"
+   ],
+   "errors": [
+    "Não foi possível copiar",
+    "sem clipboard"
+   ],
+   "temporal": [
+    "window.setTimeout(() => setCopiado(false), 2000);"
+   ]
+  },
   "src/components/navigation/DesktopBackButton.tsx": {
    "path": "src/components/navigation/DesktopBackButton.tsx",
    "lines": 73,
@@ -138889,7 +138955,7 @@
   },
   "src/components/navigation/PageShell.tsx": {
    "path": "src/components/navigation/PageShell.tsx",
-   "lines": 142,
+   "lines": 147,
    "exports": [
     "const PageShell"
    ],
@@ -152296,12 +152362,15 @@
   },
   "src/pages/Shop.tsx": {
    "path": "src/pages/Shop.tsx",
-   "lines": 369,
+   "lines": 420,
    "exports": [
     "function Shop"
    ],
    "navigates": [
     "/estatisticas"
+   ],
+   "errors": [
+    "Recompensa não encontrada"
    ],
    "status_values": [
     {
@@ -162209,6 +162278,18 @@
     ".dark: ${fundo}-foreground sobre ${fundo} da pelo menos 4,5:1"
    ]
   },
+  "src/test/copiarLinkTela.test.tsx": {
+   "path": "src/test/copiarLinkTela.test.tsx",
+   "lines": 69,
+   "is_test": true,
+   "tests": [
+    "copiar link da tela",
+    "copia a URL atual, com a query, e confirma com toast",
+    "no celular abre a share sheet em vez de copiar",
+    "cancelar a share sheet nao tenta copiar nem avisa",
+    "sem clipboard avisa em vez de fingir que copiou"
+   ]
+  },
   "src/test/dailyWager.test.ts": {
    "path": "src/test/dailyWager.test.ts",
    "lines": 212,
@@ -163038,6 +163119,20 @@
     "error: console recebe versao redigida, nao o objeto cru",
     "warn: console recebe versao redigida, nao o objeto cru",
     "error com Error de verdade: console mantem mensagem e stack"
+   ]
+  },
+  "src/test/lojaItemNaUrl.test.tsx": {
+   "path": "src/test/lojaItemNaUrl.test.tsx",
+   "lines": 86,
+   "is_test": true,
+   "rule_comments": [
+    "link colado no Teams abrir a recompensa certa e o Voltar apenas fechar o"
+   ],
+   "tests": [
+    "item da loja na URL",
+    "abre direto o item pedido no link",
+    "abrir uma recompensa grava o id na URL",
+    "link com item inexistente avisa e limpa a URL"
    ]
   },
   "src/test/lojaResgateIdempotente.test.tsx": {
@@ -171272,10 +171367,23 @@
   }
  },
  "git": {
-  "sha": "1d462e989ca1c0a5deb44aab49586b984190ffce",
+  "sha": "023b22d96979cbd08364ddcd25be3c6fb49f36c1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "023b22d",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(navegacao): botao Copiar link no cabecalho e item da loja na URL (etapa 47) (#365)",
+    "files": [
+     "src/components/navigation/CopiarLink.tsx",
+     "src/components/navigation/PageShell.tsx",
+     "src/pages/Shop.tsx",
+     "src/test/copiarLinkTela.test.tsx",
+     "src/test/lojaItemNaUrl.test.tsx"
+    ]
+   },
    {
     "sha": "1d462e9",
     "date": "2026-12-04",
@@ -171665,19 +171773,13 @@
      "src/pages/NotFound.tsx",
      "src/test/notFoundVoltaSegura.test.tsx"
     ]
-   },
-   {
-    "sha": "61a386c",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(webhooks): criacao navega com replace e trata identificador ausente (etapa 14) (#335)",
-    "files": [
-     "src/pages/WebhookSubscriptionNew.tsx",
-     "src/test/webhookCriacaoReplace.test.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/components/navigation/PageShell.tsx",
+    5
+   ],
    [
     "src/App.tsx",
     5
@@ -171691,12 +171793,8 @@
     5
    ],
    [
-    "src/pages/WebhookSubscriptionNew.tsx",
-    4
-   ],
-   [
-    "src/components/navigation/PageShell.tsx",
-    4
+    "src/pages/Shop.tsx",
+    3
    ],
    [
     "src/lib/routes.ts",
@@ -171716,6 +171814,10 @@
    ],
    [
     "src/pages/WebhookSubscriptionDetail.tsx",
+    3
+   ],
+   [
+    "src/pages/WebhookSubscriptionNew.tsx",
     3
    ],
    [
@@ -171752,10 +171854,6 @@
    ],
    [
     "src/pages/CampaignTeamsDashboard.tsx",
-    2
-   ],
-   [
-    "src/hooks/useUrlState.ts",
     2
    ]
   ]

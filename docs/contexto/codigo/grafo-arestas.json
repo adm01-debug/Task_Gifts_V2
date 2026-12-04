@@ -2372,6 +2372,11 @@
    "src/lib/utils.ts",
    "src/lib/voltarPara.ts"
   ],
+  "src/components/navigation/CopiarLink.tsx": [
+   "src/components/ui/button.tsx",
+   "src/hooks/use-toast.ts",
+   "src/lib/utils.ts"
+  ],
   "src/components/navigation/DesktopBackButton.tsx": [
    "src/components/navigation/GlobalBreadcrumbs.tsx",
    "src/hooks/useHaptics.ts",
@@ -2394,6 +2399,7 @@
    "src/components/mobile/MobileBottomNav.tsx",
    "src/components/mobile/PullToRefresh.tsx",
    "src/components/navigation/BackLink.tsx",
+   "src/components/navigation/CopiarLink.tsx",
    "src/components/navigation/DesktopBackButton.tsx",
    "src/components/navigation/GlobalBreadcrumbs.tsx",
    "src/components/navigation/TopLoadingBar.tsx",
@@ -5479,6 +5485,7 @@
    "src/components/ui/empty-state.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
+   "src/hooks/use-toast.ts",
    "src/hooks/useAuth.tsx",
    "src/hooks/useProfiles.ts",
    "src/hooks/useSEO.ts",

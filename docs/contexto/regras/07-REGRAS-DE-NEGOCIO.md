@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1d462e989c` · branch `main` · 2026-12-04 10:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `023b22d969` · branch `main` · 2026-12-04 10:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3139,6 +3139,7 @@ _nenhum item encontrado_
 | `const timer3 = setTimeout(() => setStage(3), 1500);` | `src/components/effects/WeeklyChallengeVictory.tsx` |
 | `const timer4 = setTimeout(() => setStage(4), 2200);` | `src/components/effects/WeeklyChallengeVictory.tsx` |
 | `return Math.floor((Date.now() - ms) / (1000 * 60 * 60 * 24));` | `src/components/manager/ManagerComponents.tsx` |
+| `window.setTimeout(() => setCopiado(false), 2000);` | `src/components/navigation/CopiarLink.tsx` |
 | `const timer = setTimeout(() => setTimeLeft(t => t - 1), 1000);` | `src/components/quiz/MillionaireQuiz.tsx` |
 | `staleTime: 10 * 60 * 1000,` | `src/components/security/AlertHeatmap.tsx` |
 | `const limite = new Date(Date.now() - 5 * 60 * 1000).toISOString();` | `src/components/security/PushOutboxHealthPanel.tsx` |
@@ -3502,6 +3503,8 @@ _nenhum item encontrado_
 | ; import { Badge } from  | `src/components/luckywheel/LuckyWheelWindowComparison.tsx` |
 | Não foi possível salvar o teto no servidor (valor mantido localmente) | `src/components/luckywheel/LuckyWheelWindowComparison.tsx` |
 | A IA não devolveu recomendações. | `src/components/manager/TeamCompetencyDashboard.tsx` |
+| Não foi possível copiar | `src/components/navigation/CopiarLink.tsx` |
+| sem clipboard | `src/components/navigation/CopiarLink.tsx` |
 | Erro inesperado ao criar o mercado. Tente novamente. | `src/components/prediction/CreateMarketDialog.tsx` |
 | Erro inesperado ao criar a aposta de meta. Tente novamente. | `src/components/prediction/GoalBetDialog.tsx` |
 | Erro inesperado ao executar a ação. | `src/components/prediction/PredictionAdminRow.tsx` |
@@ -3668,9 +3671,7 @@ _nenhum item encontrado_
 | Erro ao solicitar permissão de notificações | `src/hooks/usePushNotifications.ts` |
 | Notificações foram bloqueadas. Habilite nas configurações do navegador. | `src/hooks/usePushNotifications.ts` |
 | Seu navegador não suporta notificações | `src/hooks/usePushNotifications.ts` |
-| Falha no enrollment | `src/hooks/useSalesCampaigns.ts` |
-| Erro ao coletar recompensa | `src/hooks/useSeasonalEvents.ts` |
-| … +243 linhas — lista completa em `context.json` | |
+| … +246 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3741,7 +3742,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2566 testes em 240 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2575 testes em 242 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3907,6 +3908,7 @@ _nenhum item encontrado_
 | `src/test/bossHistoryTrend.simulation.test.ts` | 5 | buildBossHistoryTrend — simulação massiva · mantém invariantes em 700 cenários · preenche meses vazios entre extremos · calcula delta em pontos percentuais entre meses ativos … |
 | `src/test/breadcrumbManifesto.test.tsx` | 5 | breadcrumb a partir do manifesto de rotas · mostra a hierarquia de uma rota profunda do admin · rota /clima/admin exibe Clima e a gestao do clima · detalhe dinamico usa rotulo generico antes e o titulo real depois … |
 | `src/test/cabecalhoMobile.test.ts` | 5 | cabecalho no celular · o header do PageShell so e sticky no desktop · a barra do app e o cabecalho do fluxo mobile ficam fixos, sem depender um do outro · toda pagina que usa MobilePageLayout esconde o header do PageShell … |
+| `src/test/copiarLinkTela.test.tsx` | 5 | copiar link da tela · copia a URL atual, com a query, e confirma com toast · no celular abre a share sheet em vez de copiar · cancelar a share sheet nao tenta copiar nem avisa … |
 | `src/test/goalBetShowcase.test.ts` | 5 | goalBetShowcase · V1: ignora mercados de outras campanhas e títulos comuns · V2: prioriza aberto sobre travado, apurado e rascunho · V3: desempata pelo travamento mais recente e é determinístico … |
 | `src/test/i18n.test.ts` | 5 | i18n translations · expõe pt-BR como locale padrão · cobre todos os locais suportados com nome e bandeira · mantém paridade das chaves top-level entre locais … |
 | `src/test/luckyWheelBudget.simulation.test.ts` | 5 | luckyWheelBudget · rejeita entradas hostis · aceita vírgula decimal e arredonda em 2 casas · mantém limites em 500 cenários aleatórios … |
@@ -3935,6 +3937,7 @@ _nenhum item encontrado_
 | `src/test/destinoRedefinirSenha.test.tsx` | 4 | Destino depois da redefinição de senha (etapa 31) · helper aceita só destino interno e descarta URL externa · o destino guardado pelo Google mantém a query do deep link · link inválido oferece  |
 | `src/test/edgeAvailability.test.ts` | 4 | isFunctionDeployed — allowlist compilada · allowlist vazia bloqueia todas as funções (kill switch documentado) · passkey-auth é reconhecida mesmo quando a env do Vercel não a lista · função fora da lista continua bloqueada |
 | `src/test/filtrosNaUrl.test.tsx` | 4 | filtro na URL · useUrlState le o valor da query string · valor fora da lista valida cai no padrao · trocar o filtro escreve na URL sem empilhar historico |
+| `src/test/lojaItemNaUrl.test.tsx` | 4 | item da loja na URL · abre direto o item pedido no link · abrir uma recompensa grava o id na URL · link com item inexistente avisa e limpa a URL |
 | `src/test/lojaResgateIdempotente.test.tsx` | 4 | resgate da loja · manda uma chave de operacao junto com a recompensa · recarregar a pagina e tentar de novo reusa a mesma chave · depois do sucesso a proxima compra usa outra chave |
 | `src/test/missionClaimRpc.test.ts` | 4 | resgate de recompensa de missão · usa a RPC quando existe e não faz UPDATE pelo cliente · recusa o segundo resgate com mensagem clara, sem cair no caminho antigo · cai no caminho antigo enquanto a função não existe no banco |
 | `src/test/mobileBottomNavHistorico.test.tsx` | 4 | MobileBottomNav - trocar de aba nao empilha historico · quatro abas seguidas e um Voltar terminam no Dashboard · a gaveta Mais e anunciada como dialogo modal e o Esc fecha · tocar na aba atual nao navega de novo |

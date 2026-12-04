@@ -7,7 +7,7 @@
    "src/components (1)"
   ],
   "componentes": [
-   "src/components (447)",
+   "src/components (448)",
    "src/pages (87)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (235)",
+   "co-localizado (*.test) (237)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (543)"
+  ".tsx (544)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(navegacao): botao Copiar link no cabecalho e item da loja na URL (etapa 47) (#365)",
    "fix(navegacao): 404 e acesso negado com caminho de recuperacao (etapa 46) (#364)",
    "feat(busca): resultado leva ao usuario e a quest escolhidos (#363)",
    "feat(notificacoes): clique no sino abre o destino com a origem guardada (#362)",
-   "feat(navegacao): Voltar do celular fecha a gaveta \"Mais\" em vez de sair da tela (etapa 41) (#359)",
-   "feat: titulo da aba unico por rota em todas as telas (#361)"
+   "feat(navegacao): Voltar do celular fecha a gaveta \"Mais\" em vez de sair da tela (etapa 41) (#359)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

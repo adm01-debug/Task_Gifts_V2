@@ -3041,15 +3041,15 @@
   },
   {
    "modulo": "components/navigation",
-   "arquivos": 9,
+   "arquivos": 10,
    "testes": 0,
-   "linhas": 728,
+   "linhas": 792,
    "itens_menu": [],
    "telas": [
     "/auth"
    ],
    "rotas_http": [],
-   "componentes": 8,
+   "componentes": 9,
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
@@ -3126,6 +3126,7 @@
     "useSwipeBack",
     "useTeamMembers",
     "useTheme",
+    "useToast",
     "useTrailPrerequisites",
     "useTrailWithModules",
     "useTrailsByDepartment",
@@ -7047,7 +7048,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25714,
+   "linhas": 25765,
    "itens_menu": [
     "Admin Loja",
     "Admin Quiz",
@@ -9096,7 +9097,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 212,
+   "testes": 214,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

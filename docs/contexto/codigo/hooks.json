@@ -25,7 +25,7 @@
     "src/components/accessibility/index.ts",
     "src/hooks/useHaptics.ts"
    ],
-   "coberto_por_testes": 5
+   "coberto_por_testes": 6
   },
   {
    "arquivo": "src/components/accessibility/index.ts",
@@ -734,11 +734,12 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 23,
+   "usado_por": 25,
    "usado_por_arquivos": [
     "src/components/campaigns/CampaignImportDialog.tsx",
     "src/components/certifications/CertificateActions.tsx",
     "src/components/manager/QuestsList.tsx",
+    "src/components/navigation/CopiarLink.tsx",
     "src/components/rbac/ProtectedRoute.tsx",
     "src/components/ui/toaster.tsx",
     "src/components/ui/use-toast.ts",
@@ -758,7 +759,8 @@
     "src/hooks/useSalesCampaigns.ts",
     "src/pages/Checkins.tsx",
     "src/pages/Goals.tsx",
-    "src/pages/QuestBuilder.tsx"
+    "src/pages/QuestBuilder.tsx",
+    "src/pages/Shop.tsx"
    ],
    "coberto_por_testes": 0
   },

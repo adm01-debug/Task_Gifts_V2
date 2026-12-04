@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1d462e989ca1c0a5deb44aab49586b984190ffce",
+  "commit": "023b22d96979cbd08364ddcd25be3c6fb49f36c1",
   "branch": "main",
-  "data_commit": "2026-12-04T07:26:22-03:00",
+  "data_commit": "2026-12-04T07:26:27-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "023b22d",
+    "data": "2026-12-04",
+    "assunto": "feat(navegacao): botao Copiar link no cabecalho e item da loja na URL (etapa 47) (#365)"
+   },
    {
     "sha": "1d462e9",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "c9e0735",
     "data": "2026-12-04",
     "assunto": "fix(lms): saida do modulo avisa antes de perder respostas e concluir mostra o proximo passo (etapa 21) (#342)"
-   },
-   {
-    "sha": "51376c6",
-    "data": "2026-12-04",
-    "assunto": "fix(quests): publicar quest nao aceita duplo clique e nao reabre o formulario no Voltar (etapa 19) (#340)"
    }
   ],
-  "arquivos_mudados_7d": 375,
+  "arquivos_mudados_7d": 378,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 30
+    "mudancas": 32
    },
    {
     "pasta": "src/components/mobile",
@@ -238,12 +238,12 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/services/shopService.ts",
+    "arquivo": "src/pages/Shop.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 10
+    "arquivo": "src/services/shopService.ts",
+    "mudancas": 11
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -262,6 +262,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/components/navigation/PageShell.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "AGENTS.md",
     "mudancas": 8
    },
@@ -275,10 +279,6 @@
    },
    {
     "arquivo": "scripts/db-audit/migration-baseline.json",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/navigation/PageShell.tsx",
     "mudancas": 8
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1758,
-  "arquivos_codigo": 1305,
-  "linhas_codigo": 250844,
+  "arquivos_total": 1761,
+  "arquivos_codigo": 1308,
+  "linhas_codigo": 251114,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 65,
   "modulos": 74,
-  "componentes": 543,
+  "componentes": 544,
   "hooks": 162,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 255,
+  "testes": 257,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 62
@@ -395,8 +395,8 @@
    "linhas": 402
   },
   "src/components": {
-   "arquivos": 478,
-   "linhas": 82293
+   "arquivos": 479,
+   "linhas": 82357
   },
   "src/constants": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25714
+   "linhas": 25765
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 212,
-   "linhas": 31024
+   "arquivos": 214,
+   "linhas": 31179
   },
   "src/tests": {
    "arquivos": 21,
