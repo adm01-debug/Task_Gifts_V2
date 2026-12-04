@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e12185e9028a5659cca8f2f0537235474728fbb0",
+  "commit": "05b5d3a732a47e30282e257af87913cec7b5f53c",
   "branch": "main",
-  "data_commit": "2026-12-04T08:07:15-03:00",
+  "data_commit": "2026-12-04T08:18:11-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "05b5d3a",
+    "data": "2026-12-04",
+    "assunto": "fix(navegacao): transicao sem espera de saida em <=150 ms (etapas 52/53) (#371)"
+   },
    {
     "sha": "e12185e",
     "data": "2026-12-04",
@@ -126,18 +131,13 @@
     "sha": "4acdd73",
     "data": "2026-12-04",
     "assunto": "feat(navegacao): transicao direcional, curta no Voltar e sem camada dupla (etapa 26) (#347)"
-   },
-   {
-    "sha": "501412d",
-    "data": "2026-12-04",
-    "assunto": "feat(trilhas): modulo ativo na URL e viewer controlado pelo historico (etapa 25) (#346)"
    }
   ],
-  "arquivos_mudados_7d": 391,
+  "arquivos_mudados_7d": 392,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 89
+    "mudancas": 87
    },
    {
     "pasta": "src/components/ui",
@@ -157,18 +157,18 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "pasta": "src/components/mobile",
     "mudancas": 29
    },
    {
-    "pasta": "docs/agentes/banco.md",
-    "mudancas": 20
+    "pasta": "src/App.tsx",
+    "mudancas": 21
    },
    {
-    "pasta": "src/App.tsx",
+    "pasta": "docs/agentes/banco.md",
     "mudancas": 20
    },
    {
@@ -202,11 +202,11 @@
     "mudancas": 37
    },
    {
-    "arquivo": "docs/agentes/banco.md",
-    "mudancas": 20
+    "arquivo": "src/App.tsx",
+    "mudancas": 21
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "docs/agentes/banco.md",
     "mudancas": 20
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1768,
-  "arquivos_codigo": 1315,
-  "linhas_codigo": 251609,
+  "arquivos_total": 1769,
+  "arquivos_codigo": 1316,
+  "linhas_codigo": 251670,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 261,
+  "testes": 262,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 62
@@ -392,11 +392,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 417
+   "linhas": 431
   },
   "src/components": {
    "arquivos": 481,
-   "linhas": 82477
+   "linhas": 82479
   },
   "src/constants": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25765
+   "linhas": 25770
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 218,
-   "linhas": 31475
+   "arquivos": 219,
+   "linhas": 31515
   },
   "src/tests": {
    "arquivos": 21,

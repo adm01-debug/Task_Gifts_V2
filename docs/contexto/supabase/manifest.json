@@ -59,7 +59,7 @@
       "section": "api.health"
     }
   ],
-  "gerado_em": "2026-12-04T11:11:15Z",
+  "gerado_em": "2026-12-04T11:20:23Z",
   "gerador": "scripts/supabase_snapshot/snapshot.py",
   "produtor": "supabase-snapshot"
 }

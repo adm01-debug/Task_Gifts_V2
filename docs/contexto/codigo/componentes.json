@@ -44,7 +44,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 417,
+   "linhas": 431,
    "dominio": null,
    "hooks_locais": [
     "useAccessibilityOpcoes",
@@ -4132,7 +4132,7 @@
     "PageTransition"
    ],
    "export_default": null,
-   "linhas": 94,
+   "linhas": 96,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useReducedMotion"
@@ -8449,7 +8449,7 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 222,
+   "linhas": 227,
    "dominio": "pages",
    "hooks_locais": [
     "useAchievements",

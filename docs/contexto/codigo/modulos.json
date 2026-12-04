@@ -3091,7 +3091,7 @@
    "modulo": "components/navigation",
    "arquivos": 10,
    "testes": 0,
-   "linhas": 792,
+   "linhas": 794,
    "itens_menu": [],
    "telas": [
     "/auth"
@@ -7127,7 +7127,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25765,
+   "linhas": 25770,
    "itens_menu": [
     "Admin Loja",
     "Admin Quiz",
@@ -9199,7 +9199,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 218,
+   "testes": 219,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (241)",
+   "co-localizado (*.test) (242)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(navegacao): transicao sem espera de saida em <=150 ms (etapas 52/53) (#371)",
    "chore(acessibilidade): respeitar menos movimento tambem no framer-motion (etapa 54) (#370)",
    "feat(navegacao): manifesto decide o papel de cada rota e o filtro dos menus (etapa 48) (#368)",
    "fix(navegacao): navegacao em transicao para a tela antiga nao piscar o fallback (etapa 51) (#369)",
-   "fix(navegacao): transicao de pagina respeita Voltar/Avancar e reduzir movimento (etapa 50) (#367)",
-   "fix(navegacao): item ativo unico, por segmento, no menu lateral e na barra inferior (etapa 49) (#366)"
+   "fix(navegacao): transicao de pagina respeita Voltar/Avancar e reduzir movimento (etapa 50) (#367)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
