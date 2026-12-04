@@ -19,8 +19,8 @@ vi.mock("@/integrations/supabase/client", () => {
       update: (valores: unknown) => { chamadas.push({ nome: `${nome}.update`, args: valores }); return api; },
       eq: () => api,
       is: () => api,
-      gte: () => api,
-      lt: () => api,
+      gte: (coluna: string, valor: string) => { chamadas.push({ nome: `${nome}.gte`, args: { coluna, valor } }); return api; },
+      lt: (coluna: string, valor: string) => { chamadas.push({ nome: `${nome}.lt`, args: { coluna, valor } }); return api; },
       order: () => api,
       limit: () => api,
       maybeSingle: async () => ({
@@ -117,4 +117,38 @@ describe("ponto decidido no servidor", () => {
     await expect(attendanceService.checkIn("u1")).rejects.toThrow("Você já registrou");
     expect(chamadas.some((c) => c.nome === "attendance_records.insert")).toBe(false);
   });
-});
+
+  it("depois das 21h o registro da manhã continua sendo o de hoje", async () => {
+    vi.useFakeTimers();
+    try {
+      // 11:00Z = 08:00 em São Paulo (check-in da manhã)
+      vi.setSystemTime(new Date("2026-12-03T11:00:00Z"));
+      estado.rpc = async () => ({
+        data: [{
+          record_id: "r1",
+          check_in: "2026-12-03T11:00:00+00:00",
+          is_punctual: true,
+          late_minutes: 0,
+          current_streak: 1,
+          streak_updated: true,
+          streak_milestone_reached: false,
+        }],
+        error: null,
+      });
+      await attendanceService.checkIn("u1");
+      const inicio = chamadas.find((c) => c.nome === "attendance_records.gte");
+      const fim = chamadas.find((c) => c.nome === "attendance_records.lt");
+      expect(inicio?.args).toEqual({ coluna: "check_in", valor: "2026-12-03T00:00:00-03:00" });
+      expect(fim?.args).toEqual({ coluna: "check_in", valor: "2026-12-04T00:00:00-03:00" });
+
+      // 00:30Z do dia seguinte = 21:30 do dia 2
+      vi.setSystemTime(new Date("2026-12-04T00:30:00Z"));
+      chamadas.length = 0;
+      await attendanceService.getTodayRecord("u1");
+      const inicioNoite = chamadas.find((c) => c.nome === "attendance_records.gte");
+      expect(inicioNoite?.args).toEqual({ coluna: "check_in", valor: "2026-12-03T00:00:00-03:00" });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+})

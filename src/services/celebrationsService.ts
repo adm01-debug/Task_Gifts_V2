@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { diaLocal } from "@/lib/diaLocal";
 import type { Database } from "@/integrations/supabase/types";
 
 export interface Celebration {
@@ -30,7 +31,7 @@ export interface CelebrationInsert {
 
 export const celebrationsService = {
   async getTodayCelebrations(): Promise<Celebration[]> {
-    const today = new Date().toISOString().split('T')[0];
+    const today = diaLocal();
     
     const { data, error } = await supabase
       .from("celebrations")
@@ -57,8 +58,8 @@ export const celebrationsService = {
         *,
         profile:profiles(display_name, avatar_url)
       `)
-      .gte("celebration_date", today.toISOString().split('T')[0])
-      .lte("celebration_date", endDate.toISOString().split('T')[0])
+      .gte("celebration_date", diaLocal(today))
+      .lte("celebration_date", diaLocal(endDate))
       .eq("is_public", true)
       .order("celebration_date", { ascending: true });
 

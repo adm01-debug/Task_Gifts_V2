@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { diaLocal } from "@/lib/diaLocal";
 
 export interface QuizScore {
   id: string;
@@ -45,6 +46,7 @@ export const quizService = {
         total_questions: data.total_questions,
         streak_bonus: data.streak_bonus || 0,
         time_bonus: data.time_bonus || 0,
+        played_at: diaLocal(),
       })
       .select()
       .single();
@@ -57,7 +59,7 @@ export const quizService = {
   },
 
   async getDailyRanking(date?: string): Promise<DailyRankingEntry[]> {
-    const targetDate = date || new Date().toISOString().split('T')[0];
+    const targetDate = date || diaLocal();
 
     const { data: scores, error } = await supabase
       .from('quiz_scores')
@@ -117,7 +119,7 @@ export const quizService = {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return [];
 
-    const today = new Date().toISOString().split('T')[0];
+    const today = diaLocal();
 
     const { data, error } = await supabase
       .from('quiz_scores')

@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { diaLocal } from "@/lib/diaLocal";
 
 export interface WeeklyChallenge {
   id: string;
@@ -140,17 +141,22 @@ export const weeklyChallengesService = {
 };
 
 function getWeekStart(): string {
-  const now = new Date();
-  const day = now.getDay();
-  const diff = now.getDate() - day + (day === 0 ? -6 : 1); // Adjust for Monday start
-  const monday = new Date(now.setDate(diff));
-  return monday.toISOString().split("T")[0];
+  return diaDoInicioDaSemana(0);
 }
 
 function getWeekEnd(): string {
-  const now = new Date();
-  const day = now.getDay();
-  const diff = now.getDate() - day + (day === 0 ? 0 : 7); // Sunday end
-  const sunday = new Date(now.setDate(diff));
-  return sunday.toISOString().split("T")[0];
+  return diaDoInicioDaSemana(6);
+}
+
+/**
+ * Dia (America/Sao_Paulo) da segunda (0) ou domingo (6) da semana corrente.
+ * Meio-dia local como âncora: somar dias sobre a meia-noite cairia no dia
+ * anterior depois de aplicar o fuso.
+ */
+function diaDoInicioDaSemana(offsetDias: number): string {
+  const agora = new Date();
+  const meioDiaLocal = new Date(`${diaLocal(agora)}T12:00:00-03:00`);
+  const recuo = (meioDiaLocal.getUTCDay() + 6) % 7;
+  const alvo = new Date(meioDiaLocal.getTime() + (offsetDias - recuo) * 24 * 60 * 60 * 1000);
+  return diaLocal(alvo);
 }
