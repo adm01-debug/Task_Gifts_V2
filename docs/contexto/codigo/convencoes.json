@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (196)",
+   "co-localizado (*.test) (198)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(ux): cabecalho compacto no celular e motivo do bloqueio legivel no card (etapas 6 e 7) (#328)",
    "feat(ux): contraste AA, confirmacao no RBAC, limpeza na troca de conta e Voltar fecha overlay (etapas 2 a 5) (#327)",
    "fix(missoes): periodo e dia da missao em data de Sao Paulo (#326)",
    "fix(navegacao): atalhos da busca e rotas do onboarding apontam para as rotas reais (#323)",
-   "feat(a11y/push/quiz): foco de rota, contorno de foco, push de dispositivo removido e aviso de quiz (extras B7-B10) (#325)",
-   "fix(2fa): fechar fail-open na reautenticacao e backup codes com crypto (etapa B1) (#324)"
+   "feat(a11y/push/quiz): foco de rota, contorno de foco, push de dispositivo removido e aviso de quiz (extras B7-B10) (#325)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

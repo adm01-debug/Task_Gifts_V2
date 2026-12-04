@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8f622dfcd15f4f151a6a166dfe90afba0fe157c7",
+  "sha": "c8e0ce75e25a145f2606029890e713ca421aeb8f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 03:20 UTC",
-  "files_total": 1716,
-  "code_files": 1600,
-  "code_lines": 292237
+  "generated_at": "2026-12-04 03:38 UTC",
+  "files_total": 1718,
+  "code_files": 1602,
+  "code_lines": 292385
  },
  "version": "1.3.2",
- "facts_hash": "7bca8f748645d98f",
+ "facts_hash": "5c15befb23c18eba",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,8 +201,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 630,
-   ".tsx": 597,
+   ".ts": 631,
+   ".tsx": 598,
    ".sql": 339,
    ".mjs": 25,
    ".py": 5,
@@ -49635,7 +49635,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 61
+    "deps_count": 42
    },
    {
     "path": "",
@@ -55059,7 +55059,7 @@
   {
    "module": "src/components",
    "files": 474,
-   "lines": 81767,
+   "lines": 81790,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55655,7 +55655,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25218,
+   "lines": 25222,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56218,8 +56218,8 @@
   },
   {
    "module": "src/test",
-   "files": 173,
-   "lines": 27635,
+   "files": 175,
+   "lines": 27756,
    "tables": [
     "kudos",
     "profiles"
@@ -56283,6 +56283,7 @@
     "src/test/bossReport.edgecases.test.ts",
     "src/test/bossReport.simulation.test.ts",
     "src/test/bossWinRateGoals.simulation.test.ts",
+    "src/test/cabecalhoMobile.test.ts",
     "src/test/campaignImport.simulation.test.ts",
     "src/test/campaignTeamHealth.simulation.test.ts",
     "src/test/campaignTeamMetrics.test.ts",
@@ -56335,8 +56336,7 @@
     "src/test/luckyWheelAudit.simulation.test.ts",
     "src/test/luckyWheelBudget.simulation.test.ts",
     "src/test/luckyWheelBudgetWhatIf.simulation.test.ts",
-    "src/test/luckyWheelComparisonAlerts.simulation.test.ts",
-    "src/test/luckyWheelOdds.simulation.test.ts"
+    "src/test/luckyWheelComparisonAlerts.simulation.test.ts"
    ]
   },
   {
@@ -89778,6 +89778,26 @@
     "name": "usa tolerância para classificar risco"
    },
    {
+    "file": "src/test/cabecalhoMobile.test.ts",
+    "name": "cabecalho no celular"
+   },
+   {
+    "file": "src/test/cabecalhoMobile.test.ts",
+    "name": "o header do PageShell so e sticky no desktop"
+   },
+   {
+    "file": "src/test/cabecalhoMobile.test.ts",
+    "name": "a barra do app e o cabecalho do fluxo mobile ficam fixos, sem depender um do outro"
+   },
+   {
+    "file": "src/test/cabecalhoMobile.test.ts",
+    "name": "toda pagina que usa MobilePageLayout esconde o header do PageShell"
+   },
+   {
+    "file": "src/test/cabecalhoMobile.test.ts",
+    "name": "a copy decorativa nao volta ao header"
+   },
+   {
     "file": "src/test/campaignImport.simulation.test.ts",
     "name": "normalizeHeader"
    },
@@ -95104,6 +95124,30 @@
    {
     "file": "src/test/regraDeNomeELimiteDeLogin.test.ts",
     "name": "sem estado do banco não inventa contagem"
+   },
+   {
+    "file": "src/test/rewardCard.test.tsx",
+    "name": "RewardCard"
+   },
+   {
+    "file": "src/test/rewardCard.test.tsx",
+    "name": "sem saldo: mostra quanto falta, progresso e liga o motivo ao botao"
+   },
+   {
+    "file": "src/test/rewardCard.test.tsx",
+    "name": "saldo carregando: nao acusa saldo insuficiente"
+   },
+   {
+    "file": "src/test/rewardCard.test.tsx",
+    "name": "sem estoque: explica o motivo em fluxo"
+   },
+   {
+    "file": "src/test/rewardCard.test.tsx",
+    "name": "com saldo e estoque: resgata, sem motivo e sem selo flutuante"
+   },
+   {
+    "file": "src/test/rewardCard.test.tsx",
+    "name": "nenhum texto do card abaixo de 12px"
    },
    {
     "file": "src/test/rls.test.ts",
@@ -133321,7 +133365,7 @@
   },
   "src/components/MobileHeader.tsx": {
    "path": "src/components/MobileHeader.tsx",
-   "lines": 101,
+   "lines": 102,
    "exports": [
     "function MobileHeader"
    ],
@@ -137346,7 +137390,7 @@
   },
   "src/components/mobile/MobilePageLayout.tsx": {
    "path": "src/components/mobile/MobilePageLayout.tsx",
-   "lines": 199,
+   "lines": 200,
    "exports": [
     "const MobilePageLayout"
    ]
@@ -137477,7 +137521,7 @@
   },
   "src/components/navigation/PageShell.tsx": {
    "path": "src/components/navigation/PageShell.tsx",
-   "lines": 152,
+   "lines": 140,
    "exports": [
     "const PageShell"
    ]
@@ -138642,7 +138686,7 @@
   },
   "src/components/shop/RewardCard.tsx": {
    "path": "src/components/shop/RewardCard.tsx",
-   "lines": 195
+   "lines": 228
   },
   "src/components/shop/__tests__/ProductGridLoading.test.tsx": {
    "path": "src/components/shop/__tests__/ProductGridLoading.test.tsx",
@@ -149206,7 +149250,7 @@
   },
   "src/pages/DailyQuiz.tsx": {
    "path": "src/pages/DailyQuiz.tsx",
-   "lines": 349,
+   "lines": 347,
    "exports": [
     "function DailyQuiz"
    ],
@@ -149739,7 +149783,7 @@
   },
   "src/pages/Leagues.tsx": {
    "path": "src/pages/Leagues.tsx",
-   "lines": 198,
+   "lines": 196,
    "percents": [
     "transition={{ delay: 0.4 + i * 0.1 }}"
    ]
@@ -150099,7 +150143,7 @@
   },
   "src/pages/PersonalStats.tsx": {
    "path": "src/pages/PersonalStats.tsx",
-   "lines": 170,
+   "lines": 171,
    "exports": [
     "function PersonalStats"
    ],
@@ -150694,7 +150738,7 @@
   },
   "src/pages/Shop.tsx": {
    "path": "src/pages/Shop.tsx",
-   "lines": 307,
+   "lines": 314,
    "exports": [
     "function Shop"
    ],
@@ -160011,6 +160055,18 @@
     "usa tolerância para classificar risco"
    ]
   },
+  "src/test/cabecalhoMobile.test.ts": {
+   "path": "src/test/cabecalhoMobile.test.ts",
+   "lines": 42,
+   "is_test": true,
+   "tests": [
+    "cabecalho no celular",
+    "o header do PageShell so e sticky no desktop",
+    "a barra do app e o cabecalho do fluxo mobile ficam fixos, sem depender um do outro",
+    "toda pagina que usa MobilePageLayout esconde o header do PageShell",
+    "a copy decorativa nao volta ao header"
+   ]
+  },
   "src/test/campaignImport.simulation.test.ts": {
    "path": "src/test/campaignImport.simulation.test.ts",
    "lines": 336,
@@ -162294,6 +162350,19 @@
     "tentativas restantes do login",
     "usa o limite do banco e nunca mostra número negativo",
     "sem estado do banco não inventa contagem"
+   ]
+  },
+  "src/test/rewardCard.test.tsx": {
+   "path": "src/test/rewardCard.test.tsx",
+   "lines": 79,
+   "is_test": true,
+   "tests": [
+    "RewardCard",
+    "sem saldo: mostra quanto falta, progresso e liga o motivo ao botao",
+    "saldo carregando: nao acusa saldo insuficiente",
+    "sem estoque: explica o motivo em fluxo",
+    "com saldo e estoque: resgata, sem motivo e sem selo flutuante",
+    "nenhum texto do card abaixo de 12px"
    ]
   },
   "src/test/rls.test.ts": {
@@ -168772,10 +168841,41 @@
   }
  },
  "git": {
-  "sha": "8f622dfcd15f4f151a6a166dfe90afba0fe157c7",
+  "sha": "c8e0ce75e25a145f2606029890e713ca421aeb8f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "c8e0ce7",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(ux): cabecalho compacto no celular e motivo do bloqueio legivel no card (etapas 6 e 7) (#328)",
+    "files": [
+     "src/components/MobileHeader.tsx",
+     "src/components/mobile/MobilePageLayout.tsx",
+     "src/components/navigation/PageShell.tsx",
+     "src/components/shop/RewardCard.tsx",
+     "src/pages/ActionPlans.tsx",
+     "src/pages/Announcements.tsx",
+     "src/pages/Attendance.tsx",
+     "src/pages/Checkins.tsx",
+     "src/pages/ClimateDiagnostics.tsx",
+     "src/pages/ClimateSurveyAdmin.tsx",
+     "src/pages/ClimateSurveys.tsx",
+     "src/pages/ContinuousEngagement.tsx",
+     "src/pages/DailyQuiz.tsx",
+     "src/pages/Leagues.tsx",
+     "src/pages/Nr1Risks.tsx",
+     "src/pages/OpinionChannel.tsx",
+     "src/pages/PersonalStats.tsx",
+     "src/pages/Profile.tsx",
+     "src/pages/Shop.tsx",
+     "src/pages/SocialFeed.tsx",
+     "src/pages/Surveys.tsx",
+     "src/test/cabecalhoMobile.test.ts",
+     "src/test/rewardCard.test.tsx"
+    ]
+   },
    {
     "sha": "8f622df",
     "date": "2026-12-04",
@@ -169139,22 +169239,24 @@
      "src/components/OfflineIndicator.tsx",
      "src/test/appAriaPwa.test.ts"
     ]
-   },
-   {
-    "sha": "fcfd294",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "docs(agentes): CI, cobertura e migrations pendentes com o estado de hoje (#296)",
-    "files": [
-     "docs/agentes/banco.md",
-     "docs/agentes/github-ci.md"
-    ]
    }
   ],
   "hot_files": [
    [
+    "src/pages/Shop.tsx",
+    4
+   ],
+   [
     "src/App.tsx",
     4
+   ],
+   [
+    "src/pages/Leagues.tsx",
+    3
+   ],
+   [
+    "src/pages/Profile.tsx",
+    3
    ],
    [
     "src/index.css",
@@ -169169,19 +169271,11 @@
     3
    ],
    [
-    "src/pages/Shop.tsx",
-    3
-   ],
-   [
-    "src/pages/Leagues.tsx",
+    "src/pages/DailyQuiz.tsx",
     2
    ],
    [
     "src/lib/diaLocal.ts",
-    2
-   ],
-   [
-    "src/pages/Profile.tsx",
     2
    ],
    [
@@ -169225,11 +169319,7 @@
     2
    ],
    [
-    "docs/agentes/banco.md",
-    2
-   ],
-   [
-    "src/components/BehavioralBadgesWidget.tsx",
+    "src/components/MobileHeader.tsx",
     1
    ]
   ]

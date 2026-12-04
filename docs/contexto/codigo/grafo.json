@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1041,
- "arestas": 4591,
+ "arestas": 4588,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -110,7 +110,7 @@
   },
   {
    "arquivo": "src/hooks/use-mobile.tsx",
-   "importado_por": 26
+   "importado_por": 24
   },
   {
    "arquivo": "supabase/functions/_shared/contracts/common.ts",

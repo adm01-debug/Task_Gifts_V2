@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 18780,
+   "linhas": 18781,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2960,7 +2960,7 @@
    "modulo": "components/mobile",
    "arquivos": 15,
    "testes": 0,
-   "linhas": 1822,
+   "linhas": 1823,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3016,7 +3016,7 @@
    "modulo": "components/navigation",
    "arquivos": 7,
    "testes": 0,
-   "linhas": 701,
+   "linhas": 689,
    "itens_menu": [],
    "telas": [
     "/auth"
@@ -4114,7 +4114,7 @@
    "modulo": "components/shop",
    "arquivos": 2,
    "testes": 2,
-   "linhas": 372,
+   "linhas": 405,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4167,7 +4167,9 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "progressbar"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -6956,7 +6958,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25218,
+   "linhas": 25222,
    "itens_menu": [
     "Admin Loja",
     "Admin Quiz",
@@ -8037,6 +8039,7 @@
     "menuitem",
     "navigation",
     "presentation",
+    "progressbar",
     "radio",
     "radiogroup",
     "role_assigned",
@@ -8998,7 +9001,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 173,
+   "testes": 175,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

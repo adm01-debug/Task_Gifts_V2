@@ -216,7 +216,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 15,
+   "usado_por": 14,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/pages/ActionPlans.tsx",
@@ -228,7 +228,6 @@
     "src/pages/ClimateSurveys.tsx",
     "src/pages/ContinuousEngagement.tsx",
     "src/pages/DailyQuiz.tsx",
-    "src/pages/Leagues.tsx",
     "src/pages/Nr1Risks.tsx",
     "src/pages/OpinionChannel.tsx",
     "src/pages/PersonalStats.tsx",
@@ -627,7 +626,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 26,
+   "usado_por": 24,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/FloatingActionButton.tsx",
@@ -647,10 +646,8 @@
     "src/pages/ClimateSurveyAdmin.tsx",
     "src/pages/ClimateSurveys.tsx",
     "src/pages/ContinuousEngagement.tsx",
-    "src/pages/DailyQuiz.tsx",
     "src/pages/Goals.tsx",
     "src/pages/Index.tsx",
-    "src/pages/Leagues.tsx",
     "src/pages/Nr1Risks.tsx",
     "src/pages/OpinionChannel.tsx",
     "src/pages/PersonalStats.tsx",

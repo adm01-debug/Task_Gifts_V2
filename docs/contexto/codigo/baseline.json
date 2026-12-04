@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8f622dfcd15f4f151a6a166dfe90afba0fe157c7",
+  "commit": "c8e0ce75e25a145f2606029890e713ca421aeb8f",
   "branch": "main",
-  "data_commit": "2026-12-04T00:18:06-03:00",
+  "data_commit": "2026-12-04T00:31:02-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "c8e0ce7",
+    "data": "2026-12-04",
+    "assunto": "feat(ux): cabecalho compacto no celular e motivo do bloqueio legivel no card (etapas 6 e 7) (#328)"
+   },
    {
     "sha": "8f622df",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "2186c02",
     "data": "2026-12-02",
     "assunto": "security(sentry): tirar o token de reset da url antes de mandar o erro (#306)"
-   },
-   {
-    "sha": "6a6cece",
-    "data": "2026-12-02",
-    "assunto": "fix(app): Suspense so em volta das rotas, nao da cromia global (#302)"
    }
   ],
-  "arquivos_mudados_7d": 286,
+  "arquivos_mudados_7d": 300,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -192,8 +192,8 @@
     "mudancas": 12
    },
    {
-    "pasta": "bun.lock",
-    "mudancas": 10
+    "pasta": "src/pages/Profile.tsx",
+    "mudancas": 11
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "src/App.tsx",
@@ -242,11 +242,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/pages/Auth.tsx",
-    "mudancas": 11
+    "arquivo": "src/pages/Profile.tsx",
+    "mudancas": 12
    },
    {
-    "arquivo": "src/pages/Profile.tsx",
+    "arquivo": "src/pages/Auth.tsx",
     "mudancas": 11
    },
    {
@@ -294,14 +294,14 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/_shared/contracts/_fixtures/index.ts",
+    "arquivo": "src/pages/Shop.tsx",
     "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 281
+    "commits": 282
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1706,
-  "arquivos_codigo": 1255,
-  "linhas_codigo": 245493,
+  "arquivos_total": 1708,
+  "arquivos_codigo": 1257,
+  "linhas_codigo": 245641,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 327,
   "cron_jobs": 41,
-  "testes": 216,
+  "testes": 218,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 61
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 474,
-   "linhas": 81767
+   "linhas": 81790
   },
   "src/constants": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25218
+   "linhas": 25222
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 173,
-   "linhas": 27635
+   "arquivos": 175,
+   "linhas": 27756
   },
   "src/tests": {
    "arquivos": 21,

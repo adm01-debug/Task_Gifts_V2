@@ -3764,7 +3764,7 @@
     "MobilePageLayout"
    ],
    "export_default": "MobilePageLayout",
-   "linhas": 199,
+   "linhas": 200,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useHapticFeedback",
@@ -3919,7 +3919,7 @@
     "MobileHeader"
    ],
    "export_default": null,
-   "linhas": 101,
+   "linhas": 102,
    "dominio": "components",
    "hooks_locais": [
     "useIsMobile"
@@ -4052,7 +4052,7 @@
     "PageShell"
    ],
    "export_default": null,
-   "linhas": 152,
+   "linhas": 140,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
@@ -5641,7 +5641,7 @@
     "RewardCard"
    ],
    "export_default": null,
-   "linhas": 195,
+   "linhas": 228,
    "dominio": "components/shop",
    "hooks_locais": [],
    "tabelas": [],
@@ -8076,10 +8076,9 @@
     "DailyQuiz"
    ],
    "export_default": "DailyQuiz",
-   "linhas": 349,
+   "linhas": 347,
    "dominio": "pages",
    "hooks_locais": [
-    "useIsMobile",
     "useQuizPlaySet",
     "useSEO",
     "useSaveQuizScore",
@@ -8340,10 +8339,9 @@
     "Leagues"
    ],
    "export_default": "Leagues",
-   "linhas": 198,
+   "linhas": 196,
    "dominio": "pages",
    "hooks_locais": [
-    "useIsMobile",
     "useLeagues"
    ],
    "tabelas": [],
@@ -8629,7 +8627,7 @@
     "PersonalStats"
    ],
    "export_default": "PersonalStats",
-   "linhas": 170,
+   "linhas": 171,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9016,7 +9014,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 307,
+   "linhas": 314,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",
