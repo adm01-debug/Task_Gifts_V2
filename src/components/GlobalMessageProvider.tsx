@@ -1,7 +1,8 @@
 import { useState, useEffect, useCallback, ReactNode, createContext, useContext } from "react";
-import { AlertCircle, X, CheckCircle2, Info } from "lucide-react";
+import { AlertCircle, CheckCircle2, Info } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { CloseButton } from "@/components/ui/close-button";
 
 export type MessageType = "error" | "success" | "info" | "warning";
 
@@ -72,12 +73,7 @@ export function GlobalMessageProvider({ children }: { children: ReactNode }) {
                 {msg.title && <h4 className="font-bold text-sm mb-1">{msg.title}</h4>}
                 <p className="text-sm leading-relaxed opacity-90">{msg.text}</p>
               </div>
-              <button 
-                onClick={() => hideMessage(msg.id)}
-                className="flex-shrink-0 opacity-50 hover:opacity-100 transition-opacity"
-              >
-                <X className="w-4 h-4" />
-              </button>
+              <CloseButton onClick={() => hideMessage(msg.id)} className="shrink-0 opacity-70" />
               
               {msg.duration && msg.duration > 0 && (
                 <motion.div 

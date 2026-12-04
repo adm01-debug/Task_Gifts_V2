@@ -1,9 +1,10 @@
 import { useEffect, useState, useCallback, memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ChevronLeft, ChevronRight, SkipForward } from "lucide-react";
+import { ChevronLeft, ChevronRight, SkipForward } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useOnboardingTour, TourStep } from "@/contexts/OnboardingTourContext";
 import { cn } from "@/lib/utils";
+import { CloseButton } from "@/components/ui/close-button";
 
 interface SpotlightPosition {
   top: number;
@@ -241,14 +242,7 @@ export const TourSpotlight = memo(function TourSpotlight() {
                     Passo {currentStep + 1} de {activeTour?.steps.length}
                   </span>
                 </div>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-8 w-8 -mt-1 -mr-1"
-                  onClick={skipTour}
-                >
-                  <X className="h-4 w-4" />
-                </Button>
+                <CloseButton className="-mr-1 -mt-1" onClick={skipTour} />
               </div>
 
               {/* Content */}
