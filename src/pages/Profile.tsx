@@ -28,6 +28,7 @@ import { InAppNotificationToggle } from "@/components/InAppNotificationToggle";
 import { GameNotificationPreferences } from "@/components/GameNotificationPreferences";
 import { ExecutiveReportPreferenceToggle } from "@/components/ExecutiveReportPreferenceToggle";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
+import { SkeletonCard, SkeletonProfileHeader, SkeletonStatCard } from "@/components/ui/skeleton";
 import { TwoFactorSetup } from "@/components/auth/TwoFactorSetup";
 import { PasskeysPanel } from "@/components/security/PasskeysPanel";
 import { MyNineBoxWidget } from "@/components/MyNineBoxWidget";
@@ -160,8 +161,22 @@ const Profile = () => {
     }
   };
 
+  // Cabecalho/sidebar ja vem do AppShell: o esqueleto fica so no conteudo,
+  // dentro do PageShell, para o titulo aparecer no primeiro quadro.
   if (loading || loadingProfile) {
-    return <AppShellSkeleton />;
+    return (
+      <PageShell title="Perfil" hideHeader>
+        <div className="container max-w-4xl mx-auto px-4 md:px-6 py-4 md:py-8 space-y-6">
+          <SkeletonProfileHeader />
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            {[0, 1, 2, 3].map((i) => (
+              <SkeletonStatCard key={i} />
+            ))}
+          </div>
+          <SkeletonCard className="h-48" />
+        </div>
+      </PageShell>
+    );
   }
 
   const stats = [

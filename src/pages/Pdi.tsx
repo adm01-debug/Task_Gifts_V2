@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { BookOpen, Loader2, Plus, Trash2, Users } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
 import { PageShell } from "@/components/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -138,8 +139,9 @@ export default function Pdi() {
   if (plansLoading) {
     return (
       <PageShell title="PDI" subtitle="Plano de Desenvolvimento Individual: templates, mentores e check-ins.">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 py-16 flex items-center justify-center text-muted-foreground">
-          <Loader2 className="w-5 h-5 animate-spin mr-2" /> Carregando seus PDIs...
+        <div className="max-w-7xl mx-auto px-6 md:px-12 py-8 space-y-4">
+          <Skeleton className="h-32 w-full" />
+          <Skeleton className="h-64 w-full" />
         </div>
       </PageShell>
     );
