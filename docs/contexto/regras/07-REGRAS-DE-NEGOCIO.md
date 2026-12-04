@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `258d88a715` · branch `main` · 2026-12-04 14:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `85a848a358` · branch `main` · 2026-12-04 15:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2753,7 +2753,7 @@ _nenhum item encontrado_
 | `transition={{ delay: index * 0.05 + 0.2, duration: 0.5 }}` | `src/components/weekly/WeeklyMetricCards.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/weekly/WeeklyMetricCards.tsx` |
 | `g.gain.exponentialRampToValueAtTime(0.01, now + i * 0.1 + 0.2);` | `src/hooks/useFeedback.ts` |
-| `g.gain.setValueAtTime(0.05, now + i * 0.1);` | `src/hooks/useFeedback.ts` |
+| `g.gain.setValueAtTime(0.05 * volume, now + i * 0.1);` | `src/hooks/useFeedback.ts` |
 | `o.frequency.setValueAtTime(freq, now + i * 0.1);` | `src/hooks/useFeedback.ts` |
 | `o.start(now + i * 0.1);` | `src/hooks/useFeedback.ts` |
 | `o.stop(now + i * 0.1 + 0.2);` | `src/hooks/useFeedback.ts` |
@@ -3758,7 +3758,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2671 testes em 263 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2679 testes em 264 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3901,6 +3901,7 @@ _nenhum item encontrado_
 | `src/test/auditLogsPaginacaoUrl.test.tsx` | 6 | Auditoria com paginacao na URL · abre direto na pagina pedida e mostra o intervalo · link Proxima aponta para ?page= e troca de pagina sem empilhar historico · pagina acima do total cai na ultima … |
 | `src/test/bossReport.simulation.test.ts` | 6 | buildBossReport — simulação massiva · mantém coerência entre seções em 600 cenários · gera CSV multi-seção seguro contra injeção de fórmula · sem janela, o resumo equivale ao motor de histórico … |
 | `src/test/bossWinRateGoals.simulation.test.ts` | 6 | evaluateWinRateGoals — simulação massiva · mantém invariantes em 800 cenários · não sobrepõe janelas: batalha do limite entra em apenas uma · detecta queda crítica de aproveitamento … |
+| `src/test/botaoFeedbackNeutro.test.tsx` | 6 | Button não promete sucesso no clique (etapa 56) · variante hero não toca som nenhum no clique (o resultado decide) · Excluir (destructive) não soa erro enquanto a ação ainda pode dar certo (etapa 74) · asChild (link) tem o mesmo toque do botão normal … |
 | `src/test/certificates.simulation.test.ts` | 6 | certificados verificáveis — simulação · gera códigos sempre no formato público esperado (500 cenários) · nunca usa caracteres ambíguos (0, O, 1, I) · monta URL de verificação absoluta e sem barras duplicadas … |
 | `src/test/chunkComRetry.test.tsx` | 6 | recuperacao de falha de chunk (etapa 58) · reconhece o erro de chunk e ignora erro comum · tenta o import de novo apos 800 ms antes de desistir · a tela de falha de chunk oferece atualizar, sem falar em equipe notificada … |
 | `src/test/invokeEdgeSafe.simulation.test.ts` | 6 | backoffDelayMs · cresce exponencialmente e respeita o teto (500 amostras) · normaliza tentativas inválidas para a primeira · política de retry … |
@@ -3946,6 +3947,7 @@ _nenhum item encontrado_
 | `src/test/pullToRefreshResultado.test.tsx` | 5 | PullToRefresh mostra o resultado (etapa 57) · falha na atualização aparece com opção de tentar de novo · sucesso confirma que a página foi atualizada · o indicador de confirmação some sozinho depois de um instante … |
 | `src/test/pushServiceWorker.test.ts` | 5 | service worker de push · o serviço de push não registra um service worker próprio · o SW do PWA importa os handlers de push · push-handlers.js tem push e notificationclick, sem install/activate … |
 | `src/test/restauracaoRolagem.test.tsx` | 5 | restauracao de rolagem · abre no topo quando a navegacao e nova (PUSH) · salva a posicao de cada entrada do historico · ao Voltar (POP) restaura a posicao salva daquela entrada … |
+| `src/test/somRespeitaPerfil.test.tsx` | 5 | sons do app respeitam a configuração do perfil (etapa 74) · com sons desligados no perfil, nenhum áudio é criado · com volume zerado, também não toca · com sons ligados, toca normalmente … |
 | `src/test/suspensePorRota.test.ts` | 5 | Suspense por rota em src/App.tsx · há o Suspense da raiz e o de cada rota (etapa 60) · as rotas estão dentro do Suspense da raiz · nenhum componente da cromia global está dentro do Suspense … |
 | `src/test/tituloAbaRota.test.tsx` | 5 | titulo da aba por rota · TODA rota do App.tsx abre com titulo proprio terminando na marca · aplica o titulo ao navegar e troca quando a rota muda · usa o nome real registrado pela pagina de detalhe … |
 | `src/test/uiLibraryContracts.test.tsx` | 5 | contratos das bibliotecas de UI instaladas · calendário seleciona uma data e navega para o próximo mês · painéis preservam orientação e tamanhos percentuais da API anterior · tooltip entrega o payload inteiro como quinto argumento do formatter … |
@@ -3994,7 +3996,6 @@ _nenhum item encontrado_
 | `src/test/auditoriaAtualizando.test.tsx` | 3 | tabela de auditoria com atualizacao em curso (etapa 66) · mantem as linhas anteriores e anuncia que esta atualizando · sem atualizacao nao mostra barra nem esmaece |
 | `src/test/backLinkCelular.test.tsx` | 3 | trilha de contexto no celular (etapa 33) · mostra o pai imediato como link acima do titulo · no desktop nao repete o link (o breadcrumb completo ja mostra a trilha) |
 | `src/test/barraDeProgressoReal.test.tsx` | 3 | barra de topo guiada por carregamento real (etapa 60) · aparece só depois de 100 ms quando o chunk da rota está baixando · uma query sem dados mantém a barra; refetch com dados não acende |
-| `src/test/botaoFeedbackNeutro.test.tsx` | 3 | Button não promete sucesso no clique (etapa 56) · variante hero toca feedback neutro, não comemoração · som explícito declarado por quem conhece o resultado continua valendo |
 | `src/test/buscaGlobalDestino.test.tsx` | 3 | busca global leva ao resultado certo · usuario encontrado abre o perfil DELE, nao o de quem busca · quest abre o painel com a quest escolhida |
 | `src/test/buscaGlobalQuestDestacada.test.tsx` | 3 | QuestsList com ?quest= vindo da busca global · destaca a quest escolhida mesmo quando o filtro de status a esconderia · rola a quest destacada para a area visivel |
 | `src/test/eventoSazonalRedirect.test.tsx` | 3 | Detalhe de evento sazonal (etapa 28) · sem sessão redireciona para /auth lembrando o evento (replace) · evento inexistente oferece Voltar seguro para Conquistas |

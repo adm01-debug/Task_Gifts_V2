@@ -1033,7 +1033,8 @@
    "hooks_locais": [
     "useAccessibility",
     "useAccessibilityOpcoes",
-    "useSoundFeedback"
+    "useSoundFeedback",
+    "useSoundSettings"
    ],
    "hooks_definidos": [
     "useAccessibility",
@@ -1080,7 +1081,8 @@
    "hooks_locais": [
     "useAccessibility",
     "useAccessibilityOpcoes",
-    "useSoundFeedback"
+    "useSoundFeedback",
+    "useSoundSettings"
    ],
    "hooks_definidos": [],
    "edges": [],
@@ -2181,6 +2183,7 @@
     "useShopRewardsByCategory",
     "useSoundEffects",
     "useSoundFeedback",
+    "useSoundSettings",
     "useUpdateProfile",
     "useUpdatePromotion",
     "useUpdateReward",
@@ -2271,7 +2274,8 @@
     "useAuditLogsByUser",
     "useRecentAuditLogs",
     "useRecentAuditLogsComAtualizacao",
-    "useSoundFeedback"
+    "useSoundFeedback",
+    "useSoundSettings"
    ],
    "hooks_definidos": [],
    "edges": [],
@@ -2328,6 +2332,7 @@
     "useGlobalMessage",
     "useReducedMotion",
     "useSoundFeedback",
+    "useSoundSettings",
     "useTwoFactor"
    ],
    "hooks_definidos": [],
@@ -2393,7 +2398,8 @@
    "hooks_locais": [
     "useAccessibility",
     "useAccessibilityOpcoes",
-    "useSoundFeedback"
+    "useSoundFeedback",
+    "useSoundSettings"
    ],
    "hooks_definidos": [],
    "edges": [],
@@ -2449,6 +2455,7 @@
     "useResolveBoardChallenge",
     "useSaveBoardTrail",
     "useSoundFeedback",
+    "useSoundSettings",
     "useStuckBoardPlayers",
     "useUnblockBoardPlayers"
    ],
@@ -2541,6 +2548,7 @@
     "useSetManager",
     "useSettleBossBattle",
     "useSoundFeedback",
+    "useSoundSettings",
     "useTeamMembers",
     "useUpdateDepartment"
    ],
@@ -2646,6 +2654,7 @@
     "useSettlePredictionMarket",
     "useSoundEffects",
     "useSoundFeedback",
+    "useSoundSettings",
     "useTeamMembers",
     "useToast",
     "useTransitionPredictionMarket",
@@ -2769,7 +2778,8 @@
     "useOpenCardPack",
     "useOwnedCards",
     "useRespondCardTrade",
-    "useSoundFeedback"
+    "useSoundFeedback",
+    "useSoundSettings"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -2848,6 +2858,7 @@
     "useProfilesPublic",
     "useSoundEffects",
     "useSoundFeedback",
+    "useSoundSettings",
     "useToast",
     "useUpdateProfile"
    ],
@@ -2924,7 +2935,8 @@
    "hooks_locais": [
     "useAccessibility",
     "useAccessibilityOpcoes",
-    "useSoundFeedback"
+    "useSoundFeedback",
+    "useSoundSettings"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -3003,6 +3015,7 @@
     "usePillarScores",
     "useRecalculatePillarScores",
     "useSoundFeedback",
+    "useSoundSettings",
     "useSubmitSurveyResponse",
     "useSurveyQuestions",
     "useUpdateClimateSurvey"
@@ -3068,7 +3081,8 @@
    "hooks_locais": [
     "useAccessibility",
     "useAccessibilityOpcoes",
-    "useSoundFeedback"
+    "useSoundFeedback",
+    "useSoundSettings"
    ],
    "hooks_definidos": [],
    "edges": [],
@@ -3232,6 +3246,7 @@
     "useSocialFeed",
     "useSoundEffects",
     "useSoundFeedback",
+    "useSoundSettings",
     "useStartModule",
     "useStreakLeaderboard",
     "useSubmitENPSResponse",
@@ -3415,6 +3430,7 @@
     "useDeclineDuel",
     "usePotentialOpponents",
     "useSoundFeedback",
+    "useSoundSettings",
     "useUserDuels"
    ],
    "hooks_definidos": [],
@@ -3514,6 +3530,7 @@
     "useRespondToOpinion",
     "useSetOpinionStatus",
     "useSoundFeedback",
+    "useSoundSettings",
     "useSubmitEngagementAnswer",
     "useToggleOpinionSupport"
    ],
@@ -3655,6 +3672,7 @@
     "useProfilesPublic",
     "useSoundEffects",
     "useSoundFeedback",
+    "useSoundSettings",
     "useToast",
     "useUpdateProfile"
    ],
@@ -3728,7 +3746,8 @@
     "useSaveSavedFilter",
     "useSavedFilters",
     "useSetDefaultSavedFilter",
-    "useSoundFeedback"
+    "useSoundFeedback",
+    "useSoundSettings"
    ],
    "hooks_definidos": [],
    "edges": [],
@@ -3778,7 +3797,8 @@
     "useAccessibility",
     "useAccessibilityOpcoes",
     "useOverlayHistory",
-    "useSoundFeedback"
+    "useSoundFeedback",
+    "useSoundSettings"
    ],
    "hooks_definidos": [],
    "edges": [],
@@ -3824,7 +3844,8 @@
     "useDeviceDetection",
     "useGlobalMessage",
     "useOverlayHistory",
-    "useSoundFeedback"
+    "useSoundFeedback",
+    "useSoundSettings"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -3926,6 +3947,7 @@
     "useLuckyWheelStatus",
     "useSaveLuckyWheelPrizes",
     "useSoundFeedback",
+    "useSoundSettings",
     "useSpinLuckyWheel"
    ],
    "hooks_definidos": [],
@@ -4039,6 +4061,7 @@
     "useSetManager",
     "useSoundEffects",
     "useSoundFeedback",
+    "useSoundSettings",
     "useSuccessionHealth",
     "useSuccessionManual",
     "useSuccessionPlan",
@@ -6260,7 +6283,8 @@
    "hooks_locais": [
     "useAccessibility",
     "useAccessibilityOpcoes",
-    "useSoundFeedback"
+    "useSoundFeedback",
+    "useSoundSettings"
    ],
    "hooks_definidos": [],
    "edges": [],
@@ -6307,6 +6331,7 @@
     "useOverlayHistory",
     "useSkipOnboarding",
     "useSoundFeedback",
+    "useSoundSettings",
     "useTour"
    ],
    "hooks_definidos": [],
@@ -6367,7 +6392,8 @@
     "useAccessibility",
     "useAccessibilityOpcoes",
     "useOverlayHistory",
-    "useSoundFeedback"
+    "useSoundFeedback",
+    "useSoundSettings"
    ],
    "hooks_definidos": [],
    "edges": [],
@@ -6431,6 +6457,7 @@
     "useSettlePredictionMarket",
     "useSoundEffects",
     "useSoundFeedback",
+    "useSoundSettings",
     "useToast",
     "useTransitionPredictionMarket",
     "useUpdateProfile"
@@ -6545,6 +6572,7 @@
     "useSetPreferNotAnswer",
     "useSoundEffects",
     "useSoundFeedback",
+    "useSoundSettings",
     "useUnlockAchievement",
     "useUpdateDemographicAttribute",
     "useUserAchievements"
@@ -6630,7 +6658,8 @@
     "usePushDevice",
     "usePushDevices",
     "usePushSyncHistory",
-    "useSoundFeedback"
+    "useSoundFeedback",
+    "useSoundSettings"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -6686,7 +6715,8 @@
    "hooks_locais": [
     "useAccessibility",
     "useAccessibilityOpcoes",
-    "useSoundFeedback"
+    "useSoundFeedback",
+    "useSoundSettings"
    ],
    "hooks_definidos": [],
    "edges": [],
@@ -6754,6 +6784,7 @@
     "useReorderModules",
     "useSaveQuizScore",
     "useSoundFeedback",
+    "useSoundSettings",
     "useStartModule",
     "useToggleQuizQuestionActive",
     "useTrailPrerequisites",
@@ -6885,6 +6916,7 @@
     "useScrollRestoration",
     "useSmartBack",
     "useSoundFeedback",
+    "useSoundSettings",
     "useToast"
    ],
    "hooks_definidos": [
@@ -6991,7 +7023,8 @@
     "useAccessibility",
     "useAccessibilityOpcoes",
     "useOverlayHistory",
-    "useSoundFeedback"
+    "useSoundFeedback",
+    "useSoundSettings"
    ],
    "hooks_definidos": [],
    "edges": [],
@@ -7044,6 +7077,7 @@
     "useReauth",
     "useSecurityPushNotifications",
     "useSoundFeedback",
+    "useSoundSettings",
     "useTwoFactor",
     "useWebAuthn"
    ],
@@ -7160,6 +7194,7 @@
     "useSequenceProcedureStats",
     "useSequenceProcedures",
     "useSoundFeedback",
+    "useSoundSettings",
     "useSubmitSequence"
    ],
    "hooks_definidos": [],
@@ -7247,6 +7282,7 @@
     "useShopRewardsByCategory",
     "useSoundEffects",
     "useSoundFeedback",
+    "useSoundSettings",
     "useUpdateProfile",
     "useUpdatePromotion",
     "useUpdateReward",
@@ -7354,6 +7390,7 @@
     "useShopRewardsByCategory",
     "useSoundEffects",
     "useSoundFeedback",
+    "useSoundSettings",
     "useUpdateProfile",
     "useUpdatePromotion",
     "useUpdateReward",
@@ -8370,7 +8407,8 @@
    "hooks_locais": [
     "useAccessibility",
     "useAccessibilityOpcoes",
-    "useSoundFeedback"
+    "useSoundFeedback",
+    "useSoundSettings"
    ],
    "hooks_definidos": [],
    "edges": [],
@@ -8571,7 +8609,8 @@
    "hooks_locais": [
     "useAccessibility",
     "useAccessibilityOpcoes",
-    "useSoundFeedback"
+    "useSoundFeedback",
+    "useSoundSettings"
    ],
    "hooks_definidos": [],
    "edges": [],
@@ -8639,6 +8678,7 @@
     "useRemovePrerequisite",
     "useReorderModules",
     "useSoundFeedback",
+    "useSoundSettings",
     "useStartModule",
     "useTrailPrerequisites",
     "useTrailWithModules",
@@ -8731,7 +8771,7 @@
    "modulo": "components/ui",
    "arquivos": 68,
    "testes": 0,
-   "linhas": 9906,
+   "linhas": 9917,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8749,6 +8789,7 @@
     "useRipple",
     "useSidebar",
     "useSoundFeedback",
+    "useSoundSettings",
     "useTheme",
     "useToast"
    ],
@@ -8913,6 +8954,7 @@
     "useSaveWagerIntegrityReview",
     "useSaveWagerQuestion",
     "useSoundFeedback",
+    "useSoundSettings",
     "useSubmitWager",
     "useWagerBudgetSettings",
     "useWagerHistory",
@@ -8999,6 +9041,7 @@
     "useSetDepartmentWarStatus",
     "useSettleDepartmentWar",
     "useSoundFeedback",
+    "useSoundSettings",
     "useSyncWarHeadcount",
     "useUpdateDepartmentWar",
     "useWarDepartmentOptions",
@@ -9068,7 +9111,8 @@
     "useAccessibility",
     "useAccessibilityOpcoes",
     "useOverlayHistory",
-    "useSoundFeedback"
+    "useSoundFeedback",
+    "useSoundSettings"
    ],
    "hooks_definidos": [],
    "edges": [],
@@ -9199,6 +9243,7 @@
     "useOnboardingTour",
     "useSoundEffects",
     "useSoundFeedback",
+    "useSoundSettings",
     "useTour"
    ],
    "hooks_definidos": [
@@ -9245,7 +9290,7 @@
    "modulo": "hooks",
    "arquivos": 135,
    "testes": 0,
-   "linhas": 15448,
+   "linhas": 15462,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9674,6 +9719,7 @@
     "useSmartBack",
     "useSocialFeed",
     "useSoundEffects",
+    "useSoundSettings",
     "useSpinLuckyWheel",
     "useStartLightningRound",
     "useStartMemorySession",
@@ -14652,7 +14698,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 236,
+   "testes": 237,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

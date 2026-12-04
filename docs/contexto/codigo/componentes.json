@@ -6310,7 +6310,7 @@
     "ButtonProps"
    ],
    "export_default": null,
-   "linhas": 164,
+   "linhas": 175,
    "dominio": "components/ui",
    "hooks_locais": [
     "useSoundFeedback"
@@ -7660,7 +7660,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {

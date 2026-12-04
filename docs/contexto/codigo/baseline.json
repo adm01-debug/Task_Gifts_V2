@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "258d88a715694fe67f88fe7c918e7423153adc58",
+  "commit": "85a848a35831edb8d6974a45bf2c9581d8ae9c7c",
   "branch": "main",
-  "data_commit": "2026-12-04T11:35:07-03:00",
+  "data_commit": "2026-12-04T11:55:14-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "85a848a",
+    "data": "2026-12-04",
+    "assunto": "fix(ui): som e haptico do botao so com resultado real, nao por variante (etapa 74) (#390)"
+   },
    {
     "sha": "258d88a",
     "data": "2026-12-04",
@@ -126,18 +131,13 @@
     "sha": "023b22d",
     "data": "2026-12-04",
     "assunto": "feat(navegacao): botao Copiar link no cabecalho e item da loja na URL (etapa 47) (#365)"
-   },
-   {
-    "sha": "1d462e9",
-    "data": "2026-12-04",
-    "assunto": "fix(navegacao): 404 e acesso negado com caminho de recuperacao (etapa 46) (#364)"
    }
   ],
-  "arquivos_mudados_7d": 456,
+  "arquivos_mudados_7d": 458,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 92
+    "mudancas": 93
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -294,7 +294,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/hooks/useNavigationHelpers.ts",
+    "arquivo": "src/components/ui/button.tsx",
     "mudancas": 7
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1794,
-  "arquivos_codigo": 1341,
-  "linhas_codigo": 253716,
+  "arquivos_total": 1795,
+  "arquivos_codigo": 1342,
+  "linhas_codigo": 253862,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 279,
+  "testes": 280,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 486,
-   "linhas": 82965
+   "linhas": 82976
   },
   "src/constants": {
    "arquivos": 1,
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 135,
-   "linhas": 15448
+   "linhas": 15462
   },
   "src/i18n": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 236,
-   "linhas": 32733
+   "arquivos": 237,
+   "linhas": 32854
   },
   "src/tests": {
    "arquivos": 21,

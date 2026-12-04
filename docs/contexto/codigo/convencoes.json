@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (258)",
+   "co-localizado (*.test) (259)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ui): som e haptico do botao so com resultado real, nao por variante (etapa 74) (#390)",
    "feat(campanhas): progresso com contagem e cancelar na importacao de resultados (etapa 69) (#388)",
    "feat(ui): botao de fechar unico, com alvo de 44px e nome em portugues (etapa 73) (#389)",
    "fix: tela nova sempre abre no topo (rolagem da visita anterior descartada) (#387)",
-   "feat(metas): desfazer exclusao de template de meta (etapa 71) (#386)",
-   "feat: indicadores de carga so aparecem depois de 150 ms (#385)"
+   "feat(metas): desfazer exclusao de template de meta (etapa 71) (#386)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -3732,6 +3732,9 @@
   "src/hooks/useExecutiveMetrics.ts": [
    "src/services/executiveService.ts"
   ],
+  "src/hooks/useFeedback.ts": [
+   "src/contexts/SoundSettingsContext.tsx"
+  ],
   "src/hooks/useFeedback360.ts": [
    "src/hooks/use-toast.ts",
    "src/services/feedbackService.ts"

@@ -719,12 +719,13 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/Providers.tsx",
-    "src/components/SoundSettingsCard.tsx"
+    "src/components/SoundSettingsCard.tsx",
+    "src/hooks/useFeedback.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/use-mobile.tsx",
@@ -2130,20 +2131,22 @@
    "hooks_exportados": [
     "useSoundFeedback"
    ],
-   "linhas": 72,
+   "linhas": 86,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
-    "useCallback"
+    "useAjusteDeSom",
+    "useCallback",
+    "useSoundSettings"
    ],
    "canais_realtime": [],
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/ui/button.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useFeedback360.ts",
