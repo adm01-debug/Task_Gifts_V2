@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 165,
+ "total": 163,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -552,22 +552,6 @@
    "coberto_por_testes": 0
   },
   {
-   "arquivo": "src/components/ui/use-toast.ts",
-   "hooks_exportados": [
-    "useToast"
-   ],
-   "linhas": 4,
-   "dominio": "components/ui",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [],
-   "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
-   "coberto_por_testes": 0
-  },
-  {
    "arquivo": "src/contexts/AchievementNotificationContext.tsx",
    "hooks_exportados": [
     "useAchievementNotification"
@@ -769,47 +753,6 @@
     "src/pages/OpinionChannel.tsx",
     "src/pages/PersonalStats.tsx",
     "src/pages/Surveys.tsx"
-   ],
-   "coberto_por_testes": 1
-  },
-  {
-   "arquivo": "src/hooks/use-toast.ts",
-   "hooks_exportados": [
-    "useToast"
-   ],
-   "linhas": 76,
-   "dominio": "hooks",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [],
-   "canais_realtime": [],
-   "usado_por": 24,
-   "usado_por_arquivos": [
-    "src/components/campaigns/CampaignImportDialog.tsx",
-    "src/components/certifications/CertificateActions.tsx",
-    "src/components/manager/QuestsList.tsx",
-    "src/components/navigation/CopiarLink.tsx",
-    "src/components/rbac/ProtectedRoute.tsx",
-    "src/components/ui/use-toast.ts",
-    "src/hooks/useAnnouncements.ts",
-    "src/hooks/useAutoChallenges.ts",
-    "src/hooks/useCampaignImports.ts",
-    "src/hooks/useCampaignTeams.ts",
-    "src/hooks/useCelebrations.ts",
-    "src/hooks/useCheckins.ts",
-    "src/hooks/useFeedback360.ts",
-    "src/hooks/useGoals.ts",
-    "src/hooks/useKudos.ts",
-    "src/hooks/useLeagues.ts",
-    "src/hooks/useMoodTracker.ts",
-    "src/hooks/useNotifications.ts",
-    "src/hooks/usePulseSurveys.ts",
-    "src/hooks/useSalesCampaigns.ts",
-    "src/pages/Checkins.tsx",
-    "src/pages/Goals.tsx",
-    "src/pages/QuestBuilder.tsx",
-    "src/pages/Shop.tsx"
    ],
    "coberto_por_testes": 1
   },

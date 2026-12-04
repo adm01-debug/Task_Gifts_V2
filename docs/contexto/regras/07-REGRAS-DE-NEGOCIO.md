@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7ae289669f` · branch `main` · 2026-12-04 15:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6b486013ef` · branch `main` · 2026-12-04 15:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1349,8 +1349,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | DifficultyFilter | all \| easy \| medium \| hard \| expert | `src/components/search/SearchFilters.tsx` |
 | ActivityType | all \| xp_gained \| level_up \| quest_completed \| kudos_given \| kudos_received \| achievement_unlocked \| streak_updated | `src/components/social/FeedFilters.tsx` |
 | PeriodType | today \| week \| month \| all \| custom | `src/components/social/FeedFilters.tsx` |
-| ToastTone | success \| error \| warning \| info | `src/hooks/use-toast.ts` |
-| ToastVariant | default \| destructive | `src/hooks/use-toast.ts` |
+| ToastTone | success \| error \| warning \| info | `src/components/ui/sonner.tsx` |
 | HapticStyle | light \| medium \| heavy \| success \| warning \| error \| selection \| none | `src/hooks/useHaptics.ts` |
 | AppRole | admin \| manager \| employee | `src/hooks/useRBAC.ts` |
 | SupportedLocale | pt-BR \| en-US \| es-ES | `src/i18n/translations.ts` |
@@ -3758,7 +3757,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2683 testes em 265 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2685 testes em 265 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3846,6 +3845,7 @@ _nenhum item encontrado_
 | `src/test/goalBetPosition.test.ts` | 12 | computeGoalBetPosition · retorna vazio sem mercado ou sem aportes · ignora aportes de outros mercados · projeta rateio líquido com rake em mercado aberto … |
 | `src/test/goalBetUrlState.test.ts` | 12 | sanitizeGoalBetQuery · apara e colapsa espaços · trunca consultas patológicas · tolera valores nulos … |
 | `src/test/slaTargets.simulation.test.ts` | 12 | slaTargets — parseMinutes · rejeita entradas não numéricas · aceita vírgula decimal e espaços · slaTargets — validação hostil (cartesiano) … |
+| `src/test/avisoUnico.test.tsx` | 11 | sistema unico de avisos (etapa 67) · Providers monta um unico Toaster (Sonner) · o Toaster antigo do Radix nao tem mais consumidores · a fachada hooks/use-toast nao existe mais (etapa 77) … |
 | `src/test/bossAlerts.simulation.test.ts` | 11 | bossAlerts — travessia de fases · emite o alerta correto em cada limiar · emite apenas a fase mais grave quando várias são cruzadas de uma vez · não alerta quando o HP sobe ou não muda … |
 | `src/test/predictiveFeedback.test.ts` | 11 | predictiveFeedbackService — pure logic · returns a bounded score between 0 and 100 · classifies critical when inactive for a week or more · classifies critical for very low score regardless of inactivity … |
 | `src/test/pushOutboxHealth.simulation.test.ts` | 11 | pushOutboxHealth — invariantes · fila saudável recebe score 100 e severidade ok · fila vazia sem histórico não acusa despachante parado · backlog crítico rebaixa severidade e score … |
@@ -3864,7 +3864,6 @@ _nenhum item encontrado_
 | `src/tests/unit/profiles.test.ts` | 10 | profilesService · getById · should return profile data on success · addXp … |
 | `supabase/functions/_shared/contracts/registry.contract.spec.ts` | 10 | registro de contratos cobre TODAS as edge functions · cada pasta de supabase/functions tem contrato e fixtures (nenhum endpoint sem validação) · cada contrato é coerente (nome = chave, métodos, auth, schema) · funções com corpo obrigatório têm casos de campo ausente, tipo errado e valor vazio … |
 | `src/test/auctionDelivery.simulation.test.ts` | 9 | resolveAuctionDelivery — casos determinísticos · não entrega nada quando ninguém deu lance · leilão simbólico não mexe em estoque · estoque ilimitado sempre reserva … |
-| `src/test/avisoUnico.test.tsx` | 9 | sistema unico de avisos (etapa 67) · Providers monta um unico Toaster (Sonner) · o Toaster antigo do Radix nao tem mais consumidores · nenhum arquivo usa o hook useToast do Radix … |
 | `src/test/goalBetExposure.test.ts` | 9 | computeGoalBetExposure · sem aportes não há exposição · ignora mercados já apurados ou anulados · classifica exposição segura … |
 | `src/test/goalBetHistory.test.ts` | 9 | computeGoalBetHistory · retorna vazio sem dados · ignora mercados ainda abertos ou travados · computa acerto, lucro e ROI … |
 | `src/test/notificationQuietHoursCard.test.tsx` | 9 | janela de silencio · comeca desligada, sugerindo 22:00-08:00 · usa o nome legado quiet_hours quando do_not_disturb esta nulo · ligar grava as quatro colunas sem apagar type_preferences … |

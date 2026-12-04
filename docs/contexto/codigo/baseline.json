@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7ae289669f100fcb5c8878730522f6a435bc4319",
+  "commit": "6b486013ef7e5fa07e9b815c26d9eb3c99cd287a",
   "branch": "main",
-  "data_commit": "2026-12-04T12:08:33-03:00",
+  "data_commit": "2026-12-04T12:31:18-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "6b48601",
+    "data": "2026-12-04",
+    "assunto": "fix: sistema unico de aviso com toast do Sonner (#392)"
+   },
    {
     "sha": "7ae2896",
     "data": "2026-12-04",
@@ -126,18 +131,13 @@
     "sha": "caeb8e5",
     "data": "2026-12-04",
     "assunto": "fix(navegacao): transicao de pagina respeita Voltar/Avancar e reduzir movimento (etapa 50) (#367)"
-   },
-   {
-    "sha": "fe8a4db",
-    "data": "2026-12-04",
-    "assunto": "fix(navegacao): item ativo unico, por segmento, no menu lateral e na barra inferior (etapa 49) (#366)"
    }
   ],
-  "arquivos_mudados_7d": 478,
+  "arquivos_mudados_7d": 479,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 96
+    "mudancas": 98
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "pasta": "scripts/db-audit/consultas.sql",
@@ -168,15 +168,15 @@
     "mudancas": 26
    },
    {
+    "pasta": "src/components/manager",
+    "mudancas": 21
+   },
+   {
     "pasta": "docs/agentes/banco.md",
     "mudancas": 20
    },
    {
     "pasta": "src/components/engagement",
-    "mudancas": 20
-   },
-   {
-    "pasta": "src/components/manager",
     "mudancas": 20
    },
    {
@@ -188,11 +188,11 @@
     "mudancas": 18
    },
    {
-    "pasta": "docs/estado/05-edge-functions.md",
-    "mudancas": 16
+    "pasta": "src/components/rbac",
+    "mudancas": 17
    },
    {
-    "pasta": "src/components/rbac",
+    "pasta": "docs/estado/05-edge-functions.md",
     "mudancas": 16
    }
   ],
@@ -214,15 +214,15 @@
     "mudancas": 16
    },
    {
+    "arquivo": "src/pages/Shop.tsx",
+    "mudancas": 15
+   },
+   {
     "arquivo": "docs/agentes/mapa-repo.md",
     "mudancas": 14
    },
    {
     "arquivo": "src/pages/Profile.tsx",
-    "mudancas": 14
-   },
-   {
-    "arquivo": "src/pages/Shop.tsx",
     "mudancas": 14
    },
    {
@@ -290,11 +290,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/shop/RewardCard.tsx",
+    "arquivo": "src/components/rbac/ProtectedRoute.tsx",
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/ui/button.tsx",
+    "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 7
    }
   ],
@@ -314,16 +314,16 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1796,
-  "arquivos_codigo": 1343,
-  "linhas_codigo": 253970,
+  "arquivos_total": 1794,
+  "arquivos_codigo": 1341,
+  "linhas_codigo": 253962,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 65,
   "modulos": 74,
   "componentes": 547,
-  "hooks": 165,
+  "hooks": 163,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 328,
@@ -395,8 +395,8 @@
    "linhas": 396
   },
   "src/components": {
-   "arquivos": 486,
-   "linhas": 83001
+   "arquivos": 485,
+   "linhas": 83052
   },
   "src/constants": {
    "arquivos": 1,
@@ -407,8 +407,8 @@
    "linhas": 705
   },
   "src/hooks": {
-   "arquivos": 135,
-   "linhas": 15463
+   "arquivos": 134,
+   "linhas": 15387
   },
   "src/i18n": {
    "arquivos": 1,
@@ -440,7 +440,7 @@
   },
   "src/test": {
    "arquivos": 238,
-   "linhas": 32936
+   "linhas": 32953
   },
   "src/tests": {
    "arquivos": 21,
@@ -668,6 +668,7 @@
    "src/components/ui/navigation-menu.tsx",
    "src/components/ui/sidebar.tsx",
    "src/components/ui/spinner.tsx",
+   "src/components/ui/toast.tsx",
    "src/components/weekly/WeeklyMetricCards.tsx"
   ],
   "componentes_com_nome_duplicado": [

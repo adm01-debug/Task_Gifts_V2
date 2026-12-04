@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 547,
- "orfaos": 19,
+ "orfaos": 20,
  "nomes_duplicados": {
   "CopilotAlert": [
    "src/components/copilot/CopilotAlertCard.tsx",
@@ -7152,17 +7152,19 @@
   {
    "arquivo": "src/components/ui/sonner.tsx",
    "exports": [
+    "ToastOptions",
+    "ToastTone",
     "Toaster"
    ],
    "export_default": null,
-   "linhas": 36,
+   "linhas": 91,
    "dominio": "components/ui",
    "hooks_locais": [
     "useTheme"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 25,
    "orfao": false
   },
   {
@@ -7294,8 +7296,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
-   "orfao": false
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/ui/toggle-group.tsx",

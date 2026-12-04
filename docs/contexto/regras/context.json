@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7ae289669f100fcb5c8878730522f6a435bc4319",
+  "sha": "6b486013ef7e5fa07e9b815c26d9eb3c99cd287a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 15:14 UTC",
-  "files_total": 1807,
-  "code_files": 1689,
-  "code_lines": 300884
+  "generated_at": "2026-12-04 15:32 UTC",
+  "files_total": 1805,
+  "code_files": 1687,
+  "code_lines": 300876
  },
  "version": "1.3.2",
- "facts_hash": "7710dd9f46d772a6",
+ "facts_hash": "43ff4607e882ff7a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,7 +202,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 665,
-   ".ts": 650,
+   ".ts": 648,
    ".sql": 340,
    ".mjs": 25,
    ".py": 5,
@@ -48781,7 +48781,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 201
+    "deps_count": 200
    },
    {
     "path": "",
@@ -48796,7 +48796,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 75
+    "deps_count": 74
    },
    {
     "path": "",
@@ -48814,7 +48814,7 @@
     "rpc_transitive": [
      "increment_announcement_views"
     ],
-    "deps_count": 79
+    "deps_count": 78
    },
    {
     "path": "",
@@ -49163,7 +49163,7 @@
      "revert_campaign_team_split",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 36
+    "deps_count": 34
    },
    {
     "path": "",
@@ -49276,7 +49276,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 92
+    "deps_count": 91
    },
    {
     "path": "",
@@ -49611,7 +49611,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 87
+    "deps_count": 86
    },
    {
     "path": "",
@@ -49639,7 +49639,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 75
+    "deps_count": 74
    },
    {
     "path": "",
@@ -49721,7 +49721,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 75
+    "deps_count": 73
    },
    {
     "path": "",
@@ -49908,7 +49908,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 140
+    "deps_count": 139
    },
    {
     "path": "",
@@ -50282,7 +50282,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 159
+    "deps_count": 158
    },
    {
     "path": "",
@@ -50335,7 +50335,7 @@
      "quiz_fifty_fifty",
      "verify_certificate"
     ],
-    "deps_count": 97
+    "deps_count": 96
    },
    {
     "path": "",
@@ -50455,7 +50455,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 102
+    "deps_count": 101
    },
    {
     "path": "",
@@ -50490,7 +50490,7 @@
      "recalc_campaign_progress",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 41
+    "deps_count": 40
    },
    {
     "path": "",
@@ -50643,7 +50643,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 88
+    "deps_count": 87
    },
    {
     "path": "",
@@ -50709,7 +50709,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 76
+    "deps_count": 75
    },
    {
     "path": "",
@@ -50945,7 +50945,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 85
+    "deps_count": 84
    },
    {
     "path": "/reset-password",
@@ -52855,7 +52855,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 491,
+  "components_count": 490,
   "hooks": [
    {
     "name": "useContacts",
@@ -52984,10 +52984,6 @@
    {
     "name": "useIsMobileWithHydration",
     "file": "src/hooks/use-mobile.tsx"
-   },
-   {
-    "name": "useToast",
-    "file": "src/hooks/use-toast.ts"
    },
    {
     "name": "useAICoach",
@@ -55680,8 +55676,8 @@
   },
   {
    "module": "src/components",
-   "files": 486,
-   "lines": 83001,
+   "files": 485,
+   "lines": 83052,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55917,8 +55913,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 135,
-   "lines": 15463,
+   "files": 134,
+   "lines": 15387,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -55936,7 +55932,6 @@
    ],
    "exports": [
     "use-mobile.tsx: MOBILE_BREAKPOINT, useIsMobile, useIsMobileWithHydration",
-    "use-toast.ts: ToastTone, ToastVariant, ToastOptions, toast, Toast, useToast",
     "useAICoach.ts: useAICoach",
     "useAchievements.ts: useAllAchievements, useUserAchievements, useUnlockAchievement, useCheckComboAchievements",
     "useActionPlanGenerator.ts: useGenerateActionPlanFromFactor",
@@ -55974,7 +55969,8 @@
     "useDebounce.ts: useDebounce, useDebouncedCallback, useThrottledCallback",
     "useDemographics.ts: demographicKeys, useDemographicAttributes, useMyDemographicValues, useAllDemographicValues, useCreateDemographicAttribute, useUpdateDemographicAttribute",
     "useDepartmentWars.ts: departmentWarKeys, useDepartmentWars, useDepartmentWarBoard, useDepartmentWarMetrics, useMyWarContributions, useDepartmentWarFeed",
-    "useDepartments.ts: departmentKeys, useDepartments, useDepartment, useDepartmentWithMembers, useTeamMembers, useCreateDepartment"
+    "useDepartments.ts: departmentKeys, useDepartments, useDepartment, useDepartmentWithMembers, useTeamMembers, useCreateDepartment",
+    "useDevelopmentPlans.ts: useDevelopmentPlans, useDevelopmentPlan, useMyDevelopmentPlans, useCreateDevelopmentPlan, useUpdateDevelopmentPlan, useDeleteDevelopmentPlan"
    ],
    "docs": [
     "useDebounce.ts: Custom debounce hook for rate-limiting user inputs Prevents excessive API calls and improves performance",
@@ -56000,7 +55996,6 @@
    ],
    "file_list": [
     "src/hooks/use-mobile.tsx",
-    "src/hooks/use-toast.ts",
     "src/hooks/useAICoach.ts",
     "src/hooks/useAchievements.ts",
     "src/hooks/useActionPlanGenerator.ts",
@@ -56078,7 +56073,8 @@
     "src/hooks/useOnboarding.ts",
     "src/hooks/useOneOnOnePreparation.ts",
     "src/hooks/useOnlineStatus.ts",
-    "src/hooks/useOpinions.ts"
+    "src/hooks/useOpinions.ts",
+    "src/hooks/useOrganization.ts"
    ]
   },
   {
@@ -56845,7 +56841,7 @@
   {
    "module": "src/test",
    "files": 238,
-   "lines": 32936,
+   "lines": 32953,
    "tables": [
     "kudos",
     "profiles"
@@ -63172,14 +63168,9 @@
     "values": "today | week | month | all | custom"
    },
    {
-    "file": "src/hooks/use-toast.ts",
+    "file": "src/components/ui/sonner.tsx",
     "name": "ToastTone",
     "values": "success | error | warning | info"
-   },
-   {
-    "file": "src/hooks/use-toast.ts",
-    "name": "ToastVariant",
-    "values": "default | destructive"
    },
    {
     "file": "src/hooks/useHaptics.ts",
@@ -89801,6 +89792,10 @@
    },
    {
     "file": "src/test/avisoUnico.test.tsx",
+    "name": "a fachada hooks/use-toast nao existe mais (etapa 77)"
+   },
+   {
+    "file": "src/test/avisoUnico.test.tsx",
     "name": "nenhum arquivo usa o hook useToast do Radix"
    },
    {
@@ -89809,11 +89804,15 @@
    },
    {
     "file": "src/test/avisoUnico.test.tsx",
-    "name": "fachada use-toast"
+    "name": "fachada toast em ui/sonner"
    },
    {
     "file": "src/test/avisoUnico.test.tsx",
     "name": "erro fica 6 s e sucesso 3 s"
+   },
+   {
+    "file": "src/test/avisoUnico.test.tsx",
+    "name": "toast.success/error/info continuam disponiveis"
    },
    {
     "file": "src/test/avisoUnico.test.tsx",
@@ -142205,7 +142204,18 @@
   },
   "src/components/ui/sonner.tsx": {
    "path": "src/components/ui/sonner.tsx",
-   "lines": 36
+   "lines": 91,
+   "exports": [
+    "type ToastTone",
+    "type ToastOptions",
+    "const toast"
+   ],
+   "enums": [
+    {
+     "name": "ToastTone",
+     "values": "success | error | warning | info"
+    }
+   ]
   },
   "src/components/ui/spinner.tsx": {
    "path": "src/components/ui/spinner.tsx",
@@ -142322,10 +142332,6 @@
   "src/components/ui/tooltip.tsx": {
    "path": "src/components/ui/tooltip.tsx",
    "lines": 29
-  },
-  "src/components/ui/use-toast.ts": {
-   "path": "src/components/ui/use-toast.ts",
-   "lines": 4
   },
   "src/components/ui/weekly-goals-tracker.tsx": {
    "path": "src/components/ui/weekly-goals-tracker.tsx",
@@ -142694,32 +142700,6 @@
    "hooks": [
     "useIsMobile",
     "useIsMobileWithHydration"
-   ]
-  },
-  "src/hooks/use-toast.ts": {
-   "path": "src/hooks/use-toast.ts",
-   "lines": 76,
-   "exports": [
-    "type ToastTone",
-    "type ToastVariant",
-    "interface ToastOptions",
-    "const toast",
-    "type Toast",
-    "function useToast",
-    "const dismiss"
-   ],
-   "enums": [
-    {
-     "name": "ToastTone",
-     "values": "success | error | warning | info"
-    },
-    {
-     "name": "ToastVariant",
-     "values": "default | destructive"
-    }
-   ],
-   "hooks": [
-    "useToast"
    ]
   },
   "src/hooks/useAICoach.ts": {
@@ -162345,7 +162325,7 @@
   },
   "src/test/avisoUnico.test.tsx": {
    "path": "src/test/avisoUnico.test.tsx",
-   "lines": 107,
+   "lines": 124,
    "is_test": true,
    "errors": [
     "Falhou"
@@ -162354,10 +162334,12 @@
     "sistema unico de avisos (etapa 67)",
     "Providers monta um unico Toaster (Sonner)",
     "o Toaster antigo do Radix nao tem mais consumidores",
+    "a fachada hooks/use-toast nao existe mais (etapa 77)",
     "nenhum arquivo usa o hook useToast do Radix",
     "toast fica acima da barra inferior no mobile e limita o empilhamento",
-    "fachada use-toast",
+    "fachada toast em ui/sonner",
     "erro fica 6 s e sucesso 3 s",
+    "toast.success/error/info continuam disponiveis",
     "title e description continuam aparecendo",
     "action (desfazer) e repassada"
    ]
@@ -172687,10 +172669,51 @@
   }
  },
  "git": {
-  "sha": "7ae289669f100fcb5c8878730522f6a435bc4319",
+  "sha": "6b486013ef7e5fa07e9b815c26d9eb3c99cd287a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "6b48601",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix: sistema unico de aviso com toast do Sonner (#392)",
+    "files": [
+     "src/components/campaigns/CampaignImportDialog.tsx",
+     "src/components/certifications/CertificateActions.tsx",
+     "src/components/manager/QuestsList.tsx",
+     "src/components/navigation/CopiarLink.tsx",
+     "src/components/rbac/ProtectedRoute.tsx",
+     "src/components/ui/sonner.tsx",
+     "src/components/ui/use-toast.ts",
+     "src/hooks/use-toast.ts",
+     "src/hooks/useAnnouncements.ts",
+     "src/hooks/useAutoChallenges.ts",
+     "src/hooks/useCampaignImports.ts",
+     "src/hooks/useCampaignTeams.ts",
+     "src/hooks/useCelebrations.ts",
+     "src/hooks/useCheckins.ts",
+     "src/hooks/useFeedback360.ts",
+     "src/hooks/useGoals.ts",
+     "src/hooks/useKudos.ts",
+     "src/hooks/useLeagues.ts",
+     "src/hooks/useMoodTracker.ts",
+     "src/hooks/useNotifications.ts",
+     "src/hooks/usePulseSurveys.ts",
+     "src/hooks/useSalesCampaigns.ts",
+     "src/pages/Checkins.tsx",
+     "src/pages/Goals.tsx",
+     "src/pages/QuestBuilder.tsx",
+     "src/pages/Shop.tsx",
+     "src/test/acessoNegadoRecuperacao.test.tsx",
+     "src/test/avisoUnico.test.tsx",
+     "src/test/buscaGlobalQuestDestacada.test.tsx",
+     "src/test/copiarLinkTela.test.tsx",
+     "src/test/lojaItemNaUrl.test.tsx",
+     "src/test/questBuilderDescarte.test.tsx",
+     "src/test/questBuilderEdicao.test.tsx"
+    ]
+   },
    {
     "sha": "7ae2896",
     "date": "2026-12-04",
@@ -173138,20 +173161,6 @@
      "src/test/notificationCenterKeyboard.test.tsx",
      "src/test/origemVoltarRegistrada.test.tsx"
     ]
-   },
-   {
-    "sha": "0203d1a",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(navegacao): Voltar do celular fecha a gaveta \"Mais\" em vez de sair da tela (etapa 41) (#359)",
-    "files": [
-     "src/components/mobile/MobileBottomNav.tsx",
-     "src/hooks/useOverlayHistory.ts",
-     "src/hooks/useSwipeNavigation.ts",
-     "src/test/mobileBottomNavGavetaVoltar.test.tsx",
-     "src/test/mobileBottomNavHistorico.test.tsx",
-     "src/test/overlayHistory.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -173160,16 +173169,44 @@
     9
    ],
    [
-    "src/pages/Shop.tsx",
-    4
-   ],
-   [
     "src/components/rbac/ProtectedRoute.tsx",
-    4
+    5
    ],
    [
-    "src/components/mobile/MobileBottomNav.tsx",
-    4
+    "src/pages/Shop.tsx",
+    5
+   ],
+   [
+    "src/components/campaigns/CampaignImportDialog.tsx",
+    3
+   ],
+   [
+    "src/components/manager/QuestsList.tsx",
+    3
+   ],
+   [
+    "src/components/navigation/CopiarLink.tsx",
+    3
+   ],
+   [
+    "src/pages/Checkins.tsx",
+    3
+   ],
+   [
+    "src/test/acessoNegadoRecuperacao.test.tsx",
+    3
+   ],
+   [
+    "src/test/buscaGlobalQuestDestacada.test.tsx",
+    3
+   ],
+   [
+    "src/test/copiarLinkTela.test.tsx",
+    3
+   ],
+   [
+    "src/test/lojaItemNaUrl.test.tsx",
+    3
    ],
    [
     "src/components/ui/button.tsx",
@@ -173177,6 +173214,10 @@
    ],
    [
     "src/test/cargaUnica.test.ts",
+    3
+   ],
+   [
+    "src/components/mobile/MobileBottomNav.tsx",
     3
    ],
    [
@@ -173188,51 +173229,19 @@
     3
    ],
    [
-    "src/components/admin/DemographicAttributesManager.tsx",
+    "src/components/certifications/CertificateActions.tsx",
     2
    ],
    [
-    "src/components/ui/dialog.tsx",
+    "src/components/ui/sonner.tsx",
     2
    ],
    [
-    "src/pages/Checkins.tsx",
+    "src/hooks/use-toast.ts",
     2
    ],
    [
-    "src/test/botaoFeedbackNeutro.test.tsx",
-    2
-   ],
-   [
-    "src/components/campaigns/CampaignImportDialog.tsx",
-    2
-   ],
-   [
-    "src/components/MobileDrawer.tsx",
-    2
-   ],
-   [
-    "src/components/navigation/AppShellSkeleton.tsx",
-    2
-   ],
-   [
-    "src/components/navigation/index.ts",
-    2
-   ],
-   [
-    "src/test/appAriaPwa.test.ts",
-    2
-   ],
-   [
-    "src/test/suspensePorRota.test.ts",
-    2
-   ],
-   [
-    "src/components/Providers.tsx",
-    2
-   ],
-   [
-    "src/components/manager/QuestsList.tsx",
+    "src/hooks/useAnnouncements.ts",
     2
    ]
   ]

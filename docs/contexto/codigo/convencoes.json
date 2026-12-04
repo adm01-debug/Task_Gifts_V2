@@ -12,8 +12,8 @@
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (135)",
-   "src/components (24)",
+   "src/hooks (134)",
+   "src/components (23)",
    "src/contexts (6)"
   ],
   "servicos_logica": [
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: sistema unico de aviso com toast do Sonner (#392)",
    "fix(ui): dialog com teto de altura e corpo rolavel, X e botoes sempre visiveis (etapa 76) (#391)",
    "fix(ui): som e haptico do botao so com resultado real, nao por variante (etapa 74) (#390)",
    "feat(campanhas): progresso com contagem e cancelar na importacao de resultados (etapa 69) (#388)",
-   "feat(ui): botao de fechar unico, com alvo de 44px e nome em portugues (etapa 73) (#389)",
-   "fix: tela nova sempre abre no topo (rolagem da visita anterior descartada) (#387)"
+   "feat(ui): botao de fechar unico, com alvo de 44px e nome em portugues (etapa 73) (#389)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

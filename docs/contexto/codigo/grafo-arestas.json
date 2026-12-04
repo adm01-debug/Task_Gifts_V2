@@ -1557,7 +1557,7 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/scroll-area.tsx",
-   "src/hooks/use-toast.ts",
+   "src/components/ui/sonner.tsx",
    "src/lib/campaignImport.ts",
    "src/lib/utils.ts",
    "src/services/campaignImportService.ts"
@@ -1671,7 +1671,7 @@
   ],
   "src/components/certifications/CertificateActions.tsx": [
    "src/components/ui/button.tsx",
-   "src/hooks/use-toast.ts",
+   "src/components/ui/sonner.tsx",
    "src/hooks/useOrganization.ts",
    "src/hooks/useProfiles.ts",
    "src/lib/certificatePdf.ts",
@@ -2182,7 +2182,7 @@
    "src/components/manager/QuestStatsModal.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
-   "src/hooks/use-toast.ts",
+   "src/components/ui/sonner.tsx",
    "src/hooks/useAuth.tsx",
    "src/services/questsService.ts"
   ],
@@ -2323,7 +2323,7 @@
   ],
   "src/components/navigation/CopiarLink.tsx": [
    "src/components/ui/button.tsx",
-   "src/hooks/use-toast.ts",
+   "src/components/ui/sonner.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/navigation/DesktopBackButton.tsx": [
@@ -2744,7 +2744,7 @@
    "src/components/navigation/GlobalBreadcrumbs.tsx",
    "src/components/navigation/IndicadorAtrasado.tsx",
    "src/components/ui/button.tsx",
-   "src/hooks/use-toast.ts",
+   "src/components/ui/sonner.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useNavigationHelpers.ts",
    "src/hooks/useRBAC.ts",
@@ -3426,9 +3426,6 @@
   "src/components/ui/tooltip.tsx": [
    "src/lib/utils.ts"
   ],
-  "src/components/ui/use-toast.ts": [
-   "src/hooks/use-toast.ts"
-  ],
   "src/components/ui/weekly-goals-tracker.tsx": [
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
@@ -3536,9 +3533,6 @@
    "src/components/ui/gamified-toast.tsx",
    "src/components/ui/level-up-celebration.tsx"
   ],
-  "src/hooks/use-toast.ts": [
-   "src/components/ui/toast.tsx"
-  ],
   "src/hooks/useAICoach.ts": [
    "src/hooks/useAuth.tsx",
    "src/hooks/useCompetencies.ts",
@@ -3581,7 +3575,7 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useAnnouncements.ts": [
-   "src/hooks/use-toast.ts",
+   "src/components/ui/sonner.tsx",
    "src/services/announcementsService.ts"
   ],
   "src/hooks/useAttendance.ts": [
@@ -3603,7 +3597,7 @@
    "src/services/loggingService.ts"
   ],
   "src/hooks/useAutoChallenges.ts": [
-   "src/hooks/use-toast.ts",
+   "src/components/ui/sonner.tsx",
    "src/hooks/useAuth.tsx",
    "src/services/autoChallengesService.ts",
    "src/services/profilesService.ts"
@@ -3634,11 +3628,11 @@
    "src/services/bossWinRateGoalService.ts"
   ],
   "src/hooks/useCampaignImports.ts": [
-   "src/hooks/use-toast.ts",
+   "src/components/ui/sonner.tsx",
    "src/services/campaignImportService.ts"
   ],
   "src/hooks/useCampaignTeams.ts": [
-   "src/hooks/use-toast.ts",
+   "src/components/ui/sonner.tsx",
    "src/services/campaignTeamsService.ts"
   ],
   "src/hooks/useCampaignTeamsDashboard.ts": [
@@ -3647,7 +3641,7 @@
    "src/services/salesCampaignsService.ts"
   ],
   "src/hooks/useCelebrations.ts": [
-   "src/hooks/use-toast.ts",
+   "src/components/ui/sonner.tsx",
    "src/services/celebrationsService.ts"
   ],
   "src/hooks/useCertifications.ts": [
@@ -3656,7 +3650,7 @@
    "src/services/loggingService.ts"
   ],
   "src/hooks/useCheckins.ts": [
-   "src/hooks/use-toast.ts",
+   "src/components/ui/sonner.tsx",
    "src/services/checkinsService.ts"
   ],
   "src/hooks/useChurnPrediction.ts": [
@@ -3736,7 +3730,7 @@
    "src/contexts/SoundSettingsContext.tsx"
   ],
   "src/hooks/useFeedback360.ts": [
-   "src/hooks/use-toast.ts",
+   "src/components/ui/sonner.tsx",
    "src/services/feedbackService.ts"
   ],
   "src/hooks/useGoalBetFilter.ts": [
@@ -3752,7 +3746,7 @@
    "src/lib/goalBetUrlState.ts"
   ],
   "src/hooks/useGoals.ts": [
-   "src/hooks/use-toast.ts",
+   "src/components/ui/sonner.tsx",
    "src/services/goalsService.ts"
   ],
   "src/hooks/useHaptics.ts": [
@@ -3771,13 +3765,13 @@
    "src/hooks/useNavigationHelpers.ts"
   ],
   "src/hooks/useKudos.ts": [
-   "src/hooks/use-toast.ts",
+   "src/components/ui/sonner.tsx",
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/services/kudosService.ts"
   ],
   "src/hooks/useLeagues.ts": [
-   "src/hooks/use-toast.ts",
+   "src/components/ui/sonner.tsx",
    "src/integrations/supabase/client.ts",
    "src/services/leaguesService.ts"
   ],
@@ -3817,7 +3811,7 @@
    "src/services/missionsService.ts"
   ],
   "src/hooks/useMoodTracker.ts": [
-   "src/hooks/use-toast.ts",
+   "src/components/ui/sonner.tsx",
    "src/services/moodTrackerService.ts"
   ],
   "src/hooks/useNavigationHelpers.ts": [
@@ -3828,7 +3822,7 @@
    "src/services/nineBoxService.ts"
   ],
   "src/hooks/useNotifications.ts": [
-   "src/hooks/use-toast.ts",
+   "src/components/ui/sonner.tsx",
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/errorMessages.ts",
@@ -3885,7 +3879,7 @@
    "src/services/profilesService.ts"
   ],
   "src/hooks/usePulseSurveys.ts": [
-   "src/hooks/use-toast.ts",
+   "src/components/ui/sonner.tsx",
    "src/services/pulseSurveysService.ts"
   ],
   "src/hooks/usePurchaseGovernance.ts": [
@@ -3931,7 +3925,7 @@
    "src/lib/routes.ts"
   ],
   "src/hooks/useSalesCampaigns.ts": [
-   "src/hooks/use-toast.ts",
+   "src/components/ui/sonner.tsx",
    "src/hooks/useHaptics.ts",
    "src/hooks/useSoundEffects.tsx",
    "src/services/salesCampaignsService.ts"
@@ -4686,10 +4680,10 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
+   "src/components/ui/sonner.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/use-mobile.tsx",
-   "src/hooks/use-toast.ts",
    "src/hooks/useCheckins.ts",
    "src/hooks/useOneOnOnePreparation.ts",
    "src/hooks/useProfiles.ts",
@@ -4929,10 +4923,10 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
+   "src/components/ui/sonner.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/use-mobile.tsx",
-   "src/hooks/use-toast.ts",
    "src/hooks/useGoals.ts",
    "src/hooks/useSEO.ts",
    "src/lib/utils.ts"
@@ -5324,8 +5318,8 @@
    "src/components/quest-builder/QuestPreview.tsx",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/sonner.tsx",
    "src/contexts/NavigationGuardContext.tsx",
-   "src/hooks/use-toast.ts",
    "src/hooks/useAuth.tsx",
    "src/hooks/useQuests.ts",
    "src/hooks/useRBAC.ts",
@@ -5554,8 +5548,8 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/empty-state.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/components/ui/sonner.tsx",
    "src/components/ui/tabs.tsx",
-   "src/hooks/use-toast.ts",
    "src/hooks/useAuth.tsx",
    "src/hooks/useProfiles.ts",
    "src/hooks/useSEO.ts",
