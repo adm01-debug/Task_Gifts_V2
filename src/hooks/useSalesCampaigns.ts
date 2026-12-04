@@ -4,7 +4,7 @@ import {
   type CampaignInsert,
   type SalesCampaign,
 } from "@/services/salesCampaignsService";
-import { toast } from "@/hooks/use-toast";
+import { toast } from "@/components/ui/sonner";
 import { useSoundEffects } from "@/hooks/useSoundEffects";
 import { useHaptics } from "@/hooks/useHaptics";
 

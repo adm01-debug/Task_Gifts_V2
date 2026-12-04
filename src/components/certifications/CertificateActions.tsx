@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Download, Link2, Loader2, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { toast } from "@/hooks/use-toast";
+import { toast } from "@/components/ui/sonner";
 import { useCurrentProfile } from "@/hooks/useProfiles";
 import { useOrganization } from "@/hooks/useOrganization";
 import { buildVerificationUrl, downloadCertificatePdf } from "@/lib/certificatePdf";

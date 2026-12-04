@@ -3,7 +3,7 @@ import {
   campaignTeamsService,
   type CampaignTeamInsert,
 } from "@/services/campaignTeamsService";
-import { toast } from "@/hooks/use-toast";
+import { toast } from "@/components/ui/sonner";
 
 /** Equipes, membros e rateio coletivo de uma campanha de vendas. */
 export function useCampaignTeams(campaignId: string | undefined) {

@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { showErrorToast } from "@/lib/errorMessages";
 import { notificationsService, type Notification } from "@/services/notificationsService";
 import { useAuth } from "./useAuth";
-import { toast } from "./use-toast";
+import { toast } from "@/components/ui/sonner";
 
 export const notificationKeys = {
   all: ["notifications"] as const,

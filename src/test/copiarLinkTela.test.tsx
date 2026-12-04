@@ -9,7 +9,7 @@ import { CopiarLink } from "@/components/navigation/CopiarLink";
  */
 
 const toast = vi.hoisted(() => vi.fn());
-vi.mock("@/hooks/use-toast", () => ({ toast }));
+vi.mock("@/components/ui/sonner", () => ({ toast }));
 
 const escrever = vi.fn();
 const compartilhar = vi.fn();

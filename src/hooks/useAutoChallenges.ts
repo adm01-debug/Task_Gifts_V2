@@ -1,7 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { autoChallengesService, AutoChallenge } from "@/services/autoChallengesService";
 import { useAuth } from "./useAuth";
-import { toast } from "./use-toast";
+import { toast } from "@/components/ui/sonner";
 import { profilesService } from "@/services/profilesService";
 
 export function useAutoChallenges() {

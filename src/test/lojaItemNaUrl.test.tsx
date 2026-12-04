@@ -12,7 +12,7 @@ import Shop from "@/pages/Shop";
  */
 
 const toast = vi.hoisted(() => vi.fn());
-vi.mock("@/hooks/use-toast", () => ({ toast }));
+vi.mock("@/components/ui/sonner", () => ({ toast }));
 vi.mock("@/hooks/useShop", () => ({
   useShopRewards: () => ({
     data: [{
