@@ -132,10 +132,12 @@ export function AuditPagination({
 interface AuditTableProps {
   logs: AuditLog[];
   isLoading: boolean;
+  /** Nova consulta em andamento com as linhas anteriores ainda à vista. */
+  atualizando?: boolean;
   getUserName: (userId: string) => string;
 }
 
-export function AuditTable({ logs, isLoading, getUserName }: AuditTableProps) {
+export function AuditTable({ logs, isLoading, atualizando = false, getUserName }: AuditTableProps) {
   if (isLoading) {
     return (
       <Card className="border-border/50">
@@ -154,9 +156,20 @@ export function AuditTable({ logs, isLoading, getUserName }: AuditTableProps) {
   }
 
   return (
-    <Card className="border-border/50">
+    <Card className="border-border/50 relative overflow-hidden">
+      {/* Troca de filtro: barra fina no topo no lugar de skeleton (etapa 66). */}
+      {atualizando && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="absolute inset-x-0 top-0 z-10 h-0.5 overflow-hidden bg-primary/15"
+        >
+          <div className="h-full w-1/3 animate-pulse bg-primary" />
+          <span className="sr-only">Atualizando registros...</span>
+        </div>
+      )}
       <CardHeader><CardTitle className="flex items-center gap-2"><Activity className="w-5 h-5 text-primary" />Registros de Auditoria</CardTitle></CardHeader>
-      <CardContent>
+      <CardContent className={atualizando ? "opacity-60 transition-opacity" : "transition-opacity"}>
         {logs.length === 0 ? (
           <div className="text-center py-12 text-muted-foreground">
             <FileText className="w-12 h-12 mx-auto mb-4 opacity-50" />

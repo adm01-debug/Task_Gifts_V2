@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Shield, User, Activity, Clock, FileText, Settings } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { useRecentAuditLogs } from "@/hooks/useAudit";
+import { useRecentAuditLogsComAtualizacao } from "@/hooks/useAudit";
 import { useProfiles } from "@/hooks/useProfiles";
 import { PageShell } from "@/components/navigation";
 import { AuditFilters, actionLabels } from "@/components/audit/AuditFilters";
@@ -61,7 +61,7 @@ export default function AuditLogs() {
   const setStartDate = useCallback((valor: Date | undefined) => definirFiltros({ de: valor ? format(valor, "yyyy-MM-dd") : null }), [definirFiltros]);
   const setEndDate = useCallback((valor: Date | undefined) => definirFiltros({ ate: valor ? format(valor, "yyyy-MM-dd") : null }), [definirFiltros]);
 
-  const { data: auditLogs = [], isLoading: logsLoading } = useRecentAuditLogs(500);
+  const { data: auditLogs = [], isLoading: logsLoading, atualizando: logsAtualizando } = useRecentAuditLogsComAtualizacao(500);
   const { data: profiles = [] } = useProfiles();
 
   const filteredLogs = useMemo(() => {
@@ -173,7 +173,7 @@ export default function AuditLogs() {
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-          <AuditTable logs={resultado.itens} isLoading={logsLoading} getUserName={getUserName} />
+          <AuditTable logs={resultado.itens} isLoading={logsLoading} atualizando={logsAtualizando} getUserName={getUserName} />
           {!logsLoading && filteredLogs.length > 0 && (
             <div className="mt-4 space-y-2">
               <p className="text-center text-xs text-muted-foreground">

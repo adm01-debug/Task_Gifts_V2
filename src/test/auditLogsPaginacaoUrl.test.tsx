@@ -32,7 +32,7 @@ function montar(caminho: string) {
 }
 
 vi.mock("@/hooks/useAudit", () => ({
-  useRecentAuditLogs: () => ({
+  useRecentAuditLogsComAtualizacao: () => ({
     isLoading: false,
     data: Array.from({ length: totalLogs }, (_, i) => ({
       id: `log-${i}`,
