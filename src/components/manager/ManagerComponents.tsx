@@ -15,6 +15,8 @@ export interface TeamMember {
   xpToNext: number;
   questsCompleted: number;
   questsTotal: number;
+  /** Atribuições de quests ativas do usuário; null quando nenhuma foi atribuída. */
+  questsAssigned: number | null;
   streak: number;
   lastActive: string;
   trend: "up" | "down" | "same";
@@ -39,7 +41,10 @@ export const StatCard = ({ icon: Icon, label, value, change, changeType, color, 
 );
 
 export const TeamMemberRow = ({ member, index }: { member: TeamMember; index: number }) => {
-  const progressPercent = (member.questsCompleted / member.questsTotal) * 100;
+  const semAtribuicao = member.questsAssigned === null;
+  const progressPercent = semAtribuicao
+    ? 0
+    : Math.min(100, (member.questsCompleted / Math.max(member.questsTotal, 1)) * 100);
   return (
     <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.1, duration: 0.3 }} whileHover={{ scale: 1.01, x: 4 }} className="group">
       <Card className="p-4 bg-card/30 backdrop-blur-sm border-border/30 hover:border-primary/40 hover:bg-card/50 transition-all duration-300 cursor-pointer">
@@ -56,7 +61,7 @@ export const TeamMemberRow = ({ member, index }: { member: TeamMember; index: nu
               {member.trend === "down" && <TrendingDown className="w-4 h-4 text-red-400" />}
             </div>
             <p className="text-xs text-muted-foreground">{member.department} • Ativo: {member.lastActive}</p>
-            <div className="mt-2 flex items-center gap-2"><Progress value={progressPercent} className="h-1.5 flex-1" /><span className="text-xs text-muted-foreground whitespace-nowrap">{member.questsCompleted}/{member.questsTotal}</span></div>
+            <div className="mt-2 flex items-center gap-2"><Progress value={progressPercent} className="h-1.5 flex-1" /><span className="text-xs text-muted-foreground whitespace-nowrap">{semAtribuicao ? "sem quests atribuídas" : `${member.questsCompleted}/${member.questsTotal}`}</span></div>
           </div>
           <div className="hidden md:flex items-center gap-6">
             <div className="text-center"><div className="flex items-center gap-1 text-amber-400"><Flame className="w-4 h-4" /><span className="font-bold">{member.streak}</span></div><p className="text-xs text-muted-foreground">Streak</p></div>
@@ -71,7 +76,10 @@ export const TeamMemberRow = ({ member, index }: { member: TeamMember; index: nu
 
 export const DepartmentCard = ({ department, members, index }: { department: { id: string; name: string; color: string | null }; members: TeamMember[]; index: number }) => {
   const deptMembers = members.filter(m => m.department === department.name);
-  const avgProgress = deptMembers.length > 0 ? Math.round(deptMembers.reduce((acc, m) => acc + (m.questsCompleted / Math.max(m.questsTotal, 1)) * 100, 0) / deptMembers.length) : 0;
+  const comAtribuicao = deptMembers.filter(m => m.questsAssigned !== null);
+  const avgProgress = comAtribuicao.length > 0
+    ? Math.round(comAtribuicao.reduce((acc, m) => acc + Math.min(100, (m.questsCompleted / Math.max(m.questsTotal, 1)) * 100), 0) / comAtribuicao.length)
+    : null;
   const completionRate = deptMembers.length > 0 ? Math.round(deptMembers.filter(m => m.riskLevel === "low").length / deptMembers.length * 100) : 0;
 
   return (
@@ -82,7 +90,7 @@ export const DepartmentCard = ({ department, members, index }: { department: { i
           <Badge variant="secondary" className="text-xs" style={{ backgroundColor: `${department.color || "#6366f1"}20`, color: department.color || "#6366f1" }}>{deptMembers.length} membros</Badge>
         </div>
         <div className="space-y-3">
-          <div><div className="flex justify-between text-xs mb-1"><span className="text-muted-foreground">Progresso Médio</span><span className="text-foreground font-medium">{avgProgress}%</span></div><Progress value={avgProgress} className="h-2" /></div>
+          <div><div className="flex justify-between text-xs mb-1"><span className="text-muted-foreground">Progresso Médio</span><span className="text-foreground font-medium">{avgProgress === null ? "—" : `${avgProgress}%`}</span></div><Progress value={avgProgress ?? 0} className="h-2" /></div>
           <div className="flex items-center justify-between pt-2 border-t border-border/30"><span className="text-xs text-muted-foreground">Taxa de Conclusão</span><span className="text-sm font-bold" style={{ color: department.color || "#6366f1" }}>{completionRate}%</span></div>
         </div>
       </Card>
@@ -112,10 +120,29 @@ export const AtRiskAlert = ({ members }: { members: TeamMember[] }) => {
 };
 
 export const calculateXpToNext = (): number => XP_PER_LEVEL;
-export const calculateRiskLevel = (streak: number, updatedAt: string): "low" | "medium" | "high" => {
-  const daysSinceActive = Math.floor((Date.now() - new Date(updatedAt).getTime()) / (1000 * 60 * 60 * 24));
-  if (daysSinceActive > 7 || streak === 0) return "high";
-  if (daysSinceActive > 3 || streak < 3) return "medium";
+/** Dias desde o acesso; null quando não há data válida. */
+export const diasDesdeAcesso = (iso: string | null | undefined): number | null => {
+  if (!iso) return null;
+  const ms = new Date(iso).getTime();
+  if (Number.isNaN(ms)) return null;
+  return Math.floor((Date.now() - ms) / (1000 * 60 * 60 * 24));
+};
+
+export interface RiscoInput {
+  streak: number;
+  /** last_access_at do perfil (preferir) ou updated_at como fallback. */
+  lastAccessAt: string | null | undefined;
+  /** hire_date; quem entrou há menos de 7 dias é "novo", não risco alto. */
+  hireDate?: string | null;
+}
+
+export const calculateRiskLevel = ({ streak, lastAccessAt, hireDate }: RiscoInput): "low" | "medium" | "high" => {
+  const diasAcesso = diasDesdeAcesso(lastAccessAt);
+  const diasDeCasa = diasDesdeAcesso(hireDate);
+  if (diasDeCasa !== null && diasDeCasa < 7) return "low";
+  if (diasAcesso === null) return "medium";
+  if (diasAcesso > 7 || (streak === 0 && diasAcesso > 7)) return "high";
+  if (diasAcesso > 3 || streak < 3) return "medium";
   return "low";
 };
 export const calculateTrend = (streak: number, questsCompleted: number): "up" | "down" | "same" => {

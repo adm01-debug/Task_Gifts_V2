@@ -58,23 +58,59 @@ export default function ManagerDashboard() {
     );
   }, [allTeamMembers, departments]);
 
-  const questsTotal = activeQuests.length || 1;
+  // Conta só o que foi atribuído ao próprio usuário; quests_completed é histórico
+  // acumulado e não pode ser dividido pela contagem atual de quests ativas.
+  const progressoPorUsuario = useMemo(() => {
+    const mapa = new Map<string, { done: number; total: number }>();
+    for (const quest of activeQuests) {
+      for (const atribuicao of quest.quest_assignments ?? []) {
+        const atual = mapa.get(atribuicao.user_id) ?? { done: 0, total: 0 };
+        atual.total += 1;
+        if (atribuicao.completed_at) atual.done += 1;
+        mapa.set(atribuicao.user_id, atual);
+      }
+    }
+    return mapa;
+  }, [activeQuests]);
 
   const teamMembers: TeamMember[] = useMemo(() => {
-    return profiles.map(profile => ({
-      id: profile.id, name: profile.display_name || profile.email?.split("@")[0] || "Usuário",
-      avatar: (profile.display_name || profile.email || "U").substring(0, 2).toUpperCase(),
-      level: profile.level, xp: profile.xp, xpToNext: calculateXpToNext(),
-      questsCompleted: profile.quests_completed, questsTotal, streak: profile.streak,
-      lastActive: formatDistanceToNow(new Date(profile.updated_at), { addSuffix: true, locale: ptBR }),
-      trend: calculateTrend(profile.streak, profile.quests_completed),
-      riskLevel: calculateRiskLevel(profile.streak, profile.updated_at), department: departmentNameByUserId.get(profile.id) ?? "Sem departamento",
-    }));
-  }, [profiles, departmentNameByUserId, questsTotal]);
+    return profiles.map(profile => {
+      const progresso = progressoPorUsuario.get(profile.id) ?? null;
+      const ultimaAtividade = profile.last_access_at ?? profile.updated_at;
+      return {
+        id: profile.id, name: profile.display_name || profile.email?.split("@")[0] || "Usuário",
+        avatar: (profile.display_name || profile.email || "U").substring(0, 2).toUpperCase(),
+        level: profile.level, xp: profile.xp, xpToNext: calculateXpToNext(),
+        questsCompleted: progresso?.done ?? profile.quests_completed,
+        questsTotal: progresso?.total ?? 0,
+        questsAssigned: progresso ? progresso.total : null,
+        streak: profile.streak,
+        lastActive: ultimaAtividade
+          ? formatDistanceToNow(new Date(ultimaAtividade), { addSuffix: true, locale: ptBR })
+          : "sem dado",
+        trend: calculateTrend(profile.streak, profile.quests_completed),
+        riskLevel: calculateRiskLevel({
+          streak: profile.streak,
+          lastAccessAt: ultimaAtividade,
+          hireDate: profile.hire_date,
+        }),
+        department: departmentNameByUserId.get(profile.id) ?? "Sem departamento",
+      };
+    });
+  }, [profiles, departmentNameByUserId, progressoPorUsuario]);
 
   const filteredMembers = selectedDepartment === "all" ? teamMembers : teamMembers.filter(m => m.department === selectedDepartment);
   const totalMembers = teamMembers.length || 1;
-  const avgCompletion = teamMembers.length > 0 ? Math.round(teamMembers.reduce((acc, m) => acc + (m.questsCompleted / Math.max(m.questsTotal, 1)) * 100, 0) / totalMembers) : 0;
+  const membrosComAtribuicao = teamMembers.filter(m => m.questsAssigned !== null);
+  const avgCompletion = membrosComAtribuicao.length > 0
+    ? Math.round(
+        membrosComAtribuicao.reduce(
+          (acc, m) => acc + Math.min(100, (m.questsCompleted / Math.max(m.questsTotal, 1)) * 100),
+          0,
+        ) / membrosComAtribuicao.length,
+      )
+    : null;
+  const avgCompletionLabel = avgCompletion === null ? "—" : `${avgCompletion}%`;
   const avgStreak = teamMembers.length > 0 ? Math.round(teamMembers.reduce((acc, m) => acc + m.streak, 0) / totalMembers) : 0;
   const atRiskCount = teamMembers.filter(m => m.riskLevel === "high").length;
   const seo = useSEO();
@@ -87,7 +123,8 @@ export default function ManagerDashboard() {
     }
     const rows = teamMembers.map(m => ({
       Nome: m.name, Departamento: m.department, Nivel: m.level,
-      XP: m.xp, Quest_Concluidas: m.questsCompleted, Quest_Total: m.questsTotal,
+      XP: m.xp, Quest_Concluidas: m.questsAssigned === null ? "sem quests atribuídas" : m.questsCompleted,
+      Quest_Total: m.questsAssigned === null ? "—" : m.questsTotal,
       Streak: m.streak, Ultima_Atividade: m.lastActive, Risco: m.riskLevel,
     }));
     exportReport(
