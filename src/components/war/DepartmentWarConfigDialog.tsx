@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { AlertTriangle, Coins, Info, Loader2, Plus, Trash2 } from "lucide-react";
+import { AlertTriangle, Coins, Info, Loader2, Plus, Trash2, Building2 } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -27,6 +27,7 @@ import {
   useWarDepartmentOptions,
 } from "@/hooks/useDepartmentWars";
 import { cn } from "@/lib/utils";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export interface DepartmentWarConfigDialogProps {
   open: boolean;
@@ -194,9 +195,12 @@ export function DepartmentWarConfigDialog({
               {loadingOptions ? (
                 <p className="text-sm text-muted-foreground">Carregando departamentos…</p>
               ) : !options || options.length === 0 ? (
-                <p className="text-sm text-muted-foreground">
-                  Nenhum departamento cadastrado.
-                </p>
+                <EmptyState
+                  compact
+                  icon={Building2}
+                  title="Nenhum departamento ainda"
+                  description="Cadastre departamentos antes de montar uma guerra entre equipes."
+                />
               ) : (
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {options.map((option) => {

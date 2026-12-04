@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 import { getHighlightSegments } from "@/hooks/useFuseSearch";
 import { getDifficultyColor, type CategoryFilter } from "./SearchFilters";
 import { CloseButton } from "@/components/ui/close-button";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface RecentSearch {
   id: string;
@@ -80,13 +81,14 @@ export function SearchResultsList({
   return (
     <CommandList>
       <CommandEmpty>
-        <div className="flex flex-col items-center gap-2 py-4">
-          <Search className="w-8 h-8 text-muted-foreground/50" />
-          <p className="text-muted-foreground">Nenhum resultado encontrado.</p>
-          {hasActiveFilters && (
-            <Button variant="link" size="sm" onClick={clearFilters} className="text-xs">Limpar filtros</Button>
-          )}
-        </div>
+        <EmptyState
+          compact
+          variant="no-results"
+          icon={Search}
+          title="Nenhum resultado nesta busca"
+          description="Tente outra palavra ou remova os filtros."
+          action={hasActiveFilters ? { label: "Limpar filtros", onClick: clearFilters } : undefined}
+        />
       </CommandEmpty>
 
       {recentSearches.length > 0 && categoryFilter === "all" && (

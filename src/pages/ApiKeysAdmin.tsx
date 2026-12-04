@@ -29,6 +29,7 @@ import {
   type ExternalApiKeySummary,
   type IssuedApiCredential,
 } from "@/services/apiKeysService";
+import { EmptyState } from "@/components/ui/empty-state";
 
 function formatDate(value: string | null): string {
   if (!value) return "—";
@@ -132,9 +133,12 @@ export default function ApiKeysAdmin() {
             )}
 
             {!isLoading && !error && keys.length === 0 && (
-              <p className="py-8 text-center text-muted-foreground">
-                Nenhuma chave de API cadastrada.
-              </p>
+              <EmptyState
+                compact
+                icon={KeyRound}
+                title="Nenhuma chave de API ainda"
+                description="Crie uma chave para integrar sistemas externos ao seu ambiente."
+              />
             )}
 
             {!isLoading && !error && keys.length > 0 && (

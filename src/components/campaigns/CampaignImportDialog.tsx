@@ -24,6 +24,7 @@ import {
 } from "@/lib/campaignImport";
 import { CampaignReconciliationPanel } from "./CampaignReconciliationPanel";
 import { cn } from "@/lib/utils";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export interface CampaignImportDialogProps {
   campaignId: string;
@@ -294,7 +295,7 @@ export function CampaignImportDialog({ campaignId, metricUnit, onApplied }: Camp
               <Alert variant="destructive">
                 <AlertTriangle className="h-4 w-4" />
                 <AlertDescription>
-                  Nenhuma linha válida encontrada. Corrija a planilha e envie novamente.
+                  A planilha não tem linha válida. Corrija as colunas destacadas e envie novamente.
                 </AlertDescription>
               </Alert>
             )}

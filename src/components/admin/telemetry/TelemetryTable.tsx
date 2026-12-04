@@ -1,8 +1,9 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Activity, Database } from "lucide-react";
+import { Activity, Database, Gauge } from "lucide-react";
 import { type TelemetryRow, formatDuration, formatTime } from "@/pages/AdminTelemetria";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface TelemetryTableProps {
   rows: TelemetryRow[];
@@ -21,7 +22,7 @@ export function TelemetryTable({ rows, isLoading, getSeverityBadge }: TelemetryT
         ) : rows.length === 0 ? (
           <div className="text-center py-16 text-muted-foreground">
             <Activity className="h-12 w-12 mx-auto mb-3 opacity-30" />
-            <p className="font-medium">Nenhuma query lenta registrada</p>
+            <EmptyState compact icon={Gauge} title="Nenhuma consulta lenta" description="Sinal bom: nenhuma query passou do limite de tempo no período." />
             <p className="text-sm mt-1">Isso é bom! O sistema está performando bem.</p>
           </div>
         ) : (

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { AlertTriangle, Dices, Plus, RotateCcw, Save, Trash2 } from "lucide-react";
+import { AlertTriangle, Dices, Plus, RotateCcw, Save, Trash2, Gift } from "lucide-react";
 import { toast } from "sonner";
 
 import { PageShell } from "@/components/navigation";
@@ -35,6 +35,7 @@ import {
   type OddsPrize,
 } from "@/lib/luckyWheelOdds";
 import type { LuckyWheelPrize, LuckyWheelPrizeType, LuckyWheelRarity } from "@/services/luckyWheelService";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const TYPE_LABEL: Record<LuckyWheelPrizeType, string> = {
   coins: "Moedas",
@@ -278,9 +279,12 @@ export default function LuckyWheelAdmin() {
                     ))}
                   </div>
                 ) : drafts.length === 0 ? (
-                  <p className="py-8 text-center text-sm text-muted-foreground">
-                    Nenhum prêmio cadastrado ainda.
-                  </p>
+                  <EmptyState
+                    compact
+                    icon={Gift}
+                    title="Nenhum prêmio ainda"
+                    description="Adicione os prêmios da roleta para definir as chances de cada um."
+                  />
                 ) : (
                   drafts.map((draft) => {
                     const odds = projection.odds.find((o) => o.id === draft.id);

@@ -13,6 +13,7 @@ import { useAllTeamMembers, useAssignDepartment, useRemoveDepartmentMember, useS
 import type { Department } from "@/services/departmentsService";
 import { DepartmentMembersList } from "./departments/DepartmentMembersList";
 import { DepartmentFormDialog, DeleteConfirmDialog, AddMemberDialog } from "./departments/DepartmentDialogs";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface DepartmentFormData {
   name: string;
@@ -170,11 +171,14 @@ export function DepartmentsManager() {
         </AnimatePresence>
 
         {departments?.length === 0 && (
-          <Card className="text-center py-12">
+          <Card>
             <CardContent>
-              <Building2 className="w-12 h-12 mx-auto mb-4 opacity-50" />
-              <p className="text-muted-foreground">Nenhum departamento cadastrado</p>
-              <Button onClick={handleCreate} variant="outline" className="mt-4 gap-2"><Plus className="w-4 h-4" />Criar primeiro departamento</Button>
+              <EmptyState
+                icon={Building2}
+                title="Nenhum departamento ainda"
+                description="Crie o primeiro departamento para organizar as equipes e os rankings."
+                action={{ label: "Criar primeiro departamento", onClick: handleCreate }}
+              />
             </CardContent>
           </Card>
         )}

@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface DailyChallenge {
   id: string;
@@ -338,10 +339,12 @@ export function DailyChallengesWidget({
         </AnimatePresence>
 
         {filteredChallenges.length === 0 && (
-          <div className="text-center py-8 text-muted-foreground">
-            <Target className="w-10 h-10 mx-auto mb-2 opacity-50" />
-            <p className="text-sm">Nenhum desafio encontrado</p>
-          </div>
+          <EmptyState
+            compact
+            icon={Target}
+            title="Nenhum desafio hoje"
+            description="Aproveite para recuperar o fôlego: novos desafios aparecem aqui todos os dias."
+          />
         )}
 
         {/* Bonus reward hint */}

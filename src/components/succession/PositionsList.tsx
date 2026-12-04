@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Users, ChevronRight } from "lucide-react";
 import { CriticalPosition } from "@/services/successionService";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface PositionsListProps {
   positions: CriticalPosition[];
@@ -14,10 +15,12 @@ interface PositionsListProps {
 export function PositionsList({ positions, onViewPlan, getRiskColor, getRiskIcon }: PositionsListProps) {
   if (positions.length === 0) {
     return (
-      <div className="text-center py-8 text-muted-foreground">
-        <Users className="h-12 w-12 mx-auto mb-2 opacity-50" />
-        <p>Nenhuma posição encontrada</p>
-      </div>
+      <EmptyState
+        compact
+        icon={Users}
+        title="Nenhuma posição crítica mapeada"
+        description="Marque as posições críticas do organograma para acompanhar o risco de sucessão."
+      />
     );
   }
 

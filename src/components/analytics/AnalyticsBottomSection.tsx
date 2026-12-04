@@ -3,6 +3,7 @@ import { Activity, Users } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface ActivityItem {
   category: string;
@@ -56,7 +57,7 @@ export function AnalyticsBottomSection({ activityByType, mostActiveUsers }: Anal
           </CardHeader>
           <CardContent className="space-y-3">
             {mostActiveUsers.length === 0 ? (
-              <p className="text-center text-muted-foreground py-8">Nenhuma atividade registrada</p>
+              <EmptyState compact icon={Activity} title="Nenhuma atividade nesse período" description="Ajuste o período para ver o engajamento do time." />
             ) : (
               mostActiveUsers.map((user, index) => (
                 <motion.div key={user.userId} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5 + index * 0.05 }} className="flex items-center gap-3 p-3 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">

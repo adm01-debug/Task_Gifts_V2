@@ -99,7 +99,7 @@ describe("DemographicValuesPanel", () => {
 
     // Fechada por padrao: nem a linha nem a contagem aparecem.
     expect(screen.queryByText("Atributo indisponível")).not.toBeInTheDocument();
-    expect(screen.getByText("Nenhuma resposta registrada")).toBeInTheDocument();
+    expect(screen.getByText("Nenhum registro encontrado")).toBeInTheDocument();
     // O resumo separa o que esta' visivel do que ficou oculto.
     const resumo = screen.getByText((_, el) => {
       const texto = el?.textContent ?? "";

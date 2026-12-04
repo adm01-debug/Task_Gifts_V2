@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { AlertTriangle, Eye, EyeOff, RefreshCw } from "lucide-react";
+import { AlertTriangle, Eye, EyeOff, RefreshCw, BarChart3 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -17,6 +17,7 @@ import { useAllDemographicValues } from "@/hooks/useDemographics";
 import { useProfilesPublic } from "@/hooks/useProfiles";
 import { valorExibivel } from "@/services/demographicsService";
 import { format } from "date-fns";
+import { EmptyState } from "@/components/ui/empty-state";
 
 /**
  * Leitura das respostas demograficas por colaborador.
@@ -112,10 +113,12 @@ export function DemographicValuesPanel({ ehAdmin }: { ehAdmin: boolean }) {
       {visiveis.length === 0 ? (
         <Card className="border-dashed">
           <CardContent className="py-10 text-center">
-            <p className="text-sm font-medium">Nenhuma resposta registrada</p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              As respostas aparecem aqui assim que os colaboradores preencherem os atributos no perfil.
-            </p>
+            <EmptyState
+              compact
+              icon={BarChart3}
+              title="Nenhum registro encontrado"
+              description="As respostas aparecem aqui assim que os colaboradores preencherem os atributos no perfil."
+            />
           </CardContent>
         </Card>
       ) : (

@@ -2,9 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { formatNumber } from "@/lib/format";
- import {
-   Users, Target, Clock, Award, AlertTriangle, Download, Calendar, BarChart3, Activity,
- } from "lucide-react";
+ import { Users, Target, Clock, Award, AlertTriangle, Download, Calendar, BarChart3, Activity, Building2 } from "lucide-react";
 import {
   AreaChart, Area, BarChart, Bar, PieChart as RechartsPie, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
 } from "recharts";
@@ -22,6 +20,7 @@ import { toast } from "sonner";
 import { StatCard, ChartCard, EngagementCustomTooltip, StrugglingAreasSection } from "@/components/engagement/EngagementCharts";
 import { useAuth } from "@/hooks/useAuth";
 import { exportReport, type ReportSection } from "@/lib/exportReports";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export default function EngagementReports() {
   const navigate = useNavigate();
@@ -223,7 +222,12 @@ export default function EngagementReports() {
                 <ChartCard title="Performance por Departamento" subtitle="Taxa de conclusão comparativa" delay={0.1} loading={loadingDepts}>
                   <div className="h-80">
                     {(departmentPerformance || []).length === 0 ? (
-                      <div className="flex items-center justify-center h-full text-muted-foreground">Nenhum departamento encontrado.</div>
+                      <EmptyState
+                        compact
+                        icon={Building2}
+                        title="Sem dados por departamento"
+                        description="Os gráficos aparecem quando houver colaboradores com departamento e atividade registrada."
+                      />
                     ) : (
                       <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={departmentPerformance || []} layout="vertical">

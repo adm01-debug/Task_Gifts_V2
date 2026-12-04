@@ -26,6 +26,7 @@ import {
   type DeckDraft,
   type PairDraft,
 } from "@/lib/memoryDeckAuthoring";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const EMPTY_DRAFT: DeckDraft = { title: "", description: "", departmentId: null, isActive: true };
 
@@ -139,7 +140,12 @@ export default function MemoryDeckAdminPage() {
                     <Skeleton key={i} className="h-14 w-full rounded-lg" />
                   ))
                 ) : (decks ?? []).length === 0 ? (
-                  <p className="text-sm text-muted-foreground">Nenhum baralho cadastrado ainda.</p>
+                  <EmptyState
+                    compact
+                    icon={Layers}
+                    title="Nenhum baralho ainda"
+                    description="Monte o primeiro baralho de memória para o time treinar."
+                  />
                 ) : (
                   (decks ?? []).map((deck) => (
                     <div

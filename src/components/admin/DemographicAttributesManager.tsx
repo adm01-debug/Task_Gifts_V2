@@ -1,15 +1,5 @@
 import { useMemo, useState } from "react";
-import {
-  AlertTriangle,
-  ArrowDown,
-  ArrowUp,
-  Lock,
-  Pencil,
-  Plus,
-  RefreshCw,
-  Trash2,
-  X,
-} from "lucide-react";
+import { AlertTriangle, ArrowDown, ArrowUp, Lock, Pencil, Plus, RefreshCw, Trash2, X, UserCog } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -59,6 +49,7 @@ import {
   type DemographicAttributeType,
 } from "@/services/demographicsService";
 import { logger } from "@/services/loggingService";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface FormState {
   name: string;
@@ -313,17 +304,14 @@ export function DemographicAttributesManager({ podeEditar }: { podeEditar: boole
 
       {atributos.length === 0 ? (
         <Card className="border-dashed">
-          <CardContent className="py-10 text-center">
-            <p className="text-sm font-medium">Nenhum atributo demográfico cadastrado</p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Sem atributos, nada aparece no perfil do colaborador e a aba de valores fica vazia.
-            </p>
-            {podeEditar && (
-              <Button type="button" className="mt-4" size="sm" onClick={abrirNovo}>
-                <Plus className="mr-1 h-4 w-4" aria-hidden />
-                Criar o primeiro
-              </Button>
-            )}
+          <CardContent>
+            <EmptyState
+              compact
+              icon={UserCog}
+              title="Nenhum atributo demográfico ainda"
+              description="Sem atributos, nada aparece no perfil do colaborador e a aba de valores fica vazia."
+              action={podeEditar ? { label: "Criar o primeiro", onClick: abrirNovo } : undefined}
+            />
           </CardContent>
         </Card>
       ) : (

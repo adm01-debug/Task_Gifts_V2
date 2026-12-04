@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { BookOpen, Loader2, Plus, Trash2, Users } from "lucide-react";
+import { BookOpen, Loader2, Plus, Trash2, Users, FileText } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageShell } from "@/components/navigation";
 import { Badge } from "@/components/ui/badge";
@@ -27,6 +27,7 @@ import { useMyDevelopmentPlans } from "@/hooks/useDevelopmentPlans";
 import { usePDI } from "@/hooks/usePDI";
 import { useProfiles } from "@/hooks/useProfiles";
 import { toast } from "sonner";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface ProfileOption {
   id: string;
@@ -286,10 +287,16 @@ export default function Pdi() {
               />
             ) : templates.length === 0 ? (
               <Card>
-                <CardContent className="p-6 text-sm text-muted-foreground">
-                  {isAdmin
-                    ? "Nenhum template ativo cadastrado. Crie o primeiro pelo botão Novo template."
-                    : "Nenhum template ativo cadastrado. Peça ao RH para cadastrar templates de PDI."}
+                <CardContent>
+                  <EmptyState
+                    compact
+                    icon={FileText}
+                    title="Nenhum template de PDI ativo"
+                    description={isAdmin
+                      ? "Crie o primeiro pelo botão Novo template."
+                      : "Peça ao RH para cadastrar templates de PDI."}
+                    action={isAdmin ? { label: "Novo template", onClick: () => setTemplateDialogOpen(true) } : undefined}
+                  />
                 </CardContent>
               </Card>
             ) : (

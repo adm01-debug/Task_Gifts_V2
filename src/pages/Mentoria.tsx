@@ -44,7 +44,6 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { EmptyState } from "@/components/ui/empty-state";
 import { useAuth } from "@/hooks/useAuth";
 import { useRBAC } from "@/hooks/useRBAC";
 import {
@@ -73,6 +72,7 @@ import type {
   MentorshipRequestStatus,
   MentorshipRole,
 } from "@/services/mentorshipService";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const MISSION_TYPE_LABEL: Record<MentorshipMissionType, string> = {
   mentor_only: "Só o mentor",
@@ -694,7 +694,13 @@ function FindPeopleTab() {
             {candidatesQuery.isLoading ? (
               <Skeleton className="h-24 w-full rounded-xl" />
             ) : candidates.length === 0 ? (
-              <p className="text-sm text-muted-foreground">Nenhuma pessoa encontrada.</p>
+              <EmptyState
+                compact
+                icon={Users}
+                title="Nenhuma pessoa nessa busca"
+                description={search.trim() ? "Tente outro nome ou limpe a busca." : "Convide mais colegas para ampliar a rede de mentoria."}
+                action={search.trim() ? { label: "Limpar busca", onClick: () => setSearch("") } : undefined}
+              />
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {candidates.map((person) => (

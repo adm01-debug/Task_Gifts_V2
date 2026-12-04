@@ -6,6 +6,8 @@ import {
   WifiOff, ServerCrash, AlertTriangle, RefreshCw,
   Plus, Sparkles, Rocket, Gift
 } from 'lucide-react';
+import { MemoryRouter } from 'react-router-dom';
+import { EmptyState } from '@/components/ui/empty-state';
 
 const meta: Meta = {
   title: 'Feedback/Empty & Error States',
@@ -26,17 +28,14 @@ export default meta;
 export const EmptyGeneric: StoryObj = {
   render: () => (
     <Card className="w-96">
-      <CardContent className="flex flex-col items-center py-12 text-center">
-        <div className="mb-4 rounded-full bg-muted p-4">
-          <Inbox className="h-8 w-8 text-muted-foreground" />
-        </div>
-        <h3 className="text-lg font-semibold">Nenhum item encontrado</h3>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Não há dados para exibir no momento.
-        </p>
-        <Button className="mt-4">
-          <Plus className="mr-2 h-4 w-4" /> Adicionar novo
-        </Button>
+      <CardContent>
+        <EmptyState
+          variant="no-data"
+          icon={Inbox}
+          title="Nenhum item ainda"
+          description="Crie o primeiro item para começar."
+          action={{ label: "Adicionar novo", onClick: () => {} }}
+        />
       </CardContent>
     </Card>
   ),
@@ -229,5 +228,50 @@ export const EmptyWithIllustration: StoryObj = {
         </Button>
       </CardContent>
     </Card>
+  ),
+};
+
+// As tres variantes do EmptyState unico: sem dados, sem resultado e erro.
+export const EmptyStateVariantes: StoryObj = {
+  decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
+  render: () => (
+    <div className="grid w-full max-w-4xl gap-4 md:grid-cols-3">
+      <Card>
+        <CardContent>
+          <EmptyState
+            variant="no-data"
+            title="Nenhum time ainda"
+            description="Crie o primeiro time para começar a gamificar."
+            action={{ label: "Criar time", onClick: () => {} }}
+          />
+        </CardContent>
+      </Card>
+      <Card>
+        <CardContent>
+          <EmptyState
+            variant="no-results"
+            title="Nenhum registro com esses filtros"
+            description="Ajuste a busca ou limpe os filtros aplicados."
+            action={{ label: "Limpar filtros", onClick: () => {} }}
+          />
+        </CardContent>
+      </Card>
+      <Card>
+        <CardContent>
+          <EmptyState
+            variant="error"
+            title="Não foi possível carregar"
+            description="Tente novamente em alguns instantes."
+            action={{ label: "Voltar ao início", to: "/" }}
+          />
+        </CardContent>
+      </Card>
+    </div>
   ),
 };

@@ -27,6 +27,7 @@ import { useFuseSearch, SEARCH_PRESETS } from "@/hooks/useFuseSearch";
 import { format } from "date-fns";
 import { CreatePlanForm } from "./pdi/CreatePlanForm";
 import { PlanDetailView, PlanDetailInline, STATUS_COLORS, STATUS_LABELS } from "./pdi/PlanDetailView";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export function DevelopmentPlanManager() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -119,7 +120,13 @@ export function DevelopmentPlanManager() {
           {isLoading ? (
             <div className="text-center py-8 text-muted-foreground">Carregando...</div>
           ) : filteredPlans?.length === 0 ? (
-            <div className="text-center py-8 text-muted-foreground">Nenhum plano encontrado</div>
+            <EmptyState
+              compact
+              variant="no-results"
+              title="Nenhum plano com esses filtros"
+              description="Ajuste a busca ou o status para ver os planos de desenvolvimento do time."
+              action={{ label: "Limpar filtros", onClick: () => { setSearchQuery(""); setStatusFilter("all"); } }}
+            />
           ) : (
             <AnimatePresence>
               {filteredPlans?.map((plan, index) => {

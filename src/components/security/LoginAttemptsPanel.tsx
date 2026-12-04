@@ -6,11 +6,10 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Skeleton } from "@/components/ui/skeleton";
-import { 
-  ShieldAlert, Search, Globe, Mail, XCircle, CheckCircle
-} from "lucide-react";
+import { ShieldAlert, Search, Globe, Mail, XCircle, CheckCircle, ShieldCheck } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface LoginAttempt {
   id: string;
@@ -83,7 +82,7 @@ export function LoginAttemptsPanel() {
         ) : filteredAttempts?.length === 0 ? (
           <div className="text-center py-8 text-muted-foreground">
             <CheckCircle className="w-12 h-12 mx-auto mb-2 text-green-500 opacity-50" />
-            <p>Nenhuma tentativa registrada</p>
+            <EmptyState compact icon={ShieldCheck} title="Nenhuma tentativa de acesso" description="As tentativas de login aparecem aqui para auditoria." />
           </div>
         ) : (
           <div className="max-h-[500px] overflow-auto">

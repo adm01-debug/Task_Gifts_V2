@@ -3,20 +3,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import { 
-  Monitor, 
-  Smartphone, 
-  Tablet, 
-  Shield, 
-  ShieldCheck, 
-  Trash2,
-  Clock,
-  MapPin
-} from 'lucide-react';
+import { Monitor, Smartphone, Tablet, Shield, ShieldCheck, Trash2, Clock, MapPin, MonitorSmartphone } from 'lucide-react';
 import { useDeviceDetection } from '@/hooks/useDeviceDetection';
 import { toast } from 'sonner';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface Device {
   id: string;
@@ -105,7 +97,7 @@ export const DevicesPanel = () => {
       <CardContent className="space-y-4">
         {devices.length === 0 ? (
           <p className="text-muted-foreground text-center py-8">
-            Nenhum dispositivo registrado
+            <EmptyState compact icon={MonitorSmartphone} title="Nenhum dispositivo conectado" description="Os dispositivos aparecem aqui após o primeiro acesso." />
           </p>
         ) : (
           devices.map((device) => {

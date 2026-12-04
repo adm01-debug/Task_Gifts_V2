@@ -22,6 +22,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useTheme } from "@/hooks/useTheme";
 import { useFuseSearch, getHighlightSegments, SEARCH_PRESETS } from "@/hooks/useFuseSearch";
 import { toast } from "sonner";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface CommandItemData {
   id: string;
@@ -212,11 +213,13 @@ export function CommandPalette() {
       />
       <CommandList>
         <CommandEmpty>
-          <div className="flex flex-col items-center gap-2 py-6">
-            <Search className="w-10 h-10 text-muted-foreground/50" />
-            <p>Nenhum resultado encontrado.</p>
-            <p className="text-sm text-muted-foreground">Tente buscar por outra palavra</p>
-          </div>
+          <EmptyState
+            compact
+            variant="no-results"
+            icon={Search}
+            title="Nenhum resultado para essa busca"
+            description="Tente outra palavra: nome de tela, quest, pessoa ou ação."
+          />
         </CommandEmpty>
         
         {groupedResults.navigation.length > 0 && (

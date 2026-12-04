@@ -2,10 +2,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Trophy, Lock, CheckCircle2, Zap, Star, Share2, Award, SearchX, Layers } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { EmptyState } from "@/components/ui/empty-state";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const rarityConfig: Record<string, { 
   label: string; 
@@ -68,9 +68,10 @@ interface AchievementGridProps {
 export function AchievementGrid({ achievements, unlockedIds, getUnlockDate }: AchievementGridProps) {
   if (achievements.length === 0) {
     return (
-      <EmptyState 
+      <EmptyState
         icon={SearchX}
-        title="Nenhum registro encontrado"
+        variant="no-results"
+        title="Nenhuma conquista nesse filtro"
         description="Continue sua jornada para desbloquear novos arquivos."
       />
     );

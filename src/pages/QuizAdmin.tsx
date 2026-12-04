@@ -32,6 +32,7 @@ import { useFuseSearch, SEARCH_PRESETS } from "@/hooks/useFuseSearch";
  import { ProtectedRoute } from "@/components/rbac/ProtectedRoute";
 import { Skeleton } from "@/components/ui/skeleton";
 import { QuestionFormDialog, emptyForm, type QuestionForm } from "@/components/quiz/QuestionFormDialog";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const difficultyConfig = {
   easy: { label: 'Fácil', color: 'bg-emerald-500/20 text-emerald-500' },
@@ -136,7 +137,7 @@ function QuizAdminContent() {
         </motion.div>
 
         {isLoading ? <div className="space-y-4">{[1, 2, 3].map((i) => <Skeleton key={i} className="h-24 w-full" />)}</div>
-        : filteredQuestions.length === 0 ? <Card className="text-center py-12"><CardContent><HelpCircle className="w-12 h-12 mx-auto mb-4 opacity-50" /><p className="text-muted-foreground">Nenhuma pergunta encontrada</p><Button onClick={handleOpenCreate} variant="outline" className="mt-4 gap-2"><Plus className="w-4 h-4" />Criar primeira pergunta</Button></CardContent></Card>
+        : filteredQuestions.length === 0 ? <Card><CardContent><EmptyState icon={HelpCircle} title="Nenhuma pergunta ainda" description="Crie a primeira pergunta do quiz ou importe um quiz pronto." action={{ label: "Criar primeira pergunta", onClick: handleOpenCreate }} /></CardContent></Card>
         : <motion.div className="space-y-3"><AnimatePresence mode="popLayout">{filteredQuestions.map((q, index) => {
           const TypeIcon = quizTypeConfig[q.quiz_type as keyof typeof quizTypeConfig]?.icon || HelpCircle;
           const typeColor = quizTypeConfig[q.quiz_type as keyof typeof quizTypeConfig]?.color || '';

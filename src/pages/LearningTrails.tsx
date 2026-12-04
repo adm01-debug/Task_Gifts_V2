@@ -9,7 +9,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
  import { Skeleton } from "@/components/ui/skeleton";
- import { EmptyState } from "@/components/ui/empty-state";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { AllSelectItem } from "@/components/ui/all-select-item";
@@ -23,6 +22,7 @@ import { useUrlState } from "@/hooks/useUrlState";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
  import { PageShell } from "@/components/navigation";
 import { TrailStatsCards } from "@/components/trails/TrailStatsCards";
+import { EmptyState } from "@/components/ui/empty-state";
  import type { TrailEnrollment } from "@/services/trailsService";
  import { TrailCard } from "@/components/trails/TrailCard";
  import { AICourseBuilderDialog } from "@/components/trails/AICourseBuilderDialog";
@@ -190,7 +190,8 @@ export default function LearningTrails() {
                       >
                         <EmptyState
                           icon={SearchX}
-                          title="Nenhuma trilha encontrada"
+                          variant="no-results"
+                          title="Nenhuma trilha nesse filtro"
                           description="Tente ajustar os filtros para encontrar novos desafios."
                           action={{ label: "Limpar Filtros", onClick: () => { setSelectedDepartment("all"); setActiveTab("all"); } }}
                         />

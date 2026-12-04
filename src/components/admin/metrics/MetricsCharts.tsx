@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
-import { TrendingUp, Calendar, Target, Award, Flame } from "lucide-react";
+import { TrendingUp, Calendar, Target, Award, Flame, BarChart3 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, Legend,
 } from "recharts";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const tooltipStyle = {
   backgroundColor: 'hsl(var(--card))',
@@ -113,7 +114,7 @@ export function MetricsCharts({
                     </PieChart>
                   </ResponsiveContainer>
                 ) : (
-                  <div className="h-full flex items-center justify-center text-muted-foreground">Nenhum dado disponível</div>
+                  <EmptyState compact icon={BarChart3} title="Ainda sem dados nesse período" description="O gráfico aparece quando houver respostas no período selecionado." />
                 )}
               </div>
             </CardContent>

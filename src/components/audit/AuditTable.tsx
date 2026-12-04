@@ -10,6 +10,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
 import { useLocation, useSearchParams } from "react-router-dom";
 import { AuditAction } from "@/hooks/useAudit";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const actionLabels: Record<AuditAction, string> = {
   user_signup: "Cadastro", user_login: "Login", profile_update: "Atualização de Perfil",
@@ -171,10 +172,12 @@ export function AuditTable({ logs, isLoading, atualizando = false, getUserName }
       <CardHeader><CardTitle className="flex items-center gap-2"><Activity className="w-5 h-5 text-primary" />Registros de Auditoria</CardTitle></CardHeader>
       <CardContent className={atualizando ? "opacity-60 transition-opacity" : "transition-opacity"}>
         {logs.length === 0 ? (
-          <div className="text-center py-12 text-muted-foreground">
-            <FileText className="w-12 h-12 mx-auto mb-4 opacity-50" />
-            <p>Nenhum log encontrado com os filtros aplicados.</p>
-          </div>
+          <EmptyState
+            variant="no-results"
+            icon={FileText}
+            title="Nenhum registro com esses filtros"
+            description="Ajuste o período, o usuário ou a ação para ver os registros de auditoria."
+          />
         ) : (
           <ScrollArea className="h-[500px]">
             <Table>
