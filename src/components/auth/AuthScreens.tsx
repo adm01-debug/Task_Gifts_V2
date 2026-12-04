@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
-import { Globe, Loader2, ShieldX, AlertTriangle, RefreshCw } from "lucide-react";
+import { Globe, ShieldX, AlertTriangle, RefreshCw } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 
 interface IpVerificationResult {
   allowed: boolean;
@@ -95,7 +96,7 @@ export function IpBlockedScreen({ ipInfo, onRetry }: IpBlockedScreenProps) {
 export function AuthLoadingScreen() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-background">
-      <Loader2 className="w-8 h-8 animate-spin text-primary" />
+      <Spinner className="w-8 h-8 text-primary" />
     </div>
   );
 }

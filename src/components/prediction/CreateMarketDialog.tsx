@@ -228,7 +228,7 @@ export function CreateMarketDialog({ open, onOpenChange }: CreateMarketDialogPro
             Cancelar
           </Button>
           <Button disabled={blocked || createMarket.isPending} onClick={() => void handleSubmit()}>
-            {createMarket.isPending ? "Criando..." : "Criar rascunho"}
+            {createMarket.isPending ? "Criando…" : "Criar rascunho"}
           </Button>
         </DialogFooter>
       </DialogContent>

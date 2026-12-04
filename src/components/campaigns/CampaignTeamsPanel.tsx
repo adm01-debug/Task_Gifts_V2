@@ -187,7 +187,7 @@ export function CampaignTeamsPanel({
                     Cancelar
                   </Button>
                   <Button onClick={handleCreate} disabled={isCreating || !form.name.trim()}>
-                    {isCreating ? "Criando..." : "Criar equipe"}
+                    {isCreating ? "Criando…" : "Criar equipe"}
                   </Button>
                 </DialogFooter>
               </DialogContent>

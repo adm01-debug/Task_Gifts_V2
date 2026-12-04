@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { BookOpen, Loader2, Plus, Trash2, Users, FileText } from "lucide-react";
+import { BookOpen, Plus, Trash2, Users, FileText } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageShell } from "@/components/navigation";
 import { Badge } from "@/components/ui/badge";
@@ -28,6 +28,7 @@ import { usePDI } from "@/hooks/usePDI";
 import { useProfiles } from "@/hooks/useProfiles";
 import { toast } from "sonner";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Spinner } from "@/components/ui/spinner";
 
 interface ProfileOption {
   id: string;
@@ -519,7 +520,7 @@ function QueryStateCard({
     return (
       <Card>
         <CardContent className="p-6 text-sm text-muted-foreground flex items-center gap-2">
-          <Loader2 className="w-4 h-4 animate-spin" /> Carregando...
+          <Spinner className="w-4 h-4" /> Carregando…
         </CardContent>
       </Card>
     );

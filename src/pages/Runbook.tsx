@@ -1,5 +1,5 @@
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { BookOpen, ShieldAlert, Wrench, LifeBuoy, ClipboardList, ExternalLink, CheckCircle2, Loader2, Download, Filter } from "lucide-react";
+import { BookOpen, ShieldAlert, Wrench, LifeBuoy, ClipboardList, ExternalLink, CheckCircle2, Download, Filter } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { getRunbook, type RunbookStep } from "@/lib/runbooks";
 import { BackLink } from "@/components/navigation/BackLink";
 import { formatDate } from "@/lib/format";
+import { Spinner } from "@/components/ui/spinner";
 
 const SEV_STYLE: Record<string, string> = {
   critical: "bg-destructive/15 text-destructive border-destructive/30",
@@ -77,7 +78,7 @@ function StepList({
                   className="shrink-0"
                 >
                   {loggingKey === `${phase}:${i + 1}` ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    <Spinner className="w-3.5 h-3.5" />
                   ) : (
                     <><CheckCircle2 className="w-3.5 h-3.5 mr-1" /> Registrar</>
                   )}
@@ -277,7 +278,7 @@ export default function Runbook() {
               className="flex-1"
             />
             <Button onClick={handleAddNote} disabled={!note.trim() || logStep.isPending} className="sm:self-end">
-              {logging === "note" ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : "Adicionar nota"}
+              {logging === "note" ? <Spinner className="w-3.5 h-3.5" /> : "Adicionar nota"}
             </Button>
           </div>
 

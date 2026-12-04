@@ -87,7 +87,7 @@ const Duels = () => {
              <SectionErrorBoundary sectionName="Duelos Ativos">
                <section>
                  <h2 className="text-lg font-bold mb-4 flex items-center gap-2"><Shield className="w-5 h-5 text-success" />Duelos Ativos{activeDuels.length > 0 && <span className="text-sm font-normal text-muted-foreground">({activeDuels.length})</span>}</h2>
-                 {loadingDuels ? <div className="text-center py-8 text-muted-foreground">Carregando...</div> : activeDuels.length === 0 ? (
+                 {loadingDuels ? <div className="text-center py-8 text-muted-foreground">Carregando…</div> : activeDuels.length === 0 ? (
                    <div className="text-center py-12 bg-card rounded-2xl border border-border"><Swords className="w-12 h-12 mx-auto text-muted-foreground mb-4" /><p className="text-muted-foreground mb-4">Nenhum duelo ativo</p><Button onClick={() => setDialogOpen(true)}>Criar Primeiro Duelo</Button></div>
                  ) : (
                    <div className="grid gap-4 md:grid-cols-2">

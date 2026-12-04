@@ -2,9 +2,10 @@ import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Key, Loader2, Check, X } from "lucide-react";
+import { Key, Check, X } from "lucide-react";
 import { rbacService, type Permission } from "@/services/rbacService";
 import { useFuseSearch, SEARCH_PRESETS } from "@/hooks/useFuseSearch";
+import { Spinner } from "@/components/ui/spinner";
 
 export function PermissionsTab({ searchTerm }: { searchTerm: string }) {
   const { data: permissions = [], isLoading } = useQuery({
@@ -22,7 +23,7 @@ export function PermissionsTab({ searchTerm }: { searchTerm: string }) {
   }, {} as Record<string, Permission[]>);
 
   if (isLoading) {
-    return <div className="flex items-center justify-center py-12"><Loader2 className="h-8 w-8 animate-spin text-muted-foreground" /></div>;
+    return <div className="flex items-center justify-center py-12"><Spinner className="h-8 w-8 text-muted-foreground" /></div>;
   }
 
   return (

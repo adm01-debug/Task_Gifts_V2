@@ -125,7 +125,7 @@ export function WagerMonthlyExposureCard({
                 disabled={!isDirty || isSaving}
                 onClick={() => void onPersist()}
               >
-                {isSaving ? "Salvando..." : "Salvar parâmetros"}
+                {isSaving ? "Salvando…" : "Salvar parâmetros"}
               </Button>
               <span className="text-[11px] text-muted-foreground">
                 {isDirty

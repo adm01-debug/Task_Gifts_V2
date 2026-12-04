@@ -14,7 +14,6 @@ import {
   Zap,
   Award,
   Shield,
-  Loader2,
   RefreshCw
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -28,6 +27,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useHighPotentialsManual } from "@/hooks/useHighPotentials";
 import { useDepartments } from "@/hooks/useDepartments";
 import { HighPotentialScore } from "@/services/highPotentialService";
+import { Spinner } from "@/components/ui/spinner";
 
 interface HighPotentialsPanelProps {
   initialDepartmentId?: string;
@@ -213,7 +213,7 @@ export function HighPotentialsPanel({ initialDepartmentId }: HighPotentialsPanel
           </Select>
           <Button onClick={handleIdentify} disabled={isLoading} className="gap-2">
             {isLoading ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Spinner className="h-4 w-4" />
             ) : (
               <RefreshCw className="h-4 w-4" />
             )}
@@ -225,7 +225,7 @@ export function HighPotentialsPanel({ initialDepartmentId }: HighPotentialsPanel
         {isLoading ? (
           <div className="flex items-center justify-center py-12">
             <div className="text-center">
-              <Loader2 className="h-8 w-8 animate-spin text-primary mx-auto mb-4" />
+              <Spinner className="h-8 w-8 text-primary mx-auto mb-4" />
               <p className="text-sm text-muted-foreground">Analisando perfis e calculando scores...</p>
             </div>
           </div>

@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
-import { Download, FileText, Loader2 } from "lucide-react";
+import { Download, FileText } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,7 @@ import {
   resolveDepartmentName,
 } from "@/lib/bossReport";
 import { cn } from "@/lib/utils";
+import { Spinner } from "@/components/ui/spinner";
 
 const WINDOWS = [
   { value: "30", label: "Últimos 30 dias" },
@@ -150,7 +151,7 @@ export function BossConsolidatedReportCard({
           </Button>
           <Button size="sm" onClick={handlePdf} disabled={history.concluded === 0 || exportingPdf}>
             {exportingPdf ? (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <Spinner className="h-4 w-4" />
             ) : (
               <FileText className="mr-2 h-4 w-4" />
             )}

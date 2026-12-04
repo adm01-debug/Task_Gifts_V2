@@ -15,7 +15,6 @@ import {
   Trash2,
   Bot,
   User,
-  Loader2,
   BookOpen,
   Clock,
   Zap,
@@ -45,6 +44,7 @@ import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { aiCoachMessageSchema } from "@/lib/validations";
+import { Spinner } from "@/components/ui/spinner";
 
 const QUICK_PROMPTS = [
   { icon: "🎯", text: "Como ganhar mais XP?", category: "xp" },
@@ -472,7 +472,7 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
             className="rounded-xl h-10 w-10"
           >
             {isLoading ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
+              <Spinner className="w-4 h-4" />
             ) : (
               <Send className="w-4 h-4" />
             )}
