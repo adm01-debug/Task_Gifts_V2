@@ -32,6 +32,7 @@ export default function QuestBuilder() {
   const createQuest = useCreateQuest();
   const updateQuest = useUpdateQuest();
   const hydratedIdRef = useRef<string | null>(null);
+  const navegacaoTimer = useRef<number | undefined>(undefined);
 
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -49,6 +50,9 @@ export default function QuestBuilder() {
   const [showPreview, setShowPreview] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
+
+  // Sem o cleanup, sair da tela durante o toast ainda dispararia a navegacao.
+  useEffect(() => () => { window.clearTimeout(navegacaoTimer.current); }, []);
 
   const addTag = () => { if (tagInput.trim() && !tags.includes(tagInput.trim())) { setTags([...tags, tagInput.trim()]); setTagInput(""); } };
   const removeTag = (tag: string) => setTags(tags.filter((t) => t !== tag));
@@ -109,8 +113,10 @@ export default function QuestBuilder() {
 
       setSaveSuccess(true);
       toast({ title: status === "active" ? "Quest Publicada!" : "Rascunho Salvo!", description: status === "active" ? "A quest est\u00e1 dispon\u00edvel." : "Voc\u00ea pode continuar editando." });
-      if (status === "active") setTimeout(() => navigate("/manager"), 1500);
-      else setTimeout(() => setSaveSuccess(false), 1500);
+      // replace: o Voltar depois de publicar vai para a tela de origem, nao
+      // para o formulario preenchido. O timer e limpo no unmount.
+      if (status === "active") { navegacaoTimer.current = window.setTimeout(() => navigate("/manager", { replace: true }), 1500); }
+      else { navegacaoTimer.current = window.setTimeout(() => setSaveSuccess(false), 1500); }
     } catch (err: unknown) {
       logger.apiError('handleSave', err, 'QuestBuilder');
       toast({ title: "Erro ao salvar", description: err instanceof Error ? err.message : "Ocorreu um erro.", variant: "destructive" });
@@ -158,10 +164,10 @@ export default function QuestBuilder() {
           <Button variant="outline" size="sm" onClick={() => setShowPreview(!showPreview)} className="hidden gap-2 md:flex">
             {showPreview ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}{showPreview ? "Ocultar Preview" : "Mostrar Preview"}
           </Button>
-          <Button variant="outline" onClick={() => handleSave("draft")} disabled={isSaving} className="gap-2">
-            {isSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}Salvar Rascunho
+          <Button variant="outline" onClick={() => handleSave("draft")} disabled={isSaving || saveSuccess} className="gap-2">
+            {saveSuccess ? <CheckCircle className="h-4 w-4" /> : isSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}Salvar Rascunho
           </Button>
-          <Button onClick={() => handleSave("active")} disabled={isSaving} className="gap-2 bg-gradient-to-r from-primary to-accent hover:opacity-90">
+          <Button onClick={() => handleSave("active")} disabled={isSaving || saveSuccess} className="gap-2 bg-gradient-to-r from-primary to-accent hover:opacity-90">
             {saveSuccess ? <CheckCircle className="h-4 w-4" /> : isSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}Publicar Quest
           </Button>
         </div>
