@@ -111,7 +111,14 @@ export const attendanceService = {
       .select()
       .single();
 
-    if (error) throw error;
+    // A migration 20261232050000 tirou o INSERT direto de attendance_streaks:
+    // quem cria a linha é o attendance_check_in(). Quando ela já existe (ou a
+    // escrita não é permitida), reler é o caminho certo — não estourar a tela.
+    if (error) {
+      const releitura = await this.getUserStreak(userId);
+      if (releitura) return releitura;
+      throw error;
+    }
     return data as AttendanceStreak;
   },
 
