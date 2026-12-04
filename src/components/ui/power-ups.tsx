@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { formatNumber } from "@/lib/format";
 
 interface PowerUp {
   id: string;
@@ -123,7 +124,7 @@ export function PowerUps({
            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/60 border border-white/10 shadow-inner">
              <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500 animate-bounce" />
              <span className="text-xs font-black text-white italic tracking-wider">
-               {userCoins.toLocaleString()}
+               {formatNumber(userCoins)}
              </span>
            </div>
          </div>

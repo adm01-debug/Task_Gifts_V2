@@ -2,6 +2,7 @@ import { memo, useCallback, useState, useEffect } from "react";
 import { motion, AnimatePresence, useMotionValue, useTransform } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useHaptics } from "@/hooks/useHaptics";
+import { formatNumber } from "@/lib/format";
 
 // Tipos de microinterações
 type MicroInteractionType = 
@@ -222,7 +223,7 @@ export const AnimatedNumber = memo(function AnimatedNumber({
         animate={{ opacity: 1, y: 0 }}
         key={value}
       >
-        {value.toLocaleString()}
+        {formatNumber(value)}
       </motion.span>
       {suffix}
     </span>
@@ -326,8 +327,8 @@ export const AnimatedProgress = memo(function AnimatedProgress({
 
       {showValue && (
         <div className="flex justify-between text-xs text-muted-foreground mt-1">
-          <span>{value.toLocaleString()}</span>
-          <span>{max.toLocaleString()}</span>
+          <span>{formatNumber(value)}</span>
+          <span>{formatNumber(max)}</span>
         </div>
       )}
     </div>

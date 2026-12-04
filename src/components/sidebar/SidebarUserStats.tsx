@@ -4,6 +4,7 @@ import { Flame, Zap, Medal, Sparkles, TrendingUp } from "lucide-react";
 import { useCurrentProfile } from "@/hooks/useProfiles";
 import { cn } from "@/lib/utils";
 import { levelProgress } from "@/lib/levels";
+import { formatNumber } from "@/lib/format";
 
 interface SidebarUserStatsProps {
   collapsed: boolean;
@@ -131,7 +132,7 @@ export const SidebarUserStats = memo(function SidebarUserStats({
             Nível {level}
           </span>
           <span className="text-xp font-semibold">
-            {xpInCurrentLevel.toLocaleString()} / {xpNeededForNext.toLocaleString()}
+            {formatNumber(xpInCurrentLevel)} / {formatNumber(xpNeededForNext)}
           </span>
         </div>
         <div className="h-2.5 rounded-full bg-muted overflow-hidden relative">
@@ -175,7 +176,7 @@ export const SidebarUserStats = memo(function SidebarUserStats({
           <div className="flex items-center justify-center gap-1 mb-1">
             <Zap className="w-4 h-4 text-blue-500" />
           </div>
-          <p className="font-bold text-sm text-blue-600 dark:text-blue-400">{xp.toLocaleString()}</p>
+          <p className="font-bold text-sm text-blue-600 dark:text-blue-400">{formatNumber(xp)}</p>
           <p className="text-[10px] text-muted-foreground">XP Total</p>
         </motion.div>
         <motion.div 
@@ -185,7 +186,7 @@ export const SidebarUserStats = memo(function SidebarUserStats({
           <div className="flex items-center justify-center gap-1 mb-1">
             <Medal className="w-4 h-4 text-amber-500" />
           </div>
-          <p className="font-bold text-sm text-amber-600 dark:text-amber-400">{coins.toLocaleString()}</p>
+          <p className="font-bold text-sm text-amber-600 dark:text-amber-400">{formatNumber(coins)}</p>
           <p className="text-[10px] text-muted-foreground">Moedas</p>
         </motion.div>
       </div>

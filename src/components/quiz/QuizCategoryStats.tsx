@@ -4,6 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "recharts";
 import { TrendingUp, TrendingDown, Target, Clock, HelpCircle } from "lucide-react";
 import { motion } from "framer-motion";
+import { formatNumber } from "@/lib/format";
 
 const COLORS = {
   high: "hsl(var(--chart-1))",
@@ -68,7 +69,7 @@ export default function QuizCategoryStats() {
             className="p-4 rounded-lg bg-muted/50"
           >
             <p className="text-sm text-muted-foreground">Total de Respostas</p>
-            <p className="text-2xl font-bold">{totalAnswers.toLocaleString()}</p>
+            <p className="text-2xl font-bold">{formatNumber(totalAnswers)}</p>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -77,7 +78,7 @@ export default function QuizCategoryStats() {
             className="p-4 rounded-lg bg-muted/50"
           >
             <p className="text-sm text-muted-foreground">Respostas Corretas</p>
-            <p className="text-2xl font-bold text-green-500">{totalCorrect.toLocaleString()}</p>
+            <p className="text-2xl font-bold text-green-500">{formatNumber(totalCorrect)}</p>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 10 }}

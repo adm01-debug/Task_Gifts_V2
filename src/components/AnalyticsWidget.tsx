@@ -24,6 +24,7 @@ import {
   RechartsTooltipProps,
   RechartsTooltipPayloadItem,
 } from "@/types/charts";
+import { formatNumber } from "@/lib/format";
 
 // Tooltip content function - avoids forwardRef warning from recharts
 const renderCustomTooltip = ({
@@ -37,7 +38,7 @@ const renderCustomTooltip = ({
         <p className="font-semibold text-sm mb-1">{label}</p>
         {payload.map((entry: RechartsTooltipPayloadItem, i: number) => (
           <p key={i} className="text-xs" style={{ color: entry.color }}>
-            {entry.name}: {entry.value?.toLocaleString() ?? ""}
+            {entry.name}: {typeof entry.value === "number" ? formatNumber(entry.value) : String(entry.value ?? "")}
           </p>
         ))}
       </div>

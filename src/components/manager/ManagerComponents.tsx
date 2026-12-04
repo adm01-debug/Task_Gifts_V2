@@ -5,6 +5,7 @@ import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { XP_PER_LEVEL } from "@/lib/levels";
+import { formatNumber } from "@/lib/format";
 
 export interface TeamMember {
   id: string;
@@ -65,7 +66,7 @@ export const TeamMemberRow = ({ member, index }: { member: TeamMember; index: nu
           </div>
           <div className="hidden md:flex items-center gap-6">
             <div className="text-center"><div className="flex items-center gap-1 text-amber-400"><Flame className="w-4 h-4" /><span className="font-bold">{member.streak}</span></div><p className="text-xs text-muted-foreground">Streak</p></div>
-            <div className="text-center"><p className="font-bold text-foreground">{member.xp.toLocaleString()}</p><p className="text-xs text-muted-foreground">XP Total</p></div>
+            <div className="text-center"><p className="font-bold text-foreground">{formatNumber(member.xp)}</p><p className="text-xs text-muted-foreground">XP Total</p></div>
           </div>
           <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
         </div>
