@@ -3,6 +3,10 @@ import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { MobileBottomNav } from "@/components/mobile/MobileBottomNav";
 
+vi.mock("@/hooks/useRBAC", () => ({
+  useRBAC: () => ({ isAdmin: false, isManager: false, isLoading: false }),
+}));
+
 vi.mock("@/hooks/useHaptics", () => ({
   useHapticFeedback: () => ({
     buttonPress: vi.fn(),

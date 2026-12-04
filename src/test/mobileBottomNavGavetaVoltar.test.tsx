@@ -4,6 +4,10 @@ import { StrictMode } from "react";
 import { createMemoryRouter, RouterProvider, useLocation } from "react-router-dom";
 import { MobileBottomNav } from "@/components/mobile/MobileBottomNav";
 
+vi.mock("@/hooks/useRBAC", () => ({
+  useRBAC: () => ({ isAdmin: false, isManager: false, isLoading: false }),
+}));
+
 vi.mock("@/hooks/useHaptics", () => ({
   useHapticFeedback: () => ({ buttonPress: vi.fn(), trigger: vi.fn() }),
   triggerHaptic: vi.fn(),
