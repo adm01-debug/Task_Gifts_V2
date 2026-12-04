@@ -9,6 +9,7 @@ const remove = vi.fn();
 vi.mock("react-router-dom", async (importOriginal) => ({
   ...(await importOriginal<typeof import("react-router-dom")>()),
   useNavigate: () => navigate,
+  useLocation: () => ({ pathname: "/feed", search: "", state: null, hash: "", key: "k" }),
 }));
 
 vi.mock("@/hooks/useNotifications", () => ({
@@ -64,7 +65,9 @@ describe("NotificationCenter com aviso sem data.url", () => {
   it("navega para o leilao ao acionar o aviso", async () => {
     const user = await abrirPainel();
     await user.click(await screen.findByText("Leilão encerrando"));
-    await waitFor(() => expect(navigate).toHaveBeenCalledWith("/leilao"));
+    await waitFor(() =>
+      expect(navigate).toHaveBeenCalledWith("/leilao", { state: { backTo: "/feed" } }),
+    );
   });
 
   it("Enter no botao Excluir exclui, nao navega", async () => {
@@ -82,6 +85,8 @@ describe("NotificationCenter com aviso sem data.url", () => {
     expect(aviso).not.toBeNull();
     (aviso as HTMLElement).focus();
     await user.keyboard("{Enter}");
-    await waitFor(() => expect(navigate).toHaveBeenCalledWith("/leilao"));
+    await waitFor(() =>
+      expect(navigate).toHaveBeenCalledWith("/leilao", { state: { backTo: "/feed" } }),
+    );
   });
 });
