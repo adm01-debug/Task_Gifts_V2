@@ -35,6 +35,7 @@ function contraste(a: string, b: string): number {
   const [claro, escuro] = [luminancia(a), luminancia(b)].sort((x, y) => y - x);
   return (claro + 0.05) / (escuro + 0.05);
 }
+<<<<<<< HEAD
 
 describe("contraste dos tokens de cor", () => {
   // Etapa 94: no tema claro o laranja era claro demais para branco por cima e
@@ -64,6 +65,10 @@ describe("contraste dos tokens de cor", () => {
     expect(css).toContain("--gradient-primary: linear-gradient(135deg, hsl(var(--primary-vivid))");
   });
 
+=======
+
+describe("contraste dos tokens de cor", () => {
+>>>>>>> 7910fa8d (chore(ui): contraste da etapa 1 e teste de tokens de cor)
   // O tema escuro e o padrao (useTheme), e branco sobre laranja/verde/azul
   // dava 1,77 a 3,49:1 no texto dos botoes primarios.
   for (const fundo of ["primary", "success", "secondary", "destructive", "accent"]) {
