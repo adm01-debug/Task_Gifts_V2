@@ -132,13 +132,11 @@ export function useGiveKudos() {
       queryClient.invalidateQueries({ queryKey: kudosKeys.all });
       queryClient.invalidateQueries({ queryKey: ['combo'] });
       
-      const comboText = result.comboResult && result.comboResult.bonusXp > 0 
-        ? ` (+${result.comboResult.bonusXp} bônus combo!)`
-        : '';
-      
       toast({
         title: "Reconhecimento enviado! 🎉",
-        description: `Seu colega receberá ${result.comboResult?.finalXp || 25} XP${comboText}`,
+        description: result.xpCreditado > 0
+          ? `Seu colega receberá ${result.xpCreditado} XP`
+          : "Reconhecimento registrado.",
       });
     },
     onError: () => {

@@ -1,9 +1,6 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "./useAuth";
 import { comboService, COMBO_TIERS } from "@/services/comboService";
-import { achievementsService } from "@/services/achievementsService";
-import { useSoundEffects } from "./useSoundEffects";
-import { toast } from "sonner";
 
 export const comboKeys = {
   today: (userId: string) => ["combo", "today", userId] as const,
@@ -35,66 +32,6 @@ export function useTodayCombo() {
     },
     enabled: !!user?.id,
     refetchInterval: 30000,
-  });
-}
-
-export function useRegisterComboAction() {
-  const { user } = useAuth();
-  const queryClient = useQueryClient();
-  const { playComboTierUpSound, playComboActionSound, playAchievementSound } = useSoundEffects();
-
-  return useMutation({
-    mutationFn: async (baseXp: number) => {
-      if (!user?.id) throw new Error("Sessão expirada. Entre novamente para continuar.");
-      return comboService.registerAction(user.id, baseXp);
-    },
-    onSuccess: (result) => {
-      if (user?.id) {
-        queryClient.invalidateQueries({ queryKey: comboKeys.today(user.id) });
-      }
-
-      if (result.tierUp && result.combo) {
-        const tierIndex = COMBO_TIERS.findIndex(
-          (t) => t.multiplier === result.combo!.current_multiplier
-        );
-        
-        // Trigger explosion effect
-        if (tierUpCallback && tierIndex > 0) {
-          tierUpCallback(tierIndex);
-        }
-        
-        // Play tier-up sound
-        playComboTierUpSound(tierIndex);
-
-        const tier = comboService.getComboTier(result.combo.actions_count);
-        toast.success(`🔥 COMBO ${tier.label}!`, {
-          description: `Multiplicador x${tier.multiplier} ativo! +${result.bonusXp} XP bônus`,
-        });
-
-        // Check combo achievements
-        if (user?.id) {
-          achievementsService.checkComboAchievements(user.id, result.combo.current_multiplier)
-            .then((achievement) => {
-              if (achievement) {
-                queryClient.invalidateQueries({ queryKey: ["achievements"] });
-                queryClient.invalidateQueries({ queryKey: ["profiles"] });
-                playAchievementSound();
-                toast.success(`🏆 ${achievement.name}`, {
-                  description: `${achievement.description} (+${achievement.xp_reward} XP, +${achievement.coin_reward} moedas)`,
-                  duration: 6000,
-                });
-              }
-            });
-        }
-      } else if (result.bonusXp > 0 && result.combo) {
-        // Play combo action sound
-        playComboActionSound(result.combo.current_multiplier);
-        
-        toast.success(`Combo ativo!`, {
-          description: `+${result.bonusXp} XP bônus (x${result.combo.current_multiplier})`,
-        });
-      }
-    },
   });
 }
 

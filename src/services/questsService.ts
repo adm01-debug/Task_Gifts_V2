@@ -3,7 +3,6 @@ import type { Tables, TablesInsert, TablesUpdate, Enums } from "@/integrations/s
 import { notificationsService } from "./notificationsService";
 import { auditService } from "./auditService";
 import { missionsService } from "./missionsService";
-import { comboService } from "./comboService";
 import { profilesService } from "./profilesService";
 import { achievementsService } from "./achievementsService";
 import { logger } from "./loggingService";
@@ -250,12 +249,12 @@ export const questsService = {
         // Audit quest completion
         await auditService.logQuestCompleted(data.user_id, quest.id, credit.xp, credit.coins);
 
-        // XP ja creditado pelo banco; aqui so atualizamos o combo da UI.
-        const result = await comboService.registerAction(data.user_id, 0);
+        // XP ja creditado pelo banco (com o combo vigente); aqui so refletimos
+        // o efeito na UI.
         comboResult = {
           finalXp: credit.xp,
           bonusXp: 0,
-          multiplier: result.combo?.current_multiplier || 1.0,
+          multiplier: 1.0,
         };
 
         // Increment quests completed counter

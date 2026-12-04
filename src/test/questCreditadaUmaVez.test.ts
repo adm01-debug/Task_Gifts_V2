@@ -41,15 +41,6 @@ vi.mock("@/services/auditService", () => ({
   auditService: { logQuestCompleted: async () => { chamadas.push("auditoria"); } },
 }));
 
-vi.mock("@/services/comboService", () => ({
-  comboService: {
-    registerAction: async () => {
-      chamadas.push("combo");
-      return { combo: { current_multiplier: 1 } };
-    },
-  },
-}));
-
 vi.mock("@/services/missionsService", () => ({
   missionsService: { incrementByMetricKey: async () => { chamadas.push("missao"); } },
 }));
@@ -79,7 +70,6 @@ describe("questsService.completeQuest", () => {
     expect(chamadas).toEqual([
       "completeQuestAssignment",
       "auditoria",
-      "combo",
       "incrementQuestsCompleted",
       "notificacao",
       "missao",

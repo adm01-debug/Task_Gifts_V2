@@ -90,25 +90,14 @@ describe('comboService', () => {
   });
 
   describe('registerAction', () => {
-    it('should correctly apply multiplier and detect tier up', async () => {
-      const userId = 'u1';
-      const baseXp = 100;
-      // Current combo: 2 actions (tier 1.0)
-      const mockCombo = { id: 'c1', actions_count: 2, current_multiplier: 1.0, total_bonus_xp: 0, max_multiplier_reached: 1.0 };
-      
+    it('não grava mais no cliente e devolve o combo atual do dia', async () => {
+      const mockCombo = { id: 'c1', actions_count: 3, current_multiplier: 1.5, total_bonus_xp: 50, max_multiplier_reached: 1.5 };
       mockMaybeSingle.mockResolvedValueOnce({ data: mockCombo, error: null });
-      // Next state: 3 actions (tier 1.5)
-      mockSingle.mockResolvedValueOnce({ 
-        data: { ...mockCombo, actions_count: 3, current_multiplier: 1.5, total_bonus_xp: 50, max_multiplier_reached: 1.5 }, 
-        error: null 
-      });
 
-      const result = await comboService.registerAction(userId, baseXp);
+      const result = await comboService.registerAction('u1');
 
-      expect(result.finalXp).toBe(150);
-      expect(result.bonusXp).toBe(50);
-      expect(result.tierUp).toBe(true);
-      expect(mockUpdate).toHaveBeenCalled();
+      expect(result.combo).toEqual(mockCombo);
+      expect(mockUpdate).not.toHaveBeenCalled();
     });
   });
 });

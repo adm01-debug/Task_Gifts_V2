@@ -166,8 +166,12 @@ export const profilesService = {
    * O valor NAO vem do cliente: `kind`/`sourceId` identificam o evento e o
    * banco resolve o quanto creditar (20261230000000). `xpAmount` fica apenas
    * como registro de auditoria/notificacao e nao e enviado ao servidor.
+   *
+   * A RPC devolve `amount` (creditado agora, ja com o bonus de combo do
+   * servidor) e `already` (evento repetido); a UI mostra esses valores em vez
+   * de recalcular o combo no cliente (20261232060000).
    */
-  async addXp(id: string, xpAmount: number, source?: string, event?: EconomyEvent): Promise<{ profile: Profile; leveledUp: boolean; newLevel?: number }> {
+  async addXp(id: string, xpAmount: number, source?: string, event?: EconomyEvent): Promise<{ profile: Profile; leveledUp: boolean; newLevel?: number; earned: number; already: boolean }> {
       // Lê o perfil ANTES da RPC para comparar o nível pré-incremento
       const oldProfile = await this.getById(id);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -180,17 +184,22 @@ export const profilesService = {
       p_bonus: event?.bonus ?? 0,
     });
     if (error) throw error;
-    const row = (data ?? [])[0] as { id: string; xp: number; level: number } | undefined;
+    const row = (data ?? [])[0] as { id: string; xp: number; level: number; amount?: number; already?: boolean } | undefined;
     if (!row) throw new Error("Profile not found");
 
     const oldLevel = oldProfile?.level ?? row.level;
     const newLevel = row.level;
     const leveledUp = newLevel > oldLevel;
-    const credited = (row.xp ?? 0) - (oldProfile?.xp ?? 0);
+    // `amount` vem da RPC (20261232060000). Perfis anteriores a ela devolvem
+    // as colunas antigas, entao o delta de XP continua como reserva.
+    const credited = typeof row.amount === "number" ? row.amount : (row.xp ?? 0) - (oldProfile?.xp ?? 0);
     const earned = credited > 0 ? credited : 0;
+    const already = row.already === true;
 
-    auditService.logXpGain(id, earned, source || "atividade").catch(() => {});
-    notificationsService.notifyXpGain(id, earned, source || "atividade").catch(() => {});
+    if (earned > 0) {
+      auditService.logXpGain(id, earned, source || "atividade").catch(() => {});
+      notificationsService.notifyXpGain(id, earned, source || "atividade").catch(() => {});
+    }
 
     if (leveledUp) {
       auditService.logLevelUp(id, oldLevel, newLevel).catch(() => {});
@@ -198,7 +207,7 @@ export const profilesService = {
       // Integration with sound effects or celebrations can be triggered in UI
     }
 
-    return { profile: { id: row.id, xp: row.xp, level: row.level } as unknown as Profile, leveledUp, newLevel: leveledUp ? newLevel : undefined };
+    return { profile: { id: row.id, xp: row.xp, level: row.level } as unknown as Profile, leveledUp, newLevel: leveledUp ? newLevel : undefined, earned, already };
   },
   async addCoins(id: string, coinsAmount: number, event?: EconomyEvent): Promise<Profile> {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any

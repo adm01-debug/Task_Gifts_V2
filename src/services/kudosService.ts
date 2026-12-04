@@ -3,7 +3,6 @@ import { notificationsService } from "./notificationsService";
 import { profilesService } from "./profilesService";
 import { auditService } from "./auditService";
 import { missionsService } from "./missionsService";
-import { comboService } from "./comboService";
 import { achievementsService } from "./achievementsService";
 import { logger } from "./loggingService";
 
@@ -168,25 +167,44 @@ export const kudosService = {
 
   async giveKudos(kudos: KudosInsert): Promise<{ 
     kudos: Kudos; 
-    comboResult: { finalXp: number; bonusXp: number; multiplier: number } | null;
+    xpCreditado: number;
+    xpRepetido: boolean;
   }> {
-    const { data, error } = await supabase
-      .from("kudos")
-      .insert(kudos)
-      .select()
-      .single();
-    
+    // `give_kudos` valida os limites (5/dia, 2/semana por par), grava o kudo e
+    // credita o XP do badge no destinatario na mesma transacao, aplicando o
+    // combo vigente no servidor. O XP efetivo vem em `xp_creditado`
+    // (20261232060000).
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { data: rpcData, error } = await (supabase as any).rpc("give_kudos", {
+      p_to_user_id: kudos.to_user_id,
+      p_message: kudos.message,
+      p_badge_id: kudos.badge_id ?? null,
+      p_is_public: kudos.is_public ?? true,
+    });
+
     if (error) throw error;
+
+    const resultado = (rpcData ?? [])[0] as { kudos_id: string; xp_creditado: number; xp_repetido: boolean } | undefined;
+    if (!resultado?.kudos_id) throw new Error("Kudos not created");
+
+    const { data: row, error: rowError } = await supabase
+      .from("kudos")
+      .select()
+      .eq("id", resultado.kudos_id)
+      .single();
+
+    if (rowError) throw rowError;
+    const data = row as unknown as Kudos;
+    const xpCreditado = resultado.xp_creditado ?? 0;
+    const xpRepetido = resultado.xp_repetido === true;
 
     // Get badge info if present
     let badgeName = "Reconhecimento";
-    let xpValue = 25;
     
     if (kudos.badge_id) {
       const badge = await this.getBadgeById(kudos.badge_id);
       if (badge) {
         badgeName = badge.name;
-        xpValue = badge.xp_value;
       }
     }
 
@@ -209,38 +227,21 @@ export const kudosService = {
       logger.apiError("Failed to audit kudos", e, "kudosService");
     }
 
-    // Add XP to the recipient with combo multiplier
-    let comboResult: { finalXp: number; bonusXp: number; multiplier: number } | null = null;
+    // Notify the recipient with the effective XP returned by the database
     try {
-      // Register combo action for the recipient and apply multiplier
-      const result = await comboService.registerAction(kudos.to_user_id, xpValue);
-      comboResult = {
-        finalXp: result.finalXp,
-        bonusXp: result.bonusXp,
-        multiplier: result.combo?.current_multiplier || 1.0,
-      };
-      await profilesService.addXp(kudos.to_user_id, result.finalXp, `Kudos: ${badgeName}`, { kind: 'kudos', sourceId: data.id });
-    } catch (e) {
-      logger.apiError("Failed to add XP for kudos", e, "kudosService");
-    }
-
-    // Notify the recipient with combo info
-    try {
-      const comboText = comboResult && comboResult.bonusXp > 0 
-        ? ` (+${comboResult.bonusXp} bônus combo!)`
-        : '';
-      
       await notificationsService.create({
         user_id: kudos.to_user_id,
         type: "kudos",
         title: `🎉 ${senderName} te reconheceu!`,
-        message: `Você recebeu: ${badgeName} +${comboResult?.finalXp || xpValue} XP${comboText}`,
+        message: xpCreditado > 0
+          ? `Você recebeu: ${badgeName} +${xpCreditado} XP`
+          : `Você recebeu: ${badgeName}`,
         data: { 
           fromUserId: kudos.from_user_id,
           badgeId: kudos.badge_id,
           message: kudos.message,
-          xpValue: comboResult?.finalXp || xpValue,
-          bonusXp: comboResult?.bonusXp || 0,
+          xpValue: xpCreditado,
+          bonusXp: 0,
         },
       });
     } catch (e) {
@@ -263,7 +264,7 @@ export const kudosService = {
       logger.apiError("Failed to check kudos achievements", e, "kudosService");
     }
 
-    return { kudos: data as Kudos, comboResult };
+    return { kudos: data as Kudos, xpCreditado, xpRepetido };
   },
 
   async deleteKudos(id: string): Promise<void> {
