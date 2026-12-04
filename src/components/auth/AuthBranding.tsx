@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Gift } from "lucide-react";
 
 export function AuthBranding() {
@@ -55,6 +55,11 @@ export function AuthBranding() {
 }
 
 export function AuthBackground() {
+  // Com menos movimento os orbes ficam parados: o MotionConfig so desliga
+  // transform de animacoes disparadas por props, nao de keyframes em laco.
+  const semMovimento = useReducedMotion();
+  const movimento = semMovimento ? { duration: 0 } : { duration: 15, repeat: Infinity, ease: "easeInOut" as const };
+
   return (
     <div className="absolute inset-0">
       <motion.div
@@ -68,7 +73,7 @@ export function AuthBackground() {
           x: [0, 50, 0],
           y: [0, -30, 0],
         }}
-        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+        transition={movimento}
       />
       <motion.div
         className="absolute w-[400px] h-[400px] rounded-full opacity-15 blur-[80px]"
@@ -81,7 +86,7 @@ export function AuthBackground() {
           x: [0, -40, 0],
           y: [0, 40, 0],
         }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+        transition={movimento}
       />
     </div>
   );

@@ -33,6 +33,14 @@ const STORAGE_KEY = "accessibility-settings";
 
 const AccessibilityContext = createContext<AccessibilityContextType | null>(null);
 
+/**
+ * Valor do contexto acessivel por quem esta ACIMA do AccessibilityProvider
+ * (o MotionProvider, que envolve a arvore inteira). Fora dele devolve null.
+ */
+export function useAccessibilityOpcoes(): AccessibilityContextType | null {
+  return useContext(AccessibilityContext);
+}
+
 export const AccessibilityProvider = forwardRef<HTMLDivElement, { children: ReactNode }>(
   function AccessibilityProvider({ children }, _ref) {
     const [settings, setSettings] = useState<AccessibilitySettings>(() => {

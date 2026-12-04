@@ -83,7 +83,6 @@ export const PullToRefresh = ({ onRefresh, children, disabled }: PullToRefreshPr
           ) : (
             <motion.div
               style={{ 
-                rotate: pullDistance * 2,
                 opacity: pullDistance / THRESHOLD 
               }}
             >

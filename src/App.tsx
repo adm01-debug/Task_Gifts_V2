@@ -10,7 +10,7 @@ import { OfflineIndicator } from "@/components/OfflineIndicator";
 import { PWAInstallPrompt } from "@/components/PWAInstallPrompt";
 import { MobileBottomNav, NetworkStatusBar } from "@/components/mobile";
 import { ScrollToTopFABDaRota } from "@/components/navigation";
-import { AccessibilityProvider, SkipLinks } from "@/components/accessibility";
+import { AccessibilityProvider, SkipLinks, useAccessibilityOpcoes } from "@/components/accessibility";
 import { TourSpotlight, TourLauncher } from "@/components/onboarding";
 import { CommandPalette } from "@/components/CommandPalette";
 import { FloatingCommandHint } from "@/components/ui/command-trigger";
@@ -120,6 +120,10 @@ const CampaignTeamsDashboard = lazy(() => import("./pages/CampaignTeamsDashboard
 const CampaignHistory = lazy(() => import("./pages/CampaignHistory"));
 
 function PageLoader() {
+  // Quem pediu menos movimento (sistema ou toggle do app) ve indicador estatico:
+  // nada de pulso/anéis/shimmer em laco (WCAG 2.3.3).
+  const acessibilidade = useAccessibilityOpcoes();
+  const semMovimento = acessibilidade?.settings.reducedMotion ?? false;
   return (
     // role/aria-live: sem isso o leitor de tela não anuncia nada enquanto a
     // rota carrega — a pessoa fica no silêncio sem saber se algo aconteceu.
@@ -143,25 +147,31 @@ function PageLoader() {
             <Shield className="w-10 h-10 text-primary" />
             
             {/* Shimmer effect inside the logo box */}
-            <motion.div 
-              className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12"
-              animate={{ x: ['100%', '-100%'] }}
-              transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
-            />
+            {!semMovimento && (
+              <motion.div 
+                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12"
+                animate={{ x: ['100%', '-100%'] }}
+                transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
+              />
+            )}
           </div>
         </motion.div>
         
         {/* Pulse rings */}
-        <motion.div 
-          className="absolute inset-0 rounded-2xl border-2 border-primary/30"
-          animate={{ scale: [1, 1.5], opacity: [0.5, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-        />
-        <motion.div 
-          className="absolute inset-0 rounded-2xl border-2 border-primary/20"
-          animate={{ scale: [1, 2], opacity: [0.3, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, delay: 0.5 }}
-        />
+        {!semMovimento && (
+          <>
+            <motion.div 
+              className="absolute inset-0 rounded-2xl border-2 border-primary/30"
+              animate={{ scale: [1, 1.5], opacity: [0.5, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+            />
+            <motion.div 
+              className="absolute inset-0 rounded-2xl border-2 border-primary/20"
+              animate={{ scale: [1, 2], opacity: [0.3, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity, delay: 0.5 }}
+            />
+          </>
+        )}
       </div>
 
       <div className="mt-12 text-center max-w-xs">
@@ -173,23 +183,23 @@ function PageLoader() {
         >
           Gamificação Corporativa
         </motion.h2>
-        <motion.div
-          initial={{ width: 0 }}
-          animate={{ width: "100%" }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="h-1 bg-muted rounded-full mt-4 overflow-hidden"
-        >
-          <motion.div 
-            className="h-full bg-primary"
-            animate={{ x: ["-100%", "100%"] }}
-            transition={{ duration: 1, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </motion.div>
+        <div className="h-1 bg-muted rounded-full mt-4 overflow-hidden">
+          {semMovimento ? (
+            // Barra cheia e parada: comunica "carregando" sem laco infinito.
+            <div className="h-full w-2/3 bg-primary/70 rounded-full" />
+          ) : (
+            <motion.div 
+              className="h-full bg-primary"
+              animate={{ x: ["-100%", "100%"] }}
+              transition={{ duration: 1, repeat: Infinity, ease: "easeInOut" }}
+            />
+          )}
+        </div>
         <motion.p 
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.6 }}
           transition={{ delay: 0.4 }}
-          className="text-sm mt-3 font-medium text-muted-foreground animate-pulse"
+          className={`text-sm mt-3 font-medium text-muted-foreground${semMovimento ? "" : " animate-pulse"}`}
         >
           Preparando sua experiência 10/10...
         </motion.p>

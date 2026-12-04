@@ -1,5 +1,4 @@
 import { ReactNode } from "react";
-import { MotionConfig } from "framer-motion";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/hooks/useAuth";
@@ -9,7 +8,7 @@ import { GamificationProvider } from "@/contexts/GamificationContext";
 import { ThemeProvider } from "@/hooks/useTheme";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { IpAccessGuard } from "@/components/IpAccessGuard";
-import { AccessibilityProvider } from "@/components/accessibility";
+import { AccessibilityProvider, MotionProvider } from "@/components/accessibility";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { GlobalMessageProvider } from "@/components/GlobalMessageProvider";
@@ -48,6 +47,12 @@ function I18nBridge({ children }: { children: ReactNode }) {
 export function Providers({ children }: ProvidersProps) {
   return (
     <ErrorBoundary>
+      {/*
+        O MotionConfig fica AQUI (acima do AccessibilityProvider) de proposito:
+        ele le o contexto de acessibilidade se existir e envolve a arvore, sem
+        remontar a aplicacao quando as configuracoes mudam.
+      */}
+      <MotionProvider>
       <QueryClientProvider client={queryClient}>
         <ThemeProvider>
           <GlobalMessageProvider>
@@ -58,19 +63,12 @@ export function Providers({ children }: ProvidersProps) {
                     <GamificationProvider>
                       <AchievementNotificationProvider>
                         <TooltipProvider>
-                          {/* O CSS já respeita prefers-reduced-motion, mas o
-                              framer-motion anima por JS (escreve transform/opacity
-                              no style do elemento) e passa por cima da media
-                              query. reducedMotion="user" faz a biblioteca inteira
-                              obedecer à preferência do sistema. */}
-                          <MotionConfig reducedMotion="user">
                           <I18nBridge>
                             <ThemeInjector />
                             <Toaster />
                             <Sonner />
                             {children}
                           </I18nBridge>
-                          </MotionConfig>
                         </TooltipProvider>
                       </AchievementNotificationProvider>
                     </GamificationProvider>
@@ -81,6 +79,7 @@ export function Providers({ children }: ProvidersProps) {
           </GlobalMessageProvider>
         </ThemeProvider>
       </QueryClientProvider>
+      </MotionProvider>
     </ErrorBoundary>
   );
 }
