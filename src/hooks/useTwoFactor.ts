@@ -58,8 +58,8 @@ export function useTwoFactor() {
   });
 
   const verifyTokenMutation = useMutation({
-    mutationFn: async ({ userId, token }: { userId: string; token: string }) => {
-      return twoFactorService.verifyToken(userId, token);
+    mutationFn: async ({ userId, token, padraoSem2FA }: { userId: string; token: string; padraoSem2FA?: "liberar" | "negar" }) => {
+      return twoFactorService.verifyToken(userId, token, padraoSem2FA ?? "negar");
     },
   });
 

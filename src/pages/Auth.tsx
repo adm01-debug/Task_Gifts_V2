@@ -229,7 +229,7 @@ const Auth = () => {
     if (!pendingUserId) return false;
     setVerifying2FA(true);
     try {
-      const isValid = await twoFactorService.verifyToken(pendingUserId, code);
+      const isValid = await twoFactorService.verifyToken(pendingUserId, code, "liberar");
       if (isValid) {
         limparPendencia();
         const { error } = await signIn(email, password);
