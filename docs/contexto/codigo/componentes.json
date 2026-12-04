@@ -1911,7 +1911,7 @@
     "CampaignImportDialogProps"
    ],
    "export_default": null,
-   "linhas": 326,
+   "linhas": 403,
    "dominio": "components/campaigns",
    "hooks_locais": [],
    "tabelas": [],
@@ -6915,7 +6915,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 88,
+   "usado_por": 89,
    "orfao": false
   },
   {

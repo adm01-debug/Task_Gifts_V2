@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 278,
+ "total": 279,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 269
+  "unit": 270
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 257
+   "arquivos": 258
   },
   {
    "padrao": "outro",
@@ -1613,6 +1613,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/test/progressoImportacao.test.tsx",
+   "tipo": "unit",
+   "linhas": 55,
+   "testa": [
+    "src/lib/campaignImport.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/test/pullToRefreshResultado.test.tsx",
    "tipo": "unit",
    "linhas": 91,
@@ -2702,7 +2711,7 @@
   "src/lib/bossLeaderboard.ts": 1,
   "src/lib/bossReport.ts": 2,
   "src/lib/bossWinRateGoals.ts": 1,
-  "src/lib/campaignImport.ts": 2,
+  "src/lib/campaignImport.ts": 3,
   "src/lib/campaignTeamHealth.ts": 1,
   "src/lib/campaignTeamMetrics.ts": 1,
   "src/lib/campaignTeamSplit.ts": 1,

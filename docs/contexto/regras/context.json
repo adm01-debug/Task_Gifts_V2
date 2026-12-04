@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9274019097f3cf49a19b9ed7ea1c8b97bad8e7e7",
+  "sha": "258d88a715694fe67f88fe7c918e7423153adc58",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 14:38 UTC",
-  "files_total": 1804,
-  "code_files": 1686,
-  "code_lines": 300392
+  "generated_at": "2026-12-04 14:47 UTC",
+  "files_total": 1805,
+  "code_files": 1687,
+  "code_lines": 300630
  },
  "version": "1.3.2",
- "facts_hash": "fc0a463f5c7d3847",
+ "facts_hash": "d54fe24a8d56f526",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,7 +201,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 662,
+   ".tsx": 663,
    ".ts": 650,
    ".sql": 340,
    ".mjs": 25,
@@ -55681,7 +55681,7 @@
   {
    "module": "src/components",
    "files": 486,
-   "lines": 82888,
+   "lines": 82965,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56126,7 +56126,7 @@
   {
    "module": "src/lib",
    "files": 120,
-   "lines": 23365,
+   "lines": 23466,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56158,7 +56158,7 @@
     "bossReport.ts: DepartmentNames, BossReportFilters, BossReportMeta, BossReport, GOAL_STATUS_LABEL, SEVERITY_LABEL",
     "bossReportPdf.ts: exportBossReportPdf",
     "bossWinRateGoals.ts: GoalStatus, DropSeverity, WinRateGoalRow, WinRateGoalsResult, WinRateGoalsOptions, evaluateWinRateGoals",
-    "campaignImport.ts: ParsedResultRow, ReconciliationIssue, DetectedColumns, ParseResult, MAX_IMPORT_ROWS, normalizeHeader",
+    "campaignImport.ts: Progresso, OpcoesProgresso, OperacaoCancelada, ParsedResultRow, ReconciliationIssue, DetectedColumns",
     "campaignTeamHealth.ts: TeamHealthSeverity, TeamHealthCode, HealthTeam, HealthMember, HealthParticipant, TeamHealthIssue",
     "campaignTeamMetrics.ts: MetricsCampaign, MetricsTeam, PeriodPreset, PeriodRange, PERIOD_OPTIONS, resolvePeriod",
     "campaignTeamSplit.ts: TeamShareMode, TeamSplitRule, SimParticipant, SimTeam, SimCampaignState, TeamSplitOutcome",
@@ -56458,7 +56458,7 @@
   {
    "module": "src/services",
    "files": 101,
-   "lines": 23061,
+   "lines": 23066,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -56844,8 +56844,8 @@
   },
   {
    "module": "src/test",
-   "files": 235,
-   "lines": 32678,
+   "files": 236,
+   "lines": 32733,
    "tables": [
     "kudos",
     "profiles"
@@ -64370,10 +64370,6 @@
     "msg": ";\nimport { AlertTriangle, CheckCircle2, FileSpreadsheet, Loader2, Upload } from "
    },
    {
-    "file": "src/components/campaigns/CampaignImportDialog.tsx",
-    "msg": "Falha na importação"
-   },
-   {
     "file": "src/components/campaigns/CampaignTeamSplitTrail.tsx",
     "msg": "Não foi possível reverter o rateio. Verifique suas permissões."
    },
@@ -67260,6 +67256,10 @@
    {
     "file": "src/lib/tradingCards.ts",
     "text": "* Regra central: só se troca **duplicata**. Sem isso um colaborador poderia"
+   },
+   {
+    "file": "src/lib/utils.ts",
+    "text": "uma operacao longa (validacao de planilha, envio em lotes). Usa"
    },
    {
     "file": "src/lib/validations.ts",
@@ -78911,6 +78911,11 @@
     "value": "5000"
    },
    {
+    "file": "src/lib/campaignImport.ts",
+    "name": "LOTE_DE_VALIDACAO",
+    "value": "200"
+   },
+   {
     "file": "src/lib/cardPackNotifications.ts",
     "name": "PUSH_TYPE_CARD_PACK",
     "value": "\"card_pack\""
@@ -80760,9 +80765,9 @@
    },
    {
     "file": "src/components/campaigns/CampaignImportDialog.tsx",
-    "field": "status",
-    "value": "valid",
-    "kind": "compara"
+    "field": "etapa",
+    "value": "Contabilizando",
+    "kind": "escreve"
    },
    {
     "file": "src/components/campaigns/CampaignImportDialog.tsx",
@@ -80780,6 +80785,24 @@
     "file": "src/components/campaigns/CampaignImportDialog.tsx",
     "field": "status",
     "value": "valid",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/campaigns/CampaignImportDialog.tsx",
+    "field": "status",
+    "value": "valid",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/campaigns/CampaignImportDialog.tsx",
+    "field": "stage",
+    "value": "parsing",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/campaigns/CampaignImportDialog.tsx",
+    "field": "stage",
+    "value": "saving",
     "kind": "compara"
    },
    {
@@ -80821,7 +80844,19 @@
    {
     "file": "src/components/campaigns/CampaignImportDialog.tsx",
     "field": "stage",
+    "value": "parsing",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/campaigns/CampaignImportDialog.tsx",
+    "field": "stage",
     "value": "preview",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/campaigns/CampaignImportDialog.tsx",
+    "field": "stage",
+    "value": "saving",
     "kind": "compara"
    },
    {
@@ -83085,6 +83120,18 @@
     "field": "status",
     "value": "valid",
     "kind": "escreve"
+   },
+   {
+    "file": "src/lib/campaignImport.ts",
+    "field": "status",
+    "value": "valid",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/campaignImport.ts",
+    "field": "status",
+    "value": "invalid",
+    "kind": "compara"
    },
    {
     "file": "src/lib/campaignImport.ts",
@@ -96095,6 +96142,22 @@
    {
     "file": "src/test/profilesServiceEconomyKind.test.ts",
     "name": "addXp com evento respeita o kind informado"
+   },
+   {
+    "file": "src/test/progressoImportacao.test.tsx",
+    "name": "progresso da importacao de campanhas (etapa 69)"
+   },
+   {
+    "file": "src/test/progressoImportacao.test.tsx",
+    "name": "informa a contagem crescente e termina no total de linhas"
+   },
+   {
+    "file": "src/test/progressoImportacao.test.tsx",
+    "name": "para assim que o usuario cancela"
+   },
+   {
+    "file": "src/test/progressoImportacao.test.tsx",
+    "name": "mantem deduplicacao e numeracao das linhas em lotes"
    },
    {
     "file": "src/test/pullToRefreshResultado.test.tsx",
@@ -115233,6 +115296,7 @@
       "filtra:src/services/certificationsService.ts"
      ],
      "invalid": [
+      "compara:src/lib/campaignImport.ts",
       "escreve:src/lib/campaignImport.ts"
      ],
      "reverted": [
@@ -115351,17 +115415,22 @@
       "escreve:supabase/functions/webhook-dispatcher/index.ts"
      ]
     },
+    "etapa": {
+     "Contabilizando": [
+      "escreve:src/components/campaigns/CampaignImportDialog.tsx"
+     ]
+    },
     "stage": {
-     "idle": [
-      "compara:src/components/campaigns/CampaignImportDialog.tsx"
-     ],
      "parsing": [
       "compara:src/components/campaigns/CampaignImportDialog.tsx"
      ],
-     "preview": [
+     "saving": [
       "compara:src/components/campaigns/CampaignImportDialog.tsx"
      ],
-     "saving": [
+     "idle": [
+      "compara:src/components/campaigns/CampaignImportDialog.tsx"
+     ],
+     "preview": [
       "compara:src/components/campaigns/CampaignImportDialog.tsx"
      ]
     },
@@ -131870,6 +131939,13 @@
    },
    {
     "kind": "status",
+    "msg": "valor `Contabilizando` para `etapa` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:src/components/campaigns/CampaignImportDialog.tsx"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `parsing` para `stage` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/campaigns/CampaignImportDialog.tsx"
@@ -131877,14 +131953,14 @@
    },
    {
     "kind": "status",
-    "msg": "valor `preview` para `stage` usado no código não existe em nenhum enum do banco/TS",
+    "msg": "valor `saving` para `stage` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/campaigns/CampaignImportDialog.tsx"
     ]
    },
    {
     "kind": "status",
-    "msg": "valor `saving` para `stage` usado no código não existe em nenhum enum do banco/TS",
+    "msg": "valor `preview` para `stage` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/campaigns/CampaignImportDialog.tsx"
     ]
@@ -137573,14 +137649,13 @@
   },
   "src/components/campaigns/CampaignImportDialog.tsx": {
    "path": "src/components/campaigns/CampaignImportDialog.tsx",
-   "lines": 326,
+   "lines": 403,
    "exports": [
     "interface CampaignImportDialogProps",
     "function CampaignImportDialog"
    ],
    "errors": [
-    ";\nimport { AlertTriangle, CheckCircle2, FileSpreadsheet, Loader2, Upload } from ",
-    "Falha na importação"
+    ";\nimport { AlertTriangle, CheckCircle2, FileSpreadsheet, Loader2, Upload } from "
    ],
    "html_constraints": [
     {
@@ -137596,9 +137671,9 @@
    ],
    "status_values": [
     {
-     "field": "status",
-     "value": "valid",
-     "kind": "compara"
+     "field": "etapa",
+     "value": "Contabilizando",
+     "kind": "escreve"
     },
     {
      "field": "status",
@@ -137613,6 +137688,21 @@
     {
      "field": "status",
      "value": "valid",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "valid",
+     "kind": "compara"
+    },
+    {
+     "field": "stage",
+     "value": "parsing",
+     "kind": "compara"
+    },
+    {
+     "field": "stage",
+     "value": "saving",
      "kind": "compara"
     },
     {
@@ -137647,7 +137737,17 @@
     },
     {
      "field": "stage",
+     "value": "parsing",
+     "kind": "compara"
+    },
+    {
+     "field": "stage",
      "value": "preview",
+     "kind": "compara"
+    },
+    {
+     "field": "stage",
+     "value": "saving",
      "kind": "compara"
     },
     {
@@ -147020,8 +147120,11 @@
   },
   "src/lib/campaignImport.ts": {
    "path": "src/lib/campaignImport.ts",
-   "lines": 771,
+   "lines": 855,
    "exports": [
+    "interface Progresso",
+    "interface OpcoesProgresso",
+    "class OperacaoCancelada",
     "interface ParsedResultRow",
     "type ReconciliationIssue",
     "type DetectedColumns",
@@ -147081,6 +147184,10 @@
     {
      "name": "MAX_IMPORT_ROWS",
      "value": "5000"
+    },
+    {
+     "name": "LOTE_DE_VALIDACAO",
+     "value": "200"
     }
    ],
    "status_values": [
@@ -147118,6 +147225,16 @@
      "field": "status",
      "value": "valid",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "valid",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "invalid",
+     "kind": "compara"
     },
     {
      "field": "status",
@@ -150524,9 +150641,13 @@
   },
   "src/lib/utils.ts": {
    "path": "src/lib/utils.ts",
-   "lines": 7,
+   "lines": 24,
    "exports": [
-    "function cn"
+    "function cn",
+    "function proximoQuadro"
+   ],
+   "rule_comments": [
+    "uma operacao longa (validacao de planilha, envio em lotes). Usa"
    ]
   },
   "src/lib/validations.ts": {
@@ -154759,7 +154880,7 @@
   },
   "src/services/campaignImportService.ts": {
    "path": "src/services/campaignImportService.ts",
-   "lines": 264,
+   "lines": 269,
    "exports": [
     "interface CampaignImport",
     "interface CampaignImportRow",
@@ -165243,6 +165364,17 @@
     "addXp com evento respeita o kind informado"
    ]
   },
+  "src/test/progressoImportacao.test.tsx": {
+   "path": "src/test/progressoImportacao.test.tsx",
+   "lines": 55,
+   "is_test": true,
+   "tests": [
+    "progresso da importacao de campanhas (etapa 69)",
+    "informa a contagem crescente e termina no total de linhas",
+    "para assim que o usuario cancela",
+    "mantem deduplicacao e numeracao das linhas em lotes"
+   ]
+  },
   "src/test/pullToRefreshResultado.test.tsx": {
    "path": "src/test/pullToRefreshResultado.test.tsx",
    "lines": 91,
@@ -172470,10 +172602,23 @@
   }
  },
  "git": {
-  "sha": "9274019097f3cf49a19b9ed7ea1c8b97bad8e7e7",
+  "sha": "258d88a715694fe67f88fe7c918e7423153adc58",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "258d88a",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(campanhas): progresso com contagem e cancelar na importacao de resultados (etapa 69) (#388)",
+    "files": [
+     "src/components/campaigns/CampaignImportDialog.tsx",
+     "src/lib/campaignImport.ts",
+     "src/lib/utils.ts",
+     "src/services/campaignImportService.ts",
+     "src/test/progressoImportacao.test.tsx"
+    ]
+   },
    {
     "sha": "9274019",
     "date": "2026-12-04",
@@ -172910,27 +173055,12 @@
      "src/pages/AuditLogs.tsx",
      "src/test/auditLogsPaginacaoUrl.test.tsx"
     ]
-   },
-   {
-    "sha": "9801a1d",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat: confirmar ao sair de formulario tambem por link e Voltar do navegador (#358)",
-    "files": [
-     "src/App.tsx",
-     "src/contexts/NavigationGuardContext.tsx",
-     "src/pages/QuestBuilder.tsx",
-     "src/pages/WebhookSubscriptionNew.tsx",
-     "src/test/navigationGuardRouter.test.tsx",
-     "src/test/questBuilderDescarte.test.tsx",
-     "src/test/webhookNovaAssinaturaDescarte.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/App.tsx",
-    11
+    10
    ],
    [
     "src/components/rbac/ProtectedRoute.tsx",
@@ -172959,6 +173089,10 @@
    [
     "src/lib/routes.ts",
     3
+   ],
+   [
+    "src/components/campaigns/CampaignImportDialog.tsx",
+    2
    ],
    [
     "src/components/MobileDrawer.tsx",
@@ -172990,10 +173124,6 @@
    ],
    [
     "src/components/navigation/CopiarLink.tsx",
-    2
-   ],
-   [
-    "src/pages/QuestBuilder.tsx",
     2
    ],
    [

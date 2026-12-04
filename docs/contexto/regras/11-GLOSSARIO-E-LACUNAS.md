@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9274019097` · branch `main` · 2026-12-04 14:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `258d88a715` · branch `main` · 2026-12-04 14:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -335,9 +335,10 @@ _nenhum item encontrado_
 | status | valor `Ocupado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/stories/user/AvatarAndProfile.stories.tsx` |
 | status | valor `Offline` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/stories/user/AvatarAndProfile.stories.tsx` |
 | status | valor `network_error` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/webhook-dispatcher/index.ts` |
+| status | valor `Contabilizando` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/campaigns/CampaignImportDialog.tsx` |
 | status | valor `parsing` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/campaigns/CampaignImportDialog.tsx` |
-| status | valor `preview` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/campaigns/CampaignImportDialog.tsx` |
 | status | valor `saving` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/campaigns/CampaignImportDialog.tsx` |
+| status | valor `preview` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/campaigns/CampaignImportDialog.tsx` |
 | status | valor `claimable` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/cards/SetRewardsPanel.tsx` |
 | status | valor `claimed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/cards/SetRewardsPanel.tsx` |
 | status | valor `expanded` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/ui/sidebar.tsx` |

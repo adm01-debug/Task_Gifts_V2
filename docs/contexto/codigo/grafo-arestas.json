@@ -1555,6 +1555,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/progress.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/hooks/use-toast.ts",
    "src/lib/campaignImport.ts",
@@ -4100,6 +4101,9 @@
   "src/lib/bossWinRateGoals.ts": [
    "src/lib/bossDepartmentComparison.ts",
    "src/lib/bossHistory.ts"
+  ],
+  "src/lib/campaignImport.ts": [
+   "src/lib/utils.ts"
   ],
   "src/lib/cardPackNotifications.ts": [
    "src/lib/cardPackTriggers.ts"

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9274019097f3cf49a19b9ed7ea1c8b97bad8e7e7",
+  "commit": "258d88a715694fe67f88fe7c918e7423153adc58",
   "branch": "main",
-  "data_commit": "2026-12-04T11:35:02-03:00",
+  "data_commit": "2026-12-04T11:35:07-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "258d88a",
+    "data": "2026-12-04",
+    "assunto": "feat(campanhas): progresso com contagem e cancelar na importacao de resultados (etapa 69) (#388)"
+   },
    {
     "sha": "9274019",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "1d462e9",
     "data": "2026-12-04",
     "assunto": "fix(navegacao): 404 e acesso negado com caminho de recuperacao (etapa 46) (#364)"
-   },
-   {
-    "sha": "728a721",
-    "data": "2026-12-04",
-    "assunto": "feat(busca): resultado leva ao usuario e a quest escolhidos (#363)"
    }
   ],
-  "arquivos_mudados_7d": 452,
+  "arquivos_mudados_7d": 456,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -246,10 +246,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 9
-   },
-   {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
     "mudancas": 9
    },
@@ -259,6 +255,10 @@
    },
    {
     "arquivo": "AGENTS.md",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "bun.lock",
     "mudancas": 8
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 295
+    "commits": 296
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 4
+    "commits": 3
    },
    {
     "autor": "diag",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1793,
-  "arquivos_codigo": 1340,
-  "linhas_codigo": 253478,
+  "arquivos_total": 1794,
+  "arquivos_codigo": 1341,
+  "linhas_codigo": 253716,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 278,
+  "testes": 279,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 486,
-   "linhas": 82888
+   "linhas": 82965
   },
   "src/constants": {
    "arquivos": 1,
@@ -420,7 +420,7 @@
   },
   "src/lib": {
    "arquivos": 120,
-   "linhas": 23365
+   "linhas": 23466
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -432,15 +432,15 @@
   },
   "src/services": {
    "arquivos": 101,
-   "linhas": 23061
+   "linhas": 23066
   },
   "src/stories": {
    "arquivos": 29,
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 235,
-   "linhas": 32678
+   "arquivos": 236,
+   "linhas": 32733
   },
   "src/tests": {
    "arquivos": 21,
@@ -525,12 +525,12 @@
    "linhas": 899
   },
   {
-   "arquivo": "src/pages/Pdi.tsx",
-   "linhas": 781
+   "arquivo": "src/lib/campaignImport.ts",
+   "linhas": 855
   },
   {
-   "arquivo": "src/lib/campaignImport.ts",
-   "linhas": 771
+   "arquivo": "src/pages/Pdi.tsx",
+   "linhas": 781
   },
   {
    "arquivo": "src/pages/ExecutiveMonthlyReport.tsx",

@@ -1132,8 +1132,11 @@
     "DirectoryIndex",
     "IMPORT_TEMPLATE_CSV",
     "MAX_IMPORT_ROWS",
+    "OpcoesProgresso",
+    "OperacaoCancelada",
     "ParseResult",
     "ParsedResultRow",
+    "Progresso",
     "ReconciliationEntry",
     "ReconciliationIssue",
     "ReconciliationOverrides",
@@ -1157,7 +1160,7 @@
     "summarizeBySeller"
    ],
    "export_default": null,
-   "linhas": 771,
+   "linhas": 855,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1175,7 +1178,7 @@
     "components/campaigns",
     "services"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -3904,10 +3907,11 @@
    "arquivo": "src/lib/utils.ts",
    "camada": "lib",
    "exports": [
-    "cn"
+    "cn",
+    "proximoQuadro"
    ],
    "export_default": null,
-   "linhas": 7,
+   "linhas": 24,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3919,7 +3923,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 218,
+   "usado_por": 219,
    "usado_por_modulos": [
     "components",
     "components/accessibility",
@@ -3953,6 +3957,7 @@
     "components/ui",
     "components/wager",
     "components/war",
+    "lib",
     "pages"
    ],
    "coberto_por_testes": 0,
@@ -5116,7 +5121,7 @@
     "campaignImportService"
    ],
    "export_default": null,
-   "linhas": 264,
+   "linhas": 269,
    "tabelas": [
     "campaign_result_imports",
     "campaign_result_rows"

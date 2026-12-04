@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9274019097` · branch `main` · 2026-12-04 14:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `258d88a715` · branch `main` · 2026-12-04 14:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1236,7 +1236,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `idle` | compara | `src/components/ui/micro-quest-card.tsx` |
 | `status` | `in_progress` | compara | `src/components/MyDevelopmentPlanWidget.tsx`<br>`src/components/checkins/CheckinCard.tsx`<br>`src/components/engagement/plans/ActionPlanItemList.tsx`<br>`src/pages/Postmortems.tsx`<br>`src/services/actionPlansService.ts` |
 | `status` | `insufficient` | compara | `src/lib/luckyWheelPayout.ts` |
-| `status` | `invalid` | escreve | `src/lib/campaignImport.ts` |
+| `status` | `invalid` | compara, escreve | `src/lib/campaignImport.ts` |
 | `status` | `invalidated` | compara, escreve | `supabase/functions/push-device-revoked/index.ts`<br>`supabase/functions/push-outbox-dispatcher/index.ts`<br>`supabase/functions/send-campaign-push/index.ts` |
 | `status` | `investigating` | escreve | `src/services/wagerIntegrityReviewService.ts` |
 | `status` | `late` | compara | `src/components/AttendanceCalendar.tsx`<br>`src/services/positionsService.ts` |
@@ -1279,6 +1279,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `warning` | compara | `src/pages/ErrorBudget.tsx` |
 | `status` | `weekend` | compara, escreve | `src/components/AttendanceCalendar.tsx` |
 | `status` | `won` | compara | `src/components/auction/AuctionCard.tsx` |
+| `etapa` | `Contabilizando` | escreve | `src/components/campaigns/CampaignImportDialog.tsx` |
 | `stage` | `idle` | compara | `src/components/campaigns/CampaignImportDialog.tsx` |
 | `stage` | `parsing` | compara | `src/components/campaigns/CampaignImportDialog.tsx` |
 | `stage` | `preview` | compara | `src/components/campaigns/CampaignImportDialog.tsx` |
@@ -2914,6 +2915,7 @@ _nenhum item encontrado_
 | `DAY_MS` | `86` | `src/lib/bossReport.ts` |
 | `DAY_MS` | `86` | `src/lib/bossWinRateGoals.ts` |
 | `MAX_IMPORT_ROWS` | `5000` | `src/lib/campaignImport.ts` |
+| `LOTE_DE_VALIDACAO` | `200` | `src/lib/campaignImport.ts` |
 | `PUSH_TYPE_CARD_PACK` | `"card_pack"` | `src/lib/cardPackNotifications.ts` |
 | `PUSH_TITLE_MAX` | `120` | `src/lib/cardPackNotifications.ts` |
 | `PUSH_MESSAGE_MAX` | `400` | `src/lib/cardPackNotifications.ts` |
@@ -3499,7 +3501,6 @@ _nenhum item encontrado_
 | Não foi possível exportar o comparativo. | `src/components/boss/BossDepartmentComparisonCard.tsx` |
 | Não foi possível exportar o histórico. | `src/components/boss/BossHistoryCard.tsx` |
 | ; import { AlertTriangle, CheckCircle2, FileSpreadsheet, Loader2, Upload } from  | `src/components/campaigns/CampaignImportDialog.tsx` |
-| Falha na importação | `src/components/campaigns/CampaignImportDialog.tsx` |
 | Não foi possível reverter o rateio. Verifique suas permissões. | `src/components/campaigns/CampaignTeamSplitTrail.tsx` |
 | Falha ao abrir o pacote. Tente novamente. | `src/components/cards/PackList.tsx` |
 | Não foi possível abrir o pacote agora. | `src/components/cards/PackList.tsx` |
@@ -3685,7 +3686,8 @@ _nenhum item encontrado_
 | Erro ao solicitar permissão de notificações | `src/hooks/usePushNotifications.ts` |
 | Notificações foram bloqueadas. Habilite nas configurações do navegador. | `src/hooks/usePushNotifications.ts` |
 | Seu navegador não suporta notificações | `src/hooks/usePushNotifications.ts` |
-| … +247 linhas — lista completa em `context.json` | |
+| Falha no enrollment | `src/hooks/useSalesCampaigns.ts` |
+| … +246 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3756,7 +3758,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2667 testes em 262 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2671 testes em 263 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3972,6 +3974,7 @@ _nenhum item encontrado_
 | `src/test/passkeysPanel.test.tsx` | 4 | PasskeysPanel — cadastro so quando o login por passkey funciona · libera o cadastro quando a funcao esta publicada e a conta nao exige segundo fator · bloqueia o cadastro e explica quando a conta exige verificacao em duas etapas · bloqueia o cadastro quando a funcao nao esta liberada no ambiente |
 | `src/test/politicaHistorico.test.ts` | 4 | politica de historico da navegacao (etapa 35) · trocar de area usa replace, sem empilhar historico · tocar na area ja ativa nao navega e volta ao topo · cinco toques na area ativa nao criam nenhuma entrada nova |
 | `src/test/profilesServiceEconomyKind.test.ts` | 4 | profilesService — kind das RPCs de economia · addXp sem evento usa kind aceito pela RPC · addCoins sem evento usa kind aceito pela RPC · addXp com evento respeita o kind informado |
+| `src/test/progressoImportacao.test.tsx` | 4 | progresso da importacao de campanhas (etapa 69) · informa a contagem crescente e termina no total de linhas · para assim que o usuario cancela · mantem deduplicacao e numeracao das linhas em lotes |
 | `src/test/reducedMotion.test.ts` | 4 | preferência de menos movimento · o app inteiro está sob MotionConfig que respeita sistema e toggle do app · o CSS continua cobrindo animação declarativa · a barra inferior mobile é montada num lugar só |
 | `src/test/surveyNotificationPreferences.test.tsx` | 4 | SurveyNotificationPreferences · mostra in-app e push dos dois lembretes, ligados por padrao · hidrata o que ja esta salvo sem alterar o outro lembrete · desligar um canal grava so aquele tipo e preserva os demais modulos |
 | `src/test/templateMetaDesfazer.test.tsx` | 4 | exclusao de template com desfazer (etapa 71) · o card some na hora, avisa com Desfazer e nao chama o banco · Desfazer devolve o card sem tocar no banco · a lixeira tem nome acessivel e fica separada dos outros botoes |
@@ -4304,6 +4307,7 @@ _nenhum item encontrado_
 | `wins` conta apenas vitórias efetivas (byes não pagam), evitando inflação | `src/lib/tournamentBracket.ts` |
 | * Pool sorteável: apenas cartas ativas, em ordem canônica. | `src/lib/tradingCards.ts` |
 | * Regra central: só se troca **duplicata**. Sem isso um colaborador poderia | `src/lib/tradingCards.ts` |
+| uma operacao longa (validacao de planilha, envio em lotes). Usa | `src/lib/utils.ts` |
 | * Centralized Zod validation schemas for the entire application | `src/lib/validations.ts` |
 | All forms should use these schemas for consistent validation | `src/lib/validations.ts` |
 | * Get first validation error message | `src/lib/validations.ts` |
@@ -4378,5 +4382,4 @@ _nenhum item encontrado_
 | * Corrige a resposta no servidor e devolve o gabarito somente após o envio. */ | `src/services/quizQuestionsService.ts` |
 | Extract unique permission keys | `src/services/rbacService.ts` |
 | Milestone notifications (25/50/75%) — disparadas apenas na transição | `src/services/salesCampaignsService.ts` |
-| * A regra de negocio do `is_default` e' aplicada no banco pelo gatilho | `src/services/savedFiltersService.ts` |
-| … +60 linhas — lista completa em `context.json` | |
+| … +61 linhas — lista completa em `context.json` | |
