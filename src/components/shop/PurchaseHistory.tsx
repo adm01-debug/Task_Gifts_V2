@@ -14,10 +14,20 @@ import { ptBR } from "date-fns/locale";
 
 const statusConfig = {
    pending: { label: "PENDENTE", color: "bg-amber-500/20 text-amber-500 border-amber-500/20", icon: Clock },
+   awaiting_second_approval: { label: "AGUARDANDO 2ª APROVAÇÃO", color: "bg-amber-500/20 text-amber-500 border-amber-500/20", icon: Clock },
    approved: { label: "APROVADO", color: "bg-blue-500/20 text-blue-500 border-blue-500/20", icon: CheckCircle2 },
+   rejected: { label: "REJEITADO", color: "bg-red-500/20 text-red-500 border-red-500/20", icon: AlertCircle },
    delivered: { label: "ENTREGUE", color: "bg-emerald-500/20 text-emerald-500 border-emerald-500/20", icon: Package },
    cancelled: { label: "CANCELADO", color: "bg-red-500/20 text-red-500 border-red-500/20", icon: AlertCircle },
 } as const;
+
+type PurchaseStatusKey = keyof typeof statusConfig;
+
+// O enum do banco hoje só tem pending/approved/delivered/cancelled, mas o
+// registro é lido por tipo e um valor novo não pode virar "undefined.label".
+function statusDoPedido(status: string) {
+  return statusConfig[status as PurchaseStatusKey] ?? statusConfig.pending;
+}
 
 export function PurchaseHistory() {
   const { data: purchases, isLoading, isError, refetch } = useUserPurchases();
@@ -27,7 +37,7 @@ export function PurchaseHistory() {
      if (!purchases) return [];
      return purchases.filter(p => 
        p.reward?.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-       statusConfig[p.status].label.toLowerCase().includes(searchTerm.toLowerCase())
+       statusDoPedido(p.status).label.toLowerCase().includes(searchTerm.toLowerCase())
      );
    }, [purchases, searchTerm]);
 
@@ -87,7 +97,7 @@ export function PurchaseHistory() {
        <div className="space-y-4">
          <AnimatePresence mode="popLayout">
            {filteredPurchases.map((purchase, index) => {
-             const StatusIcon = statusConfig[purchase.status].icon;
+             const StatusIcon = statusDoPedido(purchase.status).icon;
              const categoryConfig = purchase.reward ? shopService.getCategoryConfig(purchase.reward.category) : null;
              
              return (
@@ -109,7 +119,7 @@ export function PurchaseHistory() {
                              {categoryConfig?.icon || "🎁"}
                            </div>
                            <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-lg bg-black border border-white/10 flex items-center justify-center">
-                             <StatusIcon className={cn("w-3.5 h-3.5", statusConfig[purchase.status].color.split(' ')[1])} />
+                             <StatusIcon className={cn("w-3.5 h-3.5", statusDoPedido(purchase.status).color.split(' ')[1])} />
                            </div>
                          </div>
                          
@@ -142,9 +152,9 @@ export function PurchaseHistory() {
  
                          <Badge variant="outline" className={cn(
                            "h-10 px-4 rounded-xl text-[9px] font-black uppercase tracking-[0.2em] border-2",
-                           statusConfig[purchase.status].color
+                           statusDoPedido(purchase.status).color
                          )}>
-                           {statusConfig[purchase.status].label}
+                           {statusDoPedido(purchase.status).label}
                          </Badge>
                        </div>
                      </div>

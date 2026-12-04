@@ -16,13 +16,31 @@ export const emailSchema = z
   .email("Email inválido")
   .max(255, "Email muito longo");
 
+// Letras Unicode (acentos, cedilha, ç), marca combinante (ç "decomposto"),
+// espaço, hífen, apóstrofo e ponto — cobre D'Ávila, Ana-Maria e Jr.
+const NOME_PERMITIDO = /^[\p{L}\p{M}][\p{L}\p{M}\s'.-]*$/u;
+
 export const displayNameSchema = z
   .string()
   .trim()
   .min(2, "Nome deve ter pelo menos 2 caracteres")
   .max(50, "Nome deve ter no máximo 50 caracteres")
-  .regex(/^[a-zA-ZÀ-ÿ\s]+$/, "Nome deve conter apenas letras")
+  .refine((valor) => NOME_PERMITIDO.test(valor), { message: "Nome deve conter apenas letras" })
   .optional();
+
+// Limite de tentativas de login: espelha check_login_lockout
+// (supabase/migrations/..._login_attempts). Só é usado para a mensagem
+// enquanto o banco ainda não devolve lockout_minutes; o estado real do
+// bloqueio (is_locked, remaining_seconds) vem sempre da RPC.
+export const MAX_TENTATIVAS_LOGIN = 10;
+
+/** Tentativas restantes antes do bloqueio, ou null se o banco não informar. */
+export function tentativasRestantes(lockout: { failed_attempts?: number } | null): number | null {
+  const usadas = lockout?.failed_attempts;
+  if (typeof usadas !== "number") return null;
+  const restantes = MAX_TENTATIVAS_LOGIN - usadas;
+  return restantes > 0 ? restantes : 0;
+}
 
 export const loginSchema = z.object({
   email: emailSchema,
