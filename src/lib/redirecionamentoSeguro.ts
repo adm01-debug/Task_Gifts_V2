@@ -51,3 +51,24 @@ export function caminhoInternoSeguro(valor: string | null | undefined): string |
 export function destinoSeguro(valor: string | null | undefined, padrao = "/"): string {
   return caminhoInternoSeguro(valor) ?? padrao;
 }
+
+/**
+ * Chave em sessionStorage que guarda o destino de deep link atrav? s do
+ * login com Google: o OAuth volta para `window.location.origin`, sem a query
+ * `?redirect=`. Auth grava antes de sair, o App consome ao voltar.
+ */
+export const CHAVE_DESTINO_POS_LOGIN = "postLoginRedirect";
+
+/** Destino do login: `?redirect=` da URL; se ausente, o guardado pelo OAuth. */
+export function destinoPosLogin(search: string, padrao = "/"): string {
+  const daUrl = caminhoInternoSeguro(new URLSearchParams(search).get("redirect"));
+  if (daUrl) return daUrl;
+  try {
+    const guardado = sessionStorage.getItem(CHAVE_DESTINO_POS_LOGIN);
+    if (!guardado) return padrao;
+    sessionStorage.removeItem(CHAVE_DESTINO_POS_LOGIN);
+    return destinoSeguro(guardado, padrao);
+  } catch {
+    return padrao;
+  }
+}

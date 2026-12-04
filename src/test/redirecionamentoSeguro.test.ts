@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { destinoSeguro } from "@/lib/redirecionamentoSeguro";
+import { CHAVE_DESTINO_POS_LOGIN, destinoPosLogin, destinoSeguro } from "@/lib/redirecionamentoSeguro";
 
 /**
  * ProtectedRoute monta /auth?redirect=<caminho> e o Auth navega para esse
@@ -40,5 +40,33 @@ describe("destino seguro do ?redirect=", () => {
     expect(destinoSeguro("")).toBe("/");
     expect(destinoSeguro("%E0%A4%A")).toBe("/"); // decodeURIComponent lança
     expect(destinoSeguro("loja")).toBe("/");
+  });
+});
+
+describe("destino depois do login", () => {
+  it("aceita o deep link que o ProtectedRoute montou", () => {
+    expect(destinoPosLogin("?redirect=%2Floja")).toBe("/loja");
+    expect(destinoPosLogin("?redirect=%2Fcampanhas%2Fabc%3Ftab%3D2")).toBe("/campanhas/abc?tab=2");
+  });
+
+  it("casos negativos caem no padrao", () => {
+    expect(destinoPosLogin("?redirect=//evil.com")).toBe("/");
+    expect(destinoPosLogin("?redirect=https://evil.com")).toBe("/");
+    expect(destinoPosLogin("?redirect=%2Fauth")).toBe("/");
+    expect(destinoPosLogin("?redirect=")).toBe("/");
+    expect(destinoPosLogin("")).toBe("/");
+  });
+
+  it("volta do Google usa o destino guardado e o apaga", () => {
+    sessionStorage.setItem(CHAVE_DESTINO_POS_LOGIN, "/loja");
+    expect(destinoPosLogin("")).toBe("/loja");
+    expect(sessionStorage.getItem(CHAVE_DESTINO_POS_LOGIN)).toBeNull();
+  });
+
+  it("valor guardado tambem passa pela validacao", () => {
+    sessionStorage.setItem(CHAVE_DESTINO_POS_LOGIN, "//evil.com");
+    expect(destinoPosLogin("")).toBe("/");
+    sessionStorage.setItem(CHAVE_DESTINO_POS_LOGIN, "/reset-password");
+    expect(destinoPosLogin("")).toBe("/");
   });
 });
