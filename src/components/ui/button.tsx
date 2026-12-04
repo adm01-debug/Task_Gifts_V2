@@ -69,21 +69,22 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       if (haptic && haptic !== "none") {
         triggerHaptic(haptic);
       } else {
-        // Default haptics based on variant
-        if (variant === "hero" || variant === "premium") triggerHaptic("success");
-        else if (variant === "destructive") triggerHaptic("error");
-        else if (size === "xl") triggerHaptic("medium");
+        // O clique ainda não é resultado: a resposta da API pode ser um erro
+        // (saldo insuficiente, ação bloqueada). Por isso o padrão é neutro e o
+        // som/háptico de sucesso vai no onSuccess de quem sabe que deu certo
+        // (etapa 56).
+        if (size === "xl") triggerHaptic("medium");
         else triggerHaptic("light");
       }
 
-      // Sound feedback
+      // Sound feedback: `sound` explícito continua valendo (quem declara
+      // conhece o resultado); o padrão é só o clique, nunca "success".
       if (sound) {
         playSound(sound);
+      } else if (variant === "destructive" || variant === "warning") {
+        playSound("error");
       } else {
-        // Default sounds based on variant
-        if (variant === "hero" || variant === "premium" || variant === "success") playSound("success");
-        else if (variant === "destructive" || variant === "warning") playSound("error");
-        else playSound("click");
+        playSound("click");
       }
 
       onClick?.(e);

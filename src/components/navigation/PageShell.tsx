@@ -72,9 +72,10 @@ export const PageShell = memo(function PageShell({
  
    const handleRefresh = useCallback(async () => {
      haptic.trigger("light");
-     // Invalida todas as queries para recarregar os dados da página
-     await queryClient.invalidateQueries();
-     haptic.trigger("success");
+     // Só as queries ativas (as que a rota atual usa): invalidar o cache
+     // inteiro refazia chamadas de outras telas sem ninguém ver o resultado,
+     // gastando rede e bateria. O erro sobe para o PullToRefresh mostrar.
+     await queryClient.invalidateQueries({ refetchType: "active" });
    }, [queryClient, haptic]);
  
    const content = (
