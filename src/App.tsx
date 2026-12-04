@@ -9,6 +9,7 @@ import { BreadcrumbLabelProvider } from "@/contexts/BreadcrumbLabelContext";
 import { KeyboardShortcutsHelp } from "@/components/KeyboardShortcutsHelp";
 import { OfflineIndicator } from "@/components/OfflineIndicator";
 import { PWAInstallPrompt } from "@/components/PWAInstallPrompt";
+import { AtualizacaoDoApp } from "@/components/AtualizacaoDoApp";
 import { MobileBottomNav, NetworkStatusBar } from "@/components/mobile";
 import { ScrollToTopFABDaRota, AppShellSkeleton } from "@/components/navigation";
 import { AccessibilityProvider, SkipLinks, useAccessibilityOpcoes } from "@/components/accessibility";
@@ -158,6 +159,7 @@ function MobileGlobalComponents() {
       {isMobile && <ScrollToTopFABDaRota />}
       <NetworkStatusBar />
       <PWAInstallPrompt />
+      <AtualizacaoDoApp />
     </>
   );
 }

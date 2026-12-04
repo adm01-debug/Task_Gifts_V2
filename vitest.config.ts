@@ -64,6 +64,12 @@ export default defineConfig({
       // As edge functions importam o zod v3 fixado em deno.land; no Node o mesmo
       // especificador resolve para o subpath `zod/v3` do pacote zod@4 já instalado.
       { find: "https://deno.land/x/zod@v3.25/mod.ts", replacement: "zod/v3" },
+      // O modulo virtual do VitePWA (registerType "prompt", etapa 61) nao
+      // existe sem o plugin: o stub evita "Failed to resolve import".
+      {
+        find: /^virtual:pwa-register(\/react)?$/,
+        replacement: path.resolve(__dirname, "./src/test/stubs/pwaRegister.ts"),
+      },
     ],
   },
 });

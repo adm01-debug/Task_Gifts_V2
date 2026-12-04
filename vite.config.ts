@@ -12,7 +12,11 @@ export default defineConfig(() => ({
   plugins: [
     react(),
     VitePWA({
-      registerType: "autoUpdate",
+      // "prompt": o service worker novo espera o colaborador confirmar. Com
+      // "autoUpdate" ele assumia sozinho e o proximo carregamento de chunk
+      // quebrava no meio de um quiz ou de um resgate (etapa 61). A UI do
+      // aviso fica em src/components/AtualizacaoDoApp.tsx.
+      registerType: "prompt",
       includeAssets: ["favicon.ico", "placeholder.svg", "og-image.jpg"],
       manifest: {
         name: "Task Gifts - Gamificação Corporativa",
