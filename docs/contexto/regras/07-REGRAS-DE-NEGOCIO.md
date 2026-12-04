@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2c14d4a45b` · branch `main` · 2026-12-04 02:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `91d4fc248f` · branch `main` · 2026-12-04 02:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1054,18 +1054,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 
 ### E.2 Mapas de transição declarados no código
 
-- **mobileTransition** (`src/components/PageTransition.tsx`):
-  ```ts
-  type: "spring" as const, stiffness: 380, damping: 35, mass: 0.8,
-  ```
-- **desktopTransition** (`src/components/PageTransition.tsx`):
-  ```ts
-  type: "tween" as const, ease: "easeOut" as const, duration: 0.3,
-  ```
-- **reducedMotionTransition** (`src/components/PageTransition.tsx`):
-  ```ts
-  duration: 0.15,
-  ```
 - **nextState** (`src/lib/boardTrail.ts`):
   ```ts
   position: finalPosition, coins: Math.max(0, current.coins + coinsDelta), xp: Math.max(0, current.xp + xpDelta), checkpoints, finished,
@@ -1177,7 +1165,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `security_weekly_digest` | escreve, filtra | `supabase/functions/security-weekly-digest/index.ts` |
 | `type` | `select` | compara, escreve | `src/components/PulseSurveyWidget.tsx`<br>`src/components/accessibility/AccessibilitySettings.tsx`<br>`src/services/pulseSurveysService.ts` |
 | `type` | `selection` | compara, escreve | `src/components/mobile/GestureHandler.tsx`<br>`src/components/mobile/HapticWrapper.tsx` |
-| `type` | `spring` | escreve | `src/components/AchievementSystem.tsx`<br>`src/components/ActivityHeatmap.tsx`<br>`src/components/ENPSSurveyWidget.tsx`<br>`src/components/ErrorBoundary.tsx`<br>`src/components/LeagueCard.tsx`<br>… +32 |
+| `type` | `spring` | escreve | `src/components/AchievementSystem.tsx`<br>`src/components/ActivityHeatmap.tsx`<br>`src/components/ENPSSurveyWidget.tsx`<br>`src/components/ErrorBoundary.tsx`<br>`src/components/LeagueCard.tsx`<br>… +31 |
 | `type` | `start` | compara, escreve | `src/lib/boardTrailAuthoring.ts` |
 | `type` | `streak` | compara, escreve | `src/components/effects/MiniConfetti.tsx`<br>`src/hooks/useFirstTimeIndicator.ts`<br>`src/services/autoChallengesService.ts` |
 | `type` | `string` | compara, escreve | `src/components/security/SecurityAlertsPanel.tsx`<br>`supabase/functions/_shared/webauthn.ts`<br>`supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/churn-prediction/index.ts`<br>`supabase/functions/reward-approval-review/index.ts` |
@@ -1194,7 +1182,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `trail` | compara, escreve | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx`<br>`src/components/search/searchUtils.ts` |
 | `type` | `trail_enrollment` | compara, escreve | `src/lib/warAutoHooks.ts` |
 | `type` | `trophy` | compara | `src/components/effects/MiniConfetti.tsx` |
-| `type` | `tween` | escreve | `src/components/PageTransition.tsx`<br>`src/components/mobile/PullToRefresh.tsx`<br>`src/components/mobile/SwipeablePage.tsx` |
+| `type` | `tween` | escreve | `src/components/mobile/PullToRefresh.tsx`<br>`src/components/mobile/SwipeablePage.tsx` |
 | `type` | `urgent` | compara, escreve | `src/components/copilot/CopilotAlertCard.tsx`<br>`src/components/copilot/CopilotAlertSection.tsx`<br>`src/components/manager/AICopilotDashboard.tsx` |
 | `type` | `user` | compara | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx` |
 | `type` | `victory` | escreve | `src/hooks/useWeeklyChallenge.ts` |
@@ -2531,7 +2519,7 @@ _nenhum item encontrado_
   ```
 - **generateBackupCodes(count: number = 8)** — `src/services/twoFactorService.ts`
   ```
-  const codes: string[] = []; for (let i = 0; i < count; i++) { const code = Math.random().toString(36).substring(2, 8).toUpperCase(); codes.push(code); } return codes;
+  const codes: string[] = []; const alfabeto = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; while (codes.length < count) { const bytes = new Uint8Array(10); crypto.getRandomValues(bytes); // Rejeicao: 320 nao e multiplo de 32, aceitar tudo enviesaria o sorteio. let codigo = ""; for (const byte of bytes) { if (byte >= 256 - (256 % alfabeto.length)) continue; codigo += alfabeto[byte % alfabeto.length]; if (codigo.length === 8) break; } if (codigo.length === 8 && !codes.includes(codigo)) codes.push(codigo); } …
   ```
 - **generateChallenge()** — `src/services/webauthnService.ts`
   ```
@@ -2828,6 +2816,7 @@ _nenhum item encontrado_
 | `const readinessScore = Math.round((hipo.overallScore * 0.6 + matchScore * 0.4));` | `src/services/successionService.ts` |
 | `const readinessScore = Math.round(hipo.overallScore * 0.6 + matchScore * 0.4);` | `src/services/successionService.ts` |
 | `score += hipo.overallScore * 0.5;` | `src/services/successionService.ts` |
+| `if (byte >= 256 - (256 % alfabeto.length)) continue;` | `src/services/twoFactorService.ts` |
 | `↑ 12% este mês` | `src/stories/components/Card.stories.tsx` |
 | `<span>67% concluído</span>` | `src/stories/components/Progress.stories.tsx` |
 | `<span>45%</span>` | `src/stories/feedback/LoadingStates.stories.tsx` |
@@ -3007,6 +2996,7 @@ _nenhum item encontrado_
 | `MAX_PUSH_ATTEMPTS` | `3` | `src/lib/pushOutbox.ts` |
 | `SAO_PAULO_OFFSET_MS` | `-3` | `src/lib/pushOutbox.ts` |
 | `DAY_MS` | `24` | `src/lib/pushOutbox.ts` |
+| `CHAVE_DESTINO_POS_LOGIN` | `"postLoginRedirect"` | `src/lib/redirecionamentoSeguro.ts` |
 | `SEQUENCE_COINS_PER_CORRECT` | `8` | `src/lib/sequenceGame.ts` |
 | `SEQUENCE_XP_PER_CORRECT` | `12` | `src/lib/sequenceGame.ts` |
 | `SEQUENCE_PERFECT_COIN_BONUS` | `40` | `src/lib/sequenceGame.ts` |
@@ -3673,7 +3663,7 @@ _nenhum item encontrado_
 | Sessão expirada. Entre novamente para continuar. | `src/hooks/useSeasonalEvents.ts` |
 | ,          alertId: alert.id,         url:  | `src/hooks/useSecurityPushNotifications.ts` |
 | useTheme must be used within a ThemeProvider | `src/hooks/useTheme.tsx` |
-| … +236 linhas — lista completa em `context.json` | |
+| … +238 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3743,7 +3733,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2363 testes em 196 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2373 testes em 197 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3834,6 +3824,7 @@ _nenhum item encontrado_
 | `src/test/bossAlerts.simulation.test.ts` | 11 | bossAlerts — travessia de fases · emite o alerta correto em cada limiar · emite apenas a fase mais grave quando várias são cruzadas de uma vez · não alerta quando o HP sobe ou não muda … |
 | `src/test/predictiveFeedback.test.ts` | 11 | predictiveFeedbackService — pure logic · returns a bounded score between 0 and 100 · classifies critical when inactive for a week or more · classifies critical for very low score regardless of inactivity … |
 | `src/test/pushOutboxHealth.simulation.test.ts` | 11 | pushOutboxHealth — invariantes · fila saudável recebe score 100 e severidade ok · fila vazia sem histórico não acusa despachante parado · backlog crítico rebaixa severidade e score … |
+| `src/test/redirecionamentoSeguro.test.ts` | 11 | destino seguro do ?redirect= · aceita caminho interno, com query e hash · recusa URL absoluta e protocol-relative · recusa esquema perigoso e barra invertida … |
 | `src/test/tradingCards.simulation.test.ts` | 11 | Álbum de Cartas — simulação massiva · preserva invariantes de sorteio, garantia e contabilidade em 800 cenários · é determinístico e indiferente à ordem de chegada do pool · resiste a pool corrompido sem lançar exceção … |
 | `src/test/xpBalancing.test.ts` | 11 | xpBalancingService · computeGini retorna 0 para distribuição uniforme · computeGini retorna alto para distribuição desigual · median e mean funcionam … |
 | `tests/e2e/smoke.spec.ts` | 11 | Smoke — bootstrap da aplicação · carrega /auth sem erros de console críticos · rota protegida redireciona para /auth quando deslogado · rota /previsoes da gamificacao e protegida e navega de verdade … |
@@ -3882,7 +3873,6 @@ _nenhum item encontrado_
 | `src/test/notificationPrefsCrossModule.simulation.test.ts` | 6 | preferencias compartilhadas entre modulos · nao perde tipos de outros modulos em 400 sequencias aleatorias · preserva a prioridade do modulo executivo apos escritas de outros modulos · silenciar push em lote nos jogos nao altera campanhas nem executivo … |
 | `src/test/pontoNoServidor.test.ts` | 6 | ponto decidido no servidor · usa a RPC e devolve a pontualidade que o servidor decidiu, não a do relógio · a RPC grava o streak: o cliente não sobrescreve attendance_streaks · volta ao fluxo antigo quando a RPC ainda não existe no banco … |
 | `src/test/predictionOddsHistory.simulation.test.ts` | 6 | histórico de cotações — simulação massiva · preserva conservação do pote, normalização e coerência dos multiplicadores · é determinístico e imune à ordem de chegada das linhas · descarta linhas órfãs sem corromper a série … |
-| `src/test/redirecionamentoSeguro.test.ts` | 6 | destino seguro do ?redirect= · aceita caminho interno, com query e hash · recusa URL absoluta e protocol-relative · recusa esquema perigoso e barra invertida … |
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 6 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
 | `src/test/rpcAccess.test.ts` | 6 | anon deve receber 42501 ao chamar ${fn} · anon deve receber erro ao chamar get_leaderboard_api · anon deve receber erro ao chamar get_user_stats_api · anon deve receber erro ao chamar get_2fa_status de outro usuário … |
 | `src/test/savedFiltersService.test.ts` | 6 | savedFiltersService · salva usando o usuario da sessao e conflito unico por usuario+entidade+nome · recusa salvar sem sessao · ao tornar padrao, faz uma unica escrita — o gatilho do banco desmarca o anterior … |
@@ -3910,6 +3900,7 @@ _nenhum item encontrado_
 | `src/tests/unit/notifications.test.ts` | 5 | notificationsService · create · should insert a notification and return it · markAsRead … |
 | `src/tests/unit/onboarding.test.ts` | 5 | onboardingService · completeStep · should return true on success · isOnboardingComplete … |
 | `src/tests/unit/trails.test.ts` | 5 | trailsService · completeModule · should register action in comboService and add XP to profile · completeModule repetido … |
+| `src/tests/unit/twoFactor.test.ts` | 5 | twoFactorService.verifyToken · libera o login quando a conta nao tem 2FA (padrao liberar) · nega a reautenticacao quando a conta nao tem 2FA · nega quando a leitura da configuracao falha … |
 | `src/tests/unit/weeklyChallenge.test.tsx` | 5 | useWeeklyChallenge - notificacao do desafio · inclui o id do desafio no payload das notificacoes · mantem o desafio quando o aviso ao oponente e recusado pela RLS · gera payloads distintos em desafios de semanas diferentes (nao colide no indice unico) … |
 | `src/components/shop/__tests__/ProductGridLoading.test.tsx` | 4 | Shop Skeleton and Loading State · should display skeletons while rewards are loading · should transition from skeletons to content smoothly · should maintain layout stability during search/filtering loading |
 | `src/test/demographicValuesPanel.test.tsx` | 4 | DemographicValuesPanel · esconde o valor restrito do gestor e mostra o liberado · mostra o valor restrito para o administrador · trata a resposta sem metadado como uso interno e a mantem na lista |

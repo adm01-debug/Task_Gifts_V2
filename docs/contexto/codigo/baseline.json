@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2c14d4a45be97f9024dc86a0640beb8385aa14cf",
+  "commit": "91d4fc248fc7f42f9f2c8dc571d3bec4d4b7dd59",
   "branch": "main",
-  "data_commit": "2026-12-03T23:22:52-03:00",
+  "data_commit": "2026-12-03T23:35:26-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "91d4fc2",
+    "data": "2026-12-03",
+    "assunto": "fix(2fa): fechar fail-open na reautenticacao e backup codes com crypto (etapa B1) (#324)"
+   },
+   {
+    "sha": "cedacf6",
+    "data": "2026-12-03",
+    "assunto": "fix(auth): honrar o destino de deep link depois do login, inclusive Google e passkey (#322)"
+   },
    {
     "sha": "2c14d4a",
     "data": "2026-12-03",
@@ -121,19 +131,9 @@
     "sha": "9b41c37",
     "data": "2026-12-02",
     "assunto": "fix(a11y): anunciar carregamento e queda de conexão; PWA também no desktop (#298)"
-   },
-   {
-    "sha": "fcfd294",
-    "data": "2026-12-02",
-    "assunto": "docs(agentes): CI, cobertura e migrations pendentes com o estado de hoje (#296)"
-   },
-   {
-    "sha": "67afbc3",
-    "data": "2026-12-02",
-    "assunto": "fix(auth): validar o ?redirect= e traduzir o erro do Supabase (#297)"
    }
   ],
-  "arquivos_mudados_7d": 268,
+  "arquivos_mudados_7d": 275,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/tests/unit",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "pasta": "docs/estado/05-edge-functions.md",
@@ -176,6 +176,10 @@
     "mudancas": 13
    },
    {
+    "pasta": "src/App.tsx",
+    "mudancas": 13
+   },
+   {
     "pasta": "AGENTS.md",
     "mudancas": 12
    },
@@ -186,10 +190,6 @@
    {
     "pasta": "scripts/db-audit/README.md",
     "mudancas": 12
-   },
-   {
-    "pasta": "src/App.tsx",
-    "mudancas": 11
    },
    {
     "pasta": "bun.lock",
@@ -214,16 +214,20 @@
     "mudancas": 17
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 16
-   },
-   {
     "arquivo": "bun.lock",
     "mudancas": 16
    },
    {
     "arquivo": "docs/estado/05-edge-functions.md",
     "mudancas": 16
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "src/App.tsx",
+    "mudancas": 14
    },
    {
     "arquivo": "AGENTS.md",
@@ -238,15 +242,15 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "scripts/supabase_snapshot/snapshot.py",
-    "mudancas": 10
+    "arquivo": "src/pages/Auth.tsx",
+    "mudancas": 11
    },
    {
     "arquivo": "src/pages/Profile.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "scripts/supabase_snapshot/snapshot.py",
     "mudancas": 10
    },
    {
@@ -255,10 +259,6 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/Auth.tsx",
     "mudancas": 9
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 275
+    "commits": 277
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1700,
-  "arquivos_codigo": 1249,
-  "linhas_codigo": 244887,
+  "arquivos_total": 1701,
+  "arquivos_codigo": 1250,
+  "linhas_codigo": 245028,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 327,
   "cron_jobs": 41,
-  "testes": 211,
+  "testes": 212,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 61
@@ -392,11 +392,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 366
+   "linhas": 367
   },
   "src/components": {
    "arquivos": 474,
-   "linhas": 81620
+   "linhas": 81617
   },
   "src/constants": {
    "arquivos": 1,
@@ -420,7 +420,7 @@
   },
   "src/lib": {
    "arquivos": 114,
-   "linhas": 22665
+   "linhas": 22686
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -428,11 +428,11 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25195
+   "linhas": 25218
   },
   "src/services": {
    "arquivos": 101,
-   "linhas": 23007
+   "linhas": 23032
   },
   "src/stories": {
    "arquivos": 29,
@@ -440,11 +440,11 @@
   },
   "src/test": {
    "arquivos": 171,
-   "linhas": 27483
+   "linhas": 27511
   },
   "src/tests": {
-   "arquivos": 18,
-   "linhas": 1536
+   "arquivos": 19,
+   "linhas": 1582
   },
   "src/types": {
    "arquivos": 2,

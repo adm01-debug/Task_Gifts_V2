@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 18831,
+   "linhas": 18780,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -172,7 +172,6 @@
     "useRBAC",
     "useRecentAttendance",
     "useRecentKudos",
-    "useReducedMotion",
     "useRegisterComboAction",
     "useRemovePrerequisite",
     "useRemoveTeamMember",
@@ -375,6 +374,7 @@
     "alert",
     "assistant",
     "navigation",
+    "status",
     "user"
    ],
    "diretos": {
@@ -816,6 +816,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "diretos": {
@@ -3002,7 +3003,7 @@
    "modulo": "components/navigation",
    "arquivos": 7,
    "testes": 0,
-   "linhas": 653,
+   "linhas": 701,
    "itens_menu": [],
    "telas": [
     "/auth"
@@ -3146,6 +3147,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "diretos": {
@@ -6784,7 +6786,7 @@
    "modulo": "lib",
    "arquivos": 114,
    "testes": 0,
-   "linhas": 22665,
+   "linhas": 22686,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6922,7 +6924,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25195,
+   "linhas": 25218,
    "itens_menu": [
     "Admin Loja",
     "Admin Quiz",
@@ -8133,7 +8135,7 @@
    "modulo": "services",
    "arquivos": 98,
    "testes": 0,
-   "linhas": 22428,
+   "linhas": 22453,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8990,7 +8992,7 @@
   {
    "modulo": "tests",
    "arquivos": 0,
-   "testes": 18,
+   "testes": 19,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

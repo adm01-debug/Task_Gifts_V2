@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (191)",
+   "co-localizado (*.test) (192)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(2fa): fechar fail-open na reautenticacao e backup codes com crypto (etapa B1) (#324)",
+   "fix(auth): honrar o destino de deep link depois do login, inclusive Google e passkey (#322)",
    "fix(gestor): conclusao de equipe por quests atribuidas e risco baseado em acesso (#321)",
    "fix(fuso): dia, semana e quiz seguem o fuso de Sao Paulo (#320)",
-   "fix(auth): nome com hifen/apostrofo/ponto e tentativas de login pelo limite do banco (#318)",
-   "fix(liga): prazo do ciclo calculado e barra da loja sem dado falso (#317)",
-   "fix(loja): pedido esperando 2ª aprovação aparece no painel admin (#316)"
+   "fix(auth): nome com hifen/apostrofo/ponto e tentativas de login pelo limite do banco (#318)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

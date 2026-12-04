@@ -626,12 +626,11 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 27,
+   "usado_por": 26,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/FloatingActionButton.tsx",
     "src/components/MobileHeader.tsx",
-    "src/components/PageTransition.tsx",
     "src/components/dashboard/DashboardHeader.tsx",
     "src/components/mobile/MobileHidingHeader.tsx",
     "src/components/mobile/MobilePageLayout.tsx",
@@ -3576,10 +3575,8 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/components/PageTransition.tsx"
-   ],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
    "coberto_por_testes": 0
   },
   {

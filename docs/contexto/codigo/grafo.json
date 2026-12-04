@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1040,
- "arestas": 4584,
+ "arestas": 4583,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -105,12 +105,12 @@
    "importado_por": 30
   },
   {
-   "arquivo": "src/hooks/use-mobile.tsx",
+   "arquivo": "src/hooks/useDepartments.ts",
    "importado_por": 27
   },
   {
-   "arquivo": "src/hooks/useDepartments.ts",
-   "importado_por": 27
+   "arquivo": "src/hooks/use-mobile.tsx",
+   "importado_por": 26
   },
   {
    "arquivo": "supabase/functions/_shared/contracts/common.ts",
@@ -222,6 +222,7 @@
   "src/components/ui/use-toast.ts",
   "src/components/weekly/WeeklyMetricCards.tsx",
   "src/constants/texts.ts",
+  "src/hooks/useReducedMotion.ts",
   "src/lib/auctionEngine.ts",
   "src/lib/bossAlerts.ts",
   "src/lib/bossAutoHooks.ts",

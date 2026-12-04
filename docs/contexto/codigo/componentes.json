@@ -44,7 +44,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 366,
+   "linhas": 367,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -4070,7 +4070,7 @@
     "PageTransition"
    ],
    "export_default": null,
-   "linhas": 40,
+   "linhas": 88,
    "dominio": "components/navigation",
    "hooks_locais": [],
    "tabelas": [],
@@ -4234,12 +4234,9 @@
     "PageTransition"
    ],
    "export_default": null,
-   "linhas": 147,
+   "linhas": 96,
    "dominio": "components",
-   "hooks_locais": [
-    "useIsMobile",
-    "useReducedMotion"
-   ],
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 0,
@@ -7731,7 +7728,7 @@
     "Auth"
    ],
    "export_default": "Auth",
-   "linhas": 353,
+   "linhas": 359,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8070,7 +8067,7 @@
     "DailyQuiz"
    ],
    "export_default": "DailyQuiz",
-   "linhas": 343,
+   "linhas": 349,
    "dominio": "pages",
    "hooks_locais": [
     "useIsMobile",
@@ -8702,7 +8699,7 @@
     "Profile"
    ],
    "export_default": "Profile",
-   "linhas": 257,
+   "linhas": 268,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

@@ -509,13 +509,16 @@
     "menuitem",
     "navigation",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 217
   },
   {
    "protegida": false,
-   "wrappers": [],
+   "wrappers": [
+    "PageTransition"
+   ],
    "pai": null,
    "indice": false,
    "lazy": true,
@@ -1056,6 +1059,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 183
@@ -1291,6 +1295,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 83
@@ -1552,6 +1557,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 86
@@ -1961,6 +1967,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 82
@@ -2430,6 +2437,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 86
@@ -2852,6 +2860,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 87
@@ -3102,6 +3111,7 @@
     "link",
     "presentation",
     "role_assigned",
+    "status",
     "user"
    ],
    "arquivos_puxados": 86
@@ -3365,6 +3375,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 108
@@ -3614,6 +3625,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 89
@@ -3632,9 +3644,11 @@
    "componente": "PageTransition",
    "arquivo": "src/components/navigation/PageTransition.tsx",
    "definida_em": "src/App.tsx",
-   "redireciona": "/",
+   "redireciona": null,
    "hooks": [
-    "useLocation"
+    "useEffect",
+    "useLocation",
+    "useRef"
    ],
    "hooks_locais": [],
    "tabelas": [],
@@ -3642,7 +3656,9 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "status"
+   ],
    "arquivos_puxados": 0
   },
   {
@@ -3901,6 +3917,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 89
@@ -4882,6 +4899,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 107
@@ -5150,6 +5168,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 108
@@ -5452,6 +5471,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 109
@@ -5754,6 +5774,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 115
@@ -6011,6 +6032,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 90
@@ -6270,6 +6292,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 89
@@ -6554,6 +6577,7 @@
     "presentation",
     "radio",
     "radiogroup",
+    "status",
     "user"
    ],
    "arquivos_puxados": 105
@@ -6841,6 +6865,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 115
@@ -7111,6 +7136,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 106
@@ -7388,6 +7414,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 105
@@ -7674,6 +7701,7 @@
     "link",
     "navigation",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 118
@@ -7916,6 +7944,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 77
@@ -8163,6 +8192,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 84
@@ -8411,6 +8441,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 87
@@ -8665,6 +8696,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 92
@@ -8965,6 +8997,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 91
@@ -9242,6 +9275,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 94
@@ -9500,6 +9534,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 107
@@ -9792,6 +9827,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 94
@@ -10084,6 +10120,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 94
@@ -10355,6 +10392,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 84
@@ -10627,6 +10665,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 93
@@ -11012,6 +11051,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 126
@@ -11278,6 +11318,7 @@
     "grid",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 84
@@ -11533,6 +11574,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 84
@@ -11812,6 +11854,7 @@
     "link",
     "mentor",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 91
@@ -12079,6 +12122,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 83
@@ -12321,6 +12365,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 82
@@ -12589,6 +12634,7 @@
     "group",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 102
@@ -12871,6 +12917,7 @@
     "button",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 104
@@ -13146,6 +13193,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 105
@@ -13424,6 +13472,7 @@
     "group",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 128
@@ -13697,6 +13746,7 @@
     "group",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 123
@@ -14117,6 +14167,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 154
@@ -14349,6 +14400,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 86
@@ -14643,6 +14695,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 108
@@ -14916,6 +14969,7 @@
     "link",
     "manager",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 92
@@ -15156,6 +15210,7 @@
     "button",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 80
@@ -15644,6 +15699,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 80
@@ -16239,6 +16295,7 @@
     "img",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 101
@@ -16488,6 +16545,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 89
@@ -16841,6 +16899,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 82
@@ -17095,6 +17154,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 90
@@ -17356,6 +17416,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 109
@@ -17638,6 +17699,7 @@
     "presentation",
     "radio",
     "radiogroup",
+    "status",
     "user"
    ],
    "arquivos_puxados": 90
@@ -17926,6 +17988,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 89
@@ -18181,6 +18244,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 83
@@ -18438,6 +18502,7 @@
     "assistant",
     "link",
     "presentation",
+    "status",
     "user"
    ],
    "arquivos_puxados": 90

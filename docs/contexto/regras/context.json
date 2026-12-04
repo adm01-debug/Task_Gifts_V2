@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2c14d4a45be97f9024dc86a0640beb8385aa14cf",
+  "sha": "91d4fc248fc7f42f9f2c8dc571d3bec4d4b7dd59",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 02:40 UTC",
-  "files_total": 1710,
-  "code_files": 1594,
-  "code_lines": 291631
+  "generated_at": "2026-12-04 02:46 UTC",
+  "files_total": 1711,
+  "code_files": 1595,
+  "code_lines": 291772
  },
  "version": "1.3.2",
- "facts_hash": "330a953fb58dcfcc",
+ "facts_hash": "cc39241b2c7b1394",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,7 +201,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 625,
+   ".ts": 626,
    ".tsx": 596,
    ".sql": 339,
    ".mjs": 25,
@@ -49889,6 +49889,15 @@
    },
    {
     "path": "",
+    "file": "src/pages/NotFound.tsx",
+    "component": "NotFound",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 7
+   },
+   {
+    "path": "",
     "file": "src/pages/Nr1Risks.tsx",
     "component": "Nr1Risks",
     "tables_transitive": [
@@ -50749,15 +50758,6 @@
     "invokes_transitive": [],
     "rpc_transitive": [],
     "deps_count": 11
-   },
-   {
-    "path": "*",
-    "file": "src/pages/NotFound.tsx",
-    "component": "NotFound",
-    "tables_transitive": [],
-    "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 7
    }
   ],
   "edge_functions": [
@@ -51436,7 +51436,7 @@
   "spa_routes": [
    {
     "path": "*",
-    "component": "NotFound",
+    "component": "PageTransition",
     "guard": "",
     "roles": [],
     "file": "src/App.tsx"
@@ -55021,7 +55021,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 503,
+   "lines": 504,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -55055,7 +55055,7 @@
   {
    "module": "src/components",
    "files": 474,
-   "lines": 81620,
+   "lines": 81617,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55496,7 +55496,7 @@
   {
    "module": "src/lib",
    "files": 114,
-   "lines": 22665,
+   "lines": 22686,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -55651,7 +55651,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25195,
+   "lines": 25218,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -55828,7 +55828,7 @@
   {
    "module": "src/services",
    "files": 101,
-   "lines": 23007,
+   "lines": 23032,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -56215,7 +56215,7 @@
   {
    "module": "src/test",
    "files": 171,
-   "lines": 27483,
+   "lines": 27511,
    "tables": [
     "kudos",
     "profiles"
@@ -56338,8 +56338,8 @@
   },
   {
    "module": "src/tests",
-   "files": 18,
-   "lines": 1536,
+   "files": 19,
+   "lines": 1582,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -56375,6 +56375,7 @@
     "src/tests/unit/profiles.test.ts",
     "src/tests/unit/shop.test.ts",
     "src/tests/unit/trails.test.ts",
+    "src/tests/unit/twoFactor.test.ts",
     "src/tests/unit/weeklyChallenge.test.tsx"
    ]
   },
@@ -64597,6 +64598,10 @@
     "msg": "Preencha os campos obrigatórios"
    },
    {
+    "file": "src/pages/DailyQuiz.tsx",
+    "msg": "Não foi possível salvar sua pontuação. Tente de novo em instantes."
+   },
+   {
     "file": "src/pages/DailyWagerPage.tsx",
     "msg": "Erro ao registrar a aposta. Tente novamente."
    },
@@ -65223,6 +65228,10 @@
    {
     "file": "src/services/quizQuestionsService.ts",
     "msg": "Sessão expirada. Entre novamente para continuar."
+   },
+   {
+    "file": "src/services/quizService.ts",
+    "msg": "Sessão expirada. Entre novamente para salvar a pontuação."
    },
    {
     "file": "src/services/salesCampaignsService.ts",
@@ -78574,6 +78583,11 @@
     "value": "24"
    },
    {
+    "file": "src/lib/redirecionamentoSeguro.ts",
+    "name": "CHAVE_DESTINO_POS_LOGIN",
+    "value": "\"postLoginRedirect\""
+   },
+   {
     "file": "src/lib/sequenceGame.ts",
     "name": "SEQUENCE_COINS_PER_CORRECT",
     "value": "8"
@@ -79010,21 +79024,6 @@
    }
   ],
   "transition_maps": [
-   {
-    "file": "src/components/PageTransition.tsx",
-    "name": "mobileTransition",
-    "body": "type: \"spring\" as const, stiffness: 380, damping: 35, mass: 0.8,"
-   },
-   {
-    "file": "src/components/PageTransition.tsx",
-    "name": "desktopTransition",
-    "body": "type: \"tween\" as const, ease: \"easeOut\" as const, duration: 0.3,"
-   },
-   {
-    "file": "src/components/PageTransition.tsx",
-    "name": "reducedMotionTransition",
-    "body": "duration: 0.15,"
-   },
    {
     "file": "src/lib/boardTrail.ts",
     "name": "nextState",
@@ -79545,18 +79544,6 @@
     "file": "src/components/PWAInstallPrompt.tsx",
     "field": "type",
     "value": "spring",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/PageTransition.tsx",
-    "field": "type",
-    "value": "spring",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/PageTransition.tsx",
-    "field": "type",
-    "value": "tween",
     "kind": "escreve"
    },
    {
@@ -86633,7 +86620,7 @@
     "file": "src/services/twoFactorService.ts",
     "name": "generateBackupCodes",
     "params": "count: number = 8",
-    "body": "const codes: string[] = []; for (let i = 0; i < count; i++) { const code = Math.random().toString(36).substring(2, 8).toUpperCase(); codes.push(code); } return codes;"
+    "body": "const codes: string[] = []; const alfabeto = \"ABCDEFGHJKLMNPQRSTUVWXYZ23456789\"; while (codes.length < count) { const bytes = new Uint8Array(10); crypto.getRandomValues(bytes); // Rejeicao: 320 nao e multiplo de 32, aceitar tudo enviesaria o sorteio. let codigo = \"\"; for (const byte of bytes) { if (byte >= 256 - (256 % alfabeto.length)) continue; codigo += alfabeto[byte % alfabeto.length]; if (codigo.length === 8) break; } if (codigo.length === 8 && !codes.includes(codigo)) codes.push(codigo); } …"
    },
    {
     "file": "src/services/webauthnService.ts",
@@ -88484,6 +88471,10 @@
    {
     "file": "src/services/successionService.ts",
     "line": "score += hipo.overallScore * 0.5;"
+   },
+   {
+    "file": "src/services/twoFactorService.ts",
+    "line": "if (byte >= 256 - (256 % alfabeto.length)) continue;"
    },
    {
     "file": "src/stories/components/Card.stories.tsx",
@@ -95024,6 +95015,26 @@
     "name": "vazio, nulo ou lixo cai no padrão"
    },
    {
+    "file": "src/test/redirecionamentoSeguro.test.ts",
+    "name": "destino depois do login"
+   },
+   {
+    "file": "src/test/redirecionamentoSeguro.test.ts",
+    "name": "aceita o deep link que o ProtectedRoute montou"
+   },
+   {
+    "file": "src/test/redirecionamentoSeguro.test.ts",
+    "name": "casos negativos caem no padrao"
+   },
+   {
+    "file": "src/test/redirecionamentoSeguro.test.ts",
+    "name": "volta do Google usa o destino guardado e o apaga"
+   },
+   {
+    "file": "src/test/redirecionamentoSeguro.test.ts",
+    "name": "valor guardado tambem passa pela validacao"
+   },
+   {
     "file": "src/test/reducedMotion.test.ts",
     "name": "preferência de menos movimento"
    },
@@ -97706,6 +97717,26 @@
    {
     "file": "src/tests/unit/trails.test.ts",
     "name": "módulo já concluído devolve a linha existente sem creditar XP nem missão"
+   },
+   {
+    "file": "src/tests/unit/twoFactor.test.ts",
+    "name": "twoFactorService.verifyToken"
+   },
+   {
+    "file": "src/tests/unit/twoFactor.test.ts",
+    "name": "libera o login quando a conta nao tem 2FA (padrao liberar)"
+   },
+   {
+    "file": "src/tests/unit/twoFactor.test.ts",
+    "name": "nega a reautenticacao quando a conta nao tem 2FA"
+   },
+   {
+    "file": "src/tests/unit/twoFactor.test.ts",
+    "name": "nega quando a leitura da configuracao falha"
+   },
+   {
+    "file": "src/tests/unit/twoFactor.test.ts",
+    "name": "nega codigo errado em conta com 2FA ativo"
    },
    {
     "file": "src/tests/unit/weeklyChallenge.test.tsx",
@@ -112143,7 +112174,6 @@
       "escreve:src/components/MobilePullToRefresh.tsx",
       "escreve:src/components/OfflineIndicator.tsx",
       "escreve:src/components/PWAInstallPrompt.tsx",
-      "escreve:src/components/PageTransition.tsx",
       "escreve:src/components/RankingBadge.tsx",
       "escreve:src/components/SocialFeed.tsx",
       "escreve:src/components/StaggeredContainer.tsx",
@@ -112230,11 +112260,6 @@
      "user": [
       "compara:src/components/GlobalSearch.tsx",
       "compara:src/components/search/SearchResultsList.tsx"
-     ],
-     "tween": [
-      "escreve:src/components/PageTransition.tsx",
-      "escreve:src/components/mobile/PullToRefresh.tsx",
-      "escreve:src/components/mobile/SwipeablePage.tsx"
      ],
      "rating": [
       "compara:src/components/PulseSurveyWidget.tsx",
@@ -112323,6 +112348,10 @@
      ],
      "button": [
       "escreve:src/components/mobile/HapticWrapper.tsx"
+     ],
+     "tween": [
+      "escreve:src/components/mobile/PullToRefresh.tsx",
+      "escreve:src/components/mobile/SwipeablePage.tsx"
      ],
      "mobile": [
       "compara:src/components/security/DevicesPanel.tsx"
@@ -131522,7 +131551,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 366,
+   "lines": 367,
    "exports": [
     "default App"
    ],
@@ -132133,7 +132162,7 @@
     },
     {
      "path": "*",
-     "component": "NotFound",
+     "component": "PageTransition",
      "guard": "",
      "roles": []
     }
@@ -133404,39 +133433,9 @@
   },
   "src/components/PageTransition.tsx": {
    "path": "src/components/PageTransition.tsx",
-   "lines": 147,
+   "lines": 96,
    "exports": [
-    "function PageTransition",
-    "const staggerContainer",
-    "const staggerItem",
-    "const mobileStaggerContainer",
-    "const mobileStaggerItem"
-   ],
-   "transition_maps": [
-    {
-     "name": "mobileTransition",
-     "body": "type: \"spring\" as const, stiffness: 380, damping: 35, mass: 0.8,"
-    },
-    {
-     "name": "desktopTransition",
-     "body": "type: \"tween\" as const, ease: \"easeOut\" as const, duration: 0.3,"
-    },
-    {
-     "name": "reducedMotionTransition",
-     "body": "duration: 0.15,"
-    }
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "spring",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "tween",
-     "kind": "escreve"
-    }
+    "const PageTransition"
    ]
   },
   "src/components/PageWrapper.tsx": {
@@ -137418,7 +137417,10 @@
   },
   "src/components/navigation/PageTransition.tsx": {
    "path": "src/components/navigation/PageTransition.tsx",
-   "lines": 40
+   "lines": 88,
+   "exports": [
+    "const PageTransition"
+   ]
   },
   "src/components/navigation/TopLoadingBar.tsx": {
    "path": "src/components/navigation/TopLoadingBar.tsx",
@@ -147438,10 +147440,18 @@
   },
   "src/lib/redirecionamentoSeguro.ts": {
    "path": "src/lib/redirecionamentoSeguro.ts",
-   "lines": 54,
+   "lines": 75,
    "exports": [
     "function caminhoInternoSeguro",
-    "function destinoSeguro"
+    "function destinoSeguro",
+    "const CHAVE_DESTINO_POS_LOGIN",
+    "function destinoPosLogin"
+   ],
+   "params": [
+    {
+     "name": "CHAVE_DESTINO_POS_LOGIN",
+     "value": "\"postLoginRedirect\""
+    }
    ],
    "rule_comments": [
     "para esse valor depois do login. Sem validação, qualquer um pode mandar um"
@@ -148708,12 +148718,9 @@
   },
   "src/pages/Auth.tsx": {
    "path": "src/pages/Auth.tsx",
-   "lines": 353,
+   "lines": 359,
    "exports": [
     "default Auth"
-   ],
-   "navigates": [
-    "/"
    ],
    "errors": [
     "Acesso bloqueado: IP não autorizado",
@@ -149097,9 +149104,12 @@
   },
   "src/pages/DailyQuiz.tsx": {
    "path": "src/pages/DailyQuiz.tsx",
-   "lines": 343,
+   "lines": 349,
    "exports": [
     "function DailyQuiz"
+   ],
+   "errors": [
+    "Não foi possível salvar sua pontuação. Tente de novo em instantes."
    ]
   },
   "src/pages/DailyWagerPage.tsx": {
@@ -150178,7 +150188,7 @@
   },
   "src/pages/Profile.tsx": {
    "path": "src/pages/Profile.tsx",
-   "lines": 257,
+   "lines": 268,
    "exports": [
     "default Profile"
    ],
@@ -156869,7 +156879,7 @@
   },
   "src/services/quizService.ts": {
    "path": "src/services/quizService.ts",
-   "lines": 138,
+   "lines": 140,
    "exports": [
     "interface QuizScore",
     "interface DailyRankingEntry",
@@ -156904,7 +156914,10 @@
      "display_name",
      "id"
     ]
-   }
+   },
+   "errors": [
+    "Sessão expirada. Entre novamente para salvar a pontuação."
+   ]
   },
   "src/services/quizStatsService.ts": {
    "path": "src/services/quizStatsService.ts",
@@ -158161,7 +158174,7 @@
   },
   "src/services/twoFactorService.ts": {
    "path": "src/services/twoFactorService.ts",
-   "lines": 206,
+   "lines": 229,
    "exports": [
     "interface TwoFactorSettings",
     "interface TwoFactorSetupData",
@@ -158229,8 +158242,11 @@
     {
      "name": "generateBackupCodes",
      "params": "count: number = 8",
-     "body": "const codes: string[] = []; for (let i = 0; i < count; i++) { const code = Math.random().toString(36).substring(2, 8).toUpperCase(); codes.push(code); } return codes;"
+     "body": "const codes: string[] = []; const alfabeto = \"ABCDEFGHJKLMNPQRSTUVWXYZ23456789\"; while (codes.length < count) { const bytes = new Uint8Array(10); crypto.getRandomValues(bytes); // Rejeicao: 320 nao e multiplo de 32, aceitar tudo enviesaria o sorteio. let codigo = \"\"; for (const byte of bytes) { if (byte >= 256 - (256 % alfabeto.length)) continue; codigo += alfabeto[byte % alfabeto.length]; if (codigo.length === 8) break; } if (codigo.length === 8 && !codes.includes(codigo)) codes.push(codigo); } …"
     }
+   ],
+   "percents": [
+    "if (byte >= 256 - (256 % alfabeto.length)) continue;"
    ]
   },
   "src/services/wagerAdminService.ts": {
@@ -162131,7 +162147,7 @@
   },
   "src/test/redirecionamentoSeguro.test.ts": {
    "path": "src/test/redirecionamentoSeguro.test.ts",
-   "lines": 45,
+   "lines": 73,
    "is_test": true,
    "rule_comments": [
     "valor depois do login. Sem validação, um link enviado por e-mail"
@@ -162142,7 +162158,12 @@
     "recusa URL absoluta e protocol-relative",
     "recusa esquema perigoso e barra invertida",
     "recusa as próprias rotas de login (senão vira loop)",
-    "vazio, nulo ou lixo cai no padrão"
+    "vazio, nulo ou lixo cai no padrão",
+    "destino depois do login",
+    "aceita o deep link que o ProtectedRoute montou",
+    "casos negativos caem no padrao",
+    "volta do Google usa o destino guardado e o apaga",
+    "valor guardado tambem passa pela validacao"
    ]
   },
   "src/test/reducedMotion.test.ts": {
@@ -163344,6 +163365,18 @@
     "should register action in comboService and add XP to profile",
     "completeModule repetido",
     "módulo já concluído devolve a linha existente sem creditar XP nem missão"
+   ]
+  },
+  "src/tests/unit/twoFactor.test.ts": {
+   "path": "src/tests/unit/twoFactor.test.ts",
+   "lines": 46,
+   "is_test": true,
+   "tests": [
+    "twoFactorService.verifyToken",
+    "libera o login quando a conta nao tem 2FA (padrao liberar)",
+    "nega a reautenticacao quando a conta nao tem 2FA",
+    "nega quando a leitura da configuracao falha",
+    "nega codigo errado em conta com 2FA ativo"
    ]
   },
   "src/tests/unit/weeklyChallenge.test.tsx": {
@@ -168603,10 +168636,43 @@
   }
  },
  "git": {
-  "sha": "2c14d4a45be97f9024dc86a0640beb8385aa14cf",
+  "sha": "91d4fc248fc7f42f9f2c8dc571d3bec4d4b7dd59",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "91d4fc2",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(2fa): fechar fail-open na reautenticacao e backup codes com crypto (etapa B1) (#324)",
+    "files": [
+     "src/App.tsx",
+     "src/components/PageTransition.tsx",
+     "src/components/navigation/PageTransition.tsx",
+     "src/hooks/useTwoFactor.ts",
+     "src/lib/pushDevices.ts",
+     "src/pages/Auth.tsx",
+     "src/pages/DailyQuiz.tsx",
+     "src/pages/Profile.tsx",
+     "src/services/quizService.ts",
+     "src/services/twoFactorService.ts",
+     "src/styles/accessibility.css",
+     "src/test/pushRevocationBroadcast.simulation.test.ts",
+     "src/tests/unit/twoFactor.test.ts"
+    ]
+   },
+   {
+    "sha": "cedacf6",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(auth): honrar o destino de deep link depois do login, inclusive Google e passkey (#322)",
+    "files": [
+     "src/App.tsx",
+     "src/lib/redirecionamentoSeguro.ts",
+     "src/pages/Auth.tsx",
+     "src/test/redirecionamentoSeguro.test.ts"
+    ]
+   },
    {
     "sha": "2c14d4a",
     "date": "2026-12-03",
@@ -168941,31 +169007,40 @@
      "src/pages/IncidentMetrics.tsx",
      "src/pages/SecurityDashboard.tsx"
     ]
-   },
-   {
-    "sha": "d05c171",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "feat(missoes): resgate pela RPC condicional, com fallback até a migration subir (#292)",
-    "files": [
-     "src/services/missionsService.ts",
-     "src/test/missionClaimRpc.test.ts"
-    ]
-   },
-   {
-    "sha": "57339dc",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "test(auth): cobrir useAuth, que decide entre app e spinner (#290)",
-    "files": [
-     "src/test/useAuth.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
+    "src/App.tsx",
+    4
+   ],
+   [
+    "src/pages/Auth.tsx",
+    4
+   ],
+   [
+    "src/lib/redirecionamentoSeguro.ts",
+    3
+   ],
+   [
     "src/pages/Shop.tsx",
     3
+   ],
+   [
+    "src/components/navigation/PageTransition.tsx",
+    2
+   ],
+   [
+    "src/pages/Profile.tsx",
+    2
+   ],
+   [
+    "src/services/quizService.ts",
+    2
+   ],
+   [
+    "src/test/redirecionamentoSeguro.test.ts",
+    2
    ],
    [
     "src/components/manager/ManagerComponents.tsx",
@@ -168992,10 +169067,6 @@
     2
    ],
    [
-    "src/pages/Auth.tsx",
-    2
-   ],
-   [
     "src/hooks/useShop.ts",
     2
    ],
@@ -169018,30 +169089,6 @@
    [
     "src/components/lms/ModuleViewer.tsx",
     2
-   ],
-   [
-    "src/lib/redirecionamentoSeguro.ts",
-    2
-   ],
-   [
-    "src/App.tsx",
-    2
-   ],
-   [
-    "src/tests/unit/gestor.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useTrails.ts",
-    1
-   ],
-   [
-    "src/pages/TrailDetail.tsx",
-    1
-   ],
-   [
-    "src/services/celebrationsService.ts",
-    1
    ]
   ]
  }

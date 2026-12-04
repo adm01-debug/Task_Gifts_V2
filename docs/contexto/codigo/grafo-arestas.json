@@ -31,6 +31,7 @@
    "src/hooks/useNavigationHelpers.ts",
    "src/hooks/useSwipeNavigation.ts",
    "src/lib/pendingTwoFactor.ts",
+   "src/lib/redirecionamentoSeguro.ts",
    "src/pages/Achievements.tsx",
    "src/pages/ActionPlans.tsx",
    "src/pages/AdminPanel.tsx",
@@ -542,10 +543,6 @@
   "src/components/PWAInstallPrompt.tsx": [
    "src/components/ui/button.tsx",
    "src/hooks/usePWAInstall.ts"
-  ],
-  "src/components/PageTransition.tsx": [
-   "src/hooks/use-mobile.tsx",
-   "src/hooks/useReducedMotion.ts"
   ],
   "src/components/PageWrapper.tsx": [
    "src/components/ErrorBoundary.tsx",

@@ -3301,11 +3301,13 @@
    "arquivo": "src/lib/redirecionamentoSeguro.ts",
    "camada": "lib",
    "exports": [
+    "CHAVE_DESTINO_POS_LOGIN",
     "caminhoInternoSeguro",
+    "destinoPosLogin",
     "destinoSeguro"
    ],
    "export_default": null,
-   "linhas": 54,
+   "linhas": 75,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3314,7 +3316,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "lib",
     "pages"
@@ -6899,7 +6901,7 @@
     "quizService"
    ],
    "export_default": null,
-   "linhas": 138,
+   "linhas": 140,
    "tabelas": [
     "profiles",
     "quiz_scores"
@@ -7429,7 +7431,7 @@
     "twoFactorService"
    ],
    "export_default": null,
-   "linhas": 206,
+   "linhas": 229,
    "tabelas": [
     "user_two_factor"
    ],
@@ -7447,7 +7449,7 @@
     "hooks",
     "pages"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
