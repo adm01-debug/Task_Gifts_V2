@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Home, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useBreadcrumbLabels, type Registro } from "@/contexts/BreadcrumbLabelContext";
+import { useBreadcrumbLabels, type TitulosRegistrados } from "@/contexts/BreadcrumbLabelContext";
 import {
   caminhoDoPai,
   encontrarRota,
@@ -39,7 +39,7 @@ export const routeConfig: Record<string, Omit<RotaManifesto, "parent" | "nivel">
 
 export { groupLabels };
 
-const registrosVazios: Registro = {};
+const registrosVazios: TitulosRegistrados = {};
 
 interface ItemTrilha {
   path: string;

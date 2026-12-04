@@ -5,10 +5,10 @@ import { createContext, useContext, useLayoutEffect, useMemo, useState, type Rea
  * pela propria pagina de detalhe. O breadcrumb e o Voltar leem daqui antes de
  * cair no rotulo generico do manifesto.
  */
-export type Registro = Record<string, string>;
+export type TitulosRegistrados = Record<string, string>;
 
 interface BreadcrumbLabelContextValue {
-  registrados: Registro;
+  registrados: TitulosRegistrados;
   registrar: (path: string, label: string) => void;
   esquecer: (path: string) => void;
 }
@@ -16,7 +16,7 @@ interface BreadcrumbLabelContextValue {
 const BreadcrumbLabelContext = createContext<BreadcrumbLabelContextValue | null>(null);
 
 export function BreadcrumbLabelProvider({ children }: { children: ReactNode }) {
-  const [registrados, setRegistrados] = useState<Registro>({});
+  const [registrados, setRegistrados] = useState<TitulosRegistrados>({});
 
   const valor = useMemo<BreadcrumbLabelContextValue>(
     () => ({
