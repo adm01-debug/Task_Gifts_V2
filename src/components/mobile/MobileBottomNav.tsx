@@ -5,6 +5,7 @@ import { motion, AnimatePresence, useDragControls } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useHapticFeedback } from "@/hooks/useHaptics";
 import { navegarComoAba } from "@/components/sidebar/sidebarNavigation";
+import { useOverlayHistory } from "@/hooks/useOverlayHistory";
 
 interface NavItem {
   icon: React.ElementType;
@@ -44,10 +45,15 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
   const sheetRef = useRef<HTMLDivElement>(null);
   const dragControls = useDragControls();
 
-  // Close more menu when route changes
-  useEffect(() => {
+  // O Voltar do celular fecha a gaveta em vez de sair da tela (entrada propria
+  // no historico); fechar pelo X, backdrop ou item do menu desfaz ela, para
+  // nao sobrar um Voltar "fantasma".
+  useOverlayHistory(showMore, () => setShowMore(false));
+
+  const fecharGaveta = useCallback(() => {
+    haptic.buttonPress();
     setShowMore(false);
-  }, [location.pathname]);
+  }, [haptic]);
 
   const handleNavClick = useCallback((path: string) => {
     haptic.buttonPress();
@@ -83,7 +89,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40"
-              onClick={() => setShowMore(false)}
+              onClick={fecharGaveta}
             />
             <motion.div
               ref={sheetRef}
@@ -97,8 +103,14 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
               dragElastic={{ top: 0, bottom: 0.5 }}
               onDragEnd={(_, info) => {
                 if (info.offset.y > 100 || info.velocity.y > 500) {
-                  setShowMore(false);
+                  fecharGaveta();
                 }
+              }}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Menu rápido"
+              onKeyDown={(e) => {
+                if (e.key === "Escape") fecharGaveta();
               }}
               className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-[28px] shadow-2xl touch-none"
               style={{ paddingBottom: "max(env(safe-area-inset-bottom), 20px)" }}
