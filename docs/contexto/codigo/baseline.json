@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f43d9344699f13fe6bf886e51c1afc9f2b4b8f3a",
+  "commit": "7289a9970d4ecdb9085bf9b35d856b4a2256eda5",
   "branch": "main",
-  "data_commit": "2026-12-04T00:58:40-03:00",
+  "data_commit": "2026-12-04T01:18:03-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "7289a99",
+    "data": "2026-12-04",
+    "assunto": "fix(loja): insert/update de promocao tipados com as colunas reais da tabela (#334)"
+   },
    {
     "sha": "f43d934",
     "data": "2026-12-04",
@@ -126,11 +131,6 @@
     "sha": "506de0c",
     "data": "2026-12-02",
     "assunto": "security(log): console de producao recebe o log redigido, nao o objeto cru (#307)"
-   },
-   {
-    "sha": "709de4b",
-    "data": "2026-12-02",
-    "assunto": "fix(seguranca): so navegar para destino interno vindo de data.url da notificacao (#305)"
    }
   ],
   "arquivos_mudados_7d": 302,
@@ -254,15 +254,15 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/services/shopService.ts",
+    "mudancas": 10
+   },
+   {
     "arquivo": ".github/workflows/contexto.yml",
     "mudancas": 9
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/services/shopService.ts",
     "mudancas": 9
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 283
+    "commits": 284
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1709,
   "arquivos_codigo": 1258,
-  "linhas_codigo": 245855,
+  "linhas_codigo": 245860,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -432,7 +432,7 @@
   },
   "src/services": {
    "arquivos": 101,
-   "linhas": 23040
+   "linhas": 23045
   },
   "src/stories": {
    "arquivos": 29,

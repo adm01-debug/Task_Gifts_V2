@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f43d9344699f13fe6bf886e51c1afc9f2b4b8f3a",
+  "sha": "7289a9970d4ecdb9085bf9b35d856b4a2256eda5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 04:17 UTC",
+  "generated_at": "2026-12-04 04:30 UTC",
   "files_total": 1719,
   "code_files": 1603,
-  "code_lines": 292599
+  "code_lines": 292604
  },
  "version": "1.3.2",
- "facts_hash": "f462f6aceb6baabb",
+ "facts_hash": "ba6bbf01ef43af9a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -55857,7 +55857,7 @@
   {
    "module": "src/services",
    "files": 101,
-   "lines": 23040,
+   "lines": 23045,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -157807,7 +157807,7 @@
   },
   "src/services/shopService.ts": {
    "path": "src/services/shopService.ts",
-   "lines": 446,
+   "lines": 451,
    "exports": [
     "type RewardCategory",
     "type RewardRarity",
@@ -168923,10 +168923,19 @@
   }
  },
  "git": {
-  "sha": "f43d9344699f13fe6bf886e51c1afc9f2b4b8f3a",
+  "sha": "7289a9970d4ecdb9085bf9b35d856b4a2256eda5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "7289a99",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(loja): insert/update de promocao tipados com as colunas reais da tabela (#334)",
+    "files": [
+     "src/services/shopService.ts"
+    ]
+   },
    {
     "sha": "f43d934",
     "date": "2026-12-04",
@@ -169310,16 +169319,6 @@
      "src/lib/diaLocal.ts",
      "src/test/diaLocal.test.ts"
     ]
-   },
-   {
-    "sha": "2ffa350",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): contraste do verde de sucesso e dos placeholders (#299)",
-    "files": [
-     "src/index.css",
-     "src/test/contrasteTokens.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -169328,19 +169327,15 @@
     4
    ],
    [
+    "src/services/shopService.ts",
+    3
+   ],
+   [
     "src/pages/Leagues.tsx",
     3
    ],
    [
     "src/pages/Profile.tsx",
-    3
-   ],
-   [
-    "src/index.css",
-    3
-   ],
-   [
-    "src/test/contrasteTokens.test.ts",
     3
    ],
    [
@@ -169353,6 +169348,14 @@
    ],
    [
     "src/pages/DailyQuiz.tsx",
+    2
+   ],
+   [
+    "src/index.css",
+    2
+   ],
+   [
+    "src/test/contrasteTokens.test.ts",
     2
    ],
    [
@@ -169393,10 +169396,6 @@
    ],
    [
     "src/hooks/useShop.ts",
-    2
-   ],
-   [
-    "src/services/shopService.ts",
     2
    ],
    [
