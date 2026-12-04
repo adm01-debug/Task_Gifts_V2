@@ -50,9 +50,12 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
 
   const handleNavClick = useCallback((path: string) => {
     haptic.buttonPress();
-    navigate(path);
     setShowMore(false);
-  }, [navigate, haptic]);
+    if (path === location.pathname) return;
+    // replace: trocar de aba nao empilha historico. Sem isso o Voltar do
+    // celular percorre toda a sequencia de abas tocadas antes de sair da tela.
+    navigate(path, { replace: true });
+  }, [navigate, haptic, location.pathname]);
 
   const toggleMore = useCallback(() => {
     haptic.buttonPress();
