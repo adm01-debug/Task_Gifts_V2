@@ -3,9 +3,8 @@ import { auditService } from "./auditService";
 import { profilesService } from "./profilesService";
 import { notificationsService } from "./notificationsService";
 import { missionsService } from "./missionsService";
-import { comboService } from "./comboService";
-import { achievementsService } from "./achievementsService";
 import { logger } from "./loggingService";
+import { achievementsService } from "./achievementsService";
 import { diaAnterior, diaLocal, diaSeguinte, inicioDoDia } from "@/lib/diaLocal";
 
 export interface AttendanceRecord {
@@ -283,14 +282,12 @@ export const attendanceService = {
         baseXp += settings.xp_streak_bonus;
       }
 
-      // Apply combo multiplier
+      // O banco credita o XP e aplica o combo do servidor
       if (baseXp > 0) {
-        const comboResult = await comboService.registerAction(userId, baseXp);
-        xpEarned = comboResult.finalXp;
-        bonusXp = comboResult.bonusXp;
-        comboMultiplier = comboResult.combo?.current_multiplier || 1.0;
-        
-        await profilesService.addXp(userId, xpEarned, 'punctual_checkin', { kind: 'checkin', sourceId: record.id });
+        const credit = await profilesService.addXp(userId, baseXp, 'punctual_checkin', { kind: 'checkin', sourceId: record.id });
+        xpEarned = credit.earned;
+        bonusXp = Math.max(credit.earned - baseXp, 0);
+        comboMultiplier = Number((credit.earned / baseXp).toFixed(2));
       }
 
       // Auto-update mission progress for punctual check-in

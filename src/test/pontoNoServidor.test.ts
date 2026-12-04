@@ -49,11 +49,8 @@ vi.mock("@/integrations/supabase/client", () => {
 vi.mock("@/services/auditService", () => ({ auditService: { log: vi.fn().mockResolvedValue(undefined) } }));
 vi.mock("@/services/notificationsService", () => ({ notificationsService: { create: vi.fn().mockResolvedValue(undefined) } }));
 vi.mock("@/services/loggingService", () => ({ logger: { apiError: vi.fn() } }));
-vi.mock("@/services/profilesService", () => ({ profilesService: { addXp: vi.fn().mockResolvedValue(undefined) } }));
+vi.mock("@/services/profilesService", () => ({ profilesService: { addXp: vi.fn().mockResolvedValue({ earned: 15, already: false }) } }));
 vi.mock("@/services/missionsService", () => ({ missionsService: { incrementByMetricKey: vi.fn().mockResolvedValue(undefined) } }));
-vi.mock("@/services/comboService", () => ({
-  comboService: { registerAction: vi.fn().mockResolvedValue({ finalXp: 15, bonusXp: 0, combo: null }) },
-}));
 vi.mock("@/services/achievementsService", () => ({ achievementsService: { checkStreakAchievements: vi.fn() } }));
 
 const { attendanceService } = await import("@/services/attendanceService");
