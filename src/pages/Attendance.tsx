@@ -91,8 +91,25 @@ const Attendance = () => {
                 </div>
               </div>
               <div className="flex gap-2">
-                <Button className="flex-1" onClick={() => checkIn.mutate()} disabled={!!todayRecord?.check_in || checkIn.isPending}><CheckCircle2 className="w-4 h-4 mr-2" />{checkIn.isPending ? "Registrando..." : "Check-in"}</Button>
-                <Button variant="outline" className="flex-1" onClick={() => checkOut.mutate()} disabled={!todayRecord?.check_in || !!todayRecord?.check_out || checkOut.isPending}><XCircle className="w-4 h-4 mr-2" />{checkOut.isPending ? "Registrando..." : "Check-out"}</Button>
+                <Button
+                  className="flex-1"
+                  onClick={() => checkIn.mutate()}
+                  disabled={!!todayRecord?.check_in}
+                  loading={checkIn.isPending}
+                  loadingText="Registrando..."
+                >
+                  <CheckCircle2 className="w-4 h-4 mr-2" />Check-in
+                </Button>
+                <Button
+                  variant="outline"
+                  className="flex-1"
+                  onClick={() => checkOut.mutate()}
+                  disabled={!todayRecord?.check_in || !!todayRecord?.check_out}
+                  loading={checkOut.isPending}
+                  loadingText="Registrando..."
+                >
+                  <XCircle className="w-4 h-4 mr-2" />Check-out
+                </Button>
               </div>
             </CardContent>
           </Card>
