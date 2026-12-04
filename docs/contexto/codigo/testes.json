@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 232,
+ "total": 233,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 223
+  "unit": 224
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 212
+   "arquivos": 213
   },
   {
    "padrao": "outro",
@@ -193,6 +193,15 @@
     "src/lib/auctionAdmin.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/test/backLink.test.tsx",
+   "tipo": "unit",
+   "linhas": 108,
+   "testa": [
+    "src/components/navigation/BackLink.tsx"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/test/bingo.simulation.test.ts",
@@ -1878,7 +1887,7 @@
   {
    "arquivo": "src/test/webhookCriacaoReplace.test.tsx",
    "tipo": "unit",
-   "linhas": 59,
+   "linhas": 69,
    "testa": [
     "src/pages/WebhookSubscriptionNew.tsx"
    ],
@@ -2199,6 +2208,7 @@
   "src/components/manager/ManagerComponents.tsx": 1,
   "src/components/mobile/MobileBottomNav.tsx": 1,
   "src/components/mobile/MobilePageLayout.tsx": 1,
+  "src/components/navigation/BackLink.tsx": 1,
   "src/components/navigation/DesktopBackButton.tsx": 1,
   "src/components/navigation/GlobalBreadcrumbs.tsx": 1,
   "src/components/navigation/PageShell.tsx": 1,

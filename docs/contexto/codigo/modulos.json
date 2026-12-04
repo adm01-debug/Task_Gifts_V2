@@ -3025,15 +3025,15 @@
   },
   {
    "modulo": "components/navigation",
-   "arquivos": 7,
+   "arquivos": 8,
    "testes": 0,
-   "linhas": 609,
+   "linhas": 676,
    "itens_menu": [],
    "telas": [
     "/auth"
    ],
    "rotas_http": [],
-   "componentes": 6,
+   "componentes": 7,
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
@@ -7000,7 +7000,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25490,
+   "linhas": 25444,
    "itens_menu": [
     "Admin Loja",
     "Admin Quiz",
@@ -9046,7 +9046,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 189,
+   "testes": 190,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

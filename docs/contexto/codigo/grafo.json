@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1046,
- "arestas": 4608,
+ "nos": 1047,
+ "arestas": 4631,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 214
+   "importado_por": 215
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -58,7 +58,7 @@
   },
   {
    "arquivo": "src/components/navigation/index.ts",
-   "importado_por": 63
+   "importado_por": 62
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
@@ -98,7 +98,7 @@
   },
   {
    "arquivo": "src/hooks/useHaptics.ts",
-   "importado_por": 30
+   "importado_por": 31
   },
   {
    "arquivo": "src/services/predictionMarketService.ts",
@@ -127,6 +127,10 @@
   {
    "arquivo": "src/lib/bossHistory.ts",
    "importado_por": 22
+  },
+  {
+   "arquivo": "src/components/navigation/BackLink.tsx",
+   "importado_por": 21
   },
   {
    "arquivo": "src/hooks/useSEO.ts",
@@ -159,10 +163,6 @@
   {
    "arquivo": "src/components/ui/alert-dialog.tsx",
    "importado_por": 18
-  },
-  {
-   "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 17
   }
  ],
  "ciclos": {

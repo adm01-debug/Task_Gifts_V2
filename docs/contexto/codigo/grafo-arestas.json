@@ -2357,6 +2357,12 @@
    "src/components/mobile/SwipeableListItem.tsx",
    "src/components/mobile/SwipeablePage.tsx"
   ],
+  "src/components/navigation/BackLink.tsx": [
+   "src/contexts/BreadcrumbLabelContext.tsx",
+   "src/hooks/useHaptics.ts",
+   "src/lib/routes.ts",
+   "src/lib/utils.ts"
+  ],
   "src/components/navigation/DesktopBackButton.tsx": [
    "src/components/navigation/GlobalBreadcrumbs.tsx",
    "src/hooks/useHaptics.ts",
@@ -2387,6 +2393,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/navigation/index.ts": [
+   "src/components/navigation/BackLink.tsx",
    "src/components/navigation/DesktopBackButton.tsx",
    "src/components/navigation/GlobalBreadcrumbs.tsx",
    "src/components/navigation/MobileBackButton.tsx",
@@ -4491,6 +4498,7 @@
    "src/services/bossBattleService.ts"
   ],
   "src/pages/BurnRate.tsx": [
+   "src/components/navigation/BackLink.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -4499,6 +4507,7 @@
    "src/lib/csvExport.ts"
   ],
   "src/pages/CampaignHistory.tsx": [
+   "src/components/navigation/BackLink.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -4508,6 +4517,7 @@
    "src/services/loggingService.ts"
   ],
   "src/pages/CampaignTeamRanking.tsx": [
+   "src/components/navigation/BackLink.tsx",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -4522,6 +4532,7 @@
    "src/services/campaignImportService.ts"
   ],
   "src/pages/CampaignTeamsDashboard.tsx": [
+   "src/components/navigation/BackLink.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -4608,6 +4619,7 @@
    "src/components/climate/ClimateSurveyQuestions.tsx",
    "src/components/climate/ClimateSurveyResults.tsx",
    "src/components/mobile/index.ts",
+   "src/components/navigation/BackLink.tsx",
    "src/components/navigation/index.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -4732,6 +4744,7 @@
    "src/lib/exportReports.ts"
   ],
   "src/pages/ErrorBudget.tsx": [
+   "src/components/navigation/BackLink.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -4754,6 +4767,7 @@
    "src/hooks/useSEO.ts"
   ],
   "src/pages/ExecutiveMonthlyReport.tsx": [
+   "src/components/navigation/BackLink.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -4784,6 +4798,7 @@
    "src/services/feedbackService.ts"
   ],
   "src/pages/ForgotPassword.tsx": [
+   "src/components/navigation/BackLink.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -4813,6 +4828,7 @@
    "src/lib/utils.ts"
   ],
   "src/pages/IncidentMetrics.tsx": [
+   "src/components/navigation/BackLink.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -5100,6 +5116,7 @@
    "src/types/charts.ts"
   ],
   "src/pages/Postmortems.tsx": [
+   "src/components/navigation/BackLink.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -5249,6 +5266,7 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/pages/ReliabilitySLO.tsx": [
+   "src/components/navigation/BackLink.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -5267,6 +5285,7 @@
    "src/services/loggingService.ts"
   ],
   "src/pages/Runbook.tsx": [
+   "src/components/navigation/BackLink.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -5281,6 +5300,7 @@
    "src/components/campaigns/CampaignImportHistory.tsx",
    "src/components/campaigns/CampaignProgressChart.tsx",
    "src/components/campaigns/CampaignTeamsPanel.tsx",
+   "src/components/navigation/BackLink.tsx",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -5318,7 +5338,7 @@
    "src/services/scratchCardService.ts"
   ],
   "src/pages/SeasonalEventDetail.tsx": [
-   "src/components/navigation/index.ts",
+   "src/components/navigation/BackLink.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -5354,6 +5374,7 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/pages/SecurityDigests.tsx": [
+   "src/components/navigation/BackLink.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -5480,6 +5501,7 @@
   "src/pages/TrailDetail.tsx": [
    "src/components/SectionErrorBoundary.tsx",
    "src/components/lms/ModuleViewer.tsx",
+   "src/components/navigation/BackLink.tsx",
    "src/components/navigation/index.ts",
    "src/components/trails/TrailModuleEditor.tsx",
    "src/components/ui/badge.tsx",
@@ -5515,6 +5537,7 @@
    "src/services/wagerAdminService.ts"
   ],
   "src/pages/WebhookSubscriptionDetail.tsx": [
+   "src/components/navigation/BackLink.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -5526,6 +5549,7 @@
    "src/lib/requestId.ts"
   ],
   "src/pages/WebhookSubscriptionNew.tsx": [
+   "src/components/navigation/BackLink.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -5551,6 +5575,7 @@
    "src/lib/requestId.ts"
   ],
   "src/pages/WebhooksExecutive.tsx": [
+   "src/components/navigation/BackLink.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",

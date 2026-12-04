@@ -526,7 +526,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 222
+   "arquivos_puxados": 223
   },
   {
    "protegida": false,
@@ -1111,7 +1111,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 191
+   "arquivos_puxados": 192
   },
   {
    "protegida": true,
@@ -1361,7 +1361,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 88
+   "arquivos_puxados": 89
   },
   {
    "protegida": true,
@@ -1637,7 +1637,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 91
+   "arquivos_puxados": 92
   },
   {
    "protegida": true,
@@ -1656,9 +1656,14 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useCallback",
     "useContext",
     "useEffect",
+    "useHapticFeedback",
+    "useLayoutEffect",
+    "useLocation",
     "useMutation",
     "useQuery",
     "useQueryClient",
@@ -1667,6 +1672,9 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
+    "useHapticFeedback",
     "useSoundFeedback"
    ],
    "tabelas": [
@@ -1683,7 +1691,7 @@
     "long",
     "short"
    ],
-   "arquivos_puxados": 11
+   "arquivos_puxados": 14
   },
   {
    "protegida": true,
@@ -1702,14 +1710,22 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useCallback",
     "useContext",
     "useEffect",
+    "useHapticFeedback",
+    "useLayoutEffect",
+    "useLocation",
     "useQuery",
     "useSoundFeedback"
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
+    "useHapticFeedback",
     "useSoundFeedback"
    ],
    "tabelas": [],
@@ -1718,7 +1734,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 11
+   "arquivos_puxados": 14
   },
   {
    "protegida": true,
@@ -1737,9 +1753,14 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useCallback",
     "useContext",
     "useEffect",
+    "useHapticFeedback",
+    "useLayoutEffect",
+    "useLocation",
     "useMemo",
     "useMutation",
     "useNavigate",
@@ -1751,6 +1772,9 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
+    "useHapticFeedback",
     "useSoundFeedback"
    ],
    "tabelas": [
@@ -1766,7 +1790,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -1785,9 +1809,14 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useCallback",
     "useContext",
     "useEffect",
+    "useHapticFeedback",
+    "useLayoutEffect",
+    "useLocation",
     "useMemo",
     "useMutation",
     "useOverlayHistory",
@@ -1800,6 +1829,9 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
+    "useHapticFeedback",
     "useOverlayHistory",
     "useSoundFeedback"
    ],
@@ -1813,7 +1845,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -2064,7 +2096,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 87
+   "arquivos_puxados": 88
   },
   {
    "protegida": true,
@@ -2083,9 +2115,14 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useCallback",
     "useContext",
     "useEffect",
+    "useHapticFeedback",
+    "useLayoutEffect",
+    "useLocation",
     "useMemo",
     "useMutation",
     "useQuery",
@@ -2096,6 +2133,9 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
+    "useHapticFeedback",
     "useSoundFeedback"
    ],
    "tabelas": [
@@ -2107,7 +2147,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 13
+   "arquivos_puxados": 16
   },
   {
    "protegida": true,
@@ -2126,14 +2166,22 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useCallback",
     "useContext",
     "useEffect",
+    "useHapticFeedback",
+    "useLayoutEffect",
+    "useLocation",
     "useQuery",
     "useSoundFeedback"
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
+    "useHapticFeedback",
     "useSoundFeedback"
    ],
    "tabelas": [],
@@ -2142,7 +2190,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 10
+   "arquivos_puxados": 13
   },
   {
    "protegida": true,
@@ -2161,9 +2209,14 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useCallback",
     "useContext",
     "useEffect",
+    "useHapticFeedback",
+    "useLayoutEffect",
+    "useLocation",
     "useMemo",
     "useMutation",
     "useParams",
@@ -2175,6 +2228,9 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
+    "useHapticFeedback",
     "useSoundFeedback"
    ],
    "tabelas": [
@@ -2187,7 +2243,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 12
+   "arquivos_puxados": 15
   },
   {
    "protegida": true,
@@ -2206,9 +2262,14 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useCallback",
     "useContext",
     "useEffect",
+    "useHapticFeedback",
+    "useLayoutEffect",
+    "useLocation",
     "useMutation",
     "useQuery",
     "useQueryClient",
@@ -2216,6 +2277,9 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
+    "useHapticFeedback",
     "useSoundFeedback"
    ],
    "tabelas": [],
@@ -2226,7 +2290,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 10
+   "arquivos_puxados": 13
   },
   {
    "protegida": true,
@@ -2551,7 +2615,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 91
+   "arquivos_puxados": 92
   },
   {
    "protegida": true,
@@ -2628,7 +2692,9 @@
     "useCallback",
     "useContext",
     "useEffect",
+    "useHapticFeedback",
     "useLayoutEffect",
+    "useLocation",
     "useMemo",
     "useSoundFeedback",
     "useState"
@@ -2637,6 +2703,7 @@
     "useAccessibility",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useHapticFeedback",
     "useSoundFeedback"
    ],
    "tabelas": [
@@ -2650,7 +2717,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 18
   },
   {
    "protegida": true,
@@ -2669,14 +2736,22 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useCallback",
     "useContext",
     "useEffect",
+    "useHapticFeedback",
+    "useLayoutEffect",
+    "useLocation",
     "useQuery",
     "useSoundFeedback"
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
+    "useHapticFeedback",
     "useSoundFeedback"
    ],
    "tabelas": [],
@@ -2687,7 +2762,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 11
+   "arquivos_puxados": 14
   },
   {
    "protegida": true,
@@ -2706,9 +2781,14 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useCallback",
     "useContext",
     "useEffect",
+    "useHapticFeedback",
+    "useLayoutEffect",
+    "useLocation",
     "useMemo",
     "useNavigate",
     "useSoundFeedback",
@@ -2716,6 +2796,9 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
+    "useHapticFeedback",
     "useSoundFeedback"
    ],
    "tabelas": [
@@ -2726,7 +2809,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 13
+   "arquivos_puxados": 16
   },
   {
    "protegida": true,
@@ -2996,7 +3079,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 92
+   "arquivos_puxados": 93
   },
   {
    "protegida": true,
@@ -3261,7 +3344,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 91
+   "arquivos_puxados": 92
   },
   {
    "protegida": true,
@@ -3536,7 +3619,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 111
+   "arquivos_puxados": 112
   },
   {
    "protegida": true,
@@ -3800,7 +3883,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 94
+   "arquivos_puxados": 95
   },
   {
    "protegida": true,
@@ -4106,7 +4189,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 94
+   "arquivos_puxados": 95
   },
   {
    "protegida": true,
@@ -4362,7 +4445,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 85
+   "arquivos_puxados": 86
   },
   {
    "protegida": true,
@@ -4521,6 +4604,7 @@
     "useIncrementStreak",
     "useLayoutEffect",
     "useLeaderboard",
+    "useLocation",
     "useMemo",
     "useMutation",
     "useMyPredictionStakes",
@@ -4648,7 +4732,7 @@
     "group",
     "manager"
    ],
-   "arquivos_puxados": 100
+   "arquivos_puxados": 102
   },
   {
    "protegida": true,
@@ -4667,11 +4751,16 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useCallback",
     "useCampaignTeams",
     "useContext",
     "useEffect",
+    "useHapticFeedback",
     "useHaptics",
+    "useLayoutEffect",
+    "useLocation",
     "useMemo",
     "useMutation",
     "useQuery",
@@ -4684,7 +4773,10 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useCampaignTeams",
+    "useHapticFeedback",
     "useHaptics",
     "useSalesCampaign",
     "useSalesCampaigns",
@@ -4733,7 +4825,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 33
   },
   {
    "protegida": true,
@@ -4752,17 +4844,25 @@
    "redireciona": null,
    "hooks": [
     "useAccessibility",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useCallback",
     "useCampaignTeamsDashboard",
     "useContext",
     "useEffect",
+    "useHapticFeedback",
+    "useLayoutEffect",
+    "useLocation",
     "useMemo",
     "useQuery",
     "useSoundFeedback"
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useCampaignTeamsDashboard",
+    "useHapticFeedback",
     "useSoundFeedback"
    ],
    "tabelas": [
@@ -4801,7 +4901,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 27
   },
   {
    "protegida": true,
@@ -4821,11 +4921,16 @@
    "hooks": [
     "useAccessibility",
     "useAuth",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useCallback",
     "useContext",
     "useDeviceDetection",
     "useEffect",
     "useGlobalMessage",
+    "useHapticFeedback",
+    "useLayoutEffect",
+    "useLocation",
     "useMemo",
     "useQuery",
     "useQueryClient",
@@ -4835,8 +4940,11 @@
    "hooks_locais": [
     "useAccessibility",
     "useAuth",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useDeviceDetection",
     "useGlobalMessage",
+    "useHapticFeedback",
     "useSoundFeedback"
    ],
    "tabelas": [
@@ -4851,7 +4959,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 18
+   "arquivos_puxados": 21
   },
   {
    "protegida": true,
@@ -5125,7 +5233,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 110
+   "arquivos_puxados": 111
   },
   {
    "protegida": true,
@@ -5408,7 +5516,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 113
+   "arquivos_puxados": 114
   },
   {
    "protegida": true,
@@ -5722,7 +5830,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 112
+   "arquivos_puxados": 113
   },
   {
    "protegida": true,
@@ -6036,7 +6144,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 118
+   "arquivos_puxados": 119
   },
   {
    "protegida": true,
@@ -6308,7 +6416,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 95
+   "arquivos_puxados": 96
   },
   {
    "protegida": true,
@@ -6582,7 +6690,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 94
+   "arquivos_puxados": 95
   },
   {
    "protegida": true,
@@ -6878,7 +6986,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 108
+   "arquivos_puxados": 109
   },
   {
    "protegida": true,
@@ -7177,7 +7285,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 118
+   "arquivos_puxados": 119
   },
   {
    "protegida": true,
@@ -7459,7 +7567,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 109
+   "arquivos_puxados": 110
   },
   {
    "protegida": true,
@@ -7748,7 +7856,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 108
+   "arquivos_puxados": 109
   },
   {
    "protegida": true,
@@ -8046,7 +8154,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 121
+   "arquivos_puxados": 122
   },
   {
    "protegida": true,
@@ -8064,229 +8172,63 @@
    "definida_em": "src/App.tsx",
    "redireciona": null,
    "hooks": [
-    "useAICoach",
     "useAccessibility",
-    "useAchievementNotification",
-    "useActivateQuest",
     "useActiveSeasonalEvents",
-    "useAddCoins",
-    "useAddPrerequisite",
-    "useAddTeamMember",
-    "useAddXp",
-    "useArchiveQuest",
-    "useAssignQuest",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
-    "useCheckPrerequisites",
     "useClaimSeasonalReward",
-    "useCompetencies",
-    "useCompleteModule",
-    "useCompleteQuest",
     "useContext",
-    "useCreateDepartment",
-    "useCreateModule",
-    "useCreateQuest",
-    "useCreateTrail",
-    "useCurrentProfile",
-    "useCurrentRoute",
-    "useDebounce",
-    "useDeleteDepartment",
-    "useDeleteModule",
-    "useDeleteQuest",
-    "useDeleteTrail",
-    "useDepartment",
-    "useDepartmentWithMembers",
-    "useDepartments",
     "useDeviceDetection",
-    "useDragControls",
     "useEffect",
-    "useEnrollInTrail",
-    "useFuseSearch",
     "useGlobalMessage",
     "useHapticFeedback",
-    "useHaptics",
-    "useIncrementStreak",
-    "useIsMobile",
-    "useIsMobileWithHydration",
     "useLayoutEffect",
-    "useLeaderboard",
     "useLocation",
     "useMemo",
-    "useModuleProgress",
     "useMutation",
-    "useMyAssignments",
-    "useMyQuests",
     "useNavigate",
-    "useNavigationGuardContext",
-    "useOverlayHistory",
-    "useParentRoute",
-    "useProfile",
-    "useProfiles",
-    "useProfilesPublic",
-    "usePublishedTrails",
     "useQuery",
     "useQueryClient",
-    "useQuest",
-    "useQuestAssignments",
-    "useQuestStats",
-    "useQuestSteps",
-    "useQuests",
-    "useRef",
-    "useRemovePrerequisite",
-    "useRemoveTeamMember",
-    "useReorderModules",
-    "useRouteChain",
-    "useScrollRestoration",
     "useSeasonalEventDetail",
-    "useSetManager",
-    "useSmartBack",
-    "useSoundEffects",
     "useSoundFeedback",
-    "useStartModule",
-    "useState",
-    "useTeamMembers",
-    "useTheme",
-    "useTrailPrerequisites",
-    "useTrailWithModules",
-    "useTrailsByDepartment",
-    "useUpdateDepartment",
-    "useUpdateModule",
-    "useUpdateProfile",
-    "useUpdateQuest",
-    "useUpdateQuestProgress",
-    "useUpdateTrail",
-    "useUserEnrollments"
+    "useState"
    ],
    "hooks_locais": [
-    "useAICoach",
     "useAccessibility",
-    "useAchievementNotification",
-    "useActivateQuest",
     "useActiveSeasonalEvents",
-    "useAddCoins",
-    "useAddPrerequisite",
-    "useAddTeamMember",
-    "useAddXp",
-    "useArchiveQuest",
-    "useAssignQuest",
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
-    "useCheckPrerequisites",
     "useClaimSeasonalReward",
-    "useCompetencies",
-    "useCompleteModule",
-    "useCompleteQuest",
-    "useCreateDepartment",
-    "useCreateModule",
-    "useCreateQuest",
-    "useCreateTrail",
-    "useCurrentProfile",
-    "useCurrentRoute",
-    "useDebounce",
-    "useDeleteDepartment",
-    "useDeleteModule",
-    "useDeleteQuest",
-    "useDeleteTrail",
-    "useDepartment",
-    "useDepartmentWithMembers",
-    "useDepartments",
     "useDeviceDetection",
-    "useEnrollInTrail",
-    "useFuseSearch",
     "useGlobalMessage",
     "useHapticFeedback",
-    "useHaptics",
-    "useIncrementStreak",
-    "useIsMobile",
-    "useIsMobileWithHydration",
-    "useLeaderboard",
-    "useModuleProgress",
-    "useMyAssignments",
-    "useMyQuests",
-    "useNavigationGuardContext",
-    "useOverlayHistory",
-    "useParentRoute",
-    "useProfile",
-    "useProfiles",
-    "useProfilesPublic",
-    "usePublishedTrails",
-    "useQuest",
-    "useQuestAssignments",
-    "useQuestStats",
-    "useQuestSteps",
-    "useQuests",
-    "useRemovePrerequisite",
-    "useRemoveTeamMember",
-    "useReorderModules",
-    "useRouteChain",
-    "useScrollRestoration",
     "useSeasonalEventDetail",
-    "useSetManager",
-    "useSmartBack",
-    "useSoundEffects",
-    "useSoundFeedback",
-    "useStartModule",
-    "useTeamMembers",
-    "useTheme",
-    "useTrailPrerequisites",
-    "useTrailWithModules",
-    "useTrailsByDepartment",
-    "useUpdateDepartment",
-    "useUpdateModule",
-    "useUpdateProfile",
-    "useUpdateQuest",
-    "useUpdateQuestProgress",
-    "useUpdateTrail",
-    "useUserEnrollments"
+    "useSoundFeedback"
    ],
    "tabelas": [
-    "achievements",
-    "ai_coach_messages",
-    "attendance_streaks",
     "audit_logs",
-    "certifications",
-    "custom_quests",
-    "department_missions",
-    "department_rankings",
-    "departments",
-    "kudos",
-    "learning_trails",
-    "module_progress",
     "new_device_alerts",
     "notifications",
     "profiles",
     "profiles_public",
-    "quest_assignments",
-    "quest_steps",
     "seasonal_challenges",
     "seasonal_events",
-    "team_members",
-    "trail_enrollments",
-    "trail_modules",
-    "trail_prerequisites",
-    "user_achievements",
-    "user_certifications",
-    "user_combos",
     "user_devices",
-    "user_mission_progress",
     "user_seasonal_progress"
    ],
    "rpcs": [
     "add_coins",
     "add_xp",
-    "claim_mission_reward",
     "claim_seasonal_reward",
     "complete_quest_assignment",
     "get_my_profile_private",
     "increment_quests_completed",
-    "increment_streak",
-    "verify_certificate"
+    "increment_streak"
    ],
    "edges": [
-    "ai-coach",
     "competency-alerts",
     "detect-new-device"
    ],
@@ -8295,15 +8237,8 @@
     "seasonal-progress-${eventId}"
    ],
    "flags": [],
-   "papeis": [
-    "alert",
-    "assistant",
-    "link",
-    "presentation",
-    "status",
-    "user"
-   ],
-   "arquivos_puxados": 82
+   "papeis": [],
+   "arquivos_puxados": 27
   },
   {
    "protegida": true,
@@ -8565,7 +8500,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 89
+   "arquivos_puxados": 90
   },
   {
    "protegida": true,
@@ -8826,7 +8761,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 91
+   "arquivos_puxados": 92
   },
   {
    "protegida": true,
@@ -9095,7 +9030,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 97
+   "arquivos_puxados": 98
   },
   {
    "protegida": false,
@@ -9115,6 +9050,8 @@
    "hooks": [
     "useAccessibility",
     "useAuth",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useCallback",
     "useContext",
     "useDeviceDetection",
@@ -9122,7 +9059,10 @@
     "useFormContext",
     "useFormField",
     "useGlobalMessage",
+    "useHapticFeedback",
     "useId",
+    "useLayoutEffect",
+    "useLocation",
     "useNavigate",
     "useQueryClient",
     "useSoundFeedback",
@@ -9131,9 +9071,12 @@
    "hooks_locais": [
     "useAccessibility",
     "useAuth",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useDeviceDetection",
     "useFormField",
     "useGlobalMessage",
+    "useHapticFeedback",
     "useSoundFeedback"
    ],
    "tabelas": [
@@ -9151,7 +9094,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 20
+   "arquivos_puxados": 23
   },
   {
    "protegida": true,
@@ -9411,7 +9354,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 96
+   "arquivos_puxados": 97
   },
   {
    "protegida": true,
@@ -9703,7 +9646,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 99
+   "arquivos_puxados": 100
   },
   {
    "protegida": true,
@@ -9959,7 +9902,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 93
+   "arquivos_puxados": 94
   },
   {
    "protegida": true,
@@ -10266,7 +10209,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 99
+   "arquivos_puxados": 100
   },
   {
    "protegida": true,
@@ -10573,7 +10516,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 99
+   "arquivos_puxados": 100
   },
   {
    "protegida": true,
@@ -10861,7 +10804,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 90
+   "arquivos_puxados": 91
   },
   {
    "protegida": true,
@@ -11148,7 +11091,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 98
+   "arquivos_puxados": 99
   },
   {
    "protegida": true,
@@ -11548,7 +11491,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 131
+   "arquivos_puxados": 132
   },
   {
    "protegida": true,
@@ -11829,7 +11772,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 89
+   "arquivos_puxados": 90
   },
   {
    "protegida": true,
@@ -12099,7 +12042,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 89
+   "arquivos_puxados": 90
   },
   {
    "protegida": true,
@@ -12393,7 +12336,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 96
+   "arquivos_puxados": 97
   },
   {
    "protegida": true,
@@ -12675,7 +12618,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 88
+   "arquivos_puxados": 89
   },
   {
    "protegida": true,
@@ -12932,7 +12875,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 87
+   "arquivos_puxados": 88
   },
   {
    "protegida": true,
@@ -13215,7 +13158,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 107
+   "arquivos_puxados": 108
   },
   {
    "protegida": true,
@@ -13509,7 +13452,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 107
+   "arquivos_puxados": 108
   },
   {
    "protegida": true,
@@ -13796,7 +13739,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 108
+   "arquivos_puxados": 109
   },
   {
    "protegida": true,
@@ -14089,7 +14032,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 133
+   "arquivos_puxados": 134
   },
   {
    "protegida": true,
@@ -14377,7 +14320,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 128
+   "arquivos_puxados": 129
   },
   {
    "protegida": true,
@@ -14810,7 +14753,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 158
+   "arquivos_puxados": 159
   },
   {
    "protegida": true,
@@ -15068,7 +15011,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 93
+   "arquivos_puxados": 94
   },
   {
    "protegida": true,
@@ -15374,7 +15317,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 111
+   "arquivos_puxados": 112
   },
   {
    "protegida": true,
@@ -15662,7 +15605,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 97
+   "arquivos_puxados": 98
   },
   {
    "protegida": true,
@@ -15917,7 +15860,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 85
+   "arquivos_puxados": 86
   },
   {
    "protegida": true,
@@ -16174,7 +16117,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 85
+   "arquivos_puxados": 86
   },
   {
    "protegida": true,
@@ -16434,7 +16377,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 85
+   "arquivos_puxados": 86
   },
   {
    "protegida": false,
@@ -16780,7 +16723,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 105
+   "arquivos_puxados": 106
   },
   {
    "protegida": true,
@@ -17059,7 +17002,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 106
+   "arquivos_puxados": 107
   },
   {
    "protegida": true,
@@ -17323,7 +17266,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 94
+   "arquivos_puxados": 95
   },
   {
    "protegida": true,
@@ -17694,7 +17637,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 87
+   "arquivos_puxados": 88
   },
   {
    "protegida": true,
@@ -17963,7 +17906,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 95
+   "arquivos_puxados": 96
   },
   {
    "protegida": true,
@@ -18236,7 +18179,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 112
+   "arquivos_puxados": 113
   },
   {
    "protegida": true,
@@ -18533,7 +18476,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 95
+   "arquivos_puxados": 96
   },
   {
    "protegida": true,
@@ -18836,7 +18779,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 94
+   "arquivos_puxados": 95
   },
   {
    "protegida": true,
@@ -19106,7 +19049,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 88
+   "arquivos_puxados": 89
   },
   {
    "protegida": true,
@@ -19378,7 +19321,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 95
+   "arquivos_puxados": 96
   },
   {
    "protegida": true,
@@ -19637,7 +19580,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 95
+   "arquivos_puxados": 96
   },
   {
    "protegida": false,

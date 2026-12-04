@@ -267,14 +267,14 @@
    "hooks_exportados": [
     "useCurrentRoute"
    ],
-   "linhas": 7,
+   "linhas": 8,
    "dominio": "components/navigation",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 63,
+   "usado_por": 62,
    "usado_por_arquivos": [
     "src/pages/Achievements.tsx",
     "src/pages/ActionPlans.tsx",
@@ -557,9 +557,10 @@
     "useLayoutEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_arquivos": [
     "src/App.tsx",
+    "src/components/navigation/BackLink.tsx",
     "src/components/navigation/GlobalBreadcrumbs.tsx",
     "src/pages/SalesCampaignDetail.tsx",
     "src/pages/SeasonalEventDetail.tsx",
@@ -2273,7 +2274,7 @@
     "useCallback"
    ],
    "canais_realtime": [],
-   "usado_por": 30,
+   "usado_por": 31,
    "usado_por_arquivos": [
     "src/components/AICoachDialog.tsx",
     "src/components/AchievementSystem.tsx",
@@ -2285,6 +2286,7 @@
     "src/components/mobile/ScrollToTopFAB.tsx",
     "src/components/mobile/SwipeableCard.tsx",
     "src/components/mobile/SwipeableListItem.tsx",
+    "src/components/navigation/BackLink.tsx",
     "src/components/navigation/DesktopBackButton.tsx",
     "src/components/navigation/MobileBackButton.tsx",
     "src/components/navigation/PageShell.tsx",
@@ -2303,8 +2305,7 @@
     "src/pages/MemoryGamePage.tsx",
     "src/pages/ScratchCardPage.tsx",
     "src/pages/SequenceGamePage.tsx",
-    "src/pages/TournamentsPage.tsx",
-    "src/services/behavioralBadges/index.ts"
+    "src/pages/TournamentsPage.tsx"
    ],
    "coberto_por_testes": 0
   },

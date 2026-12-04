@@ -7,7 +7,7 @@
    "src/components (1)"
   ],
   "componentes": [
-   "src/components (444)",
+   "src/components (445)",
    "src/pages (87)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (212)",
+   "co-localizado (*.test) (213)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (540)"
+  ".tsx (541)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(navegacao): BackLink unico com destino vindo do manifesto (etapa 23) (#344)",
    "feat(navegacao): manifesto unico de rotas alimenta breadcrumb e Voltar (etapa 22) (#343)",
    "feat(formularios): Voltar do QuestBuilder com alteracoes pede confirmacao (etapa 20) (#341)",
    "fix(lms): saida do modulo avisa antes de perder respostas e concluir mostra o proximo passo (etapa 21) (#342)",
-   "fix(quests): publicar quest nao aceita duplo clique e nao reabre o formulario no Voltar (etapa 19) (#340)",
-   "feat(navegacao): aba do painel admin e categoria da loja na URL (etapa 18) (#339)"
+   "fix(quests): publicar quest nao aceita duplo clique e nao reabre o formulario no Voltar (etapa 19) (#340)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
