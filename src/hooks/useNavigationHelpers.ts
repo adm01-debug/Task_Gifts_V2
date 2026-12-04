@@ -122,10 +122,14 @@ export function useScrollRestoration() {
     };
   }, [location.key]);
 
-  // Restaura apenas no Voltar/Avancar.
+  // Nova entrada (PUSH/REPLACE) abre no topo; Voltar/Avancar restaura.
+  // A rota nova pode ter sido guardada antes: sem apagar, ela voltaria rolada.
   useEffect(() => {
     if (tipoNavegacao !== "POP") {
+      posicoesRolagem.set(location.key, { window: 0, container: 0 });
       window.scrollTo(0, 0);
+      const containerNoTopo = containerRolavel();
+      if (containerNoTopo) containerNoTopo.scrollTop = 0;
       return;
     }
 
