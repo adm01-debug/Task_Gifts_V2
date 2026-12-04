@@ -109,7 +109,7 @@ export function AvatarCustomizer({
 
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
-      <DialogContent className="max-w-2xl max-h-[85vh] overflow-hidden flex flex-col">
+      <DialogContent className="max-w-2xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Wand2 className="w-5 h-5 text-secondary" />
@@ -117,7 +117,7 @@ export function AvatarCustomizer({
           </DialogTitle>
         </DialogHeader>
 
-        <div className="flex-1 overflow-hidden flex flex-col md:flex-row gap-6">
+        <div className="flex flex-col md:flex-row gap-6">
           {/* Preview */}
           <div className="md:w-1/3 flex flex-col items-center">
             <div className="relative">
@@ -186,7 +186,7 @@ export function AvatarCustomizer({
           </div>
 
           {/* Items */}
-          <div className="flex-1 overflow-hidden flex flex-col">
+          <div className="flex-1 flex flex-col">
             <Tabs value={activeCategory} onValueChange={(v) => setActiveCategory(v as AvatarCategory)}>
               <TabsList className="w-full grid grid-cols-5 mb-4">
                 {(Object.keys(categoryConfig) as AvatarCategory[]).map(cat => {
