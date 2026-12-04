@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 214,
+ "total": 216,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 205
+  "unit": 207
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 194
+   "arquivos": 196
   },
   {
    "padrao": "outro",
@@ -548,11 +548,9 @@
   {
    "arquivo": "src/test/contrasteTokens.test.ts",
    "tipo": "unit",
-   "linhas": 80,
-   "testa": [
-    "src/utils/colorContrast.ts"
-   ],
-   "casos": 9
+   "linhas": 49,
+   "testa": [],
+   "casos": 1
   },
   {
    "arquivo": "src/test/dailyWager.test.ts",
@@ -1127,6 +1125,15 @@
    "casos": 14
   },
   {
+   "arquivo": "src/test/overlayHistory.test.ts",
+   "tipo": "unit",
+   "linhas": 69,
+   "testa": [
+    "src/hooks/useOverlayHistory.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/test/passkeysPanel.test.tsx",
    "tipo": "unit",
    "linhas": 65,
@@ -1529,6 +1536,15 @@
    "casos": 9
   },
   {
+   "arquivo": "src/test/trocaConta.test.tsx",
+   "tipo": "unit",
+   "linhas": 79,
+   "testa": [
+    "src/hooks/useAuth.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/test/uiLibraryContracts.test.tsx",
    "tipo": "unit",
    "linhas": 51,
@@ -1552,7 +1568,7 @@
   {
    "arquivo": "src/test/useAuth.test.tsx",
    "tipo": "unit",
-   "linhas": 104,
+   "linhas": 111,
    "testa": [
     "src/hooks/useAuth.tsx"
    ],
@@ -2035,12 +2051,13 @@
   "src/components/ui/calendar.tsx": 1,
   "src/components/ui/chart.tsx": 1,
   "src/components/ui/resizable.tsx": 1,
-  "src/hooks/useAuth.tsx": 3,
+  "src/hooks/useAuth.tsx": 4,
   "src/hooks/useDemographics.ts": 1,
   "src/hooks/useDeviceDetection.ts": 1,
   "src/hooks/useFuseSearch.ts": 1,
   "src/hooks/useI18n.ts": 1,
   "src/hooks/useKudos.ts": 1,
+  "src/hooks/useOverlayHistory.ts": 1,
   "src/hooks/useProfiles.ts": 1,
   "src/hooks/useRBAC.ts": 1,
   "src/hooks/useShop.ts": 1,
@@ -2202,7 +2219,6 @@
   "src/services/webauthnService.ts": 1,
   "src/services/weeklyChallengesService.ts": 1,
   "src/services/xpBalancingService.ts": 1,
-  "src/utils/colorContrast.ts": 1,
   "supabase/functions/_shared/contracts/_fixtures/index.ts": 1,
   "supabase/functions/_shared/contracts/_fixtures/responses.ts": 1,
   "supabase/functions/_shared/contracts/_fixtures/types.ts": 2,

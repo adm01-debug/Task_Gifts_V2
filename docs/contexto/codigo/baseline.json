@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cf192537b6fb1d0451bd29abb92af6f1f070e883",
+  "commit": "8f622dfcd15f4f151a6a166dfe90afba0fe157c7",
   "branch": "main",
-  "data_commit": "2026-12-03T23:57:12-03:00",
+  "data_commit": "2026-12-04T00:18:06-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8f622df",
+    "data": "2026-12-04",
+    "assunto": "feat(ux): contraste AA, confirmacao no RBAC, limpeza na troca de conta e Voltar fecha overlay (etapas 2 a 5) (#327)"
+   },
    {
     "sha": "cf19253",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "6a6cece",
     "data": "2026-12-02",
     "assunto": "fix(app): Suspense so em volta das rotas, nao da cromia global (#302)"
-   },
-   {
-    "sha": "6ecfc06",
-    "data": "2026-12-02",
-    "assunto": "fix(automacao): registrar scripts/db-tests/rodar.sh no doctor (#304)"
    }
   ],
-  "arquivos_mudados_7d": 277,
+  "arquivos_mudados_7d": 286,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -146,6 +146,10 @@
    {
     "pasta": "docs/agentes/banco.md",
     "mudancas": 22
+   },
+   {
+    "pasta": "src/components/ui",
+    "mudancas": 19
    },
    {
     "pasta": "src/tests/unit",
@@ -161,10 +165,6 @@
    },
    {
     "pasta": "docs/estado/05-edge-functions.md",
-    "mudancas": 15
-   },
-   {
-    "pasta": "src/components/ui",
     "mudancas": 15
    },
    {
@@ -202,11 +202,11 @@
     "mudancas": 37
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 23
+    "arquivo": "docs/agentes/banco.md",
+    "mudancas": 22
    },
    {
-    "arquivo": "docs/agentes/banco.md",
+    "arquivo": "package.json",
     "mudancas": 22
    },
    {
@@ -214,15 +214,15 @@
     "mudancas": 17
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 16
-   },
-   {
     "arquivo": "docs/estado/05-edge-functions.md",
     "mudancas": 16
    },
    {
     "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "bun.lock",
     "mudancas": 15
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 280
+    "commits": 281
    },
    {
     "autor": "dependabot[bot]",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1703,
-  "arquivos_codigo": 1252,
-  "linhas_codigo": 245137,
+  "arquivos_total": 1706,
+  "arquivos_codigo": 1255,
+  "linhas_codigo": 245493,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 65,
   "modulos": 74,
   "componentes": 538,
-  "hooks": 157,
+  "hooks": 158,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 327,
   "cron_jobs": 41,
-  "testes": 214,
+  "testes": 216,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 61
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 474,
-   "linhas": 81617
+   "linhas": 81767
   },
   "src/constants": {
    "arquivos": 1,
@@ -407,8 +407,8 @@
    "linhas": 520
   },
   "src/hooks": {
-   "arquivos": 131,
-   "linhas": 15088
+   "arquivos": 132,
+   "linhas": 15170
   },
   "src/i18n": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 171,
-   "linhas": 27511
+   "arquivos": 173,
+   "linhas": 27635
   },
   "src/tests": {
    "arquivos": 21,

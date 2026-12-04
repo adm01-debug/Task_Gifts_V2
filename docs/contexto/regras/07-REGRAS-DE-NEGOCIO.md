@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cf192537b6` · branch `main` · 2026-12-04 03:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8f622dfcd1` · branch `main` · 2026-12-04 03:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3512,8 +3512,11 @@ _nenhum item encontrado_
 | useRBACContext must be used within a RBACProvider | `src/components/rbac/RBACProvider.tsx` |
 | Erro ao atribuir permissão | `src/components/rbac/RolesTab.tsx` |
 | Erro ao remover permissão | `src/components/rbac/RolesTab.tsx` |
+| ${nome} não é mais admin. | `src/components/rbac/UserRolesTab.tsx` |
 | Erro ao atribuir role | `src/components/rbac/UserRolesTab.tsx` |
 | Erro ao remover role | `src/components/rbac/UserRolesTab.tsx` |
+| Este é o único admin. Promova outra pessoa antes de remover. | `src/components/rbac/UserRolesTab.tsx` |
+| Você não pode remover o seu próprio papel ${role}. Peça a outro admin. | `src/components/rbac/UserRolesTab.tsx` |
 | Erro ao bloquear IP | `src/components/security/BlockedIPsPanel.tsx` |
 | Erro ao desbloquear IP | `src/components/security/BlockedIPsPanel.tsx` |
 | Este IP já está bloqueado | `src/components/security/BlockedIPsPanel.tsx` |
@@ -3659,10 +3662,7 @@ _nenhum item encontrado_
 | Seu navegador não suporta notificações | `src/hooks/usePushNotifications.ts` |
 | Falha no enrollment | `src/hooks/useSalesCampaigns.ts` |
 | Erro ao coletar recompensa | `src/hooks/useSeasonalEvents.ts` |
-| Sessão expirada. Entre novamente para continuar. | `src/hooks/useSeasonalEvents.ts` |
-| ,          alertId: alert.id,         url:  | `src/hooks/useSecurityPushNotifications.ts` |
-| useTheme must be used within a ThemeProvider | `src/hooks/useTheme.tsx` |
-| … +238 linhas — lista completa em `context.json` | |
+| … +241 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3732,7 +3732,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2379 testes em 199 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2379 testes em 201 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3829,7 +3829,6 @@ _nenhum item encontrado_
 | `tests/e2e/smoke.spec.ts` | 11 | Smoke — bootstrap da aplicação · carrega /auth sem erros de console críticos · rota protegida redireciona para /auth quando deslogado · rota /previsoes da gamificacao e protegida e navega de verdade … |
 | `src/test/boardChallenge.simulation.test.ts` | 10 | resolveChallenge · credita a recompensa integral no acerto de primeira · credita metade na segunda tentativa · mantém travado com tentativa restante … |
 | `src/test/campaignTeamSplitRevert.simulation.test.ts` | 10 | revertCampaignTeamSplit — casos de borda · recusa lote inexistente · é idempotente: segunda reversão não estorna de novo · não reverte lote sem linhas pagas … |
-| `src/test/contrasteTokens.test.ts` | 10 | contraste dos tokens de cor (WCAG 2.2 AA) · tema claro: texto do botão primário tem 4,5:1 sobre o primário · tema claro: text-primary (links) tem 4,5:1 sobre background e card · tema escuro: botão primário tem 4,5:1 entre o texto e o fundo … |
 | `src/test/diaLocal.test.ts` | 10 | dia local em America/Sao_Paulo · às 22h locais o dia ainda é o dia corrente, não o dia UTC seguinte · à meia-noite e meia local o dia já virou · dia seguinte e anterior cruzam a virada de mês … |
 | `src/test/goalBetSettlement.test.ts` | 10 | goalBetSettlement · S1: sem ninguém batendo a meta, vence a opção “ninguém” · S1b: sem opção “ninguém”, sugere reembolso · aponta o líder que bateu a meta … |
 | `src/test/lightningQuiz.simulation.test.ts` | 10 | Verdadeiro/Falso Relâmpago — motor de recompensa · cobre exaustivamente as 121 combinações de acertos x sequência · é monotônico: mais acertos nunca reduzem a recompensa · não paga nada em rodada zerada e respeita o teto na rodada perfeita … |
@@ -3890,6 +3889,7 @@ _nenhum item encontrado_
 | `src/test/luckyWheelBudgetWhatIf.simulation.test.ts` | 5 | simulateBudgetScenarios · é monotônico: teto maior nunca gera mais alertas (300 cenários) · break-even silencia o estouro e um centavo abaixo dispara (150 cenários) · tolera entradas hostis sem lançar … |
 | `src/test/luckyWheelWhatIfSignature.simulation.test.ts` | 5 | what-if — assinatura de auditoria · é determinística para a mesma entrada · muda quando janela, teto ou grade mudam · tolera comparação nula sem lançar … |
 | `src/test/nr1ActionPlan.simulation.test.ts` | 5 | NR-1 → plano de tratativa (simulação combinatória) · gera prazo legal coerente para todos os graus possíveis · prazo é monotonicamente menor conforme o risco cresce · meta de score nunca ultrapassa 10 nem regride … |
+| `src/test/overlayHistory.test.ts` | 5 | useOverlayHistory: Voltar do sistema fecha o overlay · abrir empilha uma entrada preservando o estado do router · popstate sem a marcacao fecha o overlay · overlay aninhado: o popstate do filho nao fecha o pai … |
 | `src/test/predictionRunbooks.test.ts` | 5 | cobertura de runbooks para os alertas de previsão · gera exatamente um alerta de cada tipo no cenário base · todo alerta emitido resolve para um runbook existente · os runbooks de previsão têm as quatro fases preenchidas … |
 | `src/test/pushServiceWorker.test.ts` | 5 | service worker de push · o serviço de push não registra um service worker próprio · o SW do PWA importa os handlers de push · push-handlers.js tem push e notificationclick, sem install/activate … |
 | `src/test/suspensePorRota.test.ts` | 5 | Suspense por rota em src/App.tsx · há exatamente um Suspense no App · as rotas estão dentro do Suspense · nenhum componente da cromia global está dentro do Suspense … |
@@ -3927,12 +3927,14 @@ _nenhum item encontrado_
 | `src/test/questCreditadaUmaVez.test.ts` | 3 | questsService.completeQuest · primeira conclusão dispara os efeitos colaterais · conclusão repetida não repete efeito nenhum |
 | `src/test/rls.test.ts` | 3 | Anon user should be able to read public profile fields · Anon user should NOT be able to insert into profiles · Anon user should NOT be able to view private kudos |
 | `src/test/rotasRegistradas.test.ts` | 3 | rotas referenciadas no código · todo link/navigate literal aponta para uma rota registrada em App.tsx · as chaves do mapa de SEO são rotas registradas |
+| `src/test/trocaConta.test.tsx` | 3 | AuthProvider: troca de conta limpa o cache · sair e entrar com outra conta nao deixa saldo nem historico do anterior · renovacao de token da mesma conta mantem o cache |
 | `src/test/useFuseSearchIndice.test.tsx` | 3 | índice do Fuse · não é reconstruído quando o chamador recria keys/options iguais · reconstrói quando as chaves de busca mudam de verdade |
 | `src/tests/unit/checkins.test.ts` | 3 | checkinsService · toggleActionItem · should flip completed status of the correct action item |
 | `src/tests/unit/kudos.test.ts` | 3 | kudosService · giveKudos · should award XP to recipient and register combo action |
 | `src/tests/unit/logger.test.ts` | 3 | LoggingService · should store logs and keep them under max limit · should format message with context correctly |
 | `src/tests/unit/missoes.test.ts` | 3 | missionsService.getUserProgress · ordena por period_start para a linha do periodo atual vencer no Map · nao consulta quando nao ha missoes |
 | `src/tests/unit/rotas.test.ts` | 3 | rotas usadas em navegacao por string · cada passo do onboarding aponta para uma rota registrada no App · os atalhos da busca global apontam para rotas registradas no App |
+| `src/test/contrasteTokens.test.ts` | 2 | contraste dos tokens de cor · .dark: ${fundo}-foreground sobre ${fundo} da pelo menos 4,5:1 |
 | `src/test/mensagensPtBr.test.ts` | 2 | mensagens de erro que chegam ao usuário · services e hooks não lançam Error com texto em inglês |
 | `src/test/sentryPrivacy.test.ts` | 1 | configuração Sentry 11 mantém coleta restritiva sem corpos ou entradas de IA |
 
@@ -4046,6 +4048,7 @@ _nenhum item encontrado_
 | A decisão continua sendo do administrador — isto é apenas evidência. | `src/hooks/useGoalBetSuggestion.ts` |
 | Limite defensivo: evita URLs gigantes e buscas patológicas. | `src/hooks/useGoalBetUrlSync.ts` |
 | * Histórico imutável de calibração (somente admins conseguem ler via RLS). */ | `src/hooks/useLuckyWheel.ts` |
+| (fechar e navegar nao deve voltar). | `src/hooks/useOverlayHistory.ts` |
 | * Trilha auditável das ações administrativas (RLS: apenas admin). */ | `src/hooks/usePredictionMarkets.ts` |
 | If requireAll, all checks must pass; otherwise any check passing is enough | `src/hooks/useRBAC.ts` |
 | * Usado apenas em logs, para identificar o modulo de origem. */ | `src/hooks/useTypePreferences.ts` |
@@ -4291,5 +4294,4 @@ _nenhum item encontrado_
 | * FORMATO ÚNICO de erro de validação (HTTP 422) de TODAS as edge functions. | `supabase/functions/_shared/validation.ts` |
 | * Validação pura: `{ success, data }` ou `{ success:false, error }`. */ | `supabase/functions/_shared/validation.ts` |
 | Testes Deno dos helpers de validação (formato único 422). Rodam no CI pelo workflow deno.yml | `supabase/functions/_shared/validation_test.ts` |
-| usa somente WebCrypto. | `supabase/functions/_shared/webauthn.ts` |
-| … +37 linhas — lista completa em `context.json` | |
+| … +38 linhas — lista completa em `context.json` | |

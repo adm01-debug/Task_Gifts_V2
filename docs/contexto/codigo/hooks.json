@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 157,
+ "total": 158,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -110,8 +110,9 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
+    "src/components/rbac/UserRolesTab.tsx",
     "src/components/trails/TrailModuleEditor.tsx",
     "src/pages/Duels.tsx"
    ],
@@ -1046,7 +1047,7 @@
    "hooks_exportados": [
     "useAuth"
    ],
-   "linhas": 152,
+   "linhas": 172,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1057,10 +1058,11 @@
     "useDeviceDetection",
     "useEffect",
     "useGlobalMessage",
+    "useQueryClient",
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 108,
+   "usado_por": 109,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/ActivityComments.tsx",
@@ -1093,7 +1095,7 @@
     "src/components/manager/QuestsList.tsx",
     "src/components/quiz/QuizDailyRanking.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/useAutoChallenges.ts",
@@ -2921,6 +2923,30 @@
     "src/components/theme/ThemeInjector.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useOverlayHistory.ts",
+   "hooks_exportados": [
+    "useOverlayHistory"
+   ],
+   "linhas": 62,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useRef"
+   ],
+   "canais_realtime": [],
+   "usado_por": 4,
+   "usado_por_arquivos": [
+    "src/components/ui/alert-dialog.tsx",
+    "src/components/ui/dialog.tsx",
+    "src/components/ui/drawer.tsx",
+    "src/components/ui/sheet.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/usePasswordResetRealtime.ts",

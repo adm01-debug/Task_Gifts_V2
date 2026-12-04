@@ -2353,7 +2353,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -5147,9 +5147,10 @@
     "UserRolesTab"
    ],
    "export_default": null,
-   "linhas": 91,
+   "linhas": 150,
    "dominio": "components/rbac",
    "hooks_locais": [
+    "useAuth",
     "useFuseSearch"
    ],
    "tabelas": [],
@@ -6094,9 +6095,11 @@
     "AlertDialogTrigger"
    ],
    "export_default": null,
-   "linhas": 105,
+   "linhas": 126,
    "dominio": "components/ui",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useOverlayHistory"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 16,
@@ -6397,9 +6400,11 @@
     "DialogTrigger"
    ],
    "export_default": null,
-   "linhas": 96,
+   "linhas": 118,
    "dominio": "components/ui",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useOverlayHistory"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 80,
@@ -6420,9 +6425,11 @@
     "DrawerTrigger"
    ],
    "export_default": null,
-   "linhas": 88,
+   "linhas": 115,
    "dominio": "components/ui",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useOverlayHistory"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
@@ -6900,9 +6907,11 @@
     "SheetTrigger"
    ],
    "export_default": null,
-   "linhas": 110,
+   "linhas": 131,
    "dominio": "components/ui",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useOverlayHistory"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 3,
@@ -7510,7 +7519,7 @@
     "AuthProvider"
    ],
    "export_default": null,
-   "linhas": 152,
+   "linhas": 172,
    "dominio": "hooks",
    "hooks_locais": [
     "useDeviceDetection",
@@ -7518,7 +7527,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 108,
+   "usado_por": 109,
    "orfao": false
   },
   {

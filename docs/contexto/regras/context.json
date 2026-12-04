@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cf192537b6fb1d0451bd29abb92af6f1f070e883",
+  "sha": "8f622dfcd15f4f151a6a166dfe90afba0fe157c7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 03:09 UTC",
-  "files_total": 1713,
-  "code_files": 1597,
-  "code_lines": 291881
+  "generated_at": "2026-12-04 03:20 UTC",
+  "files_total": 1716,
+  "code_files": 1600,
+  "code_lines": 292237
  },
  "version": "1.3.2",
- "facts_hash": "38da8f9e4c5d2bf9",
+ "facts_hash": "7bca8f748645d98f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,8 +201,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 628,
-   ".tsx": 596,
+   ".ts": 630,
+   ".tsx": 597,
    ".sql": 339,
    ".mjs": 25,
    ".py": 5,
@@ -48744,7 +48744,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 166
+    "deps_count": 169
    },
    {
     "path": "",
@@ -48774,7 +48774,7 @@
     "rpc_transitive": [
      "increment_announcement_views"
     ],
-    "deps_count": 60
+    "deps_count": 61
    },
    {
     "path": "",
@@ -48789,7 +48789,7 @@
      "rotate_external_api_secret",
      "set_external_api_key_active"
     ],
-    "deps_count": 33
+    "deps_count": 34
    },
    {
     "path": "",
@@ -48854,7 +48854,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 50
+    "deps_count": 51
    },
    {
     "path": "",
@@ -48881,7 +48881,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 52
+    "deps_count": 53
    },
    {
     "path": "",
@@ -48906,7 +48906,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 54
+    "deps_count": 55
    },
    {
     "path": "",
@@ -49021,7 +49021,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 49
+    "deps_count": 50
    },
    {
     "path": "",
@@ -49046,7 +49046,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 66
+    "deps_count": 67
    },
    {
     "path": "",
@@ -49215,7 +49215,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 74
+    "deps_count": 75
    },
    {
     "path": "",
@@ -49365,7 +49365,7 @@
      "grade_quiz_answer",
      "quiz_fifty_fifty"
     ],
-    "deps_count": 66
+    "deps_count": 67
    },
    {
     "path": "",
@@ -49413,7 +49413,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 50
+    "deps_count": 51
    },
    {
     "path": "",
@@ -49439,7 +49439,7 @@
      "settle_department_war",
      "sync_department_war_headcount"
     ],
-    "deps_count": 51
+    "deps_count": 52
    },
    {
     "path": "",
@@ -49452,7 +49452,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 46
+    "deps_count": 47
    },
    {
     "path": "",
@@ -49534,7 +49534,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 55
+    "deps_count": 56
    },
    {
     "path": "",
@@ -49559,7 +49559,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 42
+    "deps_count": 43
    },
    {
     "path": "",
@@ -49568,7 +49568,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 13
+    "deps_count": 14
    },
    {
     "path": "",
@@ -49621,7 +49621,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 196
+    "deps_count": 197
    },
    {
     "path": "",
@@ -49678,7 +49678,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 64
+    "deps_count": 65
    },
    {
     "path": "",
@@ -49813,7 +49813,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 108
+    "deps_count": 109
    },
    {
     "path": "",
@@ -49885,7 +49885,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 53
+    "deps_count": 54
    },
    {
     "path": "",
@@ -49947,7 +49947,7 @@
      "set_opinion_status",
      "toggle_opinion_support"
     ],
-    "deps_count": 62
+    "deps_count": 63
    },
    {
     "path": "",
@@ -49980,7 +49980,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 50
+    "deps_count": 51
    },
    {
     "path": "",
@@ -49995,7 +49995,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 40
+    "deps_count": 41
    },
    {
     "path": "",
@@ -50071,7 +50071,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -50111,7 +50111,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "",
@@ -50181,7 +50181,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 129
+    "deps_count": 130
    },
    {
     "path": "",
@@ -50246,7 +50246,7 @@
      "quiz_fifty_fifty",
      "verify_certificate"
     ],
-    "deps_count": 63
+    "deps_count": 64
    },
    {
     "path": "",
@@ -50266,7 +50266,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 47
+    "deps_count": 48
    },
    {
     "path": "",
@@ -50375,7 +50375,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -50410,7 +50410,7 @@
      "recalc_campaign_progress",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 38
+    "deps_count": 39
    },
    {
     "path": "",
@@ -50483,7 +50483,7 @@
      "revoke_push_device",
      "user_has_passkeys"
     ],
-    "deps_count": 57
+    "deps_count": 58
    },
    {
     "path": "",
@@ -50509,7 +50509,7 @@
     "rpc_transitive": [
      "get_alert_heatmap_30d"
     ],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "",
@@ -50578,7 +50578,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 52
+    "deps_count": 53
    },
    {
     "path": "",
@@ -50601,7 +50601,7 @@
      "purchase_shop_reward",
      "review_purchase"
     ],
-    "deps_count": 51
+    "deps_count": 52
    },
    {
     "path": "",
@@ -50692,7 +50692,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 59
+    "deps_count": 60
    },
    {
     "path": "",
@@ -50716,7 +50716,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 59
+    "deps_count": 60
    },
    {
     "path": "",
@@ -50748,7 +50748,7 @@
      "promote_webhook_secret",
      "rotate_webhook_secret"
     ],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "",
@@ -53664,6 +53664,10 @@
     "file": "src/hooks/useOrganization.ts"
    },
    {
+    "name": "useOverlayHistory",
+    "file": "src/hooks/useOverlayHistory.ts"
+   },
+   {
     "name": "usePDI",
     "file": "src/hooks/usePDI.ts"
    },
@@ -55055,7 +55059,7 @@
   {
    "module": "src/components",
    "files": 474,
-   "lines": 81617,
+   "lines": 81767,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55287,8 +55291,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 131,
-   "lines": 15088,
+   "files": 132,
+   "lines": 15170,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -56214,8 +56218,8 @@
   },
   {
    "module": "src/test",
-   "files": 171,
-   "lines": 27511,
+   "files": 173,
+   "lines": 27635,
    "tables": [
     "kudos",
     "profiles"
@@ -56250,8 +56254,7 @@
     "src/i18n",
     "src/lib",
     "src/pages",
-    "src/services",
-    "src/utils"
+    "src/services"
    ],
    "file_list": [
     "src/test/appAriaPwa.test.ts",
@@ -63863,11 +63866,23 @@
    },
    {
     "file": "src/components/rbac/UserRolesTab.tsx",
+    "msg": "${nome} não é mais admin."
+   },
+   {
+    "file": "src/components/rbac/UserRolesTab.tsx",
     "msg": "Erro ao atribuir role"
    },
    {
     "file": "src/components/rbac/UserRolesTab.tsx",
     "msg": "Erro ao remover role"
+   },
+   {
+    "file": "src/components/rbac/UserRolesTab.tsx",
+    "msg": "Este é o único admin. Promova outra pessoa antes de remover."
+   },
+   {
+    "file": "src/components/rbac/UserRolesTab.tsx",
+    "msg": "Você não pode remover o seu próprio papel ${role}. Peça a outro admin."
    },
    {
     "file": "src/components/security/BlockedIPsPanel.tsx",
@@ -65884,6 +65899,10 @@
    {
     "file": "src/hooks/useLuckyWheel.ts",
     "text": "* Histórico imutável de calibração (somente admins conseguem ler via RLS). */"
+   },
+   {
+    "file": "src/hooks/useOverlayHistory.ts",
+    "text": "(fechar e navegar nao deve voltar)."
    },
    {
     "file": "src/hooks/usePredictionMarkets.ts",
@@ -80931,6 +80950,30 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/rbac/UserRolesTab.tsx",
+    "field": "role",
+    "value": "admin",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/rbac/UserRolesTab.tsx",
+    "field": "role",
+    "value": "admin",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/rbac/UserRolesTab.tsx",
+    "field": "role",
+    "value": "admin",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/rbac/UserRolesTab.tsx",
+    "field": "role",
+    "value": "admin",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/search/SearchResultsList.tsx",
     "field": "type",
     "value": "trail",
@@ -90796,43 +90839,11 @@
    },
    {
     "file": "src/test/contrasteTokens.test.ts",
-    "name": "contraste dos tokens de cor (WCAG 2.2 AA)"
+    "name": "contraste dos tokens de cor"
    },
    {
     "file": "src/test/contrasteTokens.test.ts",
-    "name": "tema claro: texto do botão primário tem 4,5:1 sobre o primário"
-   },
-   {
-    "file": "src/test/contrasteTokens.test.ts",
-    "name": "tema claro: text-primary (links) tem 4,5:1 sobre background e card"
-   },
-   {
-    "file": "src/test/contrasteTokens.test.ts",
-    "name": "tema escuro: botão primário tem 4,5:1 entre o texto e o fundo"
-   },
-   {
-    "file": "src/test/contrasteTokens.test.ts",
-    "name": "tema escuro: os três stops do gradiente hero passam com o texto do botão"
-   },
-   {
-    "file": "src/test/contrasteTokens.test.ts",
-    "name": "botão primário e hero não trocam a cor do texto por tema (a superfície deixou de ser clara)"
-   },
-   {
-    "file": "src/test/contrasteTokens.test.ts",
-    "name": "tema escuro: o texto de link usa --link, 4,5:1 sobre background e card"
-   },
-   {
-    "file": "src/test/contrasteTokens.test.ts",
-    "name": "texto do botão de sucesso tem 4,5:1 nos dois temas"
-   },
-   {
-    "file": "src/test/contrasteTokens.test.ts",
-    "name": "placeholder não usa opacidade reduzida (era 2,98:1 no claro)"
-   },
-   {
-    "file": "src/test/contrasteTokens.test.ts",
-    "name": "os dois temas mantêm --ring alinhado ao --primary"
+    "name": ".dark: ${fundo}-foreground sobre ${fundo} da pelo menos 4,5:1"
    },
    {
     "file": "src/test/dailyWager.test.ts",
@@ -94051,6 +94062,26 @@
     "name": "gera semente 5W2H sem vazar identidade"
    },
    {
+    "file": "src/test/overlayHistory.test.ts",
+    "name": "useOverlayHistory: Voltar do sistema fecha o overlay"
+   },
+   {
+    "file": "src/test/overlayHistory.test.ts",
+    "name": "abrir empilha uma entrada preservando o estado do router"
+   },
+   {
+    "file": "src/test/overlayHistory.test.ts",
+    "name": "popstate sem a marcacao fecha o overlay"
+   },
+   {
+    "file": "src/test/overlayHistory.test.ts",
+    "name": "overlay aninhado: o popstate do filho nao fecha o pai"
+   },
+   {
+    "file": "src/test/overlayHistory.test.ts",
+    "name": "fechar pelo X desfaz a entrada criada"
+   },
+   {
     "file": "src/test/passkeysPanel.test.tsx",
     "name": "PasskeysPanel — cadastro so quando o login por passkey funciona"
    },
@@ -95997,6 +96028,18 @@
    {
     "file": "src/test/tradingCards.simulation.test.ts",
     "name": "é simétrico: inverter as pontas nunca muda o veredito de equilíbrio"
+   },
+   {
+    "file": "src/test/trocaConta.test.tsx",
+    "name": "AuthProvider: troca de conta limpa o cache"
+   },
+   {
+    "file": "src/test/trocaConta.test.tsx",
+    "name": "sair e entrar com outra conta nao deixa saldo nem historico do anterior"
+   },
+   {
+    "file": "src/test/trocaConta.test.tsx",
+    "name": "renovacao de token da mesma conta mantem o cache"
    },
    {
     "file": "src/test/uiLibraryContracts.test.tsx",
@@ -138095,15 +138138,38 @@
   },
   "src/components/rbac/UserRolesTab.tsx": {
    "path": "src/components/rbac/UserRolesTab.tsx",
-   "lines": 91,
+   "lines": 150,
    "exports": [
     "function UserRolesTab"
    ],
    "errors": [
+    "${nome} não é mais admin.",
     "Erro ao atribuir role",
-    "Erro ao remover role"
+    "Erro ao remover role",
+    "Este é o único admin. Promova outra pessoa antes de remover.",
+    "Você não pode remover o seu próprio papel ${role}. Peça a outro admin."
    ],
    "status_values": [
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "compara"
+    },
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "compara"
+    },
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "compara"
+    },
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "compara"
+    },
     {
      "field": "role",
      "value": "admin",
@@ -139100,7 +139166,7 @@
   },
   "src/components/ui/alert-dialog.tsx": {
    "path": "src/components/ui/alert-dialog.tsx",
-   "lines": 105
+   "lines": 126
   },
   "src/components/ui/alert.tsx": {
    "path": "src/components/ui/alert.tsx",
@@ -139240,11 +139306,11 @@
   },
   "src/components/ui/dialog.tsx": {
    "path": "src/components/ui/dialog.tsx",
-   "lines": 96
+   "lines": 118
   },
   "src/components/ui/drawer.tsx": {
    "path": "src/components/ui/drawer.tsx",
-   "lines": 88
+   "lines": 115
   },
   "src/components/ui/dropdown-menu.tsx": {
    "path": "src/components/ui/dropdown-menu.tsx",
@@ -139610,7 +139676,7 @@
   },
   "src/components/ui/sheet.tsx": {
    "path": "src/components/ui/sheet.tsx",
-   "lines": 110
+   "lines": 131
   },
   "src/components/ui/sidebar.tsx": {
    "path": "src/components/ui/sidebar.tsx",
@@ -140606,7 +140672,7 @@
   },
   "src/hooks/useAuth.tsx": {
    "path": "src/hooks/useAuth.tsx",
-   "lines": 152,
+   "lines": 172,
    "exports": [
     "const AuthProvider",
     "const useAuth"
@@ -142085,6 +142151,19 @@
    ],
    "hooks": [
     "useOrganization"
+   ]
+  },
+  "src/hooks/useOverlayHistory.ts": {
+   "path": "src/hooks/useOverlayHistory.ts",
+   "lines": 62,
+   "exports": [
+    "function useOverlayHistory"
+   ],
+   "rule_comments": [
+    "(fechar e navegar nao deve voltar)."
+   ],
+   "hooks": [
+    "useOverlayHistory"
    ]
   },
   "src/hooks/usePDI.ts": {
@@ -160340,19 +160419,11 @@
   },
   "src/test/contrasteTokens.test.ts": {
    "path": "src/test/contrasteTokens.test.ts",
-   "lines": 80,
+   "lines": 49,
    "is_test": true,
    "tests": [
-    "contraste dos tokens de cor (WCAG 2.2 AA)",
-    "tema claro: texto do botão primário tem 4,5:1 sobre o primário",
-    "tema claro: text-primary (links) tem 4,5:1 sobre background e card",
-    "tema escuro: botão primário tem 4,5:1 entre o texto e o fundo",
-    "tema escuro: os três stops do gradiente hero passam com o texto do botão",
-    "botão primário e hero não trocam a cor do texto por tema (a superfície deixou de ser clara)",
-    "tema escuro: o texto de link usa --link, 4,5:1 sobre background e card",
-    "texto do botão de sucesso tem 4,5:1 nos dois temas",
-    "placeholder não usa opacidade reduzida (era 2,98:1 no claro)",
-    "os dois temas mantêm --ring alinhado ao --primary"
+    "contraste dos tokens de cor",
+    ".dark: ${fundo}-foreground sobre ${fundo} da pelo menos 4,5:1"
    ]
   },
   "src/test/dailyWager.test.ts": {
@@ -161680,6 +161751,18 @@
     "gera semente 5W2H sem vazar identidade"
    ]
   },
+  "src/test/overlayHistory.test.ts": {
+   "path": "src/test/overlayHistory.test.ts",
+   "lines": 69,
+   "is_test": true,
+   "tests": [
+    "useOverlayHistory: Voltar do sistema fecha o overlay",
+    "abrir empilha uma entrada preservando o estado do router",
+    "popstate sem a marcacao fecha o overlay",
+    "overlay aninhado: o popstate do filho nao fecha o pai",
+    "fechar pelo X desfaz a entrada criada"
+   ]
+  },
   "src/test/passkeysPanel.test.tsx": {
    "path": "src/test/passkeysPanel.test.tsx",
    "lines": 65,
@@ -162653,6 +162736,16 @@
     "é simétrico: inverter as pontas nunca muda o veredito de equilíbrio"
    ]
   },
+  "src/test/trocaConta.test.tsx": {
+   "path": "src/test/trocaConta.test.tsx",
+   "lines": 79,
+   "is_test": true,
+   "tests": [
+    "AuthProvider: troca de conta limpa o cache",
+    "sair e entrar com outra conta nao deixa saldo nem historico do anterior",
+    "renovacao de token da mesma conta mantem o cache"
+   ]
+  },
   "src/test/uiLibraryContracts.test.tsx": {
    "path": "src/test/uiLibraryContracts.test.tsx",
    "lines": 51,
@@ -162691,7 +162784,7 @@
   },
   "src/test/useAuth.test.tsx": {
    "path": "src/test/useAuth.test.tsx",
-   "lines": 104,
+   "lines": 111,
    "is_test": true,
    "tests": [
     "useAuth",
@@ -168679,10 +168772,35 @@
   }
  },
  "git": {
-  "sha": "cf192537b6fb1d0451bd29abb92af6f1f070e883",
+  "sha": "8f622dfcd15f4f151a6a166dfe90afba0fe157c7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "8f622df",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(ux): contraste AA, confirmacao no RBAC, limpeza na troca de conta e Voltar fecha overlay (etapas 2 a 5) (#327)",
+    "files": [
+     "src/components/BehavioralBadgesWidget.tsx",
+     "src/components/DepartmentMissions.tsx",
+     "src/components/mobile/MobileBottomNav.tsx",
+     "src/components/prediction/GoalBetFilterBar.tsx",
+     "src/components/rbac/UserRolesTab.tsx",
+     "src/components/ui/alert-dialog.tsx",
+     "src/components/ui/dialog.tsx",
+     "src/components/ui/drawer.tsx",
+     "src/components/ui/sheet.tsx",
+     "src/hooks/useAuth.tsx",
+     "src/hooks/useOverlayHistory.ts",
+     "src/index.css",
+     "src/pages/Leagues.tsx",
+     "src/test/contrasteTokens.test.ts",
+     "src/test/overlayHistory.test.ts",
+     "src/test/trocaConta.test.tsx",
+     "src/test/useAuth.test.tsx"
+    ]
+   },
    {
     "sha": "cf19253",
     "date": "2026-12-03",
@@ -169031,17 +169149,6 @@
      "docs/agentes/banco.md",
      "docs/agentes/github-ci.md"
     ]
-   },
-   {
-    "sha": "67afbc3",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(auth): validar o ?redirect= e traduzir o erro do Supabase (#297)",
-    "files": [
-     "src/lib/redirecionamentoSeguro.ts",
-     "src/pages/Auth.tsx",
-     "src/test/redirecionamentoSeguro.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -169050,16 +169157,24 @@
     4
    ],
    [
-    "src/pages/Auth.tsx",
-    4
+    "src/index.css",
+    3
    ],
    [
-    "src/lib/redirecionamentoSeguro.ts",
+    "src/test/contrasteTokens.test.ts",
+    3
+   ],
+   [
+    "src/pages/Auth.tsx",
     3
    ],
    [
     "src/pages/Shop.tsx",
     3
+   ],
+   [
+    "src/pages/Leagues.tsx",
+    2
    ],
    [
     "src/lib/diaLocal.ts",
@@ -169074,7 +169189,7 @@
     2
    ],
    [
-    "src/test/redirecionamentoSeguro.test.ts",
+    "src/lib/redirecionamentoSeguro.ts",
     2
    ],
    [
@@ -169114,15 +169229,7 @@
     2
    ],
    [
-    "src/index.css",
-    2
-   ],
-   [
-    "src/test/contrasteTokens.test.ts",
-    2
-   ],
-   [
-    "src/services/missionsService.ts",
+    "src/components/BehavioralBadgesWidget.tsx",
     1
    ]
   ]

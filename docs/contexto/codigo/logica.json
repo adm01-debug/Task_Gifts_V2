@@ -7689,7 +7689,7 @@
     "components/admin",
     "components/theme"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {

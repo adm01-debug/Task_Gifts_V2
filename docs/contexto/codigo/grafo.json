@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1040,
- "arestas": 4584,
+ "nos": 1041,
+ "arestas": 4591,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 111
+   "importado_por": 113
   },
   {
    "arquivo": "src/services/loggingService.ts",
@@ -264,7 +264,7 @@
   {
    "modulo": "components",
    "depende_de": 16,
-   "importado_por": 9
+   "importado_por": 10
   },
   {
    "modulo": "integrations/supabase",
