@@ -91,7 +91,7 @@ function RolePermissionsDialog({ roleId, roleName }: { roleId: string; roleName:
       <DialogTrigger asChild>
         <Button variant="ghost" size="sm"><Key className="h-4 w-4 mr-1" />Permissões</Button>
       </DialogTrigger>
-      <DialogContent className="max-w-2xl max-h-[80vh]">
+      <DialogContent className="max-w-2xl">
         <DialogHeader>
           <DialogTitle>Permissões de {roleName}</DialogTitle>
           <DialogDescription>Gerencie as permissões atribuídas a esta role</DialogDescription>
