@@ -216,7 +216,9 @@ export default function TrailDetail() {
     setActiveModuleId(module.id);
     const proximo = new URLSearchParams(searchParams);
     proximo.set("modulo", module.id);
-    setSearchParams(proximo);
+    // Com o modulo ja aberto (seta do proximo/continuar) troca no lugar; sem
+    // modulo aberto empilha, para o Voltar fechar o viewer em vez de sair.
+    setSearchParams(proximo, { replace: !!moduloNaUrl });
   };
 
   const handleModuleComplete = async (score?: number) => {
@@ -271,7 +273,13 @@ export default function TrailDetail() {
   const activeModule = trail.modules.find(m => m.id === moduloNaUrl);
 
   return (
-    <PageShell title={trail.title} backFallback="/trails">
+    <PageShell
+      title={trail.title}
+      backFallback="/trails"
+      // Com o modulo aberto, o Voltar da pagina fecha o viewer (sai do ?modulo=)
+      // antes de sair da trilha.
+      onBack={showViewer ? fecharViewer : undefined}
+    >
       {/* Page Header Background Decoration */}
       <div className="absolute top-0 left-0 w-full h-[350px] bg-gradient-to-b from-primary/10 via-primary/5 to-transparent pointer-events-none" />
       

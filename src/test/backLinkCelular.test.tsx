@@ -23,7 +23,21 @@ vi.mock("@/contexts/BreadcrumbLabelContext", async (importOriginal) => {
     useBreadcrumbLabels: () => ({ registrados: {}, registrar: vi.fn(), remover: vi.fn() }),
   };
 });
+
+
+// Cabecalho do celular sem o MobileDrawer (exige AuthProvider): o MobileHeader
+// real so mostra Voltar fora das abas e esconde o link do PageShell na mesma
+// rota, entao aqui ele precisa parecer uma aba.
 vi.mock("@/components/MobileHeader", () => ({ MobileHeader: () => null }));
+
+// Rota do teste vira aba (sem Voltar proprio) para o link do PageShell aparecer.
+vi.mock("@/components/mobile/MobileBottomNav", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@/components/mobile/MobileBottomNav")>();
+  return {
+    ...real,
+    mainNavItems: [...real.mainNavItems, { icon: () => null, label: "Campanhas", path: "/campanhas/123" }],
+  };
+});
 
 import { PageShell } from "@/components/navigation/PageShell";
 

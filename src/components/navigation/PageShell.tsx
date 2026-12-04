@@ -32,6 +32,8 @@ interface PageShellProps {
   hideBreadcrumbs?: boolean;
   /** Hide the entire header section */
   hideHeader?: boolean;
+  /** Voltar da propria tela (ex.: fechar um visualizador aberto por URL). */
+  onBack?: () => void;
 }
 
 /**
@@ -51,6 +53,7 @@ export const PageShell = memo(function PageShell({
    className,
    backFallback = "/",
    backPath,
+   onBack,
    hideBackButton = false,
    hideBreadcrumbs = false,
    hideHeader = false,
@@ -77,7 +80,7 @@ export const PageShell = memo(function PageShell({
      <div className={cn("min-h-screen", className)}>
        <TopLoadingBar />
        
-       {isMobile && !hideHeader && <MobileHeader title={title} backFallback={backPath || backFallback} />}
+       {isMobile && !hideHeader && <MobileHeader title={title} backFallback={backPath || backFallback} onBack={onBack} />}
  
          {!hideHeader && (
           <header className={cn(
@@ -91,7 +94,7 @@ export const PageShell = memo(function PageShell({
               <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
                 <div className="flex items-center gap-4">
                   {!isMobile && !hideBackButton && (
-                    <DesktopBackButton fallbackPath={backPath || backFallback} />
+                    <DesktopBackButton fallbackPath={backPath || backFallback} onBack={onBack} />
                   )}
                   <div className="flex flex-col">
                     {!isMobile && !hideBreadcrumbs && <GlobalBreadcrumbs className="mb-3 opacity-70" />}
@@ -101,11 +104,6 @@ export const PageShell = memo(function PageShell({
                         mostra um em toda rota que nao e aba; duas setas iguais
                         na mesma tela confundem). */}
                     {isMobile && !hideBreadcrumbs && !hideBackButton && !rotaComVoltarProprio && (
-                      <BackLink className="mb-2 -ml-3 w-fit" />
-                    )}
-                    {/* Celular: a trilha vira um link compacto para o nivel de cima,
-                        acima do titulo. Alvo de toque do BackLink e >= 44px. */}
-                    {isMobile && !hideBreadcrumbs && (
                       <BackLink className="mb-2 -ml-3 w-fit" />
                     )}
                     <div className="flex items-center gap-4">
