@@ -1,8 +1,9 @@
-import { useState, useCallback, useMemo, useRef } from "react";
+import { useState, useCallback, useMemo, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
  import { Coins, Package, Star, Target, ShoppingBag, History, Sparkles, ShoppingCart, LayoutGrid, List, Search, Filter, AlertTriangle } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useUrlState } from "@/hooks/useUrlState";
+import { useToast } from "@/hooks/use-toast";
 
 import { CelebrationEffect } from "@/components/CelebrationEffect";
 import { FlashSalesBanner } from "@/components/FlashSalesBanner";
@@ -64,7 +65,57 @@ export default function Shop() {
   const { data: rewards, isLoading, isError, refetch } = useShopRewards();
   const purchaseMutation = usePurchaseReward();
   const { playEpicCelebrationSound, playLegendaryCelebrationSound } = useSoundEffects();
-  const [selectedReward, setSelectedReward] = useState<ShopReward | null>(null);
+  // Item aberto vive em ?item=<id>: o link colado no Teams abre a recompensa
+  // certa, e Voltar fecha o dialogo em vez de sair da loja.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { toast } = useToast();
+  const itemDaUrl = searchParams.get("item");
+  const [selectedRewardId, setSelectedRewardId] = useState<string | null>(itemDaUrl);
+  const selectedReward = useMemo(
+    () => (selectedRewardId ? rewards?.find((r) => r.id === selectedRewardId) ?? null : null),
+    [rewards, selectedRewardId],
+  );
+
+  const setSelectedReward = useCallback((reward: ShopReward | null, modo: "push" | "replace" = "replace") => {
+    setSelectedRewardId(reward?.id ?? null);
+    setSearchParams(
+      (atuais) => {
+        const proximos = new URLSearchParams(atuais);
+        if (reward) proximos.set("item", reward.id);
+        else proximos.delete("item");
+        return proximos;
+      },
+      { replace: modo === "replace" },
+    );
+  }, [setSearchParams]);
+
+  // Mudancas de URL feitas por fora (Voltar/Avancar, link colado) chegam aqui
+  // na propria renderizacao, sem efeito e sem um quadro com o dialogo errado.
+  const [itemAnterior, setItemAnterior] = useState(itemDaUrl);
+  if (itemDaUrl !== itemAnterior) {
+    setItemAnterior(itemDaUrl);
+    setSelectedRewardId(itemDaUrl);
+  }
+
+  // Id que nao existe (link antigo, recompensa removida): avisa e limpa a URL
+  // em vez de ficar com a loja aberta e nenhum dialogo.
+  useEffect(() => {
+    if (!rewards || !itemDaUrl) return;
+    if (rewards.some((r) => r.id === itemDaUrl)) return;
+    toast({
+      title: "Recompensa não encontrada",
+      description: "O link aponta para um item que não está mais na loja.",
+      variant: "destructive",
+    });
+    setSearchParams(
+      (atuais) => {
+        const proximos = new URLSearchParams(atuais);
+        proximos.delete("item");
+        return proximos;
+      },
+      { replace: true },
+    );
+  }, [rewards, itemDaUrl, setSearchParams, toast]);
   
   // Categoria na URL (?categoria=experience): abrir uma recompensa e voltar
   // nao joga o colaborador de novo no in?cio da loja.
@@ -121,7 +172,7 @@ export default function Shop() {
     // Abre o dialogo com a chave da operacao; repetir o clique reusa a mesma.
     chaveDaCompraRef.current = chaveDoResgate(reward.id, userCoins);
     saldoDaCompraRef.current = userCoins;
-    setSelectedReward(reward);
+    setSelectedReward(reward, "push");
   };
 
   const confirmPurchase = () => {
