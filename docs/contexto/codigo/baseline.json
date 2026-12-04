@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7b13fd07473fa8972282060e1a72aaf4733395b2",
+  "commit": "cf192537b6fb1d0451bd29abb92af6f1f070e883",
   "branch": "main",
-  "data_commit": "2026-12-03T23:57:08-03:00",
+  "data_commit": "2026-12-03T23:57:12-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "cf19253",
+    "data": "2026-12-03",
+    "assunto": "fix(missoes): periodo e dia da missao em data de Sao Paulo (#326)"
+   },
    {
     "sha": "7b13fd0",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "6ecfc06",
     "data": "2026-12-02",
     "assunto": "fix(automacao): registrar scripts/db-tests/rodar.sh no doctor (#304)"
-   },
-   {
-    "sha": "3e23bff",
-    "data": "2026-12-02",
-    "assunto": "fix(dashboard): contador das missoes diarias anda e usa o fuso de Sao Paulo (#301)"
    }
   ],
-  "arquivos_mudados_7d": 276,
+  "arquivos_mudados_7d": 277,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/tests/unit",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "pasta": "docs/agentes/mapa-repo.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 279
+    "commits": 280
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1702,
-  "arquivos_codigo": 1251,
-  "linhas_codigo": 245067,
+  "arquivos_total": 1703,
+  "arquivos_codigo": 1252,
+  "linhas_codigo": 245137,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 327,
   "cron_jobs": 41,
-  "testes": 213,
+  "testes": 214,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 61
@@ -420,7 +420,7 @@
   },
   "src/lib": {
    "arquivos": 114,
-   "linhas": 22686
+   "linhas": 22694
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -432,7 +432,7 @@
   },
   "src/services": {
    "arquivos": 101,
-   "linhas": 23032
+   "linhas": 23040
   },
   "src/stories": {
    "arquivos": 29,
@@ -443,8 +443,8 @@
    "linhas": 27511
   },
   "src/tests": {
-   "arquivos": 20,
-   "linhas": 1621
+   "arquivos": 21,
+   "linhas": 1675
   },
   "src/types": {
    "arquivos": 2,

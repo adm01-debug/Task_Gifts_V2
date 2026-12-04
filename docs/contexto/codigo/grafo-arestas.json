@@ -5778,6 +5778,7 @@
   ],
   "src/services/missionsService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/diaLocal.ts",
    "src/services/loggingService.ts",
    "src/services/profilesService.ts"
   ],

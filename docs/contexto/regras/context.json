@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7b13fd07473fa8972282060e1a72aaf4733395b2",
+  "sha": "cf192537b6fb1d0451bd29abb92af6f1f070e883",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 03:07 UTC",
-  "files_total": 1712,
-  "code_files": 1596,
-  "code_lines": 291811
+  "generated_at": "2026-12-04 03:09 UTC",
+  "files_total": 1713,
+  "code_files": 1597,
+  "code_lines": 291881
  },
  "version": "1.3.2",
- "facts_hash": "c8a7f521586dfa68",
+ "facts_hash": "38da8f9e4c5d2bf9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,7 +201,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 627,
+   ".ts": 628,
    ".tsx": 596,
    ".sql": 339,
    ".mjs": 25,
@@ -55496,7 +55496,7 @@
   {
    "module": "src/lib",
    "files": 114,
-   "lines": 22686,
+   "lines": 22694,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -55828,7 +55828,7 @@
   {
    "module": "src/services",
    "files": 101,
-   "lines": 23032,
+   "lines": 23040,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -56338,8 +56338,8 @@
   },
   {
    "module": "src/tests",
-   "files": 20,
-   "lines": 1621,
+   "files": 21,
+   "lines": 1675,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -56372,6 +56372,7 @@
     "src/tests/unit/kudos.test.ts",
     "src/tests/unit/leagues.test.ts",
     "src/tests/unit/logger.test.ts",
+    "src/tests/unit/missoes.test.ts",
     "src/tests/unit/notifications.test.ts",
     "src/tests/unit/onboarding.test.ts",
     "src/tests/unit/profiles.test.ts",
@@ -87095,11 +87096,7 @@
    },
    {
     "file": "src/lib/diaLocal.ts",
-    "line": "return diaLocal(new Date(quando.getTime() + 24 * 60 * 60 * 1000));"
-   },
-   {
-    "file": "src/lib/diaLocal.ts",
-    "line": "return diaLocal(new Date(quando.getTime() - 24 * 60 * 60 * 1000));"
+    "line": "return FORMATADOR.format(new Date(quando.getTime() + dias * 12 * 60 * 60 * 1000));"
    },
    {
     "file": "src/lib/goalBetCountdown.ts",
@@ -97596,6 +97593,18 @@
    {
     "file": "src/tests/unit/logger.test.ts",
     "name": "should format message with context correctly"
+   },
+   {
+    "file": "src/tests/unit/missoes.test.ts",
+    "name": "missionsService.getUserProgress"
+   },
+   {
+    "file": "src/tests/unit/missoes.test.ts",
+    "name": "ordena por period_start para a linha do periodo atual vencer no Map"
+   },
+   {
+    "file": "src/tests/unit/missoes.test.ts",
+    "name": "nao consulta quando nao ha missoes"
    },
    {
     "file": "src/tests/unit/notifications.test.ts",
@@ -145238,7 +145247,7 @@
   },
   "src/lib/diaLocal.ts": {
    "path": "src/lib/diaLocal.ts",
-   "lines": 45,
+   "lines": 53,
    "exports": [
     "function diaLocal",
     "function diaSeguinte",
@@ -145248,8 +145257,7 @@
    ],
    "doc": "Dia-calendário em America/Sao_Paulo. O app roda num fuso UTC-3 e o banco guarda timestamptz em UTC. Calcular o dia com `new Date().toISOString().split(\"T\")[0]` entrega o dia UTC: das 21h às 24h locais isso já é o dia seguinte, então \"hoje\" fica errado por 3 horas todo dia.",
    "temporal": [
-    "return diaLocal(new Date(quando.getTime() + 24 * 60 * 60 * 1000));",
-    "return diaLocal(new Date(quando.getTime() - 24 * 60 * 60 * 1000));"
+    "return FORMATADOR.format(new Date(quando.getTime() + dias * 12 * 60 * 60 * 1000));"
    ]
   },
   "src/lib/edgeAvailability.ts": {
@@ -155173,7 +155181,7 @@
   },
   "src/services/missionsService.ts": {
    "path": "src/services/missionsService.ts",
-   "lines": 314,
+   "lines": 322,
    "exports": [
     "interface DepartmentMission",
     "interface UserMissionProgress",
@@ -163308,6 +163316,16 @@
     "should format message with context correctly"
    ]
   },
+  "src/tests/unit/missoes.test.ts": {
+   "path": "src/tests/unit/missoes.test.ts",
+   "lines": 54,
+   "is_test": true,
+   "tests": [
+    "missionsService.getUserProgress",
+    "ordena por period_start para a linha do periodo atual vencer no Map",
+    "nao consulta quando nao ha missoes"
+   ]
+  },
   "src/tests/unit/notifications.test.ts": {
    "path": "src/tests/unit/notifications.test.ts",
    "lines": 58,
@@ -168661,10 +168679,21 @@
   }
  },
  "git": {
-  "sha": "7b13fd07473fa8972282060e1a72aaf4733395b2",
+  "sha": "cf192537b6fb1d0451bd29abb92af6f1f070e883",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "cf19253",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(missoes): periodo e dia da missao em data de Sao Paulo (#326)",
+    "files": [
+     "src/lib/diaLocal.ts",
+     "src/services/missionsService.ts",
+     "src/tests/unit/missoes.test.ts"
+    ]
+   },
    {
     "sha": "7b13fd0",
     "date": "2026-12-03",
@@ -169013,17 +169042,6 @@
      "src/pages/Auth.tsx",
      "src/test/redirecionamentoSeguro.test.ts"
     ]
-   },
-   {
-    "sha": "c6a4389",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): validar o vídeo do YouTube antes de montar o iframe (#295)",
-    "files": [
-     "src/components/TeamChallenges.tsx",
-     "src/components/lms/ModuleViewer.tsx",
-     "src/test/youtubeEmbed.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -169042,6 +169060,10 @@
    [
     "src/pages/Shop.tsx",
     3
+   ],
+   [
+    "src/lib/diaLocal.ts",
+    2
    ],
    [
     "src/pages/Profile.tsx",
@@ -169100,11 +169122,7 @@
     2
    ],
    [
-    "src/components/lms/ModuleViewer.tsx",
-    2
-   ],
-   [
-    "src/tests/unit/rotas.test.ts",
+    "src/services/missionsService.ts",
     1
    ]
   ]

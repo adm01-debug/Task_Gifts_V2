@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 213,
+ "total": 214,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 204
+  "unit": 205
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 193
+   "arquivos": 194
   },
   {
    "padrao": "outro",
@@ -1856,6 +1856,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/tests/unit/missoes.test.ts",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [
+    "src/services/missionsService.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/tests/unit/notifications.test.ts",
    "tipo": "unit",
    "linhas": 58,
@@ -2172,7 +2181,7 @@
   "src/services/leaguesService.ts": 2,
   "src/services/loggingService.ts": 2,
   "src/services/mentorshipService.ts": 1,
-  "src/services/missionsService.ts": 1,
+  "src/services/missionsService.ts": 2,
   "src/services/nineBoxService.ts": 1,
   "src/services/notificationsService.ts": 2,
   "src/services/nr1RiskService.ts": 3,

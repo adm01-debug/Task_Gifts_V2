@@ -86,27 +86,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-04 03:10:00 | succeeded | 0.18 | REFRESH MATERIALIZED VIEW |
+| 2026-12-04 03:05:00 | succeeded | 0.12 | REFRESH MATERIALIZED VIEW |
 | 2026-12-04 03:00:00 | succeeded | 0.16 | REFRESH MATERIALIZED VIEW |
-| 2026-12-04 02:55:00 | succeeded | 0.21 | REFRESH MATERIALIZED VIEW |
-| 2026-12-04 02:50:00 | succeeded | 0.11 | REFRESH MATERIALIZED VIEW |
 
 
 ## 13 · auto-lock-prediction-markets
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-04 03:10:00 | succeeded | 0.03 | 1 row |
+| 2026-12-04 03:05:00 | succeeded | 0.02 | 1 row |
 | 2026-12-04 03:00:00 | succeeded | 0.02 | 1 row |
-| 2026-12-04 02:55:00 | succeeded | 0.04 | 1 row |
-| 2026-12-04 02:50:00 | succeeded | 0.02 | 1 row |
 
 
 ## 14 · close-expired-auctions
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-04 03:10:00 | succeeded | 0.05 | 1 row |
+| 2026-12-04 03:05:00 | succeeded | 0.02 | 1 row |
 | 2026-12-04 03:00:00 | succeeded | 0.02 | 1 row |
-| 2026-12-04 02:55:00 | succeeded | 0.03 | 1 row |
-| 2026-12-04 02:50:00 | succeeded | 0.03 | 1 row |
 
 
 ## 15 · push-outbox-health-snapshot
@@ -149,9 +149,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-04 03:10:00 | succeeded | 0.03 | 1 row |
 | 2026-12-03 03:10:00 | succeeded | 0.03 | 1 row |
 | 2026-12-02 03:10:00 | succeeded | 0.02 | 1 row |
-| 2026-12-01 03:10:00 | succeeded | 0.04 | 1 row |
 
 
 ## 20 · auto-promote-webhook-secrets
@@ -233,18 +233,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-04 03:03:00 | succeeded | 0.01 | 1 row |
-| 2026-12-04 03:02:01 | succeeded | 0.09 | 1 row |
-| 2026-12-04 03:01:00 | succeeded | 0.01 | 1 row |
+| 2026-12-04 03:11:00 | succeeded | 0.01 | 1 row |
+| 2026-12-04 03:10:00 | succeeded | 0.03 | 1 row |
+| 2026-12-04 03:09:00 | succeeded | 0.01 | 1 row |
 
 
 ## 31 · burn-rate-monitor-5min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-04 03:10:00 | succeeded | 0.04 | 1 row |
+| 2026-12-04 03:05:00 | succeeded | 0.01 | 1 row |
 | 2026-12-04 03:00:00 | succeeded | 0.03 | 1 row |
-| 2026-12-04 02:55:00 | succeeded | 0.01 | 1 row |
-| 2026-12-04 02:50:00 | succeeded | 0.04 | 1 row |
 
 
 ## 32 · error-budget-monitor-daily
