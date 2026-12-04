@@ -40,6 +40,7 @@ import { useQuizQuestions } from "@/hooks/useQuizQuestions";
 import { usePublishedTrails } from "@/hooks/useTrails";
 import { useFuseSearch, SEARCH_PRESETS } from "@/hooks/useFuseSearch";
  import { PageShell } from "@/components/navigation";
+import { useUrlState } from "@/hooks/useUrlState";
 import { AdminTabsList } from "@/components/admin/AdminTabsList";
 
 interface QuickLinkProps {
@@ -76,9 +77,37 @@ const QuickLink = ({ icon: Icon, title, description, href, badge, color }: Quick
   );
 };
 
+const ABAS_ADMIN = [
+  "overview",
+  "metrics",
+  "users",
+  "departments",
+  "organization",
+  "alerts",
+  "pdi-alerts",
+  "history",
+  "leagues",
+  "goals",
+  "surveys",
+  "feedback",
+  "announcements",
+  "celebrations",
+  "mood",
+  "positions",
+  "penalties",
+  "ninebox",
+  "pdi",
+  "enps",
+  "ip-whitelist",
+  "rbac",
+  "password-reset",
+] as const;
+
 function AdminPanelContent() {
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState("overview");
+  // Aba na URL (?tab=seguranca): o Voltar de uma subpagina volta para a
+  // mesma aba e o link fica compartilhavel com o suporte.
+  const [activeTab, setActiveTab] = useUrlState("tab", "overview", ABAS_ADMIN);
   const [searchQuery, setSearchQuery] = useState("");
   const { data: profiles } = useProfiles();
   const { data: departments } = useDepartments();
