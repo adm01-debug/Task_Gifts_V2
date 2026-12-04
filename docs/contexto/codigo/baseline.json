@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "caeb8e59aa07aca178d78351872f162153a1a00b",
+  "commit": "40c61b93d06772819bee2d04c0917d151d8afc7a",
   "branch": "main",
-  "data_commit": "2026-12-04T07:41:54-03:00",
+  "data_commit": "2026-12-04T07:47:26-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "40c61b9",
+    "data": "2026-12-04",
+    "assunto": "fix(navegacao): navegacao em transicao para a tela antiga nao piscar o fallback (etapa 51) (#369)"
+   },
    {
     "sha": "caeb8e5",
     "data": "2026-12-04",
@@ -126,11 +131,6 @@
     "sha": "34ed76b",
     "data": "2026-12-04",
     "assunto": "feat(navegacao): BackLink unico com destino vindo do manifesto (etapa 23) (#344)"
-   },
-   {
-    "sha": "09b7dea",
-    "data": "2026-12-04",
-    "assunto": "feat(navegacao): manifesto unico de rotas alimenta breadcrumb e Voltar (etapa 22) (#343)"
    }
   ],
   "arquivos_mudados_7d": 381,
@@ -168,12 +168,12 @@
     "mudancas": 20
    },
    {
-    "pasta": "src/components/engagement",
+    "pasta": "src/App.tsx",
     "mudancas": 19
    },
    {
-    "pasta": "src/App.tsx",
-    "mudancas": 18
+    "pasta": "src/components/engagement",
+    "mudancas": 19
    },
    {
     "pasta": "src/components/prediction",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "docs/estado/05-edge-functions.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1764,
   "arquivos_codigo": 1311,
-  "linhas_codigo": 251324,
+  "linhas_codigo": 251329,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 402
+   "linhas": 407
   },
   "src/components": {
    "arquivos": 479,

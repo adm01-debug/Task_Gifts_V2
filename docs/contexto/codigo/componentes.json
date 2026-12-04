@@ -44,7 +44,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 402,
+   "linhas": 407,
    "dominio": null,
    "hooks_locais": [
     "useAuth",

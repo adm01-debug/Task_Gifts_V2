@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `caeb8e59aa07aca178d78351872f162153a1a00b` (2026-12-04T07:41:54-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `40c61b93d06772819bee2d04c0917d151d8afc7a` (2026-12-04T07:47:26-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1764 |
 | arquivos_codigo | 1311 |
-| linhas_codigo | 251324 |
+| linhas_codigo | 251329 |
 | rotas | 89 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -297,7 +297,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12265 nós · 32489 arestas · 919 comunidades · grafo do commit `caeb8e59`
+- 12265 nós · 32489 arestas · 919 comunidades · grafo do commit `40c61b93`
 - comunidades maiores: lucide-react (337), react (285), AdminPanel.tsx (201), sonner (136), skeleton.tsx (134), cn (116), client.ts (113), Mentoria.tsx (109), pushDevices.ts (101), contracts/index.ts (89), DashboardRightColumn.tsx (85), Profile.tsx (85)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), useIsMobile() (src/hooks/use-mobile.tsx), useRBAC() (src/hooks/useRBAC.ts), useDepartments() (src/hooks/useDepartments.ts), useToast() (src/hooks/use-toast.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx), excluded_sql() (scripts/supabase_snapshot/snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -305,7 +305,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/db-audit/consultas.sql (37)
 - docs/agentes/banco.md (20)
-- src/App.tsx (18)
+- src/App.tsx (19)
 - docs/estado/05-edge-functions.md (16)
 - docs/agentes/mapa-repo.md (14)
 - package.json (12)
@@ -387,6 +387,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `40c61b9` fix(navegacao): navegacao em transicao para a tela antiga nao piscar o fallback (etapa 51) (#369)
 - 2026-12-04 `caeb8e5` fix(navegacao): transicao de pagina respeita Voltar/Avancar e reduzir movimento (etapa 50) (#367)
 - 2026-12-04 `fe8a4db` fix(navegacao): item ativo unico, por segmento, no menu lateral e na barra inferior (etapa 49) (#366)
 - 2026-12-04 `023b22d` feat(navegacao): botao Copiar link no cabecalho e item da loja na URL (etapa 47) (#365)
@@ -401,7 +402,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `c3002c0` feat: filtros da Loja, Trilhas e Auditoria na URL (etapa 38) (#356)
 - 2026-12-04 `63a281c` chore: desliga a restauracao nativa de rolagem (etapa 37, ponto 5) (#355)
 - 2026-12-04 `4b22ee7` fix: gesto de borda nao volta quando a tela e a primeira da sessao (etapa 36) (#354)
-- 2026-12-04 `83eb39f` feat(navegacao): regra unica de historico no menu e na lateral (etapa 35) (#353)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

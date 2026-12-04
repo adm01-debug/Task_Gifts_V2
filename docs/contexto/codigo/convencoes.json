@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(navegacao): navegacao em transicao para a tela antiga nao piscar o fallback (etapa 51) (#369)",
    "fix(navegacao): transicao de pagina respeita Voltar/Avancar e reduzir movimento (etapa 50) (#367)",
    "fix(navegacao): item ativo unico, por segmento, no menu lateral e na barra inferior (etapa 49) (#366)",
    "feat(navegacao): botao Copiar link no cabecalho e item da loja na URL (etapa 47) (#365)",
-   "fix(navegacao): 404 e acesso negado com caminho de recuperacao (etapa 46) (#364)",
-   "feat(busca): resultado leva ao usuario e a quest escolhidos (#363)"
+   "fix(navegacao): 404 e acesso negado com caminho de recuperacao (etapa 46) (#364)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
