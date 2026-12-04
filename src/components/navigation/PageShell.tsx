@@ -6,7 +6,6 @@ import { CopiarLink } from "./CopiarLink";
 import { DesktopBackButton } from "./DesktopBackButton";
 import { BackLink } from "./BackLink";
 import { MobileHeader } from "../MobileHeader";
-import { TopLoadingBar } from "./TopLoadingBar";
 import { cn } from "@/lib/utils";
 import { mainNavItems } from "../mobile/MobileBottomNav";
  import { PullToRefresh } from "../mobile/PullToRefresh";
@@ -80,7 +79,6 @@ export const PageShell = memo(function PageShell({
  
    const content = (
      <div className={cn("min-h-screen", className)}>
-       <TopLoadingBar />
        
        {isMobile && !hideHeader && <MobileHeader title={title} backFallback={backPath || backFallback} onBack={onBack} />}
  
