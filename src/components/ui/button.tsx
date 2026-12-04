@@ -59,7 +59,9 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const { playSound } = useSoundFeedback();
     
     if (asChild) {
-      return <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />;
+      // Slot repassa as props ao filho unico; sem `children` aqui o conteudo do
+      // link (ex.: <Button asChild><Link>Ir para o Dashboard</Link></Button>) sumia.
+      return <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props}>{children}</Comp>;
     }
     
     const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
