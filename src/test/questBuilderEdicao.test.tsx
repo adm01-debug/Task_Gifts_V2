@@ -139,4 +139,43 @@ describe("QuestBuilder em modo edicao", () => {
     expect(mutateUpdate).not.toHaveBeenCalled();
     expect(mutateCreate.mock.calls[0][0].quest.created_by).toBe("gestor-1");
   });
+
+  it("publicar navega para /manager com replace e nao deixa publicar de novo", async () => {
+    mutateCreate.mockResolvedValue({ id: "nova-1" });
+    montar("/quest-builder");
+
+    expect(await screen.findByText("Monte uma trilha de aprendizado para sua equipe")).toBeInTheDocument();
+    fireEvent.change(campo(/T\u00edtulo da Quest/), { target: { value: "Nova" } });
+    fireEvent.change(screen.getByLabelText(/Descri\u00e7\u00e3o/) as HTMLTextAreaElement, { target: { value: "Descri\u00e7\u00e3o nova" } });
+
+    const publicar = screen.getByRole("button", { name: /Publicar Quest/i });
+    fireEvent.click(publicar);
+    await waitFor(() => expect(mutateCreate).toHaveBeenCalledTimes(1));
+
+    // Antes o finally reabilitava durante o toast de 1,5 s e o segundo clique criava outra quest.
+    await waitFor(() => expect(publicar).toBeDisabled());
+    fireEvent.click(publicar);
+    expect(mutateCreate).toHaveBeenCalledTimes(1);
+
+    await waitFor(() => expect(navigate).toHaveBeenCalledWith("/manager", { replace: true }), { timeout: 4000 });
+  });
+
+  it("sair da tela durante o toast nao dispara a navegacao atrasada", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      mutateCreate.mockResolvedValue({ id: "nova-1" });
+      const { unmount } = montar("/quest-builder");
+      expect(await screen.findByText("Monte uma trilha de aprendizado para sua equipe")).toBeInTheDocument();
+      fireEvent.change(campo(/T\u00edtulo da Quest/), { target: { value: "Nova" } });
+      fireEvent.change(screen.getByLabelText(/Descri\u00e7\u00e3o/) as HTMLTextAreaElement, { target: { value: "Descri\u00e7\u00e3o nova" } });
+      fireEvent.click(screen.getByRole("button", { name: /Publicar Quest/i }));
+      await waitFor(() => expect(mutateCreate).toHaveBeenCalledTimes(1));
+
+      unmount();
+      vi.advanceTimersByTime(3000);
+      expect(navigate).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
