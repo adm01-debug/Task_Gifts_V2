@@ -3764,14 +3764,14 @@
     "MobilePageLayout"
    ],
    "export_default": "MobilePageLayout",
-   "linhas": 200,
+   "linhas": 198,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useHapticFeedback",
     "useIsMobile",
     "useScrollHeader",
-    "useSwipeBack",
-    "useViewTransition"
+    "useSmartBack",
+    "useSwipeBack"
    ],
    "tabelas": [],
    "edges": [],

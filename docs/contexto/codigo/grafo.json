@@ -223,6 +223,7 @@
   "src/components/weekly/WeeklyMetricCards.tsx",
   "src/constants/texts.ts",
   "src/hooks/useReducedMotion.ts",
+  "src/hooks/useViewTransition.ts",
   "src/lib/auctionEngine.ts",
   "src/lib/bossAlerts.ts",
   "src/lib/bossAutoHooks.ts",

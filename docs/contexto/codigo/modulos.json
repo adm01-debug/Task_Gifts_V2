@@ -2962,7 +2962,7 @@
    "modulo": "components/mobile",
    "arquivos": 15,
    "testes": 0,
-   "linhas": 1827,
+   "linhas": 1825,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2977,8 +2977,9 @@
     "useNetworkStatus",
     "useScrollDirection",
     "useScrollHeader",
-    "useSwipeBack",
-    "useViewTransition"
+    "useScrollRestoration",
+    "useSmartBack",
+    "useSwipeBack"
    ],
    "hooks_definidos": [
     "useSwipeBack",
@@ -5242,7 +5243,7 @@
    "modulo": "hooks",
    "arquivos": 132,
    "testes": 0,
-   "linhas": 15205,
+   "linhas": 15200,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7624,7 +7625,6 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
-    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -9015,7 +9015,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 183,
+   "testes": 184,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

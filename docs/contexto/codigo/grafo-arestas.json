@@ -2303,9 +2303,9 @@
    "src/components/mobile/PullToRefresh.tsx",
    "src/hooks/use-mobile.tsx",
    "src/hooks/useHaptics.ts",
+   "src/hooks/useNavigationHelpers.ts",
    "src/hooks/useScrollHeader.ts",
    "src/hooks/useSwipeBack.ts",
-   "src/hooks/useViewTransition.ts",
    "src/lib/utils.ts"
   ],
   "src/components/mobile/MobileSkeleton.tsx": [

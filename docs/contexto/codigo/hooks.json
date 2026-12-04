@@ -2659,7 +2659,7 @@
     "useScrollRestoration",
     "useSmartBack"
    ],
-   "linhas": 65,
+   "linhas": 60,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2668,13 +2668,13 @@
     "useCallback",
     "useEffect",
     "useLocation",
-    "useNavigate",
-    "useRef"
+    "useNavigate"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_arquivos": [
     "src/App.tsx",
+    "src/components/mobile/MobilePageLayout.tsx",
     "src/components/navigation/DesktopBackButton.tsx",
     "src/components/navigation/MobileBackButton.tsx",
     "src/components/navigation/PageShell.tsx",
@@ -4304,10 +4304,8 @@
     "useNavigate"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/components/mobile/MobilePageLayout.tsx"
-   ],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
    "coberto_por_testes": 0
   },
   {

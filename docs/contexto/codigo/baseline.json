@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "76fce34fc67bd1ed55365b51eaaab031950f80ce",
+  "commit": "8aa7a15a6ff59fb1b6aed3d8fc03e29263f61989",
   "branch": "main",
-  "data_commit": "2026-12-04T02:10:26-03:00",
+  "data_commit": "2026-12-04T02:24:50-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8aa7a15",
+    "data": "2026-12-04",
+    "assunto": "fix(navegacao): Voltar das telas mobile respeita a origem (etapa 16) (#337)"
+   },
    {
     "sha": "76fce34",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "51f4717",
     "data": "2026-12-03",
     "assunto": "fix(ponto): pontualidade, fuso e streak decididos no servidor (#312)"
-   },
-   {
-    "sha": "000018f",
-    "data": "2026-12-03",
-    "assunto": "fix(a11y): contraste AA no tema escuro e token de link legível (#311)"
    }
   ],
-  "arquivos_mudados_7d": 315,
+  "arquivos_mudados_7d": 316,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "pasta": "docs/agentes/banco.md",
@@ -218,12 +218,12 @@
     "mudancas": 16
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "src/App.tsx",
     "mudancas": 14
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 14
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 13
    },
    {
     "arquivo": "AGENTS.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1718,
-  "arquivos_codigo": 1266,
-  "linhas_codigo": 246581,
+  "arquivos_total": 1719,
+  "arquivos_codigo": 1267,
+  "linhas_codigo": 246640,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 226,
+  "testes": 227,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 61
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 474,
-   "linhas": 81821
+   "linhas": 81819
   },
   "src/constants": {
    "arquivos": 1,
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 132,
-   "linhas": 15205
+   "linhas": 15200
   },
   "src/i18n": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 183,
-   "linhas": 28402
+   "arquivos": 184,
+   "linhas": 28468
   },
   "src/tests": {
    "arquivos": 21,
@@ -582,7 +582,7 @@
   }
  ],
  "qualidade": {
-  "any": 87,
+  "any": 86,
   "console_log": 84,
   "ts_ignore": 0,
   "eslint_disable": 0,

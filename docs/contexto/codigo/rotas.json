@@ -543,7 +543,6 @@
     "useMemo",
     "useNavigate",
     "useParentRoute",
-    "useRef",
     "useScrollRestoration",
     "useSmartBack",
     "useSoundFeedback"
@@ -3290,8 +3289,7 @@
     "useUpdateQuest",
     "useUpdateQuestProgress",
     "useUpdateTrail",
-    "useUserEnrollments",
-    "useViewTransition"
+    "useUserEnrollments"
    ],
    "hooks_locais": [
     "useAICoach",
@@ -3379,8 +3377,7 @@
     "useUpdateQuest",
     "useUpdateQuestProgress",
     "useUpdateTrail",
-    "useUserEnrollments",
-    "useViewTransition"
+    "useUserEnrollments"
    ],
    "tabelas": [
     "achievements",
@@ -3441,7 +3438,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 109
+   "arquivos_puxados": 108
   },
   {
    "protegida": true,
@@ -4839,8 +4836,7 @@
     "useUpdateQuest",
     "useUpdateQuestProgress",
     "useUpdateTrail",
-    "useUserEnrollments",
-    "useViewTransition"
+    "useUserEnrollments"
    ],
    "hooks_locais": [
     "useAICoach",
@@ -4926,8 +4922,7 @@
     "useUpdateQuest",
     "useUpdateQuestProgress",
     "useUpdateTrail",
-    "useUserEnrollments",
-    "useViewTransition"
+    "useUserEnrollments"
    ],
    "tabelas": [
     "achievements",
@@ -4991,7 +4986,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 108
+   "arquivos_puxados": 107
   },
   {
    "protegida": true,
@@ -5395,8 +5390,7 @@
     "useUpdateQuest",
     "useUpdateQuestProgress",
     "useUpdateTrail",
-    "useUserEnrollments",
-    "useViewTransition"
+    "useUserEnrollments"
    ],
    "hooks_locais": [
     "useAICoach",
@@ -5497,8 +5491,7 @@
     "useUpdateQuest",
     "useUpdateQuestProgress",
     "useUpdateTrail",
-    "useUserEnrollments",
-    "useViewTransition"
+    "useUserEnrollments"
    ],
    "tabelas": [
     "achievements",
@@ -5572,7 +5565,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 110
+   "arquivos_puxados": 109
   },
   {
    "protegida": true,
@@ -5702,8 +5695,7 @@
     "useUpdateQuest",
     "useUpdateQuestProgress",
     "useUpdateTrail",
-    "useUserEnrollments",
-    "useViewTransition"
+    "useUserEnrollments"
    ],
    "hooks_locais": [
     "useAICoach",
@@ -5804,8 +5796,7 @@
     "useUpdateQuest",
     "useUpdateQuestProgress",
     "useUpdateTrail",
-    "useUserEnrollments",
-    "useViewTransition"
+    "useUserEnrollments"
    ],
    "tabelas": [
     "achievements",
@@ -5879,7 +5870,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 115
   },
   {
    "protegida": true,
@@ -6525,8 +6516,7 @@
     "useUpdateQuest",
     "useUpdateQuestProgress",
     "useUpdateTrail",
-    "useUserEnrollments",
-    "useViewTransition"
+    "useUserEnrollments"
    ],
    "hooks_locais": [
     "useAICoach",
@@ -6615,8 +6605,7 @@
     "useUpdateQuest",
     "useUpdateQuestProgress",
     "useUpdateTrail",
-    "useUserEnrollments",
-    "useViewTransition"
+    "useUserEnrollments"
    ],
    "tabelas": [
     "achievements",
@@ -6696,7 +6685,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 106
+   "arquivos_puxados": 105
   },
   {
    "protegida": true,
@@ -6818,8 +6807,7 @@
     "useUpdateQuest",
     "useUpdateQuestProgress",
     "useUpdateTrail",
-    "useUserEnrollments",
-    "useViewTransition"
+    "useUserEnrollments"
    ],
    "hooks_locais": [
     "useAICoach",
@@ -6912,8 +6900,7 @@
     "useUpdateQuest",
     "useUpdateQuestProgress",
     "useUpdateTrail",
-    "useUserEnrollments",
-    "useViewTransition"
+    "useUserEnrollments"
    ],
    "tabelas": [
     "achievements",
@@ -6988,7 +6975,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 115
   },
   {
    "protegida": true,
@@ -7102,8 +7089,7 @@
     "useUpdateQuest",
     "useUpdateQuestProgress",
     "useUpdateTrail",
-    "useUserEnrollments",
-    "useViewTransition"
+    "useUserEnrollments"
    ],
    "hooks_locais": [
     "useAICoach",
@@ -7188,8 +7174,7 @@
     "useUpdateQuest",
     "useUpdateQuestProgress",
     "useUpdateTrail",
-    "useUserEnrollments",
-    "useViewTransition"
+    "useUserEnrollments"
    ],
    "tabelas": [
     "achievements",
@@ -7263,7 +7248,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 107
+   "arquivos_puxados": 106
   },
   {
    "protegida": true,
@@ -7384,8 +7369,7 @@
     "useUpdateQuest",
     "useUpdateQuestProgress",
     "useUpdateTrail",
-    "useUserEnrollments",
-    "useViewTransition"
+    "useUserEnrollments"
    ],
    "hooks_locais": [
     "useAICoach",
@@ -7477,8 +7461,7 @@
     "useUpdateQuest",
     "useUpdateQuestProgress",
     "useUpdateTrail",
-    "useUserEnrollments",
-    "useViewTransition"
+    "useUserEnrollments"
    ],
    "tabelas": [
     "achievements",
@@ -7545,7 +7528,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 106
+   "arquivos_puxados": 105
   },
   {
    "protegida": true,
@@ -7674,7 +7657,6 @@
     "useUpdateTrail",
     "useUserAchievements",
     "useUserEnrollments",
-    "useViewTransition",
     "useXpHistory"
    ],
    "hooks_locais": [
@@ -7771,8 +7753,7 @@
     "useUpdateQuestProgress",
     "useUpdateTrail",
     "useUserAchievements",
-    "useUserEnrollments",
-    "useViewTransition"
+    "useUserEnrollments"
    ],
    "tabelas": [
     "achievements",
@@ -7836,7 +7817,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 119
+   "arquivos_puxados": 118
   },
   {
    "protegida": true,
@@ -8447,8 +8428,7 @@
     "useUpdateQuestProgress",
     "useUpdateTrail",
     "useUserEnrollments",
-    "useUserFeed",
-    "useViewTransition"
+    "useUserFeed"
    ],
    "hooks_locais": [
     "useAICoach",
@@ -8531,8 +8511,7 @@
     "useUpdateQuestProgress",
     "useUpdateTrail",
     "useUserEnrollments",
-    "useUserFeed",
-    "useViewTransition"
+    "useUserFeed"
    ],
    "tabelas": [
     "achievements",
@@ -8591,7 +8570,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 89
+   "arquivos_puxados": 88
   },
   {
    "protegida": true,
@@ -12963,8 +12942,7 @@
     "useUpdateQuest",
     "useUpdateQuestProgress",
     "useUpdateTrail",
-    "useUserEnrollments",
-    "useViewTransition"
+    "useUserEnrollments"
    ],
    "hooks_locais": [
     "useAICoach",
@@ -13053,8 +13031,7 @@
     "useUpdateQuest",
     "useUpdateQuestProgress",
     "useUpdateTrail",
-    "useUserEnrollments",
-    "useViewTransition"
+    "useUserEnrollments"
    ],
    "tabelas": [
     "achievements",
@@ -13131,7 +13108,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 105
+   "arquivos_puxados": 104
   },
   {
    "protegida": true,
@@ -13254,8 +13231,7 @@
     "useUpdateQuestProgress",
     "useUpdateTrail",
     "useUserEnrollments",
-    "useUserStreak",
-    "useViewTransition"
+    "useUserStreak"
    ],
    "hooks_locais": [
     "useAICoach",
@@ -13349,8 +13325,7 @@
     "useUpdateQuestProgress",
     "useUpdateTrail",
     "useUserEnrollments",
-    "useUserStreak",
-    "useViewTransition"
+    "useUserStreak"
    ],
    "tabelas": [
     "achievements",
@@ -13411,7 +13386,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 106
+   "arquivos_puxados": 105
   },
   {
    "protegida": true,
@@ -14153,7 +14128,6 @@
     "useUserCertifications",
     "useUserEnrollments",
     "useUserRank",
-    "useViewTransition",
     "useWebAuthn"
    ],
    "hooks_locais": [
@@ -14305,7 +14279,6 @@
     "useUserCertifications",
     "useUserEnrollments",
     "useUserRank",
-    "useViewTransition",
     "useWebAuthn"
    ],
    "tabelas": [
@@ -14400,7 +14373,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 156
+   "arquivos_puxados": 155
   },
   {
    "protegida": true,
@@ -14778,8 +14751,7 @@
     "useUpdateQuizQuestion",
     "useUpdateTrail",
     "useUserEnrollments",
-    "useUserTodayScores",
-    "useViewTransition"
+    "useUserTodayScores"
    ],
    "hooks_locais": [
     "useAICoach",
@@ -14879,8 +14851,7 @@
     "useUpdateQuizQuestion",
     "useUpdateTrail",
     "useUserEnrollments",
-    "useUserTodayScores",
-    "useViewTransition"
+    "useUserTodayScores"
    ],
    "tabelas": [
     "achievements",
@@ -14948,7 +14919,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 109
+   "arquivos_puxados": 108
   },
   {
    "protegida": true,
@@ -17573,8 +17544,7 @@
     "useUpdateQuest",
     "useUpdateQuestProgress",
     "useUpdateTrail",
-    "useUserEnrollments",
-    "useViewTransition"
+    "useUserEnrollments"
    ],
    "hooks_locais": [
     "useAICoach",
@@ -17662,8 +17632,7 @@
     "useUpdateQuest",
     "useUpdateQuestProgress",
     "useUpdateTrail",
-    "useUserEnrollments",
-    "useViewTransition"
+    "useUserEnrollments"
    ],
    "tabelas": [
     "achievements",
@@ -17722,7 +17691,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 110
+   "arquivos_puxados": 109
   },
   {
    "protegida": true,
