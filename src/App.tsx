@@ -1,5 +1,5 @@
 import { TopLoadingBar } from "@/components/navigation/TopLoadingBar";
-import { BrowserRouter, Routes, Route, useLocation, useNavigate, Navigate } from "react-router-dom";
+import { Routes, Route, useLocation, useNavigate, Navigate, createBrowserRouter, RouterProvider } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import { PageTransition } from "@/components/navigation/PageTransition";
 import { OnboardingTourProvider } from "@/contexts/OnboardingTourContext";
@@ -330,44 +330,64 @@ const AnimatedRoutes = () => {
   );
 };
 
+function Rotas() {
+  const location = useLocation();
+  return (
+    <GlobalErrorBoundary>
+      <OnboardingTourProvider>
+        <ScrollRestorationProvider>
+          {/* O Suspense envolvia tambem a cromia global. Como todo <Route>
+              aponta para um lazy(), a primeira visita a qualquer rota
+              suspendia a arvore inteira e o fallback desmontava a barra
+              inferior do mobile, o indicador de offline, os skip links, a
+              paleta de comandos e a propria TopLoadingBar - que existe para
+              mostrar progresso justamente durante esse carregamento e nunca
+              aparecia. Nenhum desses componentes e lazy (sao imports
+              estaticos), entao so AnimatedRoutes pode suspender: fechar o
+              Suspense em volta dele mantem o comportamento das paginas e
+              para de piscar a interface a cada rota nova. */}
+          {/* Guarda de formulario com alteracoes nao salvas: Voltar, swipe,
+              link da sidebar e Voltar do navegador. */}
+          <NavigationGuardProvider>
+          <BreadcrumbLabelProvider>
+          <TopLoadingBar />
+          <OfflineIndicator />
+          <SkipLinks />
+          <KeyboardShortcutsHelp />
+          <CommandPalette />
+          <FloatingCommandHint />
+          <TourSpotlight />
+          <TourLauncher />
+          <MobileGlobalComponents />
+          <Suspense fallback={<PageLoader />}>
+            <AnimatedRoutes />
+          </Suspense>
+          </BreadcrumbLabelProvider>
+          </NavigationGuardProvider>
+        </ScrollRestorationProvider>
+      </OnboardingTourProvider>
+    </GlobalErrorBoundary>
+  );
+}
+
+/**
+ * O app inteiro vive sob um data router: o `useBlocker` da guarda de
+ * formulario (alteracoes nao salvas) so existe dentro de uma rota do router,
+ * e no BrowserRouter declarativo ele lanca. As rotas do app continuam num
+ * <Routes> proprio, montado na rota "*" unica.
+ */
+const roteadorApp = createBrowserRouter([{ path: "*", element: <RootLayout /> }]);
+
+function RootLayout() {
+  const location = useLocation();
+  return <Rotas key={location.key} />;
+}
+
+// Providers fora do data router: nenhum deles navega, e assim a arvore nao
+// remonta quando o estado do router muda.
 const App = () => (
   <Providers>
-    <BrowserRouter
-    >
-      <GlobalErrorBoundary>
-        <OnboardingTourProvider>
-          <ScrollRestorationProvider>
-            {/* O Suspense envolvia tambem a cromia global. Como todo <Route>
-                aponta para um lazy(), a primeira visita a qualquer rota
-                suspendia a arvore inteira e o fallback desmontava a barra
-                inferior do mobile, o indicador de offline, os skip links, a
-                paleta de comandos e a propria TopLoadingBar - que existe para
-                mostrar progresso justamente durante esse carregamento e nunca
-                aparecia. Nenhum desses componentes e lazy (sao imports
-                estaticos), entao so AnimatedRoutes pode suspender: fechar o
-                Suspense em volta dele mantem o comportamento das paginas e
-                para de piscar a interface a cada rota nova. */}
-            {/* Guarda de formulario com alteracoes nao salvas (Voltar/swipe). */}
-            <NavigationGuardProvider>
-            <BreadcrumbLabelProvider>
-            <TopLoadingBar />
-            <OfflineIndicator />
-            <SkipLinks />
-            <KeyboardShortcutsHelp />
-            <CommandPalette />
-            <FloatingCommandHint />
-            <TourSpotlight />
-            <TourLauncher />
-            <MobileGlobalComponents />
-            <Suspense fallback={<PageLoader />}>
-              <AnimatedRoutes />
-            </Suspense>
-            </BreadcrumbLabelProvider>
-            </NavigationGuardProvider>
-          </ScrollRestorationProvider>
-        </OnboardingTourProvider>
-      </GlobalErrorBoundary>
-    </BrowserRouter>
+    <RouterProvider router={roteadorApp} />
   </Providers>
 );
 
