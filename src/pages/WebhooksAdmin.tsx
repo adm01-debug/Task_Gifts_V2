@@ -64,9 +64,6 @@ export default function WebhooksAdmin() {
   const [onlyRotating, setOnlyRotating] = useState(false);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [bulkOpen, setBulkOpen] = useState(false);
-  useEffect(() => {
-    document.title = "Observabilidade de Webhooks — Últimas 24h";
-  }, []);
 
   const { data, isLoading, error } = useQuery<WebhookStat[]>({
     queryKey: ["webhook-delivery-stats-24h"],

@@ -53,9 +53,6 @@ function rankMedal(position: number | null): string | null {
 export default function CampaignHistory() {
   const { user } = useAuth();
 
-  useEffect(() => {
-    document.title = "Histórico de Campanhas | Gamificação";
-  }, []);
 
   const { data, isLoading, error } = useQuery({
     queryKey: ["campaign-history", user?.id],
