@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 18781,
+   "linhas": 18784,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3035,7 +3035,7 @@
    "modulo": "components/navigation",
    "arquivos": 9,
    "testes": 0,
-   "linhas": 714,
+   "linhas": 720,
    "itens_menu": [],
    "telas": [
     "/auth"
@@ -5214,7 +5214,7 @@
    "modulo": "contexts",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 635,
+   "linhas": 705,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5279,7 +5279,7 @@
    "modulo": "hooks",
    "arquivos": 133,
    "testes": 0,
-   "linhas": 15352,
+   "linhas": 15360,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7016,7 +7016,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25515,
+   "linhas": 25651,
    "itens_menu": [
     "Admin Loja",
     "Admin Quiz",
@@ -9063,7 +9063,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 199,
+   "testes": 203,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

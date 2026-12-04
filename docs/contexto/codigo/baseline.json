@@ -2,11 +2,36 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "83eb39f76229f5a680b80696d420b3c95f633267",
+  "commit": "9801a1dccd63a6170acbb39bd6a2098e383342ef",
   "branch": "main",
-  "data_commit": "2026-12-04T06:20:14-03:00",
+  "data_commit": "2026-12-04T06:20:52-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "9801a1d",
+    "data": "2026-12-04",
+    "assunto": "feat: confirmar ao sair de formulario tambem por link e Voltar do navegador (#358)"
+   },
+   {
+    "sha": "70ee057",
+    "data": "2026-12-04",
+    "assunto": "feat: Voltar fecha o modulo aberto antes de sair da trilha (etapa 39) (#357)"
+   },
+   {
+    "sha": "c3002c0",
+    "data": "2026-12-04",
+    "assunto": "feat: filtros da Loja, Trilhas e Auditoria na URL (etapa 38) (#356)"
+   },
+   {
+    "sha": "63a281c",
+    "data": "2026-12-04",
+    "assunto": "chore: desliga a restauracao nativa de rolagem (etapa 37, ponto 5) (#355)"
+   },
+   {
+    "sha": "4b22ee7",
+    "data": "2026-12-04",
+    "assunto": "fix: gesto de borda nao volta quando a tela e a primeira da sessao (etapa 36) (#354)"
+   },
    {
     "sha": "83eb39f",
     "data": "2026-12-04",
@@ -106,34 +131,9 @@
     "sha": "3223fcb",
     "data": "2026-12-04",
     "assunto": "fix(navegacao): Voltar do cabecalho mobile respeita o destino da pagina (etapa 12) (#333)"
-   },
-   {
-    "sha": "6ee5cb8",
-    "data": "2026-12-04",
-    "assunto": "feat(navegacao): botao Voltar nomeia o destino hierarquico (etapa 11) (#332)"
-   },
-   {
-    "sha": "9f85f7b",
-    "data": "2026-12-04",
-    "assunto": "fix(navegacao): gesto de voltar ignorado com overlay aberto ou rolagem lateral (etapa 10) (#331)"
-   },
-   {
-    "sha": "7289a99",
-    "data": "2026-12-04",
-    "assunto": "fix(loja): insert/update de promocao tipados com as colunas reais da tabela (#334)"
-   },
-   {
-    "sha": "f43d934",
-    "data": "2026-12-04",
-    "assunto": "fix(quests): Editar Quest atualiza a quest existente em vez de duplicar (etapa 8) (#329)"
-   },
-   {
-    "sha": "c8e0ce7",
-    "data": "2026-12-04",
-    "assunto": "feat(ux): cabecalho compacto no celular e motivo do bloqueio legivel no card (etapas 6 e 7) (#328)"
    }
   ],
-  "arquivos_mudados_7d": 359,
+  "arquivos_mudados_7d": 366,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 56
+    "mudancas": 55
    },
    {
     "pasta": "scripts/db-audit/consultas.sql",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 26
+    "mudancas": 29
    },
    {
     "pasta": "src/components/mobile",
@@ -180,11 +180,11 @@
     "mudancas": 18
    },
    {
-    "pasta": "docs/estado/05-edge-functions.md",
-    "mudancas": 16
+    "pasta": "src/App.tsx",
+    "mudancas": 17
    },
    {
-    "pasta": "src/App.tsx",
+    "pasta": "docs/estado/05-edge-functions.md",
     "mudancas": 16
    },
    {
@@ -206,11 +206,11 @@
     "mudancas": 20
    },
    {
-    "arquivo": "docs/estado/05-edge-functions.md",
-    "mudancas": 16
+    "arquivo": "src/App.tsx",
+    "mudancas": 17
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "docs/estado/05-edge-functions.md",
     "mudancas": 16
    },
    {
@@ -230,10 +230,6 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/pages/Profile.tsx",
-    "mudancas": 12
-   },
-   {
     "arquivo": "bun.lock",
     "mudancas": 11
    },
@@ -242,12 +238,20 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/pages/Profile.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/services/shopService.ts",
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "src/pages/Shop.tsx",
     "mudancas": 10
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 9
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
@@ -255,10 +259,6 @@
    },
    {
     "arquivo": "scripts/supabase_snapshot/snapshot.py",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/Shop.tsx",
     "mudancas": 9
    },
    {
@@ -278,6 +278,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/components/navigation/PageShell.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "supabase/config.toml",
     "mudancas": 8
    },
@@ -292,20 +296,16 @@
    {
     "arquivo": "scripts/db-audit/apply-migrations.mjs",
     "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 290
+    "commits": 293
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 9
+    "commits": 6
    },
    {
     "autor": "diag",
@@ -314,10 +314,10 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1742,
-  "arquivos_codigo": 1289,
-  "linhas_codigo": 248822,
-  "rotas": 88,
+  "arquivos_total": 1746,
+  "arquivos_codigo": 1293,
+  "linhas_codigo": 249486,
+  "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 65,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 242,
+  "testes": 246,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 62
@@ -392,11 +392,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 375
+   "linhas": 394
   },
   "src/components": {
    "arquivos": 477,
-   "linhas": 81974
+   "linhas": 81983
   },
   "src/constants": {
    "arquivos": 1,
@@ -404,11 +404,11 @@
   },
   "src/contexts": {
    "arquivos": 6,
-   "linhas": 635
+   "linhas": 705
   },
   "src/hooks": {
    "arquivos": 133,
-   "linhas": 15352
+   "linhas": 15360
   },
   "src/i18n": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25515
+   "linhas": 25651
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 199,
-   "linhas": 29846
+   "arquivos": 203,
+   "linhas": 30268
   },
   "src/tests": {
    "arquivos": 21,
@@ -558,7 +558,7 @@
   },
   {
    "arquivo": "src/pages/TrailDetail.tsx",
-   "linhas": 610
+   "linhas": 618
   },
   {
    "arquivo": "src/components/admin/DemographicAttributesManager.tsx",
@@ -604,7 +604,9 @@
   }
  ],
  "alertas": {
-  "rotas_sem_arquivo": [],
+  "rotas_sem_arquivo": [
+   "/*"
+  ],
   "componentes_ambiguos": [],
   "menu_sem_destino": [
    "Ações Rápidas -> quick-actions",

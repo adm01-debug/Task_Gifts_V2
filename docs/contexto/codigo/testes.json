@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 242,
+ "total": 246,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 233
+  "unit": 237
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 222
+   "arquivos": 226
   },
   {
    "padrao": "outro",
@@ -215,8 +215,9 @@
   {
    "arquivo": "src/test/backLinkCelular.test.tsx",
    "tipo": "unit",
-   "linhas": 64,
+   "linhas": 78,
    "testa": [
+    "src/components/mobile/MobileBottomNav.tsx",
     "src/components/navigation/PageShell.tsx",
     "src/contexts/BreadcrumbLabelContext.tsx"
    ],
@@ -745,6 +746,15 @@
    "casos": 10
   },
   {
+   "arquivo": "src/test/filtrosNaUrl.test.tsx",
+   "tipo": "unit",
+   "linhas": 50,
+   "testa": [
+    "src/hooks/useUrlState.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/test/goalBetCountdown.test.ts",
    "tipo": "unit",
    "linhas": 77,
@@ -1145,6 +1155,15 @@
    "casos": 10
   },
   {
+   "arquivo": "src/test/navigationGuardRouter.test.tsx",
+   "tipo": "unit",
+   "linhas": 137,
+   "testa": [
+    "src/contexts/NavigationGuardContext.tsx"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/test/notFoundVoltaSegura.test.tsx",
    "tipo": "unit",
    "linhas": 58,
@@ -1460,13 +1479,13 @@
   {
    "arquivo": "src/test/questBuilderDescarte.test.tsx",
    "tipo": "unit",
-   "linhas": 100,
+   "linhas": 152,
    "testa": [
     "src/components/accessibility/AccessibilityProvider.tsx",
     "src/contexts/NavigationGuardContext.tsx",
     "src/pages/QuestBuilder.tsx"
    ],
-   "casos": 4
+   "casos": 6
   },
   {
    "arquivo": "src/test/questBuilderEdicao.test.tsx",
@@ -1697,6 +1716,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/test/swipeNavigationSemHistorico.test.tsx",
+   "tipo": "unit",
+   "linhas": 63,
+   "testa": [
+    "src/hooks/useSwipeNavigation.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/test/telemetry.test.tsx",
    "tipo": "unit",
    "linhas": 595,
@@ -1726,11 +1754,11 @@
   {
    "arquivo": "src/test/trailModuloNaUrl.test.tsx",
    "tipo": "unit",
-   "linhas": 132,
+   "linhas": 143,
    "testa": [
     "src/pages/TrailDetail.tsx"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/test/transicaoPagina.test.tsx",
@@ -1976,6 +2004,16 @@
     "src/pages/WebhookSubscriptionNew.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/test/webhookNovaAssinaturaDescarte.test.tsx",
+   "tipo": "unit",
+   "linhas": 95,
+   "testa": [
+    "src/contexts/NavigationGuardContext.tsx",
+    "src/pages/WebhookSubscriptionNew.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/test/xpBalancing.test.ts",
@@ -2290,7 +2328,7 @@
   "src/components/feedback/FeedbackSummaryCard.tsx": 1,
   "src/components/lms/ModuleViewer.tsx": 2,
   "src/components/manager/ManagerComponents.tsx": 1,
-  "src/components/mobile/MobileBottomNav.tsx": 1,
+  "src/components/mobile/MobileBottomNav.tsx": 2,
   "src/components/mobile/MobilePageLayout.tsx": 1,
   "src/components/navigation/BackLink.tsx": 1,
   "src/components/navigation/DesktopBackButton.tsx": 1,
@@ -2305,7 +2343,7 @@
   "src/components/ui/chart.tsx": 1,
   "src/components/ui/resizable.tsx": 1,
   "src/contexts/BreadcrumbLabelContext.tsx": 2,
-  "src/contexts/NavigationGuardContext.tsx": 1,
+  "src/contexts/NavigationGuardContext.tsx": 3,
   "src/hooks/useAuth.tsx": 4,
   "src/hooks/useDemographics.ts": 1,
   "src/hooks/useDeviceDetection.ts": 1,
@@ -2318,10 +2356,10 @@
   "src/hooks/useProfiles.ts": 1,
   "src/hooks/useRBAC.ts": 1,
   "src/hooks/useShop.ts": 1,
-  "src/hooks/useSwipeNavigation.ts": 1,
+  "src/hooks/useSwipeNavigation.ts": 2,
   "src/hooks/useTypePreferences.ts": 1,
   "src/hooks/useUnsavedChanges.ts": 1,
-  "src/hooks/useUrlState.ts": 1,
+  "src/hooks/useUrlState.ts": 2,
   "src/hooks/useWeeklyChallenge.ts": 1,
   "src/i18n/translations.ts": 1,
   "src/integrations/supabase/client.ts": 11,
@@ -2443,7 +2481,7 @@
   "src/pages/SeasonalEventDetail.tsx": 1,
   "src/pages/Shop.tsx": 2,
   "src/pages/TrailDetail.tsx": 1,
-  "src/pages/WebhookSubscriptionNew.tsx": 1,
+  "src/pages/WebhookSubscriptionNew.tsx": 2,
   "src/services/achievementsService.ts": 1,
   "src/services/attendanceService.ts": 1,
   "src/services/auditService.ts": 2,

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `83eb39f762` · branch `main` · 2026-12-04 09:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9801a1dccd` · branch `main` · 2026-12-04 09:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1287,6 +1287,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `stage` | `parsing` | compara | `src/components/campaigns/CampaignImportDialog.tsx` |
 | `stage` | `preview` | compara | `src/components/campaigns/CampaignImportDialog.tsx` |
 | `stage` | `saving` | compara | `src/components/campaigns/CampaignImportDialog.tsx` |
+| `state` | `blocked` | compara | `src/contexts/NavigationGuardContext.tsx` |
 | `state` | `claimable` | compara | `src/components/cards/SetRewardsPanel.tsx` |
 | `state` | `claimed` | compara | `src/components/cards/SetRewardsPanel.tsx` |
 | `state` | `closed` | escreve | `src/lib/opinionChannel.ts` |
@@ -3740,7 +3741,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2506 testes em 227 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2526 testes em 231 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3859,6 +3860,7 @@ _nenhum item encontrado_
 | `src/test/luckyWheelPayoutTrendCsv.simulation.test.ts` | 8 | buildPayoutTrendCsv — simulação massiva · mantém uma linha por dia da janela em 200 cenários aleatórios · nunca emite quebras de linha extras dentro das células · neutraliza tentativas de CSV injection no rótulo do período … |
 | `src/test/questBuilderEdicao.test.tsx` | 8 | QuestBuilder em modo edicao · carrega a quest do banco e atualiza o mesmo id ao salvar · id inexistente mostra erro com volta para quests, sem formulario · quest de outro gestor nao abre para edicao, a menos que seja admin … |
 | `src/test/semanaLiga.test.ts` | 8 | semanaLiga · o ciclo fecha 7 dias depois de week_start (segunda 00:00 em SP) · esconde o prazo quando week_start vem nulo ou inválido · formata dias, horas e minutos e zera no fim … |
+| `src/test/trailModuloNaUrl.test.tsx` | 8 | modulo ativo na URL da trilha · abre o viewer direto quando a URL traz ?modulo= · sem ?modulo= a pagina abre sem viewer · clicar no modulo abre e coloca ?modulo= na URL … |
 | `src/test/boardStatsExport.simulation.test.ts` | 7 | boardStatsExport — invariantes · mantém cabeçalho estável e uma linha por desafio · neutraliza CSV injection e escapa aspas/vírgulas/quebras · não quebra com payload vazio, nulo ou corrompido … |
 | `src/test/bossDepartmentComparison.simulation.test.ts` | 7 | compareDepartments — simulação massiva · mantém invariantes em 800 cenários · normaliza janela invertida · agrupa batalhas sem departamento em bucket explícito … |
 | `src/test/cardPackNotifications.simulation.test.ts` | 7 | notificação de pacote de cartas · gera payload válido para toda origem e tamanho 1..20 (120 cenários) · chave de dedupe é única por pacote (1000 cenários) · mesmo pacote sempre produz a mesma chave (determinismo) … |
@@ -3870,9 +3872,9 @@ _nenhum item encontrado_
 | `src/test/moduleViewerVoltar.test.tsx` | 7 | ModuleViewer - Voltar a trilha · o botao de fechar tem nome acessivel e atalho Esc declarado · concluir mostra a tela final com Proximo e nao fecha sozinho · sem proximo modulo a tela final so oferece voltar a trilha … |
 | `src/test/pendingTwoFactor.test.ts` | 7 | login aguardando segundo fator · começa limpo · segura o redirecionamento desde ANTES de saber se há 2FA · sem 2FA, limpar libera o redirecionamento … |
 | `src/test/predictionOracle.simulation.test.ts` | 7 | ranking Oráculo — simulação massiva · preserva invariantes de pontuação, ordenação e elegibilidade · é indiferente à ordem de chegada dos aportes · não recompensa quem apenas copia o consenso … |
+| `src/test/questBuilderDescarte.test.tsx` | 7 | QuestBuilder - alteracoes nao salvas · Voltar sem alteracao sai direto · Voltar com titulo digitado abre o dialogo e nao navega · Descartar navega para a origem … |
 | `src/test/scratchCardOdds.simulation.test.ts` | 7 | Raspadinha — grade semeada · soma 100% de probabilidade e não tem prêmio inalcançável · não produz problemas bloqueantes de configuração · mapeia todos os rolls possíveis para um prêmio válido e contíguo … |
 | `src/test/shopPurchaseRpc.test.ts` | 7 | compra da loja · usa a RPC transacional e manda só recompensa e quantidade · sem a RPC no banco, a compra falha em vez de cair no caminho inseguro · erro de negócio da RPC vira mensagem em português … |
-| `src/test/trailModuloNaUrl.test.tsx` | 7 | modulo ativo na URL da trilha · abre o viewer direto quando a URL traz ?modulo= · sem ?modulo= a pagina abre sem viewer · clicar no modulo abre e coloca ?modulo= na URL … |
 | `src/test/useAuth.test.tsx` | 7 | useAuth · sem sessão: user nulo e loading termina · com sessão: expõe user e session · getSession falhando NÃO deixa o app preso no spinner … |
 | `src/test/useUnsavedChanges.test.tsx` | 7 | useUnsavedChanges · bloqueia beforeunload quando ha alteracoes nao salvas · nao bloqueia beforeunload quando o formulario esta limpo · remove o listener ao desmontar … |
 | `src/tests/unit/shop.test.ts` | 7 | shopService · purchaseReward · registra a compra no servidor e não debita moedas pelo cliente · reconhece a repeticao da operacao e nao repete auditoria nem notificacao … |
@@ -3883,6 +3885,7 @@ _nenhum item encontrado_
 | `src/test/invokeEdgeSafe.simulation.test.ts` | 6 | backoffDelayMs · cresce exponencialmente e respeita o teto (500 amostras) · normaliza tentativas inválidas para a primeira · política de retry … |
 | `src/test/levels.test.ts` | 6 | levelProgress · começa zerado no nível 1 · conta XP dentro do nível atual · vira o nível exatamente em 1000 XP … |
 | `src/test/manifestPwa.test.ts` | 6 | ícones do manifest PWA · pwa-192x192.png é PNG, tem 192x192 de verdade e não pesa como um 1024 · pwa-512x512.png é PNG de verdade (era JPEG renomeado) e tem 512x512 · existe um ícone maskable próprio, não o mesmo arquivo do  … |
+| `src/test/navigationGuardRouter.test.tsx` | 6 | NavigationGuardProvider com data router · formulario limpo navega pelo link sem perguntar · link do router com alteracao pendente abre a confirmacao e nao navega · Voltar do navegador com alteracao pendente abre a confirmacao … |
 | `src/test/notificationPrefsCrossModule.simulation.test.ts` | 6 | preferencias compartilhadas entre modulos · nao perde tipos de outros modulos em 400 sequencias aleatorias · preserva a prioridade do modulo executivo apos escritas de outros modulos · silenciar push em lote nos jogos nao altera campanhas nem executivo … |
 | `src/test/pontoNoServidor.test.ts` | 6 | ponto decidido no servidor · usa a RPC e devolve a pontualidade que o servidor decidiu, não a do relógio · a RPC grava o streak: o cliente não sobrescreve attendance_streaks · volta ao fluxo antigo quando a RPC ainda não existe no banco … |
 | `src/test/predictionOddsHistory.simulation.test.ts` | 6 | histórico de cotações — simulação massiva · preserva conservação do pote, normalização e coerência dos multiplicadores · é determinístico e imune à ordem de chegada das linhas · descarta linhas órfãs sem corromper a série … |
@@ -3911,7 +3914,6 @@ _nenhum item encontrado_
 | `src/test/overlayHistory.test.ts` | 5 | useOverlayHistory: Voltar do sistema fecha o overlay · abrir empilha uma entrada preservando o estado do router · popstate sem a marcacao fecha o overlay · overlay aninhado: o popstate do filho nao fecha o pai … |
 | `src/test/predictionRunbooks.test.ts` | 5 | cobertura de runbooks para os alertas de previsão · gera exatamente um alerta de cada tipo no cenário base · todo alerta emitido resolve para um runbook existente · os runbooks de previsão têm as quatro fases preenchidas … |
 | `src/test/pushServiceWorker.test.ts` | 5 | service worker de push · o serviço de push não registra um service worker próprio · o SW do PWA importa os handlers de push · push-handlers.js tem push e notificationclick, sem install/activate … |
-| `src/test/questBuilderDescarte.test.tsx` | 5 | QuestBuilder - alteracoes nao salvas · Voltar sem alteracao sai direto · Voltar com titulo digitado abre o dialogo e nao navega · Descartar navega para a origem … |
 | `src/test/suspensePorRota.test.ts` | 5 | Suspense por rota em src/App.tsx · há exatamente um Suspense no App · as rotas estão dentro do Suspense · nenhum componente da cromia global está dentro do Suspense … |
 | `src/test/uiLibraryContracts.test.tsx` | 5 | contratos das bibliotecas de UI instaladas · calendário seleciona uma data e navega para o próximo mês · painéis preservam orientação e tamanhos percentuais da API anterior · tooltip entrega o payload inteiro como quinto argumento do formatter … |
 | `src/test/useUrlState.test.tsx` | 5 | useUrlState · abre na aba da URL (deep link) · valor invalido na URL cai no padrao · trocar de aba atualiza a query … |
@@ -3927,6 +3929,7 @@ _nenhum item encontrado_
 | `src/test/demographicValuesPanel.test.tsx` | 4 | DemographicValuesPanel · esconde o valor restrito do gestor e mostra o liberado · mostra o valor restrito para o administrador · trata a resposta sem metadado como uso interno e a mantem na lista |
 | `src/test/destinoRedefinirSenha.test.tsx` | 4 | Destino depois da redefinição de senha (etapa 31) · helper aceita só destino interno e descarta URL externa · o destino guardado pelo Google mantém a query do deep link · link inválido oferece  |
 | `src/test/edgeAvailability.test.ts` | 4 | isFunctionDeployed — allowlist compilada · allowlist vazia bloqueia todas as funções (kill switch documentado) · passkey-auth é reconhecida mesmo quando a env do Vercel não a lista · função fora da lista continua bloqueada |
+| `src/test/filtrosNaUrl.test.tsx` | 4 | filtro na URL · useUrlState le o valor da query string · valor fora da lista valida cai no padrao · trocar o filtro escreve na URL sem empilhar historico |
 | `src/test/lojaResgateIdempotente.test.tsx` | 4 | resgate da loja · manda uma chave de operacao junto com a recompensa · recarregar a pagina e tentar de novo reusa a mesma chave · depois do sucesso a proxima compra usa outra chave |
 | `src/test/missionClaimRpc.test.ts` | 4 | resgate de recompensa de missão · usa a RPC quando existe e não faz UPDATE pelo cliente · recusa o segundo resgate com mensagem clara, sem cair no caminho antigo · cai no caminho antigo enquanto a função não existe no banco |
 | `src/test/notificationCenterKeyboard.test.tsx` | 4 | NotificationCenter com aviso sem data.url · navega para o leilao ao acionar o aviso · Enter no botao Excluir exclui, nao navega · Enter no proprio aviso navega |
@@ -3940,6 +3943,7 @@ _nenhum item encontrado_
 | `src/test/transicaoPagina.test.tsx` | 4 | Transição de página (etapa 26) · uma única animação por rota: o PageShell não monta uma segunda transição · anuncia a nova rota na região viva e mantém uma transição só · respeita prefers-reduced-motion (sem deslocamento) |
 | `src/test/useDemographicValuesCache.test.tsx` | 4 | useAllDemographicValues · guarda o resultado na chave do usuario logado · nao reaproveita o cache do admin quando outra conta entra · sem sessao nao consulta o painel |
 | `src/test/validationLibraryContracts.test.ts` | 4 | migração de validação preserva mensagens e resultados · mantém mensagem obrigatória em entrada ausente · validateData retorna mensagens Zod 4 sem lançar exceção · XLSX preserva fórmulas/rich text e rejeita erros/booleanos como crédito |
+| `src/test/webhookNovaAssinaturaDescarte.test.tsx` | 4 | WebhookSubscriptionNew - alteracoes nao salvas · Cancelar com formulario preenchido pede confirmacao · Cancelar com formulario vazio sai direto · continuar editando mantem o que foi digitado |
 | `src/tests/unit/access.test.tsx` | 4 | ProtectedRoute · should redirect to login if not authenticated · should show content if authenticated and no RBAC check needed · should show access denied if RBAC check fails |
 | `src/tests/unit/achievements.test.ts` | 4 | achievementsService · unlockAchievement · should award rewards and create notification if not already unlocked · should return alreadyUnlocked if already has it |
 | `src/tests/unit/audit.test.ts` | 4 | auditService · log · should insert an audit log into the database · should silently handle errors |
@@ -3959,6 +3963,7 @@ _nenhum item encontrado_
 | `src/test/rls.test.ts` | 3 | Anon user should be able to read public profile fields · Anon user should NOT be able to insert into profiles · Anon user should NOT be able to view private kudos |
 | `src/test/rolagemContainer.test.tsx` | 3 | restauracao de rolagem em container interno · volta para a posicao do container ao Voltar · abre no topo quando a tela e nova (PUSH) |
 | `src/test/rotasRegistradas.test.ts` | 3 | rotas referenciadas no código · todo link/navigate literal aponta para uma rota registrada em App.tsx · as chaves do mapa de SEO são rotas registradas |
+| `src/test/swipeNavigationSemHistorico.test.tsx` | 3 | gesto de borda sem historico · nao chama Voltar quando a tela e a primeira da sessao · continua voltando quando ha historico interno |
 | `src/test/trocaConta.test.tsx` | 3 | AuthProvider: troca de conta limpa o cache · sair e entrar com outra conta nao deixa saldo nem historico do anterior · renovacao de token da mesma conta mantem o cache |
 | `src/test/useFuseSearchIndice.test.tsx` | 3 | índice do Fuse · não é reconstruído quando o chamador recria keys/options iguais · reconstrói quando as chaves de busca mudam de verdade |
 | `src/test/voltarMobileRespeitaDestino.test.tsx` | 3 | Voltar no cabecalho do celular · usa o destino declarado pela pagina · nao mostra a seta numa aba principal |

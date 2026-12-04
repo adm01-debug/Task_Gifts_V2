@@ -598,23 +598,29 @@
    "hooks_exportados": [
     "useNavigationGuardContext"
    ],
-   "linhas": 57,
+   "linhas": 127,
    "dominio": "contexts",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
+    "useBeforeUnload",
+    "useBlocker",
     "useCallback",
-    "useContext"
+    "useContext",
+    "useEffect",
+    "useRef",
+    "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/hooks/useNavigationHelpers.ts",
-    "src/pages/QuestBuilder.tsx"
+    "src/pages/QuestBuilder.tsx",
+    "src/pages/WebhookSubscriptionNew.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/contexts/OnboardingTourContext.tsx",
@@ -2728,7 +2734,7 @@
     "useNavigationType"
    ],
    "canais_realtime": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/mobile/MobilePageLayout.tsx",
@@ -2736,7 +2742,8 @@
     "src/components/navigation/MobileBackButton.tsx",
     "src/hooks/useKeyboardShortcuts.ts",
     "src/hooks/useSwipeNavigation.ts",
-    "src/pages/NotFound.tsx"
+    "src/pages/NotFound.tsx",
+    "src/pages/WebhookSubscriptionNew.tsx"
    ],
    "coberto_por_testes": 2
   },
@@ -4092,7 +4099,7 @@
    "hooks_exportados": [
     "useSwipeNavigation"
    ],
-   "linhas": 79,
+   "linhas": 87,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4108,7 +4115,7 @@
    "usado_por_arquivos": [
     "src/App.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useTheme.tsx",
@@ -4336,12 +4343,13 @@
     "useSearchParams"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/pages/AdminPanel.tsx",
+    "src/pages/LearningTrails.tsx",
     "src/pages/Shop.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useUserRank.ts",

@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (222)",
+   "co-localizado (*.test) (226)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(navegacao): regra unica de historico no menu e na lateral (etapa 35) (#353)",
-   "feat(navegacao): celular mostra a trilha de contexto em vez de so o titulo (etapa 33) (#352)",
-   "fix(navegacao): rolagem do Dashboard restaurada no Voltar e recupera trabalho perdido da etapa 24 (etapa 32) (#351)",
-   "fix(auth): destino de deep link sobrevive ao Google e a redefinicao de senha (etapa 31) (#350)",
-   "fix(eventos): redirecionamento sem side effect no render e Voltar seguro (etapa 28) (#349)"
+   "feat: confirmar ao sair de formulario tambem por link e Voltar do navegador (#358)",
+   "feat: Voltar fecha o modulo aberto antes de sair da trilha (etapa 39) (#357)",
+   "feat: filtros da Loja, Trilhas e Auditoria na URL (etapa 38) (#356)",
+   "chore: desliga a restauracao nativa de rolagem (etapa 37, ponto 5) (#355)",
+   "fix: gesto de borda nao volta quando a tela e a primeira da sessao (etapa 36) (#354)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

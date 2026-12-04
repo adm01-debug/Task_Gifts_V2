@@ -44,7 +44,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 375,
+   "linhas": 394,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -3919,7 +3919,7 @@
     "MobileHeader"
    ],
    "export_default": null,
-   "linhas": 102,
+   "linhas": 105,
    "dominio": "components",
    "hooks_locais": [
     "useIsMobile"
@@ -4019,7 +4019,7 @@
     "DesktopBackButton"
    ],
    "export_default": null,
-   "linhas": 69,
+   "linhas": 73,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
@@ -4056,7 +4056,7 @@
     "MobileBackButton"
    ],
    "export_default": null,
-   "linhas": 45,
+   "linhas": 49,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
@@ -4073,7 +4073,7 @@
     "PageShell"
    ],
    "export_default": null,
-   "linhas": 144,
+   "linhas": 142,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
@@ -6138,7 +6138,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 18,
+   "usado_por": 19,
    "orfao": false
   },
   {
@@ -7540,14 +7540,14 @@
     "NavigationGuardProvider"
    ],
    "export_default": null,
-   "linhas": 57,
+   "linhas": 127,
    "dominio": "contexts",
    "hooks_locais": [
     "useNavigationGuardContext"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -7791,7 +7791,7 @@
     "AuditLogs"
    ],
    "export_default": "AuditLogs",
-   "linhas": 131,
+   "linhas": 164,
    "dominio": "pages",
    "hooks_locais": [
     "useProfiles",
@@ -8426,7 +8426,7 @@
     "LearningTrails"
    ],
    "export_default": "LearningTrails",
-   "linhas": 273,
+   "linhas": 278,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8436,6 +8436,7 @@
     "usePublishedTrails",
     "useSEO",
     "useTrailPrerequisites",
+    "useUrlState",
     "useUserEnrollments"
    ],
    "tabelas": [],
@@ -8799,7 +8800,7 @@
     "QuestBuilder"
    ],
    "export_default": "QuestBuilder",
-   "linhas": 260,
+   "linhas": 286,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9089,7 +9090,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 365,
+   "linhas": 369,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",
@@ -9099,7 +9100,8 @@
     "useSEO",
     "useScrollHeader",
     "useShopRewards",
-    "useSoundEffects"
+    "useSoundEffects",
+    "useUrlState"
    ],
    "tabelas": [],
    "edges": [],
@@ -9183,7 +9185,7 @@
     "TrailDetail"
    ],
    "export_default": "TrailDetail",
-   "linhas": 610,
+   "linhas": 618,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9279,9 +9281,12 @@
     "WebhookSubscriptionNew"
    ],
    "export_default": "WebhookSubscriptionNew",
-   "linhas": 257,
+   "linhas": 317,
    "dominio": "pages",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useNavigationGuardContext",
+    "useSmartBack"
+   ],
    "tabelas": [
     "webhook_subscriptions"
    ],

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "83eb39f76229f5a680b80696d420b3c95f633267",
+  "sha": "9801a1dccd63a6170acbb39bd6a2098e383342ef",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 09:30 UTC",
-  "files_total": 1752,
-  "code_files": 1635,
-  "code_lines": 295733
+  "generated_at": "2026-12-04 09:39 UTC",
+  "files_total": 1756,
+  "code_files": 1639,
+  "code_lines": 296397
  },
  "version": "1.3.2",
- "facts_hash": "7b03aac7ccd49d53",
+ "facts_hash": "62e48cb62b059a6b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,7 +202,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 636,
-   ".tsx": 625,
+   ".tsx": 629,
    ".sql": 340,
    ".mjs": 25,
    ".py": 5,
@@ -49712,7 +49712,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -50731,7 +50731,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 16
+    "deps_count": 20
    },
    {
     "path": "/eventos/:eventId",
@@ -51504,6 +51504,13 @@
    },
    {
     "path": "*",
+    "component": "RootLayout",
+    "guard": "",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
+    "path": "*",
     "component": "PageShell",
     "guard": "",
     "roles": [],
@@ -51539,6 +51546,13 @@
    },
    {
     "path": "/",
+    "component": "TelaDaUrl",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/filtrosNaUrl.test.tsx"
+   },
+   {
+    "path": "/",
     "component": "Tela",
     "guard": "",
     "roles": [],
@@ -51550,6 +51564,13 @@
     "guard": "",
     "roles": [],
     "file": "src/test/mobilePageLayoutVolta.test.tsx"
+   },
+   {
+    "path": "/",
+    "component": "",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/navigationGuardRouter.test.tsx"
    },
    {
     "path": "/",
@@ -51757,6 +51778,13 @@
     "file": "src/App.tsx"
    },
    {
+    "path": "/admin/webhooks",
+    "component": "p",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/webhookNovaAssinaturaDescarte.test.tsx"
+   },
+   {
     "path": "/admin/webhooks/:id",
     "component": "PageTransition",
     "guard": "ProtectedRoute",
@@ -51789,6 +51817,13 @@
     "guard": "",
     "roles": [],
     "file": "src/test/webhookCriacaoReplace.test.tsx"
+   },
+   {
+    "path": "/admin/webhooks/new",
+    "component": "WebhookSubscriptionNew",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/webhookNovaAssinaturaDescarte.test.tsx"
    },
    {
     "path": "/album",
@@ -52115,6 +52150,13 @@
     "file": "src/App.tsx"
    },
    {
+    "path": "/form",
+    "component": "",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/navigationGuardRouter.test.tsx"
+   },
+   {
     "path": "/goals",
     "component": "PageTransition",
     "guard": "ProtectedRoute",
@@ -52213,7 +52255,7 @@
    },
    {
     "path": "/manager",
-    "component": "p",
+    "component": "",
     "guard": "",
     "roles": [],
     "file": "src/test/questBuilderDescarte.test.tsx"
@@ -55359,7 +55401,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 512,
+   "lines": 531,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -55393,7 +55435,7 @@
   {
    "module": "src/components",
    "files": 477,
-   "lines": 81974,
+   "lines": 81983,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55599,7 +55641,7 @@
   {
    "module": "src/contexts",
    "files": 6,
-   "lines": 635,
+   "lines": 705,
    "tables": [],
    "exports": [
     "AchievementNotificationContext.tsx: useAchievementNotification, AchievementNotificationProvider",
@@ -55630,7 +55672,7 @@
   {
    "module": "src/hooks",
    "files": 133,
-   "lines": 15352,
+   "lines": 15360,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -55995,7 +56037,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25515,
+   "lines": 25651,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56556,8 +56598,8 @@
   },
   {
    "module": "src/test",
-   "files": 199,
-   "lines": 29846,
+   "files": 203,
+   "lines": 30268,
    "tables": [
     "kudos",
     "profiles"
@@ -56659,6 +56701,7 @@
     "src/test/exportReports.test.ts",
     "src/test/external-db-bridge.test.ts",
     "src/test/feedback360Flow.test.tsx",
+    "src/test/filtrosNaUrl.test.tsx",
     "src/test/goalBetCountdown.test.ts",
     "src/test/goalBetExposure.test.ts",
     "src/test/goalBetFilter.test.ts",
@@ -56674,8 +56717,7 @@
     "src/test/goalBetting.test.ts",
     "src/test/i18n.test.ts",
     "src/test/invokeEdgeSafe.simulation.test.ts",
-    "src/test/kudosRealtime.test.ts",
-    "src/test/levels.test.ts"
+    "src/test/kudosRealtime.test.ts"
    ]
   },
   {
@@ -81955,6 +81997,30 @@
     "kind": "escreve"
    },
    {
+    "file": "src/contexts/NavigationGuardContext.tsx",
+    "field": "state",
+    "value": "blocked",
+    "kind": "compara"
+   },
+   {
+    "file": "src/contexts/NavigationGuardContext.tsx",
+    "field": "state",
+    "value": "blocked",
+    "kind": "compara"
+   },
+   {
+    "file": "src/contexts/NavigationGuardContext.tsx",
+    "field": "state",
+    "value": "blocked",
+    "kind": "compara"
+   },
+   {
+    "file": "src/contexts/NavigationGuardContext.tsx",
+    "field": "state",
+    "value": "blocked",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/use-toast.ts",
     "field": "type",
     "value": "REMOVE_TOAST",
@@ -92545,6 +92611,22 @@
     "name": "blocks submit until a cycle is chosen"
    },
    {
+    "file": "src/test/filtrosNaUrl.test.tsx",
+    "name": "filtro na URL"
+   },
+   {
+    "file": "src/test/filtrosNaUrl.test.tsx",
+    "name": "useUrlState le o valor da query string"
+   },
+   {
+    "file": "src/test/filtrosNaUrl.test.tsx",
+    "name": "valor fora da lista valida cai no padrao"
+   },
+   {
+    "file": "src/test/filtrosNaUrl.test.tsx",
+    "name": "trocar o filtro escreve na URL sem empilhar historico"
+   },
+   {
     "file": "src/test/goalBetCountdown.test.ts",
     "name": "computeGoalBetCountdown"
    },
@@ -94229,6 +94311,30 @@
     "name": "ESC tambem passa pela confirmacao"
    },
    {
+    "file": "src/test/navigationGuardRouter.test.tsx",
+    "name": "NavigationGuardProvider com data router"
+   },
+   {
+    "file": "src/test/navigationGuardRouter.test.tsx",
+    "name": "formulario limpo navega pelo link sem perguntar"
+   },
+   {
+    "file": "src/test/navigationGuardRouter.test.tsx",
+    "name": "link do router com alteracao pendente abre a confirmacao e nao navega"
+   },
+   {
+    "file": "src/test/navigationGuardRouter.test.tsx",
+    "name": "Voltar do navegador com alteracao pendente abre a confirmacao"
+   },
+   {
+    "file": "src/test/navigationGuardRouter.test.tsx",
+    "name": "descartar conclui a navegacao pedida pelo link"
+   },
+   {
+    "file": "src/test/navigationGuardRouter.test.tsx",
+    "name": "cancelar volta a barrar a saida"
+   },
+   {
     "file": "src/test/notFoundVoltaSegura.test.tsx",
     "name": "Pagina 404"
    },
@@ -95713,6 +95819,14 @@
     "name": "Salvar rascunho e sair salva antes de navegar"
    },
    {
+    "file": "src/test/questBuilderDescarte.test.tsx",
+    "name": "Voltar do cabecalho com alteracao pendente abre o dialogo e so sai ao Descartar"
+   },
+   {
+    "file": "src/test/questBuilderDescarte.test.tsx",
+    "name": "Esc no dialogo cancela a navegacao e mantem o formulario"
+   },
+   {
     "file": "src/test/questBuilderEdicao.test.tsx",
     "name": "QuestBuilder em modo edicao"
    },
@@ -96433,6 +96547,18 @@
     "name": "ignora toque que nao comeca na borda"
    },
    {
+    "file": "src/test/swipeNavigationSemHistorico.test.tsx",
+    "name": "gesto de borda sem historico"
+   },
+   {
+    "file": "src/test/swipeNavigationSemHistorico.test.tsx",
+    "name": "nao chama Voltar quando a tela e a primeira da sessao"
+   },
+   {
+    "file": "src/test/swipeNavigationSemHistorico.test.tsx",
+    "name": "continua voltando quando ha historico interno"
+   },
+   {
     "file": "src/test/telemetry.test.tsx",
     "name": "Telemetry Data Computation"
    },
@@ -96867,6 +96993,10 @@
    {
     "file": "src/test/trailModuloNaUrl.test.tsx",
     "name": "fechar o viewer remove ?modulo= da URL"
+   },
+   {
+    "file": "src/test/trailModuloNaUrl.test.tsx",
+    "name": "o Voltar da propria pagina fecha o modulo antes de sair da trilha"
    },
    {
     "file": "src/test/trailModuloNaUrl.test.tsx",
@@ -98215,6 +98345,22 @@
    {
     "file": "src/test/webhookCriacaoReplace.test.tsx",
     "name": "sem identificador nao navega para url invalida"
+   },
+   {
+    "file": "src/test/webhookNovaAssinaturaDescarte.test.tsx",
+    "name": "WebhookSubscriptionNew - alteracoes nao salvas"
+   },
+   {
+    "file": "src/test/webhookNovaAssinaturaDescarte.test.tsx",
+    "name": "Cancelar com formulario preenchido pede confirmacao"
+   },
+   {
+    "file": "src/test/webhookNovaAssinaturaDescarte.test.tsx",
+    "name": "Cancelar com formulario vazio sai direto"
+   },
+   {
+    "file": "src/test/webhookNovaAssinaturaDescarte.test.tsx",
+    "name": "continuar editando mantem o que foi digitado"
    },
    {
     "file": "src/test/xpBalancing.test.ts",
@@ -114304,6 +114450,9 @@
      ],
      "collapsed": [
       "compara:src/components/ui/sidebar.tsx"
+     ],
+     "blocked": [
+      "compara:src/contexts/NavigationGuardContext.tsx"
      ],
      "closed": [
       "escreve:src/lib/opinionChannel.ts"
@@ -132567,7 +132716,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 375,
+   "lines": 394,
    "exports": [
     "default App"
    ],
@@ -133179,6 +133328,12 @@
     {
      "path": "*",
      "component": "PageTransition",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "*",
+     "component": "RootLayout",
      "guard": "",
      "roles": []
     }
@@ -134270,7 +134425,7 @@
   },
   "src/components/MobileHeader.tsx": {
    "path": "src/components/MobileHeader.tsx",
-   "lines": 102,
+   "lines": 105,
    "exports": [
     "function MobileHeader"
    ],
@@ -138412,7 +138567,7 @@
   },
   "src/components/navigation/DesktopBackButton.tsx": {
    "path": "src/components/navigation/DesktopBackButton.tsx",
-   "lines": 69,
+   "lines": 73,
    "exports": [
     "const DesktopBackButton"
    ]
@@ -138438,14 +138593,14 @@
   },
   "src/components/navigation/MobileBackButton.tsx": {
    "path": "src/components/navigation/MobileBackButton.tsx",
-   "lines": 45,
+   "lines": 49,
    "exports": [
     "const MobileBackButton"
    ]
   },
   "src/components/navigation/PageShell.tsx": {
    "path": "src/components/navigation/PageShell.tsx",
-   "lines": 144,
+   "lines": 142,
    "exports": [
     "const PageShell"
    ],
@@ -141164,10 +141319,32 @@
   },
   "src/contexts/NavigationGuardContext.tsx": {
    "path": "src/contexts/NavigationGuardContext.tsx",
-   "lines": 57,
+   "lines": 127,
    "exports": [
     "function NavigationGuardProvider",
     "function useNavigationGuardContext"
+   ],
+   "status_values": [
+    {
+     "field": "state",
+     "value": "blocked",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "blocked",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "blocked",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "blocked",
+     "kind": "compara"
+    }
    ],
    "hooks": [
     "useNavigationGuardContext"
@@ -144110,7 +144287,7 @@
   },
   "src/hooks/useSwipeNavigation.ts": {
    "path": "src/hooks/useSwipeNavigation.ts",
-   "lines": 79,
+   "lines": 87,
    "exports": [
     "function useSwipeNavigation"
    ],
@@ -149893,7 +150070,7 @@
   },
   "src/pages/AuditLogs.tsx": {
    "path": "src/pages/AuditLogs.tsx",
-   "lines": 131,
+   "lines": 164,
    "exports": [
     "function AuditLogs"
    ],
@@ -150832,7 +151009,7 @@
   },
   "src/pages/LearningTrails.tsx": {
    "path": "src/pages/LearningTrails.tsx",
-   "lines": 273,
+   "lines": 278,
    "exports": [
     "function LearningTrails"
    ],
@@ -151406,7 +151583,7 @@
   },
   "src/pages/QuestBuilder.tsx": {
    "path": "src/pages/QuestBuilder.tsx",
-   "lines": 260,
+   "lines": 286,
    "exports": [
     "function QuestBuilder"
    ],
@@ -151781,7 +151958,7 @@
   },
   "src/pages/Shop.tsx": {
    "path": "src/pages/Shop.tsx",
-   "lines": 365,
+   "lines": 369,
    "exports": [
     "function Shop"
    ],
@@ -151921,7 +152098,7 @@
   },
   "src/pages/TrailDetail.tsx": {
    "path": "src/pages/TrailDetail.tsx",
-   "lines": 610,
+   "lines": 618,
    "exports": [
     "function TrailDetail"
    ],
@@ -152021,7 +152198,7 @@
   },
   "src/pages/WebhookSubscriptionNew.tsx": {
    "path": "src/pages/WebhookSubscriptionNew.tsx",
-   "lines": 257,
+   "lines": 317,
    "exports": [
     "function WebhookSubscriptionNew"
    ],
@@ -152032,7 +152209,6 @@
     }
    ],
    "navigates": [
-    "/admin/webhooks",
     "/admin/webhooks/"
    ],
    "errors": [
@@ -160747,7 +160923,7 @@
   },
   "src/test/backLinkCelular.test.tsx": {
    "path": "src/test/backLinkCelular.test.tsx",
-   "lines": 64,
+   "lines": 78,
    "is_test": true,
    "rule_comments": [
     "Alvo de toque minimo de 44px."
@@ -162132,6 +162308,37 @@
     "blocks submit until a cycle is chosen"
    ]
   },
+  "src/test/filtrosNaUrl.test.tsx": {
+   "path": "src/test/filtrosNaUrl.test.tsx",
+   "lines": 50,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/",
+     "component": "TelaDaUrl",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/",
+     "component": "TelaDaUrl",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/",
+     "component": "TelaDaUrl",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "filtro na URL",
+    "useUrlState le o valor da query string",
+    "valor fora da lista valida cai no padrao",
+    "trocar o filtro escreve na URL sem empilhar historico"
+   ]
+  },
   "src/test/goalBetCountdown.test.ts": {
    "path": "src/test/goalBetCountdown.test.ts",
    "lines": 77,
@@ -162923,6 +163130,33 @@
     "ESC tambem passa pela confirmacao"
    ]
   },
+  "src/test/navigationGuardRouter.test.tsx": {
+   "path": "src/test/navigationGuardRouter.test.tsx",
+   "lines": 137,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/",
+     "component": "",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/form",
+     "component": "",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "NavigationGuardProvider com data router",
+    "formulario limpo navega pelo link sem perguntar",
+    "link do router com alteracao pendente abre a confirmacao e nao navega",
+    "Voltar do navegador com alteracao pendente abre a confirmacao",
+    "descartar conclui a navegacao pedida pelo link",
+    "cancelar volta a barrar a saida"
+   ]
+  },
   "src/test/notFoundVoltaSegura.test.tsx": {
    "path": "src/test/notFoundVoltaSegura.test.tsx",
    "lines": 58,
@@ -163671,12 +163905,12 @@
   },
   "src/test/questBuilderDescarte.test.tsx": {
    "path": "src/test/questBuilderDescarte.test.tsx",
-   "lines": 100,
+   "lines": 152,
    "is_test": true,
    "routes": [
     {
      "path": "/manager",
-     "component": "p",
+     "component": "",
      "guard": "",
      "roles": []
     },
@@ -163692,7 +163926,9 @@
     "Voltar sem alteracao sai direto",
     "Voltar com titulo digitado abre o dialogo e nao navega",
     "Descartar navega para a origem",
-    "Salvar rascunho e sair salva antes de navegar"
+    "Salvar rascunho e sair salva antes de navegar",
+    "Voltar do cabecalho com alteracao pendente abre o dialogo e so sai ao Descartar",
+    "Esc no dialogo cancela a navegacao e mantem o formulario"
    ]
   },
   "src/test/questBuilderEdicao.test.tsx": {
@@ -164168,6 +164404,16 @@
     "ignora toque que nao comeca na borda"
    ]
   },
+  "src/test/swipeNavigationSemHistorico.test.tsx": {
+   "path": "src/test/swipeNavigationSemHistorico.test.tsx",
+   "lines": 63,
+   "is_test": true,
+   "tests": [
+    "gesto de borda sem historico",
+    "nao chama Voltar quando a tela e a primeira da sessao",
+    "continua voltando quando ha historico interno"
+   ]
+  },
   "src/test/telemetry.test.tsx": {
    "path": "src/test/telemetry.test.tsx",
    "lines": 595,
@@ -164308,7 +164554,7 @@
   },
   "src/test/trailModuloNaUrl.test.tsx": {
    "path": "src/test/trailModuloNaUrl.test.tsx",
-   "lines": 132,
+   "lines": 143,
    "is_test": true,
    "routes": [
     {
@@ -164325,6 +164571,7 @@
     "clicar no modulo abre e coloca ?modulo= na URL",
     "modulo bloqueado nao abre o viewer",
     "fechar o viewer remove ?modulo= da URL",
+    "o Voltar da propria pagina fecha o modulo antes de sair da trilha",
     "falha ao iniciar o modulo nao abre o viewer"
    ]
   },
@@ -164900,6 +165147,31 @@
     "criacao de webhook",
     "depois de criar vai para a assinatura com replace",
     "sem identificador nao navega para url invalida"
+   ]
+  },
+  "src/test/webhookNovaAssinaturaDescarte.test.tsx": {
+   "path": "src/test/webhookNovaAssinaturaDescarte.test.tsx",
+   "lines": 95,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/admin/webhooks",
+     "component": "p",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/admin/webhooks/new",
+     "component": "WebhookSubscriptionNew",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "WebhookSubscriptionNew - alteracoes nao salvas",
+    "Cancelar com formulario preenchido pede confirmacao",
+    "Cancelar com formulario vazio sai direto",
+    "continuar editando mantem o que foi digitado"
    ]
   },
   "src/test/xpBalancing.test.ts": {
@@ -170466,10 +170738,71 @@
   }
  },
  "git": {
-  "sha": "83eb39f76229f5a680b80696d420b3c95f633267",
+  "sha": "9801a1dccd63a6170acbb39bd6a2098e383342ef",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "9801a1d",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat: confirmar ao sair de formulario tambem por link e Voltar do navegador (#358)",
+    "files": [
+     "src/App.tsx",
+     "src/contexts/NavigationGuardContext.tsx",
+     "src/pages/QuestBuilder.tsx",
+     "src/pages/WebhookSubscriptionNew.tsx",
+     "src/test/navigationGuardRouter.test.tsx",
+     "src/test/questBuilderDescarte.test.tsx",
+     "src/test/webhookNovaAssinaturaDescarte.test.tsx"
+    ]
+   },
+   {
+    "sha": "70ee057",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat: Voltar fecha o modulo aberto antes de sair da trilha (etapa 39) (#357)",
+    "files": [
+     "src/components/MobileHeader.tsx",
+     "src/components/navigation/DesktopBackButton.tsx",
+     "src/components/navigation/MobileBackButton.tsx",
+     "src/components/navigation/PageShell.tsx",
+     "src/pages/TrailDetail.tsx",
+     "src/test/backLinkCelular.test.tsx",
+     "src/test/trailModuloNaUrl.test.tsx"
+    ]
+   },
+   {
+    "sha": "c3002c0",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat: filtros da Loja, Trilhas e Auditoria na URL (etapa 38) (#356)",
+    "files": [
+     "src/pages/AuditLogs.tsx",
+     "src/pages/LearningTrails.tsx",
+     "src/pages/Shop.tsx",
+     "src/test/filtrosNaUrl.test.tsx"
+    ]
+   },
+   {
+    "sha": "63a281c",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "chore: desliga a restauracao nativa de rolagem (etapa 37, ponto 5) (#355)",
+    "files": [
+     "index.html"
+    ]
+   },
+   {
+    "sha": "4b22ee7",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix: gesto de borda nao volta quando a tela e a primeira da sessao (etapa 36) (#354)",
+    "files": [
+     "src/hooks/useSwipeNavigation.ts",
+     "src/test/swipeNavigationSemHistorico.test.tsx"
+    ]
+   },
    {
     "sha": "83eb39f",
     "date": "2026-12-04",
@@ -170807,84 +171140,15 @@
      "src/test/cabecalhoMobile.test.ts",
      "src/test/rewardCard.test.tsx"
     ]
-   },
-   {
-    "sha": "8f622df",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(ux): contraste AA, confirmacao no RBAC, limpeza na troca de conta e Voltar fecha overlay (etapas 2 a 5) (#327)",
-    "files": [
-     "src/components/BehavioralBadgesWidget.tsx",
-     "src/components/DepartmentMissions.tsx",
-     "src/components/mobile/MobileBottomNav.tsx",
-     "src/components/prediction/GoalBetFilterBar.tsx",
-     "src/components/rbac/UserRolesTab.tsx",
-     "src/components/ui/alert-dialog.tsx",
-     "src/components/ui/dialog.tsx",
-     "src/components/ui/drawer.tsx",
-     "src/components/ui/sheet.tsx",
-     "src/hooks/useAuth.tsx",
-     "src/hooks/useOverlayHistory.ts",
-     "src/index.css",
-     "src/pages/Leagues.tsx",
-     "src/test/contrasteTokens.test.ts",
-     "src/test/overlayHistory.test.ts",
-     "src/test/trocaConta.test.tsx",
-     "src/test/useAuth.test.tsx"
-    ]
-   },
-   {
-    "sha": "cf19253",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(missoes): periodo e dia da missao em data de Sao Paulo (#326)",
-    "files": [
-     "src/lib/diaLocal.ts",
-     "src/services/missionsService.ts",
-     "src/tests/unit/missoes.test.ts"
-    ]
-   },
-   {
-    "sha": "7b13fd0",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(navegacao): atalhos da busca e rotas do onboarding apontam para as rotas reais (#323)",
-    "files": [
-     "src/tests/unit/rotas.test.ts"
-    ]
-   },
-   {
-    "sha": "3cfbb80",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "feat(a11y/push/quiz): foco de rota, contorno de foco, push de dispositivo removido e aviso de quiz (extras B7-B10) (#325)",
-    "files": []
-   },
-   {
-    "sha": "91d4fc2",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(2fa): fechar fail-open na reautenticacao e backup codes com crypto (etapa B1) (#324)",
-    "files": [
-     "src/App.tsx",
-     "src/components/PageTransition.tsx",
-     "src/components/navigation/PageTransition.tsx",
-     "src/hooks/useTwoFactor.ts",
-     "src/lib/pushDevices.ts",
-     "src/pages/Auth.tsx",
-     "src/pages/DailyQuiz.tsx",
-     "src/pages/Profile.tsx",
-     "src/services/quizService.ts",
-     "src/services/twoFactorService.ts",
-     "src/styles/accessibility.css",
-     "src/test/pushRevocationBroadcast.simulation.test.ts",
-     "src/tests/unit/twoFactor.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/components/navigation/PageShell.tsx",
+    6
+   ],
+   [
+    "src/pages/TrailDetail.tsx",
     5
    ],
    [
@@ -170892,43 +171156,59 @@
     5
    ],
    [
-    "src/components/mobile/MobileBottomNav.tsx",
-    4
-   ],
-   [
     "src/App.tsx",
     4
    ],
    [
-    "src/pages/TrailDetail.tsx",
+    "src/pages/QuestBuilder.tsx",
     4
+   ],
+   [
+    "src/pages/Shop.tsx",
+    4
+   ],
+   [
+    "src/pages/WebhookSubscriptionNew.tsx",
+    3
+   ],
+   [
+    "src/components/MobileHeader.tsx",
+    3
+   ],
+   [
+    "src/components/navigation/DesktopBackButton.tsx",
+    3
+   ],
+   [
+    "src/components/mobile/MobileBottomNav.tsx",
+    3
    ],
    [
     "src/pages/SeasonalEventDetail.tsx",
     3
    ],
    [
-    "src/pages/QuestBuilder.tsx",
-    3
+    "src/contexts/NavigationGuardContext.tsx",
+    2
    ],
    [
-    "src/pages/Shop.tsx",
-    3
+    "src/test/questBuilderDescarte.test.tsx",
+    2
+   ],
+   [
+    "src/test/backLinkCelular.test.tsx",
+    2
+   ],
+   [
+    "src/test/trailModuloNaUrl.test.tsx",
+    2
+   ],
+   [
+    "src/hooks/useSwipeNavigation.ts",
+    2
    ],
    [
     "src/components/navigation/index.ts",
-    2
-   ],
-   [
-    "src/pages/Auth.tsx",
-    2
-   ],
-   [
-    "src/components/navigation/DesktopBackButton.tsx",
-    2
-   ],
-   [
-    "src/components/navigation/PageTransition.tsx",
     2
    ],
    [
@@ -170941,26 +171221,6 @@
    ],
    [
     "src/pages/SalesCampaignDetail.tsx",
-    2
-   ],
-   [
-    "src/pages/SocialFeed.tsx",
-    2
-   ],
-   [
-    "src/pages/WebhookSubscriptionDetail.tsx",
-    2
-   ],
-   [
-    "src/pages/WebhookSubscriptionNew.tsx",
-    2
-   ],
-   [
-    "src/test/webhookCriacaoReplace.test.tsx",
-    2
-   ],
-   [
-    "src/components/navigation/GlobalBreadcrumbs.tsx",
     2
    ]
   ]

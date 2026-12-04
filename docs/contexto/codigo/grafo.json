@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1049,
- "arestas": 4638,
+ "arestas": 4642,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -145,6 +145,10 @@
    "importado_por": 21
   },
   {
+   "arquivo": "src/components/ui/alert-dialog.tsx",
+   "importado_por": 19
+  },
+  {
    "arquivo": "src/components/ui/tooltip.tsx",
    "importado_por": 19
   },
@@ -159,10 +163,6 @@
   {
    "arquivo": "src/services/profilesService.ts",
    "importado_por": 19
-  },
-  {
-   "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 18
   }
  ],
  "ciclos": {
