@@ -4277,7 +4277,8 @@
    "src/hooks/useQuizQuestions.ts",
    "src/hooks/useSEO.ts",
    "src/hooks/useShop.ts",
-   "src/hooks/useTrails.ts"
+   "src/hooks/useTrails.ts",
+   "src/hooks/useUrlState.ts"
   ],
   "src/pages/AdminTelemetria.tsx": [
    "src/components/PageWrapper.tsx",
@@ -5407,6 +5408,7 @@
    "src/hooks/useScrollHeader.ts",
    "src/hooks/useShop.ts",
    "src/hooks/useSoundEffects.tsx",
+   "src/hooks/useUrlState.ts",
    "src/lib/utils.ts",
    "src/services/shopService.ts"
   ],

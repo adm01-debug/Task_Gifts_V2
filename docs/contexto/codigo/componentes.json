@@ -7593,7 +7593,7 @@
     "AdminPanel"
    ],
    "export_default": "AdminPanel",
-   "linhas": 201,
+   "linhas": 230,
    "dominio": "pages",
    "hooks_locais": [
     "useAdminRewards",
@@ -7602,7 +7602,8 @@
     "useProfiles",
     "usePublishedTrails",
     "useQuizQuestions",
-    "useSEO"
+    "useSEO",
+    "useUrlState"
    ],
    "tabelas": [],
    "edges": [],
@@ -8730,7 +8731,7 @@
     "QuestBuilder"
    ],
    "export_default": "QuestBuilder",
-   "linhas": 190,
+   "linhas": 196,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9017,7 +9018,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 359,
+   "linhas": 365,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",

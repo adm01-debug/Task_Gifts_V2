@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8aa7a15a6ff59fb1b6aed3d8fc03e29263f61989",
+  "sha": "51376c6afe72c3d6bef9f51452a298873d550a8f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 05:29 UTC",
-  "files_total": 1729,
-  "code_files": 1613,
-  "code_lines": 293551
+  "generated_at": "2026-12-04 05:38 UTC",
+  "files_total": 1731,
+  "code_files": 1615,
+  "code_lines": 293725
  },
  "version": "1.3.2",
- "facts_hash": "0a696f0ef82c2b37",
+ "facts_hash": "f569b3010b2e4cd9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,8 +201,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 632,
-   ".tsx": 607,
+   ".ts": 633,
+   ".tsx": 608,
    ".sql": 340,
    ".mjs": 25,
    ".py": 5,
@@ -48778,7 +48778,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 170
+    "deps_count": 171
    },
    {
     "path": "",
@@ -50630,7 +50630,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 54
+    "deps_count": 55
    },
    {
     "path": "",
@@ -51587,6 +51587,13 @@
      "admin"
     ],
     "file": "src/App.tsx"
+   },
+   {
+    "path": "/admin",
+    "component": "Painel",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/useUrlState.test.tsx"
    },
    {
     "path": "/admin/api-keys",
@@ -54540,6 +54547,10 @@
     "file": "src/hooks/useUnsavedChanges.ts"
    },
    {
+    "name": "useUrlState",
+    "file": "src/hooks/useUrlState.ts"
+   },
+   {
     "name": "useUserRank",
     "file": "src/hooks/useUserRank.ts"
    },
@@ -55451,8 +55462,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 132,
-   "lines": 15200,
+   "files": 133,
+   "lines": 15239,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -55816,7 +55827,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25367,
+   "lines": 25408,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56377,8 +56388,8 @@
   },
   {
    "module": "src/test",
-   "files": 184,
-   "lines": 28468,
+   "files": 185,
+   "lines": 28562,
    "tables": [
     "kudos",
     "profiles"
@@ -87414,11 +87425,7 @@
    },
    {
     "file": "src/pages/QuestBuilder.tsx",
-    "line": "else setTimeout(() => setSaveSuccess(false), 1500);"
-   },
-   {
-    "file": "src/pages/QuestBuilder.tsx",
-    "line": "if (status === \"active\") setTimeout(() => navigate(\"/manager\"), 1500);"
+    "line": "else { navegacaoTimer.current = window.setTimeout(() => setSaveSuccess(false), 1500); }"
    },
    {
     "file": "src/pages/RealTimeAnalytics.tsx",
@@ -95305,6 +95312,14 @@
     "name": "sem edit na URL continua criando uma quest nova"
    },
    {
+    "file": "src/test/questBuilderEdicao.test.tsx",
+    "name": "publicar navega para /manager com replace e nao deixa publicar de novo"
+   },
+   {
+    "file": "src/test/questBuilderEdicao.test.tsx",
+    "name": "sair da tela durante o toast nao dispara a navegacao atrasada"
+   },
+   {
     "file": "src/test/questCreditadaUmaVez.test.ts",
     "name": "questsService.completeQuest"
    },
@@ -96595,6 +96610,26 @@
    {
     "file": "src/test/useUnsavedChanges.test.tsx",
     "name": "useFormDirtyState reflete markDirty/markClean"
+   },
+   {
+    "file": "src/test/useUrlState.test.tsx",
+    "name": "useUrlState"
+   },
+   {
+    "file": "src/test/useUrlState.test.tsx",
+    "name": "abre na aba da URL (deep link)"
+   },
+   {
+    "file": "src/test/useUrlState.test.tsx",
+    "name": "valor invalido na URL cai no padrao"
+   },
+   {
+    "file": "src/test/useUrlState.test.tsx",
+    "name": "trocar de aba atualiza a query"
+   },
+   {
+    "file": "src/test/useUrlState.test.tsx",
+    "name": "voltar ao padrao limpa a query"
    },
    {
     "file": "src/test/validationLibraryContracts.test.ts",
@@ -143698,6 +143733,16 @@
     "useFormDirtyState"
    ]
   },
+  "src/hooks/useUrlState.ts": {
+   "path": "src/hooks/useUrlState.ts",
+   "lines": 39,
+   "exports": [
+    "function useUrlState"
+   ],
+   "hooks": [
+    "useUrlState"
+   ]
+  },
   "src/hooks/useUserRank.ts": {
    "path": "src/hooks/useUserRank.ts",
    "lines": 61,
@@ -149126,7 +149171,7 @@
   },
   "src/pages/AdminPanel.tsx": {
    "path": "src/pages/AdminPanel.tsx",
-   "lines": 201,
+   "lines": 230,
    "exports": [
     "function AdminPanel"
    ],
@@ -150762,7 +150807,7 @@
   },
   "src/pages/QuestBuilder.tsx": {
    "path": "src/pages/QuestBuilder.tsx",
-   "lines": 190,
+   "lines": 196,
    "exports": [
     "function QuestBuilder"
    ],
@@ -150812,8 +150857,7 @@
     }
    ],
    "temporal": [
-    "else setTimeout(() => setSaveSuccess(false), 1500);",
-    "if (status === \"active\") setTimeout(() => navigate(\"/manager\"), 1500);"
+    "else { navegacaoTimer.current = window.setTimeout(() => setSaveSuccess(false), 1500); }"
    ]
   },
   "src/pages/QuizAdmin.tsx": {
@@ -151140,7 +151184,7 @@
   },
   "src/pages/Shop.tsx": {
    "path": "src/pages/Shop.tsx",
-   "lines": 359,
+   "lines": 365,
    "exports": [
     "function Shop"
    ],
@@ -162833,15 +162877,20 @@
   },
   "src/test/questBuilderEdicao.test.tsx": {
    "path": "src/test/questBuilderEdicao.test.tsx",
-   "lines": 143,
+   "lines": 182,
    "is_test": true,
+   "temporal": [
+    "await waitFor(() => expect(navigate).toHaveBeenCalledWith(\"/manager\", { replace: true }), { timeout: 4000 });"
+   ],
    "tests": [
     "QuestBuilder em modo edicao",
     "carrega a quest do banco e atualiza o mesmo id ao salvar",
     "id inexistente mostra erro com volta para quests, sem formulario",
     "quest de outro gestor nao abre para edicao, a menos que seja admin",
     "admin edita quest de outro gestor",
-    "sem edit na URL continua criando uma quest nova"
+    "sem edit na URL continua criando uma quest nova",
+    "publicar navega para /manager com replace e nao deixa publicar de novo",
+    "sair da tela durante o toast nao dispara a navegacao atrasada"
    ]
   },
   "src/test/questCreditadaUmaVez.test.ts": {
@@ -163484,6 +163533,26 @@
     "avisa ao digitar e para de avisar depois de salvar",
     "mantem o aviso enquanto o formulario continua sujo",
     "useFormDirtyState reflete markDirty/markClean"
+   ]
+  },
+  "src/test/useUrlState.test.tsx": {
+   "path": "src/test/useUrlState.test.tsx",
+   "lines": 55,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/admin",
+     "component": "Painel",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "useUrlState",
+    "abre na aba da URL (deep link)",
+    "valor invalido na URL cai no padrao",
+    "trocar de aba atualiza a query",
+    "voltar ao padrao limpa a query"
    ]
   },
   "src/test/validationLibraryContracts.test.ts": {
@@ -169459,10 +169528,32 @@
   }
  },
  "git": {
-  "sha": "8aa7a15a6ff59fb1b6aed3d8fc03e29263f61989",
+  "sha": "51376c6afe72c3d6bef9f51452a298873d550a8f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "51376c6",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(quests): publicar quest nao aceita duplo clique e nao reabre o formulario no Voltar (etapa 19) (#340)",
+    "files": [
+     "src/pages/QuestBuilder.tsx",
+     "src/test/questBuilderEdicao.test.tsx"
+    ]
+   },
+   {
+    "sha": "3f28943",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(navegacao): aba do painel admin e categoria da loja na URL (etapa 18) (#339)",
+    "files": [
+     "src/hooks/useUrlState.ts",
+     "src/pages/AdminPanel.tsx",
+     "src/pages/Shop.tsx",
+     "src/test/useUrlState.test.tsx"
+    ]
+   },
    {
     "sha": "8aa7a15",
     "date": "2026-12-04",
@@ -169843,30 +169934,12 @@
     "files": [
      "supabase/functions/burn-rate-monitor/index.ts"
     ]
-   },
-   {
-    "sha": "603aa41",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(migrations): troca CRLF do ramo de missao em economy_reward_source (#308)",
-    "files": [
-     "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
-    ]
-   },
-   {
-    "sha": "4fb1b00",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "ci(workflows): cancela run de CI superado na mesma ref (#300)",
-    "files": [
-     ".github/workflows/ci.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/Shop.tsx",
-    5
+    6
    ],
    [
     "src/services/shopService.ts",
@@ -169891,6 +169964,14 @@
    [
     "src/pages/Auth.tsx",
     3
+   ],
+   [
+    "src/pages/QuestBuilder.tsx",
+    2
+   ],
+   [
+    "src/test/questBuilderEdicao.test.tsx",
+    2
    ],
    [
     "src/components/mobile/MobilePageLayout.tsx",
@@ -169934,14 +170015,6 @@
    ],
    [
     "src/test/contrasteTokens.test.ts",
-    2
-   ],
-   [
-    "src/App.tsx",
-    2
-   ],
-   [
-    "src/services/quizService.ts",
     2
    ]
   ]

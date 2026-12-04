@@ -734,6 +734,7 @@
     "useReorderModules",
     "useSEO",
     "useScrollRestoration",
+    "useSearchParams",
     "useSetDepartmentManager",
     "useSetManager",
     "useShopRewards",
@@ -772,6 +773,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlState",
     "useUserEnrollments",
     "useUserPositions",
     "useUserPurchases",
@@ -953,6 +955,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlState",
     "useUserEnrollments",
     "useUserPositions",
     "useUserPurchases",
@@ -1081,7 +1084,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 187
+   "arquivos_puxados": 188
   },
   {
    "protegida": true,
@@ -10361,6 +10364,7 @@
     "useSEO",
     "useScrollHeader",
     "useScrollRestoration",
+    "useSearchParams",
     "useSetManager",
     "useShopRewards",
     "useShopRewardsByCategory",
@@ -10541,7 +10545,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 86
+   "arquivos_puxados": 87
   },
   {
    "protegida": true,

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8aa7a15a6ff59fb1b6aed3d8fc03e29263f61989",
+  "commit": "51376c6afe72c3d6bef9f51452a298873d550a8f",
   "branch": "main",
-  "data_commit": "2026-12-04T02:24:50-03:00",
+  "data_commit": "2026-12-04T02:31:03-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "51376c6",
+    "data": "2026-12-04",
+    "assunto": "fix(quests): publicar quest nao aceita duplo clique e nao reabre o formulario no Voltar (etapa 19) (#340)"
+   },
+   {
+    "sha": "3f28943",
+    "data": "2026-12-04",
+    "assunto": "feat(navegacao): aba do painel admin e categoria da loja na URL (etapa 18) (#339)"
+   },
    {
     "sha": "8aa7a15",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "f640792",
     "data": "2026-12-03",
     "assunto": "fix(migrations): ponto no servidor nao divide a versao com a migration da loja (#314)"
-   },
-   {
-    "sha": "e87024f",
-    "data": "2026-12-03",
-    "assunto": "security(loja): preço e estoque decididos só no servidor (#309)"
-   },
-   {
-    "sha": "51f4717",
-    "data": "2026-12-03",
-    "assunto": "fix(ponto): pontualidade, fuso e streak decididos no servidor (#312)"
    }
   ],
-  "arquivos_mudados_7d": 316,
+  "arquivos_mudados_7d": 319,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -177,14 +177,14 @@
    },
    {
     "pasta": "docs/agentes/mapa-repo.md",
-    "mudancas": 17
-   },
-   {
-    "pasta": "package.json",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "pasta": "docs/estado/05-edge-functions.md",
+    "mudancas": 16
+   },
+   {
+    "pasta": "package.json",
     "mudancas": 16
    },
    {
@@ -207,14 +207,14 @@
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "docs/estado/05-edge-functions.md",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 16
    },
    {
@@ -223,10 +223,6 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "AGENTS.md",
     "mudancas": 12
    },
    {
@@ -240,6 +236,10 @@
    {
     "arquivo": "src/pages/Profile.tsx",
     "mudancas": 12
+   },
+   {
+    "arquivo": "AGENTS.md",
+    "mudancas": 11
    },
    {
     "arquivo": "bun.lock",
@@ -266,7 +266,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "src/pages/Shop.tsx",
     "mudancas": 9
    },
    {
@@ -282,7 +282,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/Shop.tsx",
+    "arquivo": "supabase/config.toml",
     "mudancas": 8
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1719,
-  "arquivos_codigo": 1267,
-  "linhas_codigo": 246640,
+  "arquivos_total": 1721,
+  "arquivos_codigo": 1269,
+  "linhas_codigo": 246814,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 65,
   "modulos": 74,
   "componentes": 538,
-  "hooks": 158,
+  "hooks": 159,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 227,
+  "testes": 228,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 61
@@ -407,8 +407,8 @@
    "linhas": 520
   },
   "src/hooks": {
-   "arquivos": 132,
-   "linhas": 15200
+   "arquivos": 133,
+   "linhas": 15239
   },
   "src/i18n": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25367
+   "linhas": 25408
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 184,
-   "linhas": 28468
+   "arquivos": 185,
+   "linhas": 28562
   },
   "src/tests": {
    "arquivos": 21,
@@ -582,7 +582,7 @@
   }
  ],
  "qualidade": {
-  "any": 86,
+  "any": 85,
   "console_log": 84,
   "ts_ignore": 0,
   "eslint_disable": 0,

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 158,
+ "total": 159,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -4261,6 +4261,28 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/pages/Mentoria.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useUrlState.ts",
+   "hooks_exportados": [
+    "useUrlState"
+   ],
+   "linhas": 39,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useSearchParams"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/pages/AdminPanel.tsx",
+    "src/pages/Shop.tsx"
    ],
    "coberto_por_testes": 1
   },

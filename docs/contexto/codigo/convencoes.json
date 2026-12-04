@@ -12,7 +12,7 @@
    "src/contexts (4)"
   ],
   "hooks": [
-   "src/hooks (132)",
+   "src/hooks (133)",
    "src/components (22)",
    "src/contexts (4)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (207)",
+   "co-localizado (*.test) (208)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(quests): publicar quest nao aceita duplo clique e nao reabre o formulario no Voltar (etapa 19) (#340)",
+   "feat(navegacao): aba do painel admin e categoria da loja na URL (etapa 18) (#339)",
    "fix(navegacao): Voltar das telas mobile respeita a origem (etapa 16) (#337)",
    "fix(navegacao): trocar de aba na barra inferior nao empilha historico (etapa 17) (#338)",
-   "fix(navegacao): 404 com Voltar so quando ha historico, caminho e sugestao (etapa 15) (#336)",
-   "fix(webhooks): criacao navega com replace e trata identificador ausente (etapa 14) (#335)",
-   "fix(navegacao): Voltar do cabecalho mobile respeita o destino da pagina (etapa 12) (#333)"
+   "fix(navegacao): 404 com Voltar so quando ha historico, caminho e sugestao (etapa 15) (#336)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
