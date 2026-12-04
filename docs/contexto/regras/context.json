@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fe8a4dbe9cb8e175f258cc72f3294fa8f56faf29",
+  "sha": "caeb8e59aa07aca178d78351872f162153a1a00b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 10:42 UTC",
-  "files_total": 1773,
-  "code_files": 1656,
-  "code_lines": 298156
+  "generated_at": "2026-12-04 10:46 UTC",
+  "files_total": 1774,
+  "code_files": 1657,
+  "code_lines": 298235
  },
  "version": "1.3.2",
- "facts_hash": "5ccd0ba03566872e",
+ "facts_hash": "d9e96e0276a09f45",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,7 +201,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 642,
+   ".tsx": 643,
    ".ts": 640,
    ".sql": 340,
    ".mjs": 25,
@@ -56672,8 +56672,8 @@
   },
   {
    "module": "src/test",
-   "files": 215,
-   "lines": 31244,
+   "files": 216,
+   "lines": 31323,
    "tables": [
     "kudos",
     "profiles"
@@ -97368,6 +97368,18 @@
    {
     "file": "src/test/trailModuloNaUrl.test.tsx",
     "name": "falha ao iniciar o modulo nao abre o viewer"
+   },
+   {
+    "file": "src/test/transicaoDirecional.test.tsx",
+    "name": "Transição direcional (etapa 50)"
+   },
+   {
+    "file": "src/test/transicaoDirecional.test.tsx",
+    "name": "Voltar/Avançar (POP) entra pela esquerda; navegar (PUSH) pela direita"
+   },
+   {
+    "file": "src/test/transicaoDirecional.test.tsx",
+    "name": "com prefers-reduced-motion nenhum deslocamento é aplicado"
    },
    {
     "file": "src/test/transicaoPagina.test.tsx",
@@ -165285,6 +165297,16 @@
     "falha ao iniciar o modulo nao abre o viewer"
    ]
   },
+  "src/test/transicaoDirecional.test.tsx": {
+   "path": "src/test/transicaoDirecional.test.tsx",
+   "lines": 79,
+   "is_test": true,
+   "tests": [
+    "Transição direcional (etapa 50)",
+    "Voltar/Avançar (POP) entra pela esquerda; navegar (PUSH) pela direita",
+    "com prefers-reduced-motion nenhum deslocamento é aplicado"
+   ]
+  },
   "src/test/transicaoPagina.test.tsx": {
    "path": "src/test/transicaoPagina.test.tsx",
    "lines": 94,
@@ -171448,10 +171470,19 @@
   }
  },
  "git": {
-  "sha": "fe8a4dbe9cb8e175f258cc72f3294fa8f56faf29",
+  "sha": "caeb8e59aa07aca178d78351872f162153a1a00b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "caeb8e5",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(navegacao): transicao de pagina respeita Voltar/Avancar e reduzir movimento (etapa 50) (#367)",
+    "files": [
+     "src/test/transicaoDirecional.test.tsx"
+    ]
+   },
    {
     "sha": "fe8a4db",
     "date": "2026-12-04",
@@ -171843,16 +171874,6 @@
      "src/hooks/useNavigationHelpers.ts",
      "src/test/mobilePageLayoutVolta.test.tsx"
     ]
-   },
-   {
-    "sha": "76fce34",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(navegacao): trocar de aba na barra inferior nao empilha historico (etapa 17) (#338)",
-    "files": [
-     "src/components/mobile/MobileBottomNav.tsx",
-     "src/test/mobileBottomNavHistorico.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -171869,12 +171890,12 @@
     5
    ],
    [
-    "src/components/mobile/MobileBottomNav.tsx",
+    "src/hooks/useNavigationHelpers.ts",
     4
    ],
    [
-    "src/hooks/useNavigationHelpers.ts",
-    4
+    "src/components/mobile/MobileBottomNav.tsx",
+    3
    ],
    [
     "src/pages/Shop.tsx",
@@ -171921,10 +171942,6 @@
     2
    ],
    [
-    "src/test/mobileBottomNavHistorico.test.tsx",
-    2
-   ],
-   [
     "src/pages/CampaignHistory.tsx",
     2
    ],
@@ -171934,6 +171951,10 @@
    ],
    [
     "src/pages/CampaignTeamsDashboard.tsx",
+    2
+   ],
+   [
+    "src/hooks/useUrlState.ts",
     2
    ]
   ]

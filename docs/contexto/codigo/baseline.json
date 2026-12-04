@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fe8a4dbe9cb8e175f258cc72f3294fa8f56faf29",
+  "commit": "caeb8e59aa07aca178d78351872f162153a1a00b",
   "branch": "main",
-  "data_commit": "2026-12-04T07:41:48-03:00",
+  "data_commit": "2026-12-04T07:41:54-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "caeb8e5",
+    "data": "2026-12-04",
+    "assunto": "fix(navegacao): transicao de pagina respeita Voltar/Avancar e reduzir movimento (etapa 50) (#367)"
+   },
    {
     "sha": "fe8a4db",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "09b7dea",
     "data": "2026-12-04",
     "assunto": "feat(navegacao): manifesto unico de rotas alimenta breadcrumb e Voltar (etapa 22) (#343)"
-   },
-   {
-    "sha": "fe628ee",
-    "data": "2026-12-04",
-    "assunto": "feat(formularios): Voltar do QuestBuilder com alteracoes pede confirmacao (etapa 20) (#341)"
    }
   ],
-  "arquivos_mudados_7d": 380,
+  "arquivos_mudados_7d": 381,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -286,15 +286,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": ".github/workflows/contexto.yml",
-    "mudancas": 7
-   },
-   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 7
    },
    {
     "arquivo": "scripts/db-audit/apply-migrations.mjs",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/ManagerDashboard.tsx",
     "mudancas": 7
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1763,
-  "arquivos_codigo": 1310,
-  "linhas_codigo": 251245,
+  "arquivos_total": 1764,
+  "arquivos_codigo": 1311,
+  "linhas_codigo": 251324,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 258,
+  "testes": 259,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 62
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 215,
-   "linhas": 31244
+   "arquivos": 216,
+   "linhas": 31323
   },
   "src/tests": {
    "arquivos": 21,

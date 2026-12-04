@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fe8a4dbe9c` · branch `main` · 2026-12-04 10:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `caeb8e59aa` · branch `main` · 2026-12-04 10:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3743,7 +3743,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2582 testes em 243 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2585 testes em 244 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3977,6 +3977,7 @@ _nenhum item encontrado_
 | `src/test/rolagemContainer.test.tsx` | 3 | restauracao de rolagem em container interno · volta para a posicao do container ao Voltar · abre no topo quando a tela e nova (PUSH) |
 | `src/test/rotasRegistradas.test.ts` | 3 | rotas referenciadas no código · todo link/navigate literal aponta para uma rota registrada em App.tsx · as chaves do mapa de SEO são rotas registradas |
 | `src/test/swipeNavigationSemHistorico.test.tsx` | 3 | gesto de borda sem historico · nao chama Voltar quando a tela e a primeira da sessao · continua voltando quando ha historico interno |
+| `src/test/transicaoDirecional.test.tsx` | 3 | Transição direcional (etapa 50) · Voltar/Avançar (POP) entra pela esquerda; navegar (PUSH) pela direita · com prefers-reduced-motion nenhum deslocamento é aplicado |
 | `src/test/trocaConta.test.tsx` | 3 | AuthProvider: troca de conta limpa o cache · sair e entrar com outra conta nao deixa saldo nem historico do anterior · renovacao de token da mesma conta mantem o cache |
 | `src/test/useFuseSearchIndice.test.tsx` | 3 | índice do Fuse · não é reconstruído quando o chamador recria keys/options iguais · reconstrói quando as chaves de busca mudam de verdade |
 | `src/test/voltarMobileRespeitaDestino.test.tsx` | 3 | Voltar no cabecalho do celular · usa o destino declarado pela pagina · nao mostra a seta numa aba principal |
