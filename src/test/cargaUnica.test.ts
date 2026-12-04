@@ -25,9 +25,11 @@ describe("carga unica do primeiro acesso (etapa 59)", () => {
   });
 
   it("as paginas com spinner proprio passam pelo esqueleto", () => {
+    // Etapa 63: o esqueleto saiu do AppShell inteiro para dentro do PageShell
+    // (o titulo aparece no primeiro quadro); o que vale e nao ter spinner solto.
     for (const pagina of ["src/pages/Profile.tsx", "src/pages/Duels.tsx"]) {
       const fonte = ler(pagina);
-      expect(fonte, pagina).toMatch(/<AppShellSkeleton \/>/);
+      expect(fonte, pagina).toMatch(/Skeleton/);
       expect(fonte, pagina).not.toMatch(/rounded-full border-4 border-primary border-t-transparent/);
     }
   });

@@ -8,7 +8,8 @@ import { Badge } from "@/components/ui/badge";
 import { PageShell } from "@/components/navigation";
 import { SEOHead } from "@/components/SEOHead";
 import { useSEO } from "@/hooks/useSEO";
-import { LoadingState, EmptyState } from "@/components/ui/states";
+import { EmptyState } from "@/components/ui/states";
+import { Skeleton } from "@/components/ui/skeleton";
 import { FeedbackRequestForm } from "@/components/feedback/FeedbackRequestForm";
 import { FeedbackSummaryCard } from "@/components/feedback/FeedbackSummaryCard";
 import { Textarea } from "@/components/ui/textarea";
@@ -65,8 +66,10 @@ export default function Feedback() {
    if (isLoading) {
      return (
        <PageShell title="Feedback 360°">
-         <div className="min-h-screen bg-background flex items-center justify-center">
-           <LoadingState message="Carregando feedbacks..." />
+         <div className="container mx-auto px-4 py-8 space-y-4">
+           {[0, 1, 2].map((i) => (
+             <Skeleton key={i} className="h-28 w-full" />
+           ))}
          </div>
        </PageShell>
      );
