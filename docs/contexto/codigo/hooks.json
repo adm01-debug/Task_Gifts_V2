@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 160,
+ "total": 161,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -239,14 +239,16 @@
    "arquivo": "src/components/navigation/GlobalBreadcrumbs.tsx",
    "hooks_exportados": [
     "useCurrentRoute",
-    "useParentRoute"
+    "useParentRoute",
+    "useRouteChain"
    ],
-   "linhas": 300,
+   "linhas": 196,
    "dominio": "components/navigation",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
+    "useBreadcrumbLabels",
     "useLocation",
     "useMemo"
    ],
@@ -258,7 +260,7 @@
     "src/components/navigation/index.ts",
     "src/lib/rotaSemelhante.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/components/navigation/index.ts",
@@ -538,6 +540,33 @@
     "src/hooks/useProfiles.ts"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/contexts/BreadcrumbLabelContext.tsx",
+   "hooks_exportados": [
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels"
+   ],
+   "linhas": 58,
+   "dominio": "contexts",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useContext",
+    "useLayoutEffect"
+   ],
+   "canais_realtime": [],
+   "usado_por": 6,
+   "usado_por_arquivos": [
+    "src/App.tsx",
+    "src/components/navigation/GlobalBreadcrumbs.tsx",
+    "src/pages/SalesCampaignDetail.tsx",
+    "src/pages/SeasonalEventDetail.tsx",
+    "src/pages/TrailDetail.tsx",
+    "src/pages/WebhookSubscriptionDetail.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/contexts/GamificationContext.tsx",

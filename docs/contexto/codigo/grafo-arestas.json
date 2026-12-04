@@ -25,6 +25,7 @@
    "src/components/onboarding/index.ts",
    "src/components/rbac/ProtectedRoute.tsx",
    "src/components/ui/command-trigger.tsx",
+   "src/contexts/BreadcrumbLabelContext.tsx",
    "src/contexts/NavigationGuardContext.tsx",
    "src/contexts/OnboardingTourContext.tsx",
    "src/hooks/use-mobile.tsx",
@@ -2364,6 +2365,8 @@
   ],
   "src/components/navigation/GlobalBreadcrumbs.tsx": [
    "src/components/ui/breadcrumb.tsx",
+   "src/contexts/BreadcrumbLabelContext.tsx",
+   "src/lib/routes.ts",
    "src/lib/utils.ts"
   ],
   "src/components/navigation/MobileBackButton.tsx": [
@@ -5285,6 +5288,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/contexts/BreadcrumbLabelContext.tsx",
    "src/hooks/useRBAC.ts",
    "src/hooks/useSalesCampaigns.ts",
    "src/lib/utils.ts"
@@ -5320,6 +5324,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/contexts/BreadcrumbLabelContext.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useSeasonalEvents.ts",
    "src/lib/utils.ts"
@@ -5481,6 +5486,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
+   "src/contexts/BreadcrumbLabelContext.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useRBAC.ts",
    "src/hooks/useTrails.ts",
@@ -5515,6 +5521,7 @@
    "src/components/ui/collapsible.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/contexts/BreadcrumbLabelContext.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/requestId.ts"
   ],

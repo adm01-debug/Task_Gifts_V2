@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fe628ee60d` · branch `main` · 2026-12-04 05:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `09b7deaeb0` · branch `main` · 2026-12-04 06:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1430,6 +1430,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | PushDeviceKind | mobile \| tablet \| desktop \| unknown | `src/lib/pushDevices.ts` |
 | OutboxStatus | pending \| processing \| deferred \| sent \| failed \| skipped | `src/lib/pushOutbox.ts` |
 | HealthSeverity | ok \| warning \| critical | `src/lib/pushOutboxHealth.ts` |
+| NivelRota | tab \| section \| detail | `src/lib/routes.ts` |
 | PARAMETROS_SECRETOS | "token", "access_token", "refresh_token", "id_token", "code", "email", "password", | `src/lib/sentryPrivacidade.ts` |
 | SEQUENCE_REPORT_SECTIONS | "PARAMETROS", "RESUMO", "ETAPAS", "RANKING", "SERIE_DIARIA", "TENTATIVAS", | `src/lib/sequenceProcedureStatsExport.ts` |
 | CardRarity | common \| rare \| epic \| legendary | `src/lib/tradingCards.ts` |
@@ -3734,7 +3735,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2450 testes em 215 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2462 testes em 217 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3859,6 +3860,7 @@ _nenhum item encontrado_
 | `src/test/goalBetHistoryCsv.test.ts` | 7 | buildGoalBetHistoryCsv · gera cabeçalho, linhas e totais · neutraliza injeção de fórmula e escapa separador · data inválida vira campo vazio e anulado é rotulado … |
 | `src/test/goalBetOrdering.test.ts` | 7 | sortMarketsByUrgency · coloca abertos antes de travados, apurados, anulados e rascunhos · dentro dos abertos, quem fecha antes vem primeiro · encerrados saem do mais recente para o mais antigo … |
 | `src/test/goalBetting.test.ts` | 7 | goalBetting · ordena por percentual e ignora quem recusou a meta · gera rótulos únicos para homônimos (B1) · respeita o teto de opções do servidor (B2) … |
+| `src/test/manifestoRotas.test.ts` | 7 | manifesto unico de rotas · toda rota de App.tsx tem entrada no manifesto · toda entrada do manifesto corresponde a uma rota registrada · todo pai declarado existe no manifesto e nao forma ciclo … |
 | `src/test/moduleViewerVoltar.test.tsx` | 7 | ModuleViewer - Voltar a trilha · o botao de fechar tem nome acessivel e atalho Esc declarado · concluir mostra a tela final com Proximo e nao fecha sozinho · sem proximo modulo a tela final so oferece voltar a trilha … |
 | `src/test/pendingTwoFactor.test.ts` | 7 | login aguardando segundo fator · começa limpo · segura o redirecionamento desde ANTES de saber se há 2FA · sem 2FA, limpar libera o redirecionamento … |
 | `src/test/predictionOracle.simulation.test.ts` | 7 | ranking Oráculo — simulação massiva · preserva invariantes de pontuação, ordenação e elegibilidade · é indiferente à ordem de chegada dos aportes · não recompensa quem apenas copia o consenso … |
@@ -3890,6 +3892,7 @@ _nenhum item encontrado_
 | `src/test/bossDepartmentComparisonExport.simulation.test.ts` | 5 | buildBossComparisonCsv — simulação massiva · mantém integridade em 600 cenários · escapa aspas, vírgulas e fórmulas nos rótulos · gera nomes de arquivo seguros e estáveis … |
 | `src/test/bossHistoryExport.simulation.test.ts` | 5 | buildBossHistoryCsv — simulação massiva · mantém invariantes em 600 cenários · ignora rascunhos e batalhas em andamento · escapa aspas duplicando-as … |
 | `src/test/bossHistoryTrend.simulation.test.ts` | 5 | buildBossHistoryTrend — simulação massiva · mantém invariantes em 700 cenários · preenche meses vazios entre extremos · calcula delta em pontos percentuais entre meses ativos … |
+| `src/test/breadcrumbManifesto.test.tsx` | 5 | breadcrumb a partir do manifesto de rotas · mostra a hierarquia de uma rota profunda do admin · rota /clima/admin exibe Clima e a gestao do clima · detalhe dinamico usa rotulo generico antes e o titulo real depois … |
 | `src/test/cabecalhoMobile.test.ts` | 5 | cabecalho no celular · o header do PageShell so e sticky no desktop · a barra do app e o cabecalho do fluxo mobile ficam fixos, sem depender um do outro · toda pagina que usa MobilePageLayout esconde o header do PageShell … |
 | `src/test/goalBetShowcase.test.ts` | 5 | goalBetShowcase · V1: ignora mercados de outras campanhas e títulos comuns · V2: prioriza aberto sobre travado, apurado e rascunho · V3: desempata pelo travamento mais recente e é determinístico … |
 | `src/test/i18n.test.ts` | 5 | i18n translations · expõe pt-BR como locale padrão · cobre todos os locais suportados com nome e bandeira · mantém paridade das chaves top-level entre locais … |
@@ -4036,6 +4039,7 @@ _nenhum item encontrado_
 | append-only escrita por trigger no banco — o frontend apenas lê. | `src/components/luckywheel/LuckyWheelAuditTrail.tsx` |
 | componente apenas apresenta. | `src/components/luckywheel/LuckyWheelPayoutTrend.tsx` |
 | `comparePayoutWindows` — este componente apenas apresenta. | `src/components/luckywheel/LuckyWheelWindowComparison.tsx` |
+| Devolve o caminho real do pai (parametros preenchidos) e como o botao deve nomea-lo. | `src/components/navigation/GlobalBreadcrumbs.tsx` |
 | * Criação de mercado com validação espelhada do servidor (falha antes do RPC). */ | `src/components/prediction/CreateMarketDialog.tsx` |
 | * Painel de saúde operacional. Destaca em tom de alerta apenas os estados que | `src/components/prediction/PredictionOverviewCards.tsx` |
 | Pré-seleciona apenas sugestões seguras; empates e casos ambíguos exigem | `src/components/prediction/SettleMarketDialog.tsx` |
@@ -4309,5 +4313,4 @@ _nenhum item encontrado_
 | controlado pelo cliente permitiria burlar o limite trocando o header. | `supabase/functions/_shared/rate-limiter.ts` |
 | comportamento cai para wildcard apenas em dev local (deno serve). | `supabase/functions/_shared/security.ts` |
 | expõe a mensagem de exceções inesperadas (mantidas apenas no log). | `supabase/functions/_shared/security.ts` |
-| * FORMATO ÚNICO de erro de validação (HTTP 422) de TODAS as edge functions. | `supabase/functions/_shared/validation.ts` |
-| … +40 linhas — lista completa em `context.json` | |
+| … +41 linhas — lista completa em `context.json` | |

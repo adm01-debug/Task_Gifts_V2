@@ -9,20 +9,20 @@
   "componentes": [
    "src/components (444)",
    "src/pages (87)",
-   "src/contexts (5)"
+   "src/contexts (6)"
   ],
   "hooks": [
    "src/hooks (133)",
    "src/components (22)",
-   "src/contexts (5)"
+   "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (115)",
+   "src/lib (116)",
    "src/services (101)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (210)",
+   "co-localizado (*.test) (212)",
    "outro (13)",
    "tests/ (3)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (539)"
+  ".tsx (540)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(navegacao): manifesto unico de rotas alimenta breadcrumb e Voltar (etapa 22) (#343)",
    "feat(formularios): Voltar do QuestBuilder com alteracoes pede confirmacao (etapa 20) (#341)",
    "fix(lms): saida do modulo avisa antes de perder respostas e concluir mostra o proximo passo (etapa 21) (#342)",
    "fix(quests): publicar quest nao aceita duplo clique e nao reabre o formulario no Voltar (etapa 19) (#340)",
-   "feat(navegacao): aba do painel admin e categoria da loja na URL (etapa 18) (#339)",
-   "fix(navegacao): Voltar das telas mobile respeita a origem (etapa 16) (#337)"
+   "feat(navegacao): aba do painel admin e categoria da loja na URL (etapa 18) (#339)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

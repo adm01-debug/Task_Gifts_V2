@@ -551,6 +551,8 @@
     "useAssignRole",
     "useAssignUserPosition",
     "useAuth",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useBulkAssignDepartment",
     "useBulkAssignRole",
     "useBulkRemoveFromDepartments",
@@ -655,6 +657,7 @@
     "useRemoveTeamMember",
     "useRemoveUserPosition",
     "useReorderModules",
+    "useRouteChain",
     "useSaveDemographicValue",
     "useScrollRestoration",
     "useSetDemographicOrder",
@@ -3024,7 +3027,7 @@
    "modulo": "components/navigation",
    "arquivos": 7,
    "testes": 0,
-   "linhas": 713,
+   "linhas": 609,
    "itens_menu": [],
    "telas": [
     "/auth"
@@ -3043,6 +3046,8 @@
     "useArchiveQuest",
     "useAssignQuest",
     "useAuth",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useCheckPrerequisites",
     "useCompetencies",
     "useCompleteModule",
@@ -3089,6 +3094,7 @@
     "useRemovePrerequisite",
     "useRemoveTeamMember",
     "useReorderModules",
+    "useRouteChain",
     "useScrollRestoration",
     "useSetManager",
     "useSmartBack",
@@ -3111,6 +3117,7 @@
    "hooks_definidos": [
     "useCurrentRoute",
     "useParentRoute",
+    "useRouteChain",
     "useCurrentRoute"
    ],
    "edges": [
@@ -3189,6 +3196,7 @@
     "components",
     "components/mobile",
     "components/ui",
+    "contexts",
     "hooks",
     "lib"
    ],
@@ -5188,16 +5196,18 @@
   },
   {
    "modulo": "contexts",
-   "arquivos": 5,
+   "arquivos": 6,
    "testes": 0,
-   "linhas": 577,
+   "linhas": 635,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 5,
+   "componentes": 6,
    "hooks_locais": [
     "useAccessibility",
     "useAchievementNotification",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useGamification",
     "useGamificationSafe",
     "useHapticFeedback",
@@ -5211,6 +5221,8 @@
    ],
    "hooks_definidos": [
     "useAchievementNotification",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useGamification",
     "useGamificationSafe",
     "useNavigationGuardContext",
@@ -5233,6 +5245,7 @@
    },
    "importado_por_outros_modulos": [
     "components",
+    "components/navigation",
     "components/onboarding",
     "hooks",
     "pages"
@@ -6836,16 +6849,19 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 115,
+   "arquivos": 116,
    "testes": 0,
-   "linhas": 22739,
+   "linhas": 22957,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
    "hooks_locais": [
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useCurrentRoute",
-    "useParentRoute"
+    "useParentRoute",
+    "useRouteChain"
    ],
    "hooks_definidos": [],
    "edges": [],
@@ -6972,6 +6988,7 @@
     "exceljs",
     "jspdf",
     "jspdf-autotable",
+    "lucide-react",
     "papaparse",
     "qrcode",
     "sonner",
@@ -6983,7 +7000,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25479,
+   "linhas": 25490,
    "itens_menu": [
     "Admin Loja",
     "Admin Quiz",
@@ -7199,6 +7216,8 @@
     "useBossBattles",
     "useBossLeaderboard",
     "useBossWinRateGoals",
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels",
     "useBulkAssignDepartment",
     "useBulkAssignRole",
     "useBulkImportWagerQuestions",
@@ -7504,6 +7523,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRouteChain",
     "useRunBossWinRateAlerts",
     "useSEO",
     "useSalesCampaign",
@@ -9026,7 +9046,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 187,
+   "testes": 189,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

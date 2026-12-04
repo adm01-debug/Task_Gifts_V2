@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fe628ee60d5c06bb48f09fdd1402213f8161144f",
+  "sha": "09b7deaeb00457d20ff4a43f4374ed47dc79de6a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 05:52 UTC",
-  "files_total": 1734,
-  "code_files": 1618,
-  "code_lines": 294214
+  "generated_at": "2026-12-04 06:40 UTC",
+  "files_total": 1738,
+  "code_files": 1622,
+  "code_lines": 294565
  },
  "version": "1.3.2",
- "facts_hash": "ae99586fef8336cd",
+ "facts_hash": "07a0e861e5e46ffb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,8 +201,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 633,
-   ".tsx": 611,
+   ".ts": 635,
+   ".tsx": 613,
    ".sql": 340,
    ".mjs": 25,
    ".py": 5,
@@ -48643,7 +48643,7 @@
      "add_coins",
      "add_xp"
     ],
-    "deps_count": 53
+    "deps_count": 55
    },
    {
     "path": "",
@@ -48675,7 +48675,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 59
+    "deps_count": 61
    },
    {
     "path": "",
@@ -48778,7 +48778,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 172
+    "deps_count": 174
    },
    {
     "path": "",
@@ -48793,7 +48793,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 43
+    "deps_count": 45
    },
    {
     "path": "",
@@ -48808,7 +48808,7 @@
     "rpc_transitive": [
      "increment_announcement_views"
     ],
-    "deps_count": 61
+    "deps_count": 63
    },
    {
     "path": "",
@@ -48823,7 +48823,7 @@
      "rotate_external_api_secret",
      "set_external_api_key_active"
     ],
-    "deps_count": 36
+    "deps_count": 38
    },
    {
     "path": "",
@@ -48861,7 +48861,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 68
+    "deps_count": 70
    },
    {
     "path": "",
@@ -48888,7 +48888,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 53
+    "deps_count": 55
    },
    {
     "path": "",
@@ -48915,7 +48915,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 55
+    "deps_count": 57
    },
    {
     "path": "",
@@ -48940,7 +48940,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 57
+    "deps_count": 59
    },
    {
     "path": "",
@@ -48983,7 +48983,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 42
+    "deps_count": 44
    },
    {
     "path": "",
@@ -48999,7 +48999,7 @@
      "get_or_create_bingo_card",
      "sync_bingo_card"
     ],
-    "deps_count": 37
+    "deps_count": 39
    },
    {
     "path": "",
@@ -49028,7 +49028,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 44
+    "deps_count": 46
    },
    {
     "path": "",
@@ -49055,7 +49055,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 52
+    "deps_count": 54
    },
    {
     "path": "",
@@ -49080,7 +49080,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 69
+    "deps_count": 71
    },
    {
     "path": "",
@@ -49200,7 +49200,7 @@
      "propose_card_trade",
      "respond_card_trade"
     ],
-    "deps_count": 47
+    "deps_count": 49
    },
    {
     "path": "",
@@ -49249,7 +49249,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 75
+    "deps_count": 77
    },
    {
     "path": "",
@@ -49282,7 +49282,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 72
+    "deps_count": 74
    },
    {
     "path": "",
@@ -49312,7 +49312,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 72
+    "deps_count": 74
    },
    {
     "path": "",
@@ -49342,7 +49342,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 66
+    "deps_count": 68
    },
    {
     "path": "",
@@ -49376,7 +49376,7 @@
      "get_engagement_pillar_scores",
      "submit_engagement_answer"
     ],
-    "deps_count": 60
+    "deps_count": 62
    },
    {
     "path": "",
@@ -49399,7 +49399,7 @@
      "grade_quiz_answer",
      "quiz_fifty_fifty"
     ],
-    "deps_count": 67
+    "deps_count": 69
    },
    {
     "path": "",
@@ -49416,7 +49416,7 @@
      "get_wager_leaderboard",
      "submit_daily_wager"
     ],
-    "deps_count": 40
+    "deps_count": 42
    },
    {
     "path": "",
@@ -49447,7 +49447,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 53
+    "deps_count": 55
    },
    {
     "path": "",
@@ -49473,7 +49473,7 @@
      "settle_department_war",
      "sync_department_war_headcount"
     ],
-    "deps_count": 54
+    "deps_count": 56
    },
    {
     "path": "",
@@ -49486,7 +49486,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 49
+    "deps_count": 51
    },
    {
     "path": "",
@@ -49507,7 +49507,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 40
+    "deps_count": 42
    },
    {
     "path": "",
@@ -49529,7 +49529,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 37
+    "deps_count": 39
    },
    {
     "path": "",
@@ -49568,7 +49568,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 58
+    "deps_count": 60
    },
    {
     "path": "",
@@ -49593,7 +49593,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 45
+    "deps_count": 47
    },
    {
     "path": "",
@@ -49655,7 +49655,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 199
+    "deps_count": 201
    },
    {
     "path": "",
@@ -49669,7 +49669,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 44
+    "deps_count": 46
    },
    {
     "path": "",
@@ -49712,7 +49712,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 67
+    "deps_count": 69
    },
    {
     "path": "",
@@ -49729,7 +49729,7 @@
      "finish_lightning_round",
      "start_lightning_round"
     ],
-    "deps_count": 37
+    "deps_count": 39
    },
    {
     "path": "",
@@ -49753,7 +49753,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 58
+    "deps_count": 60
    },
    {
     "path": "",
@@ -49780,7 +49780,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 57
+    "deps_count": 59
    },
    {
     "path": "",
@@ -49847,7 +49847,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 111
+    "deps_count": 113
    },
    {
     "path": "",
@@ -49866,7 +49866,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 41
+    "deps_count": 43
    },
    {
     "path": "",
@@ -49888,7 +49888,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 42
+    "deps_count": 44
    },
    {
     "path": "",
@@ -49919,7 +49919,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 56
+    "deps_count": 58
    },
    {
     "path": "",
@@ -49949,7 +49949,7 @@
      "get_nr1_risk_matrix",
      "get_nr1_summary"
     ],
-    "deps_count": 58
+    "deps_count": 60
    },
    {
     "path": "",
@@ -49972,7 +49972,7 @@
      "set_opinion_status",
      "toggle_opinion_support"
     ],
-    "deps_count": 63
+    "deps_count": 65
    },
    {
     "path": "",
@@ -50005,7 +50005,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 53
+    "deps_count": 55
    },
    {
     "path": "",
@@ -50020,7 +50020,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 43
+    "deps_count": 45
    },
    {
     "path": "",
@@ -50048,7 +50048,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 83
+    "deps_count": 85
    },
    {
     "path": "",
@@ -50096,7 +50096,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 88
+    "deps_count": 90
    },
    {
     "path": "",
@@ -50136,7 +50136,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 97
+    "deps_count": 99
    },
    {
     "path": "",
@@ -50206,7 +50206,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 131
+    "deps_count": 133
    },
    {
     "path": "",
@@ -50259,7 +50259,7 @@
      "quiz_fifty_fifty",
      "verify_certificate"
     ],
-    "deps_count": 66
+    "deps_count": 68
    },
    {
     "path": "",
@@ -50279,7 +50279,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 50
+    "deps_count": 52
    },
    {
     "path": "",
@@ -50303,7 +50303,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 52
+    "deps_count": 54
    },
    {
     "path": "",
@@ -50388,7 +50388,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -50439,7 +50439,7 @@
      "grant_scratch_card",
      "reveal_scratch_card"
     ],
-    "deps_count": 37
+    "deps_count": 39
    },
    {
     "path": "",
@@ -50466,7 +50466,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 39
+    "deps_count": 41
    },
    {
     "path": "",
@@ -50541,7 +50541,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 39
+    "deps_count": 41
    },
    {
     "path": "",
@@ -50562,7 +50562,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 49
+    "deps_count": 51
    },
    {
     "path": "",
@@ -50591,7 +50591,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 56
+    "deps_count": 58
    },
    {
     "path": "",
@@ -50614,7 +50614,7 @@
      "purchase_shop_reward",
      "review_purchase"
     ],
-    "deps_count": 54
+    "deps_count": 56
    },
    {
     "path": "",
@@ -50628,7 +50628,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 46
+    "deps_count": 48
    },
    {
     "path": "",
@@ -50640,7 +50640,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 58
+    "deps_count": 60
    },
    {
     "path": "",
@@ -50661,7 +50661,7 @@
      "report_tournament_match",
      "start_tournament"
     ],
-    "deps_count": 40
+    "deps_count": 42
    },
    {
     "path": "",
@@ -50705,7 +50705,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 63
+    "deps_count": 65
    },
    {
     "path": "",
@@ -50729,7 +50729,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 62
+    "deps_count": 64
    },
    {
     "path": "",
@@ -50738,7 +50738,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 15
+    "deps_count": 16
    },
    {
     "path": "",
@@ -50809,7 +50809,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 56
+    "deps_count": 58
    },
    {
     "path": "/resgates, /x",
@@ -50818,7 +50818,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 11
+    "deps_count": 13
    }
   ],
   "edge_functions": [
@@ -52517,6 +52517,10 @@
     "file": "src/components/mobile/HapticWrapper.tsx"
    },
    {
+    "name": "useRouteChain",
+    "file": "src/components/navigation/GlobalBreadcrumbs.tsx"
+   },
+   {
     "name": "useParentRoute",
     "file": "src/components/navigation/GlobalBreadcrumbs.tsx"
    },
@@ -52547,6 +52551,14 @@
    {
     "name": "useAchievementNotification",
     "file": "src/contexts/AchievementNotificationContext.tsx"
+   },
+   {
+    "name": "useBreadcrumbLabels",
+    "file": "src/contexts/BreadcrumbLabelContext.tsx"
+   },
+   {
+    "name": "useBreadcrumbLabel",
+    "file": "src/contexts/BreadcrumbLabelContext.tsx"
    },
    {
     "name": "useGamification",
@@ -55214,7 +55226,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 508,
+   "lines": 511,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -55248,7 +55260,7 @@
   {
    "module": "src/components",
    "files": 474,
-   "lines": 81941,
+   "lines": 81837,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55453,11 +55465,12 @@
   },
   {
    "module": "src/contexts",
-   "files": 5,
-   "lines": 577,
+   "files": 6,
+   "lines": 635,
    "tables": [],
    "exports": [
     "AchievementNotificationContext.tsx: useAchievementNotification, AchievementNotificationProvider",
+    "BreadcrumbLabelContext.tsx: TitulosRegistrados, BreadcrumbLabelProvider, useBreadcrumbLabels, useBreadcrumbLabel",
     "GamificationContext.tsx: useGamification, useGamificationSafe, GamificationProvider",
     "NavigationGuardContext.tsx: NavigationGuardProvider, useNavigationGuardContext",
     "OnboardingTourContext.tsx: TourStep, Tour, OnboardingTourProvider, useOnboardingTour, useTour",
@@ -55474,6 +55487,7 @@
    ],
    "file_list": [
     "src/contexts/AchievementNotificationContext.tsx",
+    "src/contexts/BreadcrumbLabelContext.tsx",
     "src/contexts/GamificationContext.tsx",
     "src/contexts/NavigationGuardContext.tsx",
     "src/contexts/OnboardingTourContext.tsx",
@@ -55690,8 +55704,8 @@
   },
   {
    "module": "src/lib",
-   "files": 115,
-   "lines": 22739,
+   "files": 116,
+   "lines": 22957,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -55752,6 +55766,7 @@
     "@sentry/react",
     "clsx",
     "date-fns",
+    "lucide-react",
     "sonner",
     "tailwind-merge",
     "zod"
@@ -55847,7 +55862,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25479,
+   "lines": 25490,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56408,8 +56423,8 @@
   },
   {
    "module": "src/test",
-   "files": 187,
-   "lines": 28791,
+   "files": 189,
+   "lines": 28956,
    "tables": [
     "kudos",
     "profiles"
@@ -56474,6 +56489,7 @@
     "src/test/bossReport.edgecases.test.ts",
     "src/test/bossReport.simulation.test.ts",
     "src/test/bossWinRateGoals.simulation.test.ts",
+    "src/test/breadcrumbManifesto.test.tsx",
     "src/test/cabecalhoMobile.test.ts",
     "src/test/campaignImport.simulation.test.ts",
     "src/test/campaignTeamHealth.simulation.test.ts",
@@ -56526,8 +56542,7 @@
     "src/test/loggingRedacao.test.ts",
     "src/test/lojaResgateIdempotente.test.tsx",
     "src/test/luckyWheelAudit.simulation.test.ts",
-    "src/test/luckyWheelBudget.simulation.test.ts",
-    "src/test/luckyWheelBudgetWhatIf.simulation.test.ts"
+    "src/test/luckyWheelBudget.simulation.test.ts"
    ]
   },
   {
@@ -63144,6 +63159,11 @@
     "values": "ok | warning | critical"
    },
    {
+    "file": "src/lib/routes.ts",
+    "name": "NivelRota",
+    "values": "tab | section | detail"
+   },
+   {
     "file": "src/lib/sentryPrivacidade.ts",
     "name": "PARAMETROS_SECRETOS",
     "values": "\"token\", \"access_token\", \"refresh_token\", \"id_token\", \"code\", \"email\", \"password\","
@@ -65981,6 +66001,10 @@
    {
     "file": "src/components/luckywheel/LuckyWheelWindowComparison.tsx",
     "text": "`comparePayoutWindows` — este componente apenas apresenta."
+   },
+   {
+    "file": "src/components/navigation/GlobalBreadcrumbs.tsx",
+    "text": "Devolve o caminho real do pai (parametros preenchidos) e como o botao deve nomea-lo."
    },
    {
     "file": "src/components/prediction/CreateMarketDialog.tsx",
@@ -89997,6 +90021,26 @@
     "name": "usa tolerância para classificar risco"
    },
    {
+    "file": "src/test/breadcrumbManifesto.test.tsx",
+    "name": "breadcrumb a partir do manifesto de rotas"
+   },
+   {
+    "file": "src/test/breadcrumbManifesto.test.tsx",
+    "name": "mostra a hierarquia de uma rota profunda do admin"
+   },
+   {
+    "file": "src/test/breadcrumbManifesto.test.tsx",
+    "name": "rota /clima/admin exibe Clima e a gestao do clima"
+   },
+   {
+    "file": "src/test/breadcrumbManifesto.test.tsx",
+    "name": "detalhe dinamico usa rotulo generico antes e o titulo real depois"
+   },
+   {
+    "file": "src/test/breadcrumbManifesto.test.tsx",
+    "name": "rota fora do manifesto nao quebra a renderizacao"
+   },
+   {
     "file": "src/test/cabecalhoMobile.test.ts",
     "name": "cabecalho no celular"
    },
@@ -93623,6 +93667,34 @@
    {
     "file": "src/test/manifestPwa.test.ts",
     "name": "theme_color do manifest é o mesmo do index.html"
+   },
+   {
+    "file": "src/test/manifestoRotas.test.ts",
+    "name": "manifesto unico de rotas"
+   },
+   {
+    "file": "src/test/manifestoRotas.test.ts",
+    "name": "toda rota de App.tsx tem entrada no manifesto"
+   },
+   {
+    "file": "src/test/manifestoRotas.test.ts",
+    "name": "toda entrada do manifesto corresponde a uma rota registrada"
+   },
+   {
+    "file": "src/test/manifestoRotas.test.ts",
+    "name": "todo pai declarado existe no manifesto e nao forma ciclo"
+   },
+   {
+    "file": "src/test/manifestoRotas.test.ts",
+    "name": "cada rota tem rotulo nao vazio"
+   },
+   {
+    "file": "src/test/manifestoRotas.test.ts",
+    "name": "rotas dinamicas resolvem o caminho real e o pai com parametro"
+   },
+   {
+    "file": "src/test/manifestoRotas.test.ts",
+    "name": "rotas citadas no plano existem com pai correto"
    },
    {
     "file": "src/test/memoryDeckAuthoring.simulation.test.ts",
@@ -132139,7 +132211,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 371,
+   "lines": 374,
    "exports": [
     "default App"
    ],
@@ -137981,13 +138053,19 @@
   },
   "src/components/navigation/GlobalBreadcrumbs.tsx": {
    "path": "src/components/navigation/GlobalBreadcrumbs.tsx",
-   "lines": 300,
+   "lines": 196,
    "exports": [
-    "function useParentRoute",
+    "const routeConfig",
+    "function useRouteChain",
     "function GlobalBreadcrumbs",
+    "function useParentRoute",
     "function useCurrentRoute"
    ],
+   "rule_comments": [
+    "Devolve o caminho real do pai (parametros preenchidos) e como o botao deve nomea-lo."
+   ],
    "hooks": [
+    "useRouteChain",
     "useParentRoute",
     "useCurrentRoute"
    ]
@@ -140664,6 +140742,20 @@
    ],
    "hooks": [
     "useAchievementNotification"
+   ]
+  },
+  "src/contexts/BreadcrumbLabelContext.tsx": {
+   "path": "src/contexts/BreadcrumbLabelContext.tsx",
+   "lines": 58,
+   "exports": [
+    "type TitulosRegistrados",
+    "function BreadcrumbLabelProvider",
+    "function useBreadcrumbLabels",
+    "function useBreadcrumbLabel"
+   ],
+   "hooks": [
+    "useBreadcrumbLabels",
+    "useBreadcrumbLabel"
    ]
   },
   "src/contexts/GamificationContext.tsx": {
@@ -148155,6 +148247,25 @@
     "function rotaSemelhante"
    ]
   },
+  "src/lib/routes.ts": {
+   "path": "src/lib/routes.ts",
+   "lines": 218,
+   "exports": [
+    "type NivelRota",
+    "interface RotaManifesto",
+    "const routeManifest",
+    "const groupLabels",
+    "function encontrarRota",
+    "function caminhoDoPai"
+   ],
+   "enums": [
+    {
+     "name": "NivelRota",
+     "values": "tab | section | detail"
+    }
+   ],
+   "doc": "Manifesto unico de rotas: rotulo, pai e nivel de cada tela. Fonte unica para breadcrumb, botao Voltar, titulo de aba e sugestao de link quebrado. Rota nova em App.tsx sem entrada aqui quebra o teste de contrato (src/test/manifestoRotas.test.ts), entao os dois nunca divergem."
+  },
   "src/lib/runbooks.ts": {
    "path": "src/lib/runbooks.ts",
    "lines": 262,
@@ -151086,7 +151197,7 @@
   },
   "src/pages/SalesCampaignDetail.tsx": {
    "path": "src/pages/SalesCampaignDetail.tsx",
-   "lines": 386,
+   "lines": 389,
    "exports": [
     "function SalesCampaignDetail"
    ],
@@ -151139,7 +151250,7 @@
   },
   "src/pages/SeasonalEventDetail.tsx": {
    "path": "src/pages/SeasonalEventDetail.tsx",
-   "lines": 338,
+   "lines": 341,
    "exports": [
     "function SeasonalEventDetail"
    ],
@@ -151404,7 +151515,7 @@
   },
   "src/pages/TrailDetail.tsx": {
    "path": "src/pages/TrailDetail.tsx",
-   "lines": 555,
+   "lines": 556,
    "exports": [
     "function TrailDetail"
    ],
@@ -151450,7 +151561,7 @@
   },
   "src/pages/WebhookSubscriptionDetail.tsx": {
    "path": "src/pages/WebhookSubscriptionDetail.tsx",
-   "lines": 522,
+   "lines": 526,
    "exports": [
     "function WebhookSubscriptionDetail"
    ],
@@ -160586,6 +160697,18 @@
     "usa tolerância para classificar risco"
    ]
   },
+  "src/test/breadcrumbManifesto.test.tsx": {
+   "path": "src/test/breadcrumbManifesto.test.tsx",
+   "lines": 78,
+   "is_test": true,
+   "tests": [
+    "breadcrumb a partir do manifesto de rotas",
+    "mostra a hierarquia de uma rota profunda do admin",
+    "rota /clima/admin exibe Clima e a gestao do clima",
+    "detalhe dinamico usa rotulo generico antes e o titulo real depois",
+    "rota fora do manifesto nao quebra a renderizacao"
+   ]
+  },
   "src/test/cabecalhoMobile.test.ts": {
    "path": "src/test/cabecalhoMobile.test.ts",
    "lines": 42,
@@ -162049,6 +162172,20 @@
     "existe um ícone maskable próprio, não o mesmo arquivo do ",
     "manifest não trava a orientação e declara id/lang",
     "theme_color do manifest é o mesmo do index.html"
+   ]
+  },
+  "src/test/manifestoRotas.test.ts": {
+   "path": "src/test/manifestoRotas.test.ts",
+   "lines": 87,
+   "is_test": true,
+   "tests": [
+    "manifesto unico de rotas",
+    "toda rota de App.tsx tem entrada no manifesto",
+    "toda entrada do manifesto corresponde a uma rota registrada",
+    "todo pai declarado existe no manifesto e nao forma ciclo",
+    "cada rota tem rotulo nao vazio",
+    "rotas dinamicas resolvem o caminho real e o pai com parametro",
+    "rotas citadas no plano existem com pai correto"
    ]
   },
   "src/test/memoryDeckAuthoring.simulation.test.ts": {
@@ -169648,10 +169785,28 @@
   }
  },
  "git": {
-  "sha": "fe628ee60d5c06bb48f09fdd1402213f8161144f",
+  "sha": "09b7deaeb00457d20ff4a43f4374ed47dc79de6a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "09b7dea",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(navegacao): manifesto unico de rotas alimenta breadcrumb e Voltar (etapa 22) (#343)",
+    "files": [
+     "src/App.tsx",
+     "src/components/navigation/GlobalBreadcrumbs.tsx",
+     "src/contexts/BreadcrumbLabelContext.tsx",
+     "src/lib/routes.ts",
+     "src/pages/SalesCampaignDetail.tsx",
+     "src/pages/SeasonalEventDetail.tsx",
+     "src/pages/TrailDetail.tsx",
+     "src/pages/WebhookSubscriptionDetail.tsx",
+     "src/test/breadcrumbManifesto.test.tsx",
+     "src/test/manifestoRotas.test.ts"
+    ]
+   },
    {
     "sha": "fe628ee",
     "date": "2026-12-04",
@@ -170047,18 +170202,6 @@
      "src/test/pontoNoServidor.test.ts",
      "supabase/migrations/20261232040000_ponto_decidido_no_servidor.sql"
     ]
-   },
-   {
-    "sha": "000018f",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): contraste AA no tema escuro e token de link legível (#311)",
-    "files": [
-     "src/components/auth/AuthFormContent.tsx",
-     "src/components/ui/button.tsx",
-     "src/index.css",
-     "src/test/contrasteTokens.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -170067,11 +170210,15 @@
     6
    ],
    [
+    "src/App.tsx",
+    4
+   ],
+   [
     "src/services/shopService.ts",
     4
    ],
    [
-    "src/App.tsx",
+    "src/pages/TrailDetail.tsx",
     3
    ],
    [
@@ -170103,11 +170250,11 @@
     3
    ],
    [
-    "src/components/lms/ModuleViewer.tsx",
+    "src/components/navigation/GlobalBreadcrumbs.tsx",
     2
    ],
    [
-    "src/pages/TrailDetail.tsx",
+    "src/components/lms/ModuleViewer.tsx",
     2
    ],
    [
@@ -170116,10 +170263,6 @@
    ],
    [
     "src/components/mobile/MobilePageLayout.tsx",
-    2
-   ],
-   [
-    "src/components/ui/button.tsx",
     2
    ],
    [

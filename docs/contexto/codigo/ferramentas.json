@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1242)",
+   "TypeScript (1246)",
    "SQL (340)",
    "Markdown (61)",
    "JavaScript (26)",
@@ -1008,6 +1008,7 @@
  "providers": {
   "entrada": "src/main.tsx",
   "providers": [
+   "BreadcrumbLabelProvider",
    "BrowserRouter",
    "GlobalErrorBoundary",
    "NavigationGuardProvider",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fe628ee60d5c06bb48f09fdd1402213f8161144f",
+  "commit": "09b7deaeb00457d20ff4a43f4374ed47dc79de6a",
   "branch": "main",
-  "data_commit": "2026-12-04T02:43:07-03:00",
+  "data_commit": "2026-12-04T03:34:07-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "09b7dea",
+    "data": "2026-12-04",
+    "assunto": "feat(navegacao): manifesto unico de rotas alimenta breadcrumb e Voltar (etapa 22) (#343)"
+   },
    {
     "sha": "fe628ee",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "d061b8d",
     "data": "2026-12-03",
     "assunto": "fix(liga): prazo do ciclo calculado e barra da loja sem dado falso (#317)"
-   },
-   {
-    "sha": "58d4f7a",
-    "data": "2026-12-03",
-    "assunto": "fix(loja): pedido esperando 2ª aprovação aparece no painel admin (#316)"
    }
   ],
-  "arquivos_mudados_7d": 322,
+  "arquivos_mudados_7d": 329,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/agentes/banco.md",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "pasta": "src/components/engagement",
@@ -176,7 +176,15 @@
     "mudancas": 19
    },
    {
+    "pasta": "src/components/navigation",
+    "mudancas": 17
+   },
+   {
     "pasta": "docs/estado/05-edge-functions.md",
+    "mudancas": 16
+   },
+   {
+    "pasta": "src/App.tsx",
     "mudancas": 16
    },
    {
@@ -184,15 +192,7 @@
     "mudancas": 16
    },
    {
-    "pasta": "src/components/navigation",
-    "mudancas": 16
-   },
-   {
     "pasta": "docs/agentes/mapa-repo.md",
-    "mudancas": 15
-   },
-   {
-    "pasta": "src/App.tsx",
     "mudancas": 15
    }
   ],
@@ -203,18 +203,18 @@
    },
    {
     "arquivo": "docs/agentes/banco.md",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "docs/estado/05-edge-functions.md",
     "mudancas": 16
    },
    {
-    "arquivo": "docs/agentes/mapa-repo.md",
-    "mudancas": 15
+    "arquivo": "src/App.tsx",
+    "mudancas": 16
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "docs/agentes/mapa-repo.md",
     "mudancas": 15
    },
    {
@@ -251,7 +251,7 @@
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 10
+    "mudancas": 9
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1724,
-  "arquivos_codigo": 1272,
-  "linhas_codigo": 247303,
+  "arquivos_total": 1728,
+  "arquivos_codigo": 1276,
+  "linhas_codigo": 247654,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 65,
   "modulos": 74,
-  "componentes": 539,
-  "hooks": 160,
+  "componentes": 540,
+  "hooks": 161,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 230,
+  "testes": 232,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 61
@@ -392,19 +392,19 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 371
+   "linhas": 374
   },
   "src/components": {
    "arquivos": 474,
-   "linhas": 81941
+   "linhas": 81837
   },
   "src/constants": {
    "arquivos": 1,
    "linhas": 61
   },
   "src/contexts": {
-   "arquivos": 5,
-   "linhas": 577
+   "arquivos": 6,
+   "linhas": 635
   },
   "src/hooks": {
    "arquivos": 133,
@@ -419,8 +419,8 @@
    "linhas": 13141
   },
   "src/lib": {
-   "arquivos": 115,
-   "linhas": 22739
+   "arquivos": 116,
+   "linhas": 22957
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25479
+   "linhas": 25490
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 187,
-   "linhas": 28791
+   "arquivos": 189,
+   "linhas": 28956
   },
   "src/tests": {
    "arquivos": 21,
@@ -574,7 +574,7 @@
   },
   {
    "arquivo": "src/pages/TrailDetail.tsx",
-   "linhas": 555
+   "linhas": 556
   },
   {
    "arquivo": "src/lib/exportReports.ts",

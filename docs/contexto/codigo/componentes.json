@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 539,
+ "total": 540,
  "orfaos": 22,
  "nomes_duplicados": {
   "CopilotAlert": [
@@ -44,7 +44,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 371,
+   "linhas": 374,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -4020,11 +4020,13 @@
     "GlobalBreadcrumbs"
    ],
    "export_default": null,
-   "linhas": 300,
+   "linhas": 196,
    "dominio": "components/navigation",
    "hooks_locais": [
+    "useBreadcrumbLabels",
     "useCurrentRoute",
-    "useParentRoute"
+    "useParentRoute",
+    "useRouteChain"
    ],
    "tabelas": [],
    "edges": [],
@@ -7466,6 +7468,24 @@
    "orfao": false
   },
   {
+   "arquivo": "src/contexts/BreadcrumbLabelContext.tsx",
+   "exports": [
+    "BreadcrumbLabelProvider",
+    "TitulosRegistrados"
+   ],
+   "export_default": null,
+   "linhas": 58,
+   "dominio": "contexts",
+   "hooks_locais": [
+    "useBreadcrumbLabel",
+    "useBreadcrumbLabels"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 6,
+   "orfao": false
+  },
+  {
    "arquivo": "src/contexts/GamificationContext.tsx",
    "exports": [
     "GamificationProvider"
@@ -8870,9 +8890,10 @@
     "SalesCampaignDetail"
    ],
    "export_default": "SalesCampaignDetail",
-   "linhas": 386,
+   "linhas": 389,
    "dominio": "pages",
    "hooks_locais": [
+    "useBreadcrumbLabel",
     "useRBAC",
     "useSalesCampaign"
    ],
@@ -8923,10 +8944,11 @@
     "SeasonalEventDetail"
    ],
    "export_default": "SeasonalEventDetail",
-   "linhas": 338,
+   "linhas": 341,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
+    "useBreadcrumbLabel",
     "useClaimSeasonalReward",
     "useSeasonalEventDetail"
    ],
@@ -9129,7 +9151,7 @@
     "TrailDetail"
    ],
    "export_default": "TrailDetail",
-   "linhas": 555,
+   "linhas": 556,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9204,9 +9226,11 @@
     "WebhookSubscriptionDetail"
    ],
    "export_default": "WebhookSubscriptionDetail",
-   "linhas": 522,
+   "linhas": 526,
    "dominio": "pages",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useBreadcrumbLabel"
+   ],
    "tabelas": [
     "security_alerts",
     "webhook_subscriptions"
