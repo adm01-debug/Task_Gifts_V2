@@ -43,7 +43,8 @@ export function MobileHeader({
   return (
     <>
       <header className={cn(
-        "sticky top-0 z-40 w-full",
+        // fixed: o cabecalho de pagina do PageShell nao e mais sticky no celular, entao a barra precisa cobrir a rolagem.
+          "fixed inset-x-0 top-0 z-40 w-full",
         "bg-background/80 backdrop-blur-xl",
         "border-b border-border/30",
         "shadow-sm",

@@ -69,7 +69,7 @@ export default function ContinuousEngagement() {
   );
 
   return (
-    <PageShell title="Engajamento">
+    <PageShell title="Engajamento" hideHeader>
       {isMobile ? (
         <MobilePageLayout title="Engajamento" icon={Activity} backPath="/" subtitle={subtitle}>
           {content}

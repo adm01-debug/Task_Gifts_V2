@@ -191,7 +191,7 @@ export default function ClimateSurveys() {
   );
 
   return (
-    <PageShell title="Pesquisa de Clima">
+    <PageShell title="Pesquisa de Clima" hideHeader>
       <PageWrapper pageName="Pesquisa de Clima" className="min-h-screen bg-background">
         <SEOHead {...seoData} />
         {isMobile ? (

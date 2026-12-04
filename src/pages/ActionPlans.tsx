@@ -163,7 +163,7 @@ export default function ActionPlans() {
   );
 
   return (
-    <PageShell title="Planos de Ação">
+    <PageShell title="Planos de Ação" hideHeader>
       {isMobile ? (
         <MobilePageLayout
           title="Planos de Ação"

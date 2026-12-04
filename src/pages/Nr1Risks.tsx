@@ -175,7 +175,7 @@ export default function Nr1Risks() {
   );
 
   return (
-    <PageShell title="Riscos Psicossociais (NR-1)">
+    <PageShell title="Riscos Psicossociais (NR-1)" hideHeader>
       {isMobile ? (
         <MobilePageLayout
           title="Riscos Psicossociais"

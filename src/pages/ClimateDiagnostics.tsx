@@ -323,7 +323,7 @@ export default function ClimateDiagnostics() {
   );
 
   return (
-    <PageShell title="Diagnóstico de Clima">
+    <PageShell title="Diagnóstico de Clima" hideHeader>
       {isMobile ? (
         <MobilePageLayout
           title="Diagnóstico de Clima"
