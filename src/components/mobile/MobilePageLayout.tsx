@@ -1,14 +1,14 @@
 import { memo, ReactNode, useRef } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ChevronLeft, LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useScrollHeader } from "@/hooks/useScrollHeader";
 import { useSwipeBack } from "@/hooks/useSwipeBack";
-import { useViewTransition } from "@/hooks/useViewTransition";
 import { PullToRefresh } from "./PullToRefresh";
 import { useHapticFeedback } from "@/hooks/useHaptics";
+import { useSmartBack } from "@/hooks/useNavigationHelpers";
 
 interface MobilePageLayoutProps {
   children: ReactNode;
@@ -18,7 +18,7 @@ interface MobilePageLayoutProps {
   headerGradient?: string;
   /** Show back button (default: true) */
   showBackButton?: boolean;
-  /** Custom back path (default: navigate(-1)) */
+  /** Fallback quando nao ha historico interno (deep link); padrao "/" */
   backPath?: string;
   /** Right side actions */
   headerActions?: ReactNode;
@@ -46,21 +46,19 @@ export const MobilePageLayout = memo(function MobilePageLayout({
   subtitle,
   enableSwipeBack = true,
 }: MobilePageLayoutProps) {
-  const navigate = useNavigate();
-  const navigateWithTransition = useViewTransition();
   const location = useLocation();
   const haptic = useHapticFeedback();
   const isMobile = useIsMobile();
   const isScrolled = useScrollHeader(10);
   const containerRef = useRef<HTMLDivElement>(null);
 
+  // Prefere o historico interno quando existe; backPath vira fallback para
+  // quem entrou direto (deep link/e-mail/push) e nao tem para onde voltar.
+  const { goBack } = useSmartBack(backPath ?? "/");
+
   const handleBack = () => {
     haptic.trigger("light");
-    if (backPath) {
-      navigateWithTransition(backPath);
-    } else {
-      navigateWithTransition(-1 as any);
-    }
+    goBack();
   };
 
   // Swipe-back gesture support

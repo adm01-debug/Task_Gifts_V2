@@ -8,23 +8,18 @@ import { useNavigate, useLocation } from "react-router-dom";
 export function useSmartBack(fallbackPath = "/") {
   const navigate = useNavigate();
   const location = useLocation();
-  const hasHistory = useRef(false);
-  // Derivado do location (sem effect): quem esconde/mostra botao precisa
-  // re-renderizar quando o historico interno aparece.
+  // Derivado do location (sem effect, sem ref): quem esconde/mostra botao
+  // precisa re-renderizar quando o historico interno aparece, e o goBack
+  // precisa enxergar o mesmo valor no clique.
   const podeVoltar = location.key !== "default";
 
-  useEffect(() => {
-    // After first navigation, we know there's history
-    if (podeVoltar) hasHistory.current = true;
-  }, [podeVoltar]);
-
   const goBack = useCallback(() => {
-    if (hasHistory.current && window.history.length > 2) {
+    if (podeVoltar) {
       navigate(-1);
     } else {
       navigate(fallbackPath);
     }
-  }, [navigate, fallbackPath]);
+  }, [navigate, fallbackPath, podeVoltar]);
 
   return { goBack, canGoBack: podeVoltar };
 }
