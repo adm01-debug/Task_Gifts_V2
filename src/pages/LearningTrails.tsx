@@ -19,6 +19,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useCertifications } from "@/hooks/useCertifications";
 import { TrailRecommendations } from "@/components/TrailRecommendations";
 import { TrailDependencyTree } from "@/components/TrailDependencyTree";
+import { useUrlState } from "@/hooks/useUrlState";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
  import { PageShell } from "@/components/navigation";
 import { TrailStatsCards } from "@/components/trails/TrailStatsCards";
@@ -27,12 +28,16 @@ import { TrailStatsCards } from "@/components/trails/TrailStatsCards";
  import { AICourseBuilderDialog } from "@/components/trails/AICourseBuilderDialog";
 
 
+const ABAS_TRILHAS = ["all", "enrolled", "completed", "available"] as const;
+
 export default function LearningTrails() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const seoData = useSEO();
-  const [selectedDepartment, setSelectedDepartment] = useState<string>("all");
-  const [activeTab, setActiveTab] = useState("all");
+  // Filtros na URL (?dep=&aba=): o link enviado ao colega abre a mesma lista e
+  // o Voltar nao zera o que estava selecionado.
+  const [activeTab, setActiveTab] = useUrlState("aba", "all", ABAS_TRILHAS);
+  const [selectedDepartment, setSelectedDepartment] = useUrlState("dep", "all");
   const [enrollingTrailId, setEnrollingTrailId] = useState<string | null>(null);
 
   const { data: trails = [], isLoading: trailsLoading } = usePublishedTrails();

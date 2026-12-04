@@ -54,6 +54,7 @@ function esquecerChaveDoResgate(rewardId: string, coins: number): void {
 }
 
 const CATEGORIAS_LOJA = ["all", "product", "benefit", "experience"] as const;
+const ABAS_LOJA = ["shop", "history"] as const;
 
 export default function Shop() {
   const seoConfig = useSEO();
@@ -68,6 +69,9 @@ export default function Shop() {
   // Categoria na URL (?categoria=experience): abrir uma recompensa e voltar
   // nao joga o colaborador de novo no in?cio da loja.
   const [activeCategory, setActiveCategory] = useUrlState<"all" | RewardCategory>("categoria", "all", CATEGORIAS_LOJA);
+  // Aba na URL tambem: sem isto o Voltar de /loja cai sempre em "Loja", mesmo
+  // para quem estava no "Histórico".
+  const [aba, setAba] = useUrlState("aba", "shop", ABAS_LOJA);
   const [celebration, setCelebration] = useState<{ active: boolean; type: "epic" | "legendary" } | null>(null);
   const [purchasingRewardId, setPurchasingRewardId] = useState<string | null>(null);
   const isScrolled = useScrollHeader(10);
@@ -187,7 +191,7 @@ export default function Shop() {
          <div className="space-y-12">
            <FlashSalesBanner onPurchase={(rewardId) => { const reward = rewards?.find(r => r.id === rewardId); if (reward) handlePurchase(reward); }} />
            
-           <Tabs defaultValue="shop" className="space-y-8">
+           <Tabs value={aba} onValueChange={setAba} className="space-y-8">
              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
                <TabsList className="h-16 p-2 bg-zinc-900/80 backdrop-blur-md rounded-2xl border border-white/5 w-fit">
                  <TabsTrigger value="shop" className="px-8 h-12 rounded-xl data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-black uppercase text-[10px] tracking-widest gap-3 transition-all">
