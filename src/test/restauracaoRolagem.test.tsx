@@ -126,4 +126,35 @@ describe("restauracao de rolagem", () => {
 
     expect(scrollTo).toHaveBeenCalledWith(0, 1500);
   });
+
+  it("navegar para uma tela nova apaga a posicao antiga daquela entrada", async () => {
+    const { createMemoryRouter, RouterProvider } = await import("react-router-dom");
+    const router = createMemoryRouter(
+      [
+        { path: "/", element: <Tela nome="loja" /> },
+        { path: "/item", element: <Tela nome="item" /> },
+      ],
+      { initialEntries: ["/"], initialIndex: 0 },
+    );
+
+    render(<RouterProvider router={router} />);
+    await proximoFrame();
+    const chaveLoja = screen.getByTestId("loja").getAttribute("data-chave") as string;
+
+    // Posicao de uma visita anterior a essa mesma entrada (historico reaproveitado).
+    globalComMap.__posicoesRolagem?.set(chaveLoja, { window: 900, container: 0 });
+
+    await act(async () => {
+      await router.navigate("/item");
+    });
+    await proximoFrame();
+
+    await act(async () => {
+      await router.navigate(-1);
+    });
+    await proximoFrame();
+
+    // Abriu como tela nova (PUSH sem posicao salva): topo, nao a visita anterior.
+    expect(scrollTo).toHaveBeenCalledWith(0, 0);
+  });
 });
