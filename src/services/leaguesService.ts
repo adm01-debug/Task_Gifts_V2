@@ -200,6 +200,10 @@ export const leaguesService = {
       `)
       .eq("league_id", leagueId)
       .order("weekly_xp", { ascending: false })
+      // Desempate estável: sem ele, empatados trocam de lugar a cada recarga
+      // e a zona de promoção muda sozinha na tela.
+      .order("created_at", { ascending: true })
+      .order("user_id", { ascending: true })
       .limit(limit);
 
     if (error) throw error;
@@ -262,6 +266,8 @@ export const leaguesService = {
       `)
       .eq("league_id", leagueId)
       .order("weekly_xp", { ascending: false })
+      .order("created_at", { ascending: true })
+      .order("user_id", { ascending: true })
       .limit(league.promotion_slots);
 
     if (error) throw error;
@@ -285,6 +291,8 @@ export const leaguesService = {
       `)
       .eq("league_id", leagueId)
       .order("weekly_xp", { ascending: true })
+      .order("created_at", { ascending: false })
+      .order("user_id", { ascending: false })
       .limit(league.demotion_slots);
 
     return (allUsers ?? []) as unknown as UserLeague[];

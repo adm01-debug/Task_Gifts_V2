@@ -62,3 +62,24 @@ describe('leaguesService', () => {
     });
   });
 });
+
+describe("ordem do ranking é estável", () => {
+  it("o leaderboard desempata por created_at e user_id, não só por weekly_xp", async () => {
+    const ordem: Array<[string, { ascending: boolean }]> = [];
+    const chain: any = {
+      eq: () => chain,
+      order: (coluna: string, opcoes: { ascending: boolean }) => {
+        ordem.push([coluna, opcoes]);
+        return chain;
+      },
+      limit: async () => ({ data: [], error: null }),
+    };
+    const from = vi.fn(() => ({ select: () => chain }));
+    (supabase as any).from = from;
+
+    await leaguesService.getLeagueLeaderboard("liga-1");
+
+    expect(ordem.map(([coluna]) => coluna)).toEqual(["weekly_xp", "created_at", "user_id"]);
+    expect(ordem[0][1].ascending).toBe(false);
+  });
+});

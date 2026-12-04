@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { diaLocal } from "@/lib/diaLocal";
 import { logger } from "./loggingService";
 
 export interface UserCombo {
@@ -23,7 +24,7 @@ export const COMBO_TIERS = [
 
 export const comboService = {
   async getTodayCombo(userId: string): Promise<UserCombo | null> {
-    const today = new Date().toISOString().split("T")[0];
+    const today = diaLocal();
 
     const { data, error } = await supabase
       .from("user_combos")
@@ -41,7 +42,7 @@ export const comboService = {
   },
 
   async initTodayCombo(userId: string): Promise<UserCombo | null> {
-    const today = new Date().toISOString().split("T")[0];
+    const today = diaLocal();
 
     const { data, error } = await supabase
       .from("user_combos")
@@ -141,7 +142,7 @@ export const comboService = {
       .from("user_combos")
       .select("*")
       .eq("user_id", userId)
-      .gte("combo_date", startDate.toISOString().split("T")[0])
+      .gte("combo_date", diaLocal(startDate))
       .order("combo_date", { ascending: false });
 
     if (error) {

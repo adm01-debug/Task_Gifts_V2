@@ -42,12 +42,17 @@ export const LeagueCard = memo(function LeagueCard() {
   }, [leagues, myLeague]);
   
   const userPosition = useMemo(() => {
-    if (!myLeague) return 0;
-    return leaderboard.findIndex(u => u.user_id === myLeague.user_id) + 1;
+    if (!myLeague) return null;
+    const index = leaderboard.findIndex(u => u.user_id === myLeague.user_id);
+    return index === -1 ? null : index + 1;
   }, [leaderboard, myLeague]);
-  
-  const promotionZone = currentLeague?.promotion_slots || 3;
-  const demotionZone = leaderboard.length - (currentLeague?.demotion_slots || 3);
+
+  // `??` e não `||`: 0 é valor válido e significa "esta liga não promove /
+  // não rebaixa". Bronze tem demotion_slots 0 e Mestre, promotion_slots 0.
+  const promotionSlots = currentLeague?.promotion_slots ?? 0;
+  const demotionSlots = currentLeague?.demotion_slots ?? 0;
+  const promotionZone = promotionSlots;
+  const demotionZone = demotionSlots > 0 ? leaderboard.length - demotionSlots : Infinity;
 
   const getPositionStyle = useCallback((position: number) => {
     if (position <= promotionZone) return "text-green-500 bg-green-500/10";
@@ -55,7 +60,8 @@ export const LeagueCard = memo(function LeagueCard() {
     return "text-muted-foreground bg-muted";
   }, [promotionZone, demotionZone]);
 
-  const getPositionIcon = useCallback((position: number) => {
+  const getPositionIcon = useCallback((position: number | null) => {
+    if (position === null) return <Minus className="h-4 w-4 text-muted-foreground" />;
     if (position === 1) return <Crown className="h-4 w-4 text-amber-500" />;
     if (position <= promotionZone) return <TrendingUp className="h-4 w-4 text-green-500" />;
     if (position > demotionZone) return <TrendingDown className="h-4 w-4 text-red-500" />;
@@ -70,7 +76,7 @@ export const LeagueCard = memo(function LeagueCard() {
     if (previousPositionRef.current !== null && currentPosition > 0) {
       const previousPosition = previousPositionRef.current;
       const currentLeagueData = leagues.find(l => l.id === myLeague.league_id);
-      const promotionSlots = currentLeagueData?.promotion_slots || 3;
+      const promotionSlots = currentLeagueData?.promotion_slots ?? 0;
       
       if (currentPosition < previousPosition) {
         if (currentPosition <= promotionSlots && previousPosition > promotionSlots) {
@@ -242,8 +248,13 @@ export const LeagueCard = memo(function LeagueCard() {
               <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
                 {getPositionIcon(userPosition)}
               </div>
-              <span className="text-3xl font-black italic tracking-tighter text-shadow-glow">#{userPosition}</span>
+              <span className="text-3xl font-black italic tracking-tighter text-shadow-glow">
+                {userPosition === null ? "—" : `#${userPosition}`}
+              </span>
             </div>
+            {userPosition === null && (
+              <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Fora do top {leaderboard.length}</span>
+            )}
           </motion.div>
           <motion.div 
             whileHover={{ y: -5 }}
@@ -261,10 +272,14 @@ export const LeagueCard = memo(function LeagueCard() {
 
         <div className="space-y-2 px-2">
           <div className="flex justify-between text-[10px] font-black uppercase tracking-widest mb-1">
-            <span className="text-green-500 flex items-center gap-1">
-              <Star className="w-3 h-3 fill-green-500" /> PROMOÇÃO (TOP {promotionZone})
-            </span>
-            <span className="text-red-500">REBAIXAMENTO (ZONA DE RISCO)</span>
+            {promotionSlots > 0 ? (
+              <span className="text-green-500 flex items-center gap-1">
+                <Star className="w-3 h-3 fill-green-500" /> PROMOÇÃO (TOP {promotionSlots})
+              </span>
+            ) : <span />}
+            {demotionSlots > 0 && (
+              <span className="text-red-500">REBAIXAMENTO (ZONA DE RISCO)</span>
+            )}
           </div>
           <div className="relative h-4 w-full rounded-full bg-muted/50 overflow-hidden border border-white/5 p-1">
             <div className="absolute inset-0 bg-gradient-to-r from-green-500/20 via-transparent to-red-500/20" />
@@ -272,7 +287,7 @@ export const LeagueCard = memo(function LeagueCard() {
               className="h-full w-4 bg-primary rounded-full shadow-[0_0_15px_rgba(var(--primary-rgb),0.5)] ring-1 ring-white/20"
               initial={{ left: "0%" }}
               animate={{ 
-                left: `${leaderboard.length > 0 ? Math.min(96, ((userPosition - 1) / (leaderboard.length || 1)) * 100) : 0}%` 
+                left: `${leaderboard.length > 0 && userPosition !== null ? Math.min(96, ((userPosition - 1) / leaderboard.length) * 100) : 0}%` 
               }}
               transition={{ type: "spring", stiffness: 100 }}
               style={{ position: 'absolute' }}

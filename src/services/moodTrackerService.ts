@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { diaLocal } from "@/lib/diaLocal";
 
 export interface MoodEntry {
   id: string;
@@ -54,7 +55,7 @@ export const moodTrackerService = {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return null;
 
-    const today = new Date().toISOString().split('T')[0];
+    const today = diaLocal();
     
     const { data, error } = await supabase
       .from("mood_entries")
@@ -84,7 +85,7 @@ export const moodTrackerService = {
       .from("mood_entries")
       .select("*")
       .eq("user_id", user.id)
-      .gte("entry_date", startDate.toISOString().split('T')[0])
+      .gte("entry_date", diaLocal(startDate))
       .order("entry_date", { ascending: false });
 
     if (error) throw error;
@@ -98,7 +99,7 @@ export const moodTrackerService = {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
-    const today = new Date().toISOString().split('T')[0];
+    const today = diaLocal();
     const moodOption = MOOD_OPTIONS.find(m => m.score === mood.mood_score);
 
     const { data, error } = await supabase
@@ -141,7 +142,7 @@ export const moodTrackerService = {
     let query = supabase
       .from("mood_entries")
       .select("*")
-      .gte("entry_date", startDate.toISOString().split('T')[0]);
+      .gte("entry_date", diaLocal(startDate));
 
     if (userIds.length > 0) {
       query = query.in("user_id", userIds);
