@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { MobileDrawer } from "./MobileDrawer";
  import { MobileBackButton } from "./navigation/MobileBackButton";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { mainNavItems } from "./mobile/MobileBottomNav";
 import { cn } from "@/lib/utils";
 
 interface MobileHeaderProps {
@@ -12,6 +13,8 @@ interface MobileHeaderProps {
   showTitle?: boolean;
   showNotifications?: boolean;
    forceShowBackButton?: boolean;
+  /** Destino do Voltar quando nao ha historico interno (backPath/backFallback da pagina). */
+  backFallback?: string;
   className?: string;
 }
 
@@ -20,6 +23,7 @@ export function MobileHeader({
   showTitle = true, 
   showNotifications = true,
    forceShowBackButton = false,
+  backFallback,
   className 
 }: MobileHeaderProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -28,12 +32,8 @@ export function MobileHeader({
    const location = useLocation();
 
    // Show back button if forced or if we're not on a root/tab page
-   const shouldShowBack = forceShowBackButton || (
-     location.pathname !== "/" && 
-     location.pathname !== "/goals" && 
-     location.pathname !== "/leagues" && 
-     location.pathname !== "/trails"
-   );
+   // (as abas vem do mesmo manifesto do menu inferior, sem lista paralela).
+   const shouldShowBack = forceShowBackButton || !mainNavItems.some((item) => item.path === location.pathname);
 
   const openDrawer = useCallback(() => setDrawerOpen(true), []);
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
@@ -52,7 +52,7 @@ export function MobileHeader({
       )}>
         <div className="flex h-14 items-center justify-between px-4">
            {shouldShowBack ? (
-             <MobileBackButton />
+             <MobileBackButton fallbackPath={backFallback} />
            ) : (
              <motion.button
                whileTap={{ scale: 0.9 }}

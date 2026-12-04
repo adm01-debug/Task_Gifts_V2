@@ -12,7 +12,8 @@ interface NavItem {
   color?: string;
 }
 
-const mainNavItems: NavItem[] = [
+/** Abas principais do app: no celular elas nao mostram a seta de voltar. */
+export const mainNavItems: NavItem[] = [
    { icon: Home, label: "Dashboard", path: "/" },
   { icon: Target, label: "Metas", path: "/goals" },
   { icon: Trophy, label: "Ligas", path: "/leagues" },
