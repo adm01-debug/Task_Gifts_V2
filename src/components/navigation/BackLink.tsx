@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { useHapticFeedback } from "@/hooks/useHaptics";
 import { useBreadcrumbLabels } from "@/contexts/BreadcrumbLabelContext";
 import { encontrarRota } from "@/lib/routes";
+import { destinoRegistrado } from "@/lib/voltarPara";
 
 interface BackLinkProps {
   /** Destino do Voltar. Sem ele, usa o pai da tela no manifesto de rotas. */
@@ -29,8 +30,15 @@ export const BackLink = memo(function BackLink({ to, label, children, className 
   const haptic = useHapticFeedback();
 
   const rota = encontrarRota(location.pathname)?.rota;
-  const destino = to ?? rota?.parent ?? "/";
-  const nomeDoDestino = label ?? rota?.backLabel ?? registrados?.[destino] ?? encontrarRota(destino)?.rota.label;
+  // `to` explicito da pagina vence; depois a origem registrada ao navegar.
+  const registrado = to ? null : destinoRegistrado(location.state);
+  const destino = to ?? registrado ?? rota?.parent ?? "/";
+  const nomeDoDestino =
+    label ??
+    (registrado ? encontrarRota(registrado)?.rota.label : undefined) ??
+    rota?.backLabel ??
+    registrados?.[destino] ??
+    encontrarRota(destino)?.rota.label;
   const rotulo =
     typeof children === "string"
       ? children
