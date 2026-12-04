@@ -7,6 +7,13 @@
          (mais seguro que meta — meta não protege recursos pré-render e não
           cobre redireccionamentos). Mantido comentário para documentação. -->
     
+    <!-- A rolagem e restaurada pelo app (useScrollRestoration, por entrada de
+         historico): sem isto o navegador concorre no Voltar e no F5. O
+         <BrowserRouter> nao aceita o <ScrollRestoration> do React Router. -->
+    <script>
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    </script>
+
     <!-- Mobile Web App Meta Tags -->
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
