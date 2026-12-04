@@ -13,9 +13,9 @@ export default function Surveys() {
    const isMobile = useIsMobile();
  
    const pageContent = (
-     <main className="p-4 md:p-6 max-w-4xl mx-auto pb-24">
+     <section className="p-4 md:p-6 max-w-4xl mx-auto pb-24">
        <PulseSurveyWidget />
-     </main>
+     </section>
    );
  
    return (
