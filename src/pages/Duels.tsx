@@ -17,7 +17,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useUserDuels, useActiveDuel, useAcceptDuel, useDeclineDuel, useCancelDuel, duelKeys } from "@/hooks/useDuels";
 import { DuelCard } from "@/components/duels/DuelCard";
 import { CreateDuelDialog } from "@/components/duels/CreateDuelDialog";
-import { AppShellSkeleton } from "@/components/navigation/AppShellSkeleton";
+import { SkeletonDuelList } from "@/components/ui/skeleton";
 
 const Duels = () => {
   const navigate = useNavigate();
@@ -58,7 +58,13 @@ const Duels = () => {
   const seo = useSEO();
 
   if (loading) {
-    return <AppShellSkeleton />;
+    return (
+      <PageShell title="Duelos">
+        <PageWrapper pageName="Duelos" className="pb-24">
+          <SkeletonDuelList items={2} />
+        </PageWrapper>
+      </PageShell>
+    );
   }
 
   const activeDuels = duels?.filter(d => ['pending', 'accepted', 'active'].includes(d.status)) || [];

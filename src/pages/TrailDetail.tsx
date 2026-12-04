@@ -20,6 +20,7 @@ import TrailModuleEditor from "@/components/trails/TrailModuleEditor";
 import { useAuth } from "@/hooks/useAuth";
 import type { TrailModule, ModuleProgress } from "@/services/trailsService";
 import { PageShell } from "@/components/navigation";
+import { Skeleton } from "@/components/ui/skeleton";
 import ModuleViewer from "@/components/lms/ModuleViewer";
 
 const contentTypeConfig = {
@@ -247,26 +248,37 @@ export default function TrailDetail() {
     }
   };
 
+  // Titulo dinamico ainda desconhecido: titulo generico com a mesma altura do
+  // header final (sem salto) e esqueleto no lugar do conteudo.
   if (trailLoading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-          className="h-8 w-8 border-2 border-primary border-t-transparent rounded-full"
-        />
-      </div>
+      <PageShell title="Trilha" backFallback="/trails">
+        <div className="container max-w-7xl mx-auto px-4 py-8 md:py-12 pb-24 space-y-8">
+          <Skeleton className="h-10 w-64" />
+          <Skeleton className="h-48 w-full" />
+          <div className="grid lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-8 space-y-4">
+              {[0, 1, 2].map((i) => (
+                <Skeleton key={i} className="h-24 w-full" />
+              ))}
+            </div>
+            <div className="lg:col-span-4">
+              <Skeleton className="h-72 w-full" />
+            </div>
+          </div>
+        </div>
+      </PageShell>
     );
   }
 
   if (!trail) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="text-center">
-          <h2 className="text-2xl font-bold mb-2">Trilha não encontrada</h2>
+      <PageShell title="Trilha" backFallback="/trails">
+        <div className="min-h-[50vh] flex flex-col items-center justify-center text-center gap-2">
+          <h2 className="text-2xl font-bold">Trilha não encontrada</h2>
           <BackLink to="/trails" label="Trilhas" />
         </div>
-      </div>
+      </PageShell>
     );
   }
 
