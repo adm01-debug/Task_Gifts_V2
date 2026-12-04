@@ -1,0 +1,142 @@
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import QuestBuilder from "@/pages/QuestBuilder";
+import { AccessibilityProvider } from "@/components/accessibility/AccessibilityProvider";
+
+/**
+ * Etapa 8 do plano de UX: "Editar Quest" no QuestCard navega para
+ * /quest-builder?edit=<id>, mas a pagina sempre criava uma quest nova.
+ */
+
+const navigate = vi.fn();
+vi.mock("react-router-dom", async () => {
+  const actual = await vi.importActual<typeof import("react-router-dom")>("react-router-dom");
+  return { ...actual, useNavigate: () => navigate };
+});
+
+vi.mock("@/hooks/useAuth", () => ({
+  useAuth: () => ({ user: { id: "gestor-1" }, session: null, loading: false }),
+}));
+
+const hasRole = vi.fn();
+vi.mock("@/hooks/useRBAC", () => ({
+  useRBAC: () => ({ hasRole }),
+}));
+
+const mutateCreate = vi.fn();
+const mutateUpdate = vi.fn();
+const useQuestMock = vi.fn();
+vi.mock("@/hooks/useQuests", () => ({
+  useQuest: (id: string) => useQuestMock(id),
+  useCreateQuest: () => ({ mutateAsync: mutateCreate, isPending: false }),
+  useUpdateQuest: () => ({ mutateAsync: mutateUpdate, isPending: false }),
+}));
+
+vi.mock("@/hooks/use-toast", () => ({
+  useToast: () => ({ toast: vi.fn() }),
+}));
+
+const questDoBanco = {
+  id: "quest-1",
+  created_by: "gestor-1",
+  title: "Onboarding seguro",
+  description: "Trilha de seguranca",
+  icon: "\ud83d\udd12",
+  difficulty: "hard",
+  xp_reward: 300,
+  coin_reward: 80,
+  status: "draft",
+  deadline_days: 7,
+  max_participants: 25,
+  tags: ["seguranca"],
+  quest_steps: [
+    { id: "s2", quest_id: "quest-1", title: "Segundo passo", description: "d2", order_index: 1, xp_reward: 40 },
+    { id: "s1", quest_id: "quest-1", title: "Primeiro passo", description: "d1", order_index: 0, xp_reward: 30 },
+  ],
+  quest_assignments: [],
+};
+
+function montar(rota: string) {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return render(
+    <QueryClientProvider client={client}>
+      <MemoryRouter initialEntries={[rota]}>
+        <AccessibilityProvider>
+          <QuestBuilder />
+        </AccessibilityProvider>
+      </MemoryRouter>
+    </QueryClientProvider>,
+  );
+}
+
+function campo(rotulo: RegExp | string) {
+  return screen.getAllByLabelText(rotulo)[0] as HTMLInputElement;
+}
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  hasRole.mockReturnValue(false);
+  useQuestMock.mockReturnValue({ data: null, isLoading: false, error: null });
+});
+
+describe("QuestBuilder em modo edicao", () => {
+  it("carrega a quest do banco e atualiza o mesmo id ao salvar", async () => {
+    useQuestMock.mockReturnValue({ data: questDoBanco, isLoading: false, error: null });
+    montar("/quest-builder?edit=quest-1");
+
+    expect(useQuestMock).toHaveBeenCalledWith("quest-1");
+    expect(await screen.findByText("Monte uma trilha de aprendizado para sua equipe")).toBeInTheDocument();
+    expect(campo(/T\u00edtulo da Quest/).value).toBe("Onboarding seguro");
+    expect(screen.getByDisplayValue("Segundo passo")).toBeInTheDocument();
+    expect(screen.getByDisplayValue("Primeiro passo")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /Salvar Rascunho/i }));
+
+    await waitFor(() => expect(mutateUpdate).toHaveBeenCalledTimes(1));
+    expect(mutateCreate).not.toHaveBeenCalled();
+    const { id, updates, steps } = mutateUpdate.mock.calls[0][0];
+    expect(id).toBe("quest-1");
+    expect(updates.title).toBe("Onboarding seguro");
+    expect(updates.xp_reward).toBe(300);
+    expect(steps.map((s: { title: string }) => s.title)).toEqual(["Primeiro passo", "Segundo passo"]);
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it("id inexistente mostra erro com volta para quests, sem formulario", () => {
+    montar("/quest-builder?edit=nao-existe");
+
+    expect(screen.getByText(/encontrada/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Publicar Quest/i })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Voltar para quests/i }));
+    expect(navigate).toHaveBeenCalledWith("/manager");
+  });
+
+  it("quest de outro gestor nao abre para edicao, a menos que seja admin", () => {
+    useQuestMock.mockReturnValue({ data: { ...questDoBanco, created_by: "outro" }, isLoading: false, error: null });
+    montar("/quest-builder?edit=quest-1");
+    expect(screen.getByText(/encontrada/)).toBeInTheDocument();
+  });
+
+  it("admin edita quest de outro gestor", async () => {
+    hasRole.mockReturnValue(true);
+    useQuestMock.mockReturnValue({ data: { ...questDoBanco, created_by: "outro" }, isLoading: false, error: null });
+    montar("/quest-builder?edit=quest-1");
+    expect(await screen.findByText("Monte uma trilha de aprendizado para sua equipe")).toBeInTheDocument();
+  });
+
+  it("sem edit na URL continua criando uma quest nova", async () => {
+    mutateCreate.mockResolvedValue({ id: "nova-1" });
+    montar("/quest-builder");
+
+    expect(await screen.findByText("Monte uma trilha de aprendizado para sua equipe")).toBeInTheDocument();
+    fireEvent.change(campo(/T\u00edtulo da Quest/), { target: { value: "Nova" } });
+    fireEvent.change(screen.getByLabelText(/Descri\u00e7\u00e3o/) as HTMLTextAreaElement, { target: { value: "Descri\u00e7\u00e3o nova" } });
+    fireEvent.click(screen.getByRole("button", { name: /Salvar Rascunho/i }));
+
+    await waitFor(() => expect(mutateCreate).toHaveBeenCalledTimes(1));
+    expect(mutateUpdate).not.toHaveBeenCalled();
+    expect(mutateCreate.mock.calls[0][0].quest.created_by).toBe("gestor-1");
+  });
+});
