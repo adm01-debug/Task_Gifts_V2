@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import { navegarComoAba } from "./sidebarNavigation";
 
 interface NavItem {
   icon: React.ElementType;
@@ -46,7 +47,8 @@ export const SidebarNavGroup = memo(function SidebarNavGroup({
   };
 
   const handleItemClick = (item: NavItem) => {
-    navigate(item.path);
+    // Mesma regra da barra inferior: trocar de area nao empilha historico.
+    navegarComoAba(navigate, item.path, currentPath);
   };
 
   // Collapsed mode: show only icons in a vertical list

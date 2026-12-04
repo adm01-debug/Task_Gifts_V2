@@ -4,6 +4,7 @@ import { Home, Target, Trophy, User, BookOpen, MoreHorizontal, Gamepad2, BarChar
 import { motion, AnimatePresence, useDragControls } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useHapticFeedback } from "@/hooks/useHaptics";
+import { navegarComoAba } from "@/components/sidebar/sidebarNavigation";
 
 interface NavItem {
   icon: React.ElementType;
@@ -51,10 +52,10 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
   const handleNavClick = useCallback((path: string) => {
     haptic.buttonPress();
     setShowMore(false);
-    if (path === location.pathname) return;
     // replace: trocar de aba nao empilha historico. Sem isso o Voltar do
     // celular percorre toda a sequencia de abas tocadas antes de sair da tela.
-    navigate(path, { replace: true });
+    // Aba ja ativa: nao navega, so volta ao topo (regra unica de navegacao).
+    navegarComoAba(navigate, path, location.pathname);
   }, [navigate, haptic, location.pathname]);
 
   const toggleMore = useCallback(() => {
