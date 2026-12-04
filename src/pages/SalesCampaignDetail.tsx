@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import { useBreadcrumbLabel } from "@/contexts/BreadcrumbLabelContext";
 import { useQueryClient } from "@tanstack/react-query";
 import { useSalesCampaign } from "@/hooks/useSalesCampaigns";
 import { Card } from "@/components/ui/card";
@@ -45,6 +46,8 @@ export default function SalesCampaignDetail() {
     queryClient.invalidateQueries({ queryKey: ["sales-campaign", id] });
     queryClient.invalidateQueries({ queryKey: ["campaign-imports", id] });
   };
+
+  useBreadcrumbLabel(campaign?.name);
 
   useEffect(() => {
     document.title = campaign ? `${campaign.name} | Campanhas` : "Campanha";

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import { useBreadcrumbLabel } from "@/contexts/BreadcrumbLabelContext";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { invokeEdgeSafe } from "@/lib/requestId";
@@ -120,6 +121,9 @@ export default function WebhookSubscriptionDetail() {
     const t = setInterval(() => setTick((n) => n + 1), 30_000);
     return () => clearInterval(t);
   }, [sub?.secret_next_expires_at]);
+
+  // Breadcrumb mostra o nome real da assinatura em vez de "Assinatura".
+  useBreadcrumbLabel(sub?.name ?? undefined);
 
   const { data: logs, isLoading, error, refetch, isFetching } = useQuery<DeliveryLog[]>({
     queryKey: ["webhook-delivery-logs", id],

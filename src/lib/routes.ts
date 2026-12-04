@@ -1,0 +1,217 @@
+/**
+ * Manifesto unico de rotas: rotulo, pai e nivel de cada tela.
+ *
+ * Fonte unica para breadcrumb, botao Voltar, titulo de aba e sugestao de link
+ * quebrado. Rota nova em App.tsx sem entrada aqui quebra o teste de contrato
+ * (src/test/manifestoRotas.test.ts), entao os dois nunca divergem.
+ */
+import type { LucideIcon } from "lucide-react";
+import {
+  Award,
+  BarChart3,
+  Bell,
+  BookOpen,
+  Brain,
+  Building2,
+  Calendar,
+  Dice5,
+  FileText,
+  Gamepad2,
+  Gift,
+  Gavel,
+  Grid3x3,
+  HelpCircle,
+  Home,
+  Layers,
+  Lightbulb,
+  Map,
+  MessageCircle,
+  RefreshCw,
+  Settings,
+  Shield,
+  Sparkles,
+  Swords,
+  Target,
+  Ticket,
+  TrendingUp,
+  Trophy,
+  User,
+  Users,
+  Zap,
+} from "lucide-react";
+
+/** tab = aba principal; section = tela interna; detail = item especifico. */
+export type NivelRota = "tab" | "section" | "detail";
+
+export interface RotaManifesto {
+  label: string;
+  /** Rota pai. Rotas dinamicas (ex.: :id) declaram o pai em formato estatico. */
+  parent: string | null;
+  nivel: NivelRota;
+  icon?: LucideIcon;
+  group?: string;
+  /** Rotulo do Voltar quando difere do padrao "Voltar para {label do pai}". */
+  backLabel?: string;
+  /** Nome generico usado enquanto o titulo real nao e registrado pela pagina. */
+  placeholder?: string;
+}
+
+export const routeManifest: Record<string, RotaManifesto> = {
+  "/": { label: "Dashboard", parent: null, nivel: "tab", icon: Home, group: "principal" },
+
+  // Perfil e usuario
+  "/profile": { label: "Perfil", parent: "/", nivel: "tab", icon: User, group: "usuario" },
+  "/estatisticas": { label: "Estatisticas", parent: "/", nivel: "section", icon: BarChart3, group: "usuario" },
+
+  // Gamificacao
+  "/conquistas": { label: "Conquistas", parent: "/", nivel: "tab", icon: Trophy, group: "gamificacao" },
+  "/leagues": { label: "Ligas", parent: "/", nivel: "tab", icon: Award, group: "gamificacao" },
+  "/duelos": { label: "Duelos", parent: "/", nivel: "tab", icon: Swords, group: "gamificacao" },
+  "/chefao": { label: "Chefao", parent: "/", nivel: "tab", icon: Swords, group: "gamificacao" },
+  "/pergunta-do-dia": { label: "Pergunta do Dia", parent: "/", nivel: "tab", icon: HelpCircle, group: "gamificacao" },
+  "/pergunta-do-dia/admin": { label: "Administrar Pergunta do Dia", parent: "/pergunta-do-dia", nivel: "section", icon: Settings, group: "gamificacao" },
+  "/previsoes": { label: "Previsoes", parent: "/", nivel: "tab", icon: TrendingUp, group: "gamificacao" },
+  "/previsoes/admin": { label: "Administrar Previsoes", parent: "/previsoes", nivel: "section", icon: Settings, group: "gamificacao" },
+  "/loja": { label: "Marketplace", parent: "/", nivel: "tab", icon: Gift, group: "gamificacao" },
+  "/loja/admin": { label: "Administrar Loja", parent: "/loja", nivel: "section", icon: Settings, group: "gamificacao" },
+
+  // Jogos e eventos
+  "/roleta": { label: "Roleta da Sorte", parent: "/", nivel: "tab", icon: Dice5, group: "gamificacao" },
+  "/roleta/admin": { label: "Administrar Roleta", parent: "/roleta", nivel: "section", icon: Settings, group: "gamificacao" },
+  "/leilao": { label: "Leilao", parent: "/", nivel: "tab", icon: Gavel, group: "gamificacao" },
+  "/leilao/admin": { label: "Administrar Leilao", parent: "/leilao", nivel: "section", icon: Settings, group: "gamificacao" },
+  "/raspadinha": { label: "Raspadinha", parent: "/", nivel: "tab", icon: Ticket, group: "gamificacao" },
+  "/album": { label: "Album de Figurinhas", parent: "/", nivel: "tab", icon: Layers, group: "gamificacao" },
+  "/relampago": { label: "Quiz Relampago", parent: "/", nivel: "tab", icon: Zap, group: "gamificacao" },
+  "/bingo": { label: "Bingo", parent: "/", nivel: "tab", icon: Grid3x3, group: "gamificacao" },
+  "/memoria": { label: "Jogo da Memoria", parent: "/", nivel: "tab", icon: Brain, group: "gamificacao" },
+  "/memoria/admin": { label: "Administrar Cartas da Memoria", parent: "/memoria", nivel: "section", icon: Settings, group: "gamificacao" },
+  "/sequencia": { label: "Jogo da Sequencia", parent: "/", nivel: "tab", icon: Gamepad2, group: "gamificacao" },
+  "/sequencia/admin": { label: "Administrar Sequencias", parent: "/sequencia", nivel: "section", icon: Settings, group: "gamificacao" },
+  "/tabuleiro": { label: "Tabuleiro", parent: "/", nivel: "tab", icon: Map, group: "gamificacao" },
+  "/tabuleiro/admin": { label: "Administrar Tabuleiro", parent: "/tabuleiro", nivel: "section", icon: Settings, group: "gamificacao" },
+  "/torneios": { label: "Torneios", parent: "/", nivel: "tab", icon: Trophy, group: "gamificacao" },
+  "/guerra-departamentos": { label: "Guerra de Departamentos", parent: "/", nivel: "tab", icon: Swords, group: "gamificacao" },
+  "/eventos/:eventId": { label: "Evento", parent: "/", nivel: "detail", icon: Sparkles, group: "gamificacao", placeholder: "Evento" },
+
+  // Desenvolvimento
+  "/goals": { label: "Metas", parent: "/", nivel: "tab", icon: Target, group: "desenvolvimento" },
+  "/trails": { label: "Trilhas", parent: "/", nivel: "tab", icon: BookOpen, group: "desenvolvimento" },
+  "/trails/:id": { label: "Trilha", parent: "/trails", nivel: "detail", icon: BookOpen, group: "desenvolvimento", placeholder: "Detalhes da trilha" },
+  "/mentoria": { label: "Mentoria", parent: "/", nivel: "tab", icon: Users, group: "desenvolvimento" },
+  "/quiz": { label: "Quiz Diario", parent: "/", nivel: "tab", icon: Brain, group: "desenvolvimento" },
+  "/quiz/admin": { label: "Administrar Quiz", parent: "/quiz", nivel: "section", icon: Settings, group: "desenvolvimento" },
+  "/verificar": { label: "Validar Certificado", parent: "/", nivel: "section", icon: Shield, group: "desenvolvimento" },
+  "/verificar/:code": { label: "Certificado", parent: "/", nivel: "detail", icon: Shield, group: "desenvolvimento", placeholder: "Certificado" },
+
+  // Engajamento
+  "/feed": { label: "Social", parent: "/", nivel: "tab", icon: MessageCircle, group: "engajamento" },
+  "/announcements": { label: "Anuncios", parent: "/", nivel: "section", icon: Bell, group: "engajamento" },
+  "/feedback": { label: "Feedback", parent: "/", nivel: "section", icon: FileText, group: "engajamento" },
+  "/surveys": { label: "Pesquisas", parent: "/", nivel: "section", icon: FileText, group: "engajamento" },
+  "/checkins": { label: "Check-ins", parent: "/", nivel: "section", icon: Calendar, group: "engajamento" },
+  "/pdi": { label: "PDI", parent: "/", nivel: "section", icon: Target, group: "engajamento" },
+  "/engajamento": { label: "Engajamento", parent: "/", nivel: "tab", icon: TrendingUp, group: "engajamento" },
+  "/engajamento/diagnostico": { label: "Diagnostico de Clima", parent: "/engajamento", nivel: "section", icon: BarChart3, group: "engajamento" },
+  "/engajamento/opinioes": { label: "Opinioes", parent: "/engajamento", nivel: "section", icon: MessageCircle, group: "engajamento" },
+  "/engajamento/nr1": { label: "Riscos Psicossociais (NR-1)", parent: "/engajamento", nivel: "section", icon: BarChart3, group: "engajamento" },
+  "/planos-acao": { label: "Planos de Acao", parent: "/engajamento/diagnostico", nivel: "section", icon: FileText, group: "engajamento" },
+  "/clima": { label: "Pesquisas de Clima", parent: "/", nivel: "tab", icon: Sparkles, group: "engajamento" },
+  "/clima/admin": { label: "Gestao do Clima", parent: "/clima", nivel: "section", icon: Settings, group: "engajamento" },
+
+  // Operacoes
+  "/ponto": { label: "Registro de Ponto", parent: "/", nivel: "tab", icon: Calendar, group: "operacoes" },
+
+  // Analytics e BI
+  "/analytics": { label: "Analytics", parent: "/", nivel: "tab", icon: TrendingUp, group: "analytics" },
+  "/reports": { label: "Relatorios", parent: "/", nivel: "tab", icon: BarChart3, group: "analytics" },
+  "/bi": { label: "Business Intelligence", parent: "/", nivel: "tab", icon: TrendingUp, group: "analytics" },
+  "/executivo": { label: "Dashboard Executivo", parent: "/", nivel: "tab", icon: BarChart3, group: "analytics" },
+
+  // Campanhas de vendas
+  "/campanhas": { label: "Campanhas", parent: "/", nivel: "tab", icon: Ticket, group: "analytics" },
+  "/campanhas/historico": { label: "Historico", parent: "/campanhas", nivel: "section", icon: FileText, group: "analytics" },
+  "/campanhas/equipes": { label: "Equipes", parent: "/campanhas", nivel: "section", icon: Users, group: "analytics" },
+  "/campanhas/:id": { label: "Campanha", parent: "/campanhas", nivel: "detail", icon: Ticket, group: "analytics", placeholder: "Detalhes da campanha" },
+  "/campanhas/:id/ranking-equipes": { label: "Ranking de Equipes", parent: "/campanhas/:id", nivel: "detail", icon: Trophy, group: "analytics" },
+
+  // Administracao
+  "/admin": { label: "Painel Admin", parent: "/", nivel: "tab", icon: Settings, group: "admin" },
+  "/admin/permissions": { label: "Permissoes", parent: "/admin", nivel: "section", icon: Shield, group: "admin" },
+  "/admin/api-keys": { label: "Chaves de API", parent: "/admin", nivel: "section", icon: Shield, group: "admin" },
+  "/admin/atributos-demograficos": { label: "Atributos Demograficos", parent: "/admin", nivel: "section", icon: Users, group: "admin" },
+  "/admin/telemetria": { label: "Telemetria", parent: "/admin", nivel: "section", icon: BarChart3, group: "admin" },
+  "/admin/webhooks": { label: "Webhooks", parent: "/admin", nivel: "section", icon: Zap, group: "admin" },
+  "/admin/webhooks/new": { label: "Nova Assinatura", parent: "/admin/webhooks", nivel: "detail", icon: Zap, group: "admin" },
+  "/admin/webhooks/executive": { label: "Painel Executivo", parent: "/admin/webhooks", nivel: "detail", icon: BarChart3, group: "admin" },
+  "/admin/webhooks/:id": { label: "Assinatura", parent: "/admin/webhooks", nivel: "detail", icon: Zap, group: "admin", placeholder: "Detalhes da assinatura" },
+  "/manager": { label: "Painel Gestor", parent: "/", nivel: "tab", icon: Building2, group: "admin" },
+  "/quest-builder": { label: "Criar Quest", parent: "/manager", nivel: "section", icon: Zap, group: "admin" },
+  "/audit": { label: "Logs de Auditoria", parent: "/admin", nivel: "section", icon: FileText, group: "admin" },
+  "/security": { label: "Seguranca", parent: "/", nivel: "tab", icon: Shield, group: "admin" },
+  "/security-dashboard": { label: "Dashboard de Seguranca", parent: "/security", nivel: "section", icon: Shield, group: "admin" },
+  "/admin/security-runbook": { label: "Runbook de Seguranca", parent: "/admin", nivel: "section", icon: BookOpen, group: "admin" },
+  "/admin/runbook/:type": { label: "Runbook", parent: "/admin/security-runbook", nivel: "detail", icon: BookOpen, group: "admin", placeholder: "Runbook" },
+  "/admin/burn-rate": { label: "Burn Rate", parent: "/admin", nivel: "section", icon: TrendingUp, group: "admin" },
+  "/admin/reliability": { label: "Confiabilidade", parent: "/admin", nivel: "section", icon: Shield, group: "admin" },
+  "/admin/error-budget": { label: "Orcamento de Erro", parent: "/admin", nivel: "section", icon: TrendingUp, group: "admin" },
+  "/admin/incident-metrics": { label: "Metricas de Incidentes", parent: "/admin", nivel: "section", icon: BarChart3, group: "admin" },
+  "/admin/postmortems": { label: "Postmortems", parent: "/admin", nivel: "section", icon: FileText, group: "admin" },
+  "/admin/security-digests": { label: "Resumos de Seguranca", parent: "/admin", nivel: "section", icon: FileText, group: "admin" },
+  "/admin/executive-report": { label: "Relatorio Executivo SRE", parent: "/admin", nivel: "section", icon: BarChart3, group: "admin" },
+
+  // Autenticacao (sem casca de navegacao)
+  "/auth": { label: "Entrar", parent: null, nivel: "section", icon: User, group: "principal" },
+  "/forgot-password": { label: "Recuperar Senha", parent: "/auth", nivel: "detail", icon: RefreshCw, group: "principal" },
+  "/reset-password": { label: "Redefinir Senha", parent: "/auth", nivel: "detail", icon: RefreshCw, group: "principal" },
+};
+
+/** Rotulo de grupo (usado no breadcrumb opcional). */
+export const groupLabels: Record<string, string> = {
+  principal: "Principal",
+  usuario: "Usuario",
+  gamificacao: "Gamificacao",
+  desenvolvimento: "Desenvolvimento",
+  engajamento: "Engajamento",
+  operacoes: "Operacoes",
+  analytics: "Analytics",
+  admin: "Administracao",
+};
+
+/** Converte rota declarada com parametros (":id") em regex de comparacao. */
+function comoRegex(padrao: string): RegExp {
+  const corpo = padrao
+    .split("/")
+    .filter(Boolean)
+    .map((parte) => (parte.startsWith(":") ? "[^/]+" : parte.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")))
+    .join("/");
+  return new RegExp(`^/${corpo}/?$`);
+}
+
+/**
+ * Entrada do manifesto que atende o caminho real.
+ * Prioridade: rota estatica exata, depois a dinamica mais especifica.
+ */
+export function encontrarRota(pathname: string): { padrao: string; rota: RotaManifesto } | null {
+  const caminho = pathname.replace(/\/+$/, "") || "/";
+  const estatica = routeManifest[caminho];
+  if (estatica) return { padrao: caminho, rota: estatica };
+
+  let melhor: { padrao: string; rota: RotaManifesto } | null = null;
+  for (const [padrao, rota] of Object.entries(routeManifest)) {
+    if (!padrao.includes(":")) continue;
+    if (!comoRegex(padrao).test(caminho)) continue;
+    if (!melhor || padrao.length > melhor.padrao.length) melhor = { padrao, rota };
+  }
+  return melhor;
+}
+
+/** Substitui os parametros da rota pai pelos valores reais do caminho. */
+export function caminhoDoPai(padrao: string, pai: string | null, pathname: string): string | null {
+  if (!pai) return null;
+  if (!pai.includes(":")) return pai;
+  const valores = pathname.replace(/\/+$/, "").split("/").filter(Boolean);
+  const partesDoPai = pai.split("/").filter(Boolean);
+  const preenchido = partesDoPai.map((parte, i) => (parte.startsWith(":") ? valores[i] ?? parte : parte));
+  return "/" + preenchido.join("/");
+}
