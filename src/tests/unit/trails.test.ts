@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { trailsService } from '../../services/trailsService';
 import { supabase } from '../../integrations/supabase/client';
-import { comboService } from '../../services/comboService';
+
 import { profilesService } from '../../services/profilesService';
 
 const mockSingle = vi.fn();
@@ -25,12 +25,6 @@ vi.mock('../../integrations/supabase/client', () => ({
       update: () => encadeavel,
       single: mockSingle,
     })),
-  },
-}));
-
-vi.mock('../../services/comboService', () => ({
-  comboService: {
-    registerAction: vi.fn(),
   },
 }));
 
@@ -65,21 +59,22 @@ describe('trailsService', () => {
   });
 
   describe('completeModule', () => {
-    it('should register action in comboService and add XP to profile', async () => {
+    it('usa o XP devolvido pelo servidor, com o bônus de combo já aplicado', async () => {
       const userId = 'u1';
       const moduleId = 'm1';
       const xpReward = 100;
 
       mockMaybeSingle.mockResolvedValueOnce({ data: { id: 'p1', completed_at: new Date().toISOString() }, error: null });
-      (comboService.registerAction as any).mockResolvedValue({ finalXp: 150, bonusXp: 50, combo: { current_multiplier: 1.5 } });
+      (profilesService.addXp as any).mockResolvedValue({ earned: 150, already: false, leveledUp: false });
 
       const result = await trailsService.completeModule(userId, moduleId, undefined, xpReward);
 
-      expect(comboService.registerAction).toHaveBeenCalledWith(userId, xpReward);
-      expect(profilesService.addXp).toHaveBeenCalledWith(userId, 150, 'module_completed', {
+      expect(profilesService.addXp).toHaveBeenCalledWith(userId, xpReward, 'module_completed', {
         kind: 'trail',
         sourceId: moduleId,
       });
+      expect(result.comboResult.finalXp).toBe(150);
+      expect(result.comboResult.bonusXp).toBe(50);
       expect(result.comboResult.multiplier).toBe(1.5);
     });
   });
@@ -98,7 +93,6 @@ describe('trailsService', () => {
       expect(encadeavel.is).toHaveBeenCalledWith('completed_at', null);
       expect(result.already).toBe(true);
       expect(result.comboResult.finalXp).toBe(0);
-      expect(comboService.registerAction).not.toHaveBeenCalled();
       expect(profilesService.addXp).not.toHaveBeenCalled();
     });
   });

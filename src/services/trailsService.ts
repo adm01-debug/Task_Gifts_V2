@@ -1,7 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { auditService } from "./auditService";
 import { missionsService } from "./missionsService";
-import { comboService } from "./comboService";
 import { profilesService } from "./profilesService";
 import { achievementsService } from "./achievementsService";
 import { certificationsService } from "./certificationsService";
@@ -270,16 +269,15 @@ export const trailsService = {
       };
     }
 
-    // Apply combo multiplier to module XP reward
-    let comboResult = { finalXp: moduleXpReward, bonusXp: 0, multiplier: 1.0 };
+    // O valor exibido vem do banco (bonus de combo decidido no servidor);
+    // module_progress tem uma linha por (user, module), entao o evento nao
+    // repete e uma falha aqui nao pode derrubar a conclusao do modulo.
+    const comboResult = { finalXp: moduleXpReward, bonusXp: 0, multiplier: 1.0 };
     try {
-      const result = await comboService.registerAction(userId, moduleXpReward);
-      comboResult = {
-        finalXp: result.finalXp,
-        bonusXp: result.bonusXp,
-        multiplier: result.combo?.current_multiplier || 1.0,
-      };
-      await profilesService.addXp(userId, result.finalXp, 'module_completed', { kind: 'trail', sourceId: moduleId });
+      const credit = await profilesService.addXp(userId, moduleXpReward, 'module_completed', { kind: 'trail', sourceId: moduleId });
+      comboResult.finalXp = credit.earned;
+      comboResult.bonusXp = Math.max(credit.earned - moduleXpReward, 0);
+      comboResult.multiplier = moduleXpReward > 0 ? Number((credit.earned / moduleXpReward).toFixed(2)) : 1.0;
     } catch (e) {
       logger.apiError("Failed to add XP for module completion", e, "trailsService");
     }
