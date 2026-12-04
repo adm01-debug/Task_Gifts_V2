@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { Save, Eye, EyeOff, Sparkles, Loader2, CheckCircle, AlertTriangle, ArrowLeft } from "lucide-react";
+import { Save, Eye, EyeOff, Sparkles, Loader2, CheckCircle, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/sonner";
 import { useAuth } from "@/hooks/useAuth";
 import { useRBAC } from "@/hooks/useRBAC";
 import { useQuest, useCreateQuest, useUpdateQuest } from "@/hooks/useQuests";
 import { QuestPreview } from "@/components/quest-builder/QuestPreview";
-import { PageShell } from "@/components/navigation";
+import { PageShell, BackLink } from "@/components/navigation";
 import { logger } from "@/services/loggingService";
 import { BasicInfoSection, AdvancedSection, StepsSection } from "@/components/quest-builder/QuestFormSections";
 import { useNavigationGuardContext } from "@/contexts/NavigationGuardContext";
@@ -215,9 +215,7 @@ export default function QuestBuilder() {
           <p className="mt-2 text-sm text-muted-foreground">
             {questError ? "N\u00e3o foi poss\u00edvel carregar a quest." : "Ela pode ter sido exclu\u00edda ou voc\u00ea n\u00e3o tem permiss\u00e3o para edit\u00e1-la."}
           </p>
-          <Button className="mt-6 gap-2" onClick={() => navigate("/manager")}>
-            <ArrowLeft className="h-4 w-4" />Voltar para quests
-          </Button>
+          <BackLink className="mt-6" to="/manager" label="quests" />
         </div>
       </PageShell>
     );

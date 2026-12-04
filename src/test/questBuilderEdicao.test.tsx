@@ -109,7 +109,7 @@ describe("QuestBuilder em modo edicao", () => {
 
     expect(screen.getByText(/encontrada/)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Publicar Quest/i })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /Voltar para quests/i }));
+    fireEvent.click(screen.getByRole("link", { name: /Voltar para quests/i }));
     expect(navigate).toHaveBeenCalledWith("/manager");
   });
 

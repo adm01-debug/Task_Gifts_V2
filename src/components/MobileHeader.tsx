@@ -3,7 +3,7 @@ import { useState, useCallback } from "react";
 import { motion } from "framer-motion";
  import { useNavigate, useLocation } from "react-router-dom";
 import { MobileDrawer } from "./MobileDrawer";
- import { MobileBackButton } from "./navigation/MobileBackButton";
+import { BackLink } from "./navigation/BackLink";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { mainNavItems } from "./mobile/MobileBottomNav";
 import { cn } from "@/lib/utils";
@@ -55,7 +55,7 @@ export function MobileHeader({
       )}>
         <div className="flex h-14 items-center justify-between px-4">
            {shouldShowBack ? (
-             <MobileBackButton fallbackPath={backFallback} onBack={onBack} />
+             <BackLink to={backFallback} compacto onBack={onBack} className="h-11 w-11 justify-center px-0" />
            ) : (
              <motion.button
                whileTap={{ scale: 0.9 }}
