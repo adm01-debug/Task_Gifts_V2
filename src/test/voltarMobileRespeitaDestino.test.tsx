@@ -53,14 +53,15 @@ function montar(rota: string, fallback?: string) {
 }
 
 describe("Voltar no cabecalho do celular", () => {
-  it.skip("usa o destino declarado pela pagina (seta do cabecalho no celular)", async () => {
+  it("usa o destino declarado pela pagina (seta do cabecalho no celular)", async () => {
     montar("/admin/api-keys", "/admin");
-    act(() => { screen.getByRole("link", { name: "Voltar" }).click(); });
+    act(() => { screen.getByRole("link", { name: "Voltar para Painel Admin" }).click(); });
     await waitFor(() => expect(screen.getByTestId("rota").textContent).toBe("/admin"));
   });
 
-  it.skip("nao mostra a seta numa aba principal (seta do cabecalho no celular)", () => {
+  it("mantem so a seta do cabecalho numa aba principal, sem trilha duplicada", () => {
     montar("/quiz");
-    expect(document.querySelector('a[aria-label^="Voltar"]')).toBeNull();
+    const voltas = screen.queryAllByRole("link", { name: /^Voltar/ });
+    expect(voltas).toHaveLength(1);
   });
 });
