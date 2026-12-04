@@ -1,4 +1,4 @@
-import { memo, useCallback, useState, useEffect, useRef } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Home, Target, Trophy, User, BookOpen, MoreHorizontal, Gamepad2, BarChart3, MessageSquare, Sparkles, Settings, Bell, HelpCircle } from "lucide-react";
 import { motion, AnimatePresence, useDragControls } from "framer-motion";
@@ -6,6 +6,8 @@ import { cn } from "@/lib/utils";
 import { useHapticFeedback } from "@/hooks/useHaptics";
 import { navegarComoAba } from "@/components/sidebar/sidebarNavigation";
 import { useOverlayHistory } from "@/hooks/useOverlayHistory";
+import { useRBAC } from "@/hooks/useRBAC";
+import { filtrarPorPapel } from "@/components/sidebar/menus";
 import { itemAtivo } from "@/lib/navegacaoAtiva";
 
 interface NavItem {
@@ -70,15 +72,22 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
     setShowMore(prev => !prev);
   }, [haptic]);
 
-  // Regra unica de item ativo (barra e aba "Mais"): so o caminho mais longo
-  // que casa aparece marcado, por segmento.
-  const itensDaBarra = [...mainNavItems, ...moreNavItems];
-  const ativoDaBarra = itemAtivo(location.pathname, itensDaBarra);
+  const { isAdmin, isManager } = useRBAC();
+  // "Painel Admin" no menu do colaborador levava direto ao Acesso Negado: o
+  // menu "Mais" passa pelo mesmo filtro de papel das rotas.
+  const maisItensVisiveis = useMemo(
+    () => filtrarPorPapel([{ items: moreNavItems }], { isAdmin, isManager })[0]?.items ?? [],
+    [isAdmin, isManager],
+  );
+
+  // Regra unica de item ativo (etapa 49): so o caminho mais longo que casa
+  // aparece marcado, por segmento (/leagues nao acende /leaguesX).
+  const ativoDaBarra = itemAtivo(location.pathname, [...mainNavItems, ...maisItensVisiveis]);
   const isActive = useCallback((path: string) => {
     return ativoDaBarra?.path === path;
   }, [ativoDaBarra?.path]);
 
-  const isMoreActive = moreNavItems.some(item => isActive(item.path));
+  const isMoreActive = maisItensVisiveis.some(item => isActive(item.path));
 
   return (
     <>
@@ -131,7 +140,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
               {/* Quick access grid */}
               <div className="px-4 pb-6">
                 <div className="grid grid-cols-4 gap-2.5">
-                  {moreNavItems.map((item, index) => {
+                  {maisItensVisiveis.map((item, index) => {
                     const active = isActive(item.path);
                     const Icon = item.icon;
                     return (
