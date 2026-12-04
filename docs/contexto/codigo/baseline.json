@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "481553b5ca9e826b1abad7169fc0dccc16cc47e7",
+  "commit": "87c6c0bd60ef85c56dd561a68f8b65ae61bd08e1",
   "branch": "main",
-  "data_commit": "2026-12-04T09:13:33-03:00",
+  "data_commit": "2026-12-04T09:13:38-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "87c6c0b",
+    "data": "2026-12-04",
+    "assunto": "feat(carga): um unico esqueleto do splash ao conteudo (etapa 59) (#374)"
+   },
    {
     "sha": "481553b",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "0241bd7",
     "data": "2026-12-04",
     "assunto": "fix(auth): destino de deep link sobrevive ao Google e a redefinicao de senha (etapa 31) (#350)"
-   },
-   {
-    "sha": "8c0619a",
-    "data": "2026-12-04",
-    "assunto": "fix(eventos): redirecionamento sem side effect no render e Voltar seguro (etapa 28) (#349)"
    }
   ],
-  "arquivos_mudados_7d": 397,
+  "arquivos_mudados_7d": 401,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -152,12 +152,12 @@
     "mudancas": 37
    },
    {
-    "pasta": "src/tests/unit",
+    "pasta": "src/components/navigation",
     "mudancas": 35
    },
    {
-    "pasta": "src/components/navigation",
-    "mudancas": 34
+    "pasta": "src/tests/unit",
+    "mudancas": 35
    },
    {
     "pasta": "src/components/mobile",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/App.tsx",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "pasta": "docs/agentes/banco.md",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -218,11 +218,11 @@
     "mudancas": 14
    },
    {
-    "arquivo": "scripts/db-audit/README.md",
-    "mudancas": 12
+    "arquivo": "src/pages/Profile.tsx",
+    "mudancas": 13
    },
    {
-    "arquivo": "src/pages/Profile.tsx",
+    "arquivo": "scripts/db-audit/README.md",
     "mudancas": 12
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1774,
-  "arquivos_codigo": 1321,
-  "linhas_codigo": 252140,
+  "arquivos_total": 1776,
+  "arquivos_codigo": 1323,
+  "linhas_codigo": 252131,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 65,
   "modulos": 74,
-  "componentes": 545,
+  "componentes": 546,
   "hooks": 163,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 265,
+  "testes": 266,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 62
@@ -392,11 +392,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 436
+   "linhas": 350
   },
   "src/components": {
-   "arquivos": 482,
-   "linhas": 82626
+   "arquivos": 483,
+   "linhas": 82656
   },
   "src/constants": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25770
+   "linhas": 25771
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 222,
-   "linhas": 31747
+   "arquivos": 223,
+   "linhas": 31793
   },
   "src/tests": {
    "arquivos": 21,

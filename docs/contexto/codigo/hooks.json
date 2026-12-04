@@ -293,7 +293,7 @@
    "hooks_exportados": [
     "useCurrentRoute"
    ],
-   "linhas": 9,
+   "linhas": 10,
    "dominio": "components/navigation",
    "tabelas": [],
    "rpcs": [],

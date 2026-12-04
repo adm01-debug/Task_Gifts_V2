@@ -3093,15 +3093,15 @@
   },
   {
    "modulo": "components/navigation",
-   "arquivos": 10,
+   "arquivos": 11,
    "testes": 0,
-   "linhas": 795,
+   "linhas": 831,
    "itens_menu": [],
    "telas": [
     "/auth"
    ],
    "rotas_http": [],
-   "componentes": 9,
+   "componentes": 10,
    "hooks_locais": [
     "useAICoach",
     "useAccessibility",
@@ -3900,7 +3900,7 @@
    "modulo": "components/rbac",
    "arquivos": 9,
    "testes": 0,
-   "linhas": 929,
+   "linhas": 923,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3961,7 +3961,8 @@
    "papeis": [
     "admin",
     "link",
-    "presentation"
+    "presentation",
+    "status"
    ],
    "diretos": {
     "edges": [],
@@ -7132,7 +7133,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25770,
+   "linhas": 25771,
    "itens_menu": [
     "Admin Loja",
     "Admin Quiz",
@@ -9207,7 +9208,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 222,
+   "testes": 223,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

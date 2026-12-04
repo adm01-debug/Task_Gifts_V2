@@ -2379,6 +2379,9 @@
   "src/components/mobile/useAtualizacao.ts": [
    "src/hooks/useHaptics.ts"
   ],
+  "src/components/navigation/AppShellSkeleton.tsx": [
+   "src/lib/utils.ts"
+  ],
   "src/components/navigation/BackLink.tsx": [
    "src/contexts/BreadcrumbLabelContext.tsx",
    "src/hooks/useHaptics.ts",
@@ -2425,6 +2428,7 @@
    "src/components/mobile/index.ts"
   ],
   "src/components/navigation/index.ts": [
+   "src/components/navigation/AppShellSkeleton.tsx",
    "src/components/navigation/BackLink.tsx",
    "src/components/navigation/DesktopBackButton.tsx",
    "src/components/navigation/GlobalBreadcrumbs.tsx",
@@ -2798,6 +2802,7 @@
    "src/services/rbacService.ts"
   ],
   "src/components/rbac/ProtectedRoute.tsx": [
+   "src/components/navigation/AppShellSkeleton.tsx",
    "src/components/navigation/BackLink.tsx",
    "src/components/navigation/GlobalBreadcrumbs.tsx",
    "src/components/ui/button.tsx",
@@ -4787,6 +4792,7 @@
    "src/components/UndoToast.tsx",
    "src/components/duels/CreateDuelDialog.tsx",
    "src/components/duels/DuelCard.tsx",
+   "src/components/navigation/AppShellSkeleton.tsx",
    "src/components/navigation/index.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
@@ -5247,6 +5253,7 @@
    "src/components/auth/TwoFactorSetup.tsx",
    "src/components/campaigns/MyCampaignBadgeCard.tsx",
    "src/components/mobile/MobilePageLayout.tsx",
+   "src/components/navigation/AppShellSkeleton.tsx",
    "src/components/navigation/BackLink.tsx",
    "src/components/navigation/index.ts",
    "src/components/profile/MyDemographicValuesCard.tsx",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 545,
+ "total": 546,
  "orfaos": 21,
  "nomes_duplicados": {
   "CopilotAlert": [
@@ -44,10 +44,9 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 436,
+   "linhas": 350,
    "dominio": null,
    "hooks_locais": [
-    "useAccessibilityOpcoes",
     "useAuth",
     "useIsMobile",
     "useRouteTitle",
@@ -4024,6 +4023,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/navigation/AppShellSkeleton.tsx",
+   "exports": [
+    "AppShellSkeleton"
+   ],
+   "export_default": null,
+   "linhas": 35,
+   "dominio": "components/navigation",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 4,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/navigation/BackLink.tsx",
    "exports": [
     "BackLink"
@@ -5176,7 +5189,7 @@
     "ProtectedRoute"
    ],
    "export_default": null,
-   "linhas": 185,
+   "linhas": 179,
    "dominio": "components/rbac",
    "hooks_locais": [
     "useAuth",
@@ -8839,7 +8852,7 @@
     "Profile"
    ],
    "export_default": "Profile",
-   "linhas": 302,
+   "linhas": 303,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

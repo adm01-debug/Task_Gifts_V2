@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 265,
+ "total": 266,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 256
+  "unit": 257
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 245
+   "arquivos": 246
   },
   {
    "padrao": "outro",
@@ -166,7 +166,7 @@
   {
    "arquivo": "src/test/appAriaPwa.test.ts",
    "tipo": "unit",
-   "linhas": 35,
+   "linhas": 38,
    "testa": [],
    "casos": 3
   },
@@ -564,6 +564,13 @@
     "src/lib/tradingCards.ts"
    ],
    "casos": 17
+  },
+  {
+   "arquivo": "src/test/cargaUnica.test.ts",
+   "tipo": "unit",
+   "linhas": 43,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "src/test/certificates.simulation.test.ts",
