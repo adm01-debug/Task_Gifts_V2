@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 31,
+ "total": 32,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -24,6 +24,17 @@
    "workflows": [
     "automation-local.yml"
    ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-botoes-icone.mjs",
+   "descricao": "* Botão sem nome acessível (WCAG 2.2 SC 4.1.2).",
+   "linhas": 96,
+   "env": [],
+   "npm_scripts": [
+    "lint:a11y"
+   ],
+   "workflows": [],
    "orfao": false
   },
   {

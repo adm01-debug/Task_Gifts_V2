@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d558ca391c6d2f3c7bdc8e95ff0446f5825ea097",
+  "sha": "f3cc3fa035d1f186eb8eae4254783f0875432cfe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 19:44 UTC",
-  "files_total": 1808,
-  "code_files": 1690,
-  "code_lines": 301133
+  "generated_at": "2026-12-04 19:50 UTC",
+  "files_total": 1811,
+  "code_files": 1693,
+  "code_lines": 301357
  },
  "version": "1.3.2",
- "facts_hash": "7918d1c4e907ae5e",
+ "facts_hash": "e39455bf71847a5e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -101,6 +101,7 @@
    "build": "node scripts/ci/check-supabase-env.mjs && vite build",
    "build:dev": "vite build --mode development",
    "lint": "eslint .",
+   "lint:a11y": "node scripts/ci/check-botoes-icone.mjs",
    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
    "test:guard-env": "node --test scripts/ci/check-supabase-env.unit.mjs",
    "test": "vitest run",
@@ -201,10 +202,10 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 666,
+   ".tsx": 668,
    ".ts": 650,
    ".sql": 340,
-   ".mjs": 25,
+   ".mjs": 26,
    ".py": 5,
    ".js": 3,
    ".cjs": 1
@@ -52876,7 +52877,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 489,
+  "components_count": 490,
   "hooks": [
    {
     "name": "useContacts",
@@ -55536,8 +55537,8 @@
   },
   {
    "module": "scripts",
-   "files": 41,
-   "lines": 17613,
+   "files": 42,
+   "lines": 17709,
    "tables": [
     "a",
     "contacts",
@@ -55604,6 +55605,7 @@
     "path",
     "react",
     "react-router-dom",
+    "typescript",
     "vue-router"
    ],
    "imports_modules": [
@@ -55626,6 +55628,7 @@
     "scripts/ai-context/cenarios.mjs",
     "scripts/ai-context/gerar.mjs",
     "scripts/ai-context/gerar.unit.mjs",
+    "scripts/ci/check-botoes-icone.mjs",
     "scripts/ci/check-claude-md-integrity.mjs",
     "scripts/ci/check-mcp-secret.mjs",
     "scripts/ci/check-mcp-secret.unit.mjs",
@@ -55697,8 +55700,8 @@
   },
   {
    "module": "src/components",
-   "files": 483,
-   "lines": 82987,
+   "files": 484,
+   "lines": 83076,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56865,8 +56868,8 @@
   },
   {
    "module": "src/test",
-   "files": 241,
-   "lines": 33233,
+   "files": 242,
+   "lines": 33272,
    "tables": [
     "kudos",
     "profiles"
@@ -56890,6 +56893,7 @@
     "@testing-library/user-event",
     "date-fns",
     "framer-motion",
+    "lucide-react",
     "node:fs",
     "node:path",
     "react",
@@ -80689,6 +80693,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/admin/SurveyCreator.tsx",
+    "field": "status",
+    "value": "active",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/admin/enps/ENPSSubComponents.tsx",
     "field": "status",
     "value": "active",
@@ -80705,6 +80715,12 @@
     "field": "status",
     "value": "active",
     "kind": "escreve"
+   },
+   {
+    "file": "src/components/admin/pdi/PlanDetailView.tsx",
+    "field": "status",
+    "value": "completed",
+    "kind": "compara"
    },
    {
     "file": "src/components/admin/pdi/PlanDetailView.tsx",
@@ -93957,6 +93973,22 @@
    {
     "file": "src/test/i18n.test.ts",
     "name": "garante paridade profunda para common/auth"
+   },
+   {
+    "file": "src/test/iconButtonAcessivel.test.tsx",
+    "name": "IconButton (etapa 81)"
+   },
+   {
+    "file": "src/test/iconButtonAcessivel.test.tsx",
+    "name": "exige label no TypeScript"
+   },
+   {
+    "file": "src/test/iconButtonAcessivel.test.tsx",
+    "name": "usa o label como nome acessível"
+   },
+   {
+    "file": "src/test/iconButtonAcessivel.test.tsx",
+    "name": "não deixa botão sem nome acessível em conteúdo misto"
    },
    {
     "file": "src/test/indicadorAtrasado.test.tsx",
@@ -133192,6 +133224,14 @@
    ],
    "uses_service_role": true
   },
+  "scripts/ci/check-botoes-icone.mjs": {
+   "path": "scripts/ci/check-botoes-icone.mjs",
+   "lines": 96,
+   "rule_comments": [
+    "então a regra equivalente (`control-has-associated-label`) vive aqui. Usa o"
+   ],
+   "doc": "!/usr/bin/env node"
+  },
   "scripts/ci/check-claude-md-integrity.mjs": {
    "path": "scripts/ci/check-claude-md-integrity.mjs",
    "lines": 137,
@@ -134648,7 +134688,7 @@
   },
   "src/components/AICoachDialog.tsx": {
    "path": "src/components/AICoachDialog.tsx",
-   "lines": 484,
+   "lines": 485,
    "exports": [
     "function AICoachDialog"
    ],
@@ -134765,7 +134805,7 @@
   },
   "src/components/ActivityComments.tsx": {
    "path": "src/components/ActivityComments.tsx",
-   "lines": 181,
+   "lines": 182,
    "exports": [
     "const ActivityComments"
    ],
@@ -134819,7 +134859,7 @@
   },
   "src/components/ActivityReactions.tsx": {
    "path": "src/components/ActivityReactions.tsx",
-   "lines": 105,
+   "lines": 106,
    "exports": [
     "const ActivityReactions"
    ]
@@ -135065,7 +135105,7 @@
   },
   "src/components/BehavioralBadgesWidget.tsx": {
    "path": "src/components/BehavioralBadgesWidget.tsx",
-   "lines": 301,
+   "lines": 302,
    "exports": [
     "function BehavioralBadgesWidget"
    ],
@@ -136121,7 +136161,7 @@
   },
   "src/components/SoundSettingsCard.tsx": {
    "path": "src/components/SoundSettingsCard.tsx",
-   "lines": 169,
+   "lines": 170,
    "exports": [
     "const SoundSettingsCard"
    ]
@@ -136504,7 +136544,7 @@
   },
   "src/components/admin/AdminChangeHistory.tsx": {
    "path": "src/components/admin/AdminChangeHistory.tsx",
-   "lines": 371,
+   "lines": 372,
    "exports": [
     "function AdminChangeHistory"
    ],
@@ -136694,7 +136734,7 @@
   },
   "src/components/admin/ENPSTrendChart.tsx": {
    "path": "src/components/admin/ENPSTrendChart.tsx",
-   "lines": 344,
+   "lines": 345,
    "exports": [
     "function ENPSTrendChart"
    ],
@@ -136775,7 +136815,7 @@
   },
   "src/components/admin/IpWhitelistManager.tsx": {
    "path": "src/components/admin/IpWhitelistManager.tsx",
-   "lines": 351,
+   "lines": 352,
    "exports": [
     "function IpWhitelistManager"
    ],
@@ -136806,7 +136846,7 @@
   },
   "src/components/admin/LeaguesManager.tsx": {
    "path": "src/components/admin/LeaguesManager.tsx",
-   "lines": 279,
+   "lines": 281,
    "exports": [
     "function LeaguesManager"
    ],
@@ -136880,7 +136920,7 @@
   },
   "src/components/admin/PasswordResetApprovalPanel.tsx": {
    "path": "src/components/admin/PasswordResetApprovalPanel.tsx",
-   "lines": 408,
+   "lines": 410,
    "exports": [
     "function PasswordResetApprovalPanel"
    ],
@@ -136944,7 +136984,7 @@
   },
   "src/components/admin/SurveyCreator.tsx": {
    "path": "src/components/admin/SurveyCreator.tsx",
-   "lines": 401,
+   "lines": 403,
    "exports": [
     "function SurveyCreator"
    ],
@@ -136993,6 +137033,11 @@
     {
      "field": "status",
      "value": "closed",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "active",
      "kind": "compara"
     },
     {
@@ -137117,12 +137162,17 @@
   },
   "src/components/admin/pdi/PlanDetailView.tsx": {
    "path": "src/components/admin/pdi/PlanDetailView.tsx",
-   "lines": 217,
+   "lines": 218,
    "exports": [
     "function PlanDetailView",
     "function PlanDetailInline"
    ],
    "status_values": [
+    {
+     "field": "status",
+     "value": "completed",
+     "kind": "compara"
+    },
     {
      "field": "status",
      "value": "completed",
@@ -140808,7 +140858,7 @@
   },
   "src/components/security/BlockedIPsPanel.tsx": {
    "path": "src/components/security/BlockedIPsPanel.tsx",
-   "lines": 286,
+   "lines": 287,
    "exports": [
     "function BlockedIPsPanel"
    ],
@@ -140820,7 +140870,7 @@
   },
   "src/components/security/DevicesPanel.tsx": {
    "path": "src/components/security/DevicesPanel.tsx",
-   "lines": 197,
+   "lines": 198,
    "exports": [
     "const DevicesPanel"
    ],
@@ -140859,14 +140909,14 @@
   },
   "src/components/security/PasskeysPanel.tsx": {
    "path": "src/components/security/PasskeysPanel.tsx",
-   "lines": 376,
+   "lines": 378,
    "exports": [
     "function PasskeysPanel"
    ]
   },
   "src/components/security/PushOutboxHealthPanel.tsx": {
    "path": "src/components/security/PushOutboxHealthPanel.tsx",
-   "lines": 273,
+   "lines": 274,
    "exports": [
     "function PushOutboxHealthPanel"
    ],
@@ -140920,7 +140970,7 @@
   },
   "src/components/security/RateLimitRulesPanel.tsx": {
    "path": "src/components/security/RateLimitRulesPanel.tsx",
-   "lines": 273,
+   "lines": 274,
    "exports": [
     "function RateLimitRulesPanel"
    ],
@@ -141059,7 +141109,7 @@
   },
   "src/components/security/SessionsPanel.tsx": {
    "path": "src/components/security/SessionsPanel.tsx",
-   "lines": 243,
+   "lines": 244,
    "exports": [
     "function SessionsPanel"
    ],
@@ -141215,7 +141265,7 @@
   },
   "src/components/shop-admin/PromotionsManager.tsx": {
    "path": "src/components/shop-admin/PromotionsManager.tsx",
-   "lines": 222,
+   "lines": 223,
    "exports": [
     "const PromotionsManager"
    ],
@@ -141305,7 +141355,7 @@
   },
   "src/components/shop-admin/RewardsManager.tsx": {
    "path": "src/components/shop-admin/RewardsManager.tsx",
-   "lines": 217,
+   "lines": 219,
    "exports": [
     "const RewardsManager"
    ],
@@ -141835,7 +141885,7 @@
   },
   "src/components/ui/daily-challenges.tsx": {
    "path": "src/components/ui/daily-challenges.tsx",
-   "lines": 395,
+   "lines": 396,
    "exports": [
     "function DailyChallengesWidget",
     "function MiniDailyChallenges"
@@ -141916,6 +141966,14 @@
   "src/components/ui/hover-card.tsx": {
    "path": "src/components/ui/hover-card.tsx",
    "lines": 28
+  },
+  "src/components/ui/icon-button.tsx": {
+   "path": "src/components/ui/icon-button.tsx",
+   "lines": 62,
+   "exports": [
+    "type IconButtonProps",
+    "const IconButton"
+   ]
   },
   "src/components/ui/input-otp.tsx": {
    "path": "src/components/ui/input-otp.tsx",
@@ -142614,7 +142672,7 @@
   },
   "src/components/webhooks/EditWebhookDialog.tsx": {
    "path": "src/components/webhooks/EditWebhookDialog.tsx",
-   "lines": 321,
+   "lines": 322,
    "exports": [
     "function EditWebhookDialog"
    ],
@@ -164360,6 +164418,17 @@
     "garante paridade profunda para common/auth"
    ]
   },
+  "src/test/iconButtonAcessivel.test.tsx": {
+   "path": "src/test/iconButtonAcessivel.test.tsx",
+   "lines": 39,
+   "is_test": true,
+   "tests": [
+    "IconButton (etapa 81)",
+    "exige label no TypeScript",
+    "usa o label como nome acessível",
+    "não deixa botão sem nome acessível em conteúdo misto"
+   ]
+  },
   "src/test/indicadorAtrasado.test.tsx": {
    "path": "src/test/indicadorAtrasado.test.tsx",
    "lines": 85,
@@ -172890,10 +172959,62 @@
   }
  },
  "git": {
-  "sha": "d558ca391c6d2f3c7bdc8e95ff0446f5825ea097",
+  "sha": "f3cc3fa035d1f186eb8eae4254783f0875432cfe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "f3cc3fa",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(ui): IconButton com nome acessível obrigatório e guarda no CI (etapa 81) (#397)",
+    "files": [
+     "package.json",
+     "scripts/automation.config.json",
+     "scripts/ci/check-botoes-icone.mjs",
+     "src/components/AICoachDialog.tsx",
+     "src/components/ActivityComments.tsx",
+     "src/components/ActivityReactions.tsx",
+     "src/components/BehavioralBadgesWidget.tsx",
+     "src/components/PushNotificationHistory.tsx",
+     "src/components/SoundSettingsCard.tsx",
+     "src/components/admin/AdminChangeHistory.tsx",
+     "src/components/admin/DepartmentsManager.tsx",
+     "src/components/admin/DevelopmentPlanManager.tsx",
+     "src/components/admin/ENPSTrendChart.tsx",
+     "src/components/admin/IpWhitelistManager.tsx",
+     "src/components/admin/LeaguesManager.tsx",
+     "src/components/admin/PasswordResetApprovalPanel.tsx",
+     "src/components/admin/PenaltyRulesManager.tsx",
+     "src/components/admin/PositionsManager.tsx",
+     "src/components/admin/SurveyCreator.tsx",
+     "src/components/admin/UsersManager.tsx",
+     "src/components/admin/enps/ENPSSubComponents.tsx",
+     "src/components/admin/pdi/PlanDetailView.tsx",
+     "src/components/admin/positions/AssignmentsTab.tsx",
+     "src/components/quiz/QuestionFormDialog.tsx",
+     "src/components/security/BlockedIPsPanel.tsx",
+     "src/components/security/DevicesPanel.tsx",
+     "src/components/security/PasskeysPanel.tsx",
+     "src/components/security/PushOutboxHealthPanel.tsx",
+     "src/components/security/RateLimitRulesPanel.tsx",
+     "src/components/security/SessionsPanel.tsx",
+     "src/components/shop-admin/PromotionsManager.tsx",
+     "src/components/shop-admin/RewardsManager.tsx",
+     "src/components/ui/daily-challenges.tsx",
+     "src/components/ui/icon-button.tsx",
+     "src/components/webhooks/EditWebhookDialog.tsx",
+     "src/pages/BIDashboard.tsx",
+     "src/pages/Checkins.tsx",
+     "src/pages/IncidentMetrics.tsx",
+     "src/pages/Postmortems.tsx",
+     "src/pages/WebhookSubscriptionDetail.tsx",
+     "src/stories/components/Button.stories.tsx",
+     "src/stories/layout/Cards.stories.tsx",
+     "src/stories/navigation/TabsAndBreadcrumbs.stories.tsx",
+     "src/test/iconButtonAcessivel.test.tsx"
+    ]
+   },
    {
     "sha": "d558ca3",
     "date": "2026-12-04",
@@ -173450,18 +173571,6 @@
     "files": [
      "src/test/transicaoDirecional.test.tsx"
     ]
-   },
-   {
-    "sha": "fe8a4db",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(navegacao): item ativo unico, por segmento, no menu lateral e na barra inferior (etapa 49) (#366)",
-    "files": [
-     "src/components/mobile/MobileBottomNav.tsx",
-     "src/components/sidebar/SidebarNavGroup.tsx",
-     "src/lib/navegacaoAtiva.ts",
-     "src/test/navegacaoAtiva.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -173472,6 +173581,10 @@
    [
     "src/pages/Shop.tsx",
     6
+   ],
+   [
+    "src/pages/Checkins.tsx",
+    5
    ],
    [
     "src/components/navigation/PageShell.tsx",
@@ -173486,16 +173599,12 @@
     4
    ],
    [
-    "src/components/mobile/MobileBottomNav.tsx",
-    4
-   ],
-   [
-    "src/pages/Checkins.tsx",
-    4
-   ],
-   [
     "src/components/rbac/ProtectedRoute.tsx",
     4
+   ],
+   [
+    "src/pages/BIDashboard.tsx",
+    3
    ],
    [
     "src/components/navigation/index.ts",
@@ -173507,6 +173616,10 @@
    ],
    [
     "src/test/questBuilderEdicao.test.tsx",
+    3
+   ],
+   [
+    "src/components/mobile/MobileBottomNav.tsx",
     3
    ],
    [
@@ -173534,15 +173647,11 @@
     3
    ],
    [
-    "src/pages/AdminTelemetria.tsx",
+    "src/components/admin/DevelopmentPlanManager.tsx",
     2
    ],
    [
-    "src/pages/DailyQuiz.tsx",
-    2
-   ],
-   [
-    "src/test/voltarComDestino.test.tsx",
+    "src/components/admin/SurveyCreator.tsx",
     2
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d558ca391c6d2f3c7bdc8e95ff0446f5825ea097",
+  "commit": "f3cc3fa035d1f186eb8eae4254783f0875432cfe",
   "branch": "main",
-  "data_commit": "2026-12-04T16:40:27-03:00",
+  "data_commit": "2026-12-04T16:40:48-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "f3cc3fa",
+    "data": "2026-12-04",
+    "assunto": "feat(ui): IconButton com nome acessível obrigatório e guarda no CI (etapa 81) (#397)"
+   },
    {
     "sha": "d558ca3",
     "data": "2026-12-04",
@@ -126,18 +131,13 @@
     "sha": "b18f632",
     "data": "2026-12-04",
     "assunto": "feat(feedback): acao sem efeito sonoro/vibratorio e puxar-para-atualizar com resultado (etapas 56/57) (#372)"
-   },
-   {
-    "sha": "05b5d3a",
-    "data": "2026-12-04",
-    "assunto": "fix(navegacao): transicao sem espera de saida em <=150 ms (etapas 52/53) (#371)"
    }
   ],
-  "arquivos_mudados_7d": 507,
+  "arquivos_mudados_7d": 538,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 102
+    "mudancas": 104
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 63
+    "mudancas": 77
    },
    {
     "pasta": "src/components/navigation",
@@ -168,6 +168,10 @@
     "mudancas": 26
    },
    {
+    "pasta": "src/components/security",
+    "mudancas": 24
+   },
+   {
     "pasta": "src/components/manager",
     "mudancas": 22
    },
@@ -182,10 +186,6 @@
    {
     "pasta": "src/components/prediction",
     "mudancas": 20
-   },
-   {
-    "pasta": "src/components/security",
-    "mudancas": 18
    },
    {
     "pasta": "src/components/rbac",
@@ -270,6 +270,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 8
+   },
+   {
     "arquivo": "scripts/db-audit/check-migration-drift.mjs",
     "mudancas": 8
    },
@@ -290,12 +294,8 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/ManagerDashboard.tsx",
+    "arquivo": "src/pages/Checkins.tsx",
     "mudancas": 8
-   },
-   {
-    "arquivo": "bun.lock",
-    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -314,23 +314,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1797,
-  "arquivos_codigo": 1344,
-  "linhas_codigo": 254219,
+  "arquivos_total": 1800,
+  "arquivos_codigo": 1347,
+  "linhas_codigo": 254443,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 74,
-  "componentes": 545,
+  "componentes": 546,
   "hooks": 163,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 284,
+  "testes": 285,
   "workflows": 7,
-  "scripts": 31,
+  "scripts": 32,
   "docs_md": 62
  },
  "por_pasta": {
@@ -359,8 +359,8 @@
    "linhas": 710
   },
   "scripts/ci": {
-   "arquivos": 11,
-   "linhas": 1786
+   "arquivos": 12,
+   "linhas": 1882
   },
   "scripts/db-audit": {
    "arquivos": 3,
@@ -395,8 +395,8 @@
    "linhas": 396
   },
   "src/components": {
-   "arquivos": 483,
-   "linhas": 82987
+   "arquivos": 484,
+   "linhas": 83076
   },
   "src/constants": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7209
   },
   "src/test": {
-   "arquivos": 241,
-   "linhas": 33233
+   "arquivos": 242,
+   "linhas": 33272
   },
   "src/tests": {
    "arquivos": 21,
@@ -583,7 +583,7 @@
  ],
  "qualidade": {
   "any": 89,
-  "console_log": 84,
+  "console_log": 85,
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 2,
@@ -663,6 +663,7 @@
    "src/components/ui/carousel.tsx",
    "src/components/ui/context-menu.tsx",
    "src/components/ui/hover-card.tsx",
+   "src/components/ui/icon-button.tsx",
    "src/components/ui/menubar.tsx",
    "src/components/ui/micro-interactions.tsx",
    "src/components/ui/navigation-menu.tsx",

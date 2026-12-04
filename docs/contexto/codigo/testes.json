@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 284,
+ "total": 285,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 275
+  "unit": 276
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 263
+   "arquivos": 264
   },
   {
    "padrao": "outro",
@@ -1044,6 +1044,16 @@
     "src/i18n/translations.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/test/iconButtonAcessivel.test.tsx",
+   "tipo": "unit",
+   "linhas": 39,
+   "testa": [
+    "src/components/ui/icon-button.tsx",
+    "src/components/ui/tooltip.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/test/indicadorAtrasado.test.tsx",
@@ -2713,9 +2723,11 @@
   "src/components/ui/calendar.tsx": 1,
   "src/components/ui/chart.tsx": 1,
   "src/components/ui/dialog.tsx": 1,
+  "src/components/ui/icon-button.tsx": 1,
   "src/components/ui/resizable.tsx": 1,
   "src/components/ui/responsive-dialog.tsx": 1,
   "src/components/ui/sonner.tsx": 1,
+  "src/components/ui/tooltip.tsx": 1,
   "src/contexts/BreadcrumbLabelContext.tsx": 3,
   "src/contexts/NavigationGuardContext.tsx": 4,
   "src/contexts/SoundSettingsContext.tsx": 1,

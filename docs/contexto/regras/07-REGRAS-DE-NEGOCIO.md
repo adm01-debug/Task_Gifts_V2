@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d558ca391c` · branch `main` · 2026-12-04 19:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f3cc3fa035` · branch `main` · 2026-12-04 19:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3759,7 +3759,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2706 testes em 268 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2710 testes em 269 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3971,6 +3971,7 @@ _nenhum item encontrado_
 | `src/test/dialogRolagem.test.tsx` | 4 | dialog com altura maxima e rolagem interna (etapa 76) · o no tem teto e esconde o excesso; o corpo rola e o X fica fora da rolagem · no celular o mesmo conteudo vira folha inferior com titulo e alca · o ponto de troca para folha inferior e o mesmo do resto do app (768px) |
 | `src/test/edgeAvailability.test.ts` | 4 | isFunctionDeployed — allowlist compilada · allowlist vazia bloqueia todas as funções (kill switch documentado) · passkey-auth é reconhecida mesmo quando a env do Vercel não a lista · função fora da lista continua bloqueada |
 | `src/test/filtrosNaUrl.test.tsx` | 4 | filtro na URL · useUrlState le o valor da query string · valor fora da lista valida cai no padrao · trocar o filtro escreve na URL sem empilhar historico |
+| `src/test/iconButtonAcessivel.test.tsx` | 4 | IconButton (etapa 81) · exige label no TypeScript · usa o label como nome acessível · não deixa botão sem nome acessível em conteúdo misto |
 | `src/test/lojaItemNaUrl.test.tsx` | 4 | item da loja na URL · abre direto o item pedido no link · abrir uma recompensa grava o id na URL · link com item inexistente avisa e limpa a URL |
 | `src/test/lojaResgateIdempotente.test.tsx` | 4 | resgate da loja · manda uma chave de operacao junto com a recompensa · recarregar a pagina e tentar de novo reusa a mesma chave · depois do sucesso a proxima compra usa outra chave |
 | `src/test/missionClaimRpc.test.ts` | 4 | resgate de recompensa de missão · usa a RPC quando existe e não faz UPDATE pelo cliente · recusa o segundo resgate com mensagem clara, sem cair no caminho antigo · cai no caminho antigo enquanto a função não existe no banco |

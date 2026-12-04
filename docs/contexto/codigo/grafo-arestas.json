@@ -3294,6 +3294,11 @@
   "src/components/ui/hover-card.tsx": [
    "src/lib/utils.ts"
   ],
+  "src/components/ui/icon-button.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/tooltip.tsx",
+   "src/lib/utils.ts"
+  ],
   "src/components/ui/input-otp.tsx": [
    "src/lib/utils.ts"
   ],
