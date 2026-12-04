@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import { Sparkles, Trophy, Gamepad2, ArrowLeft, AlertCircle } from "lucide-react";
+import { Sparkles, Trophy, Gamepad2, X, AlertCircle } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -134,8 +134,8 @@ export default function DailyQuiz() {
          <header className="py-6 border-b border-border/50 mb-6 flex items-center justify-end">
            {activeQuiz && (
              <Button variant="outline" size="sm" onClick={() => setActiveQuiz(null)} className="gap-2">
-               <ArrowLeft className="w-4 h-4" />
-               Voltar
+               <X className="w-4 h-4" aria-hidden="true" />
+               Cancelar quiz
              </Button>
            )}
          </header>
