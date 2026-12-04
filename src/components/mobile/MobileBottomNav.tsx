@@ -135,7 +135,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
                           className={cn(
                             "w-10 h-10 rounded-xl flex items-center justify-center transition-all",
                             active 
-                              ? "bg-primary-foreground/20" 
+                              ? "bg-background/25" 
                               : "bg-background/80 shadow-sm border border-border/30"
                           )}
                           whileTap={{ rotate: [0, -10, 10, 0] }}
