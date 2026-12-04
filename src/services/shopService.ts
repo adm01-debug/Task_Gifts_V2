@@ -89,6 +89,7 @@ export interface ShopPromotion {
   created_at: string;
   updated_at: string;
   reward?: ShopReward;
+  request_id?: string | null;
 }
 
 export interface ShopReward {
@@ -128,6 +129,12 @@ export interface ShopPurchase {
 }
 
 // Input types for mutations (without auto-generated fields)
+export interface PurchaseResult {
+  purchase: ShopPurchase;
+  /** true quando o servidor reconheceu a chave de idempotencia e nao cobrou de novo. */
+  alreadyProcessed: boolean;
+}
+
 export type CreateRewardInput = Omit<ShopReward, "id" | "created_at" | "updated_at">;
 export type UpdateRewardInput = Partial<CreateRewardInput>;
 
@@ -197,20 +204,24 @@ export const shopService = {
   async purchaseReward(
     userId: string,
     rewardId: string,
-    quantity: number = 1
-  ): Promise<ShopPurchase> {
-    // Uma transação no banco decide preço, promoção, estoque, débito e
+    quantity: number = 1,
+    requestId?: string
+  ): Promise<PurchaseResult> {
+    // Uma transacao no banco decide preco, promocao, estoque, debito e
     // registro da compra (supabase/migrations/20261232000000). O cliente manda
-    // só a recompensa e a quantidade — preço nunca vem daqui.
+    // so a recompensa e a quantidade: preco nunca vem daqui.
+    // request_id e a chave de idempotencia: repetir a mesma operacao devolve a
+    // compra original em vez de cobrar duas vezes.
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: viaRpc, error: erroRpc } = await (supabase as any).rpc("purchase_shop_reward", {
       p_reward_id: rewardId,
       p_quantity: quantity,
+      p_request_id: requestId ?? null,
     });
 
     if (!erroRpc) {
       const resultado = (Array.isArray(viaRpc) ? viaRpc[0] : viaRpc) as
-        | { purchase_id: string; total_coins: number }
+        | { purchase_id: string; total_coins: number; already_processed?: boolean }
         | undefined;
       if (!resultado?.purchase_id) throw new Error("Não foi possível registrar o resgate.");
 
@@ -220,8 +231,12 @@ export const shopService = {
         .eq("id", resultado.purchase_id)
         .maybeSingle();
 
-      await registrarEfeitosDaCompra(userId, rewardId, resultado.purchase_id, resultado.total_coins, quantity);
-      return (compra ?? {
+      const alreadyProcessed = resultado.already_processed === true;
+      // Operacao repetida: a auditoria e a notificacao ja foram feitas na primeira vez.
+      if (!alreadyProcessed) {
+        await registrarEfeitosDaCompra(userId, rewardId, resultado.purchase_id, resultado.total_coins, quantity);
+      }
+      const purchase = (compra ?? {
         id: resultado.purchase_id,
         user_id: userId,
         reward_id: rewardId,
@@ -229,6 +244,7 @@ export const shopService = {
         total_coins: resultado.total_coins,
         status: "pending",
       }) as ShopPurchase;
+      return { purchase, alreadyProcessed };
     }
 
     throw new Error(traduzErroDeCompra(erroRpc.message));
