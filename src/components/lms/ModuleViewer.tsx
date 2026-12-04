@@ -761,6 +761,7 @@ export default function ModuleViewer({ module, onComplete, onClose }: ModuleView
        role="dialog"
        aria-modal="true"
        aria-labelledby="module-viewer-title"
+       data-no-swipe-back
        className="fixed inset-0 z-[100] bg-background/98 backdrop-blur-xl overflow-y-auto"
      >
        <div className="container max-w-4xl mx-auto px-4 py-8 md:py-12">

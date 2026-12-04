@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
  import { Coins, Package, Star, Target, ShoppingBag, History, Sparkles, ShoppingCart, LayoutGrid, List, Search, Filter, AlertTriangle } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -21,6 +21,35 @@ import { RewardCard } from "@/components/shop/RewardCard";
 import { PurchaseHistory } from "@/components/shop/PurchaseHistory";
  import { Skeleton, SkeletonShopCard } from "@/components/ui/skeleton";
  import { EmptyState } from "@/components/ui/empty-state";
+
+/**
+ * Chave da operacao de resgate (etapa 9). Fica guardada por recompensa e saldo:
+ * repetir o clique - ou recarregar a pagina e confirmar de novo - reenvia a
+ * mesma chave, e o servidor devolve a compra original sem debitar de novo.
+ * A chave e trocada quando a compra e confirmada (saldo muda) ou quando o
+ * proximo resgate comeca.
+ */
+function chaveDoResgate(rewardId: string, coins: number): string {
+  const storageKey = `loja:resgate:${rewardId}:${coins}`;
+  try {
+    const existente = window.localStorage.getItem(storageKey);
+    if (existente) return existente;
+    const nova = crypto.randomUUID();
+    window.localStorage.setItem(storageKey, nova);
+    return nova;
+  } catch {
+    // Armazenamento indisponivel (modo privado): a chave vale enquanto a pagina viver.
+    return crypto.randomUUID();
+  }
+}
+
+function esquecerChaveDoResgate(rewardId: string, coins: number): void {
+  try {
+    window.localStorage.removeItem(`loja:resgate:${rewardId}:${coins}`);
+  } catch {
+    // sem storage, nada a limpar
+  }
+}
 
 export default function Shop() {
   const seoConfig = useSEO();
@@ -61,15 +90,31 @@ export default function Shop() {
   const saldoInsuficiente = userCoins < selectedPrice;
   const podeConfirmar = !!selectedReward && !semEstoque && !saldoInsuficiente;
 
-  const handlePurchase = (reward: ShopReward) => setSelectedReward(reward);
+  const chaveDaCompraRef = useRef<string | null>(null);
+  const saldoDaCompraRef = useRef<number>(0);
+
+  const handlePurchase = (reward: ShopReward) => {
+    // Abre o dialogo com a chave da operacao; repetir o clique reusa a mesma.
+    chaveDaCompraRef.current = chaveDoResgate(reward.id, userCoins);
+    saldoDaCompraRef.current = userCoins;
+    setSelectedReward(reward);
+  };
 
   const confirmPurchase = () => {
     if (!selectedReward) return;
     const rewardRarity = selectedReward.rarity;
     const rewardId = selectedReward.id;
     setPurchasingRewardId(rewardId);
-    purchaseMutation.mutate({ rewardId }, {
-      onSuccess: () => { setSelectedReward(null); triggerCelebration(rewardRarity); },
+    const requestId = chaveDaCompraRef.current ?? chaveDoResgate(rewardId, saldoDaCompraRef.current);
+    chaveDaCompraRef.current = requestId;
+    purchaseMutation.mutate({ rewardId, requestId }, {
+      onSuccess: () => {
+        // Resgate efetivado: o proximo resgate da mesma recompensa e outra operacao.
+        esquecerChaveDoResgate(rewardId, saldoDaCompraRef.current);
+        chaveDaCompraRef.current = null;
+        setSelectedReward(null);
+        triggerCelebration(rewardRarity);
+      },
       onSettled: () => setPurchasingRewardId(null),
     });
   };
