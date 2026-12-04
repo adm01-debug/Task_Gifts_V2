@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f3cc3fa035d1f186eb8eae4254783f0875432cfe",
+  "commit": "602d415d783ea497824e0b61d669b4e3fb4fbeca",
   "branch": "main",
-  "data_commit": "2026-12-04T16:40:48-03:00",
+  "data_commit": "2026-12-04T17:53:31-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "602d415",
+    "data": "2026-12-04",
+    "assunto": "feat: um unico vazio no app (etapa 83) (#400)"
+   },
    {
     "sha": "f3cc3fa",
     "data": "2026-12-04",
@@ -126,26 +131,21 @@
     "sha": "481553b",
     "data": "2026-12-04",
     "assunto": "fix(navegacao): recuperar de falha de chunk depois de deploy (etapa 58) (#373)"
-   },
-   {
-    "sha": "b18f632",
-    "data": "2026-12-04",
-    "assunto": "feat(feedback): acao sem efeito sonoro/vibratorio e puxar-para-atualizar com resultado (etapas 56/57) (#372)"
    }
   ],
-  "arquivos_mudados_7d": 538,
+  "arquivos_mudados_7d": 560,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 104
+    "mudancas": 106
+   },
+   {
+    "pasta": "src/components/admin",
+    "mudancas": 89
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 87
-   },
-   {
-    "pasta": "src/components/admin",
-    "mudancas": 77
    },
    {
     "pasta": "src/components/navigation",
@@ -169,11 +169,15 @@
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 24
+    "mudancas": 26
    },
    {
     "pasta": "src/components/manager",
-    "mudancas": 22
+    "mudancas": 23
+   },
+   {
+    "pasta": "src/components/prediction",
+    "mudancas": 21
    },
    {
     "pasta": "docs/agentes/banco.md",
@@ -184,15 +188,11 @@
     "mudancas": 20
    },
    {
-    "pasta": "src/components/prediction",
-    "mudancas": 20
-   },
-   {
-    "pasta": "src/components/rbac",
+    "pasta": "src/components/campaigns",
     "mudancas": 17
    },
    {
-    "pasta": "src/pages/Shop.tsx",
+    "pasta": "src/components/rbac",
     "mudancas": 17
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1800,
-  "arquivos_codigo": 1347,
-  "linhas_codigo": 254443,
+  "arquivos_total": 1801,
+  "arquivos_codigo": 1348,
+  "linhas_codigo": 254672,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 285,
+  "testes": 286,
   "workflows": 7,
   "scripts": 32,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 484,
-   "linhas": 83076
+   "linhas": 83146
   },
   "src/constants": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25685
+   "linhas": 25745
   },
   "src/services": {
    "arquivos": 101,
@@ -436,11 +436,11 @@
   },
   "src/stories": {
    "arquivos": 30,
-   "linhas": 7209
+   "linhas": 7252
   },
   "src/test": {
-   "arquivos": 242,
-   "linhas": 33272
+   "arquivos": 243,
+   "linhas": 33328
   },
   "src/tests": {
    "arquivos": 21,
@@ -510,7 +510,7 @@
   },
   {
    "arquivo": "src/pages/Mentoria.tsx",
-   "linhas": 963
+   "linhas": 969
   },
   {
    "arquivo": "src/i18n/translations.ts",
@@ -530,7 +530,7 @@
   },
   {
    "arquivo": "src/pages/Pdi.tsx",
-   "linhas": 781
+   "linhas": 788
   },
   {
    "arquivo": "src/pages/ExecutiveMonthlyReport.tsx",
@@ -562,7 +562,7 @@
   },
   {
    "arquivo": "src/components/admin/DemographicAttributesManager.tsx",
-   "linhas": 591
+   "linhas": 579
   },
   {
    "arquivo": "src/pages/WagerQuestionAdminPage.tsx",

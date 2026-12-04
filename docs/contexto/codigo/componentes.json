@@ -134,7 +134,7 @@
     "AchievementGrid"
    ],
    "export_default": null,
-   "linhas": 228,
+   "linhas": 229,
    "dominio": "components/achievements",
    "hooks_locais": [],
    "tabelas": [],
@@ -238,7 +238,7 @@
     "AdminChangeHistory"
    ],
    "export_default": null,
-   "linhas": 372,
+   "linhas": 373,
    "dominio": "components/admin",
    "hooks_locais": [
     "useProfiles"
@@ -335,7 +335,7 @@
     "DemographicAttributesManager"
    ],
    "export_default": "DemographicAttributesManager",
-   "linhas": 591,
+   "linhas": 579,
    "dominio": "components/admin",
    "hooks_locais": [
     "useCreateDemographicAttribute",
@@ -355,7 +355,7 @@
     "DemographicValuesPanel"
    ],
    "export_default": "DemographicValuesPanel",
-   "linhas": 174,
+   "linhas": 177,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAllDemographicValues",
@@ -403,7 +403,7 @@
     "DepartmentsManager"
    ],
    "export_default": null,
-   "linhas": 189,
+   "linhas": 193,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAllTeamMembers",
@@ -427,7 +427,7 @@
     "DevelopmentPlanManager"
    ],
    "export_default": null,
-   "linhas": 170,
+   "linhas": 177,
    "dominio": "components/admin",
    "hooks_locais": [
     "useDeleteDevelopmentPlan",
@@ -467,7 +467,7 @@
     "ENPSDashboard"
    ],
    "export_default": null,
-   "linhas": 226,
+   "linhas": 223,
    "dominio": "components/admin",
    "hooks_locais": [
     "useDeleteENPSSurvey",
@@ -521,7 +521,7 @@
     "GoalsManager"
    ],
    "export_default": null,
-   "linhas": 417,
+   "linhas": 421,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAuth"
@@ -586,7 +586,7 @@
     "AdminMetricsCharts"
    ],
    "export_default": null,
-   "linhas": 102,
+   "linhas": 103,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -600,7 +600,7 @@
     "MetricsCharts"
    ],
    "export_default": null,
-   "linhas": 178,
+   "linhas": 179,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -698,7 +698,7 @@
     "PasswordResetApprovalPanel"
    ],
    "export_default": null,
-   "linhas": 410,
+   "linhas": 411,
    "dominio": "components/admin",
    "hooks_locais": [
     "usePasswordResetRealtime"
@@ -923,7 +923,7 @@
     "TopOffenders"
    ],
    "export_default": null,
-   "linhas": 99,
+   "linhas": 100,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -999,7 +999,7 @@
     "UsersManager"
    ],
    "export_default": null,
-   "linhas": 274,
+   "linhas": 288,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAllTeamMembers",
@@ -1062,7 +1062,7 @@
     "AnalyticsBottomSection"
    ],
    "export_default": null,
-   "linhas": 83,
+   "linhas": 84,
    "dominio": "components/analytics",
    "hooks_locais": [],
    "tabelas": [],
@@ -1250,7 +1250,7 @@
     "AuctionAdminTable"
    ],
    "export_default": null,
-   "linhas": 156,
+   "linhas": 162,
    "dominio": "components/auction",
    "hooks_locais": [
     "useCancelAuction",
@@ -1343,7 +1343,7 @@
     "AuditTable"
    ],
    "export_default": null,
-   "linhas": 208,
+   "linhas": 211,
    "dominio": "components/audit",
    "hooks_locais": [],
    "tabelas": [],
@@ -1911,7 +1911,7 @@
     "CampaignImportDialogProps"
    ],
    "export_default": null,
-   "linhas": 403,
+   "linhas": 404,
    "dominio": "components/campaigns",
    "hooks_locais": [],
    "tabelas": [],
@@ -2274,7 +2274,7 @@
     "ClimateSurveyQuestions"
    ],
    "export_default": null,
-   "linhas": 196,
+   "linhas": 202,
    "dominio": "components/climate",
    "hooks_locais": [],
    "tabelas": [],
@@ -2339,7 +2339,7 @@
     "CommandPalette"
    ],
    "export_default": null,
-   "linhas": 302,
+   "linhas": 305,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -3618,7 +3618,7 @@
     "QuestsList"
    ],
    "export_default": null,
-   "linhas": 130,
+   "linhas": 132,
    "dominio": "components/manager",
    "hooks_locais": [
     "useAuth"
@@ -4492,7 +4492,7 @@
     "GoalBetSearchInputProps"
    ],
    "export_default": null,
-   "linhas": 65,
+   "linhas": 66,
    "dominio": "components/prediction",
    "hooks_locais": [],
    "tabelas": [],
@@ -4945,7 +4945,7 @@
     "AIQuestionGenerator"
    ],
    "export_default": "AIQuestionGenerator",
-   "linhas": 282,
+   "linhas": 283,
    "dominio": "components/quiz",
    "hooks_locais": [
     "useCreateQuizQuestion",
@@ -5064,7 +5064,7 @@
     "QuizCategoryStats"
    ],
    "export_default": "QuizCategoryStats",
-   "linhas": 218,
+   "linhas": 219,
    "dominio": "components/quiz",
    "hooks_locais": [
     "useCategoryStats"
@@ -5295,7 +5295,7 @@
     "SearchResultsList"
    ],
    "export_default": null,
-   "linhas": 206,
+   "linhas": 208,
    "dominio": "components/search",
    "hooks_locais": [],
    "tabelas": [],
@@ -5367,7 +5367,7 @@
     "DevicesPanel"
    ],
    "export_default": null,
-   "linhas": 198,
+   "linhas": 190,
    "dominio": "components/security",
    "hooks_locais": [
     "useDeviceDetection"
@@ -5383,7 +5383,7 @@
     "LoginAttemptsPanel"
    ],
    "export_default": null,
-   "linhas": 150,
+   "linhas": 149,
    "dominio": "components/security",
    "hooks_locais": [],
    "tabelas": [
@@ -5708,7 +5708,7 @@
     "PurchaseHistory"
    ],
    "export_default": null,
-   "linhas": 178,
+   "linhas": 183,
    "dominio": "components/shop",
    "hooks_locais": [
     "useUserPurchases"
@@ -5929,7 +5929,7 @@
     "PositionsList"
    ],
    "export_default": null,
-   "linhas": 67,
+   "linhas": 70,
    "dominio": "components/succession",
    "hooks_locais": [],
    "tabelas": [],
@@ -6460,7 +6460,7 @@
     "MiniDailyChallenges"
    ],
    "export_default": null,
-   "linhas": 396,
+   "linhas": 399,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -6568,12 +6568,12 @@
     "EmptyStateCard"
    ],
    "export_default": null,
-   "linhas": 129,
+   "linhas": 143,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 16,
+   "usado_por": 58,
    "orfao": false
   },
   {
@@ -7416,7 +7416,7 @@
     "DepartmentWarConfigDialogProps"
    ],
    "export_default": null,
-   "linhas": 485,
+   "linhas": 489,
    "dominio": "components/war",
    "hooks_locais": [
     "useCreateDepartmentWar",
@@ -7783,7 +7783,7 @@
     "ApiKeysAdmin"
    ],
    "export_default": "ApiKeysAdmin",
-   "linhas": 232,
+   "linhas": 236,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -8029,7 +8029,7 @@
     "CampaignTeamRanking"
    ],
    "export_default": "CampaignTeamRanking",
-   "linhas": 389,
+   "linhas": 390,
    "dominio": "pages",
    "hooks_locais": [
     "useCampaignTeams",
@@ -8084,7 +8084,7 @@
     "CertificateVerify"
    ],
    "export_default": "CertificateVerify",
-   "linhas": 179,
+   "linhas": 183,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -8310,7 +8310,7 @@
     "EngagementReports"
    ],
    "export_default": "EngagementReports",
-   "linhas": 283,
+   "linhas": 287,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8347,7 +8347,7 @@
     "ExecutiveDashboard"
    ],
    "export_default": "ExecutiveDashboard",
-   "linhas": 176,
+   "linhas": 174,
    "dominio": "pages",
    "hooks_locais": [
     "useDepartmentMetrics",
@@ -8435,7 +8435,7 @@
     "IncidentMetrics"
    ],
    "export_default": "IncidentMetrics",
-   "linhas": 493,
+   "linhas": 499,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -8488,7 +8488,7 @@
     "LearningTrails"
    ],
    "export_default": "LearningTrails",
-   "linhas": 278,
+   "linhas": 279,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8532,7 +8532,7 @@
     "LuckyWheelAdmin"
    ],
    "export_default": "LuckyWheelAdmin",
-   "linhas": 414,
+   "linhas": 418,
    "dominio": "pages",
    "hooks_locais": [
     "useCreateLuckyWheelPrize",
@@ -8595,7 +8595,7 @@
     "MemoryDeckAdminPage"
    ],
    "export_default": "MemoryDeckAdminPage",
-   "linhas": 303,
+   "linhas": 309,
    "dominio": "pages",
    "hooks_locais": [
     "useAdminMemoryDecks",
@@ -8636,7 +8636,7 @@
     "Mentoria"
    ],
    "export_default": "Mentoria",
-   "linhas": 963,
+   "linhas": 969,
    "dominio": "pages",
    "hooks_locais": [
     "useAllMentorshipMissions",
@@ -8723,7 +8723,7 @@
     "Pdi"
    ],
    "export_default": "Pdi",
-   "linhas": 781,
+   "linhas": 788,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8803,7 +8803,7 @@
     "PredictionAdminPage"
    ],
    "export_default": "PredictionAdminPage",
-   "linhas": 177,
+   "linhas": 190,
    "dominio": "pages",
    "hooks_locais": [
     "usePredictionAdminEvents",
@@ -8884,7 +8884,7 @@
     "QuizAdmin"
    ],
    "export_default": "QuizAdmin",
-   "linhas": 174,
+   "linhas": 175,
    "dominio": "pages",
    "hooks_locais": [
     "useCreateQuizQuestion",
@@ -9132,7 +9132,7 @@
     "SequenceProcedureAdminPage"
    ],
    "export_default": "SequenceProcedureAdminPage",
-   "linhas": 430,
+   "linhas": 434,
    "dominio": "pages",
    "hooks_locais": [
     "useAdminSequenceProcedure",
@@ -9190,7 +9190,7 @@
     "SocialFeedPage"
    ],
    "export_default": "SocialFeedPage",
-   "linhas": 452,
+   "linhas": 453,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

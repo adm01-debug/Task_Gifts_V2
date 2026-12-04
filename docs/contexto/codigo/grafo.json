@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1064,
- "arestas": 4752,
+ "arestas": 4794,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -59,6 +59,10 @@
   {
    "arquivo": "src/components/navigation/index.ts",
    "importado_por": 64
+  },
+  {
+   "arquivo": "src/components/ui/empty-state.tsx",
+   "importado_por": 59
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
@@ -159,10 +163,6 @@
   {
    "arquivo": "src/lib/routes.ts",
    "importado_por": 20
-  },
-  {
-   "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 19
   }
  ],
  "ciclos": {

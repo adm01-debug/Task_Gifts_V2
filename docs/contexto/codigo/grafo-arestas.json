@@ -217,6 +217,7 @@
   ],
   "src/components/CommandPalette.tsx": [
    "src/components/ui/command.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useFuseSearch.ts",
    "src/hooks/useTheme.tsx",
@@ -767,6 +768,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/popover.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/select.tsx",
@@ -826,6 +828,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
@@ -839,6 +842,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/table.tsx",
@@ -853,6 +857,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/collapsible.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useAdminUsers.ts",
    "src/hooks/useDepartments.ts",
@@ -869,6 +874,7 @@
    "src/components/ui/collapsible.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/dropdown-menu.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/useDevelopmentPlans.ts",
@@ -883,6 +889,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useDepartments.ts",
@@ -914,6 +921,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
@@ -998,6 +1006,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/table.tsx",
@@ -1085,6 +1094,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/checkbox.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
@@ -1125,10 +1135,12 @@
    "src/hooks/useENPS.ts"
   ],
   "src/components/admin/metrics/AdminMetricsCharts.tsx": [
-   "src/components/ui/card.tsx"
+   "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx"
   ],
   "src/components/admin/metrics/MetricsCharts.tsx": [
-   "src/components/ui/card.tsx"
+   "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx"
   ],
   "src/components/admin/ninebox/BoxDetailView.tsx": [
    "src/components/ui/avatar.tsx",
@@ -1202,6 +1214,7 @@
   "src/components/admin/telemetry/TelemetryTable.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/skeleton.tsx",
    "src/pages/AdminTelemetria.tsx"
   ],
@@ -1241,6 +1254,7 @@
   "src/components/analytics/AnalyticsBottomSection.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/analytics/AnalyticsChartTabs.tsx": [
@@ -1277,6 +1291,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/hooks/useAuctions.ts",
    "src/lib/auctionAdmin.ts",
    "src/services/auctionService.ts"
@@ -1325,6 +1340,7 @@
   "src/components/audit/AuditTable.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/pagination.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/skeleton.tsx",
@@ -1566,6 +1582,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/sonner.tsx",
@@ -1726,6 +1743,7 @@
   "src/components/climate/ClimateSurveyQuestions.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
@@ -2195,6 +2213,7 @@
    "src/components/manager/QuestStatsModal.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/sonner.tsx",
    "src/hooks/useAuth.tsx",
    "src/services/questsService.ts"
@@ -2485,6 +2504,7 @@
   ],
   "src/components/prediction/GoalBetSearchInput.tsx": [
    "src/components/ui/button.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/lib/utils.ts"
   ],
@@ -2655,6 +2675,7 @@
   "src/components/quiz/AIQuestionGenerator.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/slider.tsx",
@@ -2713,6 +2734,7 @@
   ],
   "src/components/quiz/QuizCategoryStats.tsx": [
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useQuizStats.ts",
    "src/lib/format.ts"
@@ -2812,6 +2834,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/close-button.tsx",
    "src/components/ui/command.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/hooks/useFuseSearch.ts",
    "src/lib/utils.ts"
   ],
@@ -2838,12 +2861,14 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useDeviceDetection.ts"
   ],
   "src/components/security/LoginAttemptsPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/table.tsx",
@@ -3065,6 +3090,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useShop.ts",
@@ -3132,6 +3158,7 @@
   "src/components/succession/PositionsList.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/services/successionService.ts"
   ],
@@ -3258,6 +3285,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/progress.tsx",
    "src/lib/utils.ts"
   ],
@@ -3501,6 +3529,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/checkbox.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/scroll-area.tsx",
@@ -4449,6 +4478,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/table.tsx",
@@ -4642,6 +4672,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/table.tsx",
@@ -4680,6 +4711,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/services/certificationsService.ts",
    "src/services/loggingService.ts"
@@ -4857,6 +4889,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/tabs.tsx",
@@ -4882,6 +4915,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
@@ -4955,6 +4989,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
@@ -5043,6 +5078,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/progress.tsx",
@@ -5108,6 +5144,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/skeleton.tsx",
@@ -5198,6 +5235,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
@@ -5260,6 +5298,7 @@
    "src/components/navigation/index.ts",
    "src/components/prediction/index.ts",
    "src/components/ui/button.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/usePredictionMarkets.ts",
@@ -5360,6 +5399,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
@@ -5549,6 +5589,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
@@ -6256,7 +6297,8 @@
   ],
   "src/stories/feedback/EmptyAndErrorStates.stories.tsx": [
    "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx"
+   "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx"
   ],
   "src/stories/feedback/LoadingStates.stories.tsx": [
    "src/components/ui/card.tsx",

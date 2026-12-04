@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 285,
+ "total": 286,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 276
+  "unit": 277
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 264
+   "arquivos": 265
   },
   {
    "padrao": "outro",
@@ -822,6 +822,15 @@
     "src/lib/edgeErrors.ts"
    ],
    "casos": 16
+  },
+  {
+   "arquivo": "src/test/emptyStateUnico.test.tsx",
+   "tipo": "unit",
+   "linhas": 56,
+   "testa": [
+    "src/components/ui/empty-state.tsx"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/test/engagementDiagnostics.simulation.test.ts",
@@ -2723,6 +2732,7 @@
   "src/components/ui/calendar.tsx": 1,
   "src/components/ui/chart.tsx": 1,
   "src/components/ui/dialog.tsx": 1,
+  "src/components/ui/empty-state.tsx": 1,
   "src/components/ui/icon-button.tsx": 1,
   "src/components/ui/resizable.tsx": 1,
   "src/components/ui/responsive-dialog.tsx": 1,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f3cc3fa035d1f186eb8eae4254783f0875432cfe",
+  "sha": "602d415d783ea497824e0b61d669b4e3fb4fbeca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 19:50 UTC",
-  "files_total": 1811,
-  "code_files": 1693,
-  "code_lines": 301357
+  "generated_at": "2026-12-04 20:59 UTC",
+  "files_total": 1812,
+  "code_files": 1694,
+  "code_lines": 301586
  },
  "version": "1.3.2",
- "facts_hash": "e39455bf71847a5e",
+ "facts_hash": "0f911f17623894bd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,7 +202,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 668,
+   ".tsx": 669,
    ".ts": 650,
    ".sql": 340,
    ".mjs": 26,
@@ -48834,7 +48834,7 @@
      "rotate_external_api_secret",
      "set_external_api_key_active"
     ],
-    "deps_count": 64
+    "deps_count": 65
    },
    {
     "path": "",
@@ -48914,7 +48914,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -48953,7 +48953,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -49164,7 +49164,7 @@
      "revert_campaign_team_split",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 35
+    "deps_count": 36
    },
    {
     "path": "",
@@ -49242,7 +49242,7 @@
     "rpc_transitive": [
      "verify_certificate"
     ],
-    "deps_count": 14
+    "deps_count": 15
    },
    {
     "path": "",
@@ -49340,7 +49340,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 88
+    "deps_count": 89
    },
    {
     "path": "",
@@ -49481,7 +49481,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 81
+    "deps_count": 82
    },
    {
     "path": "",
@@ -49507,7 +49507,7 @@
      "settle_department_war",
      "sync_department_war_headcount"
     ],
-    "deps_count": 81
+    "deps_count": 82
    },
    {
     "path": "",
@@ -49547,7 +49547,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 70
+    "deps_count": 71
    },
    {
     "path": "",
@@ -49573,7 +49573,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 65
+    "deps_count": 66
    },
    {
     "path": "",
@@ -49649,7 +49649,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 21
+    "deps_count": 22
    },
    {
     "path": "",
@@ -49815,7 +49815,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 87
+    "deps_count": 88
    },
    {
     "path": "",
@@ -49909,7 +49909,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 137
+    "deps_count": 138
    },
    {
     "path": "",
@@ -49931,7 +49931,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 70
+    "deps_count": 71
    },
    {
     "path": "",
@@ -50073,7 +50073,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 80
+    "deps_count": 81
    },
    {
     "path": "",
@@ -50170,7 +50170,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 115
+    "deps_count": 116
    },
    {
     "path": "",
@@ -50213,7 +50213,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 124
+    "deps_count": 125
    },
    {
     "path": "",
@@ -50336,7 +50336,7 @@
      "quiz_fifty_fifty",
      "verify_certificate"
     ],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -50356,7 +50356,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -50456,7 +50456,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "",
@@ -50540,7 +50540,7 @@
      "revoke_push_device",
      "user_has_passkeys"
     ],
-    "deps_count": 60
+    "deps_count": 61
    },
    {
     "path": "",
@@ -50612,7 +50612,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 78
+    "deps_count": 79
    },
    {
     "path": "",
@@ -50880,7 +50880,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 87
+    "deps_count": 88
    },
    {
     "path": "/eventos/:eventId",
@@ -55701,7 +55701,7 @@
   {
    "module": "src/components",
    "files": 484,
-   "lines": 83076,
+   "lines": 83146,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56303,7 +56303,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25685,
+   "lines": 25745,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56786,7 +56786,7 @@
   {
    "module": "src/stories",
    "files": 30,
-   "lines": 7209,
+   "lines": 7252,
    "tables": [],
    "exports": [
     "Accessibility.stories.tsx: SkipLinksDemo, AccessibilitySettingsDemo, KeyboardNavigation, ColorContrast, ReducedMotion, meta",
@@ -56868,8 +56868,8 @@
   },
   {
    "module": "src/test",
-   "files": 242,
-   "lines": 33272,
+   "files": 243,
+   "lines": 33328,
    "tables": [
     "kudos",
     "profiles"
@@ -56983,6 +56983,7 @@
     "src/test/dialogRolagem.test.tsx",
     "src/test/edgeAvailability.test.ts",
     "src/test/edgeErrors.simulation.test.ts",
+    "src/test/emptyStateUnico.test.tsx",
     "src/test/engagementDiagnostics.simulation.test.ts",
     "src/test/engagementInsights.simulation.test.ts",
     "src/test/eventoSazonalRedirect.test.tsx",
@@ -56990,8 +56991,7 @@
     "src/test/external-db-bridge.test.ts",
     "src/test/feedback360Flow.test.tsx",
     "src/test/filtrosNaUrl.test.tsx",
-    "src/test/fonteUnicaRotulos.test.ts",
-    "src/test/formatacaoPtBr.test.tsx"
+    "src/test/fonteUnicaRotulos.test.ts"
    ]
   },
   {
@@ -92765,6 +92765,22 @@
    {
     "file": "src/test/edgeErrors.simulation.test.ts",
     "name": "não marca functionMissing em 404 devolvido pelo handler"
+   },
+   {
+    "file": "src/test/emptyStateUnico.test.tsx",
+    "name": "EmptyState unico"
+   },
+   {
+    "file": "src/test/emptyStateUnico.test.tsx",
+    "name": "nenhum componente escreve vazio de lista fora do ui/empty-state"
+   },
+   {
+    "file": "src/test/emptyStateUnico.test.tsx",
+    "name": "variante de busca nao encontrada oferece proximo passo"
+   },
+   {
+    "file": "src/test/emptyStateUnico.test.tsx",
+    "name": "variante de erro usa alerta e acao com destino vira link"
    },
    {
     "file": "src/test/engagementDiagnostics.simulation.test.ts",
@@ -135232,7 +135248,7 @@
   },
   "src/components/CommandPalette.tsx": {
    "path": "src/components/CommandPalette.tsx",
-   "lines": 302,
+   "lines": 305,
    "exports": [
     "function CommandPalette"
    ],
@@ -136514,7 +136530,7 @@
   },
   "src/components/achievements/AchievementGrid.tsx": {
    "path": "src/components/achievements/AchievementGrid.tsx",
-   "lines": 228,
+   "lines": 229,
    "exports": [
     "function AchievementGrid"
    ],
@@ -136544,7 +136560,7 @@
   },
   "src/components/admin/AdminChangeHistory.tsx": {
    "path": "src/components/admin/AdminChangeHistory.tsx",
-   "lines": 372,
+   "lines": 373,
    "exports": [
     "function AdminChangeHistory"
    ],
@@ -136651,7 +136667,7 @@
   },
   "src/components/admin/DemographicAttributesManager.tsx": {
    "path": "src/components/admin/DemographicAttributesManager.tsx",
-   "lines": 591,
+   "lines": 579,
    "exports": [
     "function DemographicAttributesManager"
    ],
@@ -136676,7 +136692,7 @@
   },
   "src/components/admin/DemographicValuesPanel.tsx": {
    "path": "src/components/admin/DemographicValuesPanel.tsx",
-   "lines": 174,
+   "lines": 177,
    "exports": [
     "function DemographicValuesPanel"
    ],
@@ -136686,7 +136702,7 @@
   },
   "src/components/admin/DepartmentsManager.tsx": {
    "path": "src/components/admin/DepartmentsManager.tsx",
-   "lines": 189,
+   "lines": 193,
    "exports": [
     "function DepartmentsManager"
    ],
@@ -136701,7 +136717,7 @@
   },
   "src/components/admin/DevelopmentPlanManager.tsx": {
    "path": "src/components/admin/DevelopmentPlanManager.tsx",
-   "lines": 170,
+   "lines": 177,
    "exports": [
     "function DevelopmentPlanManager"
    ],
@@ -136720,7 +136736,7 @@
   },
   "src/components/admin/ENPSDashboard.tsx": {
    "path": "src/components/admin/ENPSDashboard.tsx",
-   "lines": 226,
+   "lines": 223,
    "exports": [
     "function ENPSDashboard"
    ],
@@ -136787,7 +136803,7 @@
   },
   "src/components/admin/GoalsManager.tsx": {
    "path": "src/components/admin/GoalsManager.tsx",
-   "lines": 417,
+   "lines": 421,
    "exports": [
     "function GoalsManager"
    ],
@@ -136920,7 +136936,7 @@
   },
   "src/components/admin/PasswordResetApprovalPanel.tsx": {
    "path": "src/components/admin/PasswordResetApprovalPanel.tsx",
-   "lines": 410,
+   "lines": 411,
    "exports": [
     "function PasswordResetApprovalPanel"
    ],
@@ -137052,7 +137068,7 @@
   },
   "src/components/admin/UsersManager.tsx": {
    "path": "src/components/admin/UsersManager.tsx",
-   "lines": 274,
+   "lines": 288,
    "exports": [
     "function UsersManager"
    ],
@@ -137117,14 +137133,14 @@
   },
   "src/components/admin/metrics/AdminMetricsCharts.tsx": {
    "path": "src/components/admin/metrics/AdminMetricsCharts.tsx",
-   "lines": 102,
+   "lines": 103,
    "exports": [
     "function AdminMetricsCharts"
    ]
   },
   "src/components/admin/metrics/MetricsCharts.tsx": {
    "path": "src/components/admin/metrics/MetricsCharts.tsx",
-   "lines": 178,
+   "lines": 179,
    "exports": [
     "function MetricsCharts"
    ]
@@ -137228,7 +137244,7 @@
   },
   "src/components/admin/telemetry/TelemetryTable.tsx": {
    "path": "src/components/admin/telemetry/TelemetryTable.tsx",
-   "lines": 99,
+   "lines": 100,
    "exports": [
     "function TelemetryTable",
     "function TopOffenders"
@@ -137289,7 +137305,7 @@
   },
   "src/components/analytics/AnalyticsBottomSection.tsx": {
    "path": "src/components/analytics/AnalyticsBottomSection.tsx",
-   "lines": 83,
+   "lines": 84,
    "exports": [
     "function AnalyticsBottomSection"
    ]
@@ -137368,7 +137384,7 @@
   },
   "src/components/auction/AuctionAdminTable.tsx": {
    "path": "src/components/auction/AuctionAdminTable.tsx",
-   "lines": 156,
+   "lines": 162,
    "exports": [
     "function AuctionAdminTable"
    ],
@@ -137457,7 +137473,7 @@
   },
   "src/components/audit/AuditTable.tsx": {
    "path": "src/components/audit/AuditTable.tsx",
-   "lines": 208,
+   "lines": 211,
    "exports": [
     "function AuditPagination",
     "function AuditTable"
@@ -137878,7 +137894,7 @@
   },
   "src/components/campaigns/CampaignImportDialog.tsx": {
    "path": "src/components/campaigns/CampaignImportDialog.tsx",
-   "lines": 403,
+   "lines": 404,
    "exports": [
     "interface CampaignImportDialogProps",
     "function CampaignImportDialog"
@@ -138373,7 +138389,7 @@
   },
   "src/components/climate/ClimateSurveyQuestions.tsx": {
    "path": "src/components/climate/ClimateSurveyQuestions.tsx",
-   "lines": 196,
+   "lines": 202,
    "exports": [
     "function ClimateSurveyQuestions"
    ],
@@ -139554,7 +139570,7 @@
   },
   "src/components/manager/QuestsList.tsx": {
    "path": "src/components/manager/QuestsList.tsx",
-   "lines": 130,
+   "lines": 132,
    "exports": [
     "function QuestsList"
    ],
@@ -140232,7 +140248,7 @@
   },
   "src/components/prediction/GoalBetSearchInput.tsx": {
    "path": "src/components/prediction/GoalBetSearchInput.tsx",
-   "lines": 65,
+   "lines": 66,
    "exports": [
     "interface GoalBetSearchInputProps",
     "function GoalBetSearchInput"
@@ -140497,7 +140513,7 @@
   },
   "src/components/quiz/AIQuestionGenerator.tsx": {
    "path": "src/components/quiz/AIQuestionGenerator.tsx",
-   "lines": 282,
+   "lines": 283,
    "exports": [
     "function AIQuestionGenerator"
    ],
@@ -140590,7 +140606,7 @@
   },
   "src/components/quiz/QuizCategoryStats.tsx": {
    "path": "src/components/quiz/QuizCategoryStats.tsx",
-   "lines": 218,
+   "lines": 219,
    "exports": [
     "function QuizCategoryStats"
    ]
@@ -140782,7 +140798,7 @@
   },
   "src/components/search/SearchResultsList.tsx": {
    "path": "src/components/search/SearchResultsList.tsx",
-   "lines": 206,
+   "lines": 208,
    "exports": [
     "function SearchResultsList"
    ],
@@ -140870,7 +140886,7 @@
   },
   "src/components/security/DevicesPanel.tsx": {
    "path": "src/components/security/DevicesPanel.tsx",
-   "lines": 198,
+   "lines": 190,
    "exports": [
     "const DevicesPanel"
    ],
@@ -140893,7 +140909,7 @@
   },
   "src/components/security/LoginAttemptsPanel.tsx": {
    "path": "src/components/security/LoginAttemptsPanel.tsx",
-   "lines": 150,
+   "lines": 149,
    "exports": [
     "function LoginAttemptsPanel"
    ],
@@ -141193,7 +141209,7 @@
   },
   "src/components/shop/PurchaseHistory.tsx": {
    "path": "src/components/shop/PurchaseHistory.tsx",
-   "lines": 178,
+   "lines": 183,
    "exports": [
     "function PurchaseHistory"
    ],
@@ -141508,7 +141524,7 @@
   },
   "src/components/succession/PositionsList.tsx": {
    "path": "src/components/succession/PositionsList.tsx",
-   "lines": 67,
+   "lines": 70,
    "exports": [
     "function PositionsList"
    ]
@@ -141885,7 +141901,7 @@
   },
   "src/components/ui/daily-challenges.tsx": {
    "path": "src/components/ui/daily-challenges.tsx",
-   "lines": 396,
+   "lines": 399,
    "exports": [
     "function DailyChallengesWidget",
     "function MiniDailyChallenges"
@@ -141927,7 +141943,7 @@
   },
   "src/components/ui/empty-state.tsx": {
    "path": "src/components/ui/empty-state.tsx",
-   "lines": 129,
+   "lines": 143,
    "exports": [
     "const EmptyState",
     "function EmptyStateCard"
@@ -142579,7 +142595,7 @@
   },
   "src/components/war/DepartmentWarConfigDialog.tsx": {
    "path": "src/components/war/DepartmentWarConfigDialog.tsx",
-   "lines": 485,
+   "lines": 489,
    "exports": [
     "interface DepartmentWarConfigDialogProps",
     "function DepartmentWarConfigDialog"
@@ -151578,7 +151594,7 @@
   },
   "src/pages/ApiKeysAdmin.tsx": {
    "path": "src/pages/ApiKeysAdmin.tsx",
-   "lines": 232,
+   "lines": 236,
    "exports": [
     "function ApiKeysAdmin"
    ],
@@ -151900,7 +151916,7 @@
   },
   "src/pages/CampaignTeamRanking.tsx": {
    "path": "src/pages/CampaignTeamRanking.tsx",
-   "lines": 389,
+   "lines": 390,
    "exports": [
     "function CampaignTeamRanking"
    ]
@@ -151936,7 +151952,7 @@
   },
   "src/pages/CertificateVerify.tsx": {
    "path": "src/pages/CertificateVerify.tsx",
-   "lines": 179,
+   "lines": 183,
    "exports": [
     "function CertificateVerify"
    ],
@@ -152238,7 +152254,7 @@
   },
   "src/pages/EngagementReports.tsx": {
    "path": "src/pages/EngagementReports.tsx",
-   "lines": 283,
+   "lines": 287,
    "exports": [
     "function EngagementReports"
    ],
@@ -152347,7 +152363,7 @@
   },
   "src/pages/ExecutiveDashboard.tsx": {
    "path": "src/pages/ExecutiveDashboard.tsx",
-   "lines": 176,
+   "lines": 174,
    "exports": [
     "default ExecutiveDashboard"
    ],
@@ -152519,7 +152535,7 @@
   },
   "src/pages/IncidentMetrics.tsx": {
    "path": "src/pages/IncidentMetrics.tsx",
-   "lines": 493,
+   "lines": 499,
    "exports": [
     "function IncidentMetrics"
    ],
@@ -152579,7 +152595,7 @@
   },
   "src/pages/LearningTrails.tsx": {
    "path": "src/pages/LearningTrails.tsx",
-   "lines": 278,
+   "lines": 279,
    "exports": [
     "function LearningTrails"
    ],
@@ -152632,7 +152648,7 @@
   },
   "src/pages/LuckyWheelAdmin.tsx": {
    "path": "src/pages/LuckyWheelAdmin.tsx",
-   "lines": 414,
+   "lines": 418,
    "exports": [
     "function LuckyWheelAdmin"
    ],
@@ -152701,7 +152717,7 @@
   },
   "src/pages/MemoryDeckAdminPage.tsx": {
    "path": "src/pages/MemoryDeckAdminPage.tsx",
-   "lines": 303,
+   "lines": 309,
    "exports": [
     "function MemoryDeckAdminPage"
    ],
@@ -152737,7 +152753,7 @@
   },
   "src/pages/Mentoria.tsx": {
    "path": "src/pages/Mentoria.tsx",
-   "lines": 963,
+   "lines": 969,
    "exports": [
     "function Mentoria"
    ],
@@ -152882,7 +152898,7 @@
   },
   "src/pages/Pdi.tsx": {
    "path": "src/pages/Pdi.tsx",
-   "lines": 781,
+   "lines": 788,
    "exports": [
     "function Pdi"
    ],
@@ -153109,7 +153125,7 @@
   },
   "src/pages/PredictionAdminPage.tsx": {
    "path": "src/pages/PredictionAdminPage.tsx",
-   "lines": 177,
+   "lines": 190,
    "exports": [
     "function PredictionAdminPage"
    ]
@@ -153211,7 +153227,7 @@
   },
   "src/pages/QuizAdmin.tsx": {
    "path": "src/pages/QuizAdmin.tsx",
-   "lines": 174,
+   "lines": 175,
    "exports": [
     "function QuizAdmin"
    ],
@@ -153513,7 +153529,7 @@
   },
   "src/pages/SequenceProcedureAdminPage.tsx": {
    "path": "src/pages/SequenceProcedureAdminPage.tsx",
-   "lines": 430,
+   "lines": 434,
    "exports": [
     "function SequenceProcedureAdminPage"
    ],
@@ -153568,7 +153584,7 @@
   },
   "src/pages/SocialFeed.tsx": {
    "path": "src/pages/SocialFeed.tsx",
-   "lines": 452,
+   "lines": 453,
    "exports": [
     "function SocialFeedPage"
    ],
@@ -161984,7 +162000,7 @@
   },
   "src/stories/feedback/EmptyAndErrorStates.stories.tsx": {
    "path": "src/stories/feedback/EmptyAndErrorStates.stories.tsx",
-   "lines": 234,
+   "lines": 277,
    "exports": [
     "const EmptyGeneric",
     "const EmptySearch",
@@ -161996,6 +162012,7 @@
     "const ErrorNotFound",
     "const WarningState",
     "const EmptyWithIllustration",
+    "const EmptyStateVariantes",
     "default meta"
    ]
   },
@@ -163866,6 +163883,20 @@
     "404 do gateway x 404 de negócio",
     "marca functionMissing só quando o gateway diz que a função não existe",
     "não marca functionMissing em 404 devolvido pelo handler"
+   ]
+  },
+  "src/test/emptyStateUnico.test.tsx": {
+   "path": "src/test/emptyStateUnico.test.tsx",
+   "lines": 56,
+   "is_test": true,
+   "errors": [
+    ")).toBeInTheDocument();\n    expect(screen.getByRole("
+   ],
+   "tests": [
+    "EmptyState unico",
+    "nenhum componente escreve vazio de lista fora do ui/empty-state",
+    "variante de busca nao encontrada oferece proximo passo",
+    "variante de erro usa alerta e acao com destino vira link"
    ]
   },
   "src/test/engagementDiagnostics.simulation.test.ts": {
@@ -172959,10 +172990,68 @@
   }
  },
  "git": {
-  "sha": "f3cc3fa035d1f186eb8eae4254783f0875432cfe",
+  "sha": "602d415d783ea497824e0b61d669b4e3fb4fbeca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "602d415",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat: um unico vazio no app (etapa 83) (#400)",
+    "files": [
+     "src/components/CommandPalette.tsx",
+     "src/components/achievements/AchievementGrid.tsx",
+     "src/components/admin/AdminChangeHistory.tsx",
+     "src/components/admin/DemographicAttributesManager.tsx",
+     "src/components/admin/DemographicValuesPanel.tsx",
+     "src/components/admin/DepartmentsManager.tsx",
+     "src/components/admin/DevelopmentPlanManager.tsx",
+     "src/components/admin/ENPSDashboard.tsx",
+     "src/components/admin/GoalsManager.tsx",
+     "src/components/admin/PasswordResetApprovalPanel.tsx",
+     "src/components/admin/UsersManager.tsx",
+     "src/components/admin/metrics/AdminMetricsCharts.tsx",
+     "src/components/admin/metrics/MetricsCharts.tsx",
+     "src/components/admin/telemetry/TelemetryTable.tsx",
+     "src/components/analytics/AnalyticsBottomSection.tsx",
+     "src/components/auction/AuctionAdminTable.tsx",
+     "src/components/audit/AuditTable.tsx",
+     "src/components/campaigns/CampaignImportDialog.tsx",
+     "src/components/climate/ClimateSurveyQuestions.tsx",
+     "src/components/manager/QuestsList.tsx",
+     "src/components/prediction/GoalBetSearchInput.tsx",
+     "src/components/quiz/AIQuestionGenerator.tsx",
+     "src/components/quiz/QuizCategoryStats.tsx",
+     "src/components/search/SearchResultsList.tsx",
+     "src/components/security/DevicesPanel.tsx",
+     "src/components/security/LoginAttemptsPanel.tsx",
+     "src/components/shop/PurchaseHistory.tsx",
+     "src/components/succession/PositionsList.tsx",
+     "src/components/ui/daily-challenges.tsx",
+     "src/components/ui/empty-state.tsx",
+     "src/components/war/DepartmentWarConfigDialog.tsx",
+     "src/pages/ApiKeysAdmin.tsx",
+     "src/pages/CampaignTeamRanking.tsx",
+     "src/pages/CertificateVerify.tsx",
+     "src/pages/EngagementReports.tsx",
+     "src/pages/ExecutiveDashboard.tsx",
+     "src/pages/IncidentMetrics.tsx",
+     "src/pages/LearningTrails.tsx",
+     "src/pages/LuckyWheelAdmin.tsx",
+     "src/pages/MemoryDeckAdminPage.tsx",
+     "src/pages/Mentoria.tsx",
+     "src/pages/Pdi.tsx",
+     "src/pages/PredictionAdminPage.tsx",
+     "src/pages/QuizAdmin.tsx",
+     "src/pages/SequenceProcedureAdminPage.tsx",
+     "src/pages/SocialFeed.tsx",
+     "src/stories/feedback/EmptyAndErrorStates.stories.tsx",
+     "src/test/auditLogsPaginacaoUrl.test.tsx",
+     "src/test/demographicValuesPanel.test.tsx",
+     "src/test/emptyStateUnico.test.tsx"
+    ]
+   },
    {
     "sha": "f3cc3fa",
     "date": "2026-12-04",
@@ -173562,15 +173651,6 @@
     "files": [
      "src/App.tsx"
     ]
-   },
-   {
-    "sha": "caeb8e5",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(navegacao): transicao de pagina respeita Voltar/Avancar e reduzir movimento (etapa 50) (#367)",
-    "files": [
-     "src/test/transicaoDirecional.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -173587,6 +173667,10 @@
     5
    ],
    [
+    "src/components/campaigns/CampaignImportDialog.tsx",
+    4
+   ],
+   [
     "src/components/navigation/PageShell.tsx",
     4
    ],
@@ -173601,6 +173685,26 @@
    [
     "src/components/rbac/ProtectedRoute.tsx",
     4
+   ],
+   [
+    "src/components/admin/DemographicAttributesManager.tsx",
+    3
+   ],
+   [
+    "src/components/admin/DevelopmentPlanManager.tsx",
+    3
+   ],
+   [
+    "src/components/manager/QuestsList.tsx",
+    3
+   ],
+   [
+    "src/pages/EngagementReports.tsx",
+    3
+   ],
+   [
+    "src/pages/SocialFeed.tsx",
+    3
    ],
    [
     "src/pages/BIDashboard.tsx",
@@ -173629,30 +173733,6 @@
    [
     "src/components/shop/RewardCard.tsx",
     3
-   ],
-   [
-    "src/pages/Profile.tsx",
-    3
-   ],
-   [
-    "src/components/campaigns/CampaignImportDialog.tsx",
-    3
-   ],
-   [
-    "src/components/ui/button.tsx",
-    3
-   ],
-   [
-    "src/test/cargaUnica.test.ts",
-    3
-   ],
-   [
-    "src/components/admin/DevelopmentPlanManager.tsx",
-    2
-   ],
-   [
-    "src/components/admin/SurveyCreator.tsx",
-    2
    ]
   ]
  }
