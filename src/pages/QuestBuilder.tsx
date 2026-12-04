@@ -1,11 +1,12 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useNavigate } from "react-router-dom";
-import { Save, Eye, EyeOff, Sparkles, Loader2, CheckCircle } from "lucide-react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { Save, Eye, EyeOff, Sparkles, Loader2, CheckCircle, AlertTriangle, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { useRBAC } from "@/hooks/useRBAC";
+import { useQuest, useCreateQuest, useUpdateQuest } from "@/hooks/useQuests";
 import { QuestPreview } from "@/components/quest-builder/QuestPreview";
 import { PageShell } from "@/components/navigation";
 import { logger } from "@/services/loggingService";
@@ -22,10 +23,19 @@ export default function QuestBuilder() {
   const navigate = useNavigate();
   const { toast } = useToast();
   const { user } = useAuth();
+  const { hasRole } = useRBAC();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const editId = searchParams.get("edit");
+  const isAdmin = hasRole("admin");
+
+  const { data: quest, isLoading: isLoadingQuest, error: questError } = useQuest(editId ?? "");
+  const createQuest = useCreateQuest();
+  const updateQuest = useUpdateQuest();
+  const hydratedIdRef = useRef<string | null>(null);
 
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [icon, setIcon] = useState("📚");
+  const [icon, setIcon] = useState("\ud83d\udcda");
   const [difficulty, setDifficulty] = useState("medium");
   const [xpReward, setXpReward] = useState(100);
   const [coinReward, setCoinReward] = useState(50);
@@ -45,42 +55,103 @@ export default function QuestBuilder() {
   const handleKeyDown = (e: React.KeyboardEvent) => { if (e.key === "Enter") { e.preventDefault(); addTag(); } };
   const calculateTotalXP = () => xpReward + steps.reduce((acc, step) => acc + step.xpReward, 0);
 
+  // getById devolve null para id inexistente e a RLS permite ler quests ativas de outros gestores.
+  const isOwner = !!quest && !!user && quest.created_by === user.id;
+  const canEdit = isOwner || isAdmin;
+  const loadFailed = !!editId && !isLoadingQuest && (!quest || !canEdit);
+  const isEditing = !!editId && !!quest;
+
+  useEffect(() => {
+    if (!quest || hydratedIdRef.current === quest.id) return;
+    hydratedIdRef.current = quest.id;
+    setTitle(quest.title ?? "");
+    setDescription(quest.description ?? "");
+    setIcon(quest.icon || "\ud83d\udcda");
+    setDifficulty(quest.difficulty ?? "medium");
+    setXpReward(quest.xp_reward ?? 100);
+    setCoinReward(quest.coin_reward ?? 50);
+    setHasDeadline(quest.deadline_days != null);
+    setDeadlineDays(quest.deadline_days ?? null);
+    setHasMaxParticipants(quest.max_participants != null);
+    setMaxParticipants(quest.max_participants ?? null);
+    setTags(quest.tags ?? []);
+    const orderedSteps = [...(quest.quest_steps ?? [])].sort((a, b) => (a.order_index ?? 0) - (b.order_index ?? 0));
+    setSteps(orderedSteps.map((step) => ({
+      id: step.id,
+      title: step.title,
+      description: step.description ?? "",
+      xpReward: step.xp_reward ?? 25,
+    })));
+  }, [quest]);
+
   const handleSave = async (status: "draft" | "active") => {
-    if (!user) { toast({ title: "Erro", description: "Você precisa estar logado.", variant: "destructive" }); return; }
-    if (!title.trim()) { toast({ title: "Campo obrigatório", description: "Adicione um título.", variant: "destructive" }); return; }
-    if (!description.trim()) { toast({ title: "Campo obrigatório", description: "Adicione uma descrição.", variant: "destructive" }); return; }
+    if (!user) { toast({ title: "Erro", description: "Voc\u00ea precisa estar logado.", variant: "destructive" }); return; }
+    if (!title.trim()) { toast({ title: "Campo obrigat\u00f3rio", description: "Adicione um t\u00edtulo.", variant: "destructive" }); return; }
+    if (!description.trim()) { toast({ title: "Campo obrigat\u00f3rio", description: "Adicione uma descri\u00e7\u00e3o.", variant: "destructive" }); return; }
 
     setIsSaving(true);
     try {
-      const { data: quest, error: questError } = await supabase.from("custom_quests").insert({
+      const fields = {
         title: title.trim(), description: description.trim(), icon, difficulty: difficulty as "easy" | "medium" | "hard" | "expert",
         xp_reward: xpReward, coin_reward: coinReward, status: status as "draft" | "active" | "archived",
         deadline_days: hasDeadline ? deadlineDays : null, max_participants: hasMaxParticipants ? maxParticipants : null,
-        tags, created_by: user.id,
-      }).select().single();
-      if (questError) throw questError;
+        tags,
+      };
+      const mappedSteps = steps.map((step) => ({ title: step.title, description: step.description, xp_reward: step.xpReward }));
 
-      if (steps.length > 0 && quest) {
-        const { error: stepsError } = await supabase.from("quest_steps").insert(
-          steps.map((step, index) => ({ quest_id: quest.id, title: step.title, description: step.description, order_index: index, xp_reward: step.xpReward }))
-        );
-        if (stepsError) throw stepsError;
+      if (editId) {
+        await updateQuest.mutateAsync({ id: editId, updates: fields, steps: mappedSteps });
+      } else {
+        const created = await createQuest.mutateAsync({ quest: { ...fields, created_by: user.id }, steps: mappedSteps });
+        // Promove a p\u00e1gina para modo edi\u00e7\u00e3o: sem isso, cada novo clique em salvar criaria outro rascunho.
+        if (status === "draft") setSearchParams({ edit: created.id }, { replace: true });
       }
 
       setSaveSuccess(true);
-      toast({ title: status === "active" ? "Quest Publicada!" : "Rascunho Salvo!", description: status === "active" ? "A quest está disponível." : "Você pode continuar editando." });
-      setTimeout(() => navigate("/manager"), 1500);
+      toast({ title: status === "active" ? "Quest Publicada!" : "Rascunho Salvo!", description: status === "active" ? "A quest est\u00e1 dispon\u00edvel." : "Voc\u00ea pode continuar editando." });
+      if (status === "active") setTimeout(() => navigate("/manager"), 1500);
+      else setTimeout(() => setSaveSuccess(false), 1500);
     } catch (err: unknown) {
       logger.apiError('handleSave', err, 'QuestBuilder');
       toast({ title: "Erro ao salvar", description: err instanceof Error ? err.message : "Ocorreu um erro.", variant: "destructive" });
     } finally { setIsSaving(false); }
   };
 
+  if (editId && isLoadingQuest) {
+    return (
+      <PageShell title="Editar Quest" backFallback="/manager">
+        <div className="flex items-center justify-center gap-2 py-24 text-muted-foreground">
+          <Loader2 className="h-5 w-5 animate-spin" />
+          <span>Carregando quest...</span>
+        </div>
+      </PageShell>
+    );
+  }
+
+  if (loadFailed) {
+    return (
+      <PageShell title="Editar Quest" backFallback="/manager">
+        <div className="mx-auto max-w-lg px-4 py-16 text-center">
+          <AlertTriangle className="mx-auto mb-4 h-10 w-10 text-destructive" />
+          <h1 className="text-xl font-semibold">Quest n\u00e3o encontrada</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {questError ? "N\u00e3o foi poss\u00edvel carregar a quest." : "Ela pode ter sido exclu\u00edda ou voc\u00ea n\u00e3o tem permiss\u00e3o para edit\u00e1-la."}
+          </p>
+          <Button className="mt-6 gap-2" onClick={() => navigate("/manager")}>
+            <ArrowLeft className="h-4 w-4" />Voltar para quests
+          </Button>
+        </div>
+      </PageShell>
+    );
+  }
+
+  const pageTitle = isEditing ? "Editar Quest" : "Criar Nova Quest";
+
   return (
-    <PageShell title="Criar Nova Quest" backFallback="/manager">
+    <PageShell title={pageTitle} backFallback="/manager">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 px-4 py-6 border-b border-border/50 bg-background/50 backdrop-blur-lg sticky top-0 z-40">
         <div className="flex-1">
-          <h1 className="text-2xl font-bold">Criar Nova Quest</h1>
+          <h1 className="text-2xl font-bold">{pageTitle}</h1>
           <p className="text-muted-foreground text-sm">Monte uma trilha de aprendizado para sua equipe</p>
         </div>
         <div className="flex items-center gap-2">
