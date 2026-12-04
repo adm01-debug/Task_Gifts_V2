@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4d793bbab517ed065ee6fceeedfa5e341d4d79c8",
+  "commit": "76fce34fc67bd1ed55365b51eaaab031950f80ce",
   "branch": "main",
-  "data_commit": "2026-12-04T01:52:07-03:00",
+  "data_commit": "2026-12-04T02:10:26-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "76fce34",
+    "data": "2026-12-04",
+    "assunto": "fix(navegacao): trocar de aba na barra inferior nao empilha historico (etapa 17) (#338)"
+   },
    {
     "sha": "4d793bb",
     "data": "2026-12-04",
@@ -126,34 +131,49 @@
     "sha": "000018f",
     "data": "2026-12-03",
     "assunto": "fix(a11y): contraste AA no tema escuro e token de link legível (#311)"
-   },
-   {
-    "sha": "cbbde27",
-    "data": "2026-12-03",
-    "assunto": "fix(observabilidade): crash de render chega ao Sentry e vídeo roda em sandbox (#313)"
    }
   ],
-  "arquivos_mudados_7d": 314,
+  "arquivos_mudados_7d": 315,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 79
+    "mudancas": 89
+   },
+   {
+    "pasta": "src/components/ui",
+    "mudancas": 87
+   },
+   {
+    "pasta": "src/components/admin",
+    "mudancas": 60
    },
    {
     "pasta": "scripts/db-audit/consultas.sql",
     "mudancas": 37
    },
    {
+    "pasta": "src/tests/unit",
+    "mudancas": 36
+   },
+   {
+    "pasta": "src/components/mobile",
+    "mudancas": 23
+   },
+   {
     "pasta": "docs/agentes/banco.md",
     "mudancas": 22
    },
    {
-    "pasta": "src/components/ui",
+    "pasta": "src/components/engagement",
     "mudancas": 20
    },
    {
-    "pasta": "src/tests/unit",
-    "mudancas": 20
+    "pasta": "src/components/prediction",
+    "mudancas": 19
+   },
+   {
+    "pasta": "src/components/security",
+    "mudancas": 19
    },
    {
     "pasta": "docs/agentes/mapa-repo.md",
@@ -165,35 +185,15 @@
    },
    {
     "pasta": "docs/estado/05-edge-functions.md",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
-    "pasta": "src/components/admin",
-    "mudancas": 14
+    "pasta": "src/components/manager",
+    "mudancas": 16
    },
    {
-    "pasta": ".github/workflows/ci.yml",
-    "mudancas": 13
-   },
-   {
-    "pasta": "src/App.tsx",
-    "mudancas": 13
-   },
-   {
-    "pasta": "AGENTS.md",
-    "mudancas": 12
-   },
-   {
-    "pasta": "docs/prod-readiness.md",
-    "mudancas": 12
-   },
-   {
-    "pasta": "scripts/db-audit/README.md",
-    "mudancas": 12
-   },
-   {
-    "pasta": "src/pages/Profile.tsx",
-    "mudancas": 11
+    "pasta": "src/components/navigation",
+    "mudancas": 16
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -206,11 +206,11 @@
     "mudancas": 22
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 18
+    "arquivo": "docs/agentes/mapa-repo.md",
+    "mudancas": 17
    },
    {
-    "arquivo": "docs/agentes/mapa-repo.md",
+    "arquivo": "package.json",
     "mudancas": 17
    },
    {
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "docs/prod-readiness.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 289
+    "commits": 290
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1717,
-  "arquivos_codigo": 1265,
-  "linhas_codigo": 246516,
+  "arquivos_total": 1718,
+  "arquivos_codigo": 1266,
+  "linhas_codigo": 246581,
   "rotas": 88,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 328,
   "cron_jobs": 41,
-  "testes": 225,
+  "testes": 226,
   "workflows": 7,
   "scripts": 31,
   "docs_md": 61
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 474,
-   "linhas": 81818
+   "linhas": 81821
   },
   "src/constants": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7136
   },
   "src/test": {
-   "arquivos": 182,
-   "linhas": 28340
+   "arquivos": 183,
+   "linhas": 28402
   },
   "src/tests": {
    "arquivos": 21,

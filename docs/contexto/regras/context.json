@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4d793bbab517ed065ee6fceeedfa5e341d4d79c8",
+  "sha": "76fce34fc67bd1ed55365b51eaaab031950f80ce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 05:14 UTC",
-  "files_total": 1727,
-  "code_files": 1611,
-  "code_lines": 293427
+  "generated_at": "2026-12-04 05:23 UTC",
+  "files_total": 1728,
+  "code_files": 1612,
+  "code_lines": 293492
  },
  "version": "1.3.2",
- "facts_hash": "de62e84924226832",
+ "facts_hash": "48d78fef7978fbba",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,7 +202,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 632,
-   ".tsx": 605,
+   ".tsx": 606,
    ".sql": 340,
    ".mjs": 25,
    ".py": 5,
@@ -51531,6 +51531,13 @@
     "file": "src/App.tsx"
    },
    {
+    "path": "/",
+    "component": "Tela",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/mobileBottomNavHistorico.test.tsx"
+   },
+   {
     "path": "/${pick([",
     "component": "",
     "guard": "",
@@ -51996,6 +52003,13 @@
     "file": "src/App.tsx"
    },
    {
+    "path": "/goals",
+    "component": "Tela",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/mobileBottomNavHistorico.test.tsx"
+   },
+   {
     "path": "/guerra-departamentos",
     "component": "PageTransition",
     "guard": "ProtectedRoute",
@@ -52015,6 +52029,13 @@
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/App.tsx"
+   },
+   {
+    "path": "/leagues",
+    "component": "Tela",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/mobileBottomNavHistorico.test.tsx"
    },
    {
     "path": "/leilao",
@@ -52318,6 +52339,13 @@
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/App.tsx"
+   },
+   {
+    "path": "/trails",
+    "component": "Tela",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/mobileBottomNavHistorico.test.tsx"
    },
    {
     "path": "/trails/:id",
@@ -55170,7 +55198,7 @@
   {
    "module": "src/components",
    "files": 474,
-   "lines": 81818,
+   "lines": 81821,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56328,8 +56356,8 @@
   },
   {
    "module": "src/test",
-   "files": 182,
-   "lines": 28340,
+   "files": 183,
+   "lines": 28402,
    "tables": [
     "kudos",
     "profiles"
@@ -93758,6 +93786,18 @@
    {
     "file": "src/test/missionClaimRpc.test.ts",
     "name": "cai no caminho antigo enquanto a função não existe no banco"
+   },
+   {
+    "file": "src/test/mobileBottomNavHistorico.test.tsx",
+    "name": "MobileBottomNav - trocar de aba nao empilha historico"
+   },
+   {
+    "file": "src/test/mobileBottomNavHistorico.test.tsx",
+    "name": "quatro abas seguidas e um Voltar terminam no Dashboard"
+   },
+   {
+    "file": "src/test/mobileBottomNavHistorico.test.tsx",
+    "name": "tocar na aba atual nao navega de novo"
    },
    {
     "file": "src/test/notFoundVoltaSegura.test.tsx",
@@ -137627,7 +137667,7 @@
   },
   "src/components/mobile/MobileBottomNav.tsx": {
    "path": "src/components/mobile/MobileBottomNav.tsx",
-   "lines": 287,
+   "lines": 290,
    "exports": [
     "const mainNavItems",
     "const MobileBottomNav"
@@ -161945,6 +161985,54 @@
     "cai no caminho antigo enquanto a função não existe no banco"
    ]
   },
+  "src/test/mobileBottomNavHistorico.test.tsx": {
+   "path": "src/test/mobileBottomNavHistorico.test.tsx",
+   "lines": 62,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/",
+     "component": "Tela",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/goals",
+     "component": "Tela",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/leagues",
+     "component": "Tela",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/trails",
+     "component": "Tela",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/",
+     "component": "Tela",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/goals",
+     "component": "Tela",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "MobileBottomNav - trocar de aba nao empilha historico",
+    "quatro abas seguidas e um Voltar terminam no Dashboard",
+    "tocar na aba atual nao navega de novo"
+   ]
+  },
   "src/test/notFoundVoltaSegura.test.tsx": {
    "path": "src/test/notFoundVoltaSegura.test.tsx",
    "lines": 58,
@@ -169308,10 +169396,20 @@
   }
  },
  "git": {
-  "sha": "4d793bbab517ed065ee6fceeedfa5e341d4d79c8",
+  "sha": "76fce34fc67bd1ed55365b51eaaab031950f80ce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "76fce34",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(navegacao): trocar de aba na barra inferior nao empilha historico (etapa 17) (#338)",
+    "files": [
+     "src/components/mobile/MobileBottomNav.tsx",
+     "src/test/mobileBottomNavHistorico.test.tsx"
+    ]
+   },
    {
     "sha": "4d793bb",
     "date": "2026-12-04",
@@ -169704,16 +169802,6 @@
      "scripts/db-tests/progresso-de-trilha.sql",
      "scripts/db-tests/rodar.sh"
     ]
-   },
-   {
-    "sha": "506de0c",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "security(log): console de producao recebe o log redigido, nao o objeto cru (#307)",
-    "files": [
-     "src/services/loggingService.ts",
-     "src/test/loggingRedacao.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -169724,6 +169812,10 @@
    [
     "src/services/shopService.ts",
     4
+   ],
+   [
+    "src/components/mobile/MobileBottomNav.tsx",
+    3
    ],
    [
     "src/hooks/useShop.ts",
@@ -169747,10 +169839,6 @@
    ],
    [
     "src/components/MobileHeader.tsx",
-    2
-   ],
-   [
-    "src/components/mobile/MobileBottomNav.tsx",
     2
    ],
    [
