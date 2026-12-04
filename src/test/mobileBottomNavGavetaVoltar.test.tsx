@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, fireEvent, act, cleanup, waitFor } from "@testing-library/react";
+import { render, screen, fireEvent, act, cleanup, waitFor, within } from "@testing-library/react";
 import { StrictMode } from "react";
 import { createMemoryRouter, RouterProvider, useLocation } from "react-router-dom";
 import { MobileBottomNav } from "@/components/mobile/MobileBottomNav";
@@ -105,7 +105,8 @@ describe("MobileBottomNav - Voltar do celular fecha a gaveta Mais", () => {
   it("tocar um item do menu fecha a gaveta, navega e nao deixa entrada orfa", async () => {
     const router = montar();
     abrirGaveta();
-    fireEvent.click(screen.getByRole("button", { name: /Quiz Di.rio/i }));
+    const gaveta = screen.getByRole("dialog");
+    fireEvent.click(within(gaveta).getByRole("button", { name: /^Quiz/i }));
 
     await waitFor(gavetaFechada);
     expect(router.state.location.pathname).toBe("/quiz");

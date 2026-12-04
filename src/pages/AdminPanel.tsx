@@ -119,7 +119,7 @@ function AdminPanelContent() {
 
   const quickLinks: QuickLinkProps[] = [
     { icon: HelpCircle, title: "Perguntas do Quiz", description: "Gerenciar perguntas e gerar com IA", href: "/quiz/admin", badge: `${stats.questions}`, color: "#6366f1" },
-    { icon: ShoppingBag, title: "Loja de Recompensas", description: "Produtos, promoções e pedidos", href: "/loja/admin", badge: `${stats.rewards}`, color: "#10b981" },
+    { icon: ShoppingBag, title: `Loja — painel`, description: "Produtos, promoções e pedidos", href: "/loja/admin", badge: `${stats.rewards}`, color: "#10b981" },
     { icon: BookOpen, title: "Trilhas de Aprendizado", description: "Criar e gerenciar trilhas", href: "/trails", badge: `${stats.trails}`, color: "#f59e0b" },
     { icon: LayoutDashboard, title: "Dashboard Gestor", description: "Visão geral da equipe", href: "/manager", color: "#8b5cf6" },
     { icon: Award, title: "Dashboard Executivo", description: "Métricas e KPIs C-Level", href: "/executivo", color: "#ec4899" },

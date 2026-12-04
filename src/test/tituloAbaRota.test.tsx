@@ -42,10 +42,10 @@ describe("titulo da aba por rota", () => {
     );
 
     const { rerender } = renderHook(() => useRouteTitle(), { wrapper: envolver("/loja") });
-    await waitFor(() => expect(document.title).toBe("Marketplace | Task Gifts"));
+    await waitFor(() => expect(document.title).toBe("Loja | Task Gifts"));
 
     rerender();
-    expect(document.title).toBe("Marketplace | Task Gifts");
+    expect(document.title).toBe("Loja | Task Gifts");
 
     const { unmount } = renderHook(() => useRouteTitle(), { wrapper: envolver("/admin") });
     unmount();

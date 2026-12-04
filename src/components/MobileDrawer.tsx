@@ -9,6 +9,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { AICoachDialog } from "@/components/AICoachDialog";
 import { GlobalSearch } from "@/components/GlobalSearch";
 import { formatNumber } from "@/lib/format";
+import { rotuloDoMenu } from "@/lib/routes";
  import { useCurrentProfile } from "@/hooks/useProfiles";
  import { useAuth } from "@/hooks/useAuth";
 import {
@@ -29,35 +30,35 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   { icon: Home, label: "Dashboard", path: "/" },
-  { icon: Target, label: "Metas & OKRs", path: "/goals" },
+  { icon: Target, label: rotuloDoMenu("/goals"), path: "/goals" },
   { icon: Activity, label: "Engajamento", path: "/engajamento" },
-  { icon: ClipboardList, label: "Check-ins 1:1", path: "/checkins" },
+  { icon: ClipboardList, label: rotuloDoMenu("/checkins"), path: "/checkins" },
   { icon: Trophy, label: "Ligas", path: "/leagues" },
-  { icon: BarChart3, label: "Pulse Surveys", path: "/surveys" },
-  { icon: Gauge, label: "Pesquisa de Clima", path: "/clima" },
-  { icon: MessageSquare, label: "Feedback 360°", path: "/feedback" },
-  { icon: Gift, label: "Anúncios", path: "/announcements" },
+  { icon: BarChart3, label: rotuloDoMenu("/surveys"), path: "/surveys" },
+  { icon: Gauge, label: rotuloDoMenu("/clima"), path: "/clima" },
+  { icon: MessageSquare, label: rotuloDoMenu("/feedback"), path: "/feedback" },
+  { icon: Gift, label: rotuloDoMenu("/announcements"), path: "/announcements" },
   { icon: Trophy, label: "Conquistas", path: "/conquistas" },
   { icon: TrendingUp, label: "Estatísticas", path: "/estatisticas" },
   { icon: Clock, label: "Ponto", path: "/ponto" },
   { icon: Swords, label: "Duelos", path: "/duelos" },
   { icon: Heart, label: "Mentoria", path: "/mentoria" },
-  { icon: LineChart, label: "Executivo", path: "/executivo" },
+  { icon: LineChart, label: rotuloDoMenu("/executivo"), path: "/executivo" },
   { icon: BookOpen, label: "Trilhas", path: "/trails" },
   { icon: Gamepad2, label: "Quiz Diário", path: "/quiz" },
-  { icon: HelpCircle, label: "Admin Quiz", path: "/quiz/admin" },
-  { icon: Target, label: "Quests", path: "/manager" },
-  { icon: PlusCircle, label: "Criar Quest", path: "/quest-builder" },
-  { icon: Users, label: "Equipes", path: "/manager" },
-  { icon: ShoppingBag, label: "Loja", path: "/loja" },
-  { icon: ShoppingBag, label: "Admin Loja", path: "/loja/admin" },
+  { icon: HelpCircle, label: rotuloDoMenu("/quiz/admin"), path: "/quiz/admin" },
+  { icon: Target, label: rotuloDoMenu("/manager") },
+  { icon: PlusCircle, label: rotuloDoMenu("/quest-builder"), path: "/quest-builder" },
+  { icon: Users, label: rotuloDoMenu("/campanhas/equipes") },
+  { icon: ShoppingBag, label: rotuloDoMenu("/loja"), path: "/loja" },
+  { icon: ShoppingBag, label: rotuloDoMenu("/loja/admin"), path: "/loja/admin" },
   { icon: Activity, label: "Relatórios", path: "/reports" },
   { icon: Activity, label: "Analytics", path: "/analytics" },
-  { icon: Shield, label: "Auditoria", path: "/audit" },
-  { icon: Settings, label: "Painel Admin", path: "/admin" },
-  { icon: Swords, label: "Chefão", path: "/chefao" },
-  { icon: HelpCircle, label: "Pergunta do Dia", path: "/pergunta-do-dia" },
-  { icon: TrendingUp, label: "Previsões", path: "/previsoes" },
+  { icon: Shield, label: rotuloDoMenu("/audit"), path: "/audit" },
+  { icon: Settings, label: rotuloDoMenu("/admin"), path: "/admin" },
+  { icon: Swords, label: rotuloDoMenu("/chefao"), path: "/chefao" },
+  { icon: HelpCircle, label: rotuloDoMenu("/pergunta-do-dia"), path: "/pergunta-do-dia" },
+  { icon: TrendingUp, label: rotuloDoMenu("/previsoes"), path: "/previsoes" },
 ];
 
 interface MobileDrawerProps {

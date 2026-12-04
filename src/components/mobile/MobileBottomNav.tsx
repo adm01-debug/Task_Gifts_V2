@@ -10,6 +10,7 @@ import { useOverlayHistory } from "@/hooks/useOverlayHistory";
 import { useRBAC } from "@/hooks/useRBAC";
 import { filtrarPorPapel } from "@/components/sidebar/menus";
 import { itemAtivo } from "@/lib/navegacaoAtiva";
+import { rotasDaBarraInferior, rotuloDoMenu } from "@/lib/routes";
 
 interface NavItem {
   icon: React.ElementType;
@@ -18,23 +19,25 @@ interface NavItem {
   color?: string;
 }
 
-/** Abas principais do app: no celular elas nao mostram a seta de voltar. */
-export const mainNavItems: NavItem[] = [
-   { icon: Home, label: "Dashboard", path: "/" },
-  { icon: Target, label: "Metas", path: "/goals" },
-  { icon: Trophy, label: "Ligas", path: "/leagues" },
-  { icon: BookOpen, label: "Trilhas", path: "/trails" },
-];
+/**
+ * Abas principais do app (as do manifesto com `bottomNav`): no celular elas nao
+ * mostram a seta de voltar. Rotulo e icone vem de src/lib/routes.ts.
+ */
+export const mainNavItems: NavItem[] = rotasDaBarraInferior().map((rota) => ({
+  icon: rota.icon ?? Home,
+  label: rota.label,
+  path: rota.path,
+}));
 
 const moreNavItems: NavItem[] = [
-   { icon: Gamepad2, label: "Quiz Diário", path: "/quiz", color: "text-orange-500" },
-   { icon: BarChart3, label: "Estatísticas", path: "/estatisticas", color: "text-blue-500" },
-   { icon: MessageSquare, label: "Feed Social", path: "/feed", color: "text-green-500" },
-   { icon: User, label: "Perfil", path: "/profile", color: "text-slate-500" },
-   { icon: Sparkles, label: "Conquistas", path: "/conquistas", color: "text-amber-500" },
-  { icon: Bell, label: "Avisos", path: "/announcements", color: "text-pink-500" },
-   { icon: Settings, label: "Painel Admin", path: "/admin", color: "text-slate-500" },
-   { icon: HelpCircle, label: "Pesquisas", path: "/surveys", color: "text-cyan-500" },
+   { icon: Gamepad2, label: rotuloDoMenu("/quiz"), path: "/quiz", color: "text-orange-500" },
+   { icon: BarChart3, label: rotuloDoMenu("/estatisticas"), path: "/estatisticas", color: "text-blue-500" },
+   { icon: MessageSquare, label: rotuloDoMenu("/feed"), path: "/feed", color: "text-green-500" },
+   { icon: User, label: rotuloDoMenu("/profile"), path: "/profile", color: "text-slate-500" },
+   { icon: Sparkles, label: rotuloDoMenu("/conquistas"), path: "/conquistas", color: "text-amber-500" },
+  { icon: Bell, label: rotuloDoMenu("/announcements"), path: "/announcements", color: "text-pink-500" },
+   { icon: Settings, label: rotuloDoMenu("/admin"), path: "/admin", color: "text-slate-500" },
+   { icon: HelpCircle, label: rotuloDoMenu("/surveys"), path: "/surveys", color: "text-cyan-500" },
 ];
 
 interface MobileBottomNavProps {
