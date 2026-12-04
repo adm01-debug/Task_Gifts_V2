@@ -9,6 +9,8 @@ interface MobileBackButtonProps {
   className?: string;
   fallbackPath?: string;
   label?: string;
+  /** Voltar da propria tela (ex.: fechar modulo aberto por ?modulo=). */
+  onBack?: () => void;
 }
 
 /**
@@ -18,13 +20,15 @@ export const MobileBackButton = memo(function MobileBackButton({
   className,
   fallbackPath = "/",
   label = "Voltar",
+  onBack,
 }: MobileBackButtonProps) {
   const { goBack } = useSmartBack(fallbackPath);
   const haptic = useHapticFeedback();
 
    const handleClick = () => {
      haptic.trigger("light");
-     goBack();
+     if (onBack) onBack();
+     else goBack();
    };
 
   return (

@@ -118,6 +118,17 @@ describe("modulo ativo na URL da trilha", () => {
     expect(screen.getByTestId("url").textContent).toBe("");
   });
 
+  it("o Voltar da propria pagina fecha o modulo antes de sair da trilha", async () => {
+    montar("/trails/t1?modulo=m1");
+    await waitFor(() => expect(screen.getByRole("dialog")).toBeTruthy());
+
+    // Desktop e celular mostram a seta "Voltar" com o mesmo aria-label.
+    fireEvent.click(screen.getAllByRole("button", { name: /^voltar/i })[0]);
+
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(screen.getByTestId("url").textContent).toBe("");
+  });
+
   it("falha ao iniciar o modulo nao abre o viewer", async () => {
     iniciarModulo.mockRejectedValue(new Error("boom"));
     montar("/trails/t1");
