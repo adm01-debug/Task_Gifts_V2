@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
  import { Coins, Package, Star, Target, ShoppingBag, History, Sparkles, ShoppingCart, LayoutGrid, List, Search, Filter, AlertTriangle } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -7,7 +7,7 @@ import { FlashSalesBanner } from "@/components/FlashSalesBanner";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { useShopRewards, usePurchaseReward } from "@/hooks/useShop";
+import { useShopRewards, usePurchaseReward, useActivePromotions } from "@/hooks/useShop";
 import { useProfile } from "@/hooks/useProfiles";
 import { useAuth } from "@/hooks/useAuth";
 import { useSoundEffects } from "@/hooks/useSoundEffects";
@@ -45,6 +45,21 @@ export default function Shop() {
   const userCoins = profile?.coins ?? 0;
   const userLevel = profile?.level ?? 1;
   const filteredRewards = activeCategory === "all" ? rewards : rewards?.filter((r) => r.category === activeCategory);
+
+  const { data: activePromotions } = useActivePromotions();
+  const selectedPromotion = useMemo(
+    () => activePromotions?.find((p) => p.reward_id === selectedReward?.id && p.is_active),
+    [activePromotions, selectedReward?.id],
+  );
+  const selectedPrice = useMemo(() => {
+    if (!selectedReward) return 0;
+    if (!selectedPromotion) return selectedReward.price_coins;
+    return shopService.getDiscountedPrice(selectedReward.price_coins, selectedPromotion.discount_percent, selectedPromotion.discount_coins);
+  }, [selectedReward, selectedPromotion]);
+  const selectedStock = selectedReward?.stock ?? null;
+  const semEstoque = selectedStock !== null && selectedStock <= 0;
+  const saldoInsuficiente = userCoins < selectedPrice;
+  const podeConfirmar = !!selectedReward && !semEstoque && !saldoInsuficiente;
 
   const handlePurchase = (reward: ShopReward) => setSelectedReward(reward);
 
@@ -241,7 +256,12 @@ export default function Shop() {
                       <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Custo Operacional</span>
                       <div className="flex items-center gap-2">
                         <Coins className="w-4 h-4 text-amber-500" />
-                        <span className="text-xl font-black italic tracking-tighter text-white">{selectedReward.price_coins.toLocaleString()}</span>
+                        <span className="text-xl font-black italic tracking-tighter text-white">
+                          {selectedPromotion && selectedPromotion.discount_coins == null && selectedPromotion.discount_percent != null && (
+                            <span className="text-sm text-zinc-500 line-through mr-2">{selectedReward.price_coins.toLocaleString()}</span>
+                          )}
+                          {selectedPrice.toLocaleString()}
+                        </span>
                       </div>
                     </div>
 
@@ -249,11 +269,17 @@ export default function Shop() {
                       <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Saldo Remanescente</span>
                       <div className="flex items-center gap-2">
                         <Coins className="w-4 h-4 text-zinc-600" />
-                        <span className="text-xl font-black italic tracking-tighter text-zinc-400">{(userCoins - selectedReward.price_coins).toLocaleString()}</span>
+                        <span className={cn("text-xl font-black italic tracking-tighter", saldoInsuficiente ? "text-red-400" : "text-zinc-400")}>{(userCoins - selectedPrice).toLocaleString()}</span>
                       </div>
                     </div>
                   </div>
                 </div>
+              )}
+
+              {selectedReward && !podeConfirmar && (
+                <p className="text-[10px] font-black uppercase tracking-widest text-red-400">
+                  {semEstoque ? "Sem estoque — aguarde reposição" : saldoInsuficiente ? "Saldo insuficiente para este resgate" : ""}
+                </p>
               )}
 
               <DialogFooter className="flex flex-col sm:flex-row gap-4 pt-4">
@@ -266,10 +292,10 @@ export default function Shop() {
                 </Button>
                 <Button 
                   onClick={confirmPurchase} 
-                  disabled={purchaseMutation.isPending} 
-                  className="h-14 flex-1 rounded-2xl font-black uppercase text-[10px] tracking-[0.3em] bg-white text-black hover:bg-zinc-200 transition-all active:scale-95 shadow-[0_0_30px_rgba(255,255,255,0.1)]"
+                  disabled={purchaseMutation.isPending || !podeConfirmar}
+                  className="h-14 flex-1 rounded-2xl font-black uppercase text-[10px] tracking-[0.3em] bg-white text-black hover:bg-zinc-200 transition-all active:scale-95 shadow-[0_0_30px_rgba(255,255,255,0.1)] disabled:opacity-40 disabled:shadow-none"
                 >
-                  {purchaseMutation.isPending ? "SINCRONIZANDO..." : "CONFIRMAR AQUISIÇÃO"}
+                  {purchaseMutation.isPending ? "SINCRONIZANDO..." : semEstoque ? "SEM ESTOQUE" : saldoInsuficiente ? "SALDO INSUFICIENTE" : "CONFIRMAR AQUISIÇÃO"}
                 </Button>
               </DialogFooter>
             </div>
