@@ -73,7 +73,7 @@ export function useWeeklyChallenge() {
         await notificationsService.create({
           user_id: user.id,
           type: "challenge",
-          title: "🎯 Novo Desafio Semanal!",
+          title: "🎯 novo desafio semanal!",
           message: "Um novo desafio semanal começou! Ganhe mais XP que seu oponente para vencer.",
           data: { challenge_id: currentChallenge.id },
         });
@@ -84,7 +84,7 @@ export function useWeeklyChallenge() {
           await notificationsService.create({
             user_id: opponent.id,
             type: "challenge",
-            title: "🎯 Novo Desafio Semanal!",
+            title: "🎯 novo desafio semanal!",
             message: "Você foi desafiado! Ganhe mais XP que seu oponente para vencer.",
             data: { challenge_id: currentChallenge.id },
           });
@@ -221,7 +221,7 @@ export function useWeeklyChallenge() {
           notificationsService.create({
             user_id: user.id,
             type: "victory",
-            title: "🏆 Desafio Semanal Vencido!",
+            title: "🏆 desafio semanal vencido!",
             message: `Você venceu ${opponentProfile?.display_name || "seu oponente"} e ganhou ${challenge.xp_reward} XP e ${challenge.coin_reward} moedas!`,
             data: { challenge_id: challenge.id },
           });

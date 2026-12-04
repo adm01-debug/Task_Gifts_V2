@@ -21,7 +21,7 @@ export function AttendanceCharts({ weeklyTrendData, checkInTimesData, targetMinu
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <Card className="border-border/50 bg-card/50">
-        <CardHeader><CardTitle className="flex items-center gap-2"><TrendingUp className="w-5 h-5 text-primary" />Tendência Semanal</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="flex items-center gap-2"><TrendingUp className="w-5 h-5 text-primary" />Tendência semanal</CardTitle></CardHeader>
         <CardContent>
           <div className="h-[250px]">
             <ResponsiveContainer width="100%" height="100%">

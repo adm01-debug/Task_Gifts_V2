@@ -159,7 +159,7 @@ function AcessoNegado({ motivo, exigencia }: { motivo?: string; exigencia: strin
         <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-destructive/10 flex items-center justify-center">
           <ShieldX className="w-8 h-8 text-destructive" />
         </div>
-        <h1 className="text-2xl font-bold mb-2">Acesso Negado</h1>
+        <h1 className="text-2xl font-bold mb-2">Acesso negado</h1>
         <p className="text-muted-foreground mb-2">
           {motivo || "Você não tem permissão para acessar esta página."}
         </p>

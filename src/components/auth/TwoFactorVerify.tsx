@@ -17,7 +17,7 @@ export const TwoFactorVerify = forwardRef<HTMLDivElement, TwoFactorVerifyProps>(
 
   const handleVerify = async () => {
     if (code.length !== 6) {
-      setError("Digite um código de 6 dígitos");
+      setError("Código é obrigatório (6 dígitos)");
       return;
     }
 
@@ -25,7 +25,7 @@ export const TwoFactorVerify = forwardRef<HTMLDivElement, TwoFactorVerifyProps>(
     const success = await onVerify(code);
     
     if (!success) {
-      setError("Código inválido. Tente novamente.");
+      setError("Código inválido. tentar novamente.");
       setCode("");
     }
   };
@@ -37,7 +37,7 @@ export const TwoFactorVerify = forwardRef<HTMLDivElement, TwoFactorVerifyProps>(
       setTimeout(() => {
         onVerify(value).then((success) => {
           if (!success) {
-            setError("Código inválido. Tente novamente.");
+            setError("Código inválido. tentar novamente.");
             setCode("");
           }
         });
@@ -51,7 +51,7 @@ export const TwoFactorVerify = forwardRef<HTMLDivElement, TwoFactorVerifyProps>(
         <div className="mx-auto mb-4 h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center">
           <Shield className="h-6 w-6 text-primary" />
         </div>
-        <CardTitle>Verificação em Duas Etapas</CardTitle>
+        <CardTitle>Verificação em duas etapas</CardTitle>
         <CardDescription>
           Digite o código de 6 dígitos do seu aplicativo autenticador
         </CardDescription>

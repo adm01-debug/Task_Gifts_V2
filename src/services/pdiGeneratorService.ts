@@ -16,8 +16,8 @@ interface PDITemplate {
 // Templates de PDI baseados na posição 9-Box
 const PDI_TEMPLATES: Record<number, PDITemplate> = {
   1: {
-    // Iceberg - Baixo Desempenho / Baixo Potencial
-    title: "Plano de Melhoria Intensiva",
+    // Iceberg - Baixo desempenho / baixo potencial
+    title: "Plano de melhoria intensiva",
     description: "Foco em desenvolvimento de competências básicas e melhoria de performance",
     actions: [
       { title: "Treinamento básico obrigatório", description: "Completar todos os treinamentos fundamentais da função", action_type: "training", priority: "high", xp_reward: 100 },
@@ -26,8 +26,8 @@ const PDI_TEMPLATES: Record<number, PDITemplate> = {
     ],
   },
   2: {
-    // Dilema - Médio Desempenho / Baixo Potencial
-    title: "Plano de Consolidação",
+    // Dilema - Médio desempenho / baixo potencial
+    title: "Plano de consolidação",
     description: "Fortalecer competências atuais e explorar novas áreas de atuação",
     actions: [
       { title: "Especialização técnica", description: "Aprofundar conhecimento na área de atuação atual", action_type: "training", priority: "medium", xp_reward: 120 },
@@ -36,8 +36,8 @@ const PDI_TEMPLATES: Record<number, PDITemplate> = {
     ],
   },
   3: {
-    // Profissional de Confiança - Alto Desempenho / Baixo Potencial
-    title: "Plano de Expertise",
+    // Profissional de Confiança - Alto desempenho / baixo potencial
+    title: "Plano de expertise",
     description: "Reconhecer expertise e desenvolver papel de referência técnica",
     actions: [
       { title: "Documentar conhecimento", description: "Criar documentação e guias para a equipe", action_type: "project", priority: "medium", xp_reward: 150 },
@@ -46,8 +46,8 @@ const PDI_TEMPLATES: Record<number, PDITemplate> = {
     ],
   },
   4: {
-    // Enigma - Baixo Desempenho / Médio Potencial
-    title: "Plano de Desbloqueio",
+    // Enigma - Baixo desempenho / médio potencial
+    title: "Plano de desbloqueio",
     description: "Identificar barreiras e liberar potencial latente",
     actions: [
       { title: "Avaliação de fit", description: "Analisar adequação de cargo e responsabilidades", action_type: "assessment", priority: "high", xp_reward: 50 },
@@ -56,8 +56,8 @@ const PDI_TEMPLATES: Record<number, PDITemplate> = {
     ],
   },
   5: {
-    // Mantenedor - Médio Desempenho / Médio Potencial
-    title: "Plano de Crescimento Contínuo",
+    // Mantenedor - Médio desempenho / médio potencial
+    title: "Plano de crescimento contínuo",
     description: "Manter engajamento e desenvolver para próximo nível",
     actions: [
       { title: "Treinamento de liderança básica", description: "Desenvolver soft skills de liderança", action_type: "training", priority: "medium", xp_reward: 150 },
@@ -66,8 +66,8 @@ const PDI_TEMPLATES: Record<number, PDITemplate> = {
     ],
   },
   6: {
-    // Forte Desempenho - Alto Desempenho / Médio Potencial
-    title: "Plano de Desenvolvimento de Liderança",
+    // Forte Desempenho - Alto desempenho / médio potencial
+    title: "Plano de desenvolvimento de liderança",
     description: "Preparar para assumir responsabilidades maiores",
     actions: [
       { title: "Programa de liderança", description: "Participar do programa de desenvolvimento de líderes", action_type: "training", priority: "high", xp_reward: 200 },
@@ -76,8 +76,8 @@ const PDI_TEMPLATES: Record<number, PDITemplate> = {
     ],
   },
   7: {
-    // Diamante Bruto - Baixo Desempenho / Alto Potencial
-    title: "Plano de Lapidação",
+    // Diamante Bruto - Baixo desempenho / alto potencial
+    title: "Plano de lapidação",
     description: "Desenvolver rapidamente para manifestar alto potencial",
     actions: [
       { title: "Programa acelerado de desenvolvimento", description: "Trilha intensiva de capacitação", action_type: "training", priority: "high", xp_reward: 200 },
@@ -87,8 +87,8 @@ const PDI_TEMPLATES: Record<number, PDITemplate> = {
     ],
   },
   8: {
-    // Futuro Líder - Médio Desempenho / Alto Potencial
-    title: "Plano de Aceleração de Carreira",
+    // Futuro Líder - Médio desempenho / alto potencial
+    title: "Plano de aceleração de carreira",
     description: "Preparar para posições de liderança em curto prazo",
     actions: [
       { title: "MBA/Pós-graduação", description: "Apoio para formação executiva", action_type: "training", priority: "high", xp_reward: 300 },
@@ -98,8 +98,8 @@ const PDI_TEMPLATES: Record<number, PDITemplate> = {
     ],
   },
   9: {
-    // Estrela - Alto Desempenho / Alto Potencial
-    title: "Plano de Retenção e Sucessão",
+    // Estrela - Alto desempenho / alto potencial
+    title: "Plano de retenção e sucessão",
     description: "Manter engajamento, preparar para C-level e garantir retenção",
     actions: [
       { title: "Executive coaching", description: "Programa de coaching para executivos", action_type: "coaching", priority: "high", xp_reward: 300 },

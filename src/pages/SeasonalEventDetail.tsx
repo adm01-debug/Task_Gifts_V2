@@ -197,7 +197,7 @@ export default function SeasonalEventDetail() {
             {/* Overall Progress */}
             <div className="mt-6">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-medium">Progresso Geral</span>
+                <span className="text-sm font-medium">Progresso geral</span>
                 <span className="text-sm text-muted-foreground">{Math.round(overallProgress)}%</span>
               </div>
               <Progress
@@ -217,7 +217,7 @@ export default function SeasonalEventDetail() {
       {/* Challenges */}
       <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
         <Trophy className="h-5 w-5" style={{ color: event.banner_color }} />
-        Desafios do Evento
+        Desafios do evento
       </h2>
 
       <div className="space-y-4">

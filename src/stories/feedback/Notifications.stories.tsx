@@ -76,7 +76,7 @@ export const XPToast: Story = {
 };
 
 export const AchievementToast: Story = {
-  render: () => <Toast type="achievement" title="Conquista Desbloqueada!" description="Maratonista - Complete 10 treinamentos" />,
+  render: () => <Toast type="achievement" title="Conquista desbloqueada!" description="Maratonista - Complete 10 treinamentos" />,
 };
 
 export const AllToasts: Story = {
@@ -87,7 +87,7 @@ export const AllToasts: Story = {
       <Toast type="warning" title="Atenção" description="Sua sessão expira em 5 minutos" />
       <Toast type="info" title="Nova funcionalidade" description="Confira as novidades do mês" />
       <Toast type="xp" title="+100 XP" description="Bônus de sequência ativado!" />
-      <Toast type="achievement" title="Conquista Desbloqueada!" description="Maratonista - Complete 10 treinamentos" />
+      <Toast type="achievement" title="Conquista desbloqueada!" description="Maratonista - Complete 10 treinamentos" />
     </div>
   ),
 };
@@ -141,7 +141,7 @@ const NotificationCenter = () => (
       <NotificationItem
         icon={Trophy}
         iconBg="bg-coins"
-        title="Conquista Desbloqueada!"
+        title="Conquista desbloqueada!"
         description="Você completou 'Primeiro Login' e ganhou 50 XP"
         time="Agora"
         unread
@@ -290,7 +290,7 @@ export const ActivityFeed: Story = {
   render: () => (
     <Card className="w-80">
       <div className="p-4 border-b">
-        <h3 className="font-semibold">Atividade Recente</h3>
+        <h3 className="font-semibold">Atividade recente</h3>
       </div>
       <div className="divide-y">
         <ActivityFeedItem 

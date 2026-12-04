@@ -1,6 +1,6 @@
 /**
  * Motor puro de validacao e projecao economica da configuracao de uma
- * "Guerra de Departamentos".
+ * "Guerra de departamentos".
  *
  * Por que existe: a criacao de uma guerra e um ato economico. Uma configuracao
  * errada (pool alto + teto por membro alto + muitos departamentos premiados)

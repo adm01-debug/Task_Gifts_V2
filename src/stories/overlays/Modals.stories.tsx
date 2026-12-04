@@ -191,14 +191,14 @@ export const CreateQuestModal: Story = {
       <DialogTrigger asChild>
         <Button>
           <Plus className="h-4 w-4 mr-2" />
-          Nova Quest
+          Nova quest
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Trophy className="h-5 w-5 text-primary" />
-            Criar Nova Quest
+            Criar Nova quest
           </DialogTitle>
           <DialogDescription>
             Defina os detalhes da quest para sua equipe.
@@ -246,7 +246,7 @@ export const CreateQuestModal: Story = {
         </div>
         <DialogFooter>
           <Button variant="outline">Cancelar</Button>
-          <Button>Criar Quest</Button>
+          <Button>Criar missão</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -264,7 +264,7 @@ export const AchievementModal: Story = {
           </div>
           <Badge className="mb-3 bg-purple-500">Épico</Badge>
           <DialogHeader className="text-center">
-            <DialogTitle className="text-2xl">Conquista Desbloqueada!</DialogTitle>
+            <DialogTitle className="text-2xl">Conquista desbloqueada!</DialogTitle>
             <DialogDescription className="text-base">
               Maratonista
             </DialogDescription>
@@ -384,7 +384,7 @@ export const ClaimRewardModal: Story = {
         </div>
         <DialogFooter className="sm:justify-center gap-2">
           <Button variant="outline">Voltar</Button>
-          <Button>Confirmar Resgate</Button>
+          <Button>Confirmar resgate</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

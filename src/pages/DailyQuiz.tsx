@@ -128,7 +128,7 @@ export default function DailyQuiz() {
   const hasMillionaireQuestions = millionaireQuestions.length >= 5;
 
    return (
-     <PageShell title="Quiz Diário" subtitle="Aprenda jogando e ganhe XP" icon={<Gamepad2 className="h-6 w-6" />} hideHeader>
+     <PageShell title="Quiz diário" subtitle="Aprenda jogando e ganhe XP" icon={<Gamepad2 className="h-6 w-6" />} hideHeader>
        <SEOHead title={seoConfig.title} description={seoConfig.description} keywords={seoConfig.keywords} />
        <div className="container max-w-5xl mx-auto px-4 pb-24">
          <header className="py-6 border-b border-border/50 mb-6 flex items-center justify-end">
@@ -208,7 +208,7 @@ export default function DailyQuiz() {
                       </span>
                     )}
                   </div>
-                  <CardTitle className="text-2xl mt-4">Cartas Mágicas</CardTitle>
+                  <CardTitle className="text-2xl mt-4">Cartas mágicas</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-4">
@@ -234,7 +234,7 @@ export default function DailyQuiz() {
                       disabled={!hasMagicQuestions}
                     >
                       <Sparkles className="w-4 h-4" />
-                      {hasMagicQuestions ? 'Jogar Cartas Mágicas' : 'Cadastre perguntas'}
+                      {hasMagicQuestions ? 'Jogar Cartas mágicas' : 'Cadastre perguntas'}
                     </Button>
                   </div>
                 </CardContent>
@@ -264,7 +264,7 @@ export default function DailyQuiz() {
                       </span>
                     )}
                   </div>
-                  <CardTitle className="text-2xl mt-4">Show do Milhão</CardTitle>
+                  <CardTitle className="text-2xl mt-4">Show do milhão</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-4">
@@ -290,7 +290,7 @@ export default function DailyQuiz() {
                       disabled={!hasMillionaireQuestions}
                     >
                       <Trophy className="w-4 h-4" />
-                      {hasMillionaireQuestions ? 'Jogar Show do Milhão' : 'Cadastre perguntas'}
+                      {hasMillionaireQuestions ? 'Jogar Show do milhão' : 'Cadastre perguntas'}
                     </Button>
                   </div>
                 </CardContent>
@@ -314,7 +314,7 @@ export default function DailyQuiz() {
           >
             <MagicCardQuiz 
               questions={magicQuestions} 
-              title="Quiz Diário - Cartas Mágicas"
+              title="Quiz diário - cartas mágicas"
               onComplete={handleMagicComplete}
             />
           </motion.div>
@@ -326,7 +326,7 @@ export default function DailyQuiz() {
           >
             <MillionaireQuiz 
               questions={millionaireQuestions}
-              title="Show do Milhão - Promo Brindes"
+              title="Show do milhão - promo brindes"
               onComplete={handleMillionaireComplete}
             />
           </motion.div>

@@ -167,7 +167,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
             <Trophy className="w-6 h-6 text-amber-500" />
           </div>
           <div>
-            <h3 className="font-black uppercase tracking-[0.2em] text-xs text-foreground">Tactical Ranking</h3>
+            <h3 className="font-black uppercase tracking-[0.2em] text-xs text-foreground">Tactical ranking</h3>
             <div className="flex items-center gap-2">
               <span className="text-[10px] text-primary font-black uppercase tracking-tighter italic">ALPHA_SECTOR_01</span>
               <Badge variant="outline" className="h-4 text-[8px] border-primary/20 text-primary/70 font-black">ACTIVE</Badge>

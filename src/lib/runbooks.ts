@@ -22,13 +22,13 @@ export interface Runbook {
 
 const commonWebhookLinks = [
   { label: "Burn Rate (multi-window)", href: "/admin/burn-rate" },
-  { label: "Error Budget 30d", href: "/admin/error-budget" },
-  { label: "Reliability SLO", href: "/admin/reliability" },
+  { label: "Error budget 30d", href: "/admin/error-budget" },
+  { label: "SLO de confiabilidade", href: "/admin/reliability" },
 ];
 
 const predictionLinks = [
-  { label: "Admin de Previsões", href: "/previsoes/admin" },
-  { label: "Central de Segurança", href: "/security-dashboard" },
+  { label: "Admin de previsões", href: "/previsoes/admin" },
+  { label: "Central de segurança", href: "/security-dashboard" },
 ];
 
 /**
@@ -42,7 +42,7 @@ export function alertTypeToRunbookSlug(alertType: string): string {
 export const RUNBOOKS: Record<string, Runbook> = {
   "burn-rate-fast": {
     slug: "burn-rate-fast",
-    title: "Burn Rate Rápido (1h ∧ 5min ≥ 14.4x)",
+    title: "Burn rate rápido (1h ∧ 5min ≥ 14.4x)",
     severity: "critical",
     summary:
       "Ambas as janelas do par rápido cruzaram o threshold. O SLO 99% será totalmente queimado em ~2h se nada for feito.",
@@ -71,7 +71,7 @@ export const RUNBOOKS: Record<string, Runbook> = {
   },
   "burn-rate-slow": {
     slug: "burn-rate-slow",
-    title: "Burn Rate Lento (6h ∧ 30min ≥ 6x)",
+    title: "Burn rate lento (6h ∧ 30min ≥ 6x)",
     severity: "high",
     summary:
       "Degradação sustentada. O par lento indica erro crônico — ainda há orçamento, mas se ignorado consome o mês.",
@@ -97,7 +97,7 @@ export const RUNBOOKS: Record<string, Runbook> = {
   },
   "error-budget-critical": {
     slug: "error-budget-critical",
-    title: "Error Budget Crítico (≥ 90% consumido)",
+    title: "Error budget crítico (≥ 90% consumido)",
     severity: "critical",
     summary:
       "Mais de 90% do orçamento mensal foi queimado. Política: congelar releases não-essenciais até estabilizar.",
@@ -122,7 +122,7 @@ export const RUNBOOKS: Record<string, Runbook> = {
   },
   "error-budget-high": {
     slug: "error-budget-high",
-    title: "Error Budget Alto (≥ 75% consumido)",
+    title: "Error budget alto (≥ 75% consumido)",
     severity: "high",
     summary: "Sinal amarelo forte. Reduzir mudanças arriscadas e investigar as maiores fontes de falha.",
     owner: "Tech Lead",

@@ -93,7 +93,7 @@ export function DevelopmentPlanManager() {
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: "Total de PDIs", value: plans?.length || 0, color: "#6366f1", icon: FileText },
+          { label: "Total de pDIs", value: plans?.length || 0, color: "#6366f1", icon: FileText },
           { label: "Ativos", value: plans?.filter((p) => p.status === "active").length || 0, color: "#3b82f6", icon: Clock },
           { label: "Concluídos", value: plans?.filter((p) => p.status === "completed").length || 0, color: "#10b981", icon: CheckCircle2 },
           { label: "Colaboradores", value: new Set(plans?.map((p) => p.user_id)).size, color: "#8b5cf6", icon: Users },
@@ -113,7 +113,7 @@ export function DevelopmentPlanManager() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg">Planos de Desenvolvimento</CardTitle>
+          <CardTitle className="text-lg">Planos de desenvolvimento</CardTitle>
           <CardDescription>{filteredPlans?.length || 0} planos encontrados</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -149,7 +149,7 @@ export function DevelopmentPlanManager() {
                             <DropdownMenu>
                               <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label={`Ações do plano ${plan.title}`}><MoreVertical className="w-4 h-4" /></Button></DropdownMenuTrigger>
                               <DropdownMenuContent align="end">
-                                <DropdownMenuItem onClick={() => setSelectedPlan(plan.id)}><Eye className="w-4 h-4 mr-2" />Ver Detalhes</DropdownMenuItem>
+                                <DropdownMenuItem onClick={() => setSelectedPlan(plan.id)}><Eye className="w-4 h-4 mr-2" />Ver detalhes</DropdownMenuItem>
                                 <DropdownMenuItem className="text-destructive" onClick={() => deletePlan.mutate(plan.id)}><Trash2 className="w-4 h-4 mr-2" />Excluir</DropdownMenuItem>
                               </DropdownMenuContent>
                             </DropdownMenu>

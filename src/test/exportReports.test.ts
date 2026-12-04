@@ -136,13 +136,13 @@ describe("exportReports", () => {
     expect(report.sections[0].data).toEqual(
       expect.arrayContaining([
         { metric: "Total de Membros", value: 2 },
-        { metric: "XP Total da Equipe", value: 2000 },
-        { metric: "Quests Completadas", value: 14 },
+        { metric: "XP total da Equipe", value: 2000 },
+        { metric: "Quests completadas", value: 14 },
       ]),
     );
 
     const csv = await exportCsv(report);
-    expect(csv).toContain("## Performance Individual");
+    expect(csv).toContain("## Performance individual");
     expect(csv).toContain("Ana");
     expect(csv).toContain("Bruno");
     expect(csv).toContain("Moedas");
@@ -158,14 +158,14 @@ describe("exportReports", () => {
       topTrails: [{ name: "Trilha de Vendas", completions: 5 }],
     });
 
-    expect(report.title).toBe("Relatório de Engajamento");
+    expect(report.title).toBe("Relatório de engajamento");
     expect(report.sections.map((s) => s.title)).toEqual([
-      "Métricas de Usuários Ativos",
-      "Conquistas Mais Desbloqueadas",
-      "Trilhas Mais Completadas",
+      "Métricas de usuários ativos",
+      "Conquistas mais desbloqueadas",
+      "Trilhas mais completadas",
     ]);
     expect(report.sections[0].data).toEqual(
-      expect.arrayContaining([{ metric: "Tempo Médio de Sessão", value: "18 min" }]),
+      expect.arrayContaining([{ metric: "Tempo médio de Sessão", value: "18 min" }]),
     );
   });
 

@@ -101,7 +101,7 @@ export default function SecurityDigests() {
             <div>
               <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
                 <ShieldAlert className="w-7 h-7 text-primary" />
-                Histórico de Digests de Segurança
+                Histórico de digests de segurança
               </h1>
               <p className="text-sm text-muted-foreground">
                 Últimas 12 semanas — SLA, MTTR e top ofensores
@@ -136,7 +136,7 @@ export default function SecurityDigests() {
         {chartData.length > 0 && (
           <Card>
             <CardHeader>
-              <CardTitle>Tendência SLA e MTTR</CardTitle>
+              <CardTitle>Tendência de SLA e MTTR</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="h-72">

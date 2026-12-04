@@ -10,7 +10,7 @@ export const DASHBOARD_TEXTS = {
   
   // User Menu
   userMenu: {
-    profile: "Meu Perfil",
+    profile: "Meu perfil",
     logout: "Sair",
     logoutSuccess: "Até logo! 👋",
   },

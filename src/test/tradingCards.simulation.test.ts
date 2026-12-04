@@ -46,7 +46,7 @@ function makeOwned(pool: CardDefinition[], rnd: () => number): OwnedCard[] {
     .map((c) => ({ card_id: c.id, quantity: 1 + Math.floor(rnd() * 4) }));
 }
 
-describe("Álbum de Cartas — simulação massiva", () => {
+describe("Álbum de cartas — simulação massiva", () => {
   it("preserva invariantes de sorteio, garantia e contabilidade em 800 cenários", () => {
     for (let seed = 1; seed <= 800; seed++) {
       const rnd = mulberry32(seed);

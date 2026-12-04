@@ -94,7 +94,7 @@ export const PromotionFormDialog = forwardRef<HTMLDivElement, PromotionFormDialo
       <DialogContent className="max-w-lg overflow-y-auto">
         <DialogHeader>
           <DialogTitle>
-            {editingPromotion ? "Editar Promoção" : "Nova Promoção"}
+            {editingPromotion ? "Editar Promoção" : "Nova promoção"}
           </DialogTitle>
           <DialogDescription>Configure os detalhes da oferta temporária</DialogDescription>
         </DialogHeader>
@@ -120,12 +120,12 @@ export const PromotionFormDialog = forwardRef<HTMLDivElement, PromotionFormDialo
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="promo-title">Título da Promoção</Label>
+            <Label htmlFor="promo-title">Título da promoção</Label>
             <Input
               id="promo-title"
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              placeholder="Ex: Black Friday - 50% OFF!"
+              placeholder="Ex: black Friday - 50% OFF!"
               required
             />
           </div>
@@ -142,7 +142,7 @@ export const PromotionFormDialog = forwardRef<HTMLDivElement, PromotionFormDialo
           </div>
 
           <div className="space-y-3">
-            <Label>Tipo de Desconto</Label>
+            <Label>Tipo de desconto</Label>
             <div className="flex gap-2">
               <Button
                 type="button"
@@ -189,7 +189,7 @@ export const PromotionFormDialog = forwardRef<HTMLDivElement, PromotionFormDialo
               </div>
             ) : (
               <div className="space-y-2">
-                <Label htmlFor="discount-coins">Desconto em Moedas</Label>
+                <Label htmlFor="discount-coins">Desconto em moedas</Label>
                 <Input
                   id="discount-coins"
                   type="number"
@@ -253,7 +253,7 @@ export const PromotionFormDialog = forwardRef<HTMLDivElement, PromotionFormDialo
           </div>
 
           <div className="flex items-center justify-between">
-            <Label htmlFor="promo-active">Promoção Ativa</Label>
+            <Label htmlFor="promo-active">Promoção ativa</Label>
             <Switch
               id="promo-active"
               checked={formData.is_active}

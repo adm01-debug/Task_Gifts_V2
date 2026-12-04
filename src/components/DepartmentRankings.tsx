@@ -27,33 +27,33 @@ interface RankingMetric {
 
 const departmentMetrics: Record<string, RankingMetric[]> = {
   comercial: [
-    { key: "sales_value", label: "Valor em Vendas", icon: "💰", format: (v) => `R$ ${formatNumber(v)}` },
-    { key: "orders_closed", label: "Pedidos Fechados", icon: "📦", format: (v) => `${v} pedidos` },
-    { key: "conversion_rate", label: "Taxa Conversão", icon: "📈", format: (v) => `${v}%` },
-    { key: "response_time", label: "Tempo Resposta", icon: "⚡", format: (v) => `${v}min` },
+    { key: "sales_value", label: "Valor em vendas", icon: "💰", format: (v) => `R$ ${formatNumber(v)}` },
+    { key: "orders_closed", label: "Pedidos fechados", icon: "📦", format: (v) => `${v} pedidos` },
+    { key: "conversion_rate", label: "Taxa conversão", icon: "📈", format: (v) => `${v}%` },
+    { key: "response_time", label: "Tempo resposta", icon: "⚡", format: (v) => `${v}min` },
   ],
   artes: [
-    { key: "layouts_delivered", label: "Layouts Entregues", icon: "🎨", format: (v) => `${v} layouts` },
+    { key: "layouts_delivered", label: "Layouts entregues", icon: "🎨", format: (v) => `${v} layouts` },
     { key: "first_approval", label: "Aprovação 1ª", icon: "✅", format: (v) => `${v}%` },
-    { key: "avg_time", label: "Tempo Médio", icon: "⏱️", format: (v) => `${v}h` },
+    { key: "avg_time", label: "Tempo médio", icon: "⏱️", format: (v) => `${v}h` },
     { key: "corrections", label: "Correções", icon: "🔄", format: (v) => `${v}` },
   ],
   compras: [
-    { key: "orders_processed", label: "Pedidos Processados", icon: "📋", format: (v) => `${v} pedidos` },
-    { key: "savings", label: "Economia Negociada", icon: "💰", format: (v) => `${v}%` },
-    { key: "quote_time", label: "Tempo de Cotação", icon: "⏱️", format: (v) => `${v}h` },
-    { key: "active_suppliers", label: "Fornecedores Ativos", icon: "🏪", format: (v) => `${v}` },
+    { key: "orders_processed", label: "Pedidos processados", icon: "📋", format: (v) => `${v} pedidos` },
+    { key: "savings", label: "Economia negociada", icon: "💰", format: (v) => `${v}%` },
+    { key: "quote_time", label: "Tempo de cotação", icon: "⏱️", format: (v) => `${v}h` },
+    { key: "active_suppliers", label: "Fornecedores ativos", icon: "🏪", format: (v) => `${v}` },
   ],
   gravacao: [
-    { key: "volume_produced", label: "Volume Produzido", icon: "🖨️", format: (v) => `${v} un` },
-    { key: "quality_rate", label: "Taxa Qualidade", icon: "✨", format: (v) => `${v}%` },
-    { key: "avg_batch_time", label: "Tempo Médio/Lote", icon: "⏱️", format: (v) => `${v}min` },
-    { key: "zero_rework", label: "Dias Sem Retrabalho", icon: "🏆", format: (v) => `${v} dias` },
+    { key: "volume_produced", label: "Volume produzido", icon: "🖨️", format: (v) => `${v} un` },
+    { key: "quality_rate", label: "Taxa qualidade", icon: "✨", format: (v) => `${v}%` },
+    { key: "avg_batch_time", label: "Tempo médio/Lote", icon: "⏱️", format: (v) => `${v}min` },
+    { key: "zero_rework", label: "Dias sem retrabalho", icon: "🏆", format: (v) => `${v} dias` },
   ],
   expedicao: [
     { key: "checks_done", label: "Conferências", icon: "📦", format: (v) => `${v}` },
-    { key: "divergences_found", label: "Divergências Identificadas", icon: "⚠️", format: (v) => `${v}` },
-    { key: "processing_time", label: "Tempo Processamento", icon: "⏱️", format: (v) => `${v}min` },
+    { key: "divergences_found", label: "Divergências identificadas", icon: "⚠️", format: (v) => `${v}` },
+    { key: "processing_time", label: "Tempo processamento", icon: "⏱️", format: (v) => `${v}min` },
     { key: "box_organization", label: "Organização BOX", icon: "🗃️", format: (v) => `${v}%` },
   ],
 };
@@ -239,7 +239,7 @@ export default function DepartmentRankings() {
               <Trophy className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <CardTitle className="text-lg">Rankings Departamentais</CardTitle>
+              <CardTitle className="text-lg">Rankings departamentais</CardTitle>
               <p className="text-sm text-muted-foreground">
                 Melhores desempenhos por área
               </p>
@@ -252,7 +252,7 @@ export default function DepartmentRankings() {
                 <SelectValue placeholder="Departamento" />
               </SelectTrigger>
               <SelectContent>
-                <AllSelectItem label="Ranking Geral" />
+                <AllSelectItem label="Ranking geral" />
                 {departments.map(dept => (
                   <SelectItem key={dept.id} value={dept.id}>
                     {dept.name}

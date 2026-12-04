@@ -37,7 +37,7 @@ export function KeyboardShortcutsHelp() {
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Keyboard className="w-5 h-5" />
-              Atalhos de Teclado
+              Atalhos de teclado
             </DialogTitle>
           </DialogHeader>
 

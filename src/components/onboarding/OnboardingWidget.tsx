@@ -46,7 +46,7 @@ export function OnboardingWidget() {
                   <Sparkles className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h3 className="font-black text-lg tracking-tight">PROGRESSO DE RECRUTA</h3>
+                  <h3 className="font-black text-lg tracking-tight">Progresso de recruta</h3>
                   <p className="text-xs font-bold text-muted-foreground/70 uppercase tracking-widest">
                     {completedCount} DE {totalSteps} OBJETIVOS COMPLETOS
                   </p>
@@ -74,7 +74,7 @@ export function OnboardingWidget() {
                     {nextStep.icon}
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-black text-violet-500/70 uppercase tracking-tighter">PRÓXIMA MISSÃO</span>
+                    <span className="text-[10px] font-black text-violet-500/70 uppercase tracking-tighter">Próxima missão</span>
                     <span className="text-sm font-bold tracking-tight">{nextStep.title}</span>
                   </div>
                 </div>

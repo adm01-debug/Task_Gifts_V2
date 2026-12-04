@@ -30,21 +30,21 @@ const getStatusConfig = (status: string) => {
         icon: <CheckCircle2 className="h-4 w-4 text-emerald-500" />, 
         color: "text-emerald-500", 
         bgColor: "bg-emerald-500/10", 
-        label: "Operação Finalizada" 
+        label: "Operação finalizada" 
       };
     case "at_risk": 
       return { 
         icon: <AlertCircle className="h-4 w-4 text-red-500" />, 
         color: "text-red-500", 
         bgColor: "bg-red-500/10", 
-        label: "Estado Crítico" 
+        label: "Estado crítico" 
       };
     default: 
       return { 
         icon: <Clock className="h-4 w-4 text-amber-500" />, 
         color: "text-amber-500", 
         bgColor: "bg-amber-500/10", 
-        label: "Em Execução" 
+        label: "Em execução" 
       };
   }
 };
@@ -53,19 +53,19 @@ const getPriorityConfig = (priority: string) => {
   switch (priority) {
     case "high": 
       return { 
-        label: "PRIORIDADE ALTA", 
+        label: "Prioridade alta", 
         variant: "destructive" as const,
         glow: "shadow-[0_0_15px_rgba(239,68,68,0.2)]"
       };
     case "medium": 
       return { 
-        label: "PRIORIDADE MÉDIA", 
+        label: "Prioridade média", 
         variant: "default" as const,
         glow: "shadow-[0_0_15px_rgba(59,130,246,0.2)]"
       };
     default: 
       return { 
-        label: "PRIORIDADE BAIXA", 
+        label: "Prioridade baixa", 
         variant: "secondary" as const,
         glow: ""
       };
@@ -155,7 +155,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
               <div className="flex items-center gap-2.5 p-3 rounded-xl bg-white/[0.02] border border-white/5">
                 <Calendar className="h-4 w-4 text-primary" />
                 <div className="flex flex-col">
-                  <span className="text-[8px] font-black text-slate-500 uppercase tracking-widest">Protocolo Prazo</span>
+                  <span className="text-[8px] font-black text-slate-500 uppercase tracking-widest">Protocolo prazo</span>
                   <span className="text-[10px] font-bold text-white uppercase">{format(new Date(goal.due_date), "dd MMM yyyy", { locale: ptBR })}</span>
                 </div>
               </div>
@@ -174,7 +174,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
           <div className="pt-4 border-t border-white/5 space-y-4">
             <div className="flex items-center justify-between">
               <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500 flex items-center gap-2">
-                <Target className="w-3 h-3" /> Key Results
+                <Target className="w-3 h-3" /> Key results
               </h4>
               <Dialog open={selectedGoal === goal.id} onOpenChange={(open) => setSelectedGoal(open ? goal.id : null)}>
                 <DialogTrigger asChild>
@@ -188,7 +188,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                   </DialogHeader>
                   <div className="space-y-4 pt-4">
                     <div className="space-y-2">
-                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-500">Objetivo Mensurável</Label>
+                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-500">Objetivo mensurável</Label>
                       <Input 
                         value={newKeyResult.title} 
                         onChange={(e) => setNewKeyResult({ ...newKeyResult, title: e.target.value } as typeof newKeyResult)} 
@@ -217,7 +217,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                       </div>
                     </div>
                     <Button onClick={() => onAddKeyResult(goal.id)} className="w-full h-12 rounded-xl font-black uppercase tracking-widest">
-                      Autorizar Registro
+                      Autorizar registro
                     </Button>
                   </div>
                 </DialogContent>
@@ -252,7 +252,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
             ) : (
               <div className="py-6 flex flex-col items-center justify-center border-2 border-dashed border-white/5 rounded-2xl">
                 <Target className="w-8 h-8 text-slate-700 mb-2 opacity-30" />
-                <p className="text-[8px] font-black text-slate-500 uppercase tracking-widest">Nenhum Key Result Vinculado</p>
+                <p className="text-[8px] font-black text-slate-500 uppercase tracking-widest">Nenhum key result vinculado</p>
               </div>
             )}
           </div>
@@ -264,7 +264,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                 className="flex-1 h-12 rounded-xl border-emerald-500/30 bg-emerald-500/10 text-emerald-500 font-black uppercase tracking-widest text-[9px] hover:bg-emerald-500 hover:text-white transition-all shadow-lg hover:shadow-emerald-500/20" 
                 onClick={() => onUpdateGoal({ goalId: goal.id, updates: { status: "completed", progress_percent: 100 } })}
               >
-                <CheckCircle2 className="h-3.5 w-3.5 mr-2" /> Finalizar Missão
+                <CheckCircle2 className="h-3.5 w-3.5 mr-2" /> Finalizar missão
               </Button>
             )}
             <Button 
@@ -272,7 +272,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
               className="h-12 px-4 rounded-xl text-slate-500 hover:text-red-500 hover:bg-red-500/10 font-black uppercase tracking-widest text-[8px] transition-all" 
               onClick={() => onDeleteGoal(goal.id)}
             >
-              Abortar
+              Cancelar
             </Button>
           </div>
         </CardContent>

@@ -85,7 +85,7 @@ export const RewardsManager = forwardRef<HTMLDivElement>(function RewardsManager
         </h2>
         <Button onClick={handleCreate}>
           <Plus className="w-4 h-4 mr-2" />
-          Nova Recompensa
+          Nova recompensa
         </Button>
       </div>
 

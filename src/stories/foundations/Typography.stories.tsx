@@ -224,7 +224,7 @@ export const NumbersAndData: StoryObj = {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="p-4 bg-muted/50 rounded-lg text-center">
             <p className="text-4xl font-bold text-xp">2,450</p>
-            <p className="text-sm text-muted-foreground">XP Total</p>
+            <p className="text-sm text-muted-foreground">XP total</p>
           </div>
           <div className="p-4 bg-muted/50 rounded-lg text-center">
             <p className="text-4xl font-bold text-coins">1,234</p>

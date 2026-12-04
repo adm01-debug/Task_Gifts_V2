@@ -45,7 +45,7 @@ const navItems: NavItem[] = [
   { icon: Heart, label: "Mentoria", path: "/mentoria" },
   { icon: LineChart, label: rotuloDoMenu("/executivo"), path: "/executivo" },
   { icon: BookOpen, label: "Trilhas", path: "/trails" },
-  { icon: Gamepad2, label: "Quiz Diário", path: "/quiz" },
+  { icon: Gamepad2, label: "Quiz diário", path: "/quiz" },
   { icon: HelpCircle, label: rotuloDoMenu("/quiz/admin"), path: "/quiz/admin" },
   { icon: Target, label: rotuloDoMenu("/manager") },
   { icon: PlusCircle, label: rotuloDoMenu("/quest-builder"), path: "/quest-builder" },
@@ -121,7 +121,7 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
               </div>
               <div>
                 <DrawerTitle className="text-left">Task Gifts</DrawerTitle>
-                <p className="text-xs text-muted-foreground">Gamify your work</p>
+                <p className="text-xs text-muted-foreground">Gamifique o seu trabalho</p>
               </div>
             </div>
             <DrawerClose asChild>
@@ -219,7 +219,7 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
             <div className="bg-muted/50 rounded-xl p-3 text-center">
               <div className="flex items-center justify-center gap-2 mb-1">
                 <Zap className="w-4 h-4 text-success" />
-                <span className="text-sm text-muted-foreground">XP Total</span>
+                <span className="text-sm text-muted-foreground">XP total</span>
               </div>
               <p className="text-xl font-bold text-success">{formatNumber(xp)}</p>
             </div>
@@ -265,7 +265,7 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
                   <Bot className="w-5 h-5 text-primary-foreground" />
                 </div>
                 <div className="text-left">
-                  <span className="font-semibold text-primary">AI Coach</span>
+                  <span className="font-semibold text-primary">AI coach</span>
                   <p className="text-xs text-muted-foreground">Pergunte qualquer coisa</p>
                 </div>
               </motion.button>

@@ -168,7 +168,7 @@ export const KudosRanking = () => {
             <Award className="w-4 h-4 text-pink-500" />
           </div>
           <div>
-            <h3 className="font-bold">Ranking Mensal</h3>
+            <h3 className="font-bold">Ranking mensal</h3>
             <p className="text-xs text-muted-foreground">Mais reconhecidos do mês</p>
           </div>
         </div>

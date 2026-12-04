@@ -143,7 +143,7 @@ function EvaluationCard({
 
             {(evaluation.strengths?.length || 0) > 0 && (
               <div className="mt-3">
-                <p className="text-xs text-muted-foreground mb-1">Pontos Fortes</p>
+                <p className="text-xs text-muted-foreground mb-1">Pontos fortes</p>
                 <div className="flex flex-wrap gap-1">
                   {evaluation.strengths?.map((s, i) => <Badge key={i} variant="secondary" className="text-xs">{s}</Badge>)}
                 </div>
@@ -152,7 +152,7 @@ function EvaluationCard({
 
             {(evaluation.development_areas?.length || 0) > 0 && (
               <div className="mt-2">
-                <p className="text-xs text-muted-foreground mb-1">Áreas de Desenvolvimento</p>
+                <p className="text-xs text-muted-foreground mb-1">Áreas de desenvolvimento</p>
                 <div className="flex flex-wrap gap-1">
                   {evaluation.development_areas?.map((s, i) => <Badge key={i} variant="outline" className="text-xs">{s}</Badge>)}
                 </div>

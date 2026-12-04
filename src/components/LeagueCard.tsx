@@ -143,7 +143,7 @@ export const LeagueCard = memo(function LeagueCard() {
           <div className="w-20 h-20 rounded-full bg-muted/20 flex items-center justify-center mx-auto mb-6">
             <Trophy className="h-10 w-10 text-muted-foreground opacity-50" />
           </div>
-          <h3 className="text-xl font-black uppercase tracking-tight mb-2">Sem Divisão</h3>
+          <h3 className="text-xl font-black uppercase tracking-tight mb-2">Sem divisão</h3>
           <p className="text-muted-foreground text-sm max-w-xs mx-auto">
             A jornada competitiva espera por você. Complete sua primeira atividade para entrar no ranking mundial.
           </p>
@@ -182,7 +182,7 @@ export const LeagueCard = memo(function LeagueCard() {
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <Badge variant="outline" className="text-[10px] font-black uppercase tracking-[0.2em] border-primary/30 text-primary bg-primary/5">
-                  Operational Level
+                  Operational level
                 </Badge>
               </div>
               <CardTitle className="text-2xl font-black tracking-tighter uppercase italic text-shadow-glow">
@@ -200,7 +200,7 @@ export const LeagueCard = memo(function LeagueCard() {
           </div>
           <div className="flex flex-col items-end gap-2">
             <div className="text-right">
-              <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1">Xp Protocol</div>
+              <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1">Xp protocol</div>
               <Badge 
                 className="px-4 py-1.5 font-black text-xs shadow-glow border-none"
                 style={{ backgroundColor: currentLeague?.color, color: 'white' }}
@@ -244,7 +244,7 @@ export const LeagueCard = memo(function LeagueCard() {
             whileHover={{ y: -5 }}
             className="p-5 rounded-3xl bg-white/5 border border-white/10 flex flex-col items-center justify-center space-y-2 group shadow-xl"
           >
-            <span className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] group-hover:text-primary transition-colors">Combat Rank</span>
+            <span className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] group-hover:text-primary transition-colors">Combat rank</span>
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
                 {getPositionIcon(userPosition)}
@@ -261,7 +261,7 @@ export const LeagueCard = memo(function LeagueCard() {
             whileHover={{ y: -5 }}
             className="p-5 rounded-3xl bg-white/5 border border-white/10 flex flex-col items-center justify-center space-y-2 group shadow-xl"
           >
-            <span className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] group-hover:text-amber-500 transition-colors">Weekly Intel</span>
+            <span className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] group-hover:text-amber-500 transition-colors">Weekly intel</span>
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-amber-500/10 flex items-center justify-center">
                 <Zap className="h-5 w-5 text-amber-500 fill-amber-500 shadow-glow-sm" />
@@ -299,11 +299,11 @@ export const LeagueCard = memo(function LeagueCard() {
         <div className="bg-black/20 backdrop-blur-md rounded-[2.5rem] p-3 border border-white/5 relative z-10">
           <div className="px-6 py-4 flex items-center justify-between border-b border-white/5 mb-3">
             <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary flex items-center gap-3">
-              <Trophy className="w-4 h-4" /> Global Operatives
+              <Trophy className="w-4 h-4" /> Global operatives
             </span>
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse shadow-[0_0_8px_#ef4444]" />
-              <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Live Feed</span>
+              <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Live feed</span>
             </div>
           </div>
           

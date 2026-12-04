@@ -1,5 +1,5 @@
 /**
- * Canal de Opiniões — lógica pura.
+ * Canal de opiniões — lógica pura.
  *
  * Este módulo NÃO acessa banco nem React. Ele concentra três responsabilidades
  * críticas que precisam ser testáveis de forma exaustiva:
@@ -417,7 +417,7 @@ export function buildOpinionActionPlanSeed(entry: OpinionFeedEntry | null | unde
   if (!topic) return null;
   return {
     title: `Tratativa: ${topic}`,
-    what: `Endereçar a manifestação "${topic}" registrada no Canal de Opiniões (${entry.categoryLabel.toLowerCase()}).`,
+    what: `Endereçar a manifestação "${topic}" registrada no Canal de opiniões (${entry.categoryLabel.toLowerCase()}).`,
     why: `${entry.supportCount} pessoa(s) apoiaram esta manifestação, com urgência ${entry.urgencyLabel.toLowerCase()}.`,
   };
 }

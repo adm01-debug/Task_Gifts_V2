@@ -132,15 +132,15 @@ export default function BingoPage() {
 
   return (
     <PageShell
-      title="Bingo de Missões"
+      title="Bingo de missões"
       subtitle="Complete desafios reais do dia a dia e feche linhas para ganhar moedas e XP."
     >
       <SEOHead
-        title="Bingo de Missões | Task Gifts"
+        title="Bingo de missões | task gifts"
         description="Cartela mensal de desafios reais: conclua tarefas, seja pontual, reconheça colegas e feche linhas para ganhar recompensas."
       />
 
-      <SectionErrorBoundary sectionName="Bingo de Missões">
+      <SectionErrorBoundary sectionName="Bingo de missões">
         {isLoading || (!card && isFetching) ? (
           <div className="space-y-4">
             <Skeleton className="h-24 w-full rounded-xl" />

@@ -143,7 +143,7 @@ export function QuizDailyRanking() {
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-lg">
             <Trophy className="w-5 h-5 text-primary" />
-            Ranking do Dia
+            Ranking do dia
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -159,7 +159,7 @@ export function QuizDailyRanking() {
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-lg">
             <Trophy className="w-5 h-5 text-primary" />
-            Ranking do Dia
+            Ranking do dia
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -179,7 +179,7 @@ export function QuizDailyRanking() {
       <CardHeader className="pb-3 bg-gradient-to-r from-primary/10 to-transparent">
         <CardTitle className="flex items-center gap-2 text-lg">
           <Trophy className="w-5 h-5 text-primary" />
-          Ranking do Dia
+          Ranking do dia
           <Badge variant="secondary" className="ml-auto text-xs">
             {ranking.length} jogadores
           </Badge>

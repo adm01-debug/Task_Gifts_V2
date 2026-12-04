@@ -109,7 +109,7 @@ export function StrugglingAreasSection({ strugglingAreas, loading }: {
 }) {
   return (
     <>
-      <ChartCard title="Áreas com Alto Abandono" subtitle="Quests com taxa de abandono ≥ 20%" delay={0.1} loading={loading}>
+      <ChartCard title="Áreas com alto abandono" subtitle="Quests com taxa de abandono ≥ 20%" delay={0.1} loading={loading}>
         <div className="space-y-4">
           {(strugglingAreas || []).length === 0 ? (
             <p className="text-sm text-muted-foreground text-center py-8">Nenhuma área crítica identificada. Excelente!</p>
@@ -132,7 +132,7 @@ export function StrugglingAreasSection({ strugglingAreas, loading }: {
       </ChartCard>
 
       <Card className="p-6 bg-gradient-to-br from-primary/5 to-accent/5 border-border/50">
-        <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2"><Target className="w-5 h-5 text-primary" />Recomendações de Melhoria</h3>
+        <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2"><Target className="w-5 h-5 text-primary" />Recomendações de melhoria</h3>
         <div className="grid md:grid-cols-2 gap-4">
           {[
             { icon: "📚", title: "Conteúdo", text: "Divida quests longas em módulos de 15-20 minutos para melhorar retenção." },

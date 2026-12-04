@@ -120,7 +120,7 @@ export function NineBoxMatrix() {
             <SelectContent><SelectItem value="">Todos</SelectItem>{periods?.map((period) => <SelectItem key={period} value={period}>{period}</SelectItem>)}</SelectContent>
           </Select>
           <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
-            <DialogTrigger asChild><Button><Plus className="w-4 h-4 mr-2" />Nova Avaliação</Button></DialogTrigger>
+            <DialogTrigger asChild><Button><Plus className="w-4 h-4 mr-2" />Nova avaliação</Button></DialogTrigger>
             <DialogContent className="max-w-md">
               <CreateEvaluationForm 
                 profiles={profiles || []} 
@@ -132,7 +132,7 @@ export function NineBoxMatrix() {
       </div>
 
       <Card>
-        <CardHeader><CardTitle className="text-lg">Distribuição de Talentos</CardTitle><CardDescription>{evaluations?.length || 0} avaliações no período selecionado</CardDescription></CardHeader>
+        <CardHeader><CardTitle className="text-lg">Distribuição de talentos</CardTitle><CardDescription>{evaluations?.length || 0} avaliações no período selecionado</CardDescription></CardHeader>
         <CardContent>
           <div className="relative">
             <div className="absolute -left-8 top-1/2 -translate-y-1/2 -rotate-90 text-sm font-medium text-muted-foreground whitespace-nowrap">POTENCIAL →</div>

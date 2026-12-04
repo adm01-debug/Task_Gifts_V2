@@ -54,11 +54,11 @@ type PeriodType = "today" | "week" | "month" | "all" | "custom";
 
 const activityTypeConfig: Record<string, { label: string; icon: React.ElementType; color: string }> = {
   all: { label: "Todas", icon: Activity, color: "text-primary" },
-  xp_gained: { label: "XP Ganho", icon: Zap, color: "text-yellow-500" },
-  level_up: { label: "Level Up", icon: Trophy, color: "text-purple-500" },
+  xp_gained: { label: "XP ganho", icon: Zap, color: "text-yellow-500" },
+  level_up: { label: "Level up", icon: Trophy, color: "text-purple-500" },
   quest_completed: { label: "Quests", icon: CheckCircle, color: "text-green-500" },
-  kudos_given: { label: "Kudos Enviados", icon: Star, color: "text-amber-500" },
-  kudos_received: { label: "Kudos Recebidos", icon: Gift, color: "text-pink-500" },
+  kudos_given: { label: "Kudos enviados", icon: Star, color: "text-amber-500" },
+  kudos_received: { label: "Kudos recebidos", icon: Gift, color: "text-pink-500" },
   achievement_unlocked: { label: "Conquistas", icon: Trophy, color: "text-orange-500" },
   streak_updated: { label: "Streaks", icon: Flame, color: "text-red-500" },
 };
@@ -146,7 +146,7 @@ export default function SocialFeedPage() {
    }
 
    return (
-     <PageShell title="Feed Social" subtitle="Acompanhe o progresso de todos" icon={<Activity className="h-6 w-6" />} hideHeader>
+     <PageShell title="Feed social" subtitle="Acompanhe o progresso de todos" icon={<Activity className="h-6 w-6" />} hideHeader>
        <SEOHead {...seoData} />
        <header className="px-4 py-6 border-b border-border/50 mb-6 flex items-center justify-end">
          <Button onClick={() => refetch()} variant="outline" size="sm" className="gap-2">
@@ -274,7 +274,7 @@ export default function SocialFeedPage() {
           >
             <Zap className="w-5 h-5 mx-auto mb-2 text-yellow-500" />
             <p className="text-2xl font-bold">{stats.xpGained}</p>
-            <p className="text-xs text-muted-foreground">XP Ganho</p>
+            <p className="text-xs text-muted-foreground">XP ganho</p>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -284,7 +284,7 @@ export default function SocialFeedPage() {
           >
             <Trophy className="w-5 h-5 mx-auto mb-2 text-purple-500" />
             <p className="text-2xl font-bold">{stats.levelUps}</p>
-            <p className="text-xs text-muted-foreground">Level Ups</p>
+            <p className="text-xs text-muted-foreground">Level ups</p>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -313,7 +313,7 @@ export default function SocialFeedPage() {
           <CardHeader className="pb-3">
             <CardTitle className="flex items-center gap-2">
               <Users className="w-5 h-5 text-primary" />
-              Timeline de Atividades
+              Timeline de atividades
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -335,7 +335,7 @@ export default function SocialFeedPage() {
                  variant="no-results"
                  title="Nenhuma atividade nesse filtro"
                  description="Ajuste os filtros ou selecione outro período para ver mais resultados do time."
-                 action={{ label: "Limpar Filtros", onClick: () => { setActivityType("all"); setPeriod("all"); } }}
+                 action={{ label: "Limpar filtros", onClick: () => { setActivityType("all"); setPeriod("all"); } }}
                />
             ) : (
               <div className="space-y-1">

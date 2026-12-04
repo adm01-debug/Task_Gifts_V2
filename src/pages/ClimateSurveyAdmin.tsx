@@ -240,11 +240,11 @@ export default function ClimateSurveyAdmin() {
   );
 
   return (
-    <PageShell title="Pesquisa de Clima — Gestão" icon={<ClipboardList className="h-6 w-6" />} hideHeader>
-      <PageWrapper pageName="Gestão de Clima" className="bg-background">
+    <PageShell title="Pesquisa de clima — gestão" icon={<ClipboardList className="h-6 w-6" />} hideHeader>
+      <PageWrapper pageName="Gestão de clima" className="bg-background">
         <SEOHead {...seoData} />
         {isMobile ? (
-          <MobilePageLayout title="Gestão de Clima" icon={ClipboardList} backPath="/clima">
+          <MobilePageLayout title="Gestão de clima" icon={ClipboardList} backPath="/clima">
             {content}
           </MobilePageLayout>
         ) : (

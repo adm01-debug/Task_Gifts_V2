@@ -46,7 +46,7 @@ const PLAN_STATUS_LABEL: Record<string, string> = {
 const MENTOR_ROLES = [
   { value: "mentor", label: "Mentor" },
   { value: "coach", label: "Coach" },
-  { value: "sponsor", label: "Padrinho / Sponsor" },
+  { value: "sponsor", label: "Padrinho / sponsor" },
 ];
 
 const formateDate = (value?: string | null) => {

@@ -127,7 +127,7 @@ export const PenaltyRulesManager = () => {
                 <AlertTriangle className="h-6 w-6 text-destructive" />
               </div>
               <div>
-                <CardTitle>Regras de Penalidade</CardTitle>
+                <CardTitle>Regras de penalidade</CardTitle>
                 <CardDescription>
                   Configure as regras automáticas de penalização por atraso, retrabalho e qualidade
                 </CardDescription>
@@ -137,12 +137,12 @@ export const PenaltyRulesManager = () => {
               <DialogTrigger asChild>
                 <Button onClick={() => { setEditingRule(null); resetForm(); }}>
                   <Plus className="h-4 w-4 mr-2" />
-                  Nova Regra
+                  Nova regra
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-w-2xl">
                 <DialogHeader>
-                  <DialogTitle>{editingRule ? "Editar Regra" : "Nova Regra de Penalidade"}</DialogTitle>
+                  <DialogTitle>{editingRule ? "Editar Regra" : "Nova regra de Penalidade"}</DialogTitle>
                   <DialogDescription>
                     Configure quando e quanto será penalizado automaticamente
                   </DialogDescription>
@@ -153,7 +153,7 @@ export const PenaltyRulesManager = () => {
                     <Input 
                       value={form.name} 
                       onChange={(e) => setForm({ ...form, name: e.target.value })} 
-                      placeholder="Ex: Atraso Leve (até 24h)"
+                      placeholder="Ex: atraso Leve (até 24h)"
                     />
                   </div>
                   <div className="col-span-2">
@@ -165,7 +165,7 @@ export const PenaltyRulesManager = () => {
                     />
                   </div>
                   <div>
-                    <Label>Tipo de Penalidade</Label>
+                    <Label>Tipo de penalidade</Label>
                     <Select value={form.penalty_type} onValueChange={(v) => setForm({ ...form, penalty_type: v })}>
                       <SelectTrigger><SelectValue /></SelectTrigger>
                       <SelectContent>
@@ -181,7 +181,7 @@ export const PenaltyRulesManager = () => {
                     <Input 
                       value={form.trigger_condition} 
                       onChange={(e) => setForm({ ...form, trigger_condition: e.target.value })} 
-                      placeholder="Ex: late_hours > 24"
+                      placeholder="Ex.: horas de atraso > 24"
                     />
                   </div>
                   <div>
@@ -303,7 +303,7 @@ export const PenaltyRulesManager = () => {
       {/* Penalidades Recentes */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg">Penalidades Recentes</CardTitle>
+          <CardTitle className="text-lg">Penalidades recentes</CardTitle>
           <CardDescription>Últimas penalidades aplicadas no sistema</CardDescription>
         </CardHeader>
         <CardContent>
@@ -313,7 +313,7 @@ export const PenaltyRulesManager = () => {
                 <TableRow>
                   <TableHead>Data</TableHead>
                   <TableHead>Tipo</TableHead>
-                  <TableHead>XP Deduzido</TableHead>
+                  <TableHead>XP deduzido</TableHead>
                   <TableHead>Motivo</TableHead>
                 </TableRow>
               </TableHeader>

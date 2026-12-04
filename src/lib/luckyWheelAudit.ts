@@ -1,5 +1,5 @@
 /**
- * Motor puro de auditoria de calibração da Roleta da Sorte.
+ * Motor puro de auditoria de calibração da Roleta da sorte.
  *
  * Responsabilidades:
  *  - normalizar registros da trilha imutável (`lucky_wheel_prize_audit`);

@@ -313,6 +313,14 @@
       "reason": "Guarda de botoes so de icone sem nome acessivel; chamada por lint:a11y no package.json, fora do dispatcher."
     },
     {
+      "id": "guarda-copy",
+      "kind": "legacy",
+      "files": ["scripts/ci/check-copy.mjs"],
+      "manual": ["node", "scripts/ci/check-copy.mjs"],
+      "triggers": ["manual"],
+      "reason": "Guarda de copy PT-BR; chamada por lint:copy no package.json, fora do dispatcher."
+    },
+    {
       "id": "legacy-db-tests",
       "kind": "legacy",
       "files": ["scripts/db-tests/rodar.sh"],

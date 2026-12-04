@@ -87,12 +87,12 @@ export default function BossBattlePage() {
 
   return (
     <PageShell
-      title="Chefão Departamental"
+      title="Chefão departamental"
       subtitle="A barra de vida coletiva cai a cada entrega real do time. Derrotem o chefão antes do prazo."
       icon={<Skull className="h-6 w-6" />}
     >
       <SEOHead
-        title="Chefão Departamental | Task Gifts"
+        title="Chefão departamental | task gifts"
         description="Batalha coletiva em que cada entrega do time reduz a vida do chefão antes do prazo."
       />
 

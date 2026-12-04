@@ -95,7 +95,7 @@ export function SearchResultsList({
         <>
           <CommandGroup heading={
             <div className="flex items-center justify-between">
-              <span className="flex items-center gap-1.5"><History className="w-3 h-3" />Buscas Recentes</span>
+              <span className="flex items-center gap-1.5"><History className="w-3 h-3" />Buscas recentes</span>
               <Button variant="ghost" size="sm" onClick={handleClearAllRecent} className="h-5 px-1.5 text-[10px] text-muted-foreground hover:text-foreground">Limpar tudo</Button>
             </div>
           }>
@@ -116,7 +116,7 @@ export function SearchResultsList({
 
       {categoryFilter === "all" && (
         <>
-          <CommandGroup heading="Ações Rápidas">
+          <CommandGroup heading="Ações rápidas">
             {quickActions.map((action) => (
               <CommandItem key={action.label} onSelect={() => handleQuickAction(action)} className="flex items-center gap-3 cursor-pointer">
                 <span className="text-lg">{action.icon}</span>
@@ -130,7 +130,7 @@ export function SearchResultsList({
 
       {(categoryFilter === "all" || categoryFilter === "trails") && trailSearchResults.length > 0 && (
         <>
-          <CommandGroup heading="Trilhas de Aprendizado">
+          <CommandGroup heading="Trilhas de aprendizado">
             {trailSearchResults.map((result) => {
               const trail = result.item;
               const titleMatch = result.matches?.find(m => m.key === 'title');

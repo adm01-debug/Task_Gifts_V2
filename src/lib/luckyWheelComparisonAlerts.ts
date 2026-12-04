@@ -1,5 +1,5 @@
 /**
- * Decisão de alerta a partir da comparação de janelas da Roleta da Sorte.
+ * Decisão de alerta a partir da comparação de janelas da Roleta da sorte.
  *
  * Motor PURO (sem I/O, nunca lança): recebe o `WindowComparison` já calculado
  * por `comparePayoutWindows` e decide quais alertas devem ser abertos —

@@ -138,7 +138,7 @@ interface AchievementToastProps {
             className="flex items-center gap-2 mb-1"
           >
             <span className="text-xs font-bold text-primary uppercase tracking-wider">
-              Conquista Desbloqueada!
+              Conquista desbloqueada!
             </span>
             <PartyPopper className="w-4 h-4 text-warning" />
           </motion.div>
@@ -191,7 +191,7 @@ interface AchievementToastProps {
    );
 };
 
-// Level Up Animation Component
+// Level up Animation Component
 interface LevelUpProps {
   newLevel: number;
   onClose: () => void;

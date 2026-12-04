@@ -15,7 +15,7 @@ function getStatusBadge(status: string) {
     case "completed":
       return <Badge variant="default" className="bg-green-500">Concluído</Badge>;
     case "in_progress":
-      return <Badge variant="default" className="bg-blue-500">Em Andamento</Badge>;
+      return <Badge variant="default" className="bg-blue-500">Em andamento</Badge>;
     case "cancelled":
       return <Badge variant="destructive">Cancelado</Badge>;
     default:

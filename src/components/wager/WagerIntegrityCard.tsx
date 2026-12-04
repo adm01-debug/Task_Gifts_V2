@@ -69,7 +69,7 @@ export interface WagerIntegrityCardProps {
 }
 
 /**
- * Painel antifraude da Pergunta do Dia: cruza o ranking do período com o motor
+ * Painel antifraude da Pergunta do dia: cruza o ranking do período com o motor
  * estatístico e lista suspeitas para revisão humana.
  */
 export function WagerIntegrityCard({ className, limit = 50 }: WagerIntegrityCardProps) {
@@ -188,7 +188,7 @@ export function WagerIntegrityCard({ className, limit = 50 }: WagerIntegrityCard
       <CardHeader className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle className="flex items-center gap-2 text-base">
-            <ShieldCheck className="h-4 w-4" /> Integridade & Antifraude
+            <ShieldCheck className="h-4 w-4" /> Integridade & antifraude
           </CardTitle>
           <div className="flex gap-1">
             {WINDOWS.map((value) => (

@@ -79,7 +79,7 @@ export function RewardFormDialog({
       <DialogContent className="max-w-lg">
         <DialogHeader>
           <DialogTitle>
-            {editingReward ? "Editar Recompensa" : "Nova Recompensa"}
+            {editingReward ? "Editar Recompensa" : "Nova recompensa"}
           </DialogTitle>
           <DialogDescription>
             Preencha os dados da recompensa

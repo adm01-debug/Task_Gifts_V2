@@ -128,21 +128,21 @@ export function FeedbackCycleManager() {
           <DialogTrigger asChild>
             <Button className="gap-2" onClick={() => setEditingId(null)}>
               <Plus className="w-4 h-4" />
-              Novo Ciclo
+              Novo ciclo
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>{editingId ? "Editar Ciclo de Feedback" : "Novo Ciclo de Feedback"}</DialogTitle>
+              <DialogTitle>{editingId ? "Editar Ciclo de Feedback" : "Novo ciclo de Feedback"}</DialogTitle>
             </DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <Label htmlFor="name">Nome do Ciclo</Label>
+                <Label htmlFor="name">Nome do ciclo</Label>
                 <Input
                   id="name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="Ex: Avaliação Anual 2024"
+                  placeholder="Ex: avaliação Anual 2024"
                   required
                 />
               </div>
@@ -156,7 +156,7 @@ export function FeedbackCycleManager() {
                 />
               </div>
               <div>
-                <Label htmlFor="cycle_type">Tipo de Avaliação</Label>
+                <Label htmlFor="cycle_type">Tipo de avaliação</Label>
                 <Select
                   value={formData.cycle_type}
                   onValueChange={(value: "360" | "manager" | "peer" | "self") => setFormData({ ...formData, cycle_type: value })}
@@ -166,15 +166,15 @@ export function FeedbackCycleManager() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="360">360° Completo</SelectItem>
-                    <SelectItem value="manager">Avaliação do Gestor</SelectItem>
-                    <SelectItem value="peer">Apenas Pares</SelectItem>
+                    <SelectItem value="manager">Avaliação do gestor</SelectItem>
+                    <SelectItem value="peer">Apenas pares</SelectItem>
                     <SelectItem value="self">Auto-avaliação</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="starts_at">Data de Início</Label>
+                  <Label htmlFor="starts_at">Data de início</Label>
                   <Input
                     id="starts_at"
                     type="date"
@@ -184,7 +184,7 @@ export function FeedbackCycleManager() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="ends_at">Data de Término</Label>
+                  <Label htmlFor="ends_at">Data de término</Label>
                   <Input
                     id="ends_at"
                     type="date"
@@ -201,7 +201,7 @@ export function FeedbackCycleManager() {
                 </Button>
                 <Button type="submit">
                   <Save className="w-4 h-4 mr-2" />
-                  {editingId ? "Salvar" : "Criar Ciclo"}
+                  {editingId ? "Salvar" : "Criar ciclo"}
                 </Button>
               </div>
             </form>
@@ -217,7 +217,7 @@ export function FeedbackCycleManager() {
             <p className="text-muted-foreground mb-4">Crie seu primeiro ciclo de avaliação 360°</p>
             <Button onClick={() => setIsDialogOpen(true)}>
               <Plus className="w-4 h-4 mr-2" />
-              Criar Ciclo
+              Criar ciclo
             </Button>
           </CardContent>
         </Card>

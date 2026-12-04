@@ -59,7 +59,7 @@ export function LoginAttemptsPanel() {
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2">
             <ShieldAlert className="w-5 h-5 text-yellow-500" />
-            Tentativas de Login
+            Tentativas de login
           </CardTitle>
           <div className="relative w-64">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />

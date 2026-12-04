@@ -163,7 +163,7 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
               )}
             </motion.div>
             <div>
-              <h3 className="font-bold">Combo do Dia</h3>
+              <h3 className="font-bold">Combo do dia</h3>
               <p className="text-xs text-muted-foreground">
                 {combo.actions_count} ações realizadas
               </p>
@@ -226,14 +226,14 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
             <div className="text-center p-2 rounded-lg bg-muted/50">
               <TrendingUp className="w-4 h-4 mx-auto mb-1 text-green-500" />
               <p className="text-lg font-bold text-green-500">+{combo.total_bonus_xp}</p>
-              <p className="text-xs text-muted-foreground">XP Bônus Hoje</p>
+              <p className="text-xs text-muted-foreground">XP bônus hoje</p>
             </div>
             <div className="text-center p-2 rounded-lg bg-muted/50">
               <Flame className="w-4 h-4 mx-auto mb-1 text-amber-500" />
               <p className="text-lg font-bold text-amber-500">
                 x{combo.max_multiplier_reached}
               </p>
-              <p className="text-xs text-muted-foreground">Máximo Hoje</p>
+              <p className="text-xs text-muted-foreground">Máximo hoje</p>
             </div>
           </div>
 

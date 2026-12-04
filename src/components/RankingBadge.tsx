@@ -68,7 +68,7 @@ const rankConfig: Record<
   },
    rising: {
      icon: Sparkles,
-     label: "Em Ascensão",
+     label: "Em ascensão",
      description: "Continue evoluindo!",
      gradient: "from-emerald-400 via-teal-500 to-emerald-600",
      iconColor: "text-emerald-900",
@@ -77,7 +77,7 @@ const rankConfig: Record<
    },
    master: {
      icon: Crown,
-     label: "Mestre Supremo",
+     label: "Mestre supremo",
      description: "Poder absoluto no ranking!",
      gradient: "from-purple-600 via-pink-600 to-red-600",
      iconColor: "text-white",

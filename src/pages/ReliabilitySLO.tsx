@@ -104,7 +104,7 @@ export default function ReliabilitySLO() {
             <div>
               <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
                 <Activity className="w-7 h-7 text-primary" />
-                Reliability & SLO Dashboard
+                Reliability & SLO dashboard
               </h1>
               <p className="text-sm text-muted-foreground">
                 Saúde consolidada — webhooks, API externa e alertas de segurança
@@ -128,7 +128,7 @@ export default function ReliabilitySLO() {
             </Button>
             <Link to="/admin/error-budget">
               <Button size="sm" variant="secondary">
-                Error Budget 30d
+                Error budget 30d
               </Button>
             </Link>
           </div>
@@ -145,7 +145,7 @@ export default function ReliabilitySLO() {
               <Card>
                 <CardHeader className="pb-2">
                   <CardTitle className="text-sm font-medium flex items-center gap-2">
-                    <Webhook className="w-4 h-4 text-primary" /> Webhooks
+                    <Webhook className="w-4 h-4 text-primary" /> Integrações
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2">
@@ -169,7 +169,7 @@ export default function ReliabilitySLO() {
               <Card>
                 <CardHeader className="pb-2">
                   <CardTitle className="text-sm font-medium flex items-center gap-2">
-                    <Zap className="w-4 h-4 text-primary" /> API Externa
+                    <Zap className="w-4 h-4 text-primary" /> API externa
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2">
@@ -193,7 +193,7 @@ export default function ReliabilitySLO() {
               <Card>
                 <CardHeader className="pb-2">
                   <CardTitle className="text-sm font-medium flex items-center gap-2">
-                    <ShieldAlert className="w-4 h-4 text-primary" /> Alertas de Segurança
+                    <ShieldAlert className="w-4 h-4 text-primary" /> Alertas de segurança
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2">
@@ -251,7 +251,7 @@ export default function ReliabilitySLO() {
 
                 <Card>
                   <CardHeader>
-                    <CardTitle className="text-base">API Externa — volume & erros</CardTitle>
+                    <CardTitle className="text-base">API externa — volume & erros</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="h-64">

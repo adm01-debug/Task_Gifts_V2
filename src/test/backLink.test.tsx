@@ -28,7 +28,7 @@ describe("BackLink", () => {
   it("nomeia o destino no rotulo e no aria-label", () => {
     render(
       <MemoryRouter initialEntries={["/admin/webhooks"]}>
-        <BackLink to="/admin" label="Painel Admin" />
+        <BackLink to="/admin" label="Painel admin" />
       </MemoryRouter>
     );
     const link = screen.getByRole("link", { name: /voltar para painel admin/i });
@@ -43,7 +43,7 @@ describe("BackLink", () => {
         <BackLink to="/admin/webhooks" />
       </MemoryRouter>
     );
-    expect(screen.getByRole("link", { name: /voltar para webhooks/i })).toBeTruthy();
+    expect(screen.getByRole("link", { name: /voltar para integrações/i })).toBeTruthy();
   });
 
   it("sem destino usa o pai da tela atual segundo o manifesto", () => {
@@ -52,7 +52,7 @@ describe("BackLink", () => {
         <BackLink />
       </MemoryRouter>
     );
-    const link = screen.getByRole("link", { name: /voltar para webhooks/i });
+    const link = screen.getByRole("link", { name: /voltar para integrações/i });
     expect(link.getAttribute("href")).toBe("/admin/webhooks");
   });
 

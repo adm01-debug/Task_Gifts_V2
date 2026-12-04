@@ -142,19 +142,19 @@ export function SurveyCreator() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Pulse Surveys</h2>
+          <h2 className="text-2xl font-bold">Pulse surveys</h2>
           <p className="text-muted-foreground">Crie e gerencie pesquisas de clima</p>
         </div>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
             <Button className="gap-2">
               <Plus className="w-4 h-4" />
-              Nova Pesquisa
+              Nova pesquisa
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Nova Pesquisa</DialogTitle>
+              <DialogTitle>Nova pesquisa</DialogTitle>
             </DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
@@ -163,7 +163,7 @@ export function SurveyCreator() {
                   id="title"
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                  placeholder="Ex: Pesquisa de Clima Q4"
+                  placeholder="Ex: pesquisa de Clima Q4"
                   required
                 />
               </div>
@@ -178,7 +178,7 @@ export function SurveyCreator() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="starts_at">Data de Início</Label>
+                  <Label htmlFor="starts_at">Data de início</Label>
                   <Input
                     id="starts_at"
                     type="date"
@@ -188,7 +188,7 @@ export function SurveyCreator() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="ends_at">Data de Término</Label>
+                  <Label htmlFor="ends_at">Data de término</Label>
                   <Input
                     id="ends_at"
                     type="date"
@@ -233,7 +233,7 @@ export function SurveyCreator() {
             <p className="text-muted-foreground mb-4">Crie sua primeira pesquisa de clima</p>
             <Button onClick={() => setIsDialogOpen(true)}>
               <Plus className="w-4 h-4 mr-2" />
-              Criar Pesquisa
+              Criar pesquisa
             </Button>
           </CardContent>
         </Card>

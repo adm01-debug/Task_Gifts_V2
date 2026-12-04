@@ -51,7 +51,7 @@ export function ProfileAchievements() {
           <div className="flex flex-col">
             <h3 className="text-xl font-black italic flex items-center gap-2 uppercase tracking-tight">
               <Trophy className="w-6 h-6 text-amber-500 drop-shadow-glow-sm" />
-              Arsenal de Conquistas
+              Arsenal de conquistas
             </h3>
             <p className="text-xs text-muted-foreground font-medium uppercase tracking-widest opacity-70">Sua coleção de feitos táticos de elite.</p>
           </div>
@@ -60,7 +60,7 @@ export function ProfileAchievements() {
               <span className="text-3xl font-black italic text-primary">{userAchievements.length}</span>
               <span className="text-sm font-bold text-muted-foreground">/ {allAchievements.length}</span>
             </div>
-            <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Operações Concluídas</span>
+            <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Operações concluídas</span>
           </div>
         </div>
   
@@ -169,7 +169,7 @@ export function ProfileAchievements() {
                         {!isUnlocked && (
                           <div className="pt-2 flex items-center gap-1.5 text-[8px] font-black uppercase text-amber-500/60">
                             <Shield className="w-3 h-3" />
-                            Bloqueado: Nível de Acesso Requerido
+                            Bloqueado: nível de Acesso Requerido
                           </div>
                         )}
                       </div>
@@ -187,7 +187,7 @@ export function ProfileAchievements() {
           onClick={() => navigate("/conquistas")}
           className="w-full py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all duration-300 text-[10px] font-black uppercase tracking-[0.3em] flex items-center justify-center gap-3 text-muted-foreground hover:text-primary group"
         >
-          Acessar Arsenal Completo 
+          Acessar arsenal completo 
           <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
         </motion.button>
       </motion.div>

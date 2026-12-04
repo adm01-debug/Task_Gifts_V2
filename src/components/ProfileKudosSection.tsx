@@ -113,7 +113,7 @@ export const ProfileKudosSection = ({ userId }: ProfileKudosSectionProps) => {
               <Heart className="w-4 h-4 text-pink-500" />
             </div>
             <div>
-              <h3 className="font-bold">Reconhecimentos Recebidos</h3>
+              <h3 className="font-bold">Reconhecimentos recebidos</h3>
               <p className="text-xs text-muted-foreground">
                 {kudosCount?.received || 0} kudos recebidos • {kudosCount?.given || 0} dados
               </p>

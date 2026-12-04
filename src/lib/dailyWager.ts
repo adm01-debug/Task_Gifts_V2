@@ -1,5 +1,5 @@
 /**
- * Motor puro da "Pergunta do Dia com Aposta".
+ * Motor puro da "Pergunta do dia com Aposta".
  *
  * Toda a lógica de premiação real vive no servidor (RPC `submit_daily_wager`).
  * Aqui apenas saneamos o payload e derivamos números para a interface —

@@ -184,7 +184,7 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
         <CardHeader className="pb-2">
           <CardTitle className="text-sm flex items-center gap-2">
             <Target className="h-4 w-4 text-primary" />
-            Pauta Sugerida
+            Pauta sugerida
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -250,7 +250,7 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
           <CardHeader className="pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
               <BookOpen className="h-4 w-4 text-primary" />
-              Insights Adicionais
+              Insights adicionais
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -270,13 +270,13 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
       <div className="grid grid-cols-3 gap-2">
         <Card className="p-3 text-center">
           <div className="text-lg font-bold text-primary">{context.goals.length}</div>
-          <div className="text-xs text-muted-foreground">Metas Ativas</div>
+          <div className="text-xs text-muted-foreground">Metas ativas</div>
         </Card>
         <Card className="p-3 text-center">
           <div className="text-lg font-bold text-primary">
             {context.recentKudos.length}
           </div>
-          <div className="text-xs text-muted-foreground">Kudos Recentes</div>
+          <div className="text-xs text-muted-foreground">Kudos recentes</div>
         </Card>
         <Card className="p-3 text-center">
           <div className="text-lg font-bold text-primary">
@@ -285,7 +285,7 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
               "N/A"
             }
           </div>
-          <div className="text-xs text-muted-foreground">PDI Concluído</div>
+          <div className="text-xs text-muted-foreground">PDI concluído</div>
         </Card>
       </div>
     </motion.div>

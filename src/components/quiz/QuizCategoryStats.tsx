@@ -55,7 +55,7 @@ export default function QuizCategoryStats() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Target className="h-5 w-5 text-primary" />
-          Estatísticas por Categoria
+          Estatísticas por categoria
         </CardTitle>
         <CardDescription>
           Desempenho dos colaboradores por categoria de pergunta
@@ -69,7 +69,7 @@ export default function QuizCategoryStats() {
             animate={{ opacity: 1, y: 0 }}
             className="p-4 rounded-lg bg-muted/50"
           >
-            <p className="text-sm text-muted-foreground">Total de Respostas</p>
+            <p className="text-sm text-muted-foreground">Total de respostas</p>
             <p className="text-2xl font-bold">{formatNumber(totalAnswers)}</p>
           </motion.div>
           <motion.div
@@ -78,7 +78,7 @@ export default function QuizCategoryStats() {
             transition={{ delay: 0.1 }}
             className="p-4 rounded-lg bg-muted/50"
           >
-            <p className="text-sm text-muted-foreground">Respostas Corretas</p>
+            <p className="text-sm text-muted-foreground">Respostas corretas</p>
             <p className="text-2xl font-bold text-green-500">{formatNumber(totalCorrect)}</p>
           </motion.div>
           <motion.div
@@ -87,7 +87,7 @@ export default function QuizCategoryStats() {
             transition={{ delay: 0.2 }}
             className="p-4 rounded-lg bg-muted/50"
           >
-            <p className="text-sm text-muted-foreground">Taxa de Acerto Geral</p>
+            <p className="text-sm text-muted-foreground">Taxa de acerto geral</p>
             <div className="flex items-center gap-2">
               <p className="text-2xl font-bold">{overallRate}%</p>
               {overallRate >= 70 ? (
@@ -103,7 +103,7 @@ export default function QuizCategoryStats() {
             transition={{ delay: 0.3 }}
             className="p-4 rounded-lg bg-muted/50"
           >
-            <p className="text-sm text-muted-foreground">Categorias Ativas</p>
+            <p className="text-sm text-muted-foreground">Categorias ativas</p>
             <p className="text-2xl font-bold">{stats?.length || 0}</p>
           </motion.div>
         </div>
@@ -167,7 +167,7 @@ export default function QuizCategoryStats() {
         {/* Category Details */}
         {hasData && (
           <div className="space-y-2">
-            <h4 className="text-sm font-medium text-muted-foreground">Detalhes por Categoria</h4>
+            <h4 className="text-sm font-medium text-muted-foreground">Detalhes por categoria</h4>
             <div className="grid gap-2">
               {stats?.filter(s => s.total_answers > 0).map((stat, idx) => (
                 <motion.div

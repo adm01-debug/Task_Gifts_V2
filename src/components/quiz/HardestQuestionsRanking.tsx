@@ -39,7 +39,7 @@ export default function HardestQuestionsRanking() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Flame className="h-5 w-5 text-orange-500" />
-          Perguntas Mais Difíceis
+          Perguntas mais difíceis
         </CardTitle>
         <CardDescription>
           Ranking baseado na menor taxa de acerto (mínimo 3 respostas)

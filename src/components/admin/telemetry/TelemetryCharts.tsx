@@ -92,7 +92,7 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
       {/* Stacked AreaChart - Volume por Severidade */}
       <Card className="lg:col-span-2">
         <CardHeader className="pb-2">
-          <CardTitle className="text-sm">Volume de Queries por Severidade</CardTitle>
+          <CardTitle className="text-sm">Volume de consultas por severidade</CardTitle>
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={240}>
@@ -113,7 +113,7 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
       {/* Duração Média vs Máxima por Tabela */}
       <Card>
         <CardHeader className="pb-2">
-          <CardTitle className="text-sm">Duração Média / Máxima por Tabela (ms)</CardTitle>
+          <CardTitle className="text-sm">Duração média e máxima por tabela (ms)</CardTitle>
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={240}>
@@ -132,7 +132,7 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
       {/* Severity Pie */}
       <Card>
         <CardHeader className="pb-2">
-          <CardTitle className="text-sm">Distribuição por Severidade</CardTitle>
+          <CardTitle className="text-sm">Distribuição por gravidade</CardTitle>
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={240}>

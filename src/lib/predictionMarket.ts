@@ -1,8 +1,8 @@
 /**
- * Espelho puro das regras econômicas do Mercado de Previsões (parimutuel).
+ * Espelho puro das regras econômicas do Mercado de previsões (parimutuel).
  *
  * Por que um espelho em TypeScript?
- *   As RPCs SQL (`place_prediction_stake` / `settle_prediction_market`) são a
+ *   As rPCs SQL (`place_prediction_stake` / `settle_prediction_market`) são a
  *   fonte da verdade em produção, mas regras monetárias precisam ser simuladas
  *   em milhares de cenários antes de tocar o banco. Qualquer divergência entre
  *   este módulo e o SQL indica risco de criação/vazamento de moedas.

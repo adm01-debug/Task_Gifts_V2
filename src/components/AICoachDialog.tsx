@@ -260,7 +260,7 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
             className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-accent/20 to-primary/20 border border-accent/30 hover:border-accent/50 transition-colors"
           >
             <Sparkles className="w-4 h-4 text-accent" />
-            <span className="text-sm font-medium">AI Coach</span>
+            <span className="text-sm font-medium">AI coach</span>
           </motion.button>
         )}
       </DialogTrigger>
@@ -271,7 +271,7 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
               <div className="w-8 h-8 rounded-full bg-gradient-to-br from-accent to-primary flex items-center justify-center">
                 <Bot className="w-4 h-4 text-white" />
               </div>
-              AI Coach
+              AI coach
             </DialogTitle>
             {messages.length > 0 && (
               <Button
@@ -296,7 +296,7 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
                 </div>
                 <div>
                   <h3 className="font-semibold text-foreground">
-                    Olá! Sou seu AI Coach
+                    Olá! Sou seu AI coach
                   </h3>
                   <p className="text-sm text-muted-foreground mt-1">
                     Posso ajudar com dúvidas sobre gamificação, sugerir trilhas

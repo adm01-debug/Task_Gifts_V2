@@ -14,7 +14,7 @@ interface DashboardTab {
 }
 
 const tabs: DashboardTab[] = [
-  { id: "overview", label: "Visão Geral", icon: LayoutDashboard, description: "Resumo do seu progresso" },
+  { id: "overview", label: "Visão geral", icon: LayoutDashboard, description: "Resumo do seu progresso" },
   { id: "goals", label: "Metas", icon: Target, description: "Seus objetivos e OKRs" },
   { id: "achievements", label: "Conquistas", icon: Trophy, description: "Badges e recompensas" },
   { id: "learning", label: "Aprendizado", icon: BookOpen, description: "Trilhas e cursos" },

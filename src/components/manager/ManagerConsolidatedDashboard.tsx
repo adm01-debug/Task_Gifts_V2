@@ -57,10 +57,10 @@ export function ManagerConsolidatedDashboard() {
       <div>
         <h2 className="text-2xl font-bold flex items-center gap-2">
           <BarChart3 className="w-6 h-6 text-primary" />
-          Painel Consolidado de Gestão
+          Painel consolidado de gestão
         </h2>
         <p className="text-muted-foreground">
-          Visão 360° da sua equipe: 9-Box, PDI e Predição de Churn
+          Visão 360° da sua equipe: 9-Box, PDI e Predição de churn
         </p>
       </div>
 
@@ -71,7 +71,7 @@ export function ManagerConsolidatedDashboard() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Total da Equipe</p>
+                  <p className="text-xs text-muted-foreground">Total da equipe</p>
                   <p className="text-3xl font-bold">{totalTeam}</p>
                 </div>
                 <div className="p-3 rounded-xl bg-primary/20">
@@ -106,7 +106,7 @@ export function ManagerConsolidatedDashboard() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">PDIs Ativos</p>
+                  <p className="text-xs text-muted-foreground">PDIs ativos</p>
                   <p className="text-3xl font-bold">{activePlans}</p>
                 </div>
                 <div className="p-3 rounded-xl bg-green-500/20">
@@ -127,7 +127,7 @@ export function ManagerConsolidatedDashboard() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Alto Risco</p>
+                  <p className="text-xs text-muted-foreground">Alto risco</p>
                   <p className="text-3xl font-bold">{highRiskUsers}</p>
                 </div>
                 <div className="p-3 rounded-xl bg-red-500/20">
@@ -176,7 +176,7 @@ export function ManagerConsolidatedDashboard() {
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
               <Brain className="w-5 h-5 text-red-500" />
-              Predição de Churn
+              Predição de churn
             </CardTitle>
             <CardDescription>Colaboradores com risco de desligamento</CardDescription>
           </CardHeader>
@@ -224,7 +224,7 @@ export function ManagerConsolidatedDashboard() {
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
               <Award className="w-5 h-5 text-amber-500" />
-              Avaliações Recentes
+              Avaliações recentes
             </CardTitle>
             <CardDescription>Últimas avaliações 9-Box realizadas</CardDescription>
           </CardHeader>
@@ -261,7 +261,7 @@ export function ManagerConsolidatedDashboard() {
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
               <FileText className="w-5 h-5 text-amber-500" />
-              PDIs que Precisam de Atenção
+              PDIs que precisam de atenção
             </CardTitle>
             <CardDescription>Planos atrasados ou próximos do vencimento</CardDescription>
           </CardHeader>

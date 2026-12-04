@@ -66,7 +66,7 @@ export function ClimateSurveyQuestions({
 
   const handleAdd = () => {
     if (!questionText.trim()) {
-      setError("Escreva o texto da pergunta.");
+      setError("Texto da pergunta é obrigatório.");
       return;
     }
 

@@ -43,7 +43,7 @@ export function CreatePlanForm({ profiles, onClose }: CreatePlanFormProps) {
   return (
     <>
       <DialogHeader>
-        <DialogTitle>Novo Plano de Desenvolvimento</DialogTitle>
+        <DialogTitle>Novo plano de desenvolvimento</DialogTitle>
         <DialogDescription>Crie um PDI para um colaborador</DialogDescription>
       </DialogHeader>
 
@@ -69,8 +69,8 @@ export function CreatePlanForm({ profiles, onClose }: CreatePlanFormProps) {
         </div>
 
         <div className="space-y-2">
-          <Label>Título do Plano</Label>
-          <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="ex: Desenvolvimento de Liderança" />
+          <Label>Título do plano</Label>
+          <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="ex: desenvolvimento de Liderança" />
         </div>
 
         <div className="space-y-2">
@@ -79,7 +79,7 @@ export function CreatePlanForm({ profiles, onClose }: CreatePlanFormProps) {
         </div>
 
         <div className="space-y-2">
-          <Label>Data Alvo</Label>
+          <Label>Data alvo</Label>
           <Input type="date" value={targetDate} onChange={(e) => setTargetDate(e.target.value)} />
         </div>
 

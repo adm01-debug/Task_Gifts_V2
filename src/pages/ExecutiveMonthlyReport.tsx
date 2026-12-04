@@ -312,9 +312,9 @@ export default function ExecutiveMonthlyReport() {
     <div className="container mx-auto p-6 max-w-7xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <BackLink to="/admin/incident-metrics" label="Incident Metrics" />
+          <BackLink to="/admin/incident-metrics" label="Incident metrics" />
           <h1 className="text-3xl font-bold mt-1 flex items-center gap-2">
-            <FileBarChart2 className="w-7 h-7 text-primary" /> Relatório Executivo Mensal
+            <FileBarChart2 className="w-7 h-7 text-primary" /> Relatório executivo mensal
           </h1>
           <p className="text-muted-foreground text-sm">
             Snapshot mensal consolidado de incidentes, SLA, postmortems e ações. Regerado automaticamente todo dia 1.

@@ -40,16 +40,16 @@ export default function AuctionsAdmin() {
   return (
     <>
       <SEOHead
-        title="Administração de Leilões | Task Gifts"
+        title="Administração de leilões | task gifts"
         description="Crie, publique, apure e cancele leilões de recompensas com trilha auditável."
       />
       <PageShell
-        title="Administração de Leilões"
+        title="Administração de leilões"
         subtitle="Governança completa: criação em rascunho, apuração server-side e estorno garantido."
         icon={<Gavel className="h-5 w-5" />}
         backFallback="/leilao"
       >
-        <SectionErrorBoundary sectionName="Administração de Leilões">
+        <SectionErrorBoundary sectionName="Administração de leilões">
           <div className="space-y-6">
             {overview.expiredButOpen > 0 && (
               <Alert variant="destructive">

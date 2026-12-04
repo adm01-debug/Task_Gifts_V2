@@ -121,7 +121,7 @@ export default function AuditLogs() {
 
   return (
     <PageShell
-      title="Logs de Auditoria"
+      title="Logs de auditoria"
       subtitle="Histórico completo de ações do sistema"
       icon={<Settings className="h-6 w-6" />}
       backFallback="/admin"
@@ -130,10 +130,10 @@ export default function AuditLogs() {
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { label: "Total de Logs", value: auditLogs.length, icon: FileText, bg: "bg-primary/10", color: "text-primary" },
+            { label: "Total de logs", value: auditLogs.length, icon: FileText, bg: "bg-primary/10", color: "text-primary" },
             { label: "Filtrados", value: filteredLogs.length, icon: Activity, bg: "bg-success/10", color: "text-success" },
-            { label: "Usuários Ativos", value: new Set(auditLogs.map(l => l.user_id)).size, icon: User, bg: "bg-info/10", color: "text-info" },
-            { label: "Última Ação", value: auditLogs[0] ? format(new Date(auditLogs[0].created_at), "HH:mm") : "--:--", icon: Clock, bg: "bg-warning/10", color: "text-warning" },
+            { label: "Usuários ativos", value: new Set(auditLogs.map(l => l.user_id)).size, icon: User, bg: "bg-info/10", color: "text-info" },
+            { label: "Última ação", value: auditLogs[0] ? format(new Date(auditLogs[0].created_at), "HH:mm") : "--:--", icon: Clock, bg: "bg-warning/10", color: "text-warning" },
           ].map((stat) => (
             <Card key={stat.label} className="border-border/50">
               <CardContent className="p-4">

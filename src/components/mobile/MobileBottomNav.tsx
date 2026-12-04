@@ -77,7 +77,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
   }, [haptic]);
 
   const { isAdmin, isManager } = useRBAC();
-  // "Painel Admin" no menu do colaborador levava direto ao Acesso Negado: o
+  // "Painel admin" no menu do colaborador levava direto ao Acesso Negado: o
   // menu "Mais" passa pelo mesmo filtro de papel das rotas.
   const maisItensVisiveis = useMemo(
     () => filtrarPorPapel([{ items: moreNavItems }], { isAdmin, isManager })[0]?.items ?? [],

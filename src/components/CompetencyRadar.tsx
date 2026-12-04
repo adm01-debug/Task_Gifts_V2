@@ -48,8 +48,8 @@ const renderCustomTooltip = ({ active, payload }: TooltipContentProps) => {
       percentage >= 70
         ? { label: "Excelente", color: "text-green-400" }
         : percentage >= 40
-        ? { label: "Em Desenvolvimento", color: "text-yellow-400" }
-        : { label: "Gap Identificado", color: "text-red-400" };
+        ? { label: "Em desenvolvimento", color: "text-yellow-400" }
+        : { label: "Gap identificado", color: "text-red-400" };
 
     return (
       <div className="bg-popover/95 backdrop-blur-sm border border-border rounded-lg p-3 shadow-xl">
@@ -196,7 +196,7 @@ export function CompetencyRadar({
           </div>
           <div>
             <h2 className={`font-bold text-foreground ${compact ? "text-base" : "text-lg"}`}>
-              Radar de Competências
+              Radar de competências
             </h2>
             {!compact && (
               <p className="text-sm text-muted-foreground">
@@ -233,12 +233,12 @@ export function CompetencyRadar({
         <div className="text-center p-3 rounded-lg bg-background/50">
           <Target className="w-5 h-5 mx-auto text-primary" />
           <p className="text-xl font-bold text-foreground mt-1">{avgCompetency}%</p>
-          <p className="text-xs text-muted-foreground">Média Geral</p>
+          <p className="text-xs text-muted-foreground">Média geral</p>
         </div>
         <div className="text-center p-3 rounded-lg bg-green-500/10">
           <TrendingUp className="w-5 h-5 mx-auto text-green-400" />
           <p className="text-xl font-bold text-green-400 mt-1">{strengths.length}</p>
-          <p className="text-xs text-muted-foreground">Pontos Fortes</p>
+          <p className="text-xs text-muted-foreground">Pontos fortes</p>
         </div>
         <div className="text-center p-3 rounded-lg bg-red-500/10">
           <TrendingDown className="w-5 h-5 mx-auto text-red-400" />
@@ -322,7 +322,7 @@ export function CompetencyRadar({
             <div>
               <h4 className="text-sm font-semibold text-green-400 flex items-center gap-2 mb-3">
                 <Sparkles className="w-4 h-4" />
-                Pontos Fortes
+                Pontos fortes
               </h4>
               <div className="space-y-2">
                 {strengths.map((s) => (
@@ -351,7 +351,7 @@ export function CompetencyRadar({
             <div>
               <h4 className="text-sm font-semibold text-red-400 flex items-center gap-2 mb-3">
                 <TrendingDown className="w-4 h-4" />
-                Gaps de Desenvolvimento
+                Gaps de desenvolvimento
               </h4>
               <div className="space-y-2">
                 {gaps.map((g) => (

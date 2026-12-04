@@ -86,7 +86,7 @@ export function IpWhitelistManager() {
               <Shield className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <CardTitle>Whitelist de IPs</CardTitle>
+              <CardTitle>Whitelist de iPs</CardTitle>
               <CardDescription>Gerencie IPs confiáveis com acesso permitido</CardDescription>
             </div>
           </div>
@@ -99,7 +99,7 @@ export function IpWhitelistManager() {
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Adicionar IP à Whitelist</DialogTitle>
+                <DialogTitle>Adicionar IP à whitelist</DialogTitle>
                 <DialogDescription>
                   Adicione um endereço IP ou range CIDR para permitir acesso
                 </DialogDescription>
@@ -159,7 +159,7 @@ export function IpWhitelistManager() {
             </TabsTrigger>
             <TabsTrigger value="logs" className="gap-2">
               <Clock className="h-4 w-4" />
-              Logs de Acesso
+              Logs de acesso
             </TabsTrigger>
           </TabsList>
 
@@ -315,7 +315,7 @@ export function IpWhitelistManager() {
                   <TableRow>
                     <TableHead>Status</TableHead>
                     <TableHead>IP</TableHead>
-                    <TableHead>Endpoint</TableHead>
+                    <TableHead>Endereço de rede</TableHead>
                     <TableHead>Razão</TableHead>
                     <TableHead>Data</TableHead>
                   </TableRow>

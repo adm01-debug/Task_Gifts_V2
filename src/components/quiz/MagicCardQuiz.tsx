@@ -83,7 +83,7 @@ function MagicCard({
             >
               <Sparkles className="w-16 h-16 text-primary mx-auto mb-4" />
               <p className="text-lg font-bold text-primary">Toque para revelar</p>
-              <p className="text-sm text-muted-foreground mt-1">Carta Mágica</p>
+              <p className="text-sm text-muted-foreground mt-1">Carta mágica</p>
             </motion.div>
           </Card>
         </div>
@@ -160,7 +160,7 @@ function MagicCard({
   );
 }
 
-export function MagicCardQuiz({ questions, title = "Quiz Cartas Mágicas", onComplete }: MagicCardQuizProps) {
+export function MagicCardQuiz({ questions, title = "Quiz Cartas mágicas", onComplete }: MagicCardQuizProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [flippedCards, setFlippedCards] = useState<Set<number>>(new Set());
   const [answers, setAnswers] = useState<Map<number, string>>(new Map());
@@ -302,7 +302,7 @@ export function MagicCardQuiz({ questions, title = "Quiz Cartas Mágicas", onCom
 
         <Button onClick={handleRestart} size="lg" className="gap-2">
           <RotateCcw className="w-4 h-4" />
-          Jogar Novamente
+          Jogar novamente
         </Button>
       </motion.div>
     );

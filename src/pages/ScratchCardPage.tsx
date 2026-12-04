@@ -71,16 +71,16 @@ export default function ScratchCardPage() {
 
   return (
     <PageShell
-      title="Raspadinha Digital"
+      title="Raspadinha digital"
       subtitle="Raspe as cartas conquistadas em entregas e treinamentos para revelar prêmios surpresa."
       icon={<Gift className="h-5 w-5" aria-hidden />}
     >
       <SEOHead
-        title="Raspadinha Digital | Task Gifts"
+        title="Raspadinha digital | task gifts"
         description="Revele prêmios surpresa em moedas e XP conquistados ao concluir tarefas e treinamentos."
       />
 
-      <SectionErrorBoundary sectionName="Raspadinha Digital">
+      <SectionErrorBoundary sectionName="Raspadinha digital">
         <div className="space-y-8">
           <section aria-label="Raspadinhas disponíveis" className="space-y-4">
             <div className="flex items-center gap-2">

@@ -34,14 +34,14 @@ function renderEm(rota: string, titulo?: string) {
 describe("breadcrumb a partir do manifesto de rotas", () => {
   it("mostra a hierarquia de uma rota profunda do admin", () => {
     renderEm("/admin/webhooks");
-    expect(screen.getByText("Painel Admin")).toBeTruthy();
-    expect(screen.getByText("Webhooks")).toBeTruthy();
+    expect(screen.getByText("Painel admin")).toBeTruthy();
+    expect(screen.getByText("Integrações")).toBeTruthy();
   });
 
   it("rota /clima/admin exibe Clima e a gestao do clima", () => {
     renderEm("/clima/admin");
-    expect(screen.getByText("Pesquisas de Clima")).toBeTruthy();
-    expect(screen.getByText("Gestao do Clima")).toBeTruthy();
+    expect(screen.getByText("Pesquisas de clima")).toBeTruthy();
+    expect(screen.getByText("Gestao do clima")).toBeTruthy();
   });
 
   it("detalhe dinamico usa rotulo generico antes e o titulo real depois", () => {

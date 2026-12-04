@@ -52,7 +52,7 @@ describe("suggestDeviceLabel", () => {
     ["Mozilla/5.0 (Windows NT 10.0) Chrome/120.0 Safari/537.36 Edg/120.0", "Windows · Edge"],
     ["Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15) Firefox/121.0", "Mac · Firefox"],
     ["Mozilla/5.0 (X11; CrOS x86_64) Chrome/120.0 Safari/537.36", "ChromeOS · Chrome"],
-    ["Mozilla/5.0 (Linux; Android 13) SamsungBrowser/23.0 Chrome/115", "Android · Samsung Internet"],
+    ["Mozilla/5.0 (Linux; Android 13) SamsungBrowser/23.0 Chrome/115", "Android · Samsung internet"],
     ["Mozilla/5.0 (Windows NT 10.0) Chrome/120 Safari/537.36 OPR/106", "Windows · Opera"],
   ];
 

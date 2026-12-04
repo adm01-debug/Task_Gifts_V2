@@ -205,7 +205,7 @@ export default function ResetPassword() {
             <div className="mx-auto w-16 h-16 bg-destructive/10 rounded-full flex items-center justify-center">
               <XCircle className="w-8 h-8 text-destructive" />
             </div>
-            <CardTitle as="h1" className="text-2xl">Link Inválido ou Expirado</CardTitle>
+            <CardTitle as="h1" className="text-2xl">Link inválido ou expirado</CardTitle>
             <CardDescription className="text-base">
               O link de redefinição de senha não é válido ou expirou. Links expiram após 1 hora.
             </CardDescription>
@@ -271,7 +271,7 @@ export default function ResetPassword() {
           <div className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
             <Lock className="w-8 h-8 text-primary" />
           </div>
-          <CardTitle as="h1" className="text-2xl">Criar Nova Senha</CardTitle>
+          <CardTitle as="h1" className="text-2xl">Criar nova senha</CardTitle>
           <CardDescription className="text-base">
             Escolha uma senha forte e única para sua conta.
           </CardDescription>
@@ -284,7 +284,7 @@ export default function ResetPassword() {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Nova Senha</FormLabel>
+                    <FormLabel>Nova senha</FormLabel>
                     <FormControl>
                       <div className="relative">
                         <Input
@@ -320,7 +320,7 @@ export default function ResetPassword() {
                 name="confirmPassword"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Confirmar Nova Senha</FormLabel>
+                    <FormLabel>Confirmar nova senha</FormLabel>
                     <FormControl>
                       <div className="relative">
                         <Input
@@ -366,7 +366,7 @@ export default function ResetPassword() {
                 ) : (
                   <>
                     <Lock className="w-4 h-4 mr-2" />
-                    Redefinir Senha
+                    Redefinir senha
                   </>
                 )}
               </Button>

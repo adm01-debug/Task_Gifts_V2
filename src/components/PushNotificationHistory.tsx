@@ -56,7 +56,7 @@ export function PushNotificationHistory() {
       <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0">
         <div>
           <CardTitle className="flex items-center gap-2 text-base">
-            <Smartphone className="h-4 w-4" /> Histórico de notificações Web Push
+            <Smartphone className="h-4 w-4" /> Histórico de notificações web push
           </CardTitle>
           <CardDescription>
             Últimos envios por dispositivo — status, horário e erro retornado pelo servidor de push.

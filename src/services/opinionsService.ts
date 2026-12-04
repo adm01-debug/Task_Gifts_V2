@@ -20,7 +20,7 @@ export interface OpinionResponseEntry {
   createdAt: string;
 }
 
-// As RPCs do canal ainda não constam nos tipos gerados do banco.
+// As rPCs do canal ainda não constam nos tipos gerados do banco.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const db = supabase as any;
 

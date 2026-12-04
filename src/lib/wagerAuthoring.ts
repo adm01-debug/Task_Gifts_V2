@@ -1,5 +1,5 @@
 /**
- * Validação pura da autoria da "Pergunta do Dia com Aposta".
+ * Validação pura da autoria da "Pergunta do dia com Aposta".
  *
  * A fonte de verdade continua sendo a RPC `save_wager_question`
  * (SECURITY DEFINER, transacional). Aqui espelhamos exatamente as mesmas

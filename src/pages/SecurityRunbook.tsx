@@ -38,11 +38,11 @@ interface RunbookEntry {
 const RUNBOOK: RunbookEntry[] = [
   {
     alertType: "webhook_sla_below_threshold",
-    title: "SLA de webhooks abaixo do limite",
+    title: "SLA das integrações abaixo do limite",
     severity: "high",
     icon: Activity,
     description:
-      "O watchdog identificou que a taxa de sucesso das entregas de webhook caiu abaixo de 95% nas últimas 24h.",
+      "O monitor identificou que a taxa de sucesso das entregas de integração caiu abaixo de 95% nas últimas 24h.",
     triage: [
       "Confirme os endpoints ofensivos no dashboard executivo.",
       "Verifique se há incidente conhecido no destinatário (Bitrix24, sistemas externos).",
@@ -70,7 +70,7 @@ const RUNBOOK: RunbookEntry[] = [
       "Cheque se o mesmo IP tem tentativas contra múltiplos e-mails.",
     ],
     steps: [
-      { action: "Confirmar bloqueio no painel de segurança", href: "/security-dashboard", hrefLabel: "Central de Segurança" },
+      { action: "Confirmar bloqueio no painel de segurança", href: "/security-dashboard", hrefLabel: "Central de segurança" },
       { action: "Elevar bloqueio para permanente se padrão persistir" },
       { action: "Forçar reset de senha e MFA se a conta alvo tiver acesso admin" },
       { action: "Registrar IP em geo_blocking_rules se vier de país fora da whitelist" },
@@ -132,7 +132,7 @@ const RUNBOOK: RunbookEntry[] = [
   },
   {
     alertType: "webhook_secret_auto_promoted",
-    title: "Secret HMAC auto-promovido",
+    title: "Secret HMAC promovido automaticamente",
     severity: "medium",
     icon: KeyRound,
     description:
@@ -352,7 +352,7 @@ export default function SecurityRunbook() {
           <div>
             <h1 className="text-3xl font-bold flex items-center gap-2">
               <BookOpen className="w-8 h-8 text-primary" />
-              Runbook de Segurança
+              Runbook de segurança
             </h1>
             <p className="text-muted-foreground mt-1 max-w-2xl">
               Procedimentos padronizados de resposta para cada tipo de alerta gerado pelo sistema.
@@ -387,17 +387,17 @@ export default function SecurityRunbook() {
             </Button>
             <Button asChild variant="outline">
               <Link to="/security-dashboard">
-                <Bug className="w-4 h-4 mr-2" /> Central de Segurança
+                <Bug className="w-4 h-4 mr-2" /> Central de segurança
               </Link>
             </Button>
             <Button asChild variant="outline">
               <Link to="/admin/webhooks/executive">
-                <Activity className="w-4 h-4 mr-2" /> Webhooks Executivo
+                <Activity className="w-4 h-4 mr-2" /> Integrações executivo
               </Link>
             </Button>
             <Button asChild variant="outline">
               <Link to="/admin/security-digests">
-                <Activity className="w-4 h-4 mr-2" /> Digests Semanais
+                <Activity className="w-4 h-4 mr-2" /> Digests semanais
               </Link>
             </Button>
             <Button asChild variant="outline">

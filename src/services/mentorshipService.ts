@@ -133,7 +133,7 @@ const DUPLICATE_KEY = "23505";
  */
 export const DEFAULT_MENTORSHIP_MISSIONS: CreateMissionInput[] = [
   {
-    title: "Primeira Reunião",
+    title: "Primeira reunião",
     description: "Realize a primeira reunião de alinhamento entre mentor e aprendiz",
     icon: "🤝",
     xp_reward: 50,
@@ -143,7 +143,7 @@ export const DEFAULT_MENTORSHIP_MISSIONS: CreateMissionInput[] = [
     order_index: 1,
   },
   {
-    title: "Definir Objetivos",
+    title: "Definir objetivos",
     description: "Defina 3 objetivos de desenvolvimento para os próximos 30 dias",
     icon: "🎯",
     xp_reward: 75,
@@ -153,7 +153,7 @@ export const DEFAULT_MENTORSHIP_MISSIONS: CreateMissionInput[] = [
     order_index: 2,
   },
   {
-    title: "Compartilhar Experiência",
+    title: "Compartilhar experiência",
     description: "Mentor compartilha uma história de aprendizado importante",
     icon: "📖",
     xp_reward: 40,
@@ -163,7 +163,7 @@ export const DEFAULT_MENTORSHIP_MISSIONS: CreateMissionInput[] = [
     order_index: 3,
   },
   {
-    title: "Completar Primeira Trilha",
+    title: "Completar primeira trilha",
     description: "Aprendiz completa sua primeira trilha de aprendizado",
     icon: "🎓",
     xp_reward: 100,
@@ -173,7 +173,7 @@ export const DEFAULT_MENTORSHIP_MISSIONS: CreateMissionInput[] = [
     order_index: 4,
   },
   {
-    title: "Feedback Construtivo",
+    title: "Feedback construtivo",
     description: "Mentor fornece feedback detalhado sobre uma entrega",
     icon: "💬",
     xp_reward: 60,
@@ -183,7 +183,7 @@ export const DEFAULT_MENTORSHIP_MISSIONS: CreateMissionInput[] = [
     order_index: 5,
   },
   {
-    title: "Superar Desafio",
+    title: "Superar desafio",
     description: "Aprendiz supera um desafio identificado pelo mentor",
     icon: "🏆",
     xp_reward: 150,
@@ -193,7 +193,7 @@ export const DEFAULT_MENTORSHIP_MISSIONS: CreateMissionInput[] = [
     order_index: 6,
   },
   {
-    title: "Apresentar Projeto",
+    title: "Apresentar projeto",
     description: "Aprendiz apresenta um projeto para o mentor",
     icon: "📊",
     xp_reward: 120,
@@ -203,7 +203,7 @@ export const DEFAULT_MENTORSHIP_MISSIONS: CreateMissionInput[] = [
     order_index: 7,
   },
   {
-    title: "Certificação Alcançada",
+    title: "Certificação alcançada",
     description: "Dupla completa todas as missões da mentoria",
     icon: "🌟",
     xp_reward: 200,

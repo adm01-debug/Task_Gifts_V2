@@ -16,7 +16,7 @@ export function RBACDashboard() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-2xl font-bold tracking-tight">Controle de Acesso (RBAC)</h2>
-          <p className="text-muted-foreground">Gerencie roles, permissões e acesso de usuários</p>
+          <p className="text-muted-foreground">Gerencie cargos de acesso, permissões e usuários</p>
         </div>
         <div className="relative">
           <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -26,7 +26,7 @@ export function RBACDashboard() {
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="roles" className="flex items-center gap-2"><Crown className="h-4 w-4" />Roles</TabsTrigger>
+          <TabsTrigger value="roles" className="flex items-center gap-2"><Crown className="h-4 w-4" />Perfis de acesso</TabsTrigger>
           <TabsTrigger value="permissions" className="flex items-center gap-2"><Key className="h-4 w-4" />Permissões</TabsTrigger>
           <TabsTrigger value="matrix" className="flex items-center gap-2"><Settings className="h-4 w-4" />Matriz</TabsTrigger>
           <TabsTrigger value="users" className="flex items-center gap-2"><Users className="h-4 w-4" />Usuários</TabsTrigger>

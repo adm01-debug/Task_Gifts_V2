@@ -114,15 +114,15 @@ export default function TournamentsPage() {
 
   return (
     <PageShell
-      title="Torneio Mata-Mata"
+      title="Torneio mata-Mata"
       subtitle="Chaveamento eliminatório: vença suas partidas, avance de fase e dispute o título."
     >
       <SEOHead
-        title="Torneio Mata-Mata | Task Gifts"
+        title="Torneio mata-Mata | task gifts"
         description="Dispute torneios eliminatórios com chaveamento por seed, avanço automático e recompensas em moedas e XP."
       />
 
-      <SectionErrorBoundary sectionName="Torneio Mata-Mata">
+      <SectionErrorBoundary sectionName="Torneio mata-Mata">
         {isLoading ? (
           <div className="space-y-4">
             <Skeleton className="h-28 w-full rounded-xl" />

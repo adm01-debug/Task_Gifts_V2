@@ -66,7 +66,7 @@ export function MyDevelopmentPlanWidget() {
         <CardHeader className="pb-3">
           <CardTitle className="text-base flex items-center gap-2">
             <FileText className="w-4 h-4 text-primary" />
-            Meu Plano de Desenvolvimento
+            Meu plano de desenvolvimento
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -93,7 +93,7 @@ export function MyDevelopmentPlanWidget() {
           <div className="flex items-center justify-between">
             <CardTitle className="text-base flex items-center gap-2">
               <FileText className="w-4 h-4 text-primary" />
-              Meu Plano de Desenvolvimento
+              Meu plano de desenvolvimento
             </CardTitle>
             <div className="flex items-center gap-2">
               <Badge variant="secondary">{activePlans.length} ativo(s)</Badge>

@@ -42,7 +42,7 @@ export function AudienceHelp({ question, onClose }: { question: MillionaireQuest
   return (
     <Dialog open onOpenChange={() => onClose()}>
       <DialogContent className="sm:max-w-md">
-        <DialogHeader><DialogTitle className="flex items-center gap-2"><Users className="w-5 h-5 text-primary" />Ajuda da Plateia</DialogTitle></DialogHeader>
+        <DialogHeader><DialogTitle className="flex items-center gap-2"><Users className="w-5 h-5 text-primary" />Ajuda da plateia</DialogTitle></DialogHeader>
         <div className="space-y-4 py-4">
           {question.options.map((option, idx) => (
             <div key={option.id} className="space-y-1">
@@ -145,12 +145,12 @@ export function GameOverScreen({ wonPrize, onRestart }: { wonPrize: number; onRe
       <p className="text-muted-foreground mb-6">{isWinner ? "Parabéns! Você acertou todas as perguntas!" : wonPrize > 0 ? `Você garantiu ${formatPrize(wonPrize)} pontos!` : "Você não conseguiu nenhum prêmio desta vez."}</p>
       <div className="inline-block mb-8">
         <Card className="p-6 bg-gradient-to-br from-amber-500/20 to-amber-600/10 border-amber-500/30">
-          <p className="text-sm text-muted-foreground mb-1">Prêmio Final</p>
+          <p className="text-sm text-muted-foreground mb-1">Prêmio final</p>
           <p className="text-4xl font-bold text-amber-400">🪙 {formatPrize(wonPrize)}</p>
         </Card>
       </div>
       <div className="flex gap-4 justify-center">
-        <Button onClick={onRestart} size="lg" className="gap-2"><RotateCcw className="w-4 h-4" />Jogar Novamente</Button>
+        <Button onClick={onRestart} size="lg" className="gap-2"><RotateCcw className="w-4 h-4" />Jogar novamente</Button>
       </div>
     </motion.div>
   );

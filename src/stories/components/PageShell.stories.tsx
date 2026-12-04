@@ -36,7 +36,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Padrao: Story = {
   args: {
-    title: "Painel Administrativo",
+    title: "Painel administrativo",
     subtitle: "Gerenciamento centralizado da plataforma",
     icon: <Settings className="h-6 w-6" />,
     children: (

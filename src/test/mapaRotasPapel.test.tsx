@@ -55,7 +55,7 @@ describe("Manifesto de rotas como fonte unica de papel (etapa 48)", () => {
     expect(fonte).toHaveLength(1);
   });
 
-  it("barra 'Mais' do colaborador nao tem Painel Admin; do admin tem", async () => {
+  it("barra 'Mais' do colaborador nao tem Painel admin; do admin tem", async () => {
     papeis.isAdmin = false;
     papeis.isManager = false;
     const { unmount } = render(
@@ -66,7 +66,7 @@ describe("Manifesto de rotas como fonte unica de papel (etapa 48)", () => {
     // Abre a gaveta "Mais".
     fireEvent.click(screen.getByLabelText(/mais/i));
     await screen.findByText("Menu rápido");
-    expect(screen.queryByText("Painel Admin")).toBeNull();
+    expect(screen.queryByText("Painel admin")).toBeNull();
     unmount();
 
     papeis.isAdmin = true;
@@ -78,6 +78,6 @@ describe("Manifesto de rotas como fonte unica de papel (etapa 48)", () => {
     );
     fireEvent.click(screen.getByLabelText(/mais/i));
     await screen.findByText("Menu rápido");
-    expect(screen.getByText("Painel Admin")).toBeTruthy();
+    expect(screen.getByText("Painel admin")).toBeTruthy();
   });
 });

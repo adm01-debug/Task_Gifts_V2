@@ -159,7 +159,7 @@ export function SecurityAlertsPanel() {
   });
 
   const isWebhookSlaAlert = (type: string) => type === "webhook_sla_below_threshold";
-  /** Alertas emitidos pelo motor econômico da Roleta da Sorte. */
+  /** Alertas emitidos pelo motor econômico da Roleta da sorte. */
   const isLuckyWheelAlert = (type: string) => typeof type === "string" && type.startsWith("lucky_wheel_");
   const luckyWheelPending = unresolvedAlerts.filter((a) => isLuckyWheelAlert(a.alert_type)).length;
 
@@ -183,7 +183,7 @@ export function SecurityAlertsPanel() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <AlertTriangle className="w-5 h-5 text-yellow-500" />
-          Alertas de Segurança
+          Alertas de segurança
           {unresolvedAlerts.length > 0 && (
             <Badge variant="destructive">{unresolvedAlerts.length} pendentes</Badge>
           )}
@@ -235,7 +235,7 @@ export function SecurityAlertsPanel() {
             className="ml-auto"
           >
             <Activity className="w-4 h-4 mr-2" />
-            SLA de Webhooks
+            SLA das integrações
           </Button>
           <Button
             variant={typeFilter === "lucky_wheel" ? "default" : "outline"}
@@ -344,7 +344,7 @@ export function SecurityAlertsPanel() {
                       <Button asChild variant="secondary" size="sm">
                         <Link to="/admin/webhooks/executive">
                           <ExternalLink className="w-4 h-4 mr-2" />
-                          Abrir dashboard executivo de webhooks
+                          Abrir painel executivo das integrações
                         </Link>
                       </Button>
                     )}

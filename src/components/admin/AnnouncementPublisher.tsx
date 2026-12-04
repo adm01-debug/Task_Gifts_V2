@@ -132,12 +132,12 @@ export function AnnouncementPublisher() {
           <DialogTrigger asChild>
             <Button className="gap-2" onClick={() => setEditingId(null)}>
               <Plus className="w-4 h-4" />
-              Novo Anúncio
+              Novo anúncio
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>{editingId ? "Editar Anúncio" : "Novo Anúncio"}</DialogTitle>
+              <DialogTitle>{editingId ? "Editar Anúncio" : "Novo anúncio"}</DialogTitle>
             </DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
@@ -221,7 +221,7 @@ export function AnnouncementPublisher() {
             <p className="text-muted-foreground mb-4">Publique seu primeiro comunicado</p>
             <Button onClick={() => { setEditingId(null); setFormData(emptyForm); setIsDialogOpen(true); }}>
               <Plus className="w-4 h-4 mr-2" />
-              Criar Anúncio
+              Criar anúncio
             </Button>
           </CardContent>
         </Card>

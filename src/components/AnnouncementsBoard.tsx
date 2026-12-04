@@ -150,7 +150,7 @@ export function AnnouncementsBoard() {
       <CardHeader className="flex-row items-center justify-between">
         <div className="flex items-center gap-2">
           <Megaphone className="h-5 w-5 text-primary" />
-          <CardTitle className="text-lg">Mural de Anúncios</CardTitle>
+          <CardTitle className="text-lg">Mural de anúncios</CardTitle>
           {unreadCount > 0 && (
             <Badge variant="destructive">{unreadCount}</Badge>
           )}
@@ -164,7 +164,7 @@ export function AnnouncementsBoard() {
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Novo Anúncio</DialogTitle>
+              <DialogTitle>Novo anúncio</DialogTitle>
               <DialogDescription>
                 Crie um novo anúncio para compartilhar com a equipe.
               </DialogDescription>

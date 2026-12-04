@@ -108,7 +108,7 @@ export default function BurnRate() {
     <div className="container mx-auto p-6 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <BackLink to="/admin/reliability" label="Reliability SLO" />
+          <BackLink to="/admin/reliability" label="SLO de confiabilidade" />
           <h1 className="text-3xl font-bold mt-1 flex items-center gap-2">
             <Flame className="w-7 h-7 text-orange-500" /> Burn Rate — Multi-Window (SRE)
           </h1>
@@ -168,7 +168,7 @@ export default function BurnRate() {
                       <div className="flex items-center gap-2">
                         <Webhook className="w-4 h-4 text-primary" />
                         <div className="text-xs">
-                          <div className="text-muted-foreground">Webhooks</div>
+                          <div className="text-muted-foreground">Integrações</div>
                           <Badge variant="outline" className={burnBadge(d.webhooks.burn_rate, w.threshold)}>
                             {d.webhooks.burn_rate.toFixed(2)}x
                           </Badge>

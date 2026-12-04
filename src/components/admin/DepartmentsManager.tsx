@@ -115,7 +115,7 @@ export function DepartmentsManager() {
           <h2 className="text-lg font-semibold">Departamentos</h2>
           <Badge variant="secondary">{departments?.length || 0}</Badge>
         </div>
-        <Button onClick={handleCreate} className="gap-2"><Plus className="w-4 h-4" />Novo Departamento</Button>
+        <Button onClick={handleCreate} className="gap-2"><Plus className="w-4 h-4" />Novo departamento</Button>
       </div>
 
       <div className="space-y-3">

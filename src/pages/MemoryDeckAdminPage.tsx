@@ -115,16 +115,16 @@ export default function MemoryDeckAdminPage() {
   return (
     <>
       <SEOHead
-        title="Baralhos do Jogo da Memória | Task Gifts"
-        description="Cadastre e edite os pares de cada baralho do Jogo da Memória por departamento."
+        title="Baralhos do jogo da memória | task gifts"
+        description="Cadastre e edite os pares de cada baralho do Jogo da memória por departamento."
       />
       <PageShell
-        title="Baralhos da Memória"
+        title="Baralhos da memória"
         subtitle="Crie pares de termo e correspondência para treinar conhecimento por departamento."
         icon={<Layers className="h-5 w-5" />}
         backFallback="/memoria"
       >
-        <SectionErrorBoundary sectionName="Baralhos da Memória">
+        <SectionErrorBoundary sectionName="Baralhos da memória">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <Card className="border-border/60 bg-card/70 backdrop-blur lg:col-span-1">
               <CardHeader className="flex flex-row items-center justify-between gap-2">
@@ -198,7 +198,7 @@ export default function MemoryDeckAdminPage() {
                       id="deck-title"
                       value={draft.title}
                       onChange={(e) => setDraft((d) => ({ ...d, title: e.target.value }))}
-                      placeholder="Ex.: Segurança do Trabalho"
+                      placeholder="Ex.: segurança do Trabalho"
                     />
                   </div>
                   <div className="flex items-center gap-3 pt-6">

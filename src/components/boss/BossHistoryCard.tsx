@@ -92,7 +92,7 @@ export function BossHistoryCard({
       <CardHeader className="flex-row flex-wrap items-center justify-between gap-3 pb-3 space-y-0">
         <CardTitle className="flex items-center gap-2 text-base">
           <History className="h-4 w-4" />
-          Hall da Fama
+          Hall da fama
         </CardTitle>
         <div className="flex flex-wrap items-center gap-2">
         {showFilter && (

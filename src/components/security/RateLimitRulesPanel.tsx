@@ -108,7 +108,7 @@ export function RateLimitRulesPanel() {
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2">
             <Shield className="w-5 h-5 text-primary" />
-            Regras de Rate Limiting
+            Regras de rate limiting
           </CardTitle>
           <Dialog open={isAddDialogOpen} onOpenChange={(open) => {
             setIsAddDialogOpen(open);
@@ -120,12 +120,12 @@ export function RateLimitRulesPanel() {
             <DialogTrigger asChild>
               <Button>
                 <Plus className="w-4 h-4 mr-2" />
-                Nova Regra
+                Nova regra
               </Button>
             </DialogTrigger>
             <DialogContent className="max-w-md">
               <DialogHeader>
-                <DialogTitle>{editingRule ? "Editar Regra" : "Nova Regra"}</DialogTitle>
+                <DialogTitle>{editingRule ? "Editar Regra" : "Nova regra"}</DialogTitle>
                 <DialogDescription>
                   Configure os limites de requisições
                 </DialogDescription>
@@ -134,13 +134,13 @@ export function RateLimitRulesPanel() {
                 <div>
                   <Label>Nome</Label>
                   <Input
-                    placeholder="Ex: API Geral"
+                    placeholder="Ex: aPI Geral"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   />
                 </div>
                 <div>
-                  <Label>Padrão do Endpoint</Label>
+                  <Label>Padrão do endereço</Label>
                   <Input
                     placeholder="Ex: /api/*"
                     value={formData.endpoint_pattern}
@@ -217,7 +217,7 @@ export function RateLimitRulesPanel() {
               <TableRow>
                 <TableHead>Ativo</TableHead>
                 <TableHead>Nome</TableHead>
-                <TableHead>Endpoint</TableHead>
+                <TableHead>Endereço de rede</TableHead>
                 <TableHead>Limites</TableHead>
                 <TableHead>Bloqueio</TableHead>
                 <TableHead>Aplica a</TableHead>

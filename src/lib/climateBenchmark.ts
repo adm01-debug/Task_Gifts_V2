@@ -225,7 +225,7 @@ export const BENCHMARK_INDUSTRIES = [
   { value: "geral", label: "Todos os setores" },
   { value: "tecnologia", label: "Tecnologia" },
   { value: "industria", label: "Indústria" },
-  { value: "comercio", label: "Comércio / Varejo" },
+  { value: "comercio", label: "Comércio / varejo" },
   { value: "servicos", label: "Serviços" },
   { value: "saude", label: "Saúde" },
   { value: "educacao", label: "Educação" },

@@ -106,7 +106,7 @@ export const AttendanceModule = () => {
         <CardHeader className="relative">
           <CardTitle className="flex items-center gap-2 text-lg">
             <Clock className="h-5 w-5 text-primary" />
-            Ponto Digital
+            Ponto digital
           </CardTitle>
         </CardHeader>
         
@@ -238,7 +238,7 @@ export const AttendanceModule = () => {
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-lg">
             <Flame className="h-5 w-5 text-orange-500" />
-            Streak de Pontualidade
+            Streak de pontualidade
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -292,7 +292,7 @@ export const AttendanceModule = () => {
           <CardTitle className="flex items-center justify-between text-lg">
             <div className="flex items-center gap-2">
               <Calendar className="h-5 w-5 text-primary" />
-              Histórico da Semana
+              Histórico da semana
             </div>
             <Badge variant="secondary" className="font-normal">
               {punctualityRate.toFixed(0)}% pontual
@@ -354,7 +354,7 @@ export const AttendanceModule = () => {
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-lg">
             <Trophy className="h-5 w-5 text-yellow-500" />
-            Top Streaks
+            Top streaks
           </CardTitle>
         </CardHeader>
         <CardContent>

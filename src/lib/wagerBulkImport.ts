@@ -1,5 +1,5 @@
 /**
- * Importação em lote (CSV) das Perguntas do Dia com aposta.
+ * Importação em lote (CSV) das Perguntas do dia com aposta.
  *
  * Motor puro: faz o parse RFC 4180 (com detecção de delimitador `,` `;` ou TAB),
  * normaliza cada linha para `WagerQuestionDraft` e reaproveita EXATAMENTE as

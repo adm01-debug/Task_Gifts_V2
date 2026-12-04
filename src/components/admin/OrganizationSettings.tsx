@@ -141,7 +141,7 @@ export function OrganizationSettings() {
               <Palette className="w-5 h-5 text-primary" />
             </div>
             <div>
-              <CardTitle>Identidade Visual</CardTitle>
+              <CardTitle>Identidade visual</CardTitle>
               <CardDescription>Customize logo, cores e marca da sua organização</CardDescription>
             </div>
           </div>

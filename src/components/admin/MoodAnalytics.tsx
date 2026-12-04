@@ -61,7 +61,7 @@ export function MoodAnalytics() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Analytics de Humor</h2>
+          <h2 className="text-2xl font-bold">Analytics de humor</h2>
           <p className="text-muted-foreground">Acompanhe o bem-estar da equipe</p>
         </div>
         <Select value={period} onValueChange={setPeriod}>
@@ -69,9 +69,9 @@ export function MoodAnalytics() {
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="week">Esta Semana</SelectItem>
-            <SelectItem value="month">Este Mês</SelectItem>
-            <SelectItem value="quarter">Este Trimestre</SelectItem>
+            <SelectItem value="week">Esta semana</SelectItem>
+            <SelectItem value="month">Este mês</SelectItem>
+            <SelectItem value="quarter">Este trimestre</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -86,7 +86,7 @@ export function MoodAnalytics() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground mb-1">Humor Médio</p>
+                  <p className="text-xs text-muted-foreground mb-1">Humor médio</p>
                   <div className="flex items-center gap-2">
                     <span className="text-2xl">{moodEmojis[Math.round(avgMood) - 1] || "😐"}</span>
                     <span className="text-2xl font-bold">{avgMood.toFixed(1)}</span>
@@ -167,7 +167,7 @@ export function MoodAnalytics() {
       {/* Mood Distribution */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg">Distribuição de Humor</CardTitle>
+          <CardTitle className="text-lg">Distribuição de humor</CardTitle>
           <CardDescription>Como a equipe está se sentindo</CardDescription>
         </CardHeader>
         <CardContent>
@@ -202,7 +202,7 @@ export function MoodAnalytics() {
       {/* Daily averages */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg">Média por Dia</CardTitle>
+          <CardTitle className="text-lg">Média por dia</CardTitle>
           <CardDescription>Média de humor da equipe nos últimos registros</CardDescription>
         </CardHeader>
         <CardContent>
@@ -240,7 +240,7 @@ export function MoodAnalytics() {
       {/* Recent Entries */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg">Registros Recentes</CardTitle>
+          <CardTitle className="text-lg">Registros recentes</CardTitle>
           <CardDescription>Últimos registros de humor da equipe</CardDescription>
         </CardHeader>
         <CardContent>

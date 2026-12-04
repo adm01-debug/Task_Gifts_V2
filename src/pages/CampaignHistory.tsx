@@ -96,7 +96,7 @@ export default function CampaignHistory() {
           <Sparkles className="h-4 w-4" />
           Suas conquistas
         </div>
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Histórico de Campanhas</h1>
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Histórico de campanhas</h1>
         <p className="text-muted-foreground mt-2 max-w-2xl">
           Todas as metas que você concluiu, com recompensas, posições e datas de conclusão.
         </p>
@@ -119,7 +119,7 @@ export default function CampaignHistory() {
       ) : error ? (
         <Card className="p-8 text-center border-destructive/40">
           <p className="text-destructive font-medium">Não foi possível carregar o histórico.</p>
-          <p className="text-sm text-muted-foreground mt-1">Tente novamente em alguns instantes.</p>
+          <p className="text-sm text-muted-foreground mt-1">Tentar novamente em alguns instantes.</p>
         </Card>
       ) : !data || data.length === 0 ? (
         <Card className="p-10 text-center border-dashed">

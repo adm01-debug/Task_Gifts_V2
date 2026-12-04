@@ -33,14 +33,14 @@ export function UserRolesTab({ searchTerm }: { searchTerm: string }) {
 
   const assignMutation = useMutation({
     mutationFn: ({ userId, role }: { userId: string; role: AppRole }) => rbacService.assignRoleToUser(userId, role),
-    onSuccess: () => { queryClient.invalidateQueries({ queryKey: ["rbac-users-with-roles"] }); toast.success("Role atribuída!"); },
-    onError: () => toast.error("Erro ao atribuir role"),
+    onSuccess: () => { queryClient.invalidateQueries({ queryKey: ["rbac-users-with-roles"] }); toast.success("Perfil de acesso atribuído"); },
+    onError: () => toast.error("Não foi possível atribuir o perfil de acesso"),
   });
 
   const removeMutation = useMutation({
     mutationFn: ({ userId, role }: { userId: string; role: AppRole }) => rbacService.removeRoleFromUser(userId, role),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["rbac-users-with-roles"] }),
-    onError: () => toast.error("Erro ao remover role"),
+    onError: () => toast.error("Não foi possível remover o cargo de acesso"),
   });
 
   const searchResults = useFuseSearch(users, ['display_name', 'email'], searchTerm, { ...SEARCH_PRESETS.loose, limit: 50 });
@@ -52,7 +52,7 @@ export function UserRolesTab({ searchTerm }: { searchTerm: string }) {
   const pedirRemocao = (user: UserWithRoles, role: AppRole) => {
     const nome = user.display_name ?? "usuário sem nome";
     if (user.id === usuarioAtual?.id) {
-      toast.error(`Você não pode remover o seu próprio papel ${role}. Peça a outro admin.`);
+      toast.error(`Você não pode remover o seu próprio cargo de acesso. Peça a outra pessoa administradora.`);
       return;
     }
     if (role === "admin" && admins.length <= 1) {
@@ -71,7 +71,7 @@ export function UserRolesTab({ searchTerm }: { searchTerm: string }) {
     removeMutation.mutate(vars, {
       onSuccess: () => {
         showUndoToast({
-          message: `Papel ${role} removido de ${nome}`,
+          message: `Cargo de acesso ${role} removido de ${nome}`,
           onUndo: async () => { await assignMutation.mutateAsync(vars); },
         });
         if (role === "admin") toast.warning(`${nome} não é mais admin.`);
@@ -86,12 +86,12 @@ export function UserRolesTab({ searchTerm }: { searchTerm: string }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Usuários e Roles</CardTitle>
-        <CardDescription>Gerencie as roles atribuídas a cada usuário</CardDescription>
+        <CardTitle>Usuários e perfis de acesso</CardTitle>
+        <CardDescription>Gerencie os cargos de acesso de cada usuário</CardDescription>
       </CardHeader>
       <CardContent>
         <Table>
-          <TableHeader><TableRow><TableHead>Usuário</TableHead><TableHead>Email</TableHead><TableHead>Roles</TableHead><TableHead className="text-right">Ações</TableHead></TableRow></TableHeader>
+          <TableHeader><TableRow><TableHead>Usuário</TableHead><TableHead>Email</TableHead><TableHead>Perfis de acesso</TableHead><TableHead className="text-right">Ações</TableHead></TableRow></TableHeader>
           <TableBody>
             {filteredUsers.map((user) => {
               interface UserRoleItem { role: string }
@@ -114,7 +114,7 @@ export function UserRolesTab({ searchTerm }: { searchTerm: string }) {
                         >
                           {role}<X className="h-3 w-3 ml-1" />
                         </button>
-                      )) : <span className="text-xs text-muted-foreground">Sem roles</span>}
+                      )) : <span className="text-xs text-muted-foreground">Sem cargos de acesso</span>}
                     </div>
                   </TableCell>
                   <TableCell className="text-right">

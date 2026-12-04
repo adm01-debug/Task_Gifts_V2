@@ -82,7 +82,7 @@ export function PlanDetailView({ planId, profiles }: PlanDetailViewProps) {
               </Avatar>
               <div className="flex-1">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-medium">Progresso Geral</span>
+                  <span className="text-sm font-medium">Progresso geral</span>
                   <span className="text-sm text-muted-foreground">{completedActions}/{totalActions} ações</span>
                 </div>
                 <Progress value={progressPercent} />

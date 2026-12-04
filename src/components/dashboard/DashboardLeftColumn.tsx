@@ -71,7 +71,7 @@ export const DashboardLeftColumn = memo(function DashboardLeftColumn() {
       </StaggeredItemLeft>
 
       <StaggeredItemLeft>
-        <SectionErrorBoundary sectionName="Feed Social">
+        <SectionErrorBoundary sectionName="Feed social">
           <SocialFeed limit={10} />
         </SectionErrorBoundary>
       </StaggeredItemLeft>

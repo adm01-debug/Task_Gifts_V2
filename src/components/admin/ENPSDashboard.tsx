@@ -86,11 +86,11 @@ export function ENPSDashboard() {
         <div className="flex items-center gap-3">
           <Button variant="outline" onClick={() => generateSnapshot.mutate({})} disabled={generateSnapshot.isPending}>
             <RefreshCw className={`w-4 h-4 mr-2 ${generateSnapshot.isPending ? "animate-spin" : ""}`} />
-            Gerar Snapshot
+            Gerar snapshot
           </Button>
           <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
             <DialogTrigger asChild>
-              <Button><Plus className="w-4 h-4 mr-2" />Nova Pesquisa</Button>
+              <Button><Plus className="w-4 h-4 mr-2" />Nova pesquisa</Button>
             </DialogTrigger>
             <DialogContent className="max-w-md">
               <CreateSurveyForm departments={departments || []} onClose={() => setShowCreateDialog(false)} />
@@ -115,7 +115,7 @@ export function ENPSDashboard() {
           </Card>
         </motion.div>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}>
-          <Card className="border-border/50"><CardContent className="p-4"><div className="flex items-center justify-between"><div><p className="text-xs text-muted-foreground">Pesquisas Ativas</p><p className="text-3xl font-bold">{activeSurveys.length}</p></div><div className="p-3 rounded-xl bg-blue-500/20"><Send className="w-6 h-6 text-blue-500" /></div></div><p className="text-xs text-muted-foreground mt-2">{surveys?.length || 0} total</p></CardContent></Card>
+          <Card className="border-border/50"><CardContent className="p-4"><div className="flex items-center justify-between"><div><p className="text-xs text-muted-foreground">Pesquisas ativas</p><p className="text-3xl font-bold">{activeSurveys.length}</p></div><div className="p-3 rounded-xl bg-blue-500/20"><Send className="w-6 h-6 text-blue-500" /></div></div><p className="text-xs text-muted-foreground mt-2">{surveys?.length || 0} total</p></CardContent></Card>
         </motion.div>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
           <Card className="border-border/50"><CardContent className="p-4"><div className="flex items-center justify-between"><div><p className="text-xs text-muted-foreground">Respostas</p><p className="text-3xl font-bold">{totalResponses}</p></div><div className="p-3 rounded-xl bg-purple-500/20"><MessageSquare className="w-6 h-6 text-purple-500" /></div></div><p className="text-xs text-muted-foreground mt-2">Todas as pesquisas</p></CardContent></Card>
@@ -127,16 +127,16 @@ export function ENPSDashboard() {
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList>
-          <TabsTrigger value="overview">Visão Geral</TabsTrigger>
+          <TabsTrigger value="overview">Visão geral</TabsTrigger>
           <TabsTrigger value="surveys">Pesquisas</TabsTrigger>
           <TabsTrigger value="trends">Tendências</TabsTrigger>
-          <TabsTrigger value="analytics">Análise Avançada</TabsTrigger>
+          <TabsTrigger value="analytics">Análise avançada</TabsTrigger>
         </TabsList>
 
         <TabsContent value="overview" className="space-y-6">
           <div className="grid md:grid-cols-2 gap-6">
             <Card>
-              <CardHeader><CardTitle className="text-lg">Evolução do Engajamento</CardTitle><CardDescription>Últimos 12 períodos</CardDescription></CardHeader>
+              <CardHeader><CardTitle className="text-lg">Evolução do engajamento</CardTitle><CardDescription>Últimos 12 períodos</CardDescription></CardHeader>
               <CardContent>
                 <div className="h-[300px]">
                   <ResponsiveContainer width="100%" height="100%">
@@ -191,7 +191,7 @@ export function ENPSDashboard() {
 
         <TabsContent value="trends" className="space-y-6">
           <Card>
-            <CardHeader><CardTitle className="text-lg">Métricas de Engajamento</CardTitle><CardDescription>Comparativo de indicadores ao longo do tempo</CardDescription></CardHeader>
+            <CardHeader><CardTitle className="text-lg">Métricas de engajamento</CardTitle><CardDescription>Comparativo de indicadores ao longo do tempo</CardDescription></CardHeader>
             <CardContent>
               <div className="h-[400px]">
                 <ResponsiveContainer width="100%" height="100%">

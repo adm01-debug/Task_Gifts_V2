@@ -1,5 +1,5 @@
 /**
- * Simulação "E se?" do teto de moedas por giro da Roleta da Sorte.
+ * Simulação "E se?" do teto de moedas por giro da Roleta da sorte.
  *
  * Motor PURO (sem I/O, nunca lança): reaproveita `decideComparisonAlerts` para
  * responder "quantos alertas dispariam se o teto fosse X?" e qual é o teto

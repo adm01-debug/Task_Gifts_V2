@@ -177,7 +177,7 @@ describe("FeedbackRequestForm", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Criar pedido" }));
 
-    expect(screen.getByText("Escolha o ciclo de feedback.")).toBeInTheDocument();
+    expect(screen.getByText("Ciclo de feedback é obrigatório.")).toBeInTheDocument();
     expect(h.createRequest).not.toHaveBeenCalled();
   });
 });

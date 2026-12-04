@@ -163,7 +163,7 @@ export function LevelUpCelebration({
                 transition={{ delay: 0.3 }}
                 className="text-2xl font-bold text-center mb-2"
               >
-                Level Up! 🎉
+                Level up! 🎉
               </motion.h2>
 
               {/* Level transition */}

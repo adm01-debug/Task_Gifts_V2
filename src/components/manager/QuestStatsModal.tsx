@@ -56,7 +56,7 @@ export function QuestStatsModal({ quest, open, onClose }: QuestStatsModalProps) 
 
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-sm text-muted-foreground">Taxa de Conclusão</span>
+              <span className="text-sm text-muted-foreground">Taxa de conclusão</span>
               <span className="text-sm font-medium">{completionRate}%</span>
             </div>
             <Progress value={completionRate} className="h-3" />

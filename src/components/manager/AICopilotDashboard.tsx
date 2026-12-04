@@ -105,7 +105,7 @@ export function AICopilotDashboard() {
         description: `Avaliado como "${BOX_LABELS[evaluation.box_position]?.name}".`,
         userId: profile?.id, userName: profile?.display_name || "Colaborador",
         userAvatar: profile?.avatar_url || undefined,
-        actions: [{ label: "Plano de Retenção", onClick: () => navigate("/admin?tab=development"), variant: "outline" }],
+        actions: [{ label: "Plano de retenção", onClick: () => navigate("/admin?tab=development"), variant: "outline" }],
       });
     });
 
@@ -132,7 +132,7 @@ export function AICopilotDashboard() {
     }
     const highPerformers = evaluations?.filter((e) => e.box_position >= 7).length || 0;
     if (highPerformers > 0) {
-      s.push({ id: "develop-hipos", icon: Sparkles, title: "Desenvolva seus High Potentials", description: `${highPerformers} colaborador(es) de alto potencial.`, priority: "low" });
+      s.push({ id: "develop-hipos", icon: Sparkles, title: "Desenvolva seus high potentials", description: `${highPerformers} colaborador(es) de alto potencial.`, priority: "low" });
     }
     return s;
   }, [profiles, plans, evaluations]);
@@ -152,7 +152,7 @@ export function AICopilotDashboard() {
         <div className="flex-1">
           <h2 className="text-2xl font-bold flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-amber-500" />
-            IA Copilot
+            IA copilot
           </h2>
           <p className="text-muted-foreground">Alertas inteligentes e sugestões personalizadas</p>
         </div>
@@ -166,7 +166,7 @@ export function AICopilotDashboard() {
         <div className="space-y-3">
           <h3 className="text-sm font-semibold text-red-500 flex items-center gap-2">
             <AlertTriangle className="w-4 h-4" />
-            URGENTE - Ação Imediata Necessária
+            URGENTE - ação imediata necessária
           </h3>
           <div className="space-y-2">
             <AnimatePresence>
@@ -183,7 +183,7 @@ export function AICopilotDashboard() {
           <CardHeader className="pb-3">
             <CardTitle className="text-lg flex items-center gap-2 text-amber-500">
               <Clock className="w-5 h-5" />
-              Atenção Necessária
+              Atenção necessária
             </CardTitle>
             <CardDescription>Itens que requerem acompanhamento</CardDescription>
           </CardHeader>
@@ -211,7 +211,7 @@ export function AICopilotDashboard() {
           <CardHeader className="pb-3">
             <CardTitle className="text-lg flex items-center gap-2 text-green-500">
               <Award className="w-5 h-5" />
-              Boas Notícias
+              Boas notícias
             </CardTitle>
             <CardDescription>Destaques positivos da equipe</CardDescription>
           </CardHeader>

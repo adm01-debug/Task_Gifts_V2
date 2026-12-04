@@ -104,7 +104,7 @@ export function FeedbackRequestForm({ open, onOpenChange, cycles }: FeedbackRequ
 
   const handleSubmit = () => {
     if (!cycleId) {
-      setError("Escolha o ciclo de feedback.");
+      setError("Ciclo de feedback é obrigatório.");
       return;
     }
     if (!allowedRelationships.includes(relationship)) {

@@ -1,5 +1,5 @@
 /**
- * Motor puro dos **gatilhos automáticos do Chefão Departamental**.
+ * Motor puro dos **gatilhos automáticos do Chefão departamental**.
  *
  * Espelha, linha a linha, os gatilhos de banco (`trg_boss_damage_task_scores`,
  * `trg_boss_damage_trail_enrollments`, `trg_boss_damage_attendance_streaks`)

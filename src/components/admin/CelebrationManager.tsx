@@ -108,12 +108,12 @@ export function CelebrationManager() {
           <DialogTrigger asChild>
             <Button className="gap-2">
               <Plus className="w-4 h-4" />
-              Nova Celebração
+              Nova celebração
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Nova Celebração</DialogTitle>
+              <DialogTitle>Nova celebração</DialogTitle>
               <DialogDescription>
                 Crie uma celebração personalizada para reconhecer conquistas da equipe.
               </DialogDescription>
@@ -179,7 +179,7 @@ export function CelebrationManager() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="coins">Recompensa Coins</Label>
+                  <Label htmlFor="coins">Recompensa coins</Label>
                   <Input
                     id="coins"
                     type="number"
@@ -236,7 +236,7 @@ export function CelebrationManager() {
             <p className="text-muted-foreground mb-4">As celebrações são geradas automaticamente ou você pode criar manualmente</p>
             <Button onClick={() => setIsDialogOpen(true)}>
               <Plus className="w-4 h-4 mr-2" />
-              Criar Celebração
+              Criar celebração
             </Button>
           </CardContent>
         </Card>

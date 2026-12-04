@@ -176,7 +176,7 @@ export function SessionsPanel() {
                   <TableHead>IP</TableHead>
                   <TableHead>Navegador/OS</TableHead>
                   <TableHead>Login</TableHead>
-                  <TableHead>Última Atividade</TableHead>
+                  <TableHead>Última atividade</TableHead>
                   <TableHead className="w-[80px]">Ações</TableHead>
                 </TableRow>
               </TableHeader>

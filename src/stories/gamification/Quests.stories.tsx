@@ -279,7 +279,7 @@ const WeeklyChallenge = () => (
           <Target className="h-5 w-5 text-white" />
         </div>
         <div>
-          <Badge className="mb-1 bg-gradient-primary text-white">Desafio Semanal</Badge>
+          <Badge className="mb-1 bg-gradient-primary text-white">Desafio semanal</Badge>
           <CardTitle className="text-lg">Sprint de Produtividade</CardTitle>
         </div>
       </div>

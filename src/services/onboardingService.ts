@@ -23,7 +23,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: "profile",
-    title: "Complete seu Perfil",
+    title: "Complete seu perfil",
     description: "Adicione sua foto e informações pessoais",
     icon: "👤",
     xpReward: 25,
@@ -32,7 +32,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: "explore_dashboard",
-    title: "Explore o Dashboard",
+    title: "Explore o dashboard",
     description: "Conheça suas estatísticas e progresso",
     icon: "📊",
     xpReward: 15,
@@ -41,7 +41,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: "first_checkin",
-    title: "Faça seu Primeiro Check-in",
+    title: "Faça seu primeiro check-in",
     description: "Registre sua presença e ganhe XP",
     icon: "⏰",
     xpReward: 30,
@@ -50,7 +50,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: "send_kudos",
-    title: "Envie seu Primeiro Kudos",
+    title: "Envie seu primeiro kudos",
     description: "Reconheça um colega de trabalho",
     icon: "💖",
     xpReward: 20,
@@ -58,7 +58,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: "start_trail",
-    title: "Inicie uma Trilha de Aprendizado",
+    title: "Inicie uma trilha de aprendizado",
     description: "Comece seu desenvolvimento profissional",
     icon: "📚",
     xpReward: 25,
@@ -67,7 +67,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: "visit_shop",
-    title: "Visite a Loja de Recompensas",
+    title: "Visite a loja de recompensas",
     description: "Descubra como trocar suas moedas",
     icon: "🛒",
     xpReward: 15,
@@ -76,7 +76,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: "set_goal",
-    title: "Defina uma Meta",
+    title: "Defina uma meta",
     description: "Crie seu primeiro objetivo ou OKR",
     icon: "🎯",
     xpReward: 25,
@@ -94,7 +94,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: "answer_survey",
-    title: "Responda uma Pesquisa",
+    title: "Responda uma pesquisa",
     description: "Participe das pesquisas de clima",
     icon: "📋",
     xpReward: 20,
@@ -103,7 +103,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: "check_mood",
-    title: "Registre seu Humor",
+    title: "Registre seu humor",
     description: "Compartilhe como você está se sentindo",
     icon: "😊",
     xpReward: 15,

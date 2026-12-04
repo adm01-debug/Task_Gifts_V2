@@ -171,7 +171,7 @@ export const AttendanceCalendar = ({ records }: AttendanceCalendarProps) => {
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2">
             <span className="text-xl">📅</span>
-            Calendário de Ponto
+            Calendário de ponto
           </CardTitle>
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="icon" onClick={handlePrevMonth} aria-label="Mês anterior">

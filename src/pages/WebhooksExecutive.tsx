@@ -71,7 +71,7 @@ export default function WebhooksExecutive() {
           <div>
             <h1 className="text-2xl font-bold flex items-center gap-2">
               <Activity className="h-6 w-6 text-primary" />
-              Saúde executiva de webhooks
+              Saúde executiva das integrações
             </h1>
             <p className="text-sm text-muted-foreground">SLA, MTTR e endpoints mais instáveis nos últimos 7 dias</p>
           </div>

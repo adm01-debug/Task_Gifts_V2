@@ -112,13 +112,13 @@ export function BlockedIPsPanel() {
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2">
             <Ban className="w-5 h-5 text-red-500" />
-            IPs Bloqueados
+            IPs bloqueados
           </CardTitle>
           <div className="flex gap-2">
             <div className="relative w-64">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <Input
-                placeholder="Buscar IP ou motivo..."
+                placeholder="Buscar IP ou motivo…"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="pl-10"
@@ -133,7 +133,7 @@ export function BlockedIPsPanel() {
               </DialogTrigger>
               <DialogContent>
                 <DialogHeader>
-                  <DialogTitle>Bloquear IP Manualmente</DialogTitle>
+                  <DialogTitle>Bloquear IP manualmente</DialogTitle>
                   <DialogDescription>
                     Adicione um IP à lista de bloqueio
                   </DialogDescription>
@@ -164,7 +164,7 @@ export function BlockedIPsPanel() {
                       <SelectContent>
                         <SelectItem value="manual">Manual</SelectItem>
                         <SelectItem value="suspicious">Suspeito</SelectItem>
-                        <SelectItem value="brute_force">Brute Force</SelectItem>
+                        <SelectItem value="brute_force">Brute force</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>

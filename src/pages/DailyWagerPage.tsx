@@ -88,12 +88,12 @@ export default function DailyWagerPage() {
 
   return (
     <PageShell
-      title="Pergunta do Dia"
+      title="Pergunta do dia"
       subtitle="Aposte suas moedas no que você sabe. Acertou, multiplica. Errou, perde a aposta."
       icon={<Dices className="h-5 w-5" />}
     >
       <SEOHead
-        title="Pergunta do Dia com Aposta | Task Gifts"
+        title="Pergunta do dia com aposta | task gifts"
         description="Responda a pergunta diária apostando moedas e multiplique seus ganhos."
       />
 

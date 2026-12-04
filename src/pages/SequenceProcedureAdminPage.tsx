@@ -179,8 +179,8 @@ export default function SequenceProcedureAdminPage() {
   return (
     <>
       <SEOHead
-        title="Procedimentos da Sequência | Task Gifts"
-        description="Cadastre e ordene as etapas dos procedimentos operacionais usados no jogo Ordene a Sequência."
+        title="Procedimentos da sequência | task gifts"
+        description="Cadastre e ordene as etapas dos procedimentos operacionais usados no jogo Ordene a sequência."
       />
       <PageShell
         title="Procedimentos (SOPs)"
@@ -260,7 +260,7 @@ export default function SequenceProcedureAdminPage() {
                       id="sop-title"
                       value={draft.title}
                       onChange={(e) => setDraft((d) => ({ ...d, title: e.target.value }))}
-                      placeholder="Ex.: Abertura do Galpão"
+                      placeholder="Ex.: abertura do Galpão"
                     />
                   </div>
                   <div className="space-y-1.5">

@@ -142,7 +142,7 @@ export function useGiveKudos() {
     onError: () => {
       toast({
         title: "Erro ao enviar reconhecimento",
-        description: "Tente novamente mais tarde.",
+        description: "Tentar novamente mais tarde.",
         variant: "destructive",
       });
     },

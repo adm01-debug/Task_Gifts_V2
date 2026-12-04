@@ -1,5 +1,5 @@
 /**
- * Tendência mensal do Hall da Fama do Chefão.
+ * Tendência mensal do Hall da fama do Chefão.
  *
  * Premissas explícitas:
  * - só entram batalhas CONCLUÍDAS (reaproveita `toHistoryRow` como fonte da verdade);

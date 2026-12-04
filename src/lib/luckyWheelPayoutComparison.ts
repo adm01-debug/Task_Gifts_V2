@@ -1,5 +1,5 @@
 /**
- * Comparação de janelas de payout da Roleta da Sorte.
+ * Comparação de janelas de payout da Roleta da sorte.
  *
  * Motor PURO (sem I/O): recebe a série densa produzida por `buildPayoutTrend`
  * e compara duas janelas contíguas (ex.: semana atual × anterior) aplicando:

@@ -57,7 +57,7 @@ export default function ApiKeysAdmin() {
     onSuccess: (credential) => {
       invalidate();
       setIssued(credential);
-      toast.success("Segredo rotacionado. Atualize a integração.");
+      toast.success("Segredo rotacionado. atualize a integração.");
     },
     onError: (err: unknown) =>
       toast.error(err instanceof Error ? err.message : "Falha ao rotacionar o segredo."),

@@ -123,7 +123,7 @@ export const achievementsService = {
     // Create notification
     await supabase.from("notifications").insert({
       user_id: userId,
-      title: "🏆 Conquista Desbloqueada!",
+      title: "🏆 Conquista desbloqueada!",
       message: `Você desbloqueou "${achievement.name}"! +${achievement.xp_reward} XP, +${achievement.coin_reward} moedas`,
       type: "achievement_unlocked",
       data: { achievementKey, achievementName: achievement.name },

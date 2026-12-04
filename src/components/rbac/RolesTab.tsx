@@ -95,7 +95,7 @@ function RolePermissionsDialog({ roleId, roleName }: { roleId: string; roleName:
       <DialogContent className="max-w-2xl">
         <DialogHeader>
           <DialogTitle>Permissões de {roleName}</DialogTitle>
-          <DialogDescription>Gerencie as permissões atribuídas a esta role</DialogDescription>
+          <DialogDescription>Gerencie as permissões atribuídas a este cargo de acesso</DialogDescription>
         </DialogHeader>
         {(permissionsLoading || allPermissionsLoading) ? (
           <div className="flex items-center justify-center py-8"><Spinner className="h-6 w-6" /></div>

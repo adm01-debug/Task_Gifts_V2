@@ -149,7 +149,7 @@ export function TwoFactorSetup() {
               </p>
               {qrCodeDataUrl && (
                 <div className="flex justify-center bg-white p-4 rounded-lg w-fit mx-auto">
-                  <img src={qrCodeDataUrl} alt="QR Code 2FA" />
+                  <img src={qrCodeDataUrl} alt="QR code 2FA" />
                 </div>
               )}
             </div>
@@ -171,7 +171,7 @@ export function TwoFactorSetup() {
                 <AlertTriangle className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-medium text-amber-600 dark:text-amber-400">
-                    Códigos de Backup
+                    Códigos de backup
                   </h4>
                   <p className="text-sm text-muted-foreground mt-1 mb-3">
                     Guarde estes códigos em um local seguro. Use-os se perder acesso ao seu autenticador.

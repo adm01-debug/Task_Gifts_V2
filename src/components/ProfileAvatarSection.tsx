@@ -108,9 +108,9 @@ export function ProfileAvatarSection({
               <div className="p-2 rounded-xl bg-primary/20 border border-primary/30">
                 <Wand2 className="w-5 h-5 text-primary" />
               </div>
-              Laboratório de Avatar
+              Laboratório de avatar
             </h3>
-            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60 mt-1">Configuração de Identidade Visual Tática</p>
+            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60 mt-1">Configuração de identidade visual tática</p>
           </div>
           <motion.button
             whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(var(--primary), 0.3)" }}
@@ -119,7 +119,7 @@ export function ProfileAvatarSection({
             className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-primary text-primary-foreground dark:text-background shadow-lg shadow-primary/20 transition-all text-xs font-black uppercase tracking-widest group"
           >
             <Sparkles className="w-4 h-4 transition-transform group-hover:rotate-12" />
-            Customizar Arsenal
+            Customizar arsenal
           </motion.button>
         </div>
 
@@ -167,7 +167,7 @@ export function ProfileAvatarSection({
             <div className="space-y-3">
               <div className="flex justify-between items-end">
                 <div className="flex flex-col">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 mb-1">Domínio de Coleção</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 mb-1">Domínio de coleção</span>
                   <span className="text-2xl font-black italic tracking-tighter text-foreground">{collectionPercent}% Sincronizado</span>
                 </div>
                 <div className="text-right">
@@ -232,7 +232,7 @@ export function ProfileAvatarSection({
       {/* Categories Grid with Improved Hover Effects */}
       <div className="p-8">
         <div className="flex items-center justify-between mb-6">
-          <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/60">Módulos de Customização</h4>
+          <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/60">Módulos de customização</h4>
           <div className="flex gap-1">
             {[1, 2, 3].map(i => <div key={i} className="w-1 h-1 rounded-full bg-primary/40" />)}
           </div>
@@ -264,9 +264,9 @@ export function ProfileAvatarSection({
       {/* Footer Unlocks with Modern Cards */}
       <div className="p-8 border-t border-white/5 bg-white/5">
         <div className="flex items-center justify-between mb-6">
-          <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/60">Próximos Alvos de Desbloqueio</h4>
+          <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/60">Próximos alvos de desbloqueio</h4>
           <Button variant="ghost" size="sm" className="text-[9px] font-black uppercase tracking-widest hover:bg-white/5" onClick={openCustomizer}>
-            Ver Roadmap <ChevronRight className="w-3 h-3 ml-1" />
+            Ver roadmap <ChevronRight className="w-3 h-3 ml-1" />
           </Button>
         </div>
         
@@ -314,7 +314,7 @@ export function ProfileAvatarSection({
           {(!items || items.filter(i => !i.owned && i.canUnlock).length === 0) && (
             <div className="col-span-full py-4 flex flex-col items-center justify-center text-center opacity-40">
               <Target className="w-6 h-6 mb-2" />
-              <p className="text-xs font-black uppercase tracking-[0.2em]">Sincronização Máxima Atingida</p>
+              <p className="text-xs font-black uppercase tracking-[0.2em]">Sincronização máxima atingida</p>
             </div>
           )}
         </div>

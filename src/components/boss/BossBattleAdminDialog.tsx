@@ -167,7 +167,7 @@ export function BossBattleAdminDialog() {
               id="boss-title"
               value={title}
               maxLength={120}
-              placeholder="Ex.: Chefão do Fechamento de Julho"
+              placeholder="Ex.: chefão do Fechamento de Julho"
               onChange={(event) => setTitle(event.target.value)}
             />
           </div>

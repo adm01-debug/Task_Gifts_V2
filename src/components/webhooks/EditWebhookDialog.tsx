@@ -94,7 +94,7 @@ export function EditWebhookDialog({ subscriptionId, open, onOpenChange }: EditWe
       setPendingRotation({ expires_at: meta?.expires_at ?? null });
       setNewSecretVisible(secret);
       await navigator.clipboard.writeText(secret).catch(() => {});
-      toast.success("Novo secret gerado e copiado — atualize seu endpoint antes de promover.");
+      toast.success("Novo segredo gerado e copiado — atualize seu endereço antes de promover.");
     } catch (e) {
       toast.error(`Falha ao rotacionar: ${(e as Error).message}`);
     } finally {
@@ -287,7 +287,7 @@ export function EditWebhookDialog({ subscriptionId, open, onOpenChange }: EditWe
               ) : (
                 <>
                   <p className="text-xs text-muted-foreground">
-                    Gera um novo secret e ativa período de dupla assinatura. Copie o valor exibido, atualize o endpoint e clique em Promover.
+                    Gera um novo segredo e ativa o período de assinatura dupla. Copie o valor exibido, atualize o endereço e clique em Promover.
                   </p>
                   <div className="flex items-end gap-2">
                     <div className="w-32">

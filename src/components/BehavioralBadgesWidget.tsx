@@ -119,10 +119,10 @@ export function BehavioralBadgesWidget() {
       <CardHeader className="pb-4 relative z-10">
         <div className="flex items-center justify-between">
           <div className="space-y-1">
-            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-primary">Protocolos Ativos</p>
+            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-primary">Protocolos ativos</p>
             <CardTitle className="flex items-center gap-2 text-xl font-black italic uppercase tracking-tighter text-white">
               <ShieldCheck className="h-5 w-5 text-primary" />
-              Badges de Conduta
+              Badges de conduta
             </CardTitle>
           </div>
           <Button 
@@ -145,13 +145,13 @@ export function BehavioralBadgesWidget() {
               value="progress" 
               className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-black uppercase tracking-widest text-[10px]"
             >
-              Objetivos Imediatos
+              Objetivos imediatos
             </TabsTrigger>
             <TabsTrigger 
               value="all"
               className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-black uppercase tracking-widest text-[10px]"
             >
-              Arquivos de Conduta
+              Arquivos de conduta
             </TabsTrigger>
           </TabsList>
 
@@ -162,7 +162,7 @@ export function BehavioralBadgesWidget() {
                   <Trophy className="h-8 w-8 text-primary" />
                 </div>
                 <div className="space-y-1">
-                  <p className="font-black uppercase tracking-widest text-white italic">Protocolo Completo</p>
+                  <p className="font-black uppercase tracking-widest text-white italic">Protocolo completo</p>
                   <p className="text-xs text-slate-500 uppercase tracking-wide">Todos os badges de conduta foram sincronizados.</p>
                 </div>
               </div>

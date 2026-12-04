@@ -25,7 +25,7 @@ export function SecurityAdminTab({ stats, cleanupMutation }: SecurityAdminTabPro
     <>
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-semibold">Configurações Avançadas</h2>
+          <h2 className="text-xl font-semibold">Configurações avançadas</h2>
           <p className="text-sm text-muted-foreground">Gerenciamento de rate limiting, IPs bloqueados e regras de segurança</p>
         </div>
         <Button variant="destructive" onClick={() => cleanupMutation.mutate()} disabled={cleanupMutation.isPending}>
@@ -36,7 +36,7 @@ export function SecurityAdminTab({ stats, cleanupMutation }: SecurityAdminTabPro
 
       {stats?.top_blocked_ips && stats.top_blocked_ips.length > 0 && (
         <Card>
-          <CardHeader><CardTitle className="text-lg flex items-center gap-2"><Ban className="w-5 h-5 text-red-500" />Top IPs Bloqueados</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="text-lg flex items-center gap-2"><Ban className="w-5 h-5 text-red-500" />Top iPs bloqueados</CardTitle></CardHeader>
           <CardContent>
             <div className="flex flex-wrap gap-2">
               {stats.top_blocked_ips.map((ip, index: number) => (
@@ -51,10 +51,10 @@ export function SecurityAdminTab({ stats, cleanupMutation }: SecurityAdminTabPro
 
       <Tabs defaultValue="blocked" className="space-y-4">
         <TabsList className="grid w-full grid-cols-2 md:grid-cols-4">
-          <TabsTrigger value="blocked" className="flex items-center gap-2"><Ban className="w-4 h-4" />IPs Bloqueados</TabsTrigger>
-          <TabsTrigger value="attempts" className="flex items-center gap-2"><ShieldAlert className="w-4 h-4" />Tentativas Login</TabsTrigger>
+          <TabsTrigger value="blocked" className="flex items-center gap-2"><Ban className="w-4 h-4" />IPs bloqueados</TabsTrigger>
+          <TabsTrigger value="attempts" className="flex items-center gap-2"><ShieldAlert className="w-4 h-4" />Tentativas login</TabsTrigger>
           <TabsTrigger value="rules" className="flex items-center gap-2"><Shield className="w-4 h-4" />Regras Rate Limit</TabsTrigger>
-          <TabsTrigger value="push" className="flex items-center gap-2"><BellRing className="w-4 h-4" />Fila de Push</TabsTrigger>
+          <TabsTrigger value="push" className="flex items-center gap-2"><BellRing className="w-4 h-4" />Fila de push</TabsTrigger>
         </TabsList>
         <TabsContent value="blocked"><BlockedIPsPanel /></TabsContent>
         <TabsContent value="attempts"><LoginAttemptsPanel /></TabsContent>

@@ -262,7 +262,7 @@ export const DashboardHeader = memo(function DashboardHeader({
                       role="menuitem"
                     >
                       <User className="w-4 h-4 transition-transform group-hover:scale-110" />
-                      Meu Perfil
+                      Meu perfil
                     </button>
                     <div className="h-[1px] bg-border/40 mx-2 my-1" />
                     <button
@@ -271,7 +271,7 @@ export const DashboardHeader = memo(function DashboardHeader({
                       role="menuitem"
                     >
                       <LogOut className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                      Encerrar Sessão
+                      Encerrar sessão
                     </button>
                   </div>
                 </motion.div>

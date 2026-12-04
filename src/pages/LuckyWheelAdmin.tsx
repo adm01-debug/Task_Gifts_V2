@@ -148,16 +148,16 @@ export default function LuckyWheelAdmin() {
   return (
     <>
       <SEOHead
-        title="Calibrar Roleta da Sorte | Task Gifts"
-        description="Ajuste pesos, raridades e projeção econômica dos prêmios da Roleta da Sorte."
+        title="Calibrar roleta da sorte | task gifts"
+        description="Ajuste pesos, raridades e projeção econômica dos prêmios da Roleta da sorte."
       />
       <PageShell
-        title="Calibração da Roleta"
+        title="Calibração da roleta"
         subtitle="Ajuste os pesos e veja em tempo real a probabilidade e o custo mensal de cada setor."
         icon={<Dices className="h-5 w-5" />}
         backFallback="/roleta"
       >
-        <SectionErrorBoundary sectionName="Calibração da Roleta">
+        <SectionErrorBoundary sectionName="Calibração da roleta">
           <div className="space-y-6">
           <div className="flex flex-wrap justify-end gap-2">
           <Button variant="outline" onClick={handleCreate} disabled={createMutation.isPending}>

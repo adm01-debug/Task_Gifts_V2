@@ -239,16 +239,16 @@ export default function WagerQuestionAdminPage() {
 
   return (
     <PageShell
-      title="Perguntas do Dia"
+      title="Perguntas do dia"
       subtitle="Agende, revise e acompanhe as perguntas com aposta"
       icon={<Dices className="h-5 w-5" />}
     >
       <SEOHead
-        title="Autoria da Pergunta do Dia | Task Gifts"
+        title="Autoria da pergunta do dia | task gifts"
         description="Painel administrativo para agendar perguntas com aposta, definir multiplicadores e acompanhar a participação."
       />
 
-      <SectionErrorBoundary sectionName="Autoria da Pergunta do Dia">
+      <SectionErrorBoundary sectionName="Autoria da Pergunta do dia">
         <div className="mb-4 flex flex-wrap justify-end gap-2">
           <Button
             variant="outline"

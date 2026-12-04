@@ -100,7 +100,7 @@ export const BarChartDepartments: StoryObj = {
   render: () => (
     <Card className="w-full max-w-2xl">
       <CardHeader>
-        <CardTitle>Score por Departamento</CardTitle>
+        <CardTitle>Score por departamento</CardTitle>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={300}>

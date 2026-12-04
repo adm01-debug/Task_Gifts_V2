@@ -170,7 +170,7 @@ export const AchievementUnlocks: Story = {
   ),
 };
 
-// Level Up Card
+// Level up Card
 const LevelUpCard = ({ newLevel, title, perks }: {
   newLevel: number;
   title: string;
@@ -181,7 +181,7 @@ const LevelUpCard = ({ newLevel, title, perks }: {
       <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-primary flex items-center justify-center">
         <span className="text-3xl font-bold text-white">{newLevel}</span>
       </div>
-      <h2 className="text-2xl font-bold mb-1">Level Up!</h2>
+      <h2 className="text-2xl font-bold mb-1">Level up!</h2>
       <p className="text-lg text-primary font-medium mb-4">{title}</p>
       <div className="space-y-2 text-left">
         {perks.map((perk, i) => (

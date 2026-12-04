@@ -233,7 +233,7 @@ export default function Shop() {
                 </div>
                 
                 <div className="text-center md:text-left">
-                  <p className="text-[10px] md:text-xs font-black uppercase tracking-[0.4em] text-amber-500/80 mb-2">Seu Tesouro Acumulado</p>
+                  <p className="text-[10px] md:text-xs font-black uppercase tracking-[0.4em] text-amber-500/80 mb-2">Seu saldo de moedas</p>
                   <div className="flex items-baseline gap-2">
                     <h2 className="text-5xl md:text-7xl font-black italic tracking-tighter text-white drop-shadow-2xl">
                       {formatNumber(userCoins)}
@@ -245,7 +245,7 @@ export default function Shop() {
               
               <div className="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
                 <div className="px-6 py-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md hidden lg:block">
-                  <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Status da Carteira</p>
+                  <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Status da carteira</p>
                   <p className="text-sm font-black text-green-500 flex items-center gap-2">
                     <Star className="w-3 h-3 fill-green-500" />
                     {userLevel >= 10 ? "NÍVEL ELITE" : `NÍVEL ${userLevel}`}
@@ -256,7 +256,7 @@ export default function Shop() {
                   onClick={() => navigate('/estatisticas')}
                   className="w-full sm:w-auto h-14 px-8 rounded-2xl border-white/10 hover:bg-white/5 font-black uppercase tracking-widest text-xs transition-all hover:scale-105 active:scale-95"
                 >
-                  Histórico de Ganhos
+                  Histórico de ganhos
                 </Button>
               </div>
             </div>
@@ -267,18 +267,18 @@ export default function Shop() {
            <Tabs value={aba} onValueChange={setAba} className="space-y-8">
              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
                <TabsList className="h-16 p-2 bg-zinc-900/80 backdrop-blur-md rounded-2xl border border-white/5 w-fit">
-                 <TabsTrigger value="shop" className="px-8 h-12 rounded-xl data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-black uppercase text-[10px] tracking-widest gap-3 transition-all">
-                   <ShoppingBag className="w-4 h-4" /> RECURSOS DISPONÍVEIS
+                 <TabsTrigger value="shop" className="px-8 h-12 rounded-xl data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-bold text-xs gap-3 transition-all">
+                   <ShoppingBag className="w-4 h-4" /> Recursos disponíveis
                  </TabsTrigger>
-                 <TabsTrigger value="history" className="px-8 h-12 rounded-xl data-[state=active]:bg-zinc-800 data-[state=active]:text-white font-black uppercase text-[10px] tracking-widest gap-3 transition-all">
-                   <History className="w-4 h-4" /> ARQUIVO DE AQUISIÇÕES
+                 <TabsTrigger value="history" className="px-8 h-12 rounded-xl data-[state=active]:bg-zinc-800 data-[state=active]:text-white font-bold text-xs gap-3 transition-all">
+                   <History className="w-4 h-4" /> Histórico de resgates
                  </TabsTrigger>
                </TabsList>
 
                <div className="flex items-center gap-3">
                  <div className="hidden sm:flex items-center gap-2 px-4 py-3 rounded-xl bg-zinc-900/50 border border-white/5">
                    <Filter className="w-3.5 h-3.5 text-zinc-500" />
-                   <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Filtragem_Ativa</span>
+                   <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Filtro ativo</span>
                  </div>
                </div>
              </div>
@@ -286,10 +286,10 @@ export default function Shop() {
              <TabsContent value="shop" className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
                <div className="flex flex-wrap items-center gap-3 p-2 bg-zinc-900/30 rounded-2xl border border-white/5 w-fit">
                  {[
-                   { id: "all", label: "TODOS", icon: LayoutGrid },
-                   { id: "product", label: "PRODUTOS", icon: Package },
-                   { id: "benefit", label: "BENEFÍCIOS", icon: Star },
-                   { id: "experience", label: "EXPERIÊNCIAS", icon: Target },
+                   { id: "all", label: "Todos", icon: LayoutGrid },
+                   { id: "product", label: "Produtos", icon: Package },
+                   { id: "benefit", label: "Benefícios", icon: Star },
+                   { id: "experience", label: "Experiências", icon: Target },
                  ].map((cat) => (
                    <Button 
                      key={cat.id}
@@ -297,7 +297,7 @@ export default function Shop() {
                      size="sm" 
                      onClick={() => setActiveCategory(cat.id as "all" | RewardCategory)}
                      className={cn(
-                       "h-10 px-6 rounded-xl font-black text-[10px] tracking-widest gap-2 transition-all",
+                       "h-10 px-6 rounded-xl font-semibold text-xs gap-2 transition-all",
                        activeCategory === cat.id ? "shadow-lg shadow-primary/20" : "text-zinc-500 hover:text-white hover:bg-white/5"
                      )}
                    >
@@ -315,9 +315,9 @@ export default function Shop() {
                   <div className="py-20">
                     <EmptyState
                       icon={AlertTriangle}
-                      title="Falha ao Carregar a Loja"
+                      title="Falha ao carregar a loja"
                       description="Não foi possível buscar as recompensas agora. Suas moedas estão a salvo."
-                      action={{ label: "TENTAR NOVAMENTE", onClick: () => { void refetch(); } }}
+                      action={{ label: "Tentar novamente", onClick: () => { void refetch(); } }}
                     />
                   </div>
                 ) : filteredRewards && filteredRewards.length > 0 ? (
@@ -340,9 +340,9 @@ export default function Shop() {
                   <div className="py-20">
                     <EmptyState 
                       icon={ShoppingCart}
-                      title="Módulos Indisponíveis"
+                      title="Módulos indisponíveis"
                       description="O estoque desta categoria está atualmente em manutenção. Nossos agentes estão reabastecendo o sistema."
-                      action={{ label: "VOLTAR PARA O INVENTÁRIO COMPLETO", onClick: () => setActiveCategory("all") }}
+                      action={{ label: "Voltar para o inventário completo", onClick: () => setActiveCategory("all") }}
                     />
                   </div>
                 )}
@@ -414,7 +414,7 @@ export default function Shop() {
                   <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
                   <span className="text-[10px] font-black text-primary uppercase tracking-[0.4em]">Protocolo_de_Aquisição</span>
                 </div>
-                <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter text-white">Confirmar Resgate</DialogTitle>
+                <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter text-white">Confirmar resgate</DialogTitle>
                 <DialogDescription className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">
                   Autorização necessária para transferência de ativos digitais
                 </DialogDescription>
@@ -440,7 +440,7 @@ export default function Shop() {
 
                   <div className="space-y-3">
                     <div className="flex items-center justify-between p-4 rounded-2xl bg-zinc-900/50 border border-white/5">
-                      <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Custo Operacional</span>
+                      <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Custo operacional</span>
                       <div className="flex items-center gap-2">
                         <Coins className="w-4 h-4 text-amber-500" />
                         <span className="text-xl font-black italic tracking-tighter text-white">
@@ -453,7 +453,7 @@ export default function Shop() {
                     </div>
 
                     <div className="flex items-center justify-between p-4 rounded-2xl bg-zinc-900/50 border border-white/5">
-                      <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Saldo Remanescente</span>
+                      <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Saldo remanescente</span>
                       <div className="flex items-center gap-2">
                         <Coins className="w-4 h-4 text-zinc-600" />
                         <span className={cn("text-xl font-black italic tracking-tighter", saldoInsuficiente ? "text-red-400" : "text-zinc-400")}>{formatNumber(userCoins - selectedPrice)}</span>
@@ -473,16 +473,16 @@ export default function Shop() {
                 <Button 
                   variant="ghost" 
                   onClick={() => setSelectedReward(null)}
-                  className="h-14 rounded-2xl font-black uppercase text-[10px] tracking-widest text-zinc-500 hover:text-white hover:bg-white/5"
+                  className="h-14 rounded-2xl font-bold text-sm text-zinc-500 hover:text-white hover:bg-white/5"
                 >
-                  Abortar
+                  Cancelar
                 </Button>
                 <Button 
                   onClick={confirmPurchase} 
                   disabled={purchaseMutation.isPending || !podeConfirmar}
-                  className="h-14 flex-1 rounded-2xl font-black uppercase text-[10px] tracking-[0.3em] bg-white text-black hover:bg-zinc-200 transition-all active:scale-95 shadow-[0_0_30px_rgba(255,255,255,0.1)] disabled:opacity-40 disabled:shadow-none"
+                  className="h-14 flex-1 rounded-2xl font-bold text-sm bg-white text-black hover:bg-zinc-200 transition-all active:scale-95 shadow-[0_0_30px_rgba(255,255,255,0.1)] disabled:opacity-40 disabled:shadow-none"
                 >
-                  {purchaseMutation.isPending ? "SINCRONIZANDO..." : semEstoque ? "SEM ESTOQUE" : saldoInsuficiente ? "SALDO INSUFICIENTE" : "CONFIRMAR AQUISIÇÃO"}
+                  {purchaseMutation.isPending ? "Resgatando…" : semEstoque ? "Sem estoque" : saldoInsuficiente ? "Saldo insuficiente" : `Confirmar resgate por ${formatNumber(selectedPrice)} moedas`}
                 </Button>
               </DialogFooter>
             </div>

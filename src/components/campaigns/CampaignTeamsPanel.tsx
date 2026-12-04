@@ -168,7 +168,7 @@ export function CampaignTeamsPanel({
                       id="team-name"
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      placeholder="Ex: Loja Centro"
+                      placeholder="Ex: loja Centro"
                     />
                   </div>
                   <div className="grid gap-2">

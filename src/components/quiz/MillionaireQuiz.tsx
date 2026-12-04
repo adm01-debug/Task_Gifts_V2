@@ -27,7 +27,7 @@ interface MillionaireQuizProps {
   onComplete?: (level: number, prize: number) => void;
 }
 
-export function MillionaireQuiz({ questions, title = "Show do Milhão", onComplete }: MillionaireQuizProps) {
+export function MillionaireQuiz({ questions, title = "Show do milhão", onComplete }: MillionaireQuizProps) {
   const [currentLevel, setCurrentLevel] = useState(0);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [isRevealed, setIsRevealed] = useState(false);

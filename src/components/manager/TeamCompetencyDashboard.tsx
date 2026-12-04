@@ -126,10 +126,10 @@ export function TeamCompetencyDashboard() {
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {[
-          { icon: Target, color: "bg-primary/20", textColor: "text-primary", value: `${teamStats.avgTeamScore}%`, label: "Média da Equipe" },
-          { icon: TrendingUp, color: "bg-green-500/20", textColor: "text-green-500", value: teamStats.teamStrengths.length, label: "Competências Fortes" },
-          { icon: AlertTriangle, color: "bg-amber-500/20", textColor: "text-amber-500", value: teamStats.teamGaps.length, label: "Gaps Identificados" },
-          { icon: Users, color: "bg-red-500/20", textColor: "text-red-500", value: teamStats.membersWithGaps, label: "Membros com Gaps" },
+          { icon: Target, color: "bg-primary/20", textColor: "text-primary", value: `${teamStats.avgTeamScore}%`, label: "Média da equipe" },
+          { icon: TrendingUp, color: "bg-green-500/20", textColor: "text-green-500", value: teamStats.teamStrengths.length, label: "Competências fortes" },
+          { icon: AlertTriangle, color: "bg-amber-500/20", textColor: "text-amber-500", value: teamStats.teamGaps.length, label: "Gaps identificados" },
+          { icon: Users, color: "bg-red-500/20", textColor: "text-red-500", value: teamStats.membersWithGaps, label: "Membros com gaps" },
         ].map((stat, i) => (
           <motion.div key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}>
             <Card className="p-4 bg-card/50 border-border/50"><div className="flex items-center gap-3"><div className={`p-2 rounded-lg ${stat.color}`}><stat.icon className={`w-5 h-5 ${stat.textColor}`} /></div><div><p className="text-2xl font-bold text-foreground">{stat.value}</p><p className="text-xs text-muted-foreground">{stat.label}</p></div></div></Card>
@@ -140,23 +140,23 @@ export function TeamCompetencyDashboard() {
       {/* Charts */}
       <div className="grid lg:grid-cols-2 gap-6">
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 }}>
-          <Card className="p-6 bg-card/50 border-border/50"><h3 className="text-lg font-semibold text-foreground mb-4">Radar de Competências</h3><div className="h-[300px]"><ResponsiveContainer width="100%" height="100%"><RadarChart data={teamStats.teamAverage}><PolarGrid stroke="hsl(var(--border))" /><PolarAngleAxis dataKey="area" tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} /><PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 10 }} /><Radar name="Média" dataKey="value" stroke="hsl(var(--primary))" fill="hsl(var(--primary))" fillOpacity={0.4} strokeWidth={2} /></RadarChart></ResponsiveContainer></div></Card>
+          <Card className="p-6 bg-card/50 border-border/50"><h3 className="text-lg font-semibold text-foreground mb-4">Radar de competências</h3><div className="h-[300px]"><ResponsiveContainer width="100%" height="100%"><RadarChart data={teamStats.teamAverage}><PolarGrid stroke="hsl(var(--border))" /><PolarAngleAxis dataKey="area" tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} /><PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 10 }} /><Radar name="Média" dataKey="value" stroke="hsl(var(--primary))" fill="hsl(var(--primary))" fillOpacity={0.4} strokeWidth={2} /></RadarChart></ResponsiveContainer></div></Card>
         </motion.div>
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3 }}>
-          <Card className="p-6 bg-card/50 border-border/50"><h3 className="text-lg font-semibold text-foreground mb-4">Distribuição por Competência</h3><div className="h-[300px]"><ResponsiveContainer width="100%" height="100%"><BarChart data={teamStats.teamAverage} layout="vertical"><CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis type="number" domain={[0, 100]} tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} /><YAxis type="category" dataKey="area" width={120} tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} /><Tooltip contentStyle={{ backgroundColor: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: "8px" }} /><Bar dataKey="value" radius={[0, 4, 4, 0]}>{teamStats.teamAverage.map((entry, index) => <Cell key={`cell-${index}`} fill={getCompetencyColor(entry.area)} />)}</Bar></BarChart></ResponsiveContainer></div></Card>
+          <Card className="p-6 bg-card/50 border-border/50"><h3 className="text-lg font-semibold text-foreground mb-4">Distribuição por competência</h3><div className="h-[300px]"><ResponsiveContainer width="100%" height="100%"><BarChart data={teamStats.teamAverage} layout="vertical"><CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis type="number" domain={[0, 100]} tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} /><YAxis type="category" dataKey="area" width={120} tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} /><Tooltip contentStyle={{ backgroundColor: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: "8px" }} /><Bar dataKey="value" radius={[0, 4, 4, 0]}>{teamStats.teamAverage.map((entry, index) => <Cell key={`cell-${index}`} fill={getCompetencyColor(entry.area)} />)}</Bar></BarChart></ResponsiveContainer></div></Card>
         </motion.div>
       </div>
 
       {/* Gaps Alert */}
       {teamStats.teamGaps.length > 0 && (
-        <Card className="p-4 bg-amber-500/10 border-amber-500/30"><div className="flex items-start gap-3"><AlertTriangle className="w-5 h-5 text-amber-500 mt-0.5" /><div className="flex-1"><h4 className="font-semibold text-amber-400">Gaps de Competência</h4><div className="flex flex-wrap gap-2 mt-3">{teamStats.teamGaps.map(gap => <Badge key={gap.area} variant="outline" className="border-amber-500/30 text-amber-400">{gap.area}: {gap.value}%</Badge>)}</div></div>
+        <Card className="p-4 bg-amber-500/10 border-amber-500/30"><div className="flex items-start gap-3"><AlertTriangle className="w-5 h-5 text-amber-500 mt-0.5" /><div className="flex-1"><h4 className="font-semibold text-amber-400">Gaps de competência</h4><div className="flex flex-wrap gap-2 mt-3">{teamStats.teamGaps.map(gap => <Badge key={gap.area} variant="outline" className="border-amber-500/30 text-amber-400">{gap.area}: {gap.value}%</Badge>)}</div></div>
           <Button variant="outline" size="sm" className="border-amber-500/30 text-amber-400" onClick={() => { const m = [...teamCompetencies].sort((a, b) => b.gaps.length - a.gaps.length)[0]; if (m) handleGetRecommendations(m); }} disabled={recommendationsMutation.isPending}>{recommendationsMutation.isPending ? <Spinner className="w-4 h-4" /> : <Sparkles className="w-4 h-4 mr-2" />}Sugerir Trilhas IA</Button>
         </div></Card>
       )}
 
       {/* Individual Analysis */}
       <Card className="p-6 bg-card/50 border-border/50">
-        <h3 className="text-lg font-semibold text-foreground mb-4">Análise Individual</h3>
+        <h3 className="text-lg font-semibold text-foreground mb-4">Análise individual</h3>
         <div className="space-y-3">
           {teamCompetencies.sort((a, b) => a.avgScore - b.avgScore).map((member, index) => (
             <motion.div key={member.userId} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.05 }}>
@@ -182,8 +182,8 @@ export function TeamCompetencyDashboard() {
                     <div className="mt-4 pt-4 border-t border-border/30 grid md:grid-cols-2 gap-4">
                       <div className="space-y-2">{member.competencies.map(c => <div key={c.area} className="flex items-center gap-2"><span className="w-6 text-center">{c.icon}</span><span className="text-sm text-muted-foreground flex-1 truncate">{c.area}</span><Progress value={c.value} className="h-2 w-24" /><span className={`text-xs font-medium w-8 text-right ${c.value < 40 ? "text-red-400" : c.value >= 70 ? "text-green-400" : "text-foreground"}`}>{c.value}%</span></div>)}</div>
                       <div className="space-y-3">
-                        {member.gaps.length > 0 && <div><p className="text-xs text-muted-foreground mb-1 flex items-center gap-1"><TrendingDown className="w-3 h-3 text-red-400" />Áreas para Desenvolvimento</p><div className="flex flex-wrap gap-1">{member.gaps.map(gap => <Badge key={gap} variant="destructive" className="text-xs">{gap}</Badge>)}</div></div>}
-                        {member.strengths.length > 0 && <div><p className="text-xs text-muted-foreground mb-1 flex items-center gap-1"><TrendingUp className="w-3 h-3 text-green-400" />Pontos Fortes</p><div className="flex flex-wrap gap-1">{member.strengths.map(s => <Badge key={s} variant="outline" className="text-xs border-green-500/30 text-green-400">{s}</Badge>)}</div></div>}
+                        {member.gaps.length > 0 && <div><p className="text-xs text-muted-foreground mb-1 flex items-center gap-1"><TrendingDown className="w-3 h-3 text-red-400" />Áreas para desenvolvimento</p><div className="flex flex-wrap gap-1">{member.gaps.map(gap => <Badge key={gap} variant="destructive" className="text-xs">{gap}</Badge>)}</div></div>}
+                        {member.strengths.length > 0 && <div><p className="text-xs text-muted-foreground mb-1 flex items-center gap-1"><TrendingUp className="w-3 h-3 text-green-400" />Pontos fortes</p><div className="flex flex-wrap gap-1">{member.strengths.map(s => <Badge key={s} variant="outline" className="text-xs border-green-500/30 text-green-400">{s}</Badge>)}</div></div>}
                         {member.gaps.length > 0 && <Button size="sm" variant="outline" className="mt-3 border-primary/30 text-primary hover:bg-primary/10" onClick={(e) => { e.stopPropagation(); handleGetRecommendations(member); }} disabled={recommendationsMutation.isPending}>{recommendationsMutation.isPending && selectedMemberForRecs?.userId === member.userId ? <Spinner className="w-4 h-4" /> : <Sparkles className="w-4 h-4 mr-2" />}Recomendar Trilhas</Button>}
                       </div>
                     </div>

@@ -54,7 +54,7 @@ export const usePermissions = () => {
       permissionsService.assignRoleToUser(userId, roleKey),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['user-roles'] });
-      toast.success('Role atribuída!');
+      toast.success('Cargo de acesso atribuído!');
     },
   });
 

@@ -16,11 +16,11 @@ interface AnalyticsStatsCardsProps {
 
 export function AnalyticsStatsCards({ stats }: AnalyticsStatsCardsProps) {
   const items = [
-    { icon: Activity, value: stats.totalLogs, label: "Total de Ações", colorClass: "bg-primary/10 text-primary" },
-    { icon: Clock, value: stats.logsLastHour, label: "Última Hora", colorClass: "bg-success/10 text-success" },
+    { icon: Activity, value: stats.totalLogs, label: "Total de ações", colorClass: "bg-primary/10 text-primary" },
+    { icon: Clock, value: stats.logsLastHour, label: "Última hora", colorClass: "bg-success/10 text-success" },
     { icon: TrendingUp, value: stats.logsToday, label: "Hoje", colorClass: "bg-warning/10 text-warning" },
-    { icon: Users, value: stats.uniqueUsersToday, label: "Usuários Ativos", colorClass: "bg-info/10 text-info" },
-    { icon: Zap, value: stats.questsCompletedToday, label: "Quests Completas", colorClass: "bg-accent/10 text-accent-foreground" },
+    { icon: Users, value: stats.uniqueUsersToday, label: "Usuários ativos", colorClass: "bg-info/10 text-info" },
+    { icon: Zap, value: stats.questsCompletedToday, label: "Quests completas", colorClass: "bg-accent/10 text-accent-foreground" },
   ];
 
   return (

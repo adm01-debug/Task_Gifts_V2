@@ -25,7 +25,7 @@ export function ComboHistory() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Flame className="h-5 w-5 text-orange-500" />
-            Histórico de Combos
+            Histórico de combos
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -78,7 +78,7 @@ export function ComboHistory() {
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-lg">
             <Flame className="h-5 w-5 text-orange-500" />
-            Histórico de Combos - Últimos 7 Dias
+            Histórico de combos - Últimos 7 Dias
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -112,7 +112,7 @@ export function ComboHistory() {
             >
               <div className="flex items-center gap-2 text-muted-foreground text-xs mb-1">
                 <Flame className="h-3 w-3" />
-                Dias com Combo
+                Dias com combo
               </div>
               <p className="text-xl font-bold text-amber-500">{daysWithCombo}/7</p>
             </motion.div>
@@ -123,7 +123,7 @@ export function ComboHistory() {
             >
               <div className="flex items-center gap-2 text-muted-foreground text-xs mb-1">
                 <TrendingUp className="h-3 w-3" />
-                XP Bônus
+                XP bônus
               </div>
               <p className="text-xl font-bold text-green-500">+{totalBonusXp}</p>
             </motion.div>

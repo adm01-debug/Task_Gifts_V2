@@ -148,7 +148,7 @@ export function ENPSTrendChart() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Score Atual</p>
+                  <p className="text-xs text-muted-foreground">Score atual</p>
                   <p className="text-3xl font-bold">{latestScore}</p>
                 </div>
                 <div className={`p-3 rounded-xl ${scoreClass.bg}`}>
@@ -173,7 +173,7 @@ export function ENPSTrendChart() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Média do Período</p>
+                  <p className="text-xs text-muted-foreground">Média do período</p>
                   <p className="text-3xl font-bold">{avgScore}</p>
                 </div>
                 <div className="p-3 rounded-xl bg-blue-500/20">
@@ -226,7 +226,7 @@ export function ENPSTrendChart() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Participação Média</p>
+                  <p className="text-xs text-muted-foreground">Participação média</p>
                   <p className="text-3xl font-bold">
                     {chartData.length > 0
                       ? Math.round(chartData.reduce((sum, d) => sum + d.participation, 0) / chartData.length)
@@ -306,7 +306,7 @@ export function ENPSTrendChart() {
       {/* Multi-metric Chart */}
       <Card className="border-border/50">
         <CardHeader>
-          <CardTitle className="text-lg">Comparativo de Métricas</CardTitle>
+          <CardTitle className="text-lg">Comparativo de métricas</CardTitle>
           <CardDescription>eNPS, Mood, Participação e outros indicadores</CardDescription>
         </CardHeader>
         <CardContent>

@@ -1,7 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import { logger } from "./loggingService";
 
-/** Configuração única de orçamento da Pergunta do Dia. */
+/** Configuração única de orçamento da Pergunta do dia. */
 export interface WagerBudgetSettings {
   monthlyCoinBudget: number;
   expectedPlayers: number;

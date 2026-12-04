@@ -396,7 +396,7 @@ export function TrailDependencyTree() {
               <GitBranch className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <CardTitle className="text-lg">Árvore de Dependências</CardTitle>
+              <CardTitle className="text-lg">Árvore de dependências</CardTitle>
               <p className="text-sm text-muted-foreground">
                 Visualize a hierarquia entre trilhas de aprendizado
               </p>
@@ -442,7 +442,7 @@ export function TrailDependencyTree() {
                 <DialogHeader>
                   <DialogTitle className="flex items-center gap-2">
                     <GitBranch className="h-5 w-5" />
-                    Árvore de Dependências
+                    Árvore de dependências
                   </DialogTitle>
                 </DialogHeader>
                 <div className="mt-4">

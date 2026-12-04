@@ -146,12 +146,12 @@ export const wagerAdminService = {
         if (response.success) {
           result.saved += 1;
         } else {
-          result.failures.push({ date: draft.scheduledDate, reason: response.reason ?? "unknown_error" });
+          result.failures.push({ date: draft.scheduledDate, reason: response.reason ?? "erro desconhecido" });
         }
       } catch (err: unknown) {
         result.failures.push({
           date: draft.scheduledDate,
-          reason: err instanceof Error ? err.message : "unknown_error",
+          reason: err instanceof Error ? err.message : "erro desconhecido",
         });
       }
     }

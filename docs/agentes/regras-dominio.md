@@ -75,3 +75,20 @@ falhando há meses sem que nada apareça na UI. Diagnóstico de "a liga não vir
   regerar. Não edite à mão para "resolver" erro de tipo.
 - Renomear rótulo ≠ renomear rota: rota é contrato com link externo, favorito e PWA shortcut
   (`vite.config.ts` declara shortcuts no manifest). Mudou caminho → trate o antigo com redirect.
+
+## Vocabulário de gamificação (etapa 85 do plano de UX)
+
+Nome único para cada coisa, na tela e no código. Mudou o vocabulário? Mude aqui primeiro.
+
+| Conceito | Termo na tela | Rota/identificador (não muda) |
+| --- | --- | --- |
+| Moeda da loja | **moedas** (nunca "Tokens", "Tesouro", "coins") | `userCoins`, tabela de saldo |
+| Experiência | **XP** | `xp` |
+| Missão/desafio | **missão** (a rota continua `/missoes`; o antigo "Quest" só sobrevive em identificador) | `/missoes`, `/quest-builder` |
+| Perfil de acesso (RBAC) | **perfil de acesso** (nunca "Role" na tela) | `role`, `app_role` |
+| Sequência de dias | **sequência** | `streak` |
+| Reconhecimento entre colegas | **kudos** (verbo: "enviar kudos") | `kudos` |
+| Marca | **Task Gifts** em `title`, rodapé e compartilhamento; tagline "Gamifique o seu trabalho" | `index.html`, `SEOHead` |
+
+Regra de marca: o título de qualquer página termina em `| Task Gifts`. Texto vindo do banco (nome de
+badge, nome de recompensa, tagline da organização) não é traduzido nem reescrito pelo front.

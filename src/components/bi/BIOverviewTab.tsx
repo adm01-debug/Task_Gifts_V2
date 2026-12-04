@@ -37,7 +37,7 @@ export function BIOverviewTab({ trendsData, engagementData, deptData }: BIOvervi
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <TrendingUp className="h-5 w-5 text-primary" />
-                Evolução Mensal
+                Evolução mensal
               </CardTitle>
               <CardDescription>Tendência dos últimos 6 meses</CardDescription>
             </CardHeader>
@@ -59,12 +59,12 @@ export function BIOverviewTab({ trendsData, engagementData, deptData }: BIOvervi
           </Card>
         </SectionErrorBoundary>
 
-        <SectionErrorBoundary sectionName="Engajamento Semanal">
+        <SectionErrorBoundary sectionName="Engajamento semanal">
           <Card className="card-base">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Activity className="h-5 w-5 text-chart-2" />
-                Engajamento por Dia
+                Engajamento por dia
               </CardTitle>
               <CardDescription>Atividade ao longo da semana</CardDescription>
             </CardHeader>
@@ -94,7 +94,7 @@ export function BIOverviewTab({ trendsData, engagementData, deptData }: BIOvervi
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Zap className="h-5 w-5 text-yellow-500" />
-              XP por Departamento
+              XP por departamento
             </CardTitle>
             <CardDescription>Distribuição de pontos de experiência</CardDescription>
           </CardHeader>

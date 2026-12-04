@@ -160,7 +160,7 @@ export function PushOutboxHealthPanel() {
         <div>
           <CardTitle className="flex items-center gap-2 text-lg">
             <BellRing className="h-5 w-5 text-primary" />
-            Fila de Notificações Push
+            Fila de notificações push
           </CardTitle>
           <CardDescription>
             Saúde do outbox nas últimas {data.window_hours}h · entrega {(report.deliveryRate * 100).toFixed(1)}%

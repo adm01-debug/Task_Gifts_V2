@@ -133,7 +133,7 @@ export default function AIQuestionGenerator({ onQuestionsGenerated }: AIQuestion
       <CardContent className="space-y-6">
         <div className="grid gap-4 md:grid-cols-3">
           <div className="space-y-2">
-            <Label>Trilha de Aprendizado</Label>
+            <Label>Trilha de aprendizado</Label>
             <Select value={selectedTrail} onValueChange={setSelectedTrail}>
               <SelectTrigger>
                 <SelectValue placeholder={trailsLoading ? "Carregando…" : "Selecione uma trilha"} />
@@ -152,14 +152,14 @@ export default function AIQuestionGenerator({ onQuestionsGenerated }: AIQuestion
           </div>
 
           <div className="space-y-2">
-            <Label>Tipo de Quiz</Label>
+            <Label>Tipo de quiz</Label>
             <Select value={quizType} onValueChange={setQuizType}>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="magic_cards">🎴 Cartas Mágicas</SelectItem>
-                <SelectItem value="millionaire">💰 Show do Milhão</SelectItem>
+                <SelectItem value="magic_cards">🎴 Cartas mágicas</SelectItem>
+                <SelectItem value="millionaire">💰 Show do milhão</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -199,7 +199,7 @@ export default function AIQuestionGenerator({ onQuestionsGenerated }: AIQuestion
           ) : (
             <>
               <Sparkles className="mr-2 h-4 w-4" />
-              Gerar Perguntas
+              Gerar perguntas
             </>
           )}
         </Button>

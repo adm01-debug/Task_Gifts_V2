@@ -10,7 +10,7 @@ interface SidebarLogoProps {
 export const SidebarLogo = memo(function SidebarLogo({ collapsed }: SidebarLogoProps) {
   const { data: org } = useOrganization();
   const name = org?.name ?? "Task Gifts";
-  const tagline = org?.tagline ?? "Gamify your work";
+  const tagline = org?.tagline ?? "Gamifique o seu trabalho";
   const logoUrl = org?.logo_url;
 
   return (

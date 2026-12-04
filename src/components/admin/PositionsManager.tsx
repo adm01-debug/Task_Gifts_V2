@@ -158,7 +158,7 @@ export const PositionsManager = () => {
                 <Briefcase className="h-6 w-6 text-primary" />
               </div>
               <div>
-                <CardTitle>Cargos, Funções e Tarefas</CardTitle>
+                <CardTitle>Cargos, funções e tarefas</CardTitle>
                 <CardDescription>
                   Gerencie cargos da empresa e vincule tarefas rotineiras a cada função
                 </CardDescription>
@@ -189,10 +189,10 @@ export const PositionsManager = () => {
           <Card>
             <CardHeader>
               <div className="flex items-center justify-between">
-                <CardTitle className="text-lg">Cargos da Empresa</CardTitle>
+                <CardTitle className="text-lg">Cargos da empresa</CardTitle>
                 <Button onClick={() => { setEditingPosition(null); setPositionForm({ name: "", description: "", department_id: "", level: 1, is_active: true }); setIsPositionDialogOpen(true); }}>
                   <Plus className="h-4 w-4 mr-2" />
-                  Novo Cargo
+                  Novo cargo
                 </Button>
               </div>
             </CardHeader>
@@ -250,17 +250,17 @@ export const PositionsManager = () => {
           <Card>
             <CardHeader>
               <div className="flex items-center justify-between">
-                <CardTitle className="text-lg">Tarefas por Cargo</CardTitle>
+                <CardTitle className="text-lg">Tarefas por cargo</CardTitle>
                 <Dialog open={isTemplateDialogOpen} onOpenChange={setIsTemplateDialogOpen}>
                   <DialogTrigger asChild>
                     <Button onClick={() => { setEditingTemplate(null); setTemplateForm({ position_id: "", title: "", description: "", frequency: "daily", priority: "medium", expected_duration_minutes: 60, xp_reward: 50, coin_reward: 25, xp_penalty_late: 25, xp_penalty_rework: 50, deadline_hours: 24, is_active: true }); }}>
                       <Plus className="h-4 w-4 mr-2" />
-                      Nova Tarefa
+                      Nova tarefa
                     </Button>
                   </DialogTrigger>
                   <DialogContent className="max-w-2xl">
                     <DialogHeader>
-                      <DialogTitle>{editingTemplate ? "Editar Tarefa" : "Nova Tarefa"}</DialogTitle>
+                      <DialogTitle>{editingTemplate ? "Editar Tarefa" : "Nova tarefa"}</DialogTitle>
                       <DialogDescription>Configure a tarefa e suas recompensas/penalidades</DialogDescription>
                     </DialogHeader>
                     <div className="grid grid-cols-2 gap-4">
@@ -315,11 +315,11 @@ export const PositionsManager = () => {
                         <Input type="number" value={templateForm.expected_duration_minutes} onChange={(e) => setTemplateForm({ ...templateForm, expected_duration_minutes: parseInt(e.target.value) || 60 })} />
                       </div>
                       <div>
-                        <Label>XP Recompensa</Label>
+                        <Label>XP recompensa</Label>
                         <Input type="number" value={templateForm.xp_reward} onChange={(e) => setTemplateForm({ ...templateForm, xp_reward: parseInt(e.target.value) || 0 })} />
                       </div>
                       <div>
-                        <Label>Moedas Recompensa</Label>
+                        <Label>Moedas recompensa</Label>
                         <Input type="number" value={templateForm.coin_reward} onChange={(e) => setTemplateForm({ ...templateForm, coin_reward: parseInt(e.target.value) || 0 })} />
                       </div>
                       <div>

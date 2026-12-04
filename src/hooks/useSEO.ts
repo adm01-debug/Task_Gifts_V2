@@ -37,12 +37,12 @@ const routeSEOConfig: Record<string, PageSEOConfig> = {
     keywords: ['ligas', 'competição', 'ranking', 'semanal', 'XP bonus'],
   },
   '/trails': {
-    title: 'Trilhas de Aprendizado',
+    title: 'Trilhas de aprendizado',
     description: 'Explore trilhas de aprendizado e desenvolva novas habilidades com gamificação.',
     keywords: ['trilhas', 'aprendizado', 'cursos', 'módulos', 'certificações'],
   },
   '/quiz': {
-    title: 'Quiz Diário',
+    title: 'Quiz diário',
     description: 'Teste seus conhecimentos no quiz diário e ganhe XP e moedas.',
     keywords: ['quiz', 'perguntas', 'conhecimento', 'diário', 'XP'],
   },
@@ -67,7 +67,7 @@ const routeSEOConfig: Record<string, PageSEOConfig> = {
     keywords: ['estatísticas', 'analytics', 'performance', 'histórico', 'dados'],
   },
   '/feed': {
-    title: 'Feed Social',
+    title: 'Feed social',
     description: 'Acompanhe as atividades e conquistas da sua equipe em tempo real.',
     keywords: ['feed', 'social', 'equipe', 'atividades', 'comunidade'],
   },

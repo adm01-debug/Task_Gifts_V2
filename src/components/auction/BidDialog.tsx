@@ -75,7 +75,7 @@ export function BidDialog({ auction, minNextBid, open, onOpenChange }: BidDialog
       );
       onOpenChange(false);
     } catch {
-      toast.error("Falha de comunicação. Tente novamente.");
+      toast.error("Falha de comunicação. tentar novamente.");
     }
   };
 

@@ -136,7 +136,7 @@ export function QuestPreview({
         {/* Steps preview */}
         {steps.length > 0 && (
           <div className="space-y-2">
-            <h4 className="text-sm font-medium text-foreground">Etapas da Trilha</h4>
+            <h4 className="text-sm font-medium text-foreground">Etapas da trilha</h4>
             <div className="space-y-2">
               {steps.map((step, index) => (
                 <motion.div

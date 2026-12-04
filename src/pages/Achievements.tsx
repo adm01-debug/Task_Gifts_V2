@@ -82,7 +82,7 @@ export default function Achievements() {
 
   return (
     <PageShell 
-      title="Terminal de Conquistas" 
+      title="Terminal de conquistas" 
       subtitle="Gerencie seus registros táticos e troféus de elite"
       icon={<Trophy className="w-6 h-6 text-primary" />}
       backFallback="/"
@@ -116,19 +116,19 @@ export default function Achievements() {
                   <div className="flex flex-col lg:flex-row items-center justify-between gap-10">
                     <div className="text-center lg:text-left space-y-4">
                       <div className="space-y-1">
-                        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">Sincronização de Dados</p>
+                        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">Sincronização de dados</p>
                         <h3 className="text-5xl font-black tracking-tighter italic uppercase text-white flex items-baseline gap-3">
                           {unlockedCount} <span className="text-xl font-bold text-slate-500 not-italic tracking-normal">/ {totalCount}</span>
                         </h3>
                       </div>
-                      <p className="text-sm text-slate-400 font-medium uppercase tracking-widest">Registros de Elite Desbloqueados</p>
+                      <p className="text-sm text-slate-400 font-medium uppercase tracking-widest">Registros de elite desbloqueados</p>
                       
                       <div className="flex flex-wrap gap-2 pt-2 justify-center lg:justify-start">
                         <Badge variant="outline" className="bg-primary/5 border-primary/20 text-primary font-black uppercase tracking-widest text-[9px] py-1 px-3">
                           Operador Nível {Math.floor(progressPercent / 10)}
                         </Badge>
                         <Badge variant="outline" className="bg-white/5 border-white/10 text-white font-black uppercase tracking-widest text-[9px] py-1 px-3">
-                          Taxa de Conclusão: {progressPercent.toFixed(1)}%
+                          Taxa de conclusão: {progressPercent.toFixed(1)}%
                         </Badge>
                       </div>
                     </div>
@@ -199,7 +199,7 @@ export default function Achievements() {
                     value="all" 
                     className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-4 h-auto text-xs font-black uppercase tracking-[0.2em]"
                   >
-                    Todos Arquivos
+                    Todos arquivos
                   </TabsTrigger>
                   {categories.map((cat) => (
                     <TabsTrigger 

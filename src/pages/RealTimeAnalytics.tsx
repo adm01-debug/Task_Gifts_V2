@@ -108,18 +108,18 @@ export default function RealTimeAnalytics() {
 
    return (
      <PageShell
-       title="Analytics em Tempo Real"
+       title="Analytics em tempo real"
        subtitle="Monitoramento de atividade do sistema"
        icon={<BarChart3 className="h-6 w-6" />}
        backFallback="/admin"
      >
-       <PageWrapper pageName="Analytics em Tempo Real">
+       <PageWrapper pageName="Analytics em tempo real">
          <SEOHead {...seo} />
          <div className="max-w-7xl mx-auto space-y-6 p-4 md:p-6 lg:p-8 pb-24">
            <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
              <div className="flex items-center gap-3">
                <div>
-                 {isLive && <Badge variant="outline" className="bg-success/10 text-success border-success/30 animate-pulse mb-1"><Radio className="w-3 h-3 mr-1" />AO VIVO</Badge>}
+                 {isLive && <Badge variant="outline" className="bg-success/10 text-success border-success/30 animate-pulse mb-1"><Radio className="w-3 h-3 mr-1" />Ao vivo</Badge>}
                </div>
              </div>
              <div className="flex items-center gap-3">

@@ -263,7 +263,7 @@ export const certificationsService = {
       } else if (daysUntilExpiry <= 7) {
         await notificationsService.create({
           user_id: userId,
-          title: '🔔 Certificação Expirando!',
+          title: '🔔 Certificação expirando!',
           message: `Sua certificação "${uc.certification.name}" expira em ${daysUntilExpiry} dia(s). Renove antes do vencimento.`,
           type: 'warning',
           data: { certification_id: uc.certification_id, user_certification_id: uc.id }
@@ -271,7 +271,7 @@ export const certificationsService = {
       } else if (daysUntilExpiry <= 30) {
         await notificationsService.create({
           user_id: userId,
-          title: '📅 Renovação Próxima',
+          title: '📅 renovação próxima',
           message: `Sua certificação "${uc.certification.name}" expira em ${daysUntilExpiry} dias. Planeje sua renovação.`,
           type: 'info',
           data: { certification_id: uc.certification_id, user_certification_id: uc.id }

@@ -133,7 +133,7 @@ export function MyNineBoxWidget() {
           {/* Strengths */}
           {evaluation.strengths && evaluation.strengths.length > 0 && (
             <div>
-              <p className="text-xs text-muted-foreground mb-2">Pontos Fortes</p>
+              <p className="text-xs text-muted-foreground mb-2">Pontos fortes</p>
               <div className="flex flex-wrap gap-1">
                 {evaluation.strengths.map((s, i) => (
                   <Badge key={i} variant="secondary" className="text-xs">
@@ -147,7 +147,7 @@ export function MyNineBoxWidget() {
           {/* Development Areas */}
           {evaluation.development_areas && evaluation.development_areas.length > 0 && (
             <div>
-              <p className="text-xs text-muted-foreground mb-2">Áreas de Desenvolvimento</p>
+              <p className="text-xs text-muted-foreground mb-2">Áreas de desenvolvimento</p>
               <div className="flex flex-wrap gap-1">
                 {evaluation.development_areas.map((s, i) => (
                   <Badge key={i} variant="outline" className="text-xs">

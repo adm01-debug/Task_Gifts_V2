@@ -82,7 +82,7 @@ export function AutoChallengesWidget() {
             </motion.div>
             <div>
               <CardTitle className="text-lg flex items-center gap-2">
-                Desafios da Semana
+                Desafios da semana
                 <Sparkles className="w-4 h-4 text-amber-500" />
               </CardTitle>
               <CardDescription className="flex items-center gap-1">
@@ -106,7 +106,7 @@ export function AutoChallengesWidget() {
         {/* XP Progress bar */}
         <div className="mt-3">
           <div className="flex justify-between text-xs mb-1">
-            <span className="text-muted-foreground">XP Ganho</span>
+            <span className="text-muted-foreground">XP ganho</span>
             <span className="font-medium text-primary">
               {stats.earnedXp}/{stats.totalXpPossible} XP
             </span>

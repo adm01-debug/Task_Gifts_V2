@@ -1,5 +1,5 @@
 /**
- * Motor puro do Bingo de Missões.
+ * Motor puro do Bingo de missões.
  *
  * IMPORTANTE: a fonte de verdade da marcação e do crédito é a RPC
  * `sync_bingo_card` (SECURITY DEFINER). Este módulo é um espelho

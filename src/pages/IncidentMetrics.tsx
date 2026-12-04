@@ -144,9 +144,9 @@ export default function IncidentMetrics() {
     <div className="container mx-auto p-6 max-w-7xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <BackLink to="/admin/security-runbook" label="Security Runbook" />
+          <BackLink to="/admin/security-runbook" label="Security runbook" />
           <h1 className="text-3xl font-bold mt-1 flex items-center gap-2">
-            <Activity className="w-7 h-7 text-primary" /> Incident Metrics
+            <Activity className="w-7 h-7 text-primary" /> Incident metrics
           </h1>
           <p className="text-muted-foreground text-sm">MTTA · MTTR · P95 por semana e por tipo de alerta.</p>
         </div>
@@ -407,8 +407,8 @@ function SlaTargetsDrawer({
             <CardContent className="space-y-3">
               <div className="grid grid-cols-3 gap-2">
                 <div className="col-span-3">
-                  <Label className="text-xs">alert_type</Label>
-                  <Input value={newType} onChange={(e) => setNewType(e.target.value)} placeholder="ex.: burn_rate_fast" list="sla-suggestions" />
+                  <Label className="text-xs">Tipo de alerta</Label>
+                  <Input value={newType} onChange={(e) => setNewType(e.target.value)} placeholder="Ex.: taxa de consumo (janela curta)" list="sla-suggestions" />
                   <datalist id="sla-suggestions">
                     {suggestions.map((s) => <option key={s} value={s} />)}
                   </datalist>

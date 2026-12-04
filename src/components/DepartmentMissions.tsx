@@ -185,7 +185,7 @@ function DepartmentMissions() {
               <Target className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <CardTitle className="text-xs font-black uppercase tracking-widest leading-none mb-1">Tactical Ops</CardTitle>
+              <CardTitle className="text-xs font-black uppercase tracking-widest leading-none mb-1">Tactical ops</CardTitle>
               <p className="text-[10px] text-muted-foreground font-black opacity-70 uppercase tracking-tighter italic">MISSION_CONTROL_V4</p>
             </div>
           </div>

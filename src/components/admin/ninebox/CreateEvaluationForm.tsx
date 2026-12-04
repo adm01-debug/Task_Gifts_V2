@@ -106,24 +106,24 @@ export function CreateEvaluationForm({ profiles, onClose }: CreateEvaluationForm
         </div>
 
         <div className="p-3 rounded-lg bg-muted/50 text-center">
-          <p className="text-xs text-muted-foreground mb-1">Posição na Matriz</p>
+          <p className="text-xs text-muted-foreground mb-1">Posição na matriz</p>
           <Badge className={BOX_LABELS[boxPosition].color.replace("bg-", "bg-").replace("-500", "-500/80")}>
             {BOX_LABELS[boxPosition].name}
           </Badge>
         </div>
 
         <div className="space-y-2">
-          <Label>Notas sobre Desempenho</Label>
+          <Label>Notas sobre desempenho</Label>
           <Textarea value={performanceNotes} onChange={(e) => setPerformanceNotes(e.target.value)} placeholder="Observações sobre o desempenho..." rows={2} />
         </div>
 
         <div className="space-y-2">
-          <Label>Notas sobre Potencial</Label>
+          <Label>Notas sobre potencial</Label>
           <Textarea value={potentialNotes} onChange={(e) => setPotentialNotes(e.target.value)} placeholder="Observações sobre o potencial..." rows={2} />
         </div>
 
         <div className="space-y-2">
-          <Label>Pontos Fortes (separados por vírgula)</Label>
+          <Label>Pontos fortes (separados por vírgula)</Label>
           <Input value={strengths} onChange={(e) => setStrengths(e.target.value)} placeholder="Liderança, Comunicação, Técnico..." />
         </div>
 

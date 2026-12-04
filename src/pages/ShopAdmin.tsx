@@ -9,7 +9,7 @@ import { PageShell } from "@/components/navigation";
 export default function ShopAdmin() {
    return (
      <PageShell
-       title="Administração da Loja"
+       title="Administração da loja"
        subtitle="Gerencie recompensas, pedidos e promoções"
        icon={<Settings className="h-6 w-6" />}
        backFallback="/admin"

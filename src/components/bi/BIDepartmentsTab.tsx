@@ -46,7 +46,7 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Building2 className="h-5 w-5 text-primary" />
-                Comparativo de Departamentos
+                Comparativo de departamentos
               </CardTitle>
               <CardDescription>Métricas por área</CardDescription>
             </CardHeader>
@@ -60,7 +60,7 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
                   <Legend />
                   <Bar dataKey="funcionarios" name="Funcionários" fill={CHART_COLORS[0]} radius={[4, 4, 0, 0]} />
                   <Bar dataKey="quests" name="Quests" fill={CHART_COLORS[1]} radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="nivelMedio" name="Nível Médio" fill={CHART_COLORS[2]} radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="nivelMedio" name="Nível médio" fill={CHART_COLORS[2]} radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </CardContent>
@@ -72,7 +72,7 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <PieChartIcon className="h-5 w-5 text-chart-2" />
-                Score por Departamento
+                Score por departamento
               </CardTitle>
               <CardDescription>Pontuação geral por área</CardDescription>
             </CardHeader>
@@ -106,7 +106,7 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Target className="h-5 w-5 text-chart-3" />
-              Radar de Competências
+              Radar de competências
             </CardTitle>
             <CardDescription>Análise multidimensional por departamento</CardDescription>
           </CardHeader>
@@ -131,7 +131,7 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
       <SectionErrorBoundary sectionName="Tabela Departamentos">
         <Card className="card-base">
           <CardHeader>
-            <CardTitle>Ranking de Departamentos</CardTitle>
+            <CardTitle>Ranking de departamentos</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="overflow-x-auto">
@@ -141,8 +141,8 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
                     <th className="text-left p-3 font-medium text-muted-foreground">Posição</th>
                     <th className="text-left p-3 font-medium text-muted-foreground">Departamento</th>
                     <th className="text-right p-3 font-medium text-muted-foreground">Funcionários</th>
-                    <th className="text-right p-3 font-medium text-muted-foreground">XP Total</th>
-                    <th className="text-right p-3 font-medium text-muted-foreground">Nível Médio</th>
+                    <th className="text-right p-3 font-medium text-muted-foreground">XP total</th>
+                    <th className="text-right p-3 font-medium text-muted-foreground">Nível médio</th>
                     <th className="text-right p-3 font-medium text-muted-foreground">Pontualidade</th>
                     <th className="text-right p-3 font-medium text-muted-foreground">Score</th>
                   </tr>

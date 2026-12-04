@@ -115,7 +115,7 @@ export function CampaignNotificationPreferences() {
               </div>
             ))}
             <p className="pt-1 text-[11px] text-muted-foreground">
-              As RPCs <code>user_wants_in_app_notification</code>, <code>user_wants_push_notification</code> e{" "}
+              As rPCs <code>user_wants_in_app_notification</code>, <code>user_wants_push_notification</code> e{" "}
               <code>user_wants_email_notification</code> respeitam estas preferências antes de qualquer envio.
             </p>
           </>

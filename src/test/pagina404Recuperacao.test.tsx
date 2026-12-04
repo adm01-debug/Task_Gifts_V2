@@ -42,7 +42,7 @@ describe("404 com recuperacao", () => {
   it("mostra o caminho pedido e as rotas parecidas", () => {
     montar(["/loja-admin"]);
     expect(screen.getAllByText("/loja-admin").length).toBeGreaterThan(0);
-    expect(screen.getByTestId("sugestoes-de-rota")).toHaveTextContent("Administrar Loja");
+    expect(screen.getByTestId("sugestoes-de-rota")).toHaveTextContent("Administrar loja");
   });
 
   it("mostra ate tres sugestoes para um link antigo de loja", () => {

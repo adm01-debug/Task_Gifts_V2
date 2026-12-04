@@ -30,11 +30,11 @@ export function PositionFormDialog({ open, onOpenChange, form, onFormChange, onS
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{isEditing ? "Editar Cargo" : "Novo Cargo"}</DialogTitle>
+          <DialogTitle>{isEditing ? "Editar Cargo" : "Novo cargo"}</DialogTitle>
           <DialogDescription>Configure o cargo e suas características</DialogDescription>
         </DialogHeader>
         <div className="space-y-4">
-          <div><Label>Nome do Cargo *</Label><Input value={form.name} onChange={(e) => onFormChange({ ...form, name: e.target.value })} placeholder="Ex: Analista de Vendas" /></div>
+          <div><Label>Nome do Cargo *</Label><Input value={form.name} onChange={(e) => onFormChange({ ...form, name: e.target.value })} placeholder="Ex: analista de Vendas" /></div>
           <div><Label>Descrição</Label><Textarea value={form.description} onChange={(e) => onFormChange({ ...form, description: e.target.value })} placeholder="Responsabilidades do cargo..." /></div>
           <div>
             <Label>Departamento</Label>
@@ -43,7 +43,7 @@ export function PositionFormDialog({ open, onOpenChange, form, onFormChange, onS
               <SelectContent>{departments.map((d) => <SelectItem key={d.id} value={d.id}>{d.name}</SelectItem>)}</SelectContent>
             </Select>
           </div>
-          <div><Label>Nível Hierárquico</Label><Input type="number" min={1} max={10} value={form.level} onChange={(e) => onFormChange({ ...form, level: parseInt(e.target.value) || 1 })} /></div>
+          <div><Label>Nível hierárquico</Label><Input type="number" min={1} max={10} value={form.level} onChange={(e) => onFormChange({ ...form, level: parseInt(e.target.value) || 1 })} /></div>
           <div className="flex items-center gap-2"><Switch checked={form.is_active} onCheckedChange={(c) => onFormChange({ ...form, is_active: c })} /><Label>Cargo ativo</Label></div>
         </div>
         <DialogFooter>

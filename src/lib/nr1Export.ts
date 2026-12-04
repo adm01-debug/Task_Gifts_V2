@@ -81,7 +81,7 @@ export async function exportNr1Pdf(rows: Nr1RiskRow[], ctx: Nr1ExportContext): P
   const doc = new jsPDF({ orientation: "landscape" });
 
   doc.setFontSize(14);
-  doc.text("Inventário de Riscos Psicossociais — NR-1 / ISO 45003", 14, 14);
+  doc.text("Inventário de Riscos psicossociais — NR-1 / ISO 45003", 14, 14);
   doc.setFontSize(9);
   doc.text(
     `Recorte: ${ctx.scope} · Janela: ${ctx.days} dias · Gerado em ${format(generatedAt, "dd/MM/yyyy HH:mm")} · ${rows.length} categoria(s)`,

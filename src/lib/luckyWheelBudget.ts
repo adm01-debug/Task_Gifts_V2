@@ -1,5 +1,5 @@
 /**
- * Configuração do teto de moedas por giro da Roleta da Sorte.
+ * Configuração do teto de moedas por giro da Roleta da sorte.
  *
  * Motor PURO + persistência local tolerante a falhas. Nunca lança: entradas
  * hostis (NaN, negativos, texto, storage indisponível) caem no padrão seguro.
