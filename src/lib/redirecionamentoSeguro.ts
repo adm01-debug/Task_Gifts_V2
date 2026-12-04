@@ -72,3 +72,11 @@ export function destinoPosLogin(search: string, padrao = "/"): string {
     return padrao;
   }
 }
+
+/**
+ * Link de redefinicao entregue pelo gestor: /reset-password?token=<uuid>.
+ * Depois de trocar a senha a pessoa volta para onde estava indo.
+ */
+export function destinoAposRedefinirSenha(search: string, padrao = "/"): string {
+  return destinoSeguro(new URLSearchParams(search).get("redirect"), padrao);
+}

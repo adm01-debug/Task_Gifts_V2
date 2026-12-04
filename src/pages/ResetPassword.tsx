@@ -14,6 +14,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Lock, CheckCircle2, Loader2, Eye, EyeOff, Shield, XCircle } from "lucide-react";
 import { toast } from "sonner";
 import { PasswordStrengthIndicator } from "@/components/PasswordStrengthIndicator";
+import { destinoAposRedefinirSenha } from "@/lib/redirecionamentoSeguro";
 
 
 const resetPasswordSchema = z.object({
@@ -36,6 +37,7 @@ type ResetPasswordForm = z.infer<typeof resetPasswordSchema>;
 export default function ResetPassword() {
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
+  const [searchParams] = useSearchParams();
 
   useEffect(() => {
     // Only redirect if authenticated AND not in a recovery session
@@ -50,13 +52,18 @@ export default function ResetPassword() {
     checkAuth();
   }, [user, authLoading, navigate]);
 
-  const [searchParams] = useSearchParams();
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [isValidToken, setIsValidToken] = useState<boolean | null>(null);
   const [isCheckingToken, setIsCheckingToken] = useState(true);
+  // Link do gestor com destino: /reset-password?token=..&redirect=.. — depois
+  // da senha nova a pessoa volta para a tela que estava tentando abrir.
+  const [loginComDestino] = useState(() => {
+    const destino = destinoAposRedefinirSenha(searchParams.toString() ? `?${searchParams.toString()}` : "", "");
+    return destino ? `/auth?redirect=${encodeURIComponent(destino)}` : "/auth";
+  });
 
   const form = useForm<ResetPasswordForm>({
     resolver: zodResolver(resetPasswordSchema),
@@ -140,7 +147,7 @@ export default function ResetPassword() {
 
         setIsSuccess(true);
         toast.success("Senha redefinida com sucesso!");
-        setTimeout(() => navigate("/auth"), 3000);
+        setTimeout(() => navigate(loginComDestino), 3000);
         return;
       }
 
@@ -165,7 +172,7 @@ export default function ResetPassword() {
       // Sign out and redirect to login after 3 seconds
       setTimeout(async () => {
         await supabase.auth.signOut();
-        navigate("/auth");
+        navigate(loginComDestino);
       }, 3000);
     } catch {
       toast.error("Erro ao redefinir senha");
@@ -216,7 +223,7 @@ export default function ResetPassword() {
                   Solicitar novo link
                 </Button>
               </Link>
-              <Link to="/auth">
+              <Link to={loginComDestino}>
                 <Button variant="ghost" className="w-full">
                   Voltar ao login
                 </Button>
