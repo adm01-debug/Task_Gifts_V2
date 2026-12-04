@@ -96,18 +96,14 @@ export default function RateLimitDashboard() {
 
   return (
     <RequireAdmin showAccessDenied>
-    <PageShell title="Central de Segurança" backFallback="/admin">
+    <PageShell
+      title="Central de Segurança"
+      subtitle="Monitoramento de rate limiting e IPs bloqueados"
+      icon={<Lock className="h-6 w-6" />}
+      backFallback="/admin"
+    >
       <div className="max-w-7xl mx-auto space-y-6 p-4 md:p-6 lg:p-8 pb-24">
         <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-primary/10">
-              <Lock className="h-6 w-6 text-primary" />
-            </div>
-            <div>
-              <h1 className="text-3xl font-bold">Central de Segurança</h1>
-              <p className="text-muted-foreground">Monitoramento de rate limiting e IPs bloqueados</p>
-            </div>
-          </div>
           <div className="flex items-center gap-3">
             <Button variant="outline" size="sm" onClick={() => refetchStats()}>
               <RefreshCw className="w-4 h-4 mr-2" />

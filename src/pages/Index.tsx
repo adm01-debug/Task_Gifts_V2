@@ -104,6 +104,7 @@ function Index() {
         hideHeader
         className="flex bg-background min-h-screen relative overflow-hidden"
       >
+        <h1 className="sr-only">Dashboard</h1>
         {/* Premium Ambient Background */}
         <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
           {/* Eram dois elementos de 40-50% da viewport com blur de 120-150px
@@ -173,7 +174,7 @@ function Index() {
  
          {/* Dashboard Content */}
          <div className="p-6 md:p-10 space-y-8 md:space-y-12 max-w-[1920px] mx-auto">
-           <h1 className="sr-only">Painel do colaborador</h1>
+           <p className="sr-only">Painel do colaborador</p>
            {/* Seasonal Event Banner */}
            <SeasonalEventBanner />
            

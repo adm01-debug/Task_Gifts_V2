@@ -109,9 +109,9 @@ export const DashboardHeader = memo(function DashboardHeader({
                  </h2>
                </div>
                 <div className="flex items-baseline gap-2">
-                  <h1 className="text-lg font-black tracking-tight truncate max-w-[150px] leading-tight">
+                  <p className="text-lg font-black tracking-tight truncate max-w-[150px] leading-tight">
                     Olá, {displayName.split(" ")[0]}!
-                  </h1>
+                  </p>
                   <span className="text-[10px] font-black text-success animate-pulse">●</span>
                 </div>
              </div>
@@ -175,14 +175,15 @@ export const DashboardHeader = memo(function DashboardHeader({
                 </span>
                 <div className="h-px w-12 bg-gradient-to-r from-primary/50 to-transparent" />
               </motion.div>
-            <h1 className="text-2xl md:text-4xl font-black tracking-tighter flex items-center gap-4 italic">
+            <h2 className="text-2xl md:text-4xl font-black tracking-tighter flex items-center gap-4 italic">
               <span className="text-muted-foreground/20">SYSTEM://</span>
               {displayName.toUpperCase()}
               <span className="text-primary animate-pulse">_</span>
-            </h1>
+            </h2>
             <p className="text-xs md:text-sm text-muted-foreground/80 font-medium">
               {rankData?.rank ? (
                 <>Você é o <span className="text-primary font-bold">#{rankData.rank}º</span> no ranking global</>
+
               ) : (
                 <>Mantenha seu foco e conquiste o topo!</>
               )}

@@ -178,18 +178,13 @@ export default function Checkins() {
   );
 
    return (
-     <PageShell title="Check-ins 1:1" hideHeader>
+     <PageShell title="Check-ins 1:1" subtitle="Reuniões de acompanhamento" icon={<Users className="h-6 w-6" />} hideHeader>
        {isMobile ? (
          <MobilePageLayout title="Check-ins 1:1" icon={Users} backPath="/" subtitle="Reuniões de acompanhamento">
            {pageContent}
          </MobilePageLayout>
        ) : (
-         <div className="min-h-screen bg-background">
-           <header className="flex h-16 shrink-0 items-center gap-2 px-4 md:px-6">
-             <Users className="h-6 w-6 text-primary" />
-             <h1 className="text-xl font-bold">Check-ins 1:1</h1>
-             <span className="text-muted-foreground ml-2">Reuniões de acompanhamento</span>
-           </header>
+         <div className="bg-background">
            {pageContent}
          </div>
        )}

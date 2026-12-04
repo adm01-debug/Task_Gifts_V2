@@ -8,19 +8,13 @@ import { PageShell } from "@/components/navigation";
 
 export default function ShopAdmin() {
    return (
-     <PageShell title="Administração da Loja" backFallback="/admin">
+     <PageShell
+       title="Administração da Loja"
+       subtitle="Gerencie recompensas, pedidos e promoções"
+       icon={<Settings className="h-6 w-6" />}
+       backFallback="/admin"
+     >
        <div className="max-w-7xl mx-auto space-y-6 p-4 md:p-6 lg:p-8 pb-24">
-         <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
-           <div className="flex items-center gap-3">
-             <div className="p-2 rounded-xl bg-primary/10">
-               <Settings className="h-6 w-6 text-primary" />
-             </div>
-             <div>
-               <h1 className="text-3xl font-bold">Administração da Loja</h1>
-               <p className="text-muted-foreground">Gerencie recompensas, pedidos e promoções</p>
-             </div>
-           </div>
-         </header>
  
          <Tabs defaultValue="rewards" className="space-y-4">
            <TabsList className="grid w-full max-w-lg grid-cols-3 h-auto">

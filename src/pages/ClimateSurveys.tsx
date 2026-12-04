@@ -131,23 +131,16 @@ export default function ClimateSurveys() {
 
   const content = (
     <main className="mx-auto max-w-4xl space-y-6 p-4 pb-24 md:p-6">
-      {!isMobile && (
-        <header className="mb-4 flex h-16 shrink-0 items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Gauge className="h-6 w-6 text-primary" aria-hidden />
-            <h1 className="text-xl font-bold">Pesquisa de Clima</h1>
-          </div>
-          {canManage && (
-            <Button variant="outline" size="sm" asChild>
-              <Link to="/clima/admin">
-                <Settings2 className="mr-2 h-4 w-4" aria-hidden />
-                Gerenciar pesquisas
-              </Link>
-            </Button>
-          )}
-        </header>
+      {!isMobile && canManage && (
+        <div className="flex justify-end">
+          <Button variant="outline" size="sm" asChild>
+            <Link to="/clima/admin">
+              <Settings2 className="mr-2 h-4 w-4" aria-hidden />
+              Gerenciar pesquisas
+            </Link>
+          </Button>
+        </div>
       )}
-
       {canManage && isMobile && (
         <Button variant="outline" size="sm" asChild className="w-full">
           <Link to="/clima/admin">
@@ -191,8 +184,8 @@ export default function ClimateSurveys() {
   );
 
   return (
-    <PageShell title="Pesquisa de Clima" hideHeader>
-      <PageWrapper pageName="Pesquisa de Clima" className="min-h-screen bg-background">
+    <PageShell title="Pesquisa de Clima" icon={<Gauge className="h-6 w-6" />} hideHeader>
+      <PageWrapper pageName="Pesquisa de Clima" className="bg-background">
         <SEOHead {...seoData} />
         {isMobile ? (
           <MobilePageLayout title="Pesquisa de Clima" icon={Gauge} backPath="/">

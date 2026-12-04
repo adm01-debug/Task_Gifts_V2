@@ -76,12 +76,10 @@ export default function Feedback() {
    }
 
   return (
-    <PageShell title="Feedback 360°">
-      <div className="min-h-screen bg-background">
+    <PageShell title="Feedback 360°" icon={<MessageCircle className="h-6 w-6" />}>
+      <div className="bg-background">
         <SEOHead {...seoData} />
         <div className="flex h-16 shrink-0 items-center gap-2 px-4 md:px-6">
-          <MessageCircle className="h-6 w-6 text-primary" />
-          <h1 className="text-xl font-bold">Feedback 360°</h1>
           {canManageRequests && (
             <Button
               size="sm"

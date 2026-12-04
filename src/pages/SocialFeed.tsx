@@ -146,18 +146,9 @@ export default function SocialFeedPage() {
    }
 
    return (
-     <PageShell title="Feed Social" hideHeader>
+     <PageShell title="Feed Social" subtitle="Acompanhe o progresso de todos" icon={<Activity className="h-6 w-6" />} hideHeader>
        <SEOHead {...seoData} />
-       <header className="px-4 py-6 border-b border-border/50 mb-6 flex items-center justify-between">
-         <div className="flex items-center gap-3">
-           <div className="p-3 rounded-xl bg-primary/10">
-             <Activity className="w-8 h-8 text-primary" />
-           </div>
-           <div>
-             <h1 className="text-3xl font-bold">Feed Social</h1>
-             <p className="text-muted-foreground text-sm">Acompanhe o progresso de todos</p>
-           </div>
-         </div>
+       <header className="px-4 py-6 border-b border-border/50 mb-6 flex items-center justify-end">
          <Button onClick={() => refetch()} variant="outline" size="sm" className="gap-2">
            <RefreshCw className={cn("w-4 h-4", isLoading && "animate-spin")} />
            <span className="hidden sm:inline">Atualizar</span>

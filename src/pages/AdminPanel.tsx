@@ -140,21 +140,14 @@ function AdminPanelContent() {
   const seo = useSEO();
 
    return (
-     <PageShell title="Painel Administrativo">
+     <PageShell
+       title="Painel Administrativo"
+       subtitle="Gerenciamento centralizado da plataforma"
+       icon={<Settings className="h-6 w-6" />}
+     >
        <PageWrapper pageName="Painel Administrativo">
          <SEOHead {...seo} />
-         <div className="min-h-screen bg-background">
-           <header className="px-4 md:px-6 py-6">
-             <div className="flex items-center gap-3">
-               <div className="p-2 rounded-xl bg-primary/10">
-                 <Settings className="h-6 w-6 text-primary" />
-               </div>
-               <div>
-                 <h1 className="text-3xl font-bold">Painel Administrativo</h1>
-                 <p className="text-muted-foreground">Gerenciamento centralizado da plataforma</p>
-               </div>
-             </div>
-           </header>
+         <div className="bg-background">
  
            <main className="container max-w-7xl mx-auto px-4 py-6 space-y-6">
              <Tabs value={activeTab} onValueChange={setActiveTab}>

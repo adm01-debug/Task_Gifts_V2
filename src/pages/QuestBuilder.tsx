@@ -226,12 +226,8 @@ export default function QuestBuilder() {
   const pageTitle = isEditing ? "Editar Quest" : "Criar Nova Quest";
 
   return (
-    <PageShell title={pageTitle} backFallback="/manager">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 px-4 py-6 border-b border-border/50 bg-background/50 backdrop-blur-lg sticky top-0 z-40">
-        <div className="flex-1">
-          <h1 className="text-2xl font-bold">{pageTitle}</h1>
-          <p className="text-muted-foreground text-sm">Monte uma trilha de aprendizado para sua equipe</p>
-        </div>
+    <PageShell title={pageTitle} subtitle="Monte uma trilha de aprendizado para sua equipe" backFallback="/manager">
+      <div className="flex items-center justify-end gap-4 px-4 py-6 border-b border-border/50 bg-background/50 backdrop-blur-lg sticky top-0 z-40">
         <div className="flex items-center gap-2">
           <Button variant="outline" size="sm" onClick={() => setShowPreview(!showPreview)} className="hidden gap-2 md:flex">
             {showPreview ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}{showPreview ? "Ocultar Preview" : "Mostrar Preview"}

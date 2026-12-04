@@ -18,19 +18,13 @@ export default function DemographicAttributesAdmin() {
   const ehAdmin = userRoles.some((r) => r.role === "admin");
 
   return (
-    <PageShell title="Perfil demográfico" backFallback="/admin">
+    <PageShell
+      title="Perfil demográfico"
+      subtitle="Atributos dos colaboradores e as respostas coletadas"
+      icon={<Users className="h-6 w-6" />}
+      backFallback="/admin"
+    >
       <div className="mx-auto max-w-7xl space-y-6 p-4 pb-24 md:p-6 lg:p-8">
-        <header className="flex items-center gap-3">
-          <div className="rounded-xl bg-primary/10 p-2">
-            <Users className="h-6 w-6 text-primary" aria-hidden />
-          </div>
-          <div>
-            <h1 className="text-3xl font-bold">Perfil demográfico</h1>
-            <p className="text-muted-foreground">
-              Atributos dos colaboradores e as respostas coletadas
-            </p>
-          </div>
-        </header>
 
         <Tabs defaultValue="atributos" className="space-y-6">
           <TabsList className="grid w-full max-w-md grid-cols-2">

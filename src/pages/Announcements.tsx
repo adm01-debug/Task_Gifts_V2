@@ -21,18 +21,14 @@ export default function Announcements() {
   );
 
    return (
-     <PageShell title="Anúncios" hideHeader>
-       <PageWrapper pageName="Anúncios" className="min-h-screen bg-background">
+     <PageShell title="Mural de Anúncios" hideHeader>
+       <PageWrapper pageName="Anúncios" className="bg-background">
          {isMobile ? (
            <MobilePageLayout title="Mural de Anúncios" icon={Megaphone} backPath="/">
              {pageContent}
            </MobilePageLayout>
          ) : (
            <>
-             <header className="flex h-16 shrink-0 items-center gap-2 px-4 md:px-6">
-               <Megaphone className="h-6 w-6 text-primary" />
-               <h1 className="text-xl font-bold">Mural de Anúncios</h1>
-             </header>
              {pageContent}
            </>
          )}

@@ -46,7 +46,7 @@ export const SidebarLogo = memo(function SidebarLogo({ collapsed }: SidebarLogoP
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -10 }}
           >
-            <h1 className="font-bold text-lg text-sidebar-foreground">{name}</h1>
+            <p className="font-bold text-lg text-sidebar-foreground">{name}</p>
             <p className="text-xs text-muted-foreground">{tagline}</p>
           </motion.div>
         )}
