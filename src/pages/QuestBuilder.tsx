@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { Save, Eye, EyeOff, Sparkles, CheckCircle, AlertTriangle } from "lucide-react";
+import { Save, Copy, Eye, EyeOff, Sparkles, CheckCircle, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/sonner";
 import { useAuth } from "@/hooks/useAuth";
@@ -215,10 +215,31 @@ export default function QuestBuilder() {
     navegarParaOrigem();
   };
 
-  const handleSave = async (status: "draft" | "active") => {
-    if (!user) { toast({ title: "Erro", description: "Voc\u00ea precisa estar logado.", variant: "destructive" }); return; }
-    if (!title.trim()) { toast({ title: "Campo obrigat\u00f3rio", description: "Adicione um t\u00edtulo.", variant: "destructive" }); return; }
-    if (!description.trim()) { toast({ title: "Campo obrigat\u00f3rio", description: "Adicione uma descri\u00e7\u00e3o.", variant: "destructive" }); return; }
+  // Etapa 151: "Salvar e criar outro" grava e limpa o formulario para a proxima quest,
+  // preservando dificuldade, recompensas e prazos (o que costuma se repetir).
+  const limparParaProximaQuest = () => {
+    setTitle("");
+    setDescription("");
+    setTags([]);
+    setTagInput("");
+    setSteps([]);
+    setRetrato("");
+    setSaveSuccess(false);
+    setSearchParams({}, { replace: true });
+  };
+
+  const handleSalvarECriarOutra = async () => {
+    const salvou = await handleSave("draft", { manterAberto: true });
+    if (salvou) {
+      limparParaProximaQuest();
+      toast({ title: "Rascunho Salvo!", description: "Formulário pronto para a próxima quest." });
+    }
+  };
+
+  const handleSave = async (status: "draft" | "active", opcoes?: { manterAberto?: boolean }) => {
+    if (!user) { toast({ title: "Erro", description: "Voc\u00ea precisa estar logado.", variant: "destructive" }); return false; }
+    if (!title.trim()) { toast({ title: "Campo obrigat\u00f3rio", description: "Adicione um t\u00edtulo.", variant: "destructive" }); return false; }
+    if (!description.trim()) { toast({ title: "Campo obrigat\u00f3rio", description: "Adicione uma descri\u00e7\u00e3o.", variant: "destructive" }); return false; }
 
     setIsSaving(true);
     try {
@@ -235,7 +256,8 @@ export default function QuestBuilder() {
       } else {
         const created = await createQuest.mutateAsync({ quest: { ...fields, created_by: user.id }, steps: mappedSteps });
         // Promove a p\u00e1gina para modo edi\u00e7\u00e3o: sem isso, cada novo clique em salvar criaria outro rascunho.
-        if (status === "draft") setSearchParams({ edit: created.id }, { replace: true });
+        // Com "Salvar e criar outro" a pagina volta a ser "nova quest" logo depois.
+        if (status === "draft" && !opcoes?.manterAberto) setSearchParams({ edit: created.id }, { replace: true });
       }
 
       setRetrato(snapshotFormulario);
@@ -245,10 +267,12 @@ export default function QuestBuilder() {
       // replace: o Voltar depois de publicar vai para a tela de origem, nao
       // para o formulario preenchido. O timer e limpo no unmount.
       if (status === "active") { navegacaoTimer.current = window.setTimeout(() => navigate("/manager", { replace: true }), 1500); }
-      else { navegacaoTimer.current = window.setTimeout(() => setSaveSuccess(false), 1500); }
+      else if (!opcoes?.manterAberto) { navegacaoTimer.current = window.setTimeout(() => setSaveSuccess(false), 1500); }
+      return true;
     } catch (err: unknown) {
       logger.apiError('handleSave', err, 'QuestBuilder');
       toast({ title: "Erro ao salvar", description: err instanceof Error ? err.message : "Ocorreu um erro.", variant: "destructive" });
+      return false;
     } finally { setIsSaving(false); }
   };
 
@@ -290,6 +314,11 @@ export default function QuestBuilder() {
           <Button variant="outline" onClick={() => handleSave("draft")} disabled={isSaving || saveSuccess} className="gap-2">
             {saveSuccess ? <CheckCircle className="h-4 w-4" /> : isSaving ? <Spinner className="h-4 w-4" /> : <Save className="h-4 w-4" />}Salvar Rascunho
           </Button>
+          {!isEditing && (
+            <Button variant="outline" onClick={() => void handleSalvarECriarOutra()} disabled={isSaving || saveSuccess} className="hidden gap-2 sm:flex">
+              <Copy className="h-4 w-4" />Salvar e criar outra
+            </Button>
+          )}
           <Button onClick={() => handleSave("active")} disabled={isSaving || saveSuccess} className="gap-2 bg-gradient-to-r from-primary to-accent hover:opacity-90">
             {saveSuccess ? <CheckCircle className="h-4 w-4" /> : isSaving ? <Spinner className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />}Publicar Quest
           </Button>

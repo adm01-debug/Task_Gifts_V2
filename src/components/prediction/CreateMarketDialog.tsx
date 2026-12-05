@@ -14,7 +14,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useCreatePredictionMarket } from "@/hooks/usePredictionMarkets";
-import { ADMIN_REJECTION_MESSAGES } from "@/services/predictionMarketService";
+import {
+  ADMIN_REJECTION_MESSAGES,
+  type PredictionMarketRow,
+} from "@/services/predictionMarketService";
 import {
   MAX_OPTIONS,
   hasBlockingIssues,
@@ -26,6 +29,22 @@ import {
 export interface CreateMarketDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** Etapa 151: mercado de origem da copia; o formulario abre preenchido. */
+  duplicandoDe?: PredictionMarketRow | null;
+}
+
+/** Copia sem id: pergunta com " (cópia)", mesmas regras/opcoes/limites e novo encerramento. */
+export function dadosDoMercadoCopiado(market: PredictionMarketRow) {
+  const opcoes = (market.options ?? []).map((option) => option.label);
+  return {
+    title: `${market.title} (cópia)`,
+    description: market.description ?? "",
+    options: opcoes.length >= 2 ? opcoes : ["Sim", "Não"],
+    minStake: String(market.min_stake),
+    maxStake: String(market.max_stake_per_user),
+    rakePct: (market.rake_bps / 100).toString().replace(".", ","),
+    locksAt: defaultLocksAt(),
+  };
 }
 
 function defaultLocksAt(): string {
@@ -35,14 +54,15 @@ function defaultLocksAt(): string {
 }
 
 /** Criação de mercado com validação espelhada do servidor (falha antes do RPC). */
-export function CreateMarketDialog({ open, onOpenChange }: CreateMarketDialogProps) {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [options, setOptions] = useState<string[]>(["Sim", "Não"]);
-  const [minStake, setMinStake] = useState("10");
-  const [maxStake, setMaxStake] = useState("500");
-  const [rakePct, setRakePct] = useState("5");
-  const [locksAt, setLocksAt] = useState(defaultLocksAt);
+export function CreateMarketDialog({ open, onOpenChange, duplicandoDe }: CreateMarketDialogProps) {
+  const copia = duplicandoDe ? dadosDoMercadoCopiado(duplicandoDe) : null;
+  const [title, setTitle] = useState(copia?.title ?? "");
+  const [description, setDescription] = useState(copia?.description ?? "");
+  const [options, setOptions] = useState<string[]>(copia?.options ?? ["Sim", "Não"]);
+  const [minStake, setMinStake] = useState(copia?.minStake ?? "10");
+  const [maxStake, setMaxStake] = useState(copia?.maxStake ?? "500");
+  const [rakePct, setRakePct] = useState(copia?.rakePct ?? "5");
+  const [locksAt, setLocksAt] = useState(copia?.locksAt ?? defaultLocksAt);
 
   const createMarket = useCreatePredictionMarket();
 
@@ -66,7 +86,21 @@ export function CreateMarketDialog({ open, onOpenChange }: CreateMarketDialogPro
     setOptions((prev) => prev.map((item, i) => (i === index ? value : item)));
   };
 
-  const handleSubmit = async () => {
+  // Etapa 151: "Salvar e criar outro" mantem o dialogo e o que se repete entre
+  // mercados (regras, opcoes, limites, encerramento) e limpa so a pergunta.
+  const limparParaProximo = () => {
+    setTitle("");
+    setDescription("");
+    if (duplicandoDe) {
+      // Copia salva: a proxima tambem nasce como rascunho limpo, nao como outra copia.
+      setOptions(["Sim", "Não"]);
+      setMinStake("10");
+      setMaxStake("500");
+      setRakePct("5");
+    }
+  };
+
+  const handleSubmit = async (keepOpen = false) => {
     if (blocked) return;
     try {
       const clean = normalizeDraft(draft);
@@ -86,10 +120,15 @@ export function CreateMarketDialog({ open, onOpenChange }: CreateMarketDialogPro
         return;
       }
       toast.success("Mercado criado como rascunho. Publique quando estiver pronto.");
-      onOpenChange(false);
-      setTitle("");
-      setDescription("");
-      setOptions(["Sim", "Não"]);
+      if (keepOpen) {
+        limparParaProximo();
+        setLocksAt(defaultLocksAt());
+      } else {
+        onOpenChange(false);
+        setTitle("");
+        setDescription("");
+        setOptions(["Sim", "Não"]);
+      }
     } catch {
       toast.error("Erro inesperado ao criar o mercado. Tente novamente.");
     }
@@ -226,6 +265,13 @@ export function CreateMarketDialog({ open, onOpenChange }: CreateMarketDialogPro
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
             Cancelar
+          </Button>
+          <Button
+            variant="secondary"
+            disabled={blocked || createMarket.isPending}
+            onClick={() => void handleSubmit(true)}
+          >
+            Salvar e criar outro
           </Button>
           <Button disabled={blocked || createMarket.isPending} onClick={() => void handleSubmit()}>
             {createMarket.isPending ? "Criando…" : "Criar rascunho"}
