@@ -118,6 +118,7 @@ export const PageShell = memo(function PageShell({
  
          {!hideHeader && (
           <header
+            data-fixo={!isMobile && compacto ? "true" : undefined}
             data-compacto={!isMobile && compacto ? "true" : undefined}
             style={!isMobile && compacto ? { position: "sticky", top: 0, zIndex: 20 } : undefined}
             className={cn(
