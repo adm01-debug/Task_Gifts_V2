@@ -173,12 +173,14 @@ export function useGiveKudos(opcoes?: { onReenviar?: () => void }) {
     onError: (error) => {
       const mensagem = error instanceof Error ? error.message : "";
       const limite = /limite|limit|di[aá]rio|por dia|semana/i.test(mensagem);
-      toast.error("Não enviamos seu kudos.", {
+      toast.error("Não enviamos seu reconhecimento.", {
         description: limite
-          ? "Você já usou o limite de hoje. Amanhã dá para reconhecer de novo."
-          : mensagem || "Tente de novo — nada foi publicado.",
+          ? "Você já usou o limite de hoje. O texto digitado foi mantido."
+          : `${mensagem || "A conexão falhou."} Seu texto foi mantido.`,
         action: reenviar.current ? { label: "Tentar de novo", onClick: () => reenviar.current?.() } : undefined,
-        duration: 8000,
+        // Etapa 123: erro acionável não pode sumir sozinho; só sai quando a pessoa dispensa.
+        duration: Infinity,
+        closeButton: true,
       });
     },
   });
