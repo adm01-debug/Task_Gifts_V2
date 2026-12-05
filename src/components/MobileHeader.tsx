@@ -3,6 +3,11 @@ import { useState, useCallback } from "react";
 import { motion } from "framer-motion";
  import { useNavigate, useLocation } from "react-router-dom";
 import { MobileDrawer } from "./MobileDrawer";
+import {
+  BolinhaDeNaoLidas,
+  ContagemDeNaoLidas,
+  NotificationCenter,
+} from "./NotificationCenter";
 import { BackLink } from "./navigation/BackLink";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { mainNavItems } from "./mobile/MobileBottomNav";
@@ -93,15 +98,21 @@ export function MobileHeader({
           )}
 
           {showNotifications ? (
-            <motion.button
-              whileTap={{ scale: 0.9 }}
-              onClick={() => navigate("/profile")}
-              className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-muted/60 hover:bg-muted active:bg-muted/80 transition-colors"
-              aria-label="Notificações"
-            >
-              <Bell className="h-5 w-5" />
-              <span className="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full" />
-            </motion.button>
+            // Etapa 147: o sino do celular abre as notificacoes reais, como no
+            // desktop (antes navegava para /profile com uma bolinha eterna).
+            <ContagemDeNaoLidas>
+              <NotificationCenter
+                trigger={
+                  <motion.button
+                    whileTap={{ scale: 0.9 }}
+                    className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-muted/60 hover:bg-muted active:bg-muted/80 transition-colors"
+                  >
+                    <Bell className="h-5 w-5" />
+                    <BolinhaDeNaoLidas />
+                  </motion.button>
+                }
+              />
+            </ContagemDeNaoLidas>
           ) : (
             <div className="w-10" />
           )}
