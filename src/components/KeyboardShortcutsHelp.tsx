@@ -22,9 +22,11 @@ export function KeyboardShortcutsHelp() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
             className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-lg bg-primary text-primary-foreground dark:text-background font-medium shadow-lg"
+            role="status"
+            aria-live="polite"
           >
             <div className="flex items-center gap-2">
-              <Keyboard className="w-4 h-4" />
+              <Keyboard className="w-4 h-4" aria-hidden="true" />
               <span>Pressione uma tecla para navegar...</span>
             </div>
           </motion.div>
