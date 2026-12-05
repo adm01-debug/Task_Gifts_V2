@@ -69,9 +69,34 @@
 
 @layer base {
   /* O cabecalho do PageShell fica fixo no desktop (56-64px): links de ancora
-     param abaixo dele em vez de esconder o titulo da secao. */
+     e o foco do Tab param abaixo dele em vez de ficarem escondidos atras
+     (WCAG 2.4.11). No celular quem cobre o topo e o MobileHeader (h-14) mais
+     o espaco da barra de status; com zoom 200% (<= 640px) os dois cabecalhos
+     somam menos (etapa 141). */
   [id] {
     scroll-margin-top: 5rem;
+  }
+
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  @media (max-width: 640px) {
+    [id] {
+      scroll-margin-top: 4.5rem;
+    }
+
+    html {
+      scroll-padding-top: 4.5rem;
+    }
+  }
+
+  /* Viewport baixo (celular deitado, zoom alto em tela pequena): cabecalho
+     fixo come metade da tela e esconde o foco. Deixa tudo rolar. */
+  @media (max-height: 500px) {
+    header[data-fixo] {
+      position: static !important;
+    }
   }
 
   /* ========================================
