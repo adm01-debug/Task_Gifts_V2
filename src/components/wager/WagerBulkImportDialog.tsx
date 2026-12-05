@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { AlertTriangle, CheckCircle2, Download, Upload } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Download, RotateCcw, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -19,6 +19,7 @@ import {
   WAGER_IMPORT_MAX_ROWS,
   WAGER_IMPORT_TEMPLATE,
   type WagerImportReport,
+  type WagerImportRow,
 } from "@/lib/wagerBulkImport";
 import { cn } from "@/lib/utils";
 
@@ -31,6 +32,8 @@ export function WagerBulkImportDialog({ existingDates }: WagerBulkImportDialogPr
   const [open, setOpen] = useState(false);
   const [fileName, setFileName] = useState<string | null>(null);
   const [report, setReport] = useState<WagerImportReport | null>(null);
+  // Etapa 154: motivo devolvido pelo servidor por data, para o reenvio só das falhas.
+  const [motivosDoServidor, setMotivosDoServidor] = useState<Record<string, string>>({});
   const inputRef = useRef<HTMLInputElement | null>(null);
   const importMutation = useBulkImportWagerQuestions();
 
@@ -39,16 +42,117 @@ export function WagerBulkImportDialog({ existingDates }: WagerBulkImportDialogPr
     [report],
   );
 
+  const falhas = report?.rows.filter((row) => row.errors.length > 0 || row.retryReason).length ?? 0;
+
   const handleFile = async (file: File | undefined) => {
     if (!file) return;
     try {
       const content = await file.text();
       setFileName(file.name);
+      setMotivosDoServidor({});
       setReport(parseWagerImportCsv(content, existingDates));
     } catch {
       toast.error("Não foi possível ler o arquivo selecionado.");
     }
   };
+
+  const handleImport = async () => {
+    if (importable.length === 0) return;
+    try {
+      const enviadas = importable;
+      const result = await importMutation.mutateAsync(enviadas.map((row) => row.draft));
+      if (result.failures.length === 0) {
+        toast.success(`${result.saved} pergunta(s) agendada(s) com sucesso.`);
+        setOpen(false);
+        setReport(null);
+        setMotivosDoServidor({});
+        setFileName(null);
+        return;
+      }
+
+      // Etapa 154: as salvas saem do relatório e as falhas ganham o motivo do servidor.
+      const salvos = result.saved > 0 ? enviadas.slice(0, result.saved) : [];
+      const linhasSalvas = new Set(salvos.map((row) => row.line));
+      const motivoPorData = new Map(result.failures.map((f) => [f.date, f.reason]));
+      const motivoPorLinha = new Map<number, string>();
+      enviadas
+        .filter((row) => !linhasSalvas.has(row.line))
+        .forEach((row) => {
+          const motivo = motivoPorData.get(row.draft.scheduledDate);
+          if (motivo) motivoPorLinha.set(row.line, motivo);
+        });
+
+      const restantes = report?.rows.filter((row) => !linhasSalvas.has(row.line)) ?? [];
+      // O motivo do servidor não é erro de validação: fica separado para não bloquear o reenvio.
+      const comMotivo = restantes.map((row) =>
+        motivoPorLinha.has(row.line)
+          ? { ...row, retryReason: motivoPorLinha.get(row.line)! }
+          : row,
+      );
+      const linhasComFalha = new Set(motivoPorLinha.keys());
+
+      setMotivosDoServidor((prev) => {
+        const proximos = { ...prev };
+        motivoPorLinha.forEach((motivo, line) => {
+          proximos[String(line)] = motivo;
+        });
+        return proximos;
+      });
+      setReport(
+        report
+          ? {
+              ...report,
+              rows: comMotivo,
+              valid: comMotivo.filter(
+                (row) => linhasComFalha.has(row.line) || (row.errors.length === 0 && !row.conflict),
+              ),
+              invalid: comMotivo.filter(
+                (row) => row.errors.length > 0 && !linhasComFalha.has(row.line),
+              ),
+            }
+          : report,
+      );
+      toast.warning(
+        `${result.saved} salva(s); ${result.failures.length} falharam e seguem na lista com o motivo. Reenvie só elas.`,
+      );
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : "Falha na importação em lote.");
+    }
+  };
+
+  const baixarCsvDeFalhas = () => {
+    const falhas = report?.rows.filter((row) => row.errors.length > 0 || row.retryReason) ?? [];
+    if (falhas.length === 0) return;
+    baixarCsv(
+      falhas,
+      "falhas-perguntas-do-dia.csv",
+      "data,pergunta,opcoes,alternativa_correta,motivo",
+      (row) =>
+        [
+          row.draft.scheduledDate,
+          row.draft.question,
+          row.draft.options.map((option) => option.label).join(" | "),
+          row.draft.options.find((option) => option.id === row.draft.correctOption)?.label ??
+            row.draft.correctOption,
+          row.errors.length > 0 ? row.errors.join("; ") : (row.retryReason ?? ""),
+        ]
+          .map(celulaCsv)
+          .join(","),
+    );
+  };
+
+  const baixarCsv = (rows: WagerImportRow[], nome: string, cabecalho: string, linha: (row: WagerImportRow) => string) => {
+    const conteudo = [cabecalho, ...rows.map(linha)].join("\n");
+    const blob = new Blob([`\uFEFF${conteudo}`], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = nome;
+    anchor.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const celulaCsv = (valor: string) => `"${valor.replace(/"/g, '""').replace(/\r?\n/g, " ")}"`;
 
   const downloadTemplate = () => {
     const blob = new Blob([`\uFEFF${WAGER_IMPORT_TEMPLATE}`], {
@@ -60,28 +164,6 @@ export function WagerBulkImportDialog({ existingDates }: WagerBulkImportDialogPr
     anchor.download = "modelo-perguntas-do-dia.csv";
     anchor.click();
     URL.revokeObjectURL(url);
-  };
-
-  const handleImport = async () => {
-    if (importable.length === 0) return;
-    try {
-      const result = await importMutation.mutateAsync(importable.map((row) => row.draft));
-      if (result.failures.length === 0) {
-        toast.success(`${result.saved} pergunta(s) agendada(s) com sucesso.`);
-        setOpen(false);
-        setReport(null);
-        setFileName(null);
-      } else {
-        toast.warning(
-          `${result.saved} salva(s); ${result.failures.length} falharam (${result.failures
-            .slice(0, 3)
-            .map((f) => f.date)
-            .join(", ")}).`,
-        );
-      }
-    } catch (err: unknown) {
-      toast.error(err instanceof Error ? err.message : "Falha na importação em lote.");
-    }
   };
 
   return (
@@ -137,6 +219,11 @@ export function WagerBulkImportDialog({ existingDates }: WagerBulkImportDialogPr
                     <CheckCircle2 className="h-3 w-3 text-success" />
                     {importable.length} prontas
                   </Badge>
+                  {falhas > 0 && (
+                    <Badge variant="outline" className="gap-1 text-destructive">
+                      {falhas} falharam no envio — reenvie só elas
+                    </Badge>
+                  )}
                   <Badge variant="outline" className="gap-1">
                     <AlertTriangle className="h-3 w-3 text-warning-strong" />
                     {report.valid.length - importable.length} em conflito de data
@@ -180,6 +267,9 @@ export function WagerBulkImportDialog({ existingDates }: WagerBulkImportDialogPr
                             {error}
                           </p>
                         ))}
+                        {row.retryReason && (
+                          <p className="text-xs text-destructive">Falhou no envio: {row.retryReason}</p>
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -189,14 +279,28 @@ export function WagerBulkImportDialog({ existingDates }: WagerBulkImportDialogPr
           </div>
         )}
 
-        <DialogFooter>
+        <DialogFooter className="flex-wrap gap-2">
+          {falhas > 0 && (
+            <>
+              <Button variant="ghost" size="sm" className="gap-2" onClick={baixarCsvDeFalhas}>
+                <Download className="h-4 w-4" />
+                Baixar CSV das {falhas} falha(s)
+              </Button>
+              <Button variant="outline" size="sm" className="gap-2" onClick={() => setReport(null)}>
+                <RotateCcw className="h-4 w-4" />
+                Começar outro arquivo
+              </Button>
+            </>
+          )}
           <Button
             onClick={handleImport}
             disabled={importable.length === 0 || importMutation.isPending}
           >
             {importMutation.isPending
               ? "Importando…"
-              : `Importar ${importable.length} pergunta(s)`}
+              : falhas > 0
+                ? `Reenviar ${importable.length} que falharam`
+                : `Importar ${importable.length} pergunta(s)`}
           </Button>
         </DialogFooter>
       </DialogContent>
