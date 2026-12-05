@@ -29,6 +29,10 @@ const meta: Meta<typeof Button> = {
       control: "boolean",
       description: "Estado desabilitado",
     },
+    disabledReason: {
+      control: "text",
+      description: "Motivo do bloqueio, mostrado em tooltip e lido pelo leitor de tela",
+    },
   },
 };
 
@@ -91,6 +95,14 @@ export const Loading: Story = {
   args: {
     loading: true,
     loadingText: "Processando…",
+  },
+};
+
+export const DisabledWithReason: Story = {
+  args: {
+    children: "Registrar ponto",
+    disabled: true,
+    disabledReason: "Disponível a partir das 08:00",
   },
 };
 

@@ -38,7 +38,7 @@ export const MobileInput = forwardRef<HTMLInputElement, MobileInputProps>(
           "text-base ring-offset-background", // 16px prevents iOS zoom
           "placeholder:text-muted-foreground",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-          "disabled:cursor-not-allowed disabled:opacity-50",
+          "disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground",
           "touch-manipulation", // Prevents 300ms delay
           className
         )}

@@ -6,9 +6,10 @@ import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { triggerHaptic, type HapticStyle } from "@/hooks/useHaptics";
 import { useSoundFeedback } from "@/hooks/useFeedback";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-xl text-sm font-bold ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:shadow-[0_0_0_5px_hsl(var(--ring)/0.15)] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4.5 [&_svg]:shrink-0 active:scale-[0.96] active:brightness-95",
+  "inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-xl text-sm font-bold ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:shadow-[0_0_0_5px_hsl(var(--ring)/0.15)] disabled:bg-muted disabled:text-muted-foreground disabled:border-transparent disabled:shadow-none disabled:active:scale-100 disabled:[&_svg]:opacity-100 [&_svg]:pointer-events-none [&_svg]:size-4.5 [&_svg]:shrink-0 active:scale-[0.96] active:brightness-95",
   {
     variants: {
       variant: {
@@ -50,6 +51,8 @@ export interface ButtonProps
   asChild?: boolean;
   loading?: boolean;
   loadingText?: string;
+  /** Motivo do bloqueio; vira tooltip e texto lido pelo leitor de tela. */
+  disabledReason?: string;
   haptic?: HapticStyle;
   sound?: "click" | "success" | "error" | "achievement";
 }
@@ -82,7 +85,7 @@ function useLarguraEstavel(rotulo: React.ReactNode) {
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, loading = false, loadingText, haptic, sound, children, disabled, onClick, ...props }, ref) => {
+  ({ className, variant, size, asChild = false, loading = false, loadingText, disabledReason, haptic, sound, children, disabled, onClick, ...props }, ref) => {
     const Comp = asChild ? Slot : "button";
     const { playSound } = useSoundFeedback();
     // `disabled` tira o foco do botao (e some a referencia do leitor de tela);
@@ -105,6 +108,31 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       if (sound) playSound(sound);
     };
 
+    // Com motivo, o botao continua focavel por Tab (aria-disabled em vez de
+    // `disabled`): o leitor de tela e o tooltip explicam o bloqueio.
+    const idMotivo = React.useId();
+    const motivoId = disabledReason && disabled && !loading ? idMotivo : "";
+    const comMotivo = (node: React.ReactNode) =>
+      motivoId ? (
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <span
+              className="inline-flex max-w-full"
+              title={disabledReason}
+            >
+              {node}
+            </span>
+          </TooltipTrigger>
+          {/* Descricao sempre presente: o portal do tooltip so existe aberto. */}
+          <span id={motivoId} className="sr-only">
+            {disabledReason}
+          </span>
+          <TooltipContent side="top">{disabledReason}</TooltipContent>
+        </Tooltip>
+      ) : (
+        node
+      );
+
     if (process.env.NODE_ENV !== "production" && asChild && (loading || loadingText)) {
       // `loading` com `asChild` nao tem efeito (o Slot repassa o filho), entao falha
       // em vez de fingir que travou o clique.
@@ -123,27 +151,29 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         }
         onClick?.(e);
       };
-      return (
+      const link = (
         <Comp
           className={cn(buttonVariants({ variant, size, className }))}
           ref={ref}
           aria-disabled={disabled || undefined}
+          aria-describedby={motivoId || undefined}
           {...props}
           onClick={aoClicarFilho}
         >
           {children}
         </Comp>
       );
+      return comMotivo(link);
     }
     
     const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
       reagirAoClique();
 
-      if (loading || travado) {
+      if (loading || travado || disabled) {
         // Dois cliques no mesmo quadro nao disparam duas mutacoes: o travamento
         // vale ja no clique seguinte, mesmo se quem chama demora a marcar
         // `loading`. Foca o proprio botao em vez de perder a posicao.
-        flushSync(() => setTravado(true));
+        if (!disabled) flushSync(() => setTravado(true));
         e.preventDefault();
         e.currentTarget.focus?.();
         return;
@@ -151,12 +181,13 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       onClick?.(e);
     };
 
-    return (
+    const botao = (
       <Comp
         className={cn(buttonVariants({ variant, size, className }))}
         ref={ref}
-        disabled={disabled}
-        aria-disabled={loading || travado || undefined}
+        disabled={motivoId ? undefined : disabled}
+        aria-disabled={loading || travado || disabled || undefined}
+        aria-describedby={motivoId || undefined}
         aria-busy={loading || undefined}
         onClick={handleClick}
         {...props}
@@ -173,6 +204,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         )}
       </Comp>
     );
+    return comMotivo(botao);
   },
 );
 Button.displayName = "Button";
