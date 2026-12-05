@@ -116,8 +116,8 @@ export function UserRow({
       <div className="col-span-2">
         <div className="flex items-center gap-3 text-xs text-muted-foreground">
           <span className="flex items-center gap-1"><Award className="w-3 h-3 text-primary" />Lv.{user.level}</span>
-          <span className="flex items-center gap-1"><Flame className="w-3 h-3 text-amber-500" />{user.streak}</span>
-          <span className="flex items-center gap-1"><Coins className="w-3 h-3 text-yellow-500" />{user.coins}</span>
+          <span className="flex items-center gap-1"><Flame className="w-3 h-3 text-warning-strong" />{user.streak}</span>
+          <span className="flex items-center gap-1"><Coins className="w-3 h-3 text-warning-strong" />{user.coins}</span>
         </div>
       </div>
 

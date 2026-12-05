@@ -220,7 +220,7 @@ export default function WebhooksAdmin() {
           <CardContent><p className="text-3xl font-bold">{totals.total}</p></CardContent>
         </Card>
         <Card>
-          <CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-green-500" />Taxa de sucesso global</CardTitle></CardHeader>
+          <CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-success" />Taxa de sucesso global</CardTitle></CardHeader>
           <CardContent><p className="text-3xl font-bold">{globalSuccess}{globalSuccess !== "—" ? "%" : ""}</p></CardContent>
         </Card>
         <Card>
@@ -367,7 +367,7 @@ export default function WebhooksAdmin() {
                         </TableCell>
                         <TableCell>
                           {hasRotation ? (
-                            <Badge variant="outline" className="border-amber-500/40 text-amber-600 dark:text-amber-400 gap-1">
+                            <Badge variant="outline" className="border-warning/40 text-warning dark:text-warning-strong gap-1">
                               <RotateCw className="w-3 h-3" />
                               {rotationLabel}
                             </Badge>

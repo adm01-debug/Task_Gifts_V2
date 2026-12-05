@@ -42,17 +42,17 @@ interface ErrorBudgetData {
 }
 
 const STATUS_COPY: Record<BudgetStatus, { label: string; className: string }> = {
-  healthy: { label: "Saudável", className: "bg-emerald-500/15 text-emerald-600 border-emerald-500/30" },
-  warning: { label: "Atenção (50%+)", className: "bg-amber-500/15 text-amber-600 border-amber-500/30" },
-  high: { label: "Alto (75%+)", className: "bg-orange-500/15 text-orange-600 border-orange-500/30" },
+  healthy: { label: "Saudável", className: "bg-success/10 text-success border-success/40" },
+  warning: { label: "Atenção (50%+)", className: "bg-warning/10 text-warning border-warning/40" },
+  high: { label: "Alto (75%+)", className: "bg-warning/10 text-warning border-warning/40" },
   critical: { label: "Crítico (90%+)", className: "bg-destructive/15 text-destructive border-destructive/30" },
 };
 
 function burnBarColor(status: BudgetStatus): string {
   if (status === "critical") return "bg-destructive";
-  if (status === "high") return "bg-orange-500";
-  if (status === "warning") return "bg-amber-500";
-  return "bg-emerald-500";
+  if (status === "high") return "bg-warning/10";
+  if (status === "warning") return "bg-warning/10";
+  return "bg-success/10";
 }
 
 function BudgetCard({
@@ -82,7 +82,7 @@ function BudgetCard({
       </CardHeader>
       <CardContent className="space-y-3">
         <div className="flex items-baseline gap-2">
-          <div className={`text-3xl font-bold ${block.status === "critical" ? "text-destructive" : block.status === "high" ? "text-orange-500" : block.status === "warning" ? "text-amber-500" : "text-emerald-500"}`}>
+          <div className={`text-3xl font-bold ${block.status === "critical" ? "text-destructive" : block.status === "high" ? "text-warning" : block.status === "warning" ? "text-warning-strong" : "text-success"}`}>
             {block.burn_pct}%
           </div>
           <span className="text-xs text-muted-foreground">consumido em 30d</span>
@@ -204,9 +204,9 @@ export default function ErrorBudget() {
         {data && (
           <>
             {(anyCritical || anyHigh) && (
-              <Card className={anyCritical ? "border-destructive/60 bg-destructive/5" : "border-orange-500/60 bg-orange-500/5"}>
+              <Card className={anyCritical ? "border-destructive/60 bg-destructive/5" : "border-warning/40 bg-warning/10"}>
                 <CardContent className="p-4 flex items-start gap-3">
-                  <AlertTriangle className={`w-5 h-5 mt-0.5 ${anyCritical ? "text-destructive" : "text-orange-500"}`} />
+                  <AlertTriangle className={`w-5 h-5 mt-0.5 ${anyCritical ? "text-destructive" : "text-warning"}`} />
                   <div className="text-sm">
                     <div className="font-semibold">
                       {anyCritical ? "Orçamento crítico — congelar releases não-essenciais" : "Orçamento em alerta — reduza mudanças arriscadas"}

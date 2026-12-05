@@ -277,7 +277,7 @@ export default function IncidentMetrics() {
                       ) : r.mtta_breached || r.mttr_breached ? (
                         <Badge variant="outline" className="bg-destructive/15 text-destructive border-destructive/30">breach</Badge>
                       ) : (
-                        <Badge variant="outline" className="bg-emerald-500/15 text-emerald-600 border-emerald-500/30">ok</Badge>
+                        <Badge variant="outline" className="bg-success/10 text-success border-success/40">ok</Badge>
                       )}
                     </td>
                   </tr>

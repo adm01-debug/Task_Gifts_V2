@@ -48,21 +48,21 @@ export function HighPotentialsPanel({ initialDepartmentId }: HighPotentialsPanel
       case 'high':
         return <Badge variant="destructive" className="gap-1"><AlertTriangle className="h-3 w-3" />Alto risco</Badge>;
       case 'medium':
-        return <Badge variant="secondary" className="bg-amber-500/10 text-amber-600 border-amber-500/30 gap-1"><Shield className="h-3 w-3" />Médio</Badge>;
+        return <Badge variant="secondary" className="bg-warning/10 text-warning border-warning/40 gap-1"><Shield className="h-3 w-3" />Médio</Badge>;
       case 'low':
-        return <Badge variant="secondary" className="bg-green-500/10 text-green-600 border-green-500/30 gap-1"><Shield className="h-3 w-3" />Baixo</Badge>;
+        return <Badge variant="secondary" className="bg-success/10 text-success border-success/40 gap-1"><Shield className="h-3 w-3" />Baixo</Badge>;
     }
   };
 
   const getScoreColor = (score: number) => {
-    if (score >= 80) return "text-green-500";
-    if (score >= 60) return "text-amber-500";
+    if (score >= 80) return "text-success";
+    if (score >= 60) return "text-warning-strong";
     return "text-muted-foreground";
   };
 
   const getScoreBg = (score: number) => {
-    if (score >= 80) return "bg-gradient-to-r from-green-500/20 to-emerald-500/20 border-green-500/30";
-    if (score >= 60) return "bg-gradient-to-r from-amber-500/20 to-yellow-500/20 border-amber-500/30";
+    if (score >= 80) return "bg-gradient-to-r from-success/10 to-success/10 border-success/40";
+    if (score >= 60) return "bg-gradient-to-r from-warning/10 to-warning/10 border-warning/40";
     return "bg-muted/50";
   };
 
@@ -88,7 +88,7 @@ export function HighPotentialsPanel({ initialDepartmentId }: HighPotentialsPanel
                     </Avatar>
                     {index < 3 && (
                       <div className="absolute -top-1 -right-1">
-                        <Crown className={`h-4 w-4 ${index === 0 ? 'text-yellow-500' : index === 1 ? 'text-gray-400' : 'text-amber-600'}`} />
+                        <Crown className={`h-4 w-4 ${index === 0 ? 'text-warning-strong' : index === 1 ? 'text-gray-400' : 'text-warning'}`} />
                       </div>
                     )}
                   </div>
@@ -96,7 +96,7 @@ export function HighPotentialsPanel({ initialDepartmentId }: HighPotentialsPanel
                     <CardTitle className="text-base flex items-center gap-2">
                       {hipo.displayName}
                       {hipo.overallScore >= 80 && (
-                        <Sparkles className="h-4 w-4 text-yellow-500" />
+                        <Sparkles className="h-4 w-4 text-warning-strong" />
                       )}
                     </CardTitle>
                     <CardDescription>
@@ -140,7 +140,7 @@ export function HighPotentialsPanel({ initialDepartmentId }: HighPotentialsPanel
                   <div className="flex flex-wrap gap-1">
                     {hipo.strengths.map((strength, idx) => (
                       <Badge key={idx} variant="outline" className="text-xs">
-                        <Star className="h-3 w-3 mr-1 text-yellow-500" />
+                        <Star className="h-3 w-3 mr-1 text-warning-strong" />
                         {strength}
                       </Badge>
                     ))}
@@ -231,7 +231,7 @@ export function HighPotentialsPanel({ initialDepartmentId }: HighPotentialsPanel
           </div>
         ) : hiPos.length === 0 ? (
           <div className="text-center py-12">
-            <Crown className="h-12 w-12 mx-auto mb-4 text-muted-foreground/30" />
+            <Crown className="h-12 w-12 mx-auto mb-4 text-muted-foreground" />
             <h3 className="text-lg font-medium mb-2">Nenhuma análise realizada</h3>
             <p className="text-sm text-muted-foreground mb-4">
               Clique em "Identificar HiPos" para analisar os colaboradores
@@ -242,20 +242,20 @@ export function HighPotentialsPanel({ initialDepartmentId }: HighPotentialsPanel
             <div className="space-y-3 pr-4">
               {/* Summary */}
               <div className="grid grid-cols-3 gap-2 mb-4">
-                <Card className="p-3 text-center bg-green-500/10 border-green-500/30">
-                  <div className="text-2xl font-bold text-green-600">
+                <Card className="p-3 text-center bg-success/10 border-success/40">
+                  <div className="text-2xl font-bold text-success">
                     {hiPos.filter(h => h.overallScore >= 80).length}
                   </div>
                   <div className="text-xs text-muted-foreground">Star players</div>
                 </Card>
-                <Card className="p-3 text-center bg-amber-500/10 border-amber-500/30">
-                  <div className="text-2xl font-bold text-amber-600">
+                <Card className="p-3 text-center bg-warning/10 border-warning/40">
+                  <div className="text-2xl font-bold text-warning">
                     {hiPos.filter(h => h.overallScore >= 60 && h.overallScore < 80).length}
                   </div>
                   <div className="text-xs text-muted-foreground">Alto potencial</div>
                 </Card>
-                <Card className="p-3 text-center bg-red-500/10 border-red-500/30">
-                  <div className="text-2xl font-bold text-red-600">
+                <Card className="p-3 text-center bg-destructive/10 border-destructive/40">
+                  <div className="text-2xl font-bold text-destructive">
                     {hiPos.filter(h => h.riskOfLeaving === 'high').length}
                   </div>
                   <div className="text-xs text-muted-foreground">Risco de saída</div>

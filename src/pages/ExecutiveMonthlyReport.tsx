@@ -699,12 +699,12 @@ function Kpi({ label, value, hint, tone = "neutral", delta, spark, sparkLowerIsB
 }) {
   const toneClass =
     tone === "warn" ? "border-destructive/40 bg-destructive/5"
-    : tone === "ok" ? "border-emerald-500/30 bg-emerald-500/5"
+    : tone === "ok" ? "border-success/40 bg-success/10"
     : "border-border/60";
   const DeltaIcon = delta?.direction === "up" ? TrendingUp
     : delta?.direction === "down" ? TrendingDown : Minus;
   const deltaColor = !delta ? "" : delta.better
-    ? "text-emerald-600 dark:text-emerald-400"
+    ? "text-success dark:text-success"
     : "text-destructive";
   // Sparkline color mirrors the trend of the last vs first point in the window.
   const sparkTrendUp = spark && spark.length >= 2 ? spark[spark.length - 1].v > spark[0].v : true;

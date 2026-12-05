@@ -79,7 +79,7 @@ export default function QuizCategoryStats() {
             className="p-4 rounded-lg bg-muted/50"
           >
             <p className="text-sm text-muted-foreground">Respostas corretas</p>
-            <p className="text-2xl font-bold text-green-500">{formatNumber(totalCorrect)}</p>
+            <p className="text-2xl font-bold text-success">{formatNumber(totalCorrect)}</p>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -91,9 +91,9 @@ export default function QuizCategoryStats() {
             <div className="flex items-center gap-2">
               <p className="text-2xl font-bold">{overallRate}%</p>
               {overallRate >= 70 ? (
-                <TrendingUp className="h-4 w-4 text-green-500" />
+                <TrendingUp className="h-4 w-4 text-success" />
               ) : (
-                <TrendingDown className="h-4 w-4 text-red-500" />
+                <TrendingDown className="h-4 w-4 text-destructive" />
               )}
             </div>
           </motion.div>

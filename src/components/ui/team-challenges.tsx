@@ -131,7 +131,7 @@ export function TeamChallenges({
               className={cn(
                 "rounded-xl border overflow-hidden transition-all duration-200",
                 isCompleted 
-                  ? "bg-green-500/5 border-green-500/20" 
+                  ? "bg-success/10 border-success/40" 
                   : "bg-card border-border"
               )}
             >
@@ -146,7 +146,7 @@ export function TeamChallenges({
                     "w-12 h-12 rounded-xl flex items-center justify-center shrink-0",
                     challenge.type === "collaborative"
                       ? "bg-gradient-to-br from-blue-500 to-indigo-500"
-                      : "bg-gradient-to-br from-orange-500 to-red-500"
+                      : "bg-gradient-to-br from-warning/10 to-destructive/10"
                   )}>
                     <challenge.icon className="w-6 h-6 text-white" />
                   </div>
@@ -159,7 +159,7 @@ export function TeamChallenges({
                         "px-1.5 py-0.5 rounded-full text-caption font-medium",
                         challenge.type === "collaborative"
                           ? "bg-blue-500/10 text-blue-600"
-                          : "bg-orange-500/10 text-orange-600"
+                          : "bg-warning/10 text-warning"
                       )}>
                         {challenge.type === "collaborative" ? "Colaborativo" : "Competitivo"}
                       </span>
@@ -173,7 +173,7 @@ export function TeamChallenges({
                         </span>
                         <span className={cn(
                           "font-medium",
-                          isCompleted ? "text-green-600" : "text-primary"
+                          isCompleted ? "text-success" : "text-primary"
                         )}>
                           {Math.round(percentage)}%
                         </span>
@@ -194,7 +194,7 @@ export function TeamChallenges({
                       </div>
                       {challenge.teamRank && (
                         <div className="flex items-center gap-1">
-                          <Trophy className="w-3 h-3 text-amber-500" />
+                          <Trophy className="w-3 h-3 text-warning-strong" />
                           <span>#{challenge.teamRank} de {challenge.totalTeams}</span>
                         </div>
                       )}
@@ -245,9 +245,9 @@ export function TeamChallenges({
                               {/* Rank */}
                               <div className={cn(
                                 "w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold",
-                                i === 0 && "bg-amber-500 text-white",
+                                i === 0 && "bg-warning/10 text-white",
                                 i === 1 && "bg-gray-400 text-white",
-                                i === 2 && "bg-amber-700 text-white",
+                                i === 2 && "bg-warning/10 text-white",
                                 i > 2 && "bg-muted text-muted-foreground"
                               )}>
                                 {member.rank}
@@ -286,7 +286,7 @@ export function TeamChallenges({
                             <span className="font-semibold">+{challenge.xpReward} XP</span>
                           </div>
                           <div className="flex items-center gap-1 text-sm">
-                            <Star className="w-4 h-4 text-amber-500" />
+                            <Star className="w-4 h-4 text-warning-strong" />
                             <span className="font-semibold">+{challenge.coinReward} coins</span>
                           </div>
                         </div>
@@ -326,8 +326,8 @@ export function MiniTeamChallenge({
         {teamRank && (
           <>
             <span className="text-muted-foreground">•</span>
-            <Trophy className="w-3 h-3 text-amber-500" />
-            <span className="text-amber-600">#{teamRank}</span>
+            <Trophy className="w-3 h-3 text-warning-strong" />
+            <span className="text-warning">#{teamRank}</span>
           </>
         )}
       </div>

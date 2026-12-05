@@ -42,9 +42,9 @@ export interface AnnouncementInsert {
 
 export const CATEGORY_CONFIG: Record<Announcement['category'], { icon: string; color: string; label: string }> = {
   general: { icon: '📢', color: 'bg-blue-500', label: 'Geral' },
-  urgent: { icon: '🚨', color: 'bg-red-500', label: 'Urgente' },
+  urgent: { icon: '🚨', color: 'bg-destructive/10', label: 'Urgente' },
   event: { icon: '🎉', color: 'bg-purple-500', label: 'Evento' },
-  achievement: { icon: '🏆', color: 'bg-amber-500', label: 'Conquista' },
+  achievement: { icon: '🏆', color: 'bg-warning/10', label: 'Conquista' },
   policy: { icon: '📋', color: 'bg-gray-500', label: 'Política' },
 };
 

@@ -36,8 +36,8 @@ export const AnimatedFireIndicator = ({ streakDays, className = "", playSound = 
   const flameColors = {
     base: milestoneLevel >= 3 ? 15 : milestoneLevel >= 2 ? 20 : 25, // Hue: red -> orange
     inner: milestoneLevel >= 3 ? 35 : milestoneLevel >= 2 ? 40 : 45,
-    glow: milestoneLevel >= 4 ? "from-red-500/60 via-orange-500/40 to-yellow-500/20" : 
-          milestoneLevel >= 2 ? "from-orange-500/50 via-yellow-500/30 to-transparent" :
+    glow: milestoneLevel >= 4 ? "from-destructive/10 via-warning/10 to-warning/10" : 
+          milestoneLevel >= 2 ? "from-warning/10 via-warning/10 to-transparent" :
           "from-primary/40 to-transparent",
   };
 
@@ -193,8 +193,8 @@ export const AnimatedFireIndicator = ({ streakDays, className = "", playSound = 
       {/* Streak counter badge */}
       <motion.div
         className={`relative ml-1 text-primary-foreground text-caption font-bold px-1.5 py-0.5 rounded-full shadow-lg ${
-          milestoneLevel >= 4 ? "bg-gradient-to-r from-red-500 via-orange-500 to-yellow-500" :
-          milestoneLevel >= 2 ? "bg-gradient-to-r from-orange-500 to-yellow-500" :
+          milestoneLevel >= 4 ? "bg-gradient-to-r from-destructive/10 via-warning/10 to-warning/10" :
+          milestoneLevel >= 2 ? "bg-gradient-to-r from-warning/10 to-warning/10" :
           "bg-gradient-to-r from-primary to-warning"
         }`}
         animate={isMilestone ? {

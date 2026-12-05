@@ -293,7 +293,7 @@ function QuizContent({
           animate={{ scale: 1 }}
           transition={{ type: "spring", bounce: 0.5 }}
           className={`inline-flex items-center justify-center w-24 h-24 rounded-full mb-4 ${
-            passed ? "bg-emerald-500/20" : "bg-red-500/20"
+            passed ? "bg-success/10" : "bg-destructive/10"
           }`}
         >
           <span className="text-4xl font-bold">{score}%</span>
@@ -485,7 +485,7 @@ function FlashcardsContent({
         </motion.div>
 
         <motion.div
-          className="absolute inset-0 rounded-3xl border-2 border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-background to-emerald-500/5 p-8 flex flex-col items-center justify-center text-center shadow-2xl preserve-3d"
+          className="absolute inset-0 rounded-3xl border-2 border-success/40 bg-gradient-to-br from-success/10 via-background to-success/10 p-8 flex flex-col items-center justify-center text-center shadow-2xl preserve-3d"
           initial={{ rotateY: 180 }}
           animate={{ 
             rotateY: isFlipped ? 0 : -180,
@@ -500,10 +500,10 @@ function FlashcardsContent({
           style={{ backfaceVisibility: "hidden" }}
         >
           <div className="absolute top-6 right-6">
-             <CheckCircle2 className="h-8 w-8 text-emerald-500/40" />
+             <CheckCircle2 className="h-8 w-8 text-success/40" />
           </div>
           <div className="space-y-6 translate-z-20">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-500 text-xs font-black uppercase tracking-widest border border-emerald-500/20">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-success/10 text-success text-xs font-black uppercase tracking-widest border border-success/40">
               Resposta
             </div>
             <p className="text-3xl font-black leading-tight text-foreground tracking-tight">{cards[currentCard].back}</p>
@@ -580,7 +580,7 @@ function ChecklistContent({
               htmlFor={`checklist-item-${index}`}
               className={`flex items-center gap-3 p-4 rounded-lg border cursor-pointer transition-all ${
                 item.checked
-                  ? "border-emerald-500 bg-emerald-500/10"
+                  ? "border-success/40 bg-success/10"
                   : "border-border hover:border-primary/50"
               }`}
             >
@@ -888,9 +888,9 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
          {done && (
            <div
              role="status"
-             className="mb-8 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-6 md:p-8 text-center"
+             className="mb-8 rounded-2xl border border-success/40 bg-success/10 p-6 md:p-8 text-center"
            >
-             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-white">
+             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-success/10 text-white">
                <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
              </div>
              <h3
@@ -952,12 +952,12 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
                <CardContent className="space-y-4">
                  <div className="flex items-center justify-between p-4 rounded-xl bg-background/50 border border-primary/10">
                    <div className="flex items-center gap-3">
-                     <div className="w-10 h-10 rounded-full bg-amber-500/10 flex items-center justify-center">
-                       <Star className="h-5 w-5 text-amber-500 fill-amber-500" />
+                     <div className="w-10 h-10 rounded-full bg-warning/10 flex items-center justify-center">
+                       <Star className="h-5 w-5 text-warning-strong fill-warning" />
                      </div>
                      <span className="text-sm font-bold">XP bonus</span>
                    </div>
-                   <span className="text-xl font-black text-amber-500">+{module.xp_reward}</span>
+                   <span className="text-xl font-black text-warning-strong">+{module.xp_reward}</span>
                  </div>
 
                  <div className="flex items-center justify-between p-4 rounded-xl bg-background/50 border border-primary/10">
@@ -972,14 +972,14 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
                </CardContent>
              </Card>
 
-             <div className="rounded-2xl bg-emerald-500/10 border border-emerald-500/20 p-6">
+             <div className="rounded-2xl bg-success/10 border border-success/40 p-6">
                <div className="flex items-center gap-3 mb-4">
-                 <div className="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center">
+                 <div className="w-8 h-8 rounded-full bg-success/10 text-white flex items-center justify-center">
                    <CheckCircle2 className="h-5 w-5" />
                  </div>
-                 <span className="font-bold text-emerald-500">Foco total</span>
+                 <span className="font-bold text-success">Foco total</span>
                </div>
-               <p className="text-xs text-emerald-600/80 leading-relaxed font-medium">
+               <p className="text-xs text-success/80 leading-relaxed font-medium">
                  Você está no modo de aprendizagem profunda. Complete as atividades para validar seu progresso na trilha.
                </p>
              </div>

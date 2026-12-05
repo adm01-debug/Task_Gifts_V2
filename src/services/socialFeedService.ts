@@ -20,7 +20,7 @@ export interface FeedActivity {
 const activityConfig: Record<string, { icon: string; color: string; getMessage: (data: Record<string, unknown>, userName: string) => string }> = {
   xp_gained: {
     icon: "⚡",
-    color: "text-yellow-500",
+    color: "text-warning-strong",
     getMessage: (data, userName) => `${userName} ganhou ${data.xp_amount || 0} XP por ${data.source || "atividade"}`,
   },
   level_up: {
@@ -30,12 +30,12 @@ const activityConfig: Record<string, { icon: string; color: string; getMessage: 
   },
   quest_completed: {
     icon: "✅",
-    color: "text-green-500",
+    color: "text-success",
     getMessage: (data, userName) => `${userName} completou a quest "${data.quest_title || "Quest"}"`,
   },
   kudos_given: {
     icon: "🌟",
-    color: "text-amber-500",
+    color: "text-warning-strong",
     getMessage: (data, userName) => `${userName} enviou um kudos para ${data.to_user_name || "colega"}`,
   },
   kudos_received: {
@@ -45,12 +45,12 @@ const activityConfig: Record<string, { icon: string; color: string; getMessage: 
   },
   achievement_unlocked: {
     icon: "🏆",
-    color: "text-orange-500",
+    color: "text-warning",
     getMessage: (data, userName) => `${userName} desbloqueou "${data.achievement_name || "Conquista"}"`,
   },
   streak_updated: {
     icon: "🔥",
-    color: "text-red-500",
+    color: "text-destructive",
     getMessage: (data, userName) => `${userName} está com ${data.new_streak || 0} dias de streak!`,
   },
 };

@@ -113,8 +113,8 @@ function calculateChange(current: number, previous: number): { value: number; tr
 }
 
 function TrendIcon({ trend }: { trend: 'up' | 'down' | 'same' }) {
-  if (trend === 'up') return <TrendingUp className="w-4 h-4 text-green-500" />;
-  if (trend === 'down') return <TrendingDown className="w-4 h-4 text-red-500" />;
+  if (trend === 'up') return <TrendingUp className="w-4 h-4 text-success" />;
+  if (trend === 'down') return <TrendingDown className="w-4 h-4 text-destructive" />;
   return <Minus className="w-4 h-4 text-muted-foreground" />;
 }
 
@@ -229,8 +229,8 @@ export function WeeklyPerformanceComparison() {
       current: currentWeek.xpGained,
       previous: previousWeek.xpGained,
       format: (v: number) => v.toLocaleString('pt-BR'),
-      color: "from-yellow-500/20 to-orange-500/20",
-      iconColor: "text-yellow-500"
+      color: "from-warning/10 to-warning/10",
+      iconColor: "text-warning-strong"
     },
     {
       label: "Quests",
@@ -265,8 +265,8 @@ export function WeeklyPerformanceComparison() {
       current: currentWeek.maxComboMultiplier,
       previous: previousWeek.maxComboMultiplier,
       format: (v: number) => `${v.toFixed(1)}x`,
-      color: "from-orange-500/20 to-red-500/20",
-      iconColor: "text-orange-500"
+      color: "from-warning/10 to-destructive/10",
+      iconColor: "text-warning"
     },
     {
       label: "Dias pontuais",
@@ -274,8 +274,8 @@ export function WeeklyPerformanceComparison() {
       current: currentWeek.punctualDays,
       previous: previousWeek.punctualDays,
       format: (v: number) => v.toString(),
-      color: "from-green-500/20 to-emerald-500/20",
-      iconColor: "text-green-500"
+      color: "from-success/10 to-success/10",
+      iconColor: "text-success"
     }
   ];
 
@@ -327,9 +327,9 @@ export function WeeklyPerformanceComparison() {
           animate={{ opacity: 1, scale: 1 }}
           className={`mt-3 p-2 rounded-lg text-center text-sm font-medium ${
             overallTrend === 'up' 
-              ? 'bg-green-500/10 text-green-600 dark:text-green-400' 
+              ? 'bg-success/10 text-success dark:text-success' 
               : overallTrend === 'down'
-              ? 'bg-red-500/10 text-red-600 dark:text-red-400'
+              ? 'bg-destructive/10 text-destructive dark:text-destructive'
               : 'bg-muted text-muted-foreground'
           }`}
         >
@@ -363,8 +363,8 @@ export function WeeklyPerformanceComparison() {
                       <div className="flex items-center gap-1">
                         <TrendIcon trend={change.trend} />
                         <span className={`text-xs font-medium ${
-                          change.trend === 'up' ? 'text-green-500' : 
-                          change.trend === 'down' ? 'text-red-500' : 
+                          change.trend === 'up' ? 'text-success' : 
+                          change.trend === 'down' ? 'text-destructive' : 
                           'text-muted-foreground'
                         }`}>
                           {change.value}%
@@ -385,13 +385,13 @@ export function WeeklyPerformanceComparison() {
                         }}
                         transition={{ delay: index * 0.05 + 0.2, duration: 0.5 }}
                         className={`h-full rounded-full ${
-                          change.trend === 'up' ? 'bg-green-500' :
-                          change.trend === 'down' ? 'bg-red-500' :
+                          change.trend === 'up' ? 'bg-success/10' :
+                          change.trend === 'down' ? 'bg-destructive/10' :
                           'bg-muted-foreground'
                         }`}
                       />
                     </div>
-                    <p className="text-caption text-muted-foreground/70 mt-1">
+                    <p className="text-caption text-muted-foreground mt-1">
                       anterior: {metric.format(metric.previous)}
                     </p>
                   </motion.div>
@@ -412,11 +412,11 @@ export function WeeklyPerformanceComparison() {
                   <span className="text-muted-foreground">Semana anterior</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded bg-green-500" />
+                  <div className="w-3 h-3 rounded bg-success/10" />
                   <span className="text-muted-foreground">Esta semana (melhor)</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded bg-red-500" />
+                  <div className="w-3 h-3 rounded bg-destructive/10" />
                   <span className="text-muted-foreground">Esta semana (pior)</span>
                 </div>
               </div>

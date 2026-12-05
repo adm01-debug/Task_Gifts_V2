@@ -64,20 +64,20 @@ const SEVERITY_META: Record<SeverityKey, { label: string; dot: string; badge: st
   },
   high: {
     label: "Alta",
-    dot: "bg-orange-500",
-    badge: "border-orange-500/40 text-orange-600 dark:text-orange-400 bg-orange-500/10",
+    dot: "bg-warning/10",
+    badge: "border-warning/40 text-warning dark:text-warning bg-warning/10",
     ring: "border-l-orange-500",
   },
   medium: {
     label: "Média",
-    dot: "bg-amber-500",
-    badge: "border-amber-500/40 text-amber-700 dark:text-amber-400 bg-amber-500/10",
+    dot: "bg-warning/10",
+    badge: "border-warning/40 text-warning-strong dark:text-warning-strong bg-warning/10",
     ring: "border-l-amber-500",
   },
   low: {
     label: "Baixa",
-    dot: "bg-emerald-500",
-    badge: "border-emerald-500/40 text-emerald-700 dark:text-emerald-400 bg-emerald-500/10",
+    dot: "bg-success/10",
+    badge: "border-success/40 text-success dark:text-success bg-success/10",
     ring: "border-l-emerald-500",
   },
 };
@@ -144,8 +144,8 @@ function IncidentTimeline({
 
   const toneClasses: Record<Milestone["tone"], string> = {
     muted: "bg-muted text-muted-foreground border-border",
-    warn: "bg-orange-500/10 text-orange-600 border-orange-500/30 dark:text-orange-400",
-    success: "bg-emerald-500/10 text-emerald-600 border-emerald-500/30 dark:text-emerald-400",
+    warn: "bg-warning/10 text-warning border-warning/40 dark:text-warning",
+    success: "bg-success/10 text-success border-success/40 dark:text-success",
     info: "bg-primary/10 text-primary border-primary/30",
   };
 
@@ -160,7 +160,7 @@ function IncidentTimeline({
           <Button
             size="sm"
             variant="outline"
-            className="h-7 text-xs gap-1 border-emerald-500/40 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10"
+            className="h-7 text-xs gap-1 border-success/40 text-success dark:text-success hover:bg-success/10"
             onClick={onResolveNow}
             disabled={resolving}
             title="Encerra o incidente agora e recalcula a duração"
@@ -178,14 +178,14 @@ function IncidentTimeline({
             <li key={m.key} className="relative">
               <span
                 className={`absolute -left-[22px] top-0.5 flex h-4 w-4 items-center justify-center rounded-full border ${
-                  missing ? "bg-background text-muted-foreground/50 border-dashed" : toneClasses[m.tone]
+                  missing ? "bg-background text-muted-foreground border-dashed" : toneClasses[m.tone]
                 }`}
                 aria-hidden
               >
                 <Icon className="w-2.5 h-2.5" />
               </span>
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className={missing ? "text-muted-foreground/70" : "font-medium"}>{m.label}</span>
+                <span className={missing ? "text-muted-foreground" : "font-medium"}>{m.label}</span>
                 <span className="font-mono text-muted-foreground">
                   {m.at ? new Date(m.at).toLocaleString("pt-BR") : "aguardando"}
                 </span>
@@ -462,7 +462,7 @@ export default function Postmortems() {
                 aria-label="Resumo agregado dos postmortems"
                 title="Somatório em todos os postmortems visíveis"
               >
-                <span className="flex items-center gap-1 text-amber-600 dark:text-amber-400" title="Ações pendentes (abertas ou em progresso)">
+                <span className="flex items-center gap-1 text-warning dark:text-warning-strong" title="Ações pendentes (abertas ou em progresso)">
                   <span className="font-mono tabular-nums">{totalPendingActions}</span>
                   <span className="text-muted-foreground">pend.</span>
                 </span>
@@ -549,7 +549,7 @@ export default function Postmortems() {
               onClick={() => setPendingOnly((v) => !v)}
               className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded border text-xs transition-colors ${
                 pendingOnly
-                  ? "bg-amber-500/10 border-amber-500/40 text-amber-600 dark:text-amber-400"
+                  ? "bg-warning/10 border-warning/40 text-warning dark:text-warning-strong"
                   : "border-border hover:bg-muted/50 text-muted-foreground"
               }`}
               aria-pressed={pendingOnly}
@@ -561,7 +561,7 @@ export default function Postmortems() {
                 <Badge
                   variant="outline"
                   className={`text-caption font-mono px-1.5 py-0 ${
-                    pendingOnly ? "border-amber-500/50 text-amber-600 dark:text-amber-400" : ""
+                    pendingOnly ? "border-warning/40 text-warning dark:text-warning-strong" : ""
                   }`}
                 >
                   {pendingCount}
@@ -670,7 +670,7 @@ export default function Postmortems() {
                           {(pendingByPostmortem[p.id] ?? 0) > 0 && (
                             <Badge
                               variant="outline"
-                              className="text-caption font-mono border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300"
+                              className="text-caption font-mono border-warning/40 bg-warning/10 text-warning-strong dark:text-warning-strong"
                               title={`${pendingByPostmortem[p.id]} ação(ões) pendente(s)`}
                             >
                               {pendingByPostmortem[p.id]} pendente(s)

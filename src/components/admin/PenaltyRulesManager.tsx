@@ -40,9 +40,9 @@ export const PenaltyRulesManager = () => {
   });
 
   const penaltyTypeIcons: Record<string, React.ReactNode> = {
-    late: <Clock className="h-4 w-4 text-yellow-500" />,
-    rework: <RotateCcw className="h-4 w-4 text-orange-500" />,
-    incomplete: <XCircle className="h-4 w-4 text-red-500" />,
+    late: <Clock className="h-4 w-4 text-warning-strong" />,
+    rework: <RotateCcw className="h-4 w-4 text-warning" />,
+    incomplete: <XCircle className="h-4 w-4 text-destructive" />,
     quality: <AlertTriangle className="h-4 w-4 text-purple-500" />
   };
 
@@ -329,7 +329,7 @@ export const PenaltyRulesManager = () => {
                         {penaltyTypeLabels[penalty.penalty_type] || penalty.penalty_type}
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-red-400 font-medium">
+                    <TableCell className="text-destructive font-medium">
                       -{penalty.xp_deducted} XP
                     </TableCell>
                     <TableCell className="text-sm text-muted-foreground max-w-[200px] truncate">

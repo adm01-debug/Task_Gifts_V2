@@ -58,8 +58,8 @@ export function GlobalMessageProvider({ children }: { children: ReactNode }) {
               className={cn(
                 "pointer-events-auto relative p-4 rounded-xl border shadow-lg flex gap-3 overflow-hidden",
                 msg.type === "error" && "bg-destructive/10 border-destructive/20 text-destructive",
-                msg.type === "success" && "bg-green-500/10 border-green-500/20 text-green-600",
-                msg.type === "warning" && "bg-yellow-500/10 border-yellow-500/20 text-yellow-700",
+                msg.type === "success" && "bg-success/10 border-success/40 text-success",
+                msg.type === "warning" && "bg-warning/10 border-warning/40 text-warning-strong",
                 msg.type === "info" && "bg-primary/10 border-primary/20 text-primary"
               )}
             >

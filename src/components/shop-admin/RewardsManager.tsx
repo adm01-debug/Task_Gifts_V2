@@ -114,7 +114,7 @@ export const RewardsManager = forwardRef<HTMLDivElement>(function RewardsManager
                         <div
                           className={`w-10 h-10 rounded-lg flex items-center justify-center text-xl ${
                             reward.rarity === "legendary"
-                              ? "bg-amber-100 dark:bg-amber-900/30"
+                              ? "bg-warning/10"
                               : reward.rarity === "epic"
                               ? "bg-purple-100 dark:bg-purple-900/30"
                               : reward.rarity === "rare"

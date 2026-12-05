@@ -100,8 +100,8 @@ export const PressableButton = memo(function PressableButton({
       className={cn(
         "relative overflow-hidden px-4 py-2 rounded-lg font-medium transition-all active:shadow-inner",
         variant === "default" && "bg-primary text-primary-foreground dark:text-background hover:bg-primary/90 shadow-md hover:shadow-lg",
-        variant === "success" && "bg-emerald-500 text-white hover:bg-emerald-600 shadow-md hover:shadow-lg",
-        variant === "error" && "bg-red-500 text-white hover:bg-red-600 shadow-md hover:shadow-lg",
+        variant === "success" && "bg-success/10 text-white hover:bg-success/10 shadow-md hover:shadow-lg",
+        variant === "error" && "bg-destructive/10 text-white hover:bg-destructive/10 shadow-md hover:shadow-lg",
         variant === "ghost" && "bg-transparent hover:bg-muted text-foreground",
         variant === "outline" && "bg-transparent border-2 border-primary text-primary hover:bg-primary/5",
         className
@@ -181,7 +181,7 @@ export const HeartLike = memo(function HeartLike({
                 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.4 }}
-                className="absolute top-1/2 left-1/2 w-1.5 h-1.5 rounded-full bg-red-500"
+                className="absolute top-1/2 left-1/2 w-1.5 h-1.5 rounded-full bg-destructive/10"
                 style={{ marginLeft: -3, marginTop: -3 }}
               />
             ))}
@@ -253,8 +253,8 @@ export const FloatingReward = memo(function FloatingReward({
   }, [vibrate]);
 
   const colors = {
-    xp: "text-amber-500",
-    coins: "text-yellow-500",
+    xp: "text-warning-strong",
+    coins: "text-warning-strong",
     badge: "text-purple-500",
   };
 

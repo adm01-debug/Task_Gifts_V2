@@ -297,11 +297,11 @@ export default function SeasonalEventDetail() {
 
                         {/* Rewards */}
                         <div className="flex items-center gap-3 text-sm">
-                          <span className="flex items-center gap-1 text-amber-500">
+                          <span className="flex items-center gap-1 text-warning-strong">
                             <Sparkles className="h-3.5 w-3.5" />
                             +{challenge.xp_reward} XP
                           </span>
-                          <span className="flex items-center gap-1 text-yellow-500">
+                          <span className="flex items-center gap-1 text-warning-strong">
                             <Coins className="h-3.5 w-3.5" />
                             +{challenge.coin_reward}
                           </span>
@@ -311,7 +311,7 @@ export default function SeasonalEventDetail() {
                       {/* Action Button */}
                       <div className="flex-shrink-0">
                         {isClaimed ? (
-                          <Badge variant="secondary" className="bg-green-500/10 text-green-500">
+                          <Badge variant="secondary" className="bg-success/10 text-success">
                             <Check className="h-3 w-3 mr-1" />
                             Coletado
                           </Badge>

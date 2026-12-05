@@ -242,8 +242,8 @@ export default function ResetPassword() {
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-muted/20 p-4">
         <Card className="w-full max-w-md">
           <CardHeader className="text-center space-y-4">
-            <div className="mx-auto w-16 h-16 bg-green-500/10 rounded-full flex items-center justify-center">
-              <CheckCircle2 className="w-8 h-8 text-green-500" />
+            <div className="mx-auto w-16 h-16 bg-success/10 rounded-full flex items-center justify-center">
+              <CheckCircle2 className="w-8 h-8 text-success" />
             </div>
             <CardTitle as="h1" className="text-2xl">Senha Redefinida!</CardTitle>
             <CardDescription className="text-base">

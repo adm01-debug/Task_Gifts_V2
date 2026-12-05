@@ -39,7 +39,7 @@ export function SequenceStepList({
             className={cn(
               "flex items-center gap-3 rounded-xl border bg-card/70 p-3 backdrop-blur",
               isWrong && "border-destructive/60 bg-destructive/5",
-              isRight && "border-emerald-500/60 bg-emerald-500/5",
+              isRight && "border-success/40 bg-success/10",
               !revealed && "border-border/60",
             )}
           >
@@ -62,7 +62,7 @@ export function SequenceStepList({
                 <X className="h-4 w-4 shrink-0 text-destructive" aria-label="Posição incorreta" />
               ) : (
                 <Check
-                  className="h-4 w-4 shrink-0 text-emerald-500"
+                  className="h-4 w-4 shrink-0 text-success"
                   aria-label="Posição correta"
                 />
               )

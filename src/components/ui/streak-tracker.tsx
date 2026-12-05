@@ -32,10 +32,10 @@ const defaultStreakData: StreakData = {
 
 const streakLevels = [
   { min: 0, max: 2, color: "text-muted-foreground", bg: "bg-muted", label: "Iniciante" },
-  { min: 3, max: 6, color: "text-orange-500", bg: "bg-orange-500/20", label: "Aquecendo" },
-  { min: 7, max: 13, color: "text-orange-600", bg: "bg-orange-600/20", label: "Em Chamas" },
-  { min: 14, max: 29, color: "text-red-500", bg: "bg-red-500/20", label: "Incandescente" },
-  { min: 30, max: 59, color: "text-red-600", bg: "bg-red-600/20", label: "Inferno" },
+  { min: 3, max: 6, color: "text-warning", bg: "bg-warning/10", label: "Aquecendo" },
+  { min: 7, max: 13, color: "text-warning", bg: "bg-warning/10", label: "Em Chamas" },
+  { min: 14, max: 29, color: "text-destructive", bg: "bg-destructive/10", label: "Incandescente" },
+  { min: 30, max: 59, color: "text-destructive", bg: "bg-destructive/10", label: "Inferno" },
   { min: 60, max: Infinity, color: "text-purple-500", bg: "bg-purple-500/20", label: "Lendário" },
 ];
 
@@ -97,7 +97,7 @@ export function StreakTracker({
                 exit={{ scale: 0, opacity: 0 }}
                 className="absolute inset-0 flex items-center justify-center"
               >
-                <div className="absolute inset-0 bg-gradient-to-r from-orange-500/20 via-red-500/20 to-purple-500/20 rounded-lg animate-pulse" />
+                <div className="absolute inset-0 bg-gradient-to-r from-warning/10 via-destructive/10 to-purple-500/20 rounded-lg animate-pulse" />
                 <motion.div
                   animate={{ rotate: [0, 10, -10, 0] }}
                   transition={{ duration: 0.5, repeat: 3 }}
@@ -197,7 +197,7 @@ export function StreakTracker({
         {/* Stats */}
         <div className="grid grid-cols-2 gap-3 pt-2">
           <div className="flex items-center gap-2 p-2 rounded-lg bg-muted/50">
-            <Trophy className="w-4 h-4 text-yellow-500" />
+            <Trophy className="w-4 h-4 text-warning-strong" />
             <div>
               <p className="text-xs text-muted-foreground">Melhor streak</p>
               <p className="font-semibold">{data.bestStreak} dias</p>

@@ -68,7 +68,7 @@ export const PRIORITY_LABEL: Record<ActionItemPriority, string> = {
 export const PRIORITY_CLASS: Record<ActionItemPriority, string> = {
   low: "bg-muted text-muted-foreground border-border",
   medium: "bg-primary/10 text-primary border-primary/30",
-  high: "bg-warning/15 text-warning border-warning/30",
+  high: "bg-warning/15 text-warning-strong border-warning/30",
   critical: "bg-destructive/15 text-destructive border-destructive/30",
 };
 

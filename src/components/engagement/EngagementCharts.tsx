@@ -30,7 +30,7 @@ export const StatCard = ({
             <div className="flex items-start justify-between">
               <div className="p-2.5 rounded-xl" style={{ backgroundColor: `${color}20` }}><Icon className="w-5 h-5" style={{ color }} /></div>
               {change && (
-                <div className={`flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-full ${changeType === "positive" ? "bg-green-500/10 text-green-400" : changeType === "negative" ? "bg-red-500/10 text-red-400" : "bg-muted text-muted-foreground"}`}>
+                <div className={`flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-full ${changeType === "positive" ? "bg-success/10 text-success" : changeType === "negative" ? "bg-destructive/10 text-destructive" : "bg-muted text-muted-foreground"}`}>
                   {change}
                 </div>
               )}
@@ -121,7 +121,7 @@ export function StrugglingAreasSection({ strugglingAreas, loading }: {
                     <div className="flex items-center gap-2 mb-1"><AlertTriangle className="w-4 h-4 text-destructive" /><h4 className="font-semibold text-foreground">{area.name}</h4></div>
                     <p className="text-sm text-muted-foreground">Taxa de abandono: <span className="text-destructive font-medium">{area.dropRate}%</span></p>
                   </div>
-                  <Badge variant="outline" className={area.difficulty === "Expert" ? "border-red-500/50 text-red-500" : area.difficulty === "Difícil" ? "border-orange-500/50 text-orange-500" : "border-yellow-500/50 text-yellow-500"}>{area.difficulty}</Badge>
+                  <Badge variant="outline" className={area.difficulty === "Expert" ? "border-destructive/40 text-destructive" : area.difficulty === "Difícil" ? "border-warning/40 text-warning" : "border-warning/40 text-warning-strong"}>{area.difficulty}</Badge>
                 </div>
                 <div className="mt-3"><Progress
             aria-label="Taxa de permanência da área" value={100 - area.dropRate} className="h-2" /></div>

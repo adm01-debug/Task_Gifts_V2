@@ -123,9 +123,9 @@ export function SecurityAlertsPanel() {
 
   const getSeverityColor = (severity: string) => {
     switch (severity) {
-      case "critical": return "bg-red-500 text-white";
-      case "high": return "bg-orange-500 text-white";
-      case "medium": return "bg-yellow-500 text-black";
+      case "critical": return "bg-destructive/10 text-white";
+      case "high": return "bg-warning/10 text-white";
+      case "medium": return "bg-warning/10 text-black";
       case "low": return "bg-blue-500 text-white";
       default: return "bg-gray-500 text-white";
     }
@@ -182,7 +182,7 @@ export function SecurityAlertsPanel() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <AlertTriangle className="w-5 h-5 text-yellow-500" />
+          <AlertTriangle className="w-5 h-5 text-warning-strong" />
           Alertas de segurança
           {unresolvedAlerts.length > 0 && (
             <Badge variant="destructive">{unresolvedAlerts.length} pendentes</Badge>
@@ -260,7 +260,7 @@ export function SecurityAlertsPanel() {
           </div>
         ) : filteredAlerts.length === 0 ? (
           <div className="text-center py-8 text-muted-foreground">
-            <CheckCircle className="w-12 h-12 mx-auto mb-2 text-green-500 opacity-50" />
+            <CheckCircle className="w-12 h-12 mx-auto mb-2 text-success opacity-50" />
             <p>Nenhum alerta corresponde aos filtros</p>
           </div>
         ) : (
@@ -294,12 +294,12 @@ export function SecurityAlertsPanel() {
                           {alert.severity}
                         </Badge>
                         {alert.is_resolved ? (
-                          <Badge variant="outline" className="text-green-500 border-green-500">
+                          <Badge variant="outline" className="text-success border-success/40">
                             <CheckCircle className="w-3 h-3 mr-1" />
                             Resolvido
                           </Badge>
                         ) : (
-                          <Badge variant="outline" className="text-yellow-500 border-yellow-500">
+                          <Badge variant="outline" className="text-warning-strong border-warning/40">
                             <Clock className="w-3 h-3 mr-1" />
                             Pendente
                           </Badge>
@@ -366,8 +366,8 @@ export function SecurityAlertsPanel() {
                     </Button>
 
                     {alert.is_resolved ? (
-                      <div className="p-3 bg-green-500/10 rounded-lg text-sm">
-                        <p className="font-medium text-green-600">
+                      <div className="p-3 bg-success/10 rounded-lg text-sm">
+                        <p className="font-medium text-success">
                           Resolvido em{" "}
                           {format(new Date(alert.resolved_at!), "dd/MM/yy HH:mm", { locale: ptBR })}
                         </p>

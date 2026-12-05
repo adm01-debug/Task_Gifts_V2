@@ -47,7 +47,7 @@ export function OnboardingWidget() {
                 </div>
                 <div>
                   <h3 className="font-black text-lg tracking-tight">Progresso de recruta</h3>
-                  <p className="text-xs font-bold text-muted-foreground/70 uppercase tracking-widest">
+                  <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">
                     {completedCount} DE {totalSteps} OBJETIVOS COMPLETOS
                   </p>
                 </div>

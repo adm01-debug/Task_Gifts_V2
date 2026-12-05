@@ -42,7 +42,7 @@ export const KPICard = ({ title, value, subtitle, icon, trend, target, current, 
             <p className="text-2xl font-bold text-foreground">{value}</p>
             <p className="text-sm font-medium text-muted-foreground">{title}</p>
             {subtitle && (
-              <p className="text-xs text-muted-foreground/70">{subtitle}</p>
+              <p className="text-xs text-muted-foreground">{subtitle}</p>
             )}
           </div>
           {progress !== undefined && (

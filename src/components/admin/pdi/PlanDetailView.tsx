@@ -27,8 +27,8 @@ import { format } from "date-fns";
 const STATUS_COLORS: Record<string, string> = {
   draft: "bg-gray-100 text-gray-700",
   active: "bg-blue-100 text-blue-700",
-  completed: "bg-green-100 text-green-700",
-  cancelled: "bg-red-100 text-red-700",
+  completed: "bg-success/10 text-success",
+  cancelled: "bg-destructive/10 text-destructive",
 };
 
 const STATUS_LABELS: Record<string, string> = {
@@ -198,7 +198,7 @@ export function PlanDetailInline({ planId }: { planId: string }) {
               <Button variant="ghost" size="icon" className="h-6 w-6 shrink-0"
                 aria-label={action.status === "completed" ? "Reabrir ação" : "Concluir ação"}
                 onClick={() => updateAction.mutate({ id: action.id, status: action.status === "completed" ? "pending" : "completed" })}>
-                <StatusIcon className={`w-4 h-4 ${action.status === "completed" ? "text-green-500" : "text-muted-foreground"}`} />
+                <StatusIcon className={`w-4 h-4 ${action.status === "completed" ? "text-success" : "text-muted-foreground"}`} />
               </Button>
               <span className="text-sm">{typeInfo.icon}</span>
               <div className="flex-1 min-w-0">

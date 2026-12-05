@@ -110,7 +110,7 @@ export function ProfileAvatarSection({
               </div>
               Laboratório de avatar
             </h3>
-            <p className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground/60 mt-1">Configuração de identidade visual tática</p>
+            <p className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground mt-1">Configuração de identidade visual tática</p>
           </div>
           <motion.button
             whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(var(--primary), 0.3)" }}
@@ -167,12 +167,12 @@ export function ProfileAvatarSection({
             <div className="space-y-3">
               <div className="flex justify-between items-end">
                 <div className="flex flex-col">
-                  <span className="text-caption font-black uppercase tracking-widest text-muted-foreground/60 mb-1">Domínio de coleção</span>
+                  <span className="text-caption font-black uppercase tracking-widest text-muted-foreground mb-1">Domínio de coleção</span>
                   <span className="text-2xl font-black italic tracking-tighter text-foreground">{collectionPercent}% Sincronizado</span>
                 </div>
                 <div className="text-right">
                   <span className="text-sm font-bold text-primary">{ownedItems}</span>
-                  <span className="text-xs font-medium text-muted-foreground/60"> / {totalItems} módulos</span>
+                  <span className="text-xs font-medium text-muted-foreground"> / {totalItems} módulos</span>
                 </div>
               </div>
               
@@ -183,7 +183,7 @@ export function ProfileAvatarSection({
                   transition={{ duration: 1.5, ease: "circOut" }}
                   className={cn(
                     "h-full rounded-full relative",
-                    collectionPercent === 100 ? "bg-emerald-500" : "bg-gradient-to-r from-primary via-secondary to-accent"
+                    collectionPercent === 100 ? "bg-success/10" : "bg-gradient-to-r from-primary via-secondary to-accent"
                   )}
                 >
                   <div className="absolute inset-0 bg-gradient-to-b from-white/20 to-transparent opacity-50" />
@@ -196,12 +196,12 @@ export function ProfileAvatarSection({
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-white/5 border border-white/5 rounded-2xl p-4 hover:bg-white/10 transition-colors group/card">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shadow-lg shadow-amber-500/10">
-                    <Crown className="w-5 h-5 text-amber-500" />
+                  <div className="w-10 h-10 rounded-xl bg-warning/10 border border-warning/40 flex items-center justify-center shadow-lg shadow-amber-500/10">
+                    <Crown className="w-5 h-5 text-warning-strong" />
                   </div>
                   <div>
-                    <p className="text-caption font-black uppercase tracking-widest text-muted-foreground/60">Lendários</p>
-                    <p className="text-lg font-black italic text-amber-500">{legendaryOwned}</p>
+                    <p className="text-caption font-black uppercase tracking-widest text-muted-foreground">Lendários</p>
+                    <p className="text-lg font-black italic text-warning-strong">{legendaryOwned}</p>
                   </div>
                 </div>
               </div>
@@ -212,16 +212,16 @@ export function ProfileAvatarSection({
                     <Sparkles className="w-5 h-5 text-purple-500" />
                   </div>
                   <div>
-                    <p className="text-caption font-black uppercase tracking-widest text-muted-foreground/60">Épicos</p>
+                    <p className="text-caption font-black uppercase tracking-widest text-muted-foreground">Épicos</p>
                     <p className="text-lg font-black italic text-purple-500">{epicOwned}</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 p-3 rounded-xl bg-amber-500/5 border border-amber-500/10">
-              <Lock className="w-3 h-3 text-amber-500/60" />
-              <p className="text-caption font-bold text-amber-500/80 uppercase tracking-tight">
+            <div className="flex items-center gap-2 p-3 rounded-xl bg-warning/10 border border-warning/40">
+              <Lock className="w-3 h-3 text-warning-strong/60" />
+              <p className="text-caption font-bold text-warning-strong/80 uppercase tracking-tight">
                 Complete missões críticas para desbloquear novos módulos táticos.
               </p>
             </div>
@@ -232,7 +232,7 @@ export function ProfileAvatarSection({
       {/* Categories Grid with Improved Hover Effects */}
       <div className="p-8">
         <div className="flex items-center justify-between mb-6">
-          <h4 className="text-caption font-black uppercase tracking-[0.3em] text-muted-foreground/60">Módulos de customização</h4>
+          <h4 className="text-caption font-black uppercase tracking-[0.3em] text-muted-foreground">Módulos de customização</h4>
           <div className="flex gap-1">
             {[1, 2, 3].map(i => <div key={i} className="w-1 h-1 rounded-full bg-primary/40" />)}
           </div>
@@ -264,7 +264,7 @@ export function ProfileAvatarSection({
       {/* Footer Unlocks with Modern Cards */}
       <div className="p-8 border-t border-white/5 bg-white/5">
         <div className="flex items-center justify-between mb-6">
-          <h4 className="text-caption font-black uppercase tracking-[0.3em] text-muted-foreground/60">Próximos alvos de desbloqueio</h4>
+          <h4 className="text-caption font-black uppercase tracking-[0.3em] text-muted-foreground">Próximos alvos de desbloqueio</h4>
           <Button variant="ghost" size="sm" className="text-caption font-black uppercase tracking-widest hover:bg-white/5" onClick={openCustomizer}>
             Ver roadmap <ChevronRight className="w-3 h-3 ml-1" />
           </Button>
@@ -284,17 +284,17 @@ export function ProfileAvatarSection({
                   "bg-white/5 border-white/5",
                   item.rarity === 'rare' && "hover:border-blue-500/30",
                   item.rarity === 'epic' && "hover:border-purple-500/30",
-                  item.rarity === 'legendary' && "hover:border-amber-500/30",
+                  item.rarity === 'legendary' && "hover:border-warning/40",
                 )}
               >
                 {/* Status indicator */}
                 <div className="absolute top-2 right-2">
-                  <Lock className="w-3 h-3 text-muted-foreground/40 group-hover/item:text-primary/60 transition-colors" />
+                  <Lock className="w-3 h-3 text-muted-foreground group-hover/item:text-primary/60 transition-colors" />
                 </div>
 
                 <div className={cn(
                   "w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-inner",
-                  item.rarity === 'legendary' ? "bg-amber-500/10" : 
+                  item.rarity === 'legendary' ? "bg-warning/10" : 
                   item.rarity === 'epic' ? "bg-purple-500/10" : "bg-white/5"
                 )}>
                   {item.icon}
@@ -304,7 +304,7 @@ export function ProfileAvatarSection({
                   <p className="text-sm font-black italic uppercase tracking-tighter leading-none mb-1 group-hover/item:text-primary transition-colors">
                     {item.name}
                   </p>
-                  <p className="text-caption font-bold text-muted-foreground/60 uppercase tracking-widest leading-tight">
+                  <p className="text-caption font-bold text-muted-foreground uppercase tracking-widest leading-tight">
                     {item.unlockReason}
                   </p>
                 </div>

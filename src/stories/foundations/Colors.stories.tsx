@@ -72,7 +72,7 @@ export const GamificationColors: StoryObj = {
               <p className="text-sm font-medium">Comum</p>
             </div>
             <div className="space-y-2">
-              <div className="h-12 rounded-lg bg-gradient-to-r from-green-400 to-green-500" />
+              <div className="h-12 rounded-lg bg-gradient-to-r from-success/10 to-success/10" />
               <p className="text-sm font-medium">Incomum</p>
             </div>
             <div className="space-y-2">
@@ -84,7 +84,7 @@ export const GamificationColors: StoryObj = {
               <p className="text-sm font-medium">Épico</p>
             </div>
             <div className="space-y-2">
-              <div className="h-12 rounded-lg bg-gradient-to-r from-yellow-400 to-orange-500" />
+              <div className="h-12 rounded-lg bg-gradient-to-r from-warning/10 to-warning/10" />
               <p className="text-sm font-medium">Lendário</p>
             </div>
           </div>
@@ -204,7 +204,7 @@ export const Gradients: StoryObj = {
             <p className="text-sm font-medium">Coins Gradient</p>
           </div>
           <div className="space-y-2">
-            <div className="h-24 rounded-lg bg-gradient-to-br from-purple-500 via-pink-500 to-orange-500" />
+            <div className="h-24 rounded-lg bg-gradient-to-br from-purple-500 via-pink-500 to-warning/10" />
             <p className="text-sm font-medium">Celebration Gradient</p>
           </div>
         </div>
@@ -213,7 +213,7 @@ export const Gradients: StoryObj = {
           <h4 className="text-sm font-medium text-muted-foreground mb-3">Rank Gradients</h4>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="space-y-2">
-              <div className="h-16 rounded-lg bg-gradient-to-r from-amber-300 to-yellow-500" />
+              <div className="h-16 rounded-lg bg-gradient-to-r from-amber-300 to-warning/10" />
               <p className="text-sm font-medium">Gold</p>
             </div>
             <div className="space-y-2">
@@ -221,7 +221,7 @@ export const Gradients: StoryObj = {
               <p className="text-sm font-medium">Silver</p>
             </div>
             <div className="space-y-2">
-              <div className="h-16 rounded-lg bg-gradient-to-r from-amber-600 to-amber-700" />
+              <div className="h-16 rounded-lg bg-gradient-to-r from-warning/10 to-amber-700" />
               <p className="text-sm font-medium">Bronze</p>
             </div>
             <div className="space-y-2">

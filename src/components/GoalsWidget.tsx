@@ -15,10 +15,10 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
 const PRIORITY_CONFIG = {
-  low: { label: "Baixa", color: "bg-green-500" },
-  medium: { label: "Média", color: "bg-amber-500" },
-  high: { label: "Alta", color: "bg-orange-500" },
-  critical: { label: "Crítica", color: "bg-red-500" },
+  low: { label: "Baixa", color: "bg-success/10" },
+  medium: { label: "Média", color: "bg-warning/10" },
+  high: { label: "Alta", color: "bg-warning/10" },
+  critical: { label: "Crítica", color: "bg-destructive/10" },
 };
 
 const TYPE_CONFIG = {
@@ -197,7 +197,7 @@ export function GoalsWidget() {
             <span>{activeGoals.length} ativas</span>
           </div>
           <div className="flex items-center gap-1">
-            <Trophy className="h-4 w-4 text-amber-500" />
+            <Trophy className="h-4 w-4 text-warning-strong" />
             <span>{completedCount} concluídas</span>
           </div>
         </div>

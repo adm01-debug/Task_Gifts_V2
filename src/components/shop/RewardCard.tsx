@@ -72,7 +72,7 @@ interface RewardCardProps {
                {reward.stock !== null && (
                  <Badge variant="secondary" className={cn(
                    "bg-black/60 backdrop-blur-md text-xs font-black uppercase tracking-wider border-none text-white px-2 py-0.5",
-                   reward.stock === 0 && "text-red-400"
+                   reward.stock === 0 && "text-destructive"
                  )}>
                    {reward.stock > 0 ? `${reward.stock} UNID.` : "ESGOTADO"}
                  </Badge>
@@ -81,7 +81,7 @@ interface RewardCardProps {
                  <motion.div 
                    animate={{ opacity: [1, 0.5, 1] }}
                    transition={{ duration: 1, repeat: Infinity }}
-                   className="text-xs font-black text-amber-400 uppercase tracking-wide"
+                   className="text-xs font-black text-warning-strong uppercase tracking-wide"
                  >
                    Estoque crítico
                  </motion.div>
@@ -90,7 +90,7 @@ interface RewardCardProps {
  
              <Badge className={cn(
                "px-2 py-0.5 text-xs font-black uppercase tracking-wider border-none shadow-lg",
-               reward.rarity === "legendary" ? "bg-amber-500 text-black" : 
+               reward.rarity === "legendary" ? "bg-warning/10 text-black" : 
                reward.rarity === "epic" ? "bg-purple-500 text-white" : 
                reward.rarity === "rare" ? "bg-blue-500 text-white" : "bg-zinc-700 text-zinc-300"
              )}>
@@ -108,7 +108,7 @@ interface RewardCardProps {
                 transition={{ duration: 0.5 }}
                 className={cn(
                   "w-24 h-24 rounded-[2rem] flex items-center justify-center text-4xl relative z-10 shadow-2xl ring-2 ring-white/20",
-                  reward.rarity === "legendary" ? "bg-gradient-to-br from-amber-400 to-orange-600" : 
+                  reward.rarity === "legendary" ? "bg-gradient-to-br from-warning/10 to-warning/10" : 
                   reward.rarity === "epic" ? "bg-gradient-to-br from-purple-500 to-pink-600" : 
                   reward.rarity === "rare" ? "bg-gradient-to-br from-blue-500 to-cyan-600" : "bg-zinc-800"
                 )}
@@ -130,7 +130,7 @@ interface RewardCardProps {
                 {reward.rarity === "legendary" && (
                   <div className="absolute -top-2 -right-2">
                     <motion.div animate={{ rotate: 360 }} transition={{ duration: 10, repeat: Infinity, ease: "linear" }}>
-                      <Crown className="w-8 h-8 text-amber-300 drop-shadow-[0_0_10px_rgba(245,158,11,0.8)]" />
+                      <Crown className="w-8 h-8 text-warning-strong drop-shadow-[0_0_10px_rgba(245,158,11,0.8)]" />
                     </motion.div>
                   </div>
                 )}
@@ -157,8 +157,8 @@ interface RewardCardProps {
                 <div className="absolute inset-0 bg-primary/10 blur-xl opacity-0 group-hover/price:opacity-100 transition-opacity" />
                 <div className="flex items-center justify-between px-4 py-3 rounded-2xl bg-zinc-900/50 border border-white/5 group-hover:border-white/10 transition-all">
                   <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-lg bg-amber-500/10 flex items-center justify-center border border-amber-500/20">
-                      <Coins className="w-3.5 h-3.5 text-amber-500" />
+                    <div className="w-6 h-6 rounded-lg bg-warning/10 flex items-center justify-center border border-warning/40">
+                      <Coins className="w-3.5 h-3.5 text-warning-strong" />
                     </div>
                     <span className="text-xs font-black text-zinc-300 uppercase tracking-widest">Preço</span>
                   </div>
@@ -190,7 +190,7 @@ interface RewardCardProps {
                       aria-valuenow={Math.min(userCoins, reward.price_coins)}
                       className="h-1.5 rounded-full bg-white/10 overflow-hidden"
                     >
-                      <div className="h-full rounded-full bg-amber-400" style={{ width: `${progresso}%` }} />
+                      <div className="h-full rounded-full bg-warning/10" style={{ width: `${progresso}%` }} />
                     </div>
                   </>
                 )}

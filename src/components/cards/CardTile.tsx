@@ -7,7 +7,7 @@ const RARITY_STYLE: Record<CardRarity, string> = {
   common: "border-border bg-muted/40 text-muted-foreground",
   rare: "border-primary/40 bg-primary/10 text-primary",
   epic: "border-accent/50 bg-accent/15 text-accent-foreground",
-  legendary: "border-warning/60 bg-warning/15 text-warning",
+  legendary: "border-warning/60 bg-warning/15 text-warning-strong",
 };
 
 export interface CardTileProps {

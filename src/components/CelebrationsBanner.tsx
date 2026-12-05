@@ -13,8 +13,8 @@ const CELEBRATION_ICONS: Record<string, React.ReactNode> = {
 
 const CELEBRATION_COLORS: Record<string, string> = {
   birthday: "from-pink-500 to-rose-500",
-  anniversary: "from-amber-500 to-orange-500",
-  promotion: "from-green-500 to-emerald-500",
+  anniversary: "from-warning/10 to-warning/10",
+  promotion: "from-success/10 to-success/10",
   achievement: "from-purple-500 to-violet-500",
 };
 

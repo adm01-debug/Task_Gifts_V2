@@ -74,7 +74,7 @@ export function IpWhitelistManager() {
     if (entry.expires_at && new Date(entry.expires_at) < new Date()) {
       return <Badge variant="destructive">Expirado</Badge>;
     }
-    return <Badge className="bg-green-500/20 text-green-400 border-green-500/30">Ativo</Badge>;
+    return <Badge className="bg-success/10 text-success border-success/40">Ativo</Badge>;
   };
 
   return (
@@ -325,7 +325,7 @@ export function IpWhitelistManager() {
                     <TableRow key={log.id}>
                       <TableCell>
                         {log.was_allowed ? (
-                          <CheckCircle className="h-4 w-4 text-green-500" />
+                          <CheckCircle className="h-4 w-4 text-success" />
                         ) : (
                           <XCircle className="h-4 w-4 text-destructive" />
                         )}

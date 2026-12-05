@@ -151,7 +151,7 @@ export function AICopilotDashboard() {
         </div>
         <div className="flex-1">
           <h2 className="text-2xl font-bold flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-amber-500" />
+            <Sparkles className="w-5 h-5 text-warning-strong" />
             IA copilot
           </h2>
           <p className="text-muted-foreground">Alertas inteligentes e sugestões personalizadas</p>
@@ -164,7 +164,7 @@ export function AICopilotDashboard() {
 
       {urgentAlerts.length > 0 && (
         <div className="space-y-3">
-          <h3 className="text-sm font-semibold text-red-500 flex items-center gap-2">
+          <h3 className="text-sm font-semibold text-destructive flex items-center gap-2">
             <AlertTriangle className="w-4 h-4" />
             URGENTE - ação imediata necessária
           </h3>
@@ -181,7 +181,7 @@ export function AICopilotDashboard() {
       <div className="grid md:grid-cols-2 gap-6">
         <Card className="border-border/50">
           <CardHeader className="pb-3">
-            <CardTitle className="text-lg flex items-center gap-2 text-amber-500">
+            <CardTitle className="text-lg flex items-center gap-2 text-warning-strong">
               <Clock className="w-5 h-5" />
               Atenção necessária
             </CardTitle>
@@ -193,7 +193,7 @@ export function AICopilotDashboard() {
                 <AnimatePresence>
                   {warningAlerts.length === 0 ? (
                     <div className="text-center py-8 text-muted-foreground">
-                      <CheckCircle2 className="w-10 h-10 mx-auto mb-2 text-green-500" />
+                      <CheckCircle2 className="w-10 h-10 mx-auto mb-2 text-success" />
                       <p>Tudo em ordem!</p>
                     </div>
                   ) : (
@@ -209,7 +209,7 @@ export function AICopilotDashboard() {
 
         <Card className="border-border/50">
           <CardHeader className="pb-3">
-            <CardTitle className="text-lg flex items-center gap-2 text-green-500">
+            <CardTitle className="text-lg flex items-center gap-2 text-success">
               <Award className="w-5 h-5" />
               Boas notícias
             </CardTitle>

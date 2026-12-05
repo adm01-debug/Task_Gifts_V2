@@ -245,7 +245,7 @@ const DailyMissions = () => (
     <CardHeader className="pb-2">
       <div className="flex items-center justify-between">
         <CardTitle className="text-base flex items-center gap-2">
-          <Zap className="h-4 w-4 text-warning" />
+          <Zap className="h-4 w-4 text-warning-strong" />
           Missões Diárias
         </CardTitle>
         <Badge variant="outline">3/5</Badge>

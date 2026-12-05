@@ -47,9 +47,9 @@ export function AlertHeatmap() {
   const cellColor = (total: number) => {
     if (total === 0 || max === 0) return "bg-muted/40";
     const intensity = total / max;
-    if (intensity > 0.75) return "bg-red-500 text-white";
-    if (intensity > 0.5) return "bg-orange-500 text-white";
-    if (intensity > 0.25) return "bg-yellow-500 text-black";
+    if (intensity > 0.75) return "bg-destructive/10 text-white";
+    if (intensity > 0.5) return "bg-warning/10 text-white";
+    if (intensity > 0.25) return "bg-warning/10 text-black";
     return "bg-blue-500/60 text-white";
   };
 
@@ -57,7 +57,7 @@ export function AlertHeatmap() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <Flame className="w-4 h-4 text-orange-500" />
+          <Flame className="w-4 h-4 text-warning" />
           Heatmap de Alertas — últimos 30 dias
           {peak && (
             <span className="ml-auto text-xs font-normal text-muted-foreground">
@@ -127,9 +127,9 @@ export function AlertHeatmap() {
               <span>Menos</span>
               <span className="w-4 h-3 rounded-sm bg-muted/40" />
               <span className="w-4 h-3 rounded-sm bg-blue-500/60" />
-              <span className="w-4 h-3 rounded-sm bg-yellow-500" />
-              <span className="w-4 h-3 rounded-sm bg-orange-500" />
-              <span className="w-4 h-3 rounded-sm bg-red-500" />
+              <span className="w-4 h-3 rounded-sm bg-warning/10" />
+              <span className="w-4 h-3 rounded-sm bg-warning/10" />
+              <span className="w-4 h-3 rounded-sm bg-destructive/10" />
               <span>Mais</span>
             </div>
           </div>

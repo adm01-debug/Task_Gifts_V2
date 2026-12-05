@@ -64,9 +64,9 @@ export const SocialFeed = memo(function SocialFeed({ limit = 30, compact = false
         </CardHeader>
         <CardContent>
           <div className="flex flex-col items-center justify-center py-8 text-center">
-            <Users className="h-12 w-12 text-muted-foreground/50 mb-3" />
+            <Users className="h-12 w-12 text-muted-foreground mb-3" />
             <p className="text-muted-foreground">Nenhuma atividade recente</p>
-            <p className="text-sm text-muted-foreground/70">
+            <p className="text-sm text-muted-foreground">
               As conquistas da equipe aparecerão aqui
             </p>
           </div>
@@ -176,7 +176,7 @@ export const SocialFeed = memo(function SocialFeed({ limit = 30, compact = false
                       {/* XP/Coins badge if applicable */}
                       {Boolean(activity.metadata?.xp_amount) && (
                         <motion.div
-                          className="flex items-center gap-1 text-xs font-medium text-amber-500 bg-amber-500/10 px-2 py-1 rounded-full"
+                          className="flex items-center gap-1 text-xs font-medium text-warning-strong bg-warning/10 px-2 py-1 rounded-full"
                           initial={{ opacity: 0, scale: 0 }}
                           animate={{ opacity: 1, scale: 1 }}
                           transition={{ delay: index * 0.05 + 0.3, type: "spring" }}

@@ -135,7 +135,7 @@ function PairCard({
 
   const statusBadge = useMemo(() => {
     if (pair.status === "active") {
-      return <Badge className="bg-emerald-500/15 text-emerald-400 border-emerald-500/30">Ativa</Badge>;
+      return <Badge className="bg-success/10 text-success border-success/40">Ativa</Badge>;
     }
     if (pair.status === "completed") {
       return <Badge className="bg-primary/15 text-primary border-primary/30">Concluída</Badge>;
@@ -190,7 +190,7 @@ function PairCard({
             <>
               <AlertDialog>
                 <AlertDialogTrigger asChild>
-                  <Button size="sm" variant="ghost" className="text-emerald-400">
+                  <Button size="sm" variant="ghost" className="text-success">
                     Concluir mentoria
                   </Button>
                 </AlertDialogTrigger>
@@ -271,7 +271,7 @@ function MissionCard({
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="font-bold leading-tight">{mission.title}</h3>
               {settled && (
-                <Badge className="bg-emerald-500/15 text-emerald-400 border-emerald-500/30">Concluída</Badge>
+                <Badge className="bg-success/10 text-success border-success/40">Concluída</Badge>
               )}
             </div>
             {mission.description && (
@@ -296,7 +296,7 @@ function MissionCard({
           {mission.coin_reward > 0 && (
             <Badge
               variant="outline"
-              className="text-caption uppercase tracking-wider font-bold text-amber-400 border-amber-400/30"
+              className="text-caption uppercase tracking-wider font-bold text-warning-strong border-warning/40"
             >
               +{mission.coin_reward} moedas
             </Badge>
@@ -305,12 +305,12 @@ function MissionCard({
 
         <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
           <div
-            className={`rounded-lg border px-3 py-2 ${myDone ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-white/10 text-muted-foreground"}`}
+            className={`rounded-lg border px-3 py-2 ${myDone ? "border-success/40 bg-success/10 text-success" : "border-white/10 text-muted-foreground"}`}
           >
             Você: {myDone ? "concluído" : "pendente"}
           </div>
           <div
-            className={`rounded-lg border px-3 py-2 ${partnerDone ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-white/10 text-muted-foreground"}`}
+            className={`rounded-lg border px-3 py-2 ${partnerDone ? "border-success/40 bg-success/10 text-success" : "border-white/10 text-muted-foreground"}`}
           >
             {partnerRole === "mentor" ? "Mentor" : "Mentorado"}: {partnerDone ? "concluído" : "pendente"}
           </div>

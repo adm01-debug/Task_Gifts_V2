@@ -74,12 +74,12 @@ export function ActivityItem({ activity, index, isLast, isLiked, onLike }: Activ
                 </motion.div>
               </motion.button>
               <button className="text-muted-foreground hover:text-primary transition-colors"><MessageCircle className="h-3.5 w-3.5" /></button>
-              <button className="text-muted-foreground hover:text-amber-500 transition-colors"><Sparkles className="h-3.5 w-3.5" /></button>
+              <button className="text-muted-foreground hover:text-warning-strong transition-colors"><Sparkles className="h-3.5 w-3.5" /></button>
             </div>
           </div>
         </div>
          {activity.metadata?.xp_amount !== undefined && (
-           <Badge variant="outline" className="shrink-0 text-amber-500 border-amber-500/30 bg-amber-500/10">
+           <Badge variant="outline" className="shrink-0 text-warning-strong border-warning/40 bg-warning/10">
              +{String(activity.metadata.xp_amount)} XP
            </Badge>
          )}

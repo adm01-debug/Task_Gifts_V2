@@ -72,7 +72,7 @@ const rarityColors: Record<string, string> = {
   common: "text-slate-400 bg-slate-500/10 border-slate-500/20",
   rare: "text-cyan-400 bg-cyan-500/10 border-cyan-500/20",
   epic: "text-indigo-400 bg-indigo-500/10 border-indigo-500/20",
-  legendary: "text-amber-400 bg-amber-500/10 border-amber-500/20",
+  legendary: "text-warning-strong bg-warning/10 border-warning/40",
 };
 
 export function BehavioralBadgesWidget() {
@@ -223,7 +223,7 @@ export function BehavioralBadgesWidget() {
                               <span className="text-caption font-black text-white">+{badge.xpReward} XP</span>
                             </div>
                             <div className="flex items-center gap-1.5">
-                              <Star className="h-3 w-3 text-amber-500" />
+                              <Star className="h-3 w-3 text-warning-strong" />
                               <span className="text-caption font-black text-white">+{badge.coinReward} TOKENS</span>
                             </div>
                           </div>

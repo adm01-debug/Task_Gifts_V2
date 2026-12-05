@@ -106,8 +106,8 @@ export function ENPSDashboard() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div><p className="text-xs text-muted-foreground">Score eNPS</p><p className="text-3xl font-bold">{latestScore}</p></div>
-                <div className={`p-3 rounded-xl ${latestScore >= 50 ? "bg-green-500/20" : latestScore >= 0 ? "bg-yellow-500/20" : "bg-red-500/20"}`}>
-                  {latestScore >= 0 ? <TrendingUp className={`w-6 h-6 ${latestScore >= 50 ? "text-green-500" : "text-yellow-500"}`} /> : <TrendingDown className="w-6 h-6 text-red-500" />}
+                <div className={`p-3 rounded-xl ${latestScore >= 50 ? "bg-success/10" : latestScore >= 0 ? "bg-warning/10" : "bg-destructive/10"}`}>
+                  {latestScore >= 0 ? <TrendingUp className={`w-6 h-6 ${latestScore >= 50 ? "text-success" : "text-warning-strong"}`} /> : <TrendingDown className="w-6 h-6 text-destructive" />}
                 </div>
               </div>
               <p className="text-xs text-muted-foreground mt-2">{latestScore >= 50 ? "Excelente" : latestScore >= 0 ? "Bom" : "Precisa melhorar"}</p>
@@ -121,7 +121,7 @@ export function ENPSDashboard() {
           <Card className="border-border/50"><CardContent className="p-4"><div className="flex items-center justify-between"><div><p className="text-xs text-muted-foreground">Respostas</p><p className="text-3xl font-bold">{totalResponses}</p></div><div className="p-3 rounded-xl bg-purple-500/20"><MessageSquare className="w-6 h-6 text-purple-500" /></div></div><p className="text-xs text-muted-foreground mt-2">Todas as pesquisas</p></CardContent></Card>
         </motion.div>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
-          <Card className="border-border/50"><CardContent className="p-4"><div className="flex items-center justify-between"><div><p className="text-xs text-muted-foreground">Snapshots</p><p className="text-3xl font-bold">{snapshots?.length || 0}</p></div><div className="p-3 rounded-xl bg-amber-500/20"><LineChart className="w-6 h-6 text-amber-500" /></div></div><p className="text-xs text-muted-foreground mt-2">Histórico de engajamento</p></CardContent></Card>
+          <Card className="border-border/50"><CardContent className="p-4"><div className="flex items-center justify-between"><div><p className="text-xs text-muted-foreground">Snapshots</p><p className="text-3xl font-bold">{snapshots?.length || 0}</p></div><div className="p-3 rounded-xl bg-warning/10"><LineChart className="w-6 h-6 text-warning-strong" /></div></div><p className="text-xs text-muted-foreground mt-2">Histórico de engajamento</p></CardContent></Card>
         </motion.div>
       </div>
 

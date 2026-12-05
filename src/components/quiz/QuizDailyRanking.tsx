@@ -83,7 +83,7 @@ const RankingItem = memo(({ entry, index, isCurrentUser, getRankIcon, getRankSty
           transition={{ type: "spring", stiffness: 300 }}
         >
           {entry.total_score}
-          <Flame className="w-4 h-4 text-orange-500" />
+          <Flame className="w-4 h-4 text-warning" />
         </motion.div>
         <span className="text-xs text-muted-foreground">pontos</span>
       </div>
@@ -113,11 +113,11 @@ export function QuizDailyRanking() {
   const getRankIcon = useCallback((rank: number) => {
     switch (rank) {
       case 1:
-        return <Crown className="w-5 h-5 text-yellow-500" />;
+        return <Crown className="w-5 h-5 text-warning-strong" />;
       case 2:
         return <Medal className="w-5 h-5 text-gray-400" />;
       case 3:
-        return <Medal className="w-5 h-5 text-amber-600" />;
+        return <Medal className="w-5 h-5 text-warning" />;
       default:
         return <span className="text-sm font-bold text-muted-foreground">#{rank}</span>;
     }
@@ -126,11 +126,11 @@ export function QuizDailyRanking() {
   const getRankStyle = useCallback((rank: number) => {
     switch (rank) {
       case 1:
-        return "bg-gradient-to-r from-yellow-500/20 to-amber-500/20 border-yellow-500/50";
+        return "bg-gradient-to-r from-warning/10 to-warning/10 border-warning/40";
       case 2:
         return "bg-gradient-to-r from-gray-400/20 to-slate-400/20 border-gray-400/50";
       case 3:
-        return "bg-gradient-to-r from-amber-600/20 to-orange-600/20 border-amber-600/50";
+        return "bg-gradient-to-r from-warning/10 to-warning/10 border-warning/40";
       default:
         return "bg-card/50 border-border/50";
     }

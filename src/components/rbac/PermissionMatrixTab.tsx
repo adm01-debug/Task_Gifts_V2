@@ -76,7 +76,7 @@ export function PermissionMatrixTab() {
                         const hasPermission = allRolePermissions[role.id]?.has(perm.id);
                         return (
                           <TableCell key={role.id} className="text-center">
-                            {hasPermission ? <Check className="h-5 w-5 text-green-500 mx-auto" /> : <X className="h-5 w-5 text-muted-foreground/30 mx-auto" />}
+                            {hasPermission ? <Check className="h-5 w-5 text-success mx-auto" /> : <X className="h-5 w-5 text-muted-foreground mx-auto" />}
                           </TableCell>
                         );
                       })}

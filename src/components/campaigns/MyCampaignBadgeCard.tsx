@@ -48,9 +48,9 @@ export function MyCampaignBadgeCard() {
       className={cn(
         "rounded-2xl border p-5 flex items-center gap-4",
         isChampion
-          ? "border-yellow-500/60 bg-gradient-to-r from-yellow-400/20 via-amber-500/10 to-orange-500/10 shadow-lg shadow-yellow-500/20"
+          ? "border-warning/40 bg-gradient-to-r from-warning/10 via-warning/10 to-warning/10 shadow-lg shadow-yellow-500/20"
           : hasBadge
-          ? "border-yellow-400/40 bg-gradient-to-r from-yellow-400/10 via-amber-500/5 to-transparent"
+          ? "border-warning/40 bg-gradient-to-r from-warning/10 via-warning/10 to-transparent"
           : "border-border bg-card",
       )}
     >
@@ -58,9 +58,9 @@ export function MyCampaignBadgeCard() {
         className={cn(
           "w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 relative",
           isChampion
-            ? "bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500 text-yellow-950 shadow-xl shadow-yellow-500/50"
+            ? "bg-gradient-to-br from-yellow-300 via-warning/10 to-warning/10 text-warning-strong shadow-xl shadow-yellow-500/50"
             : hasBadge
-            ? "bg-gradient-to-br from-yellow-400 to-amber-500 text-yellow-950 shadow-lg shadow-yellow-500/30"
+            ? "bg-gradient-to-br from-warning/10 to-warning/10 text-warning-strong shadow-lg shadow-yellow-500/30"
             : "bg-muted text-muted-foreground",
         )}
       >
@@ -81,12 +81,12 @@ export function MyCampaignBadgeCard() {
             {isChampion ? "🥇 Campeão de Campanhas" : hasBadge ? "Meta batida" : "Metas de campanha"}
           </h3>
           {isChampion && (
-            <span className="text-caption font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gradient-to-r from-yellow-400 to-amber-500 text-yellow-950">
+            <span className="text-caption font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gradient-to-r from-warning/10 to-warning/10 text-warning-strong">
               {data.championships}× 1º lugar
             </span>
           )}
           {hasBadge && (
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-yellow-400/20 text-yellow-600 dark:text-yellow-400">
+            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-warning/10 text-warning dark:text-warning-strong">
               {data.completed}× conquistada{data.completed > 1 ? "s" : ""}
             </span>
           )}

@@ -71,8 +71,8 @@ export function IpBlockedScreen({ ipInfo, onRetry }: IpBlockedScreenProps) {
               </div>
             </div>
             
-            <div className="flex items-start gap-3 p-3 rounded-lg bg-amber-500/10 border border-amber-500/20">
-              <AlertTriangle className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" />
+            <div className="flex items-start gap-3 p-3 rounded-lg bg-warning/10 border border-warning/40">
+              <AlertTriangle className="w-5 h-5 text-warning-strong flex-shrink-0 mt-0.5" />
               <p className="text-sm text-muted-foreground">
                 {ipInfo?.message || 'Entre em contato com o administrador para solicitar acesso.'}
               </p>

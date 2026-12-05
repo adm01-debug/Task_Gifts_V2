@@ -20,7 +20,7 @@ import type { MissionWithProgress } from "@/services/missionsService";
 const frequencyConfig = {
   daily: { label: "Dia", icon: Clock, color: "text-blue-500", bgColor: "bg-blue-500/10" },
   weekly: { label: "Sem", icon: Calendar, color: "text-purple-500", bgColor: "bg-purple-500/10" },
-  monthly: { label: "Mês", icon: Trophy, color: "text-amber-500", bgColor: "bg-amber-500/10" },
+  monthly: { label: "Mês", icon: Trophy, color: "text-warning-strong", bgColor: "bg-warning/10" },
 };
 
 function MissionCard({ mission, onClaim, isClaiming }: { mission: MissionWithProgress; onClaim: () => void; isClaiming: boolean; }) {
@@ -46,7 +46,7 @@ function MissionCard({ mission, onClaim, isClaiming }: { mission: MissionWithPro
       className={cn(
         "relative group p-4 rounded-2xl border transition-all duration-500",
         isCompleted && !isClaimed 
-          ? "bg-emerald-500/10 border-emerald-500/40 shadow-emerald-500/10" 
+          ? "bg-success/10 border-success/40 shadow-emerald-500/10" 
           : "bg-card/40 backdrop-blur-md border-white/5 hover:border-primary/30 hover:bg-card/60",
         isClaimed && "opacity-60 grayscale-[0.5]"
       )}
@@ -61,12 +61,12 @@ function MissionCard({ mission, onClaim, isClaiming }: { mission: MissionWithPro
         
         <div className="flex-1 min-w-0 space-y-2">
           <div className="flex items-center justify-between">
-            <h4 className="font-black text-caption uppercase tracking-widest text-muted-foreground/80 truncate">
+            <h4 className="font-black text-caption uppercase tracking-widest text-muted-foreground truncate">
               {mission.title}
             </h4>
             <div className="flex items-center gap-2">
               <span className="text-caption font-black text-primary italic">+{mission.xp_reward}XP</span>
-              {mission.coin_reward > 0 && <span className="text-caption font-black text-amber-500 italic">+{mission.coin_reward}🪙</span>}
+              {mission.coin_reward > 0 && <span className="text-caption font-black text-warning-strong italic">+{mission.coin_reward}🪙</span>}
             </div>
           </div>
           
@@ -76,13 +76,13 @@ function MissionCard({ mission, onClaim, isClaiming }: { mission: MissionWithPro
               animate={{ width: `${progressPercent}%` }}
               className={cn(
                 "h-full rounded-full transition-all duration-1000",
-                isCompleted ? "bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]" : "bg-primary"
+                isCompleted ? "bg-success/10 shadow-[0_0_10px_rgba(16,185,129,0.5)]" : "bg-primary"
               )}
             />
           </div>
           
           <div className="flex justify-between items-center">
-            <span className="text-caption font-bold text-muted-foreground/60 tracking-tighter">
+            <span className="text-caption font-bold text-muted-foreground tracking-tighter">
               PROGRESS_PROTOCOL: {currentValue}/{mission.target_value}
             </span>
             {isCompleted && !isClaimed && (
@@ -240,9 +240,9 @@ function DepartmentMissions() {
                 className="flex flex-col items-center justify-center py-12 text-center space-y-3"
               >
                 <div className="w-16 h-16 rounded-full bg-muted/10 flex items-center justify-center border border-dashed border-muted/30">
-                  <Target className="w-8 h-8 text-muted-foreground/30" />
+                  <Target className="w-8 h-8 text-muted-foreground" />
                 </div>
-                <p className="text-caption font-black uppercase tracking-widest text-muted-foreground/50">NO_ACTIVE_MISSIONS_DETECTED</p>
+                <p className="text-caption font-black uppercase tracking-widest text-muted-foreground">NO_ACTIVE_MISSIONS_DETECTED</p>
               </motion.div>
             )}
           </div>
@@ -252,7 +252,7 @@ function DepartmentMissions() {
       <div className="px-5 py-2 bg-primary/5 border-t border-white/5 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
-          <span className="text-caption font-black uppercase tracking-widest text-muted-foreground/80">SYSTEM_OPERATIONAL</span>
+          <span className="text-caption font-black uppercase tracking-widest text-muted-foreground">SYSTEM_OPERATIONAL</span>
         </div>
         <span className="text-caption font-black text-primary tracking-tighter italic">V4.0.0_STABLE</span>
       </div>

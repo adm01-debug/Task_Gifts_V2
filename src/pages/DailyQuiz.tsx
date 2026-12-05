@@ -199,7 +199,7 @@ export default function DailyQuiz() {
                       <Sparkles className={`w-8 h-8 ${hasMagicQuestions ? 'text-primary' : 'text-muted-foreground'}`} />
                     </div>
                     {completedToday.magic && (
-                      <span className="text-xs text-emerald-500 font-medium">✓ Concluído hoje</span>
+                      <span className="text-xs text-success font-medium">✓ Concluído hoje</span>
                     )}
                     {!hasMagicQuestions && (
                       <span className="text-xs text-muted-foreground flex items-center gap-1">
@@ -244,18 +244,18 @@ export default function DailyQuiz() {
               <Card 
                 className={`overflow-hidden border-2 transition-all ${
                   hasMillionaireQuestions 
-                    ? "border-amber-500/20 bg-gradient-to-br from-amber-500/10 to-orange-500/10 hover:border-amber-500/40 cursor-pointer group"
+                    ? "border-warning/40 bg-gradient-to-br from-warning/10 to-warning/10 hover:border-warning/40 cursor-pointer group"
                     : "border-muted bg-muted/30 opacity-60"
                 }`}
                 onClick={() => hasMillionaireQuestions && setActiveQuiz("millionaire")}
               >
                 <CardHeader className="pb-4">
                   <div className="flex items-center justify-between">
-                    <div className={`p-3 rounded-xl ${hasMillionaireQuestions ? 'bg-amber-500/20 group-hover:scale-110' : 'bg-muted'} transition-transform`}>
-                      <Trophy className={`w-8 h-8 ${hasMillionaireQuestions ? 'text-amber-500' : 'text-muted-foreground'}`} />
+                    <div className={`p-3 rounded-xl ${hasMillionaireQuestions ? 'bg-warning/10 group-hover:scale-110' : 'bg-muted'} transition-transform`}>
+                      <Trophy className={`w-8 h-8 ${hasMillionaireQuestions ? 'text-warning-strong' : 'text-muted-foreground'}`} />
                     </div>
                     {completedToday.millionaire && (
-                      <span className="text-xs text-emerald-500 font-medium">✓ Concluído hoje</span>
+                      <span className="text-xs text-success font-medium">✓ Concluído hoje</span>
                     )}
                     {!hasMillionaireQuestions && (
                       <span className="text-xs text-muted-foreground flex items-center gap-1">
@@ -272,21 +272,21 @@ export default function DailyQuiz() {
                   </p>
                   <ul className="space-y-2 text-sm">
                     <li className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-amber-500" />
+                      <span className="w-2 h-2 rounded-full bg-warning/10" />
                       Escada de prêmios progressiva
                     </li>
                     <li className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-amber-500" />
+                      <span className="w-2 h-2 rounded-full bg-warning/10" />
                       3 ajudas: 50/50, Plateia, Telefone
                     </li>
                     <li className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-amber-500" />
+                      <span className="w-2 h-2 rounded-full bg-warning/10" />
                       Timer e checkpoints de segurança
                     </li>
                   </ul>
                   <div className="mt-6">
                     <Button 
-                      className="w-full gap-2 bg-amber-500 hover:bg-amber-600" 
+                      className="w-full gap-2 bg-warning/10 hover:bg-warning/10" 
                       disabled={!hasMillionaireQuestions}
                     >
                       <Trophy className="w-4 h-4" />

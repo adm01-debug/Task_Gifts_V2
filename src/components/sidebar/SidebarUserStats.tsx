@@ -65,7 +65,7 @@ export const SidebarUserStats = memo(function SidebarUserStats({
           {/* Streak indicator */}
           {streak > 0 && (
             <motion.div 
-              className="absolute -top-1 -left-1 w-5 h-5 rounded-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center"
+              className="absolute -top-1 -left-1 w-5 h-5 rounded-full bg-gradient-to-br from-warning/10 to-destructive/10 flex items-center justify-center"
               animate={{ scale: [1, 1.1, 1] }}
               transition={{ duration: 2, repeat: Infinity }}
             >
@@ -105,10 +105,10 @@ export const SidebarUserStats = memo(function SidebarUserStats({
          </div>
          
          <div className="flex-1 min-w-0">
-           <p className="font-black text-xs uppercase tracking-widest text-muted-foreground/60 leading-none mb-1">Elite member</p>
+           <p className="font-black text-xs uppercase tracking-widest text-muted-foreground leading-none mb-1">Elite member</p>
            <p className="font-black text-lg tracking-tighter truncate italic">{displayName.toUpperCase()}</p>
            <div className="flex items-center gap-2 mt-1">
-             <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-orange-500/10 border border-orange-500/20">
+             <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-warning/10 border border-warning/40">
                <motion.div
                  animate={streak > 0 ? { 
                    scale: [1, 1.3, 1],
@@ -116,9 +116,9 @@ export const SidebarUserStats = memo(function SidebarUserStats({
                  } : {}}
                  transition={{ duration: 1, repeat: Infinity }}
                >
-                 <Flame className="w-3.5 h-3.5 text-orange-500 fill-orange-500/20" />
+                 <Flame className="w-3.5 h-3.5 text-warning fill-warning/20" />
                </motion.div>
-               <span className="text-caption font-black text-orange-500 uppercase tracking-tighter">{streak} DAYS STREAK</span>
+               <span className="text-caption font-black text-warning uppercase tracking-tighter">{streak} DAYS STREAK</span>
              </div>
            </div>
          </div>
@@ -158,7 +158,7 @@ export const SidebarUserStats = memo(function SidebarUserStats({
               initial={{ opacity: 0, y: 10, x: 0 }}
               animate={{ opacity: 1, y: -20, x: 20 }}
               exit={{ opacity: 0, y: -30 }}
-              className="absolute right-0 top-0 flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-500 text-white text-xs font-bold shadow-lg"
+              className="absolute right-0 top-0 flex items-center gap-1 px-2 py-0.5 rounded-full bg-success/10 text-white text-xs font-bold shadow-lg"
             >
               <TrendingUp className="w-3 h-3" />
               +{xpDiff} XP
@@ -181,12 +181,12 @@ export const SidebarUserStats = memo(function SidebarUserStats({
         </motion.div>
         <motion.div 
           whileHover={{ scale: 1.03, y: -2 }}
-          className="bg-gradient-to-br from-amber-500/10 to-orange-500/10 border border-amber-500/20 rounded-xl p-2.5 text-center cursor-pointer"
+          className="bg-gradient-to-br from-warning/10 to-warning/10 border border-warning/40 rounded-xl p-2.5 text-center cursor-pointer"
         >
           <div className="flex items-center justify-center gap-1 mb-1">
-            <Medal className="w-4 h-4 text-amber-500" />
+            <Medal className="w-4 h-4 text-warning-strong" />
           </div>
-          <p className="font-bold text-sm text-amber-600 dark:text-amber-400">{formatNumber(coins)}</p>
+          <p className="font-bold text-sm text-warning dark:text-warning-strong">{formatNumber(coins)}</p>
           <p className="text-caption text-muted-foreground">Moedas</p>
         </motion.div>
       </div>

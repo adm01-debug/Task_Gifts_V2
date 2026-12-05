@@ -65,15 +65,15 @@ export function BIOKRsTab({ okrData }: BIOKRsTabProps) {
 
       <div className="grid md:grid-cols-4 gap-4">
         <Card className="card-subtle text-center p-4">
-          <div className="text-3xl font-bold text-green-500">{okrData.filter(o => o.atual >= o.meta).length}</div>
+          <div className="text-3xl font-bold text-success">{okrData.filter(o => o.atual >= o.meta).length}</div>
           <p className="text-xs text-muted-foreground">OKRs atingidos</p>
         </Card>
         <Card className="card-subtle text-center p-4">
-          <div className="text-3xl font-bold text-yellow-500">{okrData.filter(o => o.atual >= o.meta * 0.7 && o.atual < o.meta).length}</div>
+          <div className="text-3xl font-bold text-warning-strong">{okrData.filter(o => o.atual >= o.meta * 0.7 && o.atual < o.meta).length}</div>
           <p className="text-xs text-muted-foreground">Em progresso</p>
         </Card>
         <Card className="card-subtle text-center p-4">
-          <div className="text-3xl font-bold text-red-500">{okrData.filter(o => o.atual < o.meta * 0.7).length}</div>
+          <div className="text-3xl font-bold text-destructive">{okrData.filter(o => o.atual < o.meta * 0.7).length}</div>
           <p className="text-xs text-muted-foreground">Em risco</p>
         </Card>
         <Card className="card-subtle text-center p-4">

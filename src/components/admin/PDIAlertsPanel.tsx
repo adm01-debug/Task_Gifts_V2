@@ -30,16 +30,16 @@ const alertTypeConfig: Record<
   PDIAlert["type"],
   { icon: typeof AlertTriangle; color: string; label: string }
 > = {
-  pdi_overdue: { icon: Clock, color: "text-red-500", label: "PDI vencido" },
-  pdi_expiring: { icon: Clock, color: "text-amber-500", label: "PDI vencendo" },
-  low_performance: { icon: TrendingDown, color: "text-red-500", label: "Baixo desempenho" },
-  competency_gap: { icon: Target, color: "text-orange-500", label: "Gap de competência" },
+  pdi_overdue: { icon: Clock, color: "text-destructive", label: "PDI vencido" },
+  pdi_expiring: { icon: Clock, color: "text-warning-strong", label: "PDI vencendo" },
+  low_performance: { icon: TrendingDown, color: "text-destructive", label: "Baixo desempenho" },
+  competency_gap: { icon: Target, color: "text-warning", label: "Gap de competência" },
   certification_expiring: { icon: Award, color: "text-blue-500", label: "Certificação" },
 };
 
 const severityConfig: Record<PDIAlert["severity"], { bg: string; border: string; text: string }> = {
-  critical: { bg: "bg-red-500/10", border: "border-red-500/30", text: "text-red-500" },
-  warning: { bg: "bg-amber-500/10", border: "border-amber-500/30", text: "text-amber-500" },
+  critical: { bg: "bg-destructive/10", border: "border-destructive/40", text: "text-destructive" },
+  warning: { bg: "bg-warning/10", border: "border-warning/40", text: "text-warning-strong" },
   info: { bg: "bg-blue-500/10", border: "border-blue-500/30", text: "text-blue-500" },
 };
 
@@ -166,18 +166,18 @@ export function PDIAlertsPanel() {
       {/* Stats Cards */}
       <div className="grid grid-cols-3 gap-4">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <Card className="bg-red-500/10 border-red-500/30">
+          <Card className="bg-destructive/10 border-destructive/40">
             <CardContent className="p-4 text-center">
-              <div className="text-3xl font-bold text-red-500">{counts.critical}</div>
+              <div className="text-3xl font-bold text-destructive">{counts.critical}</div>
               <div className="text-sm text-muted-foreground">Críticos</div>
             </CardContent>
           </Card>
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-          <Card className="bg-amber-500/10 border-amber-500/30">
+          <Card className="bg-warning/10 border-warning/40">
             <CardContent className="p-4 text-center">
-              <div className="text-3xl font-bold text-amber-500">{counts.warning}</div>
+              <div className="text-3xl font-bold text-warning-strong">{counts.warning}</div>
               <div className="text-sm text-muted-foreground">Atenção</div>
             </CardContent>
           </Card>
@@ -208,7 +208,7 @@ export function PDIAlertsPanel() {
             </div>
           ) : filteredAlerts?.length === 0 ? (
             <div className="text-center py-12">
-              <Bell className="w-12 h-12 text-muted-foreground/30 mx-auto mb-4" />
+              <Bell className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
               <h3 className="font-semibold text-foreground">Tudo em ordem!</h3>
               <p className="text-sm text-muted-foreground">
                 Não há alertas no momento

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { formatNumber } from "@/lib/format";
- import { Users, Target, Clock, Award, AlertTriangle, Download, Calendar, BarChart3, Activity, Building2 } from "lucide-react";
+ import { Users, Target, Clock, Award, AlertTriangle, Download, Calendar, BarChart3, Activity, Building2, CheckCircle2, XCircle } from "lucide-react";
 import {
   AreaChart, Area, BarChart, Bar, PieChart as RechartsPie, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
 } from "recharts";
@@ -209,7 +209,7 @@ export default function EngagementReports() {
                     <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold text-sm">{index + 1}</div>
                     <div className="flex-1 min-w-0"><p className="font-medium text-foreground truncate">{quest.name}</p><p className="text-sm text-muted-foreground">Tempo médio: {quest.avgTime}</p></div>
                     <div className="text-right"><p className="font-semibold text-foreground">{quest.completions}</p><p className="text-xs text-muted-foreground">conclusões</p></div>
-                    {quest.rating != null && (<Badge variant="outline" className="bg-yellow-500/10 text-yellow-500 border-yellow-500/30">★ {quest.rating.toFixed(1)}</Badge>)}
+                    {quest.rating != null && (<Badge variant="outline" className="bg-warning/10 text-warning-strong border-warning/40">★ {quest.rating.toFixed(1)}</Badge>)}
                   </motion.div>
                 ))}
               </div>
@@ -263,7 +263,7 @@ export default function EngagementReports() {
               {(departmentPerformance || []).map((dept, index) => (
                 <motion.div key={dept.name} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 + index * 0.05 }}>
                   <Card className="p-5 bg-card/50 backdrop-blur-sm border-border/50">
-                    <div className="flex items-center justify-between mb-4"><h4 className="font-semibold text-foreground">{dept.name}</h4><Badge variant="outline" className={dept.completion >= 80 ? "border-green-500/50 text-green-500" : dept.completion >= 60 ? "border-yellow-500/50 text-yellow-500" : "border-red-500/50 text-red-500"}>{dept.completion}%</Badge></div>
+                    <div className="flex items-center justify-between mb-4"><h4 className="font-semibold text-foreground">{dept.name}</h4><Badge variant={dept.completion >= 80 ? "success" : dept.completion >= 60 ? "warning" : "danger"} icon={dept.completion >= 80 ? CheckCircle2 : dept.completion >= 60 ? AlertTriangle : XCircle}>{dept.completion}%</Badge></div>
                     <div className="space-y-3">
                       <div><div className="flex justify-between text-sm mb-1"><span className="text-muted-foreground">Conclusão</span><span className="font-medium">{dept.completion}%</span></div><Progress
             aria-label="Conclusão das ações do setor" value={dept.completion} className="h-1.5" /></div>

@@ -169,7 +169,7 @@ export function PasskeysPanel() {
           <div className="flex items-center gap-2 p-3 rounded-lg bg-muted/50">
             {hasBiometric ? (
               <>
-                <CheckCircle2 className="h-5 w-5 text-green-500" />
+                <CheckCircle2 className="h-5 w-5 text-success" />
                 <span className="text-sm">
                   Biometria disponível neste dispositivo
                 </span>

@@ -104,7 +104,7 @@ export const DashboardHeader = memo(function DashboardHeader({
                       ))}
                     </div>
                   </div>
-                 <h2 className="text-caption uppercase tracking-[0.2em] text-muted-foreground/70 font-black leading-none">
+                 <h2 className="text-caption uppercase tracking-[0.2em] text-muted-foreground font-black leading-none">
                    Dashboard
                  </h2>
                </div>
@@ -176,11 +176,11 @@ export const DashboardHeader = memo(function DashboardHeader({
                 <div className="h-px w-12 bg-gradient-to-r from-primary/50 to-transparent" />
               </motion.div>
             <h2 className="text-2xl md:text-4xl font-black tracking-tighter flex items-center gap-4 italic">
-              <span className="text-muted-foreground/20">SYSTEM://</span>
+              <span className="text-muted-foreground">SYSTEM://</span>
               {displayName.toUpperCase()}
               <span className="text-primary animate-pulse">_</span>
             </h2>
-            <p className="text-xs md:text-sm text-muted-foreground/80 font-medium">
+            <p className="text-xs md:text-sm text-muted-foreground font-medium">
               {rankData?.rank ? (
                 <>Você é o <span className="text-primary font-bold">#{rankData.rank}º</span> no ranking global</>
 
@@ -211,7 +211,7 @@ export const DashboardHeader = memo(function DashboardHeader({
           {/* User Menu with Click Outside */}
           <div className="relative flex items-center gap-3 pr-1" ref={userMenuRef} data-tour="user-menu">
             <div className="hidden lg:flex flex-col items-end mr-1">
-              <span className="text-caption font-black uppercase tracking-widest text-muted-foreground/60 leading-none mb-1">Status</span>
+              <span className="text-caption font-black uppercase tracking-widest text-muted-foreground leading-none mb-1">Status</span>
               <span className="text-xs font-bold text-success flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" /> Online
               </span>

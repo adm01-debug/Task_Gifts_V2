@@ -28,9 +28,9 @@ import { EmptyState } from "@/components/ui/empty-state";
 
 /** Estética de pódio para as três primeiras equipes. */
 const PODIUM = [
-  "bg-gradient-to-br from-yellow-300 to-amber-500 text-yellow-950",
+  "bg-gradient-to-br from-yellow-300 to-warning/10 text-warning-strong",
   "bg-gradient-to-br from-slate-200 to-slate-400 text-slate-900",
-  "bg-gradient-to-br from-amber-500 to-amber-700 text-amber-50",
+  "bg-gradient-to-br from-warning/10 to-amber-700 text-amber-50",
 ];
 
 const numberFormatter = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });

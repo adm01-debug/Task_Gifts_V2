@@ -277,7 +277,7 @@ export default function WagerQuestionAdminPage() {
             <CardContent className="space-y-5">
               {isLocked && (
                 <p className="flex items-start gap-2 rounded-lg border border-border bg-muted/50 p-3 text-sm text-muted-foreground">
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning-strong" />
                   Esta pergunta já recebeu apostas liquidadas. Para preservar a integridade das
                   moedas, só a explicação e a ativação podem ser alteradas.
                 </p>

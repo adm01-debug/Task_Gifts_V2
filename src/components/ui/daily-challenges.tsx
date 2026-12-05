@@ -30,15 +30,15 @@ interface DailyChallenge {
 const categoryColors = {
   social: "from-blue-500 to-cyan-500",
   learning: "from-purple-500 to-pink-500",
-  productivity: "from-green-500 to-emerald-500",
-  wellness: "from-orange-500 to-amber-500",
+  productivity: "from-success/10 to-success/10",
+  wellness: "from-warning/10 to-warning/10",
 };
 
 const categoryBadges = {
   social: { label: "Social", color: "bg-blue-500/20 text-blue-500" },
   learning: { label: "Aprendizado", color: "bg-purple-500/20 text-purple-500" },
-  productivity: { label: "Produtividade", color: "bg-green-500/20 text-green-500" },
-  wellness: { label: "Bem-estar", color: "bg-orange-500/20 text-orange-500" },
+  productivity: { label: "Produtividade", color: "bg-success/10 text-success" },
+  wellness: { label: "Bem-estar", color: "bg-warning/10 text-warning" },
 };
 
 const difficultyStars = {
@@ -124,7 +124,7 @@ function DailyChallengeCard({ challenge, onClaim, onStart }: DailyChallengeCardP
       className={cn(
         "relative p-4 rounded-xl border transition-all",
         challenge.isCompleted 
-          ? "bg-green-500/5 border-green-500/30" 
+          ? "bg-success/10 border-success/40" 
           : "bg-card hover:shadow-md"
       )}
     >
@@ -136,7 +136,7 @@ function DailyChallengeCard({ challenge, onClaim, onStart }: DailyChallengeCardP
             animate={{ scale: 1 }}
             transition={{ type: "spring" }}
           >
-            <CheckCircle2 className="w-6 h-6 text-green-500" />
+            <CheckCircle2 className="w-6 h-6 text-success" />
           </motion.div>
         </div>
       )}
@@ -173,8 +173,8 @@ function DailyChallengeCard({ challenge, onClaim, onStart }: DailyChallengeCardP
                   className={cn(
                     "w-3 h-3",
                     i < difficultyStars[challenge.difficulty]
-                      ? "text-yellow-500 fill-yellow-500"
-                      : "text-muted-foreground/30"
+                      ? "text-warning-strong fill-warning"
+                      : "text-muted-foreground"
                   )}
                 />
               ))}
@@ -197,7 +197,7 @@ function DailyChallengeCard({ challenge, onClaim, onStart }: DailyChallengeCardP
               value={progressPercent} 
               className={cn(
                 "h-2",
-                challenge.isCompleted && "[&>div]:bg-green-500"
+                challenge.isCompleted && "[&>div]:bg-success/10"
               )}
             />
           </div>
@@ -209,7 +209,7 @@ function DailyChallengeCard({ challenge, onClaim, onStart }: DailyChallengeCardP
                 <Zap className="w-3 h-3" />
                 +{challenge.xpReward} XP
               </span>
-              <span className="flex items-center gap-1 text-yellow-500">
+              <span className="flex items-center gap-1 text-warning-strong">
                 🪙 +{challenge.coinReward}
               </span>
             </div>
@@ -218,7 +218,7 @@ function DailyChallengeCard({ challenge, onClaim, onStart }: DailyChallengeCardP
               <Button 
                 size="sm" 
                 variant="outline"
-                className="h-7 text-xs border-green-500/30 text-green-500 hover:bg-green-500/10"
+                className="h-7 text-xs border-success/40 text-success hover:bg-success/10"
                 onClick={() => onClaim?.(challenge.id)}
               >
                 <Gift className="w-3 h-3 mr-1" />
@@ -354,9 +354,9 @@ export function DailyChallengesWidget({
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="p-3 rounded-lg bg-gradient-to-r from-yellow-500/20 to-amber-500/20 border border-yellow-500/30 text-center"
+            className="p-3 rounded-lg bg-gradient-to-r from-warning/10 to-warning/10 border border-warning/40 text-center"
           >
-            <p className="text-sm font-medium text-yellow-600 dark:text-yellow-400">
+            <p className="text-sm font-medium text-warning dark:text-warning-strong">
               🎉 Todos os desafios completos!
             </p>
             <p className="text-xs text-muted-foreground">

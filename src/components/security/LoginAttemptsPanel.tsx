@@ -48,7 +48,7 @@ export function LoginAttemptsPanel() {
     const colors: Record<string, string> = {
       password: "bg-blue-500/10 text-blue-500",
       "2fa": "bg-purple-500/10 text-purple-500",
-      recovery: "bg-yellow-500/10 text-yellow-500",
+      recovery: "bg-warning/10 text-warning-strong",
     };
     return colors[type] || "bg-gray-500/10 text-gray-500";
   };
@@ -58,7 +58,7 @@ export function LoginAttemptsPanel() {
       <CardHeader>
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2">
-            <ShieldAlert className="w-5 h-5 text-yellow-500" />
+            <ShieldAlert className="w-5 h-5 text-warning-strong" />
             Tentativas de login
           </CardTitle>
           <div className="relative w-64">
@@ -81,7 +81,7 @@ export function LoginAttemptsPanel() {
           </div>
         ) : filteredAttempts?.length === 0 ? (
           <div className="text-center py-8 text-muted-foreground">
-            <CheckCircle className="w-12 h-12 mx-auto mb-2 text-green-500 opacity-50" />
+            <CheckCircle className="w-12 h-12 mx-auto mb-2 text-success opacity-50" />
             <EmptyState compact icon={ShieldCheck} title="Nenhuma tentativa de acesso" description="As tentativas de login aparecem aqui para auditoria." />
           </div>
         ) : (
@@ -102,12 +102,12 @@ export function LoginAttemptsPanel() {
                   <TableRow key={attempt.id}>
                     <TableCell>
                       {attempt.error_message ? (
-                        <div className="flex items-center gap-1 text-red-500">
+                        <div className="flex items-center gap-1 text-destructive">
                           <XCircle className="w-4 h-4" />
                           Falha
                         </div>
                       ) : (
-                        <div className="flex items-center gap-1 text-green-500">
+                        <div className="flex items-center gap-1 text-success">
                           <CheckCircle className="w-4 h-4" />
                           OK
                         </div>

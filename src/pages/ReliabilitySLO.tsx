@@ -29,8 +29,8 @@ interface TimelineRow {
 }
 
 function healthColor(rate: number): string {
-  if (rate >= 99) return "text-emerald-500";
-  if (rate >= 95) return "text-amber-500";
+  if (rate >= 99) return "text-success";
+  if (rate >= 95) return "text-warning-strong";
   return "text-destructive";
 }
 
@@ -211,12 +211,12 @@ export default function ReliabilitySLO() {
                       <Badge variant="destructive">{slo.security_alerts.critical} críticos</Badge>
                     )}
                     {slo.security_alerts.high > 0 && (
-                      <Badge className="bg-amber-500/15 text-amber-600 border-amber-500/30">
+                      <Badge className="bg-warning/10 text-warning border-warning/40">
                         {slo.security_alerts.high} altos
                       </Badge>
                     )}
                     {slo.security_alerts.pending === 0 && (
-                      <Badge className="bg-emerald-500/15 text-emerald-600 border-emerald-500/30">
+                      <Badge className="bg-success/10 text-success border-success/40">
                         Tudo tratado
                       </Badge>
                     )}

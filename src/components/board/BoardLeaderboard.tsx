@@ -14,9 +14,9 @@ export interface BoardLeaderboardProps {
 }
 
 const MEDAL_CLASS: Record<string, string> = {
-  ouro: "text-amber-500",
+  ouro: "text-warning-strong",
   prata: "text-slate-400",
-  bronze: "text-orange-600",
+  bronze: "text-warning",
 };
 
 export function BoardLeaderboard({ trailId, totalTiles, currentUserId }: BoardLeaderboardProps) {
@@ -80,7 +80,7 @@ export function BoardLeaderboard({ trailId, totalTiles, currentUserId }: BoardLe
                     Concluiu
                   </Badge>
                 ) : entry.rank === 1 ? (
-                  <Crown className="h-4 w-4 text-amber-500" aria-hidden />
+                  <Crown className="h-4 w-4 text-warning-strong" aria-hidden />
                 ) : null}
               </div>
             );

@@ -42,10 +42,10 @@ const VERDICT_LABEL: Record<BossPlanProjection["verdict"], string> = {
 
 const VERDICT_STYLE: Record<BossPlanProjection["verdict"], string> = {
   impossivel: "border-destructive/40 bg-destructive/10 text-destructive",
-  dificil: "border-amber-500/40 bg-amber-500/10 text-amber-500",
+  dificil: "border-warning/40 bg-warning/10 text-warning-strong",
   equilibrado: "border-primary/40 bg-primary/10 text-primary",
   facil: "border-muted-foreground/30 bg-muted text-muted-foreground",
-  trivial: "border-amber-500/40 bg-amber-500/10 text-amber-500",
+  trivial: "border-warning/40 bg-warning/10 text-warning-strong",
 };
 
 /** Converte Date -> valor aceito por <input type="datetime-local"> no fuso local. */

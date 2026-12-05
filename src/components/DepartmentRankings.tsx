@@ -69,16 +69,16 @@ interface RankingUser {
 }
 
 function getRankIcon(rank: number) {
-  if (rank === 1) return <Crown className="h-5 w-5 text-amber-400" />;
+  if (rank === 1) return <Crown className="h-5 w-5 text-warning-strong" />;
   if (rank === 2) return <Medal className="h-5 w-5 text-slate-400" />;
-  if (rank === 3) return <Medal className="h-5 w-5 text-amber-600" />;
+  if (rank === 3) return <Medal className="h-5 w-5 text-warning" />;
   return <span className="text-sm font-bold text-muted-foreground">#{rank}</span>;
 }
 
 function getRankStyles(rank: number) {
-  if (rank === 1) return "bg-gradient-to-r from-amber-500/20 to-amber-500/5 border-amber-500/30";
+  if (rank === 1) return "bg-gradient-to-r from-warning/10 to-warning/10 border-warning/40";
   if (rank === 2) return "bg-gradient-to-r from-slate-400/20 to-slate-400/5 border-slate-400/30";
-  if (rank === 3) return "bg-gradient-to-r from-amber-600/20 to-amber-600/5 border-amber-600/30";
+  if (rank === 3) return "bg-gradient-to-r from-warning/10 to-warning/10 border-warning/40";
   return "bg-card/50 border-border/50";
 }
 
@@ -130,7 +130,7 @@ function RankingCard({
               
               <div className="flex items-center gap-3 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1">
-                  <Star className="h-3 w-3 text-amber-400" />
+                  <Star className="h-3 w-3 text-warning-strong" />
                   {formatNumber(user.xp)} XP
                 </span>
                 <span className="flex items-center gap-1">
@@ -332,26 +332,26 @@ export default function DepartmentRankings() {
 
             {/* 1st Place */}
             <div className="flex flex-col items-center">
-              <Avatar className="h-12 w-12 border-2 border-amber-400">
-                <AvatarFallback className="bg-amber-400/20 text-amber-400">
+              <Avatar className="h-12 w-12 border-2 border-warning/40">
+                <AvatarFallback className="bg-warning/10 text-warning-strong">
                   {rankings[0].name.split(" ").map(n => n[0]).join("").slice(0, 2)}
                 </AvatarFallback>
               </Avatar>
-              <div className="w-20 h-28 bg-amber-400/20 rounded-t-lg flex items-center justify-center mt-2">
-                <Crown className="h-8 w-8 text-amber-400" />
+              <div className="w-20 h-28 bg-warning/10 rounded-t-lg flex items-center justify-center mt-2">
+                <Crown className="h-8 w-8 text-warning-strong" />
               </div>
               <span className="text-xs font-bold mt-1">1º</span>
             </div>
 
             {/* 3rd Place */}
             <div className="flex flex-col items-center">
-              <Avatar className="h-10 w-10 border-2 border-amber-600">
-                <AvatarFallback className="bg-amber-600/20 text-amber-600 text-sm">
+              <Avatar className="h-10 w-10 border-2 border-warning/40">
+                <AvatarFallback className="bg-warning/10 text-warning text-sm">
                   {rankings[2].name.split(" ").map(n => n[0]).join("").slice(0, 2)}
                 </AvatarFallback>
               </Avatar>
-              <div className="w-16 h-16 bg-amber-600/20 rounded-t-lg flex items-center justify-center mt-2">
-                <Medal className="h-6 w-6 text-amber-600" />
+              <div className="w-16 h-16 bg-warning/10 rounded-t-lg flex items-center justify-center mt-2">
+                <Medal className="h-6 w-6 text-warning" />
               </div>
               <span className="text-xs font-medium mt-1">3º</span>
             </div>

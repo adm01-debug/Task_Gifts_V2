@@ -136,10 +136,10 @@ export const PositionsManager = () => {
   };
 
   const priorityColors: Record<string, string> = {
-    low: "bg-green-500/20 text-green-400",
-    medium: "bg-yellow-500/20 text-yellow-400",
-    high: "bg-orange-500/20 text-orange-400",
-    critical: "bg-red-500/20 text-red-400"
+    low: "bg-success/10 text-success",
+    medium: "bg-warning/10 text-warning-strong",
+    high: "bg-warning/10 text-warning",
+    critical: "bg-destructive/10 text-destructive"
   };
 
   const frequencyLabels: Record<string, string> = {
@@ -370,8 +370,8 @@ export const PositionsManager = () => {
                       </div>
                       <div className="flex items-center gap-4">
                         <div className="text-right text-sm">
-                          <p className="text-green-400">+{template.xp_reward} XP / +{template.coin_reward} 🪙</p>
-                          <p className="text-red-400">-{template.xp_penalty_late} atraso / -{template.xp_penalty_rework} retrab.</p>
+                          <p className="text-success">+{template.xp_reward} XP / +{template.coin_reward} 🪙</p>
+                          <p className="text-destructive">-{template.xp_penalty_late} atraso / -{template.xp_penalty_rework} retrab.</p>
                         </div>
                         <Button variant="ghost" size="icon" aria-label={`Editar template ${template.title}`} onClick={() => openEditTemplate(template)}>
                           <Edit className="h-4 w-4" />

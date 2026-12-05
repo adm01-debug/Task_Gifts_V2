@@ -29,7 +29,7 @@ export function GoalBetExposureAlert({
         high
           ? "border-destructive/40 bg-destructive/10 text-destructive"
           : attention
-            ? "border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400"
+            ? "border-warning/40 bg-warning/10 text-warning dark:text-warning-strong"
             : "border-border/60 bg-muted/40 text-muted-foreground",
         className,
       )}

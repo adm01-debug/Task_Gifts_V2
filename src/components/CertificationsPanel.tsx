@@ -22,18 +22,18 @@ import { ptBR } from 'date-fns/locale';
 import { Spinner } from "@/components/ui/spinner";
 
 const statusConfig = {
-  active: { label: 'Ativa', color: 'bg-green-500/20 text-green-400 border-green-500/30', icon: CheckCircle },
-  expiring_soon: { label: 'Expirando', color: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30', icon: Clock },
-  expired: { label: 'Expirada', color: 'bg-red-500/20 text-red-400 border-red-500/30', icon: AlertTriangle },
+  active: { label: 'Ativa', color: 'bg-success/10 text-success border-success/40', icon: CheckCircle },
+  expiring_soon: { label: 'Expirando', color: 'bg-warning/10 text-warning-strong border-warning/40', icon: Clock },
+  expired: { label: 'Expirada', color: 'bg-destructive/10 text-destructive border-destructive/40', icon: AlertTriangle },
   revoked: { label: 'Revogada', color: 'bg-gray-500/20 text-gray-400 border-gray-500/30', icon: AlertTriangle },
 };
 
 const categoryConfig: Record<string, { label: string; color: string }> = {
   onboarding: { label: 'Onboarding', color: 'bg-blue-500/20 text-blue-400' },
   compliance: { label: 'Compliance', color: 'bg-purple-500/20 text-purple-400' },
-  operacional: { label: 'Operacional', color: 'bg-orange-500/20 text-orange-400' },
+  operacional: { label: 'Operacional', color: 'bg-warning/10 text-warning' },
   tecnico: { label: 'Técnico', color: 'bg-cyan-500/20 text-cyan-400' },
-  comercial: { label: 'Comercial', color: 'bg-green-500/20 text-green-400' },
+  comercial: { label: 'Comercial', color: 'bg-success/10 text-success' },
   general: { label: 'Geral', color: 'bg-gray-500/20 text-gray-400' },
 };
 
@@ -66,9 +66,9 @@ function CertificationCard({
       animate={{ opacity: 1, y: 0 }}
       className={`relative p-4 rounded-xl border ${
         isExpired 
-          ? 'border-red-500/30 bg-red-500/5' 
+          ? 'border-destructive/40 bg-destructive/10' 
           : isExpiringSoon 
-            ? 'border-yellow-500/30 bg-yellow-500/5' 
+            ? 'border-warning/40 bg-warning/10' 
             : 'border-border/50 bg-card/50'
       } backdrop-blur-sm`}
     >
@@ -77,7 +77,7 @@ function CertificationCard({
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger>
-                <Badge className="bg-red-500/20 text-red-400 border-red-500/30 text-xs">
+                <Badge className="bg-destructive/10 text-destructive border-destructive/40 text-xs">
                   <Shield className="w-3 h-3 mr-1" />
                   Obrigatória
                 </Badge>
@@ -116,7 +116,7 @@ function CertificationCard({
 
             {userCert.expires_at && (
               <span className={`text-xs flex items-center gap-1 ${
-                isExpired ? 'text-red-400' : isExpiringSoon ? 'text-yellow-400' : 'text-muted-foreground'
+                isExpired ? 'text-destructive' : isExpiringSoon ? 'text-warning-strong' : 'text-muted-foreground'
               }`}>
                 <Clock className="w-3 h-3" />
                 {isExpired 
@@ -174,7 +174,7 @@ function AvailableCertificationCard({ cert }: { cert: Certification }) {
           <div className="flex items-center gap-2 flex-wrap">
             <h3 className="font-semibold text-foreground truncate">{cert.name}</h3>
             {cert.is_mandatory && (
-              <Badge className="bg-red-500/20 text-red-400 border-red-500/30 text-xs">
+              <Badge className="bg-destructive/10 text-destructive border-destructive/40 text-xs">
                 <Shield className="w-3 h-3 mr-1" />
                 Obrigatória
               </Badge>
@@ -262,7 +262,7 @@ export function CertificationsPanel() {
           </CardTitle>
           
           {(expiringCerts?.length || 0) + (expiredCerts?.length || 0) > 0 && (
-            <Badge className="bg-yellow-500/20 text-yellow-400 border-yellow-500/30">
+            <Badge className="bg-warning/10 text-warning-strong border-warning/40">
               <AlertTriangle className="w-3 h-3 mr-1" />
               {(expiringCerts?.length || 0) + (expiredCerts?.length || 0)} atenção
             </Badge>
@@ -282,7 +282,7 @@ export function CertificationsPanel() {
           <Progress
             aria-label="Progresso: Conformidade - certificações obrigatórias" value={compliancePercent} className="h-2" />
           {mandatoryPending.length > 0 && (
-            <p className="text-xs text-yellow-400 mt-2 flex items-center gap-1">
+            <p className="text-xs text-warning-strong mt-2 flex items-center gap-1">
               <AlertTriangle className="w-3 h-3" />
               {mandatoryPending.length} certificação(ões) obrigatória(s) pendente(s)
             </p>
@@ -291,16 +291,16 @@ export function CertificationsPanel() {
 
         {/* Summary Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="text-center p-3 rounded-lg bg-green-500/10 border border-green-500/20">
-            <div className="text-2xl font-bold text-green-400">{activeCerts.length}</div>
+          <div className="text-center p-3 rounded-lg bg-success/10 border border-success/40">
+            <div className="text-2xl font-bold text-success">{activeCerts.length}</div>
             <div className="text-xs text-muted-foreground">Ativas</div>
           </div>
-          <div className="text-center p-3 rounded-lg bg-yellow-500/10 border border-yellow-500/20">
-            <div className="text-2xl font-bold text-yellow-400">{expiringCerts?.length || 0}</div>
+          <div className="text-center p-3 rounded-lg bg-warning/10 border border-warning/40">
+            <div className="text-2xl font-bold text-warning-strong">{expiringCerts?.length || 0}</div>
             <div className="text-xs text-muted-foreground">Expirando</div>
           </div>
-          <div className="text-center p-3 rounded-lg bg-red-500/10 border border-red-500/20">
-            <div className="text-2xl font-bold text-red-400">{expiredCerts?.length || 0}</div>
+          <div className="text-center p-3 rounded-lg bg-destructive/10 border border-destructive/40">
+            <div className="text-2xl font-bold text-destructive">{expiredCerts?.length || 0}</div>
             <div className="text-xs text-muted-foreground">Expiradas</div>
           </div>
           <div className="text-center p-3 rounded-lg bg-blue-500/10 border border-blue-500/20">
@@ -317,7 +317,7 @@ export function CertificationsPanel() {
             <TabsTrigger value="alerts" className="relative">
               Alertas
               {((expiringCerts?.length || 0) + (expiredCerts?.length || 0)) > 0 && (
-                <span className="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full" />
+                <span className="absolute -top-1 -right-1 w-2 h-2 bg-destructive/10 rounded-full" />
               )}
             </TabsTrigger>
             <TabsTrigger value="available">
@@ -347,7 +347,7 @@ export function CertificationsPanel() {
           <TabsContent value="alerts" className="space-y-3 mt-4">
             {(expiringCerts?.length || 0) + (expiredCerts?.length || 0) === 0 ? (
               <div className="text-center py-8 text-muted-foreground">
-                <CheckCircle className="w-12 h-12 mx-auto mb-2 text-green-400 opacity-50" />
+                <CheckCircle className="w-12 h-12 mx-auto mb-2 text-success opacity-50" />
                 <p>Nenhum alerta de renovação</p>
                 <p className="text-xs">Todas as certificações estão em dia!</p>
               </div>
@@ -376,7 +376,7 @@ export function CertificationsPanel() {
           <TabsContent value="available" className="space-y-3 mt-4">
             {pendingCerts.length === 0 ? (
               <div className="text-center py-8 text-muted-foreground">
-                <CheckCircle className="w-12 h-12 mx-auto mb-2 text-green-400 opacity-50" />
+                <CheckCircle className="w-12 h-12 mx-auto mb-2 text-success opacity-50" />
                 <p>Parabéns!</p>
                 <p className="text-xs">Você possui todas as certificações disponíveis</p>
               </div>

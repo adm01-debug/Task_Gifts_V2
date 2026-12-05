@@ -102,13 +102,13 @@ export const AttendanceCalendar = ({ records }: AttendanceCalendarProps) => {
       case 'punctual':
         return 'bg-success/20 text-success border-success/40 hover:bg-success/30';
       case 'late':
-        return 'bg-warning/20 text-warning border-warning/40 hover:bg-warning/30';
+        return 'bg-warning/20 text-warning-strong border-warning/40 hover:bg-warning/30';
       case 'absent':
         return 'bg-destructive/20 text-destructive border-destructive/40 hover:bg-destructive/30';
       case 'weekend':
-        return 'bg-muted/30 text-muted-foreground/40 border-transparent cursor-default';
+        return 'bg-muted/30 text-muted-foreground border-transparent cursor-default';
       case 'future':
-        return 'bg-transparent text-muted-foreground/40 border-dashed border-border/50 cursor-default';
+        return 'bg-transparent text-muted-foreground border-dashed border-border/50 cursor-default';
       case 'today-pending':
         return 'bg-primary/10 text-primary border-primary/40 animate-pulse';
       default:
@@ -200,7 +200,7 @@ export const AttendanceCalendar = ({ records }: AttendanceCalendarProps) => {
               key={day} 
               className={cn(
                 "text-center text-xs font-medium py-2",
-                (i === 0 || i === 6) ? "text-muted-foreground/50" : "text-muted-foreground"
+                (i === 0 || i === 6) ? "text-muted-foreground" : "text-muted-foreground"
               )}
             >
               {day}
@@ -265,7 +265,7 @@ export const AttendanceCalendar = ({ records }: AttendanceCalendarProps) => {
           </div>
           <div className="flex items-center gap-2">
             <div className="w-4 h-4 rounded bg-warning/20 border border-warning/40 flex items-center justify-center">
-              <AlertCircle className="w-2.5 h-2.5 text-warning" />
+              <AlertCircle className="w-2.5 h-2.5 text-warning-strong" />
             </div>
             <span className="text-xs text-muted-foreground">Atrasado ({monthStats.late})</span>
           </div>
