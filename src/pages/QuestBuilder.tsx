@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { Save, Copy, Eye, EyeOff, Sparkles, CheckCircle, AlertTriangle } from "lucide-react";
+import { Save, Copy, Eye, EyeOff, Sparkles, CheckCircle, AlertTriangle, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Progress } from "@/components/ui/progress";
+import { cn } from "@/lib/utils";
 import { toast } from "@/components/ui/sonner";
 import { useAuth } from "@/hooks/useAuth";
 import { useRBAC } from "@/hooks/useRBAC";
@@ -22,6 +25,37 @@ interface QuestStep {
   title: string;
   description: string;
   xpReward: number;
+}
+
+/**
+ * Etapa 157: o formulario longo virou 3 etapas. Cada uma valida so os proprios
+ * campos, com erro no lugar do campo e foco no primeiro que falta.
+ */
+const ETAPAS = [
+  { id: "basico", rotulo: "Básico" },
+  { id: "recompensas", rotulo: "Recompensas e limites" },
+  { id: "passos", rotulo: "Passos e revisão" },
+] as const;
+
+interface ErroDaEtapa {
+  campo: string;
+  mensagem: string;
+}
+
+function validarEtapa(indice: number, dados: { title: string; description: string }): ErroDaEtapa[] {
+  const erros: ErroDaEtapa[] = [];
+  if (indice === 0) {
+    if (!dados.title.trim()) erros.push({ campo: "title", mensagem: "Informe um título para a quest." });
+    if (!dados.description.trim()) erros.push({ campo: "description", mensagem: "Descreva o objetivo da quest." });
+  }
+  return erros;
+}
+
+/** Foca o primeiro campo invalido, ja com o aria-invalid aplicado. */
+function focarCampoDoErro(campo: string) {
+  window.requestAnimationFrame(() => {
+    document.getElementById(campo)?.focus();
+  });
 }
 
 /** Formato do rascunho local (etapa 149): versao propria, independente do banco. */
@@ -130,6 +164,11 @@ export default function QuestBuilder() {
   const loadFailed = !!editId && !isLoadingQuest && (!quest || !canEdit);
   const isEditing = !!editId && !!quest;
 
+  // Ao abrir uma quest existente, tudo ja esta preenchido: nenhuma etapa trava.
+  useEffect(() => {
+    if (isEditing) setMaiorEtapaVisitada(ETAPAS.length - 1);
+  }, [isEditing]);
+
   useEffect(() => {
     if (!quest || hydratedIdRef.current === quest.id) return;
     hydratedIdRef.current = quest.id;
@@ -165,6 +204,32 @@ export default function QuestBuilder() {
   // sai. O interruptor fica no useSmartBack, entao este dialogo cobre Voltar
   // do desktop, do mobile e o swipe.
   const [dialogoDescarteAberto, setDialogoDescarteAberto] = useState(false);
+  // Etapa 157: etapa atual do formulario e a mais avancada ja liberada. Em
+  // edicao todas ficam clicaveis no topo.
+  const [etapaAtual, setEtapaAtual] = useState(0);
+  const [maiorEtapaVisitada, setMaiorEtapaVisitada] = useState(0);
+  const [errosDaEtapa, setErrosDaEtapa] = useState<ErroDaEtapa[]>([]);
+
+  const irParaEtapa = (indice: number) => {
+    setEtapaAtual(indice);
+    setErrosDaEtapa([]);
+  };
+
+  const errosPorCampo = Object.fromEntries(errosDaEtapa.map((erro) => [erro.campo, erro.mensagem]));
+
+  // Avancar valida apenas os campos desta etapa: erro aparece no campo e o
+  // foco vai para o primeiro que falta.
+  const avancar = () => {
+    const erros = validarEtapa(etapaAtual, { title, description });
+    setErrosDaEtapa(erros);
+    if (erros.length > 0) {
+      focarCampoDoErro(erros[0].campo);
+      return;
+    }
+    const proxima = Math.min(ETAPAS.length - 1, etapaAtual + 1);
+    setMaiorEtapaVisitada((atual) => Math.max(atual, proxima));
+    setEtapaAtual(proxima);
+  };
   const { registrarInterceptador, continuarNavegacao, cancelarNavegacao, registrarSaidaPendente } = useNavigationGuardContext();
   // Sai sem passar pela guarda (ja respondida no dialogo) e prefere a tela de
   // origem, como o Voltar do cabecalho.
@@ -319,9 +384,6 @@ export default function QuestBuilder() {
               <Copy className="h-4 w-4" />Salvar e criar outra
             </Button>
           )}
-          <Button onClick={() => handleSave("active")} disabled={isSaving || saveSuccess} className="gap-2 bg-gradient-to-r from-primary to-accent hover:opacity-90">
-            {saveSuccess ? <CheckCircle className="h-4 w-4" /> : isSaving ? <Spinner className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />}Publicar Quest
-          </Button>
         </div>
       </div>
 
@@ -344,13 +406,128 @@ export default function QuestBuilder() {
         )}
         <div className={`grid gap-8 ${showPreview ? "lg:grid-cols-2" : "lg:grid-cols-1 max-w-3xl mx-auto"}`}>
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="space-y-8">
-            <BasicInfoSection icon={icon} setIcon={setIcon} title={title} setTitle={setTitle} description={description} setDescription={setDescription} difficulty={difficulty} setDifficulty={setDifficulty} xpReward={xpReward} setXpReward={setXpReward} coinReward={coinReward} setCoinReward={setCoinReward} />
-            <AdvancedSection hasDeadline={hasDeadline} setHasDeadline={setHasDeadline} deadlineDays={deadlineDays} setDeadlineDays={setDeadlineDays} hasMaxParticipants={hasMaxParticipants} setHasMaxParticipants={setHasMaxParticipants} maxParticipants={maxParticipants} setMaxParticipants={setMaxParticipants} tags={tags} tagInput={tagInput} setTagInput={setTagInput} addTag={addTag} removeTag={removeTag} handleKeyDown={handleKeyDown} />
-            <StepsSection steps={steps} onStepsChange={setSteps} totalXP={calculateTotalXP()} />
+            <nav aria-label="Progresso da quest" className="space-y-2">
+              <ol className="flex flex-wrap gap-2">
+                {ETAPAS.map((etapa, indice) => {
+                  const atual = indice === etapaAtual;
+                  const liberada = isEditing || indice <= maiorEtapaVisitada;
+                  return (
+                    <li key={etapa.id} className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        aria-current={atual ? "step" : undefined}
+                        aria-disabled={!liberada}
+                        title={liberada ? undefined : "Avance até esta etapa para liberá-la"}
+                        onClick={() => {
+                          // aria-disabled (em vez de disabled) mantém o botão focável
+                          // para leitores de tela explicarem por que ainda não abre.
+                          if (liberada) irParaEtapa(indice);
+                        }}
+                        className={cn(
+                          "flex min-h-[44px] items-center gap-2 rounded-lg border px-3 text-sm transition-colors",
+                          atual ? "border-primary bg-primary/10 text-foreground" : "border-border/60 text-muted-foreground",
+                          !liberada && "cursor-not-allowed opacity-60",
+                        )}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            "flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold",
+                            atual ? "bg-primary text-primary-foreground" : "bg-muted",
+                          )}
+                        >
+                          {indice + 1}
+                        </span>
+                        {etapa.rotulo}
+                      </button>
+                      {indice < ETAPAS.length - 1 && <ChevronRight className="h-4 w-4 text-muted-foreground" aria-hidden="true" />}
+                    </li>
+                  );
+                })}
+              </ol>
+              <Progress value={((etapaAtual + 1) / ETAPAS.length) * 100} aria-label="Progresso do formulário" />
+              <p className="sr-only" role="status" aria-label={`Passo ${etapaAtual + 1} de ${ETAPAS.length}`}>
+                Passo {etapaAtual + 1} de {ETAPAS.length}: {ETAPAS[etapaAtual].rotulo}
+              </p>
+            </nav>
+
+            {errosDaEtapa.length > 0 && (
+              <Alert variant="destructive">
+                <AlertTriangle className="h-4 w-4" aria-hidden="true" />
+                <AlertTitle>Faltam informações nesta etapa</AlertTitle>
+                <AlertDescription>Veja os campos destacados abaixo.</AlertDescription>
+              </Alert>
+            )}
+
+            {etapaAtual === 0 && (
+              <BasicInfoSection icon={icon} setIcon={setIcon} title={title} setTitle={setTitle} description={description} setDescription={setDescription} difficulty={difficulty} setDifficulty={setDifficulty} xpReward={xpReward} setXpReward={setXpReward} coinReward={coinReward} setCoinReward={setCoinReward} erros={errosPorCampo} />
+            )}
+            {etapaAtual === 1 && (
+              <AdvancedSection hasDeadline={hasDeadline} setHasDeadline={setHasDeadline} deadlineDays={deadlineDays} setDeadlineDays={setDeadlineDays} hasMaxParticipants={hasMaxParticipants} setHasMaxParticipants={setHasMaxParticipants} maxParticipants={maxParticipants} setMaxParticipants={setMaxParticipants} tags={tags} tagInput={tagInput} setTagInput={setTagInput} addTag={addTag} removeTag={removeTag} handleKeyDown={handleKeyDown} />
+            )}
+            {etapaAtual === 2 && (
+              <div className="space-y-8">
+                <StepsSection steps={steps} onStepsChange={setSteps} totalXP={calculateTotalXP()} />
+                <section aria-labelledby="resumo-publicacao" className="space-y-3 rounded-xl border border-border/50 bg-card p-6">
+                  <h2 id="resumo-publicacao" className="text-lg font-semibold text-foreground">Resumo da publicação</h2>
+                  <dl className="grid gap-3 text-sm sm:grid-cols-2">
+                    <div>
+                      <dt className="text-muted-foreground">Título</dt>
+                      <dd className="font-medium text-foreground">{title.trim() || "Sem título"}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-muted-foreground">Dificuldade</dt>
+                      <dd className="font-medium text-foreground">{difficulty}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-muted-foreground">Recompensa</dt>
+                      <dd className="font-medium text-foreground">{xpReward} XP · {coinReward} coins</dd>
+                    </div>
+                    <div>
+                      <dt className="text-muted-foreground">Prazo</dt>
+                      <dd className="font-medium text-foreground">{hasDeadline && deadlineDays ? `${deadlineDays} dias` : "Sem prazo"}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-muted-foreground">Vagas</dt>
+                      <dd className="font-medium text-foreground">{hasMaxParticipants && maxParticipants ? maxParticipants : "Sem limite"}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-muted-foreground">Passos</dt>
+                      <dd className="font-medium text-foreground">{steps.length || "Nenhum passo adicionado"}</dd>
+                    </div>
+                  </dl>
+                </section>
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/50 pt-4">
+              <Button
+                variant="ghost"
+                onClick={() => irParaEtapa(Math.max(0, etapaAtual - 1))}
+                disabled={etapaAtual === 0}
+              >
+                <ChevronLeft className="mr-1 h-4 w-4" aria-hidden="true" />
+                Voltar
+              </Button>
+              <div className="flex gap-2">
+                <Button variant="outline" onClick={() => setShowPreview(!showPreview)} className="md:hidden">
+                  {showPreview ? <EyeOff className="mr-1 h-4 w-4" /> : <Eye className="mr-1 h-4 w-4" />}
+                  {showPreview ? "Ocultar prévia" : "Ver prévia"}
+                </Button>
+                {etapaAtual < ETAPAS.length - 1 ? (
+                  <Button onClick={avancar}>Avançar</Button>
+                ) : (
+                  <Button onClick={() => void handleSave("active")} disabled={isSaving || saveSuccess} className="gap-2 bg-gradient-to-r from-primary to-accent hover:opacity-90">
+                    {saveSuccess ? <CheckCircle className="h-4 w-4" /> : isSaving ? <Spinner className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />}
+                    Publicar Quest
+                  </Button>
+                )}
+              </div>
+            </div>
           </motion.div>
           <AnimatePresence>
             {showPreview && (
-              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="lg:sticky lg:top-24 lg:self-start">
+              <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className={cn("lg:sticky lg:top-24 lg:self-start", etapaAtual < ETAPAS.length - 1 && "hidden lg:block")}>
                 <div className="mb-4 flex items-center gap-2"><Eye className="h-5 w-5 text-muted-foreground" /><h2 className="font-semibold text-foreground">Preview da quest</h2></div>
                 <QuestPreview title={title} description={description} icon={icon} difficulty={difficulty} xpReward={xpReward} coinReward={coinReward} deadlineDays={hasDeadline ? deadlineDays : null} maxParticipants={hasMaxParticipants ? maxParticipants : null} tags={tags} steps={steps} />
               </motion.div>
