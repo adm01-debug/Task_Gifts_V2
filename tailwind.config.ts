@@ -251,6 +251,10 @@ export default {
         // (rem), nunca em px fixo (etapa 145).
         "2xs": ["0.75rem", { lineHeight: "1rem" }],
         "3xs": ["0.6875rem", { lineHeight: "0.9375rem" }],
+        // Piso de legibilidade (etapa 109): nada abaixo de 12px no corpo da
+        // interface. O alias abaixo aponta para o piso — nao para 0,6875rem,
+        // que a etapa 145 ja havia superado.
+        "caption-xs": ["0.75rem", { lineHeight: "1rem" }],
       },
       transitionDuration: {
         '150': '150ms',
