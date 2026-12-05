@@ -28,6 +28,7 @@ import { format } from "date-fns";
 import { CreatePlanForm } from "./pdi/CreatePlanForm";
 import { PlanDetailView, PlanDetailInline, STATUS_COLORS, STATUS_LABELS } from "./pdi/PlanDetailView";
 import { EmptyState } from "@/components/ui/empty-state";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 export function DevelopmentPlanManager() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -35,6 +36,8 @@ export function DevelopmentPlanManager() {
   const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
   const [expandedPlans, setExpandedPlans] = useState<Set<string>>(new Set());
+  // Etapa 120: o confirm precisa viver fora do DropdownMenu (o menu desmonta ao fechar).
+  const [excluirPlano, setExcluirPlano] = useState<string | null>(null);
 
   const { data: plans, isLoading } = useDevelopmentPlans(undefined, statusFilter !== "all" ? statusFilter : undefined);
   const { data: profiles } = useProfiles();
@@ -150,7 +153,7 @@ export function DevelopmentPlanManager() {
                               <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label={`Ações do plano ${plan.title}`}><MoreVertical className="w-4 h-4" /></Button></DropdownMenuTrigger>
                               <DropdownMenuContent align="end">
                                 <DropdownMenuItem onClick={() => setSelectedPlan(plan.id)}><Eye className="w-4 h-4 mr-2" />Ver detalhes</DropdownMenuItem>
-                                <DropdownMenuItem className="text-destructive" onClick={() => deletePlan.mutate(plan.id)}><Trash2 className="w-4 h-4 mr-2" />Excluir</DropdownMenuItem>
+                                <DropdownMenuItem className="text-destructive" onSelect={(e) => { e.preventDefault(); setExcluirPlano(plan.id); }}><Trash2 className="w-4 h-4 mr-2" />Excluir</DropdownMenuItem>
                               </DropdownMenuContent>
                             </DropdownMenu>
                           </div>
@@ -171,6 +174,21 @@ export function DevelopmentPlanManager() {
           {selectedPlan && <PlanDetailView planId={selectedPlan} profiles={profiles || []} />}
         </DialogContent>
       </Dialog>
+      <ConfirmDialog
+        open={!!excluirPlano}
+        onOpenChange={(aberto) => { if (!aberto) setExcluirPlano(null); }}
+        variant="danger"
+        title="Excluir este plano de desenvolvimento?"
+        description="O plano, as acoes dele e o progresso registrado sao apagados. A pessoa perde o historico. Nao da para desfazer."
+        confirmText="Excluir plano"
+        cancelText="Manter"
+        loading={deletePlan.isPending}
+        onConfirm={() => {
+          if (!excluirPlano) return;
+          deletePlan.mutate(excluirPlano, { onSettled: () => setExcluirPlano(null) });
+        }}
+        onCancel={() => setExcluirPlano(null)}
+      />
     </div>
   );
 }

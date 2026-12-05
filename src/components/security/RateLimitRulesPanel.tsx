@@ -22,12 +22,15 @@ import {
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 
 export function RateLimitRulesPanel() {
   const queryClient = useQueryClient();
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [editingRule, setEditingRule] = useState<RateLimitRule | null>(null);
+  // Etapa 120: apagar a regra de limite deixa o endpoint exposto ate alguem recriar.
+  const [excluirRegra, setExcluirRegra] = useState<RateLimitRule | null>(null);
   const [formData, setFormData] = useState({
     name: "",
     endpoint_pattern: "",
@@ -255,7 +258,7 @@ export function RateLimitRulesPanel() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        onClick={() => deleteMutation.mutate(rule.id)}
+                        onClick={() => setExcluirRegra(rule)}
                         aria-label="Excluir regra"
                         disabled={deleteMutation.isPending}
                       >
@@ -269,6 +272,21 @@ export function RateLimitRulesPanel() {
           </Table>
         )}
       </CardContent>
+      <ConfirmDialog
+        open={!!excluirRegra}
+        onOpenChange={(aberto) => { if (!aberto) setExcluirRegra(null); }}
+        variant="danger"
+        title="Excluir esta regra de limite?"
+        description="Sem a regra, o acesso a esta rota deixa de ser limitado. Em vez de excluir, use o interruptor para suspender temporariamente. Esta ação não pode ser desfeita."
+        confirmText="Excluir regra"
+        cancelText="Manter"
+        loading={deleteMutation.isPending}
+        onConfirm={() => {
+          if (!excluirRegra) return;
+          deleteMutation.mutate(excluirRegra.id, { onSettled: () => setExcluirRegra(null) });
+        }}
+        onCancel={() => setExcluirRegra(null)}
+      />
     </Card>
   );
 }
