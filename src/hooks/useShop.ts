@@ -52,7 +52,8 @@ export function useUserPurchases() {
 
 type ResgateEmAndamento = { rewardId: string; quantity: number; precoUnitario: number; saldoAntes: number };
 
-export function usePurchaseReward() {
+export function usePurchaseReward(opcoes: { onVerResgates?: () => void } = {}) {
+  const { onVerResgates } = opcoes;
   const queryClient = useQueryClient();
   const { user } = useAuth();
 
@@ -74,7 +75,7 @@ export function usePurchaseReward() {
       }
       return { rewardId, quantity, precoUnitario, saldoAntes: perfil?.coins ?? 0 } satisfies ResgateEmAndamento;
     },
-    onSuccess: ({ purchase, alreadyProcessed }) => {
+    onSuccess: ({ purchase, alreadyProcessed }, _variaveis, contexto) => {
       queryClient.invalidateQueries({ queryKey: shopKeys.all });
       queryClient.invalidateQueries({ queryKey: ["profiles"] });
       // Repeticao da mesma operacao: a compra ja existia, nada foi cobrado de novo.
@@ -82,7 +83,23 @@ export function usePurchaseReward() {
         toast.info("Este resgate ja foi registrado. Nenhuma moeda a mais foi debitada.");
         return;
       }
-      toast.success(`🎉 Recompensa resgatada com sucesso! -${purchase.total_coins} moedas`);
+      // Etapa 115: o aviso diz o que mudou (item, saldo) e qual o proximo passo.
+      // Saldo = o que havia antes do resgate menos o valor cobrado no servidor.
+      const saldo = Math.max(
+        0,
+        (contexto?.saldoAntes ?? purchase.total_coins) - purchase.total_coins
+      ).toLocaleString("pt-BR");
+      const nomeItem = purchase.reward?.name ?? "Recompensa";
+      const proximoPasso =
+        purchase.status === "pending"
+          ? "Aguardando aprovação do gestor."
+          : "Separe o item na entrega.";
+      toast.success(`${nomeItem} resgatado`, {
+        description: `Saldo: ${saldo} moedas. ${proximoPasso}`,
+        duration: 8000,
+        // Ir para o histórico é papel da tela: o hook não depende de rota.
+        action: { label: "Ver meus resgates", onClick: () => onVerResgates?.() },
+      });
     },
     onError: (error: Error, _variaveis, contexto) => {
       // Devolve o saldo debitado na hora e diz que ele voltou, para a pessoa nao

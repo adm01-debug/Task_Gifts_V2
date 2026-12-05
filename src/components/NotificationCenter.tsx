@@ -39,10 +39,12 @@ import {
   useMarkAsRead, 
   useMarkAllAsRead, 
   useDeleteNotification,
-  useClearAllNotifications 
+  useClearAllNotifications,
+  useExclusaoAdiadaDeNotificacoes,
 } from "@/hooks/useNotifications";
 import { cn } from "@/lib/utils";
 import { resolveNotificationUrl } from "@/lib/notificationUrl";
+import { showUndoToast } from "@/components/UndoToast";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import type { Notification } from "@/services/notificationsService";
@@ -192,6 +194,7 @@ export const NotificationCenter = () => {
   const markAllAsRead = useMarkAllAsRead();
   const deleteNotification = useDeleteNotification();
   const clearAll = useClearAllNotifications();
+  const exclusaoAdiada = useExclusaoAdiadaDeNotificacoes();
 
   const handleMarkRead = useCallback((id: string) => {
     markAsRead.mutate(id);
@@ -205,9 +208,21 @@ export const NotificationCenter = () => {
     markAllAsRead.mutate();
   }, [markAllAsRead]);
 
+  // Etapa 114: as pequenas somem na hora com Desfazer (o banco so e tocado
+  // quando o aviso expira); as grandes continuam pedindo confirmacao.
   const handleClearAll = useCallback(() => {
-    clearAll.mutate();
-  }, [clearAll]);
+    if (notifications.length > 5) {
+      clearAll.mutate();
+      return;
+    }
+    const todas = notifications;
+    exclusaoAdiada.agendar(todas[0].user_id, todas, () => clearAll.mutateAsync());
+    showUndoToast({
+      message: `${todas.length} ${todas.length === 1 ? "notificação removida" : "notificações removidas"}`,
+      onUndo: () => exclusaoAdiada.desfazer(),
+      undoneMessage: "Notificações de volta",
+    });
+  }, [notifications, clearAll, exclusaoAdiada]);
 
   const handleNavigate = useCallback(
     (notification: Notification) => {
@@ -310,8 +325,8 @@ export const NotificationCenter = () => {
           ) : notifications.length === 0 ? (
             <EmptyState
               icon={Bell}
-              title="Sem notificações"
-              description="Novas atualizações aparecerão aqui"
+              title="Nada por aqui"
+              description="Você está em dia. Avisos novos aparecem neste painel."
               compact
             />
           ) : (
