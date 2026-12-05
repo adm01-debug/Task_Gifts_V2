@@ -41,9 +41,12 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
 
   const debouncedSearchQuery = useDebounce(searchQuery, 300);
   const navigate = useNavigate();
-  const { data: trails } = usePublishedTrails();
-  const { data: quests } = useQuests();
-  const { data: profiles } = useProfiles();
+  // Etapa 172: nada de 4 consultas ao montar. A busca so' carrega ao abrir.
+  const { data: trails, isLoading: carregandoTrilhas, isError: erroTrilhas, refetch: refazerTrilhas } =
+    usePublishedTrails({ enabled: open });
+  const { data: quests } = useQuests(undefined, { enabled: open });
+  const { data: profiles, isLoading: carregandoPerfis, isError: erroPerfis, refetch: refazerPerfis } =
+    useProfiles({ enabled: open });
   const { data: departments } = useDepartments();
 
   const hasActiveFilters = categoryFilter !== "all" || difficultyFilter !== "all" || selectedDepartments.length > 0;
@@ -134,6 +137,43 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
   const questSearchResults = useFuseSearch(preFilteredQuests, ['title', 'description'], debouncedSearchQuery, { ...SEARCH_PRESETS.content, limit: 8 });
   const userSearchResults = useFuseSearch(profiles || [], ['display_name', 'email'], debouncedSearchQuery, { ...SEARCH_PRESETS.loose, limit: 8 });
 
+  // Etapa 172: lista vazia por falha de rede nao pode parecer "nao encontrei".
+  const estadoDaBusca = useMemo(() => {
+    const termo = debouncedSearchQuery.trim();
+    if (termo.length > 0 && (erroTrilhas || erroPerfis)) {
+      return {
+        tipo: "erro" as const,
+        refazer: () => {
+          if (erroTrilhas) refazerTrilhas();
+          if (erroPerfis) refazerPerfis();
+        },
+      };
+    }
+    if (termo.length > 0 && (carregandoTrilhas || carregandoPerfis)) {
+      return { tipo: "carregando" as const, refazer: undefined };
+    }
+    if (
+      termo.length > 0 &&
+      trailSearchResults.length === 0 &&
+      questSearchResults.length === 0 &&
+      userSearchResults.length === 0
+    ) {
+      return { tipo: "vazio" as const, refazer: undefined };
+    }
+    return { tipo: "resultados" as const, refazer: undefined };
+  }, [
+    debouncedSearchQuery,
+    erroTrilhas,
+    erroPerfis,
+    carregandoTrilhas,
+    carregandoPerfis,
+    trailSearchResults.length,
+    questSearchResults.length,
+    userSearchResults.length,
+    refazerTrilhas,
+    refazerPerfis,
+  ]);
+
 
   const handleQuickAction = (action: typeof quickActions[0]) => {
     setRecentSearches(saveRecentSearch({ id: action.id, type: "action", label: action.label, icon: action.icon }, userId));
@@ -155,10 +195,11 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
           whileTap={{ scale: 0.98 }}
           onClick={() => setOpen(true)}
           aria-label="Abrir busca"
-          className="flex items-center gap-2 px-3 py-2 rounded-xl bg-muted/50 border border-border hover:bg-muted transition-colors min-w-[200px]"
+          className="flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl bg-muted/50 border border-border hover:bg-muted transition-colors size-11 sm:size-auto sm:min-w-[200px]"
         >
-          <Search className="w-4 h-4 text-muted-foreground" />
-          <span className="text-sm text-muted-foreground flex-1 text-left">Buscar...</span>
+          <Search className="w-4 h-4 text-muted-foreground shrink-0" />
+          {/* Etapa 172: no celular e' so' a lupa (44px, WCAG 2.5.8) na barra de cima. */}
+          <span className="hidden sm:inline text-sm text-muted-foreground flex-1 text-left">Buscar...</span>
           <kbd className="pointer-events-none hidden sm:inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-caption font-medium text-muted-foreground">
             <Command className="w-3 h-3" />K
           </kbd>
@@ -213,6 +254,8 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
           questSearchResults={questSearchResults}
           userSearchResults={userSearchResults}
           handleSelect={handleSelect}
+          estadoDaBusca={estadoDaBusca}
+          termoBuscado={debouncedSearchQuery.trim()}
         />
       </CommandDialog>
     </>
