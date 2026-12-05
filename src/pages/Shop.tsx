@@ -69,7 +69,6 @@ export default function Shop() {
   const { user } = useAuth();
   const { data: profile, isLoading: profileLoading } = useProfile(user?.id ?? "");
   const { data: rewards, isLoading, isError, refetch } = useShopRewards();
-  const purchaseMutation = usePurchaseReward();
   const { playEpicCelebrationSound, playLegendaryCelebrationSound } = useSoundEffects();
   // Item aberto vive em ?item=<id>: o link colado no Teams abre a recompensa
   // certa, e Voltar fecha o dialogo em vez de sair da loja.
@@ -128,6 +127,7 @@ export default function Shop() {
   // Aba na URL tambem: sem isto o Voltar de /loja cai sempre em "Loja", mesmo
   // para quem estava no "Histórico".
   const [aba, setAba] = useUrlState("aba", "shop", ABAS_LOJA);
+  const purchaseMutation = usePurchaseReward({ onVerResgates: () => setAba("history") });
   const [celebration, setCelebration] = useState<{ active: boolean; type: "epic" | "legendary" } | null>(null);
   const [purchasingRewardId, setPurchasingRewardId] = useState<string | null>(null);
   // Sem isto, fechar o dialogo (ESC, clique fora, Cancelar) no meio do envio parecia
