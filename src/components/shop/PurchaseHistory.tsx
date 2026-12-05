@@ -50,7 +50,7 @@ export function PurchaseHistory() {
 
   if (isError) {
     return (
-      <Card className="bg-[#0d0e14] border-white/5 shadow-2xl">
+      <Card className="bg-[#0d0e14] border-border shadow-2xl">
         <CardContent className="p-0">
           <ErrorState
             variant="error"
@@ -66,9 +66,9 @@ export function PurchaseHistory() {
 
   if (!purchases || purchases.length === 0) {
     return (
-       <Card className="bg-[#0d0e14] border-white/5 shadow-2xl">
+       <Card className="bg-[#0d0e14] border-border shadow-2xl">
          <CardContent className="py-20 text-center space-y-4">
-           <div className="w-20 h-20 rounded-3xl bg-white/5 flex items-center justify-center mx-auto ring-1 ring-white/10">
+           <div className="w-20 h-20 rounded-3xl bg-muted/60 flex items-center justify-center mx-auto ring-1 ring-border">
              <ShoppingBag className="w-10 h-10 text-muted-foreground" />
            </div>
            <EmptyState
@@ -85,10 +85,10 @@ export function PurchaseHistory() {
   return (
      <div className="space-y-6">
        <div className="relative">
-         <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+         <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
          <Input 
            placeholder="Pesquisar no histórico de resgates…"
-           className="h-14 pl-12 bg-zinc-900/50 border-white/5 rounded-2xl font-black text-caption tracking-widest uppercase focus:ring-primary/20 transition-all"
+           className="h-14 pl-12 bg-muted/50 border-border rounded-2xl font-black text-caption tracking-widest uppercase focus:ring-primary/20 transition-all"
            value={searchTerm}
            onChange={(e) => setSearchTerm(e.target.value)}
          />
@@ -108,32 +108,32 @@ export function PurchaseHistory() {
                  exit={{ opacity: 0, scale: 0.95 }}
                  transition={{ delay: index * 0.05 }}
                >
-                 <Card className="group relative overflow-hidden bg-[#0d0e14] border-white/5 hover:border-white/10 transition-all duration-300">
+                 <Card className="group relative overflow-hidden bg-[#0d0e14] border-border hover:border-border transition-all duration-300">
                    <div className="absolute inset-0 bg-gradient-to-r from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                    
                    <CardContent className="py-5 px-6">
                      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                        <div className="flex items-center gap-5">
                          <div className="relative">
-                           <div className="w-14 h-14 rounded-2xl bg-zinc-900 flex items-center justify-center text-2xl shadow-inner border border-white/5">
+                           <div className="w-14 h-14 rounded-2xl bg-muted flex items-center justify-center text-2xl shadow-inner border border-border">
                              {categoryConfig?.icon || "🎁"}
                            </div>
-                           <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-lg bg-black border border-white/10 flex items-center justify-center">
+                           <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-lg bg-black border border-border flex items-center justify-center">
                              <StatusIcon className={cn("w-3.5 h-3.5", statusDoPedido(purchase.status).color.split(' ')[1])} />
                            </div>
                          </div>
                          
                          <div className="space-y-1">
-                           <h4 className="font-black uppercase tracking-tight text-lg italic text-white leading-none">
+                           <h4 className="font-black uppercase tracking-tight text-lg italic text-foreground leading-none">
                              {purchase.reward?.name || "RECOMPENSA_NÃO_IDENTIFICADA"}
                            </h4>
                            <div className="flex items-center gap-3">
-                             <div className="flex items-center gap-1.5 text-caption font-black text-zinc-500 uppercase tracking-widest">
+                             <div className="flex items-center gap-1.5 text-caption font-black text-muted-foreground uppercase tracking-widest">
                                <Calendar className="w-3 h-3" />
                                {format(new Date(purchase.created_at), "dd MMM yyyy", { locale: ptBR })}
                              </div>
-                             <div className="w-1 h-1 rounded-full bg-zinc-800" />
-                             <div className="flex items-center gap-1.5 text-caption font-black text-zinc-500 uppercase tracking-widest">
+                             <div className="w-1 h-1 rounded-full bg-border" />
+                             <div className="flex items-center gap-1.5 text-caption font-black text-muted-foreground uppercase tracking-widest">
                                <Clock className="w-3 h-3" />
                                {format(new Date(purchase.created_at), "HH:mm", { locale: ptBR })}
                              </div>
@@ -141,9 +141,9 @@ export function PurchaseHistory() {
                          </div>
                        </div>
  
-                       <div className="flex items-center justify-between md:justify-end gap-6 border-t md:border-t-0 border-white/5 pt-4 md:pt-0">
+                       <div className="flex items-center justify-between md:justify-end gap-6 border-t md:border-t-0 border-border pt-4 md:pt-0">
                          <div className="space-y-1 text-right">
-                           <p className="text-caption font-black text-zinc-500 uppercase tracking-widest">INVESTIMENTO</p>
+                           <p className="text-caption font-black text-muted-foreground uppercase tracking-widest">INVESTIMENTO</p>
                            <div className="flex items-center gap-2 text-warning-strong">
                              <Coins className="w-4 h-4 fill-warning/20" />
                              <span className="text-xl font-black italic tracking-tighter">{formatNumber(purchase.total_coins)}</span>
