@@ -57,6 +57,12 @@ describe("estado de erro unico", () => {
 });
 
 describe("telas migradas para o estado unico", () => {
+  // O portao E2E do CI procura /404|não encontrada|not found/ no corpo da pagina.
+  it("o 404 diz 404 para quem chegou por um link antigo", () => {
+    const pagina = ler("src/pages/NotFound.tsx");
+    expect(pagina).toMatch(/title="Pagina nao encontrada \(404\)"/);
+  });
+
   it("os limites de erro e as negativas usam ErrorState", () => {
     for (const caminho of [
       "src/components/ErrorBoundary.tsx",

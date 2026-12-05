@@ -43,13 +43,13 @@ const NotFound = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-background p-4">
       <SEOHead
-        title="Pagina nao encontrada"
-        description="O endereco nao existe ou foi movido."
+        title="Pagina nao encontrada (404)"
+        description="Erro 404: o endereco nao existe ou foi movido."
         noindex
       />
       <ErrorState
         variant="not-found"
-        title="Pagina nao encontrada"
+        title="Pagina nao encontrada (404)"
         description="Este endereco nao existe ou foi movido. Se o link veio de uma mensagem antiga, a pagina pode ter ganhado outro nome."
         detail={caminhoPedido}
         homeTo="/"
