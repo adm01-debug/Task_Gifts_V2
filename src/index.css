@@ -79,12 +79,18 @@
     --card-foreground: 225 35% 8%;
     --popover: 0 0% 100%;
     --popover-foreground: 225 35% 8%;
-    --primary: 24 95% 37%;
+    /* 34%: branco por cima dá 5,88:1, como texto sobre o fundo claro/card
+       5,55:1 e o hover (bg-primary/90 sobre o card) 4,46:1. O laranja vivo
+       fica em --primary-vivid, só para decoração (gradiente, glow).
+       Sempre use a variante -foreground por cima: branco sobre laranja vivo
+       reprova (3,52:1), então texto solto não vai sobre --primary-vivid. */
+    --primary: 24 95% 34%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 215 90% 42%;
-    --secondary-foreground: 0 0% 100%;
+    /* Sempre com branco por cima: só a partir de 30% o branco passa 4,5:1. */
     --success: 150 70% 30%;
     --success-foreground: 0 0% 100%;
+    --secondary: 215 90% 42%;
+    --secondary-foreground: 0 0% 100%;
     --warning: 42 95% 48%;
     --warning-foreground: 30 100% 8%;
     --muted: 40 15% 90%;
@@ -97,11 +103,13 @@
     /* Controle (Input/Select/Textarea), não decoração: precisa 3:1 sobre
        background, card, popover e muted (etapa 92). --border segue suave. */
     --input: 225 18% 48%;
-    --ring: 24 95% 37%;
+    --ring: 24 95% 34%;
     --gold: 45 100% 45%;
     --gold-foreground: 45 100% 8%;
+    /* Laranja de marca vivo, para decoração (gradiente, glow). */
+    --primary-vivid: 24 95% 52%;
     --radius: 0.85rem;
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary-vivid)) 0%, hsl(var(--accent)) 100%);
     --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)) 0%, hsl(var(--accent)) 100%);
     --gradient-success: linear-gradient(135deg, hsl(var(--success)) 0%, hsl(var(--secondary)) 100%);
     --gradient-gold: linear-gradient(135deg, hsl(var(--gold)) 0%, hsl(var(--warning)) 100%);
@@ -123,9 +131,9 @@
     --card-foreground: 220 25% 95%;
     --popover: 228 28% 12%;
     --popover-foreground: 220 25% 95%;
-    /* Laranja profundo: branco por cima dá 5,15:1. Como texto sobre o fundo fica em
-       2,4:1 no escuro, por isso o texto de link usa --link. */
-    --primary: 24 95% 37%;
+    /* Mesmo laranja de ação do tema claro: branco por cima dá 5,88:1. Como
+       texto sobre o fundo escuro fica abaixo do minimo, texto de link usa --link. */
+    --primary: 24 95% 34%;
     --primary-foreground: 0 0% 100%;
     --secondary: 210 100% 45%;
     --secondary-foreground: 0 0% 100%;
@@ -145,9 +153,10 @@
     --border: 228 22% 18%;
     /* 48% passa 3:1 também sobre popover e muted, onde ficam os formulários */
     --input: 228 22% 48%;
-    --ring: 24 95% 37%;
+    --ring: 24 95% 34%;
     --gold: 45 100% 55%;
     --gold-foreground: 45 100% 8%;
+    --primary-vivid: 24 95% 52%;
     --shadow-xs: 0 1px 2px hsl(0 0% 0% / 0.3);
     --shadow-sm: 0 4px 6px -1px hsl(0 0% 0% / 0.4), inset 0 1px 0 hsl(0 0% 100% / 0.05);
     --shadow-md: 0 10px 15px -3px hsl(0 0% 0% / 0.5), inset 0 1px 0 hsl(0 0% 100% / 0.05);

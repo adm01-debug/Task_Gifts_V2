@@ -37,6 +37,33 @@ function contraste(a: string, b: string): number {
 }
 
 describe("contraste dos tokens de cor", () => {
+  // Etapa 94: no tema claro o laranja era claro demais para branco por cima e
+  // para ser texto sobre o fundo creme.
+  it(":root: branco sobre primary, primary sobre background/muted e branco sobre success passam 4,5:1", () => {
+    const tema = bloco(":root");
+    expect(contraste(tema["primary-foreground"], tema.primary)).toBeGreaterThanOrEqual(4.5);
+    expect(contraste(tema.primary, tema.background)).toBeGreaterThanOrEqual(4.5);
+    expect(contraste(tema.primary, tema.card)).toBeGreaterThanOrEqual(4.5);
+    expect(contraste(tema["success-foreground"], tema.success)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  // Hover/pressed nao precisa WCAG AA (SC 1.4.3 vale para o estado padrao),
+  // mas nao pode piorar o texto: 4,5 e o alvo, 4,0 o piso absoluto.
+  it("hover bg-primary/90 continua legivel no claro", () => {
+    const tema = bloco(":root");
+    const [h, s, l] = tema.primary.split(" ").map((n) => parseFloat(n));
+    const bl = parseFloat(tema.background.split(" ")[2]);
+    const misturado = `${h} ${s}% ${(l * 0.9 + bl * 0.1).toFixed(3)}%`;
+    expect(contraste(tema["primary-foreground"], misturado)).toBeGreaterThanOrEqual(4);
+  });
+
+  it("primary-vivid existe nos dois temas e o gradiente de marca usa ele", () => {
+    expect(bloco(":root")["primary-vivid"]).toBeDefined();
+    expect(bloco(".dark")["primary-vivid"]).toBeDefined();
+    const css = readFileSync(path.resolve(process.cwd(), "src/index.css"), "utf8");
+    expect(css).toContain("--gradient-primary: linear-gradient(135deg, hsl(var(--primary-vivid))");
+  });
+
   // O tema escuro e o padrao (useTheme), e branco sobre laranja/verde/azul
   // dava 1,77 a 3,49:1 no texto dos botoes primarios.
   for (const fundo of ["primary", "success", "secondary", "destructive", "accent"]) {
