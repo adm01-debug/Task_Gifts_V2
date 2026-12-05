@@ -69,6 +69,11 @@ export function OrganizationSettings() {
   const contrast = getContrastRatio(primary, "#ffffff");
   const wcagOk = contrast >= 4.5;
 
+  // Etapa 123: o campo inválido recebe a mensagem ao lado e o foco, em vez de só um toast.
+  const [erroCampo, setErroCampo] = useState<{ campo: "dominio" | "cor"; mensagem: string } | null>(null);
+  const dominioRef = useRef<HTMLInputElement | null>(null);
+  const corRef = useRef<HTMLDivElement | null>(null);
+
   const saveMutation = useMutation({
     mutationFn: async () => {
       if (!org || !user) throw new Error("Sem organização");
@@ -94,7 +99,21 @@ export function OrganizationSettings() {
       qc.invalidateQueries({ queryKey: ["organization"] });
     },
     onError: (err: unknown) => {
-      toast.error(err instanceof Error ? err.message : "Falha ao salvar");
+      const mensagem = err instanceof Error ? err.message : "Falha ao salvar";
+      if (/dom[ií]nio/i.test(mensagem)) {
+        setErroCampo({ campo: "dominio", mensagem });
+        window.setTimeout(() => dominioRef.current?.focus(), 0);
+      } else if (/contraste|cor/i.test(mensagem)) {
+        setErroCampo({ campo: "cor", mensagem });
+        window.setTimeout(() => corRef.current?.focus(), 0);
+      } else {
+        setErroCampo(null);
+      }
+      toast.error("Não salvamos a identidade.", {
+        description: `${mensagem} O que você preencheu foi mantido.`,
+        duration: Infinity,
+        closeButton: true,
+      });
     },
   });
 
@@ -161,11 +180,20 @@ export function OrganizationSettings() {
           <div className="space-y-2">
             <Label>Domínio customizado</Label>
             <Input
+              ref={dominioRef}
               value={customDomain}
-              onChange={(e) => setCustomDomain(e.target.value)}
+              onChange={(e) => { setCustomDomain(e.target.value); if (erroCampo?.campo === "dominio") setErroCampo(null); }}
               placeholder="ex.: portal.minhaempresa.com"
               maxLength={253}
+              aria-invalid={erroCampo?.campo === "dominio" ? true : undefined}
+              aria-describedby={erroCampo?.campo === "dominio" ? "dominio-erro" : undefined}
+              className={erroCampo?.campo === "dominio" ? "border-destructive" : undefined}
             />
+            {erroCampo?.campo === "dominio" && (
+              <p id="dominio-erro" role="alert" className="text-xs text-destructive">
+                {erroCampo.mensagem}
+              </p>
+            )}
             <p className="text-xs text-muted-foreground">
               Após configurar o CNAME apontando para a plataforma, o tema desta organização será aplicado automaticamente ao acessar por este domínio (mesmo antes do login).
             </p>
@@ -219,7 +247,18 @@ export function OrganizationSettings() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-4">
-            <ColorField label="Cor primária" value={primary} onChange={setPrimary} />
+            <div
+              ref={corRef}
+              tabIndex={-1}
+              aria-describedby={erroCampo?.campo === "cor" ? "cor-primaria-erro" : undefined}
+            >
+              <ColorField label="Cor primária" value={primary} onChange={setPrimary} />
+              {erroCampo?.campo === "cor" && (
+                <p id="cor-primaria-erro" role="alert" className="text-xs text-destructive mt-1">
+                  {erroCampo.mensagem}
+                </p>
+              )}
+            </div>
             <ColorField label="Cor secundária" value={secondary} onChange={setSecondary} />
             <ColorField label="Cor de destaque" value={accent} onChange={setAccent} />
           </div>
