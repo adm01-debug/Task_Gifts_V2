@@ -31,6 +31,23 @@ export function rotaSemelhante(caminho: string): { path: string; label: string }
  * Ate `limite` rotas parecidas, da mais para a menos parecida. O 404 mostra
  * duas ou tres opcoes: o link quebrado pode nao ter um unico destino obvio.
  */
+/**
+ * Endereco antigo que ainda tem casa fixa, sem depender de "parecido": links
+ * de e-mail, push e atalho salvo antes do rebatismo da rota. Mantém o 404
+ * raro para quem clica num link velho.
+ */
+export const ALIASES_ANTIGOS: Record<string, string> = {
+  "/loja-admin": "/loja/admin",
+  "/resgates": "/loja",
+};
+
+/** Caminho para onde um endereco antigo deve ir, se houver. */
+export function aliasAntigo(caminho: string): string | null {
+  const limpo = caminho.replace(/\/+$/, "").toLowerCase();
+  const destino = ALIASES_ANTIGOS[limpo];
+  return destino && destino !== limpo ? destino : null;
+}
+
 export function rotasSemelhantes(caminho: string, limite = 3): { path: string; label: string }[] {
   const alvo = limparCaminho(caminho);
   if (!alvo) return [];
