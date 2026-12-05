@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5705587c891225e9c6a5ecbc7e93ab4841a56150",
+  "sha": "0833d0d595d699ab95f1143f3f4cf75fc962d338",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 18:53 UTC",
-  "files_total": 1885,
-  "code_files": 1767,
-  "code_lines": 309471
+  "generated_at": "2026-12-05 19:38 UTC",
+  "files_total": 1886,
+  "code_files": 1768,
+  "code_lines": 309564
  },
  "version": "1.3.2",
- "facts_hash": "26e128bdcf737314",
+ "facts_hash": "85f45321b4004451",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 716,
+   ".tsx": 717,
    ".ts": 674,
    ".sql": 341,
    ".mjs": 27,
@@ -48927,7 +48927,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -56395,7 +56395,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 26093,
+   "lines": 26109,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56959,8 +56959,8 @@
   },
   {
    "module": "src/test",
-   "files": 301,
-   "lines": 37741,
+   "files": 302,
+   "lines": 37818,
    "tables": [
     "kudos",
     "profiles"
@@ -96931,6 +96931,18 @@
    {
     "file": "src/test/pontoNoServidor.test.ts",
     "name": "depois das 21h o registro da manhã continua sendo o de hoje"
+   },
+   {
+    "file": "src/test/pontoOffline163.test.tsx",
+    "name": "ponto avisa que está offline em vez de falhar em silêncio (etapa 163)"
+   },
+   {
+    "file": "src/test/pontoOffline163.test.tsx",
+    "name": "offline: botão do ponto fica travado, diz o motivo e não tenta gravar"
+   },
+   {
+    "file": "src/test/pontoOffline163.test.tsx",
+    "name": "com conexão o botão volta ao normal e grava"
    },
    {
     "file": "src/test/predictionAdmin.simulation.test.ts",
@@ -153178,7 +153190,7 @@
   },
   "src/pages/Attendance.tsx": {
    "path": "src/pages/Attendance.tsx",
-   "lines": 210,
+   "lines": 226,
    "exports": [
     "default Attendance"
    ],
@@ -167576,6 +167588,16 @@
     "depois das 21h o registro da manhã continua sendo o de hoje"
    ]
   },
+  "src/test/pontoOffline163.test.tsx": {
+   "path": "src/test/pontoOffline163.test.tsx",
+   "lines": 77,
+   "is_test": true,
+   "tests": [
+    "ponto avisa que está offline em vez de falhar em silêncio (etapa 163)",
+    "offline: botão do ponto fica travado, diz o motivo e não tenta gravar",
+    "com conexão o botão volta ao normal e grava"
+   ]
+  },
   "src/test/predictionAdmin.simulation.test.ts": {
    "path": "src/test/predictionAdmin.simulation.test.ts",
    "lines": 246,
@@ -175285,10 +175307,20 @@
   }
  },
  "git": {
-  "sha": "5705587c891225e9c6a5ecbc7e93ab4841a56150",
+  "sha": "0833d0d595d699ab95f1143f3f4cf75fc962d338",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "0833d0d",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(ponto): avisa que está offline em vez de falhar sem explicar (#460)",
+    "files": [
+     "src/pages/Attendance.tsx",
+     "src/test/pontoOffline163.test.tsx"
+    ]
+   },
    {
     "sha": "5705587",
     "date": "2026-12-05",
@@ -175681,22 +175713,6 @@
      "src/components/admin/SurveyCreator.tsx",
      "src/hooks/useUnsavedChanges.ts",
      "src/test/avisoDescartarRascunho.test.tsx"
-    ]
-   },
-   {
-    "sha": "b2c2627",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(painel): exclusoes destrutivas pedem confirmacao com impacto (#423)",
-    "files": [
-     "src/components/admin/DevelopmentPlanManager.tsx",
-     "src/components/admin/ENPSDashboard.tsx",
-     "src/components/admin/PositionsManager.tsx",
-     "src/components/admin/pdi/PlanDetailView.tsx",
-     "src/components/climate/ClimateSurveyQuestions.tsx",
-     "src/components/security/RateLimitRulesPanel.tsx",
-     "src/pages/Postmortems.tsx",
-     "src/test/acaoDestrutivaConfirma.test.tsx"
     ]
    }
   ],

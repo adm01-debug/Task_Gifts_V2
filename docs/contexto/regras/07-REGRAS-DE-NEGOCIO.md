@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5705587c89` · branch `main` · 2026-12-05 18:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0833d0d595` · branch `main` · 2026-12-05 19:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3779,7 +3779,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2985 testes em 328 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2988 testes em 329 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4083,7 +4083,7 @@ _nenhum item encontrado_
 | `src/test/mobilePageLayoutVolta.test.tsx` | 3 | MobilePageLayout - Voltar respeita a origem · volta para a tela anterior (Perfil), nao para o Dashboard · sem historico interno cai no backPath |
 | `src/test/modoOfflineExplicito.test.tsx` | 3 | modo offline explicito · desabilita o resgate e diz que e por falta de conexao · a faixa offline diz o que fica bloqueado, nao promete envio depois |
 | `src/test/movimentoReduzido.test.tsx` | 3 | movimento reduzido (etapa 54) · o toggle do app vira reducedMotion=\ · PageLoader nao pulsa em laco com reduzir movimento |
-| … +28 linhas — lista completa em `context.json` | | |
+| … +29 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

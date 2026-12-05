@@ -47,7 +47,7 @@
     "src/App.tsx",
     "src/components/Providers.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/components/AchievementSystem.tsx",
@@ -3018,10 +3018,11 @@
     "useSyncExternalStore"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/components/OfflineIndicator.tsx",
     "src/components/shop/RewardCard.tsx",
+    "src/pages/Attendance.tsx",
     "src/pages/Checkins.tsx",
     "src/pages/Shop.tsx"
    ],

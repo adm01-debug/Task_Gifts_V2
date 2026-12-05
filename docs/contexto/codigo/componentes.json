@@ -7838,13 +7838,14 @@
     "Attendance"
    ],
    "export_default": "Attendance",
-   "linhas": 210,
+   "linhas": 226,
    "dominio": "pages",
    "hooks_locais": [
     "useAttendanceSettings",
     "useCheckIn",
     "useCheckOut",
     "useIsMobile",
+    "useOnlineStatus",
     "useRecentAttendance",
     "useSEO",
     "useTodayAttendance",

@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (323)",
+   "co-localizado (*.test) (324)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(ponto): avisa que está offline em vez de falhar sem explicar (#460)",
    "fix: loja bloqueia o resgate sem conexão também no diálogo (#457)",
    "feat(admin): confirmar saida com calibracao e orcamento sem salvar (etapa 156) (#455)",
    "feat(wager): reenvio só das perguntas que falharam na importação em lote (#453)",
-   "feat(cadastros): salvar e criar outro e duplicar em recompensas, mercados e modulos (etapa 151) (#451)",
-   "feat(admin): seleção em lote coerente e relato de falhas parciais (#452)"
+   "feat(cadastros): salvar e criar outro e duplicar em recompensas, mercados e modulos (etapa 151) (#451)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

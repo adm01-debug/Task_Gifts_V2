@@ -4623,6 +4623,7 @@
    "src/components/ui/table.tsx",
    "src/hooks/use-mobile.tsx",
    "src/hooks/useAttendance.ts",
+   "src/hooks/useOnlineStatus.ts",
    "src/hooks/useSEO.ts"
   ],
   "src/pages/AuctionsAdmin.tsx": [
