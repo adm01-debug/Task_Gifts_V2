@@ -83,7 +83,7 @@ export function MicroQuestCard({ quest, onComplete, onStart }: MicroQuestCardPro
         relative overflow-hidden rounded-2xl border transition-all duration-500 group
         ${status === "completed" 
           ? "bg-success/10 border-success/40 shadow-glow-sm" 
-          : "bg-black/40 border-white/5 backdrop-blur-xl hover:border-primary/40 hover:bg-black/60 shadow-lg"}
+          : "bg-black/40 border-border backdrop-blur-xl hover:border-primary/40 hover:bg-black/60 shadow-lg"}
       `}
     >
       {/* Scanner effect for active/hover state */}
@@ -95,15 +95,15 @@ export function MicroQuestCard({ quest, onComplete, onStart }: MicroQuestCardPro
       <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${categoryColors[quest.category]} opacity-60`} />
       
       {/* HUD corner accents */}
-      <div className="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-white/10 group-hover:border-primary/40 transition-colors pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-white/10 group-hover:border-primary/40 transition-colors pointer-events-none" />
+      <div className="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-border group-hover:border-primary/40 transition-colors pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-border group-hover:border-primary/40 transition-colors pointer-events-none" />
 
       <div className="p-4 relative z-10">
         <div className="flex items-start gap-4">
           {/* Icon with futuristic container */}
           <div className={`
             p-3 rounded-xl relative overflow-hidden transition-transform duration-500 group-hover:scale-110
-            ${categoryBg[quest.category]} border border-white/5 shadow-inner
+            ${categoryBg[quest.category]} border border-border shadow-inner
           `}>
             {/* Pulsing glow background */}
             <div className={`absolute inset-0 opacity-20 bg-gradient-to-br ${categoryColors[quest.category]} animate-pulse`} />
@@ -115,7 +115,7 @@ export function MicroQuestCard({ quest, onComplete, onStart }: MicroQuestCardPro
           {/* Content */}
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1.5">
-              <h4 className="font-black text-sm text-white uppercase italic tracking-wider truncate group-hover:text-primary transition-colors">
+              <h4 className="font-black text-sm text-foreground uppercase italic tracking-wider truncate group-hover:text-primary transition-colors">
                 {quest.title}
               </h4>
               {status === "completed" && (
@@ -132,9 +132,9 @@ export function MicroQuestCard({ quest, onComplete, onStart }: MicroQuestCardPro
 
             {/* Meta info with Tactical HUD style */}
             <div className="flex items-center gap-3 mt-3">
-              <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-white/5 border border-white/10">
+              <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-muted/60 border border-border">
                 <Clock className="w-3 h-3 text-primary" />
-                <span className="text-caption font-black text-white/70 uppercase tracking-widest">{quest.duration}</span>
+                <span className="text-caption font-black text-muted-foreground uppercase tracking-widest">{quest.duration}</span>
               </div>
               <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-primary/10 border border-primary/20">
                 <Zap className="w-3 h-3 text-primary animate-pulse" />
@@ -160,7 +160,7 @@ export function MicroQuestCard({ quest, onComplete, onStart }: MicroQuestCardPro
             >
               <Button
                 size="sm"
-                className={`w-full bg-gradient-to-r ${categoryColors[quest.category]} text-white uppercase font-black text-caption italic tracking-[0.2em] shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all duration-300`}
+                className={`w-full bg-gradient-to-r ${categoryColors[quest.category]} text-on-media uppercase font-black text-caption italic tracking-[0.2em] shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all duration-300`}
                 onClick={handleStart}
               >
                 <Sparkles className="w-3 h-3 mr-2" />
@@ -182,7 +182,7 @@ export function MicroQuestCard({ quest, onComplete, onStart }: MicroQuestCardPro
                 aria-label={`Execução da missão ${quest.title}`}
                 value={progress}
                 showValue
-                className="h-2 bg-white/5 ring-1 ring-white/10"
+                className="h-2 bg-muted/60 ring-1 ring-border"
               />
               <Button
                 size="sm"
@@ -284,7 +284,7 @@ export function MicroQuestsList({
   return (
     <div className="space-y-4" data-tour="micro-quests">
       <div className="flex items-center justify-between px-1">
-        <h3 className="font-black text-xs text-white uppercase tracking-[0.2em] italic flex items-center gap-2">
+        <h3 className="font-black text-xs text-foreground uppercase tracking-[0.2em] italic flex items-center gap-2">
           <div className="w-6 h-6 rounded-lg bg-primary/20 flex items-center justify-center border border-primary/30">
             <Zap className="w-3 h-3 text-primary animate-pulse" />
           </div>

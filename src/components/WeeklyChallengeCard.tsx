@@ -109,7 +109,7 @@ export function WeeklyChallengeCard() {
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5 }}
     >
-      <Card variant="ultra" className="overflow-hidden relative border-white/10 bg-black/40 backdrop-blur-3xl shadow-2xl rounded-[2.5rem]">
+      <Card variant="ultra" className="overflow-hidden relative border-border bg-black/40 backdrop-blur-3xl shadow-2xl rounded-[2.5rem]">
         {/* Advanced Tactical Overlay */}
         <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center opacity-[0.03] pointer-events-none" />
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/5 pointer-events-none" />
@@ -121,7 +121,7 @@ export function WeeklyChallengeCard() {
           transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
         />
 
-        <CardHeader className="pb-4 relative z-10 bg-white/5 backdrop-blur-xl border-b border-white/5">
+        <CardHeader className="pb-4 relative z-10 bg-muted/60 backdrop-blur-xl border-b border-border">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center shadow-glow-sm border border-primary/20">
@@ -132,7 +132,7 @@ export function WeeklyChallengeCard() {
                 <p className="text-caption text-muted-foreground font-black opacity-70 uppercase tracking-tighter italic">SECTOR_DOMINATION_PROTOCOL</p>
               </div>
             </div>
-            <Badge variant="outline" className="h-8 px-4 rounded-xl border-white/10 bg-black/40 text-caption font-black uppercase tracking-widest text-white italic shadow-glow-sm">
+            <Badge variant="outline" className="h-8 px-4 rounded-xl border-border bg-background/60 text-caption font-black uppercase tracking-widest text-foreground italic shadow-glow-sm">
               <Clock className="h-3 w-3 mr-2 text-primary" />
               {daysLeft > 0 ? `${daysLeft}D ${hoursLeft}H REMAINING` : `${hoursLeft}H REMAINING`}
             </Badge>
@@ -148,8 +148,8 @@ export function WeeklyChallengeCard() {
               whileHover={{ scale: 1.05 }}
             >
               <div className="relative group">
-                <div className={`relative p-1 rounded-full transition-all duration-500 ${isWinning ? "bg-gradient-to-tr from-success/10 to-primary p-[2px] shadow-glow-success" : "bg-white/5"}`}>
-                  <Avatar className="h-20 w-20 border-4 border-black/40 ring-2 ring-white/5">
+                <div className={`relative p-1 rounded-full transition-all duration-500 ${isWinning ? "bg-gradient-to-tr from-success/10 to-primary p-[2px] shadow-glow-success" : "bg-muted/60"}`}>
+                  <Avatar className="h-20 w-20 border-4 border-background ring-2 ring-border">
                     <AvatarImage src={myProfile?.avatar_url || undefined} className="object-cover" />
                     <AvatarFallback className="bg-primary/20 text-primary font-black text-2xl italic">
                       {myProfile?.display_name?.charAt(0) || "?"}
@@ -163,8 +163,8 @@ export function WeeklyChallengeCard() {
                     animate={{ scale: [1, 1.2, 1], rotate: [0, 10, -10, 0] }}
                     transition={{ duration: 2, repeat: Infinity }}
                   >
-                    <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-warning/10 to-warning/10 flex items-center justify-center shadow-lg border border-white/20">
-                      <Trophy className="h-4 w-4 text-white fill-white" />
+                    <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-warning/10 to-warning/10 flex items-center justify-center shadow-lg border border-border">
+                      <Trophy className="h-4 w-4 text-warning-strong fill-warning" />
                     </div>
                   </motion.div>
                 )}
@@ -172,7 +172,7 @@ export function WeeklyChallengeCard() {
               
               <div className="text-center space-y-1">
                 <span className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground block">OPERATIVE_ID</span>
-                <h4 className="font-black text-xs text-white truncate max-w-[100px] italic">{myProfile?.display_name?.toUpperCase() || "YOU"}</h4>
+                <h4 className="font-black text-xs text-foreground truncate max-w-[100px] italic">{myProfile?.display_name?.toUpperCase() || "YOU"}</h4>
                 <div className="flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-primary/20 border border-primary/30">
                   <div className="w-1 h-1 rounded-full bg-primary animate-pulse" />
                   <span className="text-caption font-black text-primary italic">+{myXpGained} XP</span>
@@ -191,13 +191,13 @@ export function WeeklyChallengeCard() {
                   transition={{ duration: 2, repeat: Infinity }}
                   className="absolute inset-0 blur-2xl bg-warning/10 rounded-full"
                 />
-                <div className="relative w-14 h-14 rounded-full bg-black/60 border border-white/10 flex items-center justify-center overflow-hidden">
+                <div className="relative w-14 h-14 rounded-full bg-black/60 border border-border flex items-center justify-center overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-t from-warning/10 to-transparent" />
                   <Flame className="h-7 w-7 text-warning z-10" />
-                  <span className="absolute text-caption font-black text-white italic z-20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 tracking-tighter">VS</span>
+                  <span className="absolute text-caption font-black text-on-media italic z-20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 tracking-tighter">VS</span>
                 </div>
               </div>
-              <div className="h-12 w-[1px] bg-gradient-to-b from-white/10 to-transparent" />
+              <div className="h-12 w-[1px] bg-gradient-to-b from-border to-transparent" />
             </div>
 
             {/* Opponent Profile - Elite UI */}
@@ -206,8 +206,8 @@ export function WeeklyChallengeCard() {
               whileHover={{ scale: 1.05 }}
             >
               <div className="relative group">
-                <div className={`relative p-1 rounded-full transition-all duration-500 ${!isWinning && !isTie ? "bg-gradient-to-tr from-warning/10 to-accent p-[2px] shadow-glow-warning" : "bg-white/5"}`}>
-                  <Avatar className="h-20 w-20 border-4 border-black/40 ring-2 ring-white/5 grayscale-[0.3]">
+                <div className={`relative p-1 rounded-full transition-all duration-500 ${!isWinning && !isTie ? "bg-gradient-to-tr from-warning/10 to-accent p-[2px] shadow-glow-warning" : "bg-muted/60"}`}>
+                  <Avatar className="h-20 w-20 border-4 border-background ring-2 ring-border grayscale-[0.3]">
                     <AvatarImage src={opponentProfile?.avatar_url || undefined} className="object-cover" />
                     <AvatarFallback className="bg-accent/20 text-accent font-black text-2xl italic">
                       {opponentProfile?.display_name?.charAt(0) || "?"}
@@ -221,8 +221,8 @@ export function WeeklyChallengeCard() {
                     animate={{ scale: [1, 1.2, 1], rotate: [0, 10, -10, 0] }}
                     transition={{ duration: 2, repeat: Infinity }}
                   >
-                    <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-warning/10 to-warning/10 flex items-center justify-center shadow-lg border border-white/20">
-                      <Trophy className="h-4 w-4 text-white fill-white" />
+                    <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-warning/10 to-warning/10 flex items-center justify-center shadow-lg border border-border">
+                      <Trophy className="h-4 w-4 text-warning-strong fill-warning" />
                     </div>
                   </motion.div>
                 )}
@@ -230,7 +230,7 @@ export function WeeklyChallengeCard() {
 
               <div className="text-center space-y-1">
                 <span className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground block">TARGET_ID</span>
-                <h4 className="font-black text-xs text-white truncate max-w-[100px] italic">{opponentProfile?.display_name?.toUpperCase() || "ENEMY"}</h4>
+                <h4 className="font-black text-xs text-foreground truncate max-w-[100px] italic">{opponentProfile?.display_name?.toUpperCase() || "ENEMY"}</h4>
                 <div className="flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-accent/20 border border-accent/30">
                   <div className="w-1 h-1 rounded-full bg-accent animate-pulse" />
                   <span className="text-caption font-black text-accent italic">+{opponentXpGained} XP</span>
@@ -240,11 +240,11 @@ export function WeeklyChallengeCard() {
           </div>
 
           {/* Dynamic Progress Engine */}
-          <div className="space-y-4 bg-black/40 p-5 rounded-[2rem] border border-white/5">
+          <div className="space-y-4 bg-muted/50 p-5 rounded-[2rem] border border-border">
             <div className="flex justify-between items-end">
               <div className="space-y-1">
                 <span className="text-caption font-black text-muted-foreground tracking-widest uppercase">Combat dominance</span>
-                <div className="text-lg font-black text-white italic tracking-tighter">
+                <div className="text-lg font-black text-foreground italic tracking-tighter">
                   {isTie ? "PROTOCOL_STALEMATE" : isWinning ? "DOMINATION_ACTIVE" : "SECTOR_RECOVERY_REQUIRED"}
                 </div>
               </div>
@@ -255,7 +255,7 @@ export function WeeklyChallengeCard() {
               </div>
             </div>
 
-            <div className="relative h-6 bg-black/60 rounded-2xl overflow-hidden p-1 border border-white/5 ring-4 ring-black/20">
+            <div className="relative h-6 bg-muted rounded-2xl overflow-hidden p-1 border border-border ring-4 ring-border/40">
               <motion.div
                 className="absolute left-1 h-[calc(100%-8px)] bg-gradient-to-r from-primary via-primary/80 to-primary/60 rounded-xl shadow-glow-primary z-10"
                 initial={{ width: 0 }}
@@ -273,8 +273,8 @@ export function WeeklyChallengeCard() {
               />
               
               <div className="absolute inset-0 flex items-center justify-center z-20">
-                <div className="px-3 py-0.5 rounded-md bg-black/60 backdrop-blur-md border border-white/10">
-                  <span className="text-caption font-black text-white tracking-[0.3em] uppercase italic">SYNC_STATUS</span>
+                <div className="px-3 py-0.5 rounded-md bg-background/80 backdrop-blur-md border border-border">
+                  <span className="text-caption font-black text-foreground tracking-[0.3em] uppercase italic">SYNC_STATUS</span>
                 </div>
               </div>
             </div>
@@ -287,29 +287,29 @@ export function WeeklyChallengeCard() {
                 <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
                   <TrendingUp className="h-4 w-4 text-primary" />
                 </div>
-                <span className="text-caption font-black text-white italic">+{challenge.xp_reward} XP_CREDITS</span>
+                <span className="text-caption font-black text-foreground italic">+{challenge.xp_reward} XP_CREDITS</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-xl bg-warning/10 flex items-center justify-center border border-warning/40">
                   <span className="text-sm">🪙</span>
                 </div>
-                <span className="text-caption font-black text-white italic">+{challenge.coin_reward} TACTICAL_COINS</span>
+                <span className="text-caption font-black text-foreground italic">+{challenge.coin_reward} TACTICAL_COINS</span>
               </div>
             </div>
-            <div className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent mx-4 hidden sm:block" />
+            <div className="h-px flex-1 bg-gradient-to-r from-border to-transparent mx-4 hidden sm:block" />
             <span className="text-caption font-black text-muted-foreground tracking-tighter uppercase italic">PROJECTED_SPOILS_V4</span>
           </div>
         </CardContent>
         
         {/* Footer Status Line */}
-        <div className="px-6 py-3 bg-white/5 border-t border-white/5 flex items-center justify-between relative z-10">
+        <div className="px-6 py-3 bg-muted/60 border-t border-border flex items-center justify-between relative z-10">
           <div className="flex items-center gap-2">
             <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse shadow-glow-primary" />
             <span className="text-caption font-black uppercase tracking-widest text-muted-foreground italic">DUEL_ENGINE_ACTIVE_STABLE</span>
           </div>
           <div className="flex gap-1">
             {[1, 2, 3, 4, 5].map(i => (
-              <div key={i} className={`w-3 h-1 rounded-full ${i <= 3 ? "bg-primary/40" : "bg-white/5"}`} />
+              <div key={i} className={`w-3 h-1 rounded-full ${i <= 3 ? "bg-primary/40" : "bg-muted/60"}`} />
             ))}
           </div>
         </div>
