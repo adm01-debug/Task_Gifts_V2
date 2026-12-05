@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
- import { Flame, Zap, Trophy, Target, Users, BarChart3, Gift, Settings, Home, Medal, ClipboardList, PlusCircle, Shield, Activity, BookOpen, Clock, LineChart, ShoppingBag, MessageSquare, TrendingUp, Swords, Heart, Gamepad2, HelpCircle, Bot, Search, LogOut, Gauge } from "lucide-react";
+ import { Flame, Zap, Trophy, Target, Users, BarChart3, Gift, Settings, Home, Medal, ClipboardList, PlusCircle, Shield, Activity, BookOpen, Clock, LineChart, ShoppingBag, MessageSquare, TrendingUp, Swords, Heart, Gamepad2, HelpCircle, Bot, Search, LogOut, Gauge, Accessibility } from "lucide-react";
 import { useState, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -100,6 +100,11 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
 
    const handleSettingsClick = useCallback(() => {
      navigate("/profile");
+     onClose();
+   }, [navigate, onClose]);
+
+   const handleAccessibilityClick = useCallback(() => {
+     navigate("/profile#acessibilidade");
      onClose();
    }, [navigate, onClose]);
  
@@ -294,6 +299,14 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
              >
                <Settings className="w-5 h-5 text-muted-foreground" />
                <span className="font-medium">Ajustes</span>
+             </motion.button>
+             <motion.button
+               whileTap={{ scale: 0.98 }}
+               onClick={handleAccessibilityClick}
+               className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-muted transition-colors border border-transparent hover:border-border"
+             >
+               <Accessibility className="w-5 h-5 text-muted-foreground" />
+               <span className="font-medium">Acessibilidade</span>
              </motion.button>
              <motion.button
                whileTap={{ scale: 0.98 }}
