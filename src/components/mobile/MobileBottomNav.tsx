@@ -1,6 +1,6 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { Home, Target, Trophy, User, BookOpen, MoreHorizontal, Gamepad2, BarChart3, MessageSquare, Sparkles, Settings, Bell, HelpCircle } from "lucide-react";
+import { Home, Target, Trophy, User, BookOpen, MoreHorizontal, Gamepad2, BarChart3, MessageSquare, Sparkles, Settings, Bell, HelpCircle, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { prefetchRoute } from "@/lib/routeChunks";
@@ -61,8 +61,12 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
     haptic.buttonPress();
     setShowMore(false);
     // O foco estava dentro do sheet: sem devolve-lo ao gatilho, o leitor de
-    // tela e o teclado externo voltam para o inicio da pagina.
-    requestAnimationFrame(() => btnMaisRef.current?.focus());
+    // tela e o teclado externo voltam para o inicio da pagina. O rAF+timeout
+    // cobre o unmount do no focado pela animacao de saida.
+    requestAnimationFrame(() => {
+      btnMaisRef.current?.focus();
+      setTimeout(() => btnMaisRef.current?.focus(), 0);
+    });
   }, [haptic]);
 
   const handleNavClick = useCallback((path: string) => {
@@ -131,9 +135,9 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
                   fecharGaveta();
                 }
               }}
+              id="menu-rapido"
               role="dialog"
               aria-modal="true"
-              aria-label="Menu rápido"
               aria-labelledby="menu-rapido-titulo"
               onKeyDown={(e) => {
                 if (e.key === "Escape") {
@@ -160,18 +164,29 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
                   primeiro.focus();
                 }
               }}
-              className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-[28px] shadow-2xl touch-none"
+              className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-[28px] shadow-2xl"
               style={{ paddingBottom: "max(env(safe-area-inset-bottom), 20px)" }}
             >
               {/* Drag handle with animation */}
-               <div className="flex justify-center pt-3 pb-2 cursor-grab active:cursor-grabbing">
+               <div className="flex justify-center pt-3 pb-2">
                  <div className="w-12 h-1.5 bg-muted-foreground/20 rounded-full" />
                </div>
 
               {/* Title */}
-              <div className="px-5 pb-4">
-                <h3 id="menu-rapido-titulo" className="text-base font-semibold text-foreground">Menu rápido</h3>
-                <p className="text-xs text-muted-foreground mt-0.5">Acesse suas funcionalidades favoritas</p>
+              <div className="px-5 pb-4 flex items-start justify-between gap-3">
+                <div>
+                  <h3 id="menu-rapido-titulo" className="text-base font-semibold text-foreground">Menu rápido</h3>
+                  <p className="text-xs text-muted-foreground mt-0.5">Acesse suas funcionalidades favoritas</p>
+                </div>
+                {/* Alternativa visivel ao gesto de arrastar (etapa 129). */}
+                <button
+                  type="button"
+                  onClick={fecharGaveta}
+                  aria-label="Fechar menu rápido"
+                  className="p-2 -mr-1 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                >
+                  <X className="w-5 h-5" />
+                </button>
               </div>
               
               {/* Quick access grid */}
@@ -315,6 +330,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
               aria-label="Mais opções"
               aria-expanded={showMore}
               aria-haspopup="dialog"
+              aria-controls="menu-rapido"
             >
               {isMoreActive && (
                 <motion.div
