@@ -4763,7 +4763,7 @@
     "Providers"
    ],
    "export_default": null,
-   "linhas": 88,
+   "linhas": 120,
    "dominio": "components",
    "hooks_locais": [
     "useI18n"

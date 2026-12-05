@@ -560,7 +560,8 @@
    "src/contexts/SoundSettingsContext.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useI18n.ts",
-   "src/hooks/useTheme.tsx"
+   "src/hooks/useTheme.tsx",
+   "src/lib/syncEntreAbas.ts"
   ],
   "src/components/PulseSurveyWidget.tsx": [
    "src/components/ui/badge.tsx",

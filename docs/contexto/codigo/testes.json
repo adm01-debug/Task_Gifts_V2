@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 354,
+ "total": 355,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 345
+  "unit": 346
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 333
+   "arquivos": 334
   },
   {
    "padrao": "outro",
@@ -2562,6 +2562,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/test/syncEntreAbas167.test.tsx",
+   "tipo": "unit",
+   "linhas": 97,
+   "testa": [
+    "src/lib/syncEntreAbas.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/test/telemetry.test.tsx",
    "tipo": "unit",
    "linhas": 595,
@@ -3516,6 +3525,7 @@
   "src/lib/sequenceProcedureStats.ts": 2,
   "src/lib/sequenceProcedureStatsExport.ts": 1,
   "src/lib/slaTargets.ts": 1,
+  "src/lib/syncEntreAbas.ts": 1,
   "src/lib/tournamentBracket.ts": 1,
   "src/lib/tradingCards.ts": 2,
   "src/lib/validations.ts": 1,

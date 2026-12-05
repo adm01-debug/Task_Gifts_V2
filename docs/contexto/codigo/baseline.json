@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4157b0ad8a650cd6284d76732e96850b3b11b94e",
+  "commit": "de77e2e0dd916529a1147640e36b62e0557f56ee",
   "branch": "main",
-  "data_commit": "2026-12-05T18:36:52-03:00",
+  "data_commit": "2026-12-05T18:57:54-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "de77e2e",
+    "data": "2026-12-05",
+    "assunto": "feat: sincronizar saldo e estoque entre abas (etapa 167) (#462)"
+   },
    {
     "sha": "4157b0a",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "bb06708",
     "data": "2026-12-05",
     "assunto": "fix: barras de progresso nomeadas com valor em texto (#439)"
-   },
-   {
-    "sha": "e735612",
-    "data": "2026-12-05",
-    "assunto": "feat: gesto de voltar e atalhos respeitam contexto e podem ser desligados (#440)"
    }
   ],
-  "arquivos_mudados_7d": 971,
+  "arquivos_mudados_7d": 974,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1884,
-  "arquivos_codigo": 1430,
-  "linhas_codigo": 263683,
+  "arquivos_total": 1886,
+  "arquivos_codigo": 1432,
+  "linhas_codigo": 263908,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 354,
+  "testes": 355,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 486,
-   "linhas": 85311
+   "linhas": 85343
   },
   "src/constants": {
    "arquivos": 1,
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 138,
-   "linhas": 15868
+   "linhas": 15885
   },
   "src/i18n": {
    "arquivos": 1,
@@ -419,8 +419,8 @@
    "linhas": 13141
   },
   "src/lib": {
-   "arquivos": 128,
-   "linhas": 23843
+   "arquivos": 129,
+   "linhas": 23922
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 311,
-   "linhas": 38590
+   "arquivos": 312,
+   "linhas": 38687
   },
   "src/tests": {
    "arquivos": 21,

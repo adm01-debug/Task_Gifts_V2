@@ -3335,7 +3335,7 @@
     "useProfilesPublic",
     "useUpdateProfile"
    ],
-   "linhas": 138,
+   "linhas": 144,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4084,7 +4084,7 @@
     "useUpdateReward",
     "useUserPurchases"
    ],
-   "linhas": 259,
+   "linhas": 270,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

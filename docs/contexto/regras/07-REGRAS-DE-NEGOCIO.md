@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4157b0ad8a` · branch `main` · 2026-12-05 21:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `de77e2e0dd` · branch `main` · 2026-12-05 21:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1179,6 +1179,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `trail_enrollment` | compara, escreve | `src/lib/warAutoHooks.ts` |
 | `type` | `trophy` | compara | `src/components/effects/MiniConfetti.tsx` |
 | `type` | `tween` | escreve | `src/components/mobile/PullToRefresh.tsx`<br>`src/components/mobile/SwipeablePage.tsx` |
+| `type` | `updated` | compara | `src/components/Providers.tsx` |
 | `type` | `urgent` | compara, escreve | `src/components/copilot/CopilotAlertCard.tsx`<br>`src/components/copilot/CopilotAlertSection.tsx`<br>`src/components/manager/AICopilotDashboard.tsx` |
 | `type` | `user` | compara | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx` |
 | `type` | `victory` | escreve | `src/hooks/useWeeklyChallenge.ts` |
@@ -3056,6 +3057,7 @@ _nenhum item encontrado_
 | `SOP_HINT_MAX` | `240` | `src/lib/sequenceProcedureAuthoring.ts` |
 | `MAX_SLA_MINUTES` | `43` | `src/lib/slaTargets.ts` |
 | `MIN_SLA_MINUTES` | `1` | `src/lib/slaTargets.ts` |
+| `CANAL_SYNC_ABAS` | `"tg-sync"` | `src/lib/syncEntreAbas.ts` |
 | `MIN_BRACKET_PARTICIPANTS` | `2` | `src/lib/tournamentBracket.ts` |
 | `MAX_BRACKET_PARTICIPANTS` | `256` | `src/lib/tournamentBracket.ts` |
 | `PACK_SIZE` | `5` | `src/lib/tradingCards.ts` |
@@ -3714,7 +3716,7 @@ _nenhum item encontrado_
 | Erro ao reabrir pesquisa | `src/hooks/usePulseSurveys.ts` |
 | Erro ao solicitar permissão de notificações | `src/hooks/usePushNotifications.ts` |
 | Notificações foram bloqueadas. Habilite nas configurações do navegador. | `src/hooks/usePushNotifications.ts` |
-| … +250 linhas — lista completa em `context.json` | |
+| … +249 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3785,7 +3787,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (3034 testes em 338 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3039 testes em 339 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4006,6 +4008,7 @@ _nenhum item encontrado_
 | `src/test/sinoMobileNotificacoes.test.tsx` | 5 | Sino do celular (etapa 147) · abre a lista de notificacoes em vez de ir para o perfil · sem nao lidas nao mostra bolinha nem conta no nome · bolinha so existe com nao lidas e corta em 9+ … |
 | `src/test/somRespeitaPerfil.test.tsx` | 5 | sons do app respeitam a configuração do perfil (etapa 74) · com sons desligados no perfil, nenhum áudio é criado · com volume zerado, também não toca · com sons ligados, toca normalmente … |
 | `src/test/suspensePorRota.test.ts` | 5 | Suspense por rota em src/App.tsx · há o Suspense da raiz e o de cada rota (etapa 60) · as rotas estão dentro do Suspense da raiz · nenhum componente da cromia global está dentro do Suspense … |
+| `src/test/syncEntreAbas167.test.tsx` | 5 | etapa 167 — sincronizar saldo e estoque entre abas · invalida o perfil da outra aba quando uma aba publica a mudanca · nao invalida notificacoes nem kudos (ja sao cross-aba por Realtime) · usa o mesmo nome de canal nos dois lados … |
 | `src/test/tituloAbaRota.test.tsx` | 5 | titulo da aba por rota · TODA rota do App.tsx abre com titulo proprio terminando na marca · aplica o titulo ao navegar e troca quando a rota muda · usa o nome real registrado pela pagina de detalhe … |
 | `src/test/tituloMobileUnico.test.tsx` | 5 | Titulo da pagina no celular (etapa 98) · o nome da tela aparece uma unica vez de forma visivel · o header da pagina nao e sticky e nao mostra icone no celular · mostra a secao de cima como contexto no cabecalho … |
 | `src/test/tituloUnico.test.tsx` | 5 | titulo unico por pagina · paginas dentro do PageShell nao renderizam h1 proprio · o PageShell e o dono do h1 e aceita subtitle e icon · as telas do aceite nao repetem o titulo no corpo … |
@@ -4088,8 +4091,7 @@ _nenhum item encontrado_
 | `src/test/buscaGlobalDestino.test.tsx` | 3 | busca global leva ao resultado certo · usuario encontrado abre o perfil DELE, nao o de quem busca · quest abre o painel com a quest escolhida |
 | `src/test/buscaGlobalQuestDestacada.test.tsx` | 3 | QuestsList com ?quest= vindo da busca global · destaca a quest escolhida mesmo quando o filtro de status a esconderia · rola a quest destacada para a area visivel |
 | `src/test/confirmacaoNomeadaAcoes.test.tsx` | 3 | ações destrutivas usam o diálogo nomeado, não o popup do navegador · nenhum arquivo de src chama confirm() nativo · as telas de exclusão montam o ConfirmDialog |
-| `src/test/coresDeJogoSeguemTema.test.ts` | 3 | cores de jogo seguem o tema (etapa 108) · sem cor fixa de tema escuro em %s · existe o token de texto sobre midia nos dois temas |
-| … +38 linhas — lista completa em `context.json` | | |
+| … +39 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4387,6 +4389,7 @@ _nenhum item encontrado_
 | - Garantir invariantes de negócio (MTTA <= MTTR, limites máximos sãos). | `src/lib/slaTargets.ts` |
 | * Limite superior defensivo: 30 dias em minutos. */ | `src/lib/slaTargets.ts` |
 | * Limite inferior: 1 minuto (o CHECK do banco exige > 0 segundos). */ | `src/lib/slaTargets.ts` |
+| nao pode quebrar um resgate que ja deu certo. | `src/lib/syncEntreAbas.ts` |
 | * Partida com apenas um lado: avanço automático (bye). */ | `src/lib/tournamentBracket.ts` |
 | * Menor potência de 2 >= n (mínimo 2). */ | `src/lib/tournamentBracket.ts` |
 | `wins` conta apenas vitórias efetivas (byes não pagam), evitando inflação | `src/lib/tournamentBracket.ts` |
@@ -4446,5 +4449,4 @@ _nenhum item encontrado_
 | O banco já aplica o mínimo de respondentes por período. | `src/services/engagementDiagnosticsService.ts` |
 | (policy "Admins can view all responses"), mas o resumo dele não pode desfazer | `src/services/feedbackService.ts` |
 | `feedback_requests.relationship`), então a regra vive aqui e é aplicada pelo formulário | `src/services/feedbackService.ts` |
-| de pedido — antes era possível gravar uma avaliação de gestor num ciclo "Apenas Pares". | `src/services/feedbackService.ts` |
-| … +85 linhas — lista completa em `context.json` | |
+| … +86 linhas — lista completa em `context.json` | |
