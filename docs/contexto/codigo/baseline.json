@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0833d0d595d699ab95f1143f3f4cf75fc962d338",
+  "commit": "0e4986616d5146a62550161875ffef2826502c9a",
   "branch": "main",
-  "data_commit": "2026-12-05T16:33:36-03:00",
+  "data_commit": "2026-12-05T16:34:05-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "0e49866",
+    "data": "2026-12-05",
+    "assunto": "feat(security): identidade confirmada antes de desativar o 2FA e janela de 5 min (#459)"
+   },
+   {
+    "sha": "c1f992f",
+    "data": "2026-12-05",
+    "assunto": "fix: uma unica regiao principal por tela nas paginas de gestor (#436)"
+   },
+   {
+    "sha": "6aa8460",
+    "data": "2026-12-05",
+    "assunto": "feat: tirar do px os ultimos textos e a barra inferior (etapa 145) (#446)"
+   },
+   {
+    "sha": "4d0e959",
+    "data": "2026-12-05",
+    "assunto": "feat: divide o QuestBuilder em 3 etapas com validacao por passo (etapa 157) (#456)"
+   },
    {
     "sha": "0833d0d",
     "data": "2026-12-05",
@@ -111,29 +131,9 @@
     "sha": "f8cbaa8",
     "data": "2026-12-05",
     "assunto": "fix: rolagem e transicao de rota respeitam menos movimento do sistema (#434)"
-   },
-   {
-    "sha": "0eed747",
-    "data": "2026-12-05",
-    "assunto": "fix: tour de onboarding vira dialogo com foco no card e nao engole o Enter da pagina (#433)"
-   },
-   {
-    "sha": "1756e11",
-    "data": "2026-12-05",
-    "assunto": "fix: Ctrl+K abre so o painel de comandos e a busca volta ao cabecalho no celular (#432)"
-   },
-   {
-    "sha": "fa3bd46",
-    "data": "2026-12-05",
-    "assunto": "fix: menu Mais do celular prende o foco, anuncia o titulo e devolve o foco ao fechar (#431)"
-   },
-   {
-    "sha": "9021f0a",
-    "data": "2026-12-05",
-    "assunto": "fix: skip links pulam para alvos que existem (etapa 127) (#430)"
    }
   ],
-  "arquivos_mudados_7d": 970,
+  "arquivos_mudados_7d": 976,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,19 +141,19 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 159
+    "mudancas": 160
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 62
+    "mudancas": 63
+   },
+   {
+    "pasta": "src/components/navigation",
+    "mudancas": 58
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 58
-   },
-   {
-    "pasta": "src/components/navigation",
-    "mudancas": 57
    },
    {
     "pasta": "src/components/manager",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 49
+    "mudancas": 50
    },
    {
     "pasta": "src/components/engagement",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/prediction",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "pasta": "src/components/campaigns",
@@ -192,8 +192,8 @@
     "mudancas": 31
    },
    {
-    "pasta": "src/components/shop-admin",
-    "mudancas": 29
+    "pasta": "src/components/sidebar",
+    "mudancas": 30
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -211,11 +211,11 @@
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "src/pages/Profile.tsx",
@@ -226,15 +226,15 @@
     "mudancas": 15
    },
    {
-    "arquivo": "docs/agentes/banco.md",
-    "mudancas": 14
-   },
-   {
     "arquivo": "src/components/MobileDrawer.tsx",
     "mudancas": 14
    },
    {
     "arquivo": "src/pages/QuestBuilder.tsx",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "src/pages/Checkins.tsx",
     "mudancas": 13
    },
    {
@@ -242,7 +242,7 @@
     "mudancas": 13
    },
    {
-    "arquivo": "docs/agentes/mapa-repo.md",
+    "arquivo": "docs/agentes/banco.md",
     "mudancas": 12
    },
    {
@@ -250,15 +250,19 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/pages/Checkins.tsx",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/pages/Auth.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "scripts/db-audit/README.md",
+    "arquivo": "src/pages/Index.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/pages/WebhookSubscriptionDetail.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "docs/agentes/mapa-repo.md",
     "mudancas": 10
    },
    {
@@ -282,19 +286,15 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/Index.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/pages/WebhookSubscriptionDetail.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "scripts/supabase_snapshot/snapshot.py",
     "mudancas": 9
    },
    {
     "arquivo": "src/components/PeerRecognition.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/ui/button.tsx",
     "mudancas": 9
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1875,
-  "arquivos_codigo": 1421,
-  "linhas_codigo": 262370,
+  "arquivos_total": 1881,
+  "arquivos_codigo": 1427,
+  "linhas_codigo": 263339,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 345,
+  "testes": 351,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 486,
-   "linhas": 85054
+   "linhas": 85311
   },
   "src/constants": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 26109
+   "linhas": 26287
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 302,
-   "linhas": 37818
+   "arquivos": 308,
+   "linhas": 38348
   },
   "src/tests": {
    "arquivos": 21,
@@ -460,7 +460,7 @@
   },
   "tailwind.config.ts": {
    "arquivos": 1,
-   "linhas": 266
+   "linhas": 270
   },
   "tests/auth-flow.spec.ts": {
    "arquivos": 1,
@@ -577,8 +577,8 @@
    "linhas": 565
   },
   {
-   "arquivo": "src/components/admin/SurveyCreator.tsx",
-   "linhas": 546
+   "arquivo": "src/pages/QuestBuilder.tsx",
+   "linhas": 558
   }
  ],
  "qualidade": {
@@ -587,7 +587,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 2,
-  "arquivos_acima_500_linhas": 31
+  "arquivos_acima_500_linhas": 32
  },
  "todos": [
   {

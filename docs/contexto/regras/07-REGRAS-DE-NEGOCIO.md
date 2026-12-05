@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0833d0d595` · branch `main` · 2026-12-05 19:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0e4986616d` · branch `main` · 2026-12-05 19:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2417,6 +2417,10 @@ _nenhum item encontrado_
   ```
   qc.invalidateQueries({ queryKey: ["postmortem_actions", postmortemId] }); qc.invalidateQueries({ queryKey: ["postmortem_actions_pending_counts"] });
   ```
+- **validarEtapa(indice: number, dados: { title: string; description: string })** — `src/pages/QuestBuilder.tsx`
+  ```
+  const erros: ErroDaEtapa[] = []; if (indice === 0) { if (!dados.title.trim()) erros.push({ campo: "title", mensagem: "Informe um título para a quest." }); if (!dados.description.trim()) erros.push({ campo: "description", mensagem: "Descreva o objetivo da quest." }); } return erros;
+  ```
 - **calculateTotalXP()** — `src/pages/QuestBuilder.tsx`
   ```
   xpReward + steps.reduce((acc, step) => acc + step.xpReward, 0);
@@ -2882,6 +2886,7 @@ _nenhum item encontrado_
 | `ESPERA_MS` | `100` | `src/components/navigation/TopLoadingBar.tsx` |
 | `TICK_MS` | `30` | `src/components/prediction/GoalBetCountdownBadge.tsx` |
 | `MAX_RECENT_SEARCHES` | `5` | `src/components/search/searchUtils.ts` |
+| `JANELA_REAUTH_MS` | `5` | `src/components/security/ReauthProvider.tsx` |
 | `ACCEPT` | `".pdf,.txt,.md"` | `src/components/trails/AICourseBuilderDialog.tsx` |
 | `MAX_SIZE` | `10` | `src/components/trails/AICourseBuilderDialog.tsx` |
 | `SIDEBAR_COOKIE_MAX_AGE` | `60` | `src/components/ui/sidebar.tsx` |
@@ -3177,6 +3182,7 @@ _nenhum item encontrado_
 | `const timer = setTimeout(() => setTimeLeft(t => t - 1), 1000);` | `src/components/quiz/MillionaireQuiz.tsx` |
 | `staleTime: 10 * 60 * 1000,` | `src/components/security/AlertHeatmap.tsx` |
 | `const limite = new Date(Date.now() - 5 * 60 * 1000).toISOString();` | `src/components/security/PushOutboxHealthPanel.tsx` |
+| `export const JANELA_REAUTH_MS = 5 * 60 * 1000;` | `src/components/security/ReauthProvider.tsx` |
 | `ends_at: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 16),` | `src/components/shop-admin/PromotionFormDialog.tsx` |
 | `const timer = setTimeout(() => setXpDiff(null), 2000);` | `src/components/sidebar/SidebarUserStats.tsx` |
 | `const hideTimer = setTimeout(() => setVisible(false), 5000);` | `src/components/ui/command-trigger.tsx` |
@@ -3517,7 +3523,7 @@ _nenhum item encontrado_
 | >{errors.password}</p>}         {view ===  | `src/components/auth/AuthFormContent.tsx` |
 | Passkey validada, mas a sessão não foi criada. Entre com e-mail e senha. | `src/components/auth/PasskeyLogin.tsx` |
 | Seu navegador não suporta login com passkey | `src/components/auth/PasskeyLogin.tsx` |
-| Digite um código de 6 dígitos | `src/components/auth/TwoFactorSetup.tsx` |
+|  className= | `src/components/auth/TwoFactorSetup.tsx` |
 | Resposta incorreta. A casa foi liberada, mas sem recompensa. | `src/components/board/BoardChallengeDialog.tsx` |
 | Resposta incorreta. Você ainda tem ${result.attempts_left} tentativa(s) — valendo metade do prêmio. | `src/components/board/BoardChallengeDialog.tsx` |
 | Não foi possível exportar o CSV | `src/components/boss/BossConsolidatedReportCard.tsx` |
@@ -3553,6 +3559,7 @@ _nenhum item encontrado_
 | Não foi possível remover a resposta | `src/components/profile/MyDemographicValuesCard.tsx` |
 | Não foi possível salvar suas respostas | `src/components/profile/MyDemographicValuesCard.tsx` |
 | Responda: ${faltando.map((a) => a.name).join( | `src/components/profile/MyDemographicValuesCard.tsx` |
+|  className= | `src/components/quest-builder/QuestFormSections.tsx` |
 |  className= | `src/components/quiz/AIQuestionGenerator.tsx` |
 | Resposta inválida do serviço de geração de perguntas. | `src/components/quiz/AIQuestionGenerator.tsx` |
 | Selecione uma trilha | `src/components/quiz/AIQuestionGenerator.tsx` |
@@ -3578,7 +3585,6 @@ _nenhum item encontrado_
 | Erro ao excluir regra | `src/components/security/RateLimitRulesPanel.tsx` |
 | Erro ao salvar regra | `src/components/security/RateLimitRulesPanel.tsx` |
 | ; import { Shield, Lock, AlertTriangle } from  | `src/components/security/ReauthProvider.tsx` |
-| useReauth must be used within a ReauthProvider | `src/components/security/ReauthProvider.tsx` |
 | Erro ao resolver alerta | `src/components/security/SecurityAlertsPanel.tsx` |
 | Novo alerta: ${(payload.new as SecurityAlert).title} | `src/components/security/SecurityAlertsPanel.tsx` |
 | , url:  | `src/components/security/SecurityNotificationsToggle.tsx` |
@@ -3708,7 +3714,7 @@ _nenhum item encontrado_
 | Erro ao reabrir pesquisa | `src/hooks/usePulseSurveys.ts` |
 | Erro ao solicitar permissão de notificações | `src/hooks/usePushNotifications.ts` |
 | Notificações foram bloqueadas. Habilite nas configurações do navegador. | `src/hooks/usePushNotifications.ts` |
-| … +249 linhas — lista completa em `context.json` | |
+| … +250 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3779,7 +3785,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2988 testes em 329 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3021 testes em 335 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3894,6 +3900,7 @@ _nenhum item encontrado_
 | `src/test/goalBetHistory.test.ts` | 9 | computeGoalBetHistory · retorna vazio sem dados · ignora mercados ainda abertos ou travados · computa acerto, lucro e ROI … |
 | `src/test/notificationQuietHoursCard.test.tsx` | 9 | janela de silencio · comeca desligada, sugerindo 22:00-08:00 · usa o nome legado quiet_hours quando do_not_disturb esta nulo · ligar grava as quatro colunas sem apagar type_preferences … |
 | `src/test/predictionWatchdog.simulation.test.ts` | 9 | predictionWatchdog — regras individuais · ignora rascunhos e estados terminais · respeita a carência antes de acusar falha do cron · cobra a apuração só depois de 24h travado … |
+| `src/test/reauthAcoesSensiveis160.test.tsx` | 9 | reauth das ações sensíveis (etapa 160) · sem provider montado a ação não fica sem saída · primeira vez pede senha (não executa a ação ainda) · dentro da janela de 5 minutos do mesmo tipo de ação não pede senha de novo … |
 | `src/test/sequenceProcedureStats.test.ts` | 9 | parseSequenceProcedureStats · devolve estrutura vazia para payloads inválidos · sanea números negativos, NaN e acertos maiores que a amostra · ordena a série diária e descarta linhas sem chave … |
 | `src/test/sequenceProcedureStatsExport.test.ts` | 9 | buildSequenceStatsCsv · emite todas as seções na ordem esperada · usa CRLF e aspas em todas as células (RFC 4180) · neutraliza fórmulas e escapa aspas/vírgulas … |
 | `src/test/useTypePreferences.test.tsx` | 9 | useTypePreferences · aplica defaults quando o banco esta vazio · hidrata valores existentes do banco · escreve de forma aditiva, preservando tipos de outros modulos … |
@@ -3950,11 +3957,13 @@ _nenhum item encontrado_
 | `src/test/pontoNoServidor.test.ts` | 6 | ponto decidido no servidor · usa a RPC e devolve a pontualidade que o servidor decidiu, não a do relógio · a RPC grava o streak: o cliente não sobrescreve attendance_streaks · volta ao fluxo antigo quando a RPC ainda não existe no banco … |
 | `src/test/predictionOddsHistory.simulation.test.ts` | 6 | histórico de cotações — simulação massiva · preserva conservação do pote, normalização e coerência dos multiplicadores · é determinístico e imune à ordem de chegada das linhas · descarta linhas órfãs sem corromper a série … |
 | `src/test/prefetchPorIntencao.test.ts` | 6 | pre-carregamento por intencao (etapa 62) · o mapa cobre todas as rotas com chunk e aponta para paginas existentes · a sidebar e as barras mobile disparam prefetch no hover/foco/touch · o App pre-carrega as rotas mais usadas em ociosidade … |
+| `src/test/questBuilderEtapas157.test.tsx` | 6 | QuestBuilder em etapas (etapa 157) · mostra o passo atual e so publica na ultima etapa · bloqueia o avanco com os campos obrigatorios vazios e foca o primeiro · avanca preservando os dados e so libera a publicacao no passo 3 … |
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 6 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
 | `src/test/rewardCard.test.tsx` | 6 | RewardCard · sem saldo: mostra quanto falta, progresso e liga o motivo ao botao · saldo carregando: nao acusa saldo insuficiente · sem estoque: explica o motivo em fluxo … |
 | `src/test/rpcAccess.test.ts` | 6 | anon deve receber 42501 ao chamar ${fn} · anon deve receber erro ao chamar get_leaderboard_api · anon deve receber erro ao chamar get_user_stats_api · anon deve receber erro ao chamar get_2fa_status de outro usuário … |
 | `src/test/savedFiltersService.test.ts` | 6 | savedFiltersService · salva usando o usuario da sessao e conflito unico por usuario+entidade+nome · recusa salvar sem sessao · ao tornar padrao, faz uma unica escrita — o gatilho do banco desmarca o anterior … |
 | `src/test/swipeNavigationOverlay.test.tsx` | 6 | gesto de voltar · volta quando o deslize comeca na borda e nao ha overlay · ignora o gesto com um dialogo modal aberto · ignora o gesto dentro de area marcada para rolagem horizontal … |
+| `src/test/twoFactorPassos159.test.tsx` | 6 | ativação do 2FA em 3 passos (etapa 159) · mostra os passos numerados e o progresso · envia o código sozinho ao completar 6 dígitos e vai para o passo 3 · código inválido volta para o passo 2 com a explicação … |
 | `src/test/voltarComDestino.test.tsx` | 6 | Voltar com destino · nomeia o pai em /loja/admin · nomeia o pai em /quest-builder · respeita o destino explicito da pagina mantendo o nome … |
 | `src/tests/unit/gestor.test.ts` | 6 | risco da equipe no dashboard do gestor · acesso hoje nao vira risco alto, mesmo com streak zerado e updated_at antigo · sem data de acesso cai em risco medio, nao alto · mais de 7 dias sem acessar e risco alto … |
 | `src/test/appAriaPwa.test.ts` | 5 | avisos que o leitor de tela precisa ouvir · a tela de carregamento de rota tem role e aria-live · o banner de offline se anuncia sozinho · instalação do PWA e aviso de rede no desktop … |
@@ -4027,8 +4036,10 @@ _nenhum item encontrado_
 | `src/test/governancaResgateConfirmacao.test.tsx` | 4 | governança do resgate pede confirmação · estorno sem motivo não chama a decisão · estorno com motivo mostra nome e valor antes de executar · marcar como entregue pede confirmação e cita colaborador |
 | `src/test/guardaNavegacaoTelas156.test.tsx` | 4 | %s pede confirmacao antes de sair com alteracao nao salva · registra o interceptador so enquanto ha alteracao · libera a guarda com o dialogo aberto e conclui a navegacao ao descartar · o dialogo diz o que sera perdido e a opcao segura e ficar |
 | `src/test/iconButtonAcessivel.test.tsx` | 4 | IconButton (etapa 81) · exige label no TypeScript · usa o label como nome acessível · não deixa botão sem nome acessível em conteúdo misto |
+| `src/test/landmarkPrincipalUnico.test.ts` | 4 | landmark principal nas paginas · pagina que usa PageShell nao abre <main> proprio · nenhuma pagina abre mais de um <main> · o <main> de cada pagina tem id=main-content |
 | `src/test/lojaItemNaUrl.test.tsx` | 4 | item da loja na URL · abre direto o item pedido no link · abrir uma recompensa grava o id na URL · link com item inexistente avisa e limpa a URL |
 | `src/test/lojaResgateIdempotente.test.tsx` | 4 | resgate da loja · manda uma chave de operacao junto com a recompensa · recarregar a pagina e tentar de novo reusa a mesma chave · depois do sucesso a proxima compra usa outra chave |
+| `src/test/mainUnicoPorTela.test.tsx` | 4 | um unico landmark principal por tela · PageShell marca o main com nome acessivel vindo do titulo · o titulo do main acompanha o titulo da pagina · o 404 tambem e uma regiao principal unica |
 | `src/test/missionClaimRpc.test.ts` | 4 | resgate de recompensa de missão · usa a RPC quando existe e não faz UPDATE pelo cliente · recusa o segundo resgate com mensagem clara, sem cair no caminho antigo · cai no caminho antigo enquanto a função não existe no banco |
 | `src/test/notificationCenterKeyboard.test.tsx` | 4 | NotificationCenter com aviso sem data.url · navega para o leilao ao acionar o aviso · Enter no botao Excluir exclui, nao navega · Enter no proprio aviso navega |
 | `src/test/nr1Export.simulation.test.ts` | 4 | Exportação NR-1 (simulação combinatória) · nunca emite célula vazia ou  · marca plano obrigatório exatamente para riscos alto e crítico · gera nome de arquivo seguro para recortes com acentos e símbolos |
@@ -4045,6 +4056,7 @@ _nenhum item encontrado_
 | `src/test/surveyNotificationPreferences.test.tsx` | 4 | SurveyNotificationPreferences · mostra in-app e push dos dois lembretes, ligados por padrao · hidrata o que ja esta salvo sem alterar o outro lembrete · desligar um canal grava so aquele tipo e preserva os demais modulos |
 | `src/test/templateMetaDesfazer.test.tsx` | 4 | exclusao de template com desfazer (etapa 71) · o card some na hora, avisa com Desfazer e nao chama o banco · Desfazer devolve o card sem tocar no banco · a lixeira tem nome acessivel e fica separada dos outros botoes |
 | `src/test/textoAvisoLegivel.test.ts` | 4 | etapa 101: texto de aviso e texto de apoio legíveis · --warning-text passa 4,5:1 sobre card e sobre muted nos dois temas · tailwind expõe a cor warning.strong · nenhuma cor amarela/âmbar fixa é usada como texto nos componentes |
+| `src/test/textoNaoTravadoEmPx.test.ts` | 4 | escala de texto em rem · nenhum texto fixo em 10px ou 11px fora dos testes · existe piso legivel de micro-rotulo em rem · a barra inferior cresce com a fonte em vez de travar em altura px |
 | `src/test/tituloAbaPageShell.test.tsx` | 4 | titulo da aba vem do PageShell · pagina com PageShell define o titulo da aba a partir do title · o titulo registrado pela tela de detalhe vence o title generico do PageShell · troca de rota troca o titulo, sem herdar o registro da tela anterior |
 | `src/test/trailModuleRascunho150.test.tsx` | 4 | Rascunho do editor de módulos de trilha (etapa 150) · guarda o modulo novo e restaura ao reabrir · erro de campo aparece ao sair do campo, nao ao abrir · salvar com sucesso apaga o rascunho e fecha o dialogo |
 | `src/test/transicaoPagina.test.tsx` | 4 | Transição de página (etapa 26) · uma única animação por rota: o PageShell não monta uma segunda transição · anuncia a nova rota na região viva e mantém uma transição só · respeita prefers-reduced-motion (sem deslocamento) |
@@ -4077,13 +4089,7 @@ _nenhum item encontrado_
 | `src/test/erroFormularioRetentativa.test.tsx` | 3 | erro de formulário fica visível e permite nova tentativa · falha ao enviar kudos mostra aviso persistente com ação de tentar de novo · falha ao criar leilão mostra o erro na tela, mantém o que foi digitado e reenvia |
 | `src/test/escalaTipografica.test.ts` | 3 | escala tipografica · nao usa fontes de 8 a 11px em nenhum componente · declara os tokens text-caption e text-label em rem |
 | `src/test/eventoSazonalRedirect.test.tsx` | 3 | Detalhe de evento sazonal (etapa 28) · sem sessão redireciona para /auth lembrando o evento (replace) · evento inexistente oferece Voltar seguro para Conquistas |
-| `src/test/kudosDestinatarioEEnvio.test.tsx` | 3 | kudos: destinatario antes do envio · botao diz o nome do colega, trava durante o envio e o aviso usa o XP da API · duplo toque no botao dispara uma unica chamada |
-| `src/test/kudosRealtime.test.ts` | 3 | assinatura de kudos compartilhada · duas montagens usam UM canal só e o toast dispara uma vez · usuários diferentes têm canais diferentes |
-| `src/test/mercadoConfirmaAcao.test.tsx` | 3 | mercado de predicao confirma antes de travar e anular · travar mostra nome, apostas e pote e so executa na confirmacao · cancelar o dialogo nao chama a mutation |
-| `src/test/mobilePageLayoutVolta.test.tsx` | 3 | MobilePageLayout - Voltar respeita a origem · volta para a tela anterior (Perfil), nao para o Dashboard · sem historico interno cai no backPath |
-| `src/test/modoOfflineExplicito.test.tsx` | 3 | modo offline explicito · desabilita o resgate e diz que e por falta de conexao · a faixa offline diz o que fica bloqueado, nao promete envio depois |
-| `src/test/movimentoReduzido.test.tsx` | 3 | movimento reduzido (etapa 54) · o toggle do app vira reducedMotion=\ · PageLoader nao pulsa em laco com reduzir movimento |
-| … +29 linhas — lista completa em `context.json` | | |
+| … +35 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4158,6 +4164,7 @@ _nenhum item encontrado_
 | 6 s e a exclusao so vai ao banco quando o prazo termina ou ao sair da tela. | `src/components/admin/GoalsManager.tsx` |
 | momento — o banco guarda apenas o hash, então não há como recuperá-lo depois. | `src/components/admin/IssuedCredentialDialog.tsx` |
 | Toggle permission | `src/components/admin/RolePermissionsManager.tsx` |
+| Quem tem a sessao aberta num aparelho alheio nao pode desligar | `src/components/auth/TwoFactorSetup.tsx` |
 | e direciona o comportamento (entregar no prazo vale mais que entregar). | `src/components/boss/BossDamageSourcesCard.tsx` |
 | * Visível apenas para gestores e administradores — a leitura consolidada de | `src/components/boss/BossExecutiveSummaryCard.tsx` |
 | Libera a memória apenas após o download ser iniciado pelo browser. | `src/components/boss/BossHistoryCard.tsx` |
@@ -4196,6 +4203,7 @@ _nenhum item encontrado_
 | contagem e' o sinal de alerta: adiado com prazo vencido quer dizer que o | `src/components/security/PushOutboxHealthPanel.tsx` |
 | Sem dado (consulta falhou) nao pode aparecer como zero. | `src/components/security/PushOutboxHealthPanel.tsx` |
 | Etapa 120: apagar a regra de limite deixa o endpoint exposto ate alguem recriar. | `src/components/security/RateLimitRulesPanel.tsx` |
+| * Sem o provider montado, a acao nao pode ficar sem saida (o botao | `src/components/security/ReauthProvider.tsx` |
 | A validação usa exclusivamente o motor puro `validateSlaDraft`, já coberto por simulação. | `src/components/security/SlaTargetEditor.tsx` |
 | * Quando verdadeiro, a lista fica somente leitura (após enviar). */ | `src/components/sequence/SequenceStepList.tsx` |
 | registro é lido por tipo e um valor novo não pode virar "undefined.label". | `src/components/shop/PurchaseHistory.tsx` |
@@ -4408,6 +4416,7 @@ _nenhum item encontrado_
 | acumulado e não pode ser dividido pela contagem atual de quests ativas. | `src/pages/ManagerDashboard.tsx` |
 | Cronômetro apenas informativo: a duração oficial é medida no servidor. | `src/pages/MemoryGamePage.tsx` |
 | Isolado do bloco de mercados: uma falha no ranking não pode | `src/pages/PredictionMarketsPage.tsx` |
+| Avancar valida apenas os campos desta etapa: erro aparece no campo e o | `src/pages/QuestBuilder.tsx` |
 | ").eq("user_id", user?.id as string).order("created_at", { ascending: false }).limit(5); | `src/pages/SecurityDashboard.tsx` |
 | apenas fallback caso o tipo ainda não esteja cadastrado em sla_targets. | `src/pages/SecurityRunbook.tsx` |
 | Depois disso o dialogo libera a saida: requisicao pendurada nao pode prender o modal. | `src/pages/Shop.tsx` |
@@ -4438,7 +4447,4 @@ _nenhum item encontrado_
 | (policy "Admins can view all responses"), mas o resumo dele não pode desfazer | `src/services/feedbackService.ts` |
 | `feedback_requests.relationship`), então a regra vive aqui e é aplicada pelo formulário | `src/services/feedbackService.ts` |
 | de pedido — antes era possível gravar uma avaliação de gestor num ciclo "Apenas Pares". | `src/services/feedbackService.ts` |
-| Limit to 50 for performance | `src/services/highPotentialService.ts` |
-| Log initial placement only if this is the first time (no history row yet). | `src/services/leaguesService.ts` |
-| * Chaves cujo valor nunca deve ir para console, buffer em memória ou Sentry. */ | `src/services/loggingService.ts` |
-| … +82 linhas — lista completa em `context.json` | |
+| … +85 linhas — lista completa em `context.json` | |

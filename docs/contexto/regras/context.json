@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0833d0d595d699ab95f1143f3f4cf75fc962d338",
+  "sha": "0e4986616d5146a62550161875ffef2826502c9a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 19:38 UTC",
-  "files_total": 1886,
-  "code_files": 1768,
-  "code_lines": 309564
+  "generated_at": "2026-12-05 19:43 UTC",
+  "files_total": 1892,
+  "code_files": 1774,
+  "code_lines": 310533
  },
  "version": "1.3.2",
- "facts_hash": "85f45321b4004451",
+ "facts_hash": "5b713fa8f1d0e817",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,8 +203,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 717,
-   ".ts": 674,
+   ".tsx": 721,
+   ".ts": 676,
    ".sql": 341,
    ".mjs": 27,
    ".py": 5,
@@ -50336,7 +50336,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 166
+    "deps_count": 169
    },
    {
     "path": "",
@@ -50592,7 +50592,7 @@
      "revoke_push_device",
      "user_has_passkeys"
     ],
-    "deps_count": 64
+    "deps_count": 66
    },
    {
     "path": "",
@@ -50996,7 +50996,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 89
+    "deps_count": 90
    },
    {
     "path": "/reset-password",
@@ -55551,7 +55551,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 635,
+   "lines": 639,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -55789,7 +55789,7 @@
   {
    "module": "src/components",
    "files": 486,
-   "lines": 85054,
+   "lines": 85311,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56395,7 +56395,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 26109,
+   "lines": 26287,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56959,8 +56959,8 @@
   },
   {
    "module": "src/test",
-   "files": 302,
-   "lines": 37818,
+   "files": 308,
+   "lines": 38348,
    "tables": [
     "kudos",
     "profiles"
@@ -64477,7 +64477,7 @@
    },
    {
     "file": "src/components/auth/TwoFactorSetup.tsx",
-    "msg": "Digite um código de 6 dígitos"
+    "msg": " className="
    },
    {
     "file": "src/components/board/BoardChallengeDialog.tsx",
@@ -64620,6 +64620,10 @@
     "msg": "Responda: ${faltando.map((a) => a.name).join("
    },
    {
+    "file": "src/components/quest-builder/QuestFormSections.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/quiz/AIQuestionGenerator.tsx",
     "msg": " className="
    },
@@ -64718,10 +64722,6 @@
    {
     "file": "src/components/security/ReauthProvider.tsx",
     "msg": ";\nimport { Shield, Lock, AlertTriangle } from "
-   },
-   {
-    "file": "src/components/security/ReauthProvider.tsx",
-    "msg": "useReauth must be used within a ReauthProvider"
    },
    {
     "file": "src/components/security/SecurityAlertsPanel.tsx",
@@ -65590,6 +65590,10 @@
    {
     "file": "src/pages/Profile.tsx",
     "msg": "Erro ao carregar perfil"
+   },
+   {
+    "file": "src/pages/QuestBuilder.tsx",
+    "msg": ";\nimport { Progress } from "
    },
    {
     "file": "src/pages/QuestBuilder.tsx",
@@ -66564,6 +66568,10 @@
     "text": "Toggle permission"
    },
    {
+    "file": "src/components/auth/TwoFactorSetup.tsx",
+    "text": "Quem tem a sessao aberta num aparelho alheio nao pode desligar"
+   },
+   {
     "file": "src/components/boss/BossDamageSourcesCard.tsx",
     "text": "e direciona o comportamento (entregar no prazo vale mais que entregar)."
    },
@@ -66714,6 +66722,10 @@
    {
     "file": "src/components/security/RateLimitRulesPanel.tsx",
     "text": "Etapa 120: apagar a regra de limite deixa o endpoint exposto ate alguem recriar."
+   },
+   {
+    "file": "src/components/security/ReauthProvider.tsx",
+    "text": "* Sem o provider montado, a acao nao pode ficar sem saida (o botao"
    },
    {
     "file": "src/components/security/SlaTargetEditor.tsx",
@@ -67562,6 +67574,10 @@
    {
     "file": "src/pages/PredictionMarketsPage.tsx",
     "text": "Isolado do bloco de mercados: uma falha no ranking não pode"
+   },
+   {
+    "file": "src/pages/QuestBuilder.tsx",
+    "text": "Avancar valida apenas os campos desta etapa: erro aparece no campo e o"
    },
    {
     "file": "src/pages/SecurityDashboard.tsx",
@@ -78943,6 +78959,11 @@
     "value": "5"
    },
    {
+    "file": "src/components/security/ReauthProvider.tsx",
+    "name": "JANELA_REAUTH_MS",
+    "value": "5"
+   },
+   {
     "file": "src/components/trails/AICourseBuilderDialog.tsx",
     "name": "ACCEPT",
     "value": "\".pdf,.txt,.md\""
@@ -87622,6 +87643,12 @@
    },
    {
     "file": "src/pages/QuestBuilder.tsx",
+    "name": "validarEtapa",
+    "params": "indice: number, dados: { title: string; description: string }",
+    "body": "const erros: ErroDaEtapa[] = []; if (indice === 0) { if (!dados.title.trim()) erros.push({ campo: \"title\", mensagem: \"Informe um título para a quest.\" }); if (!dados.description.trim()) erros.push({ campo: \"description\", mensagem: \"Descreva o objetivo da quest.\" }); } return erros;"
+   },
+   {
+    "file": "src/pages/QuestBuilder.tsx",
     "name": "calculateTotalXP",
     "params": "",
     "body": "xpReward + steps.reduce((acc, step) => acc + step.xpReward, 0);"
@@ -88095,6 +88122,10 @@
    {
     "file": "src/components/security/PushOutboxHealthPanel.tsx",
     "line": "const limite = new Date(Date.now() - 5 * 60 * 1000).toISOString();"
+   },
+   {
+    "file": "src/components/security/ReauthProvider.tsx",
+    "line": "export const JANELA_REAUTH_MS = 5 * 60 * 1000;"
    },
    {
     "file": "src/components/shop-admin/PromotionFormDialog.tsx",
@@ -94741,6 +94772,22 @@
     "name": "usuários diferentes têm canais diferentes"
    },
    {
+    "file": "src/test/landmarkPrincipalUnico.test.ts",
+    "name": "landmark principal nas paginas"
+   },
+   {
+    "file": "src/test/landmarkPrincipalUnico.test.ts",
+    "name": "pagina que usa PageShell nao abre <main> proprio"
+   },
+   {
+    "file": "src/test/landmarkPrincipalUnico.test.ts",
+    "name": "nenhuma pagina abre mais de um <main>"
+   },
+   {
+    "file": "src/test/landmarkPrincipalUnico.test.ts",
+    "name": "o <main> de cada pagina tem id=main-content"
+   },
+   {
     "file": "src/test/levels.test.ts",
     "name": "levelProgress"
    },
@@ -95639,6 +95686,22 @@
    {
     "file": "src/test/luckyWheelWhatIfSignature.simulation.test.ts",
     "name": "300 cenários aleatórios: colisão apenas quando entradas coincidem"
+   },
+   {
+    "file": "src/test/mainUnicoPorTela.test.tsx",
+    "name": "um unico landmark principal por tela"
+   },
+   {
+    "file": "src/test/mainUnicoPorTela.test.tsx",
+    "name": "PageShell marca o main com nome acessivel vindo do titulo"
+   },
+   {
+    "file": "src/test/mainUnicoPorTela.test.tsx",
+    "name": "o titulo do main acompanha o titulo da pagina"
+   },
+   {
+    "file": "src/test/mainUnicoPorTela.test.tsx",
+    "name": "o 404 tambem e uma regiao principal unica"
    },
    {
     "file": "src/test/manifestPwa.test.ts",
@@ -97925,6 +97988,30 @@
     "name": "sair da tela durante o toast nao dispara a navegacao atrasada"
    },
    {
+    "file": "src/test/questBuilderEtapas157.test.tsx",
+    "name": "QuestBuilder em etapas (etapa 157)"
+   },
+   {
+    "file": "src/test/questBuilderEtapas157.test.tsx",
+    "name": "mostra o passo atual e so publica na ultima etapa"
+   },
+   {
+    "file": "src/test/questBuilderEtapas157.test.tsx",
+    "name": "bloqueia o avanco com os campos obrigatorios vazios e foca o primeiro"
+   },
+   {
+    "file": "src/test/questBuilderEtapas157.test.tsx",
+    "name": "avanca preservando os dados e so libera a publicacao no passo 3"
+   },
+   {
+    "file": "src/test/questBuilderEtapas157.test.tsx",
+    "name": "em edicao todas as etapas ficam clicaveis"
+   },
+   {
+    "file": "src/test/questBuilderEtapas157.test.tsx",
+    "name": "no cadastro novo as etapas futuras comecam travadas"
+   },
+   {
     "file": "src/test/questBuilderRascunho149.test.tsx",
     "name": "Rascunho local do QuestBuilder (etapa 149)"
    },
@@ -97955,6 +98042,42 @@
    {
     "file": "src/test/questCreditadaUmaVez.test.ts",
     "name": "conclusão repetida não repete efeito nenhum"
+   },
+   {
+    "file": "src/test/reauthAcoesSensiveis160.test.tsx",
+    "name": "reauth das ações sensíveis (etapa 160)"
+   },
+   {
+    "file": "src/test/reauthAcoesSensiveis160.test.tsx",
+    "name": "sem provider montado a ação não fica sem saída"
+   },
+   {
+    "file": "src/test/reauthAcoesSensiveis160.test.tsx",
+    "name": "primeira vez pede senha (não executa a ação ainda)"
+   },
+   {
+    "file": "src/test/reauthAcoesSensiveis160.test.tsx",
+    "name": "dentro da janela de 5 minutos do mesmo tipo de ação não pede senha de novo"
+   },
+   {
+    "file": "src/test/reauthAcoesSensiveis160.test.tsx",
+    "name": "confirmar uma ação não libera outra ação diferente"
+   },
+   {
+    "file": "src/test/reauthAcoesSensiveis160.test.tsx",
+    "name": "janela expirada volta a pedir senha"
+   },
+   {
+    "file": "src/test/reauthAcoesSensiveis160.test.tsx",
+    "name": "o app monta o ReauthProvider acima das telas"
+   },
+   {
+    "file": "src/test/reauthAcoesSensiveis160.test.tsx",
+    "name": "desativar o 2FA pede senha antes de desligar"
+   },
+   {
+    "file": "src/test/reauthAcoesSensiveis160.test.tsx",
+    "name": "nenhuma tela de src chama confirm() nativo do navegador"
    },
    {
     "file": "src/test/redirecionamentoSeguro.test.ts",
@@ -99137,6 +99260,22 @@
     "name": "nenhuma cor amarela/âmbar fixa é usada como texto nos componentes"
    },
    {
+    "file": "src/test/textoNaoTravadoEmPx.test.ts",
+    "name": "escala de texto em rem"
+   },
+   {
+    "file": "src/test/textoNaoTravadoEmPx.test.ts",
+    "name": "nenhum texto fixo em 10px ou 11px fora dos testes"
+   },
+   {
+    "file": "src/test/textoNaoTravadoEmPx.test.ts",
+    "name": "existe piso legivel de micro-rotulo em rem"
+   },
+   {
+    "file": "src/test/textoNaoTravadoEmPx.test.ts",
+    "name": "a barra inferior cresce com a fonte em vez de travar em altura px"
+   },
+   {
     "file": "src/test/tituloAbaPageShell.test.tsx",
     "name": "titulo da aba vem do PageShell"
    },
@@ -99495,6 +99634,30 @@
    {
     "file": "src/test/trocaConta.test.tsx",
     "name": "renovacao de token da mesma conta mantem o cache"
+   },
+   {
+    "file": "src/test/twoFactorPassos159.test.tsx",
+    "name": "ativação do 2FA em 3 passos (etapa 159)"
+   },
+   {
+    "file": "src/test/twoFactorPassos159.test.tsx",
+    "name": "mostra os passos numerados e o progresso"
+   },
+   {
+    "file": "src/test/twoFactorPassos159.test.tsx",
+    "name": "envia o código sozinho ao completar 6 dígitos e vai para o passo 3"
+   },
+   {
+    "file": "src/test/twoFactorPassos159.test.tsx",
+    "name": "código inválido volta para o passo 2 com a explicação"
+   },
+   {
+    "file": "src/test/twoFactorPassos159.test.tsx",
+    "name": "só conclui depois de marcar que guardou os códigos"
+   },
+   {
+    "file": "src/test/twoFactorPassos159.test.tsx",
+    "name": "cancelar no meio pede confirmação antes de sair"
    },
    {
     "file": "src/test/uiLibraryContracts.test.tsx",
@@ -133999,7 +134162,7 @@
   },
   "tailwind.config.ts": {
    "path": "tailwind.config.ts",
-   "lines": 266
+   "lines": 270
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
@@ -137303,7 +137466,7 @@
   },
   "src/components/Providers.tsx": {
    "path": "src/components/Providers.tsx",
-   "lines": 84,
+   "lines": 88,
    "exports": [
     "function Providers"
    ]
@@ -138905,12 +139068,15 @@
   },
   "src/components/auth/TwoFactorSetup.tsx": {
    "path": "src/components/auth/TwoFactorSetup.tsx",
-   "lines": 245,
+   "lines": 450,
    "exports": [
     "function TwoFactorSetup"
    ],
    "errors": [
-    "Digite um código de 6 dígitos"
+    " className="
+   ],
+   "rule_comments": [
+    "Quem tem a sessao aberta num aparelho alheio nao pode desligar"
    ],
    "temporal": [
     "setTimeout(() => setCopiedBackup(false), 2000);",
@@ -141837,11 +142003,14 @@
   },
   "src/components/quest-builder/QuestFormSections.tsx": {
    "path": "src/components/quest-builder/QuestFormSections.tsx",
-   "lines": 207,
+   "lines": 212,
    "exports": [
     "function BasicInfoSection",
     "function AdvancedSection",
     "function StepsSection"
+   ],
+   "errors": [
+    " className="
    ],
    "html_constraints": [
     {
@@ -142358,14 +142527,20 @@
   },
   "src/components/security/ReauthProvider.tsx": {
    "path": "src/components/security/ReauthProvider.tsx",
-   "lines": 246,
+   "lines": 289,
    "exports": [
     "function useReauth",
+    "const JANELA_REAUTH_MS",
     "function ReauthProvider"
    ],
    "errors": [
-    ";\nimport { Shield, Lock, AlertTriangle } from ",
-    "useReauth must be used within a ReauthProvider"
+    ";\nimport { Shield, Lock, AlertTriangle } from "
+   ],
+   "params": [
+    {
+     "name": "JANELA_REAUTH_MS",
+     "value": "5"
+    }
    ],
    "status_values": [
     {
@@ -142374,8 +142549,14 @@
      "kind": "compara"
     }
    ],
+   "rule_comments": [
+    "* Sem o provider montado, a acao nao pode ficar sem saida (o botao"
+   ],
    "hooks": [
     "useReauth"
+   ],
+   "temporal": [
+    "export const JANELA_REAUTH_MS = 5 * 60 * 1000;"
    ]
   },
   "src/components/security/SecurityAdminTab.tsx": {
@@ -154085,7 +154266,7 @@
   },
   "src/pages/Index.tsx": {
    "path": "src/pages/Index.tsx",
-   "lines": 233,
+   "lines": 234,
    "exports": [
     "default Index"
    ],
@@ -154673,7 +154854,7 @@
   },
   "src/pages/QuestBuilder.tsx": {
    "path": "src/pages/QuestBuilder.tsx",
-   "lines": 381,
+   "lines": 558,
    "exports": [
     "function QuestBuilder"
    ],
@@ -154681,6 +154862,7 @@
     "/manager"
    ],
    "errors": [
+    ";\nimport { Progress } from ",
     "Campo obrigat\\u00f3rio",
     "Erro ao salvar",
     "Voc\\u00ea precisa estar logado."
@@ -154715,7 +154897,15 @@
    "role_checks": [
     "admin"
    ],
+   "rule_comments": [
+    "Avancar valida apenas os campos desta etapa: erro aparece no campo e o"
+   ],
    "calc_fns": [
+    {
+     "name": "validarEtapa",
+     "params": "indice: number, dados: { title: string; description: string }",
+     "body": "const erros: ErroDaEtapa[] = []; if (indice === 0) { if (!dados.title.trim()) erros.push({ campo: \"title\", mensagem: \"Informe um título para a quest.\" }); if (!dados.description.trim()) erros.push({ campo: \"description\", mensagem: \"Descreva o objetivo da quest.\" }); } return erros;"
+    },
     {
      "name": "calculateTotalXP",
      "params": "",
@@ -166371,6 +166561,20 @@
     "usuários diferentes têm canais diferentes"
    ]
   },
+  "src/test/landmarkPrincipalUnico.test.ts": {
+   "path": "src/test/landmarkPrincipalUnico.test.ts",
+   "lines": 51,
+   "is_test": true,
+   "rule_comments": [
+    "qualquer pagina que o use nao pode abrir outro <main>. Tambem nao pode"
+   ],
+   "tests": [
+    "landmark principal nas paginas",
+    "pagina que usa PageShell nao abre <main> proprio",
+    "nenhuma pagina abre mais de um <main>",
+    "o <main> de cada pagina tem id=main-content"
+   ]
+  },
   "src/test/levels.test.ts": {
    "path": "src/test/levels.test.ts",
    "lines": 33,
@@ -166757,6 +166961,17 @@
     "muda quando janela, teto ou grade mudam",
     "tolera comparação nula sem lançar",
     "300 cenários aleatórios: colisão apenas quando entradas coincidem"
+   ]
+  },
+  "src/test/mainUnicoPorTela.test.tsx": {
+   "path": "src/test/mainUnicoPorTela.test.tsx",
+   "lines": 58,
+   "is_test": true,
+   "tests": [
+    "um unico landmark principal por tela",
+    "PageShell marca o main com nome acessivel vindo do titulo",
+    "o titulo do main acompanha o titulo da pagina",
+    "o 404 tambem e uma regiao principal unica"
    ]
   },
   "src/test/manifestPwa.test.ts": {
@@ -168108,7 +168323,7 @@
   },
   "src/test/questBuilderEdicao.test.tsx": {
    "path": "src/test/questBuilderEdicao.test.tsx",
-   "lines": 182,
+   "lines": 189,
    "is_test": true,
    "temporal": [
     "await waitFor(() => expect(navigate).toHaveBeenCalledWith(\"/manager\", { replace: true }), { timeout: 4000 });"
@@ -168124,9 +168339,22 @@
     "sair da tela durante o toast nao dispara a navegacao atrasada"
    ]
   },
+  "src/test/questBuilderEtapas157.test.tsx": {
+   "path": "src/test/questBuilderEtapas157.test.tsx",
+   "lines": 137,
+   "is_test": true,
+   "tests": [
+    "QuestBuilder em etapas (etapa 157)",
+    "mostra o passo atual e so publica na ultima etapa",
+    "bloqueia o avanco com os campos obrigatorios vazios e foca o primeiro",
+    "avanca preservando os dados e so libera a publicacao no passo 3",
+    "em edicao todas as etapas ficam clicaveis",
+    "no cadastro novo as etapas futuras comecam travadas"
+   ]
+  },
   "src/test/questBuilderRascunho149.test.tsx": {
    "path": "src/test/questBuilderRascunho149.test.tsx",
-   "lines": 117,
+   "lines": 118,
    "is_test": true,
    "params": [
     {
@@ -168150,6 +168378,22 @@
     "questsService.completeQuest",
     "primeira conclusão dispara os efeitos colaterais",
     "conclusão repetida não repete efeito nenhum"
+   ]
+  },
+  "src/test/reauthAcoesSensiveis160.test.tsx": {
+   "path": "src/test/reauthAcoesSensiveis160.test.tsx",
+   "lines": 105,
+   "is_test": true,
+   "tests": [
+    "reauth das ações sensíveis (etapa 160)",
+    "sem provider montado a ação não fica sem saída",
+    "primeira vez pede senha (não executa a ação ainda)",
+    "dentro da janela de 5 minutos do mesmo tipo de ação não pede senha de novo",
+    "confirmar uma ação não libera outra ação diferente",
+    "janela expirada volta a pedir senha",
+    "o app monta o ReauthProvider acima das telas",
+    "desativar o 2FA pede senha antes de desligar",
+    "nenhuma tela de src chama confirm() nativo do navegador"
    ]
   },
   "src/test/redirecionamentoSeguro.test.ts": {
@@ -168891,6 +169135,17 @@
     "nenhuma cor amarela/âmbar fixa é usada como texto nos componentes"
    ]
   },
+  "src/test/textoNaoTravadoEmPx.test.ts": {
+   "path": "src/test/textoNaoTravadoEmPx.test.ts",
+   "lines": 45,
+   "is_test": true,
+   "tests": [
+    "escala de texto em rem",
+    "nenhum texto fixo em 10px ou 11px fora dos testes",
+    "existe piso legivel de micro-rotulo em rem",
+    "a barra inferior cresce com a fonte em vez de travar em altura px"
+   ]
+  },
   "src/test/tituloAbaPageShell.test.tsx": {
    "path": "src/test/tituloAbaPageShell.test.tsx",
    "lines": 115,
@@ -169127,6 +169382,25 @@
     "AuthProvider: troca de conta limpa o cache",
     "sair e entrar com outra conta nao deixa saldo nem historico do anterior",
     "renovacao de token da mesma conta mantem o cache"
+   ]
+  },
+  "src/test/twoFactorPassos159.test.tsx": {
+   "path": "src/test/twoFactorPassos159.test.tsx",
+   "lines": 126,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent(/Código inválido/i);\n    expect(screen.getByRole("
+   ],
+   "temporal": [
+    "expect(await screen.findByText(/Sair sem ativar o 2FA/i, {}, { timeout: 3000 })).toBeInTheDocument();"
+   ],
+   "tests": [
+    "ativação do 2FA em 3 passos (etapa 159)",
+    "mostra os passos numerados e o progresso",
+    "envia o código sozinho ao completar 6 dígitos e vai para o passo 3",
+    "código inválido volta para o passo 2 com a explicação",
+    "só conclui depois de marcar que guardou os códigos",
+    "cancelar no meio pede confirmação antes de sair"
    ]
   },
   "src/test/uiLibraryContracts.test.tsx": {
@@ -175307,10 +175581,79 @@
   }
  },
  "git": {
-  "sha": "0833d0d595d699ab95f1143f3f4cf75fc962d338",
+  "sha": "0e4986616d5146a62550161875ffef2826502c9a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "0e49866",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(security): identidade confirmada antes de desativar o 2FA e janela de 5 min (#459)",
+    "files": [
+     "src/components/Providers.tsx",
+     "src/components/auth/TwoFactorSetup.tsx",
+     "src/components/security/ReauthProvider.tsx",
+     "src/test/reauthAcoesSensiveis160.test.tsx",
+     "src/test/twoFactorPassos159.test.tsx"
+    ]
+   },
+   {
+    "sha": "c1f992f",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix: uma unica regiao principal por tela nas paginas de gestor (#436)",
+    "files": [
+     "src/components/navigation/PageShell.tsx",
+     "src/pages/AdminPanel.tsx",
+     "src/pages/Announcements.tsx",
+     "src/pages/Attendance.tsx",
+     "src/pages/CertificateVerify.tsx",
+     "src/pages/Checkins.tsx",
+     "src/pages/ClimateSurveyAdmin.tsx",
+     "src/pages/ClimateSurveys.tsx",
+     "src/pages/Duels.tsx",
+     "src/pages/EngagementReports.tsx",
+     "src/pages/ExecutiveDashboard.tsx",
+     "src/pages/Feedback.tsx",
+     "src/pages/Index.tsx",
+     "src/pages/ManagerDashboard.tsx",
+     "src/pages/NotFound.tsx",
+     "src/pages/PersonalStats.tsx",
+     "src/pages/WebhookSubscriptionDetail.tsx",
+     "src/pages/WebhookSubscriptionNew.tsx",
+     "src/pages/WebhooksAdmin.tsx",
+     "src/test/landmarkPrincipalUnico.test.ts",
+     "src/test/mainUnicoPorTela.test.tsx"
+    ]
+   },
+   {
+    "sha": "6aa8460",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat: tirar do px os ultimos textos e a barra inferior (etapa 145) (#446)",
+    "files": [
+     "src/components/mobile/MobileBottomNav.tsx",
+     "src/components/prediction/OracleLeaderboard.tsx",
+     "src/components/sidebar/SidebarUserStats.tsx",
+     "src/components/ui/calendar.tsx",
+     "src/test/textoNaoTravadoEmPx.test.ts",
+     "tailwind.config.ts"
+    ]
+   },
+   {
+    "sha": "4d0e959",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat: divide o QuestBuilder em 3 etapas com validacao por passo (etapa 157) (#456)",
+    "files": [
+     "src/components/quest-builder/QuestFormSections.tsx",
+     "src/pages/QuestBuilder.tsx",
+     "src/test/questBuilderEdicao.test.tsx",
+     "src/test/questBuilderEtapas157.test.tsx",
+     "src/test/questBuilderRascunho149.test.tsx"
+    ]
+   },
    {
     "sha": "0833d0d",
     "date": "2026-12-05",
@@ -175653,77 +175996,28 @@
      "src/test/authFormAcessivel.test.tsx",
      "src/test/modoOfflineExplicito.test.tsx"
     ]
-   },
-   {
-    "sha": "0eed19e",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat: recusar duelo sem dialogo com desfazer seguro (#427)",
-    "files": [
-     "src/components/UndoToast.tsx",
-     "src/hooks/useDuels.ts",
-     "src/pages/Duels.tsx",
-     "src/services/duelsService.ts",
-     "src/test/dueloDesfazer.test.ts"
-    ]
-   },
-   {
-    "sha": "9b84762",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(ux): erro de formulário inline com foco e retentativa (etapa 123) (#426)",
-    "files": [
-     "src/components/PeerRecognition.tsx",
-     "src/components/admin/OrganizationSettings.tsx",
-     "src/components/auction/AuctionAdminForm.tsx",
-     "src/components/auth/AuthFormContent.tsx",
-     "src/hooks/useKudos.ts",
-     "src/pages/Auth.tsx",
-     "src/test/erroFormularioRetentativa.test.tsx"
-    ]
-   },
-   {
-    "sha": "af2d17e",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(ux): troca o popup do navegador por confirmação nomeada nas ações destrutivas (#425)",
-    "files": [
-     "src/components/admin/AnnouncementPublisher.tsx",
-     "src/components/admin/FeedbackCycleManager.tsx",
-     "src/components/admin/LeaguesManager.tsx",
-     "src/components/admin/SurveyCreator.tsx",
-     "src/components/auth/TwoFactorSetup.tsx",
-     "src/components/campaigns/CampaignImportHistory.tsx",
-     "src/components/campaigns/CampaignTeamsPanel.tsx",
-     "src/components/manager/QuestsList.tsx",
-     "src/components/webhooks/EditWebhookDialog.tsx",
-     "src/pages/IncidentMetrics.tsx",
-     "src/pages/SalesCampaignDetail.tsx",
-     "src/pages/WebhookSubscriptionDetail.tsx",
-     "src/test/confirmacaoNomeadaAcoes.test.tsx"
-    ]
-   },
-   {
-    "sha": "84a33dd",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(admin): avisar antes de descartar anuncio ou pesquisa em rascunho (#424)",
-    "files": [
-     "src/components/admin/AnnouncementPublisher.tsx",
-     "src/components/admin/SurveyCreator.tsx",
-     "src/hooks/useUnsavedChanges.ts",
-     "src/test/avisoDescartarRascunho.test.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/components/mobile/MobileBottomNav.tsx",
+    5
+   ],
+   [
+    "src/components/navigation/PageShell.tsx",
+    4
+   ],
    [
     "src/components/MobileDrawer.tsx",
     4
    ],
    [
-    "src/components/mobile/MobileBottomNav.tsx",
-    4
+    "src/pages/Index.tsx",
+    3
+   ],
+   [
+    "src/pages/QuestBuilder.tsx",
+    3
    ],
    [
     "src/components/dashboard/DashboardHeader.tsx",
@@ -175734,8 +176028,24 @@
     3
    ],
    [
-    "src/components/navigation/PageShell.tsx",
-    3
+    "src/pages/Attendance.tsx",
+    2
+   ],
+   [
+    "src/pages/Checkins.tsx",
+    2
+   ],
+   [
+    "src/pages/PersonalStats.tsx",
+    2
+   ],
+   [
+    "src/components/sidebar/SidebarUserStats.tsx",
+    2
+   ],
+   [
+    "src/test/questBuilderRascunho149.test.tsx",
+    2
    ],
    [
     "src/pages/Shop.tsx",
@@ -175743,10 +176053,6 @@
    ],
    [
     "src/components/trails/TrailModuleEditor.tsx",
-    2
-   ],
-   [
-    "src/pages/QuestBuilder.tsx",
     2
    ],
    [
@@ -175771,30 +176077,6 @@
    ],
    [
     "src/components/accessibility/AccessibilitySettings.tsx",
-    2
-   ],
-   [
-    "src/pages/Profile.tsx",
-    2
-   ],
-   [
-    "src/components/navigation/PageTransition.tsx",
-    2
-   ],
-   [
-    "src/contexts/BreadcrumbLabelContext.tsx",
-    2
-   ],
-   [
-    "src/index.css",
-    2
-   ],
-   [
-    "src/components/GlobalSearch.tsx",
-    2
-   ],
-   [
-    "src/pages/SalesCampaignDetail.tsx",
     2
    ]
   ]

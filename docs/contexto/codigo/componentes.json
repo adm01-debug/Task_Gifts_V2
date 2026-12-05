@@ -1435,9 +1435,10 @@
     "TwoFactorSetup"
    ],
    "export_default": null,
-   "linhas": 245,
+   "linhas": 450,
    "dominio": "components/auth",
    "hooks_locais": [
+    "useReauth",
     "useTwoFactor"
    ],
    "tabelas": [],
@@ -4762,7 +4763,7 @@
     "Providers"
    ],
    "export_default": null,
-   "linhas": 84,
+   "linhas": 88,
    "dominio": "components",
    "hooks_locais": [
     "useI18n"
@@ -4911,7 +4912,7 @@
     "StepsSection"
    ],
    "export_default": null,
-   "linhas": 207,
+   "linhas": 212,
    "dominio": "components/quest-builder",
    "hooks_locais": [],
    "tabelas": [],
@@ -5465,10 +5466,11 @@
   {
    "arquivo": "src/components/security/ReauthProvider.tsx",
    "exports": [
+    "JANELA_REAUTH_MS",
     "ReauthProvider"
    ],
    "export_default": null,
-   "linhas": 246,
+   "linhas": 289,
    "dominio": "components/security",
    "hooks_locais": [
     "useAuth",
@@ -5477,7 +5479,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -6213,7 +6215,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 17,
+   "usado_por": 18,
    "orfao": false
   },
   {
@@ -6670,7 +6672,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -6923,7 +6925,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 90,
+   "usado_por": 92,
    "orfao": false
   },
   {
@@ -8492,7 +8494,7 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 233,
+   "linhas": 234,
    "dominio": "pages",
    "hooks_locais": [
     "useAchievements",
@@ -8905,7 +8907,7 @@
     "QuestBuilder"
    ],
    "export_default": "QuestBuilder",
-   "linhas": 381,
+   "linhas": 558,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

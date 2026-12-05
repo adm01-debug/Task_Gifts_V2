@@ -425,6 +425,7 @@
     "useQuizQuestionsWithOptions",
     "useRBAC",
     "useRBACContext",
+    "useReauth",
     "useRecalculatePillarScores",
     "useRecentAttendance",
     "useRecentAuditLogs",
@@ -968,6 +969,7 @@
     "useQuizQuestionsWithOptions",
     "useRBAC",
     "useRBACContext",
+    "useReauth",
     "useRecalculatePillarScores",
     "useRecentAttendance",
     "useRecentAuditLogs",
@@ -1543,13 +1545,15 @@
     "progressbar",
     "radio",
     "radiogroup",
+    "region",
     "role_assigned",
+    "separator",
     "short",
     "status",
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 852
   },
   {
    "protegida": false,

@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1078,
- "arestas": 4935,
+ "arestas": 4943,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 219
+   "importado_por": 221
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -46,7 +46,7 @@
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
-   "importado_por": 92
+   "importado_por": 94
   },
   {
    "arquivo": "src/components/ui/label.tsx",
@@ -264,7 +264,7 @@
   {
    "modulo": "lib",
    "depende_de": 3,
-   "importado_por": 48
+   "importado_por": 49
   },
   {
    "modulo": "services",
@@ -273,7 +273,7 @@
   },
   {
    "modulo": "components",
-   "depende_de": 17,
+   "depende_de": 18,
    "importado_por": 18
   },
   {
@@ -297,9 +297,19 @@
    "importado_por": 4
   },
   {
+   "modulo": "components/security",
+   "depende_de": 6,
+   "importado_por": 3
+  },
+  {
    "modulo": "contexts",
    "depende_de": 4,
    "importado_por": 5
+  },
+  {
+   "modulo": "components/auth",
+   "depende_de": 7,
+   "importado_por": 1
   },
   {
    "modulo": "components/campaigns",
@@ -322,11 +332,6 @@
    "importado_por": 1
   },
   {
-   "modulo": "components/security",
-   "depende_de": 6,
-   "importado_por": 1
-  },
-  {
    "modulo": "components/trails",
    "depende_de": 6,
    "importado_por": 1
@@ -335,11 +340,6 @@
    "modulo": "components/accessibility",
    "depende_de": 2,
    "importado_por": 4
-  },
-  {
-   "modulo": "components/auth",
-   "depende_de": 5,
-   "importado_por": 1
   },
   {
    "modulo": "components/climate",

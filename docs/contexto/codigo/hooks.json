@@ -27,7 +27,7 @@
     "src/components/accessibility/index.ts",
     "src/hooks/useHaptics.ts"
    ],
-   "coberto_por_testes": 10
+   "coberto_por_testes": 11
   },
   {
    "arquivo": "src/components/accessibility/index.ts",
@@ -443,7 +443,7 @@
    "hooks_exportados": [
     "useReauth"
    ],
-   "linhas": 246,
+   "linhas": 289,
    "dominio": "components/security",
    "tabelas": [],
    "rpcs": [],
@@ -452,15 +452,18 @@
     "useAuth",
     "useCallback",
     "useContext",
+    "useMemo",
     "useState",
     "useTwoFactor"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 3,
    "usado_por_arquivos": [
+    "src/components/Providers.tsx",
+    "src/components/auth/TwoFactorSetup.tsx",
     "src/components/security/index.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/components/ui/form.tsx",
