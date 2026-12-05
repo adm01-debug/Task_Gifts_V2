@@ -3301,6 +3301,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/button.tsx": [
+   "src/components/ui/tooltip.tsx",
    "src/hooks/useFeedback.ts",
    "src/hooks/useHaptics.ts",
    "src/lib/utils.ts"

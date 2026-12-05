@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1067,
- "arestas": 4861,
+ "arestas": 4862,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 309
+   "importado_por": 310
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -137,16 +137,16 @@
    "importado_por": 24
   },
   {
+   "arquivo": "src/components/ui/tooltip.tsx",
+   "importado_por": 23
+  },
+  {
    "arquivo": "src/components/ui/table.tsx",
    "importado_por": 22
   },
   {
    "arquivo": "src/lib/bossHistory.ts",
    "importado_por": 22
-  },
-  {
-   "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 21
   },
   {
    "arquivo": "src/hooks/useSEO.ts",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5adbd0b143b308b1f56ced185f5d9db89a53a7f3",
+  "commit": "a05e9a3e38f656c8fc6897173534adf9fc85cebf",
   "branch": "main",
-  "data_commit": "2026-12-05T00:57:01-03:00",
+  "data_commit": "2026-12-05T01:17:39-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "a05e9a3",
+    "data": "2026-12-05",
+    "assunto": "feat: estado desabilitado explicado com motivo acessível (etapa 104) (#410)"
+   },
    {
     "sha": "5adbd0b",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "58b69f5",
     "data": "2026-12-04",
     "assunto": "feat: indicadores de carga so aparecem depois de 150 ms (#385)"
-   },
-   {
-    "sha": "2284d2a",
-    "data": "2026-12-04",
-    "assunto": "feat: sistema unico de avisos (Sonner) acima da barra inferior (#383)"
    }
   ],
-  "arquivos_mudados_7d": 902,
+  "arquivos_mudados_7d": 916,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 138
+    "mudancas": 153
    },
    {
     "pasta": "src/components/security",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "pasta": "src/components/engagement",
@@ -290,11 +290,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/ManagerDashboard.tsx",
+    "arquivo": "src/components/ui/button.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/SocialFeed.tsx",
+    "arquivo": "src/pages/ManagerDashboard.tsx",
     "mudancas": 9
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1819,
-  "arquivos_codigo": 1365,
-  "linhas_codigo": 255759,
+  "arquivos_total": 1820,
+  "arquivos_codigo": 1366,
+  "linhas_codigo": 255863,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 300,
+  "testes": 301,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 485,
-   "linhas": 83376
+   "linhas": 83408
   },
   "src/constants": {
    "arquivos": 1,
@@ -436,11 +436,11 @@
   },
   "src/stories": {
    "arquivos": 30,
-   "linhas": 7242
+   "linhas": 7254
   },
   "src/test": {
-   "arquivos": 257,
-   "linhas": 34134
+   "arquivos": 258,
+   "linhas": 34194
   },
   "src/tests": {
    "arquivos": 21,
