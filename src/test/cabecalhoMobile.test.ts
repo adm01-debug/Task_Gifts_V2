@@ -39,3 +39,22 @@ describe("cabecalho no celular", () => {
     expect(shell).not.toContain("Visualizando {title}");
   });
 });
+
+describe("cabecalho denso no desktop (etapa 106)", () => {
+  it("encolhe ao rolar e volta ao topo com o titulo completo", () => {
+    const shell = src("components/navigation/PageShell.tsx");
+    expect(shell).toContain("IntersectionObserver");
+    expect(shell).toMatch(/compacto\s*\?\s*"text-xl truncate"/);
+    expect(shell).toContain("data-compacto");
+    expect(shell, "transicao sem respeitar prefers-reduced-motion").toContain("motion-reduce:transition-none");
+  });
+
+  it("aceita a densidade compacta para telas de admin", () => {
+    expect(src("components/navigation/PageShell.tsx")).toContain('density === "compact"');
+  });
+
+  it("links de ancora param abaixo do cabecalho fixo", () => {
+    const css = readFileSync(path.resolve(process.cwd(), "src/index.css"), "utf8");
+    expect(css).toMatch(/\[id\]\s*\{\s*scroll-margin-top:\s*5rem;/);
+  });
+});
