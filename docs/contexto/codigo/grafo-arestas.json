@@ -742,6 +742,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/separator.tsx",
    "src/components/ui/switch.tsx",
+   "src/lib/gestosDoApp.ts",
    "src/lib/utils.ts"
   ],
   "src/components/accessibility/MotionProvider.tsx": [
@@ -3903,7 +3904,8 @@
    "src/services/ipWhitelistService.ts"
   ],
   "src/hooks/useKeyboardShortcuts.ts": [
-   "src/hooks/useNavigationHelpers.ts"
+   "src/hooks/useNavigationHelpers.ts",
+   "src/lib/gestosDoApp.ts"
   ],
   "src/hooks/useKudos.ts": [
    "src/components/ui/sonner.tsx",
@@ -4114,7 +4116,8 @@
   "src/hooks/useSwipeNavigation.ts": [
    "src/hooks/useHaptics.ts",
    "src/hooks/useNavigationHelpers.ts",
-   "src/hooks/useOverlayHistory.ts"
+   "src/hooks/useOverlayHistory.ts",
+   "src/lib/gestosDoApp.ts"
   ],
   "src/hooks/useTournaments.ts": [
    "src/hooks/useAuth.tsx",

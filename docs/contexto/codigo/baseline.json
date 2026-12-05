@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e982c1ab9e0f3720d5c3a35c87d85b15695b73b3",
+  "commit": "e735612c06f7e8951b143bdfcf278ac2fcfe19aa",
   "branch": "main",
-  "data_commit": "2026-12-05T08:15:14-03:00",
+  "data_commit": "2026-12-05T08:37:45-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "e735612",
+    "data": "2026-12-05",
+    "assunto": "feat: gesto de voltar e atalhos respeitam contexto e podem ser desligados (#440)"
+   },
    {
     "sha": "e982c1a",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "2108119",
     "data": "2026-12-05",
     "assunto": "feat: cabecalho denso que encolhe ao rolar no desktop (etapa 106) (#412)"
-   },
-   {
-    "sha": "ad1b27f",
-    "data": "2026-12-05",
-    "assunto": "feat: alto contraste por tokens sem filter no body (etapa 105) (#411)"
    }
   ],
-  "arquivos_mudados_7d": 955,
+  "arquivos_mudados_7d": 958,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "src/pages/Shop.tsx",
@@ -254,12 +254,12 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/MobileDrawer.tsx",
+    "arquivo": "src/pages/QuestBuilder.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/QuestBuilder.tsx",
-    "mudancas": 11
+    "arquivo": "src/components/MobileDrawer.tsx",
+    "mudancas": 10
    },
    {
     "arquivo": "src/components/lms/ModuleViewer.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1851,
-  "arquivos_codigo": 1397,
-  "linhas_codigo": 259340,
+  "arquivos_total": 1853,
+  "arquivos_codigo": 1399,
+  "linhas_codigo": 259754,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 328,
+  "testes": 329,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 485,
-   "linhas": 84355
+   "linhas": 84394
   },
   "src/constants": {
    "arquivos": 1,
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 136,
-   "linhas": 15641
+   "linhas": 15748
   },
   "src/i18n": {
    "arquivos": 1,
@@ -419,8 +419,8 @@
    "linhas": 13141
   },
   "src/lib": {
-   "arquivos": 124,
-   "linhas": 23648
+   "arquivos": 125,
+   "linhas": 23730
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 285,
-   "linhas": 36159
+   "arquivos": 286,
+   "linhas": 36345
   },
   "src/tests": {
    "arquivos": 21,

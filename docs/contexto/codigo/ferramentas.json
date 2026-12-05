@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1365)",
+   "TypeScript (1367)",
    "SQL (341)",
    "Markdown (62)",
    "JavaScript (28)",
@@ -833,11 +833,15 @@
    },
    {
     "papel": "status",
-    "ocorrencias": 15
+    "ocorrencias": 16
    },
    {
     "papel": "user",
     "ocorrencias": 9
+   },
+   {
+    "papel": "dialog",
+    "ocorrencias": 8
    },
    {
     "papel": "manager",
@@ -845,10 +849,6 @@
    },
    {
     "papel": "button",
-    "ocorrencias": 7
-   },
-   {
-    "papel": "dialog",
     "ocorrencias": 7
    },
    {
@@ -862,6 +862,10 @@
    {
     "papel": "group",
     "ocorrencias": 3
+   },
+   {
+    "papel": "alertdialog",
+    "ocorrencias": 2
    },
    {
     "papel": "grid",
@@ -884,6 +888,10 @@
     "ocorrencias": 2
    },
    {
+    "papel": "slider",
+    "ocorrencias": 2
+   },
+   {
     "papel": "tooltip",
     "ocorrencias": 2
    },
@@ -892,11 +900,11 @@
     "ocorrencias": 1
    },
    {
-    "papel": "alertdialog",
+    "papel": "banner",
     "ocorrencias": 1
    },
    {
-    "papel": "banner",
+    "papel": "combobox",
     "ocorrencias": 1
    },
    {
@@ -956,6 +964,10 @@
     "ocorrencias": 1
    },
    {
+    "papel": "searchbox",
+    "ocorrencias": 1
+   },
+   {
     "papel": "separator",
     "ocorrencias": 1
    },
@@ -965,6 +977,10 @@
    },
    {
     "papel": "tab",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "textbox",
     "ocorrencias": 1
    }
   ],

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e982c1ab9e0f3720d5c3a35c87d85b15695b73b3",
+  "sha": "e735612c06f7e8951b143bdfcf278ac2fcfe19aa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 11:16 UTC",
-  "files_total": 1862,
-  "code_files": 1744,
-  "code_lines": 306534
+  "generated_at": "2026-12-05 11:40 UTC",
+  "files_total": 1864,
+  "code_files": 1746,
+  "code_lines": 306948
  },
  "version": "1.3.2",
- "facts_hash": "88b3ad28a8ff4d57",
+ "facts_hash": "61d629cd2fad51b6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,8 +203,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 700,
-   ".ts": 667,
+   ".tsx": 701,
+   ".ts": 668,
    ".sql": 341,
    ".mjs": 27,
    ".py": 5,
@@ -55764,7 +55764,7 @@
   {
    "module": "src/components",
    "files": 485,
-   "lines": 84355,
+   "lines": 84394,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56001,7 +56001,7 @@
   {
    "module": "src/hooks",
    "files": 136,
-   "lines": 15641,
+   "lines": 15748,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -56210,8 +56210,8 @@
   },
   {
    "module": "src/lib",
-   "files": 124,
-   "lines": 23648,
+   "files": 125,
+   "lines": 23730,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56331,6 +56331,7 @@
     "src/lib/errorMessages.ts",
     "src/lib/exportReports.ts",
     "src/lib/format.ts",
+    "src/lib/gestosDoApp.ts",
     "src/lib/goalBetCountdown.ts",
     "src/lib/goalBetExposure.ts",
     "src/lib/goalBetFilter.ts",
@@ -56361,8 +56362,7 @@
     "src/lib/memoryGame.ts",
     "src/lib/motionPreference.ts",
     "src/lib/navegacaoAtiva.ts",
-    "src/lib/notificationTypePrefs.ts",
-    "src/lib/notificationUrl.ts"
+    "src/lib/notificationTypePrefs.ts"
    ]
   },
   {
@@ -56932,8 +56932,8 @@
   },
   {
    "module": "src/test",
-   "files": 285,
-   "lines": 36159,
+   "files": 286,
+   "lines": 36345,
    "tables": [
     "kudos",
     "profiles"
@@ -67035,6 +67035,10 @@
    {
     "file": "src/lib/errorMessages.ts",
     "text": "Permission errors"
+   },
+   {
+    "file": "src/lib/gestosDoApp.ts",
+    "text": "* Regra de ouro: sem valor salvo, tudo ligado. Desligar e decisao explicita"
    },
    {
     "file": "src/lib/goalBetExposure.ts",
@@ -78916,6 +78920,11 @@
     "value": "5"
    },
    {
+    "file": "src/hooks/useKeyboardShortcuts.ts",
+    "name": "JANELA_DO_G_MS",
+    "value": "4000"
+   },
+   {
     "file": "src/hooks/useNavigationHelpers.ts",
     "name": "ESPERA_CONTEUDO_MS",
     "value": "1000"
@@ -78939,6 +78948,11 @@
     "file": "src/hooks/useSwipeNavigation.ts",
     "name": "SELETOR_OVERLAY",
     "value": "'[role=\""
+   },
+   {
+    "file": "src/hooks/useSwipeNavigation.ts",
+    "name": "VELOCIDADE_MINIMA",
+    "value": "0.08"
    },
    {
     "file": "src/lib/auctionAdmin.ts",
@@ -79194,6 +79208,16 @@
     "file": "src/lib/format.ts",
     "name": "LOCALE",
     "value": "\"pt-BR\""
+   },
+   {
+    "file": "src/lib/gestosDoApp.ts",
+    "name": "CHAVE",
+    "value": "\"taskgifts-preferencias-de-apoio\""
+   },
+   {
+    "file": "src/lib/gestosDoApp.ts",
+    "name": "EVENTO_PREFERENCIAS",
+    "value": "\"taskgifts:preferencias-de-apoio\""
    },
    {
     "file": "src/lib/goalBetCountdown.ts",
@@ -80725,6 +80749,24 @@
     "field": "type",
     "value": "toggle",
     "kind": "escreve"
+   },
+   {
+    "file": "src/components/accessibility/AccessibilitySettings.tsx",
+    "field": "type",
+    "value": "toggle",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/accessibility/AccessibilitySettings.tsx",
+    "field": "type",
+    "value": "toggle",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/accessibility/AccessibilitySettings.tsx",
+    "field": "type",
+    "value": "toggle",
+    "kind": "compara"
    },
    {
     "file": "src/components/accessibility/AccessibilitySettings.tsx",
@@ -88097,10 +88139,6 @@
     "line": "staleTime: 10 * 60 * 1000, // 10 minutes"
    },
    {
-    "file": "src/hooks/useKeyboardShortcuts.ts",
-    "line": "const timeout = setTimeout(() => { setGPressed(false); }, 1500);"
-   },
-   {
     "file": "src/hooks/useLuckyWheel.ts",
     "line": "staleTime: 5 * 60 * 1000,"
    },
@@ -93875,6 +93913,58 @@
    {
     "file": "src/test/formatacaoPtBr.test.tsx",
     "name": "nenhum arquivo do app formata numero ou data sem locale"
+   },
+   {
+    "file": "src/test/gestoEAtalhosDesligaveis.test.tsx",
+    "name": "gesto de voltar (etapa 138)"
+   },
+   {
+    "file": "src/test/gestoEAtalhosDesligaveis.test.tsx",
+    "name": "volta no deslize limpo a partir da borda"
+   },
+   {
+    "file": "src/test/gestoEAtalhosDesligaveis.test.tsx",
+    "name": "não volta quando o toque nasce dentro de um campo"
+   },
+   {
+    "file": "src/test/gestoEAtalhosDesligaveis.test.tsx",
+    "name": "não volta quando o toque nasce em área com rolagem horizontal"
+   },
+   {
+    "file": "src/test/gestoEAtalhosDesligaveis.test.tsx",
+    "name": "não volta dentro de diálogo não modal (sheet)"
+   },
+   {
+    "file": "src/test/gestoEAtalhosDesligaveis.test.tsx",
+    "name": "touchcancel zera o início e o toque seguinte não conta como deslize"
+   },
+   {
+    "file": "src/test/gestoEAtalhosDesligaveis.test.tsx",
+    "name": "não volta na raiz nem na tela de login"
+   },
+   {
+    "file": "src/test/gestoEAtalhosDesligaveis.test.tsx",
+    "name": "com a preferência desligada nada acontece"
+   },
+   {
+    "file": "src/test/gestoEAtalhosDesligaveis.test.tsx",
+    "name": "atalhos de teclado (etapa 139)"
+   },
+   {
+    "file": "src/test/gestoEAtalhosDesligaveis.test.tsx",
+    "name": "Ctrl+G não arma o modo de navegação"
+   },
+   {
+    "file": "src/test/gestoEAtalhosDesligaveis.test.tsx",
+    "name": "G + letra navega dentro da janela ampliada e o indicador é anunciado"
+   },
+   {
+    "file": "src/test/gestoEAtalhosDesligaveis.test.tsx",
+    "name": "G dentro de select/combobox ou de diálogo não arma o modo"
+   },
+   {
+    "file": "src/test/gestoEAtalhosDesligaveis.test.tsx",
+    "name": "com os atalhos desligados nem G nem ? fazem nada"
    },
    {
     "file": "src/test/goalBetCountdown.test.ts",
@@ -136515,7 +136605,7 @@
   },
   "src/components/KeyboardShortcutsHelp.tsx": {
    "path": "src/components/KeyboardShortcutsHelp.tsx",
-   "lines": 85,
+   "lines": 87,
    "exports": [
     "function KeyboardShortcutsHelp"
    ]
@@ -137344,7 +137434,7 @@
   },
   "src/components/accessibility/AccessibilitySettings.tsx": {
    "path": "src/components/accessibility/AccessibilitySettings.tsx",
-   "lines": 202,
+   "lines": 239,
    "exports": [
     "const AccessibilitySettings"
    ],
@@ -137373,6 +137463,21 @@
      "field": "type",
      "value": "toggle",
      "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "toggle",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "toggle",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "toggle",
+     "kind": "compara"
     },
     {
      "field": "type",
@@ -145246,8 +145351,9 @@
   },
   "src/hooks/useKeyboardShortcuts.ts": {
    "path": "src/hooks/useKeyboardShortcuts.ts",
-   "lines": 150,
+   "lines": 186,
    "exports": [
+    "const JANELA_DO_G_MS",
     "function useKeyboardShortcuts"
    ],
    "navigates": [
@@ -145264,11 +145370,14 @@
     "/quiz",
     "/trails"
    ],
+   "params": [
+    {
+     "name": "JANELA_DO_G_MS",
+     "value": "4000"
+    }
+   ],
    "hooks": [
     "useKeyboardShortcuts"
-   ],
-   "temporal": [
-    "const timeout = setTimeout(() => { setGPressed(false); }, 1500);"
    ]
   },
   "src/hooks/useKudos.ts": {
@@ -146699,7 +146808,7 @@
   },
   "src/hooks/useSwipeNavigation.ts": {
    "path": "src/hooks/useSwipeNavigation.ts",
-   "lines": 91,
+   "lines": 162,
    "exports": [
     "function useSwipeNavigation"
    ],
@@ -146707,6 +146816,10 @@
     {
      "name": "SELETOR_OVERLAY",
      "value": "'[role=\""
+    },
+    {
+     "name": "VELOCIDADE_MINIMA",
+     "value": "0.08"
     }
    ],
    "rule_comments": [
@@ -149252,6 +149365,32 @@
     }
    ],
    "doc": "Formatacao unica de numeros e datas em pt-BR. O navegador do colaborador pode estar em en-US; sem locale fixo o mesmo saldo aparece como \"12,450\" numa tela e \"12.450\" em outra. Tudo que o usuario le passa por aqui."
+  },
+  "src/lib/gestosDoApp.ts": {
+   "path": "src/lib/gestosDoApp.ts",
+   "lines": 82,
+   "exports": [
+    "interface PreferenciasDeApoio",
+    "const EVENTO_PREFERENCIAS",
+    "function lerPreferenciasDeApoio",
+    "function lerPreferenciaDeApoio",
+    "function salvarPreferenciaDeApoio",
+    "function aoMudarPreferenciaDeApoio"
+   ],
+   "params": [
+    {
+     "name": "CHAVE",
+     "value": "\"taskgifts-preferencias-de-apoio\""
+    },
+    {
+     "name": "EVENTO_PREFERENCIAS",
+     "value": "\"taskgifts:preferencias-de-apoio\""
+    }
+   ],
+   "rule_comments": [
+    "* Regra de ouro: sem valor salvo, tudo ligado. Desligar e decisao explicita"
+   ],
+   "doc": "Preferencias de gesto e atalho do app (painel de Acessibilidade). Ficam em localStorage e num evento proprio do window porque quem consome (`useSwipeNavigation` e `useKeyboardShortcuts`) vive fora do AccessibilityProvider: o swipe e ligado na raiz, acima dos providers. Regra de ouro: sem valor salvo …"
   },
   "src/lib/goalBetCountdown.ts": {
    "path": "src/lib/goalBetCountdown.ts",
@@ -163389,7 +163528,7 @@
   },
   "src/test/atalhosVoltar.test.tsx": {
    "path": "src/test/atalhosVoltar.test.tsx",
-   "lines": 69,
+   "lines": 75,
    "is_test": true,
    "routes": [
     {
@@ -165400,6 +165539,26 @@
     "formatDate cobre curta, longa, data e hora",
     "formatRelative fala em portugues",
     "nenhum arquivo do app formata numero ou data sem locale"
+   ]
+  },
+  "src/test/gestoEAtalhosDesligaveis.test.tsx": {
+   "path": "src/test/gestoEAtalhosDesligaveis.test.tsx",
+   "lines": 176,
+   "is_test": true,
+   "tests": [
+    "gesto de voltar (etapa 138)",
+    "volta no deslize limpo a partir da borda",
+    "não volta quando o toque nasce dentro de um campo",
+    "não volta quando o toque nasce em área com rolagem horizontal",
+    "não volta dentro de diálogo não modal (sheet)",
+    "touchcancel zera o início e o toque seguinte não conta como deslize",
+    "não volta na raiz nem na tela de login",
+    "com a preferência desligada nada acontece",
+    "atalhos de teclado (etapa 139)",
+    "Ctrl+G não arma o modo de navegação",
+    "G + letra navega dentro da janela ampliada e o indicador é anunciado",
+    "G dentro de select/combobox ou de diálogo não arma o modo",
+    "com os atalhos desligados nem G nem ? fazem nada"
    ]
   },
   "src/test/goalBetCountdown.test.ts": {
@@ -167936,7 +168095,7 @@
   },
   "src/test/swipeNavigationOverlay.test.tsx": {
    "path": "src/test/swipeNavigationOverlay.test.tsx",
-   "lines": 92,
+   "lines": 94,
    "is_test": true,
    "rule_comments": [
     "* Etapa 10: o gesto de voltar pela borda esquerda nao pode disparar quando ha"
@@ -167952,7 +168111,7 @@
   },
   "src/test/swipeNavigationSemHistorico.test.tsx": {
    "path": "src/test/swipeNavigationSemHistorico.test.tsx",
-   "lines": 63,
+   "lines": 65,
    "is_test": true,
    "tests": [
     "gesto de borda sem historico",
@@ -174469,10 +174628,27 @@
   }
  },
  "git": {
-  "sha": "e982c1ab9e0f3720d5c3a35c87d85b15695b73b3",
+  "sha": "e735612c06f7e8951b143bdfcf278ac2fcfe19aa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "e735612",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat: gesto de voltar e atalhos respeitam contexto e podem ser desligados (#440)",
+    "files": [
+     "src/components/KeyboardShortcutsHelp.tsx",
+     "src/components/accessibility/AccessibilitySettings.tsx",
+     "src/hooks/useKeyboardShortcuts.ts",
+     "src/hooks/useSwipeNavigation.ts",
+     "src/lib/gestosDoApp.ts",
+     "src/test/atalhosVoltar.test.tsx",
+     "src/test/gestoEAtalhosDesligaveis.test.tsx",
+     "src/test/swipeNavigationOverlay.test.tsx",
+     "src/test/swipeNavigationSemHistorico.test.tsx"
+    ]
+   },
    {
     "sha": "e982c1a",
     "date": "2026-12-05",
@@ -175219,41 +175395,12 @@
      "src/index.css",
      "src/test/contrasteTokens.test.ts"
     ]
-   },
-   {
-    "sha": "84e2b41",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat: estado de erro unico (etapa 88) (#404)",
-    "files": [
-     "src/components/ErrorBoundary.tsx",
-     "src/components/GlobalErrorBoundary.tsx",
-     "src/components/IpAccessGuard.tsx",
-     "src/components/OfflineIndicator.tsx",
-     "src/components/SectionErrorBoundary.tsx",
-     "src/components/admin/DemographicValuesPanel.tsx",
-     "src/components/feedback/FeedbackSummaryCard.tsx",
-     "src/components/mobile/NetworkStatusBar.tsx",
-     "src/components/rbac/ProtectedRoute.tsx",
-     "src/components/shop/PurchaseHistory.tsx",
-     "src/components/ui/error-state.tsx",
-     "src/lib/rotaSemelhante.ts",
-     "src/pages/NotFound.tsx",
-     "src/pages/Shop.tsx",
-     "src/test/chunkComRetry.test.tsx",
-     "src/test/errorState.test.tsx",
-     "src/test/feedback360Flow.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/index.css",
     7
-   ],
-   [
-    "src/pages/Shop.tsx",
-    5
    ],
    [
     "src/components/navigation/PageShell.tsx",
@@ -175265,6 +175412,10 @@
    ],
    [
     "src/components/mobile/MobileBottomNav.tsx",
+    4
+   ],
+   [
+    "src/pages/Shop.tsx",
     4
    ],
    [
@@ -175316,15 +175467,15 @@
     3
    ],
    [
-    "src/components/shop/PurchaseHistory.tsx",
-    3
-   ],
-   [
     "src/components/ui/micro-quest-card.tsx",
     3
    ],
    [
     "src/components/bi/BIChartComponents.tsx",
+    3
+   ],
+   [
+    "src/pages/EngagementReports.tsx",
     3
    ]
   ]

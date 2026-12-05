@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e982c1ab9e0f3720d5c3a35c87d85b15695b73b3` (2026-12-05T08:15:14-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e735612c06f7e8951b143bdfcf278ac2fcfe19aa` (2026-12-05T08:37:45-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1365), SQL (341), Markdown (62), JavaScript (28), JSON (15), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1367), SQL (341), Markdown (62), JavaScript (28), JSON (15), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1851 |
-| arquivos_codigo | 1397 |
-| linhas_codigo | 259340 |
+| arquivos_total | 1853 |
+| arquivos_codigo | 1399 |
+| linhas_codigo | 259754 |
 | rotas | 89 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 241 |
 | migrations | 329 |
 | cron_jobs | 41 |
-| testes | 328 |
+| testes | 329 |
 | workflows | 7 |
 | scripts | 33 |
 | docs_md | 62 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/components (1), src/pages (1)
 - componentes: src/components (452), src/pages (87), src/contexts (6)
 - hooks: src/hooks (136), src/components (23), src/contexts (6)
-- servicos_logica: src/lib (124), src/services (101), src/integrations (3)
-- testes: co-localizado (*.test) (307), outro (14), tests/ (3)
+- servicos_logica: src/lib (125), src/services (101), src/integrations (3)
+- testes: co-localizado (*.test) (308), outro (14), tests/ (3)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (10), scripts/ci (6), scripts/db-audit (4)
@@ -98,7 +98,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/ui | 0 | 0 | 69 | 14 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 16 | 0 | 0 |
 | hooks | 0 | 0 | 136 | 520 | 10 | 161 |
-| lib | 0 | 0 | 124 | 499 | 14 | 177 |
+| lib | 0 | 0 | 125 | 499 | 14 | 177 |
 | pages | 1 | 1 | 87 | 533 | 15 | 180 |
 | services | 0 | 0 | 98 | 8 | 9 | 165 |
 | stories | 0 | 0 | 30 | 499 | 14 | 177 |
@@ -274,7 +274,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): CRON_SECRET, INTERNAL_FUNCTION_SECRET, OPENROUTER_API_KEY, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENV, SLACK_ALERT_WEBHOOK_URL, UPSTASH_REDIS_REST_TOKEN, UPSTASH_REDIS_REST_URL, VITE_BITRIX_WEBHOOK_URL, VITE_SENTRY_DSN, WEBHOOK_HEALTH_MIN_SAMPLE, WEBHOOK_HEALTH_THRESHOLD
 
 ## Permissões / papéis
-- papéis no código: alert (22), admin (16), status (15), user (9), manager (8), button (7), dialog (7), system (6), assistant (3), group (3), grid (2), mentor (2), progressbar (2), radio (2), radiogroup (2), tooltip (2), Cargos (1), alertdialog (1), banner (1), contentinfo (1), gridcell (1), img (1), link (1), list (1), listitem (1), long (1), menu (1), menuitem (1), navigation (1), presentation (1), region (1), robot (1), role_assigned (1), separator (1), short (1), tab (1)
+- papéis no código: alert (22), admin (16), status (16), user (9), dialog (8), manager (8), button (7), system (6), assistant (3), group (3), alertdialog (2), grid (2), mentor (2), progressbar (2), radio (2), radiogroup (2), slider (2), tooltip (2), Cargos (1), banner (1), combobox (1), contentinfo (1), gridcell (1), img (1), link (1), list (1), listitem (1), long (1), menu (1), menuitem (1), navigation (1), presentation (1), region (1), robot (1), role_assigned (1), searchbox (1), separator (1), short (1), tab (1), textbox (1)
 - enums de papel: app_role: admin|manager|employee
 - guards: src/components/IpAccessGuard.tsx, src/components/engagement/diagnostics/AnonymityGuardNotice.tsx, src/components/rbac/AccessControl.tsx, src/components/rbac/ProtectedRoute.tsx, src/contexts/NavigationGuardContext.tsx · rotas protegidas: 83 · públicas: /*, /*, /forgot-password, /reset-password, /verificar, /verificar/:code
 - feature flags: nenhuma
@@ -297,14 +297,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12672 nós · 33764 arestas · 924 comunidades · grafo do commit `e982c1ab`
-- comunidades maiores: lucide-react (343), button.tsx (285), badge.tsx (224), client.ts (180), AdminPanel.tsx (166), vitest (142), cn (130), App.tsx (127), skeleton.tsx (122), react (117), navigation/index.ts (115), routes.ts (106)
+- 12691 nós · 33813 arestas · 935 comunidades · grafo do commit `e735612c`
+- comunidades maiores: card.tsx (322), react (176), lucide-react (166), vitest (165), Button (151), select.tsx (124), cn (118), AdminPanel.tsx (114), ref_node_fs (110), formatNumber (108), QuizAdmin.tsx (107), dialog.tsx (106)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), useRBAC() (src/hooks/useRBAC.ts), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/db-audit/consultas.sql (37)
-- src/App.tsx (24)
+- src/App.tsx (23)
 - src/pages/Shop.tsx (23)
 - docs/agentes/banco.md (20)
 - src/components/mobile/MobileBottomNav.tsx (17)
@@ -317,7 +317,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/shop/RewardCard.tsx (12)
 - src/pages/Auth.tsx (12)
 - src/pages/Checkins.tsx (12)
-- src/components/MobileDrawer.tsx (11)
+- src/pages/QuestBuilder.tsx (11)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -389,6 +389,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-05 `e735612` feat: gesto de voltar e atalhos respeitam contexto e podem ser desligados (#440)
 - 2026-12-05 `e982c1a` feat: rede e carregamento anunciados por regioes vivas (#438)
 - 2026-12-05 `b72e1d9` feat: titulo da aba vem do title do PageShell em todas as telas (#437)
 - 2026-12-05 `bf6af29` fix: sidebar com grupos de disclosure, um unico landmark e botao de menu com estado (#435)
@@ -403,7 +404,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `af2d17e` feat(ux): troca o popup do navegador por confirmação nomeada nas ações destrutivas (#425)
 - 2026-12-05 `84a33dd` feat(admin): avisar antes de descartar anuncio ou pesquisa em rascunho (#424)
 - 2026-12-05 `b2c2627` feat(painel): exclusoes destrutivas pedem confirmacao com impacto (#423)
-- 2026-12-05 `7295e51` feat: publicar, travar e anular mercado pedem confirmacao com numero de apostas e pote (etapa 119) (#422)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

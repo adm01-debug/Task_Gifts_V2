@@ -2428,7 +2428,7 @@
    "hooks_exportados": [
     "useKeyboardShortcuts"
    ],
-   "linhas": 150,
+   "linhas": 186,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2445,7 +2445,7 @@
    "usado_por_arquivos": [
     "src/components/KeyboardShortcutsHelp.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useKudos.ts",
@@ -4178,7 +4178,7 @@
    "hooks_exportados": [
     "useSwipeNavigation"
    ],
-   "linhas": 91,
+   "linhas": 162,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4187,14 +4187,15 @@
     "useEffect",
     "useHapticFeedback",
     "useNavigate",
-    "useSmartBack"
+    "useSmartBack",
+    "useState"
    ],
    "canais_realtime": [],
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/App.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useTempoEsgotado.ts",

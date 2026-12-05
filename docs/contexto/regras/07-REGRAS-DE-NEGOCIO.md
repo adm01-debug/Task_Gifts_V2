@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e982c1ab9e` · branch `main` · 2026-12-05 11:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e735612c06` · branch `main` · 2026-12-05 11:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2887,11 +2887,13 @@ _nenhum item encontrado_
 | `STALE` | `60` | `src/hooks/useActionPlans.ts` |
 | `CHART_SERIES_MAX` | `8` | `src/hooks/useChartColors.ts` |
 | `STALE` | `5` | `src/hooks/useEngagementDiagnostics.ts` |
+| `JANELA_DO_G_MS` | `4000` | `src/hooks/useKeyboardShortcuts.ts` |
 | `ESPERA_CONTEUDO_MS` | `1000` | `src/hooks/useNavigationHelpers.ts` |
 | `TEMPO_DESFAZER_MS` | `8000` | `src/hooks/useNotifications.ts` |
 | `STALE` | `5` | `src/hooks/useNr1Risk.ts` |
 | `STALE` | `30` | `src/hooks/useOpinions.ts` |
 | `SELETOR_OVERLAY` | `'[role="` | `src/hooks/useSwipeNavigation.ts` |
+| `VELOCIDADE_MINIMA` | `0.08` | `src/hooks/useSwipeNavigation.ts` |
 | `MIN_WINDOW_MS` | `10` | `src/lib/auctionAdmin.ts` |
 | `MAX_WINDOW_MS` | `30` | `src/lib/auctionAdmin.ts` |
 | `MAX_TITLE_LENGTH` | `120` | `src/lib/auctionAdmin.ts` |
@@ -2943,6 +2945,8 @@ _nenhum item encontrado_
 | `INSIGHT_MIN_BENCHMARK_SAMPLE` | `30` | `src/lib/engagementInsights.ts` |
 | `BOM` | `"\uFEFF"` | `src/lib/exportReports.ts` |
 | `LOCALE` | `"pt-BR"` | `src/lib/format.ts` |
+| `CHAVE` | `"taskgifts-preferencias-de-apoio"` | `src/lib/gestosDoApp.ts` |
+| `EVENTO_PREFERENCIAS` | `"taskgifts:preferencias-de-apoio"` | `src/lib/gestosDoApp.ts` |
 | `COUNTDOWN_URGENT_MS` | `60` | `src/lib/goalBetCountdown.ts` |
 | `COUNTDOWN_SOON_MS` | `24` | `src/lib/goalBetCountdown.ts` |
 | `MINUTE` | `60` | `src/lib/goalBetCountdown.ts` |
@@ -3190,7 +3194,6 @@ _nenhum item encontrado_
 | `staleTime: 5 * 60 * 1000, // 5 minutes` | `src/hooks/useExecutiveMetrics.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useHighPotentials.ts` |
 | `staleTime: 10 * 60 * 1000, // 10 minutes` | `src/hooks/useHighPotentials.ts` |
-| `const timeout = setTimeout(() => { setGPressed(false); }, 1500);` | `src/hooks/useKeyboardShortcuts.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useLuckyWheel.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useMemoryGame.ts` |
 | `const STALE = 5 * 60 * 1000;` | `src/hooks/useNr1Risk.ts` |
@@ -3767,7 +3770,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2896 testes em 312 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2909 testes em 313 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3846,6 +3849,7 @@ _nenhum item encontrado_
 | `src/test/boardTrail.simulation.test.ts` | 13 | boardTrail — normalização · ordena, deduplica posições e sanea valores · rejeita tabuleiros curtos ou sem chegada · boardTrail — dado determinístico … |
 | `src/test/clientUpdatePayloads.test.ts` | 13 | payloads de atualização respeitam colunas reais · avatar %s atualiza somente %s · avatar novo mantém user_id e permite limpar a seleção · datas do perfil não alteram outros campos … |
 | `src/test/feedback360Flow.test.tsx` | 13 | aggregateFeedbackSummary · ranks repeated comments by real frequency, ignoring case and extra spaces · caps the ranking at the 5 most cited comments · computes average and breakdown by relationship … |
+| `src/test/gestoEAtalhosDesligaveis.test.tsx` | 13 | gesto de voltar (etapa 138) · volta no deslize limpo a partir da borda · não volta quando o toque nasce dentro de um campo · não volta quando o toque nasce em área com rolagem horizontal … |
 | `src/test/goalBetStakePreview.test.ts` | 13 | computeGoalBetStakePreview · bloqueia sem mercado · bloqueia opção inexistente · bloqueia mercado fora de  … |
 | `src/test/memoryGame.simulation.test.ts` | 13 | buildMemoryBoard · gera duas cartas por par e limita o tamanho do tabuleiro · é determinístico para o mesmo seed e varia entre seeds · descarta pares com texto vazio e tolera baralhos menores que o limite … |
 | `src/test/auction.simulation.test.ts` | 12 | auctionEngine — regras de lance · exige o lance inicial no primeiro lance · exige incremento mínimo ao aumentar o próprio lance · retém apenas a diferença ao aumentar (caução incremental) … |
@@ -4070,8 +4074,7 @@ _nenhum item encontrado_
 | `src/test/transicaoDirecional.test.tsx` | 3 | Transição direcional (etapa 50) · Voltar/Avançar (POP) entra pela esquerda; navegar (PUSH) pela direita · com prefers-reduced-motion nenhum deslocamento é aplicado |
 | `src/test/trocaConta.test.tsx` | 3 | AuthProvider: troca de conta limpa o cache · sair e entrar com outra conta nao deixa saldo nem historico do anterior · renovacao de token da mesma conta mantem o cache |
 | `src/test/useFuseSearchIndice.test.tsx` | 3 | índice do Fuse · não é reconstruído quando o chamador recria keys/options iguais · reconstrói quando as chaves de busca mudam de verdade |
-| `src/test/voltarMobileRespeitaDestino.test.tsx` | 3 | Voltar no cabecalho do celular · usa o destino declarado pela pagina (seta do cabecalho no celular) · nao mostra a seta numa aba principal (seta do cabecalho no celular) |
-| … +12 linhas — lista completa em `context.json` | | |
+| … +13 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4274,6 +4277,7 @@ _nenhum item encontrado_
 | ("assinatura não encontrada"). Um 404 de negócio não pode desabilitar a | `src/lib/edgeErrors.ts` |
 | * Retorna a string apenas se ela tiver conteúdo útil. */ | `src/lib/edgeErrors.ts` |
 | Permission errors | `src/lib/errorMessages.ts` |
+| * Regra de ouro: sem valor salvo, tudo ligado. Desligar e decisao explicita | `src/lib/gestosDoApp.ts` |
 | * Acima disto pedimos atenção; acima do limite alto, alertamos forte. */ | `src/lib/goalBetExposure.ts` |
 | * Exposição determinística do apostador: soma apenas os aportes em mercados | `src/lib/goalBetExposure.ts` |
 | * Histórico determinístico do apostador: considera apenas mercados já | `src/lib/goalBetHistory.ts` |
@@ -4428,5 +4432,4 @@ _nenhum item encontrado_
 | para administradores, que só têm permissão de leitura. | `src/services/luckyWheelService.ts` |
 | Falha de nome não pode derrubar a auditoria: degrada para "Administrador". | `src/services/luckyWheelService.ts` |
 | RPCs SECURITY DEFINER — o cliente apenas relata o desempenho. | `src/services/memoryGameService.ts` |
-| * Inclui baralhos inativos (visíveis apenas para admins pela policy de SELECT). */ | `src/services/memoryGameService.ts` |
-| … +75 linhas — lista completa em `context.json` | |
+| … +76 linhas — lista completa em `context.json` | |

@@ -74,7 +74,7 @@
     "AccessibilitySettings"
    ],
    "export_default": null,
-   "linhas": 202,
+   "linhas": 239,
    "dominio": "components/accessibility",
    "hooks_locais": [
     "useAccessibility"
@@ -3320,7 +3320,7 @@
     "KeyboardShortcutsHelp"
    ],
    "export_default": null,
-   "linhas": 85,
+   "linhas": 87,
    "dominio": "components",
    "hooks_locais": [
     "useKeyboardShortcuts"

@@ -17,12 +17,12 @@
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (124)",
+   "src/lib (125)",
    "src/services (101)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (307)",
+   "co-localizado (*.test) (308)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: gesto de voltar e atalhos respeitam contexto e podem ser desligados (#440)",
    "feat: rede e carregamento anunciados por regioes vivas (#438)",
    "feat: titulo da aba vem do title do PageShell em todas as telas (#437)",
    "fix: sidebar com grupos de disclosure, um unico landmark e botao de menu com estado (#435)",
-   "fix: rolagem e transicao de rota respeitam menos movimento do sistema (#434)",
-   "fix: tour de onboarding vira dialogo com foco no card e nao engole o Enter da pagina (#433)"
+   "fix: rolagem e transicao de rota respeitam menos movimento do sistema (#434)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
