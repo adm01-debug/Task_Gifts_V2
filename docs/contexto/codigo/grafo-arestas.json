@@ -4074,6 +4074,7 @@
   ],
   "src/hooks/useQuests.ts": [
    "src/hooks/useAuth.tsx",
+   "src/services/loggingService.ts",
    "src/services/questsService.ts"
   ],
   "src/hooks/useQuizQuestions.ts": [

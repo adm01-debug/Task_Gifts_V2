@@ -3587,7 +3587,7 @@
     "useUpdateQuest",
     "useUpdateQuestProgress"
    ],
-   "linhas": 235,
+   "linhas": 256,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3605,7 +3605,7 @@
     "src/pages/ManagerDashboard.tsx",
     "src/pages/QuestBuilder.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useQuizQuestions.ts",

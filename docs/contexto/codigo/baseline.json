@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f67b0cd111a743d4434f3d4d423a9f9ab3148462",
+  "commit": "a8ae09bc3d764fdaa7987b0b46f8f54f874acd6e",
   "branch": "main",
-  "data_commit": "2026-12-05T18:06:32-03:00",
+  "data_commit": "2026-12-05T18:36:48-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "a8ae09b",
+    "data": "2026-12-05",
+    "assunto": "fix(quests): salvar quest e etapas sem duplicar no retry (etapa 164) (#461)"
+   },
    {
     "sha": "f67b0cd",
     "data": "2026-12-05",
@@ -126,11 +131,6 @@
     "sha": "e982c1a",
     "data": "2026-12-05",
     "assunto": "feat: rede e carregamento anunciados por regioes vivas (#438)"
-   },
-   {
-    "sha": "b72e1d9",
-    "data": "2026-12-05",
-    "assunto": "feat: titulo da aba vem do title do PageShell em todas as telas (#437)"
    }
   ],
   "arquivos_mudados_7d": 970,
@@ -226,11 +226,11 @@
     "mudancas": 15
    },
    {
-    "arquivo": "src/components/MobileDrawer.tsx",
-    "mudancas": 14
+    "arquivo": "src/pages/QuestBuilder.tsx",
+    "mudancas": 15
    },
    {
-    "arquivo": "src/pages/QuestBuilder.tsx",
+    "arquivo": "src/components/MobileDrawer.tsx",
     "mudancas": 14
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1882,
-  "arquivos_codigo": 1428,
-  "linhas_codigo": 263391,
+  "arquivos_total": 1883,
+  "arquivos_codigo": 1429,
+  "linhas_codigo": 263516,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 352,
+  "testes": 353,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 138,
-   "linhas": 15847
+   "linhas": 15868
   },
   "src/i18n": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 26287
+   "linhas": 26295
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 309,
-   "linhas": 38400
+   "arquivos": 310,
+   "linhas": 38496
   },
   "src/tests": {
    "arquivos": 21,
@@ -573,12 +573,12 @@
    "linhas": 569
   },
   {
-   "arquivo": "src/services/trailsService.ts",
-   "linhas": 565
+   "arquivo": "src/pages/QuestBuilder.tsx",
+   "linhas": 566
   },
   {
-   "arquivo": "src/pages/QuestBuilder.tsx",
-   "linhas": 558
+   "arquivo": "src/services/trailsService.ts",
+   "linhas": 565
   }
  ],
  "qualidade": {

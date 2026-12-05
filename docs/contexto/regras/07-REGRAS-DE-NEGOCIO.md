@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f67b0cd111` · branch `main` · 2026-12-05 21:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a8ae09bc3d` · branch `main` · 2026-12-05 21:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3785,7 +3785,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (3026 testes em 336 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3030 testes em 337 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4049,6 +4049,7 @@ _nenhum item encontrado_
 | `src/test/politicaHistorico.test.ts` | 4 | politica de historico da navegacao (etapa 35) · trocar de area usa replace, sem empilhar historico · tocar na area ja ativa nao navega e volta ao topo · cinco toques na area ativa nao criam nenhuma entrada nova |
 | `src/test/profilesServiceEconomyKind.test.ts` | 4 | profilesService — kind das RPCs de economia · addXp sem evento usa kind aceito pela RPC · addCoins sem evento usa kind aceito pela RPC · addXp com evento respeita o kind informado |
 | `src/test/progressoImportacao.test.tsx` | 4 | progresso da importacao de campanhas (etapa 69) · informa a contagem crescente e termina no total de linhas · para assim que o usuario cancela · mantem deduplicacao e numeracao das linhas em lotes |
+| `src/test/questCriaAtomica164.test.tsx` | 4 | criar quest com etapas (etapa 164) · nova tentativa depois de falha nas etapas nao cria outra quest · quando a quest nao pode ser desfeita, a nova tentativa reaproveita o id criado · sucesso grava as etapas na ordem certa |
 | `src/test/reducedMotion.test.ts` | 4 | preferência de menos movimento · o app inteiro está sob MotionConfig que respeita sistema e toggle do app · o CSS continua cobrindo animação declarativa · a barra inferior mobile é montada num lugar só |
 | `src/test/salvarCriarOutro151.test.tsx` | 4 | Salvar e criar outro / Duplicar (etapa 151) · mercado copiado ganha (cópia), mantém regras e não carrega id · Salvar e criar outro grava, limpa só a pergunta e mantém o diálogo aberto · recompensa copiada herda categoria/preço e zera o estoque |
 | `src/test/sidebarDisclosure.test.tsx` | 4 | sidebar: grupos como disclosure · cabecalho expoe aria-expanded e aria-controls apontando para os itens · grupo com a rota atual fica aberto e anuncia aria-disabled · na sidebar recolhida o rotulo do icone aparece no foco do teclado |
@@ -4088,8 +4089,7 @@ _nenhum item encontrado_
 | `src/test/confirmacaoNomeadaAcoes.test.tsx` | 3 | ações destrutivas usam o diálogo nomeado, não o popup do navegador · nenhum arquivo de src chama confirm() nativo · as telas de exclusão montam o ConfirmDialog |
 | `src/test/coresDeJogoSeguemTema.test.ts` | 3 | cores de jogo seguem o tema (etapa 108) · sem cor fixa de tema escuro em %s · existe o token de texto sobre midia nos dois temas |
 | `src/test/erroFormularioRetentativa.test.tsx` | 3 | erro de formulário fica visível e permite nova tentativa · falha ao enviar kudos mostra aviso persistente com ação de tentar de novo · falha ao criar leilão mostra o erro na tela, mantém o que foi digitado e reenvia |
-| `src/test/escalaTipografica.test.ts` | 3 | escala tipografica · nao usa fontes de 8 a 11px em nenhum componente · declara os tokens text-caption e text-label em rem |
-| … +36 linhas — lista completa em `context.json` | | |
+| … +37 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
