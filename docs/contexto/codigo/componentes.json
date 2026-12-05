@@ -449,7 +449,7 @@
     "SurveyResultsCard"
    ],
    "export_default": null,
-   "linhas": 320,
+   "linhas": 323,
    "dominio": "components/admin",
    "hooks_locais": [
     "useCreateENPSSurvey",
@@ -734,7 +734,7 @@
     "STATUS_LABELS"
    ],
    "export_default": null,
-   "linhas": 218,
+   "linhas": 219,
    "dominio": "components/admin",
    "hooks_locais": [
     "useCreatePlanAction",
@@ -1194,7 +1194,7 @@
     "AttendanceModule"
    ],
    "export_default": null,
-   "linhas": 410,
+   "linhas": 411,
    "dominio": "components",
    "hooks_locais": [
     "useAttendanceSettings",
@@ -1462,7 +1462,7 @@
     "AutoChallengesWidget"
    ],
    "export_default": null,
-   "linhas": 271,
+   "linhas": 273,
    "dominio": "components",
    "hooks_locais": [
     "useAutoChallenges"
@@ -1535,7 +1535,7 @@
     "KPICard"
    ],
    "export_default": null,
-   "linhas": 100,
+   "linhas": 101,
    "dominio": "components/bi",
    "hooks_locais": [],
    "tabelas": [],
@@ -1563,7 +1563,7 @@
     "BIOKRsTab"
    ],
    "export_default": null,
-   "linhas": 86,
+   "linhas": 87,
    "dominio": "components/bi",
    "hooks_locais": [],
    "tabelas": [],
@@ -1591,7 +1591,7 @@
     "BITrainingTab"
    ],
    "export_default": null,
-   "linhas": 108,
+   "linhas": 111,
    "dominio": "components/bi",
    "hooks_locais": [],
    "tabelas": [],
@@ -1773,7 +1773,7 @@
     "BossDepartmentComparisonCardProps"
    ],
    "export_default": null,
-   "linhas": 175,
+   "linhas": 176,
    "dominio": "components/boss",
    "hooks_locais": [
     "useDepartments"
@@ -1790,7 +1790,7 @@
     "BossExecutiveSummaryCardProps"
    ],
    "export_default": null,
-   "linhas": 279,
+   "linhas": 280,
    "dominio": "components/boss",
    "hooks_locais": [
     "useBossWinRateGoals",
@@ -1841,7 +1841,7 @@
     "BossWinRateGoalsCardProps"
    ],
    "export_default": null,
-   "linhas": 278,
+   "linhas": 279,
    "dominio": "components/boss",
    "hooks_locais": [
     "useBossWinRateGoals",
@@ -1878,7 +1878,7 @@
     "CampaignCard"
    ],
    "export_default": null,
-   "linhas": 107,
+   "linhas": 108,
    "dominio": "components/campaigns",
    "hooks_locais": [],
    "tabelas": [],
@@ -1911,7 +1911,7 @@
     "CampaignImportDialogProps"
    ],
    "export_default": null,
-   "linhas": 405,
+   "linhas": 406,
    "dominio": "components/campaigns",
    "hooks_locais": [],
    "tabelas": [],
@@ -1989,7 +1989,7 @@
     "CampaignTeamsPanelProps"
    ],
    "export_default": null,
-   "linhas": 378,
+   "linhas": 379,
    "dominio": "components/campaigns",
    "hooks_locais": [
     "useCampaignTeams"
@@ -2181,7 +2181,7 @@
     "CertificationsPanel"
    ],
    "export_default": null,
-   "linhas": 393,
+   "linhas": 394,
    "dominio": "components",
    "hooks_locais": [
     "useCertifications",
@@ -2229,7 +2229,7 @@
     "ChurnPredictionPanel"
    ],
    "export_default": null,
-   "linhas": 395,
+   "linhas": 396,
    "dominio": "components",
    "hooks_locais": [
     "useChurnPrediction"
@@ -2288,7 +2288,7 @@
     "ClimateSurveyResults"
    ],
    "export_default": null,
-   "linhas": 156,
+   "linhas": 157,
    "dominio": "components/climate",
    "hooks_locais": [
     "useENPS",
@@ -2323,7 +2323,7 @@
     "ComboIndicator"
    ],
    "export_default": null,
-   "linhas": 271,
+   "linhas": 272,
    "dominio": "components",
    "hooks_locais": [
     "useTodayCombo"
@@ -2437,7 +2437,7 @@
     "DailyQuestsLazy"
    ],
    "export_default": null,
-   "linhas": 243,
+   "linhas": 242,
    "dominio": "components",
    "hooks_locais": [
     "useAllMissions",
@@ -2488,7 +2488,7 @@
     "DashboardLeftColumn"
    ],
    "export_default": null,
-   "linhas": 119,
+   "linhas": 121,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [],
@@ -2564,7 +2564,7 @@
     "DepartmentRankings"
    ],
    "export_default": "DepartmentRankings",
-   "linhas": 363,
+   "linhas": 364,
    "dominio": "components",
    "hooks_locais": [
     "useDepartments",
@@ -2748,7 +2748,7 @@
     "ContinuousSurveyWidget"
    ],
    "export_default": null,
-   "linhas": 178,
+   "linhas": 179,
    "dominio": "components/engagement",
    "hooks_locais": [
     "useActiveEngagementCycle",
@@ -2796,7 +2796,7 @@
     "BenchmarkComparisonProps"
    ],
    "export_default": null,
-   "linhas": 202,
+   "linhas": 203,
    "dominio": "components/engagement",
    "hooks_locais": [],
    "tabelas": [],
@@ -2825,7 +2825,7 @@
     "FactorRankingProps"
    ],
    "export_default": null,
-   "linhas": 118,
+   "linhas": 119,
    "dominio": "components/engagement",
    "hooks_locais": [],
    "tabelas": [],
@@ -2901,7 +2901,7 @@
     "StrugglingAreasSection"
    ],
    "export_default": null,
-   "linhas": 153,
+   "linhas": 154,
    "dominio": "components/engagement",
    "hooks_locais": [],
    "tabelas": [],
@@ -2997,7 +2997,7 @@
     "ActionPlanCardProps"
    ],
    "export_default": null,
-   "linhas": 78,
+   "linhas": 79,
    "dominio": "components/engagement",
    "hooks_locais": [],
    "tabelas": [],
@@ -3057,7 +3057,7 @@
     "MetricCard"
    ],
    "export_default": null,
-   "linhas": 93,
+   "linhas": 94,
    "dominio": "components/executive",
    "hooks_locais": [],
    "tabelas": [],
@@ -3254,7 +3254,7 @@
     "GoalsWidget"
    ],
    "export_default": null,
-   "linhas": 271,
+   "linhas": 272,
    "dominio": "components",
    "hooks_locais": [
     "useGoals"
@@ -3402,7 +3402,7 @@
     "ModuleViewer"
    ],
    "export_default": "ModuleViewer",
-   "linhas": 1015,
+   "linhas": 1017,
    "dominio": "components/lms",
    "hooks_locais": [
     "useAuth"
@@ -3549,7 +3549,7 @@
     "HighPotentialsPanel"
    ],
    "export_default": null,
-   "linhas": 291,
+   "linhas": 292,
    "dominio": "components/manager",
    "hooks_locais": [
     "useDepartments",
@@ -3571,7 +3571,7 @@
     "TeamMemberRow"
    ],
    "export_default": null,
-   "linhas": 154,
+   "linhas": 156,
    "dominio": "components/manager",
    "hooks_locais": [],
    "tabelas": [],
@@ -3634,7 +3634,7 @@
     "QuestStatsModal"
    ],
    "export_default": null,
-   "linhas": 110,
+   "linhas": 111,
    "dominio": "components/manager",
    "hooks_locais": [],
    "tabelas": [],
@@ -3666,7 +3666,7 @@
     "TeamCompetencyDashboard"
    ],
    "export_default": null,
-   "linhas": 202,
+   "linhas": 204,
    "dominio": "components/manager",
    "hooks_locais": [],
    "tabelas": [],
@@ -3950,7 +3950,7 @@
     "MobileHeader"
    ],
    "export_default": null,
-   "linhas": 105,
+   "linhas": 115,
    "dominio": "components",
    "hooks_locais": [
     "useIsMobile"
@@ -3998,7 +3998,7 @@
     "MyDevelopmentPlanWidget"
    ],
    "export_default": null,
-   "linhas": 244,
+   "linhas": 245,
    "dominio": "components",
    "hooks_locais": [
     "useDevelopmentPlan",
@@ -4016,7 +4016,7 @@
     "MyNineBoxWidget"
    ],
    "export_default": null,
-   "linhas": 165,
+   "linhas": 167,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -4098,7 +4098,7 @@
     "PageShell"
    ],
    "export_default": null,
-   "linhas": 147,
+   "linhas": 179,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
@@ -4179,7 +4179,7 @@
     "NotificationCenter"
    ],
    "export_default": null,
-   "linhas": 364,
+   "linhas": 367,
    "dominio": "components",
    "hooks_locais": [
     "useClearAllNotifications",
@@ -4248,7 +4248,7 @@
     "OnboardingModal"
    ],
    "export_default": null,
-   "linhas": 325,
+   "linhas": 326,
    "dominio": "components/onboarding",
    "hooks_locais": [
     "useClaimOnboardingReward",
@@ -4574,7 +4574,7 @@
     "PredictionMarketCardProps"
    ],
    "export_default": null,
-   "linhas": 152,
+   "linhas": 153,
    "dominio": "components/prediction",
    "hooks_locais": [],
    "tabelas": [],
@@ -4770,7 +4770,7 @@
     "PulseSurveyWidget"
    ],
    "export_default": null,
-   "linhas": 243,
+   "linhas": 244,
    "dominio": "components",
    "hooks_locais": [
     "usePulseSurveys"
@@ -4917,7 +4917,7 @@
     "QuestPreview"
    ],
    "export_default": null,
-   "linhas": 179,
+   "linhas": 180,
    "dominio": "components/quest-builder",
    "hooks_locais": [],
    "tabelas": [],
@@ -4981,7 +4981,7 @@
     "QuizQuestion"
    ],
    "export_default": null,
-   "linhas": 375,
+   "linhas": 376,
    "dominio": "components/quiz",
    "hooks_locais": [
     "useRecordAnswer"
@@ -5416,7 +5416,7 @@
     "PushOutboxHealthPanel"
    ],
    "export_default": null,
-   "linhas": 275,
+   "linhas": 276,
    "dominio": "components/security",
    "hooks_locais": [],
    "tabelas": [
@@ -5573,7 +5573,7 @@
     "SequenceProcedureStatsCardProps"
    ],
    "export_default": "SequenceProcedureStatsCard",
-   "linhas": 300,
+   "linhas": 301,
    "dominio": "components/sequence",
    "hooks_locais": [
     "useSequenceProcedureStats"
@@ -5640,7 +5640,7 @@
     "PurchaseGovernanceDialogProps"
    ],
    "export_default": null,
-   "linhas": 274,
+   "linhas": 275,
    "dominio": "components/shop-admin",
    "hooks_locais": [
     "useAnalyzePurchaseRisk",
@@ -5910,11 +5910,12 @@
     "StatsGrid"
    ],
    "export_default": null,
-   "linhas": 461,
+   "linhas": 486,
    "dominio": "components",
    "hooks_locais": [
     "useCurrentProfile",
     "useFirstTimeIndicator",
+    "useRBAC",
     "useSoundEffects",
     "useUserRank"
    ],
@@ -5943,7 +5944,7 @@
     "SuccessionPlanDetails"
    ],
    "export_default": null,
-   "linhas": 209,
+   "linhas": 210,
    "dominio": "components/succession",
    "hooks_locais": [],
    "tabelas": [],
@@ -5973,7 +5974,7 @@
     "TeamCertificationsPanel"
    ],
    "export_default": null,
-   "linhas": 269,
+   "linhas": 270,
    "dominio": "components",
    "hooks_locais": [
     "useMandatoryCertifications",
@@ -6074,7 +6075,7 @@
     "AICourseBuilderDialog"
    ],
    "export_default": null,
-   "linhas": 225,
+   "linhas": 226,
    "dominio": "components/trails",
    "hooks_locais": [],
    "tabelas": [],
@@ -6460,7 +6461,7 @@
     "MiniDailyChallenges"
    ],
    "export_default": null,
-   "linhas": 399,
+   "linhas": 402,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -6819,7 +6820,7 @@
     "MicroQuestsList"
    ],
    "export_default": null,
-   "linhas": 317,
+   "linhas": 313,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -6906,12 +6907,12 @@
     "Progress"
    ],
    "export_default": null,
-   "linhas": 24,
+   "linhas": 72,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 89,
+   "usado_por": 90,
    "orfao": false
   },
   {
@@ -7185,7 +7186,7 @@
     "StreakTracker"
    ],
    "export_default": null,
-   "linhas": 275,
+   "linhas": 276,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -7252,7 +7253,7 @@
     "TeamChallenges"
    ],
    "export_default": null,
-   "linhas": 336,
+   "linhas": 337,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -7379,7 +7380,7 @@
     "WagerIntegrityCardProps"
    ],
    "export_default": null,
-   "linhas": 388,
+   "linhas": 389,
    "dominio": "components/wager",
    "hooks_locais": [
     "useSaveWagerIntegrityReview",
@@ -7416,7 +7417,7 @@
     "WagerMonthlyExposureCardProps"
    ],
    "export_default": null,
-   "linhas": 175,
+   "linhas": 176,
    "dominio": "components/wager",
    "hooks_locais": [],
    "tabelas": [],
@@ -7812,7 +7813,7 @@
     "Attendance"
    ],
    "export_default": "Attendance",
-   "linhas": 197,
+   "linhas": 198,
    "dominio": "pages",
    "hooks_locais": [
     "useAttendanceSettings",
@@ -7989,7 +7990,7 @@
     "BossBattlePage"
    ],
    "export_default": "BossBattlePage",
-   "linhas": 314,
+   "linhas": 315,
    "dominio": "pages",
    "hooks_locais": [
     "useBossBattles",
@@ -8044,7 +8045,7 @@
     "CampaignTeamRanking"
    ],
    "export_default": "CampaignTeamRanking",
-   "linhas": 390,
+   "linhas": 391,
    "dominio": "pages",
    "hooks_locais": [
     "useCampaignTeams",
@@ -8061,7 +8062,7 @@
     "CampaignTeamsDashboard"
    ],
    "export_default": "CampaignTeamsDashboard",
-   "linhas": 299,
+   "linhas": 301,
    "dominio": "pages",
    "hooks_locais": [
     "useCampaignTeamsDashboard"
@@ -8279,7 +8280,7 @@
     "DepartmentWarPage"
    ],
    "export_default": "DepartmentWarPage",
-   "linhas": 431,
+   "linhas": 433,
    "dominio": "pages",
    "hooks_locais": [
     "useDepartmentWarBoard",
@@ -8325,7 +8326,7 @@
     "EngagementReports"
    ],
    "export_default": "EngagementReports",
-   "linhas": 287,
+   "linhas": 289,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8362,7 +8363,7 @@
     "ExecutiveDashboard"
    ],
    "export_default": "ExecutiveDashboard",
-   "linhas": 175,
+   "linhas": 176,
    "dominio": "pages",
    "hooks_locais": [
     "useDepartmentMetrics",
@@ -8503,7 +8504,7 @@
     "LearningTrails"
    ],
    "export_default": "LearningTrails",
-   "linhas": 279,
+   "linhas": 280,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8547,7 +8548,7 @@
     "LuckyWheelAdmin"
    ],
    "export_default": "LuckyWheelAdmin",
-   "linhas": 418,
+   "linhas": 419,
    "dominio": "pages",
    "hooks_locais": [
     "useCreateLuckyWheelPrize",
@@ -8651,7 +8652,7 @@
     "Mentoria"
    ],
    "export_default": "Mentoria",
-   "linhas": 969,
+   "linhas": 970,
    "dominio": "pages",
    "hooks_locais": [
     "useAllMentorshipMissions",
@@ -9000,7 +9001,7 @@
     "SalesCampaignDetail"
    ],
    "export_default": "SalesCampaignDetail",
-   "linhas": 385,
+   "linhas": 387,
    "dominio": "pages",
    "hooks_locais": [
     "useBreadcrumbLabel",
@@ -9054,7 +9055,7 @@
     "SeasonalEventDetail"
    ],
    "export_default": "SeasonalEventDetail",
-   "linhas": 344,
+   "linhas": 346,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

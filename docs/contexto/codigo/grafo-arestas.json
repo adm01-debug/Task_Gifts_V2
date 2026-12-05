@@ -240,6 +240,7 @@
   ],
   "src/components/DailyQuests.tsx": [
    "src/components/ui/empty-state.tsx",
+   "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useMissions.ts",
    "src/hooks/useProfiles.ts",
@@ -660,6 +661,7 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/useFirstTimeIndicator.ts",
    "src/hooks/useProfiles.ts",
+   "src/hooks/useRBAC.ts",
    "src/hooks/useSoundEffects.tsx",
    "src/hooks/useUserRank.ts",
    "src/lib/format.ts",
@@ -2409,6 +2411,7 @@
    "src/components/navigation/GlobalBreadcrumbs.tsx",
    "src/hooks/use-mobile.tsx",
    "src/hooks/useHaptics.ts",
+   "src/lib/routes.ts",
    "src/lib/utils.ts"
   ],
   "src/components/navigation/ScrollToTopFABDaRota.tsx": [

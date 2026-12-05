@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1067,
- "arestas": 4858,
+ "arestas": 4861,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -50,7 +50,7 @@
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
-   "importado_por": 89
+   "importado_por": 91
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -94,7 +94,7 @@
   },
   {
    "arquivo": "src/hooks/useRBAC.ts",
-   "importado_por": 37
+   "importado_por": 38
   },
   {
    "arquivo": "src/components/SectionErrorBoundary.tsx",
@@ -157,11 +157,11 @@
    "importado_por": 21
   },
   {
-   "arquivo": "src/services/profilesService.ts",
+   "arquivo": "src/lib/routes.ts",
    "importado_por": 21
   },
   {
-   "arquivo": "supabase/functions/_shared/validation.ts",
+   "arquivo": "src/services/profilesService.ts",
    "importado_por": 21
   }
  ],

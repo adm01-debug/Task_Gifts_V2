@@ -3563,7 +3563,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "usado_por_modulos": [
     "components",
     "components/mobile",
@@ -3977,7 +3977,7 @@
     "proximoQuadro"
    ],
    "export_default": null,
-   "linhas": 24,
+   "linhas": 34,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

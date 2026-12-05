@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `49d3a8e35e08d27e72b441dec43e88cc3c6ab6a0` (2026-12-04T23:20:01-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `54b57157fd76cbcc9478ccf2f2ba0b376e9efd3c` (2026-12-04T23:52:27-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1325), SQL (341), Markdown (62), JavaScript (28), JSON (15), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1330), SQL (341), Markdown (62), JavaScript (28), JSON (15), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1811 |
-| arquivos_codigo | 1357 |
-| linhas_codigo | 255024 |
+| arquivos_total | 1816 |
+| arquivos_codigo | 1362 |
+| linhas_codigo | 255597 |
 | rotas | 89 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 241 |
 | migrations | 329 |
 | cron_jobs | 41 |
-| testes | 292 |
+| testes | 297 |
 | workflows | 7 |
 | scripts | 33 |
 | docs_md | 62 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (451), src/pages (87), src/contexts (6)
 - hooks: src/hooks (134), src/components (23), src/contexts (6)
 - servicos_logica: src/lib (122), src/services (101), src/integrations (3)
-- testes: co-localizado (*.test) (271), outro (14), tests/ (3)
+- testes: co-localizado (*.test) (276), outro (14), tests/ (3)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (10), scripts/ci (6), scripts/db-audit (4)
@@ -297,9 +297,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12500 nós · 33285 arestas · 927 comunidades · grafo do commit `49d3a8e3`
-- comunidades maiores: lucide-react (350), react (204), select.tsx (173), cn (144), client.ts (139), date-fns (117), Mentoria.tsx (111), empty-state.tsx (98), App.tsx (94), loggingService.ts (93), SEOHead.tsx (87), Profile.tsx (87)
-- símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), q() (scripts/supabase_snapshot/snapshot.py), useIsMobile() (src/hooks/use-mobile.tsx), useRBAC() (src/hooks/useRBAC.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx)
+- 12522 nós · 33335 arestas · 917 comunidades · grafo do commit `54b57157`
+- comunidades maiores: lucide-react (340), button.tsx (237), ManagerDashboard.tsx (181), skeleton.tsx (153), AdminPanel.tsx (148), vitest (144), client.ts (127), profilesService.ts (125), cn (113), react (113), App.tsx (109), requestId.ts (99)
+- símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), q() (scripts/supabase_snapshot/snapshot.py), useIsMobile() (src/hooks/use-mobile.tsx), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
@@ -309,8 +309,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/Shop.tsx (20)
 - src/pages/Profile.tsx (16)
 - docs/agentes/mapa-repo.md (14)
-- src/components/mobile/MobileBottomNav.tsx (13)
-- src/components/navigation/PageShell.tsx (13)
+- src/components/mobile/MobileBottomNav.tsx (14)
+- src/components/navigation/PageShell.tsx (14)
 - scripts/db-audit/README.md (12)
 - src/pages/TrailDetail.tsx (12)
 - docs/estado/05-edge-functions.md (11)
@@ -389,6 +389,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `54b5715` feat: etapas 95 a 98 do plano de UX (rotulos, foco, acoes rapidas e titulo mobile) (#408)
 - 2026-12-04 `49d3a8e` fix: laranja do tema claro com contraste 4,5:1 (etapa 94) (#407)
 - 2026-12-04 `84e2b41` feat: estado de erro unico (etapa 88) (#404)
 - 2026-12-04 `b626df5` fix: contorno de campo com 3:1 em todas as superficies (#406)
@@ -403,7 +404,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `78549aa` feat(navegacao): nome de tela vindo de uma fonte unica (etapa 79) (#395)
 - 2026-12-04 `5f92b8b` fix(ui): PageShell como dono unico do h1, sem titulo duplicado nas telas (etapa 78) (#394)
 - 2026-12-04 `2fbdac3` feat: formatacao unica de numeros e datas em pt-BR (#393)
-- 2026-12-04 `6b48601` fix: sistema unico de aviso com toast do Sonner (#392)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
