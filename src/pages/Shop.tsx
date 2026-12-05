@@ -410,31 +410,31 @@ export default function Shop() {
               <div className="p-8 space-y-8 relative">
                 <DialogHeader className="space-y-2">
                   <div className="flex items-center gap-2 mb-2">
-                    <div className="w-2 h-2 rounded-full bg-emerald-400" />
-                    <span className="text-[10px] font-black text-emerald-400 uppercase tracking-[0.4em]">Resgate registrado</span>
+                    <div className="w-2 h-2 rounded-full bg-success" />
+                    <span className="text-xs font-black text-success uppercase tracking-[0.4em]">Resgate registrado</span>
                   </div>
-                  <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter text-white">Resgate enviado</DialogTitle>
-                  <DialogDescription className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+                  <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter text-foreground">Resgate enviado</DialogTitle>
+                  <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
                     {recibo.nome} ? protocolo {recibo.id.slice(0, 8)}
                   </DialogDescription>
                 </DialogHeader>
 
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between p-4 rounded-2xl bg-zinc-900/50 border border-white/5">
-                    <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Status</span>
-                    <span className="text-sm font-black uppercase tracking-widest text-emerald-400">
+                  <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/50 border border-border">
+                    <span className="text-xs font-black text-muted-foreground uppercase tracking-widest">Status</span>
+                    <span className="text-sm font-black uppercase tracking-widest text-success">
                       {recibo.aprovacao ? "Aguardando aprovacao" : "Confirmado"}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between p-4 rounded-2xl bg-zinc-900/50 border border-white/5">
-                    <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Saldo atual</span>
+                  <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/50 border border-border">
+                    <span className="text-xs font-black text-muted-foreground uppercase tracking-widest">Saldo atual</span>
                     <div className="flex items-center gap-2">
                       <Coins className="w-4 h-4 text-amber-500" />
                       <span className="text-xl font-black italic tracking-tighter text-white">{formatNumber(recibo.saldo)}</span>
                     </div>
                   </div>
                   {recibo.aprovacao && (
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">
+                    <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
                       Proximo passo: a equipe de RH avalia o pedido e voce acompanha em Meus resgates.
                     </p>
                   )}
@@ -444,13 +444,13 @@ export default function Shop() {
                   <Button
                     variant="ghost"
                     onClick={fecharRecibo}
-                    className="h-14 rounded-2xl font-black uppercase text-[10px] tracking-widest text-zinc-500 hover:text-white hover:bg-white/5"
+                    className="h-14 rounded-2xl font-black uppercase text-xs tracking-widest text-muted-foreground hover:text-foreground hover:bg-muted"
                   >
                     Continuar na loja
                   </Button>
                   <Button
                     onClick={() => { setAba("history"); fecharRecibo(); }}
-                    className="h-14 flex-1 rounded-2xl font-black uppercase text-[10px] tracking-[0.3em] bg-white text-black hover:bg-zinc-200"
+                    className="h-14 flex-1 rounded-2xl font-black uppercase text-xs tracking-[0.3em] bg-primary text-primary-foreground hover:bg-primary/90"
                   >
                     Ver meus resgates
                   </Button>
