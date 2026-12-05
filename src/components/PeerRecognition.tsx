@@ -143,6 +143,11 @@ const GiveKudosForm = forwardRef<HTMLDivElement, GiveKudosFormProps>(({ onSucces
           {messageError}
         </p>
       )}
+      {giveKudos.isError && (
+        <p role="status" className="text-sm text-muted-foreground">
+          Seu texto foi mantido. Use “Tentar de novo” no aviso para reenviar.
+        </p>
+      )}
       <Button
         onClick={handleSubmit}
         disabled={!selectedUser || !message.trim() || giveKudos.isPending}
