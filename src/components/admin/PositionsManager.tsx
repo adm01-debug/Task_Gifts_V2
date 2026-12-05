@@ -20,6 +20,7 @@ import { Position, PositionTaskTemplate } from "@/services/positionsService";
 import { PositionFormDialog } from "@/components/positions/PositionFormDialog";
 import { TaskTemplateFormDialog } from "@/components/positions/TaskTemplateFormDialog";
 import { AssignmentsTab } from "@/components/admin/positions/AssignmentsTab";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 export const PositionsManager = () => {
   const { user } = useAuth();
@@ -46,6 +47,10 @@ export const PositionsManager = () => {
   const [editingTemplate, setEditingTemplate] = useState<PositionTaskTemplate | null>(null);
   
   // Form states
+  // Etapa 120: excluir cargo ou template apaga em cascata (vinculos, competencias,
+  // historico) e nao volta. Por isso o clique pede confirmacao com o que se perde.
+  const [excluirCargo, setExcluirCargo] = useState<Position | null>(null);
+  const [excluirTemplate, setExcluirTemplate] = useState<PositionTaskTemplate | null>(null);
   const [positionForm, setPositionForm] = useState({ name: "", description: "", department_id: "", level: 1, is_active: true });
   const [templateForm, setTemplateForm] = useState({
     position_id: "", title: "", description: "", frequency: "daily", priority: "medium",
@@ -232,7 +237,7 @@ export const PositionsManager = () => {
                           <Button variant="ghost" size="icon" aria-label={`Editar cargo ${position.name}`} onClick={() => openEditPosition(position)}>
                             <Edit className="h-4 w-4" />
                           </Button>
-                          <Button variant="ghost" size="icon" aria-label={`Excluir cargo ${position.name}`} onClick={() => deletePosition.mutate(position.id)}>
+                          <Button variant="ghost" size="icon" aria-label={`Excluir cargo ${position.name}`} onClick={() => setExcluirCargo(position)}>
                             <Trash2 className="h-4 w-4 text-destructive" />
                           </Button>
                         </div>
@@ -376,7 +381,7 @@ export const PositionsManager = () => {
                         <Button variant="ghost" size="icon" aria-label={`Editar template ${template.title}`} onClick={() => openEditTemplate(template)}>
                           <Edit className="h-4 w-4" />
                         </Button>
-                        <Button variant="ghost" size="icon" aria-label={`Excluir template ${template.title}`} onClick={() => deleteTemplate.mutate(template.id)}>
+                        <Button variant="ghost" size="icon" aria-label={`Excluir template ${template.title}`} onClick={() => setExcluirTemplate(template)}>
                           <Trash2 className="h-4 w-4 text-destructive" />
                         </Button>
                       </div>
@@ -401,6 +406,39 @@ export const PositionsManager = () => {
           />
         </TabsContent>
       </Tabs>
+      <ConfirmDialog
+        open={!!excluirCargo}
+        onOpenChange={(aberto) => { if (!aberto) setExcluirCargo(null); }}
+        variant="danger"
+        title={`Excluir o cargo "${excluirCargo?.name ?? ""}"?`}
+        description={[
+          `${userPositions.filter((vinculo) => vinculo.position_id === excluirCargo?.id).length} pessoa(s) ocupam este cargo hoje e ficam sem cargo.`,
+          "As tarefas padrão e competências do cargo são apagadas junto. Não dá para desfazer.",
+        ].join(" ")}
+        confirmText="Excluir cargo"
+        cancelText="Manter"
+        loading={deletePosition.isPending}
+        onConfirm={() => {
+          if (!excluirCargo) return;
+          deletePosition.mutate(excluirCargo.id, { onSettled: () => setExcluirCargo(null) });
+        }}
+        onCancel={() => setExcluirCargo(null)}
+      />
+      <ConfirmDialog
+        open={!!excluirTemplate}
+        onOpenChange={(aberto) => { if (!aberto) setExcluirTemplate(null); }}
+        variant="danger"
+        title={`Excluir o template "${excluirTemplate?.title ?? ""}"?`}
+        description="Tarefas antigas que usaram este template perdem o vinculo com ele e deixam de aparecer nos relatorios por template. Nao da para desfazer."
+        confirmText="Excluir template"
+        cancelText="Manter"
+        loading={deleteTemplate.isPending}
+        onConfirm={() => {
+          if (!excluirTemplate) return;
+          deleteTemplate.mutate(excluirTemplate.id, { onSettled: () => setExcluirTemplate(null) });
+        }}
+        onCancel={() => setExcluirTemplate(null)}
+      />
     </div>
   );
 };

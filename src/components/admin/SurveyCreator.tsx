@@ -1,7 +1,23 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { BarChart3, Plus, Edit2, Trash2, Save, X, Play, Pause, Eye } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import {
+  BarChart3,
+  Plus,
+  Edit2,
+  Trash2,
+  Save,
+  X,
+  Play,
+  Pause,
+  Eye,
+} from "lucide-react";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,9 +35,14 @@ import { usePulseSurveys } from "@/hooks/usePulseSurveys";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
-import { SurveyQuestion, PulseSurvey, SurveyAnalytics } from "@/services/pulseSurveysService";
+import {
+  SurveyQuestion,
+  PulseSurvey,
+  SurveyAnalytics,
+} from "@/services/pulseSurveysService";
 import { Spinner } from "@/components/ui/spinner";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { useDirtyDialog } from "@/hooks/useUnsavedChanges";
 
 export function SurveyCreator() {
   const {
@@ -34,9 +55,13 @@ export function SurveyCreator() {
     getSurveyAnalytics,
   } = usePulseSurveys();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [excluirPesquisa, setExcluirPesquisa] = useState<PulseSurvey | null>(
+    null,
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [analyticsSurvey, setAnalyticsSurvey] = useState<PulseSurvey | null>(null);
-  const [excluirPesquisa, setExcluirPesquisa] = useState<PulseSurvey | null>(null);
+  const [analyticsSurvey, setAnalyticsSurvey] = useState<PulseSurvey | null>(
+    null,
+  );
   const [analytics, setAnalytics] = useState<SurveyAnalytics | null>(null);
   const [isLoadingAnalytics, setIsLoadingAnalytics] = useState(false);
   const [formData, setFormData] = useState({
@@ -47,29 +72,66 @@ export function SurveyCreator() {
     ends_at: "",
   });
 
+  const rascunhoSujo =
+    formData.title.trim() !== "" || formData.description.trim() !== "";
+  const fecharSemCriar = () => {
+    setIsDialogOpen(false);
+    setFormData({
+      title: "",
+      description: "",
+      is_anonymous: true,
+      starts_at: "",
+      ends_at: "",
+    });
+  };
+  const { onOpenChange: aoFecharDialogo, confirmDialog: avisoDescartar } =
+    useDirtyDialog(rascunhoSujo, {
+      close: fecharSemCriar,
+      title: "Descartar a pesquisa?",
+      description: "O título e a descrição que você escreveu serão perdidos.",
+      confirmText: "Descartar",
+    });
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!formData.title.trim()) {
       toast.error("Título é obrigatório");
       return;
     }
-    
+
     if (!formData.ends_at) {
       toast.error("Data de término é obrigatória");
       return;
     }
-    
+
     setIsSubmitting(true);
-    
+
     try {
       // Create default questions for pulse survey
       const defaultQuestions: SurveyQuestion[] = [
-        { id: crypto.randomUUID(), question: "Como você avalia seu nível de satisfação no trabalho hoje?", type: "rating", required: true },
-        { id: crypto.randomUUID(), question: "Em uma escala de 0-10, qual a probabilidade de você recomendar a empresa como um bom lugar para trabalhar?", type: "nps", required: true },
-        { id: crypto.randomUUID(), question: "Há algo que gostaria de compartilhar ou sugerir?", type: "text", required: false },
+        {
+          id: crypto.randomUUID(),
+          question:
+            "Como você avalia seu nível de satisfação no trabalho hoje?",
+          type: "rating",
+          required: true,
+        },
+        {
+          id: crypto.randomUUID(),
+          question:
+            "Em uma escala de 0-10, qual a probabilidade de você recomendar a empresa como um bom lugar para trabalhar?",
+          type: "nps",
+          required: true,
+        },
+        {
+          id: crypto.randomUUID(),
+          question: "Há algo que gostaria de compartilhar ou sugerir?",
+          type: "text",
+          required: false,
+        },
       ];
-      
+
       createSurvey({
         title: formData.title,
         description: formData.description || undefined,
@@ -78,7 +140,7 @@ export function SurveyCreator() {
         starts_at: formData.starts_at || undefined,
         ends_at: formData.ends_at,
       });
-      
+
       setIsDialogOpen(false);
       setFormData({
         title: "",
@@ -117,7 +179,10 @@ export function SurveyCreator() {
     }
   };
 
-  const handleDelete = (survey: PulseSurvey) => setExcluirPesquisa(survey);
+  const handleDelete = (survey: PulseSurvey) => {
+    setExcluirPesquisa(survey);
+    deleteSurvey(survey.id);
+  };
 
   const statusColors: Record<string, string> = {
     draft: "bg-gray-500/10 text-gray-500",
@@ -139,281 +204,342 @@ export function SurveyCreator() {
 
   return (
     <>
-      <div className="space-y-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-2xl font-bold">Pulse surveys</h2>
-            <p className="text-muted-foreground">Crie e gerencie pesquisas de clima</p>
-          </div>
-          <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-            <DialogTrigger asChild>
-              <Button className="gap-2">
-                <Plus className="w-4 h-4" />
-                Nova pesquisa
-              </Button>
-            </DialogTrigger>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>Nova pesquisa</DialogTitle>
-              </DialogHeader>
-              <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-2xl font-bold">Pulse surveys</h2>
+          <p className="text-muted-foreground">
+            Crie e gerencie pesquisas de clima
+          </p>
+        </div>
+        <Dialog open={isDialogOpen} onOpenChange={aoFecharDialogo}>
+          <DialogTrigger asChild>
+            <Button className="gap-2">
+              <Plus className="w-4 h-4" />
+              Nova pesquisa
+            </Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Nova pesquisa</DialogTitle>
+            </DialogHeader>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <Label htmlFor="title">Título</Label>
+                <Input
+                  id="title"
+                  value={formData.title}
+                  onChange={(e) =>
+                    setFormData({ ...formData, title: e.target.value })
+                  }
+                  placeholder="Ex: pesquisa de Clima Q4"
+                  required
+                />
+              </div>
+              <div>
+                <Label htmlFor="description">Descrição</Label>
+                <Textarea
+                  id="description"
+                  value={formData.description}
+                  onChange={(e) =>
+                    setFormData({ ...formData, description: e.target.value })
+                  }
+                  placeholder="Descreva o objetivo da pesquisa..."
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="title">Título</Label>
+                  <Label htmlFor="starts_at">Data de início</Label>
                   <Input
-                    id="title"
-                    value={formData.title}
-                    onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                    placeholder="Ex: pesquisa de Clima Q4"
+                    id="starts_at"
+                    type="date"
+                    value={formData.starts_at}
+                    onChange={(e) =>
+                      setFormData({ ...formData, starts_at: e.target.value })
+                    }
                     required
                   />
                 </div>
                 <div>
-                  <Label htmlFor="description">Descrição</Label>
-                  <Textarea
-                    id="description"
-                    value={formData.description}
-                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                    placeholder="Descreva o objetivo da pesquisa..."
+                  <Label htmlFor="ends_at">Data de término</Label>
+                  <Input
+                    id="ends_at"
+                    type="date"
+                    value={formData.ends_at}
+                    onChange={(e) =>
+                      setFormData({ ...formData, ends_at: e.target.value })
+                    }
+                    required
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <Label htmlFor="starts_at">Data de início</Label>
-                    <Input
-                      id="starts_at"
-                      type="date"
-                      value={formData.starts_at}
-                      onChange={(e) => setFormData({ ...formData, starts_at: e.target.value })}
-                      required
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="ends_at">Data de término</Label>
-                    <Input
-                      id="ends_at"
-                      type="date"
-                      value={formData.ends_at}
-                      onChange={(e) => setFormData({ ...formData, ends_at: e.target.value })}
-                      required
-                    />
-                  </div>
-                </div>
-                <div className="flex items-center justify-between">
-                  <Label htmlFor="anonymous">Respostas anônimas</Label>
-                  <Switch
-                    id="anonymous"
-                    checked={formData.is_anonymous}
-                    onCheckedChange={(checked) => setFormData({ ...formData, is_anonymous: checked })}
-                  />
-                </div>
-                <div className="flex gap-2 justify-end">
-                  <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>
-                    <X className="w-4 h-4 mr-2" />
-                    Cancelar
-                  </Button>
-                  <Button type="submit" disabled={isSubmitting}>
-                    {isSubmitting ? (
-                      <Spinner className="mr-2 inline-block h-4 w-4" />
-                    ) : (
-                      <Save className="w-4 h-4 mr-2" />
-                    )}
-                    {isSubmitting ? "Criando…" : "Criar"}
-                  </Button>
-                </div>
-              </form>
-            </DialogContent>
-          </Dialog>
-        </div>
+              </div>
+              <div className="flex items-center justify-between">
+                <Label htmlFor="anonymous">Respostas anônimas</Label>
+                <Switch
+                  id="anonymous"
+                  checked={formData.is_anonymous}
+                  onCheckedChange={(checked) =>
+                    setFormData({ ...formData, is_anonymous: checked })
+                  }
+                />
+              </div>
+              <div className="flex gap-2 justify-end">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setIsDialogOpen(false)}
+                >
+                  <X className="w-4 h-4 mr-2" />
+                  Cancelar
+                </Button>
+                <Button type="submit" disabled={isSubmitting}>
+                  {isSubmitting ? (
+                    <Spinner className="mr-2 inline-block h-4 w-4" />
+                  ) : (
+                    <Save className="w-4 h-4 mr-2" />
+                  )}
+                  {isSubmitting ? "Criando…" : "Criar"}
+                </Button>
+              </div>
+            </form>
+          </DialogContent>
+        </Dialog>
+        {avisoDescartar}
+      </div>
 
-        {surveys.length === 0 ? (
-          <Card>
-            <CardContent className="p-8 text-center">
-              <BarChart3 className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
-              <h3 className="text-lg font-semibold mb-2">Nenhuma pesquisa criada</h3>
-              <p className="text-muted-foreground mb-4">Crie sua primeira pesquisa de clima</p>
-              <Button onClick={() => setIsDialogOpen(true)}>
-                <Plus className="w-4 h-4 mr-2" />
-                Criar pesquisa
-              </Button>
-            </CardContent>
-          </Card>
-        ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {surveys.map((survey, index) => (
-              <motion.div
-                key={survey.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.05 }}
-              >
-                <Card className="hover:border-primary/40 transition-colors">
-                  <CardHeader className="pb-2">
-                    <div className="flex items-start justify-between">
-                      <div>
-                        <div className="flex items-center gap-2 mb-1">
-                          <CardTitle className="text-base">{survey.title}</CardTitle>
-                          <Badge className={statusColors[survey.status] || "bg-gray-500/10 text-gray-500"} variant="secondary">
-                            {survey.status === "active" ? "Ativo" : 
-                             survey.status === "draft" ? "Rascunho" :
-                             survey.status === "closed" ? "Encerrado" : "Pausado"}
-                          </Badge>
-                        </div>
-                        <CardDescription>{survey.description}</CardDescription>
+      {surveys.length === 0 ? (
+        <Card>
+          <CardContent className="p-8 text-center">
+            <BarChart3 className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
+            <h3 className="text-lg font-semibold mb-2">
+              Nenhuma pesquisa criada
+            </h3>
+            <p className="text-muted-foreground mb-4">
+              Crie sua primeira pesquisa de clima
+            </p>
+            <Button onClick={() => setIsDialogOpen(true)}>
+              <Plus className="w-4 h-4 mr-2" />
+              Criar pesquisa
+            </Button>
+          </CardContent>
+        </Card>
+      ) : (
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {surveys.map((survey, index) => (
+            <motion.div
+              key={survey.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.05 }}
+            >
+              <Card className="hover:border-primary/40 transition-colors">
+                <CardHeader className="pb-2">
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <div className="flex items-center gap-2 mb-1">
+                        <CardTitle className="text-base">
+                          {survey.title}
+                        </CardTitle>
+                        <Badge
+                          className={
+                            statusColors[survey.status] ||
+                            "bg-gray-500/10 text-gray-500"
+                          }
+                          variant="secondary"
+                        >
+                          {survey.status === "active"
+                            ? "Ativo"
+                            : survey.status === "draft"
+                              ? "Rascunho"
+                              : survey.status === "closed"
+                                ? "Encerrado"
+                                : "Pausado"}
+                        </Badge>
                       </div>
+                      <CardDescription>{survey.description}</CardDescription>
                     </div>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-sm text-muted-foreground mb-3">
-                      <p>Início: {format(new Date(survey.starts_at), "dd/MM/yyyy", { locale: ptBR })}</p>
-                      <p>Término: {format(new Date(survey.ends_at), "dd/MM/yyyy", { locale: ptBR })}</p>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <Badge variant="outline">
-                        {survey.is_anonymous ? "Anônimo" : "Identificado"}
-                      </Badge>
-                      <div className="flex gap-1">
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-sm text-muted-foreground mb-3">
+                    <p>
+                      Início:{" "}
+                      {format(new Date(survey.starts_at), "dd/MM/yyyy", {
+                        locale: ptBR,
+                      })}
+                    </p>
+                    <p>
+                      Término:{" "}
+                      {format(new Date(survey.ends_at), "dd/MM/yyyy", {
+                        locale: ptBR,
+                      })}
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <Badge variant="outline">
+                      {survey.is_anonymous ? "Anônimo" : "Identificado"}
+                    </Badge>
+                    <div className="flex gap-1">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        aria-label={`Ver resultados de ${survey.title}`}
+                        onClick={() => handleViewAnalytics(survey)}
+                      >
+                        <Eye className="w-4 h-4" />
+                      </Button>
+                      {survey.status === "active" ? (
                         <Button
                           variant="ghost"
                           size="icon"
-                          aria-label={`Ver resultados de ${survey.title}`}
-                          onClick={() => handleViewAnalytics(survey)}
+                          aria-label={
+                            survey.status === "active"
+                              ? `Pausar pesquisa ${survey.title}`
+                              : `Ativar pesquisa ${survey.title}`
+                          }
+                          onClick={() =>
+                            handleToggleStatus(survey.id, survey.status)
+                          }
                         >
-                          <Eye className="w-4 h-4" />
+                          <Pause className="w-4 h-4" />
                         </Button>
-                        {survey.status === "active" ? (
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            aria-label={survey.status === "active" ? `Pausar pesquisa ${survey.title}` : `Ativar pesquisa ${survey.title}`}
-                            onClick={() => handleToggleStatus(survey.id, survey.status)}
-                          >
-                            <Pause className="w-4 h-4" />
-                          </Button>
-                        ) : (
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            aria-label={`Ativar pesquisa ${survey.title}`}
-                            onClick={() => handleToggleStatus(survey.id, survey.status)}
-                          >
-                            <Play className="w-4 h-4" />
-                          </Button>
-                        )}
+                      ) : (
                         <Button
                           variant="ghost"
                           size="icon"
-                          aria-label={`Excluir pesquisa ${survey.title}`}
-                          onClick={() => handleDelete(survey)}
+                          aria-label={`Ativar pesquisa ${survey.title}`}
+                          onClick={() =>
+                            handleToggleStatus(survey.id, survey.status)
+                          }
                         >
-                          <Trash2 className="w-4 h-4 text-destructive" />
+                          <Play className="w-4 h-4" />
                         </Button>
-                      </div>
+                      )}
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        aria-label={`Excluir pesquisa ${survey.title}`}
+                        onClick={() => handleDelete(survey)}
+                      >
+                        <Trash2 className="w-4 h-4 text-destructive" />
+                      </Button>
                     </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
+        </div>
+      )}
+
+      <Dialog
+        open={analyticsSurvey !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setAnalyticsSurvey(null);
+            setAnalytics(null);
+          }
+        }}
+      >
+        <DialogContent className="max-w-2xl overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Resultados · {analyticsSurvey?.title}</DialogTitle>
+          </DialogHeader>
+          {isLoadingAnalytics ? (
+            <div className="space-y-3">
+              <div className="h-16 bg-muted rounded-lg animate-pulse" />
+              <div className="h-16 bg-muted rounded-lg animate-pulse" />
+            </div>
+          ) : !analytics ? (
+            <p className="text-sm text-muted-foreground">
+              Não foi possível carregar os resultados.
+            </p>
+          ) : (
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-3">
+                <Card>
+                  <CardContent className="p-4">
+                    <p className="text-xs text-muted-foreground">Respostas</p>
+                    <p className="text-2xl font-bold">
+                      {analytics.total_responses}
+                    </p>
                   </CardContent>
                 </Card>
-              </motion.div>
-            ))}
-          </div>
-        )}
-
-        <Dialog
-          open={analyticsSurvey !== null}
-          onOpenChange={(open) => {
-            if (!open) {
-              setAnalyticsSurvey(null);
-              setAnalytics(null);
-            }
-          }}
-        >
-          <DialogContent className="max-w-2xl overflow-y-auto">
-            <DialogHeader>
-              <DialogTitle>Resultados · {analyticsSurvey?.title}</DialogTitle>
-            </DialogHeader>
-            {isLoadingAnalytics ? (
-              <div className="space-y-3">
-                <div className="h-16 bg-muted rounded-lg animate-pulse" />
-                <div className="h-16 bg-muted rounded-lg animate-pulse" />
+                <Card>
+                  <CardContent className="p-4">
+                    <p className="text-xs text-muted-foreground">NPS</p>
+                    <p className="text-2xl font-bold">
+                      {analytics.nps_score !== undefined
+                        ? analytics.nps_score
+                        : "—"}
+                    </p>
+                  </CardContent>
+                </Card>
               </div>
-            ) : !analytics ? (
-              <p className="text-sm text-muted-foreground">Não foi possível carregar os resultados.</p>
-            ) : (
-              <div className="space-y-4">
-                <div className="grid grid-cols-2 gap-3">
-                  <Card>
-                    <CardContent className="p-4">
-                      <p className="text-xs text-muted-foreground">Respostas</p>
-                      <p className="text-2xl font-bold">{analytics.total_responses}</p>
-                    </CardContent>
-                  </Card>
-                  <Card>
-                    <CardContent className="p-4">
-                      <p className="text-xs text-muted-foreground">NPS</p>
-                      <p className="text-2xl font-bold">
-                        {analytics.nps_score !== undefined ? analytics.nps_score : "—"}
-                      </p>
-                    </CardContent>
-                  </Card>
-                </div>
 
-                {analytics.total_responses === 0 ? (
-                  <p className="text-sm text-muted-foreground text-center py-4">
-                    Nenhuma resposta coletada ainda.
-                  </p>
-                ) : (
-                  Object.values(analytics.question_stats).map((stat) => (
-                    <Card key={stat.question_id}>
-                      <CardContent className="p-4 space-y-1">
-                        <p className="text-sm font-medium">{stat.question_text}</p>
-                        <p className="text-xs text-muted-foreground">
-                          {stat.responses} resposta{stat.responses === 1 ? "" : "s"}
-                          {stat.average !== undefined && ` · média ${stat.average.toFixed(1)}`}
-                        </p>
-                        {stat.distribution && (
-                          <div className="flex flex-wrap gap-2 pt-1">
-                            {Object.entries(stat.distribution).map(([option, count]) => (
+              {analytics.total_responses === 0 ? (
+                <p className="text-sm text-muted-foreground text-center py-4">
+                  Nenhuma resposta coletada ainda.
+                </p>
+              ) : (
+                Object.values(analytics.question_stats).map((stat) => (
+                  <Card key={stat.question_id}>
+                    <CardContent className="p-4 space-y-1">
+                      <p className="text-sm font-medium">
+                        {stat.question_text}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {stat.responses} resposta
+                        {stat.responses === 1 ? "" : "s"}
+                        {stat.average !== undefined &&
+                          ` · média ${stat.average.toFixed(1)}`}
+                      </p>
+                      {stat.distribution && (
+                        <div className="flex flex-wrap gap-2 pt-1">
+                          {Object.entries(stat.distribution).map(
+                            ([option, count]) => (
                               <Badge key={option} variant="outline">
                                 {option}: {count}
                               </Badge>
-                            ))}
-                          </div>
-                        )}
-                      </CardContent>
-                    </Card>
-                  ))
-                )}
+                            ),
+                          )}
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                ))
+              )}
 
-                <div className="flex justify-end">
-                  <Button
-                    variant="outline"
-                    onClick={() => {
-                      setAnalyticsSurvey(null);
-                      setAnalytics(null);
-                    }}
-                  >
-                    <X className="w-4 h-4 mr-2" />
-                    Fechar
-                  </Button>
-                </div>
+              <div className="flex justify-end">
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setAnalyticsSurvey(null);
+                    setAnalytics(null);
+                  }}
+                >
+                  <X className="w-4 h-4 mr-2" />
+                  Fechar
+                </Button>
               </div>
-            )}
-          </DialogContent>
-        </Dialog>
-      </div>
-        <ConfirmDialog
-          open={!!excluirPesquisa}
-          onOpenChange={(aberto) => { if (!aberto) setExcluirPesquisa(null); }}
-          variant="danger"
-          title={`Excluir a pesquisa "${excluirPesquisa?.title ?? ""}"?`}
-          description="As respostas já coletadas também são removidas. Não dá para desfazer."
-          confirmText="Excluir pesquisa"
-          cancelText="Manter"
-          onConfirm={() => {
-            if (!excluirPesquisa) return;
-            deleteSurvey(excluirPesquisa.id);
-            setExcluirPesquisa(null);
-          }}
-          onCancel={() => setExcluirPesquisa(null)}
-        />
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+      <ConfirmDialog
+        open={!!excluirPesquisa}
+        onOpenChange={(open) => !open && setExcluirPesquisa(null)}
+        title="Excluir pesquisa?"
+        description={`A pesquisa "${excluirPesquisa?.title ?? ""}" e as respostas coletadas serão removidas.`}
+        confirmText="Excluir pesquisa"
+        cancelText="Manter"
+        variant="danger"
+        onConfirm={() => {
+          if (!excluirPesquisa) return;
+          deleteSurvey(excluirPesquisa.id);
+          setExcluirPesquisa(null);
+        }}
+        onCancel={() => setExcluirPesquisa(null)}
+      />
     </>
   );
 }
