@@ -3935,7 +3935,7 @@
     "MobileDrawer"
    ],
    "export_default": null,
-   "linhas": 302,
+   "linhas": 312,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -5788,7 +5788,7 @@
     "SidebarUserStats"
    ],
    "export_default": null,
-   "linhas": 196,
+   "linhas": 204,
    "dominio": "components/sidebar",
    "hooks_locais": [
     "useCurrentProfile"
@@ -6913,7 +6913,7 @@
     "Progress"
    ],
    "export_default": null,
-   "linhas": 72,
+   "linhas": 75,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],

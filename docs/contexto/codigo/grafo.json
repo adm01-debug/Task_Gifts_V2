@@ -45,11 +45,11 @@
    "importado_por": 98
   },
   {
-   "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 91
+   "arquivo": "src/components/ui/progress.tsx",
+   "importado_por": 92
   },
   {
-   "arquivo": "src/components/ui/progress.tsx",
+   "arquivo": "src/components/ui/label.tsx",
    "importado_por": 91
   },
   {

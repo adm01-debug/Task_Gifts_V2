@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e735612c06f7e8951b143bdfcf278ac2fcfe19aa",
+  "commit": "bb0670827a479431f0ea0d115b6bc27f0794f3ed",
   "branch": "main",
-  "data_commit": "2026-12-05T08:37:45-03:00",
+  "data_commit": "2026-12-05T09:05:02-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "bb06708",
+    "data": "2026-12-05",
+    "assunto": "fix: barras de progresso nomeadas com valor em texto (#439)"
+   },
    {
     "sha": "e735612",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "3977d1a",
     "data": "2026-12-05",
     "assunto": "feat: paleta unica de graficos acessivel ao daltonismo (etapa 107) (#413)"
-   },
-   {
-    "sha": "2108119",
-    "data": "2026-12-05",
-    "assunto": "feat: cabecalho denso que encolhe ao rolar no desktop (etapa 106) (#412)"
    }
   ],
-  "arquivos_mudados_7d": 958,
+  "arquivos_mudados_7d": 959,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,15 +141,15 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 157
+    "mudancas": 158
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 63
+    "mudancas": 62
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 62
+    "mudancas": 58
    },
    {
     "pasta": "src/components/navigation",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/auth",
-    "mudancas": 28
+    "mudancas": 27
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -246,20 +246,20 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/pages/Auth.tsx",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/pages/Checkins.tsx",
     "mudancas": 12
    },
    {
-    "arquivo": "src/pages/QuestBuilder.tsx",
+    "arquivo": "src/components/MobileDrawer.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/MobileDrawer.tsx",
-    "mudancas": 10
+    "arquivo": "src/pages/Auth.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/pages/QuestBuilder.tsx",
+    "mudancas": 11
    },
    {
     "arquivo": "src/components/lms/ModuleViewer.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1853,
-  "arquivos_codigo": 1399,
-  "linhas_codigo": 259754,
+  "arquivos_total": 1854,
+  "arquivos_codigo": 1400,
+  "linhas_codigo": 259824,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 329,
+  "testes": 330,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 485,
-   "linhas": 84394
+   "linhas": 84415
   },
   "src/constants": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 286,
-   "linhas": 36345
+   "arquivos": 287,
+   "linhas": 36394
   },
   "src/tests": {
    "arquivos": 21,
