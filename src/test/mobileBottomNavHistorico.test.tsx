@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { MobileBottomNav } from "@/components/mobile/MobileBottomNav";
 
@@ -27,7 +27,7 @@ function Tela({ nome }: { nome: string }) {
 }
 
 describe("MobileBottomNav - trocar de aba nao empilha historico", () => {
-  it("quatro abas seguidas e um Voltar terminam no Dashboard", () => {
+  it("quatro abas seguidas e um Voltar terminam no Dashboard", async () => {
     render(
       <MemoryRouter initialEntries={["/"]} initialIndex={0}>
         <Routes>
@@ -39,12 +39,25 @@ describe("MobileBottomNav - trocar de aba nao empilha historico", () => {
       </MemoryRouter>,
     );
 
+    const esperado: Record<string, string> = {
+      Metas: "metas:/goals",
+      Ligas: "ligas:/leagues",
+      Trilhas: "trilhas:/trails",
+    };
     for (const aba of ["Metas", "Ligas", "Trilhas", "Metas"]) {
-      fireEvent.click(screen.getByRole("button", { name: aba }));
+      // Aba e <a href> (etapa 146): o clique passa pelo Link e a troca de rota
+      // no jsdom e assincrona.
+      await act(async () => {
+        screen.getByRole("link", { name: aba }).click();
+      });
+      if (aba === "Trilhas") continue;
+      await waitFor(() => expect(screen.getByTestId("rota").textContent).toBe(esperado[aba]));
     }
     expect(screen.getByTestId("rota")).toHaveTextContent("metas:/goals");
 
-    fireEvent.click(screen.getByRole("button", { name: /voltar-historico/i }));
+    await act(async () => {
+      screen.getByRole("button", { name: /voltar-historico/i }).click();
+    });
 
     // Com push, o Voltar cairia em /trails (aba anterior); com replace, sai do app.
     expect(screen.getByTestId("rota")).not.toHaveTextContent("trilhas");
@@ -72,7 +85,7 @@ describe("MobileBottomNav - trocar de aba nao empilha historico", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 
-  it("tocar na aba atual nao navega de novo", () => {
+  it("tocar na aba atual nao navega de novo", async () => {
     render(
       <MemoryRouter initialEntries={["/goals"]} initialIndex={0}>
         <Routes>
@@ -81,7 +94,7 @@ describe("MobileBottomNav - trocar de aba nao empilha historico", () => {
         </Routes>
       </MemoryRouter>,
     );
-    fireEvent.click(screen.getByRole("button", { name: "Metas" }));
+    await act(async () => { screen.getByRole("link", { name: "Metas" }).click(); });
     expect(screen.getByTestId("rota")).toHaveTextContent("metas:/goals");
   });
 });
@@ -95,13 +108,13 @@ describe("MobileBottomNav - rotulos legiveis (etapa 95)", () => {
         </Routes>
       </MemoryRouter>,
     );
-    const ativa = screen.getByRole("button", { name: "Metas" });
+    const ativa = screen.getByRole("link", { name: "Metas" });
     expect(ativa).toHaveAttribute("aria-current", "page");
     const rotulo = ativa.querySelector("span")!;
     // clsx junta as duas partes com espaco; o rotulo real e o span.
     expect(rotulo.className.replace(/\s+/g, " ")).toContain("text-caption");
     expect(rotulo.className.split(/\s+/)).toContain("text-caption");
     expect(rotulo.className.split(/\s+/)).toContain("font-semibold");
-    expect(screen.getByRole("button", { name: "Metas" }).className).not.toContain("w-[58px]");
+    expect(screen.getByRole("link", { name: "Metas" }).className).not.toContain("w-[58px]");
   });
 });

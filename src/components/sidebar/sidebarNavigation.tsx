@@ -19,3 +19,34 @@ export function navegarComoAba(navegar: NavegarPolitica, path: string, atual: st
   }
   navegar(path, { replace: true });
 }
+
+/** Gestos que o proprio navegador resolve (nova aba, nova janela, download). */
+export function cliqueDeNovaAba(evento: React.MouseEvent<HTMLAnchorElement>): boolean {
+  return (
+    evento.ctrlKey ||
+    evento.metaKey ||
+    evento.shiftKey ||
+    evento.altKey ||
+    (evento.button ?? 0) !== 0
+  );
+}
+
+/**
+ * Clique num item de menu que agora e link (<a href>, etapa 146): o padrao do
+ * navegador ja abre em nova aba (Ctrl/Cmd/Shift, botao do meio, target) e o
+ * react-router por baixo so precisa da decisao de historico no clique comum.
+ * Sem Router montado (teste/render isolado) o link segue como link de verdade.
+ */
+/**
+ * Clique simples num item de menu: decide historico (replace) ou volta ao topo
+ * quando o item ja e o atual. Chamado no clique de um <Link> (etapa 146), em que
+ * o react-router ja cuida do href e dos gestos de nova aba.
+ */
+export function prepararCliqueEmItemDeMenu(
+  path: string,
+  atual: string,
+  navegar: NavegarPolitica,
+): void {
+  if (path !== atual) navegar(path, { replace: true });
+  else window.scrollTo({ top: 0, behavior: comportamentoDeRolagem() });
+}

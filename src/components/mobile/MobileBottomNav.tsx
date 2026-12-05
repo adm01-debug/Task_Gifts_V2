@@ -1,17 +1,24 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Home, Target, Trophy, User, BookOpen, MoreHorizontal, Gamepad2, BarChart3, MessageSquare, Sparkles, Settings, Bell, HelpCircle, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { prefetchRoute } from "@/lib/routeChunks";
 import { useHapticFeedback } from "@/hooks/useHaptics";
-import { navegarComoAba } from "@/components/sidebar/sidebarNavigation";
+import { LinkDeMenu } from "@/components/sidebar/LinkDeMenu";
+import { cliqueDeNovaAba } from "@/components/sidebar/sidebarNavigation";
+import { prepararCliqueEmItemDeMenu } from "@/components/sidebar/sidebarNavigation";
 import { useOverlayHistory } from "@/hooks/useOverlayHistory";
 import { useRBAC } from "@/hooks/useRBAC";
 import { filtrarPorPapel } from "@/components/sidebar/menus";
 import { itemAtivo } from "@/lib/navegacaoAtiva";
 import { rotasDaBarraInferior, rotuloDoMenu } from "@/lib/routes";
 
+/**
+ * Abas e itens do menu "Mais" sao links (etapa 146): Ctrl/Cmd, botao do meio e
+ * o menu do toque longo abrem em nova aba. O motion nao troca o elemento por
+ * baixo (continua <a href>), so anima.
+ */
 interface NavItem {
   icon: React.ElementType;
   label: string;
@@ -69,14 +76,17 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
     });
   }, [haptic]);
 
-  const handleNavClick = useCallback((path: string) => {
+  // replace: trocar de aba nao empilha historico. Sem isso o Voltar do
+  // celular percorre toda a sequencia de abas tocadas antes de sair da tela.
+  // Aba ja ativa: nao navega, so volta ao topo (regra unica de navegacao).
+  // Sem preventDefault: o <a href> do menu e o link de verdade (etapa 146) e o
+  // React Router navega pelo proprio href. Aqui so a regra de historico.
+  const aoNavegarAba = (path: string) => (evento: React.MouseEvent<HTMLAnchorElement>) => {
+    if (cliqueDeNovaAba(evento)) return;
     haptic.buttonPress();
     setShowMore(false);
-    // replace: trocar de aba nao empilha historico. Sem isso o Voltar do
-    // celular percorre toda a sequencia de abas tocadas antes de sair da tela.
-    // Aba ja ativa: nao navega, so volta ao topo (regra unica de navegacao).
-    navegarComoAba(navigate, path, location.pathname);
-  }, [navigate, haptic, location.pathname]);
+    prepararCliqueEmItemDeMenu(path, location.pathname, navigate);
+  };
 
   const toggleMore = useCallback(() => {
     haptic.buttonPress();
@@ -107,6 +117,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
   }, [ativoDaBarra?.path]);
 
   const isMoreActive = maisItensVisiveis.some(item => isActive(item.path));
+
 
   return (
     <>
@@ -188,12 +199,10 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
                     const active = isActive(item.path);
                     const Icon = item.icon;
                     return (
-                      <motion.button
+                      <LinkDeMenu
                         key={item.path}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: index * 0.04, type: "spring", stiffness: 300, damping: 24 }}
-                        onClick={() => handleNavClick(item.path)}
+                        to={item.path}
+                        onClick={aoNavegarAba(item.path)}
                         onPointerEnter={() => prefetchRoute(item.path)}
                         onFocus={() => prefetchRoute(item.path)}
                         onTouchStart={() => prefetchRoute(item.path)}
@@ -227,7 +236,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
                         )}>
                           {item.label}
                         </span>
-                      </motion.button>
+                      </LinkDeMenu>
                     );
                   })}
                 </div>
@@ -262,9 +271,10 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
               const Icon = item.icon;
 
               return (
-                <motion.button
+                <LinkDeMenu
                   key={item.path}
-                  onClick={() => handleNavClick(item.path)}
+                  to={item.path}
+                  onClick={aoNavegarAba(item.path)}
                   onPointerEnter={() => prefetchRoute(item.path)}
                   onFocus={() => prefetchRoute(item.path)}
                   onTouchStart={() => prefetchRoute(item.path)}
@@ -275,7 +285,6 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
                     "transition-colors duration-200",
                     "active:bg-muted/50"
                   )}
-                  aria-label={item.label}
                   aria-current={active ? "page" : undefined}
                 >
                   {active && (
@@ -307,7 +316,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
                   >
                     {item.label}
                   </motion.span>
-                </motion.button>
+                </LinkDeMenu>
               );
             })}
 
