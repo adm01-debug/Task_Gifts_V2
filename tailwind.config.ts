@@ -247,6 +247,8 @@ export default {
       fontSize: {
         caption: ["0.75rem", { lineHeight: "1.125rem" }],
         label: ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.05em" }],
+        // Piso de legibilidade (etapa 109): nada abaixo de 12px no corpo da interface.
+        "caption-xs": ["0.6875rem", { lineHeight: "0.875rem" }],
       },
       transitionDuration: {
         '150': '150ms',
