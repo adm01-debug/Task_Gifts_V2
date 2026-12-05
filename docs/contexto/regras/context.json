@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9021f0a7a8bd91aff5585a8643a3cb8d1433215e",
+  "sha": "fa3bd46ce4c4d6fcb849a23e52c789980d521481",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 10:10 UTC",
-  "files_total": 1852,
-  "code_files": 1734,
-  "code_lines": 305754
+  "generated_at": "2026-12-05 10:31 UTC",
+  "files_total": 1853,
+  "code_files": 1735,
+  "code_lines": 305889
  },
  "version": "1.3.2",
- "facts_hash": "e0905eb47458056e",
+ "facts_hash": "a6d6245d88368132",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 692,
+   ".tsx": 693,
    ".ts": 665,
    ".sql": 341,
    ".mjs": 27,
@@ -55764,7 +55764,7 @@
   {
    "module": "src/components",
    "files": 485,
-   "lines": 84231,
+   "lines": 84274,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56932,8 +56932,8 @@
   },
   {
    "module": "src/test",
-   "files": 277,
-   "lines": 35557,
+   "files": 278,
+   "lines": 35649,
    "tables": [
     "kudos",
     "profiles"
@@ -95579,6 +95579,26 @@
    {
     "file": "src/test/mentorshipService.test.ts",
     "name": "busca somente pedidos direcionados ao usuário e descarta os próprios"
+   },
+   {
+    "file": "src/test/menuMaisAcessivel.test.tsx",
+    "name": "menu Mais do celular"
+   },
+   {
+    "file": "src/test/menuMaisAcessivel.test.tsx",
+    "name": "abre como dialogo nomeado e coloca o foco dentro"
+   },
+   {
+    "file": "src/test/menuMaisAcessivel.test.tsx",
+    "name": "Esc fecha e devolve o foco ao botao Mais opcoes"
+   },
+   {
+    "file": "src/test/menuMaisAcessivel.test.tsx",
+    "name": "Tab no ultimo item volta para o primeiro (foco preso)"
+   },
+   {
+    "file": "src/test/menuMaisAcessivel.test.tsx",
+    "name": "botao Fechar visivel fecha o menu e devolve o foco"
    },
    {
     "file": "src/test/mercadoConfirmaAcao.test.tsx",
@@ -140472,7 +140492,7 @@
   },
   "src/components/mobile/MobileBottomNav.tsx": {
    "path": "src/components/mobile/MobileBottomNav.tsx",
-   "lines": 326,
+   "lines": 369,
    "exports": [
     "const mainNavItems",
     "const MobileBottomNav"
@@ -166000,6 +166020,18 @@
     "enqueue("
    ]
   },
+  "src/test/menuMaisAcessivel.test.tsx": {
+   "path": "src/test/menuMaisAcessivel.test.tsx",
+   "lines": 92,
+   "is_test": true,
+   "tests": [
+    "menu Mais do celular",
+    "abre como dialogo nomeado e coloca o foco dentro",
+    "Esc fecha e devolve o foco ao botao Mais opcoes",
+    "Tab no ultimo item volta para o primeiro (foco preso)",
+    "botao Fechar visivel fecha o menu e devolve o foco"
+   ]
+  },
   "src/test/mercadoConfirmaAcao.test.tsx": {
    "path": "src/test/mercadoConfirmaAcao.test.tsx",
    "lines": 60,
@@ -174219,10 +174251,20 @@
   }
  },
  "git": {
-  "sha": "9021f0a7a8bd91aff5585a8643a3cb8d1433215e",
+  "sha": "fa3bd46ce4c4d6fcb849a23e52c789980d521481",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "fa3bd46",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix: menu Mais do celular prende o foco, anuncia o titulo e devolve o foco ao fechar (#431)",
+    "files": [
+     "src/components/mobile/MobileBottomNav.tsx",
+     "src/test/menuMaisAcessivel.test.tsx"
+    ]
+   },
    {
     "sha": "9021f0a",
     "date": "2026-12-05",
@@ -175630,64 +175672,6 @@
      "src/test/carregamentoPadronizado.test.tsx",
      "src/test/climateSurveysFlow.test.tsx"
     ]
-   },
-   {
-    "sha": "602d415",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat: um unico vazio no app (etapa 83) (#400)",
-    "files": [
-     "src/components/CommandPalette.tsx",
-     "src/components/achievements/AchievementGrid.tsx",
-     "src/components/admin/AdminChangeHistory.tsx",
-     "src/components/admin/DemographicAttributesManager.tsx",
-     "src/components/admin/DemographicValuesPanel.tsx",
-     "src/components/admin/DepartmentsManager.tsx",
-     "src/components/admin/DevelopmentPlanManager.tsx",
-     "src/components/admin/ENPSDashboard.tsx",
-     "src/components/admin/GoalsManager.tsx",
-     "src/components/admin/PasswordResetApprovalPanel.tsx",
-     "src/components/admin/UsersManager.tsx",
-     "src/components/admin/metrics/AdminMetricsCharts.tsx",
-     "src/components/admin/metrics/MetricsCharts.tsx",
-     "src/components/admin/telemetry/TelemetryTable.tsx",
-     "src/components/analytics/AnalyticsBottomSection.tsx",
-     "src/components/auction/AuctionAdminTable.tsx",
-     "src/components/audit/AuditTable.tsx",
-     "src/components/campaigns/CampaignImportDialog.tsx",
-     "src/components/climate/ClimateSurveyQuestions.tsx",
-     "src/components/manager/QuestsList.tsx",
-     "src/components/prediction/GoalBetSearchInput.tsx",
-     "src/components/quiz/AIQuestionGenerator.tsx",
-     "src/components/quiz/QuizCategoryStats.tsx",
-     "src/components/search/SearchResultsList.tsx",
-     "src/components/security/DevicesPanel.tsx",
-     "src/components/security/LoginAttemptsPanel.tsx",
-     "src/components/shop/PurchaseHistory.tsx",
-     "src/components/succession/PositionsList.tsx",
-     "src/components/ui/daily-challenges.tsx",
-     "src/components/ui/empty-state.tsx",
-     "src/components/war/DepartmentWarConfigDialog.tsx",
-     "src/pages/ApiKeysAdmin.tsx",
-     "src/pages/CampaignTeamRanking.tsx",
-     "src/pages/CertificateVerify.tsx",
-     "src/pages/EngagementReports.tsx",
-     "src/pages/ExecutiveDashboard.tsx",
-     "src/pages/IncidentMetrics.tsx",
-     "src/pages/LearningTrails.tsx",
-     "src/pages/LuckyWheelAdmin.tsx",
-     "src/pages/MemoryDeckAdminPage.tsx",
-     "src/pages/Mentoria.tsx",
-     "src/pages/Pdi.tsx",
-     "src/pages/PredictionAdminPage.tsx",
-     "src/pages/QuizAdmin.tsx",
-     "src/pages/SequenceProcedureAdminPage.tsx",
-     "src/pages/SocialFeed.tsx",
-     "src/stories/feedback/EmptyAndErrorStates.stories.tsx",
-     "src/test/auditLogsPaginacaoUrl.test.tsx",
-     "src/test/demographicValuesPanel.test.tsx",
-     "src/test/emptyStateUnico.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -175700,6 +175684,10 @@
     7
    ],
    [
+    "src/components/mobile/MobileBottomNav.tsx",
+    6
+   ],
+   [
     "src/components/PeerRecognition.tsx",
     6
    ],
@@ -175708,31 +175696,19 @@
     6
    ],
    [
-    "src/pages/IncidentMetrics.tsx",
-    6
-   ],
-   [
-    "src/components/admin/ENPSDashboard.tsx",
-    6
-   ],
-   [
-    "src/components/shop/PurchaseHistory.tsx",
-    6
-   ],
-   [
-    "src/pages/Mentoria.tsx",
-    6
-   ],
-   [
-    "src/components/mobile/MobileBottomNav.tsx",
-    5
-   ],
-   [
     "src/components/admin/SurveyCreator.tsx",
     5
    ],
    [
+    "src/pages/IncidentMetrics.tsx",
+    5
+   ],
+   [
     "src/pages/WebhookSubscriptionDetail.tsx",
+    5
+   ],
+   [
+    "src/components/admin/ENPSDashboard.tsx",
     5
    ],
    [
@@ -175744,7 +175720,7 @@
     5
    ],
    [
-    "src/pages/EngagementReports.tsx",
+    "src/components/shop/PurchaseHistory.tsx",
     5
    ],
    [
@@ -175760,7 +175736,7 @@
     5
    ],
    [
-    "src/pages/ExecutiveDashboard.tsx",
+    "src/pages/Mentoria.tsx",
     5
    ],
    [
@@ -175769,6 +175745,14 @@
    ],
    [
     "src/components/shop/RewardCard.tsx",
+    4
+   ],
+   [
+    "src/pages/Checkins.tsx",
+    4
+   ],
+   [
+    "src/hooks/useKudos.ts",
     4
    ]
   ]

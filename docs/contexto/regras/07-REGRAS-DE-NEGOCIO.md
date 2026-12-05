@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9021f0a7a8` · branch `main` · 2026-12-05 10:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fa3bd46ce4` · branch `main` · 2026-12-05 10:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3767,7 +3767,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2863 testes em 304 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2868 testes em 305 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3959,6 +3959,7 @@ _nenhum item encontrado_
 | `src/test/luckyWheelBudget.simulation.test.ts` | 5 | luckyWheelBudget · rejeita entradas hostis · aceita vírgula decimal e arredonda em 2 casas · mantém limites em 500 cenários aleatórios … |
 | `src/test/luckyWheelBudgetWhatIf.simulation.test.ts` | 5 | simulateBudgetScenarios · é monotônico: teto maior nunca gera mais alertas (300 cenários) · break-even silencia o estouro e um centavo abaixo dispara (150 cenários) · tolera entradas hostis sem lançar … |
 | `src/test/luckyWheelWhatIfSignature.simulation.test.ts` | 5 | what-if — assinatura de auditoria · é determinística para a mesma entrada · muda quando janela, teto ou grade mudam · tolera comparação nula sem lançar … |
+| `src/test/menuMaisAcessivel.test.tsx` | 5 | menu Mais do celular · abre como dialogo nomeado e coloca o foco dentro · Esc fecha e devolve o foco ao botao Mais opcoes · Tab no ultimo item volta para o primeiro (foco preso) … |
 | `src/test/notFoundVoltaSegura.test.tsx` | 5 | Pagina 404 · sem historico interno nao mostra o botao Voltar · mostra o caminho digitado · com historico interno mostra o Voltar e ele sai da pagina … |
 | `src/test/notificacoesLidasNoToque.test.tsx` | 5 | Central de notificações: lida/não lida sem depender de cor · anuncia  · tem marcador textual  · ações ficam visíveis sem hover e com alvo de toque de 44px no mobile … |
 | `src/test/nr1ActionPlan.simulation.test.ts` | 5 | NR-1 → plano de tratativa (simulação combinatória) · gera prazo legal coerente para todos os graus possíveis · prazo é monotonicamente menor conforme o risco cresce · meta de score nunca ultrapassa 10 nem regride … |
@@ -4070,8 +4071,7 @@ _nenhum item encontrado_
 | `src/tests/unit/missoes.test.ts` | 3 | missionsService.getUserProgress · ordena por period_start para a linha do periodo atual vencer no Map · nao consulta quando nao ha missoes |
 | `src/tests/unit/rotas.test.ts` | 3 | rotas usadas em navegacao por string · cada passo do onboarding aponta para uma rota registrada no App · os atalhos da busca global apontam para rotas registradas no App |
 | `src/test/mensagensPtBr.test.ts` | 2 | mensagens de erro que chegam ao usuário · services e hooks não lançam Error com texto em inglês |
-| `src/test/notificacaoVoltarOrigem.test.tsx` | 2 | notificacao abre o destino com a origem registrada · navega para a loja guardando backTo da tela do sino |
-| … +4 linhas — lista completa em `context.json` | | |
+| … +5 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

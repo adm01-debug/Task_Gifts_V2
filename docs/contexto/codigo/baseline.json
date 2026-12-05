@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9021f0a7a8bd91aff5585a8643a3cb8d1433215e",
+  "commit": "fa3bd46ce4c4d6fcb849a23e52c789980d521481",
   "branch": "main",
-  "data_commit": "2026-12-05T07:05:23-03:00",
+  "data_commit": "2026-12-05T07:30:11-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "fa3bd46",
+    "data": "2026-12-05",
+    "assunto": "fix: menu Mais do celular prende o foco, anuncia o titulo e devolve o foco ao fechar (#431)"
+   },
    {
     "sha": "9021f0a",
     "data": "2026-12-05",
@@ -126,18 +131,13 @@
     "sha": "b626df5",
     "data": "2026-12-04",
     "assunto": "fix: contorno de campo com 3:1 em todas as superficies (#406)"
-   },
-   {
-    "sha": "cb6acea",
-    "data": "2026-12-04",
-    "assunto": "feat(ui): escala tipografica em rem com piso de 12px (etapa 87) (#403)"
    }
   ],
-  "arquivos_mudados_7d": 945,
+  "arquivos_mudados_7d": 946,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 196
+    "mudancas": 195
    },
    {
     "pasta": "src/components/ui",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "pasta": "src/components/engagement",
@@ -214,12 +214,12 @@
     "mudancas": 20
    },
    {
-    "arquivo": "src/pages/Profile.tsx",
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
     "mudancas": 17
    },
    {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 16
+    "arquivo": "src/pages/Profile.tsx",
+    "mudancas": 17
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1841,
-  "arquivos_codigo": 1387,
-  "linhas_codigo": 258560,
+  "arquivos_total": 1842,
+  "arquivos_codigo": 1388,
+  "linhas_codigo": 258695,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 320,
+  "testes": 321,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 485,
-   "linhas": 84231
+   "linhas": 84274
   },
   "src/constants": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 277,
-   "linhas": 35557
+   "arquivos": 278,
+   "linhas": 35649
   },
   "src/tests": {
    "arquivos": 21,
