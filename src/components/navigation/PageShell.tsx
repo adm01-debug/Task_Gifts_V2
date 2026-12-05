@@ -1,6 +1,8 @@
  import { memo, ReactNode, useCallback, useEffect, useRef, useState } from "react";
  import { useIsMobile } from "@/hooks/use-mobile";
 import { useLocation } from "react-router-dom";
+
+import { atualizarAnuncioDeRota } from "@/lib/anuncioDeRota";
 import { encontrarRota } from "@/lib/routes";
 import { PageTitleContext } from "@/lib/pageTitle";
 import { GlobalBreadcrumbs } from "./GlobalBreadcrumbs";
@@ -72,6 +74,11 @@ export const PageShell = memo(function PageShell({
   const setaRef = useRef<HTMLDivElement | null>(null);
   const isMobile = useIsMobile();
   const location = useLocation();
+  // O titulo da tela alimenta a regiao viva de rota (leitor de tela sabe
+  // que a pagina mudou) assim que o PageShell monta.
+  useEffect(() => {
+    atualizarAnuncioDeRota(title);
+  }, [title]);
   useEffect(() => {
     const seta = setaRef.current;
     if (!seta || isMobile || hideHeader || typeof IntersectionObserver === "undefined") return;
