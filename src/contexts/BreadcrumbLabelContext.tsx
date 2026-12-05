@@ -1,5 +1,7 @@
 import { createContext, useContext, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
 
+import { atualizarAnuncioDeRota } from "@/lib/anuncioDeRota";
+
 /**
  * Titulos dinamicos (nome real de uma trilha, campanha, assinatura) registrados
  * pela propria pagina de detalhe. O breadcrumb e o Voltar leem daqui antes de
@@ -19,6 +21,13 @@ const BreadcrumbLabelContext = createContext<BreadcrumbLabelContextValue | null>
 
 export function BreadcrumbLabelProvider({ children }: { children: ReactNode }) {
   const [registrados, setRegistrados] = useState<TitulosRegistrados>({});
+  // Detalhe com nome real (trilha, campanha) chega depois da tela: reanuncia
+  // o titulo que o manifeste nao sabia.
+  const pathname = typeof window !== "undefined" ? window.location.pathname : "";
+  const registradoAgora = registrados[pathname];
+  useLayoutEffect(() => {
+    if (registradoAgora) atualizarAnuncioDeRota(registradoAgora);
+  }, [pathname, registradoAgora]);
 
   const valor = useMemo<BreadcrumbLabelContextValue>(
     () => ({

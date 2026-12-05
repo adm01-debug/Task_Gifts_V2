@@ -2,9 +2,15 @@ import { motion, HTMLMotionProps, useReducedMotion } from "framer-motion";
 import { ReactNode, forwardRef, useEffect, useRef } from "react";
 import { useLocation, useNavigationType } from "react-router-dom";
 
+import { anunciarRota } from "@/lib/anuncioDeRota";
+
 // Módulo (não o ref): o efeito roda uma vez por montagem, não a cada re-render
 // que recria o conteúdo, e cada transição nova zera o relógio.
 let ultimaTrocaDeRota = 0;
+
+// A primeira rota aberta já vem com o foco onde o navegador deixou; só as
+// trocas seguintes levam o foco para o conteúdo.
+let jaNavegou = false;
 
 /**
  * Em SPA o foco continua no link do menu depois de navegar, e o leitor de tela
@@ -12,31 +18,26 @@ let ultimaTrocaDeRota = 0;
  * roubá-lo de quem já está digitando) e anuncia a nova rota numa região viva.
  */
 function aoTrocarDeRota(pathname: string) {
+  if (!jaNavegou) {
+    jaNavegou = true;
+    return;
+  }
   const agora = Date.now();
   if (agora - ultimaTrocaDeRota < 500) return;
   ultimaTrocaDeRota = agora;
 
   const principal = document.getElementById("main-content");
-  if (!principal) return;
-
-  const ativo = document.activeElement as HTMLElement | null;
-  const digitando = !!ativo && (ativo.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(ativo.tagName));
-  if (!ativo || ativo === document.body || digitando) {
-    principal.focus({ preventScroll: true });
+  if (principal) {
+    const ativo = document.activeElement as HTMLElement | null;
+    const digitando = !!ativo && (ativo.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(ativo.tagName));
+    // Dentro de um dialog aberto o foco pertence ao dialog, não à página.
+    const emDialogo = !!ativo?.closest('[role="dialog"], [role="alertdialog"]');
+    if (!emDialogo && (!ativo || ativo === document.body || digitando)) {
+      principal.focus({ preventScroll: true });
+    }
   }
 
-  // Só anuncia se o título já foi atualizado; senão lê o texto do heading da rota.
-  const rotulo =
-    document.title.trim() ||
-    principal.querySelector("h1")?.textContent?.trim() ||
-    pathname;
-
-  const regiao = document.getElementById("route-announcer");
-  if (!regiao) return;
-  regiao.textContent = "";
-  window.setTimeout(() => {
-    regiao.textContent = `Página: ${rotulo}`;
-  }, 50);
+  anunciarRota(pathname);
 }
 
 interface PageTransitionProps extends HTMLMotionProps<"div"> {
