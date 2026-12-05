@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `16f62c51f6` · branch `main` · 2026-12-05 05:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a2b9657e0b` · branch `main` · 2026-12-05 05:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3070,6 +3070,7 @@ _nenhum item encontrado_
 | `ALL_DEPARTMENTS` | `"all"` | `src/pages/Nr1Risks.tsx` |
 | `ALL_STATUS` | `"all"` | `src/pages/OpinionChannel.tsx` |
 | `NO_DEPARTMENT` | `"__none__"` | `src/pages/SequenceProcedureAdminPage.tsx` |
+| `TEMPO_MAXIMO_DE_ESPERA_MS` | `15` | `src/pages/Shop.tsx` |
 | `HEALTH_THRESHOLD` | `90` | `src/pages/WebhooksAdmin.tsx` |
 | `HEALTH_MIN_SAMPLE` | `5` | `src/pages/WebhooksAdmin.tsx` |
 | `BUCKET` | `"course-uploads"` | `src/services/aiCourseBuilderService.ts` |
@@ -3762,7 +3763,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2807 testes em 289 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2811 testes em 290 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4008,6 +4009,7 @@ _nenhum item encontrado_
 | `src/test/transicaoRapida.test.ts` | 4 | transição de rota sem espera de saída (etapas 52/53) · o App não usa AnimatePresence mode=\ · a transição anima só a entrada e não passa de 150 ms · a entrada do app fica em <=150 ms |
 | `src/test/transicaoUnica.test.ts` | 4 | transicao de pagina unica (etapa 72) · existe um unico arquivo PageTransition no repositorio · o PageShell nao embrulha o conteudo em PageTransition · com movimento reduzido a rota nao desliza nem desfoca |
 | `src/test/useDemographicValuesCache.test.tsx` | 4 | useAllDemographicValues · guarda o resultado na chave do usuario logado · nao reaproveita o cache do admin quando outra conta entra · sem sessao nao consulta o painel |
+| `src/test/useTempoEsgotado.test.ts` | 4 | useTempoEsgotado · não expira antes do limite · expira quando a ação continua pendente · volta a falso quando a ação termina |
 | `src/test/validationLibraryContracts.test.ts` | 4 | migração de validação preserva mensagens e resultados · mantém mensagem obrigatória em entrada ausente · validateData retorna mensagens Zod 4 sem lançar exceção · XLSX preserva fórmulas/rich text e rejeita erros/booleanos como crédito |
 | `src/test/vocabularioUnico.test.ts` | 4 | vocabulario unico · fonte e marca nao usam vocabulario antigo nem marca trocada · telas de admin nao mostram role em ingles · glossario publicado bate com o codigo |
 | `src/test/webhookNovaAssinaturaDescarte.test.tsx` | 4 | WebhookSubscriptionNew - alteracoes nao salvas · Cancelar com formulario preenchido pede confirmacao · Cancelar com formulario vazio sai direto · continuar editando mantem o que foi digitado |
@@ -4189,6 +4191,7 @@ _nenhum item encontrado_
 | * Trilha auditável das ações administrativas (RLS: apenas admin). */ | `src/hooks/usePredictionMarkets.ts` |
 | If requireAll, all checks must pass; otherwise any check passing is enough | `src/hooks/useRBAC.ts` |
 | mais externo que deve bloquear o gesto. | `src/hooks/useSwipeNavigation.ts` |
+| * Fica `true` quando `ativo` continua verdadeiro por mais de `limite` ms. | `src/hooks/useTempoEsgotado.ts` |
 | * Usado apenas em logs, para identificar o modulo de origem. */ | `src/hooks/useTypePreferences.ts` |
 | placares nao deve provocar re-render extra, e o primeiro ciclo apenas | `src/hooks/useWarLeadership.ts` |
 | recusa do aviso ao oponente nao pode derrubar o desafio. | `src/hooks/useWeeklyChallenge.ts` |
@@ -4368,6 +4371,7 @@ _nenhum item encontrado_
 | Isolado do bloco de mercados: uma falha no ranking não pode | `src/pages/PredictionMarketsPage.tsx` |
 | ").eq("user_id", user?.id as string).order("created_at", { ascending: false }).limit(5); | `src/pages/SecurityDashboard.tsx` |
 | apenas fallback caso o tipo ainda não esteja cadastrado em sla_targets. | `src/pages/SecurityRunbook.tsx` |
+| Depois disso o dialogo libera a saida: requisicao pendurada nao pode prender o modal. | `src/pages/Shop.tsx` |
 | tambem fecha; aqui o botao Fechar apenas remove o parametro. */ | `src/pages/TrailDetail.tsx` |
 | o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhookSubscriptionDetail.tsx` |
 | o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhookSubscriptionDetail.tsx` |
@@ -4410,6 +4414,4 @@ _nenhum item encontrado_
 | agora falha com `permission denied`. Use `getMyPrivate()` para os próprios | `src/services/profilesService.ts` |
 | banco resolve o quanto creditar (20261230000000). `xpAmount` fica apenas | `src/services/profilesService.ts` |
 | * Executa uma decisão de governança. Toda a validação (papel, máquina de | `src/services/purchaseGovernanceService.ts` |
-| estados, dupla aprovação, estorno de moedas/estoque) acontece no banco. | `src/services/purchaseGovernanceService.ts` |
-| telemetria de apoio e não pode derrubar o fluxo de inscrição. | `src/services/pushSubscriptionService.ts` |
-| … +67 linhas — lista completa em `context.json` | |
+| … +69 linhas — lista completa em `context.json` | |

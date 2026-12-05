@@ -5701,6 +5701,7 @@
    "src/hooks/useScrollHeader.ts",
    "src/hooks/useShop.ts",
    "src/hooks/useSoundEffects.tsx",
+   "src/hooks/useTempoEsgotado.ts",
    "src/hooks/useUrlState.ts",
    "src/lib/format.ts",
    "src/lib/routes.ts",

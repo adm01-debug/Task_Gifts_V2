@@ -6499,7 +6499,7 @@
     "DialogTrigger"
    ],
    "export_default": null,
-   "linhas": 128,
+   "linhas": 135,
    "dominio": "components/ui",
    "hooks_locais": [
     "useOverlayHistory"
@@ -9168,7 +9168,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 424,
+   "linhas": 444,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",
@@ -9179,6 +9179,7 @@
     "useScrollHeader",
     "useShopRewards",
     "useSoundEffects",
+    "useTempoEsgotado",
     "useUrlState"
    ],
    "tabelas": [],

@@ -523,6 +523,7 @@
     "useTeamAttendance",
     "useTeamCertificationStatus",
     "useTeamMembers",
+    "useTempoEsgotado",
     "useTheme",
     "useTodayAttendance",
     "useTodayCombo",
@@ -1056,6 +1057,7 @@
     "useTeamAttendance",
     "useTeamCertificationStatus",
     "useTeamMembers",
+    "useTempoEsgotado",
     "useTheme",
     "useTodayAttendance",
     "useTodayCombo",
@@ -1536,7 +1538,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 838
+   "arquivos_puxados": 839
   },
   {
    "protegida": false,

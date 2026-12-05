@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 305,
+ "total": 306,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 296
+  "unit": 297
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 284
+   "arquivos": 285
   },
   {
    "padrao": "outro",
@@ -2349,6 +2349,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/test/useTempoEsgotado.test.ts",
+   "tipo": "unit",
+   "linhas": 31,
+   "testa": [
+    "src/hooks/useTempoEsgotado.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/test/useTypePreferences.test.tsx",
    "tipo": "unit",
    "linhas": 154,
@@ -2915,6 +2924,7 @@
   "src/hooks/useRouteTitle.ts": 1,
   "src/hooks/useShop.ts": 2,
   "src/hooks/useSwipeNavigation.ts": 2,
+  "src/hooks/useTempoEsgotado.ts": 1,
   "src/hooks/useTypePreferences.ts": 1,
   "src/hooks/useUnsavedChanges.ts": 1,
   "src/hooks/useUrlState.ts": 2,
