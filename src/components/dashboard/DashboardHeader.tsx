@@ -31,6 +31,8 @@ import { cn } from "@/lib/utils";
 
 interface DashboardHeaderProps {
   onMenuClick: () => void;
+  /** No desktop o botao recolhe/expande a sidebar; no celular so abre a gaveta. */
+  menuExpanded?: boolean;
 }
 
 /**
@@ -38,8 +40,13 @@ interface DashboardHeaderProps {
  * Includes: Menu toggle, search, notifications, theme, user dropdown
  */
 export const DashboardHeader = memo(function DashboardHeader({ 
-  onMenuClick 
+  onMenuClick,
+  menuExpanded,
 }: DashboardHeaderProps) {
+  const menuDesktop = menuExpanded !== undefined;
+  const rotuloMenu = menuDesktop
+    ? `${menuExpanded ? "Recolher" : "Expandir"} menu lateral`
+    : "Abrir menu";
   const [showUserMenu, setShowUserMenu] = useState(false);
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
@@ -87,7 +94,9 @@ export const DashboardHeader = memo(function DashboardHeader({
               whileTap={{ scale: 0.9 }}
               onClick={onMenuClick}
               className="flex items-center justify-center w-10 h-10 rounded-xl bg-muted/60 hover:bg-muted active:bg-muted/80 transition-colors"
-              aria-label="Abrir menu"
+              aria-label={rotuloMenu}
+              aria-expanded={menuExpanded}
+              aria-controls={menuDesktop ? "main-nav" : undefined}
             >
               <Menu className="w-5 h-5" />
             </motion.button>
@@ -159,7 +168,9 @@ export const DashboardHeader = memo(function DashboardHeader({
             whileTap={{ scale: 0.95 }}
             onClick={onMenuClick}
             className="flex items-center justify-center w-12 h-12 rounded-[1.25rem] bg-card/40 backdrop-blur-md border border-border/40 transition-all shadow-sm"
-            aria-label="Abrir menu de navegação"
+            aria-label={rotuloMenu}
+            aria-expanded={menuExpanded}
+            aria-controls={menuDesktop ? "main-nav" : undefined}
           >
             <Menu className="w-6 h-6" aria-hidden="true" />
           </motion.button>
