@@ -50,8 +50,8 @@ const DailyQuestsComponent = () => {
 
   if (isLoading) {
     return (
-      <div className="bg-card/40 backdrop-blur-xl rounded-[2.5rem] border border-white/5 overflow-hidden shadow-2xl h-full flex flex-col relative" data-clip="anel">
-        <div className="p-8 border-b border-white/5 bg-white/5 relative">
+      <div className="bg-card/40 backdrop-blur-xl rounded-[2.5rem] border border-border overflow-hidden shadow-2xl h-full flex flex-col relative" data-clip="anel">
+        <div className="p-8 border-b border-border bg-muted/60 relative">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-4">
               <Skeleton variant="glow" shape="card" className="w-14 h-14 rounded-2xl" />
@@ -72,7 +72,7 @@ const DailyQuestsComponent = () => {
         </div>
         <div className="p-4 space-y-3 flex-1">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="p-4 rounded-2xl bg-white/5 border border-transparent flex items-center gap-4">
+            <div key={i} className="p-4 rounded-2xl bg-muted/60 border border-transparent flex items-center gap-4">
               <Skeleton variant="glow" shape="card" className="w-10 h-10 rounded-xl" />
               <div className="flex-1 space-y-2">
                 <div className="flex justify-between">
@@ -92,22 +92,22 @@ const DailyQuestsComponent = () => {
     <motion.div
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="bg-card/40 backdrop-blur-xl rounded-3xl border border-white/5 overflow-hidden shadow-2xl h-full flex flex-col" data-clip="anel"
+      className="bg-card/40 backdrop-blur-xl rounded-3xl border border-border overflow-hidden shadow-2xl h-full flex flex-col" data-clip="anel"
     >
-      <div className="p-6 border-b border-white/5 bg-white/5">
+      <div className="p-6 border-b border-border bg-muted/60">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center shadow-glow-sm">
               <Target className="w-6 h-6 text-primary" />
             </div>
             <div>
-              <h3 className="text-xs font-black uppercase tracking-widest text-white leading-none mb-1">Combat quests</h3>
-              <p className="text-caption font-black text-muted-foreground opacity-70 italic tracking-tighter">DAILY_OBJECTIVES_ACTIVE</p>
+              <h3 className="text-xs font-black uppercase tracking-widest text-foreground leading-none mb-1">Combat quests</h3>
+              <p className="text-caption font-black text-muted-foreground italic tracking-tighter">DAILY_OBJECTIVES_ACTIVE</p>
             </div>
           </div>
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/40 border border-white/5">
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-background/60 border border-border">
             <Clock className="w-3.5 h-3.5 text-primary" />
-            <span className="text-caption font-black text-white italic">{tempoRestante}_REMAINING</span>
+            <span className="text-caption font-black text-foreground italic">{tempoRestante}_REMAINING</span>
           </div>
         </div>
 
@@ -119,7 +119,7 @@ const DailyQuestsComponent = () => {
           <Progress
             aria-label="Progresso das missões do dia"
             value={dailyMissions.length > 0 ? (completedCount / dailyMissions.length) * 100 : 0}
-            className="h-2 bg-black/40 ring-1 ring-white/5"
+            className="h-2 bg-black/40 ring-1 ring-border"
           />
         </div>
 
@@ -164,13 +164,13 @@ const DailyQuestsComponent = () => {
                     "relative p-4 rounded-2xl border transition-all duration-300 group",
                     isCompleted && !isClaimed 
                       ? "bg-success/10 border-success/40" 
-                      : "bg-white/5 border-transparent hover:border-white/10 hover:bg-white/10",
+                      : "bg-muted/60 border-transparent hover:border-border hover:bg-muted",
                     isClaimed && "opacity-40 grayscale"
                   )}
                 >
                   <div className="flex items-start gap-4">
                     <div className={cn(
-                      "w-10 h-10 rounded-xl flex items-center justify-center text-xl bg-black/40 border border-white/5 shadow-inner transition-transform group-hover:scale-110",
+                      "w-10 h-10 rounded-xl flex items-center justify-center text-xl bg-black/40 border border-border shadow-inner transition-transform group-hover:scale-110",
                       isCompleted && !isClaimed && "animate-bounce"
                     )}>
                       {mission.icon}
@@ -180,7 +180,7 @@ const DailyQuestsComponent = () => {
                       <div className="flex items-center justify-between">
                         <h4 className={cn(
                           "font-black text-caption uppercase tracking-widest truncate",
-                          isClaimed ? "text-muted-foreground" : "text-white"
+                          isClaimed ? "text-muted-foreground" : "text-foreground"
                         )}>
                           {mission.title}
                         </h4>
@@ -190,7 +190,7 @@ const DailyQuestsComponent = () => {
                       </div>
 
                       {!isClaimed ? (
-                        <div className="relative h-1 w-full bg-black/40 rounded-full overflow-hidden">
+                        <div className="relative h-1 w-full bg-muted rounded-full overflow-hidden">
                           <motion.div
                             initial={{ width: 0 }}
                             animate={{ width: `${progressPercent}%` }}
@@ -213,7 +213,7 @@ const DailyQuestsComponent = () => {
                         whileTap={{ scale: 0.95 }}
                         onClick={() => handleClaim(mission)}
                         disabled={claimingIds.has(mission.progress.id)}
-                        className="shrink-0 h-8 px-4 rounded-xl bg-success/10 text-white text-caption font-black uppercase tracking-widest shadow-glow-success"
+                        className="shrink-0 h-8 px-4 rounded-xl bg-success/15 text-success-strong text-caption font-black uppercase tracking-widest shadow-glow-success"
                       >
                         {claimingIds.has(mission.progress.id) ? "..." : "COLLECT"}
                       </motion.button>
@@ -226,7 +226,7 @@ const DailyQuestsComponent = () => {
         </div>
       </div>
       
-      <div className="p-4 bg-black/20 border-t border-white/5 flex items-center justify-between">
+      <div className="p-4 bg-black/20 border-t border-border flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Flame className="w-3 h-3 text-warning" />
           <span className="text-caption font-black uppercase tracking-widest text-muted-foreground">ACTIVE_OPS_STREAK: 7D</span>

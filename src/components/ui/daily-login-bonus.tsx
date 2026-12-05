@@ -61,8 +61,8 @@ export function DailyLoginBonus({
   const availableReward = rewards.find(r => r.available && !r.claimed);
 
   return (
-     <Card className={cn("overflow-hidden border border-white/5 bg-card/40 backdrop-blur-xl rounded-3xl", className)}>
-       <CardHeader className="pb-4 bg-white/5">
+     <Card className={cn("overflow-hidden border border-border bg-card/40 backdrop-blur-xl rounded-3xl", className)}>
+       <CardHeader className="pb-4 bg-muted/60">
          <div className="flex items-center justify-between">
            <div className="flex items-center gap-3">
              <div className="w-10 h-10 rounded-2xl bg-primary/20 flex items-center justify-center shadow-glow-sm">
@@ -106,7 +106,7 @@ export function DailyLoginBonus({
                      "w-full aspect-square rounded-2xl flex flex-col items-center justify-center gap-1 transition-all duration-300 border relative overflow-hidden group",
                      isClaimed && "bg-success/10 border-success/40 text-success shadow-inner",
                      isToday && "bg-primary/20 border-primary ring-2 ring-primary/20 animate-pulse cursor-pointer",
-                     isLocked && "bg-white/5 border-white/5 text-muted-foreground",
+                     isLocked && "bg-muted/60 border-border text-muted-foreground",
                      reward.isMilestone && !isClaimed && "bg-gradient-to-br from-warning/10 to-warning/10 border-warning/40 shadow-glow-sm"
                    )}
                 >

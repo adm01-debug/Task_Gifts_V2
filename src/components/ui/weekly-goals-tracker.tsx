@@ -97,8 +97,8 @@ export function WeeklyGoalsTracker({
   const potentialXP = goals.reduce((acc, g) => acc + g.xpReward, 0);
 
   return (
-     <Card className={cn("overflow-hidden border border-white/5 bg-card/40 backdrop-blur-xl rounded-3xl", className)}>
-       <CardHeader className="pb-4 bg-white/5">
+     <Card className={cn("overflow-hidden border border-border bg-card/40 backdrop-blur-xl rounded-3xl", className)}>
+       <CardHeader className="pb-4 bg-muted/60">
          <div className="flex items-center justify-between">
            <div className="flex items-center gap-3">
              <div className="w-10 h-10 rounded-2xl bg-warning/10 flex items-center justify-center shadow-glow-sm">
@@ -109,7 +109,7 @@ export function WeeklyGoalsTracker({
                <p className="text-caption text-muted-foreground font-black opacity-70 uppercase tracking-tighter italic">MISSION_CYCLE_04</p>
              </div>
            </div>
-           <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/40 border border-white/5 text-caption font-black uppercase tracking-widest text-primary">
+           <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/40 border border-border text-caption font-black uppercase tracking-widest text-primary">
              <Calendar className="w-3 h-3 animate-pulse" />
              <span>{daysRemaining}D REMAINING</span>
            </div>
@@ -141,7 +141,7 @@ export function WeeklyGoalsTracker({
                </div>
              </div>
            </div>
-           <div className="relative h-2.5 bg-black/40 rounded-full overflow-hidden border border-white/5 p-0.5">
+           <div className="relative h-2.5 bg-black/40 rounded-full overflow-hidden border border-border p-0.5">
              <motion.div 
                className="h-full bg-gradient-to-r from-primary via-primary to-accent rounded-full shadow-[0_0_15px_rgba(var(--primary-rgb),0.5)]"
                initial={{ width: 0 }}
@@ -178,16 +178,16 @@ export function WeeklyGoalsTracker({
                     className={cn(
                       "w-10 h-10 rounded-xl flex items-center justify-center",
                       isCompleted 
-                        ? "bg-success/10" 
+                        ? "bg-success" 
                         : `bg-gradient-to-br ${categoryColors[goal.category]}`
                     )}
                     animate={isCompleted ? { scale: [1, 1.1, 1] } : {}}
                     transition={{ duration: 0.3 }}
                   >
                     {isCompleted ? (
-                      <CheckCircle2 className="w-5 h-5 text-white" />
+                      <CheckCircle2 className="w-5 h-5 text-on-media" />
                     ) : (
-                      <goal.icon className="w-5 h-5 text-white" />
+                      <goal.icon className="w-5 h-5 text-on-media" />
                     )}
                   </motion.div>
 
@@ -305,14 +305,14 @@ export function MiniWeeklyProgress({
               className={cn(
                 "w-6 h-6 rounded-full border-2 border-background flex items-center justify-center",
                 isCompleted 
-                  ? "bg-success/10" 
+                  ? "bg-success" 
                   : `bg-gradient-to-br ${categoryColors[goal.category]}`
               )}
             >
               {isCompleted ? (
-                <CheckCircle2 className="w-3 h-3 text-white" />
+                <CheckCircle2 className="w-3 h-3 text-on-media" />
               ) : (
-                <Circle className="w-3 h-3 text-white/50" />
+                <Circle className="w-3 h-3 text-on-media/70" />
               )}
             </div>
           );

@@ -195,7 +195,7 @@ export default function Shop() {
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-10 relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-[#1a1c2c] to-[#0d0e14] p-1 shadow-2xl ring-1 ring-white/10"
+            className="mb-10 relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-[#1a1c2c] to-[#0d0e14] p-1 shadow-2xl ring-1 ring-border"
           >
             <div className="absolute inset-0 bg-gradient-to-br from-warning/10 via-transparent to-primary/20 opacity-50" />
             
@@ -207,15 +207,15 @@ export default function Shop() {
                     transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
                     className="absolute -inset-4 bg-gradient-to-r from-warning/10 to-warning/10 rounded-full opacity-20 blur-xl"
                   />
-                  <div className="relative w-20 h-20 md:w-24 md:h-24 rounded-3xl bg-gradient-to-br from-warning/10 to-warning/10 flex items-center justify-center shadow-[0_0_40px_rgba(245,158,11,0.3)] ring-1 ring-white/20">
-                    <Coins className="w-10 h-10 md:w-12 md:h-12 text-white fill-white animate-pulse" />
+                  <div className="relative w-20 h-20 md:w-24 md:h-24 rounded-3xl bg-gradient-to-br from-warning/10 to-warning/10 flex items-center justify-center shadow-[0_0_40px_rgba(245,158,11,0.3)] ring-1 ring-border">
+                    <Coins className="w-10 w-10 h-10 md:w-12 md:h-12 text-on-media fill-current animate-pulse" />
                   </div>
                 </div>
                 
                 <div className="text-center md:text-left">
                   <p className="text-caption md:text-xs font-black uppercase tracking-[0.4em] text-warning-strong/80 mb-2">Seu saldo de moedas</p>
                   <div className="flex items-baseline gap-2">
-                    <h2 className="text-5xl md:text-7xl font-black italic tracking-tighter text-white drop-shadow-2xl">
+                    <h2 className="text-5xl md:text-7xl font-black italic tracking-tighter text-on-media drop-shadow-2xl">
                       {formatNumber(userCoins)}
                     </h2>
                     <span className="text-lg md:text-2xl font-black text-warning-strong uppercase tracking-tighter italic">Moedas</span>
@@ -224,7 +224,7 @@ export default function Shop() {
               </div>
               
               <div className="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
-                <div className="px-6 py-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md hidden lg:block">
+                <div className="px-6 py-3 rounded-2xl bg-muted/60 border border-border backdrop-blur-md hidden lg:block">
                   <p className="text-caption font-bold text-muted-foreground uppercase tracking-widest mb-1">Status da carteira</p>
                   <p className="text-sm font-black text-success flex items-center gap-2">
                     <Star className="w-3 h-3 fill-success" />
@@ -234,7 +234,7 @@ export default function Shop() {
                 <Button 
                   variant="outline" 
                   onClick={() => navigate('/estatisticas')}
-                  className="w-full sm:w-auto h-14 px-8 rounded-2xl border-white/10 hover:bg-white/5 font-black uppercase tracking-widest text-xs transition-all hover:scale-105 active:scale-95"
+                  className="w-full sm:w-auto h-14 px-8 rounded-2xl border-border hover:bg-muted/60 font-black uppercase tracking-widest text-xs transition-all hover:scale-105 active:scale-95"
                 >
                   Histórico de ganhos
                 </Button>
@@ -246,25 +246,25 @@ export default function Shop() {
            
            <Tabs value={aba} onValueChange={setAba} className="space-y-8">
              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-               <TabsList className="h-16 p-2 bg-zinc-900/80 backdrop-blur-md rounded-2xl border border-white/5 w-fit">
+               <TabsList className="h-16 p-2 bg-card/80 backdrop-blur-md rounded-2xl border border-border w-fit">
                  <TabsTrigger value="shop" className="px-8 h-12 rounded-xl data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-bold text-xs gap-3 transition-all">
                    <ShoppingBag className="w-4 h-4" /> Recursos disponíveis
                  </TabsTrigger>
-                 <TabsTrigger value="history" className="px-8 h-12 rounded-xl data-[state=active]:bg-zinc-800 data-[state=active]:text-white font-bold text-xs gap-3 transition-all">
+                 <TabsTrigger value="history" className="px-8 h-12 rounded-xl data-[state=active]:bg-muted data-[state=active]:text-foreground font-bold text-xs gap-3 transition-all">
                    <History className="w-4 h-4" /> Histórico de resgates
                  </TabsTrigger>
                </TabsList>
 
                <div className="flex items-center gap-3">
-                 <div className="hidden sm:flex items-center gap-2 px-4 py-3 rounded-xl bg-zinc-900/50 border border-white/5">
-                   <Filter className="w-3.5 h-3.5 text-zinc-500" />
-                   <span className="text-caption font-black text-zinc-500 uppercase tracking-widest">Filtro ativo</span>
+                 <div className="hidden sm:flex items-center gap-2 px-4 py-3 rounded-xl bg-card border border-border">
+                   <Filter className="w-3.5 h-3.5 text-muted-foreground" />
+                   <span className="text-caption font-black text-muted-foreground uppercase tracking-widest">Filtro ativo</span>
                  </div>
                </div>
              </div>
 
              <TabsContent value="shop" className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
-               <div className="flex flex-wrap items-center gap-3 p-2 bg-zinc-900/30 rounded-2xl border border-white/5 w-fit">
+               <div className="flex flex-wrap items-center gap-3 p-2 bg-muted/40 rounded-2xl border border-border w-fit">
                  {[
                    { id: "all", label: "Todos", icon: LayoutGrid },
                    { id: "product", label: "Produtos", icon: Package },
@@ -278,7 +278,7 @@ export default function Shop() {
                      onClick={() => setActiveCategory(cat.id as "all" | RewardCategory)}
                      className={cn(
                        "h-10 px-6 rounded-xl font-semibold text-xs gap-2 transition-all",
-                       activeCategory === cat.id ? "shadow-lg shadow-primary/20" : "text-zinc-500 hover:text-white hover:bg-white/5"
+                       activeCategory === cat.id ? "shadow-lg shadow-primary/20" : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
                      )}
                    >
                      <cat.icon className="w-3.5 h-3.5" />
@@ -335,7 +335,7 @@ export default function Shop() {
          </div>
        </div>
         <Dialog open={!!selectedReward} onOpenChange={() => setSelectedReward(null)}>
-          <DialogContent className="max-w-md bg-[#0d0e14] border-white/10 p-0 rounded-[2rem] shadow-[0_0_50px_rgba(0,0,0,0.8)]">
+          <DialogContent className="max-w-md bg-card border-border p-0 rounded-[2rem] shadow-[0_0_50px_rgba(0,0,0,0.8)]">
             <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent pointer-events-none" />
             
             <div className="p-8 space-y-8 relative">
@@ -344,49 +344,49 @@ export default function Shop() {
                   <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
                   <span className="text-caption font-black text-primary uppercase tracking-[0.4em]">Protocolo_de_Aquisição</span>
                 </div>
-                <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter text-white">Confirmar resgate</DialogTitle>
-                <DialogDescription className="text-caption font-bold uppercase tracking-widest text-zinc-500">
+                <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter text-foreground">Confirmar resgate</DialogTitle>
+                <DialogDescription className="text-caption font-bold uppercase tracking-widest text-muted-foreground">
                   Autorização necessária para transferência de ativos digitais
                 </DialogDescription>
               </DialogHeader>
 
               {selectedReward && (
                 <div className="space-y-6">
-                  <div className="flex items-center gap-6 p-4 rounded-2xl bg-white/5 border border-white/5 ring-1 ring-white/5">
+                  <div className="flex items-center gap-6 p-4 rounded-2xl bg-muted/60 border border-border ring-1 ring-border">
                     <div className={cn(
                       "w-20 h-20 rounded-2xl flex items-center justify-center text-3xl shadow-2xl relative overflow-hidden",
                       selectedReward.rarity === "legendary" ? "bg-gradient-to-br from-warning/10 to-warning/10" : 
                       selectedReward.rarity === "epic" ? "bg-gradient-to-br from-purple-500 to-pink-600" : 
-                      selectedReward.rarity === "rare" ? "bg-gradient-to-br from-blue-500 to-cyan-600" : "bg-zinc-800"
+                      selectedReward.rarity === "rare" ? "bg-gradient-to-br from-blue-500 to-cyan-600" : "bg-muted"
                     )}>
-                      <div className="absolute inset-0 bg-white/10 pointer-events-none" />
+                      <div className="absolute inset-0 bg-muted pointer-events-none" />
                       {shopService.getCategoryConfig(selectedReward.category).icon}
                     </div>
                     <div className="flex-1 space-y-1">
-                      <h3 className="font-black uppercase italic tracking-tighter text-xl text-white">{selectedReward.name}</h3>
-                      <p className="text-caption font-bold text-zinc-400 uppercase tracking-tight line-clamp-2">{selectedReward.description}</p>
+                      <h3 className="font-black uppercase italic tracking-tighter text-xl text-foreground">{selectedReward.name}</h3>
+                      <p className="text-caption font-bold text-muted-foreground uppercase tracking-tight line-clamp-2">{selectedReward.description}</p>
                     </div>
                   </div>
 
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between p-4 rounded-2xl bg-zinc-900/50 border border-white/5">
-                      <span className="text-caption font-black text-zinc-500 uppercase tracking-widest">Custo operacional</span>
+                    <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/50 border border-border">
+                      <span className="text-caption font-black text-muted-foreground uppercase tracking-widest">Custo operacional</span>
                       <div className="flex items-center gap-2">
                         <Coins className="w-4 h-4 text-warning-strong" />
-                        <span className="text-xl font-black italic tracking-tighter text-white">
+                        <span className="text-xl font-black italic tracking-tighter text-foreground">
                           {selectedPromotion && selectedPromotion.discount_coins == null && selectedPromotion.discount_percent != null && (
-                            <span className="text-sm text-zinc-500 line-through mr-2">{formatNumber(selectedReward.price_coins)}</span>
+                            <span className="text-sm text-muted-foreground line-through mr-2">{formatNumber(selectedReward.price_coins)}</span>
                           )}
                           {formatNumber(selectedPrice)}
                         </span>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between p-4 rounded-2xl bg-zinc-900/50 border border-white/5">
-                      <span className="text-caption font-black text-zinc-500 uppercase tracking-widest">Saldo remanescente</span>
+                    <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/50 border border-border">
+                      <span className="text-caption font-black text-muted-foreground uppercase tracking-widest">Saldo remanescente</span>
                       <div className="flex items-center gap-2">
-                        <Coins className="w-4 h-4 text-zinc-600" />
-                        <span className={cn("text-xl font-black italic tracking-tighter", saldoInsuficiente ? "text-destructive" : "text-zinc-400")}>{formatNumber(userCoins - selectedPrice)}</span>
+                        <Coins className="w-4 h-4 text-muted-foreground" />
+                        <span className={cn("text-xl font-black italic tracking-tighter", saldoInsuficiente ? "text-destructive" : "text-foreground")}>{formatNumber(userCoins - selectedPrice)}</span>
                       </div>
                     </div>
                   </div>
@@ -403,14 +403,14 @@ export default function Shop() {
                 <Button 
                   variant="ghost" 
                   onClick={() => setSelectedReward(null)}
-                  className="h-14 rounded-2xl font-bold text-sm text-zinc-500 hover:text-white hover:bg-white/5"
+                  className="h-14 rounded-2xl font-bold text-sm text-muted-foreground hover:text-foreground hover:bg-muted/60"
                 >
                   Cancelar
                 </Button>
                 <Button 
                   onClick={confirmPurchase} 
                   disabled={purchaseMutation.isPending || !podeConfirmar}
-                  className="h-14 flex-1 rounded-2xl font-bold text-sm bg-white text-black hover:bg-zinc-200 transition-all active:scale-95 shadow-[0_0_30px_rgba(255,255,255,0.1)] disabled:opacity-40 disabled:shadow-none"
+                  className="h-14 flex-1 rounded-2xl font-bold text-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-all active:scale-95 shadow-[0_0_30px_rgba(255,255,255,0.1)] disabled:opacity-40 disabled:shadow-none"
                 >
                   {purchaseMutation.isPending ? "Resgatando…" : semEstoque ? "Sem estoque" : saldoInsuficiente ? "Saldo insuficiente" : `Confirmar resgate por ${formatNumber(selectedPrice)} moedas`}
                 </Button>
