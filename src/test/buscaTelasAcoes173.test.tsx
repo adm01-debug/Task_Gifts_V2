@@ -19,7 +19,7 @@ vi.mock("@/hooks/useAuth", () => ({
 }));
 
 vi.mock("@/hooks/useRBAC", () => ({
-  useRBAC: () => ({ isAdmin: false, isManager: false }),
+  useRBAC: () => ({ isAdmin: false, isManager: false, hasAnyRole: () => false }),
 }));
 
 vi.mock("@/hooks/useTrails", () => ({

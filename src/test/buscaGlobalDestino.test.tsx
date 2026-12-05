@@ -20,6 +20,10 @@ vi.mock("@/hooks/useProfiles", () => ({
 }));
 // O historico de busca passou a ser por pessoa (etapa 168).
 vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: { id: "u-leitor" } }) }));
+// O caso de quest so' aparece para gestor (etapa 179).
+vi.mock("@/hooks/useRBAC", () => ({
+  useRBAC: () => ({ isAdmin: true, isManager: true, hasAnyRole: () => true }),
+}));
 vi.mock("@/hooks/useDepartments", () => ({ useDepartments: () => ({ data: [] }) }));
 vi.mock("@/components/search/SearchFilters", () => ({
   SearchFilters: () => null,

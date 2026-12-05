@@ -75,7 +75,7 @@ export function PurchaseHistory() {
              icon={ShoppingBag}
              title="Você ainda não resgatou nada"
              description="Visite a loja e troque seus pontos pelos primeiros brindes."
-             action={{ label: "Ver a loja", to: "/shop" }}
+             action={{ label: "Ver a loja", to: "/loja" }}
            />
         </CardContent>
       </Card>

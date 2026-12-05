@@ -52,7 +52,10 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
     useProfiles({ enabled: open });
   const { data: departments } = useDepartments();
   // Etapa 173: telas e acoes respeitam o mesmo papel do menu lateral.
-  const { isAdmin, isManager } = useRBAC();
+  const { isAdmin, isManager, hasAnyRole } = useRBAC();
+  // Etapa 179: /manager exige papel manager; sem ele o grupo "Quests" nao pode
+  // aparecer, senao o clique termina na tela de Acesso Negado.
+  const podeGerirQuests = hasAnyRole(["manager", "admin"]);
   const papeis = useMemo(() => ({ isAdmin, isManager }), [isAdmin, isManager]);
   const destinos = useMemo(() => destinosVisiveis(papeis), [papeis]);
   const acoes = useMemo(() => acoesVisiveis(papeis), [papeis]);
@@ -88,12 +91,15 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
     switch (type) {
       case "trail": navigate(`/trails/${id}`); break;
       // O painel de gestao so' filtra por ?quest= se o filtro ler a URL; a
-      // quest escolhida abre destacada na lista de quests criadas.
-      case "quest": navigate(`/manager?quest=${encodeURIComponent(id)}`); break;
+      // quest escolhida abre destacada na lista de quests criadas. Colaborador
+      // nao tem o que ver em /manager (ProtectedRoute requiredRole=manager).
+      case "quest":
+        if (podeGerirQuests) navigate(`/manager?quest=${encodeURIComponent(id)}`);
+        break;
       // Antes ia sempre para o PROPRIO perfil, ignorando quem foi escolhido.
       case "user": navigate(`/profile?user=${encodeURIComponent(id)}`); break;
     }
-  }, [navigate, debouncedSearchQuery, userId]);
+  }, [navigate, debouncedSearchQuery, userId, podeGerirQuests]);
 
   const quickActions = useMemo(() => [
     { id: "dashboard", label: rotuloDoMenu("/"), icon: "ðŸ ", route: "/" },
@@ -110,11 +116,13 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
     const actionRoutes = Object.fromEntries(quickActions.map((a) => [a.id, a.route]));
     switch (recent.type) {
       case "trail": navigate(`/trails/${recent.id}`); break;
-      case "quest": navigate(`/manager?quest=${encodeURIComponent(recent.id)}`); break;
+      case "quest":
+        if (podeGerirQuests) navigate(`/manager?quest=${encodeURIComponent(recent.id)}`);
+        break;
       case "user": navigate(`/profile?user=${encodeURIComponent(recent.id)}`); break;
       case "action": if (actionRoutes[recent.id]) navigate(actionRoutes[recent.id]); break;
     }
-  }, [navigate, quickActions, userId]);
+  }, [navigate, quickActions, userId, podeGerirQuests]);
 
   const handleRemoveRecent = useCallback((e: React.MouseEvent, id: string, type: string) => {
     e.stopPropagation();
@@ -169,7 +177,7 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
     { ...SEARCH_PRESETS.content, limit: 5 },
   );
   const trailSearchResults = useFuseSearch(desejandoTrilhas ? preFilteredTrails : [], ['title', 'description'], termoDaBusca, { ...SEARCH_PRESETS.content, limit: 8 });
-  const questSearchResults = useFuseSearch(busca_tudo ? preFilteredQuests : [], ['title', 'description'], termoDaBusca, { ...SEARCH_PRESETS.content, limit: 8 });
+  const questSearchResults = useFuseSearch(busca_tudo && podeGerirQuests ? preFilteredQuests : [], ['title', 'description'], termoDaBusca, { ...SEARCH_PRESETS.content, limit: 8 });
   const userSearchResults = useFuseSearch(desejandoPessoas ? profiles || [] : [], ['display_name', 'email'], termoDaBusca, { ...SEARCH_PRESETS.loose, limit: 8 });
 
   // Etapa 172: lista vazia por falha de rede nao pode parecer "nao encontrei".
@@ -290,6 +298,7 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
         </div>
 
         <SearchFilters
+          podeVerQuests={podeGerirQuests}
           showFilters={showFilters}
           categoryFilter={categoryFilter}
           setCategoryFilter={setCategoryFilter}

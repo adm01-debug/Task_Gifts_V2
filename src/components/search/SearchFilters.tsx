@@ -25,6 +25,8 @@ interface SearchFiltersProps {
   departments: Array<{ id: string; name: string; color: string | null }> | undefined;
   hasActiveFilters: boolean;
   clearFilters: () => void;
+  /** Quest so' abre para gestor (/manager exige papel); o chip acompanha. */
+  podeVerQuests?: boolean;
 }
 
 export const getDifficultyColor = (difficulty: string) => {
@@ -67,6 +69,7 @@ export function SearchFilters({
   departments,
   hasActiveFilters,
   clearFilters,
+  podeVerQuests = true,
 }: SearchFiltersProps) {
   return (
     <AnimatePresence>
@@ -91,7 +94,9 @@ export function SearchFilters({
               <DropdownMenuContent align="start">
                 <DropdownMenuLabel className="text-xs">Categoria</DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                {(["all", "trails", "quests", "users"] as CategoryFilter[]).map((cat, index) => (
+                {(["all", "trails", "quests", "users"] as CategoryFilter[])
+                  .filter((cat) => cat !== "quests" || podeVerQuests)
+                  .map((cat, index) => (
                   <DropdownMenuCheckboxItem
                     key={cat}
                     checked={categoryFilter === cat}
