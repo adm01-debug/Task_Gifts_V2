@@ -113,7 +113,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 26,
+   "usado_por": 25,
    "usado_por_arquivos": [
     "src/components/admin/AnnouncementPublisher.tsx",
     "src/components/admin/DevelopmentPlanManager.tsx",
@@ -136,7 +136,6 @@
     "src/components/webhooks/EditWebhookDialog.tsx",
     "src/hooks/useUnsavedChanges.ts",
     "src/pages/ApiKeysAdmin.tsx",
-    "src/pages/Duels.tsx",
     "src/pages/IncidentMetrics.tsx",
     "src/pages/Postmortems.tsx",
     "src/pages/SalesCampaignDetail.tsx",
@@ -1977,10 +1976,11 @@
     "useCancelDuel",
     "useCreateDuel",
     "useDeclineDuel",
+    "useDuelReverso",
     "usePotentialOpponents",
     "useUserDuels"
    ],
-   "linhas": 154,
+   "linhas": 167,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

@@ -3842,6 +3842,7 @@
    "src/services/loggingService.ts"
   ],
   "src/hooks/useDuels.ts": [
+   "src/components/UndoToast.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/errorMessages.ts",
    "src/services/duelsService.ts"
@@ -4958,12 +4959,10 @@
    "src/services/departmentWarService.ts"
   ],
   "src/pages/Duels.tsx": [
-   "src/components/ConfirmDialog.tsx",
    "src/components/FloatingActionButton.tsx",
    "src/components/PageWrapper.tsx",
    "src/components/SEOHead.tsx",
    "src/components/SectionErrorBoundary.tsx",
-   "src/components/UndoToast.tsx",
    "src/components/duels/CreateDuelDialog.tsx",
    "src/components/duels/DuelCard.tsx",
    "src/components/navigation/index.ts",

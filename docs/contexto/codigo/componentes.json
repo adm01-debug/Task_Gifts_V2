@@ -2384,7 +2384,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 26,
+   "usado_por": 25,
    "orfao": false
   },
   {
@@ -7366,7 +7366,7 @@
     "TEMPO_DESFAZER_MS"
    ],
    "export_default": null,
-   "linhas": 74,
+   "linhas": 73,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],
@@ -8320,7 +8320,7 @@
     "Duels"
    ],
    "export_default": "Duels",
-   "linhas": 116,
+   "linhas": 105,
    "dominio": "pages",
    "hooks_locais": [
     "useAcceptDuel",
@@ -8330,9 +8330,7 @@
     "useSEO",
     "useUserDuels"
    ],
-   "tabelas": [
-    "direct_duels"
-   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false

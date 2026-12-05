@@ -5734,10 +5734,12 @@
    "exports": [
     "DirectDuel",
     "DuelWithProfiles",
+    "FaseDoDuelo",
+    "JANELA_DESFAZER_DUELO_MS",
     "duelsService"
    ],
    "export_default": null,
-   "linhas": 310,
+   "linhas": 361,
    "tabelas": [
     "direct_duels",
     "profiles"
@@ -5754,7 +5756,7 @@
     "components/duels",
     "hooks"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

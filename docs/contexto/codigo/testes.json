@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 316,
+ "total": 317,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 307
+  "unit": 308
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 295
+   "arquivos": 296
   },
   {
    "padrao": "outro",
@@ -882,6 +882,15 @@
     "src/hooks/use-mobile.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/test/dueloDesfazer.test.ts",
+   "tipo": "unit",
+   "linhas": 100,
+   "testa": [
+    "src/services/duelsService.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/test/edgeAvailability.test.ts",
@@ -3172,6 +3181,7 @@
   "src/services/continuousEngagementService.ts": 1,
   "src/services/demographicsService.ts": 1,
   "src/services/developmentPlanService.ts": 1,
+  "src/services/duelsService.ts": 1,
   "src/services/engagementDiagnosticsService.ts": 1,
   "src/services/enpsService.ts": 1,
   "src/services/feedbackService.ts": 2,
@@ -3397,7 +3407,6 @@
    "src/services/departmentsService.ts",
    "src/services/departmentWarAdminService.ts",
    "src/services/departmentWarService.ts",
-   "src/services/duelsService.ts",
    "src/services/engagementReportsService.ts",
    "src/services/executiveService.ts",
    "src/services/goalsService.ts",

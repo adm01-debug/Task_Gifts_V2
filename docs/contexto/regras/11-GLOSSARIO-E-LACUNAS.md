@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9b84762259` · branch `main` · 2026-12-05 09:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0eed19ef94` · branch `main` · 2026-12-05 09:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `ReconciliationIssue` (TS) | ambiguous \| not_found \| duplicate \| invalid_data |  | `src/lib/campaignImport.ts` |
 | `TeamHealthSeverity` (TS) | critical \| warning \| info |  | `src/lib/campaignTeamHealth.ts` |
 | `TeamHealthCode` (TS) | team_without_members \| team_without_target \| team_zero_progress \| duplicate_team_name \| member_in_multiple_teams \| unassigned_participants \| team_already_awarded |  | `src/lib/campaignTeamHealth.ts` |
-| … +118 linhas — lista completa em `context.json` | | | |
+| … +119 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

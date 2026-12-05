@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9b84762259` · branch `main` · 2026-12-05 09:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0eed19ef94` · branch `main` · 2026-12-05 09:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1251,7 +1251,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `online` | escreve | `src/stories/data-display/StatsAndTables.stories.tsx` |
 | `status` | `open` | compara, escreve | `src/components/prediction/PredictionAdminRow.tsx`<br>`src/components/prediction/PredictionMarketCard.tsx`<br>`src/lib/goalBetCountdown.ts`<br>`src/lib/goalBetFilter.ts`<br>`src/lib/goalBetStakePreview.ts`<br>… +4 |
 | `status` | `opened` | compara | `src/components/cards/PackList.tsx` |
-| `status` | `pending` | compara, escreve, filtra | `src/components/admin/PasswordResetApprovalPanel.tsx`<br>`src/components/cards/TradeInbox.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/engagement/plans/ActionPlanItemList.tsx`<br>`src/components/shop-admin/PurchaseGovernanceDialog.tsx`<br>… +26 |
+| `status` | `pending` | compara, escreve, filtra | `src/components/admin/PasswordResetApprovalPanel.tsx`<br>`src/components/cards/TradeInbox.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/engagement/plans/ActionPlanItemList.tsx`<br>`src/components/shop-admin/PurchaseGovernanceDialog.tsx`<br>… +25 |
 | `status` | `processing` | compara, escreve, filtra | `src/components/trails/AICourseBuilderDialog.tsx`<br>`src/lib/pushOutbox.ts`<br>`supabase/functions/_shared/webhookSecurity.ts`<br>`supabase/functions/ai-course-builder/index.ts` |
 | `status` | `published` | compara, filtra | `src/pages/Postmortems.tsx`<br>`src/services/trailsService.ts`<br>`supabase/functions/trail-recommendations/index.ts` |
 | `status` | `punctual` | compara | `src/components/AttendanceCalendar.tsx` |
@@ -1466,6 +1466,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | EngagementAnswerFormat | slider \| stars \| emoji \| cards \| checkbox \| percentage \| text | `src/services/continuousEngagementService.ts` |
 | DemographicAttributeType | text \| single_select \| multi_select \| number \| date \| calculated | `src/services/demographicsService.ts` |
 | DepartmentWarStatus | draft \| running \| finished \| cancelled | `src/services/departmentWarService.ts` |
+| FaseDoDuelo | recusar \| desfazer-recusa \| cancelar \| desfazer-cancelamento | `src/services/duelsService.ts` |
 | ScoreZone | critical \| attention \| neutral \| good \| excellent | `src/services/engagementDiagnosticsService.ts` |
 | LightningDifficulty | easy \| medium \| hard | `src/services/lightningQuizService.ts` |
 | LuckyWheelPrizeType | coins \| xp \| achievement \| nothing | `src/services/luckyWheelService.ts` |
@@ -3079,6 +3080,7 @@ _nenhum item encontrado_
 | `ROTATION_MAX_AGE_DAYS` | `90` | `src/services/apiKeysService.ts` |
 | `RESULT_PAGE_SIZE` | `1000` | `src/services/campaignImportService.ts` |
 | `PREFER_NOT_ANSWER` | `"__prefer_not_answer__"` | `src/services/demographicsService.ts` |
+| `JANELA_DESFAZER_DUELO_MS` | `15000` | `src/services/duelsService.ts` |
 | `MIN_RESPONDENTS` | `5` | `src/services/engagementDiagnosticsService.ts` |
 | `DECK_COLUMNS` | `"id, title, description, department_id, is_active"` | `src/services/memoryGameService.ts` |
 | `CANDIDATE_COLUMNS` | `"id, display_name, avatar_url, level, xp"` | `src/services/mentorshipService.ts` |
@@ -3451,7 +3453,6 @@ _nenhum item encontrado_
 |              className= | `src/components/PushNotificationGlobalToggle.tsx` |
 | Nao foi possivel salvar a preferencia | `src/components/PushNotificationGlobalToggle.tsx` |
 | Resposta inválida do serviço de recomendações. | `src/components/TrailRecommendations.tsx` |
-| Erro ao desfazer ação | `src/components/UndoToast.tsx` |
 | useAccessibility must be used within AccessibilityProvider | `src/components/accessibility/AccessibilityProvider.tsx` |
 |  className= | `src/components/admin/AdminAlertsPanel.tsx` |
 |          className= | `src/components/admin/DemographicAttributesManager.tsx` |
@@ -3646,7 +3647,6 @@ _nenhum item encontrado_
 | Erro ao criar: ${error.message} | `src/hooks/useDevelopmentPlans.ts` |
 | Erro ao remover: ${error.message} | `src/hooks/useDevelopmentPlans.ts` |
 | ${error.message} (requestId=${requestId}) | `src/hooks/useDeviceDetection.ts` |
-| Erro ao cancelar duelo | `src/hooks/useDuels.ts` |
 | Erro ao atualizar: ${error.message} | `src/hooks/useENPS.ts` |
 | Erro ao criar pesquisa: ${error.message} | `src/hooks/useENPS.ts` |
 | Erro ao enviar: ${error.message} | `src/hooks/useENPS.ts` |
@@ -3694,6 +3694,8 @@ _nenhum item encontrado_
 | Erro ao solicitar permissão de notificações | `src/hooks/usePushNotifications.ts` |
 | Notificações foram bloqueadas. Habilite nas configurações do navegador. | `src/hooks/usePushNotifications.ts` |
 | Seu navegador não suporta notificações | `src/hooks/usePushNotifications.ts` |
+| Falha no enrollment | `src/hooks/useSalesCampaigns.ts` |
+| Erro ao coletar recompensa | `src/hooks/useSeasonalEvents.ts` |
 | … +246 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
@@ -3765,7 +3767,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2844 testes em 300 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2850 testes em 301 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3914,6 +3916,7 @@ _nenhum item encontrado_
 | `src/test/botaoFeedbackNeutro.test.tsx` | 6 | Button não promete sucesso no clique (etapa 56) · variante hero não toca som nenhum no clique (o resultado decide) · Excluir (destructive) não soa erro enquanto a ação ainda pode dar certo (etapa 74) · asChild (link) tem o mesmo toque do botão normal … |
 | `src/test/certificates.simulation.test.ts` | 6 | certificados verificáveis — simulação · gera códigos sempre no formato público esperado (500 cenários) · nunca usa caracteres ambíguos (0, O, 1, I) · monta URL de verificação absoluta e sem barras duplicadas … |
 | `src/test/chunkComRetry.test.tsx` | 6 | recuperacao de falha de chunk (etapa 58) · reconhece o erro de chunk e ignora erro comum · tenta o import de novo apos 800 ms antes de desistir · a tela de falha de chunk oferece atualizar, sem falar em equipe notificada … |
+| `src/test/dueloDesfazer.test.ts` | 6 | duelsService.restoreDuel · restaura quando o duelo ainda está recusado e dentro da janela · avisa que o duelo mudou quando o adversário já agiu, sem gravar nada · avisa que o duelo mudou quando a gravação não encontra mais o status esperado … |
 | `src/test/fonteUnicaRotulos.test.ts` | 6 | fonte única de nomes de tela (etapa 79) · todo rótulo de menu sai do manifesto · a barra inferior é derivada do manifesto · barra inferior tem no máximo 5 itens e nunca duplica rota … |
 | `src/test/formatacaoPtBr.test.tsx` | 6 | formatacao unica em pt-BR (etapa 75) · usa ponto de milhar e virgula decimal mesmo com o aparelho em en-US · formatCoins concorda singular e plural · formatDate cobre curta, longa, data e hora … |
 | `src/test/invokeEdgeSafe.simulation.test.ts` | 6 | backoffDelayMs · cresce exponencialmente e respeita o teto (500 amostras) · normaliza tentativas inválidas para a primeira · política de retry … |
@@ -4068,7 +4071,7 @@ _nenhum item encontrado_
 | `src/test/resgateDizSaldoEProximoPasso.test.tsx` | 2 | aviso de resgate · tem nome do item, saldo novo e atalho para os resgates |
 | `src/test/skeletonNasTelas.test.ts` | 2 | esqueleto dentro do PageShell (etapa 63) · %s nao tem spinner de tela cheia |
 | `src/test/textoApoioSemOpacidade.test.ts` | 2 | etapa 103: texto de apoio sem opacidade · nenhum texto usa text-muted-foreground/NN ou opacity em PageShell |
-| `src/test/sentryPrivacy.test.ts` | 1 | configuração Sentry 11 mantém coleta restritiva sem corpos ou entradas de IA |
+| … +1 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
