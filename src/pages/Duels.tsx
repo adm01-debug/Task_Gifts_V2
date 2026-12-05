@@ -72,7 +72,7 @@ const Duels = () => {
               <DialogContent className="max-w-md"><DialogHeader><DialogTitle className="flex items-center gap-2"><Swords className="w-5 h-5 text-destructive" />Criar desafio</DialogTitle></DialogHeader>{user && <CreateDuelDialog userId={user.id} onClose={() => setDialogOpen(false)} />}</DialogContent>
             </Dialog>
           </header>
-           <main className="container max-w-4xl mx-auto px-6 py-8 space-y-8">
+           <div className="container max-w-4xl mx-auto px-6 py-8 space-y-8">
              <SectionErrorBoundary sectionName="Duelos Ativos">
                <section>
                  <h2 className="text-lg font-bold mb-4 flex items-center gap-2"><Shield className="w-5 h-5 text-success" />Duelos Ativos{activeDuels.length > 0 && <span className="text-sm font-normal text-muted-foreground">({activeDuels.length})</span>}</h2>
@@ -94,7 +94,7 @@ const Duels = () => {
                  <section><h2 className="text-lg font-bold mb-4 flex items-center gap-2"><Trophy className="w-5 h-5 text-gold" />Histórico</h2><div className="grid gap-4 md:grid-cols-2">{completedDuels.slice(0, 6).map(duel => <DuelCard key={duel.id} duel={duel} userId={user!.id} />)}</div></section>
                </SectionErrorBoundary>
              )}
-           </main>
+           </div>
          </div>
        </PageWrapper>
      </PageShell>
