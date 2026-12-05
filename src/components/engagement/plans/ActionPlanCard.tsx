@@ -61,7 +61,8 @@ export function ActionPlanCard({ plan, isSelected = false, onSelect }: ActionPla
         </div>
       </CardHeader>
       <CardContent className="space-y-2">
-        <Progress value={plan.progress_percent} className="h-1.5" />
+        <Progress
+            aria-label="Progresso do plano de ação" value={plan.progress_percent} className="h-1.5" />
         <div className="flex items-center justify-between text-xs text-muted-foreground">
           <span>{plan.progress_percent}% concluído</span>
           {plan.target_score !== null && (

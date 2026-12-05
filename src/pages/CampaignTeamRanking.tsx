@@ -269,7 +269,8 @@ export default function CampaignTeamRanking() {
                       </p>
                     </div>
                     <div className="w-full sm:w-56">
-                      <Progress value={entry.percent} className="h-2" />
+                      <Progress
+            aria-label="Progresso da equipe no ranking" value={entry.percent} className="h-2" />
                       <div className="mt-1 text-right text-xs text-muted-foreground">
                         {entry.percent.toFixed(1)}%
                       </div>

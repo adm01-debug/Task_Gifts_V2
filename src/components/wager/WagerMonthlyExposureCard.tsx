@@ -63,7 +63,8 @@ function MonthRow({ month, budget }: { month: WagerMonthExposure; budget: number
       )}
       {usage !== null && (
         <div className="mt-2 space-y-1">
-          <Progress value={Math.min(100, usage * 100)} className="h-1.5" />
+          <Progress
+            aria-label="Exposição usada no mês" value={Math.min(100, usage * 100)} className="h-1.5" />
           <p className={cn("text-caption", usageTone(usage))}>
             {(usage * 100).toFixed(0)}% do orçamento mensal
             {usage >= 1 && " — acima do limite definido"}

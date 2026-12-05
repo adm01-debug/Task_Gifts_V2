@@ -241,7 +241,8 @@ export default function DepartmentWarPage() {
                         <span>Progresso da temporada</span>
                         <span>{formatPercent(progress)}</span>
                       </div>
-                      <Progress value={progress * 100} />
+                      <Progress
+            aria-label="Progresso da temporada" value={progress * 100} />
                     </div>
 
                     {isAdmin ? (
@@ -349,7 +350,8 @@ export default function DepartmentWarPage() {
                                 </p>
                               </div>
                             </div>
-                            <Progress value={relative} className="mt-3 h-2" />
+                            <Progress
+            aria-label="Progresso relativo do setor" value={relative} className="mt-3 h-2" />
                           </motion.div>
                         );
                       })

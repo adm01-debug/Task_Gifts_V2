@@ -6,6 +6,7 @@ import { useAllMissions, useClaimMissionReward } from "@/hooks/useMissions";
 import { useCurrentProfile } from "@/hooks/useProfiles";
 import { Skeleton, SkeletonQuestList } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Progress } from "@/components/ui/progress";
 import type { MissionWithProgress } from "@/services/missionsService";
 import { tempoAteViradaDoDia } from "@/lib/diaLocal";
 
@@ -115,13 +116,11 @@ const DailyQuestsComponent = () => {
             <span className="text-caption font-black text-muted-foreground tracking-widest uppercase">Sync Status: {Math.round((completedCount / (dailyMissions.length || 1)) * 100)}%</span>
             <span className="text-caption font-black text-primary italic">{completedCount}/{dailyMissions.length} COMPLETED</span>
           </div>
-          <div className="h-2 rounded-full bg-black/40 overflow-hidden p-0.5 border border-white/5">
-            <motion.div
-              initial={{ width: 0 }}
-              animate={{ width: dailyMissions.length > 0 ? `${(completedCount / dailyMissions.length) * 100}%` : "0%" }}
-              className="h-full bg-gradient-to-r from-primary via-accent to-secondary rounded-full shadow-glow-primary"
-            />
-          </div>
+          <Progress
+            aria-label="Progresso das missões do dia"
+            value={dailyMissions.length > 0 ? (completedCount / dailyMissions.length) * 100 : 0}
+            className="h-2 bg-black/40 ring-1 ring-white/5"
+          />
         </div>
 
         {claimableCount > 0 && (

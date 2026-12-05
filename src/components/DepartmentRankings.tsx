@@ -142,7 +142,8 @@ function RankingCard({
 
             {/* Score Bar */}
             <div className="w-24">
-              <Progress value={scorePercent} className="h-2" />
+              <Progress
+            aria-label="Score do setor no ranking" value={scorePercent} className="h-2" />
             </div>
           </div>
         </CardContent>

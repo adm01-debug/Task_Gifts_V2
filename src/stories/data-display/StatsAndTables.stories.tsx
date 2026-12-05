@@ -102,7 +102,8 @@ const ProgressStat = ({ label, current, max, color }: {
       <span className="text-muted-foreground">{label}</span>
       <span className="font-medium">{current}/{max}</span>
     </div>
-    <Progress value={(current / max) * 100} className={`h-2 ${color}`} />
+    <Progress
+            aria-label="Exemplo de progresso" value={(current / max) * 100} className={`h-2 ${color}`} />
   </div>
 );
 

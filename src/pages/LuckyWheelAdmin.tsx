@@ -385,7 +385,8 @@ export default function LuckyWheelAdmin() {
                             {draft.is_active ? "Ativo" : "Inativo"}
                           </Badge>
                           <div className="min-w-[160px] flex-1">
-                            <Progress value={probability} className="h-2" />
+                            <Progress
+            aria-label="Probabilidade do prêmio" value={probability} className="h-2" />
                           </div>
                           <span className="text-xs text-muted-foreground">
                             {draft.is_active

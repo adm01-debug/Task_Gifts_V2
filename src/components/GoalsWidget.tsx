@@ -224,7 +224,8 @@ export function GoalsWidget() {
                         {typeConfig.icon} {typeConfig.label}
                       </Badge>
                     </div>
-                    <Progress value={goal.progress_percent} className="h-2 mb-2" />
+                    <Progress
+            aria-label="Progresso da meta" value={goal.progress_percent} className="h-2 mb-2" />
                     <div className="flex items-center justify-between text-xs text-muted-foreground">
                       <span>{goal.progress_percent}% concluído</span>
                       {goal.due_date && (

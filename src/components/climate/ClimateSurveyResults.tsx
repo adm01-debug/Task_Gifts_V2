@@ -146,7 +146,8 @@ export function ClimateSurveyResults({ surveyId }: { surveyId: string }) {
                   <span className={`text-sm font-semibold ${pillarTone(pillar.score)}`}>{pillar.score.toFixed(1)}</span>
                 </span>
               </div>
-              <Progress value={pillar.score} />
+              <Progress
+            aria-label="Score do pilar de clima" value={pillar.score} />
             </div>
           ))
         )}

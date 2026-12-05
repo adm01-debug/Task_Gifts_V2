@@ -112,6 +112,7 @@ export function AutoChallengesWidget() {
             </span>
           </div>
           <Progress
+            aria-label="Progresso: XP ganho"
             value={(stats.earnedXp / Math.max(stats.totalXpPossible, 1)) * 100}
             className="h-2"
           />
@@ -163,7 +164,8 @@ export function AutoChallengesWidget() {
                       </div>
 
                       <div className="flex items-center gap-2 mt-1">
-                        <Progress value={progressPercent} className="h-1.5 flex-1" />
+                        <Progress
+            aria-label="Missões concluídas pelo membro da equipe" value={progressPercent} className="h-1.5 flex-1" />
                         <span className="text-xs text-muted-foreground whitespace-nowrap">
                           {challenge.current}/{challenge.target}
                         </span>
