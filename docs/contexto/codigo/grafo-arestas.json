@@ -2369,6 +2369,7 @@
   "src/components/mobile/ScrollToTopFAB.tsx": [
    "src/hooks/useHaptics.ts",
    "src/hooks/useScrollDirection.ts",
+   "src/lib/motionPreference.ts",
    "src/lib/utils.ts"
   ],
   "src/components/mobile/SwipeableCard.tsx": [
@@ -3215,6 +3216,9 @@
   ],
   "src/components/sidebar/menus.tsx": [
    "src/lib/routes.ts"
+  ],
+  "src/components/sidebar/sidebarNavigation.tsx": [
+   "src/lib/motionPreference.ts"
   ],
   "src/components/social/ActivityItem.tsx": [
    "src/components/ui/avatar.tsx",

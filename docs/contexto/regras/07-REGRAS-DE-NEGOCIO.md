@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0eed7470aa` · branch `main` · 2026-12-05 10:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f8cbaa8bda` · branch `main` · 2026-12-05 10:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3767,7 +3767,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2876 testes em 307 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2881 testes em 308 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3969,6 +3969,7 @@ _nenhum item encontrado_
 | `src/test/pullToRefreshResultado.test.tsx` | 5 | PullToRefresh mostra o resultado (etapa 57) · falha na atualização aparece com opção de tentar de novo · sucesso confirma que a página foi atualizada · o indicador de confirmação some sozinho depois de um instante … |
 | `src/test/pushServiceWorker.test.ts` | 5 | service worker de push · o serviço de push não registra um service worker próprio · o SW do PWA importa os handlers de push · push-handlers.js tem push e notificationclick, sem install/activate … |
 | `src/test/restauracaoRolagem.test.tsx` | 5 | restauracao de rolagem · abre no topo quando a navegacao e nova (PUSH) · salva a posicao de cada entrada do historico · ao Voltar (POP) restaura a posicao salva daquela entrada … |
+| `src/test/rolagemMovimentoReduzido.test.tsx` | 5 | rolagem com movimento reduzido · no sistema sem preferencia a rolagem continua suave · prefers-reduced-motion do sistema vira salto (auto) · o toggle Reduzir animacoes do app tambem vira salto … |
 | `src/test/somRespeitaPerfil.test.tsx` | 5 | sons do app respeitam a configuração do perfil (etapa 74) · com sons desligados no perfil, nenhum áudio é criado · com volume zerado, também não toca · com sons ligados, toca normalmente … |
 | `src/test/suspensePorRota.test.ts` | 5 | Suspense por rota em src/App.tsx · há o Suspense da raiz e o de cada rota (etapa 60) · as rotas estão dentro do Suspense da raiz · nenhum componente da cromia global está dentro do Suspense … |
 | `src/test/tituloAbaRota.test.tsx` | 5 | titulo da aba por rota · TODA rota do App.tsx abre com titulo proprio terminando na marca · aplica o titulo ao navegar e troca quando a rota muda · usa o nome real registrado pela pagina de detalhe … |
@@ -4070,8 +4071,7 @@ _nenhum item encontrado_
 | `src/test/webhookCriacaoReplace.test.tsx` | 3 | criacao de webhook · depois de criar vai para a assinatura com replace · sem identificador nao navega para url invalida |
 | `src/tests/unit/checkins.test.ts` | 3 | checkinsService · toggleActionItem · should flip completed status of the correct action item |
 | `src/tests/unit/logger.test.ts` | 3 | LoggingService · should store logs and keep them under max limit · should format message with context correctly |
-| `src/tests/unit/missoes.test.ts` | 3 | missionsService.getUserProgress · ordena por period_start para a linha do periodo atual vencer no Map · nao consulta quando nao ha missoes |
-| … +7 linhas — lista completa em `context.json` | | |
+| … +8 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -3869,7 +3869,7 @@
     "ScrollToTopFAB"
    ],
    "export_default": null,
-   "linhas": 64,
+   "linhas": 66,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useHapticFeedback",
@@ -4117,7 +4117,7 @@
     "PageTransition"
    ],
    "export_default": null,
-   "linhas": 96,
+   "linhas": 97,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useReducedMotion"

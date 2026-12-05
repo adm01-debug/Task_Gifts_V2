@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0eed7470aa1eb86652faff90480d7e74aad51127` (2026-12-05T07:30:20-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f8cbaa8bda622b0aa9ed44ca1d8e33d262503cef` (2026-12-05T07:47:54-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1358), SQL (341), Markdown (62), JavaScript (28), JSON (15), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1360), SQL (341), Markdown (62), JavaScript (28), JSON (15), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1844 |
-| arquivos_codigo | 1390 |
-| linhas_codigo | 258899 |
+| arquivos_total | 1846 |
+| arquivos_codigo | 1392 |
+| linhas_codigo | 258974 |
 | rotas | 89 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 241 |
 | migrations | 329 |
 | cron_jobs | 41 |
-| testes | 323 |
+| testes | 324 |
 | workflows | 7 |
 | scripts | 33 |
 | docs_md | 62 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/components (1), src/pages (1)
 - componentes: src/components (452), src/pages (87), src/contexts (6)
 - hooks: src/hooks (136), src/components (23), src/contexts (6)
-- servicos_logica: src/lib (122), src/services (101), src/integrations (3)
-- testes: co-localizado (*.test) (302), outro (14), tests/ (3)
+- servicos_logica: src/lib (123), src/services (101), src/integrations (3)
+- testes: co-localizado (*.test) (303), outro (14), tests/ (3)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (10), scripts/ci (6), scripts/db-audit (4)
@@ -98,7 +98,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/ui | 0 | 0 | 69 | 14 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 16 | 0 | 0 |
 | hooks | 0 | 0 | 136 | 520 | 10 | 161 |
-| lib | 0 | 0 | 122 | 499 | 14 | 177 |
+| lib | 0 | 0 | 123 | 499 | 14 | 177 |
 | pages | 1 | 1 | 87 | 533 | 15 | 180 |
 | services | 0 | 0 | 98 | 8 | 9 | 165 |
 | stories | 0 | 0 | 30 | 499 | 14 | 177 |
@@ -297,8 +297,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12650 nós · 33690 arestas · 939 comunidades · grafo do commit `0eed7470`
-- comunidades maiores: lucide-react (415), Button (292), react (285), client.ts (151), empty-state.tsx (136), vitest (125), cn (113), App.tsx (107), Mentoria.tsx (106), mobile/index.ts (94), routes.ts (90), contracts/index.ts (87)
+- 12655 nós · 33708 arestas · 939 comunidades · grafo do commit `f8cbaa8b`
+- comunidades maiores: Button (272), lucide-react (258), badge.tsx (232), react (231), date-fns (149), cn (127), vitest (107), ref_node_fs (100), App.tsx (92), LuckyWheelWindowComparison.tsx (92), client.ts (89), contracts/index.ts (89)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), useRBAC() (src/hooks/useRBAC.ts), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -311,7 +311,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/Profile.tsx (17)
 - src/components/navigation/PageShell.tsx (16)
 - docs/agentes/mapa-repo.md (14)
-- src/index.css (13)
+- src/index.css (14)
 - src/pages/TrailDetail.tsx (13)
 - scripts/db-audit/README.md (12)
 - src/components/shop/RewardCard.tsx (12)
@@ -389,6 +389,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-05 `f8cbaa8` fix: rolagem e transicao de rota respeitam menos movimento do sistema (#434)
 - 2026-12-05 `0eed747` fix: tour de onboarding vira dialogo com foco no card e nao engole o Enter da pagina (#433)
 - 2026-12-05 `1756e11` fix: Ctrl+K abre so o painel de comandos e a busca volta ao cabecalho no celular (#432)
 - 2026-12-05 `fa3bd46` fix: menu Mais do celular prende o foco, anuncia o titulo e devolve o foco ao fechar (#431)
@@ -403,7 +404,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `9a6f291` feat: kudos com destinatario no botao, XP real e desfazer (etapa 118) (#421)
 - 2026-12-05 `56b0c48` feat: ponto mostra o horario real gravado e diz quando nada foi gravado (etapa 117) (#420)
 - 2026-12-05 `fb6f0e9` feat: desfazer ao limpar notificacoes, estado vazio claro e aviso de resgate completo (etapas 114, 115 e 116) (#419)
-- 2026-12-05 `d492b3b` feat: confirmar entrega e estorno de resgate com motivo obrigatorio (etapa 113) (#418)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
