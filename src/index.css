@@ -68,6 +68,11 @@
 }
 
 @layer base {
+  /* O cabecalho do PageShell fica fixo no desktop (56-64px): links de ancora
+     param abaixo dele em vez de esconder o titulo da secao. */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
 
   /* ========================================
      LIGHT MODE - Professional & Warm
