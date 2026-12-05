@@ -168,7 +168,7 @@ export default function ErrorBudget() {
     data && (data.webhooks.status === "high" || data.external_api.status === "high");
 
   return (
-    <div className="min-h-screen bg-background p-4 md:p-8">
+    <div className="p-4 md:p-8">
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-3">

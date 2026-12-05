@@ -106,7 +106,7 @@ export default function SecurityDashboard() {
   securityScore = Math.min(securityScore, 100);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div>
       <div className="container mx-auto p-6 space-y-6">
         <div className="flex items-center justify-between">
           <div>
