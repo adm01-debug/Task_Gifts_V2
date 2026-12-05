@@ -4537,6 +4537,7 @@
    "src/hooks/useSEO.ts"
   ],
   "src/pages/ApiKeysAdmin.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/admin/CreateApiKeyDialog.tsx",
    "src/components/admin/IssuedCredentialDialog.tsx",
    "src/components/navigation/index.ts",

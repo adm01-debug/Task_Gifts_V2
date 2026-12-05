@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e25ba73909` · branch `main` · 2026-12-05 05:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `16f62c51f6` · branch `main` · 2026-12-05 05:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3762,7 +3762,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2803 testes em 288 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2807 testes em 289 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3979,6 +3979,7 @@ _nenhum item encontrado_
 | `src/test/acoesRapidas.test.tsx` | 4 | Ações rápidas do dashboard (etapa 97) · colaborador vê uma ação preenchida e rótulos que batem com o destino · gestor vê  · contêiner quebra linha no celular e ação tem alvo de 44px |
 | `src/test/atalhosVoltar.test.tsx` | 4 | Atalhos de teclado (etapa 27) · G seguido de B volta uma vez (history back) e a ajuda nao mente sobre o Esc · Esc sem painel aberto nao navega · Esc fecha a ajuda quando ela esta aberta |
 | `src/test/carregamentoPadronizado.test.tsx` | 4 | carregamento padronizado · nenhum Loader2 do lucide fora do ui/ · roda de carregamento sai do Spinner, nunca de div/borda manual · reticencias de carregamento usam o caractere unico |
+| `src/test/chaveApiPedeConfirmacao.test.tsx` | 4 | revogar e rotacionar chave de API pedem confirmação (etapa 111) · a lixeira abre o diálogo e só revoga depois de confirmar · cancelar mantém a chave · rotacionar também passa por confirmação |
 | `src/test/contrasteContornoCampo.test.ts` | 4 | contraste do contorno de campo · --input atinge 3:1 em todas as superfícies (${tema}) · --border segue suave, sem virar contorno pesado em cards · o campo com texto dentro usa fundo legível, não o contorno |
 | `src/test/copyBotoes.test.ts` | 4 | copy de botoes e mensagens · nao usa Abortar nem SINCRONIZANDO na interface · usa Cancelar como rotulo de acao de saida · retry em frase e Tente novamente, nao Tentar novamente |
 | `src/test/demographicValuesPanel.test.tsx` | 4 | DemographicValuesPanel · esconde o valor restrito do gestor e mostra o liberado · mostra o valor restrito para o administrador · trata a resposta sem metadado como uso interno e a mantem na lista |
