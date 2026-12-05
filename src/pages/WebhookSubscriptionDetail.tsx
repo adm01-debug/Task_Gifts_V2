@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/collapsible";
 import { CheckCircle2, ChevronDown, Clock, Download, KeyRound, RefreshCw, Rocket, Webhook, XCircle } from "lucide-react";
 import { BackLink } from "@/components/navigation/BackLink";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 interface DeliveryLog {
   id: string;
@@ -59,6 +60,7 @@ export default function WebhookSubscriptionDetail() {
   const [statusFilter, setStatusFilter] = useState<"all" | "success" | "failed">("all");
   const [eventFilter, setEventFilter] = useState<string>("all");
   const [bulkResending, setBulkResending] = useState(false);
+  const [reenviarConfirmacao, setReenviarConfirmacao] = useState(false);
 
 
   const { data: sub, isLoading: subLoading } = useQuery<Subscription | null>({
@@ -187,14 +189,7 @@ export default function WebhookSubscriptionDetail() {
 
   const resendAllFailed = async () => {
     if (!id || failedLast24h.length === 0) return;
-    if (
-      !window.confirm(
-        `Reenviar ${failedLast24h.length} entrega(s) falhas das últimas 24h? Esta ação disparará novas requisições ao endpoint.`,
-      )
-    ) {
-      return;
-    }
-    setBulkResending(true);
+    setReenviarConfirmacao(true);
     const t = toast.loading(`Reenviando ${failedLast24h.length} entregas…`);
     let ok = 0;
     let fail = 0;
@@ -270,161 +265,175 @@ export default function WebhookSubscriptionDetail() {
   };
 
   return (
-    <main className="container mx-auto px-4 py-8 space-y-6">
-      <div className="flex items-center gap-3">
-        <BackLink to="/admin/webhooks" />
-      </div>
-
-      <header className="flex items-start gap-3">
-        <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 shrink-0">
-          <Webhook className="w-5 h-5 text-primary" />
+    <>
+      <main className="container mx-auto px-4 py-8 space-y-6">
+        <div className="flex items-center gap-3">
+          <BackLink to="/admin/webhooks" />
         </div>
-        <div className="min-w-0">
-          <h1 className="text-2xl font-bold truncate">
-            {subLoading ? "Carregando…" : sub?.name || "Assinatura sem nome"}
-          </h1>
-          <p className="text-sm text-muted-foreground truncate">{sub?.url || "—"}</p>
-          <div className="flex flex-wrap gap-2 mt-2">
-            {sub?.is_active === false && <Badge variant="destructive">Inativa</Badge>}
-            {rotationCountdown && (
-              <Badge
-                variant={rotationCountdown.expired ? "destructive" : "outline"}
-                className="flex items-center gap-1 border-warning/40 text-warning dark:text-warning-strong"
-              >
-                <KeyRound className="w-3 h-3" />
-                Rotação pendente · {rotationCountdown.label}
-              </Badge>
-            )}
-            {sub?.last_status != null && (
-              <Badge variant="outline">Último status: {sub.last_status}</Badge>
-            )}
-            {sub?.events?.map((e) => (
-              <Badge key={e} variant="secondary">
-                {e}
-              </Badge>
-            ))}
+
+        <header className="flex items-start gap-3">
+          <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 shrink-0">
+            <Webhook className="w-5 h-5 text-primary" />
           </div>
-        </div>
-      </header>
+          <div className="min-w-0">
+            <h1 className="text-2xl font-bold truncate">
+              {subLoading ? "Carregando…" : sub?.name || "Assinatura sem nome"}
+            </h1>
+            <p className="text-sm text-muted-foreground truncate">{sub?.url || "—"}</p>
+            <div className="flex flex-wrap gap-2 mt-2">
+              {sub?.is_active === false && <Badge variant="destructive">Inativa</Badge>}
+              {rotationCountdown && (
+                <Badge
+                  variant={rotationCountdown.expired ? "destructive" : "outline"}
+                  className="flex items-center gap-1 border-warning/40 text-warning dark:text-warning-strong"
+                >
+                  <KeyRound className="w-3 h-3" />
+                  Rotação pendente · {rotationCountdown.label}
+                </Badge>
+              )}
+              {sub?.last_status != null && (
+                <Badge variant="outline">Último status: {sub.last_status}</Badge>
+              )}
+              {sub?.events?.map((e) => (
+                <Badge key={e} variant="secondary">
+                  {e}
+                </Badge>
+              ))}
+            </div>
+          </div>
+        </header>
 
-      {(rotationCountdown || (rotationHistory && rotationHistory.length > 0)) && (
+        {(rotationCountdown || (rotationHistory && rotationHistory.length > 0)) && (
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base flex items-center gap-2">
+                <KeyRound className="w-4 h-4 text-primary" />
+                Rotação de secret HMAC
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {rotationCountdown ? (
+                <div className="rounded-lg border border-warning/40 bg-warning/10 p-3">
+                  <p className="text-sm font-medium">Janela de graça ativa</p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Encerra em <span className="font-semibold text-foreground">{rotationCountdown.label}</span>
+                    {" "}({new Date(sub!.secret_next_expires_at!).toLocaleString("pt-BR")}). Após esse prazo o novo secret é promovido automaticamente pelo job diário.
+                  </p>
+                </div>
+              ) : (
+                <p className="text-sm text-muted-foreground">Nenhuma rotação em andamento.</p>
+              )}
+
+              {rotationHistory && rotationHistory.length > 0 && (
+                <div>
+                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">
+                    Histórico de promoções automáticas
+                  </p>
+                  <ol className="space-y-1.5 text-sm">
+                    {rotationHistory.slice(0, 10).map((h) => (
+                      <li key={h.id} className="flex items-center gap-2 text-xs">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
+                        <span className="tabular-nums text-muted-foreground">
+                          {new Date(h.created_at).toLocaleString("pt-BR")}
+                        </span>
+                        <span className="text-muted-foreground">— secret promovido automaticamente</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        )}
+
         <Card>
-          <CardHeader>
-            <CardTitle className="text-base flex items-center gap-2">
-              <KeyRound className="w-4 h-4 text-primary" />
-              Rotação de secret HMAC
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {rotationCountdown ? (
-              <div className="rounded-lg border border-warning/40 bg-warning/10 p-3">
-                <p className="text-sm font-medium">Janela de graça ativa</p>
-                <p className="text-xs text-muted-foreground mt-1">
-                  Encerra em <span className="font-semibold text-foreground">{rotationCountdown.label}</span>
-                  {" "}({new Date(sub!.secret_next_expires_at!).toLocaleString("pt-BR")}). Após esse prazo o novo secret é promovido automaticamente pelo job diário.
-                </p>
-              </div>
-            ) : (
-              <p className="text-sm text-muted-foreground">Nenhuma rotação em andamento.</p>
-            )}
-
-            {rotationHistory && rotationHistory.length > 0 && (
-              <div>
-                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">
-                  Histórico de promoções automáticas
-                </p>
-                <ol className="space-y-1.5 text-sm">
-                  {rotationHistory.slice(0, 10).map((h) => (
-                    <li key={h.id} className="flex items-center gap-2 text-xs">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
-                      <span className="tabular-nums text-muted-foreground">
-                        {new Date(h.created_at).toLocaleString("pt-BR")}
-                      </span>
-                      <span className="text-muted-foreground">— secret promovido automaticamente</span>
-                    </li>
+          <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <CardTitle className="text-base">Timeline de Entregas (últimas 100)</CardTitle>
+            <div className="flex flex-wrap items-center gap-2">
+              <Select value={statusFilter} onValueChange={(v) => setStatusFilter(v as typeof statusFilter)}>
+                <SelectTrigger className="h-8 w-[130px] text-xs"><SelectValue placeholder="Status" /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Todos os status</SelectItem>
+                  <SelectItem value="success">Somente sucesso</SelectItem>
+                  <SelectItem value="failed">Somente falhas</SelectItem>
+                </SelectContent>
+              </Select>
+              <Select value={eventFilter} onValueChange={setEventFilter}>
+                <SelectTrigger className="h-8 w-[150px] text-xs"><SelectValue placeholder="Evento" /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Todos os eventos</SelectItem>
+                  {eventOptions.map((e) => (
+                    <SelectItem key={e} value={e}>{e}</SelectItem>
                   ))}
-                </ol>
+                </SelectContent>
+              </Select>
+              <Button
+                variant="destructive"
+                size="sm"
+                onClick={() => setReenviarConfirmacao(true)}
+                disabled={bulkResending || failedLast24h.length === 0}
+                title="Reenviar todas as falhas das últimas 24h"
+              >
+                <Rocket className={`w-3.5 h-3.5 mr-1 ${bulkResending ? "animate-pulse" : ""}`} />
+                Reenviar falhas 24h ({failedLast24h.length})
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={exportCsv}
+                disabled={!logs || logs.length === 0}
+                title="Exportar a timeline filtrada em CSV"
+              >
+                <Download className="w-3.5 h-3.5 mr-1" />
+                CSV
+              </Button>
+              <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching}>
+                {isFetching ? "Atualizando…" : "Atualizar"}
+              </Button>
+            </div>
+          </CardHeader>
+          <CardContent>
+            {isLoading ? (
+              <div className="space-y-2">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Skeleton key={i} className="h-16 w-full" />
+                ))}
               </div>
+            ) : error ? (
+              <p className="text-sm text-destructive">
+                Não foi possível carregar os logs: {(error as Error).message}
+              </p>
+            ) : !logs || logs.length === 0 ? (
+              <p className="text-sm text-muted-foreground py-8 text-center">
+                Nenhuma entrega registrada para esta assinatura.
+              </p>
+            ) : filteredLogs.length === 0 ? (
+              <p className="text-sm text-muted-foreground py-8 text-center">
+                Nenhuma entrega corresponde aos filtros selecionados.
+              </p>
+            ) : (
+              <ol className="relative border-l border-border/60 ml-3 space-y-3">
+                {filteredLogs.map((log) => (
+                  <TimelineItem key={log.id} log={log} onResend={() => resend(log)} />
+                ))}
+              </ol>
             )}
           </CardContent>
         </Card>
-      )}
+      </main>
 
-      <Card>
-        <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <CardTitle className="text-base">Timeline de Entregas (últimas 100)</CardTitle>
-          <div className="flex flex-wrap items-center gap-2">
-            <Select value={statusFilter} onValueChange={(v) => setStatusFilter(v as typeof statusFilter)}>
-              <SelectTrigger className="h-8 w-[130px] text-xs"><SelectValue placeholder="Status" /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">Todos os status</SelectItem>
-                <SelectItem value="success">Somente sucesso</SelectItem>
-                <SelectItem value="failed">Somente falhas</SelectItem>
-              </SelectContent>
-            </Select>
-            <Select value={eventFilter} onValueChange={setEventFilter}>
-              <SelectTrigger className="h-8 w-[150px] text-xs"><SelectValue placeholder="Evento" /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">Todos os eventos</SelectItem>
-                {eventOptions.map((e) => (
-                  <SelectItem key={e} value={e}>{e}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <Button
-              variant="destructive"
-              size="sm"
-              onClick={resendAllFailed}
-              disabled={bulkResending || failedLast24h.length === 0}
-              title="Reenviar todas as falhas das últimas 24h"
-            >
-              <Rocket className={`w-3.5 h-3.5 mr-1 ${bulkResending ? "animate-pulse" : ""}`} />
-              Reenviar falhas 24h ({failedLast24h.length})
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={exportCsv}
-              disabled={!logs || logs.length === 0}
-              title="Exportar a timeline filtrada em CSV"
-            >
-              <Download className="w-3.5 h-3.5 mr-1" />
-              CSV
-            </Button>
-            <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching}>
-              {isFetching ? "Atualizando…" : "Atualizar"}
-            </Button>
-          </div>
-        </CardHeader>
-        <CardContent>
-          {isLoading ? (
-            <div className="space-y-2">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Skeleton key={i} className="h-16 w-full" />
-              ))}
-            </div>
-          ) : error ? (
-            <p className="text-sm text-destructive">
-              Não foi possível carregar os logs: {(error as Error).message}
-            </p>
-          ) : !logs || logs.length === 0 ? (
-            <p className="text-sm text-muted-foreground py-8 text-center">
-              Nenhuma entrega registrada para esta assinatura.
-            </p>
-          ) : filteredLogs.length === 0 ? (
-            <p className="text-sm text-muted-foreground py-8 text-center">
-              Nenhuma entrega corresponde aos filtros selecionados.
-            </p>
-          ) : (
-            <ol className="relative border-l border-border/60 ml-3 space-y-3">
-              {filteredLogs.map((log) => (
-                <TimelineItem key={log.id} log={log} onResend={() => resend(log)} />
-              ))}
-            </ol>
-          )}
-        </CardContent>
-      </Card>
-    </main>
+      <ConfirmDialog
+        open={reenviarConfirmacao}
+        onOpenChange={setReenviarConfirmacao}
+        title={`Reenviar ${failedLast24h.length} entrega(s) que falharam?`}
+        description="As últimas 24h de entregas com erro são disparadas de novo contra o endereço de destino."
+        confirmText="Reenviar agora"
+        cancelText="Cancelar"
+        onConfirm={() => { setReenviarConfirmacao(false); resendAllFailed(); }}
+        onCancel={() => setReenviarConfirmacao(false)}
+        loading={bulkResending}
+      />
+    </>
   );
 }
 
