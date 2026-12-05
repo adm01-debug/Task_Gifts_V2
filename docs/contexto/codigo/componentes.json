@@ -7388,7 +7388,7 @@
     "WagerBulkImportDialog"
    ],
    "export_default": "WagerBulkImportDialog",
-   "linhas": 207,
+   "linhas": 311,
    "dominio": "components/wager",
    "hooks_locais": [
     "useBulkImportWagerQuestions"

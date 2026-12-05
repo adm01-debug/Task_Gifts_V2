@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 341,
+ "total": 342,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 332
+  "unit": 333
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 320
+   "arquivos": 321
   },
   {
    "padrao": "outro",
@@ -2827,6 +2827,16 @@
    "casos": 26
   },
   {
+   "arquivo": "src/test/wagerReenvioFalhas154.test.tsx",
+   "tipo": "unit",
+   "linhas": 82,
+   "testa": [
+    "src/components/wager/WagerBulkImportDialog.tsx",
+    "src/lib/wagerBulkImport.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/test/wagerScheduleExport.test.ts",
    "tipo": "unit",
    "linhas": 155,
@@ -3260,6 +3270,7 @@
   "src/components/ui/sheet.tsx": 1,
   "src/components/ui/sonner.tsx": 1,
   "src/components/ui/tooltip.tsx": 3,
+  "src/components/wager/WagerBulkImportDialog.tsx": 1,
   "src/contexts/BreadcrumbLabelContext.tsx": 5,
   "src/contexts/NavigationGuardContext.tsx": 4,
   "src/contexts/SoundSettingsContext.tsx": 1,
@@ -3401,7 +3412,7 @@
   "src/lib/validations.ts": 1,
   "src/lib/voltarPara.ts": 1,
   "src/lib/wagerAuthoring.ts": 1,
-  "src/lib/wagerBulkImport.ts": 2,
+  "src/lib/wagerBulkImport.ts": 3,
   "src/lib/wagerIntegrity.ts": 2,
   "src/lib/wagerIntegrityExport.ts": 1,
   "src/lib/wagerLeaderboard.ts": 2,

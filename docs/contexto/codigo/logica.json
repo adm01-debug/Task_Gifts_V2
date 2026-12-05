@@ -4328,7 +4328,7 @@
     "splitCsvLines"
    ],
    "export_default": null,
-   "linhas": 313,
+   "linhas": 315,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4341,7 +4341,7 @@
    "usado_por_modulos": [
     "components/wager"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {

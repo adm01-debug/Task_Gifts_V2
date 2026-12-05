@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d584479a9bc52de9b846ef6d5fd7b4e6537de898",
+  "sha": "ec4334a20cd09d495d855aa989abd2eda79f50dc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 17:50 UTC",
-  "files_total": 1882,
-  "code_files": 1764,
-  "code_lines": 309031
+  "generated_at": "2026-12-05 17:58 UTC",
+  "files_total": 1883,
+  "code_files": 1765,
+  "code_lines": 309219
  },
  "version": "1.3.2",
- "facts_hash": "9359ca878c510668",
+ "facts_hash": "df15442a938fad58",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 713,
+   ".tsx": 714,
    ".ts": 674,
    ".sql": 341,
    ".mjs": 27,
@@ -55789,7 +55789,7 @@
   {
    "module": "src/components",
    "files": 486,
-   "lines": 84950,
+   "lines": 85054,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56238,7 +56238,7 @@
   {
    "module": "src/lib",
    "files": 128,
-   "lines": 23841,
+   "lines": 23843,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56959,8 +56959,8 @@
   },
   {
    "module": "src/test",
-   "files": 298,
-   "lines": 37497,
+   "files": 299,
+   "lines": 37579,
    "tables": [
     "kudos",
     "profiles"
@@ -66754,6 +66754,10 @@
    {
     "file": "src/components/ui/close-button.tsx",
     "text": "visível. Por padrão é apenas o ícone dentro de um `button`; use `asChild`"
+   },
+   {
+    "file": "src/components/wager/WagerBulkImportDialog.tsx",
+    "text": "O motivo do servidor não é erro de validação: fica separado para não bloquear o reenvio."
    },
    {
     "file": "src/components/wager/WagerIntegrityCard.tsx",
@@ -100411,6 +100415,18 @@
    {
     "file": "src/test/wagerMonthlyExposure.test.ts",
     "name": "nunca retorna negativo"
+   },
+   {
+    "file": "src/test/wagerReenvioFalhas154.test.tsx",
+    "name": "importação em lote de perguntas (etapa 154)"
+   },
+   {
+    "file": "src/test/wagerReenvioFalhas154.test.tsx",
+    "name": "falha parcial remove as salvas, mostra motivo e reenvia só as falhas"
+   },
+   {
+    "file": "src/test/wagerReenvioFalhas154.test.tsx",
+    "name": "oferece o CSV das falhas com o motivo"
    },
    {
     "file": "src/test/wagerScheduleExport.test.ts",
@@ -143874,12 +143890,15 @@
   },
   "src/components/wager/WagerBulkImportDialog.tsx": {
    "path": "src/components/wager/WagerBulkImportDialog.tsx",
-   "lines": 207,
+   "lines": 311,
    "exports": [
     "function WagerBulkImportDialog"
    ],
    "errors": [
     "Não foi possível ler o arquivo selecionado."
+   ],
+   "rule_comments": [
+    "O motivo do servidor não é erro de validação: fica separado para não bloquear o reenvio."
    ]
   },
   "src/components/wager/WagerIntegrityCard.tsx": {
@@ -152716,7 +152735,7 @@
   },
   "src/lib/wagerBulkImport.ts": {
    "path": "src/lib/wagerBulkImport.ts",
-   "lines": 313,
+   "lines": 315,
    "exports": [
     "const WAGER_IMPORT_MAX_ROWS",
     "interface WagerImportRow",
@@ -169429,6 +169448,16 @@
     "nunca retorna negativo"
    ]
   },
+  "src/test/wagerReenvioFalhas154.test.tsx": {
+   "path": "src/test/wagerReenvioFalhas154.test.tsx",
+   "lines": 82,
+   "is_test": true,
+   "tests": [
+    "importação em lote de perguntas (etapa 154)",
+    "falha parcial remove as salvas, mostra motivo e reenvia só as falhas",
+    "oferece o CSV das falhas com o motivo"
+   ]
+  },
   "src/test/wagerScheduleExport.test.ts": {
    "path": "src/test/wagerScheduleExport.test.ts",
    "lines": 155,
@@ -175192,10 +175221,21 @@
   }
  },
  "git": {
-  "sha": "d584479a9bc52de9b846ef6d5fd7b4e6537de898",
+  "sha": "ec4334a20cd09d495d855aa989abd2eda79f50dc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "ec4334a",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(wager): reenvio só das perguntas que falharam na importação em lote (#453)",
+    "files": [
+     "src/components/wager/WagerBulkImportDialog.tsx",
+     "src/lib/wagerBulkImport.ts",
+     "src/test/wagerReenvioFalhas154.test.tsx"
+    ]
+   },
    {
     "sha": "d584479",
     "date": "2026-12-05",
@@ -175593,17 +175633,6 @@
      "src/components/PeerRecognition.tsx",
      "src/hooks/useKudos.ts",
      "src/test/kudosDestinatarioEEnvio.test.tsx"
-    ]
-   },
-   {
-    "sha": "56b0c48",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat: ponto mostra o horario real gravado e diz quando nada foi gravado (etapa 117) (#420)",
-    "files": [
-     "src/hooks/useAttendance.ts",
-     "src/pages/Attendance.tsx",
-     "src/test/pontoDizHorarioERede.test.tsx"
     ]
    }
   ],

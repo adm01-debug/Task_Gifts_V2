@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d584479a9b` · branch `main` · 2026-12-05 17:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ec4334a20c` · branch `main` · 2026-12-05 17:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3779,7 +3779,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2973 testes em 325 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2976 testes em 326 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4083,7 +4083,7 @@ _nenhum item encontrado_
 | `src/test/movimentoReduzido.test.tsx` | 3 | movimento reduzido (etapa 54) · o toggle do app vira reducedMotion=\ · PageLoader nao pulsa em laco com reduzir movimento |
 | `src/test/notificacoesDesfazer.test.tsx` | 3 | limpar todas as notificações · some da tela na hora, mas o banco só é tocado depois do aviso · desfazer cancela o commit e a lista volta idêntica |
 | `src/test/progressBarraArtesanal.test.tsx` | 3 | Progress com valor e nome (etapa 137) · valueText vira aria-valuetext, nao so o numero visual · toda barra artesanal de XP e um progressbar nomeado com valor em texto |
-| … +25 linhas — lista completa em `context.json` | | |
+| … +26 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4206,6 +4206,7 @@ _nenhum item encontrado_
 | * Remove itens (e categorias que ficariam vazias) que o papel nao pode abrir. */ | `src/components/sidebar/menus.tsx` |
 | Etapa 76: mesma regra do dialog — teto no no, rolagem so no corpo. | `src/components/ui/alert-dialog.tsx` |
 | visível. Por padrão é apenas o ícone dentro de um `button`; use `asChild` | `src/components/ui/close-button.tsx` |
+| O motivo do servidor não é erro de validação: fica separado para não bloquear o reenvio. | `src/components/wager/WagerBulkImportDialog.tsx` |
 | Triagem: o filtro afeta apenas a exibição; a exportação segue completa | `src/components/wager/WagerIntegrityCard.tsx` |
 | * Persiste orçamento e participantes esperados (somente admin). */ | `src/components/wager/WagerMonthlyExposureCard.tsx` |
 | equipes são buscadas apenas das campanhas visíveis, evitando payload inútil. | `src/hooks/useCampaignTeamsDashboard.ts` |
@@ -4440,5 +4441,4 @@ _nenhum item encontrado_
 | Log initial placement only if this is the first time (no history row yet). | `src/services/leaguesService.ts` |
 | * Chaves cujo valor nunca deve ir para console, buffer em memória ou Sentry. */ | `src/services/loggingService.ts` |
 | não pode guardar e-mail nem token do usuário. | `src/services/loggingService.ts` |
-| * Inclui prêmios inativos (visível apenas para admins pela policy de SELECT). */ | `src/services/luckyWheelService.ts` |
-| … +80 linhas — lista completa em `context.json` | |
+| … +81 linhas — lista completa em `context.json` | |
