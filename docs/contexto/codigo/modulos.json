@@ -9356,7 +9356,7 @@
    "modulo": "hooks",
    "arquivos": 136,
    "testes": 0,
-   "linhas": 15508,
+   "linhas": 15543,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10835,6 +10835,7 @@
    "pacotes_externos": [
     "@supabase/supabase-js",
     "@tanstack/react-query",
+    "date-fns",
     "fuse.js",
     "react-router-dom",
     "sonner"
@@ -11958,7 +11959,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25778,
+   "linhas": 25790,
    "itens_menu": [
     "Dashboard"
    ],
@@ -14777,7 +14778,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 266,
+   "testes": 267,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

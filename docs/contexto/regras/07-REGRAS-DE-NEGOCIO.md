@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fb6f0e9d48` · branch `main` · 2026-12-05 06:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `56b0c48b47` · branch `main` · 2026-12-05 07:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3608,10 +3608,8 @@ _nenhum item encontrado_
 | Usuário já é membro deste departamento | `src/hooks/useAdminUsers.ts` |
 | Erro ao atualizar anúncio | `src/hooks/useAnnouncements.ts` |
 | Erro ao publicar anúncio | `src/hooks/useAnnouncements.ts` |
-| Erro ao registrar check-in | `src/hooks/useAttendance.ts` |
-| Erro ao registrar check-out | `src/hooks/useAttendance.ts` |
+| Check-in às ${hora}, ${result.lateMinutes} min depois do horário. O ponto está gravado — o streak pontual recomeça do zero. | `src/hooks/useAttendance.ts` |
 | Sessão expirada. Entre novamente para continuar. | `src/hooks/useAttendance.ts` |
-| ⏰ Check-in atrasado (${result.lateMinutes} min). streak reiniciado. | `src/hooks/useAttendance.ts` |
 | useAuth must be used within an AuthProvider | `src/hooks/useAuth.tsx` |
 | Sessão expirada. Entre novamente para continuar. | `src/hooks/useAutoChallenges.ts` |
 | Erro ao atualizar avatar | `src/hooks/useAvatar.ts` |
@@ -3694,7 +3692,9 @@ _nenhum item encontrado_
 | Seu navegador não suporta notificações | `src/hooks/usePushNotifications.ts` |
 | Falha no enrollment | `src/hooks/useSalesCampaigns.ts` |
 | Erro ao coletar recompensa | `src/hooks/useSeasonalEvents.ts` |
-| … +245 linhas — lista completa em `context.json` | |
+| Sessão expirada. Entre novamente para continuar. | `src/hooks/useSeasonalEvents.ts` |
+| ,          alertId: alert.id,         url:  | `src/hooks/useSecurityPushNotifications.ts` |
+| … +243 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3765,7 +3765,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2820 testes em 293 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2825 testes em 294 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3959,6 +3959,7 @@ _nenhum item encontrado_
 | `src/test/notificacoesLidasNoToque.test.tsx` | 5 | Central de notificações: lida/não lida sem depender de cor · anuncia  · tem marcador textual  · ações ficam visíveis sem hover e com alvo de toque de 44px no mobile … |
 | `src/test/nr1ActionPlan.simulation.test.ts` | 5 | NR-1 → plano de tratativa (simulação combinatória) · gera prazo legal coerente para todos os graus possíveis · prazo é monotonicamente menor conforme o risco cresce · meta de score nunca ultrapassa 10 nem regride … |
 | `src/test/pagina404Recuperacao.test.tsx` | 5 | 404 com recuperacao · mostra o caminho pedido e as rotas parecidas · mostra ate tres sugestoes para um link antigo de loja · aplica o titulo de aba da pagina nao encontrada … |
+| `src/test/pontoDizHorarioERede.test.tsx` | 5 | ponto diz o horario gravado e o que fazer · check-in pontual mostra a hora do servidor, o XP e o streak · check-in atrasado nao pune e confirma que o ponto foi gravado · erro de rede diz que nada foi gravado e oferece tentar de novo … |
 | `src/test/predictionRunbooks.test.ts` | 5 | cobertura de runbooks para os alertas de previsão · gera exatamente um alerta de cada tipo no cenário base · todo alerta emitido resolve para um runbook existente · os runbooks de previsão têm as quatro fases preenchidas … |
 | `src/test/pullToRefreshResultado.test.tsx` | 5 | PullToRefresh mostra o resultado (etapa 57) · falha na atualização aparece com opção de tentar de novo · sucesso confirma que a página foi atualizada · o indicador de confirmação some sozinho depois de um instante … |
 | `src/test/pushServiceWorker.test.ts` | 5 | service worker de push · o serviço de push não registra um service worker próprio · o SW do PWA importa os handlers de push · push-handlers.js tem push e notificationclick, sem install/activate … |

@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (288)",
+   "co-localizado (*.test) (289)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: ponto mostra o horario real gravado e diz quando nada foi gravado (etapa 117) (#420)",
    "feat: desfazer ao limpar notificacoes, estado vazio claro e aviso de resgate completo (etapas 114, 115 e 116) (#419)",
    "feat: confirmar entrega e estorno de resgate com motivo obrigatorio (etapa 113) (#418)",
    "feat: travar dialogo de resgate durante o envio com saida de emergencia (etapa 112) (#417)",
-   "fix: confirmar revogacao e rotacao de chave de API (etapa 111) (#416)",
-   "feat: cores de jogo por tokens semanticos e token on-media (etapa 108) (#414)"
+   "fix: confirmar revogacao e rotacao de chave de API (etapa 111) (#416)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

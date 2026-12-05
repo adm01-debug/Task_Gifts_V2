@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fb6f0e9d48d9810c52f131c829b3e5f6c8165179",
+  "sha": "56b0c48b47956950c59e5524a04e1ca352ac6204",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 06:38 UTC",
-  "files_total": 1841,
-  "code_files": 1723,
-  "code_lines": 304007
+  "generated_at": "2026-12-05 07:37 UTC",
+  "files_total": 1842,
+  "code_files": 1724,
+  "code_lines": 304130
  },
  "version": "1.3.2",
- "facts_hash": "ef98f9a15c113564",
+ "facts_hash": "e1d1d0d17a2367be",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 682,
+   ".tsx": 683,
    ".ts": 664,
    ".sql": 341,
    ".mjs": 27,
@@ -55992,7 +55992,7 @@
   {
    "module": "src/hooks",
    "files": 136,
-   "lines": 15508,
+   "lines": 15543,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -56059,6 +56059,7 @@
    "deps": [
     "@supabase/supabase-js",
     "@tanstack/react-query",
+    "date-fns",
     "fuse.js",
     "react",
     "react-dom",
@@ -56358,7 +56359,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25778,
+   "lines": 25790,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56923,8 +56924,8 @@
   },
   {
    "module": "src/test",
-   "files": 266,
-   "lines": 34791,
+   "files": 267,
+   "lines": 34867,
    "tables": [
     "kudos",
     "profiles"
@@ -64856,19 +64857,11 @@
    },
    {
     "file": "src/hooks/useAttendance.ts",
-    "msg": "Erro ao registrar check-in"
-   },
-   {
-    "file": "src/hooks/useAttendance.ts",
-    "msg": "Erro ao registrar check-out"
+    "msg": "Check-in às ${hora}, ${result.lateMinutes} min depois do horário. O ponto está gravado — o streak pontual recomeça do zero."
    },
    {
     "file": "src/hooks/useAttendance.ts",
     "msg": "Sessão expirada. Entre novamente para continuar."
-   },
-   {
-    "file": "src/hooks/useAttendance.ts",
-    "msg": "⏰ Check-in atrasado (${result.lateMinutes} min). streak reiniciado."
    },
    {
     "file": "src/hooks/useAuth.tsx",
@@ -96384,6 +96377,26 @@
    {
     "file": "src/test/politicaHistorico.test.ts",
     "name": "cinco toques na area ativa nao criam nenhuma entrada nova"
+   },
+   {
+    "file": "src/test/pontoDizHorarioERede.test.tsx",
+    "name": "ponto diz o horario gravado e o que fazer"
+   },
+   {
+    "file": "src/test/pontoDizHorarioERede.test.tsx",
+    "name": "check-in pontual mostra a hora do servidor, o XP e o streak"
+   },
+   {
+    "file": "src/test/pontoDizHorarioERede.test.tsx",
+    "name": "check-in atrasado nao pune e confirma que o ponto foi gravado"
+   },
+   {
+    "file": "src/test/pontoDizHorarioERede.test.tsx",
+    "name": "erro de rede diz que nada foi gravado e oferece tentar de novo"
+   },
+   {
+    "file": "src/test/pontoDizHorarioERede.test.tsx",
+    "name": "check-out mostra a hora de saida e as horas trabalhadas"
    },
    {
     "file": "src/test/pontoNoServidor.test.ts",
@@ -143833,7 +143846,7 @@
   },
   "src/hooks/useAttendance.ts": {
    "path": "src/hooks/useAttendance.ts",
-   "lines": 133,
+   "lines": 168,
    "exports": [
     "const attendanceKeys",
     "function useAttendanceSettings",
@@ -143846,10 +143859,8 @@
     "function useStreakLeaderboard"
    ],
    "errors": [
-    "Erro ao registrar check-in",
-    "Erro ao registrar check-out",
-    "Sessão expirada. Entre novamente para continuar.",
-    "⏰ Check-in atrasado (${result.lateMinutes} min). streak reiniciado."
+    "Check-in às ${hora}, ${result.lateMinutes} min depois do horário. O ponto está gravado — o streak pontual recomeça do zero.",
+    "Sessão expirada. Entre novamente para continuar."
    ],
    "hooks": [
     "useAttendanceSettings",
@@ -152302,7 +152313,7 @@
   },
   "src/pages/Attendance.tsx": {
    "path": "src/pages/Attendance.tsx",
-   "lines": 198,
+   "lines": 210,
    "exports": [
     "default Attendance"
    ],
@@ -166434,6 +166445,18 @@
     "cinco toques na area ativa nao criam nenhuma entrada nova"
    ]
   },
+  "src/test/pontoDizHorarioERede.test.tsx": {
+   "path": "src/test/pontoDizHorarioERede.test.tsx",
+   "lines": 76,
+   "is_test": true,
+   "tests": [
+    "ponto diz o horario gravado e o que fazer",
+    "check-in pontual mostra a hora do servidor, o XP e o streak",
+    "check-in atrasado nao pune e confirma que o ponto foi gravado",
+    "erro de rede diz que nada foi gravado e oferece tentar de novo",
+    "check-out mostra a hora de saida e as horas trabalhadas"
+   ]
+  },
   "src/test/pontoNoServidor.test.ts": {
    "path": "src/test/pontoNoServidor.test.ts",
    "lines": 152,
@@ -173982,10 +174005,21 @@
   }
  },
  "git": {
-  "sha": "fb6f0e9d48d9810c52f131c829b3e5f6c8165179",
+  "sha": "56b0c48b47956950c59e5524a04e1ca352ac6204",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "56b0c48",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat: ponto mostra o horario real gravado e diz quando nada foi gravado (etapa 117) (#420)",
+    "files": [
+     "src/hooks/useAttendance.ts",
+     "src/pages/Attendance.tsx",
+     "src/test/pontoDizHorarioERede.test.tsx"
+    ]
+   },
    {
     "sha": "fb6f0e9",
     "date": "2026-12-05",
@@ -175600,29 +175634,6 @@
      "src/services/campaignImportService.ts",
      "src/test/progressoImportacao.test.tsx"
     ]
-   },
-   {
-    "sha": "9274019",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(ui): botao de fechar unico, com alvo de 44px e nome em portugues (etapa 73) (#389)",
-    "files": [
-     "src/components/CelebrationsBanner.tsx",
-     "src/components/GlobalMessageProvider.tsx",
-     "src/components/MobileDrawer.tsx",
-     "src/components/PWAInstallPrompt.tsx",
-     "src/components/admin/DemographicAttributesManager.tsx",
-     "src/components/admin/departments/DepartmentMembersList.tsx",
-     "src/components/copilot/CopilotAlertCard.tsx",
-     "src/components/copilot/CopilotAlertSection.tsx",
-     "src/components/onboarding/OnboardingWidget.tsx",
-     "src/components/onboarding/TourSpotlight.tsx",
-     "src/components/search/SearchResultsList.tsx",
-     "src/components/ui/close-button.tsx",
-     "src/components/ui/dialog.tsx",
-     "src/components/ui/sheet.tsx",
-     "src/components/ui/toast.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -175652,10 +175663,6 @@
    ],
    [
     "src/pages/IncidentMetrics.tsx",
-    6
-   ],
-   [
-    "src/components/MobileDrawer.tsx",
     6
    ],
    [
@@ -175695,15 +175702,19 @@
     5
    ],
    [
+    "src/components/MobileDrawer.tsx",
+    5
+   ],
+   [
     "src/components/StatsGrid.tsx",
     5
    ],
    [
-    "src/components/admin/DemographicAttributesManager.tsx",
+    "src/components/admin/SurveyCreator.tsx",
     5
    ],
    [
-    "src/components/admin/SurveyCreator.tsx",
+    "src/components/admin/enps/ENPSSubComponents.tsx",
     5
    ]
   ]

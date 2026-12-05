@@ -7828,7 +7828,7 @@
     "Attendance"
    ],
    "export_default": "Attendance",
-   "linhas": 198,
+   "linhas": 210,
    "dominio": "pages",
    "hooks_locais": [
     "useAttendanceSettings",
