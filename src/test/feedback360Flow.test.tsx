@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import { aggregateFeedbackSummary } from "@/services/feedbackService";
 import type { FeedbackCycle } from "@/services/feedbackService";
 import { FeedbackSummaryCard } from "@/components/feedback/FeedbackSummaryCard";
@@ -156,7 +157,11 @@ describe("FeedbackSummaryCard", () => {
   it("offers a retry when the summary query fails", () => {
     h.summary = { isLoading: false, isError: true, data: undefined, refetch: () => {} };
 
-    render(<FeedbackSummaryCard />);
+    render(
+      <MemoryRouter>
+        <FeedbackSummaryCard />
+      </MemoryRouter>,
+    );
 
     expect(screen.getByRole("button", { name: "Tentar novamente" })).toBeInTheDocument();
   });

@@ -2,11 +2,11 @@ import { ReactNode } from "react";
 import { Navigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useRBAC, type AccessCheckOptions } from "@/hooks/useRBAC";
-import { ShieldX } from "lucide-react";
 import { AppShellSkeleton } from "@/components/navigation/AppShellSkeleton";
 import { IndicadorAtrasado } from "@/components/navigation/IndicadorAtrasado";
 import { Button } from "@/components/ui/button";
 import { BackLink } from "@/components/navigation/BackLink";
+import { ErrorState } from "@/components/ui/error-state";
 import { useParentRoute } from "@/components/navigation/GlobalBreadcrumbs";
 import { useSmartBack } from "@/hooks/useNavigationHelpers";
 import { toast } from "@/components/ui/sonner";
@@ -155,33 +155,28 @@ function AcessoNegado({ motivo, exigencia }: { motivo?: string; exigencia: strin
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-background p-4">
-      <div className="text-center max-w-md">
-        <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-destructive/10 flex items-center justify-center">
-          <ShieldX className="w-8 h-8 text-destructive" />
-        </div>
-        <h1 className="text-2xl font-bold mb-2">Acesso negado</h1>
-        <p className="text-muted-foreground mb-2">
-          {motivo || "Você não tem permissão para acessar esta página."}
-        </p>
-        {exigencia && <p className="text-sm text-muted-foreground/80 mb-4">{exigencia}</p>}
-        <div className="flex flex-col sm:flex-row gap-3 justify-center mt-6">
-          {canGoBack ? (
+      <ErrorState
+        variant="forbidden"
+        title="Acesso negado"
+        description={
+          <>
+            <span className="block">{motivo || "Você não tem permissão para acessar esta página."}</span>
+            {exigencia && <span className="mt-1 block text-caption text-muted-foreground/80">{exigencia}</span>}
+          </>
+        }
+        onRetry={solicitarAcesso}
+        retryLabel="Solicitar acesso"
+        homeTo={canGoBack ? undefined : "/"}
+        homeLabel="Ir para o Dashboard"
+        className="min-h-0 max-w-md"
+      >
+        {canGoBack && (
+          <div className="mt-4 flex flex-col items-center gap-2">
             <Button onClick={goBack}>Voltar para onde eu estava</Button>
-          ) : (
-            <Button asChild>
-              <a href="/">Ir para o Dashboard</a>
-            </Button>
-          )}
-          <Button variant="outline" onClick={solicitarAcesso}>
-            Solicitar acesso
-          </Button>
-        </div>
-        {pai && canGoBack && (
-          <div className="mt-4">
-            <BackLink className="mx-auto w-fit" />
+            {pai && <BackLink className="mx-auto w-fit" />}
           </div>
         )}
-      </div>
+      </ErrorState>
     </div>
   );
 }

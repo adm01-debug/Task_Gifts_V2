@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyState, LoadingState } from "@/components/ui/states";
 import { useAuth } from "@/hooks/useAuth";
 import { useFeedbackSummary } from "@/hooks/useFeedback360";
+import { ErrorState } from "@/components/ui/error-state";
 
 const RELATIONSHIP_LABELS: Record<string, string> = {
   self: "Autoavaliação",
@@ -40,14 +41,13 @@ export function FeedbackSummaryCard() {
         {isLoading ? (
           <LoadingState message="Carregando seu resumo..." />
         ) : isError ? (
-          <div className="space-y-3">
-            <p className="text-sm text-destructive">
-              Não foi possível carregar seu resumo de feedback.
-            </p>
-            <Button variant="outline" size="sm" onClick={() => refetch()}>
-              Tentar novamente
-            </Button>
-          </div>
+          <ErrorState
+            variant="error"
+            compact
+            title="Falha ao carregar o resumo"
+            description="Não foi possível carregar seu resumo de feedback."
+            onRetry={() => { void refetch(); }}
+          />
         ) : !hasContent ? (
           <EmptyState
             icon={Star}

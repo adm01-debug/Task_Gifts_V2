@@ -1,6 +1,6 @@
 import { memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Wifi, WifiOff, Loader2 } from "lucide-react";
+import { Wifi, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useNetworkPendingIndicator } from "@/hooks/useNetworkStatus";
 
@@ -19,8 +19,10 @@ export const NetworkStatusBar = memo(function NetworkStatusBar({
 }: NetworkStatusBarProps) {
   const { isPending, isSlow, isOnline, shouldShow } = useNetworkPendingIndicator();
 
+  // Offline tem um aviso só: a faixa do OfflineIndicator, que explica e deixa
+  // reconectar. Aqui fica o que ela não cobre (etapa 88).
   const getMessage = () => {
-    if (!isOnline) return { icon: WifiOff, text: "Sem conexão", color: "bg-destructive" };
+    if (!isOnline) return null;
     if (isSlow) return { icon: Wifi, text: "Conexão lenta", color: "bg-warning" };
     if (isPending) return { icon: Loader2, text: "Carregando…", color: "bg-primary" };
     return null;

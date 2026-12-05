@@ -18,6 +18,7 @@ import { useProfilesPublic } from "@/hooks/useProfiles";
 import { valorExibivel } from "@/services/demographicsService";
 import { format } from "date-fns";
 import { EmptyState } from "@/components/ui/empty-state";
+import { ErrorState } from "@/components/ui/error-state";
 
 /**
  * Leitura das respostas demograficas por colaborador.
@@ -66,21 +67,14 @@ export function DemographicValuesPanel({ ehAdmin }: { ehAdmin: boolean }) {
 
   if (isError) {
     return (
-      <div
-        role="alert"
-        className="flex items-center justify-between gap-3 rounded-lg border border-destructive/40 bg-destructive/10 p-3"
-      >
-        <div className="flex items-start gap-2">
-          <AlertTriangle className="mt-0.5 h-4 w-4 text-destructive" aria-hidden />
-          <p className="text-xs text-muted-foreground">
-            Não foi possível carregar as respostas demográficas.
-          </p>
-        </div>
-        <Button type="button" variant="outline" size="sm" onClick={() => refetch()}>
-          <RefreshCw className="mr-1 h-3 w-3" aria-hidden />
-          Tentar de novo
-        </Button>
-      </div>
+      <ErrorState
+        variant="error"
+        compact
+        title="Falha ao carregar as respostas"
+        description="Não foi possível carregar as respostas demográficas."
+        onRetry={() => { void refetch(); }}
+        className="rounded-lg border border-destructive/40 bg-destructive/10"
+      />
     );
   }
 

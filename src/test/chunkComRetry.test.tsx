@@ -100,7 +100,7 @@ describe("recuperacao de falha de chunk (etapa 58)", () => {
 
   it("erro comum continua na tela generica com Tentar novamente", () => {
     renderizarComErro("Cannot read properties of null");
-    expect(screen.getByText("Ops! Algo deu errado")).toBeTruthy();
+    expect(screen.getByText("Algo deu errado")).toBeTruthy();
     expect(screen.getByRole("button", { name: /Tentar novamente/ })).toBeTruthy();
   });
 });

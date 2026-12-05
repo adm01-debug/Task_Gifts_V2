@@ -2,7 +2,7 @@ import { useState, useCallback, useMemo, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { formatNumber } from "@/lib/format";
 import { rotuloDoMenu } from "@/lib/routes";
- import { Coins, Package, Star, Target, ShoppingBag, History, Sparkles, ShoppingCart, LayoutGrid, List, Search, Filter, AlertTriangle } from "lucide-react";
+ import { Coins, Package, Star, Target, ShoppingBag, History, Sparkles, ShoppingCart, LayoutGrid, List, Search, Filter } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useUrlState } from "@/hooks/useUrlState";
 import { toast } from "@/components/ui/sonner";
@@ -24,6 +24,7 @@ import { cn } from "@/lib/utils";
  import { useSEO } from "@/hooks/useSEO";
 import { RewardCard } from "@/components/shop/RewardCard";
 import { PurchaseHistory } from "@/components/shop/PurchaseHistory";
+import { ErrorState } from "@/components/ui/error-state";
  import { Skeleton, SkeletonShopCard } from "@/components/ui/skeleton";
  import { EmptyState } from "@/components/ui/empty-state";
 
@@ -312,12 +313,13 @@ export default function Shop() {
                       {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => <SkeletonShopCard key={i} />)}
                     </div>
                 ) : isError ? (
-                  <div className="py-20">
-                    <EmptyState
-                      icon={AlertTriangle}
+                  <div className="py-12">
+                    <ErrorState
+                      variant="error"
+                      compact
                       title="Falha ao carregar a loja"
                       description="Não foi possível buscar as recompensas agora. Suas moedas estão a salvo."
-                      action={{ label: "Tentar novamente", onClick: () => { void refetch(); } }}
+                      onRetry={() => { void refetch(); }}
                     />
                   </div>
                 ) : filteredRewards && filteredRewards.length > 0 ? (
