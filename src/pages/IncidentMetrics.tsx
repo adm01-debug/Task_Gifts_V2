@@ -17,6 +17,7 @@ import { BackLink } from "@/components/navigation/BackLink";
 import { EmptyState } from "@/components/ui/empty-state";
 
 import { CHART_COLORS } from "@/hooks/useChartColors";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 type SlaTarget = {
   id: string;
   alert_type: string;
@@ -323,6 +324,7 @@ function SlaTargetsDrawer({
   const [newMtta, setNewMtta] = useState("");
   const [newMttr, setNewMttr] = useState("");
   const [newNotes, setNewNotes] = useState("");
+  const [removerMeta, setRemoverMeta] = useState<SlaTarget | null>(null);
 
   const setDraft = (id: string, patch: Partial<SlaTarget>) =>
     setDrafts((prev) => ({ ...prev, [id]: { ...prev[id], ...patch } }));
@@ -393,108 +395,123 @@ function SlaTargetsDrawer({
   const suggestions = knownTypes.filter((t) => !existingTypes.has(t));
 
   return (
-    <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent className="w-full sm:max-w-2xl overflow-y-auto">
-        <SheetHeader>
-          <SheetTitle className="flex items-center gap-2"><Settings2 className="w-5 h-5" /> Metas SLA por tipo de alerta</SheetTitle>
-          <SheetDescription>
-            Valores em segundos. MTTA = tempo até acknowledge · MTTR = tempo até resolução.
-          </SheetDescription>
-        </SheetHeader>
+    <>
+      <Sheet open={open} onOpenChange={onOpenChange}>
+        <SheetContent className="w-full sm:max-w-2xl overflow-y-auto">
+          <SheetHeader>
+            <SheetTitle className="flex items-center gap-2"><Settings2 className="w-5 h-5" /> Metas SLA por tipo de alerta</SheetTitle>
+            <SheetDescription>
+              Valores em segundos. MTTA = tempo até acknowledge · MTTR = tempo até resolução.
+            </SheetDescription>
+          </SheetHeader>
 
-        <div className="mt-6 space-y-6">
-          <Card>
-            <CardHeader className="pb-2"><CardTitle className="text-sm flex items-center gap-2"><Plus className="w-4 h-4" /> Nova meta</CardTitle></CardHeader>
-            <CardContent className="space-y-3">
-              <div className="grid grid-cols-3 gap-2">
-                <div className="col-span-3">
-                  <Label className="text-xs">Tipo de alerta</Label>
-                  <Input value={newType} onChange={(e) => setNewType(e.target.value)} placeholder="Ex.: taxa de consumo (janela curta)" list="sla-suggestions" />
-                  <datalist id="sla-suggestions">
-                    {suggestions.map((s) => <option key={s} value={s} />)}
-                  </datalist>
+          <div className="mt-6 space-y-6">
+            <Card>
+              <CardHeader className="pb-2"><CardTitle className="text-sm flex items-center gap-2"><Plus className="w-4 h-4" /> Nova meta</CardTitle></CardHeader>
+              <CardContent className="space-y-3">
+                <div className="grid grid-cols-3 gap-2">
+                  <div className="col-span-3">
+                    <Label className="text-xs">Tipo de alerta</Label>
+                    <Input value={newType} onChange={(e) => setNewType(e.target.value)} placeholder="Ex.: taxa de consumo (janela curta)" list="sla-suggestions" />
+                    <datalist id="sla-suggestions">
+                      {suggestions.map((s) => <option key={s} value={s} />)}
+                    </datalist>
+                  </div>
+                  <div>
+                    <Label className="text-xs">MTTA (s)</Label>
+                    <Input inputMode="numeric" value={newMtta} onChange={(e) => setNewMtta(e.target.value)} placeholder="300" />
+                  </div>
+                  <div>
+                    <Label className="text-xs">MTTR (s)</Label>
+                    <Input inputMode="numeric" value={newMttr} onChange={(e) => setNewMttr(e.target.value)} placeholder="1800" />
+                  </div>
+                  <div className="col-span-1 flex items-end">
+                    <Button size="sm" className="w-full" onClick={() => createMutation.mutate()} disabled={createMutation.isPending}>
+                      <Plus className="w-3.5 h-3.5 mr-1" /> Criar
+                    </Button>
+                  </div>
                 </div>
                 <div>
-                  <Label className="text-xs">MTTA (s)</Label>
-                  <Input inputMode="numeric" value={newMtta} onChange={(e) => setNewMtta(e.target.value)} placeholder="300" />
+                  <Label className="text-xs">Notas</Label>
+                  <Input value={newNotes} onChange={(e) => setNewNotes(e.target.value)} placeholder="Descrição / referência do runbook" />
                 </div>
-                <div>
-                  <Label className="text-xs">MTTR (s)</Label>
-                  <Input inputMode="numeric" value={newMttr} onChange={(e) => setNewMttr(e.target.value)} placeholder="1800" />
-                </div>
-                <div className="col-span-1 flex items-end">
-                  <Button size="sm" className="w-full" onClick={() => createMutation.mutate()} disabled={createMutation.isPending}>
-                    <Plus className="w-3.5 h-3.5 mr-1" /> Criar
-                  </Button>
-                </div>
-              </div>
-              <div>
-                <Label className="text-xs">Notas</Label>
-                <Input value={newNotes} onChange={(e) => setNewNotes(e.target.value)} placeholder="Descrição / referência do runbook" />
-              </div>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
 
-          <div className="space-y-3">
-            {isLoading ? (
-              <div className="text-sm text-muted-foreground text-center py-6">Carregando…</div>
-            ) : targets.length === 0 ? (
-              <EmptyState
-                compact
-                icon={Target}
-                title="Nenhuma meta de incidentes ainda"
-                description="Defina metas de SLA para acompanhar a resposta e a resolução."
-              />
-            ) : targets.map((t) => {
-              const d = drafts[t.id] ?? {};
-              const dirty = Object.keys(d).length > 0;
-              return (
-                <Card key={t.id} className={dirty ? "border-primary/50" : undefined}>
-                  <CardContent className="p-4 space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <Badge variant="outline" className="font-mono text-caption">{t.alert_type}</Badge>
-                      <div className="flex items-center gap-1">
-                        <Button size="sm" variant="outline" disabled={!dirty || saveMutation.isPending} onClick={() => saveMutation.mutate(t)}>
-                          <Save className="w-3.5 h-3.5 mr-1" /> Salvar
-                        </Button>
-                        <Button size="sm" variant="ghost" aria-label={`Remover meta de ${t.alert_type}`} className="text-destructive hover:text-destructive"
-                          onClick={() => { if (confirm(`Remover meta para ${t.alert_type}?`)) deleteMutation.mutate(t.id); }}>
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </Button>
+            <div className="space-y-3">
+              {isLoading ? (
+                <div className="text-sm text-muted-foreground text-center py-6">Carregando…</div>
+              ) : targets.length === 0 ? (
+                <EmptyState
+                  compact
+                  icon={Target}
+                  title="Nenhuma meta de incidentes ainda"
+                  description="Defina metas de SLA para acompanhar a resposta e a resolução."
+                />
+              ) : targets.map((t) => {
+                const d = drafts[t.id] ?? {};
+                const dirty = Object.keys(d).length > 0;
+                return (
+                  <Card key={t.id} className={dirty ? "border-primary/50" : undefined}>
+                    <CardContent className="p-4 space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <Badge variant="outline" className="font-mono text-caption">{t.alert_type}</Badge>
+                        <div className="flex items-center gap-1">
+                          <Button size="sm" variant="outline" disabled={!dirty || saveMutation.isPending} onClick={() => saveMutation.mutate(t)}>
+                            <Save className="w-3.5 h-3.5 mr-1" /> Salvar
+                          </Button>
+                          <Button size="sm" variant="ghost" aria-label={`Remover meta de ${t.alert_type}`} className="text-destructive hover:text-destructive"
+                            onClick={() => setRemoverMeta(t)}>
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </Button>
+                        </div>
                       </div>
-                    </div>
-                    <div className="grid grid-cols-2 gap-2">
+                      <div className="grid grid-cols-2 gap-2">
+                        <div>
+                          <Label className="text-xs">MTTA (s)</Label>
+                          <Input
+                            inputMode="numeric"
+                            value={String(d.mtta_target_seconds ?? t.mtta_target_seconds ?? "")}
+                            onChange={(e) => setDraft(t.id, { mtta_target_seconds: e.target.value === "" ? null : Number(e.target.value) })}
+                          />
+                        </div>
+                        <div>
+                          <Label className="text-xs">MTTR (s)</Label>
+                          <Input
+                            inputMode="numeric"
+                            value={String(d.mttr_target_seconds ?? t.mttr_target_seconds ?? "")}
+                            onChange={(e) => setDraft(t.id, { mttr_target_seconds: e.target.value === "" ? null : Number(e.target.value) })}
+                          />
+                        </div>
+                      </div>
                       <div>
-                        <Label className="text-xs">MTTA (s)</Label>
+                        <Label className="text-xs">Notas</Label>
                         <Input
-                          inputMode="numeric"
-                          value={String(d.mtta_target_seconds ?? t.mtta_target_seconds ?? "")}
-                          onChange={(e) => setDraft(t.id, { mtta_target_seconds: e.target.value === "" ? null : Number(e.target.value) })}
+                          value={d.notes ?? t.notes ?? ""}
+                          onChange={(e) => setDraft(t.id, { notes: e.target.value })}
                         />
                       </div>
-                      <div>
-                        <Label className="text-xs">MTTR (s)</Label>
-                        <Input
-                          inputMode="numeric"
-                          value={String(d.mttr_target_seconds ?? t.mttr_target_seconds ?? "")}
-                          onChange={(e) => setDraft(t.id, { mttr_target_seconds: e.target.value === "" ? null : Number(e.target.value) })}
-                        />
-                      </div>
-                    </div>
-                    <div>
-                      <Label className="text-xs">Notas</Label>
-                      <Input
-                        value={d.notes ?? t.notes ?? ""}
-                        onChange={(e) => setDraft(t.id, { notes: e.target.value })}
-                      />
-                    </div>
-                  </CardContent>
-                </Card>
-              );
-            })}
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </SheetContent>
-    </Sheet>
+        </SheetContent>
+      </Sheet>
+
+        <ConfirmDialog
+          open={removerMeta !== null}
+          onOpenChange={(aberto) => { if (!aberto) setRemoverMeta(null); }}
+          variant="danger"
+          title={`Remover meta para ${removerMeta?.alert_type ?? ""}?`}
+          description="Alertas desse tipo passam a ficar sem tempo alvo de atendimento e resolução."
+          confirmText="Remover meta"
+          cancelText="Manter"
+          onConfirm={() => { if (removerMeta) deleteMutation.mutate(removerMeta.id); setRemoverMeta(null); }}
+          onCancel={() => setRemoverMeta(null)}
+          loading={deleteMutation.isPending}
+        />
+  </>
   );
 }

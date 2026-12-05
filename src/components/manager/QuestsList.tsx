@@ -11,6 +11,7 @@ import { questsService, type Quest } from "@/services/questsService";
 import { QuestStatsModal } from "./QuestStatsModal";
 import { QuestCard } from "./QuestCard";
 import { EmptyState } from "@/components/ui/empty-state";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 export function QuestsList() {
   const navigate = useNavigate();
@@ -67,7 +68,8 @@ export function QuestsList() {
 
   const handleArchive = useCallback((q: Quest) => updateStatusMutation.mutate({ questId: q.id, status: "archived" }), [updateStatusMutation]);
   const handleActivate = useCallback((q: Quest) => updateStatusMutation.mutate({ questId: q.id, status: "active" }), [updateStatusMutation]);
-  const handleDelete = useCallback((q: Quest) => { if (confirm("Tem certeza?")) deleteMutation.mutate(q.id); }, [deleteMutation]);
+  const [excluirQuest, setExcluirQuest] = useState<Quest | null>(null);
+  const handleDelete = useCallback((q: Quest) => setExcluirQuest(q), []);
 
   return (
     <div className="space-y-4">
@@ -127,6 +129,21 @@ export function QuestsList() {
       )}
 
       <QuestStatsModal quest={statsQuest} open={!!statsQuest} onClose={() => setStatsQuest(null)} />
+      <ConfirmDialog
+        open={!!excluirQuest}
+        onOpenChange={(aberto) => { if (!aberto) setExcluirQuest(null); }}
+        variant="danger"
+        title={`Excluir a quest "${(excluirQuest?.title ?? "").slice(0, 60)}"?`}
+        description="Quem já estava participando perde o progresso nesta quest. Não dá para desfazer."
+        confirmText="Excluir quest"
+        cancelText="Manter"
+        loading={deleteMutation.isPending}
+        onConfirm={() => {
+          if (!excluirQuest) return;
+          deleteMutation.mutate(excluirQuest.id, { onSettled: () => setExcluirQuest(null) });
+        }}
+        onCancel={() => setExcluirQuest(null)}
+      />
     </div>
   );
 }
