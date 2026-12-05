@@ -113,8 +113,9 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_arquivos": [
+    "src/components/prediction/PredictionAdminRow.tsx",
     "src/components/rbac/UserRolesTab.tsx",
     "src/components/shop-admin/PurchaseGovernanceDialog.tsx",
     "src/components/trails/TrailModuleEditor.tsx",
@@ -2437,7 +2438,7 @@
     "useKudosReceived",
     "useRecentKudos"
    ],
-   "linhas": 165,
+   "linhas": 200,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2447,7 +2448,8 @@
     "useEffect",
     "useMutation",
     "useQuery",
-    "useQueryClient"
+    "useQueryClient",
+    "useRef"
    ],
    "canais_realtime": [
     "kudos:${userId}"

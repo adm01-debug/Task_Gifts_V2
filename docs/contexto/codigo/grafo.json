@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1069,
- "arestas": 4875,
+ "arestas": 4876,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -109,11 +109,11 @@
    "importado_por": 32
   },
   {
-   "arquivo": "src/hooks/useHaptics.ts",
-   "importado_por": 30
+   "arquivo": "src/services/predictionMarketService.ts",
+   "importado_por": 31
   },
   {
-   "arquivo": "src/services/predictionMarketService.ts",
+   "arquivo": "src/hooks/useHaptics.ts",
    "importado_por": 30
   },
   {
@@ -274,7 +274,7 @@
   {
    "modulo": "components",
    "depende_de": 17,
-   "importado_por": 12
+   "importado_por": 13
   },
   {
    "modulo": "integrations/supabase",
@@ -312,6 +312,11 @@
    "importado_por": 1
   },
   {
+   "modulo": "components/prediction",
+   "depende_de": 5,
+   "importado_por": 2
+  },
+  {
    "modulo": "components/rbac",
    "depende_de": 6,
    "importado_por": 1
@@ -340,11 +345,6 @@
    "modulo": "components/onboarding",
    "depende_de": 5,
    "importado_por": 1
-  },
-  {
-   "modulo": "components/prediction",
-   "depende_de": 4,
-   "importado_por": 2
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"

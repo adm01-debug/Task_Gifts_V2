@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 310,
+ "total": 312,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 301
+  "unit": 303
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 289
+   "arquivos": 291
   },
   {
    "padrao": "outro",
@@ -1181,6 +1181,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/test/kudosDestinatarioEEnvio.test.tsx",
+   "tipo": "unit",
+   "linhas": 79,
+   "testa": [
+    "src/components/PeerRecognition.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/test/kudosRealtime.test.ts",
    "tipo": "unit",
    "linhas": 68,
@@ -1415,6 +1424,16 @@
     "src/services/mentorshipService.ts"
    ],
    "casos": 13
+  },
+  {
+   "arquivo": "src/test/mercadoConfirmaAcao.test.tsx",
+   "tipo": "unit",
+   "linhas": 60,
+   "testa": [
+    "src/components/prediction/PredictionAdminRow.tsx",
+    "src/services/predictionMarketService.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/test/missionClaimRpc.test.ts",
@@ -2893,6 +2912,7 @@
   "src/components/GlobalSearch.tsx": 1,
   "src/components/NotificationCenter.tsx": 3,
   "src/components/NotificationQuietHoursCard.tsx": 1,
+  "src/components/PeerRecognition.tsx": 1,
   "src/components/PushNotificationGlobalToggle.tsx": 1,
   "src/components/StatsGrid.tsx": 1,
   "src/components/SurveyNotificationPreferences.tsx": 1,
@@ -2923,6 +2943,7 @@
   "src/components/navigation/PageTransition.tsx": 2,
   "src/components/navigation/SinalDeCarregamento.tsx": 1,
   "src/components/navigation/TopLoadingBar.tsx": 1,
+  "src/components/prediction/PredictionAdminRow.tsx": 1,
   "src/components/rbac/ProtectedRoute.tsx": 2,
   "src/components/security/PasskeysPanel.tsx": 1,
   "src/components/shop-admin/PurchaseGovernanceDialog.tsx": 1,
@@ -3126,7 +3147,7 @@
   "src/services/nr1RiskService.ts": 3,
   "src/services/onboardingService.ts": 2,
   "src/services/positionsService.ts": 1,
-  "src/services/predictionMarketService.ts": 8,
+  "src/services/predictionMarketService.ts": 9,
   "src/services/predictiveFeedbackService.ts": 1,
   "src/services/profilesService.ts": 4,
   "src/services/questsService.ts": 1,

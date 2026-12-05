@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `56b0c48b47` · branch `main` · 2026-12-05 07:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7295e518c8` · branch `main` · 2026-12-05 07:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3527,7 +3527,7 @@ _nenhum item encontrado_
 | sem clipboard | `src/components/navigation/CopiarLink.tsx` |
 | Erro inesperado ao criar o mercado. Tente novamente. | `src/components/prediction/CreateMarketDialog.tsx` |
 | Erro inesperado ao criar a aposta de meta. Tente novamente. | `src/components/prediction/GoalBetDialog.tsx` |
-| Erro inesperado ao executar a ação. | `src/components/prediction/PredictionAdminRow.tsx` |
+| Não conseguimos aplicar a ação. Nada mudou. | `src/components/prediction/PredictionAdminRow.tsx` |
 | Erro inesperado ao apurar o mercado. | `src/components/prediction/SettleMarketDialog.tsx` |
 | Erro inesperado ao registrar o aporte. Tente novamente. | `src/components/prediction/StakeDialog.tsx` |
 |              className= | `src/components/profile/MyDemographicValuesCard.tsx` |
@@ -3661,7 +3661,7 @@ _nenhum item encontrado_
 | Erro ao atualizar IP | `src/hooks/useIpWhitelist.ts` |
 | Erro ao remover IP | `src/hooks/useIpWhitelist.ts` |
 | Este IP já está na whitelist | `src/hooks/useIpWhitelist.ts` |
-| Erro ao enviar reconhecimento | `src/hooks/useKudos.ts` |
+| Não enviamos seu kudos. | `src/hooks/useKudos.ts` |
 | Erro ao atualizar liga | `src/hooks/useLeagues.ts` |
 | Erro ao criar liga | `src/hooks/useLeagues.ts` |
 | Erro ao remover liga | `src/hooks/useLeagues.ts` |
@@ -3765,7 +3765,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2825 testes em 294 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2831 testes em 296 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4035,7 +4035,9 @@ _nenhum item encontrado_
 | `src/test/coresDeJogoSeguemTema.test.ts` | 3 | cores de jogo seguem o tema (etapa 108) · sem cor fixa de tema escuro em %s · existe o token de texto sobre midia nos dois temas |
 | `src/test/escalaTipografica.test.ts` | 3 | escala tipografica · nao usa fontes de 8 a 11px em nenhum componente · declara os tokens text-caption e text-label em rem |
 | `src/test/eventoSazonalRedirect.test.tsx` | 3 | Detalhe de evento sazonal (etapa 28) · sem sessão redireciona para /auth lembrando o evento (replace) · evento inexistente oferece Voltar seguro para Conquistas |
+| `src/test/kudosDestinatarioEEnvio.test.tsx` | 3 | kudos: destinatario antes do envio · botao diz o nome do colega, trava durante o envio e o aviso usa o XP da API · duplo toque no botao dispara uma unica chamada |
 | `src/test/kudosRealtime.test.ts` | 3 | assinatura de kudos compartilhada · duas montagens usam UM canal só e o toast dispara uma vez · usuários diferentes têm canais diferentes |
+| `src/test/mercadoConfirmaAcao.test.tsx` | 3 | mercado de predicao confirma antes de travar e anular · travar mostra nome, apostas e pote e so executa na confirmacao · cancelar o dialogo nao chama a mutation |
 | `src/test/mobilePageLayoutVolta.test.tsx` | 3 | MobilePageLayout - Voltar respeita a origem · volta para a tela anterior (Perfil), nao para o Dashboard · sem historico interno cai no backPath |
 | `src/test/movimentoReduzido.test.tsx` | 3 | movimento reduzido (etapa 54) · o toggle do app vira reducedMotion=\ · PageLoader nao pulsa em laco com reduzir movimento |
 | `src/test/notificacoesDesfazer.test.tsx` | 3 | limpar todas as notificações · some da tela na hora, mas o banco só é tocado depois do aviso · desfazer cancela o commit e a lista volta idêntica |
@@ -4128,6 +4130,7 @@ _nenhum item encontrado_
 | O prazo do ciclo vem de `week_start` (segunda 00:00 em São Paulo) e o | `src/components/LeagueCard.tsx` |
 | quando o aviso expira); as grandes continuam pedindo confirmacao. | `src/components/NotificationCenter.tsx` |
 | Campo de hora vazio nao pode virar `:00` no banco: o tipo `time` recusa e o | `src/components/NotificationQuietHoursCard.tsx` |
+| Duplo toque nao pode publicar dois kudos: o flag fecha a janela antes do render. | `src/components/PeerRecognition.tsx` |
 | outra aba, criando a linha depois que este card carregou — não pode perder nada. | `src/components/PushNotificationGlobalToggle.tsx` |
 | Somente os canais que estes lembretes realmente usam. Os dois tipos chamam | `src/components/SurveyNotificationPreferences.tsx` |
 | Evita disparos concorrentes que estouram o rate limit da edge function. | `src/components/TrailRecommendations.tsx` |
@@ -4419,5 +4422,4 @@ _nenhum item encontrado_
 | * Prazo legal sugerido para tratativa conforme criticidade (NR-1 item 1.5.4). */ | `src/services/nr1RiskService.ts` |
 | * Prazo (em dias) efetivamente aplicado ao plano de tratativa gerado pelo banco. */ | `src/services/nr1RiskService.ts` |
 | * Recorte mínimo exibível em rankings — apenas identidade visual. */ | `src/services/profilesService.ts` |
-| agora falha com `permission denied`. Use `getMyPrivate()` para os próprios | `src/services/profilesService.ts` |
-| … +71 linhas — lista completa em `context.json` | |
+| … +72 linhas — lista completa em `context.json` | |

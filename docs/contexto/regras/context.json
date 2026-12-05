@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "56b0c48b47956950c59e5524a04e1ca352ac6204",
+  "sha": "7295e518c87c252c264ab21d552df853c37928ed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 07:37 UTC",
-  "files_total": 1842,
-  "code_files": 1724,
-  "code_lines": 304130
+  "generated_at": "2026-12-05 07:44 UTC",
+  "files_total": 1844,
+  "code_files": 1726,
+  "code_lines": 304378
  },
  "version": "1.3.2",
- "facts_hash": "e1d1d0d17a2367be",
+ "facts_hash": "92347a8f075c292c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 683,
+   ".tsx": 685,
    ".ts": 664,
    ".sql": 341,
    ".mjs": 27,
@@ -50222,7 +50222,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 118
+    "deps_count": 120
    },
    {
     "path": "",
@@ -50265,7 +50265,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 126
+    "deps_count": 128
    },
    {
     "path": "",
@@ -50507,7 +50507,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 104
+    "deps_count": 105
    },
    {
     "path": "",
@@ -55755,7 +55755,7 @@
   {
    "module": "src/components",
    "files": 485,
-   "lines": 83518,
+   "lines": 83592,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55992,7 +55992,7 @@
   {
    "module": "src/hooks",
    "files": 136,
-   "lines": 15543,
+   "lines": 15578,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -56924,8 +56924,8 @@
   },
   {
    "module": "src/test",
-   "files": 267,
-   "lines": 34867,
+   "files": 269,
+   "lines": 35006,
    "tables": [
     "kudos",
     "profiles"
@@ -64533,7 +64533,7 @@
    },
    {
     "file": "src/components/prediction/PredictionAdminRow.tsx",
-    "msg": "Erro inesperado ao executar a ação."
+    "msg": "Não conseguimos aplicar a ação. Nada mudou."
    },
    {
     "file": "src/components/prediction/SettleMarketDialog.tsx",
@@ -65069,7 +65069,7 @@
    },
    {
     "file": "src/hooks/useKudos.ts",
-    "msg": "Erro ao enviar reconhecimento"
+    "msg": "Não enviamos seu kudos."
    },
    {
     "file": "src/hooks/useLeagues.ts",
@@ -66462,6 +66462,10 @@
    {
     "file": "src/components/NotificationQuietHoursCard.tsx",
     "text": "Campo de hora vazio nao pode virar `:00` no banco: o tipo `time` recusa e o"
+   },
+   {
+    "file": "src/components/PeerRecognition.tsx",
+    "text": "Duplo toque nao pode publicar dois kudos: o flag fecha a janela antes do render."
    },
    {
     "file": "src/components/PushNotificationGlobalToggle.tsx",
@@ -94379,6 +94383,18 @@
     "name": "tempo total de espera com 3 tentativas fica abaixo de 3s"
    },
    {
+    "file": "src/test/kudosDestinatarioEEnvio.test.tsx",
+    "name": "kudos: destinatario antes do envio"
+   },
+   {
+    "file": "src/test/kudosDestinatarioEEnvio.test.tsx",
+    "name": "botao diz o nome do colega, trava durante o envio e o aviso usa o XP da API"
+   },
+   {
+    "file": "src/test/kudosDestinatarioEEnvio.test.tsx",
+    "name": "duplo toque no botao dispara uma unica chamada"
+   },
+   {
     "file": "src/test/kudosRealtime.test.ts",
     "name": "assinatura de kudos compartilhada"
    },
@@ -95485,6 +95501,18 @@
    {
     "file": "src/test/mentorshipService.test.ts",
     "name": "busca somente pedidos direcionados ao usuário e descarta os próprios"
+   },
+   {
+    "file": "src/test/mercadoConfirmaAcao.test.tsx",
+    "name": "mercado de predicao confirma antes de travar e anular"
+   },
+   {
+    "file": "src/test/mercadoConfirmaAcao.test.tsx",
+    "name": "travar mostra nome, apostas e pote e so executa na confirmacao"
+   },
+   {
+    "file": "src/test/mercadoConfirmaAcao.test.tsx",
+    "name": "cancelar o dialogo nao chama a mutation"
    },
    {
     "file": "src/test/missionClaimRpc.test.ts",
@@ -136534,13 +136562,16 @@
   },
   "src/components/PeerRecognition.tsx": {
    "path": "src/components/PeerRecognition.tsx",
-   "lines": 179,
+   "lines": 207,
    "exports": [
     "const PeerRecognitionLazy",
     "const PeerRecognition"
    ],
    "errors": [
     " className="
+   ],
+   "rule_comments": [
+    "Duplo toque nao pode publicar dois kudos: o flag fecha a janela antes do render."
    ]
   },
   "src/components/ProfileAvatarSection.tsx": {
@@ -140892,13 +140923,13 @@
   },
   "src/components/prediction/PredictionAdminRow.tsx": {
    "path": "src/components/prediction/PredictionAdminRow.tsx",
-   "lines": 102,
+   "lines": 148,
    "exports": [
     "interface PredictionAdminRowProps",
     "function PredictionAdminRow"
    ],
    "errors": [
-    "Erro inesperado ao executar a ação."
+    "Não conseguimos aplicar a ação. Nada mudou."
    ],
    "status_values": [
     {
@@ -144996,7 +145027,7 @@
   },
   "src/hooks/useKudos.ts": {
    "path": "src/hooks/useKudos.ts",
-   "lines": 165,
+   "lines": 200,
    "exports": [
     "const kudosKeys",
     "function useKudosBadges",
@@ -145012,7 +145043,7 @@
     "kudos:${userId}"
    ],
    "errors": [
-    "Erro ao enviar reconhecimento"
+    "Não enviamos seu kudos."
    ],
    "hooks": [
     "useKudosBadges",
@@ -165349,6 +165380,16 @@
     "tempo total de espera com 3 tentativas fica abaixo de 3s"
    ]
   },
+  "src/test/kudosDestinatarioEEnvio.test.tsx": {
+   "path": "src/test/kudosDestinatarioEEnvio.test.tsx",
+   "lines": 79,
+   "is_test": true,
+   "tests": [
+    "kudos: destinatario antes do envio",
+    "botao diz o nome do colega, trava durante o envio e o aviso usa o XP da API",
+    "duplo toque no botao dispara uma unica chamada"
+   ]
+  },
   "src/test/kudosRealtime.test.ts": {
    "path": "src/test/kudosRealtime.test.ts",
    "lines": 68,
@@ -165819,6 +165860,20 @@
    ],
    "side_effects": [
     "enqueue("
+   ]
+  },
+  "src/test/mercadoConfirmaAcao.test.tsx": {
+   "path": "src/test/mercadoConfirmaAcao.test.tsx",
+   "lines": 60,
+   "is_test": true,
+   "temporal": [
+    "locks_at: new Date(Date.now() + 60 * 60 * 1000).toISOString(),",
+    "resolves_at: new Date(Date.now() + 120 * 60 * 1000).toISOString(),"
+   ],
+   "tests": [
+    "mercado de predicao confirma antes de travar e anular",
+    "travar mostra nome, apostas e pote e so executa na confirmacao",
+    "cancelar o dialogo nao chama a mutation"
    ]
   },
   "src/test/missionClaimRpc.test.ts": {
@@ -174005,10 +174060,31 @@
   }
  },
  "git": {
-  "sha": "56b0c48b47956950c59e5524a04e1ca352ac6204",
+  "sha": "7295e518c87c252c264ab21d552df853c37928ed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "7295e51",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat: publicar, travar e anular mercado pedem confirmacao com numero de apostas e pote (etapa 119) (#422)",
+    "files": [
+     "src/components/prediction/PredictionAdminRow.tsx",
+     "src/test/mercadoConfirmaAcao.test.tsx"
+    ]
+   },
+   {
+    "sha": "9a6f291",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat: kudos com destinatario no botao, XP real e desfazer (etapa 118) (#421)",
+    "files": [
+     "src/components/PeerRecognition.tsx",
+     "src/hooks/useKudos.ts",
+     "src/test/kudosDestinatarioEEnvio.test.tsx"
+    ]
+   },
    {
     "sha": "56b0c48",
     "date": "2026-12-05",
@@ -175609,31 +175685,6 @@
      "src/pages/Shop.tsx",
      "src/test/dialogRolagem.test.tsx"
     ]
-   },
-   {
-    "sha": "85a848a",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(ui): som e haptico do botao so com resultado real, nao por variante (etapa 74) (#390)",
-    "files": [
-     "src/components/ui/button.tsx",
-     "src/hooks/useFeedback.ts",
-     "src/test/botaoFeedbackNeutro.test.tsx",
-     "src/test/somRespeitaPerfil.test.tsx"
-    ]
-   },
-   {
-    "sha": "258d88a",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(campanhas): progresso com contagem e cancelar na importacao de resultados (etapa 69) (#388)",
-    "files": [
-     "src/components/campaigns/CampaignImportDialog.tsx",
-     "src/lib/campaignImport.ts",
-     "src/lib/utils.ts",
-     "src/services/campaignImportService.ts",
-     "src/test/progressoImportacao.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -175656,6 +175707,10 @@
    [
     "src/pages/Checkins.tsx",
     7
+   ],
+   [
+    "src/components/PeerRecognition.tsx",
+    6
    ],
    [
     "src/components/admin/ENPSDashboard.tsx",
@@ -175711,10 +175766,6 @@
    ],
    [
     "src/components/admin/SurveyCreator.tsx",
-    5
-   ],
-   [
-    "src/components/admin/enps/ENPSSubComponents.tsx",
     5
    ]
   ]

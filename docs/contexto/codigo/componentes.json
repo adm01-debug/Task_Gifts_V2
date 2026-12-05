@@ -2382,7 +2382,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "orfao": false
   },
   {
@@ -4348,7 +4348,7 @@
     "PeerRecognitionLazy"
    ],
    "export_default": null,
-   "linhas": 179,
+   "linhas": 207,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -4558,7 +4558,7 @@
     "PredictionAdminRowProps"
    ],
    "export_default": null,
-   "linhas": 102,
+   "linhas": 148,
    "dominio": "components/prediction",
    "hooks_locais": [
     "useTransitionPredictionMarket"

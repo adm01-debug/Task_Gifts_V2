@@ -2575,6 +2575,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/prediction/PredictionAdminRow.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",

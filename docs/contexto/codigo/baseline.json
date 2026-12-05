@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "56b0c48b47956950c59e5524a04e1ca352ac6204",
+  "commit": "7295e518c87c252c264ab21d552df853c37928ed",
   "branch": "main",
-  "data_commit": "2026-12-05T04:34:40-03:00",
+  "data_commit": "2026-12-05T04:34:48-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "7295e51",
+    "data": "2026-12-05",
+    "assunto": "feat: publicar, travar e anular mercado pedem confirmacao com numero de apostas e pote (etapa 119) (#422)"
+   },
+   {
+    "sha": "9a6f291",
+    "data": "2026-12-05",
+    "assunto": "feat: kudos com destinatario no botao, XP real e desfazer (etapa 118) (#421)"
+   },
    {
     "sha": "56b0c48",
     "data": "2026-12-05",
@@ -121,19 +131,9 @@
     "sha": "d558ca3",
     "data": "2026-12-04",
     "assunto": "fix: um unico Voltar no app (etapa 82) (#398)"
-   },
-   {
-    "sha": "78549aa",
-    "data": "2026-12-04",
-    "assunto": "feat(navegacao): nome de tela vindo de uma fonte unica (etapa 79) (#395)"
-   },
-   {
-    "sha": "5f92b8b",
-    "data": "2026-12-04",
-    "assunto": "fix(ui): PageShell como dono unico do h1, sem titulo duplicado nas telas (etapa 78) (#394)"
    }
   ],
-  "arquivos_mudados_7d": 929,
+  "arquivos_mudados_7d": 932,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -180,11 +180,11 @@
     "mudancas": 34
    },
    {
-    "pasta": "src/components/campaigns",
-    "mudancas": 32
+    "pasta": "src/components/prediction",
+    "mudancas": 33
    },
    {
-    "pasta": "src/components/prediction",
+    "pasta": "src/components/campaigns",
     "mudancas": 32
    },
    {
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "src/pages/Shop.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1831,
-  "arquivos_codigo": 1377,
-  "linhas_codigo": 256936,
+  "arquivos_total": 1833,
+  "arquivos_codigo": 1379,
+  "linhas_codigo": 257184,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 310,
+  "testes": 312,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 485,
-   "linhas": 83518
+   "linhas": 83592
   },
   "src/constants": {
    "arquivos": 1,
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 136,
-   "linhas": 15543
+   "linhas": 15578
   },
   "src/i18n": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 267,
-   "linhas": 34867
+   "arquivos": 269,
+   "linhas": 35006
   },
   "src/tests": {
    "arquivos": 21,
