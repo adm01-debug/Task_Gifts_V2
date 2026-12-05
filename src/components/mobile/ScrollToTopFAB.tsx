@@ -4,6 +4,7 @@ import { ArrowUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useScrollDirection } from "@/hooks/useScrollDirection";
 import { useHapticFeedback } from "@/hooks/useHaptics";
+import { comportamentoDeRolagem } from "@/lib/motionPreference";
 
 interface ScrollToTopFABProps {
   className?: string;
@@ -27,10 +28,11 @@ export const ScrollToTopFAB = memo(function ScrollToTopFAB({
     haptic.buttonPress();
     // Mesmo alvo que o hook observa: sem isso o botao rolaria a janela (parada)
     // e a area interna continuaria onde estava.
+    const behavior = comportamentoDeRolagem();
     if (container) {
-      container.scrollTo({ top: 0, behavior: "smooth" });
+      container.scrollTo({ top: 0, behavior });
     } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior });
     }
   };
 

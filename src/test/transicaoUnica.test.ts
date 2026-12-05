@@ -26,7 +26,9 @@ describe("transicao de pagina unica (etapa 72)", () => {
   it("com movimento reduzido a rota nao desliza nem desfoca", () => {
     const transicao = ler("src/components/navigation/PageTransition.tsx");
     expect(transicao).toMatch(/useReducedMotion/);
-    expect(transicao).toMatch(/initial=\{semMovimento \? false/);
+    // Etapa 132: em movimento reduzido a transicao vira um fade curto, sem
+    // deslocamento (nada de `x` no estado inicial).
+    expect(transicao).toMatch(/initial=\{semMovimento \? \{ opacity: 0 \}/);
     expect(transicao).not.toMatch(/filter:\s*"blur/);
   });
 });

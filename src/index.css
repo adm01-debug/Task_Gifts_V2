@@ -223,6 +223,14 @@
     scroll-behavior: smooth;
   }
 
+  /* A classe .reduce-motion (accessibility.css) cobre o toggle do app; esta
+     media query cobre quem so pediu menos movimento no sistema. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
