@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -44,6 +44,7 @@ import {
 } from "@/hooks/useTrails";
 import type { TrailModule } from "@/services/trailsService";
 import { toast } from "sonner";
+import { useDraftAutosave } from "@/hooks/useDraftAutosave";
 
 export interface TrailModuleEditorProps {
   trailId: string;
@@ -83,6 +84,8 @@ export function TrailModuleEditor({
 }: TrailModuleEditorProps) {
   const [editing, setEditing] = useState<EditingState>({ mode: "closed" });
   const [errors, setErrors] = useState<Record<string, string>>({});
+  // Campos ja deixados pelo usuario: so eles mostram erro em tempo real.
+  const [camposTocados, setCamposTocados] = useState<Set<string>>(new Set());
   const [previewDraft, setPreviewDraft] = useState<ModuleDraft | null>(null);
   const [pendingDelete, setPendingDelete] = useState<TrailModule | null>(null);
 
@@ -97,6 +100,36 @@ export function TrailModuleEditor({
   );
 
   const isSaving = createModule.isPending || updateModule.isPending;
+
+  // Rascunho local só para modulo NOVO: restaurar um rascunho sobre um modulo ja
+  // alterado por outro admin sobrescreveria o conteudo dele (o update e
+  // last-write-wins). Na criacao nao existe conflito possivel.
+  const chaveDoRascunho = `module-draft:v1:${trailId}:new`;
+  const { rascunho, limpar: limparRascunho, descartar: descartarRascunho } = useDraftAutosave(
+    chaveDoRascunho,
+    editing.mode === "closed" ? null : editing.draft,
+    editing.mode === "create",
+  );
+
+  // Revalida so os campos ja tocados: erro em campo ainda nao visitado apareceria
+  // em tudo na primeira troca de foco.
+  const draftAberto = editing.mode === "closed" ? null : editing.draft;
+  useEffect(() => {
+    if (!draftAberto || camposTocados.size === 0) return;
+    const resultado = validateModuleDraft(draftAberto);
+    setErrors((atuais) => {
+      const proximo: Record<string, string> = {};
+      for (const campo of camposTocados) {
+        const mensagem = resultado.errors[campo] ?? atuais[campo];
+        if (mensagem) proximo[campo] = mensagem;
+      }
+      return proximo;
+    });
+  }, [draftAberto, camposTocados]);
+
+  const marcarCampoTocado = useCallback((campo: string) => {
+    setCamposTocados((atual) => (atual.has(campo) ? atual : new Set(atual).add(campo)));
+  }, []);
 
   const applyReorder = useCallback(
     (fromIndex: number, toIndex: number) => {
@@ -153,10 +186,18 @@ export function TrailModuleEditor({
         await updateModule.mutateAsync({ id: editing.moduleId, updates: payload });
         toast.success("Módulo atualizado!");
       }
+      limparRascunho();
       setEditing({ mode: "closed" });
       setErrors({});
-    } catch {
-      // Toast already surfaced by the mutation hooks.
+      setCamposTocados(new Set());
+    } catch (erro) {
+      // Na criacao o hook nao mostra toast: sem isto o botao voltava ao normal
+      // sem explicar que nada foi salvo (RLS negada, rede caiu).
+      if (editing.mode === "create") {
+        toast.error("Não foi possível criar o módulo", {
+          description: erro instanceof Error ? erro.message : "Tente novamente.",
+        });
+      }
     }
   };
 
@@ -199,7 +240,13 @@ export function TrailModuleEditor({
               size="sm"
               onClick={() => {
                 setErrors({});
-                setEditing({ mode: "create", draft: emptyDraft("text") });
+                setCamposTocados(new Set());
+                // Rascunho da sessao anterior volta pronto; a pessoa so continua.
+                setEditing({ mode: "create", draft: rascunho ? { ...emptyDraft("text"), ...rascunho.dados } : emptyDraft("text") });
+                if (rascunho) {
+                  descartarRascunho();
+                  toast.info("Rascunho do módulo restaurado");
+                }
               }}
             >
               <Plus className="h-4 w-4" />
@@ -311,6 +358,7 @@ export function TrailModuleEditor({
           if (!next) {
             setEditing({ mode: "closed" });
             setErrors({});
+            setCamposTocados(new Set());
           }
         }}
       >
@@ -330,6 +378,7 @@ export function TrailModuleEditor({
                 draft={editing.draft}
                 errors={errors}
                 onChange={(draft) => setEditing({ ...editing, draft })}
+                onBlur={marcarCampoTocado}
               />
             )}
           </ScrollArea>
