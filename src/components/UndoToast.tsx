@@ -12,8 +12,6 @@ interface UndoToastOptions {
   /** Texto do aviso depois do desfazer; padrao "Ação desfeita!". */
   undoneMessage?: string;
   onUndo: () => void | Promise<void>;
-  /** Tenta o desfazer de novo direto pelo aviso de erro. */
-  onRetry?: () => void | Promise<void>;
 }
 
 /**
@@ -35,7 +33,6 @@ export function showUndoToast({
   duration = TEMPO_DESFAZER_MS,
   undoneMessage = "Ação desfeita!",
   onUndo,
-  onRetry,
 }: UndoToastOptions) {
   let undone = false;
 
@@ -43,10 +40,12 @@ export function showUndoToast({
     try {
       await onUndo();
       toast.success(undoneMessage);
-    } catch {
-      toast.error("Erro ao desfazer ação", {
+    } catch (erro) {
+      // Quando o servidor explica por que não dá para desfazer (ex.: o duelo já
+      // mudou), essa explicação substitui o aviso genérico.
+      const explicado = erro instanceof Error && erro.message.trim().length > 0;
+      toast.error(explicado ? erro.message : "Erro ao desfazer ação", {
         duration: TEMPO_DESFAZER_MS,
-        action: onRetry ? { label: "Tentar de novo", onClick: () => void onRetry() } : undefined,
       });
     }
   };
