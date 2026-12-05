@@ -43,6 +43,11 @@ vi.mock("@/hooks/useNotifications", () => ({
   useMarkAllAsRead: () => ({ mutate: vi.fn() }),
   useDeleteNotification: () => ({ mutate: remove }),
   useClearAllNotifications: () => ({ mutate: vi.fn() }),
+  useExclusaoAdiadaDeNotificacoes: () => ({
+    agendar: vi.fn(),
+    desfazer: vi.fn(),
+    cancelar: vi.fn(),
+  }),
 }));
 
 import { NotificationCenter } from "@/components/NotificationCenter";

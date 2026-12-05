@@ -36,6 +36,11 @@ vi.mock("@/hooks/useNotifications", () => ({
   useMarkAllAsRead: () => ({ mutate: vi.fn() }),
   useDeleteNotification: () => ({ mutate: vi.fn() }),
   useClearAllNotifications: () => ({ mutate: vi.fn() }),
+  useExclusaoAdiadaDeNotificacoes: () => ({
+    agendar: vi.fn(),
+    desfazer: vi.fn(),
+    cancelar: vi.fn(),
+  }),
 }));
 
 beforeEach(() => {
