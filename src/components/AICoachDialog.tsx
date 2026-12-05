@@ -463,7 +463,7 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
             onChange={(e) => setInput(e.target.value)}
             placeholder="Digite sua pergunta..."
             disabled={isLoading}
-            className="flex-1 bg-muted rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary/50 transition-shadow disabled:opacity-50"
+            className="flex-1 bg-muted rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary/50 transition-shadow disabled:cursor-not-allowed disabled:text-muted-foreground"
           />
           <Button
             type="submit"
