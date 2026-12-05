@@ -168,9 +168,12 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
             variant="ghost" size="sm"
             onClick={() => setShowFilters(!showFilters)}
             className={cn("mr-2 gap-1.5 h-8", hasActiveFilters && "text-primary")}
+            aria-label="Filtros"
+            aria-expanded={showFilters}
+            aria-controls={showFilters ? "busca-filtros" : undefined}
           >
-            <Filter className="w-4 h-4" />
-            <span className="hidden sm:inline text-xs">Filtros</span>
+            <Filter className="w-4 h-4" aria-hidden="true" />
+            <span className="hidden sm:inline text-xs" aria-hidden="true">Filtros</span>
             {hasActiveFilters && (
               <Badge variant="secondary" className="h-4 w-4 p-0 flex items-center justify-center text-caption">
                 {(categoryFilter !== "all" ? 1 : 0) + (difficultyFilter !== "all" ? 1 : 0) + (selectedDepartments.length > 0 ? 1 : 0)}
