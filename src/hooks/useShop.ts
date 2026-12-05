@@ -27,7 +27,9 @@ export function useShopRewards() {
   return useQuery({
     queryKey: shopKeys.rewards(),
     queryFn: () => shopService.getRewards(),
-    staleTime: 60000,
+    // Etapa 167: estoque muda quando outra pessoa (ou outra aba) resgata.
+    staleTime: 30_000,
+    refetchOnWindowFocus: true,
   });
 }
 
@@ -118,9 +120,18 @@ export function usePurchaseReward(opcoes: { onVerResgates?: () => void } = {}) {
       queryClient.invalidateQueries({ queryKey: shopKeys.rewards() });
       queryClient.invalidateQueries({ queryKey: ["profiles"] });
       const motivo = error.message || "Erro ao resgatar recompensa";
-      toast.error(`Resgate não concluído — suas moedas foram devolvidas. ${motivo}`, {
-        description: /estoque|esgotad/i.test(motivo) ? "O item aparece como esgotado na loja." : undefined,
-      });
+      // Etapa 167: o RPC so diz "coins insuficientes". Se o saldo baixou em outra
+      // aba, o numero em tela esta velho; o fetch do perfil ja foi refeito acima.
+      toast.error(
+        /insuficiente/i.test(motivo)
+          ? "Saldo insuficiente — seu saldo foi atualizado. Confira o valor na tela."
+          : `Resgate não concluído — suas moedas foram devolvidas. ${motivo}`,
+        {
+          description: /estoque|esgotad/i.test(motivo)
+            ? "O item aparece como esgotado na loja."
+            : undefined,
+        },
+      );
     },
   });
 }
