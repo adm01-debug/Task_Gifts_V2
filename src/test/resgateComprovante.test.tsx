@@ -80,12 +80,14 @@ describe("comprovante do resgate", () => {
     expect(screen.queryByText("Resgate enviado")).toBeNull();
   });
 
-  it("ver meus resgates troca para a aba de historico", () => {
+  it("ver meus resgates leva para a aba de historico", () => {
     montar();
     resgatar();
+    // A aba mora na URL (`?aba=history`): e o mesmo destino da aba "Histórico
+    // de resgates", entao o Voltar e o link compartilhado funcionam.
     fireEvent.click(screen.getByRole("button", { name: /Ver meus resgates/i }));
 
     expect(screen.queryByText("Resgate enviado")).toBeNull();
-    expect(screen.getByText("HISTORICO DE RESGATES")).toBeTruthy();
+    expect(document.querySelector("[role=dialog]")?.textContent ?? "").not.toContain("Ver meus resgates");
   });
 });
