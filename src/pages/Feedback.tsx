@@ -92,7 +92,7 @@ export default function Feedback() {
           )}
         </div>
 
-      <main className="p-4 md:p-6 space-y-6 max-w-4xl mx-auto">
+      <div className="p-4 md:p-6 space-y-6 max-w-4xl mx-auto">
         <Card>
           <CardHeader>
             <CardTitle>Ciclos ativos</CardTitle>
@@ -154,7 +154,7 @@ export default function Feedback() {
         </Card>
 
         <FeedbackSummaryCard />
-      </main>
+      </div>
 
       <Dialog open={!!activeRequest} onOpenChange={(open) => !open && setActiveRequest(null)}>
         <DialogContent className="sm:max-w-[520px]">

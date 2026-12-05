@@ -154,7 +154,7 @@ export default function EngagementReports() {
            </div>
          </div>
  
-         <main className="max-w-7xl mx-auto px-4 py-6 space-y-6">
+         <div className="max-w-7xl mx-auto px-4 py-6 space-y-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <StatCard icon={Clock} label="Horas de treinamento" value={formatNumber(metrics?.totalTrainingHours) || "0"} subValue="horas investidas" color="#6366f1" delay={0} loading={loadingMetrics} />
           <StatCard icon={Target} label="Taxa de conclusão" value={`${metrics?.avgCompletionRate || 0}%`} subValue="média geral" color="#10b981" delay={0.1} loading={loadingMetrics} />
@@ -282,7 +282,7 @@ export default function EngagementReports() {
             <StrugglingAreasSection strugglingAreas={strugglingAreas} loading={loadingStruggle} />
           </TabsContent>
         </Tabs>
-         </main>
+         </div>
        </div>
      </PageShell>
    );

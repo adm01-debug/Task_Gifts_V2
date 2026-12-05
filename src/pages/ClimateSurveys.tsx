@@ -130,7 +130,7 @@ export default function ClimateSurveys() {
   const canManage = isAdmin || isManager;
 
   const content = (
-    <main className="mx-auto max-w-4xl space-y-6 p-4 pb-24 md:p-6">
+    <div className="mx-auto max-w-4xl space-y-6 p-4 pb-24 md:p-6">
       {!isMobile && canManage && (
         <div className="flex justify-end">
           <Button variant="outline" size="sm" asChild>
@@ -180,7 +180,7 @@ export default function ClimateSurveys() {
           ))}
         </div>
       )}
-    </main>
+    </div>
   );
 
   return (

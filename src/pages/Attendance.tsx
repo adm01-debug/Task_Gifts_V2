@@ -72,7 +72,7 @@ const Attendance = () => {
    const avisoOfflineId = useId();
  
    const pageContent = (
-     <main className="container mx-auto px-4 py-6 space-y-6 max-w-7xl pb-24">
+     <div className="container mx-auto px-4 py-6 space-y-6 max-w-7xl pb-24">
        {!isMobile && (
          <p className="text-muted-foreground mb-4">{format(new Date(), "EEEE, d 'de' MMMM", { locale: ptBR })}</p>
        )}
@@ -198,7 +198,7 @@ const Attendance = () => {
             </Table>
           </CardContent>
         </Card>
-       </main>
+       </div>
    );
  
    return (
