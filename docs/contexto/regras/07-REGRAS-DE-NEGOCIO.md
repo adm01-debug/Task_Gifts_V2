@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ad1b27fd44` · branch `main` · 2026-12-05 04:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `210811968d` · branch `main` · 2026-12-05 04:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3761,7 +3761,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2790 testes em 286 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2794 testes em 286 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3869,6 +3869,7 @@ _nenhum item encontrado_
 | `src/tests/unit/profiles.test.ts` | 10 | profilesService · getById · should return profile data on success · addXp … |
 | `supabase/functions/_shared/contracts/registry.contract.spec.ts` | 10 | registro de contratos cobre TODAS as edge functions · cada pasta de supabase/functions tem contrato e fixtures (nenhum endpoint sem validação) · cada contrato é coerente (nome = chave, métodos, auth, schema) · funções com corpo obrigatório têm casos de campo ausente, tipo errado e valor vazio … |
 | `src/test/auctionDelivery.simulation.test.ts` | 9 | resolveAuctionDelivery — casos determinísticos · não entrega nada quando ninguém deu lance · leilão simbólico não mexe em estoque · estoque ilimitado sempre reserva … |
+| `src/test/cabecalhoMobile.test.ts` | 9 | cabecalho no celular · o header do PageShell so e sticky no desktop · a barra do app e o cabecalho do fluxo mobile ficam fixos, sem depender um do outro · toda pagina que usa MobilePageLayout esconde o header do PageShell … |
 | `src/test/errorState.test.tsx` | 9 | estado de erro unico · mostra titulo, causa e as duas saidas · sem acesso nunca se disfarca de pagina inexistente · tela quebrada e anunciada como alerta, o resto como status … |
 | `src/test/goalBetExposure.test.ts` | 9 | computeGoalBetExposure · sem aportes não há exposição · ignora mercados já apurados ou anulados · classifica exposição segura … |
 | `src/test/goalBetHistory.test.ts` | 9 | computeGoalBetHistory · retorna vazio sem dados · ignora mercados ainda abertos ou travados · computa acerto, lucro e ROI … |
@@ -3938,7 +3939,6 @@ _nenhum item encontrado_
 | `src/test/bossHistoryExport.simulation.test.ts` | 5 | buildBossHistoryCsv — simulação massiva · mantém invariantes em 600 cenários · ignora rascunhos e batalhas em andamento · escapa aspas duplicando-as … |
 | `src/test/bossHistoryTrend.simulation.test.ts` | 5 | buildBossHistoryTrend — simulação massiva · mantém invariantes em 700 cenários · preenche meses vazios entre extremos · calcula delta em pontos percentuais entre meses ativos … |
 | `src/test/breadcrumbManifesto.test.tsx` | 5 | breadcrumb a partir do manifesto de rotas · mostra a hierarquia de uma rota profunda do admin · rota /clima/admin exibe Clima e a gestao do clima · detalhe dinamico usa rotulo generico antes e o titulo real depois … |
-| `src/test/cabecalhoMobile.test.ts` | 5 | cabecalho no celular · o header do PageShell so e sticky no desktop · a barra do app e o cabecalho do fluxo mobile ficam fixos, sem depender um do outro · toda pagina que usa MobilePageLayout esconde o header do PageShell … |
 | `src/test/cargaUnica.test.ts` | 5 | carga unica do primeiro acesso (etapa 59) · auth e RBAC usam o mesmo esqueleto, sem Loader2 proprio · o Suspense de rota cai no esqueleto, nao no splash de tela cheia · as paginas com spinner proprio passam pelo esqueleto … |
 | `src/test/contrasteTokens.test.ts` | 5 | contraste dos tokens de cor · :root: branco sobre primary, primary sobre background/muted e branco sobre success passam 4,5:1 · hover bg-primary/90 continua legivel no claro · primary-vivid existe nos dois temas e o gradiente de marca usa ele … |
 | `src/test/copiarLinkTela.test.tsx` | 5 | copiar link da tela · copia a URL atual, com a query, e confirma com toast · no celular abre a share sheet em vez de copiar · cancelar a share sheet nao tenta copiar nem avisa … |

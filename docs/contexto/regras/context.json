@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ad1b27fd4408908e47c4fcf51a9d15ca5b21310e",
+  "sha": "210811968d1b850b98371376afdbbe469f58c053",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 04:32 UTC",
+  "generated_at": "2026-12-05 04:52 UTC",
   "files_total": 1832,
   "code_files": 1714,
-  "code_lines": 303130
+  "code_lines": 303183
  },
  "version": "1.3.2",
- "facts_hash": "3767d856d2653ed9",
+ "facts_hash": "51b851a13023601b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -55747,7 +55747,7 @@
   {
    "module": "src/components",
    "files": 485,
-   "lines": 83408,
+   "lines": 83442,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56915,7 +56915,7 @@
   {
    "module": "src/test",
    "files": 259,
-   "lines": 34267,
+   "lines": 34286,
    "tables": [
     "kudos",
     "profiles"
@@ -91123,6 +91123,22 @@
    {
     "file": "src/test/cabecalhoMobile.test.ts",
     "name": "a copy decorativa nao volta ao header"
+   },
+   {
+    "file": "src/test/cabecalhoMobile.test.ts",
+    "name": "cabecalho denso no desktop (etapa 106)"
+   },
+   {
+    "file": "src/test/cabecalhoMobile.test.ts",
+    "name": "encolhe ao rolar e volta ao topo com o titulo completo"
+   },
+   {
+    "file": "src/test/cabecalhoMobile.test.ts",
+    "name": "aceita a densidade compacta para telas de admin"
+   },
+   {
+    "file": "src/test/cabecalhoMobile.test.ts",
+    "name": "links de ancora param abaixo do cabecalho fixo"
    },
    {
     "file": "src/test/campaignImport.simulation.test.ts",
@@ -140415,7 +140431,7 @@
   },
   "src/components/navigation/PageShell.tsx": {
    "path": "src/components/navigation/PageShell.tsx",
-   "lines": 179,
+   "lines": 213,
    "exports": [
     "const PageShell"
    ],
@@ -163619,14 +163635,18 @@
   },
   "src/test/cabecalhoMobile.test.ts": {
    "path": "src/test/cabecalhoMobile.test.ts",
-   "lines": 42,
+   "lines": 61,
    "is_test": true,
    "tests": [
     "cabecalho no celular",
     "o header do PageShell so e sticky no desktop",
     "a barra do app e o cabecalho do fluxo mobile ficam fixos, sem depender um do outro",
     "toda pagina que usa MobilePageLayout esconde o header do PageShell",
-    "a copy decorativa nao volta ao header"
+    "a copy decorativa nao volta ao header",
+    "cabecalho denso no desktop (etapa 106)",
+    "encolhe ao rolar e volta ao topo com o titulo completo",
+    "aceita a densidade compacta para telas de admin",
+    "links de ancora param abaixo do cabecalho fixo"
    ]
   },
   "src/test/campaignImport.simulation.test.ts": {
@@ -173627,10 +173647,21 @@
   }
  },
  "git": {
-  "sha": "ad1b27fd4408908e47c4fcf51a9d15ca5b21310e",
+  "sha": "210811968d1b850b98371376afdbbe469f58c053",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "2108119",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat: cabecalho denso que encolhe ao rolar no desktop (etapa 106) (#412)",
+    "files": [
+     "src/components/navigation/PageShell.tsx",
+     "src/index.css",
+     "src/test/cabecalhoMobile.test.ts"
+    ]
+   },
    {
     "sha": "ad1b27f",
     "date": "2026-12-05",
@@ -175271,18 +175302,6 @@
      "src/pages/Shop.tsx",
      "src/test/resgateSaldoImediato.test.tsx"
     ]
-   },
-   {
-    "sha": "0c5b0a5",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat: botao com aria-busy, largura estavel e sem clique duplo (etapa 64) (#380)",
-    "files": [
-     "src/components/shop/RewardCard.tsx",
-     "src/components/ui/button.tsx",
-     "src/pages/Attendance.tsx",
-     "src/test/botaoCarregando.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -175331,6 +175350,14 @@
     6
    ],
    [
+    "src/components/navigation/PageShell.tsx",
+    5
+   ],
+   [
+    "src/index.css",
+    5
+   ],
+   [
     "src/components/AutoChallengesWidget.tsx",
     5
    ],
@@ -175356,14 +175383,6 @@
    ],
    [
     "src/components/admin/SurveyCreator.tsx",
-    5
-   ],
-   [
-    "src/components/admin/enps/ENPSSubComponents.tsx",
-    5
-   ],
-   [
-    "src/components/admin/pdi/PlanDetailView.tsx",
     5
    ]
   ]

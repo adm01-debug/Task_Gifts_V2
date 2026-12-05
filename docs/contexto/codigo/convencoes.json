@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: cabecalho denso que encolhe ao rolar no desktop (etapa 106) (#412)",
    "feat: alto contraste por tokens sem filter no body (etapa 105) (#411)",
    "feat: estado desabilitado explicado com motivo acessível (etapa 104) (#410)",
    "feat: texto de aviso legível e fim da opacidade em texto (etapas 101 e 103) (#409)",
-   "feat: etapas 95 a 98 do plano de UX (rotulos, foco, acoes rapidas e titulo mobile) (#408)",
-   "fix: laranja do tema claro com contraste 4,5:1 (etapa 94) (#407)"
+   "feat: etapas 95 a 98 do plano de UX (rotulos, foco, acoes rapidas e titulo mobile) (#408)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

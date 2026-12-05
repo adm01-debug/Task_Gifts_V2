@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ad1b27fd4408908e47c4fcf51a9d15ca5b21310e",
+  "commit": "210811968d1b850b98371376afdbbe469f58c053",
   "branch": "main",
-  "data_commit": "2026-12-05T01:30:08-03:00",
+  "data_commit": "2026-12-05T01:51:43-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "2108119",
+    "data": "2026-12-05",
+    "assunto": "feat: cabecalho denso que encolhe ao rolar no desktop (etapa 106) (#412)"
+   },
    {
     "sha": "ad1b27f",
     "data": "2026-12-05",
@@ -126,11 +131,6 @@
     "sha": "d851448",
     "data": "2026-12-04",
     "assunto": "fix: tela nova sempre abre no topo (rolagem da visita anterior descartada) (#387)"
-   },
-   {
-    "sha": "d98b11c",
-    "data": "2026-12-04",
-    "assunto": "feat(metas): desfazer exclusao de template de meta (etapa 71) (#386)"
    }
   ],
   "arquivos_mudados_7d": 917,
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 51
+    "mudancas": 52
    },
    {
     "pasta": "src/components/manager",
@@ -218,11 +218,11 @@
     "mudancas": 17
    },
    {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 15
+    "arquivo": "src/components/navigation/PageShell.tsx",
+    "mudancas": 16
    },
    {
-    "arquivo": "src/components/navigation/PageShell.tsx",
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
     "mudancas": 15
    },
    {
@@ -238,11 +238,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/estado/05-edge-functions.md",
+    "arquivo": "src/components/MobileDrawer.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/MobileDrawer.tsx",
+    "arquivo": "src/index.css",
     "mudancas": 11
    },
    {
@@ -262,6 +262,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "docs/estado/05-edge-functions.md",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/components/lms/ModuleViewer.tsx",
     "mudancas": 10
    },
@@ -271,10 +275,6 @@
    },
    {
     "arquivo": "src/components/shop/RewardCard.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/index.css",
     "mudancas": 10
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1821,
   "arquivos_codigo": 1367,
-  "linhas_codigo": 255936,
+  "linhas_codigo": 255989,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 485,
-   "linhas": 83408
+   "linhas": 83442
   },
   "src/constants": {
    "arquivos": 1,
@@ -440,7 +440,7 @@
   },
   "src/test": {
    "arquivos": 259,
-   "linhas": 34267
+   "linhas": 34286
   },
   "src/tests": {
    "arquivos": 21,

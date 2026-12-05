@@ -551,9 +551,9 @@
   {
    "arquivo": "src/test/cabecalhoMobile.test.ts",
    "tipo": "unit",
-   "linhas": 42,
+   "linhas": 61,
    "testa": [],
-   "casos": 6
+   "casos": 9
   },
   {
    "arquivo": "src/test/campaignImport.simulation.test.ts",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ad1b27fd4408908e47c4fcf51a9d15ca5b21310e` (2026-12-05T01:30:08-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `210811968d1b850b98371376afdbbe469f58c053` (2026-12-05T01:51:43-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1821 |
 | arquivos_codigo | 1367 |
-| linhas_codigo | 255936 |
+| linhas_codigo | 255989 |
 | rotas | 89 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -297,7 +297,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12537 nós · 33374 arestas · 908 comunidades · grafo do commit `ad1b27fd`
+- 12537 nós · 33374 arestas · 908 comunidades · grafo do commit `21081196`
 - comunidades maiores: react (281), lucide-react (256), badge.tsx (193), skeleton.tsx (148), vitest (147), cn (137), App.tsx (121), Mentoria.tsx (121), AdminPanel.tsx (102), useAuth (97), button.tsx (93), client.ts (93)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), q() (scripts/supabase_snapshot/snapshot.py), useIsMobile() (src/hooks/use-mobile.tsx), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -308,13 +308,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/Shop.tsx (21)
 - docs/agentes/banco.md (20)
 - src/pages/Profile.tsx (17)
+- src/components/navigation/PageShell.tsx (16)
 - src/components/mobile/MobileBottomNav.tsx (15)
-- src/components/navigation/PageShell.tsx (15)
 - docs/agentes/mapa-repo.md (14)
 - src/pages/TrailDetail.tsx (13)
 - scripts/db-audit/README.md (12)
-- docs/estado/05-edge-functions.md (11)
 - src/components/MobileDrawer.tsx (11)
+- src/index.css (11)
 - src/pages/Auth.tsx (11)
 - src/pages/Checkins.tsx (11)
 - src/pages/QuestBuilder.tsx (11)
@@ -389,6 +389,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-05 `2108119` feat: cabecalho denso que encolhe ao rolar no desktop (etapa 106) (#412)
 - 2026-12-05 `ad1b27f` feat: alto contraste por tokens sem filter no body (etapa 105) (#411)
 - 2026-12-05 `a05e9a3` feat: estado desabilitado explicado com motivo acessível (etapa 104) (#410)
 - 2026-12-05 `5adbd0b` feat: texto de aviso legível e fim da opacidade em texto (etapas 101 e 103) (#409)
@@ -403,7 +404,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `efe5b77` feat: carregamento de botao e de pagina padronizados (etapa 84) (#401)
 - 2026-12-04 `602d415` feat: um unico vazio no app (etapa 83) (#400)
 - 2026-12-04 `f3cc3fa` feat(ui): IconButton com nome acessível obrigatório e guarda no CI (etapa 81) (#397)
-- 2026-12-04 `d558ca3` fix: um unico Voltar no app (etapa 82) (#398)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

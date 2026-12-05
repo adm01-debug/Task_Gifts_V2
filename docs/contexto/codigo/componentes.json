@@ -4098,7 +4098,7 @@
     "PageShell"
    ],
    "export_default": null,
-   "linhas": 179,
+   "linhas": 213,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
