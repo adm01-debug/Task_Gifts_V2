@@ -38,6 +38,8 @@ import {
   Gauge,
   Megaphone,
   ShoppingBag,
+  User,
+  Settings,
   type LucideIcon,
 } from "lucide-react";
 import { rotuloDoMenu, routeManifest } from "@/lib/routes";
@@ -170,6 +172,29 @@ export const navCategories = [
   },
 ];
 
+
+/**
+ * Itens do menu "Mais" do celular (etapa 148). Mesmo papel de `navCategories`:
+ * a visibilidade vem do `minRole` do manifesto, nunca de lista propria.
+ */
+export const itensDoMenuMais: ItemMenu[] = [
+  { icon: Gamepad2, label: rotuloDoMenu("/quiz"), path: "/quiz", color: "text-warning" },
+  { icon: BarChart3, label: rotuloDoMenu("/estatisticas"), path: "/estatisticas", color: "text-blue-500" },
+  { icon: MessageSquare, label: rotuloDoMenu("/feed"), path: "/feed", color: "text-success" },
+  { icon: BookOpen, label: rotuloDoMenu("/trails"), path: "/trails", color: "text-primary" },
+  { icon: Swords, label: rotuloDoMenu("/duelos"), path: "/duelos", color: "text-destructive" },
+  { icon: Clock, label: rotuloDoMenu("/ponto"), path: "/ponto", color: "text-sky-500" },
+  { icon: User, label: rotuloDoMenu("/profile"), path: "/profile", color: "text-slate-500" },
+  { icon: Sparkles, label: rotuloDoMenu("/conquistas"), path: "/conquistas", color: "text-warning-strong" },
+  { icon: Megaphone, label: rotuloDoMenu("/announcements"), path: "/announcements", color: "text-pink-500" },
+  { icon: Settings, label: rotuloDoMenu("/admin"), path: "/admin", color: "text-slate-500" },
+  { icon: HelpCircle, label: rotuloDoMenu("/surveys"), path: "/surveys", color: "text-cyan-500" },
+];
+
+/** Itens do "Mais" que o papel de quem esta logado pode abrir. */
+export function itensDoMenuMaisPara(papeis: PapeisDoUsuario): ItemMenu[] {
+  return filtrarPorPapel([{ items: itensDoMenuMais }], papeis)[0]?.items ?? [];
+}
 
 /** Categorias do menu lateral ja filtradas pelo papel de quem esta logado. */
 export function categoriasDoMenu(papeis: PapeisDoUsuario): CategoriaMenu[] {

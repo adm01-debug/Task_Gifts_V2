@@ -34,7 +34,7 @@ describe("MobileBottomNav - trocar de aba nao empilha historico", () => {
           <Route path="/" element={<Tela nome="dashboard" />} />
           <Route path="/goals" element={<Tela nome="metas" />} />
           <Route path="/leagues" element={<Tela nome="ligas" />} />
-          <Route path="/trails" element={<Tela nome="trilhas" />} />
+          <Route path="/loja" element={<Tela nome="loja" />} />
         </Routes>
       </MemoryRouter>,
     );
@@ -42,15 +42,15 @@ describe("MobileBottomNav - trocar de aba nao empilha historico", () => {
     const esperado: Record<string, string> = {
       Metas: "metas:/goals",
       Ligas: "ligas:/leagues",
-      Trilhas: "trilhas:/trails",
+      Loja: "loja:/loja",
     };
-    for (const aba of ["Metas", "Ligas", "Trilhas", "Metas"]) {
+    for (const aba of ["Metas", "Ligas", "Loja", "Metas"]) {
       // Aba e <a href> (etapa 146): o clique passa pelo Link e a troca de rota
       // no jsdom e assincrona.
       await act(async () => {
         screen.getByRole("link", { name: aba }).click();
       });
-      if (aba === "Trilhas") continue;
+      if (aba === "Loja") continue;
       await waitFor(() => expect(screen.getByTestId("rota").textContent).toBe(esperado[aba]));
     }
     expect(screen.getByTestId("rota")).toHaveTextContent("metas:/goals");

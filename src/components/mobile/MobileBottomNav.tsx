@@ -1,6 +1,6 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { Home, Target, Trophy, User, BookOpen, MoreHorizontal, Gamepad2, BarChart3, MessageSquare, Sparkles, Settings, Bell, HelpCircle, X } from "lucide-react";
+import { Home, MoreHorizontal, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { prefetchRoute } from "@/lib/routeChunks";
@@ -10,9 +10,9 @@ import { cliqueDeNovaAba } from "@/components/sidebar/sidebarNavigation";
 import { prepararCliqueEmItemDeMenu } from "@/components/sidebar/sidebarNavigation";
 import { useOverlayHistory } from "@/hooks/useOverlayHistory";
 import { useRBAC } from "@/hooks/useRBAC";
-import { filtrarPorPapel } from "@/components/sidebar/menus";
+import { itensDoMenuMaisPara } from "@/components/sidebar/menus";
 import { itemAtivo } from "@/lib/navegacaoAtiva";
-import { rotasDaBarraInferior, rotuloDoMenu } from "@/lib/routes";
+import { rotasDaBarraInferior } from "@/lib/routes";
 
 /**
  * Abas e itens do menu "Mais" sao links (etapa 146): Ctrl/Cmd, botao do meio e
@@ -35,17 +35,6 @@ export const mainNavItems: NavItem[] = rotasDaBarraInferior().map((rota) => ({
   label: rota.label,
   path: rota.path,
 }));
-
-const moreNavItems: NavItem[] = [
-   { icon: Gamepad2, label: rotuloDoMenu("/quiz"), path: "/quiz", color: "text-warning" },
-   { icon: BarChart3, label: rotuloDoMenu("/estatisticas"), path: "/estatisticas", color: "text-blue-500" },
-   { icon: MessageSquare, label: rotuloDoMenu("/feed"), path: "/feed", color: "text-success" },
-   { icon: User, label: rotuloDoMenu("/profile"), path: "/profile", color: "text-slate-500" },
-   { icon: Sparkles, label: rotuloDoMenu("/conquistas"), path: "/conquistas", color: "text-warning-strong" },
-  { icon: Bell, label: rotuloDoMenu("/announcements"), path: "/announcements", color: "text-pink-500" },
-   { icon: Settings, label: rotuloDoMenu("/admin"), path: "/admin", color: "text-slate-500" },
-   { icon: HelpCircle, label: rotuloDoMenu("/surveys"), path: "/surveys", color: "text-cyan-500" },
-];
 
 interface MobileBottomNavProps {
   className?: string;
@@ -105,7 +94,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
   // "Painel admin" no menu do colaborador levava direto ao Acesso Negado: o
   // menu "Mais" passa pelo mesmo filtro de papel das rotas.
   const maisItensVisiveis = useMemo(
-    () => filtrarPorPapel([{ items: moreNavItems }], { isAdmin, isManager })[0]?.items ?? [],
+    () => itensDoMenuMaisPara({ isAdmin, isManager }),
     [isAdmin, isManager],
   );
 
