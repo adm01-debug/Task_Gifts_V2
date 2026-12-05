@@ -56,7 +56,8 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
-      if (e.key === "k" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); setOpen((o) => !o); }
+      // Ctrl/Cmd+K tem um unico dono (CommandPalette, global). Antes os dois
+      // dialogs abriam juntos na Home.
       if (!open) return;
       if (e.key === "f" && !e.metaKey && !e.ctrlKey && !e.altKey && document.activeElement?.tagName !== "INPUT") { e.preventDefault(); setShowFilters(prev => !prev); }
       if (e.key === "Escape" && hasActiveFilters) { e.preventDefault(); e.stopPropagation(); clearFilters(); }
@@ -78,10 +79,19 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
     }
   }, [navigate]);
 
+  const quickActions = useMemo(() => [
+    { id: "dashboard", label: rotuloDoMenu("/"), icon: "🏠", route: "/" },
+    { id: "trails", label: rotuloDoMenu("/trails"), icon: "📚", route: "/trails" },
+    { id: "quiz", label: rotuloDoMenu("/quiz"), icon: "🎯", route: "/quiz" },
+    { id: "shop", label: rotuloDoMenu("/loja"), icon: "🛍️", route: "/loja" },
+    { id: "achievements", label: rotuloDoMenu("/conquistas"), icon: "🏆", route: "/conquistas" },
+    { id: "profile", label: rotuloDoMenu("/profile"), icon: "👤", route: "/profile" },
+  ], []);
+
   const handleRecentSelect = useCallback((recent: RecentSearch) => {
     setRecentSearches(saveRecentSearch({ id: recent.id, type: recent.type, label: recent.label, icon: recent.icon }));
     setOpen(false);
-    const actionRoutes: Record<string, string> = { dashboard: "/", trails: "/trails", quiz: "/quiz", shop: "/loja", achievements: "/conquistas", profile: "/profile" };
+    const actionRoutes = Object.fromEntries(quickActions.map((a) => [a.id, a.route]));
     switch (recent.type) {
       case "trail": navigate(`/trails/${recent.id}`); break;
       case "quest": navigate(`/manager?quest=${encodeURIComponent(recent.id)}`); break;
@@ -120,14 +130,6 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
   const questSearchResults = useFuseSearch(preFilteredQuests, ['title', 'description'], debouncedSearchQuery, { ...SEARCH_PRESETS.content, limit: 8 });
   const userSearchResults = useFuseSearch(profiles || [], ['display_name', 'email'], debouncedSearchQuery, { ...SEARCH_PRESETS.loose, limit: 8 });
 
-  const quickActions = [
-    { id: "dashboard", label: rotuloDoMenu("/"), icon: "🏠", route: "/" },
-    { id: "trails", label: rotuloDoMenu("/trails"), icon: "📚", route: "/trails" },
-    { id: "quiz", label: rotuloDoMenu("/quiz"), icon: "🎯", route: "/quiz" },
-    { id: "shop", label: rotuloDoMenu("/loja"), icon: "🛍️", route: "/loja" },
-    { id: "achievements", label: rotuloDoMenu("/conquistas"), icon: "🏆", route: "/conquistas" },
-    { id: "profile", label: rotuloDoMenu("/profile"), icon: "👤", route: "/profile" },
-  ];
 
   const handleQuickAction = (action: typeof quickActions[0]) => {
     setRecentSearches(saveRecentSearch({ id: action.id, type: "action", label: action.label, icon: action.icon }));
@@ -138,13 +140,18 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
   return (
     <>
       {trigger ? (
-        <div onClick={() => setOpen(true)}>{trigger}</div>
+        // O invólucro não pode ser focável nem um segundo botão: o gatilho
+        // recebido já é um <button> e o leitor de tela anunciava dois "Buscar".
+        <div onClick={() => setOpen(true)} className="contents">
+          {trigger}
+        </div>
       ) : (
         <motion.button
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
           onClick={() => setOpen(true)}
-          className="hidden sm:flex items-center gap-2 px-3 py-2 rounded-xl bg-muted/50 border border-border hover:bg-muted transition-colors min-w-[200px]"
+          aria-label="Abrir busca"
+          className="flex items-center gap-2 px-3 py-2 rounded-xl bg-muted/50 border border-border hover:bg-muted transition-colors min-w-[200px]"
         >
           <Search className="w-4 h-4 text-muted-foreground" />
           <span className="text-sm text-muted-foreground flex-1 text-left">Buscar...</span>
