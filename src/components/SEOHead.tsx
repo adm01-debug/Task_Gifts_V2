@@ -6,6 +6,7 @@
 import { useEffect, memo } from 'react';
 import { useLocation } from 'react-router-dom';
 import { tituloDaRota } from '@/lib/routes';
+import { atualizarAnuncioDeRota } from '@/lib/anuncioDeRota';
 
 interface SEOHeadProps {
   title?: string;
@@ -70,6 +71,11 @@ export const SEOHead = memo(function SEOHead({
   const fullTitle = tituloDaRota(location.pathname, title);
   
   const currentUrl = canonical || `${BASE_URL}${location.pathname}`;
+
+  // Paginas fora do PageShell (44 delas) anunciam o titulo por aqui.
+  useEffect(() => {
+    atualizarAnuncioDeRota(title);
+  }, [title]);
 
   useEffect(() => {
     // Helper to update or create meta tag
