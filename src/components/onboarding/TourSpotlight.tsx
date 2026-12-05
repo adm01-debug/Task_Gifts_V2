@@ -24,7 +24,7 @@ interface TooltipPosition {
  * TourSpotlight - Renders the spotlight overlay and tooltip for guided tours
  */
 export const TourSpotlight = memo(function TourSpotlight() {
-  const { activeTour, currentStep, isActive, nextStep, prevStep, skipTour, endTour } = useOnboardingTour();
+  const { activeTour, currentStep, isActive, nextStep, prevStep, skipTour, endTour, adiarTour } = useOnboardingTour();
   const [spotlightPos, setSpotlightPos] = useState<SpotlightPosition | null>(null);
   const [tooltipPos, setTooltipPos] = useState<TooltipPosition | null>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -302,15 +302,23 @@ export const TourSpotlight = memo(function TourSpotlight() {
 
               {/* Actions */}
               <div className="flex items-center justify-between">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={skipTour}
-                  className="text-muted-foreground"
-                >
-                  <SkipForward className="h-4 w-4 mr-1" />
-                  Pular tour
-                </Button>
+                <div className="flex items-center gap-1">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={skipTour}
+                    className="text-muted-foreground"
+                  >
+                    <SkipForward className="h-4 w-4 mr-1" />
+                    Pular tour
+                  </Button>
+                  {/* Etapa 177: adiar sem perder o tour para sempre. */}
+                  {isFirstStep && (
+                    <Button variant="ghost" size="sm" onClick={adiarTour} className="text-muted-foreground">
+                      Agora não
+                    </Button>
+                  )}
+                </div>
 
                 <div className="flex gap-2">
                   {!isFirstStep && (
