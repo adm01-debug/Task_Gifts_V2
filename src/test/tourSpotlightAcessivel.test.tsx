@@ -1,0 +1,100 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { TourSpotlight } from "@/components/onboarding/TourSpotlight";
+
+const tour = vi.hoisted(() => ({
+  nextStep: vi.fn(),
+  prevStep: vi.fn(),
+  skipTour: vi.fn(),
+  endTour: vi.fn(),
+}));
+
+vi.mock("@/contexts/OnboardingTourContext", () => ({
+  useOnboardingTour: () => ({
+    activeTour: {
+      steps: [
+        { target: "#passo-1", title: "Bem-vindo", content: "Primeiro passo" },
+        { target: "#passo-2", title: "Sua loja", content: "Segundo passo" },
+      ],
+    },
+    currentStep: 0,
+    isActive: true,
+    nextStep: tour.nextStep,
+    prevStep: tour.prevStep,
+    skipTour: tour.skipTour,
+    endTour: tour.endTour,
+  }),
+}));
+
+beforeEach(() => {
+  Object.values(tour).forEach((fn) => fn.mockClear());
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
+});
+
+describe("tour de onboarding por teclado", () => {
+  it("o card e um dialogo nomeado e recebe o foco no botao de avancar", async () => {
+    render(<TourSpotlight />);
+
+    const card = await screen.findByRole("dialog", { name: /bem-vindo/i });
+    expect(card).toHaveAttribute("aria-describedby");
+
+    const proximo = screen.getByRole("button", { name: /próximo/i });
+    await waitFor(() => expect(document.activeElement).toBe(proximo));
+  });
+
+  it("Enter fora do card nao avanca o passo", async () => {
+    const usuario = userEvent.setup();
+    render(
+      <>
+        <a href="#destino">Loja</a>
+        <TourSpotlight />
+      </>,
+    );
+    await screen.findByRole("dialog", { name: /bem-vindo/i });
+
+    const link = screen.getByRole("link", { name: "Loja" });
+    link.focus();
+    await usuario.keyboard("{Enter}");
+
+    expect(tour.nextStep).not.toHaveBeenCalled();
+    expect(tour.skipTour).not.toHaveBeenCalled();
+  });
+
+  it("Enter dentro do card avanca, seta esquerda volta e Esc sai", async () => {
+    const usuario = userEvent.setup();
+    render(<TourSpotlight />);
+    await screen.findByRole("dialog", { name: /bem-vindo/i });
+
+    await usuario.keyboard("{Enter}");
+    expect(tour.nextStep).toHaveBeenCalledTimes(1);
+
+    await usuario.keyboard("{ArrowLeft}");
+    expect(tour.prevStep).toHaveBeenCalledTimes(1);
+
+    await usuario.keyboard("{Escape}");
+    expect(tour.skipTour).toHaveBeenCalledTimes(1);
+  });
+
+  it("ao encerrar o foco volta para quem abriu o tour", async () => {
+    const abridor = document.createElement("button");
+    abridor.textContent = "Abrir tour";
+    document.body.appendChild(abridor);
+    abridor.focus();
+
+    const { unmount } = render(<TourSpotlight />);
+    await screen.findByRole("dialog", { name: /bem-vindo/i });
+    expect(document.activeElement).not.toBe(abridor);
+
+    unmount();
+    await waitFor(() => expect(document.activeElement).toBe(abridor));
+    abridor.remove();
+  });
+});
