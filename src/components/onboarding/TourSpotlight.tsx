@@ -1,10 +1,11 @@
-import { useEffect, useState, useCallback, memo } from "react";
+import { useEffect, useId, useRef, useState, useCallback, memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, SkipForward } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useOnboardingTour, TourStep } from "@/contexts/OnboardingTourContext";
 import { cn } from "@/lib/utils";
 import { CloseButton } from "@/components/ui/close-button";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 interface SpotlightPosition {
   top: number;
@@ -27,6 +28,12 @@ export const TourSpotlight = memo(function TourSpotlight() {
   const [spotlightPos, setSpotlightPos] = useState<SpotlightPosition | null>(null);
   const [tooltipPos, setTooltipPos] = useState<TooltipPosition | null>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const proximoRef = useRef<HTMLButtonElement>(null);
+  const gatilhoAnterior = useRef<HTMLElement | null>(null);
+  const tituloId = useId();
+  const conteudoId = useId();
+  const reduzirMovimento = useReducedMotion();
 
   const step = activeTour?.steps[currentStep];
   const isLastStep = activeTour ? currentStep === activeTour.steps.length - 1 : false;
@@ -130,20 +137,42 @@ export const TourSpotlight = memo(function TourSpotlight() {
     };
   }, [step, calculatePositions]);
 
+  // Guarda quem abriu o tour e devolve o foco ao encerrar.
+  useEffect(() => {
+    if (!isActive) return;
+    if (!gatilhoAnterior.current) gatilhoAnterior.current = document.activeElement as HTMLElement | null;
+    return () => {
+      gatilhoAnterior.current?.focus?.();
+      gatilhoAnterior.current = null;
+    };
+  }, [isActive]);
+
+  // Leva o foco para o botao de avancar em cada passo (o card e um dialogo).
+  useEffect(() => {
+    if (!isActive || !isVisible) return;
+    proximoRef.current?.focus();
+  }, [isActive, isVisible, currentStep]);
+
   // Handle keyboard navigation
   useEffect(() => {
     if (!isActive) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      // Escape e global; setas e Enter so valem dentro do card, senao um Enter
+      // num link da pagina avancava o tour E ativava o link.
+      if (e.key === "Escape") {
+        skipTour();
+        return;
+      }
+      if (!cardRef.current?.contains(document.activeElement)) return;
       switch (e.key) {
-        case "Escape":
-          skipTour();
-          break;
         case "ArrowRight":
         case "Enter":
+          e.preventDefault();
           nextStep();
           break;
         case "ArrowLeft":
+          e.preventDefault();
           prevStep();
           break;
       }
@@ -222,10 +251,14 @@ export const TourSpotlight = memo(function TourSpotlight() {
           {/* Tooltip */}
           {tooltipPos && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
+              ref={cardRef}
+              role="dialog"
+              aria-labelledby={tituloId}
+              aria-describedby={conteudoId}
+              initial={reduzirMovimento ? false : { opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ type: "spring", damping: 20, stiffness: 300 }}
+              exit={reduzirMovimento ? {} : { opacity: 0, scale: 0.9 }}
+              transition={reduzirMovimento ? { duration: 0 } : { type: "spring", damping: 20, stiffness: 300 }}
               className="fixed z-[9999] w-80 bg-card border border-border rounded-xl shadow-2xl p-4 pointer-events-auto"
               style={{
                 top: tooltipPos.top,
@@ -237,16 +270,16 @@ export const TourSpotlight = memo(function TourSpotlight() {
               {/* Header */}
               <div className="flex items-start justify-between mb-3">
                 <div>
-                  <h3 className="font-semibold text-foreground">{step.title}</h3>
-                  <span className="text-xs text-muted-foreground">
+                  <h3 id={tituloId} className="font-semibold text-foreground">{step.title}</h3>
+                  <span className="text-xs text-muted-foreground" aria-live="polite">
                     Passo {currentStep + 1} de {activeTour?.steps.length}
                   </span>
                 </div>
-                <CloseButton className="-mr-1 -mt-1" onClick={skipTour} />
+                <CloseButton className="-mr-1 -mt-1" onClick={skipTour} aria-label="Pular tour" />
               </div>
 
               {/* Content */}
-              <p className="text-sm text-muted-foreground mb-4">{step.content}</p>
+              <p id={conteudoId} className="text-sm text-muted-foreground mb-4">{step.content}</p>
 
               {/* Progress dots */}
               <div className="flex justify-center gap-1.5 mb-4">
@@ -286,7 +319,7 @@ export const TourSpotlight = memo(function TourSpotlight() {
                       Anterior
                     </Button>
                   )}
-                  <Button size="sm" onClick={isLastStep ? endTour : nextStep}>
+                  <Button ref={proximoRef} size="sm" onClick={isLastStep ? endTour : nextStep}>
                     {isLastStep ? "Concluir" : "Próximo"}
                     {!isLastStep && <ChevronRight className="h-4 w-4 ml-1" />}
                   </Button>
