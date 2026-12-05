@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1069,
- "arestas": 4876,
+ "arestas": 4883,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -274,7 +274,7 @@
   {
    "modulo": "components",
    "depende_de": 17,
-   "importado_por": 13
+   "importado_por": 15
   },
   {
    "modulo": "integrations/supabase",
@@ -322,6 +322,11 @@
    "importado_por": 1
   },
   {
+   "modulo": "components/security",
+   "depende_de": 6,
+   "importado_por": 1
+  },
+  {
    "modulo": "components/trails",
    "depende_de": 6,
    "importado_por": 1
@@ -332,19 +337,14 @@
    "importado_por": 1
   },
   {
+   "modulo": "components/climate",
+   "depende_de": 5,
+   "importado_por": 1
+  },
+  {
    "modulo": "components/engagement",
    "depende_de": 4,
    "importado_por": 2
-  },
-  {
-   "modulo": "components/lms",
-   "depende_de": 4,
-   "importado_por": 2
-  },
-  {
-   "modulo": "components/onboarding",
-   "depende_de": 5,
-   "importado_por": 1
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"

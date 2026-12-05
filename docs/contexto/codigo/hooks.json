@@ -113,14 +113,21 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 13,
    "usado_por_arquivos": [
+    "src/components/admin/DevelopmentPlanManager.tsx",
+    "src/components/admin/ENPSDashboard.tsx",
+    "src/components/admin/PositionsManager.tsx",
+    "src/components/admin/pdi/PlanDetailView.tsx",
+    "src/components/climate/ClimateSurveyQuestions.tsx",
     "src/components/prediction/PredictionAdminRow.tsx",
     "src/components/rbac/UserRolesTab.tsx",
+    "src/components/security/RateLimitRulesPanel.tsx",
     "src/components/shop-admin/PurchaseGovernanceDialog.tsx",
     "src/components/trails/TrailModuleEditor.tsx",
     "src/pages/ApiKeysAdmin.tsx",
-    "src/pages/Duels.tsx"
+    "src/pages/Duels.tsx",
+    "src/pages/Postmortems.tsx"
    ],
    "coberto_por_testes": 0
   },

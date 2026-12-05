@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7295e518c87c252c264ab21d552df853c37928ed",
+  "commit": "b2c26273e41cb40bcd1c7d0b6fb7ac66b8bc0020",
   "branch": "main",
-  "data_commit": "2026-12-05T04:34:48-03:00",
+  "data_commit": "2026-12-05T05:38:20-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b2c2627",
+    "data": "2026-12-05",
+    "assunto": "feat(painel): exclusoes destrutivas pedem confirmacao com impacto (#423)"
+   },
    {
     "sha": "7295e51",
     "data": "2026-12-05",
@@ -126,18 +131,13 @@
     "sha": "f3cc3fa",
     "data": "2026-12-04",
     "assunto": "feat(ui): IconButton com nome acessível obrigatório e guarda no CI (etapa 81) (#397)"
-   },
-   {
-    "sha": "d558ca3",
-    "data": "2026-12-04",
-    "assunto": "fix: um unico Voltar no app (etapa 82) (#398)"
    }
   ],
-  "arquivos_mudados_7d": 932,
+  "arquivos_mudados_7d": 933,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 189
+    "mudancas": 193
    },
    {
     "pasta": "src/components/ui",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 62
+    "mudancas": 63
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -278,10 +278,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/EngagementReports.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/services/shopService.ts",
     "mudancas": 10
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/components/ui/button.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/pages/EngagementReports.tsx",
     "mudancas": 9
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1833,
-  "arquivos_codigo": 1379,
-  "linhas_codigo": 257184,
+  "arquivos_total": 1834,
+  "arquivos_codigo": 1380,
+  "linhas_codigo": 257400,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 312,
+  "testes": 313,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 485,
-   "linhas": 83592
+   "linhas": 83727
   },
   "src/constants": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25790
+   "linhas": 25809
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 269,
-   "linhas": 35006
+   "arquivos": 270,
+   "linhas": 35068
   },
   "src/tests": {
    "arquivos": 21,
@@ -502,7 +502,7 @@
   },
   {
    "arquivo": "src/pages/Postmortems.tsx",
-   "linhas": 1062
+   "linhas": 1081
   },
   {
    "arquivo": "src/components/lms/ModuleViewer.tsx",

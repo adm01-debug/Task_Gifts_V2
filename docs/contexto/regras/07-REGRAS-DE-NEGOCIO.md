@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7295e518c8` · branch `main` · 2026-12-05 07:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b2c26273e4` · branch `main` · 2026-12-05 08:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3765,7 +3765,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2831 testes em 296 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2834 testes em 297 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4025,6 +4025,7 @@ _nenhum item encontrado_
 | `src/tests/unit/kudos.test.ts` | 4 | kudosService · giveKudos · usa a RPC give_kudos e devolve o XP efetivo creditado pelo banco · propaga o erro de limite diário vindo do banco |
 | `tests/auth-flow.spec.ts` | 4 | Autenticação e Proteção de Rotas 10/10 · redirecionamento de não autenticado para /auth · página /auth exibe formulário de login · acesso à página de recuperar senha |
 | `src/components/shop/__tests__/RewardCardImage.test.tsx` | 3 | RewardCard imagem do premio · mostra a foto quando o premio tem image_url · cai no icone da categoria quando nao ha image_url |
+| `src/test/acaoDestrutivaConfirma.test.tsx` | 3 | exclusao de cargo pede confirmacao · mostra nome e quantas pessoas ocupam o cargo antes de excluir · manter o cargo nao chama a exclusao |
 | `src/test/altoContrastePorTokens.test.ts` | 3 | alto contraste por tokens (etapa 105) · não usa filter nem !important em bordas · texto principal, apoio e controles passam de 7:1 no tema %s |
 | `src/test/auditoriaAtualizando.test.tsx` | 3 | tabela de auditoria com atualizacao em curso (etapa 66) · mantem as linhas anteriores e anuncia que esta atualizando · sem atualizacao nao mostra barra nem esmaece |
 | `src/test/backLinkCelular.test.tsx` | 3 | trilha de contexto no celular (etapa 33) · mostra o pai imediato como link acima do titulo · no desktop nao repete o link (o breadcrumb completo ja mostra a trilha) |
@@ -4174,6 +4175,7 @@ _nenhum item encontrado_
 | nao pode ver. Oferece caminho de volta em vez de um beco sem saida. | `src/components/rbac/ProtectedRoute.tsx` |
 | contagem e' o sinal de alerta: adiado com prazo vencido quer dizer que o | `src/components/security/PushOutboxHealthPanel.tsx` |
 | Sem dado (consulta falhou) nao pode aparecer como zero. | `src/components/security/PushOutboxHealthPanel.tsx` |
+| Etapa 120: apagar a regra de limite deixa o endpoint exposto ate alguem recriar. | `src/components/security/RateLimitRulesPanel.tsx` |
 | A validação usa exclusivamente o motor puro `validateSlaDraft`, já coberto por simulação. | `src/components/security/SlaTargetEditor.tsx` |
 | * Quando verdadeiro, a lista fica somente leitura (após enviar). */ | `src/components/sequence/SequenceStepList.tsx` |
 | registro é lido por tipo e um valor novo não pode virar "undefined.label". | `src/components/shop/PurchaseHistory.tsx` |
@@ -4421,5 +4423,4 @@ _nenhum item encontrado_
 | * Inclui baralhos inativos (visíveis apenas para admins pela policy de SELECT). */ | `src/services/memoryGameService.ts` |
 | * Prazo legal sugerido para tratativa conforme criticidade (NR-1 item 1.5.4). */ | `src/services/nr1RiskService.ts` |
 | * Prazo (em dias) efetivamente aplicado ao plano de tratativa gerado pelo banco. */ | `src/services/nr1RiskService.ts` |
-| * Recorte mínimo exibível em rankings — apenas identidade visual. */ | `src/services/profilesService.ts` |
-| … +72 linhas — lista completa em `context.json` | |
+| … +73 linhas — lista completa em `context.json` | |

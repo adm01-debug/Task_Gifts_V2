@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (291)",
+   "co-localizado (*.test) (292)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(painel): exclusoes destrutivas pedem confirmacao com impacto (#423)",
    "feat: publicar, travar e anular mercado pedem confirmacao com numero de apostas e pote (etapa 119) (#422)",
    "feat: kudos com destinatario no botao, XP real e desfazer (etapa 118) (#421)",
    "feat: ponto mostra o horario real gravado e diz quando nada foi gravado (etapa 117) (#420)",
-   "feat: desfazer ao limpar notificacoes, estado vazio claro e aviso de resgate completo (etapas 114, 115 e 116) (#419)",
-   "feat: confirmar entrega e estorno de resgate com motivo obrigatorio (etapa 113) (#418)"
+   "feat: desfazer ao limpar notificacoes, estado vazio claro e aviso de resgate completo (etapas 114, 115 e 116) (#419)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

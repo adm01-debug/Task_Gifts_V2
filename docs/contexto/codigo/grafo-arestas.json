@@ -874,6 +874,7 @@
    "src/services/departmentsService.ts"
   ],
   "src/components/admin/DevelopmentPlanManager.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/admin/pdi/CreatePlanForm.tsx",
    "src/components/admin/pdi/PlanDetailView.tsx",
    "src/components/ui/avatar.tsx",
@@ -892,6 +893,7 @@
    "src/services/developmentPlanService.ts"
   ],
   "src/components/admin/ENPSDashboard.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/admin/ENPSTrendChart.tsx",
    "src/components/admin/enps/ENPSSubComponents.tsx",
    "src/components/ui/badge.tsx",
@@ -1054,6 +1056,7 @@
    "src/hooks/usePermissions.ts"
   ],
   "src/components/admin/PositionsManager.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/admin/positions/AssignmentsTab.tsx",
    "src/components/positions/PositionFormDialog.tsx",
    "src/components/positions/TaskTemplateFormDialog.tsx",
@@ -1196,6 +1199,7 @@
    "src/hooks/useDevelopmentPlans.ts"
   ],
   "src/components/admin/pdi/PlanDetailView.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -1776,6 +1780,7 @@
    "src/services/climateSurveyService.ts"
   ],
   "src/components/climate/ClimateSurveyQuestions.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/empty-state.tsx",
@@ -2960,6 +2965,7 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/components/security/RateLimitRulesPanel.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -5361,6 +5367,7 @@
    "src/types/charts.ts"
   ],
   "src/pages/Postmortems.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/navigation/BackLink.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",

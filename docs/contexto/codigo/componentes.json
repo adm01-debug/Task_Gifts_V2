@@ -427,7 +427,7 @@
     "DevelopmentPlanManager"
    ],
    "export_default": null,
-   "linhas": 177,
+   "linhas": 195,
    "dominio": "components/admin",
    "hooks_locais": [
     "useDeleteDevelopmentPlan",
@@ -467,7 +467,7 @@
     "ENPSDashboard"
    ],
    "export_default": null,
-   "linhas": 224,
+   "linhas": 247,
    "dominio": "components/admin",
    "hooks_locais": [
     "useDeleteENPSSurvey",
@@ -734,7 +734,7 @@
     "STATUS_LABELS"
    ],
    "export_default": null,
-   "linhas": 219,
+   "linhas": 237,
    "dominio": "components/admin",
    "hooks_locais": [
     "useCreatePlanAction",
@@ -833,7 +833,7 @@
     "PositionsManager"
    ],
    "export_default": null,
-   "linhas": 407,
+   "linhas": 445,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAssignUserPosition",
@@ -2274,7 +2274,7 @@
     "ClimateSurveyQuestions"
    ],
    "export_default": null,
-   "linhas": 202,
+   "linhas": 222,
    "dominio": "components/climate",
    "hooks_locais": [],
    "tabelas": [],
@@ -2382,7 +2382,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 6,
+   "usado_por": 13,
    "orfao": false
   },
   {
@@ -5447,7 +5447,7 @@
     "RateLimitRulesPanel"
    ],
    "export_default": null,
-   "linhas": 275,
+   "linhas": 293,
    "dominio": "components/security",
    "hooks_locais": [],
    "tabelas": [],
@@ -8817,7 +8817,7 @@
     "Postmortems"
    ],
    "export_default": "Postmortems",
-   "linhas": 1062,
+   "linhas": 1081,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
