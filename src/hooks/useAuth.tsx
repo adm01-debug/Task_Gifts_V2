@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useDeviceDetection } from "./useDeviceDetection";
 import { logger } from "@/services/loggingService";
 import { useGlobalMessage } from "@/components/GlobalMessageProvider";
+import { limparHistoricoDeBusca } from "@/components/search/searchUtils";
 
 interface AuthContextType {
   user: User | null;
@@ -145,6 +146,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
    const signOut = useCallback(async () => {
      try {
+       // Etapa 168: o historico de busca e por pessoa; ao sair, apaga o dela
+       // (e a chave global antiga) para nao aparecer para quem entrar depois.
+       limparHistoricoDeBusca(user?.id);
        await supabase.auth.signOut();
        // Clear local state if needed (most is handled by onAuthStateChange)
        window.location.href = "/auth"; // Force redirect to clear any sensitive state
@@ -153,7 +157,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
        // Fallback redirect
        window.location.href = "/auth";
      }
-   }, []);
+   }, [user?.id]);
 
   return (
     <AuthContext.Provider value={{ user, session, loading, signIn, signUp, signOut }}>

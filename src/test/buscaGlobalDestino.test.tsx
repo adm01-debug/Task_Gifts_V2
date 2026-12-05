@@ -18,6 +18,8 @@ vi.mock("@/hooks/useQuests", () => ({
 vi.mock("@/hooks/useProfiles", () => ({
   useProfiles: () => ({ data: [{ id: "u-marina", display_name: "Marina", email: "marina@empresa.com" }] }),
 }));
+// O historico de busca passou a ser por pessoa (etapa 168).
+vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: { id: "u-leitor" } }) }));
 vi.mock("@/hooks/useDepartments", () => ({ useDepartments: () => ({ data: [] }) }));
 vi.mock("@/components/search/SearchFilters", () => ({
   SearchFilters: () => null,

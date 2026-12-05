@@ -19,9 +19,10 @@ import { cn } from "@/lib/utils";
 import { SearchFilters, type CategoryFilter, type DifficultyFilter } from "@/components/search/SearchFilters";
 import { SearchResultsList } from "@/components/search/SearchResultsList";
 import {
-  getRecentSearches, saveRecentSearch, removeRecentSearch, clearRecentSearches,
+  getRecentSearches, saveRecentSearch, removeRecentSearch, clearRecentSearches, saveSearchTerm,
   type RecentSearch,
 } from "@/components/search/searchUtils";
+import { useAuth } from "@/hooks/useAuth";
 
 interface GlobalSearchProps {
   trigger?: React.ReactNode;
@@ -35,7 +36,9 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
   const [difficultyFilter, setDifficultyFilter] = useState<DifficultyFilter>("all");
   const [selectedDepartments, setSelectedDepartments] = useState<string[]>([]);
   const [recentSearches, setRecentSearches] = useState<RecentSearch[]>([]);
-  
+  const { user } = useAuth();
+  const userId = user?.id;
+
   const debouncedSearchQuery = useDebounce(searchQuery, 300);
   const navigate = useNavigate();
   const { data: trails } = usePublishedTrails();
@@ -51,7 +54,7 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
     setSelectedDepartments([]);
   }, []);
 
-  useEffect(() => { if (open) setRecentSearches(getRecentSearches()); }, [open]);
+  useEffect(() => { if (open) setRecentSearches(getRecentSearches(userId)); }, [open, userId]);
   useEffect(() => { if (!open) { setShowFilters(false); setSearchQuery(""); } }, [open]);
 
   useEffect(() => {
@@ -67,7 +70,8 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
   }, [open, showFilters, hasActiveFilters, clearFilters]);
 
   const handleSelect = useCallback((type: string, id: string, label: string, icon: string) => {
-    setRecentSearches(saveRecentSearch({ id, type: type as RecentSearch["type"], label, icon }));
+    saveSearchTerm(debouncedSearchQuery, userId);
+    setRecentSearches(saveRecentSearch({ id, type: type as RecentSearch["type"], label, icon }, userId));
     setOpen(false);
     switch (type) {
       case "trail": navigate(`/trails/${id}`); break;
@@ -77,7 +81,7 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
       // Antes ia sempre para o PROPRIO perfil, ignorando quem foi escolhido.
       case "user": navigate(`/profile?user=${encodeURIComponent(id)}`); break;
     }
-  }, [navigate]);
+  }, [navigate, debouncedSearchQuery, userId]);
 
   const quickActions = useMemo(() => [
     { id: "dashboard", label: rotuloDoMenu("/"), icon: "🏠", route: "/" },
@@ -89,7 +93,7 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
   ], []);
 
   const handleRecentSelect = useCallback((recent: RecentSearch) => {
-    setRecentSearches(saveRecentSearch({ id: recent.id, type: recent.type, label: recent.label, icon: recent.icon }));
+    setRecentSearches(saveRecentSearch({ id: recent.id, type: recent.type, label: recent.label, icon: recent.icon }, userId));
     setOpen(false);
     const actionRoutes = Object.fromEntries(quickActions.map((a) => [a.id, a.route]));
     switch (recent.type) {
@@ -98,14 +102,14 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
       case "user": navigate(`/profile?user=${encodeURIComponent(recent.id)}`); break;
       case "action": if (actionRoutes[recent.id]) navigate(actionRoutes[recent.id]); break;
     }
-  }, [navigate]);
+  }, [navigate, quickActions, userId]);
 
   const handleRemoveRecent = useCallback((e: React.MouseEvent, id: string, type: string) => {
     e.stopPropagation();
-    setRecentSearches(removeRecentSearch(id, type));
-  }, []);
+    setRecentSearches(removeRecentSearch(id, type, userId));
+  }, [userId]);
 
-  const handleClearAllRecent = useCallback(() => { setRecentSearches(clearRecentSearches()); }, []);
+  const handleClearAllRecent = useCallback(() => { setRecentSearches(clearRecentSearches(userId)); }, [userId]);
 
   const toggleDepartment = (deptId: string) => {
     setSelectedDepartments(prev => prev.includes(deptId) ? prev.filter(id => id !== deptId) : [...prev, deptId]);
@@ -132,7 +136,7 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
 
 
   const handleQuickAction = (action: typeof quickActions[0]) => {
-    setRecentSearches(saveRecentSearch({ id: action.id, type: "action", label: action.label, icon: action.icon }));
+    setRecentSearches(saveRecentSearch({ id: action.id, type: "action", label: action.label, icon: action.icon }, userId));
     setOpen(false);
     navigate(action.route);
   };
