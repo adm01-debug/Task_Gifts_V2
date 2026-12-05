@@ -82446,6 +82446,12 @@
         "statements": 8,
         "statements_sha": "b7ce1dd3cdab3803",
         "version": "20261232060000"
+      },
+      {
+        "name": "resgate_idempotente_da_loja",
+        "statements": 8,
+        "statements_sha": "b7ce1dd3cdab3803",
+        "version": "20261232060001"
       }
     ],
     "policies": [

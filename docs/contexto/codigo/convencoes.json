@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (268)",
+   "co-localizado (*.test) (270)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: contorno de campo com 3:1 em todas as superficies (#406)",
+   "feat(ui): escala tipografica em rem com piso de 12px (etapa 87) (#403)",
    "fix: versao duplicada da migration do resgate idempotente (#405)",
    "feat: vocabulario unico e copy de botoes em linguagem de usuario (etapas 85-86) (#402)",
-   "feat(economia): combo e kudos decididos no servidor (#319)",
-   "feat: carregamento de botao e de pagina padronizados (etapa 84) (#401)",
-   "feat: um unico vazio no app (etapa 83) (#400)"
+   "feat(economia): combo e kudos decididos no servidor (#319)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

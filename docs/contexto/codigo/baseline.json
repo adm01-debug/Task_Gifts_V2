@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2a15728154dbd2188a9b86dc9b422d2b0d0e417f",
+  "commit": "b626df5df3136e72cddbf2956f5b82ceb460f359",
   "branch": "main",
-  "data_commit": "2026-12-04T21:26:44-03:00",
+  "data_commit": "2026-12-04T21:27:19-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b626df5",
+    "data": "2026-12-04",
+    "assunto": "fix: contorno de campo com 3:1 em todas as superficies (#406)"
+   },
+   {
+    "sha": "cb6acea",
+    "data": "2026-12-04",
+    "assunto": "feat(ui): escala tipografica em rem com piso de 12px (etapa 87) (#403)"
+   },
    {
     "sha": "2a15728",
     "data": "2026-12-04",
@@ -121,31 +131,21 @@
     "sha": "e3d8221",
     "data": "2026-12-04",
     "assunto": "feat(carga): pre-carregar chunks por intencao e em ociosidade (etapa 62) (#377)"
-   },
-   {
-    "sha": "3b41282",
-    "data": "2026-12-04",
-    "assunto": "feat: esqueleto dentro do PageShell em vez de spinner de tela cheia (etapa 63) (#379)"
-   },
-   {
-    "sha": "b1e3f3b",
-    "data": "2026-12-04",
-    "assunto": "fix: remove PageTransition duplicado (etapa 72) (#378)"
    }
   ],
-  "arquivos_mudados_7d": 810,
+  "arquivos_mudados_7d": 854,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 147
+    "mudancas": 154
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 112
+    "mudancas": 119
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 87
+    "mudancas": 85
    },
    {
     "pasta": "src/components/navigation",
@@ -153,23 +153,31 @@
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 46
+    "mudancas": 49
+   },
+   {
+    "pasta": "src/components/mobile",
+    "mudancas": 38
    },
    {
     "pasta": "scripts/db-audit/consultas.sql",
     "mudancas": 37
    },
    {
-    "pasta": "src/components/mobile",
-    "mudancas": 37
-   },
-   {
     "pasta": "src/components/manager",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "pasta": "src/tests/unit",
     "mudancas": 36
+   },
+   {
+    "pasta": "src/components/engagement",
+    "mudancas": 30
+   },
+   {
+    "pasta": "src/components/prediction",
+    "mudancas": 27
    },
    {
     "pasta": "src/components/rbac",
@@ -180,20 +188,12 @@
     "mudancas": 26
    },
    {
-    "pasta": "src/components/engagement",
-    "mudancas": 25
-   },
-   {
-    "pasta": "src/components/prediction",
+    "pasta": "src/components/campaigns",
     "mudancas": 25
    },
    {
     "pasta": "src/components/quiz",
     "mudancas": 24
-   },
-   {
-    "pasta": "src/components/campaigns",
-    "mudancas": 22
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "src/pages/Profile.tsx",
@@ -222,6 +222,10 @@
     "mudancas": 14
    },
    {
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
+    "mudancas": 13
+   },
+   {
     "arquivo": "src/components/navigation/PageShell.tsx",
     "mudancas": 13
    },
@@ -230,7 +234,7 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
+    "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 12
    },
    {
@@ -246,8 +250,8 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/TrailDetail.tsx",
-    "mudancas": 11
+    "arquivo": "src/components/MobileDrawer.tsx",
+    "mudancas": 10
    },
    {
     "arquivo": "src/pages/Checkins.tsx",
@@ -262,15 +266,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/MobileDrawer.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 9
    },
    {
     "arquivo": "src/pages/ManagerDashboard.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/pages/WebhookSubscriptionDetail.tsx",
     "mudancas": 9
    },
    {
@@ -283,10 +287,6 @@
    },
    {
     "arquivo": "docs/prod-readiness.md",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "package.json",
     "mudancas": 8
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1807,
-  "arquivos_codigo": 1353,
-  "linhas_codigo": 254848,
+  "arquivos_total": 1809,
+  "arquivos_codigo": 1355,
+  "linhas_codigo": 254948,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 289,
+  "testes": 291,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -439,8 +439,8 @@
    "linhas": 7221
   },
   "src/test": {
-   "arquivos": 246,
-   "linhas": 33419
+   "arquivos": 248,
+   "linhas": 33514
   },
   "src/tests": {
    "arquivos": 21,
@@ -460,7 +460,7 @@
   },
   "tailwind.config.ts": {
    "arquivos": 1,
-   "linhas": 259
+   "linhas": 264
   },
   "tests/auth-flow.spec.ts": {
    "arquivos": 1,

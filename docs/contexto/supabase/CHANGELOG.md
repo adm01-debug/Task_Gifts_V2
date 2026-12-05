@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-05 00:28 UTC
+
+- **migrations** adicionado (1): `20261232060001_resgate_idempotente_da_loja`
+
 ## 2026-12-05 00:27 UTC
 
 - **functions** alterado (1): `public.purchase_shop_reward(p_reward_id uuid, p_quantity integer, p_request_id uuid)`
