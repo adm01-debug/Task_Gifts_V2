@@ -338,7 +338,7 @@ export const AttendanceModule = () => {
                     {format(date, 'd')}
                   </div>
                   {record && (
-                    <span className="text-[10px] text-muted-foreground">
+                    <span className="text-caption text-muted-foreground">
                       {format(parseISO(record.check_in), 'HH:mm')}
                     </span>
                   )}

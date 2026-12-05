@@ -61,12 +61,12 @@ function MissionCard({ mission, onClaim, isClaiming }: { mission: MissionWithPro
         
         <div className="flex-1 min-w-0 space-y-2">
           <div className="flex items-center justify-between">
-            <h4 className="font-black text-[10px] uppercase tracking-widest text-muted-foreground/80 truncate">
+            <h4 className="font-black text-caption uppercase tracking-widest text-muted-foreground/80 truncate">
               {mission.title}
             </h4>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-black text-primary italic">+{mission.xp_reward}XP</span>
-              {mission.coin_reward > 0 && <span className="text-[10px] font-black text-amber-500 italic">+{mission.coin_reward}🪙</span>}
+              <span className="text-caption font-black text-primary italic">+{mission.xp_reward}XP</span>
+              {mission.coin_reward > 0 && <span className="text-caption font-black text-amber-500 italic">+{mission.coin_reward}🪙</span>}
             </div>
           </div>
           
@@ -82,7 +82,7 @@ function MissionCard({ mission, onClaim, isClaiming }: { mission: MissionWithPro
           </div>
           
           <div className="flex justify-between items-center">
-            <span className="text-[9px] font-bold text-muted-foreground/60 tracking-tighter">
+            <span className="text-caption font-bold text-muted-foreground/60 tracking-tighter">
               PROGRESS_PROTOCOL: {currentValue}/{mission.target_value}
             </span>
             {isCompleted && !isClaimed && (
@@ -91,7 +91,7 @@ function MissionCard({ mission, onClaim, isClaiming }: { mission: MissionWithPro
                 disabled={isClaiming}
                 variant="success"
                 size="sm"
-                className="h-6 px-3 text-[9px] font-black uppercase tracking-widest animate-pulse"
+                className="h-6 px-3 text-caption font-black uppercase tracking-widest animate-pulse"
               >
                 {isClaiming ? "SYNC..." : "DEPLOY_REWARD"}
               </Button>
@@ -186,18 +186,18 @@ function DepartmentMissions() {
             </div>
             <div>
               <CardTitle className="text-xs font-black uppercase tracking-widest leading-none mb-1">Tactical ops</CardTitle>
-              <p className="text-[10px] text-muted-foreground font-black opacity-70 uppercase tracking-tighter italic">MISSION_CONTROL_V4</p>
+              <p className="text-caption text-muted-foreground font-black opacity-70 uppercase tracking-tighter italic">MISSION_CONTROL_V4</p>
             </div>
           </div>
           
           <Select value={selectedDepartment} onValueChange={setSelectedDepartment}>
-            <SelectTrigger className="h-9 text-[10px] w-32 font-black uppercase tracking-widest border-white/10 bg-black/20 rounded-xl">
+            <SelectTrigger className="h-9 text-caption w-32 font-black uppercase tracking-widest border-white/10 bg-black/20 rounded-xl">
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="bg-card/95 backdrop-blur-xl border-white/10">
               <AllSelectItem label="Geral" />
               {departments.map(dept => (
-                <SelectItem key={dept.id} value={dept.id} className="text-[10px] font-bold">
+                <SelectItem key={dept.id} value={dept.id} className="text-caption font-bold">
                   {dept.name.toUpperCase()}
                 </SelectItem>
               ))}
@@ -209,9 +209,9 @@ function DepartmentMissions() {
       <CardContent className="p-4 pt-0 flex-1 flex flex-col space-y-4">
         <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as typeof activeTab)} className="flex-1 flex flex-col">
           <TabsList className="grid grid-cols-3 h-10 mb-4 p-1 bg-black/20 rounded-2xl border border-white/5">
-            <TabsTrigger value="daily" className="text-[10px] font-black uppercase tracking-widest transition-all data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-xl">DIÁRIO</TabsTrigger>
-            <TabsTrigger value="weekly" className="text-[10px] font-black uppercase tracking-widest transition-all data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-xl">SEMANAL</TabsTrigger>
-            <TabsTrigger value="monthly" className="text-[10px] font-black uppercase tracking-widest transition-all data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-xl">MENSAL</TabsTrigger>
+            <TabsTrigger value="daily" className="text-caption font-black uppercase tracking-widest transition-all data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-xl">DIÁRIO</TabsTrigger>
+            <TabsTrigger value="weekly" className="text-caption font-black uppercase tracking-widest transition-all data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-xl">SEMANAL</TabsTrigger>
+            <TabsTrigger value="monthly" className="text-caption font-black uppercase tracking-widest transition-all data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-xl">MENSAL</TabsTrigger>
           </TabsList>
           
           <div className="flex-1 overflow-y-auto pr-1 space-y-3 custom-scrollbar min-h-[300px]">
@@ -242,7 +242,7 @@ function DepartmentMissions() {
                 <div className="w-16 h-16 rounded-full bg-muted/10 flex items-center justify-center border border-dashed border-muted/30">
                   <Target className="w-8 h-8 text-muted-foreground/30" />
                 </div>
-                <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50">NO_ACTIVE_MISSIONS_DETECTED</p>
+                <p className="text-caption font-black uppercase tracking-widest text-muted-foreground/50">NO_ACTIVE_MISSIONS_DETECTED</p>
               </motion.div>
             )}
           </div>
@@ -252,9 +252,9 @@ function DepartmentMissions() {
       <div className="px-5 py-2 bg-primary/5 border-t border-white/5 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
-          <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/80">SYSTEM_OPERATIONAL</span>
+          <span className="text-caption font-black uppercase tracking-widest text-muted-foreground/80">SYSTEM_OPERATIONAL</span>
         </div>
-        <span className="text-[9px] font-black text-primary tracking-tighter italic">V4.0.0_STABLE</span>
+        <span className="text-caption font-black text-primary tracking-tighter italic">V4.0.0_STABLE</span>
       </div>
     </Card>
   );

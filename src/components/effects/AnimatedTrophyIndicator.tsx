@@ -243,7 +243,7 @@ export const AnimatedTrophyIndicator = ({ rank, className = "", playSound = fals
 
       {/* Rank badge */}
       <motion.div
-        className="absolute -bottom-1 -right-1 bg-background border-2 text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-lg"
+        className="absolute -bottom-1 -right-1 bg-background border-2 text-caption font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-lg"
         style={{ borderColor: colors.primary }}
         animate={{
           scale: [1, 1.1, 1],

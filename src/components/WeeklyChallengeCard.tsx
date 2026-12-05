@@ -129,10 +129,10 @@ export function WeeklyChallengeCard() {
               </div>
               <div>
                 <CardTitle className="text-xs font-black uppercase tracking-widest leading-none mb-1">Weekly duel</CardTitle>
-                <p className="text-[10px] text-muted-foreground font-black opacity-70 uppercase tracking-tighter italic">SECTOR_DOMINATION_PROTOCOL</p>
+                <p className="text-caption text-muted-foreground font-black opacity-70 uppercase tracking-tighter italic">SECTOR_DOMINATION_PROTOCOL</p>
               </div>
             </div>
-            <Badge variant="outline" className="h-8 px-4 rounded-xl border-white/10 bg-black/40 text-[10px] font-black uppercase tracking-widest text-white italic shadow-glow-sm">
+            <Badge variant="outline" className="h-8 px-4 rounded-xl border-white/10 bg-black/40 text-caption font-black uppercase tracking-widest text-white italic shadow-glow-sm">
               <Clock className="h-3 w-3 mr-2 text-primary" />
               {daysLeft > 0 ? `${daysLeft}D ${hoursLeft}H REMAINING` : `${hoursLeft}H REMAINING`}
             </Badge>
@@ -171,11 +171,11 @@ export function WeeklyChallengeCard() {
               </div>
               
               <div className="text-center space-y-1">
-                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60 block">OPERATIVE_ID</span>
+                <span className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground/60 block">OPERATIVE_ID</span>
                 <h4 className="font-black text-xs text-white truncate max-w-[100px] italic">{myProfile?.display_name?.toUpperCase() || "YOU"}</h4>
                 <div className="flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-primary/20 border border-primary/30">
                   <div className="w-1 h-1 rounded-full bg-primary animate-pulse" />
-                  <span className="text-[9px] font-black text-primary italic">+{myXpGained} XP</span>
+                  <span className="text-caption font-black text-primary italic">+{myXpGained} XP</span>
                 </div>
               </div>
             </motion.div>
@@ -194,7 +194,7 @@ export function WeeklyChallengeCard() {
                 <div className="relative w-14 h-14 rounded-full bg-black/60 border border-white/10 flex items-center justify-center overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-t from-orange-500/20 to-transparent" />
                   <Flame className="h-7 w-7 text-orange-500 z-10" />
-                  <span className="absolute text-[10px] font-black text-white italic z-20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 tracking-tighter">VS</span>
+                  <span className="absolute text-caption font-black text-white italic z-20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 tracking-tighter">VS</span>
                 </div>
               </div>
               <div className="h-12 w-[1px] bg-gradient-to-b from-white/10 to-transparent" />
@@ -229,11 +229,11 @@ export function WeeklyChallengeCard() {
               </div>
 
               <div className="text-center space-y-1">
-                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60 block">TARGET_ID</span>
+                <span className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground/60 block">TARGET_ID</span>
                 <h4 className="font-black text-xs text-white truncate max-w-[100px] italic">{opponentProfile?.display_name?.toUpperCase() || "ENEMY"}</h4>
                 <div className="flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-accent/20 border border-accent/30">
                   <div className="w-1 h-1 rounded-full bg-accent animate-pulse" />
-                  <span className="text-[9px] font-black text-accent italic">+{opponentXpGained} XP</span>
+                  <span className="text-caption font-black text-accent italic">+{opponentXpGained} XP</span>
                 </div>
               </div>
             </motion.div>
@@ -243,14 +243,14 @@ export function WeeklyChallengeCard() {
           <div className="space-y-4 bg-black/40 p-5 rounded-[2rem] border border-white/5">
             <div className="flex justify-between items-end">
               <div className="space-y-1">
-                <span className="text-[9px] font-black text-muted-foreground tracking-widest uppercase">Combat dominance</span>
+                <span className="text-caption font-black text-muted-foreground tracking-widest uppercase">Combat dominance</span>
                 <div className="text-lg font-black text-white italic tracking-tighter">
                   {isTie ? "PROTOCOL_STALEMATE" : isWinning ? "DOMINATION_ACTIVE" : "SECTOR_RECOVERY_REQUIRED"}
                 </div>
               </div>
               <div className="text-right">
                 <span className="text-2xl font-black text-primary italic tracking-tighter">
-                  {Math.round(myProgress)}% <span className="text-[10px] text-muted-foreground/40 font-normal">VS</span> {Math.round(opponentProgress)}%
+                  {Math.round(myProgress)}% <span className="text-caption text-muted-foreground/40 font-normal">VS</span> {Math.round(opponentProgress)}%
                 </span>
               </div>
             </div>
@@ -274,7 +274,7 @@ export function WeeklyChallengeCard() {
               
               <div className="absolute inset-0 flex items-center justify-center z-20">
                 <div className="px-3 py-0.5 rounded-md bg-black/60 backdrop-blur-md border border-white/10">
-                  <span className="text-[9px] font-black text-white tracking-[0.3em] uppercase italic">SYNC_STATUS</span>
+                  <span className="text-caption font-black text-white tracking-[0.3em] uppercase italic">SYNC_STATUS</span>
                 </div>
               </div>
             </div>
@@ -287,17 +287,17 @@ export function WeeklyChallengeCard() {
                 <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
                   <TrendingUp className="h-4 w-4 text-primary" />
                 </div>
-                <span className="text-[10px] font-black text-white italic">+{challenge.xp_reward} XP_CREDITS</span>
+                <span className="text-caption font-black text-white italic">+{challenge.xp_reward} XP_CREDITS</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-xl bg-amber-500/10 flex items-center justify-center border border-amber-500/20">
                   <span className="text-sm">🪙</span>
                 </div>
-                <span className="text-[10px] font-black text-white italic">+{challenge.coin_reward} TACTICAL_COINS</span>
+                <span className="text-caption font-black text-white italic">+{challenge.coin_reward} TACTICAL_COINS</span>
               </div>
             </div>
             <div className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent mx-4 hidden sm:block" />
-            <span className="text-[9px] font-black text-muted-foreground/40 tracking-tighter uppercase italic">PROJECTED_SPOILS_V4</span>
+            <span className="text-caption font-black text-muted-foreground/40 tracking-tighter uppercase italic">PROJECTED_SPOILS_V4</span>
           </div>
         </CardContent>
         
@@ -305,7 +305,7 @@ export function WeeklyChallengeCard() {
         <div className="px-6 py-3 bg-white/5 border-t border-white/5 flex items-center justify-between relative z-10">
           <div className="flex items-center gap-2">
             <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse shadow-glow-primary" />
-            <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60 italic">DUEL_ENGINE_ACTIVE_STABLE</span>
+            <span className="text-caption font-black uppercase tracking-widest text-muted-foreground/60 italic">DUEL_ENGINE_ACTIVE_STABLE</span>
           </div>
           <div className="flex gap-1">
             {[1, 2, 3, 4, 5].map(i => (

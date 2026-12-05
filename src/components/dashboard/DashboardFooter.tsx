@@ -27,17 +27,17 @@ export const DashboardFooter = memo(function DashboardFooter() {
         <div className="flex items-center gap-6">
           <div className="flex items-center gap-2">
             <Activity className="w-3.5 h-3.5 text-success animate-pulse" />
-            <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80">Systems online</span>
+            <span className="text-caption font-black uppercase tracking-widest text-muted-foreground/80">Systems online</span>
           </div>
           <div className="h-4 w-px bg-border/40" />
           <div className="flex items-center gap-2">
             <Shield className="w-3.5 h-3.5 text-primary" />
-            <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80">Security: Max</span>
+            <span className="text-caption font-black uppercase tracking-widest text-muted-foreground/80">Security: Max</span>
           </div>
           <div className="h-4 w-px bg-border/40" />
           <div className="flex items-center gap-2">
             <Wifi className="w-3.5 h-3.5 text-secondary" />
-            <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80">Latency: 12ms</span>
+            <span className="text-caption font-black uppercase tracking-widest text-muted-foreground/80">Latency: 12ms</span>
           </div>
         </div>
 
@@ -45,7 +45,7 @@ export const DashboardFooter = memo(function DashboardFooter() {
         <motion.p 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="text-[11px] font-bold text-muted-foreground/60 tracking-[0.3em] uppercase hidden lg:block"
+          className="text-caption font-bold text-muted-foreground/60 tracking-[0.3em] uppercase hidden lg:block"
         >
           Operando em <span className="text-primary">Modo elite</span> • Rumo ao 10/10
         </motion.p>
@@ -54,11 +54,11 @@ export const DashboardFooter = memo(function DashboardFooter() {
         <div className="flex items-center gap-6">
           <div className="flex items-center gap-2 group cursor-help">
             <Cpu className="w-3.5 h-3.5 text-accent transition-transform group-hover:rotate-45" />
-            <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80">Engine v4.2.0</span>
+            <span className="text-caption font-black uppercase tracking-widest text-muted-foreground/80">Engine v4.2.0</span>
           </div>
           <div className="flex items-center gap-3 px-3 py-1 bg-primary/5 rounded-lg border border-primary/20">
             <Clock className="w-3.5 h-3.5 text-primary" />
-            <span className="text-[11px] font-black tracking-tighter text-primary font-mono tabular-nums">
+            <span className="text-caption font-black tracking-tighter text-primary font-mono tabular-nums">
               {formattedTime}
             </span>
           </div>

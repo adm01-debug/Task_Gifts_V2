@@ -291,14 +291,14 @@ export default function BingoPage() {
                       isHighlighted && "ring-2 ring-primary",
                     )}
                   >
-                    <p className="text-[11px] font-medium leading-tight text-foreground sm:text-xs">
+                    <p className="text-caption font-medium leading-tight text-foreground sm:text-xs">
                       {cell.label}
                     </p>
                     <div className="flex items-center justify-between gap-1">
                       {cell.free ? (
-                        <Badge variant="secondary" className="text-[10px]">Livre</Badge>
+                        <Badge variant="secondary" className="text-caption">Livre</Badge>
                       ) : (
-                        <span className="text-[10px] text-muted-foreground">
+                        <span className="text-caption text-muted-foreground">
                           {Math.min(observed, cell.target)}/{cell.target}
                         </span>
                       )}

@@ -148,7 +148,7 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
         >
           <Search className="w-4 h-4 text-muted-foreground" />
           <span className="text-sm text-muted-foreground flex-1 text-left">Buscar...</span>
-          <kbd className="pointer-events-none hidden sm:inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
+          <kbd className="pointer-events-none hidden sm:inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-caption font-medium text-muted-foreground">
             <Command className="w-3 h-3" />K
           </kbd>
         </motion.button>
@@ -165,7 +165,7 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
             <Filter className="w-4 h-4" />
             <span className="hidden sm:inline text-xs">Filtros</span>
             {hasActiveFilters && (
-              <Badge variant="secondary" className="h-4 w-4 p-0 flex items-center justify-center text-[10px]">
+              <Badge variant="secondary" className="h-4 w-4 p-0 flex items-center justify-center text-caption">
                 {(categoryFilter !== "all" ? 1 : 0) + (difficultyFilter !== "all" ? 1 : 0) + (selectedDepartments.length > 0 ? 1 : 0)}
               </Badge>
             )}

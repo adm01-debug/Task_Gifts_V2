@@ -63,7 +63,7 @@ function SectorRow({ row }: { row: PrizeReconciliation }) {
     <div className="grid grid-cols-1 gap-2 rounded-lg border border-border/50 p-3 sm:grid-cols-[1.6fr_repeat(4,1fr)] sm:items-center">
       <div className="min-w-0">
         <p className="truncate text-sm font-medium text-foreground">{row.label}</p>
-        <Badge variant="secondary" className={cn("mt-1 text-[11px]", meta.className)}>
+        <Badge variant="secondary" className={cn("mt-1 text-caption", meta.className)}>
           {meta.label}
         </Badge>
       </div>

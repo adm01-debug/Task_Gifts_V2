@@ -95,10 +95,10 @@ export function PermissionModuleAccordion({
                         <p className="font-medium text-sm">{perm.name}</p>
                         <p className="text-xs text-muted-foreground">{perm.description}</p>
                         <div className="flex gap-2 mt-1">
-                          <Badge variant="outline" className={`text-[10px] py-0 ${categoryColors[perm.category] || ""}`}>
+                          <Badge variant="outline" className={`text-caption py-0 ${categoryColors[perm.category] || ""}`}>
                             {perm.category}
                           </Badge>
-                          <span className="text-[10px] text-muted-foreground font-mono">{perm.key}</span>
+                          <span className="text-caption text-muted-foreground font-mono">{perm.key}</span>
                         </div>
                       </div>
                     </div>

@@ -98,7 +98,7 @@ export function BossTrendChart({
       </div>
 
       {trend.bestMonth && (
-        <p className="mt-1 text-[11px] text-muted-foreground">
+        <p className="mt-1 text-caption text-muted-foreground">
           Melhor mês: {trend.bestMonth.label} ({trend.bestMonth.victories} vitórias)
           {trend.undated > 0 && ` · ${trend.undated} sem data de encerramento`}
         </p>

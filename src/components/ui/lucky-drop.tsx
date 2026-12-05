@@ -196,7 +196,7 @@ export function LuckyDrop({ isOpen, onClose, onClaim }: LuckyDropProps) {
                   transition={{ delay: 0.4 }}
                   className="relative z-10"
                 >
-                  <span className={`text-[10px] font-black uppercase tracking-[0.2em] px-4 py-1.5 rounded-lg bg-gradient-to-r ${rarityColors[reward.rarity]} text-white italic shadow-lg`}>
+                  <span className={`text-caption font-black uppercase tracking-[0.2em] px-4 py-1.5 rounded-lg bg-gradient-to-r ${rarityColors[reward.rarity]} text-white italic shadow-lg`}>
                     RARE_ITEM_DETECTION: {reward.rarity}
                   </span>
                   
@@ -207,7 +207,7 @@ export function LuckyDrop({ isOpen, onClose, onClaim }: LuckyDropProps) {
                     {reward.type === "badge" && reward.name}
                   </h2>
                   
-                  <p className="text-[11px] text-muted-foreground mb-8 font-black uppercase tracking-widest opacity-80 italic">
+                  <p className="text-caption text-muted-foreground mb-8 font-black uppercase tracking-widest opacity-80 italic">
                     {reward.rarity === "legendary" && "LEGENDARY_ASSET_ACQUIRED // CRITICAL_SUCCESS"}
                     {reward.rarity === "epic" && "EPIC_UPGRADE_DETECTED // HIGH_VALUE"}
                     {reward.rarity === "rare" && "RARE_RESOURCE_EXTRACTED // SUCCESS"}
@@ -291,12 +291,12 @@ export function LuckyDropTrigger() {
               <motion.span
                 animate={{ opacity: [1, 0.4, 1] }}
                 transition={{ duration: 1, repeat: Infinity }}
-                className="text-[10px] bg-primary text-primary-foreground dark:text-background font-black px-2 py-0.5 rounded-md italic"
+                className="text-caption bg-primary text-primary-foreground dark:text-background font-black px-2 py-0.5 rounded-md italic"
               >
                 UNCLAIMED
               </motion.span>
             </h3>
-            <p className="text-[11px] text-muted-foreground font-black uppercase tracking-tighter opacity-70 italic mt-0.5">
+            <p className="text-caption text-muted-foreground font-black uppercase tracking-tighter opacity-70 italic mt-0.5">
               SECURE_DROP_AVAILABLE // EXTRACT_NOW
             </p>
           </div>

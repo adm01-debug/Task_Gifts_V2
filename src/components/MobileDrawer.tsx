@@ -248,7 +248,7 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
                   <span className="font-medium">Buscar</span>
                   <p className="text-xs text-muted-foreground">Trilhas, quests, usuários</p>
                 </div>
-                <kbd className="hidden sm:inline-flex h-5 items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] text-muted-foreground">
+                <kbd className="hidden sm:inline-flex h-5 items-center gap-1 rounded border bg-muted px-1.5 font-mono text-caption text-muted-foreground">
                   ⌘K
                 </kbd>
               </motion.button>

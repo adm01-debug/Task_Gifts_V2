@@ -45,7 +45,7 @@ export function TelemetryTable({ rows, isLoading, getSeverityBadge }: TelemetryT
                 {rows.map((row) => (
                   <tr key={row.id} className="border-b border-border/30 hover:bg-muted/20 transition-colors">
                     <td className="p-3 text-xs text-muted-foreground whitespace-nowrap font-mono">{formatTime(row.created_at)}</td>
-                    <td className="p-3"><Badge variant="outline" className="text-[10px] font-mono">{row.operation}</Badge></td>
+                    <td className="p-3"><Badge variant="outline" className="text-caption font-mono">{row.operation}</Badge></td>
                     <td className="p-3 font-mono text-xs font-medium">{row.rpc_name || row.table_name || "-"}</td>
                     <td className="p-3 text-right font-mono font-bold tabular-nums">
                       <span className={row.duration_ms >= 8000 ? "text-destructive" : row.duration_ms >= 3000 ? "text-yellow-600" : ""}>{formatDuration(row.duration_ms)}</span>
@@ -89,7 +89,7 @@ export function TopOffenders({ offenders }: TopOffendersProps) {
                 <span className="text-xs text-muted-foreground">{stats.count}× alertas</span>
                 <span className="text-xs text-destructive">max {formatDuration(stats.maxMs)}</span>
               </div>
-              <p className="text-[10px] text-muted-foreground mt-0.5">média: {formatDuration(Math.round(stats.totalMs / stats.count))}</p>
+              <p className="text-caption text-muted-foreground mt-0.5">média: {formatDuration(Math.round(stats.totalMs / stats.count))}</p>
             </div>
           ))}
         </div>

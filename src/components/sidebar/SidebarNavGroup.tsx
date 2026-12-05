@@ -88,7 +88,7 @@ export const SidebarNavGroup = memo(function SidebarNavGroup({
                 <div className="relative">
                   <item.icon className={cn("w-5.5 h-5.5 transition-colors", isActive ? "text-primary" : "group-hover/sidebar-item:text-primary/70")} />
                   {item.badge && (
-                    <span className="absolute -top-2 -right-2 w-4.5 h-4.5 rounded-full bg-primary text-[10px] font-black flex items-center justify-center text-primary-foreground shadow-sm ring-2 ring-background">
+                    <span className="absolute -top-2 -right-2 w-4.5 h-4.5 rounded-full bg-primary text-caption font-black flex items-center justify-center text-primary-foreground shadow-sm ring-2 ring-background">
                       {item.badge}
                     </span>
                   )}
@@ -167,7 +167,7 @@ export const SidebarNavGroup = memo(function SidebarNavGroup({
                     <div className="relative">
                       <item.icon className={cn("w-4 h-4", isActive && "text-primary")} />
                       {item.badge && (
-                        <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-primary text-[10px] font-bold flex items-center justify-center text-primary-foreground">
+                        <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-primary text-caption font-bold flex items-center justify-center text-primary-foreground">
                           {item.badge}
                         </span>
                       )}

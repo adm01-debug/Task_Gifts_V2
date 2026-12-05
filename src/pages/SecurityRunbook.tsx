@@ -495,7 +495,7 @@ export default function SecurityRunbook() {
                         {avg !== null ? `${avg.toFixed(0)}min` : "—"}
                       </p>
                       {ratio !== null && (
-                        <p className="text-[10px] text-muted-foreground">
+                        <p className="text-caption text-muted-foreground">
                           {ratio <= 1 ? "dentro do SLA" : `${((ratio - 1) * 100).toFixed(0)}% acima`}
                         </p>
                       )}
@@ -511,7 +511,7 @@ export default function SecurityRunbook() {
                       <p className="font-semibold text-sm">
                         {stats?.total_count ?? 0}
                         {stats?.unresolved_count ? (
-                          <span className="ml-1 text-[10px] text-yellow-600">
+                          <span className="ml-1 text-caption text-yellow-600">
                             ({stats.unresolved_count} abertos)
                           </span>
                         ) : null}

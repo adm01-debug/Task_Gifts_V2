@@ -165,13 +165,13 @@ export function AchievementGrid({ achievements, unlockedIds, getUnlockDate }: Ac
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2 mb-2">
                         <Badge className={cn(
-                          "text-[9px] font-black tracking-[0.2em] uppercase py-0.5 px-2 rounded-sm border-none shadow-sm",
+                          "text-caption font-black tracking-[0.2em] uppercase py-0.5 px-2 rounded-sm border-none shadow-sm",
                           isUnlocked ? "bg-white/10 text-white" : "bg-slate-800 text-slate-500"
                         )}>
                           ID: {achievement.id.slice(0, 8)}
                         </Badge>
                         <Badge variant="outline" className={cn(
-                          "text-[9px] font-black tracking-widest uppercase py-0.5 px-2 border",
+                          "text-caption font-black tracking-widest uppercase py-0.5 px-2 border",
                           config.color, config.borderColor, config.bgColor
                         )}>
                           {config.label}
@@ -183,7 +183,7 @@ export function AchievementGrid({ achievements, unlockedIds, getUnlockDate }: Ac
                         {isUnlocked && <Award className="w-4 h-4 text-primary" />}
                       </h4>
                       
-                      <p className="text-[11px] text-slate-400 font-medium leading-relaxed mb-4 line-clamp-2 uppercase tracking-wide">
+                      <p className="text-caption text-slate-400 font-medium leading-relaxed mb-4 line-clamp-2 uppercase tracking-wide">
                         {achievement.description}
                       </p>
 
@@ -192,13 +192,13 @@ export function AchievementGrid({ achievements, unlockedIds, getUnlockDate }: Ac
                           <div className="w-5 h-5 rounded bg-primary/20 flex items-center justify-center border border-primary/30">
                             <Zap className="w-3 h-3 text-primary fill-primary" />
                           </div>
-                          <span className="text-[10px] font-black text-white">+{achievement.xp_reward} <span className="text-slate-500">XP</span></span>
+                          <span className="text-caption font-black text-white">+{achievement.xp_reward} <span className="text-slate-500">XP</span></span>
                         </div>
                         <div className="flex items-center gap-2">
                           <div className="w-5 h-5 rounded bg-amber-500/20 flex items-center justify-center border border-amber-500/30">
                             <Star className="w-3 h-3 text-amber-500 fill-amber-500" />
                           </div>
-                          <span className="text-[10px] font-black text-white">+{achievement.coin_reward} <span className="text-slate-500">TOKENS</span></span>
+                          <span className="text-caption font-black text-white">+{achievement.coin_reward} <span className="text-slate-500">TOKENS</span></span>
                         </div>
                       </div>
 
@@ -206,7 +206,7 @@ export function AchievementGrid({ achievements, unlockedIds, getUnlockDate }: Ac
                         <div className="mt-5 pt-4 border-t border-white/5 flex items-center justify-between">
                           <div className="flex items-center gap-2 text-slate-500">
                             <Layers className="w-3 h-3" />
-                            <span className="text-[9px] font-bold uppercase tracking-[0.15em]">
+                            <span className="text-caption font-bold uppercase tracking-[0.15em]">
                               ARQUIVO DESBLOQUEADO: {format(new Date(unlockDate), "dd.MM.yyyy", { locale: ptBR })}
                             </span>
                           </div>

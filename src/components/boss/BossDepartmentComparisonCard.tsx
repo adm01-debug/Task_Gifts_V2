@@ -151,7 +151,7 @@ export function BossDepartmentComparisonCard({
                       />
                     )}
                     <span className="truncate font-medium">{name}</span>
-                    <Badge variant="outline" className="shrink-0 text-[10px]">
+                    <Badge variant="outline" className="shrink-0 text-caption">
                       #{row.rank}
                     </Badge>
                   </span>
@@ -160,7 +160,7 @@ export function BossDepartmentComparisonCard({
                   </span>
                 </div>
                 <Progress value={Math.round(row.adjustedWinRate * 100)} className="h-1.5" />
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-caption text-muted-foreground">
                   {row.hpDestroyed.toLocaleString("pt-BR")} HP destruído · abate médio{" "}
                   {formatDuration(row.avgKillMs)}
                 </p>

@@ -500,14 +500,14 @@ function TimelineItem({ log, onResend }: { log: DeliveryLog; onResend: () => Pro
           <CollapsibleContent className="mt-3 space-y-3">
             <details className="text-xs">
               <summary className="cursor-pointer text-muted-foreground">Corpo enviado</summary>
-              <pre className="mt-2 p-2 rounded bg-muted/50 overflow-x-auto max-h-64 text-[11px]">
+              <pre className="mt-2 p-2 rounded bg-muted/50 overflow-x-auto max-h-64 text-caption">
                 {JSON.stringify(log.payload, null, 2)}
               </pre>
             </details>
             {log.response_body && (
               <details className="text-xs">
                 <summary className="cursor-pointer text-muted-foreground">Response body</summary>
-                <pre className="mt-2 p-2 rounded bg-muted/50 overflow-x-auto max-h-64 text-[11px]">
+                <pre className="mt-2 p-2 rounded bg-muted/50 overflow-x-auto max-h-64 text-caption">
                   {log.response_body}
                 </pre>
               </details>

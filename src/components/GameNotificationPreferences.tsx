@@ -140,7 +140,7 @@ export function GameNotificationPreferences() {
                 </div>
               </div>
             ))}
-            <p className="pt-1 text-[11px] text-muted-foreground">
+            <p className="pt-1 text-caption text-muted-foreground">
               O gatilho <code>card_pack_notify</code> e a fila <code>push_outbox</code> consultam estas
               preferências antes de enfileirar qualquer envio.
             </p>

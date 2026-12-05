@@ -152,7 +152,7 @@ export function TeamCertificationsPanel() {
                       <div className="flex items-center gap-2 text-xs text-muted-foreground">
                         <span>{member.activeCertifications} ativas</span>
                         {member.expiredCertifications > 0 && (
-                          <Badge className="bg-red-500/20 text-red-400 text-[10px] px-1">
+                          <Badge className="bg-red-500/20 text-red-400 text-caption px-1">
                             {member.expiredCertifications} expiradas
                           </Badge>
                         )}

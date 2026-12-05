@@ -239,7 +239,7 @@ export const ProfileKudosSection = ({ userId }: ProfileKudosSectionProps) => {
                         <p className="text-sm text-muted-foreground">
                           {kudos.message}
                         </p>
-                        <p className="text-[10px] text-muted-foreground mt-2">
+                        <p className="text-caption text-muted-foreground mt-2">
                           {formatDistanceToNow(new Date(kudos.created_at), { addSuffix: true, locale: ptBR })}
                         </p>
                       </div>

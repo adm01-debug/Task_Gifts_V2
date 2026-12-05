@@ -298,9 +298,9 @@ export function CampaignTeamsPanel({
                     <div className="min-w-0">
                       <div className="font-semibold truncate flex items-center gap-2">
                         {team.name}
-                        {isMine && <Badge variant="secondary" className="text-[10px]">Sua equipe</Badge>}
+                        {isMine && <Badge variant="secondary" className="text-caption">Sua equipe</Badge>}
                         {team.awarded_at && (
-                          <Badge className="text-[10px] gap-1">
+                          <Badge className="text-caption gap-1">
                             <Coins className="h-3 w-3" /> Premiada
                           </Badge>
                         )}
@@ -344,7 +344,7 @@ export function CampaignTeamsPanel({
                       >
                         <Avatar className="h-6 w-6">
                           <AvatarImage src={m.profile?.avatar_url ?? undefined} alt={m.profile?.display_name ?? "Membro"} />
-                          <AvatarFallback className="text-[10px]">
+                          <AvatarFallback className="text-caption">
                             {(m.profile?.display_name ?? "?").slice(0, 2).toUpperCase()}
                           </AvatarFallback>
                         </Avatar>

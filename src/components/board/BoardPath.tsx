@@ -65,10 +65,10 @@ export function BoardPath({
           >
             <div className="flex items-center justify-between gap-1">
               <Icon className="h-4 w-4 shrink-0" aria-hidden />
-              <span className="font-mono text-[10px] opacity-70">{tile.position}</span>
+              <span className="font-mono text-caption opacity-70">{tile.position}</span>
             </div>
             <span className="line-clamp-2 font-medium leading-tight">{tile.label}</span>
-            <div className="flex items-center gap-2 text-[10px] opacity-80">
+            <div className="flex items-center gap-2 text-caption opacity-80">
               {tile.coins ? <span>{tile.coins} moedas</span> : null}
               {tile.xp ? <span>{tile.xp} XP</span> : null}
               {tile.moveBy ? <span>{tile.moveBy > 0 ? "+" : ""}{tile.moveBy} casas</span> : null}
@@ -79,7 +79,7 @@ export function BoardPath({
             {isCurrent ? (
               <motion.span
                 layoutId="board-pawn"
-                className="absolute -top-2 left-1/2 -translate-x-1/2 rounded-full bg-primary px-2 py-0.5 text-[10px] font-semibold text-primary-foreground shadow"
+                className="absolute -top-2 left-1/2 -translate-x-1/2 rounded-full bg-primary px-2 py-0.5 text-caption font-semibold text-primary-foreground shadow"
               >
                 Você
               </motion.span>

@@ -140,7 +140,7 @@ export const TourLauncher = memo(function TourLauncher({
                     <div className="flex items-center gap-2">
                       <span className="font-medium text-sm truncate">{tour.name}</span>
                       {isCompleted && (
-                        <Badge variant="secondary" className="text-[10px] px-1.5">
+                        <Badge variant="secondary" className="text-caption px-1.5">
                           Concluído
                         </Badge>
                       )}

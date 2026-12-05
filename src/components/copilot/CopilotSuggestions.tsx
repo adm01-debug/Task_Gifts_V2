@@ -45,7 +45,7 @@ export function CopilotSuggestions({ suggestions }: { suggestions: CopilotSugges
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-0.5">
                   <p className="font-medium text-sm">{suggestion.title}</p>
-                  <Badge variant="outline" className={`text-[10px] py-0 ${priorityConfig[suggestion.priority].color}`}>
+                  <Badge variant="outline" className={`text-caption py-0 ${priorityConfig[suggestion.priority].color}`}>
                     {priorityConfig[suggestion.priority].label}
                   </Badge>
                 </div>

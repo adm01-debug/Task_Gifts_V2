@@ -148,7 +148,7 @@ export default function ClimateSurveyAdmin() {
                   <Badge variant={survey.status === "active" ? "default" : "secondary"}>
                     {STATUS_LABELS[survey.status] ?? survey.status}
                   </Badge>
-                  <span className="text-[11px] text-muted-foreground">
+                  <span className="text-caption text-muted-foreground">
                     {new Date(survey.starts_at).toLocaleDateString("pt-BR")} —{" "}
                     {new Date(survey.ends_at).toLocaleString("pt-BR", {
                       dateStyle: "short",

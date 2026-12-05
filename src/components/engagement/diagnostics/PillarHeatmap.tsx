@@ -36,7 +36,7 @@ export function PillarHeatmap({ pillars, favorabilityMode = false }: PillarHeatm
           >
             <p className="text-xs font-medium uppercase tracking-wide opacity-80">{label}</p>
             <p className="mt-1 text-2xl font-bold tabular-nums">{value}</p>
-            <p className="mt-1 text-[11px] opacity-75">
+            <p className="mt-1 text-caption opacity-75">
               {item.respondents} respondentes · {item.answer_count} respostas
             </p>
           </div>

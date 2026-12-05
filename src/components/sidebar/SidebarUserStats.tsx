@@ -59,7 +59,7 @@ export const SidebarUserStats = memo(function SidebarUserStats({
              className="absolute -bottom-1 -right-1 w-6 h-6 rounded-lg bg-card border-2 border-primary flex items-center justify-center shadow-lg"
              whileHover={{ scale: 1.2, y: -2 }}
            >
-             <span className="text-[11px] font-black text-primary italic">{level}</span>
+             <span className="text-caption font-black text-primary italic">{level}</span>
            </motion.div>
           
           {/* Streak indicator */}
@@ -118,7 +118,7 @@ export const SidebarUserStats = memo(function SidebarUserStats({
                >
                  <Flame className="w-3.5 h-3.5 text-orange-500 fill-orange-500/20" />
                </motion.div>
-               <span className="text-[10px] font-black text-orange-500 uppercase tracking-tighter">{streak} DAYS STREAK</span>
+               <span className="text-caption font-black text-orange-500 uppercase tracking-tighter">{streak} DAYS STREAK</span>
              </div>
            </div>
          </div>
@@ -177,7 +177,7 @@ export const SidebarUserStats = memo(function SidebarUserStats({
             <Zap className="w-4 h-4 text-blue-500" />
           </div>
           <p className="font-bold text-sm text-blue-600 dark:text-blue-400">{formatNumber(xp)}</p>
-          <p className="text-[10px] text-muted-foreground">XP total</p>
+          <p className="text-caption text-muted-foreground">XP total</p>
         </motion.div>
         <motion.div 
           whileHover={{ scale: 1.03, y: -2 }}
@@ -187,7 +187,7 @@ export const SidebarUserStats = memo(function SidebarUserStats({
             <Medal className="w-4 h-4 text-amber-500" />
           </div>
           <p className="font-bold text-sm text-amber-600 dark:text-amber-400">{formatNumber(coins)}</p>
-          <p className="text-[10px] text-muted-foreground">Moedas</p>
+          <p className="text-caption text-muted-foreground">Moedas</p>
         </motion.div>
       </div>
     </motion.div>

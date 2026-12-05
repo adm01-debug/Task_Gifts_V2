@@ -98,13 +98,13 @@ export function AlertHeatmap() {
             <div className="inline-grid gap-[2px]" style={{ gridTemplateColumns: "auto repeat(24, minmax(20px, 1fr))" }}>
               <div />
               {Array.from({ length: 24 }, (_, h) => (
-                <div key={h} className="text-[9px] text-center text-muted-foreground">
+                <div key={h} className="text-caption text-center text-muted-foreground">
                   {h % 3 === 0 ? String(h).padStart(2, "0") : ""}
                 </div>
               ))}
               {DOW_LABELS.map((label, dow) => (
                 <Fragment key={`row-${dow}`}>
-                  <div className="text-[10px] pr-1 text-right text-muted-foreground self-center">
+                  <div className="text-caption pr-1 text-right text-muted-foreground self-center">
                     {label}
                   </div>
                   {Array.from({ length: 24 }, (_, hour) => {
@@ -114,7 +114,7 @@ export function AlertHeatmap() {
                       <div
                         key={`${dow}-${hour}`}
                         title={`${label} ${String(hour).padStart(2, "0")}h — ${total} alerta(s)${cell?.critical_count ? ` · ${cell.critical_count} crítico(s)` : ""}`}
-                        className={`h-5 rounded-sm text-[9px] flex items-center justify-center ${cellColor(total)}`}
+                        className={`h-5 rounded-sm text-caption flex items-center justify-center ${cellColor(total)}`}
                       >
                         {total > 0 ? total : ""}
                       </div>
@@ -123,7 +123,7 @@ export function AlertHeatmap() {
                 </Fragment>
               ))}
             </div>
-            <div className="flex items-center gap-3 mt-3 text-[10px] text-muted-foreground">
+            <div className="flex items-center gap-3 mt-3 text-caption text-muted-foreground">
               <span>Menos</span>
               <span className="w-4 h-3 rounded-sm bg-muted/40" />
               <span className="w-4 h-3 rounded-sm bg-blue-500/60" />

@@ -297,7 +297,7 @@ export function SavedFiltersBar({
                 placeholder="Ex.: Só exclusões da semana"
                 maxLength={80}
               />
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-caption text-muted-foreground">
                 Salvar com um nome já usado atualiza aquele filtro.
               </p>
             </div>
@@ -306,7 +306,7 @@ export function SavedFiltersBar({
                 <Label htmlFor="saved-filter-default" className="text-sm font-medium">
                   Aplicar ao abrir {entityLabel}
                 </Label>
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-caption text-muted-foreground">
                   Só um filtro é aplicado automaticamente por página.
                 </p>
               </div>

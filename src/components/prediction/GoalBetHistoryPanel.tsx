@@ -124,7 +124,7 @@ export function GoalBetHistoryPanel({
         ))}
       </ul>
 
-      <p className="mt-2 text-[11px] text-muted-foreground">
+      <p className="mt-2 text-caption text-muted-foreground">
         Apostado {num(history.totalStaked)} · Recebido {num(history.totalReturned)} moedas
       </p>
     </section>

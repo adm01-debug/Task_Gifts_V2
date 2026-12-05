@@ -129,7 +129,7 @@ export function ClimateSurveyAnswerForm({
                   ))}
                 </RadioGroup>
                 {hints && (
-                  <div className="flex justify-between text-[11px] text-muted-foreground">
+                  <div className="flex justify-between text-caption text-muted-foreground">
                     <span>
                       {scale[0]} — {hints.start}
                     </span>

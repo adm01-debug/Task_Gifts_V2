@@ -96,7 +96,7 @@ export const ActivityComments = forwardRef<
                         <AvatarImage
                           src={comment.user?.avatar_url || undefined}
                         />
-                        <AvatarFallback className="text-[10px] bg-primary/10">
+                        <AvatarFallback className="text-caption bg-primary/10">
                           {comment.user?.display_name?.charAt(0) || "U"}
                         </AvatarFallback>
                       </Avatar>
@@ -105,7 +105,7 @@ export const ActivityComments = forwardRef<
                           <span className="text-xs font-medium truncate">
                             {comment.user?.display_name || "Usuário"}
                           </span>
-                          <span className="text-[10px] text-muted-foreground">
+                          <span className="text-caption text-muted-foreground">
                             {formatDistanceToNow(new Date(comment.created_at), {
                               addSuffix: true,
                               locale: ptBR,
@@ -148,7 +148,7 @@ export const ActivityComments = forwardRef<
                 >
                   <Avatar className="h-6 w-6">
                     <AvatarImage src={user.user_metadata?.avatar_url} />
-                    <AvatarFallback className="text-[10px] bg-primary/10">
+                    <AvatarFallback className="text-caption bg-primary/10">
                       {user.email?.charAt(0).toUpperCase() || "U"}
                     </AvatarFallback>
                   </Avatar>

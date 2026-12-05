@@ -330,7 +330,7 @@ export function CampaignTeamSplitTrail({ campaignId }: Props) {
                           <TableCell className="text-sm">{entry.team_name ?? "—"}</TableCell>
                           <TableCell className="text-sm">
                             {entry.user_identifier ?? "—"}
-                            <div className="font-mono text-[10px] text-muted-foreground">
+                            <div className="font-mono text-caption text-muted-foreground">
                               {entry.user_id?.slice(0, 8) ?? ""}
                             </div>
                           </TableCell>

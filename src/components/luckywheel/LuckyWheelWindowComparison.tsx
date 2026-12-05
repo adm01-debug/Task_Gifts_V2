@@ -281,7 +281,7 @@ export function LuckyWheelWindowComparison() {
                 <Badge
                   key={scenario.budget}
                   variant={scenario.overrun ? "destructive" : "secondary"}
-                  className={cn("gap-1 text-[11px]", scenario.budget === budget && "ring-1 ring-primary")}
+                  className={cn("gap-1 text-caption", scenario.budget === budget && "ring-1 ring-primary")}
                 >
                   {decimal.format(scenario.budget)} → {scenario.alertCount} alerta(s)
                 </Badge>
@@ -299,7 +299,7 @@ export function LuckyWheelWindowComparison() {
                 {savingWhatIf ? "Registrando…" : "Registrar simulação"}
               </Button>
               {whatIfHistory.length > 0 && (
-                <span className="text-[11px] text-muted-foreground">
+                <span className="text-caption text-muted-foreground">
                   Último registro em{" "}
                   {new Date(whatIfHistory[0].created_at).toLocaleString("pt-BR")} · teto{" "}
                   {decimal.format(Number(whatIfHistory[0].active_budget))}
@@ -307,7 +307,7 @@ export function LuckyWheelWindowComparison() {
               )}
             </div>
             {whatIfHistory.length > 0 && (
-              <ul className="space-y-0.5 pt-1 text-[11px] text-muted-foreground">
+              <ul className="space-y-0.5 pt-1 text-caption text-muted-foreground">
                 {whatIfHistory.slice(0, 5).map((row) => (
                   <li key={row.id} className="flex flex-wrap items-center gap-1 tabular-nums">
                     <span>{row.current_window_start} → {row.current_window_end}</span>
@@ -394,7 +394,7 @@ export function LuckyWheelWindowComparison() {
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   <VerdictBadge verdict={test.verdict} />
-                  <span className="text-[11px] text-muted-foreground tabular-nums">
+                  <span className="text-caption text-muted-foreground tabular-nums">
                     p = {test.pValue < 0.0001 ? "<0,0001" : test.pValue.toFixed(4)} · d ={" "}
                     {decimal.format(test.effectSize)}
                   </span>

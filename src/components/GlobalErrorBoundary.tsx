@@ -109,7 +109,7 @@ function ErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
           
           {showDetails && (
             <div className="mt-4 p-4 bg-muted/50 rounded-xl text-left overflow-auto max-h-40 border border-border/20 backdrop-blur-sm">
-              <code className="text-[10px] text-destructive break-words font-mono">
+              <code className="text-caption text-destructive break-words font-mono">
                 {error instanceof Error ? error.message : String(error)}
               </code>
             </div>

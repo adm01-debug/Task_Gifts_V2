@@ -52,7 +52,7 @@ export function CommandTrigger({
         aria-label="Abrir paleta de comandos"
       >
         <Search className="w-4 h-4 text-muted-foreground" />
-        <kbd className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-mono text-muted-foreground bg-background/80 rounded border border-border/50">
+        <kbd className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-caption font-mono text-muted-foreground bg-background/80 rounded border border-border/50">
           {isMac ? "⌘" : "Ctrl"}K
         </kbd>
       </motion.button>
@@ -87,10 +87,10 @@ export function CommandTrigger({
           Busca rápida
         </span>
         <div className="flex items-center gap-0.5 px-2 py-0.5 rounded-md bg-background/80 border border-border/50">
-          <kbd className="text-[10px] font-mono text-muted-foreground">
+          <kbd className="text-caption font-mono text-muted-foreground">
             {isMac ? "⌘" : "Ctrl"}
           </kbd>
-          <kbd className="text-[10px] font-mono text-muted-foreground">K</kbd>
+          <kbd className="text-caption font-mono text-muted-foreground">K</kbd>
         </div>
 
         {/* Animated glow effect */}
@@ -129,10 +129,10 @@ export function CommandTrigger({
         Buscar...
       </span>
       <div className="flex items-center gap-1">
-        <kbd className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[10px] font-mono text-muted-foreground bg-background rounded border border-border shadow-sm">
+        <kbd className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-caption font-mono text-muted-foreground bg-background rounded border border-border shadow-sm">
           {isMac ? "⌘" : "Ctrl"}
         </kbd>
-        <kbd className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[10px] font-mono text-muted-foreground bg-background rounded border border-border shadow-sm">
+        <kbd className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-caption font-mono text-muted-foreground bg-background rounded border border-border shadow-sm">
           K
         </kbd>
       </div>

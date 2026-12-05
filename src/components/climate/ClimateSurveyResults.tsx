@@ -112,15 +112,15 @@ export function ClimateSurveyResults({ surveyId }: { surveyId: string }) {
             <div className="grid grid-cols-3 gap-2 text-center">
               <div className="rounded-md border p-2">
                 <p className="text-lg font-semibold">{enps.promoters}</p>
-                <p className="text-[11px] text-muted-foreground">Promotores (9-10)</p>
+                <p className="text-caption text-muted-foreground">Promotores (9-10)</p>
               </div>
               <div className="rounded-md border p-2">
                 <p className="text-lg font-semibold">{enps.passives}</p>
-                <p className="text-[11px] text-muted-foreground">Neutros (7-8)</p>
+                <p className="text-caption text-muted-foreground">Neutros (7-8)</p>
               </div>
               <div className="rounded-md border p-2">
                 <p className="text-lg font-semibold">{enps.detractors}</p>
-                <p className="text-[11px] text-muted-foreground">Detratores (0-6)</p>
+                <p className="text-caption text-muted-foreground">Detratores (0-6)</p>
               </div>
             </div>
           </CardContent>

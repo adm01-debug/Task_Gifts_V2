@@ -49,7 +49,7 @@ export function MyGoalBetPosition({ market, stakes, className }: MyGoalBetPositi
             <span className="flex min-w-0 items-center gap-2">
               <span className="truncate font-medium">{entry.label}</span>
               {position.settled && entry.isWinner && (
-                <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-bold uppercase text-primary">
+                <span className="rounded-full bg-primary/15 px-2 py-0.5 text-caption font-bold uppercase text-primary">
                   Vencedor
                 </span>
               )}
@@ -84,7 +84,7 @@ export function MyGoalBetPosition({ market, stakes, className }: MyGoalBetPositi
       </div>
 
       {!position.settled && (
-        <p className="mt-2 text-[11px] leading-snug text-muted-foreground">
+        <p className="mt-2 text-caption leading-snug text-muted-foreground">
           Projeção baseada nos aportes atuais; as odds mudam até o travamento do mercado.
         </p>
       )}

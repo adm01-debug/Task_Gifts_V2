@@ -226,7 +226,7 @@ export default function SequenceProcedureAdminPage() {
                         <span className="font-medium">{procedure.title}</span>
                         <Badge
                           variant={procedure.is_active ? "secondary" : "outline"}
-                          className="ml-2 text-[10px]"
+                          className="ml-2 text-caption"
                         >
                           {procedure.is_active ? "Ativo" : "Inativo"}
                         </Badge>

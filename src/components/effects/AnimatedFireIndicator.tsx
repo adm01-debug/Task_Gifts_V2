@@ -192,7 +192,7 @@ export const AnimatedFireIndicator = ({ streakDays, className = "", playSound = 
 
       {/* Streak counter badge */}
       <motion.div
-        className={`relative ml-1 text-primary-foreground text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow-lg ${
+        className={`relative ml-1 text-primary-foreground text-caption font-bold px-1.5 py-0.5 rounded-full shadow-lg ${
           milestoneLevel >= 4 ? "bg-gradient-to-r from-red-500 via-orange-500 to-yellow-500" :
           milestoneLevel >= 2 ? "bg-gradient-to-r from-orange-500 to-yellow-500" :
           "bg-gradient-to-r from-primary to-warning"
@@ -212,7 +212,7 @@ export const AnimatedFireIndicator = ({ streakDays, className = "", playSound = 
         🔥 {streakDays}
         {isMilestone && (
           <motion.span
-            className="absolute -top-1 -right-1 text-[8px]"
+            className="absolute -top-1 -right-1 text-caption"
             animate={{ rotate: [0, 360] }}
             transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
           >

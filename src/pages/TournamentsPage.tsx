@@ -155,7 +155,7 @@ export default function TournamentsPage() {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <p className="font-semibold text-foreground">{t.title}</p>
-                    <Badge variant={t.status === "running" ? "default" : "secondary"} className="shrink-0 text-[10px]">
+                    <Badge variant={t.status === "running" ? "default" : "secondary"} className="shrink-0 text-caption">
                       {STATUS_LABEL[t.status]}
                     </Badge>
                   </div>
@@ -168,7 +168,7 @@ export default function TournamentsPage() {
                     Campeão: {t.coins_champion} moedas · {t.xp_champion} XP
                   </p>
                   {t.joined && (
-                    <Badge variant="outline" className="mt-2 text-[10px]">Você está inscrito</Badge>
+                    <Badge variant="outline" className="mt-2 text-caption">Você está inscrito</Badge>
                   )}
                 </motion.button>
               ))}

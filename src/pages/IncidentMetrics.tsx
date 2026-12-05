@@ -199,7 +199,7 @@ export default function IncidentMetrics() {
           <CardContent className="p-4">
             <div className="text-xs text-muted-foreground flex items-center gap-1"><AlertTriangle className="w-3 h-3" /> SLA breaches</div>
             <div className={`text-2xl font-bold ${totals.breaches > 0 ? "text-destructive" : ""}`}>{totals.breaches}</div>
-            <div className="text-[10px] text-muted-foreground mt-0.5">Resolved rate: {totals.resRate}%</div>
+            <div className="text-caption text-muted-foreground mt-0.5">Resolved rate: {totals.resRate}%</div>
           </CardContent>
         </Card>
       </div>
@@ -254,26 +254,26 @@ export default function IncidentMetrics() {
                 {filtered.map((r, i) => (
                   <tr key={i} className={`border-b last:border-0 hover:bg-muted/40 ${r.mtta_breached || r.mttr_breached ? "bg-destructive/5" : ""}`}>
                     <td className="py-2 px-2">{new Date(r.week_start).toLocaleDateString("pt-BR")}</td>
-                    <td className="py-2 px-2"><Badge variant="outline" className="font-mono text-[10px]">{r.alert_type}</Badge></td>
+                    <td className="py-2 px-2"><Badge variant="outline" className="font-mono text-caption">{r.alert_type}</Badge></td>
                     <td className="py-2 px-2 text-right font-semibold">{r.incidents}</td>
                     <td className="py-2 px-2 text-right">{r.acknowledged}</td>
                     <td className="py-2 px-2 text-right">{r.resolved}</td>
                     <td className={`py-2 px-2 text-right ${r.mtta_breached ? "text-destructive font-semibold" : ""}`}>
                       {fmtDuration(r.mtta_seconds)}
                       {r.mtta_target_seconds != null && (
-                        <div className="text-[10px] text-muted-foreground">/ {fmtDuration(r.mtta_target_seconds)}</div>
+                        <div className="text-caption text-muted-foreground">/ {fmtDuration(r.mtta_target_seconds)}</div>
                       )}
                     </td>
                     <td className={`py-2 px-2 text-right ${r.mttr_breached ? "text-destructive font-semibold" : ""}`}>
                       {fmtDuration(r.mttr_seconds)}
                       {r.mttr_target_seconds != null && (
-                        <div className="text-[10px] text-muted-foreground">/ {fmtDuration(r.mttr_target_seconds)}</div>
+                        <div className="text-caption text-muted-foreground">/ {fmtDuration(r.mttr_target_seconds)}</div>
                       )}
                     </td>
                     <td className="py-2 px-2 text-right text-muted-foreground">{fmtDuration(r.p95_mttr_seconds)}</td>
                     <td className="py-2 px-2 text-right">
                       {r.mtta_target_seconds == null && r.mttr_target_seconds == null ? (
-                        <span className="text-[10px] text-muted-foreground">sem SLA</span>
+                        <span className="text-caption text-muted-foreground">sem SLA</span>
                       ) : r.mtta_breached || r.mttr_breached ? (
                         <Badge variant="outline" className="bg-destructive/15 text-destructive border-destructive/30">breach</Badge>
                       ) : (
@@ -451,7 +451,7 @@ function SlaTargetsDrawer({
                 <Card key={t.id} className={dirty ? "border-primary/50" : undefined}>
                   <CardContent className="p-4 space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <Badge variant="outline" className="font-mono text-[11px]">{t.alert_type}</Badge>
+                      <Badge variant="outline" className="font-mono text-caption">{t.alert_type}</Badge>
                       <div className="flex items-center gap-1">
                         <Button size="sm" variant="outline" disabled={!dirty || saveMutation.isPending} onClick={() => saveMutation.mutate(t)}>
                           <Save className="w-3.5 h-3.5 mr-1" /> Salvar

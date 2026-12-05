@@ -158,7 +158,7 @@ export function PWAInstallPrompt() {
                       <div className={`p-2 rounded-lg bg-card ${feature.color}`}>
                         <feature.icon className="w-4 h-4" />
                       </div>
-                      <span className="text-[10px] text-muted-foreground font-medium">
+                      <span className="text-caption text-muted-foreground font-medium">
                         {feature.text}
                       </span>
                     </motion.div>

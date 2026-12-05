@@ -30,7 +30,7 @@ export function MemoryLeaderboard({ deckId, days = 7 }: MemoryLeaderboardProps) 
     <Card className="border-border/60 bg-card/70 backdrop-blur">
       <CardHeader className="flex flex-row items-center justify-between gap-2">
         <CardTitle className="text-base">Ranking da semana</CardTitle>
-        <Badge variant="secondary" className="text-[10px]">
+        <Badge variant="secondary" className="text-caption">
           Últimos {days} dias
         </Badge>
       </CardHeader>

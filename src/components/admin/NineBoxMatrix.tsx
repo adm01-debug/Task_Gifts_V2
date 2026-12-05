@@ -79,7 +79,7 @@ export function NineBoxMatrix() {
           <div className="flex items-center gap-2"><Icon className="w-4 h-4 text-foreground/70" /><span className="text-xs font-semibold text-foreground/80">{label.name}</span></div>
           <Badge variant="secondary" className="text-xs">{people.length}</Badge>
         </div>
-        <p className="text-[10px] text-muted-foreground mb-2 line-clamp-1">{label.description}</p>
+        <p className="text-caption text-muted-foreground mb-2 line-clamp-1">{label.description}</p>
         <div className="flex flex-wrap gap-1">
           {people.slice(0, 5).map((evaluation) => {
              const profile = profiles?.find((p) => p.id === evaluation.user_id);
@@ -89,7 +89,7 @@ export function NineBoxMatrix() {
                   <TooltipTrigger>
                     <Avatar className="w-6 h-6 border-2 border-background">
                       <AvatarImage src={profile?.avatar_url || ""} />
-                      <AvatarFallback className="text-[10px]">{profile?.display_name?.charAt(0) || "?"}</AvatarFallback>
+                      <AvatarFallback className="text-caption">{profile?.display_name?.charAt(0) || "?"}</AvatarFallback>
                     </Avatar>
                   </TooltipTrigger>
                   <TooltipContent><p>{profile?.display_name}</p><p className="text-xs text-muted-foreground">P: {evaluation.performance_score}% | Pot: {evaluation.potential_score}%</p></TooltipContent>
@@ -97,7 +97,7 @@ export function NineBoxMatrix() {
               </TooltipProvider>
             );
           })}
-          {people.length > 5 && <div className="w-6 h-6 rounded-full bg-muted flex items-center justify-center text-[10px] font-medium">+{people.length - 5}</div>}
+          {people.length > 5 && <div className="w-6 h-6 rounded-full bg-muted flex items-center justify-center text-caption font-medium">+{people.length - 5}</div>}
         </div>
       </motion.div>
     );

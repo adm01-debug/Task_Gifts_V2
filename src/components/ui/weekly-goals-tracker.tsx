@@ -106,10 +106,10 @@ export function WeeklyGoalsTracker({
              </div>
              <div>
                <CardTitle className="text-xs font-black uppercase tracking-widest leading-none mb-1">Weekly Directives</CardTitle>
-               <p className="text-[10px] text-muted-foreground font-black opacity-70 uppercase tracking-tighter italic">MISSION_CYCLE_04</p>
+               <p className="text-caption text-muted-foreground font-black opacity-70 uppercase tracking-tighter italic">MISSION_CYCLE_04</p>
              </div>
            </div>
-           <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/40 border border-white/5 text-[10px] font-black uppercase tracking-widest text-primary">
+           <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/40 border border-white/5 text-caption font-black uppercase tracking-widest text-primary">
              <Calendar className="w-3 h-3 animate-pulse" />
              <span>{daysRemaining}D REMAINING</span>
            </div>
@@ -125,9 +125,9 @@ export function WeeklyGoalsTracker({
                  <Sparkles className="w-6 h-6 text-primary drop-shadow-glow" />
                </div>
                <div>
-                 <p className="text-[10px] font-black uppercase tracking-widest text-primary opacity-70">Total Efficiency</p>
+                 <p className="text-caption font-black uppercase tracking-widest text-primary opacity-70">Total Efficiency</p>
                  <p className="text-base font-black italic tracking-tighter">
-                   {completedGoals} / {goals.length} <span className="text-muted-foreground/50 not-italic ml-1 uppercase text-[10px] tracking-normal font-bold">Goals Locked</span>
+                   {completedGoals} / {goals.length} <span className="text-muted-foreground/50 not-italic ml-1 uppercase text-caption tracking-normal font-bold">Goals Locked</span>
                  </p>
                </div>
              </div>
@@ -135,7 +135,7 @@ export function WeeklyGoalsTracker({
                <p className="text-3xl font-black italic tracking-tighter text-primary leading-none">{Math.round(totalProgress)}%</p>
                <div className="flex items-center justify-end gap-1 mt-1">
                  <Zap className="w-3 h-3 text-primary" />
-                 <p className="text-[10px] font-black uppercase tracking-tighter text-muted-foreground">
+                 <p className="text-caption font-black uppercase tracking-tighter text-muted-foreground">
                    {totalXPReward} / {potentialXP} XP SECURED
                  </p>
                </div>

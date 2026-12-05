@@ -31,9 +31,9 @@ export function CardTile({ code, name, description, rarity, quantity }: CardTile
       )}
     >
       <div className="flex items-start justify-between gap-2">
-        <span className="font-mono text-[10px] uppercase tracking-wider opacity-70">{code}</span>
+        <span className="font-mono text-caption uppercase tracking-wider opacity-70">{code}</span>
         {quantity > 1 && (
-          <span className="rounded-full bg-background/80 px-2 py-0.5 text-[10px] font-bold text-foreground">
+          <span className="rounded-full bg-background/80 px-2 py-0.5 text-caption font-bold text-foreground">
             x{quantity}
           </span>
         )}
@@ -53,7 +53,7 @@ export function CardTile({ code, name, description, rarity, quantity }: CardTile
         </div>
       )}
 
-      <span className="mt-auto pt-1 text-[10px] font-medium uppercase tracking-wide opacity-80">
+      <span className="mt-auto pt-1 text-caption font-medium uppercase tracking-wide opacity-80">
         {RARITY_LABEL[rarity]}
       </span>
     </div>

@@ -163,7 +163,7 @@ export function ManagerConsolidatedDashboard() {
                     className={`p-2 rounded-lg text-center ${label.color} bg-opacity-20`}
                   >
                     <p className="text-2xl font-bold">{count}</p>
-                    <p className="text-[10px] text-muted-foreground truncate">{label.name}</p>
+                    <p className="text-caption text-muted-foreground truncate">{label.name}</p>
                   </div>
                 );
               })}

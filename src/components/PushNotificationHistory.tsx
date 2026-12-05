@@ -133,8 +133,8 @@ export function PushNotificationHistory() {
                           <p className="truncate text-sm font-medium">{log.title}</p>
                         </div>
                         <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{log.message}</p>
-                        <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
-                          <Badge variant="outline" className={cn("h-5 px-1.5 text-[10px]", meta.cls)}>
+                        <div className="mt-2 flex flex-wrap items-center gap-1.5 text-caption text-muted-foreground">
+                          <Badge variant="outline" className={cn("h-5 px-1.5 text-caption", meta.cls)}>
                             {meta.label}
                             {log.status_code ? ` · ${log.status_code}` : ""}
                           </Badge>
@@ -151,7 +151,7 @@ export function PushNotificationHistory() {
                           ) : null}
                         </div>
                         {log.error ? (
-                          <p className="mt-2 rounded border border-destructive/20 bg-destructive/5 px-2 py-1 font-mono text-[11px] text-destructive/80">
+                          <p className="mt-2 rounded border border-destructive/20 bg-destructive/5 px-2 py-1 font-mono text-caption text-destructive/80">
                             {log.error.slice(0, 240)}
                           </p>
                         ) : null}

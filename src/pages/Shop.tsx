@@ -233,7 +233,7 @@ export default function Shop() {
                 </div>
                 
                 <div className="text-center md:text-left">
-                  <p className="text-[10px] md:text-xs font-black uppercase tracking-[0.4em] text-amber-500/80 mb-2">Seu saldo de moedas</p>
+                  <p className="text-caption md:text-xs font-black uppercase tracking-[0.4em] text-amber-500/80 mb-2">Seu saldo de moedas</p>
                   <div className="flex items-baseline gap-2">
                     <h2 className="text-5xl md:text-7xl font-black italic tracking-tighter text-white drop-shadow-2xl">
                       {formatNumber(userCoins)}
@@ -245,7 +245,7 @@ export default function Shop() {
               
               <div className="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
                 <div className="px-6 py-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md hidden lg:block">
-                  <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Status da carteira</p>
+                  <p className="text-caption font-bold text-muted-foreground uppercase tracking-widest mb-1">Status da carteira</p>
                   <p className="text-sm font-black text-green-500 flex items-center gap-2">
                     <Star className="w-3 h-3 fill-green-500" />
                     {userLevel >= 10 ? "NÍVEL ELITE" : `NÍVEL ${userLevel}`}
@@ -278,7 +278,7 @@ export default function Shop() {
                <div className="flex items-center gap-3">
                  <div className="hidden sm:flex items-center gap-2 px-4 py-3 rounded-xl bg-zinc-900/50 border border-white/5">
                    <Filter className="w-3.5 h-3.5 text-zinc-500" />
-                   <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Filtro ativo</span>
+                   <span className="text-caption font-black text-zinc-500 uppercase tracking-widest">Filtro ativo</span>
                  </div>
                </div>
              </div>
@@ -412,10 +412,10 @@ export default function Shop() {
               <DialogHeader className="space-y-2">
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                  <span className="text-[10px] font-black text-primary uppercase tracking-[0.4em]">Protocolo_de_Aquisição</span>
+                  <span className="text-caption font-black text-primary uppercase tracking-[0.4em]">Protocolo_de_Aquisição</span>
                 </div>
                 <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter text-white">Confirmar resgate</DialogTitle>
-                <DialogDescription className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+                <DialogDescription className="text-caption font-bold uppercase tracking-widest text-zinc-500">
                   Autorização necessária para transferência de ativos digitais
                 </DialogDescription>
               </DialogHeader>
@@ -434,13 +434,13 @@ export default function Shop() {
                     </div>
                     <div className="flex-1 space-y-1">
                       <h3 className="font-black uppercase italic tracking-tighter text-xl text-white">{selectedReward.name}</h3>
-                      <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-tight line-clamp-2">{selectedReward.description}</p>
+                      <p className="text-caption font-bold text-zinc-400 uppercase tracking-tight line-clamp-2">{selectedReward.description}</p>
                     </div>
                   </div>
 
                   <div className="space-y-3">
                     <div className="flex items-center justify-between p-4 rounded-2xl bg-zinc-900/50 border border-white/5">
-                      <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Custo operacional</span>
+                      <span className="text-caption font-black text-zinc-500 uppercase tracking-widest">Custo operacional</span>
                       <div className="flex items-center gap-2">
                         <Coins className="w-4 h-4 text-amber-500" />
                         <span className="text-xl font-black italic tracking-tighter text-white">
@@ -453,7 +453,7 @@ export default function Shop() {
                     </div>
 
                     <div className="flex items-center justify-between p-4 rounded-2xl bg-zinc-900/50 border border-white/5">
-                      <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Saldo remanescente</span>
+                      <span className="text-caption font-black text-zinc-500 uppercase tracking-widest">Saldo remanescente</span>
                       <div className="flex items-center gap-2">
                         <Coins className="w-4 h-4 text-zinc-600" />
                         <span className={cn("text-xl font-black italic tracking-tighter", saldoInsuficiente ? "text-red-400" : "text-zinc-400")}>{formatNumber(userCoins - selectedPrice)}</span>
@@ -464,7 +464,7 @@ export default function Shop() {
               )}
 
               {selectedReward && !podeConfirmar && (
-                <p className="text-[10px] font-black uppercase tracking-widest text-red-400">
+                <p className="text-caption font-black uppercase tracking-widest text-red-400">
                   {semEstoque ? "Sem estoque — aguarde reposição" : saldoInsuficiente ? "Saldo insuficiente para este resgate" : ""}
                 </p>
               )}

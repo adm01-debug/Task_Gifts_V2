@@ -153,7 +153,7 @@ function PairCard({
       <CardContent className="p-5 space-y-4">
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-1">
-            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
+            <p className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground">
               {role === "mentor" ? "Seu mentorado" : "Seu mentor"}
             </p>
             <PersonChip person={counterpart} />
@@ -280,22 +280,22 @@ function MissionCard({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="secondary" className="text-[10px] uppercase tracking-wider font-bold">
+          <Badge variant="secondary" className="text-caption uppercase tracking-wider font-bold">
             {MISSION_TYPE_LABEL[mission.mission_type]}
           </Badge>
-          <Badge variant="outline" className="text-[10px] uppercase tracking-wider font-bold">
+          <Badge variant="outline" className="text-caption uppercase tracking-wider font-bold">
             {DIFFICULTY_LABEL[mission.difficulty]}
           </Badge>
           <Badge
             variant="outline"
-            className="text-[10px] uppercase tracking-wider font-bold text-primary border-primary/30"
+            className="text-caption uppercase tracking-wider font-bold text-primary border-primary/30"
           >
             +{mission.xp_reward} XP
           </Badge>
           {mission.coin_reward > 0 && (
             <Badge
               variant="outline"
-              className="text-[10px] uppercase tracking-wider font-bold text-amber-400 border-amber-400/30"
+              className="text-caption uppercase tracking-wider font-bold text-amber-400 border-amber-400/30"
             >
               +{mission.coin_reward} moedas
             </Badge>

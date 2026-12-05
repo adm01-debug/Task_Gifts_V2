@@ -102,7 +102,7 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
              </AnimatePresence>
  
              <div className="flex flex-col -space-y-1">
-               <span className={`text-[10px] font-black uppercase tracking-widest ${currentTier.color} opacity-70`}>Multiplier</span>
+               <span className={`text-caption font-black uppercase tracking-widest ${currentTier.color} opacity-70`}>Multiplier</span>
                <span className={`text-base font-black italic tracking-tighter ${currentTier.color}`}>
                  x{multiplier.toFixed(1)}
                </span>
@@ -115,7 +115,7 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
  
            {combo.actions_count > 0 && (
              <div className="flex flex-col -space-y-1">
-               <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground opacity-50">Actions</span>
+               <span className="text-caption font-black uppercase tracking-widest text-muted-foreground opacity-50">Actions</span>
                <span className="text-xs font-black text-muted-foreground">
                  {combo.actions_count}
                </span>
@@ -257,7 +257,7 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
                 >
                   {index + 1}
                 </div>
-                <span className="text-[10px] mt-1">x{tier.multiplier}</span>
+                <span className="text-caption mt-1">x{tier.multiplier}</span>
               </div>
             ))}
           </div>

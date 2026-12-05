@@ -77,7 +77,7 @@ function BudgetCard({
       <CardHeader className="pb-2">
         <CardTitle className="text-sm font-medium flex items-center gap-2">
           {icon} {title}
-          <Badge variant="outline" className="ml-auto text-[10px]">SLO {slo}%</Badge>
+          <Badge variant="outline" className="ml-auto text-caption">SLO {slo}%</Badge>
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">

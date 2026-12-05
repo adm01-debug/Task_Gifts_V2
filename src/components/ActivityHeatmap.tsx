@@ -221,7 +221,7 @@ export function ActivityHeatmap({
                   className="h-3 flex items-center justify-end pr-1"
                   style={{ visibility: i % 2 === 1 ? "visible" : "hidden" }}
                 >
-                  <span className="text-[10px] text-muted-foreground">
+                  <span className="text-caption text-muted-foreground">
                     {day}
                   </span>
                 </div>

@@ -98,7 +98,7 @@ export function SearchFilters({
                     className="flex items-center justify-between"
                   >
                     <span>{getCategoryLabel(cat)}</span>
-                    <kbd className="ml-2 h-4 select-none items-center rounded border bg-muted px-1 font-mono text-[10px] font-medium text-muted-foreground">
+                    <kbd className="ml-2 h-4 select-none items-center rounded border bg-muted px-1 font-mono text-caption font-medium text-muted-foreground">
                       {index + 1}
                     </kbd>
                   </DropdownMenuCheckboxItem>

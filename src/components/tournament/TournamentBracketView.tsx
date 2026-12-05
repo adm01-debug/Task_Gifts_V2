@@ -95,7 +95,7 @@ export function TournamentBracketView({
                   >
                     <span className="flex items-center gap-1.5 truncate">
                       {p?.seed ? (
-                        <Badge variant="secondary" className="h-5 px-1.5 text-[10px]">
+                        <Badge variant="secondary" className="h-5 px-1.5 text-caption">
                           {p.seed}
                         </Badge>
                       ) : null}
@@ -108,7 +108,7 @@ export function TournamentBracketView({
                 ))}
 
                 {match.status === "bye" && (
-                  <Badge variant="outline" className="mt-1 text-[10px]">Avanço automático</Badge>
+                  <Badge variant="outline" className="mt-1 text-caption">Avanço automático</Badge>
                 )}
 
                 {canReport && editing !== match.id && (

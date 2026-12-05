@@ -300,7 +300,7 @@ export default function Runbook() {
                     )}
                     <span className="text-muted-foreground">{formatDate(t.created_at, "datetime")}</span>
                     {!alertId && t.alert_id && (
-                      <code className="text-[10px] text-muted-foreground">alerta {t.alert_id.slice(0, 8)}…</code>
+                      <code className="text-caption text-muted-foreground">alerta {t.alert_id.slice(0, 8)}…</code>
                     )}
                   </div>
                   {t.step_title && <div className="text-sm font-medium mt-0.5">{t.step_title}</div>}

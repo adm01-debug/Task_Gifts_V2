@@ -119,7 +119,7 @@ export function BehavioralBadgesWidget() {
       <CardHeader className="pb-4 relative z-10">
         <div className="flex items-center justify-between">
           <div className="space-y-1">
-            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-primary">Protocolos ativos</p>
+            <p className="text-caption font-black uppercase tracking-[0.3em] text-primary">Protocolos ativos</p>
             <CardTitle className="flex items-center gap-2 text-xl font-black italic uppercase tracking-tighter text-white">
               <ShieldCheck className="h-5 w-5 text-primary" />
               Badges de conduta
@@ -143,13 +143,13 @@ export function BehavioralBadgesWidget() {
           <TabsList className="grid grid-cols-2 w-full bg-white/[0.03] border border-white/5 p-1 rounded-xl h-11">
             <TabsTrigger 
               value="progress" 
-              className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-black uppercase tracking-widest text-[10px]"
+              className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-black uppercase tracking-widest text-caption"
             >
               Objetivos imediatos
             </TabsTrigger>
             <TabsTrigger 
               value="all"
-              className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-black uppercase tracking-widest text-[10px]"
+              className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-black uppercase tracking-widest text-caption"
             >
               Arquivos de conduta
             </TabsTrigger>
@@ -191,12 +191,12 @@ export function BehavioralBadgesWidget() {
                               <h5 className="font-black text-white italic uppercase tracking-tighter truncate text-sm">
                                 {badge.name}
                               </h5>
-                              <p className="text-[10px] text-slate-500 uppercase font-bold tracking-wide line-clamp-1">
+                              <p className="text-caption text-slate-500 uppercase font-bold tracking-wide line-clamp-1">
                                 {badge.description}
                               </p>
                             </div>
                             <Badge variant="outline" className={cn(
-                              "text-[8px] font-black uppercase tracking-[0.15em] py-0 px-2 border",
+                              "text-caption font-black uppercase tracking-[0.15em] py-0 px-2 border",
                               rarityColors[badge.rarity]
                             )}>
                               {badge.rarity}
@@ -205,8 +205,8 @@ export function BehavioralBadgesWidget() {
                           
                           <div className="space-y-1.5">
                             <div className="flex justify-between items-end mb-1">
-                              <span className="text-[9px] font-black text-primary uppercase tracking-widest">Progresso: {Math.round(progress)}%</span>
-                              <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">{remaining} restantes</span>
+                              <span className="text-caption font-black text-primary uppercase tracking-widest">Progresso: {Math.round(progress)}%</span>
+                              <span className="text-caption font-bold text-slate-500 uppercase tracking-widest">{remaining} restantes</span>
                             </div>
                             <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
                               <motion.div 
@@ -220,11 +220,11 @@ export function BehavioralBadgesWidget() {
                           <div className="flex gap-4 pt-1">
                             <div className="flex items-center gap-1.5">
                               <Zap className="h-3 w-3 text-primary" />
-                              <span className="text-[9px] font-black text-white">+{badge.xpReward} XP</span>
+                              <span className="text-caption font-black text-white">+{badge.xpReward} XP</span>
                             </div>
                             <div className="flex items-center gap-1.5">
                               <Star className="h-3 w-3 text-amber-500" />
-                              <span className="text-[9px] font-black text-white">+{badge.coinReward} TOKENS</span>
+                              <span className="text-caption font-black text-white">+{badge.coinReward} TOKENS</span>
                             </div>
                           </div>
                         </div>
@@ -242,10 +242,10 @@ export function BehavioralBadgesWidget() {
               return (
                 <div key={category} className="space-y-4">
                   <div className="flex items-center justify-between border-b border-white/5 pb-2">
-                    <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">
+                    <h4 className="text-caption font-black text-slate-400 uppercase tracking-[0.3em]">
                       {categoryLabels[category] || category}
                     </h4>
-                    <Badge variant="secondary" className="bg-white/5 text-white text-[9px] font-black px-2 py-0.5 border border-white/5">
+                    <Badge variant="secondary" className="bg-white/5 text-white text-caption font-black px-2 py-0.5 border border-white/5">
                       {badges.filter(b => unlockedKeys.has(b.key)).length}/{badges.length}
                     </Badge>
                   </div>
@@ -276,13 +276,13 @@ export function BehavioralBadgesWidget() {
                           )}>
                             <IconComponent className={cn("h-6 w-6", !isUnlocked && 'opacity-30')} />
                           </div>
-                          <p className="text-[10px] font-black uppercase tracking-tighter italic text-white truncate px-1">
+                          <p className="text-caption font-black uppercase tracking-tighter italic text-white truncate px-1">
                             {badge.name}
                           </p>
                           {isUnlocked && (
                             <div className="flex items-center justify-center gap-1 mt-2">
                               <Zap className="h-2.5 w-2.5 text-primary" />
-                              <span className="text-[8px] font-black text-primary">+{badge.xpReward} XP</span>
+                              <span className="text-caption font-black text-primary">+{badge.xpReward} XP</span>
                             </div>
                           )}
                         </motion.div>

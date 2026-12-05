@@ -87,7 +87,7 @@ export function SlaTargetEditor({
                 value={mtta}
                 onChange={(e) => setMtta(e.target.value)}
               />
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-caption text-muted-foreground">
                 {formatMinutes(validation.normalized.mttaMinutes)}
               </p>
             </div>
@@ -99,7 +99,7 @@ export function SlaTargetEditor({
                 value={mttr}
                 onChange={(e) => setMttr(e.target.value)}
               />
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-caption text-muted-foreground">
                 {formatMinutes(validation.normalized.mttrMinutes)}
               </p>
             </div>

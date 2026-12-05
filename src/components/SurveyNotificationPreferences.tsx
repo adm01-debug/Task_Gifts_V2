@@ -100,7 +100,7 @@ export function SurveyNotificationPreferences() {
                 </div>
               </div>
             ))}
-            <p className="pt-1 text-[11px] text-muted-foreground">
+            <p className="pt-1 text-caption text-muted-foreground">
               Vale para os lembretes automáticos dos ciclos de pesquisa. As perguntas em si continuam
               disponíveis nas páginas de engajamento e de clima.
             </p>

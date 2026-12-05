@@ -101,19 +101,19 @@ const DailyQuestsComponent = () => {
             </div>
             <div>
               <h3 className="text-xs font-black uppercase tracking-widest text-white leading-none mb-1">Combat quests</h3>
-              <p className="text-[10px] font-black text-muted-foreground opacity-70 italic tracking-tighter">DAILY_OBJECTIVES_ACTIVE</p>
+              <p className="text-caption font-black text-muted-foreground opacity-70 italic tracking-tighter">DAILY_OBJECTIVES_ACTIVE</p>
             </div>
           </div>
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/40 border border-white/5">
             <Clock className="w-3.5 h-3.5 text-primary" />
-            <span className="text-[10px] font-black text-white italic">{tempoRestante}_REMAINING</span>
+            <span className="text-caption font-black text-white italic">{tempoRestante}_REMAINING</span>
           </div>
         </div>
 
         <div className="space-y-2">
           <div className="flex justify-between items-end">
-            <span className="text-[10px] font-black text-muted-foreground tracking-widest uppercase">Sync Status: {Math.round((completedCount / (dailyMissions.length || 1)) * 100)}%</span>
-            <span className="text-[10px] font-black text-primary italic">{completedCount}/{dailyMissions.length} COMPLETED</span>
+            <span className="text-caption font-black text-muted-foreground tracking-widest uppercase">Sync Status: {Math.round((completedCount / (dailyMissions.length || 1)) * 100)}%</span>
+            <span className="text-caption font-black text-primary italic">{completedCount}/{dailyMissions.length} COMPLETED</span>
           </div>
           <div className="h-2 rounded-full bg-black/40 overflow-hidden p-0.5 border border-white/5">
             <motion.div
@@ -132,11 +132,11 @@ const DailyQuestsComponent = () => {
           >
             <div className="flex items-center gap-3">
               <Sparkles className="w-4 h-4 text-emerald-500 animate-pulse" />
-              <span className="text-[10px] font-black text-emerald-500 uppercase tracking-widest">
+              <span className="text-caption font-black text-emerald-500 uppercase tracking-widest">
                 {claimableCount} Rewards Available
               </span>
             </div>
-            <div className="text-[9px] font-black text-emerald-500/60 tracking-tighter italic group-hover:translate-x-1 transition-transform">PROCEED_TO_COORDINATES {" >>"}</div>
+            <div className="text-caption font-black text-emerald-500/60 tracking-tighter italic group-hover:translate-x-1 transition-transform">PROCEED_TO_COORDINATES {" >>"}</div>
           </motion.div>
         )}
       </div>
@@ -146,7 +146,7 @@ const DailyQuestsComponent = () => {
           {dailyMissions.length === 0 ? (
             <div className="py-12 flex flex-col items-center justify-center opacity-30">
               <Target className="w-12 h-12 mb-4" />
-              <p className="text-[10px] font-black uppercase tracking-widest">NO_OBJECTIVES_IN_SECTOR</p>
+              <p className="text-caption font-black uppercase tracking-widest">NO_OBJECTIVES_IN_SECTOR</p>
             </div>
           ) : (
             dailyMissions.map((mission, i) => {
@@ -180,13 +180,13 @@ const DailyQuestsComponent = () => {
                     <div className="flex-1 min-w-0 space-y-1.5">
                       <div className="flex items-center justify-between">
                         <h4 className={cn(
-                          "font-black text-[10px] uppercase tracking-widest truncate",
+                          "font-black text-caption uppercase tracking-widest truncate",
                           isClaimed ? "text-muted-foreground" : "text-white"
                         )}>
                           {mission.title}
                         </h4>
                         <div className="flex items-center gap-2">
-                          <span className="text-[9px] font-black text-primary italic">+{mission.xp_reward}XP</span>
+                          <span className="text-caption font-black text-primary italic">+{mission.xp_reward}XP</span>
                         </div>
                       </div>
 
@@ -202,7 +202,7 @@ const DailyQuestsComponent = () => {
                           />
                         </div>
                       ) : (
-                        <div className="flex items-center gap-1.5 text-[9px] font-black text-emerald-500/60 uppercase tracking-tighter">
+                        <div className="flex items-center gap-1.5 text-caption font-black text-emerald-500/60 uppercase tracking-tighter">
                           <CheckCircle2 className="w-3 h-3" /> OBJECTIVE_SECURED
                         </div>
                       )}
@@ -214,7 +214,7 @@ const DailyQuestsComponent = () => {
                         whileTap={{ scale: 0.95 }}
                         onClick={() => handleClaim(mission)}
                         disabled={claimingIds.has(mission.progress.id)}
-                        className="shrink-0 h-8 px-4 rounded-xl bg-emerald-500 text-white text-[9px] font-black uppercase tracking-widest shadow-glow-success"
+                        className="shrink-0 h-8 px-4 rounded-xl bg-emerald-500 text-white text-caption font-black uppercase tracking-widest shadow-glow-success"
                       >
                         {claimingIds.has(mission.progress.id) ? "..." : "COLLECT"}
                       </motion.button>
@@ -230,9 +230,9 @@ const DailyQuestsComponent = () => {
       <div className="p-4 bg-black/20 border-t border-white/5 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Flame className="w-3 h-3 text-orange-500" />
-          <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">ACTIVE_OPS_STREAK: 7D</span>
+          <span className="text-caption font-black uppercase tracking-widest text-muted-foreground">ACTIVE_OPS_STREAK: 7D</span>
         </div>
-        <span className="text-[9px] font-black text-primary tracking-tighter italic">V4.0_DELTA</span>
+        <span className="text-caption font-black text-primary tracking-tighter italic">V4.0_DELTA</span>
       </div>
     </motion.div>
   );

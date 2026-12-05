@@ -164,7 +164,7 @@ export default function MemoryDeckAdminPage() {
                         <span className="text-sm font-semibold text-foreground">{deck.title}</span>
                         <Badge
                           variant={deck.is_active ? "secondary" : "outline"}
-                          className="mt-1 text-[10px]"
+                          className="mt-1 text-caption"
                         >
                           {deck.is_active ? "Ativo" : "Inativo"}
                         </Badge>
