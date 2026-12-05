@@ -50,10 +50,12 @@ export function useCurrentProfile() {
   });
 }
 
-export function useProfiles() {
+/** `opcoes.enabled` permite carregar so quando a busca global abrir (etapa 172). */
+export function useProfiles(opcoes?: { enabled?: boolean }) {
   return useQuery({
     queryKey: profileKeys.lists(),
     queryFn: () => profilesService.getAll(),
+    enabled: opcoes?.enabled ?? true,
   });
 }
 

@@ -61,6 +61,9 @@ interface SearchResultsListProps {
   questSearchResults: Array<{ item: { id: string; title: string; icon?: string; difficulty: string; xp_reward: number }; matches?: Array<{ key?: string; indices?: readonly [number, number][] }> }>;
   userSearchResults: Array<{ item: { id: string; display_name: string | null; email: string | null; avatar_url: string | null; level: number; xp: number }; matches?: Array<{ key?: string; indices?: readonly [number, number][] }> }>;
   handleSelect: (type: string, id: string, label: string, icon: string) => void;
+  /** Etapa 172: carregando / falha de rede / nenhum resultado para o termo. */
+  estadoDaBusca?: { tipo: "carregando" | "erro" | "vazio" | "resultados"; refazer?: () => void };
+  termoBuscado?: string;
 }
 
 export function SearchResultsList({
@@ -77,18 +80,48 @@ export function SearchResultsList({
   questSearchResults,
   userSearchResults,
   handleSelect,
+  estadoDaBusca,
+  termoBuscado,
 }: SearchResultsListProps) {
   return (
     <CommandList>
       <CommandEmpty>
-        <EmptyState
-          compact
-          variant="no-results"
-          icon={Search}
-          title="Nenhum resultado nesta busca"
-          description="Tente outra palavra ou remova os filtros."
-          action={hasActiveFilters ? { label: "Limpar filtros", onClick: clearFilters } : undefined}
-        />
+        {estadoDaBusca?.tipo === "carregando" ? (
+          <EmptyState
+            compact
+            variant="no-data"
+            icon={Search}
+            title="Carregando…"
+            description="Buscando trilhas, quests e pessoas."
+          />
+        ) : estadoDaBusca?.tipo === "erro" ? (
+          <EmptyState
+            compact
+            variant="error"
+            icon={Search}
+            title="Não foi possível buscar"
+            description="Verifique sua conexão e tente de novo."
+            action={{ label: "Tentar de novo", onClick: () => estadoDaBusca.refazer?.() }}
+          />
+        ) : estadoDaBusca?.tipo === "vazio" && termoBuscado ? (
+          <EmptyState
+            compact
+            variant="no-results"
+            icon={Search}
+            title={`Nenhum resultado para "${termoBuscado}"`}
+            description="Tente outro termo ou veja as ações rápidas abaixo."
+            action={hasActiveFilters ? { label: "Limpar filtros", onClick: clearFilters } : undefined}
+          />
+        ) : (
+          <EmptyState
+            compact
+            variant="no-results"
+            icon={Search}
+            title="Nenhum resultado nesta busca"
+            description="Tente outra palavra ou remova os filtros."
+            action={hasActiveFilters ? { label: "Limpar filtros", onClick: clearFilters } : undefined}
+          />
+        )}
       </CommandEmpty>
 
       {recentSearches.length > 0 && categoryFilter === "all" && (

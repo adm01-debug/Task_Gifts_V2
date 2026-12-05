@@ -19,10 +19,12 @@ export const questKeys = {
 };
 
 // Queries
-export function useQuests(status?: QuestStatus) {
+/** `opcoes.enabled` permite carregar so quando a busca global abrir (etapa 172). */
+export function useQuests(status?: QuestStatus, opcoes?: { enabled?: boolean }) {
   return useQuery({
     queryKey: questKeys.list(status),
     queryFn: () => questsService.getAll(status),
+    enabled: opcoes?.enabled ?? true,
   });
 }
 

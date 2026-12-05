@@ -14,10 +14,12 @@ export const trailKeys = {
   prerequisites: () => [...trailKeys.all, "prerequisites"] as const,
 };
 
-export function usePublishedTrails() {
+/** `opcoes.enabled` permite carregar so quando a busca global abrir (etapa 172). */
+export function usePublishedTrails(opcoes?: { enabled?: boolean }) {
   return useQuery({
     queryKey: trailKeys.published(),
     queryFn: () => trailsService.getPublishedTrails(),
+    enabled: opcoes?.enabled ?? true,
   });
 }
 
