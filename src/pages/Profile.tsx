@@ -15,6 +15,7 @@ import { ProfileKudosSection } from "@/components/ProfileKudosSection";
 import { CompetencyRadar } from "@/components/CompetencyRadar";
 import { CertificationsPanel } from "@/components/CertificationsPanel";
 import { SoundSettingsCard } from "@/components/SoundSettingsCard";
+import { AccessibilitySettings } from "@/components/accessibility/AccessibilitySettings";
 import { PushNotificationToggle } from "@/components/PushNotificationToggle";
 import { PushNotificationGlobalToggle } from "@/components/PushNotificationGlobalToggle";
 import { NotificationQuietHoursCard } from "@/components/NotificationQuietHoursCard";
@@ -295,6 +296,9 @@ const Profile = () => {
         <SectionErrorBoundary sectionName="Segurança"><TwoFactorSetup /></SectionErrorBoundary>
         <SectionErrorBoundary sectionName="Passkeys"><PasskeysPanel /></SectionErrorBoundary>
         <SoundSettingsCard />
+        <div id="acessibilidade" className="scroll-mt-24">
+          <SectionErrorBoundary sectionName="Acessibilidade"><AccessibilitySettings /></SectionErrorBoundary>
+        </div>
         <PushNotificationToggle />
                 <SectionErrorBoundary sectionName="Push global"><PushNotificationGlobalToggle /></SectionErrorBoundary>
         <SectionErrorBoundary sectionName="Perfil demográfico"><MyDemographicValuesCard /></SectionErrorBoundary>

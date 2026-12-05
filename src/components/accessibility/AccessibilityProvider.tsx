@@ -30,6 +30,33 @@ const defaultSettings: AccessibilitySettings = {
 };
 
 const STORAGE_KEY = "accessibility-settings";
+// Chaves que o usuario escolheu na mao: a preferencia do sistema nao as
+// sobrescreve quando ela muda (antes a configuracao evaporava ao mudar o SO).
+const MANUAL_KEY = "accessibility-settings-manual";
+
+function lerEscolhasManuais(): string[] {
+  try {
+    const bruto = localStorage.getItem(MANUAL_KEY);
+    const lista: unknown = bruto ? JSON.parse(bruto) : [];
+    return Array.isArray(lista) ? lista.map(String) : [];
+  } catch {
+    return [];
+  }
+}
+
+function foiEscolhidoNaMao(key: string): boolean {
+  return lerEscolhasManuais().includes(key);
+}
+
+function marcarManual(key: string) {
+  try {
+    const atuais = lerEscolhasManuais();
+    if (atuais.includes(key)) return;
+    localStorage.setItem(MANUAL_KEY, JSON.stringify([...atuais, key]));
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 const AccessibilityContext = createContext<AccessibilityContextType | null>(null);
 
@@ -58,10 +85,12 @@ export const AccessibilityProvider = forwardRef<HTMLDivElement, { children: Reac
       const prefersHighContrast = window.matchMedia("(prefers-contrast: more)");
 
       const handleMotionChange = (e: MediaQueryListEvent) => {
+        if (foiEscolhidoNaMao("reducedMotion")) return;
         setSettings((prev) => ({ ...prev, reducedMotion: e.matches }));
       };
 
       const handleContrastChange = (e: MediaQueryListEvent) => {
+        if (foiEscolhidoNaMao("highContrast")) return;
         setSettings((prev) => ({ ...prev, highContrast: e.matches }));
       };
 
@@ -135,12 +164,17 @@ export const AccessibilityProvider = forwardRef<HTMLDivElement, { children: Reac
     }, []);
 
     const toggleSetting = useCallback((key: keyof Omit<AccessibilitySettings, "fontSize">) => {
+      marcarManual(key);
       setSettings((prev) => ({ ...prev, [key]: !prev[key] }));
     }, []);
 
     const resetSettings = useCallback(() => {
-      setSettings(defaultSettings);
       localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(MANUAL_KEY);
+      // Volta a seguir o sistema apos o restaurar.
+      const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const maisContraste = window.matchMedia("(prefers-contrast: more)").matches;
+      setSettings({ ...defaultSettings, reducedMotion: semMovimento, highContrast: maisContraste });
     }, []);
 
     const announceToScreenReader = useCallback((message: string, priority: "polite" | "assertive" = "polite") => {
