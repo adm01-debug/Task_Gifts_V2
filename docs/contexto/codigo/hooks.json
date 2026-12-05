@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 166,
+ "total": 167,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -949,7 +949,7 @@
     "useRemoveRole",
     "useSetDepartmentManager"
    ],
-   "linhas": 351,
+   "linhas": 342,
    "dominio": "hooks",
    "tabelas": [
     "team_members",
@@ -971,6 +971,22 @@
     "src/pages/ManagerDashboard.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useAdminUsers.utils.ts",
+   "hooks_exportados": [],
+   "linhas": 33,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/hooks/useAdminUsers.ts"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useAICoach.ts",

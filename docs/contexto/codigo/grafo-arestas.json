@@ -3736,6 +3736,7 @@
    "src/lib/requestId.ts"
   ],
   "src/hooks/useAdminUsers.ts": [
+   "src/hooks/useAdminUsers.utils.ts",
    "src/hooks/useRBAC.ts",
    "src/integrations/supabase/client.ts"
   ],

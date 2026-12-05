@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4302f1175681fe94d763157ebbba274f9e12b35a",
+  "commit": "ed7795a5091c6a3d64c0302ea91e98cb00a8f482",
   "branch": "main",
-  "data_commit": "2026-12-05T13:16:13-03:00",
+  "data_commit": "2026-12-05T14:26:56-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "ed7795a",
+    "data": "2026-12-05",
+    "assunto": "feat(admin): seleção em lote coerente e relato de falhas parciais (#452)"
+   },
    {
     "sha": "4302f11",
     "data": "2026-12-05",
@@ -126,18 +131,13 @@
     "sha": "84a33dd",
     "data": "2026-12-05",
     "assunto": "feat(admin): avisar antes de descartar anuncio ou pesquisa em rascunho (#424)"
-   },
-   {
-    "sha": "b2c2627",
-    "data": "2026-12-05",
-    "assunto": "feat(painel): exclusoes destrutivas pedem confirmacao com impacto (#423)"
    }
   ],
-  "arquivos_mudados_7d": 974,
+  "arquivos_mudados_7d": 976,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 195
+    "mudancas": 198
    },
    {
     "pasta": "src/components/ui",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1868,
-  "arquivos_codigo": 1414,
-  "linhas_codigo": 261336,
+  "arquivos_total": 1870,
+  "arquivos_codigo": 1416,
+  "linhas_codigo": 261564,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 19,
   "modulos": 74,
   "componentes": 548,
-  "hooks": 166,
+  "hooks": 167,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 339,
+  "testes": 340,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 486,
-   "linhas": 84702
+   "linhas": 84805
   },
   "src/constants": {
    "arquivos": 1,
@@ -407,8 +407,8 @@
    "linhas": 730
   },
   "src/hooks": {
-   "arquivos": 137,
-   "linhas": 15823
+   "arquivos": 138,
+   "linhas": 15847
   },
   "src/i18n": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 296,
-   "linhas": 37306
+   "arquivos": 297,
+   "linhas": 37407
   },
   "src/tests": {
    "arquivos": 21,

@@ -953,7 +953,7 @@
     "BulkActionsBar"
    ],
    "export_default": null,
-   "linhas": 81,
+   "linhas": 84,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -987,7 +987,7 @@
     "UserRow"
    ],
    "export_default": null,
-   "linhas": 173,
+   "linhas": 177,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -998,10 +998,11 @@
   {
    "arquivo": "src/components/admin/UsersManager.tsx",
    "exports": [
+    "LIMITE_POR_LOTE",
     "UsersManager"
    ],
    "export_default": null,
-   "linhas": 288,
+   "linhas": 384,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAllTeamMembers",

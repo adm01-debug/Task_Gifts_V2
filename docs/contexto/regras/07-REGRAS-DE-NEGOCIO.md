@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4302f11756` · branch `main` · 2026-12-05 16:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ed7795a509` · branch `main` · 2026-12-05 17:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1228,7 +1228,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `expiring_soon` | compara | `src/services/certificationsService.ts` |
 | `status` | `failed` | compara, escreve | `src/components/trails/AICourseBuilderDialog.tsx`<br>`src/lib/pushOutbox.ts`<br>`src/services/campaignImportService.ts`<br>`supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/push-device-revoked/index.ts`<br>… +2 |
 | `status` | `finished` | compara, filtra | `src/pages/TournamentsPage.tsx`<br>`src/services/lightningQuizService.ts`<br>`src/services/memoryGameService.ts` |
-| `status` | `fulfilled` | compara | `src/hooks/useAdminUsers.ts` |
+| `status` | `fulfilled` | compara | `src/hooks/useAdminUsers.utils.ts` |
 | `status` | `future` | compara, escreve | `src/components/AttendanceCalendar.tsx` |
 | `status` | `gap` | escreve | `src/lib/luckyWheelPayoutHistory.ts` |
 | `status` | `healthy` | escreve | `supabase/functions/error-budget-monitor/index.ts` |
@@ -1258,7 +1258,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `ready` | compara | `src/components/tournament/TournamentBracketView.tsx` |
 | `status` | `refunded` | compara | `src/components/auction/AuctionCard.tsx` |
 | `status` | `registration` | compara | `src/pages/TournamentsPage.tsx` |
-| `status` | `rejected` | compara, escreve | `src/hooks/useAdminUsers.ts`<br>`src/services/mentorshipService.ts` |
+| `status` | `rejected` | compara, escreve | `src/hooks/useAdminUsers.utils.ts`<br>`src/services/mentorshipService.ts` |
 | `status` | `revealed` | compara | `src/pages/ScratchCardPage.tsx` |
 | `status` | `reverted` | compara | `src/lib/campaignTeamSplitRevert.ts` |
 | `status` | `revoked` | compara | `src/components/push/PushDeviceList.tsx`<br>`src/lib/pushDevices.ts`<br>`supabase/migrations/20251213164818_77e12a61-a727-4556-b33b-03828d080ab1.sql` |
@@ -2861,6 +2861,7 @@ _nenhum item encontrado_
 | `PADRAO_FIM` | `"08:00"` | `src/components/NotificationQuietHoursCard.tsx` |
 | `TEMPO_DESFAZER_MS` | `8000` | `src/components/UndoToast.tsx` |
 | `ITEMS_PER_PAGE` | `10` | `src/components/admin/UsersManager.tsx` |
+| `LIMITE_POR_LOTE` | `200` | `src/components/admin/UsersManager.tsx` |
 | `NO_REWARD` | `"none"` | `src/components/auction/AuctionAdminForm.tsx` |
 | `MIN_HOURS` | `1` | `src/components/board/BoardStuckPlayersPanel.tsx` |
 | `MAX_HOURS` | `720` | `src/components/board/BoardStuckPlayersPanel.tsx` |
@@ -3498,6 +3499,7 @@ _nenhum item encontrado_
 | Erro ao carregar resultados | `src/components/admin/SurveyCreator.tsx` |
 | Erro ao criar pesquisa | `src/components/admin/SurveyCreator.tsx` |
 | Título é obrigatório | `src/components/admin/SurveyCreator.tsx` |
+|  className= | `src/components/admin/UsersManager.tsx` |
 | Erro ao adicionar ao departamento | `src/components/admin/UsersManager.tsx` |
 | Erro ao remover do departamento | `src/components/admin/UsersManager.tsx` |
 | Erro ao remover dos departamentos | `src/components/admin/UsersManager.tsx` |
@@ -3505,6 +3507,7 @@ _nenhum item encontrado_
 | Não foi possível atribuir os perfis de acesso | `src/components/admin/UsersManager.tsx` |
 | Não foi possível remover o cargo de acesso | `src/components/admin/UsersManager.tsx` |
 | Não foi possível remover os perfis de acesso | `src/components/admin/UsersManager.tsx` |
+| Selecione no máximo ${LIMITE_POR_LOTE} por lote. Estreite o filtro para caber. | `src/components/admin/UsersManager.tsx` |
 | Erro ao gerar PDI | `src/components/admin/ninebox/BoxDetailView.tsx` |
 |              tabIndex={-1}             className= | `src/components/auction/AuctionAdminForm.tsx` |
 | ; import { Button } from  | `src/components/auction/AuctionAdminForm.tsx` |
@@ -3705,9 +3708,7 @@ _nenhum item encontrado_
 | Erro ao reabrir pesquisa | `src/hooks/usePulseSurveys.ts` |
 | Erro ao solicitar permissão de notificações | `src/hooks/usePushNotifications.ts` |
 | Notificações foram bloqueadas. Habilite nas configurações do navegador. | `src/hooks/usePushNotifications.ts` |
-| Seu navegador não suporta notificações | `src/hooks/usePushNotifications.ts` |
-| Falha no enrollment | `src/hooks/useSalesCampaigns.ts` |
-| … +247 linhas — lista completa em `context.json` | |
+| … +249 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3778,7 +3779,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2963 testes em 323 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2969 testes em 324 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3937,6 +3938,7 @@ _nenhum item encontrado_
 | `src/test/formatacaoPtBr.test.tsx` | 6 | formatacao unica em pt-BR (etapa 75) · usa ponto de milhar e virgula decimal mesmo com o aparelho em en-US · formatCoins concorda singular e plural · formatDate cobre curta, longa, data e hora … |
 | `src/test/invokeEdgeSafe.simulation.test.ts` | 6 | backoffDelayMs · cresce exponencialmente e respeita o teto (500 amostras) · normaliza tentativas inválidas para a primeira · política de retry … |
 | `src/test/levels.test.ts` | 6 | levelProgress · começa zerado no nível 1 · conta XP dentro do nível atual · vira o nível exatamente em 1000 XP … |
+| `src/test/loteUsuarios152.test.tsx` | 6 | Seleção em lote de usuários (etapa 152) · caixa do cabeçalho fica indeterminada e o atalho seleciona o filtro inteiro · resumirLote + reenvio só dos falhos (etapa 153) · falha parcial mantém só os ids que falharam selecionados … |
 | `src/test/manifestPwa.test.ts` | 6 | ícones do manifest PWA · pwa-192x192.png é PNG, tem 192x192 de verdade e não pesa como um 1024 · pwa-512x512.png é PNG de verdade (era JPEG renomeado) e tem 512x512 · existe um ícone maskable próprio, não o mesmo arquivo do  … |
 | `src/test/mapaRotasPapel.test.tsx` | 6 | Manifesto de rotas como fonte unica de papel (etapa 48) · as rotas protegidas por papel declaram minRole no manifesto · rotaLiberadaPara respeita admin > manager > colaborador · o menu lateral nunca mostra item que o colaborador nao pode abrir … |
 | `src/test/mobileBottomNavGavetaVoltar.test.tsx` | 6 | MobileBottomNav - Voltar do celular fecha a gaveta Mais · a gaveta e um dialogo modal e o Esc a fecha · abrir a gaveta empilha uma entrada e fechar pelo backdrop a desfaz · tocar um item do menu fecha a gaveta, navega e nao deixa entrada orfa … |
@@ -4081,8 +4083,7 @@ _nenhum item encontrado_
 | `src/test/notificacoesDesfazer.test.tsx` | 3 | limpar todas as notificações · some da tela na hora, mas o banco só é tocado depois do aviso · desfazer cancela o commit e a lista volta idêntica |
 | `src/test/progressBarraArtesanal.test.tsx` | 3 | Progress com valor e nome (etapa 137) · valueText vira aria-valuetext, nao so o numero visual · toda barra artesanal de XP e um progressbar nomeado com valor em texto |
 | `src/test/pushRevocationBroadcast.simulation.test.ts` | 3 | buildRevocationBroadcast — simulação combinatória · cobre id × apelido × atual × relógio · resiste a entradas inválidas |
-| `src/test/pushRevocationNotice.simulation.test.ts` | 3 | buildRevocationNotice — simulação combinatória · cobre todas as combinações id × apelido × atual × relógio · é resiliente a entradas inválidas |
-| … +23 linhas — lista completa em `context.json` | | |
+| … +24 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

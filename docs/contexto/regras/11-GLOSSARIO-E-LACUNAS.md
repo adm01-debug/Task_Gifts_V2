@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4302f11756` · branch `main` · 2026-12-05 16:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ed7795a509` · branch `main` · 2026-12-05 17:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -324,7 +324,7 @@ _nenhum item encontrado_
 | status | valor `today-pending` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/AttendanceCalendar.tsx`<br>`escreve:src/components/AttendanceCalendar.tsx` |
 | status | valor `absent` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/AttendanceCalendar.tsx`<br>`escreve:src/components/AttendanceCalendar.tsx` |
 | status | valor `punctual` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/AttendanceCalendar.tsx` |
-| status | valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useAdminUsers.ts` |
+| status | valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useAdminUsers.utils.ts` |
 | status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useNotifications.ts` |
 | status | valor `expiring_soon` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/services/certificationsService.ts` |
 | status | valor `online` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/stories/data-display/StatsAndTables.stories.tsx` |

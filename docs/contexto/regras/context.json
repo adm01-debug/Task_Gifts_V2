@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4302f1175681fe94d763157ebbba274f9e12b35a",
+  "sha": "ed7795a5091c6a3d64c0302ea91e98cb00a8f482",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 16:19 UTC",
-  "files_total": 1879,
-  "code_files": 1761,
-  "code_lines": 308530
+  "generated_at": "2026-12-05 17:28 UTC",
+  "files_total": 1881,
+  "code_files": 1763,
+  "code_lines": 308758
  },
  "version": "1.3.2",
- "facts_hash": "997e117a29ed47af",
+ "facts_hash": "773f8f48fc2d1de8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,8 +203,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 711,
-   ".ts": 673,
+   ".tsx": 712,
+   ".ts": 674,
    ".sql": 341,
    ".mjs": 27,
    ".py": 5,
@@ -48835,7 +48835,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 205
+    "deps_count": 206
    },
    {
     "path": "",
@@ -49962,7 +49962,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 145
+    "deps_count": 146
    },
    {
     "path": "",
@@ -55789,7 +55789,7 @@
   {
    "module": "src/components",
    "files": 486,
-   "lines": 84702,
+   "lines": 84805,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56026,8 +56026,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 137,
-   "lines": 15823,
+   "files": 138,
+   "lines": 15847,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -56053,6 +56053,7 @@
     "useActivityReactions.ts: activityReactionsKeys, useActivityReactions, useToggleReaction",
     "useAdminAlerts.ts: AdminAlert, useAdminAlerts",
     "useAdminUsers.ts: adminUsersKeys, useAllUserRoles, useAllTeamMembers, useAssignRole, useRemoveRole, useAssignDepartment",
+    "useAdminUsers.utils.ts: BulkActionResult, resumirLote",
     "useAnnouncements.ts: useAnnouncements",
     "useAttendance.ts: attendanceKeys, useAttendanceSettings, useUserStreak, useTodayAttendance, useRecentAttendance, useCheckIn",
     "useAuctions.ts: auctionKeys, useAuctions, useMyAuctionBids, useAuctionSummary, usePlaceBid, useAdminAuctions",
@@ -56082,10 +56083,10 @@
     "useDailyWager.ts: dailyWagerKeys, useDailyWager, useWagerHistory, useSubmitWager, useWagerLeaderboard",
     "useDebounce.ts: useDebounce, useDebouncedCallback, useThrottledCallback",
     "useDemographics.ts: demographicKeys, useDemographicAttributes, useMyDemographicValues, useAllDemographicValues, useCreateDemographicAttribute, useUpdateDemographicAttribute",
-    "useDepartmentWars.ts: departmentWarKeys, useDepartmentWars, useDepartmentWarBoard, useDepartmentWarMetrics, useMyWarContributions, useDepartmentWarFeed",
-    "useDepartments.ts: departmentKeys, useDepartments, useDepartment, useDepartmentWithMembers, useTeamMembers, useCreateDepartment"
+    "useDepartmentWars.ts: departmentWarKeys, useDepartmentWars, useDepartmentWarBoard, useDepartmentWarMetrics, useMyWarContributions, useDepartmentWarFeed"
    ],
    "docs": [
+    "useAdminUsers.utils.ts: Etapa 152/153: resumo das ações em lote, mantido fora do hook para ser testável.",
     "useChartColors.ts: Paleta unica dos graficos (etapa 107). As cores vem dos tokens --chart-1..8, que mudam com o tema claro/escuro. Alem da cor, cada serie ganha um traco e marcador proprios: quem nao distingue verde de ambar continua lendo o grafico pela forma.",
     "useDebounce.ts: Custom debounce hook for rate-limiting user inputs Prevents excessive API calls and improves performance",
     "useI18n.ts: useI18n Hook Provides internationalization functionality for the application",
@@ -56119,6 +56120,7 @@
     "src/hooks/useActivityReactions.ts",
     "src/hooks/useAdminAlerts.ts",
     "src/hooks/useAdminUsers.ts",
+    "src/hooks/useAdminUsers.utils.ts",
     "src/hooks/useAnnouncements.ts",
     "src/hooks/useAttendance.ts",
     "src/hooks/useAuctions.ts",
@@ -56188,8 +56190,7 @@
     "src/hooks/useNotifications.ts",
     "src/hooks/useNr1Risk.ts",
     "src/hooks/useOnboarding.ts",
-    "src/hooks/useOneOnOnePreparation.ts",
-    "src/hooks/useOnlineStatus.ts"
+    "src/hooks/useOneOnOnePreparation.ts"
    ]
   },
   {
@@ -56958,8 +56959,8 @@
   },
   {
    "module": "src/test",
-   "files": 296,
-   "lines": 37306,
+   "files": 297,
+   "lines": 37407,
    "tables": [
     "kudos",
     "profiles"
@@ -64404,6 +64405,10 @@
    },
    {
     "file": "src/components/admin/UsersManager.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/admin/UsersManager.tsx",
     "msg": "Erro ao adicionar ao departamento"
    },
    {
@@ -64429,6 +64434,10 @@
    {
     "file": "src/components/admin/UsersManager.tsx",
     "msg": "Não foi possível remover os perfis de acesso"
+   },
+   {
+    "file": "src/components/admin/UsersManager.tsx",
+    "msg": "Selecione no máximo ${LIMITE_POR_LOTE} por lote. Estreite o filtro para caber."
    },
    {
     "file": "src/components/admin/ninebox/BoxDetailView.tsx",
@@ -78817,6 +78826,11 @@
     "value": "10"
    },
    {
+    "file": "src/components/admin/UsersManager.tsx",
+    "name": "LIMITE_POR_LOTE",
+    "value": "200"
+   },
+   {
     "file": "src/components/auction/AuctionAdminForm.tsx",
     "name": "NO_REWARD",
     "value": "\"none\""
@@ -82787,51 +82801,21 @@
     "kind": "compara"
    },
    {
-    "file": "src/hooks/useAdminUsers.ts",
-    "field": "status",
-    "value": "fulfilled",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useAdminUsers.ts",
+    "file": "src/hooks/useAdminUsers.utils.ts",
     "field": "status",
     "value": "rejected",
     "kind": "compara"
    },
    {
-    "file": "src/hooks/useAdminUsers.ts",
+    "file": "src/hooks/useAdminUsers.utils.ts",
     "field": "status",
     "value": "fulfilled",
     "kind": "compara"
    },
    {
-    "file": "src/hooks/useAdminUsers.ts",
-    "field": "status",
-    "value": "rejected",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useAdminUsers.ts",
+    "file": "src/hooks/useAdminUsers.utils.ts",
     "field": "status",
     "value": "fulfilled",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useAdminUsers.ts",
-    "field": "status",
-    "value": "rejected",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useAdminUsers.ts",
-    "field": "status",
-    "value": "fulfilled",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useAdminUsers.ts",
-    "field": "status",
-    "value": "rejected",
     "kind": "compara"
    },
    {
@@ -94887,6 +94871,30 @@
    {
     "file": "src/test/lojaResgateIdempotente.test.tsx",
     "name": "depois do sucesso a proxima compra usa outra chave"
+   },
+   {
+    "file": "src/test/loteUsuarios152.test.tsx",
+    "name": "Seleção em lote de usuários (etapa 152)"
+   },
+   {
+    "file": "src/test/loteUsuarios152.test.tsx",
+    "name": "caixa do cabeçalho fica indeterminada e o atalho seleciona o filtro inteiro"
+   },
+   {
+    "file": "src/test/loteUsuarios152.test.tsx",
+    "name": "resumirLote + reenvio só dos falhos (etapa 153)"
+   },
+   {
+    "file": "src/test/loteUsuarios152.test.tsx",
+    "name": "falha parcial mantém só os ids que falharam selecionados"
+   },
+   {
+    "file": "src/test/loteUsuarios152.test.tsx",
+    "name": "resumirLote (etapa 153)"
+   },
+   {
+    "file": "src/test/loteUsuarios152.test.tsx",
+    "name": "separa sucesso, ignorado e falha com motivo"
    },
    {
     "file": "src/test/luckyWheelAudit.simulation.test.ts",
@@ -116667,12 +116675,12 @@
      "idle": [
       "compara:src/components/ui/micro-quest-card.tsx"
      ],
-     "fulfilled": [
-      "compara:src/hooks/useAdminUsers.ts"
-     ],
      "rejected": [
-      "compara:src/hooks/useAdminUsers.ts",
+      "compara:src/hooks/useAdminUsers.utils.ts",
       "escreve:src/services/mentorshipService.ts"
+     ],
+     "fulfilled": [
+      "compara:src/hooks/useAdminUsers.utils.ts"
      ],
      "running": [
       "compara:src/hooks/useBossBattles.ts",
@@ -133323,7 +133331,7 @@
     "kind": "status",
     "msg": "valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "compara:src/hooks/useAdminUsers.ts"
+     "compara:src/hooks/useAdminUsers.utils.ts"
     ]
    },
    {
@@ -138332,23 +138340,30 @@
   },
   "src/components/admin/UsersManager.tsx": {
    "path": "src/components/admin/UsersManager.tsx",
-   "lines": 288,
+   "lines": 384,
    "exports": [
+    "const LIMITE_POR_LOTE",
     "function UsersManager"
    ],
    "errors": [
+    " className=",
     "Erro ao adicionar ao departamento",
     "Erro ao remover do departamento",
     "Erro ao remover dos departamentos",
     "Não foi possível atribuir o perfil de acesso",
     "Não foi possível atribuir os perfis de acesso",
     "Não foi possível remover o cargo de acesso",
-    "Não foi possível remover os perfis de acesso"
+    "Não foi possível remover os perfis de acesso",
+    "Selecione no máximo ${LIMITE_POR_LOTE} por lote. Estreite o filtro para caber."
    ],
    "params": [
     {
      "name": "ITEMS_PER_PAGE",
      "value": "10"
+    },
+    {
+     "name": "LIMITE_POR_LOTE",
+     "value": "200"
     }
    ]
   },
@@ -138523,7 +138538,7 @@
   },
   "src/components/admin/users/BulkActionsBar.tsx": {
    "path": "src/components/admin/users/BulkActionsBar.tsx",
-   "lines": 81,
+   "lines": 84,
    "exports": [
     "function BulkActionsBar"
    ]
@@ -138544,7 +138559,7 @@
   },
   "src/components/admin/users/UserRow.tsx": {
    "path": "src/components/admin/users/UserRow.tsx",
-   "lines": 173,
+   "lines": 177,
    "exports": [
     "function UserRow"
    ],
@@ -144334,7 +144349,7 @@
   },
   "src/hooks/useAdminUsers.ts": {
    "path": "src/hooks/useAdminUsers.ts",
-   "lines": 351,
+   "lines": 342,
    "exports": [
     "const adminUsersKeys",
     "function useAllUserRoles",
@@ -144430,48 +144445,6 @@
     "Usuário já possui este role",
     "Usuário já é membro deste departamento"
    ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "fulfilled",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "rejected",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "fulfilled",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "rejected",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "fulfilled",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "rejected",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "fulfilled",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "rejected",
-     "kind": "compara"
-    }
-   ],
    "hooks": [
     "useAllUserRoles",
     "useAllTeamMembers",
@@ -144485,6 +144458,32 @@
     "useBulkAssignDepartment",
     "useBulkRemoveFromDepartments"
    ]
+  },
+  "src/hooks/useAdminUsers.utils.ts": {
+   "path": "src/hooks/useAdminUsers.utils.ts",
+   "lines": 33,
+   "exports": [
+    "interface BulkActionResult",
+    "function resumirLote"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "rejected",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "fulfilled",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "fulfilled",
+     "kind": "compara"
+    }
+   ],
+   "doc": "Etapa 152/153: resumo das ações em lote, mantido fora do hook para ser testável."
   },
   "src/hooks/useAnnouncements.ts": {
    "path": "src/hooks/useAnnouncements.ts",
@@ -166352,6 +166351,22 @@
     "depois do sucesso a proxima compra usa outra chave"
    ]
   },
+  "src/test/loteUsuarios152.test.tsx": {
+   "path": "src/test/loteUsuarios152.test.tsx",
+   "lines": 101,
+   "is_test": true,
+   "errors": [
+    ").textContent).toContain("
+   ],
+   "tests": [
+    "Seleção em lote de usuários (etapa 152)",
+    "caixa do cabeçalho fica indeterminada e o atalho seleciona o filtro inteiro",
+    "resumirLote + reenvio só dos falhos (etapa 153)",
+    "falha parcial mantém só os ids que falharam selecionados",
+    "resumirLote (etapa 153)",
+    "separa sucesso, ignorado e falha com motivo"
+   ]
+  },
   "src/test/luckyWheelAudit.simulation.test.ts": {
    "path": "src/test/luckyWheelAudit.simulation.test.ts",
    "lines": 309,
@@ -175141,10 +175156,24 @@
   }
  },
  "git": {
-  "sha": "4302f1175681fe94d763157ebbba274f9e12b35a",
+  "sha": "ed7795a5091c6a3d64c0302ea91e98cb00a8f482",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "ed7795a",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(admin): seleção em lote coerente e relato de falhas parciais (#452)",
+    "files": [
+     "src/components/admin/UsersManager.tsx",
+     "src/components/admin/users/BulkActionsBar.tsx",
+     "src/components/admin/users/UserRow.tsx",
+     "src/hooks/useAdminUsers.ts",
+     "src/hooks/useAdminUsers.utils.ts",
+     "src/test/loteUsuarios152.test.tsx"
+    ]
+   },
    {
     "sha": "4302f11",
     "date": "2026-12-05",
@@ -175541,17 +175570,6 @@
      "src/test/notificacoesLidasNoToque.test.tsx",
      "src/test/notificationCenterKeyboard.test.tsx",
      "src/test/resgateDizSaldoEProximoPasso.test.tsx"
-    ]
-   },
-   {
-    "sha": "d492b3b",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat: confirmar entrega e estorno de resgate com motivo obrigatorio (etapa 113) (#418)",
-    "files": [
-     "src/components/shop-admin/PurchaseGovernanceDialog.tsx",
-     "src/hooks/usePurchaseGovernance.ts",
-     "src/test/governancaResgateConfirmacao.test.tsx"
     ]
    }
   ],
