@@ -11,6 +11,7 @@ import { shopService } from "@/services/shopService";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { EmptyState } from "@/components/ui/empty-state";
+import { ErrorState } from "@/components/ui/error-state";
  import { cn } from "@/lib/utils";
  import { SkeletonPurchaseHistory } from "@/components/ui/skeleton";
 
@@ -50,17 +51,14 @@ export function PurchaseHistory() {
   if (isError) {
     return (
       <Card className="bg-[#0d0e14] border-white/5 shadow-2xl">
-        <CardContent className="py-20 text-center space-y-4">
-          <div className="w-20 h-20 rounded-3xl bg-white/5 flex items-center justify-center mx-auto ring-1 ring-white/10">
-            <AlertCircle className="w-10 h-10 text-muted-foreground/40" />
-          </div>
-          <div className="space-y-2">
-            <h3 className="text-xl font-black uppercase tracking-tight italic">Falha ao carregar o histórico</h3>
-            <p className="text-sm text-muted-foreground max-w-sm mx-auto">
-              Não foi possível recuperar seus resgates agora. Eles continuam salvos — tente de novo.
-            </p>
-          </div>
-          <Button variant="outline" onClick={() => { void refetch(); }}>Tentar novamente</Button>
+        <CardContent className="p-0">
+          <ErrorState
+            variant="error"
+            compact
+            title="Falha ao carregar o histórico"
+            description="Não foi possível recuperar seus resgates agora. Eles continuam salvos."
+            onRetry={() => { void refetch(); }}
+          />
         </CardContent>
       </Card>
     );
