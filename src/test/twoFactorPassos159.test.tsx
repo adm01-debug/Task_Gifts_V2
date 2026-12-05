@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, beforeAll } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { TwoFactorSetup } from "@/components/auth/TwoFactorSetup";
 
@@ -37,6 +37,14 @@ vi.mock("@/components/security/ReauthProvider", () => ({
 vi.mock("qrcode", () => ({ default: { toDataURL: vi.fn().mockResolvedValue("data:image/png;base64,xxx") } }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock("@/services/loggingService", () => ({ logger: { apiError: vi.fn() } }));
+
+// O input-otp mede o campo com elementFromPoint; o jsdom nao implementa e o
+// erro so estoura no fim da corrida da suíte inteira.
+beforeAll(() => {
+  if (!document.elementFromPoint) {
+    Object.defineProperty(document, "elementFromPoint", { value: () => null, writable: true });
+  }
+});
 
 const abrir = async () => {
   render(<TwoFactorSetup />);
