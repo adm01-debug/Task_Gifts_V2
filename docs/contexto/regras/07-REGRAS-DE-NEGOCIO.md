@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3977d1a697` · branch `main` · 2026-12-05 04:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e25ba73909` · branch `main` · 2026-12-05 05:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3762,7 +3762,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2800 testes em 287 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2803 testes em 288 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4025,6 +4025,7 @@ _nenhum item encontrado_
 | `src/test/botaoCarregando.test.tsx` | 3 | Button loading · troca o rotulo pelo loadingText sem perder a largura reservada · falha explicita quando pede loading com asChild |
 | `src/test/buscaGlobalDestino.test.tsx` | 3 | busca global leva ao resultado certo · usuario encontrado abre o perfil DELE, nao o de quem busca · quest abre o painel com a quest escolhida |
 | `src/test/buscaGlobalQuestDestacada.test.tsx` | 3 | QuestsList com ?quest= vindo da busca global · destaca a quest escolhida mesmo quando o filtro de status a esconderia · rola a quest destacada para a area visivel |
+| `src/test/coresDeJogoSeguemTema.test.ts` | 3 | cores de jogo seguem o tema (etapa 108) · sem cor fixa de tema escuro em %s · existe o token de texto sobre midia nos dois temas |
 | `src/test/escalaTipografica.test.ts` | 3 | escala tipografica · nao usa fontes de 8 a 11px em nenhum componente · declara os tokens text-caption e text-label em rem |
 | `src/test/eventoSazonalRedirect.test.tsx` | 3 | Detalhe de evento sazonal (etapa 28) · sem sessão redireciona para /auth lembrando o evento (replace) · evento inexistente oferece Voltar seguro para Conquistas |
 | `src/test/kudosRealtime.test.ts` | 3 | assinatura de kudos compartilhada · duas montagens usam UM canal só e o toast dispara uma vez · usuários diferentes têm canais diferentes |

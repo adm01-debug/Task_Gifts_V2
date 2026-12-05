@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3977d1a697d46942a8abd17695eb0d7b47eebc54",
+  "commit": "e25ba739096a35762ae305ff4eac51a89ee8d01a",
   "branch": "main",
-  "data_commit": "2026-12-05T01:57:54-03:00",
+  "data_commit": "2026-12-05T02:19:28-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "e25ba73",
+    "data": "2026-12-05",
+    "assunto": "feat: cores de jogo por tokens semanticos e token on-media (etapa 108) (#414)"
+   },
    {
     "sha": "3977d1a",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "258d88a",
     "data": "2026-12-04",
     "assunto": "feat(campanhas): progresso com contagem e cancelar na importacao de resultados (etapa 69) (#388)"
-   },
-   {
-    "sha": "9274019",
-    "data": "2026-12-04",
-    "assunto": "feat(ui): botao de fechar unico, com alvo de 44px e nome em portugues (etapa 73) (#389)"
    }
   ],
-  "arquivos_mudados_7d": 919,
+  "arquivos_mudados_7d": 920,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 153
+    "mudancas": 156
    },
    {
     "pasta": "src/components/security",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -230,6 +230,10 @@
     "mudancas": 14
    },
    {
+    "arquivo": "src/index.css",
+    "mudancas": 13
+   },
+   {
     "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 13
    },
@@ -238,11 +242,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/index.css",
-    "mudancas": 12
+    "arquivo": "src/components/MobileDrawer.tsx",
+    "mudancas": 11
    },
    {
-    "arquivo": "src/components/MobileDrawer.tsx",
+    "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 11
    },
    {
@@ -278,15 +282,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/shop/RewardCard.tsx",
+    "arquivo": "src/components/shop/PurchaseHistory.tsx",
     "mudancas": 10
    },
    {
     "arquivo": "scripts/supabase_snapshot/snapshot.py",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/shop/PurchaseHistory.tsx",
     "mudancas": 9
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 296
+    "commits": 297
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 3
+    "commits": 2
    },
    {
     "autor": "diag",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1823,
-  "arquivos_codigo": 1369,
-  "linhas_codigo": 256178,
+  "arquivos_total": 1824,
+  "arquivos_codigo": 1370,
+  "linhas_codigo": 256233,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 303,
+  "testes": 304,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 260,
-   "linhas": 34385
+   "arquivos": 261,
+   "linhas": 34439
   },
   "src/tests": {
    "arquivos": 21,
@@ -460,7 +460,7 @@
   },
   "tailwind.config.ts": {
    "arquivos": 1,
-   "linhas": 265
+   "linhas": 266
   },
   "tests/auth-flow.spec.ts": {
    "arquivos": 1,

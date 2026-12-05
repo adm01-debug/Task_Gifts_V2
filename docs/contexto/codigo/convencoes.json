@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (282)",
+   "co-localizado (*.test) (283)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: cores de jogo por tokens semanticos e token on-media (etapa 108) (#414)",
    "feat: paleta unica de graficos acessivel ao daltonismo (etapa 107) (#413)",
    "feat: cabecalho denso que encolhe ao rolar no desktop (etapa 106) (#412)",
    "feat: alto contraste por tokens sem filter no body (etapa 105) (#411)",
-   "feat: estado desabilitado explicado com motivo acessível (etapa 104) (#410)",
-   "feat: texto de aviso legível e fim da opacidade em texto (etapas 101 e 103) (#409)"
+   "feat: estado desabilitado explicado com motivo acessível (etapa 104) (#410)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
