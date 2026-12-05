@@ -11,6 +11,8 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { AICoachDialog } from "@/components/AICoachDialog";
 import { GlobalSearch } from "@/components/GlobalSearch";
 import { NotificationCenter } from "@/components/NotificationCenter";
+import { LinkDeMenu } from "@/components/sidebar/LinkDeMenu";
+import { cliqueDeNovaAba } from "@/components/sidebar/sidebarNavigation";
 import { ComboIndicator } from "@/components/ComboIndicator";
 import { RankingBadge } from "@/components/RankingBadge";
 import { MiniStreakTracker } from "@/components/ui/streak-tracker";
@@ -69,16 +71,18 @@ export const DashboardHeader = memo(function DashboardHeader({
 
   const handleToggleUserMenu = useCallback(() => setShowUserMenu(prev => !prev), []);
   
-  const handleNavigateToProfile = useCallback(() => {
+  // Avatar e itens do menu do usuario sao links (etapa 146): Ctrl/Cmd e o
+  // clique do meio abrem o perfil em nova aba pelo proprio href.
+  const aoIrPara = useCallback((destino: string) => (evento: React.MouseEvent<HTMLAnchorElement>) => {
     setShowUserMenu(false);
-    navigate("/profile");
+    if (cliqueDeNovaAba(evento)) return;
+    navigate(destino);
   }, [navigate]);
 
+  const handleNavigateToProfile = aoIrPara("/profile");
+
   // O react-router nao rola para o hash; o alvo tem scroll-mt na pagina.
-  const handleNavigateToAccessibility = useCallback(() => {
-    setShowUserMenu(false);
-    navigate("/profile#acessibilidade");
-  }, [navigate]);
+  const handleNavigateToAccessibility = aoIrPara("/profile#acessibilidade");
 
   // Simplified mobile header
   if (isMobile) {
@@ -138,14 +142,15 @@ export const DashboardHeader = memo(function DashboardHeader({
             <NotificationCenter />
             
             <div className="relative">
-              <motion.button
+              <LinkDeMenu
+                to="/profile"
                 whileTap={{ scale: 0.9 }}
                 onClick={handleNavigateToProfile}
                 className="w-10 h-10 rounded-2xl bg-gradient-to-br from-primary via-primary/90 to-accent flex items-center justify-center font-black text-sm text-primary-foreground shadow-lg shadow-primary/20 ring-2 ring-background"
                 aria-label="Meu perfil"
               >
                 {displayName.charAt(0).toUpperCase()}
-              </motion.button>
+              </LinkDeMenu>
               <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-success rounded-full border-2 border-background" />
             </div>
           </div>
@@ -273,22 +278,24 @@ export const DashboardHeader = memo(function DashboardHeader({
                   </div>
 
                   <div className="space-y-1">
-                    <button
+                    <LinkDeMenu
+                      to="/profile"
                       onClick={handleNavigateToProfile}
-                      className="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 hover:text-primary transition-all text-sm font-bold group"
+                      className="group flex w-full items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 hover:text-primary transition-all text-sm font-bold"
                       role="menuitem"
                     >
                       <User className="w-4 h-4 transition-transform group-hover:scale-110" />
                       Meu perfil
-                    </button>
-                    <button
+                    </LinkDeMenu>
+                    <LinkDeMenu
+                      to="/profile#acessibilidade"
                       onClick={handleNavigateToAccessibility}
-                      className="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 hover:text-primary transition-all text-sm font-bold group"
+                      className="group flex w-full items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 hover:text-primary transition-all text-sm font-bold"
                       role="menuitem"
                     >
                       <Accessibility className="w-4 h-4 transition-transform group-hover:scale-110" />
                       Acessibilidade
-                    </button>
+                    </LinkDeMenu>
                     <div className="h-[1px] bg-border/40 mx-2 my-1" />
                     <button
                       onClick={handleSignOut}
