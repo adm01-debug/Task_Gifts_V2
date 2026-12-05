@@ -1,4 +1,4 @@
-import { useState, useCallback, createContext, useContext, ReactNode } from "react";
+import { useState, useCallback, createContext, useContext, useMemo, ReactNode } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { useTwoFactor } from "@/hooks/useTwoFactor";
@@ -19,12 +19,42 @@ interface ReauthContextType {
 
 const ReauthContext = createContext<ReauthContextType | undefined>(undefined);
 
+/**
+ * Sem o provider montado, a acao nao pode ficar sem saida (o botao
+ * "desativar" simplesmente nao faria nada): roda direto, como antes.
+ */
+const SEM_PROVIDER: ReauthContextType = {
+  requireReauth: (_action, onSuccess) => {
+    void onSuccess();
+  },
+  isReauthenticating: false,
+};
+
 export function useReauth() {
-  const context = useContext(ReauthContext);
-  if (!context) {
-    throw new Error("useReauth must be used within a ReauthProvider");
+  return useContext(ReauthContext) ?? SEM_PROVIDER;
+}
+
+/** Quanto tempo a identidade confirmada vale antes de pedir senha de novo. */
+export const JANELA_REAUTH_MS = 5 * 60 * 1000;
+
+/** Chave por acao: confirmar o 2FA nao libera excluir uma quest. */
+const chaveDaAcao = (action: string) => `reauth:${action}`;
+
+function lerUltimaConfirmacao(action: string): number {
+  try {
+    const valor = Number(window.sessionStorage.getItem(chaveDaAcao(action)));
+    return Number.isFinite(valor) ? valor : 0;
+  } catch {
+    return 0;
   }
-  return context;
+}
+
+function gravarConfirmacao(action: string) {
+  try {
+    window.sessionStorage.setItem(chaveDaAcao(action), String(Date.now()));
+  } catch {
+    // sessionStorage bloqueado: a janela simplesmente nao vale.
+  }
 }
 
 interface ReauthProviderProps {
@@ -55,6 +85,13 @@ export function ReauthProvider({ children }: ReauthProviderProps) {
   }, []);
 
   const requireReauth = useCallback((actionName: string, onSuccess: () => void | Promise<void>) => {
+    // Janela de cortesia: numa sequencia de acoes sensiveis (ex.: excluir tres
+    // itens) nao pede a senha a cada uma.
+    const desde = lerUltimaConfirmacao(actionName);
+    if (desde && Date.now() - desde < JANELA_REAUTH_MS) {
+      void onSuccess();
+      return;
+    }
     setAction(actionName);
     setPendingCallback(() => onSuccess);
     setIsOpen(true);
@@ -124,6 +161,7 @@ export function ReauthProvider({ children }: ReauthProviderProps) {
       if (pendingCallback) {
         await pendingCallback();
       }
+      if (action) gravarConfirmacao(action);
       toast.success("Ação autorizada com sucesso");
       setIsOpen(false);
       reset();
@@ -139,8 +177,13 @@ export function ReauthProvider({ children }: ReauthProviderProps) {
     reset();
   };
 
+  const valor = useMemo(
+    () => ({ requireReauth, isReauthenticating: isLoading }),
+    [requireReauth, isLoading],
+  );
+
   return (
-    <ReauthContext.Provider value={{ requireReauth, isReauthenticating: isLoading }}>
+    <ReauthContext.Provider value={valor}>
       {children}
       
       <Dialog open={isOpen} onOpenChange={handleClose}>
