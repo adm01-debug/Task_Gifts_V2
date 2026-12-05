@@ -2967,20 +2967,20 @@
    "hooks_exportados": [
     "useOnlineStatus"
    ],
-   "linhas": 43,
+   "linhas": 52,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
-    "useCallback",
-    "useEffect",
-    "useState"
+    "useSyncExternalStore"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 3,
    "usado_por_arquivos": [
-    "src/components/OfflineIndicator.tsx"
+    "src/components/OfflineIndicator.tsx",
+    "src/components/shop/RewardCard.tsx",
+    "src/pages/Checkins.tsx"
    ],
    "coberto_por_testes": 0
   },

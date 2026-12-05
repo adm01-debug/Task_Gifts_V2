@@ -1376,7 +1376,7 @@
     "AuthFormContent"
    ],
    "export_default": null,
-   "linhas": 246,
+   "linhas": 260,
    "dominio": "components/auth",
    "hooks_locais": [],
    "tabelas": [],
@@ -1450,7 +1450,7 @@
     "TwoFactorVerify"
    ],
    "export_default": null,
-   "linhas": 109,
+   "linhas": 110,
    "dominio": "components/auth",
    "hooks_locais": [],
    "tabelas": [],
@@ -5727,9 +5727,11 @@
     "RewardCard"
    ],
    "export_default": null,
-   "linhas": 233,
+   "linhas": 241,
    "dominio": "components/shop",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useOnlineStatus"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -8131,12 +8133,13 @@
     "Checkins"
    ],
    "export_default": "Checkins",
-   "linhas": 194,
+   "linhas": 201,
    "dominio": "pages",
    "hooks_locais": [
     "useCheckins",
     "useIsMobile",
     "useOneOnOnePreparationManual",
+    "useOnlineStatus",
     "useProfiles"
    ],
    "tabelas": [],

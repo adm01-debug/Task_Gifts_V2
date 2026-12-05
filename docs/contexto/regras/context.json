@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0eed19ef941f16756fed4ed59b87b8d12a11e4a9",
+  "sha": "6dc6e3a0b992d430498dc8e3b3d00729ade05ae1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 09:59 UTC",
-  "files_total": 1849,
-  "code_files": 1731,
-  "code_lines": 305481
+  "generated_at": "2026-12-05 10:06 UTC",
+  "files_total": 1851,
+  "code_files": 1733,
+  "code_lines": 305670
  },
  "version": "1.3.2",
- "facts_hash": "82a684eae5123c37",
+ "facts_hash": "68b98923c5fc8929",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 689,
+   ".tsx": 691,
    ".ts": 665,
    ".sql": 341,
    ".mjs": 27,
@@ -49329,7 +49329,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -50696,7 +50696,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 88
+    "deps_count": 89
    },
    {
     "path": "",
@@ -55764,7 +55764,7 @@
   {
    "module": "src/components",
    "files": 485,
-   "lines": 84192,
+   "lines": 84215,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56001,7 +56001,7 @@
   {
    "module": "src/hooks",
    "files": 136,
-   "lines": 15625,
+   "lines": 15634,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -56368,7 +56368,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25842,
+   "lines": 25849,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56932,8 +56932,8 @@
   },
   {
    "module": "src/test",
-   "files": 274,
-   "lines": 35359,
+   "files": 276,
+   "lines": 35509,
    "tables": [
     "kudos",
     "profiles"
@@ -56991,6 +56991,7 @@
     "src/test/auctionNotifications.simulation.test.ts",
     "src/test/auditLogsPaginacaoUrl.test.tsx",
     "src/test/auditoriaAtualizando.test.tsx",
+    "src/test/authFormAcessivel.test.tsx",
     "src/test/avisoDescartarRascunho.test.tsx",
     "src/test/avisoUnico.test.tsx",
     "src/test/backLink.test.tsx",
@@ -57056,8 +57057,7 @@
     "src/test/destinoRedefinirSenha.test.tsx",
     "src/test/deviceLabel.simulation.test.ts",
     "src/test/diaLocal.test.ts",
-    "src/test/dialogRolagem.test.tsx",
-    "src/test/dueloDesfazer.test.ts"
+    "src/test/dialogRolagem.test.tsx"
    ]
   },
   {
@@ -89961,6 +89961,30 @@
     "name": "sem atualizacao nao mostra barra nem esmaece"
    },
    {
+    "file": "src/test/authFormAcessivel.test.tsx",
+    "name": "formulario de entrada acessivel"
+   },
+   {
+    "file": "src/test/authFormAcessivel.test.tsx",
+    "name": "rotula email e senha e preenche o autocomplete do login"
+   },
+   {
+    "file": "src/test/authFormAcessivel.test.tsx",
+    "name": "usa new-password no cadastro"
+   },
+   {
+    "file": "src/test/authFormAcessivel.test.tsx",
+    "name": "liga o erro ao campo e leva o foco ao primeiro campo invalido"
+   },
+   {
+    "file": "src/test/authFormAcessivel.test.tsx",
+    "name": "mostra o erro do nome de exibicao no cadastro"
+   },
+   {
+    "file": "src/test/authFormAcessivel.test.tsx",
+    "name": "Enter no formulario chama o envio"
+   },
+   {
     "file": "src/test/avisoDescartarRascunho.test.tsx",
     "name": "fechar diálogo de anúncio com texto digitado pede confirmação"
    },
@@ -95643,6 +95667,18 @@
    {
     "file": "src/test/mobilePageLayoutVolta.test.tsx",
     "name": "sem historico interno cai no backPath"
+   },
+   {
+    "file": "src/test/modoOfflineExplicito.test.tsx",
+    "name": "modo offline explicito"
+   },
+   {
+    "file": "src/test/modoOfflineExplicito.test.tsx",
+    "name": "desabilita o resgate e diz que e por falta de conexao"
+   },
+   {
+    "file": "src/test/modoOfflineExplicito.test.tsx",
+    "name": "a faixa offline diz o que fica bloqueado, nao promete envio depois"
    },
    {
     "file": "src/test/moduleViewerVoltar.test.tsx",
@@ -138188,7 +138224,7 @@
   },
   "src/components/auth/AuthFormContent.tsx": {
    "path": "src/components/auth/AuthFormContent.tsx",
-   "lines": 246,
+   "lines": 260,
    "exports": [
     "function AuthFormContent"
    ],
@@ -138246,7 +138282,7 @@
   },
   "src/components/auth/TwoFactorVerify.tsx": {
    "path": "src/components/auth/TwoFactorVerify.tsx",
-   "lines": 109,
+   "lines": 110,
    "exports": [
     "const TwoFactorVerify"
    ]
@@ -141917,7 +141953,7 @@
   },
   "src/components/shop/RewardCard.tsx": {
    "path": "src/components/shop/RewardCard.tsx",
-   "lines": 233
+   "lines": 241
   },
   "src/components/shop/__tests__/ProductGridLoading.test.tsx": {
    "path": "src/components/shop/__tests__/ProductGridLoading.test.tsx",
@@ -145508,7 +145544,7 @@
   },
   "src/hooks/useOnlineStatus.ts": {
    "path": "src/hooks/useOnlineStatus.ts",
-   "lines": 43,
+   "lines": 52,
    "exports": [
     "function useOnlineStatus"
    ],
@@ -152754,7 +152790,7 @@
   },
   "src/pages/Checkins.tsx": {
    "path": "src/pages/Checkins.tsx",
-   "lines": 194,
+   "lines": 201,
    "exports": [
     "function Checkins"
    ],
@@ -163340,6 +163376,19 @@
     "sem atualizacao nao mostra barra nem esmaece"
    ]
   },
+  "src/test/authFormAcessivel.test.tsx": {
+   "path": "src/test/authFormAcessivel.test.tsx",
+   "lines": 91,
+   "is_test": true,
+   "tests": [
+    "formulario de entrada acessivel",
+    "rotula email e senha e preenche o autocomplete do login",
+    "usa new-password no cadastro",
+    "liga o erro ao campo e leva o foco ao primeiro campo invalido",
+    "mostra o erro do nome de exibicao no cadastro",
+    "Enter no formulario chama o envio"
+   ]
+  },
   "src/test/avisoDescartarRascunho.test.tsx": {
    "path": "src/test/avisoDescartarRascunho.test.tsx",
    "lines": 66,
@@ -166114,6 +166163,16 @@
     "MobilePageLayout - Voltar respeita a origem",
     "volta para a tela anterior (Perfil), nao para o Dashboard",
     "sem historico interno cai no backPath"
+   ]
+  },
+  "src/test/modoOfflineExplicito.test.tsx": {
+   "path": "src/test/modoOfflineExplicito.test.tsx",
+   "lines": 59,
+   "is_test": true,
+   "tests": [
+    "modo offline explicito",
+    "desabilita o resgate e diz que e por falta de conexao",
+    "a faixa offline diz o que fica bloqueado, nao promete envio depois"
    ]
   },
   "src/test/moduleViewerVoltar.test.tsx": {
@@ -174133,10 +174192,26 @@
   }
  },
  "git": {
-  "sha": "0eed19ef941f16756fed4ed59b87b8d12a11e4a9",
+  "sha": "6dc6e3a0b992d430498dc8e3b3d00729ade05ae1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "6dc6e3a",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat: modo offline explicito no resgate e no check-in (etapa 126) (#429)",
+    "files": [
+     "src/components/OfflineIndicator.tsx",
+     "src/components/auth/AuthFormContent.tsx",
+     "src/components/auth/TwoFactorVerify.tsx",
+     "src/components/shop/RewardCard.tsx",
+     "src/hooks/useOnlineStatus.ts",
+     "src/pages/Checkins.tsx",
+     "src/test/authFormAcessivel.test.tsx",
+     "src/test/modoOfflineExplicito.test.tsx"
+    ]
+   },
    {
     "sha": "0eed19e",
     "date": "2026-12-05",
@@ -175623,36 +175698,6 @@
      "src/stories/navigation/TabsAndBreadcrumbs.stories.tsx",
      "src/test/iconButtonAcessivel.test.tsx"
     ]
-   },
-   {
-    "sha": "d558ca3",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix: um unico Voltar no app (etapa 82) (#398)",
-    "files": [
-     "src/components/MobileHeader.tsx",
-     "src/components/mobile/MobilePageLayout.tsx",
-     "src/components/navigation/BackLink.tsx",
-     "src/components/navigation/DesktopBackButton.tsx",
-     "src/components/navigation/MobileBackButton.tsx",
-     "src/components/navigation/PageShell.tsx",
-     "src/components/navigation/index.ts",
-     "src/pages/AdminTelemetria.tsx",
-     "src/pages/DailyQuiz.tsx",
-     "src/pages/ExecutiveDashboard.tsx",
-     "src/pages/NotFound.tsx",
-     "src/pages/QuestBuilder.tsx",
-     "src/pages/QuizAdmin.tsx",
-     "src/test/backLink.test.tsx",
-     "src/test/mobilePageLayoutVolta.test.tsx",
-     "src/test/notFoundVoltaSegura.test.tsx",
-     "src/test/pagina404Recuperacao.test.tsx",
-     "src/test/questBuilderDescarte.test.tsx",
-     "src/test/questBuilderEdicao.test.tsx",
-     "src/test/trailModuloNaUrl.test.tsx",
-     "src/test/voltarComDestino.test.tsx",
-     "src/test/voltarMobileRespeitaDestino.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -175701,12 +175746,12 @@
     6
    ],
    [
-    "src/pages/ExecutiveDashboard.tsx",
+    "src/pages/Mentoria.tsx",
     6
    ],
    [
-    "src/pages/Mentoria.tsx",
-    6
+    "src/pages/Checkins.tsx",
+    5
    ],
    [
     "src/components/admin/DevelopmentPlanManager.tsx",

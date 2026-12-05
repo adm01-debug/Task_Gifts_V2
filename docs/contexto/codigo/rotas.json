@@ -365,6 +365,7 @@
     "useOnboardingTour",
     "useOneOnOnePreparation",
     "useOneOnOnePreparationManual",
+    "useOnlineStatus",
     "useOpenCardPack",
     "useOpinionFeed",
     "useOpinionResponses",
@@ -518,6 +519,7 @@
     "useSurveyQuestions",
     "useSwipeBack",
     "useSyncBingoCard",
+    "useSyncExternalStore",
     "useSyncWarHeadcount",
     "useTaskPenalties",
     "useTaskScores",
@@ -909,6 +911,7 @@
     "useOnboardingTour",
     "useOneOnOnePreparation",
     "useOneOnOnePreparationManual",
+    "useOnlineStatus",
     "useOpenCardPack",
     "useOpinionFeed",
     "useOpinionResponses",
@@ -1542,7 +1545,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 839
+   "arquivos_puxados": 840
   },
   {
    "protegida": false,

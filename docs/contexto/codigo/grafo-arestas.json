@@ -3182,6 +3182,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/hooks/useOnlineStatus.ts",
    "src/lib/format.ts",
    "src/lib/utils.ts",
    "src/services/shopService.ts"
@@ -4829,6 +4830,7 @@
    "src/hooks/use-mobile.tsx",
    "src/hooks/useCheckins.ts",
    "src/hooks/useOneOnOnePreparation.ts",
+   "src/hooks/useOnlineStatus.ts",
    "src/hooks/useProfiles.ts",
    "src/services/checkinsService.ts"
   ],
