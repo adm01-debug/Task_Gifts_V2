@@ -5,7 +5,7 @@
   "urls": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
-  "itens_menu": 31,
+  "itens_menu": 19,
   "lazy": 0
  },
  "urls": [
@@ -4983,15 +4983,6 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Analytics",
-   "destino": "/analytics",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
    "rotulo": "Bem-vindo ao Dashboard! 🎉",
    "destino": "welcome",
    "grupo": null,
@@ -5010,15 +5001,6 @@
    "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
-   "rotulo": "Conquistas",
-   "destino": "/conquistas",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
    "rotulo": "Criar nova meta",
    "destino": "create-goal",
    "grupo": null,
@@ -5026,15 +5008,6 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/onboarding/tours/dashboardTour.ts",
    "resolve_para": null
-  },
-  {
-   "rotulo": "Dashboard",
-   "destino": "/",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
-   "resolve_para": "src/pages/Index.tsx"
   },
   {
    "rotulo": "Desafios diários 🎯",
@@ -5046,48 +5019,12 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Duelos",
-   "destino": "/duelos",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Engajamento",
-   "destino": "/engajamento",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Estatísticas",
-   "destino": "/estatisticas",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
    "rotulo": "Guerra de departamentos",
    "destino": "/guerra-departamentos",
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/sidebar/menus.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
-   "rotulo": "Ligas",
-   "destino": "/leagues",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
    "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
@@ -5098,15 +5035,6 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/onboarding/tours/dashboardTour.ts",
    "resolve_para": null
-  },
-  {
-   "rotulo": "Mentoria",
-   "destino": "/mentoria",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
    "rotulo": "Menu de navegação",
@@ -5136,15 +5064,6 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Ponto",
-   "destino": "/ponto",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
    "rotulo": "Progresso nas trilhas",
    "destino": "trail-progress",
    "grupo": null,
@@ -5163,15 +5082,6 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Quiz diário",
-   "destino": "/quiz",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
-  },
-  {
    "rotulo": "Ranking & ligas",
    "destino": "leaderboard",
    "grupo": null,
@@ -5179,15 +5089,6 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/onboarding/tours/dashboardTour.ts",
    "resolve_para": null
-  },
-  {
-   "rotulo": "Relatórios",
-   "destino": "/reports",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
    "rotulo": "Sistema de metas",
@@ -5215,15 +5116,6 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/onboarding/tours/dashboardTour.ts",
    "resolve_para": null
-  },
-  {
-   "rotulo": "Trilhas",
-   "destino": "/trails",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/MobileDrawer.tsx",
-   "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
    "rotulo": "Trilhas de aprendizado",

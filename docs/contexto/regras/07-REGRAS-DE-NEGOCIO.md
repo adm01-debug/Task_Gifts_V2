@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `420f5f9b39` · branch `main` · 2026-12-05 15:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cb927c0890` · branch `main` · 2026-12-05 16:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3774,7 +3774,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2944 testes em 319 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2949 testes em 320 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3972,6 +3972,7 @@ _nenhum item encontrado_
 | `src/test/luckyWheelBudgetWhatIf.simulation.test.ts` | 5 | simulateBudgetScenarios · é monotônico: teto maior nunca gera mais alertas (300 cenários) · break-even silencia o estouro e um centavo abaixo dispara (150 cenários) · tolera entradas hostis sem lançar … |
 | `src/test/luckyWheelWhatIfSignature.simulation.test.ts` | 5 | what-if — assinatura de auditoria · é determinística para a mesma entrada · muda quando janela, teto ou grade mudam · tolera comparação nula sem lançar … |
 | `src/test/menuMaisAcessivel.test.tsx` | 5 | menu Mais do celular · abre como dialogo nomeado e coloca o foco dentro · Esc fecha e devolve o foco ao botao Mais opcoes · Tab no ultimo item volta para o primeiro (foco preso) … |
+| `src/test/menusPorPapel148.test.tsx` | 5 | Menus por papel (etapa 148) · Loja esta na barra inferior do celular · colaborador comum nao recebe link de admin em nenhuma das tres listas · gaveta do celular nao mostra link de admin para colaborador comum … |
 | `src/test/notFoundVoltaSegura.test.tsx` | 5 | Pagina 404 · sem historico interno nao mostra o botao Voltar · mostra o caminho digitado · com historico interno mostra o Voltar e ele sai da pagina … |
 | `src/test/notificacoesLidasNoToque.test.tsx` | 5 | Central de notificações: lida/não lida sem depender de cor · anuncia  · tem marcador textual  · ações ficam visíveis sem hover e com alvo de toque de 44px no mobile … |
 | `src/test/nr1ActionPlan.simulation.test.ts` | 5 | NR-1 → plano de tratativa (simulação combinatória) · gera prazo legal coerente para todos os graus possíveis · prazo é monotonicamente menor conforme o risco cresce · meta de score nunca ultrapassa 10 nem regride … |
@@ -4077,8 +4078,7 @@ _nenhum item encontrado_
 | `src/test/queryKeysInvalidacao.test.ts` | 3 | chaves de invalidação do TanStack Query · toda invalidateQueries aponta para uma raiz de query que existe · a raiz das queries de perfil é a do profileKeys |
 | `src/test/questCreditadaUmaVez.test.ts` | 3 | questsService.completeQuest · primeira conclusão dispara os efeitos colaterais · conclusão repetida não repete efeito nenhum |
 | `src/test/resgateSaldoImediato.test.tsx` | 3 | resgate da loja com saldo em tela (etapa 65) · debita o saldo na hora, antes da resposta do servidor · em erro devolve o saldo e avisa que as moedas voltaram |
-| `src/test/rls.test.ts` | 3 | Anon user should be able to read public profile fields · Anon user should NOT be able to insert into profiles · Anon user should NOT be able to view private kudos |
-| … +19 linhas — lista completa em `context.json` | | |
+| … +20 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

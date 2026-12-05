@@ -3671,10 +3671,11 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 36,
+   "usado_por": 37,
    "usado_por_arquivos": [
     "src/components/AppSidebar.tsx",
     "src/components/ExecutiveReportPreferenceToggle.tsx",
+    "src/components/MobileDrawer.tsx",
     "src/components/StatsGrid.tsx",
     "src/components/admin/UsersManager.tsx",
     "src/components/admin/users/BulkActionsBar.tsx",
@@ -3701,8 +3702,7 @@
     "src/pages/MemoryGamePage.tsx",
     "src/pages/Mentoria.tsx",
     "src/pages/OpinionChannel.tsx",
-    "src/pages/Pdi.tsx",
-    "src/pages/QuestBuilder.tsx"
+    "src/pages/Pdi.tsx"
    ],
    "coberto_por_testes": 2
   },

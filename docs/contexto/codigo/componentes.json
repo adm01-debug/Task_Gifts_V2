@@ -3747,7 +3747,7 @@
     "MobileBottomNav"
    ],
    "export_default": null,
-   "linhas": 378,
+   "linhas": 367,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useHapticFeedback",
@@ -3935,11 +3935,12 @@
     "MobileDrawer"
    ],
    "export_default": null,
-   "linhas": 330,
+   "linhas": 293,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
-    "useCurrentProfile"
+    "useCurrentProfile",
+    "useRBAC"
    ],
    "tabelas": [],
    "edges": [],

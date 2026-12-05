@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 18837,
+   "linhas": 18800,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4324,7 +4324,7 @@
    "modulo": "components/mobile",
    "arquivos": 16,
    "testes": 0,
-   "linhas": 2023,
+   "linhas": 2012,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5280,19 +5280,8 @@
    "testes": 0,
    "linhas": 901,
    "itens_menu": [
-    "Analytics",
     "Canal de opiniões",
-    "Conquistas",
-    "Duelos",
-    "Engajamento",
-    "Estatísticas",
-    "Guerra de departamentos",
-    "Ligas",
-    "Mentoria",
-    "Ponto",
-    "Quiz diário",
-    "Relatórios",
-    "Trilhas"
+    "Guerra de departamentos"
    ],
    "telas": [
     "/*",
@@ -7561,7 +7550,7 @@
    "modulo": "components/sidebar",
    "arquivos": 8,
    "testes": 0,
-   "linhas": 805,
+   "linhas": 830,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12044,9 +12033,7 @@
    "arquivos": 87,
    "testes": 0,
    "linhas": 25893,
-   "itens_menu": [
-    "Dashboard"
-   ],
+   "itens_menu": [],
    "telas": [
     "/"
    ],
@@ -14872,7 +14859,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 292,
+   "testes": 293,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
