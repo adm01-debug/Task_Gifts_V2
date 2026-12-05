@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e82b53e1255f7abeca6802dc97a6169b4e5641ad",
+  "commit": "1aee289dc069f7d40a9d3fea0fdb632323dc8754",
   "branch": "main",
-  "data_commit": "2026-12-05T18:57:58-03:00",
+  "data_commit": "2026-12-05T19:08:50-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "1aee289",
+    "data": "2026-12-05",
+    "assunto": "feat: aviso de notificacao com acao Ver, agrupado e sem ruido (etapa 170) (#464)"
+   },
    {
     "sha": "e82b53e",
     "data": "2026-12-05",
@@ -126,11 +131,6 @@
     "sha": "ab11f82",
     "data": "2026-12-05",
     "assunto": "feat: cabecalho fixo nao esconde mais o foco com zoom alto (#442)"
-   },
-   {
-    "sha": "aa688e1",
-    "data": "2026-12-05",
-    "assunto": "feat: botoes de icone com nome em portugues e alvo de 24px (#441)"
    }
   ],
   "arquivos_mudados_7d": 976,
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1887,
-  "arquivos_codigo": 1433,
-  "linhas_codigo": 264097,
+  "arquivos_total": 1888,
+  "arquivos_codigo": 1434,
+  "linhas_codigo": 264249,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 356,
+  "testes": 357,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 138,
-   "linhas": 15889
+   "linhas": 15940
   },
   "src/i18n": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 313,
-   "linhas": 38782
+   "arquivos": 314,
+   "linhas": 38883
   },
   "src/tests": {
    "arquivos": 21,

@@ -4000,6 +4000,7 @@
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/errorMessages.ts",
+   "src/lib/notificationUrl.ts",
    "src/services/notificationsService.ts"
   ],
   "src/hooks/useNr1Risk.ts": [

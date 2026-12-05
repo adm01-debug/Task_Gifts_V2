@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e82b53e1255f7abeca6802dc97a6169b4e5641ad",
+  "sha": "1aee289dc069f7d40a9d3fea0fdb632323dc8754",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 22:07 UTC",
-  "files_total": 1898,
-  "code_files": 1780,
-  "code_lines": 311291
+  "generated_at": "2026-12-05 22:15 UTC",
+  "files_total": 1899,
+  "code_files": 1781,
+  "code_lines": 311443
  },
  "version": "1.3.2",
- "facts_hash": "462f40149efa911f",
+ "facts_hash": "da37690352f82263",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 724,
+   ".tsx": 725,
    ".ts": 679,
    ".sql": 341,
    ".mjs": 27,
@@ -56027,7 +56027,7 @@
   {
    "module": "src/hooks",
    "files": 138,
-   "lines": 15889,
+   "lines": 15940,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -56959,8 +56959,8 @@
   },
   {
    "module": "src/test",
-   "files": 313,
-   "lines": 38782,
+   "files": 314,
+   "lines": 38883,
    "tables": [
     "kudos",
     "profiles"
@@ -79059,6 +79059,11 @@
    },
    {
     "file": "src/hooks/useNotifications.ts",
+    "name": "JANELA_AGRUPAMENTO_MS",
+    "value": "10"
+   },
+   {
+    "file": "src/hooks/useNotifications.ts",
     "name": "TEMPO_DESFAZER_MS",
     "value": "8000"
    },
@@ -99499,6 +99504,22 @@
    {
     "file": "src/test/titulosRegistradosPorTela.test.tsx",
     "name": "registrar em /campanhas/123 e depois visitar /campanhas nao herda o nome"
+   },
+   {
+    "file": "src/test/toastNotificacaoComAcao170.test.tsx",
+    "name": "etapa 170 — toast de notificacao"
+   },
+   {
+    "file": "src/test/toastNotificacaoComAcao170.test.tsx",
+    "name": "mostra acao "
+   },
+   {
+    "file": "src/test/toastNotificacaoComAcao170.test.tsx",
+    "name": "5 kudos em menos de 10s geram um aviso agregado"
+   },
+   {
+    "file": "src/test/toastNotificacaoComAcao170.test.tsx",
+    "name": "nao mostra aviso com a aba oculta (o contador continua)"
    },
    {
     "file": "src/test/tourSpotlightAcessivel.test.tsx",
@@ -146462,8 +146483,9 @@
   },
   "src/hooks/useNotifications.ts": {
    "path": "src/hooks/useNotifications.ts",
-   "lines": 279,
+   "lines": 330,
    "exports": [
+    "const JANELA_AGRUPAMENTO_MS",
     "const notificationKeys",
     "function useNotifications",
     "function useMarkAsRead",
@@ -146480,6 +146502,10 @@
     "Sessão expirada. Entre novamente para continuar."
    ],
    "params": [
+    {
+     "name": "JANELA_AGRUPAMENTO_MS",
+     "value": "10"
+    },
     {
      "name": "TEMPO_DESFAZER_MS",
      "value": "8000"
@@ -169479,6 +169505,17 @@
     "registrar em /campanhas/123 e depois visitar /campanhas nao herda o nome"
    ]
   },
+  "src/test/toastNotificacaoComAcao170.test.tsx": {
+   "path": "src/test/toastNotificacaoComAcao170.test.tsx",
+   "lines": 101,
+   "is_test": true,
+   "tests": [
+    "etapa 170 — toast de notificacao",
+    "mostra acao ",
+    "5 kudos em menos de 10s geram um aviso agregado",
+    "nao mostra aviso com a aba oculta (o contador continua)"
+   ]
+  },
   "src/test/tourSpotlightAcessivel.test.tsx": {
    "path": "src/test/tourSpotlightAcessivel.test.tsx",
    "lines": 101,
@@ -175850,10 +175887,20 @@
   }
  },
  "git": {
-  "sha": "e82b53e1255f7abeca6802dc97a6169b4e5641ad",
+  "sha": "1aee289dc069f7d40a9d3fea0fdb632323dc8754",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "1aee289",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat: aviso de notificacao com acao Ver, agrupado e sem ruido (etapa 170) (#464)",
+    "files": [
+     "src/hooks/useNotifications.ts",
+     "src/test/toastNotificacaoComAcao170.test.tsx"
+    ]
+   },
    {
     "sha": "e82b53e",
     "date": "2026-12-05",
@@ -176250,19 +176297,6 @@
      "src/test/tituloAbaPageShell.test.tsx",
      "src/test/titulosRegistradosPorTela.test.tsx"
     ]
-   },
-   {
-    "sha": "bf6af29",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix: sidebar com grupos de disclosure, um unico landmark e botao de menu com estado (#435)",
-    "files": [
-     "src/components/AppSidebar.tsx",
-     "src/components/dashboard/DashboardHeader.tsx",
-     "src/components/sidebar/SidebarNavGroup.tsx",
-     "src/pages/Index.tsx",
-     "src/test/sidebarDisclosure.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -176284,10 +176318,6 @@
    ],
    [
     "src/components/mobile/MobileBottomNav.tsx",
-    3
-   ],
-   [
-    "src/components/dashboard/DashboardHeader.tsx",
     3
    ],
    [
@@ -176319,10 +176349,6 @@
     2
    ],
    [
-    "src/pages/Index.tsx",
-    2
-   ],
-   [
     "src/components/sidebar/SidebarUserStats.tsx",
     2
    ],
@@ -176343,7 +176369,15 @@
     2
    ],
    [
-    "src/components/sidebar/SidebarNavGroup.tsx",
+    "src/components/dashboard/DashboardHeader.tsx",
+    2
+   ],
+   [
+    "src/App.tsx",
+    2
+   ],
+   [
+    "src/components/accessibility/AccessibilitySettings.tsx",
     2
    ]
   ]

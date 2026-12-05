@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e82b53e125` · branch `main` · 2026-12-05 22:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1aee289dc0` · branch `main` · 2026-12-05 22:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2906,6 +2906,7 @@ _nenhum item encontrado_
 | `STALE` | `5` | `src/hooks/useEngagementDiagnostics.ts` |
 | `JANELA_DO_G_MS` | `4000` | `src/hooks/useKeyboardShortcuts.ts` |
 | `ESPERA_CONTEUDO_MS` | `1000` | `src/hooks/useNavigationHelpers.ts` |
+| `JANELA_AGRUPAMENTO_MS` | `10` | `src/hooks/useNotifications.ts` |
 | `TEMPO_DESFAZER_MS` | `8000` | `src/hooks/useNotifications.ts` |
 | `STALE` | `5` | `src/hooks/useNr1Risk.ts` |
 | `STALE` | `30` | `src/hooks/useOpinions.ts` |
@@ -3791,7 +3792,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (3046 testes em 340 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3050 testes em 341 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4069,6 +4070,7 @@ _nenhum item encontrado_
 | `src/test/textoAvisoLegivel.test.ts` | 4 | etapa 101: texto de aviso e texto de apoio legíveis · --warning-text passa 4,5:1 sobre card e sobre muted nos dois temas · tailwind expõe a cor warning.strong · nenhuma cor amarela/âmbar fixa é usada como texto nos componentes |
 | `src/test/textoNaoTravadoEmPx.test.ts` | 4 | escala de texto em rem · nenhum texto fixo em 10px ou 11px fora dos testes · existe piso legivel de micro-rotulo em rem · a barra inferior cresce com a fonte em vez de travar em altura px |
 | `src/test/tituloAbaPageShell.test.tsx` | 4 | titulo da aba vem do PageShell · pagina com PageShell define o titulo da aba a partir do title · o titulo registrado pela tela de detalhe vence o title generico do PageShell · troca de rota troca o titulo, sem herdar o registro da tela anterior |
+| `src/test/toastNotificacaoComAcao170.test.tsx` | 4 | etapa 170 — toast de notificacao · mostra acao  · 5 kudos em menos de 10s geram um aviso agregado · nao mostra aviso com a aba oculta (o contador continua) |
 | `src/test/trailModuleRascunho150.test.tsx` | 4 | Rascunho do editor de módulos de trilha (etapa 150) · guarda o modulo novo e restaura ao reabrir · erro de campo aparece ao sair do campo, nao ao abrir · salvar com sucesso apaga o rascunho e fecha o dialogo |
 | `src/test/transicaoPagina.test.tsx` | 4 | Transição de página (etapa 26) · uma única animação por rota: o PageShell não monta uma segunda transição · anuncia a nova rota na região viva e mantém uma transição só · respeita prefers-reduced-motion (sem deslocamento) |
 | `src/test/transicaoRapida.test.ts` | 4 | transição de rota sem espera de saída (etapas 52/53) · o App não usa AnimatePresence mode=\ · a transição anima só a entrada e não passa de 150 ms · a entrada do app fica em <=150 ms |
@@ -4094,8 +4096,7 @@ _nenhum item encontrado_
 | `src/test/barraDeProgressoReal.test.tsx` | 3 | barra de topo guiada por carregamento real (etapa 60) · aparece só depois de 100 ms quando o chunk da rota está baixando · uma query sem dados mantém a barra; refetch com dados não acende |
 | `src/test/botaoCarregando.test.tsx` | 3 | Button loading · troca o rotulo pelo loadingText sem perder a largura reservada · falha explicita quando pede loading com asChild |
 | `src/test/buscaGlobalDestino.test.tsx` | 3 | busca global leva ao resultado certo · usuario encontrado abre o perfil DELE, nao o de quem busca · quest abre o painel com a quest escolhida |
-| `src/test/buscaGlobalQuestDestacada.test.tsx` | 3 | QuestsList com ?quest= vindo da busca global · destaca a quest escolhida mesmo quando o filtro de status a esconderia · rola a quest destacada para a area visivel |
-| … +40 linhas — lista completa em `context.json` | | |
+| … +41 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

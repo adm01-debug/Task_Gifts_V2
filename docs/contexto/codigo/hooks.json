@@ -2911,7 +2911,7 @@
     "useMarkAsRead",
     "useNotifications"
    ],
-   "linhas": 279,
+   "linhas": 330,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2921,6 +2921,7 @@
     "useCallback",
     "useEffect",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
     "useState"
@@ -2932,7 +2933,7 @@
    "usado_por_arquivos": [
     "src/components/NotificationCenter.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useNr1Risk.ts",
