@@ -22,8 +22,8 @@ function calculateChange(current: number, previous: number): { value: number; tr
 }
 
 function TrendIcon({ trend }: { trend: "up" | "down" | "same" }) {
-  if (trend === "up") return <TrendingUp className="w-4 h-4 text-green-500" />;
-  if (trend === "down") return <TrendingDown className="w-4 h-4 text-red-500" />;
+  if (trend === "up") return <TrendingUp className="w-4 h-4 text-success" />;
+  if (trend === "down") return <TrendingDown className="w-4 h-4 text-destructive" />;
   return <Minus className="w-4 h-4 text-muted-foreground" />;
 }
 
@@ -57,8 +57,8 @@ export function WeeklyMetricCards({ metrics }: WeeklyMetricCardsProps) {
               <div className="flex items-center gap-1">
                 <TrendIcon trend={change.trend} />
                 <span className={`text-xs font-medium ${
-                  change.trend === "up" ? "text-green-500" :
-                  change.trend === "down" ? "text-red-500" :
+                  change.trend === "up" ? "text-success" :
+                  change.trend === "down" ? "text-destructive" :
                   "text-muted-foreground"
                 }`}>
                   {change.value}%
@@ -78,13 +78,13 @@ export function WeeklyMetricCards({ metrics }: WeeklyMetricCardsProps) {
                 }}
                 transition={{ delay: index * 0.05 + 0.2, duration: 0.5 }}
                 className={`h-full rounded-full ${
-                  change.trend === "up" ? "bg-green-500" :
-                  change.trend === "down" ? "bg-red-500" :
+                  change.trend === "up" ? "bg-success/10" :
+                  change.trend === "down" ? "bg-destructive/10" :
                   "bg-muted-foreground"
                 }`}
               />
             </div>
-            <p className="text-caption text-muted-foreground/70 mt-1">
+            <p className="text-caption text-muted-foreground mt-1">
               anterior: {metric.format(metric.previous)}
             </p>
           </motion.div>

@@ -99,10 +99,10 @@ export function PhoneHelp({ question, onClose }: { question: MillionaireQuestion
   return (
     <Dialog open onOpenChange={() => onClose()}>
       <DialogContent className="sm:max-w-md">
-        <DialogHeader><DialogTitle className="flex items-center gap-2"><Phone className="w-5 h-5 text-emerald-500" />Ligação para um Amigo</DialogTitle></DialogHeader>
+        <DialogHeader><DialogTitle className="flex items-center gap-2"><Phone className="w-5 h-5 text-success" />Ligação para um Amigo</DialogTitle></DialogHeader>
         <div className="py-6">
           <div className="flex items-start gap-3">
-            <div className="w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center text-2xl">🧑‍💼</div>
+            <div className="w-12 h-12 rounded-full bg-success/10 flex items-center justify-center text-2xl">🧑‍💼</div>
             <div className="flex-1 p-4 rounded-2xl bg-muted/50 border border-border/50"><p className="text-sm">{message}<span className="animate-pulse">|</span></p></div>
           </div>
         </div>
@@ -123,7 +123,7 @@ export function PrizeLadder({ currentLevel }: { currentLevel: number }) {
           const isCurrent = level === currentLevel;
           const isPassed = level < currentLevel;
           return (
-            <div key={level} className={`flex items-center justify-between px-3 py-1.5 rounded-lg text-sm transition-all ${isCurrent ? 'bg-amber-500/30 text-amber-400 font-bold scale-105' : isPassed ? 'text-emerald-500' : isCheckpoint ? 'text-primary font-medium' : 'text-muted-foreground'}`}>
+            <div key={level} className={`flex items-center justify-between px-3 py-1.5 rounded-lg text-sm transition-all ${isCurrent ? 'bg-warning/10 text-warning-strong font-bold scale-105' : isPassed ? 'text-success' : isCheckpoint ? 'text-primary font-medium' : 'text-muted-foreground'}`}>
               <span>{level + 1}</span>
               <span className="flex items-center gap-1">{isPassed && <Check className="w-3 h-3" />}{isCheckpoint && !isPassed && "🛡️"}{formatPrize(prize)}</span>
             </div>
@@ -139,14 +139,14 @@ export function GameOverScreen({ wonPrize, onRestart }: { wonPrize: number; onRe
   return (
     <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-12">
       <motion.div animate={{ scale: [1, 1.1, 1], rotate: isWinner ? [0, 10, -10, 0] : 0 }} transition={{ duration: 0.5, repeat: isWinner ? Infinity : 0, repeatDelay: 2 }}>
-        <Trophy className={`w-24 h-24 mx-auto mb-6 ${isWinner ? 'text-amber-400' : 'text-primary'}`} />
+        <Trophy className={`w-24 h-24 mx-auto mb-6 ${isWinner ? 'text-warning-strong' : 'text-primary'}`} />
       </motion.div>
       <h2 className="text-3xl font-bold mb-2">{isWinner ? "VOCÊ É O MILIONÁRIO! 🎉" : wonPrize > 0 ? "Fim de Jogo!" : "Que pena! 😔"}</h2>
       <p className="text-muted-foreground mb-6">{isWinner ? "Parabéns! Você acertou todas as perguntas!" : wonPrize > 0 ? `Você garantiu ${formatPrize(wonPrize)} pontos!` : "Você não conseguiu nenhum prêmio desta vez."}</p>
       <div className="inline-block mb-8">
-        <Card className="p-6 bg-gradient-to-br from-amber-500/20 to-amber-600/10 border-amber-500/30">
+        <Card className="p-6 bg-gradient-to-br from-warning/10 to-warning/10 border-warning/40">
           <p className="text-sm text-muted-foreground mb-1">Prêmio final</p>
-          <p className="text-4xl font-bold text-amber-400">🪙 {formatPrize(wonPrize)}</p>
+          <p className="text-4xl font-bold text-warning-strong">🪙 {formatPrize(wonPrize)}</p>
         </Card>
       </div>
       <div className="flex gap-4 justify-center">

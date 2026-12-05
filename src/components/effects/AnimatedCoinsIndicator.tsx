@@ -203,7 +203,7 @@ export const AnimatedCoinsIndicator = ({ coins, className = "" }: AnimatedCoinsI
 
       {/* Coin count badge */}
       <motion.div
-        className="absolute -bottom-1 -left-1 bg-gradient-to-r from-amber-500 to-yellow-500 text-amber-900 text-caption font-bold px-1.5 py-0.5 rounded-full shadow-lg"
+        className="absolute -bottom-1 -left-1 bg-gradient-to-r from-warning/10 to-warning/10 text-warning-strong text-caption font-bold px-1.5 py-0.5 rounded-full shadow-lg"
         animate={{
           scale: [1, 1.05, 1],
         }}

@@ -22,15 +22,15 @@ import { CreateEvaluationForm } from "./ninebox/CreateEvaluationForm";
 import { BoxDetailView } from "./ninebox/BoxDetailView";
 
 const BOX_COLORS: Record<number, string> = {
-  1: "bg-red-500/20 border-red-500/40 hover:bg-red-500/30",
-  2: "bg-orange-400/20 border-orange-400/40 hover:bg-orange-400/30",
-  3: "bg-yellow-500/20 border-yellow-500/40 hover:bg-yellow-500/30",
-  4: "bg-orange-500/20 border-orange-500/40 hover:bg-orange-500/30",
+  1: "bg-destructive/10 border-destructive/40 hover:bg-destructive/10",
+  2: "bg-warning/10 border-warning/40 hover:bg-warning/10",
+  3: "bg-warning/10 border-warning/40 hover:bg-warning/10",
+  4: "bg-warning/10 border-warning/40 hover:bg-warning/10",
   5: "bg-blue-400/20 border-blue-400/40 hover:bg-blue-400/30",
-  6: "bg-green-400/20 border-green-400/40 hover:bg-green-400/30",
+  6: "bg-success/10 border-success/40 hover:bg-success/10",
   7: "bg-purple-400/20 border-purple-400/40 hover:bg-purple-400/30",
-  8: "bg-emerald-500/20 border-emerald-500/40 hover:bg-emerald-500/30",
-  9: "bg-amber-400/20 border-amber-400/40 hover:bg-amber-400/30",
+  8: "bg-success/10 border-success/40 hover:bg-success/10",
+  9: "bg-warning/10 border-warning/40 hover:bg-warning/10",
 };
 
 const getBoxIcon = (box: number) => {

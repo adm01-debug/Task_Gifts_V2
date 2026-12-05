@@ -83,7 +83,7 @@ const colorClasses = {
   },
   warning: {
     bg: "from-warning/20 to-warning/5",
-    icon: "text-warning",
+    icon: "text-warning-strong",
     glow: "shadow-[0_0_30px_hsl(var(--warning)/0.2)]",
   },
   accent: {

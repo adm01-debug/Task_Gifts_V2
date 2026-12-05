@@ -10,6 +10,7 @@ import {
   Target,
   Flame,
   Gift,
+  AlertTriangle,
 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -20,11 +21,11 @@ import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 
-const DIFFICULTY_COLORS = {
-  easy: "bg-green-500/20 text-green-500 border-green-500/30",
-  medium: "bg-amber-500/20 text-amber-500 border-amber-500/30",
-  hard: "bg-red-500/20 text-red-500 border-red-500/30",
-};
+const DIFFICULTY_VARIANTS = {
+  easy: { variant: "success", Icon: CheckCircle2 },
+  medium: { variant: "warning", Icon: Clock },
+  hard: { variant: "danger", Icon: AlertTriangle },
+} as const;
 
 const DIFFICULTY_LABELS = {
   easy: "Fácil",
@@ -38,7 +39,7 @@ export function AutoChallengesWidget() {
 
   if (isLoading) {
     return (
-      <Card className="border-border/50 bg-gradient-to-br from-primary/5 to-amber-500/5">
+      <Card className="border-border/50 bg-gradient-to-br from-primary/5 to-warning/10">
         <CardHeader className="pb-2">
           <div className="flex items-center gap-2">
             <div className="p-2 rounded-lg bg-primary/20 animate-pulse">
@@ -66,15 +67,15 @@ export function AutoChallengesWidget() {
   const expiresAt = challenges[0]?.expires_at;
 
   return (
-    <Card className="border-border/50 bg-gradient-to-br from-primary/5 via-card to-amber-500/5 overflow-hidden relative">
+    <Card className="border-border/50 bg-gradient-to-br from-primary/5 via-card to-warning/10 overflow-hidden relative">
       {/* Animated background glow */}
-      <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-amber-500/5 animate-pulse" />
+      <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-warning/10 animate-pulse" />
 
       <CardHeader className="pb-3 relative">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <motion.div
-              className="p-2 rounded-xl bg-gradient-to-br from-primary/20 to-amber-500/20"
+              className="p-2 rounded-xl bg-gradient-to-br from-primary/20 to-warning/10"
               animate={{ rotate: [0, 5, -5, 0] }}
               transition={{ duration: 3, repeat: Infinity }}
             >
@@ -83,7 +84,7 @@ export function AutoChallengesWidget() {
             <div>
               <CardTitle className="text-lg flex items-center gap-2">
                 Desafios da semana
-                <Sparkles className="w-4 h-4 text-amber-500" />
+                <Sparkles className="w-4 h-4 text-warning-strong" />
               </CardTitle>
               <CardDescription className="flex items-center gap-1">
                 <Clock className="w-3 h-3" />
@@ -156,8 +157,9 @@ export function AutoChallengesWidget() {
                       <div className="flex items-center gap-2">
                         <p className="font-medium text-sm truncate">{challenge.title}</p>
                         <Badge
-                          variant="outline"
-                          className={cn("text-caption", DIFFICULTY_COLORS[challenge.difficulty])}
+                          variant={DIFFICULTY_VARIANTS[challenge.difficulty].variant}
+                          icon={DIFFICULTY_VARIANTS[challenge.difficulty].Icon}
+                          className="text-caption"
                         >
                           {DIFFICULTY_LABELS[challenge.difficulty]}
                         </Badge>
@@ -175,7 +177,7 @@ export function AutoChallengesWidget() {
                     <div className="flex items-center gap-2">
                       <div className="text-right">
                         <p className="text-xs font-medium text-primary">+{challenge.xp_reward} XP</p>
-                        <p className="text-caption text-amber-500">+{challenge.coin_reward} 🪙</p>
+                        <p className="text-caption text-warning-strong">+{challenge.coin_reward} 🪙</p>
                       </div>
                       <ChevronRight
                         className={cn(
@@ -218,20 +220,20 @@ export function AutoChallengesWidget() {
               key={challenge.id}
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="p-3 rounded-xl border border-green-500/30 bg-green-500/10"
+              className="p-3 rounded-xl border border-success/40 bg-success/10"
             >
               <div className="flex items-center gap-3">
                 <div className="relative">
                   <span className="text-2xl opacity-50">{challenge.icon}</span>
-                  <CheckCircle2 className="w-4 h-4 text-green-500 absolute -bottom-1 -right-1" />
+                  <CheckCircle2 className="w-4 h-4 text-foreground absolute -bottom-1 -right-1" />
                 </div>
 
                 <div className="flex-1 min-w-0">
-                  <p className="font-medium text-sm truncate text-green-500">{challenge.title}</p>
-                  <p className="text-xs text-green-500/70">Completado!</p>
+                  <p className="font-medium text-sm truncate text-foreground">{challenge.title}</p>
+                  <p className="text-xs text-foreground/70">Completado!</p>
                 </div>
 
-                <Badge variant="outline" className="border-green-500/50 text-green-500">
+                <Badge variant="outline" className="border-success/40 text-foreground">
                   <Trophy className="w-3 h-3 mr-1" />
                   +{challenge.xp_reward} XP
                 </Badge>
@@ -245,17 +247,17 @@ export function AutoChallengesWidget() {
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="p-4 rounded-xl bg-gradient-to-r from-amber-500/20 to-primary/20 border border-amber-500/30"
+            className="p-4 rounded-xl bg-gradient-to-r from-warning/10 to-primary/20 border border-warning/40"
           >
             <div className="flex items-center gap-3">
               <motion.div
                 animate={{ rotate: [0, 360] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
               >
-                <Gift className="w-8 h-8 text-amber-500" />
+                <Gift className="w-8 h-8 text-warning-strong" />
               </motion.div>
               <div>
-                <p className="font-bold text-amber-500 flex items-center gap-1">
+                <p className="font-bold text-warning-strong flex items-center gap-1">
                   <Flame className="w-4 h-4" />
                   Todos os desafios completados!
                 </p>

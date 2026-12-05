@@ -29,10 +29,10 @@ interface SearchFiltersProps {
 
 export const getDifficultyColor = (difficulty: string) => {
   switch (difficulty) {
-    case "easy": return "bg-green-500/20 text-green-600";
-    case "medium": return "bg-yellow-500/20 text-yellow-600";
-    case "hard": return "bg-orange-500/20 text-orange-600";
-    case "expert": return "bg-red-500/20 text-red-600";
+    case "easy": return "bg-success/10 text-success";
+    case "medium": return "bg-warning/10 text-warning";
+    case "hard": return "bg-warning/10 text-warning";
+    case "expert": return "bg-destructive/10 text-destructive";
     default: return "bg-muted text-muted-foreground";
   }
 };

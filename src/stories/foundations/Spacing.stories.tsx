@@ -46,7 +46,7 @@ export const SpacingScale: StoryObj = {
             />
             <div className="text-sm">
               <span className="text-muted-foreground">{spacing.size}</span>
-              <span className="text-muted-foreground/60 ml-2">({spacing.px})</span>
+              <span className="text-muted-foreground ml-2">({spacing.px})</span>
             </div>
           </div>
         ))}

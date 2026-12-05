@@ -39,6 +39,7 @@ export default {
         warning: {
           DEFAULT: "hsl(var(--warning))",
           foreground: "hsl(var(--warning-foreground))",
+          strong: "hsl(var(--warning-text))",
         },
         destructive: {
           DEFAULT: "hsl(var(--destructive))",

@@ -29,8 +29,8 @@ import {
 import { type AppRole } from "@/hooks/useRBAC";
 
 export const roleConfig: Record<AppRole, { label: string; color: string; icon: React.ElementType }> = {
-  admin: { label: "Admin", color: "bg-red-500/20 text-red-500", icon: Shield },
-  manager: { label: "Gestor", color: "bg-amber-500/20 text-amber-500", icon: UserCog },
+  admin: { label: "Admin", color: "bg-destructive/10 text-destructive", icon: Shield },
+  manager: { label: "Gestor", color: "bg-warning/10 text-warning-strong", icon: UserCog },
   employee: { label: "Colaborador", color: "bg-blue-500/20 text-blue-500", icon: User },
 };
 
@@ -40,13 +40,13 @@ function RoleSelectContent() {
     <SelectContent>
       <SelectItem value="admin">
         <div className="flex items-center gap-2">
-          <Shield className="w-4 h-4 text-red-500" />
+          <Shield className="w-4 h-4 text-destructive" />
           Admin
         </div>
       </SelectItem>
       <SelectItem value="manager">
         <div className="flex items-center gap-2">
-          <UserCog className="w-4 h-4 text-amber-500" />
+          <UserCog className="w-4 h-4 text-warning-strong" />
           Gestor
         </div>
       </SelectItem>

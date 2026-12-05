@@ -45,8 +45,8 @@ export function QuestStatsModal({ quest, open, onClose }: QuestStatsModalProps) 
               </div>
               <p className="text-sm text-muted-foreground">Participantes</p>
             </Card>
-            <Card className="p-4 bg-green-500/10 border-green-500/20">
-              <div className="flex items-center gap-2 text-green-400">
+            <Card className="p-4 bg-success/10 border-success/40">
+              <div className="flex items-center gap-2 text-success">
                 <Target className="h-5 w-5" />
                 <span className="text-2xl font-bold">{completedAssignments}</span>
               </div>
@@ -74,8 +74,8 @@ export function QuestStatsModal({ quest, open, onClose }: QuestStatsModalProps) 
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <div className="p-2 rounded-lg bg-yellow-500/10">
-                <Coins className="h-4 w-4 text-yellow-400" />
+              <div className="p-2 rounded-lg bg-warning/10">
+                <Coins className="h-4 w-4 text-warning-strong" />
               </div>
               <div>
                 <p className="text-sm font-medium">{quest.coin_reward} coins</p>
@@ -93,8 +93,8 @@ export function QuestStatsModal({ quest, open, onClose }: QuestStatsModalProps) 
             </div>
             {quest.deadline_days && (
               <div className="flex items-center gap-2">
-                <div className="p-2 rounded-lg bg-orange-500/10">
-                  <Clock className="h-4 w-4 text-orange-400" />
+                <div className="p-2 rounded-lg bg-warning/10">
+                  <Clock className="h-4 w-4 text-warning" />
                 </div>
                 <div>
                   <p className="text-sm font-medium">{quest.deadline_days} dias</p>

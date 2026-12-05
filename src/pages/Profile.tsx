@@ -276,7 +276,7 @@ const Profile = () => {
           {stats.map((stat, i) => (
             <motion.div key={stat.label} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 + i * 0.1 }} whileHover={{ y: -4 }}
               className={`p-4 rounded-2xl border border-border bg-card ${stat.color === "success" ? "hover:border-success/50" : stat.color === "primary" ? "hover:border-primary/50" : stat.color === "warning" ? "hover:border-warning/50" : "hover:border-secondary/50"} transition-all duration-200`}>
-              <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-3 ${stat.color === "success" ? "bg-success/20 text-success" : stat.color === "primary" ? "bg-primary/20 text-primary" : stat.color === "warning" ? "bg-warning/20 text-warning" : "bg-secondary/20 text-secondary"}`}><stat.icon className="w-5 h-5" /></div>
+              <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-3 ${stat.color === "success" ? "bg-success/20 text-success" : stat.color === "primary" ? "bg-primary/20 text-primary" : stat.color === "warning" ? "bg-warning/20 text-warning-strong" : "bg-secondary/20 text-secondary"}`}><stat.icon className="w-5 h-5" /></div>
               <p className="text-2xl font-bold mb-1">{stat.value}</p>
               <p className="text-xs text-muted-foreground">{stat.label}</p>
             </motion.div>

@@ -13,7 +13,8 @@ import { resolve } from "node:path";
 const css = readFileSync(resolve(__dirname, "../../src/index.css"), "utf8");
 
 function hsl(token: string, bloco: string): [number, number, number] {
-  const trecho = bloco.slice(bloco.indexOf(token));
+  // \b impede que --input case com --input-foreground/--input-background.
+  const trecho = bloco.slice(bloco.search(new RegExp(`--${token.replace(/^--/, "")}\\b`)));
   const m = trecho.match(/--[\w-]+:\s*(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)%\s+(\d+(?:\.\d+)?)%/);
   if (!m) throw new Error(`token ${token} ausente`);
   return [Number(m[1]), Number(m[2]), Number(m[3])];

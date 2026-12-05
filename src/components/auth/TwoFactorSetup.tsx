@@ -110,7 +110,7 @@ export function TwoFactorSetup() {
             <CardTitle>Autenticação de Dois Fatores (2FA)</CardTitle>
           </div>
           {isEnabled ? (
-            <Badge variant="default" className="bg-green-500">
+            <Badge variant="default" className="bg-success/10">
               <ShieldCheck className="h-3 w-3 mr-1" />
               Ativado
             </Badge>
@@ -166,11 +166,11 @@ export function TwoFactorSetup() {
               </div>
             </div>
 
-            <div className="bg-amber-500/10 border border-amber-500/20 p-4 rounded-lg">
+            <div className="bg-warning/10 border border-warning/40 p-4 rounded-lg">
               <div className="flex items-start gap-2">
-                <AlertTriangle className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
+                <AlertTriangle className="h-5 w-5 text-warning-strong shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="font-medium text-amber-600 dark:text-amber-400">
+                  <h4 className="font-medium text-warning dark:text-warning-strong">
                     Códigos de backup
                   </h4>
                   <p className="text-sm text-muted-foreground mt-1 mb-3">

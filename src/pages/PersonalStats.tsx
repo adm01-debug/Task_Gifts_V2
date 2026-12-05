@@ -94,12 +94,12 @@ export default function PersonalStats() {
   const rarityData = Object.entries(achievementsByRarity).map(([rarity, count]) => ({ name: rarity.charAt(0).toUpperCase() + rarity.slice(1), value: count, color: RARITY_COLORS[rarity as keyof typeof RARITY_COLORS] }));
   const difficultyData = questStats ? Object.entries(questStats.byDifficulty).map(([diff, count]) => ({ name: diff.charAt(0).toUpperCase() + diff.slice(1), value: count, color: DIFFICULTY_COLORS[diff as keyof typeof DIFFICULTY_COLORS] })) : [];
   const stats = [
-    { label: "XP total", value: formatNumber(profile?.xp) || "0", icon: Zap, color: "from-yellow-500 to-orange-500" },
+    { label: "XP total", value: formatNumber(profile?.xp) || "0", icon: Zap, color: "from-warning/10 to-warning/10" },
     { label: "Nível atual", value: profile?.level || 1, icon: TrendingUp, color: "from-blue-500 to-cyan-500" },
     { label: "Conquistas", value: userAchievements?.length || 0, icon: Trophy, color: "from-purple-500 to-pink-500" },
-    { label: "Quests completas", value: questStats?.completed || 0, icon: Target, color: "from-green-500 to-emerald-500" },
-    { label: "Melhor streak", value: profile?.best_streak || 0, icon: Flame, color: "from-red-500 to-orange-500" },
-    { label: "Moedas", value: formatNumber(profile?.coins) || "0", icon: Star, color: "from-amber-400 to-yellow-500" },
+    { label: "Quests completas", value: questStats?.completed || 0, icon: Target, color: "from-success/10 to-success/10" },
+    { label: "Melhor streak", value: profile?.best_streak || 0, icon: Flame, color: "from-destructive/10 to-warning/10" },
+    { label: "Moedas", value: formatNumber(profile?.coins) || "0", icon: Star, color: "from-warning/10 to-warning/10" },
   ];
 
    const content = (
@@ -128,7 +128,7 @@ export default function PersonalStats() {
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
           <Card>
-            <CardHeader><CardTitle className="flex items-center gap-2"><Zap className="h-5 w-5 text-yellow-500" />Evolução de XP - Últimos 30 Dias</CardTitle></CardHeader>
+            <CardHeader><CardTitle className="flex items-center gap-2"><Zap className="h-5 w-5 text-warning-strong" />Evolução de XP - Últimos 30 Dias</CardTitle></CardHeader>
             <CardContent>
               {xpLoading ? <Skeleton className="h-64 w-full" /> : (
                 <ChartContainer config={{ xp: { label: "XP", color: "hsl(var(--primary))" } }} className="h-64">

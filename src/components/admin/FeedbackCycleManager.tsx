@@ -89,8 +89,8 @@ export function FeedbackCycleManager() {
 
   const statusColors: Record<string, string> = {
     draft: "bg-gray-500/10 text-gray-500",
-    active: "bg-green-500/10 text-green-500",
-    review: "bg-yellow-500/10 text-yellow-500",
+    active: "bg-success/10 text-success",
+    review: "bg-warning/10 text-warning-strong",
     completed: "bg-blue-500/10 text-blue-500",
   };
 

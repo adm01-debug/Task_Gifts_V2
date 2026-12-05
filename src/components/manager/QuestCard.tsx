@@ -14,15 +14,15 @@ import {
 import { type Quest } from "@/services/questsService";
 
 export const difficultyConfig = {
-  easy: { label: "Fácil", color: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30" },
-  medium: { label: "Médio", color: "bg-amber-500/20 text-amber-400 border-amber-500/30" },
-  hard: { label: "Difícil", color: "bg-orange-500/20 text-orange-400 border-orange-500/30" },
-  expert: { label: "Expert", color: "bg-red-500/20 text-red-400 border-red-500/30" },
+  easy: { label: "Fácil", color: "bg-success/10 text-success border-success/40" },
+  medium: { label: "Médio", color: "bg-warning/10 text-warning-strong border-warning/40" },
+  hard: { label: "Difícil", color: "bg-warning/10 text-warning border-warning/40" },
+  expert: { label: "Expert", color: "bg-destructive/10 text-destructive border-destructive/40" },
 };
 
 export const statusConfig = {
   draft: { label: "Rascunho", color: "bg-muted text-muted-foreground" },
-  active: { label: "Ativa", color: "bg-green-500/20 text-green-400" },
+  active: { label: "Ativa", color: "bg-success/10 text-success" },
   archived: { label: "Arquivada", color: "bg-gray-500/20 text-gray-400" },
 };
 
@@ -52,8 +52,8 @@ export function QuestCard({ quest, index, onViewStats, onArchive, onActivate, on
     >
       <Card className="group relative overflow-hidden border-border/50 bg-card/50 backdrop-blur-sm transition-all hover:border-primary/30 hover:shadow-lg">
         <div className={`absolute inset-x-0 top-0 h-1 ${
-          quest.status === "active" ? "bg-green-500" :
-          quest.status === "draft" ? "bg-yellow-500" : "bg-gray-500"
+          quest.status === "active" ? "bg-success/10" :
+          quest.status === "draft" ? "bg-warning/10" : "bg-gray-500"
         }`} />
 
         <div className="p-4">
@@ -130,7 +130,7 @@ export function QuestCard({ quest, index, onViewStats, onArchive, onActivate, on
                   <span>{totalAssignments} participantes</span>
                 </div>
                 {completedAssignments > 0 && (
-                  <div className="flex items-center gap-1 text-green-400">
+                  <div className="flex items-center gap-1 text-success">
                     <Eye className="h-4 w-4" />
                     <span>{completedAssignments} concluídos</span>
                   </div>

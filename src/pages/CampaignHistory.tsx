@@ -123,7 +123,7 @@ export default function CampaignHistory() {
         </Card>
       ) : !data || data.length === 0 ? (
         <Card className="p-10 text-center border-dashed">
-          <Trophy className="h-12 w-12 mx-auto text-muted-foreground/50 mb-3" />
+          <Trophy className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
           <h3 className="text-lg font-semibold">Ainda sem metas concluídas</h3>
           <p className="text-sm text-muted-foreground mt-1 max-w-md mx-auto">
             Participe de uma campanha ativa e registre seu progresso — quando bater a meta ela aparecerá aqui.
@@ -147,8 +147,8 @@ export default function CampaignHistory() {
                 <Link to={`/campanhas/${row.campaign_id}`} className="block group">
                   <Card className="p-4 md:p-5 hover:border-primary/40 hover:shadow-md transition-all">
                     <div className="flex items-start gap-4">
-                      <div className="shrink-0 h-12 w-12 rounded-xl bg-gradient-to-br from-amber-400/20 to-amber-600/10 border border-amber-500/30 flex items-center justify-center text-2xl">
-                        {medal || <Trophy className="h-5 w-5 text-amber-500" />}
+                      <div className="shrink-0 h-12 w-12 rounded-xl bg-gradient-to-br from-warning/10 to-warning/10 border border-warning/40 flex items-center justify-center text-2xl">
+                        {medal || <Trophy className="h-5 w-5 text-warning-strong" />}
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-start justify-between gap-2 flex-wrap">
@@ -172,7 +172,7 @@ export default function CampaignHistory() {
                           <Stat label="Progresso" value={`${row.progress}${row.campaign?.metric_unit ? ` ${row.campaign.metric_unit}` : ""}`} />
                           <Stat label="Meta" value={`${row.target_adjusted}${row.campaign?.metric_unit ? ` ${row.campaign.metric_unit}` : ""}`} />
                           <Stat label="XP" value={`+${row.xp_earned}`} accent="text-primary" />
-                          <Stat label="Moedas" value={`+${row.coins_earned}`} accent="text-amber-500" />
+                          <Stat label="Moedas" value={`+${row.coins_earned}`} accent="text-warning-strong" />
                         </div>
                         <div className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground">
                           <Calendar className="h-3 w-3" />

@@ -85,9 +85,9 @@ export function MillionaireQuiz({ questions, title = "Show do milhão", onComple
 
   const getOptionStyle = (option: { id: string }) => {
     if (eliminatedOptions.has(option.id)) return "opacity-30 pointer-events-none";
-    if (!isRevealed) return selectedOption === option.id ? "border-amber-500 bg-amber-500/20 shadow-lg shadow-amber-500/20" : "border-border/50 hover:border-primary/50";
-    if (option.id === correctOptionId) return "border-emerald-500 bg-emerald-500/20";
-    if (selectedOption === option.id) return "border-red-500 bg-red-500/20";
+    if (!isRevealed) return selectedOption === option.id ? "border-warning/40 bg-warning/10 shadow-lg shadow-amber-500/20" : "border-border/50 hover:border-primary/50";
+    if (option.id === correctOptionId) return "border-success/40 bg-success/10";
+    if (selectedOption === option.id) return "border-destructive/40 bg-destructive/10";
     return "border-border/30 opacity-50";
   };
 
@@ -96,10 +96,10 @@ export function MillionaireQuiz({ questions, title = "Show do milhão", onComple
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-4">
-        <div><h2 className="text-xl font-bold flex items-center gap-2"><Trophy className="w-5 h-5 text-amber-400" />{title}</h2><p className="text-sm text-muted-foreground">Pergunta {currentLevel + 1} de {questions.length}</p></div>
+        <div><h2 className="text-xl font-bold flex items-center gap-2"><Trophy className="w-5 h-5 text-warning-strong" />{title}</h2><p className="text-sm text-muted-foreground">Pergunta {currentLevel + 1} de {questions.length}</p></div>
         <div className="flex items-center gap-3">
-          <Badge variant="outline" className={`text-lg px-4 py-2 ${timeLeft <= 10 ? 'border-red-500 text-red-500 animate-pulse' : ''}`}><Timer className="w-4 h-4 mr-1" />{timeLeft}s</Badge>
-          <Badge className="text-lg px-4 py-2 bg-amber-500/20 text-amber-400 border-amber-500/30"><Zap className="w-4 h-4 mr-1" />{formatPrize(currentPrize)}</Badge>
+          <Badge variant="outline" className={`text-lg px-4 py-2 ${timeLeft <= 10 ? 'border-destructive/40 text-destructive animate-pulse' : ''}`}><Timer className="w-4 h-4 mr-1" />{timeLeft}s</Badge>
+          <Badge className="text-lg px-4 py-2 bg-warning/10 text-warning-strong border-warning/40"><Zap className="w-4 h-4 mr-1" />{formatPrize(currentPrize)}</Badge>
         </div>
       </div>
 
@@ -133,7 +133,7 @@ export function MillionaireQuiz({ questions, title = "Show do milhão", onComple
                 onClick={() => { if (!isRevealed && !eliminatedOptions.has(option.id)) setSelectedOption(option.id); }} whileHover={!isRevealed && !eliminatedOptions.has(option.id) ? { scale: 1.02 } : {}} whileTap={!isRevealed ? { scale: 0.98 } : {}}>
                 <span className="w-8 h-8 rounded-full border-2 border-current flex items-center justify-center text-sm font-bold shrink-0">{String.fromCharCode(65 + idx)}</span>
                 <span className="text-sm font-medium">{option.text}</span>
-                {isRevealed && option.id === correctOptionId && <Sparkles className="w-5 h-5 text-emerald-500 ml-auto" />}
+                {isRevealed && option.id === correctOptionId && <Sparkles className="w-5 h-5 text-success ml-auto" />}
               </motion.button>
             ))}
           </div>
@@ -144,7 +144,7 @@ export function MillionaireQuiz({ questions, title = "Show do milhão", onComple
             {!isRevealed ? (
               <>
                 <Button variant="outline" onClick={() => { const prize = currentLevel > 0 ? PRIZE_LADDER[currentLevel - 1] : 0; setIsGameOver(true); setWonPrize(prize); onComplete?.(currentLevel, prize); }}>Parar (garantir {formatPrize(currentLevel > 0 ? PRIZE_LADDER[currentLevel - 1] : 0)})</Button>
-                <Button onClick={handleConfirm} disabled={!selectedOption || isGrading} size="lg" className="gap-2 bg-gradient-to-r from-amber-500 to-orange-500"><HelpCircle className="w-4 h-4" />{isGrading ? "Validando…" : "Confirmar Resposta"}</Button>
+                <Button onClick={handleConfirm} disabled={!selectedOption || isGrading} size="lg" className="gap-2 bg-gradient-to-r from-warning/10 to-warning/10"><HelpCircle className="w-4 h-4" />{isGrading ? "Validando…" : "Confirmar Resposta"}</Button>
               </>
             ) : <Button onClick={handleNext} size="lg" className="gap-2"><ChevronRight className="w-4 h-4" />{selectedOption === correctOptionId ? "Próxima Pergunta" : "Ver Resultado"}</Button>}
           </div>

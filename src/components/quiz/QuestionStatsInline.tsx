@@ -24,10 +24,10 @@ export default function QuestionStatsInline({ questionId }: QuestionStatsInlineP
   }
 
   const rateColor = stats.rate >= 70 
-    ? "text-green-500" 
+    ? "text-success" 
     : stats.rate >= 40 
-      ? "text-yellow-500" 
-      : "text-red-500";
+      ? "text-warning-strong" 
+      : "text-destructive";
 
   return (
     <TooltipProvider>

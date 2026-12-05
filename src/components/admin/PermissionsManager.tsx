@@ -111,7 +111,7 @@ export const PermissionsManager = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {perms.map(perm => (
                     <div key={perm.id} className="flex items-start gap-3 p-3 border rounded-lg">
-                      <CheckCircle className="h-5 w-5 text-green-500 mt-0.5" />
+                      <CheckCircle className="h-5 w-5 text-success mt-0.5" />
                       <div>
                         <p className="font-medium text-sm">{perm.name}</p>
                         <p className="text-xs text-muted-foreground">{perm.description}</p>

@@ -62,8 +62,8 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
 
   const getPriorityColor = (priority: SuggestedAgenda["priority"]) => {
     switch (priority) {
-      case "high": return "bg-red-500/10 text-red-600 border-red-500/30";
-      case "medium": return "bg-amber-500/10 text-amber-600 border-amber-500/30";
+      case "high": return "bg-destructive/10 text-destructive border-destructive/40";
+      case "medium": return "bg-warning/10 text-warning border-warning/40";
       case "low": return "bg-blue-500/10 text-blue-600 border-blue-500/30";
     }
   };
@@ -117,9 +117,9 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
 
       {/* Warning Flags */}
       {warningFlags.length > 0 && (
-        <Card className="border-red-500/30 bg-red-500/5">
+        <Card className="border-destructive/40 bg-destructive/10">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm flex items-center gap-2 text-red-600">
+            <CardTitle className="text-sm flex items-center gap-2 text-destructive">
               <AlertTriangle className="h-4 w-4" />
               Pontos de Atenção ({warningFlags.length})
             </CardTitle>
@@ -127,7 +127,7 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
           <CardContent>
             <ul className="space-y-1.5">
               {warningFlags.map((flag, idx) => (
-                <li key={idx} className="text-sm text-red-700 dark:text-red-400">
+                <li key={idx} className="text-sm text-destructive dark:text-destructive">
                   {flag}
                 </li>
               ))}
@@ -138,9 +138,9 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
 
       {/* Positive Highlights */}
       {positiveHighlights.length > 0 && (
-        <Card className="border-green-500/30 bg-green-500/5">
+        <Card className="border-success/40 bg-success/10">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm flex items-center gap-2 text-green-600">
+            <CardTitle className="text-sm flex items-center gap-2 text-success">
               <ThumbsUp className="h-4 w-4" />
               Destaques Positivos ({positiveHighlights.length})
             </CardTitle>
@@ -148,7 +148,7 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
           <CardContent>
             <ul className="space-y-1.5">
               {positiveHighlights.map((highlight, idx) => (
-                <li key={idx} className="text-sm text-green-700 dark:text-green-400">
+                <li key={idx} className="text-sm text-success dark:text-success">
                   {highlight}
                 </li>
               ))}
@@ -159,9 +159,9 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
 
       {/* Follow up from last meeting */}
       {followUpFromLast.length > 0 && (
-        <Card className="border-amber-500/30 bg-amber-500/5">
+        <Card className="border-warning/40 bg-warning/10">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm flex items-center gap-2 text-amber-600">
+            <CardTitle className="text-sm flex items-center gap-2 text-warning">
               <Calendar className="h-4 w-4" />
               Pendências do Último 1:1
             </CardTitle>
@@ -169,8 +169,8 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
           <CardContent>
             <ul className="space-y-1.5">
               {followUpFromLast.map((item, idx) => (
-                <li key={idx} className="text-sm text-amber-700 dark:text-amber-400 flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                <li key={idx} className="text-sm text-warning-strong dark:text-warning-strong flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-warning/10" />
                   {item}
                 </li>
               ))}

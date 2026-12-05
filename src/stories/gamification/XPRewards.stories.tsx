@@ -53,7 +53,7 @@ export const XPBar: Story = {
 // Coin Display
 const CoinDisplay = ({ amount, change }: { amount: number; change?: number }) => (
   <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-coins/10 border border-coins/20">
-    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-coins to-yellow-600 flex items-center justify-center animate-coin-shine">
+    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-coins to-warning/10 flex items-center justify-center animate-coin-shine">
       <span className="text-white font-bold text-sm">$</span>
     </div>
     <div>
@@ -120,7 +120,7 @@ const AchievementUnlock = ({ name, description, rarity, xp, coins }: {
     common: "from-gray-400 to-gray-600",
     rare: "from-blue-400 to-blue-600",
     epic: "from-purple-400 to-purple-600",
-    legendary: "from-amber-400 to-orange-600",
+    legendary: "from-warning/10 to-warning/10",
   };
 
   return (

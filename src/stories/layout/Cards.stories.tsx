@@ -243,7 +243,7 @@ export const CompactCard: StoryObj = {
   render: () => (
     <div className="space-y-2 max-w-md">
       {[
-        { icon: Trophy, title: 'Primeira Vitória', xp: 50, color: 'text-yellow-500' },
+        { icon: Trophy, title: 'Primeira Vitória', xp: 50, color: 'text-warning-strong' },
         { icon: Star, title: 'Colecionador', xp: 100, color: 'text-purple-500' },
         { icon: Zap, title: 'Velocista', xp: 75, color: 'text-blue-500' },
       ].map((item, i) => (

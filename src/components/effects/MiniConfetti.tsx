@@ -87,8 +87,8 @@ export function MiniConfetti({ isActive, type, originX, originY, onComplete }: M
   if (!isActive && particles.length === 0) return null;
 
   const glowColor = type === "level" ? "from-success/50 to-success/20" : 
-                    type === "streak" ? "from-primary/50 to-orange-500/20" : 
-                    "from-warning/50 to-amber-500/20";
+                    type === "streak" ? "from-primary/50 to-warning/10" : 
+                    "from-warning/50 to-warning/10";
 
   return (
     <div className="fixed inset-0 pointer-events-none z-[100] overflow-hidden">

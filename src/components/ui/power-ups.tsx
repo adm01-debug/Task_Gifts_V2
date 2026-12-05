@@ -62,8 +62,8 @@ const defaultPowerUps: PowerUp[] = [
     icon: Shield,
     multiplier: 1,
     duration: 1440,
-    color: "text-green-500",
-    gradient: "from-green-500 to-emerald-500",
+    color: "text-success",
+    gradient: "from-success/10 to-success/10",
     cost: 150,
   },
   {
@@ -73,8 +73,8 @@ const defaultPowerUps: PowerUp[] = [
     icon: Star,
     multiplier: 1.5,
     duration: 60,
-    color: "text-amber-500",
-    gradient: "from-amber-500 to-orange-500",
+    color: "text-warning-strong",
+    gradient: "from-warning/10 to-warning/10",
     cost: 120,
   },
 ];
@@ -116,13 +116,13 @@ export function PowerUps({
                  Tactical Armory
                </CardTitle>
                <div className="flex items-center gap-2">
-                 <span className="flex h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                 <span className="flex h-1.5 w-1.5 rounded-full bg-success/10 animate-pulse" />
                  <p className="text-caption text-muted-foreground font-black opacity-70 uppercase tracking-tighter italic">SYS_READY_FOR_DEPLOYMENT</p>
                </div>
              </div>
            </div>
            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/60 border border-white/10 shadow-inner">
-             <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500 animate-bounce" />
+             <Star className="w-3.5 h-3.5 text-warning-strong fill-warning animate-bounce" />
              <span className="text-xs font-black text-white italic tracking-wider">
                {formatNumber(userCoins)}
              </span>
@@ -190,7 +190,7 @@ export function PowerUps({
                    <div className={cn(
                      "flex items-center gap-1 px-2 py-1 rounded-lg text-caption font-black italic shadow-inner",
                      canAfford 
-                       ? "bg-amber-500/20 text-amber-500 border border-amber-500/30" 
+                       ? "bg-warning/10 text-warning-strong border border-warning/40" 
                        : "bg-destructive/20 text-destructive border border-destructive/30"
                    )}>
                      <Star className="w-3 h-3 fill-current" />

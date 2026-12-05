@@ -38,7 +38,7 @@ import {
 
 const STATUS_COLORS: Record<string, string> = {
   draft: "bg-gray-100 text-gray-700",
-  active: "bg-green-100 text-green-700",
+  active: "bg-success/10 text-success",
   closed: "bg-blue-100 text-blue-700",
   archived: "bg-gray-100 text-gray-600",
 };
@@ -233,7 +233,7 @@ export function SurveyResultsCard({ surveyId }: { surveyId: string }) {
           </div>
           <div className="flex-1 space-y-4">
             <div className="flex items-center gap-3">
-              <ThumbsUp className="w-5 h-5 text-green-500" />
+              <ThumbsUp className="w-5 h-5 text-success" />
               <div className="flex-1">
                 <div className="flex justify-between text-sm mb-1"><span>Promotores (9-10)</span><span className="font-medium">{stats.promoterPercent}%</span></div>
                 <Progress
@@ -241,7 +241,7 @@ export function SurveyResultsCard({ surveyId }: { surveyId: string }) {
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <Minus className="w-5 h-5 text-yellow-500" />
+              <Minus className="w-5 h-5 text-warning-strong" />
               <div className="flex-1">
                 <div className="flex justify-between text-sm mb-1"><span>Neutros (7-8)</span><span className="font-medium">{stats.passivePercent}%</span></div>
                 <Progress
@@ -249,7 +249,7 @@ export function SurveyResultsCard({ surveyId }: { surveyId: string }) {
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <ThumbsDown className="w-5 h-5 text-red-500" />
+              <ThumbsDown className="w-5 h-5 text-destructive" />
               <div className="flex-1">
                 <div className="flex justify-between text-sm mb-1"><span>Detratores (0-6)</span><span className="font-medium">{stats.detractorPercent}%</span></div>
                 <Progress
@@ -259,7 +259,7 @@ export function SurveyResultsCard({ surveyId }: { surveyId: string }) {
             <div className="pt-4 border-t">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-medium">Score eNPS</span>
-                <span className={`text-2xl font-bold ${stats.score >= 50 ? "text-green-500" : stats.score >= 0 ? "text-yellow-500" : "text-red-500"}`}>
+                <span className={`text-2xl font-bold ${stats.score >= 50 ? "text-success" : stats.score >= 0 ? "text-warning-strong" : "text-destructive"}`}>
                   {stats.score}
                 </span>
               </div>
@@ -285,9 +285,9 @@ export function SurveyDetailView({ surveyId }: { surveyId: string }) {
       <div className="mt-4 space-y-6">
         {stats && (
           <div className="grid grid-cols-4 gap-4">
-            <Card className="bg-green-500/10"><CardContent className="p-3 text-center"><p className="text-2xl font-bold text-green-600">{stats.promoters}</p><p className="text-xs text-muted-foreground">Promotores</p></CardContent></Card>
-            <Card className="bg-yellow-500/10"><CardContent className="p-3 text-center"><p className="text-2xl font-bold text-yellow-600">{stats.passives}</p><p className="text-xs text-muted-foreground">Neutros</p></CardContent></Card>
-            <Card className="bg-red-500/10"><CardContent className="p-3 text-center"><p className="text-2xl font-bold text-red-600">{stats.detractors}</p><p className="text-xs text-muted-foreground">Detratores</p></CardContent></Card>
+            <Card className="bg-success/10"><CardContent className="p-3 text-center"><p className="text-2xl font-bold text-success">{stats.promoters}</p><p className="text-xs text-muted-foreground">Promotores</p></CardContent></Card>
+            <Card className="bg-warning/10"><CardContent className="p-3 text-center"><p className="text-2xl font-bold text-warning">{stats.passives}</p><p className="text-xs text-muted-foreground">Neutros</p></CardContent></Card>
+            <Card className="bg-destructive/10"><CardContent className="p-3 text-center"><p className="text-2xl font-bold text-destructive">{stats.detractors}</p><p className="text-xs text-muted-foreground">Detratores</p></CardContent></Card>
             <Card className="bg-primary/10"><CardContent className="p-3 text-center"><p className="text-2xl font-bold text-primary">{stats.score}</p><p className="text-xs text-muted-foreground">Score</p></CardContent></Card>
           </div>
         )}
@@ -299,7 +299,7 @@ export function SurveyDetailView({ surveyId }: { surveyId: string }) {
                 <CardContent className="p-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <Badge className={response.category === "promoter" ? "bg-green-500" : response.category === "passive" ? "bg-yellow-500" : "bg-red-500"}>
+                      <Badge className={response.category === "promoter" ? "bg-success/10" : response.category === "passive" ? "bg-warning/10" : "bg-destructive/10"}>
                         {response.score}
                       </Badge>
                       <span className="text-sm capitalize">

@@ -186,7 +186,7 @@ export default function Shop() {
      <PageShell 
        title={rotuloDoMenu("/loja")} 
        subtitle="Troque suas moedas por produtos e benefícios exclusivos"
-       icon={<Sparkles className="w-6 h-6 text-amber-500" />}
+       icon={<Sparkles className="w-6 h-6 text-warning-strong" />}
      >
        <SEOHead title={seoConfig.title} description={seoConfig.description} keywords={seoConfig.keywords} />
        {celebration && <CelebrationEffect isActive={celebration.active} type={celebration.type} onComplete={() => setCelebration(null)} />}
@@ -197,7 +197,7 @@ export default function Shop() {
             animate={{ opacity: 1, y: 0 }}
             className="mb-10 relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-[#1a1c2c] to-[#0d0e14] p-1 shadow-2xl ring-1 ring-white/10"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-amber-500/20 via-transparent to-primary/20 opacity-50" />
+            <div className="absolute inset-0 bg-gradient-to-br from-warning/10 via-transparent to-primary/20 opacity-50" />
             
             <div className="relative bg-[#0d0e14]/90 backdrop-blur-3xl rounded-[2.4rem] p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8">
               <div className="flex items-center gap-6">
@@ -205,20 +205,20 @@ export default function Shop() {
                   <motion.div 
                     animate={{ rotate: 360 }}
                     transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                    className="absolute -inset-4 bg-gradient-to-r from-amber-500 to-orange-500 rounded-full opacity-20 blur-xl"
+                    className="absolute -inset-4 bg-gradient-to-r from-warning/10 to-warning/10 rounded-full opacity-20 blur-xl"
                   />
-                  <div className="relative w-20 h-20 md:w-24 md:h-24 rounded-3xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-[0_0_40px_rgba(245,158,11,0.3)] ring-1 ring-white/20">
+                  <div className="relative w-20 h-20 md:w-24 md:h-24 rounded-3xl bg-gradient-to-br from-warning/10 to-warning/10 flex items-center justify-center shadow-[0_0_40px_rgba(245,158,11,0.3)] ring-1 ring-white/20">
                     <Coins className="w-10 h-10 md:w-12 md:h-12 text-white fill-white animate-pulse" />
                   </div>
                 </div>
                 
                 <div className="text-center md:text-left">
-                  <p className="text-caption md:text-xs font-black uppercase tracking-[0.4em] text-amber-500/80 mb-2">Seu saldo de moedas</p>
+                  <p className="text-caption md:text-xs font-black uppercase tracking-[0.4em] text-warning-strong/80 mb-2">Seu saldo de moedas</p>
                   <div className="flex items-baseline gap-2">
                     <h2 className="text-5xl md:text-7xl font-black italic tracking-tighter text-white drop-shadow-2xl">
                       {formatNumber(userCoins)}
                     </h2>
-                    <span className="text-lg md:text-2xl font-black text-amber-500 uppercase tracking-tighter italic">Moedas</span>
+                    <span className="text-lg md:text-2xl font-black text-warning-strong uppercase tracking-tighter italic">Moedas</span>
                   </div>
                 </div>
               </div>
@@ -226,8 +226,8 @@ export default function Shop() {
               <div className="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
                 <div className="px-6 py-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md hidden lg:block">
                   <p className="text-caption font-bold text-muted-foreground uppercase tracking-widest mb-1">Status da carteira</p>
-                  <p className="text-sm font-black text-green-500 flex items-center gap-2">
-                    <Star className="w-3 h-3 fill-green-500" />
+                  <p className="text-sm font-black text-success flex items-center gap-2">
+                    <Star className="w-3 h-3 fill-success" />
                     {userLevel >= 10 ? "NÍVEL ELITE" : `NÍVEL ${userLevel}`}
                   </p>
                 </div>
@@ -355,7 +355,7 @@ export default function Shop() {
                   <div className="flex items-center gap-6 p-4 rounded-2xl bg-white/5 border border-white/5 ring-1 ring-white/5">
                     <div className={cn(
                       "w-20 h-20 rounded-2xl flex items-center justify-center text-3xl shadow-2xl relative overflow-hidden",
-                      selectedReward.rarity === "legendary" ? "bg-gradient-to-br from-amber-400 to-orange-600" : 
+                      selectedReward.rarity === "legendary" ? "bg-gradient-to-br from-warning/10 to-warning/10" : 
                       selectedReward.rarity === "epic" ? "bg-gradient-to-br from-purple-500 to-pink-600" : 
                       selectedReward.rarity === "rare" ? "bg-gradient-to-br from-blue-500 to-cyan-600" : "bg-zinc-800"
                     )}>
@@ -372,7 +372,7 @@ export default function Shop() {
                     <div className="flex items-center justify-between p-4 rounded-2xl bg-zinc-900/50 border border-white/5">
                       <span className="text-caption font-black text-zinc-500 uppercase tracking-widest">Custo operacional</span>
                       <div className="flex items-center gap-2">
-                        <Coins className="w-4 h-4 text-amber-500" />
+                        <Coins className="w-4 h-4 text-warning-strong" />
                         <span className="text-xl font-black italic tracking-tighter text-white">
                           {selectedPromotion && selectedPromotion.discount_coins == null && selectedPromotion.discount_percent != null && (
                             <span className="text-sm text-zinc-500 line-through mr-2">{formatNumber(selectedReward.price_coins)}</span>
@@ -386,7 +386,7 @@ export default function Shop() {
                       <span className="text-caption font-black text-zinc-500 uppercase tracking-widest">Saldo remanescente</span>
                       <div className="flex items-center gap-2">
                         <Coins className="w-4 h-4 text-zinc-600" />
-                        <span className={cn("text-xl font-black italic tracking-tighter", saldoInsuficiente ? "text-red-400" : "text-zinc-400")}>{formatNumber(userCoins - selectedPrice)}</span>
+                        <span className={cn("text-xl font-black italic tracking-tighter", saldoInsuficiente ? "text-destructive" : "text-zinc-400")}>{formatNumber(userCoins - selectedPrice)}</span>
                       </div>
                     </div>
                   </div>
@@ -394,7 +394,7 @@ export default function Shop() {
               )}
 
               {selectedReward && !podeConfirmar && (
-                <p className="text-caption font-black uppercase tracking-widest text-red-400">
+                <p className="text-caption font-black uppercase tracking-widest text-destructive">
                   {semEstoque ? "Sem estoque — aguarde reposição" : saldoInsuficiente ? "Saldo insuficiente para este resgate" : ""}
                 </p>
               )}

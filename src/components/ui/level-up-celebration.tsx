@@ -103,16 +103,16 @@ export function LevelUpCelebration({
             onClick={(e) => e.stopPropagation()}
           >
             {/* Glow effect */}
-            <div className="absolute inset-0 bg-gradient-to-r from-yellow-500/30 via-amber-500/30 to-orange-500/30 rounded-3xl blur-xl animate-pulse" />
+            <div className="absolute inset-0 bg-gradient-to-r from-warning/10 via-warning/10 to-warning/10 rounded-3xl blur-xl animate-pulse" />
 
             {/* Main card */}
-            <div className="relative bg-gradient-to-br from-background via-background to-muted rounded-3xl border-2 border-yellow-500/50 p-8 shadow-2xl overflow-hidden">
+            <div className="relative bg-gradient-to-br from-background via-background to-muted rounded-3xl border-2 border-warning/40 p-8 shadow-2xl overflow-hidden">
               {/* Background particles */}
               <div className="absolute inset-0 overflow-hidden pointer-events-none">
                 {[...Array(20)].map((_, i) => (
                   <motion.div
                     key={i}
-                    className="absolute w-2 h-2 bg-yellow-400/30 rounded-full"
+                    className="absolute w-2 h-2 bg-warning/10 rounded-full"
                     style={{
                       left: `${Math.random() * 100}%`,
                       top: `${Math.random() * 100}%`,
@@ -142,7 +142,7 @@ export function LevelUpCelebration({
                   <motion.div
                     animate={{ rotate: [0, 5, -5, 0] }}
                     transition={{ duration: 2, repeat: Infinity }}
-                    className="w-20 h-20 bg-gradient-to-br from-yellow-400 to-amber-500 rounded-full flex items-center justify-center shadow-lg shadow-yellow-500/30"
+                    className="w-20 h-20 bg-gradient-to-br from-warning/10 to-warning/10 rounded-full flex items-center justify-center shadow-lg shadow-yellow-500/30"
                   >
                     <Crown className="w-10 h-10 text-white" />
                   </motion.div>
@@ -151,7 +151,7 @@ export function LevelUpCelebration({
                     transition={{ duration: 1.5, repeat: Infinity }}
                     className="absolute -top-1 -right-1"
                   >
-                    <Sparkles className="w-6 h-6 text-yellow-400" />
+                    <Sparkles className="w-6 h-6 text-warning-strong" />
                   </motion.div>
                 </div>
               </motion.div>
@@ -184,15 +184,15 @@ export function LevelUpCelebration({
                   animate={{ x: [0, 5, 0] }}
                   transition={{ duration: 0.5, repeat: Infinity }}
                 >
-                  <ChevronUp className="w-8 h-8 text-yellow-500 rotate-90" />
+                  <ChevronUp className="w-8 h-8 text-warning-strong rotate-90" />
                 </motion.div>
 
                 <div className="text-center">
-                  <p className="text-yellow-500 text-sm font-medium">Novo</p>
+                  <p className="text-warning-strong text-sm font-medium">Novo</p>
                   <motion.p
                     animate={{ scale: [1, 1.1, 1] }}
                     transition={{ duration: 0.5, repeat: Infinity }}
-                    className="text-4xl font-bold text-yellow-500"
+                    className="text-4xl font-bold text-warning-strong"
                   >
                     {newLevel}
                   </motion.p>
@@ -229,9 +229,9 @@ export function LevelUpCelebration({
                           initial={{ scale: 0 }}
                           animate={{ scale: 1 }}
                           transition={{ delay: 0.2, type: "spring" }}
-                          className="px-4 py-2 bg-yellow-500/20 rounded-full"
+                          className="px-4 py-2 bg-warning/10 rounded-full"
                         >
-                          <span className="text-yellow-500 font-semibold">
+                          <span className="text-warning-strong font-semibold">
                             +{rewards.coins} 🪙
                           </span>
                         </motion.div>
@@ -273,7 +273,7 @@ export function LevelUpCelebration({
               >
                 <Button
                   onClick={onClose}
-                  className="w-full bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-600 hover:to-amber-600 text-white font-semibold"
+                  className="w-full bg-gradient-to-r from-warning/10 to-warning/10 hover:from-warning/10 hover:to-warning/10 text-white font-semibold"
                   size="lg"
                 >
                   <Star className="w-4 h-4 mr-2" />

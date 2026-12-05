@@ -148,7 +148,7 @@ export function WeeklyChallengeCard() {
               whileHover={{ scale: 1.05 }}
             >
               <div className="relative group">
-                <div className={`relative p-1 rounded-full transition-all duration-500 ${isWinning ? "bg-gradient-to-tr from-emerald-500 to-primary p-[2px] shadow-glow-success" : "bg-white/5"}`}>
+                <div className={`relative p-1 rounded-full transition-all duration-500 ${isWinning ? "bg-gradient-to-tr from-success/10 to-primary p-[2px] shadow-glow-success" : "bg-white/5"}`}>
                   <Avatar className="h-20 w-20 border-4 border-black/40 ring-2 ring-white/5">
                     <AvatarImage src={myProfile?.avatar_url || undefined} className="object-cover" />
                     <AvatarFallback className="bg-primary/20 text-primary font-black text-2xl italic">
@@ -163,7 +163,7 @@ export function WeeklyChallengeCard() {
                     animate={{ scale: [1, 1.2, 1], rotate: [0, 10, -10, 0] }}
                     transition={{ duration: 2, repeat: Infinity }}
                   >
-                    <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-yellow-400 to-amber-600 flex items-center justify-center shadow-lg border border-white/20">
+                    <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-warning/10 to-warning/10 flex items-center justify-center shadow-lg border border-white/20">
                       <Trophy className="h-4 w-4 text-white fill-white" />
                     </div>
                   </motion.div>
@@ -171,7 +171,7 @@ export function WeeklyChallengeCard() {
               </div>
               
               <div className="text-center space-y-1">
-                <span className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground/60 block">OPERATIVE_ID</span>
+                <span className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground block">OPERATIVE_ID</span>
                 <h4 className="font-black text-xs text-white truncate max-w-[100px] italic">{myProfile?.display_name?.toUpperCase() || "YOU"}</h4>
                 <div className="flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-primary/20 border border-primary/30">
                   <div className="w-1 h-1 rounded-full bg-primary animate-pulse" />
@@ -189,11 +189,11 @@ export function WeeklyChallengeCard() {
                     opacity: [0.8, 1, 0.8]
                   }}
                   transition={{ duration: 2, repeat: Infinity }}
-                  className="absolute inset-0 blur-2xl bg-orange-500/40 rounded-full"
+                  className="absolute inset-0 blur-2xl bg-warning/10 rounded-full"
                 />
                 <div className="relative w-14 h-14 rounded-full bg-black/60 border border-white/10 flex items-center justify-center overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-t from-orange-500/20 to-transparent" />
-                  <Flame className="h-7 w-7 text-orange-500 z-10" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-warning/10 to-transparent" />
+                  <Flame className="h-7 w-7 text-warning z-10" />
                   <span className="absolute text-caption font-black text-white italic z-20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 tracking-tighter">VS</span>
                 </div>
               </div>
@@ -206,7 +206,7 @@ export function WeeklyChallengeCard() {
               whileHover={{ scale: 1.05 }}
             >
               <div className="relative group">
-                <div className={`relative p-1 rounded-full transition-all duration-500 ${!isWinning && !isTie ? "bg-gradient-to-tr from-orange-500 to-accent p-[2px] shadow-glow-warning" : "bg-white/5"}`}>
+                <div className={`relative p-1 rounded-full transition-all duration-500 ${!isWinning && !isTie ? "bg-gradient-to-tr from-warning/10 to-accent p-[2px] shadow-glow-warning" : "bg-white/5"}`}>
                   <Avatar className="h-20 w-20 border-4 border-black/40 ring-2 ring-white/5 grayscale-[0.3]">
                     <AvatarImage src={opponentProfile?.avatar_url || undefined} className="object-cover" />
                     <AvatarFallback className="bg-accent/20 text-accent font-black text-2xl italic">
@@ -221,7 +221,7 @@ export function WeeklyChallengeCard() {
                     animate={{ scale: [1, 1.2, 1], rotate: [0, 10, -10, 0] }}
                     transition={{ duration: 2, repeat: Infinity }}
                   >
-                    <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-yellow-400 to-amber-600 flex items-center justify-center shadow-lg border border-white/20">
+                    <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-warning/10 to-warning/10 flex items-center justify-center shadow-lg border border-white/20">
                       <Trophy className="h-4 w-4 text-white fill-white" />
                     </div>
                   </motion.div>
@@ -229,7 +229,7 @@ export function WeeklyChallengeCard() {
               </div>
 
               <div className="text-center space-y-1">
-                <span className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground/60 block">TARGET_ID</span>
+                <span className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground block">TARGET_ID</span>
                 <h4 className="font-black text-xs text-white truncate max-w-[100px] italic">{opponentProfile?.display_name?.toUpperCase() || "ENEMY"}</h4>
                 <div className="flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-accent/20 border border-accent/30">
                   <div className="w-1 h-1 rounded-full bg-accent animate-pulse" />
@@ -250,7 +250,7 @@ export function WeeklyChallengeCard() {
               </div>
               <div className="text-right">
                 <span className="text-2xl font-black text-primary italic tracking-tighter">
-                  {Math.round(myProgress)}% <span className="text-caption text-muted-foreground/40 font-normal">VS</span> {Math.round(opponentProgress)}%
+                  {Math.round(myProgress)}% <span className="text-caption text-muted-foreground font-normal">VS</span> {Math.round(opponentProgress)}%
                 </span>
               </div>
             </div>
@@ -290,14 +290,14 @@ export function WeeklyChallengeCard() {
                 <span className="text-caption font-black text-white italic">+{challenge.xp_reward} XP_CREDITS</span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-amber-500/10 flex items-center justify-center border border-amber-500/20">
+                <div className="w-8 h-8 rounded-xl bg-warning/10 flex items-center justify-center border border-warning/40">
                   <span className="text-sm">🪙</span>
                 </div>
                 <span className="text-caption font-black text-white italic">+{challenge.coin_reward} TACTICAL_COINS</span>
               </div>
             </div>
             <div className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent mx-4 hidden sm:block" />
-            <span className="text-caption font-black text-muted-foreground/40 tracking-tighter uppercase italic">PROJECTED_SPOILS_V4</span>
+            <span className="text-caption font-black text-muted-foreground tracking-tighter uppercase italic">PROJECTED_SPOILS_V4</span>
           </div>
         </CardContent>
         
@@ -305,7 +305,7 @@ export function WeeklyChallengeCard() {
         <div className="px-6 py-3 bg-white/5 border-t border-white/5 flex items-center justify-between relative z-10">
           <div className="flex items-center gap-2">
             <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse shadow-glow-primary" />
-            <span className="text-caption font-black uppercase tracking-widest text-muted-foreground/60 italic">DUEL_ENGINE_ACTIVE_STABLE</span>
+            <span className="text-caption font-black uppercase tracking-widest text-muted-foreground italic">DUEL_ENGINE_ACTIVE_STABLE</span>
           </div>
           <div className="flex gap-1">
             {[1, 2, 3, 4, 5].map(i => (

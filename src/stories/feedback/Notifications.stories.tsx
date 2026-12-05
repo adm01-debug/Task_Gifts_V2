@@ -35,7 +35,7 @@ interface ToastProps {
 const toastConfig = {
   success: { icon: CheckCircle2, bg: "bg-success", iconColor: "text-success" },
   error: { icon: AlertCircle, bg: "bg-destructive", iconColor: "text-destructive" },
-  warning: { icon: AlertCircle, bg: "bg-warning", iconColor: "text-warning" },
+  warning: { icon: AlertCircle, bg: "bg-warning", iconColor: "text-warning-strong" },
   info: { icon: Info, bg: "bg-primary", iconColor: "text-primary" },
   xp: { icon: Zap, bg: "bg-xp", iconColor: "text-xp" },
   achievement: { icon: Trophy, bg: "bg-coins", iconColor: "text-coins" },
@@ -201,7 +201,7 @@ interface AlertProps {
 const alertConfig = {
   success: { icon: CheckCircle2, bg: "bg-success/10", border: "border-success/30", text: "text-success" },
   error: { icon: AlertCircle, bg: "bg-destructive/10", border: "border-destructive/30", text: "text-destructive" },
-  warning: { icon: AlertCircle, bg: "bg-warning/10", border: "border-warning/30", text: "text-warning" },
+  warning: { icon: AlertCircle, bg: "bg-warning/10", border: "border-warning/30", text: "text-warning-strong" },
   info: { icon: Info, bg: "bg-primary/10", border: "border-primary/30", text: "text-primary" },
 };
 

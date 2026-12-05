@@ -123,9 +123,9 @@ function TreeNodeCard({
   const hasChildren = node.children.length > 0;
 
   const statusColor = node.isCompleted 
-    ? "border-emerald-500 bg-emerald-500/10" 
+    ? "border-success/40 bg-success/10" 
     : node.isInProgress 
-      ? "border-amber-500 bg-amber-500/10"
+      ? "border-warning/40 bg-warning/10"
       : node.isLocked
         ? "border-muted-foreground/50 bg-muted/50 opacity-60"
         : "border-primary/50 bg-primary/10";
@@ -139,9 +139,9 @@ function TreeNodeCard({
         : Sparkles;
 
   const statusIconColor = node.isCompleted 
-    ? "text-emerald-500" 
+    ? "text-success" 
     : node.isInProgress 
-      ? "text-amber-500"
+      ? "text-warning-strong"
       : node.isLocked
         ? "text-muted-foreground"
         : "text-primary";
@@ -362,11 +362,11 @@ export function TrailDependencyTree() {
       {/* Legend */}
       <div className="flex flex-wrap gap-4 mb-6 p-4 rounded-lg bg-muted/30 border border-border/50">
         <div className="flex items-center gap-2 text-sm">
-          <div className="w-4 h-4 rounded border-2 border-emerald-500 bg-emerald-500/20" />
+          <div className="w-4 h-4 rounded border-2 border-success/40 bg-success/10" />
           <span>Concluída</span>
         </div>
         <div className="flex items-center gap-2 text-sm">
-          <div className="w-4 h-4 rounded border-2 border-amber-500 bg-amber-500/20" />
+          <div className="w-4 h-4 rounded border-2 border-warning/40 bg-warning/10" />
           <span>Em andamento</span>
         </div>
         <div className="flex items-center gap-2 text-sm">

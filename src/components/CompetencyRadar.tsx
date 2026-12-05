@@ -46,10 +46,10 @@ const renderCustomTooltip = ({ active, payload }: TooltipContentProps) => {
     const percentage = Math.round((data.value / data.maxValue) * 100);
     const status =
       percentage >= 70
-        ? { label: "Excelente", color: "text-green-400" }
+        ? { label: "Excelente", color: "text-success" }
         : percentage >= 40
-        ? { label: "Em desenvolvimento", color: "text-yellow-400" }
-        : { label: "Gap identificado", color: "text-red-400" };
+        ? { label: "Em desenvolvimento", color: "text-warning-strong" }
+        : { label: "Gap identificado", color: "text-destructive" };
 
     return (
       <div className="bg-popover/95 backdrop-blur-sm border border-border rounded-lg p-3 shadow-xl">
@@ -108,8 +108,8 @@ const CompetencyBar = ({
         </div>
         <div className="flex items-center gap-2">
           <span className="text-sm font-bold text-foreground">{percentage}%</span>
-          {isGap && <TrendingDown className="w-3 h-3 text-red-400" />}
-          {isStrong && <TrendingUp className="w-3 h-3 text-green-400" />}
+          {isGap && <TrendingDown className="w-3 h-3 text-destructive" />}
+          {isStrong && <TrendingUp className="w-3 h-3 text-success" />}
         </div>
       </div>
       <div className="h-2 bg-muted rounded-full overflow-hidden">
@@ -119,9 +119,9 @@ const CompetencyBar = ({
           transition={{ delay: index * 0.1 + 0.2, duration: 0.5, ease: "easeOut" }}
           className={`h-full rounded-full ${
             isGap
-              ? "bg-gradient-to-r from-red-500 to-red-400"
+              ? "bg-gradient-to-r from-destructive/10 to-destructive/10"
               : isStrong
-              ? "bg-gradient-to-r from-green-500 to-emerald-400"
+              ? "bg-gradient-to-r from-success/10 to-success/10"
               : "bg-gradient-to-r from-primary to-primary/70"
           }`}
         />
@@ -235,14 +235,14 @@ export function CompetencyRadar({
           <p className="text-xl font-bold text-foreground mt-1">{avgCompetency}%</p>
           <p className="text-xs text-muted-foreground">Média geral</p>
         </div>
-        <div className="text-center p-3 rounded-lg bg-green-500/10">
-          <TrendingUp className="w-5 h-5 mx-auto text-green-400" />
-          <p className="text-xl font-bold text-green-400 mt-1">{strengths.length}</p>
+        <div className="text-center p-3 rounded-lg bg-success/10">
+          <TrendingUp className="w-5 h-5 mx-auto text-success" />
+          <p className="text-xl font-bold text-success mt-1">{strengths.length}</p>
           <p className="text-xs text-muted-foreground">Pontos fortes</p>
         </div>
-        <div className="text-center p-3 rounded-lg bg-red-500/10">
-          <TrendingDown className="w-5 h-5 mx-auto text-red-400" />
-          <p className="text-xl font-bold text-red-400 mt-1">{gaps.length}</p>
+        <div className="text-center p-3 rounded-lg bg-destructive/10">
+          <TrendingDown className="w-5 h-5 mx-auto text-destructive" />
+          <p className="text-xl font-bold text-destructive mt-1">{gaps.length}</p>
           <p className="text-xs text-muted-foreground">Gaps</p>
         </div>
       </motion.div>
@@ -320,7 +320,7 @@ export function CompetencyRadar({
           {/* Strengths */}
           {strengths.length > 0 && (
             <div>
-              <h4 className="text-sm font-semibold text-green-400 flex items-center gap-2 mb-3">
+              <h4 className="text-sm font-semibold text-success flex items-center gap-2 mb-3">
                 <Sparkles className="w-4 h-4" />
                 Pontos fortes
               </h4>
@@ -330,13 +330,13 @@ export function CompetencyRadar({
                     key={s.area}
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
-                    className="flex items-center gap-2 p-2 rounded-lg bg-green-500/10"
+                    className="flex items-center gap-2 p-2 rounded-lg bg-success/10"
                   >
                     <span>{s.icon}</span>
                     <span className="text-sm text-foreground">{s.area}</span>
                     <Badge
                       variant="outline"
-                      className="ml-auto bg-green-500/20 text-green-400 border-green-500/30"
+                      className="ml-auto bg-success/10 text-success border-success/40"
                     >
                       {s.value}%
                     </Badge>
@@ -349,7 +349,7 @@ export function CompetencyRadar({
           {/* Gaps */}
           {gaps.length > 0 && (
             <div>
-              <h4 className="text-sm font-semibold text-red-400 flex items-center gap-2 mb-3">
+              <h4 className="text-sm font-semibold text-destructive flex items-center gap-2 mb-3">
                 <TrendingDown className="w-4 h-4" />
                 Gaps de desenvolvimento
               </h4>
@@ -359,13 +359,13 @@ export function CompetencyRadar({
                     key={g.area}
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
-                    className="flex items-center gap-2 p-2 rounded-lg bg-red-500/10"
+                    className="flex items-center gap-2 p-2 rounded-lg bg-destructive/10"
                   >
                     <span>{g.icon}</span>
                     <span className="text-sm text-foreground">{g.area}</span>
                     <Badge
                       variant="outline"
-                      className="ml-auto bg-red-500/20 text-red-400 border-red-500/30"
+                      className="ml-auto bg-destructive/10 text-destructive border-destructive/40"
                     >
                       {g.value}%
                     </Badge>

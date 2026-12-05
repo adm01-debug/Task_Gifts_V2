@@ -225,10 +225,10 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
             </div>
             <div className="bg-muted/50 rounded-xl p-3 text-center">
               <div className="flex items-center justify-center gap-2 mb-1">
-                <Medal className="w-4 h-4 text-warning coin-shine" />
+                <Medal className="w-4 h-4 text-warning-strong coin-shine" />
                 <span className="text-sm text-muted-foreground">Coins</span>
               </div>
-              <p className="text-xl font-bold text-warning">{formatNumber(coins)}</p>
+              <p className="text-xl font-bold text-warning-strong">{formatNumber(coins)}</p>
             </div>
           </div>
         </div>

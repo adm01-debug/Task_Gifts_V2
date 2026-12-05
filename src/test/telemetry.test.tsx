@@ -306,7 +306,7 @@ describe("Telemetry Data Computation", () => {
   describe("Duration color thresholds", () => {
     const getColorClass = (ms: number) => {
       if (ms >= 8000) return "text-destructive";
-      if (ms >= 3000) return "text-yellow-600";
+      if (ms >= 3000) return "text-warning";
       return "";
     };
 
@@ -317,9 +317,9 @@ describe("Telemetry Data Computation", () => {
     });
 
     it(">=3000ms and <8000ms is yellow", () => {
-      expect(getColorClass(3000)).toBe("text-yellow-600");
-      expect(getColorClass(5000)).toBe("text-yellow-600");
-      expect(getColorClass(7999)).toBe("text-yellow-600");
+      expect(getColorClass(3000)).toBe("text-warning");
+      expect(getColorClass(5000)).toBe("text-warning");
+      expect(getColorClass(7999)).toBe("text-warning");
     });
 
     it("<3000ms has no color class", () => {

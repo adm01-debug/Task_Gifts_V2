@@ -54,7 +54,7 @@ function Stat({ icon, label, value, hint, tone = "default" }: StatProps) {
       <p
         className={cn(
           "mt-2 text-2xl font-semibold tabular-nums",
-          tone === "warn" && "text-amber-600 dark:text-amber-400",
+          tone === "warn" && "text-warning dark:text-warning-strong",
           tone === "danger" && "text-destructive",
         )}
       >

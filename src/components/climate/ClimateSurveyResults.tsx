@@ -9,10 +9,10 @@ import { PILLAR_LABELS } from "@/services/climateSurveyService";
 import { useENPS, usePillarScores, useRecalculatePillarScores, useSurveyQuestions } from "@/hooks/useClimateSurveys";
 
 const enpsTone = (enps: number) =>
-  enps >= 50 ? "text-emerald-600" : enps >= 0 ? "text-amber-600" : "text-destructive";
+  enps >= 50 ? "text-success" : enps >= 0 ? "text-warning" : "text-destructive";
 
 const pillarTone = (score: number) =>
-  score >= 70 ? "text-emerald-600" : score >= 50 ? "text-amber-600" : "text-destructive";
+  score >= 70 ? "text-success" : score >= 50 ? "text-warning" : "text-destructive";
 
 /**
  * Sob supressão a RPC devolve `total: 0` mesmo com notas elegíveis registradas, então a causa

@@ -110,13 +110,13 @@ export function MoodAnalytics() {
                   <p className="text-xs text-muted-foreground mb-1">Tendência</p>
                   <div className="flex items-center gap-2">
                     {trend > 0 ? (
-                      <TrendingUp className="w-5 h-5 text-green-500" />
+                      <TrendingUp className="w-5 h-5 text-success" />
                     ) : trend < 0 ? (
-                      <TrendingDown className="w-5 h-5 text-red-500" />
+                      <TrendingDown className="w-5 h-5 text-destructive" />
                     ) : (
                       <span className="text-muted-foreground">—</span>
                     )}
-                    <span className={`text-xl font-bold ${trend > 0 ? "text-green-500" : trend < 0 ? "text-red-500" : ""}`}>
+                    <span className={`text-xl font-bold ${trend > 0 ? "text-success" : trend < 0 ? "text-destructive" : ""}`}>
                       {trend > 0 ? "+" : ""}{trend.toFixed(1)}
                     </span>
                   </div>

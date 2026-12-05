@@ -674,7 +674,7 @@ describe("Severity badge mapping", () => {
 describe("Duration color thresholds", () => {
   const getColorClass = (ms: number) => {
     if (ms >= 8000) return "text-destructive";
-    if (ms >= 3000) return "text-yellow-600";
+    if (ms >= 3000) return "text-warning";
     return "";
   };
   it(">=8000ms is destructive", () => {
@@ -682,8 +682,8 @@ describe("Duration color thresholds", () => {
     expect(getColorClass(10000)).toBe("text-destructive");
   });
   it(">=3000ms and <8000ms is yellow", () => {
-    expect(getColorClass(3000)).toBe("text-yellow-600");
-    expect(getColorClass(7999)).toBe("text-yellow-600");
+    expect(getColorClass(3000)).toBe("text-warning");
+    expect(getColorClass(7999)).toBe("text-warning");
   });
   it("<3000ms has no color class", () => {
     expect(getColorClass(0)).toBe("");

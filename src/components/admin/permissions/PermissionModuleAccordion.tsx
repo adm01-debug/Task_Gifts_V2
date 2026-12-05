@@ -4,15 +4,17 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Lock, CheckCircle2 } from "lucide-react";
+import {
+  Lock, CheckCircle2, Eye, Plus, Pencil, Trash2, ShieldAlert, Download,
+} from "lucide-react";
 
-const categoryColors: Record<string, string> = {
-  view: "bg-blue-500/10 text-blue-500 border-blue-500/20",
-  create: "bg-green-500/10 text-green-500 border-green-500/20",
-  edit: "bg-yellow-500/10 text-yellow-500 border-yellow-500/20",
-  delete: "bg-red-500/10 text-red-500 border-red-500/20",
-  admin: "bg-purple-500/10 text-purple-500 border-purple-500/20",
-  export: "bg-cyan-500/10 text-cyan-500 border-cyan-500/20",
+const categoryStyles: Record<string, { variant: "info" | "success" | "warning" | "danger" | "neutral"; Icon: typeof Eye }> = {
+  view: { variant: "info", Icon: Eye },
+  create: { variant: "success", Icon: Plus },
+  edit: { variant: "warning", Icon: Pencil },
+  delete: { variant: "danger", Icon: Trash2 },
+  admin: { variant: "danger", Icon: ShieldAlert },
+  export: { variant: "neutral", Icon: Download },
 };
 
 interface Permission {
@@ -95,7 +97,11 @@ export function PermissionModuleAccordion({
                         <p className="font-medium text-sm">{perm.name}</p>
                         <p className="text-xs text-muted-foreground">{perm.description}</p>
                         <div className="flex gap-2 mt-1">
-                          <Badge variant="outline" className={`text-caption py-0 ${categoryColors[perm.category] || ""}`}>
+                          <Badge
+                            variant={categoryStyles[perm.category]?.variant ?? "neutral"}
+                            icon={categoryStyles[perm.category]?.Icon}
+                            className="text-caption py-0"
+                          >
                             {perm.category}
                           </Badge>
                           <span className="text-caption text-muted-foreground font-mono">{perm.key}</span>

@@ -7,9 +7,9 @@ import { useMemoryLeaderboard } from "@/hooks/useMemoryGame";
 import { cn } from "@/lib/utils";
 
 const MEDAL_TONE: Record<number, string> = {
-  1: "text-amber-500",
+  1: "text-warning-strong",
   2: "text-slate-400",
-  3: "text-orange-600",
+  3: "text-warning",
 };
 
 function formatDuration(ms: number): string {

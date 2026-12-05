@@ -11,10 +11,10 @@ import { SuccessionPlanDetails } from "@/components/succession/SuccessionPlanDet
 
 const getRiskColor = (risk: string) => {
   switch (risk) {
-    case "critical": return "text-red-500 bg-red-500/10";
-    case "at_risk": case "high": return "text-orange-500 bg-orange-500/10";
-    case "medium": return "text-yellow-500 bg-yellow-500/10";
-    default: return "text-green-500 bg-green-500/10";
+    case "critical": return "text-destructive bg-destructive/10";
+    case "at_risk": case "high": return "text-warning bg-warning/10";
+    case "medium": return "text-warning-strong bg-warning/10";
+    default: return "text-success bg-success/10";
   }
 };
 
@@ -29,9 +29,9 @@ const getRiskIcon = (risk: string) => {
 
 const getReadinessColor = (readiness: string) => {
   switch (readiness) {
-    case "ready_now": return "bg-green-500";
+    case "ready_now": return "bg-success/10";
     case "ready_1_year": return "bg-blue-500";
-    case "ready_2_years": return "bg-yellow-500";
+    case "ready_2_years": return "bg-warning/10";
     default: return "bg-gray-500";
   }
 };

@@ -119,8 +119,8 @@ export default function SecurityDashboard() {
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <TabsList className="flex w-full gap-1 overflow-x-auto md:grid md:grid-cols-7">
             <TabsTrigger value="overview" className="flex items-center gap-2"><Eye className="w-4 h-4" />Visão geral</TabsTrigger>
-            <TabsTrigger value="passkeys" className="flex items-center gap-2"><Fingerprint className="w-4 h-4" />Passkeys{hasPasskeys && <CheckCircle className="w-3 h-3 text-green-500" />}</TabsTrigger>
-            <TabsTrigger value="mfa" className="flex items-center gap-2"><Key className="w-4 h-4" />MFA{is2FAEnabled && <CheckCircle className="w-3 h-3 text-green-500" />}</TabsTrigger>
+            <TabsTrigger value="passkeys" className="flex items-center gap-2"><Fingerprint className="w-4 h-4" />Passkeys{hasPasskeys && <CheckCircle className="w-3 h-3 text-success" />}</TabsTrigger>
+            <TabsTrigger value="mfa" className="flex items-center gap-2"><Key className="w-4 h-4" />MFA{is2FAEnabled && <CheckCircle className="w-3 h-3 text-success" />}</TabsTrigger>
             <TabsTrigger value="devices" className="flex items-center gap-2"><Smartphone className="w-4 h-4" />Dispositivos{devices?.length && <Badge variant="secondary" className="ml-1 h-5 min-w-5 p-0 flex items-center justify-center">{devices.length}</Badge>}</TabsTrigger>
             <TabsTrigger value="sessions" className="flex items-center gap-2"><Users className="w-4 h-4" />Sessões</TabsTrigger>
             <TabsTrigger value="alerts" className="flex items-center gap-2"><AlertTriangle className="w-4 h-4" />Alertas{stats?.unresolved_alerts ? <Badge variant="destructive" className="ml-1 h-5 min-w-5 p-0 flex items-center justify-center">{stats.unresolved_alerts}</Badge> : null}</TabsTrigger>

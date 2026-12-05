@@ -202,7 +202,7 @@ function AdminTelemetriaContent() {
       case "very_slow":
         return <Badge className="bg-destructive/20 text-destructive border-destructive/30 text-caption">🔴 Muito Lenta</Badge>;
       case "slow":
-        return <Badge className="bg-yellow-500/20 text-yellow-600 border-yellow-500/30 text-caption">🟡 Lenta</Badge>;
+        return <Badge className="bg-warning/10 text-warning border-warning/40 text-caption">🟡 Lenta</Badge>;
       case "error":
         return <Badge className="bg-destructive/20 text-destructive border-destructive/30 text-caption">❌ Erro</Badge>;
       default:
@@ -352,7 +352,7 @@ function AdminTelemetriaContent() {
                             {row.rpc_name || row.table_name || "-"}
                           </td>
                           <td className="p-3 text-right font-mono font-bold tabular-nums">
-                            <span className={row.duration_ms >= 8000 ? "text-destructive" : row.duration_ms >= 3000 ? "text-yellow-600" : ""}>
+                            <span className={row.duration_ms >= 8000 ? "text-destructive" : row.duration_ms >= 3000 ? "text-warning" : ""}>
                               {formatDuration(row.duration_ms)}
                             </span>
                           </td>

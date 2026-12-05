@@ -127,15 +127,15 @@ const DailyQuestsComponent = () => {
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-4 p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between group cursor-pointer"
+            className="mt-4 p-3 rounded-2xl bg-success/10 border border-success/40 flex items-center justify-between group cursor-pointer"
           >
             <div className="flex items-center gap-3">
-              <Sparkles className="w-4 h-4 text-emerald-500 animate-pulse" />
-              <span className="text-caption font-black text-emerald-500 uppercase tracking-widest">
+              <Sparkles className="w-4 h-4 text-success animate-pulse" />
+              <span className="text-caption font-black text-success uppercase tracking-widest">
                 {claimableCount} Rewards Available
               </span>
             </div>
-            <div className="text-caption font-black text-emerald-500/60 tracking-tighter italic group-hover:translate-x-1 transition-transform">PROCEED_TO_COORDINATES {" >>"}</div>
+            <div className="text-caption font-black text-success/60 tracking-tighter italic group-hover:translate-x-1 transition-transform">PROCEED_TO_COORDINATES {" >>"}</div>
           </motion.div>
         )}
       </div>
@@ -163,7 +163,7 @@ const DailyQuestsComponent = () => {
                   className={cn(
                     "relative p-4 rounded-2xl border transition-all duration-300 group",
                     isCompleted && !isClaimed 
-                      ? "bg-emerald-500/10 border-emerald-500/30" 
+                      ? "bg-success/10 border-success/40" 
                       : "bg-white/5 border-transparent hover:border-white/10 hover:bg-white/10",
                     isClaimed && "opacity-40 grayscale"
                   )}
@@ -196,12 +196,12 @@ const DailyQuestsComponent = () => {
                             animate={{ width: `${progressPercent}%` }}
                             className={cn(
                               "h-full rounded-full",
-                              isCompleted ? "bg-emerald-500 shadow-glow-success" : "bg-primary shadow-glow-primary"
+                              isCompleted ? "bg-success/10 shadow-glow-success" : "bg-primary shadow-glow-primary"
                             )}
                           />
                         </div>
                       ) : (
-                        <div className="flex items-center gap-1.5 text-caption font-black text-emerald-500/60 uppercase tracking-tighter">
+                        <div className="flex items-center gap-1.5 text-caption font-black text-success/60 uppercase tracking-tighter">
                           <CheckCircle2 className="w-3 h-3" /> OBJECTIVE_SECURED
                         </div>
                       )}
@@ -213,7 +213,7 @@ const DailyQuestsComponent = () => {
                         whileTap={{ scale: 0.95 }}
                         onClick={() => handleClaim(mission)}
                         disabled={claimingIds.has(mission.progress.id)}
-                        className="shrink-0 h-8 px-4 rounded-xl bg-emerald-500 text-white text-caption font-black uppercase tracking-widest shadow-glow-success"
+                        className="shrink-0 h-8 px-4 rounded-xl bg-success/10 text-white text-caption font-black uppercase tracking-widest shadow-glow-success"
                       >
                         {claimingIds.has(mission.progress.id) ? "..." : "COLLECT"}
                       </motion.button>
@@ -228,7 +228,7 @@ const DailyQuestsComponent = () => {
       
       <div className="p-4 bg-black/20 border-t border-white/5 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Flame className="w-3 h-3 text-orange-500" />
+          <Flame className="w-3 h-3 text-warning" />
           <span className="text-caption font-black uppercase tracking-widest text-muted-foreground">ACTIVE_OPS_STREAK: 7D</span>
         </div>
         <span className="text-caption font-black text-primary tracking-tighter italic">V4.0_DELTA</span>

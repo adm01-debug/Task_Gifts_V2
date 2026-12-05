@@ -383,7 +383,7 @@ export function LuckyWheelWindowComparison() {
                         ? "text-muted-foreground"
                         : rising
                           ? "text-destructive"
-                          : "text-emerald-600 dark:text-emerald-400",
+                          : "text-success dark:text-success",
                     )}
                   />
                 </div>
