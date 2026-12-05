@@ -49,7 +49,7 @@ const DailyQuestsComponent = () => {
 
   if (isLoading) {
     return (
-      <div className="bg-card/40 backdrop-blur-xl rounded-[2.5rem] border border-white/5 overflow-hidden shadow-2xl h-full flex flex-col relative">
+      <div className="bg-card/40 backdrop-blur-xl rounded-[2.5rem] border border-white/5 overflow-hidden shadow-2xl h-full flex flex-col relative" data-clip="anel">
         <div className="p-8 border-b border-white/5 bg-white/5 relative">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-4">
@@ -91,7 +91,7 @@ const DailyQuestsComponent = () => {
     <motion.div
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="bg-card/40 backdrop-blur-xl rounded-3xl border border-white/5 overflow-hidden shadow-2xl h-full flex flex-col"
+      className="bg-card/40 backdrop-blur-xl rounded-3xl border border-white/5 overflow-hidden shadow-2xl h-full flex flex-col" data-clip="anel"
     >
       <div className="p-6 border-b border-white/5 bg-white/5">
         <div className="flex items-center justify-between mb-4">
