@@ -78,7 +78,7 @@ function OracleRow({ entry, name, avatarUrl }: RowProps) {
         </span>
         <Badge
           variant="outline"
-          className={cn("mt-1 block text-[0.65rem]", TIER_STYLE[entry.tier])}
+          className={cn("mt-1 block text-2xs", TIER_STYLE[entry.tier])}
         >
           {TIER_LABEL[entry.tier]}
         </Badge>
