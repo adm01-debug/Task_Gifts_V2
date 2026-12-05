@@ -17,7 +17,8 @@ import { TourSpotlight, TourLauncher } from "@/components/onboarding";
 import { CommandPalette } from "@/components/CommandPalette";
 import { FloatingCommandHint } from "@/components/ui/command-trigger";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { Suspense, type ReactNode } from "react";
+import { navegacaoPorClique } from "@/lib/anuncioDeRota";
+import { Suspense, useEffect, type ReactNode } from "react";
 import { lazyWithRetry, monitorarPreloadQuebrado } from "@/lib/lazyWithRetry";
 import { prefetchEmOciosidade } from "@/lib/routeChunks";
 
@@ -199,6 +200,11 @@ function MobileGlobalComponents() {
 function ScrollRestorationProvider({ children }: { children: React.ReactNode }) {
   useScrollRestoration();
    useSwipeNavigation();
+  // Troca de rota por clique em botao (nao link) tambem anuncia e leva o foco.
+  useEffect(() => {
+    window.addEventListener("click", navegacaoPorClique);
+    return () => window.removeEventListener("click", navegacaoPorClique);
+  }, []);
   return <>{children}</>;
 }
 
