@@ -106,7 +106,7 @@ describe("MobileBottomNav - Voltar do celular fecha a gaveta Mais", () => {
     const router = montar();
     abrirGaveta();
     const gaveta = screen.getByRole("dialog");
-    fireEvent.click(within(gaveta).getByRole("button", { name: /^Quiz/i }));
+    fireEvent.click(within(gaveta).getByRole("link", { name: /^Quiz/i }));
 
     await waitFor(gavetaFechada);
     expect(router.state.location.pathname).toBe("/quiz");
