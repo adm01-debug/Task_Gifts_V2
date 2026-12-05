@@ -135,7 +135,15 @@ export const SidebarUserStats = memo(function SidebarUserStats({
             {formatNumber(xpInCurrentLevel)} / {formatNumber(xpNeededForNext)}
           </span>
         </div>
-        <div className="h-2.5 rounded-full bg-muted overflow-hidden relative">
+        <div
+          className="h-2.5 rounded-full bg-muted overflow-hidden relative"
+          role="progressbar"
+          aria-label={`XP do nível ${level}`}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(xpProgress)}
+          aria-valuetext={`${formatNumber(xpInCurrentLevel)} de ${formatNumber(xpNeededForNext)} XP, ${Math.round(xpProgress)}%`}
+        >
           <motion.div
             className="h-full xp-bar rounded-full relative"
             initial={{ width: 0 }}

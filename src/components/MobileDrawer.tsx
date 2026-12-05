@@ -158,7 +158,17 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
                 {formatNumber(xpInCurrentLevel)} / {formatNumber(xpNeededForNext)}
               </span>
             </div>
-            <div className="h-3 rounded-full bg-muted overflow-hidden">
+            {/* O texto "Nível X" logo acima da barra diz de que progresso se
+                trata; role/aria transformam o visual em progressbar real. */}
+            <div
+              className="h-3 rounded-full bg-muted overflow-hidden"
+              role="progressbar"
+              aria-label={`XP até o nível ${level + 1}`}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(xpProgress)}
+              aria-valuetext={`${formatNumber(xpInCurrentLevel)} de ${formatNumber(xpNeededForNext)} XP, ${Math.round(xpProgress)}%`}
+            >
               <motion.div
                 className="h-full xp-bar rounded-full"
                 initial={{ width: 0 }}

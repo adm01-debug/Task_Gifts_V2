@@ -260,7 +260,7 @@ const Profile = () => {
                 <p className="text-muted-foreground mb-4">{user?.email}</p>
                 <div className="max-w-md">
                   <div className="flex justify-between text-sm mb-2"><span className="text-muted-foreground">Nível {profile?.level || 1}</span><span className="text-xp font-semibold">{formatNumber(currentLevelXP)} / {formatNumber(progress.needed)} XP</span></div>
-                  <div className="h-3 rounded-full bg-muted overflow-hidden"><motion.div initial={{ width: 0 }} animate={{ width: `${xpProgress}%` }} transition={{ duration: 1, delay: 0.3 }} className="h-full xp-bar rounded-full" /></div>
+                  <div className="h-3 rounded-full bg-muted overflow-hidden" role="progressbar" aria-label={`XP do nível ${profile?.level || 1}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(xpProgress)} aria-valuetext={`${formatNumber(currentLevelXP)} de ${formatNumber(progress.needed)} XP, ${Math.round(xpProgress)}%`}><motion.div initial={{ width: 0 }} animate={{ width: `${xpProgress}%` }} transition={{ duration: 1, delay: 0.3 }} className="h-full xp-bar rounded-full" /></div>
                 </div>
               </div>
               <div className="text-center">
