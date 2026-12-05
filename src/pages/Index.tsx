@@ -172,7 +172,8 @@ function Index() {
          {/* Top Header */}
          <DashboardHeader onMenuClick={handleMenuClick} />
  
-         <main id="main-content" aria-label="Dashboard principal" tabIndex={-1} className="focus:outline-none">
+         {/* O landmark principal vem do PageShell; aqui e so uma regiao nomeada. */}
+         <div role="region" aria-label="Dashboard principal">
          {/* Dashboard Content */}
          <div className="p-6 md:p-10 space-y-8 md:space-y-12 max-w-[1920px] mx-auto">
            <p className="sr-only">Painel do colaborador</p>
@@ -217,7 +218,7 @@ function Index() {
  
          {/* Footer */}
          <DashboardFooter />
-         </main>
+         </div>
        </div>
  
        {/* A barra inferior vem de MobileGlobalComponents (src/App.tsx:201),
