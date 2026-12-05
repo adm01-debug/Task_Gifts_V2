@@ -45,6 +45,7 @@ import {
   SurveyDetailView,
 } from "./enps/ENPSSubComponents";
 import { EmptyState } from "@/components/ui/empty-state";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 import { CHART_COLORS } from "@/hooks/useChartColors";
 export function ENPSDashboard() {
@@ -52,6 +53,8 @@ export function ENPSDashboard() {
   const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [selectedSurvey, setSelectedSurvey] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState<string>("all");
+  // Etapa 120: pesquisa com respostas nao some num clique; o aviso mostra o que se perde.
+  const [excluirPesquisa, setExcluirPesquisa] = useState<{ id: string; title: string; response_count?: number } | null>(null);
 
   const { data: surveys, isLoading } = useENPSSurveys(statusFilter !== "all" ? statusFilter : undefined);
   const { data: snapshots } = useEngagementSnapshots(undefined, 12);
@@ -183,7 +186,7 @@ export function ENPSDashboard() {
             ) : (
               surveys?.map((survey, index) => (
                 <motion.div key={survey.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.03 }}>
-                  <SurveyCard survey={survey} onView={() => setSelectedSurvey(survey.id)} onDelete={() => deleteSurvey.mutate(survey.id)} />
+                  <SurveyCard survey={survey} onView={() => setSelectedSurvey(survey.id)} onDelete={() => setExcluirPesquisa({ id: survey.id, title: survey.title, response_count: survey.response_count })} />
                 </motion.div>
               ))
             )}
@@ -218,6 +221,26 @@ export function ENPSDashboard() {
           {selectedSurvey && <SurveyDetailView surveyId={selectedSurvey} />}
         </DialogContent>
       </Dialog>
+
+      <ConfirmDialog
+        open={!!excluirPesquisa}
+        onOpenChange={(aberto) => { if (!aberto) setExcluirPesquisa(null); }}
+        variant="danger"
+        title={`Excluir a pesquisa "${excluirPesquisa?.title ?? ""}"?`}
+        description={
+          (excluirPesquisa?.response_count ?? 0) > 0
+            ? `${excluirPesquisa?.response_count} resposta(s) ja recebidas sao apagadas junto, inclusive os comentarios. Nao da para desfazer.`
+            : "A pesquisa ainda nao recebeu respostas. Nao da para desfazer."
+        }
+        confirmText="Excluir pesquisa"
+        cancelText="Manter"
+        loading={deleteSurvey.isPending}
+        onConfirm={() => {
+          if (!excluirPesquisa) return;
+          deleteSurvey.mutate(excluirPesquisa.id, { onSettled: () => setExcluirPesquisa(null) });
+        }}
+        onCancel={() => setExcluirPesquisa(null)}
+      />
     </div>
   );
 }

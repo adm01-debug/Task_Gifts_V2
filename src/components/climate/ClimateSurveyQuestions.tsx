@@ -19,6 +19,7 @@ import {
   type ClimateSurveyQuestion,
 } from "@/services/climateSurveyService";
 import { EmptyState } from "@/components/ui/empty-state";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 const QUESTION_TYPES = [
   { value: "likert_5", label: "Escala 1 a 5" },
@@ -60,6 +61,8 @@ export function ClimateSurveyQuestions({
   const [questionType, setQuestionType] = useState("likert_5");
   const [isRequired, setIsRequired] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  // Etapa 120: a lixeira fica ao lado de cada pergunta; confirmar evita perder a pergunta certa.
+  const [remover, setRemover] = useState<{ id: string; texto: string } | null>(null);
 
   const orderedQuestions = [...questions].sort((a, b) => a.order_index - b.order_index);
   const isDraft = survey.status === "draft";
@@ -127,7 +130,7 @@ export function ClimateSurveyQuestions({
                   variant="ghost"
                   aria-label={`Remover pergunta ${index + 1}`}
                   disabled={isRemoving}
-                  onClick={() => onRemove(question.id)}
+                  onClick={() => setRemover({ id: question.id, texto: question.question_text })}
                 >
                   <Trash2 className="h-4 w-4" aria-hidden />
                 </Button>
@@ -197,6 +200,22 @@ export function ClimateSurveyQuestions({
           </Button>
         </div>
       )}
+      <ConfirmDialog
+        open={!!remover}
+        onOpenChange={(aberto) => { if (!aberto) setRemover(null); }}
+        variant="danger"
+        title={`Remover a pergunta "${remover?.texto ?? ""}"?`}
+        description="A pergunta e as alternativas dela saem da pesquisa. Nao da para desfazer."
+        confirmText="Remover pergunta"
+        cancelText="Manter"
+        loading={isRemoving}
+        onConfirm={() => {
+          if (!remover) return;
+          onRemove(remover.id);
+          setRemover(null);
+        }}
+        onCancel={() => setRemover(null)}
+      />
     </div>
   );
 }
