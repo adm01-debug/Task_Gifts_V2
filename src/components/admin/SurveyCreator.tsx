@@ -21,6 +21,7 @@ import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
 import { SurveyQuestion, PulseSurvey, SurveyAnalytics } from "@/services/pulseSurveysService";
 import { Spinner } from "@/components/ui/spinner";
+import { useDirtyDialog } from "@/hooks/useUnsavedChanges";
 
 export function SurveyCreator() {
   const {
@@ -43,6 +44,18 @@ export function SurveyCreator() {
     is_anonymous: true,
     starts_at: "",
     ends_at: "",
+  });
+
+  const rascunhoSujo = formData.title.trim() !== "" || formData.description.trim() !== "";
+  const fecharSemCriar = () => {
+    setIsDialogOpen(false);
+    setFormData({ title: "", description: "", is_anonymous: true, starts_at: "", ends_at: "" });
+  };
+  const { onOpenChange: aoFecharDialogo, confirmDialog: avisoDescartar } = useDirtyDialog(rascunhoSujo, {
+    close: fecharSemCriar,
+    title: "Descartar a pesquisa?",
+    description: "O título e a descrição que você escreveu serão perdidos.",
+    confirmText: "Descartar",
   });
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -145,7 +158,7 @@ export function SurveyCreator() {
           <h2 className="text-2xl font-bold">Pulse surveys</h2>
           <p className="text-muted-foreground">Crie e gerencie pesquisas de clima</p>
         </div>
-        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+        <Dialog open={isDialogOpen} onOpenChange={aoFecharDialogo}>
           <DialogTrigger asChild>
             <Button className="gap-2">
               <Plus className="w-4 h-4" />
@@ -223,6 +236,7 @@ export function SurveyCreator() {
             </form>
           </DialogContent>
         </Dialog>
+        {avisoDescartar}
       </div>
 
       {surveys.length === 0 ? (
