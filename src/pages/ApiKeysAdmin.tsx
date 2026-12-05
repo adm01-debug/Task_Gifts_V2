@@ -30,6 +30,7 @@ import {
   type IssuedApiCredential,
 } from "@/services/apiKeysService";
 import { EmptyState } from "@/components/ui/empty-state";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 function formatDate(value: string | null): string {
   if (!value) return "—";
@@ -39,6 +40,9 @@ function formatDate(value: string | null): string {
 export default function ApiKeysAdmin() {
   const queryClient = useQueryClient();
   const [issued, setIssued] = useState<IssuedApiCredential | null>(null);
+  // Revogar e rotacionar derrubam a integracao na hora e nao tem volta: cada um pede confirmacao.
+  const [revogar, setRevogar] = useState<ExternalApiKeySummary | null>(null);
+  const [rotacionar, setRotacionar] = useState<ExternalApiKeySummary | null>(null);
 
 
   const { data, isLoading, error } = useQuery<ExternalApiKeySummary[]>({
@@ -202,7 +206,7 @@ export default function ApiKeysAdmin() {
                                 size="sm"
                                 variant="outline"
                                 disabled={rotateMutation.isPending}
-                                onClick={() => rotateMutation.mutate(key.id)}
+                                onClick={() => setRotacionar(key)}
                               >
                                 <RotateCw className="mr-1 h-4 w-4" />
                                 Rotacionar
@@ -212,7 +216,7 @@ export default function ApiKeysAdmin() {
                                 variant="ghost"
                                 aria-label={`Remover chave ${key.name}`}
                                 disabled={deleteMutation.isPending}
-                                onClick={() => deleteMutation.mutate(key.id)}
+                                onClick={() => setRevogar(key)}
                               >
                                 <Trash2 className="h-4 w-4 text-destructive" />
                               </Button>
@@ -228,6 +232,36 @@ export default function ApiKeysAdmin() {
           </CardContent>
         </Card>
       </div>
+
+      <ConfirmDialog
+        open={!!revogar}
+        onOpenChange={(aberto) => { if (!aberto) setRevogar(null); }}
+        variant="danger"
+        title={`Revogar a chave "${revogar?.name ?? ""}"?`}
+        description={`Integrações que usam esta chave param de funcionar imediatamente e o segredo não pode ser recuperado. Último uso: ${formatDate(revogar?.last_used_at ?? null)}. Para suspender temporariamente, use o interruptor "Ativa" na linha da chave.`}
+        confirmText="Revogar chave"
+        cancelText="Manter chave"
+        loading={deleteMutation.isPending}
+        onConfirm={() => {
+          if (revogar) deleteMutation.mutate(revogar.id);
+          setRevogar(null);
+        }}
+      />
+
+      <ConfirmDialog
+        open={!!rotacionar}
+        onOpenChange={(aberto) => { if (!aberto) setRotacionar(null); }}
+        variant="warning"
+        title={`Rotacionar o segredo de "${rotacionar?.name ?? ""}"?`}
+        description="O segredo atual deixa de valer na hora. A integração só volta a funcionar depois que você atualizar o segredo com o valor novo, que aparece uma única vez."
+        confirmText="Rotacionar segredo"
+        cancelText="Cancelar"
+        loading={rotateMutation.isPending}
+        onConfirm={() => {
+          if (rotacionar) rotateMutation.mutate(rotacionar.id);
+          setRotacionar(null);
+        }}
+      />
 
       <IssuedCredentialDialog credential={issued} onClose={() => setIssued(null)} />
     </PageShell>
