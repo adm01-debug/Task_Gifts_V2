@@ -46,10 +46,14 @@ export function useReviewPurchase() {
       purchaseId,
       action,
       reason,
+      coins,
+      userName,
     }: {
       purchaseId: string;
       action: "approve" | "reject" | "deliver" | "cancel";
       reason?: string;
+      coins?: number;
+      userName?: string;
     }) => purchaseGovernanceService.review(purchaseId, action, reason),
     onSuccess: (result, variables) => {
       queryClient.invalidateQueries({ queryKey: shopKeys.all });
@@ -58,13 +62,20 @@ export function useReviewPurchase() {
         toast.info("Primeira aprovação registrada. Aguardando um segundo aprovador distinto.");
         return;
       }
+      const { coins, userName } = variables;
+      const detalhe = coins && userName ? ` (${coins} moedas • ${userName})` : "";
       const labels: Record<string, string> = {
         approved: "Resgate aprovado",
         delivered: "Resgate marcado como entregue",
-        cancelled: "Resgate cancelado e moedas devolvidas",
+        cancelled: `${coins ?? 0} moedas devolvidas a ${userName ?? "colaborador"}`,
       };
-      toast.success(labels[result.status] ?? "Decisão registrada");
+      toast.success(
+        `${labels[result.status] ?? "Decisão registrada"}${result.status === "cancelled" ? "" : detalhe}`
+      );
     },
-    onError: (error: Error) => toast.error(error.message || "Não foi possível registrar a decisão"),
+    onError: (error: Error) => {
+      queryClient.invalidateQueries({ queryKey: shopKeys.all });
+      toast.error(error.message || "Não foi possível registrar a decisão");
+    },
   });
 }
