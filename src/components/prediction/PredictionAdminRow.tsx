@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { useTransitionPredictionMarket } from "@/hooks/usePredictionMarkets";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { useQueryClient } from "@tanstack/react-query";
+import { useTransitionPredictionMarket, predictionKeys } from "@/hooks/usePredictionMarkets";
 import { ADMIN_REJECTION_MESSAGES } from "@/services/predictionMarketService";
 import type { PredictionMarketRow } from "@/services/predictionMarketService";
 import {
@@ -32,8 +35,16 @@ const ACTION_LABEL: Record<PredictionAdminAction, string> = {
   void: "Anular",
 };
 
+const CONFIRM_TEXT: Record<"publish" | "lock" | "void", string> = {
+  publish: "Publicar",
+  lock: "Travar",
+  void: "Anular",
+};
+
 export function PredictionAdminRow({ market, onSettle }: PredictionAdminRowProps) {
   const transition = useTransitionPredictionMarket();
+  const queryClient = useQueryClient();
+  const [pendente, setPendente] = useState<"publish" | "lock" | "void" | null>(null);
 
   const view: PredictionStateView = {
     status: market.status,
@@ -44,20 +55,39 @@ export function PredictionAdminRow({ market, onSettle }: PredictionAdminRowProps
   const now = Date.now();
 
   const run = async (action: "publish" | "lock" | "void") => {
-    if (action === "void" && !window.confirm(describeAction("void", view))) return;
     try {
       const result = await transition.mutateAsync({ marketId: market.id, action });
       if (!result.ok) {
-        toast.error(
-          ADMIN_REJECTION_MESSAGES[result.reason ?? ""] ?? "Ação recusada pelo servidor.",
-        );
+        const mensagem = ADMIN_REJECTION_MESSAGES[result.reason ?? ""] ?? "Ação recusada pelo servidor.";
+        toast.error(mensagem, {
+          description: "O estado do mercado pode ter mudado em outra aba.",
+          action: {
+            label: "Atualizar",
+            onClick: () => void queryClient.invalidateQueries({ queryKey: predictionKeys.all }),
+          },
+          duration: 8000,
+        });
         return;
       }
-      toast.success("Ação aplicada e registrada na trilha auditável.");
+      const desfecho =
+        action === "publish" ? "Mercado publicado" : action === "lock" ? "Mercado travado" : "Mercado anulado";
+      toast.success(`${desfecho}: ${market.title}`, {
+        description: "Registrado na trilha auditável.",
+        duration: 5000,
+      });
     } catch {
-      toast.error("Erro inesperado ao executar a ação.");
+      toast.error("Não conseguimos aplicar a ação. Nada mudou.", {
+        description: "Tente de novo em instantes.",
+        action: {
+          label: "Atualizar",
+          onClick: () => void queryClient.invalidateQueries({ queryKey: predictionKeys.all }),
+        },
+        duration: 8000,
+      });
     }
   };
+
+  const detalhes = `${(market.options ?? []).length} opções · ${market.total_pool.toLocaleString("pt-BR")} moedas no pote.`;
 
   const actions: PredictionAdminAction[] = ["publish", "lock", "settle", "void"];
 
@@ -89,7 +119,7 @@ export function PredictionAdminRow({ market, onSettle }: PredictionAdminRowProps
                 title={describeAction(action, view)}
                 disabled={transition.isPending}
                 onClick={() =>
-                  action === "settle" ? onSettle(market) : void run(action)
+                  action === "settle" ? onSettle(market) : setPendente(action)
                 }
               >
                 {ACTION_LABEL[action]}
@@ -97,6 +127,22 @@ export function PredictionAdminRow({ market, onSettle }: PredictionAdminRowProps
             ))}
         </div>
       </CardContent>
+      <ConfirmDialog
+        open={pendente !== null}
+        onOpenChange={(aberto) => { if (!aberto) setPendente(null); }}
+        title={pendente ? `${ACTION_LABEL[pendente]} "${market.title}"?` : ""}
+        description={pendente ? `${describeAction(pendente, view)} ${detalhes}` : ""}
+        confirmText={pendente ? CONFIRM_TEXT[pendente] : "Confirmar"}
+        variant={pendente === "void" ? "danger" : pendente === "publish" ? "default" : "warning"}
+        loading={transition.isPending}
+        onConfirm={() => {
+          if (!pendente) return;
+          const acao = pendente;
+          setPendente(null);
+          void run(acao);
+        }}
+        onCancel={() => setPendente(null)}
+      />
     </Card>
   );
 }
