@@ -1,10 +1,26 @@
 import { useEffect, useState, useCallback, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { showErrorToast } from "@/lib/errorMessages";
+import { resolveNotificationUrl } from "@/lib/notificationUrl";
 import { notificationsService, type Notification } from "@/services/notificationsService";
 import { useAuth } from "./useAuth";
 import { toast } from "@/components/ui/sonner";
+
+/** Etapa 170: avisos do mesmo tipo dentro desta janela viram um so toast. */
+export const JANELA_AGRUPAMENTO_MS = 10_000;
+
+const ROTULO_GRUPO: Record<string, (n: number) => string> = {
+  kudos: (n) => (n === 1 ? "1 novo kudos" : `${n} novos kudos`),
+  achievement: (n) => (n === 1 ? "1 nova conquista" : `${n} novas conquistas`),
+  quest: (n) => (n === 1 ? "1 nova missão" : `${n} novas missões`),
+  level_up: (n) => (n === 1 ? "1 novo nível" : `${n} novos níveis`),
+};
+
+function rotuloAgrupado(tipo: string, total: number) {
+  return ROTULO_GRUPO[tipo]?.(total) ?? `${total} novas notificações`;
+}
 
 export const notificationKeys = {
   all: ["notifications"] as const,
@@ -16,7 +32,46 @@ export const notificationKeys = {
 export function useNotifications(limit = 50) {
   const { user } = useAuth();
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const [realtimeEnabled, setRealtimeEnabled] = useState(false);
+  // Etapa 170: rajada do mesmo tipo (5 kudos em 8s) vira um unico aviso.
+  const rajada = useRef<{ tipo: string; total: number; iniciaEm: number } | null>(null);
+
+  /**
+   * Etapa 170 — aviso com acao "Ver", agrupado por tipo e silencioso quando a
+   * aba esta oculta (o contador do sino continua subindo).
+   */
+  const mostrarAviso = useCallback(
+    (nova: Notification) => {
+      if (typeof document !== "undefined" && document.hidden) return;
+
+      const agora = Date.now();
+      const anterior = rajada.current;
+      const tipo = nova.type ?? "geral";
+      const total =
+        anterior && anterior.tipo === tipo && agora - anterior.iniciaEm < JANELA_AGRUPAMENTO_MS
+          ? anterior.total + 1
+          : 1;
+      rajada.current = { tipo, total, iniciaEm: anterior?.iniciaEm ?? agora };
+
+      const url = resolveNotificationUrl(tipo, nova.data as Record<string, unknown> | null);
+
+      toast({
+        title: total > 1 ? rotuloAgrupado(tipo, total) : nova.title,
+        description: total > 1 ? "Abra o sino para ver todas." : (nova.message ?? undefined),
+        action: url
+          ? {
+              label: "Ver",
+              onClick: () => {
+                if (!nova.read) notificationsService.markAsRead(nova.id).catch(() => {});
+                navigate(url);
+              },
+            }
+          : undefined,
+      });
+    },
+    [navigate],
+  );
 
   // Fetch notifications
   const { data: notifications = [], isLoading, error } = useQuery({
@@ -61,11 +116,7 @@ export function useNotifications(limit = 50) {
             (old = 0) => old + 1
           );
 
-          // Show toast notification
-          toast({
-            title: newNotification.title,
-            description: newNotification.message ?? undefined,
-          });
+          mostrarAviso(newNotification);
         }
       )
       .on(
@@ -124,7 +175,7 @@ export function useNotifications(limit = 50) {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [user?.id, queryClient, toast]);
+  }, [user?.id, queryClient, mostrarAviso]);
 
   return {
     notifications,
