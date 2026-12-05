@@ -23,6 +23,7 @@ import {
 } from "@/hooks/useDevelopmentPlans";
 import { ACTION_TYPES, PRIORITY_COLORS } from "@/services/developmentPlanService";
 import { format } from "date-fns";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 const STATUS_COLORS: Record<string, string> = {
   draft: "bg-gray-100 text-gray-700",
@@ -124,6 +125,8 @@ export function PlanDetailInline({ planId }: { planId: string }) {
   const createAction = useCreatePlanAction();
   const updateAction = useUpdatePlanAction();
   const deleteAction = useDeletePlanAction();
+  // Etapa 120: a lixeira so aparecia no hover (invisivel no toque); agora confirma antes.
+  const [excluirAcao, setExcluirAcao] = useState<{ id: string; titulo: string } | null>(null);
 
   const [newAction, setNewAction] = useState({
     title: "", description: "", action_type: "learning", priority: "medium", due_date: "",
@@ -206,13 +209,28 @@ export function PlanDetailInline({ planId }: { planId: string }) {
                 {action.due_date && <p className="text-xs text-muted-foreground">{format(new Date(action.due_date), "dd/MM/yyyy")}</p>}
               </div>
               <Badge className={`text-xs ${PRIORITY_COLORS[action.priority]}`}>{action.priority}</Badge>
-              <Button variant="ghost" size="icon" className="h-6 w-6 opacity-0 group-hover:opacity-100" aria-label="Excluir ação" onClick={() => deleteAction.mutate(action.id)}>
+              <Button variant="ghost" size="icon" className="h-6 w-6 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100" aria-label="Excluir ação" onClick={() => setExcluirAcao({ id: action.id, titulo: action.title })}>
                 <Trash2 className="w-3 h-3 text-destructive" />
               </Button>
             </div>
           );
         })}
       </div>
+      <ConfirmDialog
+        open={!!excluirAcao}
+        onOpenChange={(aberto) => { if (!aberto) setExcluirAcao(null); }}
+        variant="danger"
+        title={`Excluir a ação "${excluirAcao?.titulo ?? ""}"?`}
+        description="A ação some do plano de desenvolvimento. Se ela já foi concluída, o histórico de progresso não mostra mais esse item."
+        confirmText="Excluir ação"
+        cancelText="Manter"
+        loading={deleteAction.isPending}
+        onConfirm={() => {
+          if (!excluirAcao) return;
+          deleteAction.mutate(excluirAcao.id, { onSettled: () => setExcluirAcao(null) });
+        }}
+        onCancel={() => setExcluirAcao(null)}
+      />
     </div>
   );
 }
