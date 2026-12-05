@@ -60,7 +60,7 @@ describe("erro de formulário fica visível e permite nova tentativa", () => {
 
   it("falha ao criar leilão mostra o erro na tela, mantém o que foi digitado e reenvia", async () => {
     criarLeilao.mockRejectedValue(new Error("Lance inicial abaixo do mínimo"));
-    comCliente(<AuctionAdminForm rewards={[]} />);
+    comCliente(<AuctionAdminForm />);
 
     fireEvent.change(screen.getByLabelText(/título/i), { target: { value: "Fone Premium" } });
     fireEvent.click(screen.getByRole("button", { name: /criar rascunho/i }));
