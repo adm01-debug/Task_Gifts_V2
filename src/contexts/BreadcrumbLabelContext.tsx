@@ -11,6 +11,8 @@ interface BreadcrumbLabelContextValue {
   registrados: TitulosRegistrados;
   registrar: (path: string, label: string) => void;
   esquecer: (path: string) => void;
+  /** Descarta os titulos de outras telas ao navegar. */
+  limparOutros: (path: string) => void;
 }
 
 const BreadcrumbLabelContext = createContext<BreadcrumbLabelContextValue | null>(null);
@@ -30,6 +32,13 @@ export function BreadcrumbLabelProvider({ children }: { children: ReactNode }) {
           delete proximo[path];
           return proximo;
         }),
+      // Fora da tela que registrou, o titulo e esquecido: o hook da pagina
+      // re-registra ao voltar para ela.
+      limparOutros: (path) =>
+        setRegistrados((atual) => {
+          if (!Object.keys(atual).some((chave) => chave !== path)) return atual;
+          return {};
+        }),
     }),
     [registrados]
   );
@@ -48,6 +57,13 @@ export function useBreadcrumbLabels() {
 export function useBreadcrumbLabel(label: string | null | undefined) {
   const ctx = useBreadcrumbLabels();
   const path = typeof window !== "undefined" ? window.location.pathname : "";
+
+  useLayoutEffect(() => {
+    // O titulo registrado vale so para a tela que o registrou: ao navegar, os
+    // de outras rotas saem do mapa (senao a lista de campanhas abria com o nome
+    // da campanha visitada antes).
+    if (ctx) ctx.limparOutros(path);
+  }, [ctx, path]);
 
   useLayoutEffect(() => {
     if (!ctx || !path) return;

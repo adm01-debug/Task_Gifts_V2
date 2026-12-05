@@ -50,7 +50,7 @@ export default function SalesCampaignDetail() {
     queryClient.invalidateQueries({ queryKey: ["campaign-imports", id] });
   };
 
-  useBreadcrumbLabel(campaign?.name);
+  useBreadcrumbLabel(campaign?.name ?? "Campanha");
 
 
   if (isLoading || !campaign) {
