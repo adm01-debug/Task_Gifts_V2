@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0e4986616d5146a62550161875ffef2826502c9a",
+  "sha": "f67b0cd111a743d4434f3d4d423a9f9ab3148462",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 19:43 UTC",
-  "files_total": 1892,
-  "code_files": 1774,
-  "code_lines": 310533
+  "generated_at": "2026-12-05 21:12 UTC",
+  "files_total": 1893,
+  "code_files": 1775,
+  "code_lines": 310585
  },
  "version": "1.3.2",
- "facts_hash": "5b713fa8f1d0e817",
+ "facts_hash": "7a29143961e46ebd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 721,
-   ".ts": 676,
+   ".ts": 677,
    ".sql": 341,
    ".mjs": 27,
    ".py": 5,
@@ -56959,8 +56959,8 @@
   },
   {
    "module": "src/test",
-   "files": 308,
-   "lines": 38348,
+   "files": 309,
+   "lines": 38400,
    "tables": [
     "kudos",
     "profiles"
@@ -94770,6 +94770,26 @@
    {
     "file": "src/test/kudosRealtime.test.ts",
     "name": "usuários diferentes têm canais diferentes"
+   },
+   {
+    "file": "src/test/landmarkMainUnico.test.ts",
+    "name": "landmark principal único (etapa 80)"
+   },
+   {
+    "file": "src/test/landmarkMainUnico.test.ts",
+    "name": "só o shell, a página pública de verificação e o sidebar declaram <main>"
+   },
+   {
+    "file": "src/test/landmarkMainUnico.test.ts",
+    "name": "o shell expõe o alvo do SkipLinks e aceita foco"
+   },
+   {
+    "file": "src/test/landmarkMainUnico.test.ts",
+    "name": "a troca de rota move o foco para o main"
+   },
+   {
+    "file": "src/test/landmarkMainUnico.test.ts",
+    "name": "páginas dentro do shell não repetem min-h-screen bg-background"
    },
    {
     "file": "src/test/landmarkPrincipalUnico.test.ts",
@@ -166561,6 +166581,21 @@
     "usuários diferentes têm canais diferentes"
    ]
   },
+  "src/test/landmarkMainUnico.test.ts": {
+   "path": "src/test/landmarkMainUnico.test.ts",
+   "lines": 52,
+   "is_test": true,
+   "rule_comments": [
+    "404 fica fora do PageShell (roteamento no servidor nao pode depender do shell)."
+   ],
+   "tests": [
+    "landmark principal único (etapa 80)",
+    "só o shell, a página pública de verificação e o sidebar declaram <main>",
+    "o shell expõe o alvo do SkipLinks e aceita foco",
+    "a troca de rota move o foco para o main",
+    "páginas dentro do shell não repetem min-h-screen bg-background"
+   ]
+  },
   "src/test/landmarkPrincipalUnico.test.ts": {
    "path": "src/test/landmarkPrincipalUnico.test.ts",
    "lines": 51,
@@ -175581,10 +175616,35 @@
   }
  },
  "git": {
-  "sha": "0e4986616d5146a62550161875ffef2826502c9a",
+  "sha": "f67b0cd111a743d4434f3d4d423a9f9ab3148462",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "f67b0cd",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): um unico landmark main por tela (etapa 80) (#396)",
+    "files": [
+     "src/pages/ErrorBudget.tsx",
+     "src/pages/ExecutiveDashboard.tsx",
+     "src/pages/PersonalStats.tsx",
+     "src/pages/QuizAdmin.tsx",
+     "src/pages/ReliabilitySLO.tsx",
+     "src/pages/SecurityDashboard.tsx",
+     "src/pages/SecurityDigests.tsx",
+     "src/pages/SecurityRunbook.tsx",
+     "src/pages/WebhookSubscriptionNew.tsx",
+     "src/test/landmarkMainUnico.test.ts"
+    ]
+   },
+   {
+    "sha": "68486ea",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat: modo offline explicito no resgate e no check-in (etapa 126) (#428)",
+    "files": []
+   },
    {
     "sha": "0e49866",
     "date": "2026-12-05",
@@ -175965,55 +176025,20 @@
      "src/components/mobile/MobileBottomNav.tsx",
      "src/test/menuMaisAcessivel.test.tsx"
     ]
-   },
-   {
-    "sha": "9021f0a",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix: skip links pulam para alvos que existem (etapa 127) (#430)",
-    "files": [
-     "src/App.tsx",
-     "src/components/accessibility/SkipLinks.tsx",
-     "src/components/mobile/MobileBottomNav.tsx",
-     "src/pages/Index.tsx",
-     "src/pages/PersonalStats.tsx",
-     "src/test/skipLinksAlvos.test.tsx",
-     "src/test/suspensePorRota.test.ts"
-    ]
-   },
-   {
-    "sha": "6dc6e3a",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat: modo offline explicito no resgate e no check-in (etapa 126) (#429)",
-    "files": [
-     "src/components/OfflineIndicator.tsx",
-     "src/components/auth/AuthFormContent.tsx",
-     "src/components/auth/TwoFactorVerify.tsx",
-     "src/components/shop/RewardCard.tsx",
-     "src/hooks/useOnlineStatus.ts",
-     "src/pages/Checkins.tsx",
-     "src/test/authFormAcessivel.test.tsx",
-     "src/test/modoOfflineExplicito.test.tsx"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "src/components/mobile/MobileBottomNav.tsx",
-    5
-   ],
    [
     "src/components/navigation/PageShell.tsx",
     4
    ],
    [
-    "src/components/MobileDrawer.tsx",
+    "src/components/mobile/MobileBottomNav.tsx",
     4
    ],
    [
-    "src/pages/Index.tsx",
-    3
+    "src/components/MobileDrawer.tsx",
+    4
    ],
    [
     "src/pages/QuestBuilder.tsx",
@@ -176024,19 +176049,23 @@
     3
    ],
    [
-    "src/App.tsx",
-    3
+    "src/pages/ExecutiveDashboard.tsx",
+    2
+   ],
+   [
+    "src/pages/PersonalStats.tsx",
+    2
+   ],
+   [
+    "src/pages/WebhookSubscriptionNew.tsx",
+    2
    ],
    [
     "src/pages/Attendance.tsx",
     2
    ],
    [
-    "src/pages/Checkins.tsx",
-    2
-   ],
-   [
-    "src/pages/PersonalStats.tsx",
+    "src/pages/Index.tsx",
     2
    ],
    [
@@ -176076,7 +176105,7 @@
     2
    ],
    [
-    "src/components/accessibility/AccessibilitySettings.tsx",
+    "src/App.tsx",
     2
    ]
   ]

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0e4986616d` · branch `main` · 2026-12-05 19:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f67b0cd111` · branch `main` · 2026-12-05 21:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3785,7 +3785,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (3021 testes em 335 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3026 testes em 336 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3983,6 +3983,7 @@ _nenhum item encontrado_
 | `src/test/goalBetShowcase.test.ts` | 5 | goalBetShowcase · V1: ignora mercados de outras campanhas e títulos comuns · V2: prioriza aberto sobre travado, apurado e rascunho · V3: desempata pelo travamento mais recente e é determinístico … |
 | `src/test/i18n.test.ts` | 5 | i18n translations · expõe pt-BR como locale padrão · cobre todos os locais suportados com nome e bandeira · mantém paridade das chaves top-level entre locais … |
 | `src/test/indicadorAtrasado.test.tsx` | 5 | fallback atrasado (etapa 70) · nada vai para o DOM antes de 150 ms · rota em cache (conteudo em 80 ms) nunca mostra o indicador · useMinimoVisivel segura o indicador por 400 ms … |
+| `src/test/landmarkMainUnico.test.ts` | 5 | landmark principal único (etapa 80) · só o shell, a página pública de verificação e o sidebar declaram <main> · o shell expõe o alvo do SkipLinks e aceita foco · a troca de rota move o foco para o main … |
 | `src/test/lojaResgateBloqueios158.test.tsx` | 5 | resgate barrado no card (etapa 158) · com saldo curto o card diz quanto falta, trava o resgate e leva as quests · sem conexao o card diz sem conexao e trava o resgate · conexao cai com o dialogo aberto: confirmar fica bloqueado e explica … |
 | `src/test/luckyWheelBudget.simulation.test.ts` | 5 | luckyWheelBudget · rejeita entradas hostis · aceita vírgula decimal e arredonda em 2 casas · mantém limites em 500 cenários aleatórios … |
 | `src/test/luckyWheelBudgetWhatIf.simulation.test.ts` | 5 | simulateBudgetScenarios · é monotônico: teto maior nunca gera mais alertas (300 cenários) · break-even silencia o estouro e um centavo abaixo dispara (150 cenários) · tolera entradas hostis sem lançar … |
@@ -4088,8 +4089,7 @@ _nenhum item encontrado_
 | `src/test/coresDeJogoSeguemTema.test.ts` | 3 | cores de jogo seguem o tema (etapa 108) · sem cor fixa de tema escuro em %s · existe o token de texto sobre midia nos dois temas |
 | `src/test/erroFormularioRetentativa.test.tsx` | 3 | erro de formulário fica visível e permite nova tentativa · falha ao enviar kudos mostra aviso persistente com ação de tentar de novo · falha ao criar leilão mostra o erro na tela, mantém o que foi digitado e reenvia |
 | `src/test/escalaTipografica.test.ts` | 3 | escala tipografica · nao usa fontes de 8 a 11px em nenhum componente · declara os tokens text-caption e text-label em rem |
-| `src/test/eventoSazonalRedirect.test.tsx` | 3 | Detalhe de evento sazonal (etapa 28) · sem sessão redireciona para /auth lembrando o evento (replace) · evento inexistente oferece Voltar seguro para Conquistas |
-| … +35 linhas — lista completa em `context.json` | | |
+| … +36 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 351,
+ "total": 352,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 342
+  "unit": 343
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 330
+   "arquivos": 331
   },
   {
    "padrao": "outro",
@@ -1304,6 +1304,13 @@
     "src/hooks/useKudos.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/test/landmarkMainUnico.test.ts",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [],
+   "casos": 6
   },
   {
    "arquivo": "src/test/landmarkPrincipalUnico.test.ts",

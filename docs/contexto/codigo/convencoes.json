@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (330)",
+   "co-localizado (*.test) (331)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(a11y): um unico landmark main por tela (etapa 80) (#396)",
+   "feat: modo offline explicito no resgate e no check-in (etapa 126) (#428)",
    "feat(security): identidade confirmada antes de desativar o 2FA e janela de 5 min (#459)",
    "fix: uma unica regiao principal por tela nas paginas de gestor (#436)",
-   "feat: tirar do px os ultimos textos e a barra inferior (etapa 145) (#446)",
-   "feat: divide o QuestBuilder em 3 etapas com validacao por passo (etapa 157) (#456)",
-   "feat(ponto): avisa que está offline em vez de falhar sem explicar (#460)"
+   "feat: tirar do px os ultimos textos e a barra inferior (etapa 145) (#446)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

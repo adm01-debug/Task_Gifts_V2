@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0e4986616d5146a62550161875ffef2826502c9a",
+  "commit": "f67b0cd111a743d4434f3d4d423a9f9ab3148462",
   "branch": "main",
-  "data_commit": "2026-12-05T16:34:05-03:00",
+  "data_commit": "2026-12-05T18:06:32-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "f67b0cd",
+    "data": "2026-12-05",
+    "assunto": "fix(a11y): um unico landmark main por tela (etapa 80) (#396)"
+   },
+   {
+    "sha": "68486ea",
+    "data": "2026-12-05",
+    "assunto": "feat: modo offline explicito no resgate e no check-in (etapa 126) (#428)"
+   },
    {
     "sha": "0e49866",
     "data": "2026-12-05",
@@ -121,19 +131,9 @@
     "sha": "b72e1d9",
     "data": "2026-12-05",
     "assunto": "feat: titulo da aba vem do title do PageShell em todas as telas (#437)"
-   },
-   {
-    "sha": "bf6af29",
-    "data": "2026-12-05",
-    "assunto": "fix: sidebar com grupos de disclosure, um unico landmark e botao de menu com estado (#435)"
-   },
-   {
-    "sha": "f8cbaa8",
-    "data": "2026-12-05",
-    "assunto": "fix: rolagem e transicao de rota respeitam menos movimento do sistema (#434)"
    }
   ],
-  "arquivos_mudados_7d": 976,
+  "arquivos_mudados_7d": 970,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -242,12 +242,12 @@
     "mudancas": 13
    },
    {
-    "arquivo": "docs/agentes/banco.md",
+    "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/shop/RewardCard.tsx",
-    "mudancas": 12
+    "arquivo": "docs/agentes/banco.md",
+    "mudancas": 11
    },
    {
     "arquivo": "src/pages/Auth.tsx",
@@ -260,10 +260,6 @@
    {
     "arquivo": "src/pages/WebhookSubscriptionDetail.tsx",
     "mudancas": 11
-   },
-   {
-    "arquivo": "docs/agentes/mapa-repo.md",
-    "mudancas": 10
    },
    {
     "arquivo": "src/components/NotificationCenter.tsx",
@@ -284,6 +280,10 @@
    {
     "arquivo": "src/pages/IncidentMetrics.tsx",
     "mudancas": 10
+   },
+   {
+    "arquivo": "docs/agentes/mapa-repo.md",
+    "mudancas": 9
    },
    {
     "arquivo": "scripts/supabase_snapshot/snapshot.py",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1881,
-  "arquivos_codigo": 1427,
-  "linhas_codigo": 263339,
+  "arquivos_total": 1882,
+  "arquivos_codigo": 1428,
+  "linhas_codigo": 263391,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 351,
+  "testes": 352,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 308,
-   "linhas": 38348
+   "arquivos": 309,
+   "linhas": 38400
   },
   "src/tests": {
    "arquivos": 21,
