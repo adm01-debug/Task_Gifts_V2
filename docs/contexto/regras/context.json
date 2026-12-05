@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d492b3bbf7756c21a2987c1f597afb8c9b5cf29b",
+  "sha": "fb6f0e9d48d9810c52f131c829b3e5f6c8165179",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 06:17 UTC",
-  "files_total": 1839,
-  "code_files": 1721,
-  "code_lines": 303780
+  "generated_at": "2026-12-05 06:38 UTC",
+  "files_total": 1841,
+  "code_files": 1723,
+  "code_lines": 304007
  },
  "version": "1.3.2",
- "facts_hash": "79f5e2a5caa70bd9",
+ "facts_hash": "ef98f9a15c113564",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 680,
+   ".tsx": 682,
    ".ts": 664,
    ".sql": 341,
    ".mjs": 27,
@@ -49758,7 +49758,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 231
+    "deps_count": 232
    },
    {
     "path": "",
@@ -54253,7 +54253,7 @@
     "file": "src/hooks/useNotifications.ts"
    },
    {
-    "name": "useSendNotification",
+    "name": "useExclusaoAdiadaDeNotificacoes",
     "file": "src/hooks/useNotifications.ts"
    },
    {
@@ -55755,7 +55755,7 @@
   {
    "module": "src/components",
    "files": 485,
-   "lines": 83509,
+   "lines": 83518,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55992,7 +55992,7 @@
   {
    "module": "src/hooks",
    "files": 136,
-   "lines": 15447,
+   "lines": 15508,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -56923,8 +56923,8 @@
   },
   {
    "module": "src/test",
-   "files": 264,
-   "lines": 34634,
+   "files": 266,
+   "lines": 34791,
    "tables": [
     "kudos",
     "profiles"
@@ -66463,6 +66463,10 @@
     "text": "O prazo do ciclo vem de `week_start` (segunda 00:00 em São Paulo) e o"
    },
    {
+    "file": "src/components/NotificationCenter.tsx",
+    "text": "quando o aviso expira); as grandes continuam pedindo confirmacao."
+   },
+   {
     "file": "src/components/NotificationQuietHoursCard.tsx",
     "text": "Campo de hora vazio nao pode virar `:00` no banco: o tipo `time` recusa e o"
    },
@@ -66729,6 +66733,10 @@
    {
     "file": "src/hooks/useNavigationHelpers.ts",
     "text": "- Restaura somente quando a navegacao e POP (Voltar/Avancar do navegador ou"
+   },
+   {
+    "file": "src/hooks/useNotifications.ts",
+    "text": "tocado quando o aviso expira. Para isso a lista é esvaziada aqui (não por"
    },
    {
     "file": "src/hooks/useOverlayHistory.ts",
@@ -78719,6 +78727,11 @@
     "value": "\"08:00\""
    },
    {
+    "file": "src/components/UndoToast.tsx",
+    "name": "TEMPO_DESFAZER_MS",
+    "value": "8000"
+   },
+   {
     "file": "src/components/admin/UsersManager.tsx",
     "name": "ITEMS_PER_PAGE",
     "value": "10"
@@ -78872,6 +78885,11 @@
     "file": "src/hooks/useNavigationHelpers.ts",
     "name": "ESPERA_CONTEUDO_MS",
     "value": "1000"
+   },
+   {
+    "file": "src/hooks/useNotifications.ts",
+    "name": "TEMPO_DESFAZER_MS",
+    "value": "8000"
    },
    {
     "file": "src/hooks/useNr1Risk.ts",
@@ -82846,6 +82864,12 @@
     "field": "type",
     "value": "failed_login",
     "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useShop.ts",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
    },
    {
     "file": "src/hooks/useWeeklyChallenge.ts",
@@ -95666,6 +95690,18 @@
     "name": "navega para a loja guardando backTo da tela do sino"
    },
    {
+    "file": "src/test/notificacoesDesfazer.test.tsx",
+    "name": "limpar todas as notificações"
+   },
+   {
+    "file": "src/test/notificacoesDesfazer.test.tsx",
+    "name": "some da tela na hora, mas o banco só é tocado depois do aviso"
+   },
+   {
+    "file": "src/test/notificacoesDesfazer.test.tsx",
+    "name": "desfazer cancela o commit e a lista volta idêntica"
+   },
+   {
     "file": "src/test/notificacoesLidasNoToque.test.tsx",
     "name": "Central de notificações: lida/não lida sem depender de cor"
    },
@@ -97436,6 +97472,14 @@
    {
     "file": "src/test/regraDeNomeELimiteDeLogin.test.ts",
     "name": "sem estado do banco não inventa contagem"
+   },
+   {
+    "file": "src/test/resgateDizSaldoEProximoPasso.test.tsx",
+    "name": "aviso de resgate"
+   },
+   {
+    "file": "src/test/resgateDizSaldoEProximoPasso.test.tsx",
+    "name": "tem nome do item, saldo novo e atalho para os resgates"
    },
    {
     "file": "src/test/resgateSaldoImediato.test.tsx",
@@ -115786,6 +115830,7 @@
       "compara:src/components/shop-admin/PurchaseGovernanceDialog.tsx",
       "compara:src/components/shop-admin/PurchasesManager.tsx",
       "compara:src/components/trails/AICourseBuilderDialog.tsx",
+      "compara:src/hooks/useShop.ts",
       "compara:src/lib/pushOutbox.ts",
       "compara:src/pages/CardAlbumPage.tsx",
       "compara:src/pages/Mentoria.tsx",
@@ -136344,9 +136389,12 @@
   },
   "src/components/NotificationCenter.tsx": {
    "path": "src/components/NotificationCenter.tsx",
-   "lines": 367,
+   "lines": 382,
    "exports": [
     "const NotificationCenter"
+   ],
+   "rule_comments": [
+    "quando o aviso expira); as grandes continuam pedindo confirmacao."
    ]
   },
   "src/components/NotificationQuietHoursCard.tsx": {
@@ -136887,13 +136935,19 @@
   },
   "src/components/UndoToast.tsx": {
    "path": "src/components/UndoToast.tsx",
-   "lines": 80,
+   "lines": 74,
    "exports": [
-    "function showUndoToast",
-    "const undoToasts"
+    "const TEMPO_DESFAZER_MS",
+    "function showUndoToast"
    ],
    "errors": [
     "Erro ao desfazer ação"
+   ],
+   "params": [
+    {
+     "name": "TEMPO_DESFAZER_MS",
+     "value": "8000"
+    }
    ]
   },
   "src/components/WeeklyChallengeCard.tsx": {
@@ -145249,21 +145303,28 @@
   },
   "src/hooks/useNotifications.ts": {
    "path": "src/hooks/useNotifications.ts",
-   "lines": 235,
+   "lines": 279,
    "exports": [
     "const notificationKeys",
     "function useNotifications",
     "function useMarkAsRead",
     "function useMarkAllAsRead",
     "function useDeleteNotification",
+    "const TEMPO_DESFAZER_MS",
     "function useClearAllNotifications",
-    "function useSendNotification"
+    "function useExclusaoAdiadaDeNotificacoes"
    ],
    "channels": [
     "notifications-realtime"
    ],
    "errors": [
     "Sessão expirada. Entre novamente para continuar."
+   ],
+   "params": [
+    {
+     "name": "TEMPO_DESFAZER_MS",
+     "value": "8000"
+    }
    ],
    "status_values": [
     {
@@ -145272,13 +145333,16 @@
      "kind": "compara"
     }
    ],
+   "rule_comments": [
+    "tocado quando o aviso expira. Para isso a lista é esvaziada aqui (não por"
+   ],
    "hooks": [
     "useNotifications",
     "useMarkAsRead",
     "useMarkAllAsRead",
     "useDeleteNotification",
     "useClearAllNotifications",
-    "useSendNotification"
+    "useExclusaoAdiadaDeNotificacoes"
    ]
   },
   "src/hooks/useNr1Risk.ts": {
@@ -146224,7 +146288,7 @@
   },
   "src/hooks/useShop.ts": {
    "path": "src/hooks/useShop.ts",
-   "lines": 242,
+   "lines": 259,
    "exports": [
     "const shopKeys",
     "function useShopRewards",
@@ -146244,6 +146308,13 @@
    ],
    "errors": [
     "Resgate não concluído — suas moedas foram devolvidas. ${motivo}"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    }
    ],
    "hooks": [
     "useShopRewards",
@@ -166011,16 +166082,26 @@
   },
   "src/test/notificacaoVoltarOrigem.test.tsx": {
    "path": "src/test/notificacaoVoltarOrigem.test.tsx",
-   "lines": 70,
+   "lines": 75,
    "is_test": true,
    "tests": [
     "notificacao abre o destino com a origem registrada",
     "navega para a loja guardando backTo da tela do sino"
    ]
   },
+  "src/test/notificacoesDesfazer.test.tsx": {
+   "path": "src/test/notificacoesDesfazer.test.tsx",
+   "lines": 88,
+   "is_test": true,
+   "tests": [
+    "limpar todas as notificações",
+    "some da tela na hora, mas o banco só é tocado depois do aviso",
+    "desfazer cancela o commit e a lista volta idêntica"
+   ]
+  },
   "src/test/notificacoesLidasNoToque.test.tsx": {
    "path": "src/test/notificacoesLidasNoToque.test.tsx",
-   "lines": 99,
+   "lines": 104,
    "is_test": true,
    "tests": [
     "Central de notificações: lida/não lida sem depender de cor",
@@ -166032,7 +166113,7 @@
   },
   "src/test/notificationCenterKeyboard.test.tsx": {
    "path": "src/test/notificationCenterKeyboard.test.tsx",
-   "lines": 92,
+   "lines": 97,
    "is_test": true,
    "rule_comments": [
     "Aviso antigo: so o payload de negocio, sem `url`."
@@ -166935,6 +167016,15 @@
     "tentativas restantes do login",
     "usa o limite do banco e nunca mostra número negativo",
     "sem estado do banco não inventa contagem"
+   ]
+  },
+  "src/test/resgateDizSaldoEProximoPasso.test.tsx": {
+   "path": "src/test/resgateDizSaldoEProximoPasso.test.tsx",
+   "lines": 54,
+   "is_test": true,
+   "tests": [
+    "aviso de resgate",
+    "tem nome do item, saldo novo e atalho para os resgates"
    ]
   },
   "src/test/resgateSaldoImediato.test.tsx": {
@@ -173892,10 +173982,28 @@
   }
  },
  "git": {
-  "sha": "d492b3bbf7756c21a2987c1f597afb8c9b5cf29b",
+  "sha": "fb6f0e9d48d9810c52f131c829b3e5f6c8165179",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "fb6f0e9",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat: desfazer ao limpar notificacoes, estado vazio claro e aviso de resgate completo (etapas 114, 115 e 116) (#419)",
+    "files": [
+     "src/components/NotificationCenter.tsx",
+     "src/components/UndoToast.tsx",
+     "src/hooks/useNotifications.ts",
+     "src/hooks/useShop.ts",
+     "src/pages/Shop.tsx",
+     "src/test/notificacaoVoltarOrigem.test.tsx",
+     "src/test/notificacoesDesfazer.test.tsx",
+     "src/test/notificacoesLidasNoToque.test.tsx",
+     "src/test/notificationCenterKeyboard.test.tsx",
+     "src/test/resgateDizSaldoEProximoPasso.test.tsx"
+    ]
+   },
    {
     "sha": "d492b3b",
     "date": "2026-12-05",
@@ -175515,22 +175623,12 @@
      "src/components/ui/sheet.tsx",
      "src/components/ui/toast.tsx"
     ]
-   },
-   {
-    "sha": "d851448",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix: tela nova sempre abre no topo (rolagem da visita anterior descartada) (#387)",
-    "files": [
-     "src/hooks/useNavigationHelpers.ts",
-     "src/test/restauracaoRolagem.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/Shop.tsx",
-    10
+    11
    ],
    [
     "src/components/shop/PurchaseHistory.tsx",

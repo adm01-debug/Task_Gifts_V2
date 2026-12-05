@@ -2839,18 +2839,19 @@
    "hooks_exportados": [
     "useClearAllNotifications",
     "useDeleteNotification",
+    "useExclusaoAdiadaDeNotificacoes",
     "useMarkAllAsRead",
     "useMarkAsRead",
-    "useNotifications",
-    "useSendNotification"
+    "useNotifications"
    ],
-   "linhas": 235,
+   "linhas": 279,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useAuth",
+    "useCallback",
     "useEffect",
     "useMutation",
     "useQuery",
@@ -2864,7 +2865,7 @@
    "usado_por_arquivos": [
     "src/components/NotificationCenter.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useNr1Risk.ts",
@@ -3312,7 +3313,7 @@
     "src/hooks/useShop.ts",
     "src/pages/AdminPanel.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/usePullToRefresh.ts",
@@ -4011,7 +4012,7 @@
     "useUpdateReward",
     "useUserPurchases"
    ],
-   "linhas": 242,
+   "linhas": 259,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4036,7 +4037,7 @@
     "src/pages/AdminPanel.tsx",
     "src/pages/Shop.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useSocialFeed.ts",

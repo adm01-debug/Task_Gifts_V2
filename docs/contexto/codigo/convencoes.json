@@ -7,7 +7,7 @@
    "src/pages (1)"
   ],
   "componentes": [
-   "src/components (451)",
+   "src/components (452)",
    "src/pages (87)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (286)",
+   "co-localizado (*.test) (288)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (547)"
+  ".tsx (548)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: desfazer ao limpar notificacoes, estado vazio claro e aviso de resgate completo (etapas 114, 115 e 116) (#419)",
    "feat: confirmar entrega e estorno de resgate com motivo obrigatorio (etapa 113) (#418)",
    "feat: travar dialogo de resgate durante o envio com saida de emergencia (etapa 112) (#417)",
    "fix: confirmar revogacao e rotacao de chave de API (etapa 111) (#416)",
-   "feat: cores de jogo por tokens semanticos e token on-media (etapa 108) (#414)",
-   "feat: paleta unica de graficos acessivel ao daltonismo (etapa 107) (#413)"
+   "feat: cores de jogo por tokens semanticos e token on-media (etapa 108) (#414)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

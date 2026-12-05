@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 307,
+ "total": 309,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 298
+  "unit": 300
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 286
+   "arquivos": 288
   },
   {
    "padrao": "outro",
@@ -1504,16 +1504,26 @@
   {
    "arquivo": "src/test/notificacaoVoltarOrigem.test.tsx",
    "tipo": "unit",
-   "linhas": 70,
+   "linhas": 75,
    "testa": [
     "src/components/NotificationCenter.tsx"
    ],
    "casos": 1
   },
   {
+   "arquivo": "src/test/notificacoesDesfazer.test.tsx",
+   "tipo": "unit",
+   "linhas": 88,
+   "testa": [
+    "src/hooks/useNotifications.ts",
+    "src/services/notificationsService.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/test/notificacoesLidasNoToque.test.tsx",
    "tipo": "unit",
-   "linhas": 99,
+   "linhas": 104,
    "testa": [
     "src/components/NotificationCenter.tsx"
    ],
@@ -1522,7 +1532,7 @@
   {
    "arquivo": "src/test/notificationCenterKeyboard.test.tsx",
    "tipo": "unit",
-   "linhas": 92,
+   "linhas": 97,
    "testa": [
     "src/components/NotificationCenter.tsx"
    ],
@@ -1942,6 +1952,16 @@
     "src/lib/authValidations.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/test/resgateDizSaldoEProximoPasso.test.tsx",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [
+    "src/hooks/useProfiles.ts",
+    "src/hooks/useShop.ts"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/test/resgateSaldoImediato.test.tsx",
@@ -2928,11 +2948,12 @@
   "src/hooks/useKudos.ts": 1,
   "src/hooks/useMinimoVisivel.ts": 1,
   "src/hooks/useNavigationHelpers.ts": 2,
+  "src/hooks/useNotifications.ts": 1,
   "src/hooks/useOverlayHistory.ts": 1,
-  "src/hooks/useProfiles.ts": 2,
+  "src/hooks/useProfiles.ts": 3,
   "src/hooks/useRBAC.ts": 2,
   "src/hooks/useRouteTitle.ts": 1,
-  "src/hooks/useShop.ts": 2,
+  "src/hooks/useShop.ts": 3,
   "src/hooks/useSwipeNavigation.ts": 2,
   "src/hooks/useTempoEsgotado.ts": 1,
   "src/hooks/useTypePreferences.ts": 1,
@@ -3091,7 +3112,7 @@
   "src/services/mentorshipService.ts": 1,
   "src/services/missionsService.ts": 2,
   "src/services/nineBoxService.ts": 1,
-  "src/services/notificationsService.ts": 2,
+  "src/services/notificationsService.ts": 3,
   "src/services/nr1RiskService.ts": 3,
   "src/services/onboardingService.ts": 2,
   "src/services/positionsService.ts": 1,
@@ -3207,7 +3228,6 @@
    "src/hooks/useMoodTracker.ts",
    "src/hooks/useNetworkStatus.ts",
    "src/hooks/useNineBox.ts",
-   "src/hooks/useNotifications.ts",
    "src/hooks/useNr1Risk.ts",
    "src/hooks/useOnboarding.ts",
    "src/hooks/useOneOnOnePreparation.ts",

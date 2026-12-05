@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d492b3bbf7756c21a2987c1f597afb8c9b5cf29b",
+  "commit": "fb6f0e9d48d9810c52f131c829b3e5f6c8165179",
   "branch": "main",
-  "data_commit": "2026-12-05T03:16:37-03:00",
+  "data_commit": "2026-12-05T03:37:58-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "fb6f0e9",
+    "data": "2026-12-05",
+    "assunto": "feat: desfazer ao limpar notificacoes, estado vazio claro e aviso de resgate completo (etapas 114, 115 e 116) (#419)"
+   },
    {
     "sha": "d492b3b",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "2fbdac3",
     "data": "2026-12-04",
     "assunto": "feat: formatacao unica de numeros e datas em pt-BR (#393)"
-   },
-   {
-    "sha": "6b48601",
-    "data": "2026-12-04",
-    "assunto": "fix: sistema unico de aviso com toast do Sonner (#392)"
    }
   ],
-  "arquivos_mudados_7d": 925,
+  "arquivos_mudados_7d": 928,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -258,10 +258,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/EngagementReports.tsx",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/pages/QuestBuilder.tsx",
     "mudancas": 11
    },
@@ -282,6 +278,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/pages/EngagementReports.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/services/shopService.ts",
     "mudancas": 10
    },
@@ -290,11 +290,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/ui/button.tsx",
+    "arquivo": "src/components/NotificationCenter.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/IncidentMetrics.tsx",
+    "arquivo": "src/components/ui/button.tsx",
     "mudancas": 9
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1828,
-  "arquivos_codigo": 1374,
-  "linhas_codigo": 256586,
+  "arquivos_total": 1830,
+  "arquivos_codigo": 1376,
+  "linhas_codigo": 256813,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 74,
-  "componentes": 547,
+  "componentes": 548,
   "hooks": 165,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 307,
+  "testes": 309,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 485,
-   "linhas": 83509
+   "linhas": 83518
   },
   "src/constants": {
    "arquivos": 1,
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 136,
-   "linhas": 15447
+   "linhas": 15508
   },
   "src/i18n": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 264,
-   "linhas": 34634
+   "arquivos": 266,
+   "linhas": 34791
   },
   "src/tests": {
    "arquivos": 21,

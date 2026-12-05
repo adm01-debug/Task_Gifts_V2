@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 547,
+ "total": 548,
  "orfaos": 20,
  "nomes_duplicados": {
   "CopilotAlert": [
@@ -4179,11 +4179,12 @@
     "NotificationCenter"
    ],
    "export_default": null,
-   "linhas": 367,
+   "linhas": 382,
    "dominio": "components",
    "hooks_locais": [
     "useClearAllNotifications",
     "useDeleteNotification",
+    "useExclusaoAdiadaDeNotificacoes",
     "useMarkAllAsRead",
     "useMarkAsRead",
     "useNotifications"
@@ -7355,6 +7356,20 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/UndoToast.tsx",
+   "exports": [
+    "TEMPO_DESFAZER_MS"
+   ],
+   "export_default": null,
+   "linhas": 74,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 4,
    "orfao": false
   },
   {
