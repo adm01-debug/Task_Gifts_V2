@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6dc6e3a0b992d430498dc8e3b3d00729ade05ae1",
+  "sha": "9021f0a7a8bd91aff5585a8643a3cb8d1433215e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 10:06 UTC",
-  "files_total": 1851,
-  "code_files": 1733,
-  "code_lines": 305670
+  "generated_at": "2026-12-05 10:10 UTC",
+  "files_total": 1852,
+  "code_files": 1734,
+  "code_lines": 305754
  },
  "version": "1.3.2",
- "facts_hash": "68b98923c5fc8929",
+ "facts_hash": "e0905eb47458056e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 691,
+   ".tsx": 692,
    ".ts": 665,
    ".sql": 341,
    ".mjs": 27,
@@ -55730,7 +55730,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 540,
+   "lines": 558,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -55764,7 +55764,7 @@
   {
    "module": "src/components",
    "files": 485,
-   "lines": 84215,
+   "lines": 84231,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56368,7 +56368,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25849,
+   "lines": 25851,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56932,8 +56932,8 @@
   },
   {
    "module": "src/test",
-   "files": 276,
-   "lines": 35509,
+   "files": 277,
+   "lines": 35557,
    "tables": [
     "kudos",
     "profiles"
@@ -98121,6 +98121,22 @@
     "name": "%s nao tem spinner de tela cheia"
    },
    {
+    "file": "src/test/skipLinksAlvos.test.tsx",
+    "name": "skip links"
+   },
+   {
+    "file": "src/test/skipLinksAlvos.test.tsx",
+    "name": "o link de conteudo leva o foco para o <main id=main-content>"
+   },
+   {
+    "file": "src/test/skipLinksAlvos.test.tsx",
+    "name": "nao anuncia busca quando nenhuma tela tem campo de busca persistente"
+   },
+   {
+    "file": "src/test/skipLinksAlvos.test.tsx",
+    "name": "aceita o alvo de navegacao do celular"
+   },
+   {
     "file": "src/test/slaTargets.simulation.test.ts",
     "name": "slaTargets — parseMinutes"
    },
@@ -134700,7 +134716,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 396,
+   "lines": 414,
    "exports": [
     "default App"
    ],
@@ -137250,7 +137266,7 @@
   },
   "src/components/accessibility/SkipLinks.tsx": {
    "path": "src/components/accessibility/SkipLinks.tsx",
-   "lines": 57,
+   "lines": 71,
    "exports": [
     "const SkipLinks"
    ]
@@ -140456,7 +140472,7 @@
   },
   "src/components/mobile/MobileBottomNav.tsx": {
    "path": "src/components/mobile/MobileBottomNav.tsx",
-   "lines": 324,
+   "lines": 326,
    "exports": [
     "const mainNavItems",
     "const MobileBottomNav"
@@ -153335,7 +153351,7 @@
   },
   "src/pages/Index.tsx": {
    "path": "src/pages/Index.tsx",
-   "lines": 228,
+   "lines": 230,
    "exports": [
     "default Index"
    ],
@@ -167624,6 +167640,17 @@
     "%s nao tem spinner de tela cheia"
    ]
   },
+  "src/test/skipLinksAlvos.test.tsx": {
+   "path": "src/test/skipLinksAlvos.test.tsx",
+   "lines": 48,
+   "is_test": true,
+   "tests": [
+    "skip links",
+    "o link de conteudo leva o foco para o <main id=main-content>",
+    "nao anuncia busca quando nenhuma tela tem campo de busca persistente",
+    "aceita o alvo de navegacao do celular"
+   ]
+  },
   "src/test/slaTargets.simulation.test.ts": {
    "path": "src/test/slaTargets.simulation.test.ts",
    "lines": 99,
@@ -174192,10 +174219,25 @@
   }
  },
  "git": {
-  "sha": "6dc6e3a0b992d430498dc8e3b3d00729ade05ae1",
+  "sha": "9021f0a7a8bd91aff5585a8643a3cb8d1433215e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "9021f0a",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix: skip links pulam para alvos que existem (etapa 127) (#430)",
+    "files": [
+     "src/App.tsx",
+     "src/components/accessibility/SkipLinks.tsx",
+     "src/components/mobile/MobileBottomNav.tsx",
+     "src/pages/Index.tsx",
+     "src/pages/PersonalStats.tsx",
+     "src/test/skipLinksAlvos.test.tsx",
+     "src/test/suspensePorRota.test.ts"
+    ]
+   },
    {
     "sha": "6dc6e3a",
     "date": "2026-12-05",
@@ -175646,65 +175688,9 @@
      "src/test/demographicValuesPanel.test.tsx",
      "src/test/emptyStateUnico.test.tsx"
     ]
-   },
-   {
-    "sha": "f3cc3fa",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(ui): IconButton com nome acessível obrigatório e guarda no CI (etapa 81) (#397)",
-    "files": [
-     "package.json",
-     "scripts/automation.config.json",
-     "scripts/ci/check-botoes-icone.mjs",
-     "src/components/AICoachDialog.tsx",
-     "src/components/ActivityComments.tsx",
-     "src/components/ActivityReactions.tsx",
-     "src/components/BehavioralBadgesWidget.tsx",
-     "src/components/PushNotificationHistory.tsx",
-     "src/components/SoundSettingsCard.tsx",
-     "src/components/admin/AdminChangeHistory.tsx",
-     "src/components/admin/DepartmentsManager.tsx",
-     "src/components/admin/DevelopmentPlanManager.tsx",
-     "src/components/admin/ENPSTrendChart.tsx",
-     "src/components/admin/IpWhitelistManager.tsx",
-     "src/components/admin/LeaguesManager.tsx",
-     "src/components/admin/PasswordResetApprovalPanel.tsx",
-     "src/components/admin/PenaltyRulesManager.tsx",
-     "src/components/admin/PositionsManager.tsx",
-     "src/components/admin/SurveyCreator.tsx",
-     "src/components/admin/UsersManager.tsx",
-     "src/components/admin/enps/ENPSSubComponents.tsx",
-     "src/components/admin/pdi/PlanDetailView.tsx",
-     "src/components/admin/positions/AssignmentsTab.tsx",
-     "src/components/quiz/QuestionFormDialog.tsx",
-     "src/components/security/BlockedIPsPanel.tsx",
-     "src/components/security/DevicesPanel.tsx",
-     "src/components/security/PasskeysPanel.tsx",
-     "src/components/security/PushOutboxHealthPanel.tsx",
-     "src/components/security/RateLimitRulesPanel.tsx",
-     "src/components/security/SessionsPanel.tsx",
-     "src/components/shop-admin/PromotionsManager.tsx",
-     "src/components/shop-admin/RewardsManager.tsx",
-     "src/components/ui/daily-challenges.tsx",
-     "src/components/ui/icon-button.tsx",
-     "src/components/webhooks/EditWebhookDialog.tsx",
-     "src/pages/BIDashboard.tsx",
-     "src/pages/Checkins.tsx",
-     "src/pages/IncidentMetrics.tsx",
-     "src/pages/Postmortems.tsx",
-     "src/pages/WebhookSubscriptionDetail.tsx",
-     "src/stories/components/Button.stories.tsx",
-     "src/stories/layout/Cards.stories.tsx",
-     "src/stories/navigation/TabsAndBreadcrumbs.stories.tsx",
-     "src/test/iconButtonAcessivel.test.tsx"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "src/pages/IncidentMetrics.tsx",
-    7
-   ],
    [
     "src/pages/Shop.tsx",
     7
@@ -175718,15 +175704,11 @@
     6
    ],
    [
-    "src/components/admin/SurveyCreator.tsx",
-    6
-   ],
-   [
     "src/components/campaigns/CampaignTeamsPanel.tsx",
     6
    ],
    [
-    "src/pages/WebhookSubscriptionDetail.tsx",
+    "src/pages/IncidentMetrics.tsx",
     6
    ],
    [
@@ -175734,15 +175716,7 @@
     6
    ],
    [
-    "src/components/admin/pdi/PlanDetailView.tsx",
-    6
-   ],
-   [
     "src/components/shop/PurchaseHistory.tsx",
-    6
-   ],
-   [
-    "src/components/security/PushOutboxHealthPanel.tsx",
     6
    ],
    [
@@ -175750,15 +175724,19 @@
     6
    ],
    [
-    "src/pages/Checkins.tsx",
+    "src/components/mobile/MobileBottomNav.tsx",
     5
    ],
    [
-    "src/components/admin/DevelopmentPlanManager.tsx",
+    "src/components/admin/SurveyCreator.tsx",
     5
    ],
    [
-    "src/pages/Postmortems.tsx",
+    "src/pages/WebhookSubscriptionDetail.tsx",
+    5
+   ],
+   [
+    "src/components/admin/pdi/PlanDetailView.tsx",
     5
    ],
    [
@@ -175778,8 +175756,20 @@
     5
    ],
    [
-    "src/components/admin/enps/ENPSSubComponents.tsx",
+    "src/components/security/PushOutboxHealthPanel.tsx",
     5
+   ],
+   [
+    "src/pages/ExecutiveDashboard.tsx",
+    5
+   ],
+   [
+    "src/components/auth/AuthFormContent.tsx",
+    4
+   ],
+   [
+    "src/components/shop/RewardCard.tsx",
+    4
    ]
   ]
  }

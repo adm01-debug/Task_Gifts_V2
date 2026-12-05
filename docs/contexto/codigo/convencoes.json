@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (298)",
+   "co-localizado (*.test) (299)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: skip links pulam para alvos que existem (etapa 127) (#430)",
    "feat: modo offline explicito no resgate e no check-in (etapa 126) (#429)",
    "feat: recusar duelo sem dialogo com desfazer seguro (#427)",
    "feat(ux): erro de formulário inline com foco e retentativa (etapa 123) (#426)",
-   "feat(ux): troca o popup do navegador por confirmação nomeada nas ações destrutivas (#425)",
-   "feat(admin): avisar antes de descartar anuncio ou pesquisa em rascunho (#424)"
+   "feat(ux): troca o popup do navegador por confirmação nomeada nas ações destrutivas (#425)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

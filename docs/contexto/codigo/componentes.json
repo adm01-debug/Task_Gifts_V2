@@ -36,7 +36,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 396,
+   "linhas": 414,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -120,7 +120,7 @@
     "SkipLinks"
    ],
    "export_default": null,
-   "linhas": 57,
+   "linhas": 71,
    "dominio": "components/accessibility",
    "hooks_locais": [],
    "tabelas": [],
@@ -3747,7 +3747,7 @@
     "MobileBottomNav"
    ],
    "export_default": null,
-   "linhas": 324,
+   "linhas": 326,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useHapticFeedback",
@@ -8485,7 +8485,7 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 228,
+   "linhas": 230,
    "dominio": "pages",
    "hooks_locais": [
     "useAchievements",

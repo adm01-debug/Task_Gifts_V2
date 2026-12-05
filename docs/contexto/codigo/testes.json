@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 319,
+ "total": 320,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 310
+  "unit": 311
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 298
+   "arquivos": 299
   },
   {
    "padrao": "outro",
@@ -2225,6 +2225,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/test/skipLinksAlvos.test.tsx",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [
+    "src/components/accessibility/SkipLinks.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/test/slaTargets.simulation.test.ts",
    "tipo": "unit",
    "linhas": 99,
@@ -2983,6 +2992,7 @@
   "src/components/SurveyNotificationPreferences.tsx": 1,
   "src/components/accessibility/AccessibilityProvider.tsx": 6,
   "src/components/accessibility/MotionProvider.tsx": 1,
+  "src/components/accessibility/SkipLinks.tsx": 1,
   "src/components/accessibility/index.ts": 3,
   "src/components/admin/AnnouncementPublisher.tsx": 1,
   "src/components/admin/DemographicValuesPanel.tsx": 1,

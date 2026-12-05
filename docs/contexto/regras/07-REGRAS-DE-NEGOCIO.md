@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6dc6e3a0b9` · branch `main` · 2026-12-05 10:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9021f0a7a8` · branch `main` · 2026-12-05 10:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3767,7 +3767,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2859 testes em 303 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2863 testes em 304 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4010,6 +4010,7 @@ _nenhum item encontrado_
 | `src/test/profilesServiceEconomyKind.test.ts` | 4 | profilesService — kind das RPCs de economia · addXp sem evento usa kind aceito pela RPC · addCoins sem evento usa kind aceito pela RPC · addXp com evento respeita o kind informado |
 | `src/test/progressoImportacao.test.tsx` | 4 | progresso da importacao de campanhas (etapa 69) · informa a contagem crescente e termina no total de linhas · para assim que o usuario cancela · mantem deduplicacao e numeracao das linhas em lotes |
 | `src/test/reducedMotion.test.ts` | 4 | preferência de menos movimento · o app inteiro está sob MotionConfig que respeita sistema e toggle do app · o CSS continua cobrindo animação declarativa · a barra inferior mobile é montada num lugar só |
+| `src/test/skipLinksAlvos.test.tsx` | 4 | skip links · o link de conteudo leva o foco para o <main id=main-content> · nao anuncia busca quando nenhuma tela tem campo de busca persistente · aceita o alvo de navegacao do celular |
 | `src/test/statusBadgeUnico.test.tsx` | 4 | etapa 102: StatusBadge único com ícone e tokens · o Badge ganhou as cinco variantes de estado · renderiza o ícone ao lado do rótulo, sempre com texto · nenhum componente usa cor fixa verde/vermelha/amarela para estado |
 | `src/test/surveyNotificationPreferences.test.tsx` | 4 | SurveyNotificationPreferences · mostra in-app e push dos dois lembretes, ligados por padrao · hidrata o que ja esta salvo sem alterar o outro lembrete · desligar um canal grava so aquele tipo e preserva os demais modulos |
 | `src/test/templateMetaDesfazer.test.tsx` | 4 | exclusao de template com desfazer (etapa 71) · o card some na hora, avisa com Desfazer e nao chama o banco · Desfazer devolve o card sem tocar no banco · a lixeira tem nome acessivel e fica separada dos outros botoes |
@@ -4070,8 +4071,7 @@ _nenhum item encontrado_
 | `src/tests/unit/rotas.test.ts` | 3 | rotas usadas em navegacao por string · cada passo do onboarding aponta para uma rota registrada no App · os atalhos da busca global apontam para rotas registradas no App |
 | `src/test/mensagensPtBr.test.ts` | 2 | mensagens de erro que chegam ao usuário · services e hooks não lançam Error com texto em inglês |
 | `src/test/notificacaoVoltarOrigem.test.tsx` | 2 | notificacao abre o destino com a origem registrada · navega para a loja guardando backTo da tela do sino |
-| `src/test/resgateDizSaldoEProximoPasso.test.tsx` | 2 | aviso de resgate · tem nome do item, saldo novo e atalho para os resgates |
-| … +3 linhas — lista completa em `context.json` | | |
+| … +4 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

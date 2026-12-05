@@ -1035,7 +1035,7 @@
    "modulo": "components/accessibility",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 593,
+   "linhas": 607,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4314,7 +4314,7 @@
    "modulo": "components/mobile",
    "arquivos": 16,
    "testes": 0,
-   "linhas": 1961,
+   "linhas": 1963,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12007,7 +12007,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25849,
+   "linhas": 25851,
    "itens_menu": [
     "Dashboard"
    ],
@@ -14831,7 +14831,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 276,
+   "testes": 277,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
