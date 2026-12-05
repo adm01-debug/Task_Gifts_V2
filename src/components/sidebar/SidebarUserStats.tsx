@@ -99,7 +99,7 @@ export const SidebarUserStats = memo(function SidebarUserStats({
                boxShadow: ["0 0 0px var(--primary)", "0 0 20px var(--primary)", "0 0 0px var(--primary)"]
              } : {}}
            >
-             <span className="text-[12px] font-black text-primary-foreground italic">{level}</span>
+             <span className="text-xs font-black text-primary-foreground italic">{level}</span>
            </motion.div>
            <div className="absolute inset-0 bg-primary/20 blur-2xl opacity-0 group-hover:opacity-40 transition-opacity rounded-full" />
          </div>
