@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 18797,
+   "linhas": 18798,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -964,6 +964,7 @@
     "role_assigned",
     "short",
     "status",
+    "tooltip",
     "user"
    ],
    "diretos": {
@@ -2046,6 +2047,7 @@
     "role_assigned",
     "short",
     "status",
+    "tooltip",
     "user"
    ],
    "diretos": {
@@ -3170,7 +3172,7 @@
    "modulo": "components/dashboard",
    "arquivos": 7,
    "testes": 0,
-   "linhas": 927,
+   "linhas": 938,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5236,6 +5238,7 @@
     "role_assigned",
     "short",
     "status",
+    "tooltip",
     "user"
    ],
    "diretos": {
@@ -6292,6 +6295,7 @@
     "role_assigned",
     "short",
     "status",
+    "tooltip",
     "user"
    ],
    "diretos": {
@@ -7544,7 +7548,7 @@
    "modulo": "components/sidebar",
    "arquivos": 7,
    "testes": 0,
-   "linhas": 706,
+   "linhas": 716,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8461,6 +8465,7 @@
     "role_assigned",
     "short",
     "status",
+    "tooltip",
     "user"
    ],
    "diretos": {
@@ -11925,6 +11930,7 @@
     "role_assigned",
     "short",
     "status",
+    "tooltip",
     "user"
    ],
    "diretos": {
@@ -12010,7 +12016,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25851,
+   "linhas": 25854,
    "itens_menu": [
     "Dashboard"
    ],
@@ -12981,6 +12987,7 @@
     "separator",
     "short",
     "status",
+    "tooltip",
     "user"
    ],
    "diretos": {
@@ -14808,6 +14815,7 @@
     "role_assigned",
     "short",
     "status",
+    "tooltip",
     "user"
    ],
    "diretos": {
@@ -14834,7 +14842,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 281,
+   "testes": 282,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

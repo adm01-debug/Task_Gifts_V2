@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f8cbaa8bda622b0aa9ed44ca1d8e33d262503cef",
+  "commit": "bf6af29e6ef3c81424917bf78a357ecf26b1df6d",
   "branch": "main",
-  "data_commit": "2026-12-05T07:47:54-03:00",
+  "data_commit": "2026-12-05T07:47:57-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "bf6af29",
+    "data": "2026-12-05",
+    "assunto": "fix: sidebar com grupos de disclosure, um unico landmark e botao de menu com estado (#435)"
+   },
    {
     "sha": "f8cbaa8",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "5adbd0b",
     "data": "2026-12-05",
     "assunto": "feat: texto de aviso legível e fim da opacidade em texto (etapas 101 e 103) (#409)"
-   },
-   {
-    "sha": "54b5715",
-    "data": "2026-12-04",
-    "assunto": "feat: etapas 95 a 98 do plano de UX (rotulos, foco, acoes rapidas e titulo mobile) (#408)"
    }
   ],
-  "arquivos_mudados_7d": 950,
+  "arquivos_mudados_7d": 951,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -278,6 +278,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/pages/Index.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/pages/WebhookSubscriptionDetail.tsx",
     "mudancas": 10
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "scripts/supabase_snapshot/snapshot.py",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/NotificationCenter.tsx",
     "mudancas": 9
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1846,
-  "arquivos_codigo": 1392,
-  "linhas_codigo": 258974,
+  "arquivos_total": 1847,
+  "arquivos_codigo": 1393,
+  "linhas_codigo": 259068,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 324,
+  "testes": 325,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 485,
-   "linhas": 84319
+   "linhas": 84341
   },
   "src/constants": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25851
+   "linhas": 25854
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 281,
-   "linhas": 35863
+   "arquivos": 282,
+   "linhas": 35932
   },
   "src/tests": {
    "arquivos": 21,

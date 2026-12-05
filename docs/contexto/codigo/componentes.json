@@ -1152,7 +1152,7 @@
     "AppSidebar"
    ],
    "export_default": null,
-   "linhas": 66,
+   "linhas": 67,
    "dominio": "components",
    "hooks_locais": [
     "useRBAC"
@@ -2470,7 +2470,7 @@
     "DashboardHeader"
    ],
    "export_default": null,
-   "linhas": 286,
+   "linhas": 297,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useAuth",
@@ -5774,7 +5774,7 @@
     "SidebarNavGroup"
    ],
    "export_default": null,
-   "linhas": 192,
+   "linhas": 202,
    "dominio": "components/sidebar",
    "hooks_locais": [],
    "tabelas": [],
@@ -8486,7 +8486,7 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 230,
+   "linhas": 233,
    "dominio": "pages",
    "hooks_locais": [
     "useAchievements",

@@ -1543,6 +1543,7 @@
     "role_assigned",
     "short",
     "status",
+    "tooltip",
     "user"
    ],
    "arquivos_puxados": 842

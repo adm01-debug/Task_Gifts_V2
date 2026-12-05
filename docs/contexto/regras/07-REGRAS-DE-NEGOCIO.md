@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f8cbaa8bda` · branch `main` · 2026-12-05 10:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bf6af29e6e` · branch `main` · 2026-12-05 10:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3767,7 +3767,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2881 testes em 308 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2885 testes em 309 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4013,6 +4013,7 @@ _nenhum item encontrado_
 | `src/test/profilesServiceEconomyKind.test.ts` | 4 | profilesService — kind das RPCs de economia · addXp sem evento usa kind aceito pela RPC · addCoins sem evento usa kind aceito pela RPC · addXp com evento respeita o kind informado |
 | `src/test/progressoImportacao.test.tsx` | 4 | progresso da importacao de campanhas (etapa 69) · informa a contagem crescente e termina no total de linhas · para assim que o usuario cancela · mantem deduplicacao e numeracao das linhas em lotes |
 | `src/test/reducedMotion.test.ts` | 4 | preferência de menos movimento · o app inteiro está sob MotionConfig que respeita sistema e toggle do app · o CSS continua cobrindo animação declarativa · a barra inferior mobile é montada num lugar só |
+| `src/test/sidebarDisclosure.test.tsx` | 4 | sidebar: grupos como disclosure · cabecalho expoe aria-expanded e aria-controls apontando para os itens · grupo com a rota atual fica aberto e anuncia aria-disabled · na sidebar recolhida o rotulo do icone aparece no foco do teclado |
 | `src/test/skipLinksAlvos.test.tsx` | 4 | skip links · o link de conteudo leva o foco para o <main id=main-content> · nao anuncia busca quando nenhuma tela tem campo de busca persistente · aceita o alvo de navegacao do celular |
 | `src/test/statusBadgeUnico.test.tsx` | 4 | etapa 102: StatusBadge único com ícone e tokens · o Badge ganhou as cinco variantes de estado · renderiza o ícone ao lado do rótulo, sempre com texto · nenhum componente usa cor fixa verde/vermelha/amarela para estado |
 | `src/test/surveyNotificationPreferences.test.tsx` | 4 | SurveyNotificationPreferences · mostra in-app e push dos dois lembretes, ligados por padrao · hidrata o que ja esta salvo sem alterar o outro lembrete · desligar um canal grava so aquele tipo e preserva os demais modulos |
@@ -4070,8 +4071,7 @@ _nenhum item encontrado_
 | `src/test/voltarMobileRespeitaDestino.test.tsx` | 3 | Voltar no cabecalho do celular · usa o destino declarado pela pagina (seta do cabecalho no celular) · nao mostra a seta numa aba principal (seta do cabecalho no celular) |
 | `src/test/webhookCriacaoReplace.test.tsx` | 3 | criacao de webhook · depois de criar vai para a assinatura com replace · sem identificador nao navega para url invalida |
 | `src/tests/unit/checkins.test.ts` | 3 | checkinsService · toggleActionItem · should flip completed status of the correct action item |
-| `src/tests/unit/logger.test.ts` | 3 | LoggingService · should store logs and keep them under max limit · should format message with context correctly |
-| … +8 linhas — lista completa em `context.json` | | |
+| … +9 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

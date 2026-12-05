@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1360)",
+   "TypeScript (1361)",
    "SQL (341)",
    "Markdown (62)",
    "JavaScript (28)",
@@ -872,10 +872,6 @@
     "ocorrencias": 2
    },
    {
-    "papel": "navigation",
-    "ocorrencias": 2
-   },
-   {
     "papel": "progressbar",
     "ocorrencias": 2
    },
@@ -885,6 +881,10 @@
    },
    {
     "papel": "radiogroup",
+    "ocorrencias": 2
+   },
+   {
+    "papel": "tooltip",
     "ocorrencias": 2
    },
    {
@@ -933,6 +933,10 @@
    },
    {
     "papel": "menuitem",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "navigation",
     "ocorrencias": 1
    },
    {
