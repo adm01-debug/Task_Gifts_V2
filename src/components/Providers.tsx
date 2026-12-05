@@ -1,5 +1,6 @@
-import { ReactNode } from "react";
+import { ReactNode, useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { escutarMudancas, publicarMudanca } from "@/lib/syncEntreAbas";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/hooks/useAuth";
 import { AchievementNotificationProvider } from "@/contexts/AchievementNotificationContext";
@@ -39,6 +40,36 @@ interface ProvidersProps {
   children: ReactNode;
 }
 
+// Etapa 167: um unico ponto publica/escuta. O QueryCache global ve toda
+// invalidacao de queryKey (inclusive as ~10 que mexem em ["profiles"]) sem
+// precisar tocar em cada hook.
+queryClient.getQueryCache().subscribe((evento) => {
+  if (evento.type !== "updated") return;
+  const acao = evento.action?.type;
+  if (acao !== "invalidate" && acao !== "success") return;
+  const chave = evento.query.queryKey;
+  if (!Array.isArray(chave) || chave.length === 0) return;
+  // Realtime ja cobre notificacoes e kudos; nao duplicar (2 refetches por aba).
+  if (chave[0] === "notifications" || chave[0] === "kudos") return;
+  // O listener de `storage` so roda em OUTRA aba, entao publicar aqui nao vira eco.
+  publicarMudanca([chave.filter((parte) => typeof parte === "string")]);
+});
+
+/** Recebe dos outras abas o que mudou e refaz o fetch das mesmas chaves. */
+function SincronizacaoEntreAbas() {
+  useEffect(
+    () =>
+      escutarMudancas((chaves) => {
+        chaves.forEach((chave) => {
+          if (chave[0] === "notifications" || chave[0] === "kudos") return;
+          queryClient.invalidateQueries({ queryKey: chave });
+        });
+      }),
+    [],
+  );
+  return null;
+}
+
 function I18nBridge({ children }: { children: ReactNode }) {
   const value = useI18n();
   return <I18nProvider value={value}>{children}</I18nProvider>;
@@ -54,6 +85,7 @@ export function Providers({ children }: ProvidersProps) {
       */}
       <MotionProvider>
       <QueryClientProvider client={queryClient}>
+        <SincronizacaoEntreAbas />
         <ThemeProvider>
           <GlobalMessageProvider>
             <AccessibilityProvider>

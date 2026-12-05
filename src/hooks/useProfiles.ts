@@ -31,6 +31,10 @@ export function useProfile(id: string) {
     queryKey: profileKeys.detail(id),
     queryFn: () => profilesService.getById(id),
     enabled: !!id,
+    // Etapa 167: o saldo pode mudar fora desta aba (admin creditando, kudos em
+    // outra aba). Sem o refetch no foco, a tela ficava com o numero antigo.
+    staleTime: 30_000,
+    refetchOnWindowFocus: true,
   });
 }
 
@@ -41,6 +45,8 @@ export function useCurrentProfile() {
     queryKey: profileKeys.current(),
      queryFn: () => profilesService.getById(user?.id || ""),
     enabled: !!user?.id,
+    staleTime: 30_000,
+    refetchOnWindowFocus: true,
   });
 }
 
