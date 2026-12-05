@@ -429,8 +429,8 @@ export default function Shop() {
                   <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/50 border border-border">
                     <span className="text-xs font-black text-muted-foreground uppercase tracking-widest">Saldo atual</span>
                     <div className="flex items-center gap-2">
-                      <Coins className="w-4 h-4 text-amber-500" />
-                      <span className="text-xl font-black italic tracking-tighter text-white">{formatNumber(recibo.saldo)}</span>
+                      <Coins className="w-4 h-4 text-warning" />
+                      <span className="text-xl font-black italic tracking-tighter text-foreground">{formatNumber(recibo.saldo)}</span>
                     </div>
                   </div>
                   {recibo.aprovacao && (
