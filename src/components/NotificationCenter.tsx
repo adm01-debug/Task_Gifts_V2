@@ -1,4 +1,4 @@
-import { useState, useCallback, memo } from "react";
+import React, { createContext, useContext, useState, useCallback, memo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
@@ -43,6 +43,7 @@ import {
   useExclusaoAdiadaDeNotificacoes,
 } from "@/hooks/useNotifications";
 import { cn } from "@/lib/utils";
+import { textoDoSino } from "@/lib/notificacoesTexto";
 import { resolveNotificationUrl } from "@/lib/notificationUrl";
 import { showUndoToast } from "@/components/UndoToast";
 import { formatDistanceToNow } from "date-fns";
@@ -185,7 +186,49 @@ const NotificationItem = memo(({ notification, onMarkRead, onDelete, onNavigate 
 
 NotificationItem.displayName = "NotificationItem";
 
-export const NotificationCenter = () => {
+/**
+ * Contagem de nao lidas compartilhada (etapa 147): o gatilho fica dentro do
+ * cabecalho mobile e precisa do numero e do texto acessivel sem uma segunda
+ * assinatura realtime. Quem usa a contagem envolvido num <ContagemDeNaoLidas>.
+ */
+const ContagemDeNaoLidasCtx = createContext(0);
+
+export function ContagemDeNaoLidas({ children }: { children: React.ReactNode }) {
+  const { unreadCount } = useNotifications();
+  return <ContagemDeNaoLidasCtx.Provider value={unreadCount}>{children}</ContagemDeNaoLidasCtx.Provider>;
+}
+
+/**
+ * Bolinha do sino mobile: aparece so com nao lidas (antes era um ponto fixo) e
+ * some quando a lista esta vazia.
+ */
+export function BolinhaDeNaoLidas({ className }: { className?: string }) {
+  const naoLidas = useContext(ContagemDeNaoLidasCtx);
+  if (naoLidas <= 0) return null;
+  return (
+    <span
+      className={cn(
+        "absolute -top-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-destructive text-caption font-bold text-destructive-foreground",
+        className,
+      )}
+      data-testid="sino-contagem"
+      aria-hidden="true"
+    >
+      {naoLidas > 9 ? "9+" : naoLidas}
+    </span>
+  );
+}
+
+interface NotificationCenterProps {
+  /**
+   * Gatilho proprio (etapa 147): o cabecalho do celular usa o sino da barra,
+   * com as mesmas classes e o mesmo texto acessivel do desktop. O conteudo
+   * aberto continua sendo o mesmo popover.
+   */
+  trigger?: React.ReactNode;
+}
+
+export const NotificationCenter = ({ trigger }: NotificationCenterProps = {}) => {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
@@ -250,35 +293,47 @@ export const NotificationCenter = () => {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="relative"
-          aria-label={`Notificações${unreadCount > 0 ? ` (${unreadCount} não lidas)` : ''}`}
-        >
-          <Bell className="w-5 h-5" />
-          <AnimatePresence>
-            {unreadCount > 0 && (
-              <motion.span
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                exit={{ scale: 0 }}
-                className="absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full bg-destructive text-destructive-foreground text-caption font-bold flex items-center justify-center"
-              >
-                {unreadCount > 9 ? "9+" : unreadCount}
-              </motion.span>
+        {trigger ? (
+          // O texto acessivel vai no proprio element0 do gatilho: o Radix junta
+          // as props (aria-haspopup, data-state) num clone direto.
+          React.cloneElement(trigger as React.ReactElement<{ "aria-label"?: string }>, {
+            "aria-label": textoDoSino(unreadCount),
+          })
+        ) : (
+          <Button
+            variant="ghost"
+            size="icon"
+            className="relative"
+            aria-label={textoDoSino(unreadCount)}
+          >
+            <Bell className="w-5 h-5" />
+            <AnimatePresence>
+              {unreadCount > 0 && (
+                <motion.span
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  exit={{ scale: 0 }}
+                  className="absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full bg-destructive text-destructive-foreground text-caption font-bold flex items-center justify-center"
+                >
+                  {unreadCount > 9 ? "9+" : unreadCount}
+                </motion.span>
+              )}
+            </AnimatePresence>
+            {realtimeEnabled && (
+              <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-success animate-pulse" />
             )}
-          </AnimatePresence>
-          {realtimeEnabled && (
-            <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-success animate-pulse" />
-          )}
-        </Button>
+          </Button>
+        )}
       </PopoverTrigger>
       
        <PopoverContent 
          className="w-96 p-0 bg-card/60 backdrop-blur-2xl border-white/10 shadow-2xl rounded-3xl overflow-hidden" data-clip="anel" 
          align="end"
          sideOffset={12}
+         collisionPadding={12}
+         // Celular: o painel nunca passa da largura da tela (320px incluso).
+         style={{ maxWidth: "calc(100vw - 24px)" }}
+         aria-label="Notificações"
        >
         {/* Header */}
         <div className="p-3 border-b border-border flex items-center justify-between">
