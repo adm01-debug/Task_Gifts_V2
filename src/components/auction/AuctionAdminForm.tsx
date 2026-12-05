@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Gavel } from "lucide-react";
 import { toast } from "sonner";
 
@@ -76,8 +76,24 @@ export function AuctionAdminForm() {
   const issues = useMemo(() => validateAuctionDraft(draft, Date.now()), [draft]);
   const blocked = hasBlockingIssues(issues);
 
+  // Etapa 123: falha de envio fica na tela, aponta o campo culpado e oferece nova tentativa.
+  const [falha, setFalha] = useState<string | null>(null);
+  const falhaRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (falha) falhaRef.current?.focus();
+  }, [falha]);
+
+  const campoDaFalha = (mensagem: string): string | null => {
+    if (/lance|incremento/i.test(mensagem)) return "auction-starting-bid";
+    if (/t[eé]rmino|fim|data/i.test(mensagem)) return "auction-ends-at";
+    if (/t[ií]tulo/i.test(mensagem)) return "auction-title";
+    return null;
+  };
+
   const handleSubmit = async () => {
     if (blocked) return;
+    setFalha(null);
     try {
       await createAuction.mutateAsync({
         title: draft.title,
@@ -93,7 +109,16 @@ export function AuctionAdminForm() {
       setDescription("");
       setRewardId(NO_REWARD);
     } catch (err: unknown) {
-      toast.error(err instanceof Error ? err.message : "Não foi possível criar o leilão.");
+      const mensagem = err instanceof Error ? err.message : "Não foi possível criar o leilão.";
+      setFalha(mensagem);
+      const campo = campoDaFalha(mensagem);
+      if (campo) window.setTimeout(() => document.getElementById(campo)?.focus(), 0);
+      toast.error("Não criamos o leilão.", {
+        description: "O rascunho abaixo foi mantido. Corrija e tente de novo.",
+        duration: Infinity,
+        closeButton: true,
+        action: { label: "Tentar de novo", onClick: () => { void handleSubmit(); } },
+      });
     }
   };
 
@@ -214,6 +239,29 @@ export function AuctionAdminForm() {
               </ul>
             </AlertDescription>
           </Alert>
+        )}
+
+        {falha && (
+          <div
+            ref={falhaRef}
+            role="alert"
+            tabIndex={-1}
+            className="rounded-lg border border-destructive/50 bg-destructive/5 p-3 text-sm"
+          >
+            <p className="font-medium text-destructive">Não criamos o leilão.</p>
+            <p className="text-muted-foreground">{falha}</p>
+            <p className="text-muted-foreground">Os dados preenchidos foram mantidos.</p>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              className="mt-2 min-h-[44px]"
+              onClick={handleSubmit}
+              disabled={blocked || createAuction.isPending}
+            >
+              Tentar de novo
+            </Button>
+          </div>
         )}
 
         <Button

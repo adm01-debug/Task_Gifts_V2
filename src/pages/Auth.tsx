@@ -149,6 +149,12 @@ const Auth = () => {
       });
     }
     setErrors(newErrors);
+    const primeiro = (["email", "password", "displayName"] as const).find((campo) => newErrors[campo]);
+    if (primeiro) {
+      // Etapa 123: quem envia vê o foco pousar no campo que precisa de correção.
+      const alvo = primeiro === "email" ? "auth-email-input" : primeiro === "password" ? "auth-senha" : "auth-nome";
+      window.setTimeout(() => document.getElementById(alvo)?.focus(), 0);
+    }
     return Object.keys(newErrors).length === 0;
   };
 
@@ -172,12 +178,16 @@ const Auth = () => {
         if (error) {
           const lr = await logFailedAttempt(error.message);
           if (error.message.includes("Invalid login credentials")) {
-            if (lr?.is_locked) toast.error(`Conta bloqueada por ${Math.ceil(lr.remaining_seconds / 60)} min.`);
-            else if (lr && lr.failed_attempts >= 3) {
-              const restantes = tentativasRestantes(lr);
-              toast.error(restantes === null ? "Credenciais incorretas" : `Credenciais incorretas. ${restantes} tentativa(s).`);
-            }
-            else toast.error("Email ou senha incorretos");
+            const aviso = lr?.is_locked
+              ? `Conta bloqueada por ${Math.ceil(lr.remaining_seconds / 60)} min.`
+              : lr && lr.failed_attempts >= 3
+                ? (tentativasRestantes(lr) === null
+                    ? "Credenciais incorretas."
+                    : `Credenciais incorretas. ${tentativasRestantes(lr)} tentativa(s) restante(s).`)
+                : "Email ou senha incorretos.";
+            setErrors({ password: aviso });
+            window.setTimeout(() => document.getElementById("auth-senha")?.focus(), 0);
+            toast.error("Não foi possível entrar.", { description: aviso, duration: Infinity, closeButton: true });
           } else toast.error(getErrorMessage(error));
           limparPendencia();
         } else if (data.user) {
