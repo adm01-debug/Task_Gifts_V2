@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b626df5df3136e72cddbf2956f5b82ceb460f359",
+  "commit": "84e2b412bc9568c9bd063b2d779c79563f58a8cc",
   "branch": "main",
-  "data_commit": "2026-12-04T21:27:19-03:00",
+  "data_commit": "2026-12-04T22:26:44-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "84e2b41",
+    "data": "2026-12-04",
+    "assunto": "feat: estado de erro unico (etapa 88) (#404)"
+   },
    {
     "sha": "b626df5",
     "data": "2026-12-04",
@@ -126,26 +131,21 @@
     "sha": "0c5b0a5",
     "data": "2026-12-04",
     "assunto": "feat: botao com aria-busy, largura estavel e sem clique duplo (etapa 64) (#380)"
-   },
-   {
-    "sha": "e3d8221",
-    "data": "2026-12-04",
-    "assunto": "feat(carga): pre-carregar chunks por intencao e em ociosidade (etapa 62) (#377)"
    }
   ],
-  "arquivos_mudados_7d": 854,
+  "arquivos_mudados_7d": 859,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 154
+    "mudancas": 155
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 119
+    "mudancas": 120
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 85
+    "mudancas": 72
    },
    {
     "pasta": "src/components/navigation",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "pasta": "scripts/db-audit/consultas.sql",
@@ -176,11 +176,11 @@
     "mudancas": 30
    },
    {
-    "pasta": "src/components/prediction",
-    "mudancas": 27
+    "pasta": "src/components/rbac",
+    "mudancas": 28
    },
    {
-    "pasta": "src/components/rbac",
+    "pasta": "src/components/prediction",
     "mudancas": 27
    },
    {
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "src/pages/Profile.tsx",
@@ -266,6 +266,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/components/rbac/ProtectedRoute.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 9
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 8
-   },
-   {
-    "arquivo": "scripts/db-audit/check-migration-drift.mjs",
-    "mudancas": 8
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1809,
-  "arquivos_codigo": 1355,
-  "linhas_codigo": 254948,
+  "arquivos_total": 1811,
+  "arquivos_codigo": 1357,
+  "linhas_codigo": 254997,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 74,
-  "componentes": 546,
+  "componentes": 547,
   "hooks": 163,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 291,
+  "testes": 292,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -395,8 +395,8 @@
    "linhas": 396
   },
   "src/components": {
-   "arquivos": 484,
-   "linhas": 83203
+   "arquivos": 485,
+   "linhas": 83185
   },
   "src/constants": {
    "arquivos": 1,
@@ -420,7 +420,7 @@
   },
   "src/lib": {
    "arquivos": 122,
-   "linhas": 23592
+   "linhas": 23609
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25753
+   "linhas": 25706
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7221
   },
   "src/test": {
-   "arquivos": 248,
-   "linhas": 33514
+   "arquivos": 249,
+   "linhas": 33611
   },
   "src/tests": {
    "arquivos": 21,

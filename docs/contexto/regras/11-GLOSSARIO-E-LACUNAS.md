@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b626df5df3` · branch `main` · 2026-12-05 00:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `84e2b412bc` · branch `main` · 2026-12-05 01:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -276,6 +276,7 @@
 | `DifficultyFilter` (TS) | all \| easy \| medium \| hard \| expert |  | `src/components/search/SearchFilters.tsx` |
 | `ActivityType` (TS) | all \| xp_gained \| level_up \| quest_completed \| kudos_given \| kudos_received \| achievement_unlocked \| streak_updated |  | `src/components/social/FeedFilters.tsx` |
 | `PeriodType` (TS) | today \| week \| month \| all \| custom |  | `src/components/social/FeedFilters.tsx` |
+| `ErrorStateVariant` (TS) | error \| not-found \| forbidden \| offline \| crash |  | `src/components/ui/error-state.tsx` |
 | `ToastTone` (TS) | success \| error \| warning \| info |  | `src/components/ui/sonner.tsx` |
 | `HapticStyle` (TS) | light \| medium \| heavy \| success \| warning \| error \| selection \| none |  | `src/hooks/useHaptics.ts` |
 | `AppRole` (TS) | admin \| manager \| employee |  | `src/hooks/useRBAC.ts` |
@@ -306,8 +307,7 @@
 | `ReconciliationIssue` (TS) | ambiguous \| not_found \| duplicate \| invalid_data |  | `src/lib/campaignImport.ts` |
 | `TeamHealthSeverity` (TS) | critical \| warning \| info |  | `src/lib/campaignTeamHealth.ts` |
 | `TeamHealthCode` (TS) | team_without_members \| team_without_target \| team_zero_progress \| duplicate_team_name \| member_in_multiple_teams \| unassigned_participants \| team_already_awarded |  | `src/lib/campaignTeamHealth.ts` |
-| `PeriodPreset` (TS) | all \| 30d \| 90d \| 180d \| 365d \| year |  | `src/lib/campaignTeamMetrics.ts` |
-| … +117 linhas — lista completa em `context.json` | | | |
+| … +118 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -329,7 +329,6 @@ _nenhum item encontrado_
 | status | valor `expiring_soon` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/services/certificationsService.ts` |
 | status | valor `online` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/stories/data-display/StatsAndTables.stories.tsx` |
 | status | valor `away` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/stories/data-display/StatsAndTables.stories.tsx` |
-| status | valor `offline` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/stories/data-display/StatsAndTables.stories.tsx` |
 | status | valor `Online` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/stories/user/AvatarAndProfile.stories.tsx` |
 | status | valor `Ausente` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/stories/user/AvatarAndProfile.stories.tsx` |
 | status | valor `Ocupado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/stories/user/AvatarAndProfile.stories.tsx` |

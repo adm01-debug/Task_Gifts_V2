@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b626df5df3136e72cddbf2956f5b82ceb460f359",
+  "sha": "84e2b412bc9568c9bd063b2d779c79563f58a8cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 00:28 UTC",
-  "files_total": 1820,
-  "code_files": 1702,
-  "code_lines": 302142
+  "generated_at": "2026-12-05 01:28 UTC",
+  "files_total": 1822,
+  "code_files": 1704,
+  "code_lines": 302191
  },
  "version": "1.3.2",
- "facts_hash": "6ccbd5cb1b3b6b4c",
+ "facts_hash": "b2a493650564b7f7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 670,
+   ".tsx": 672,
    ".ts": 655,
    ".sql": 341,
    ".mjs": 27,
@@ -48701,7 +48701,7 @@
      "add_coins",
      "add_xp"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -48835,7 +48835,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 198
+    "deps_count": 199
    },
    {
     "path": "",
@@ -48850,7 +48850,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 73
+    "deps_count": 74
    },
    {
     "path": "",
@@ -48868,7 +48868,7 @@
     "rpc_transitive": [
      "increment_announcement_views"
     ],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -48927,7 +48927,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -49051,7 +49051,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 71
+    "deps_count": 72
    },
    {
     "path": "",
@@ -49070,7 +49070,7 @@
      "get_or_create_bingo_card",
      "sync_bingo_card"
     ],
-    "deps_count": 67
+    "deps_count": 68
    },
    {
     "path": "",
@@ -49102,7 +49102,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 73
+    "deps_count": 74
    },
    {
     "path": "",
@@ -49129,7 +49129,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 80
+    "deps_count": 81
    },
    {
     "path": "",
@@ -49154,7 +49154,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 97
+    "deps_count": 98
    },
    {
     "path": "",
@@ -49392,7 +49392,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 90
+    "deps_count": 91
    },
    {
     "path": "",
@@ -49422,7 +49422,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -49502,7 +49502,7 @@
      "get_wager_leaderboard",
      "submit_daily_wager"
     ],
-    "deps_count": 70
+    "deps_count": 71
    },
    {
     "path": "",
@@ -49533,7 +49533,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -49559,7 +49559,7 @@
      "settle_department_war",
      "sync_department_war_headcount"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -49575,7 +49575,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 80
+    "deps_count": 81
    },
    {
     "path": "",
@@ -49625,7 +49625,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 67
+    "deps_count": 68
    },
    {
     "path": "",
@@ -49664,7 +49664,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 84
+    "deps_count": 85
    },
    {
     "path": "",
@@ -49692,7 +49692,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "",
@@ -49758,7 +49758,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 230
+    "deps_count": 231
    },
    {
     "path": "",
@@ -49775,7 +49775,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "",
@@ -49840,7 +49840,7 @@
      "finish_lightning_round",
      "start_lightning_round"
     ],
-    "deps_count": 67
+    "deps_count": 68
    },
    {
     "path": "",
@@ -49867,7 +49867,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 89
+    "deps_count": 90
    },
    {
     "path": "",
@@ -49894,7 +49894,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 86
+    "deps_count": 87
    },
    {
     "path": "",
@@ -49961,7 +49961,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 138
+    "deps_count": 139
    },
    {
     "path": "",
@@ -49983,7 +49983,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "",
@@ -50005,7 +50005,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 71
+    "deps_count": 72
    },
    {
     "path": "",
@@ -50036,7 +50036,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 84
+    "deps_count": 85
    },
    {
     "path": "",
@@ -50222,7 +50222,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 117
+    "deps_count": 118
    },
    {
     "path": "",
@@ -50335,7 +50335,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 157
+    "deps_count": 158
    },
    {
     "path": "",
@@ -50387,7 +50387,7 @@
      "quiz_fifty_fifty",
      "verify_certificate"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -50434,7 +50434,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "",
@@ -50639,7 +50639,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 69
+    "deps_count": 70
    },
    {
     "path": "",
@@ -50663,7 +50663,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 80
+    "deps_count": 81
    },
    {
     "path": "",
@@ -50695,7 +50695,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 86
+    "deps_count": 87
    },
    {
     "path": "",
@@ -50746,7 +50746,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -50761,7 +50761,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 74
+    "deps_count": 75
    },
    {
     "path": "",
@@ -50782,7 +50782,7 @@
      "report_tournament_match",
      "start_tournament"
     ],
-    "deps_count": 69
+    "deps_count": 70
    },
    {
     "path": "",
@@ -50825,7 +50825,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -50852,7 +50852,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -50893,7 +50893,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 14
+    "deps_count": 15
    },
    {
     "path": "/admin/webhooks/new",
@@ -52926,7 +52926,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 490,
+  "components_count": 491,
   "hooks": [
    {
     "name": "useContacts",
@@ -55746,8 +55746,8 @@
   },
   {
    "module": "src/components",
-   "files": 484,
-   "lines": 83203,
+   "files": 485,
+   "lines": 83185,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56192,7 +56192,7 @@
   {
    "module": "src/lib",
    "files": 122,
-   "lines": 23592,
+   "lines": 23609,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56349,7 +56349,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25753,
+   "lines": 25706,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56914,8 +56914,8 @@
   },
   {
    "module": "src/test",
-   "files": 248,
-   "lines": 33514,
+   "files": 249,
+   "lines": 33611,
    "tables": [
     "kudos",
     "profiles"
@@ -57035,9 +57035,9 @@
     "src/test/emptyStateUnico.test.tsx",
     "src/test/engagementDiagnostics.simulation.test.ts",
     "src/test/engagementInsights.simulation.test.ts",
+    "src/test/errorState.test.tsx",
     "src/test/escalaTipografica.test.ts",
-    "src/test/eventoSazonalRedirect.test.tsx",
-    "src/test/exportReports.test.ts"
+    "src/test/eventoSazonalRedirect.test.tsx"
    ]
   },
   {
@@ -63241,6 +63241,11 @@
     "values": "today | week | month | all | custom"
    },
    {
+    "file": "src/components/ui/error-state.tsx",
+    "name": "ErrorStateVariant",
+    "values": "error | not-found | forbidden | offline | crash"
+   },
+   {
     "file": "src/components/ui/sonner.tsx",
     "name": "ToastTone",
     "values": "success | error | warning | info"
@@ -64192,11 +64197,7 @@
    },
    {
     "file": "src/components/OfflineIndicator.tsx",
-    "msg": "Ainda sem conexão. tentar novamente."
-   },
-   {
-    "file": "src/components/OfflineIndicator.tsx",
-    "msg": "Você está offline. Alguns recursos podem estar limitados."
+    "msg": "A conexão ainda está fora do ar"
    },
    {
     "file": "src/components/PeerRecognition.tsx",
@@ -64253,10 +64254,6 @@
    {
     "file": "src/components/admin/DemographicAttributesManager.tsx",
     "msg": "Não foi possível reordenar"
-   },
-   {
-    "file": "src/components/admin/DemographicValuesPanel.tsx",
-    "msg": "\n        className="
    },
    {
     "file": "src/components/admin/DepartmentsManager.tsx",
@@ -67269,6 +67266,10 @@
    {
     "file": "src/lib/rotaSemelhante.ts",
     "text": "* Ate `limite` rotas parecidas, da mais para a menos parecida. O 404 mostra"
+   },
+   {
+    "file": "src/lib/rotaSemelhante.ts",
+    "text": "* Caminho para onde um endereco antigo deve ir, se houver. */"
    },
    {
     "file": "src/lib/routes.ts",
@@ -80266,12 +80267,6 @@
     "kind": "escreve"
    },
    {
-    "file": "src/components/ErrorBoundary.tsx",
-    "field": "type",
-    "value": "spring",
-    "kind": "escreve"
-   },
-   {
     "file": "src/components/GlobalMessageProvider.tsx",
     "field": "type",
     "value": "error",
@@ -84368,12 +84363,6 @@
     "field": "status",
     "value": "accepted",
     "kind": "compara"
-   },
-   {
-    "file": "src/pages/NotFound.tsx",
-    "field": "type",
-    "value": "spring",
-    "kind": "escreve"
    },
    {
     "file": "src/pages/Pdi.tsx",
@@ -93076,6 +93065,42 @@
    {
     "file": "src/test/engagementInsights.simulation.test.ts",
     "name": "summarizeInsights tolera entrada inválida"
+   },
+   {
+    "file": "src/test/errorState.test.tsx",
+    "name": "estado de erro unico"
+   },
+   {
+    "file": "src/test/errorState.test.tsx",
+    "name": "mostra titulo, causa e as duas saidas"
+   },
+   {
+    "file": "src/test/errorState.test.tsx",
+    "name": "sem acesso nunca se disfarca de pagina inexistente"
+   },
+   {
+    "file": "src/test/errorState.test.tsx",
+    "name": "tela quebrada e anunciada como alerta, o resto como status"
+   },
+   {
+    "file": "src/test/errorState.test.tsx",
+    "name": "telas migradas para o estado unico"
+   },
+   {
+    "file": "src/test/errorState.test.tsx",
+    "name": "o 404 diz 404 para quem chegou por um link antigo"
+   },
+   {
+    "file": "src/test/errorState.test.tsx",
+    "name": "os limites de erro e as negativas usam ErrorState"
+   },
+   {
+    "file": "src/test/errorState.test.tsx",
+    "name": "endereco antigo com casa fixa nao vira 404"
+   },
+   {
+    "file": "src/test/errorState.test.tsx",
+    "name": "o aviso de offline aparece uma vez so"
    },
    {
     "file": "src/test/escalaTipografica.test.ts",
@@ -114676,7 +114701,6 @@
       "escreve:src/components/AchievementSystem.tsx",
       "escreve:src/components/ActivityHeatmap.tsx",
       "escreve:src/components/ENPSSurveyWidget.tsx",
-      "escreve:src/components/ErrorBoundary.tsx",
       "escreve:src/components/LeagueCard.tsx",
       "escreve:src/components/LiveLeaderboard.tsx",
       "escreve:src/components/MobilePullToRefresh.tsx",
@@ -114706,7 +114730,6 @@
       "escreve:src/components/ui/micro-interactions.tsx",
       "escreve:src/components/ui/weekly-goals-tracker.tsx",
       "escreve:src/pages/Attendance.tsx",
-      "escreve:src/pages/NotFound.tsx",
       "escreve:src/pages/SocialFeed.tsx",
       "escreve:src/stories/animations/FramerMotion.stories.tsx"
      ],
@@ -132300,13 +132323,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `offline` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "escreve:src/stories/data-display/StatsAndTables.stories.tsx"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `Online` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:src/stories/user/AvatarAndProfile.stories.tsx"
@@ -135542,19 +135558,12 @@
   },
   "src/components/ErrorBoundary.tsx": {
    "path": "src/components/ErrorBoundary.tsx",
-   "lines": 111,
+   "lines": 75,
    "exports": [
     "class ErrorBoundary"
    ],
    "env": [
     "NODE_ENV"
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "spring",
-     "kind": "escreve"
-    }
    ]
   },
   "src/components/ExecutiveReportPreferenceToggle.tsx": {
@@ -135608,7 +135617,7 @@
   },
   "src/components/GlobalErrorBoundary.tsx": {
    "path": "src/components/GlobalErrorBoundary.tsx",
-   "lines": 145,
+   "lines": 119,
    "exports": [
     "function GlobalErrorBoundary"
    ],
@@ -135828,7 +135837,7 @@
   },
   "src/components/IpAccessGuard.tsx": {
    "path": "src/components/IpAccessGuard.tsx",
-   "lines": 149,
+   "lines": 123,
    "exports": [
     "function IpAccessGuard"
    ],
@@ -136061,14 +136070,13 @@
   },
   "src/components/OfflineIndicator.tsx": {
    "path": "src/components/OfflineIndicator.tsx",
-   "lines": 120,
+   "lines": 98,
    "exports": [
     "function OfflineIndicator"
    ],
    "errors": [
     "\n          aria-live=",
-    "Ainda sem conexão. tentar novamente.",
-    "Você está offline. Alguns recursos podem estar limitados."
+    "A conexão ainda está fora do ar"
    ],
    "status_values": [
     {
@@ -136338,7 +136346,7 @@
   },
   "src/components/SectionErrorBoundary.tsx": {
    "path": "src/components/SectionErrorBoundary.tsx",
-   "lines": 93,
+   "lines": 86,
    "exports": [
     "class SectionErrorBoundary",
     "function withSectionErrorBoundary"
@@ -136891,12 +136899,9 @@
   },
   "src/components/admin/DemographicValuesPanel.tsx": {
    "path": "src/components/admin/DemographicValuesPanel.tsx",
-   "lines": 177,
+   "lines": 171,
    "exports": [
     "function DemographicValuesPanel"
-   ],
-   "errors": [
-    "\n        className="
    ]
   },
   "src/components/admin/DepartmentsManager.tsx": {
@@ -140012,7 +140017,7 @@
   },
   "src/components/mobile/NetworkStatusBar.tsx": {
    "path": "src/components/mobile/NetworkStatusBar.tsx",
-   "lines": 67,
+   "lines": 69,
    "exports": [
     "const NetworkStatusBar"
    ]
@@ -140861,12 +140866,9 @@
   },
   "src/components/rbac/ProtectedRoute.tsx": {
    "path": "src/components/rbac/ProtectedRoute.tsx",
-   "lines": 188,
+   "lines": 183,
    "exports": [
     "function ProtectedRoute"
-   ],
-   "navigates": [
-    "/"
    ],
    "guards": [
     "ProtectedRoute",
@@ -141408,7 +141410,7 @@
   },
   "src/components/shop/PurchaseHistory.tsx": {
    "path": "src/components/shop/PurchaseHistory.tsx",
-   "lines": 183,
+   "lines": 181,
    "exports": [
     "function PurchaseHistory"
    ],
@@ -142152,6 +142154,20 @@
    "exports": [
     "const EmptyState",
     "function EmptyStateCard"
+   ]
+  },
+  "src/components/ui/error-state.tsx": {
+   "path": "src/components/ui/error-state.tsx",
+   "lines": 110,
+   "exports": [
+    "type ErrorStateVariant",
+    "const ErrorState"
+   ],
+   "enums": [
+    {
+     "name": "ErrorStateVariant",
+     "values": "error | not-found | forbidden | offline | crash"
+    }
    ]
   },
   "src/components/ui/form.tsx": {
@@ -150576,14 +150592,17 @@
   },
   "src/lib/rotaSemelhante.ts": {
    "path": "src/lib/rotaSemelhante.ts",
-   "lines": 73,
+   "lines": 90,
    "exports": [
     "function rotaSemelhante",
+    "const ALIASES_ANTIGOS",
+    "function aliasAntigo",
     "function rotasSemelhantes"
    ],
    "rule_comments": [
     "* Curto demais e qualquer link \"parece\": /loja aceita no maximo 1 edicao. */",
-    "* Ate `limite` rotas parecidas, da mais para a menos parecida. O 404 mostra"
+    "* Ate `limite` rotas parecidas, da mais para a menos parecida. O 404 mostra",
+    "* Caminho para onde um endereco antigo deve ir, se houver. */"
    ]
   },
   "src/lib/routeChunks.ts": {
@@ -153054,7 +153073,7 @@
   },
   "src/pages/NotFound.tsx": {
    "path": "src/pages/NotFound.tsx",
-   "lines": 144,
+   "lines": 95,
    "exports": [
     "default NotFound"
    ],
@@ -153063,13 +153082,6 @@
    ],
    "navigates": [
     "/?busca="
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "spring",
-     "kind": "escreve"
-    }
    ]
   },
   "src/pages/Nr1Risks.tsx": {
@@ -153756,7 +153768,7 @@
   },
   "src/pages/Shop.tsx": {
    "path": "src/pages/Shop.tsx",
-   "lines": 422,
+   "lines": 424,
    "exports": [
     "function Shop"
    ],
@@ -164223,6 +164235,25 @@
     "summarizeInsights tolera entrada inválida"
    ]
   },
+  "src/test/errorState.test.tsx": {
+   "path": "src/test/errorState.test.tsx",
+   "lines": 92,
+   "is_test": true,
+   "errors": [
+    ")).toBeTruthy();\n    unmount();\n    montar({ title: "
+   ],
+   "tests": [
+    "estado de erro unico",
+    "mostra titulo, causa e as duas saidas",
+    "sem acesso nunca se disfarca de pagina inexistente",
+    "tela quebrada e anunciada como alerta, o resto como status",
+    "telas migradas para o estado unico",
+    "o 404 diz 404 para quem chegou por um link antigo",
+    "os limites de erro e as negativas usam ErrorState",
+    "endereco antigo com casa fixa nao vira 404",
+    "o aviso de offline aparece uma vez so"
+   ]
+  },
   "src/test/escalaTipografica.test.ts": {
    "path": "src/test/escalaTipografica.test.ts",
    "lines": 31,
@@ -164402,7 +164433,7 @@
   },
   "src/test/feedback360Flow.test.tsx": {
    "path": "src/test/feedback360Flow.test.tsx",
-   "lines": 183,
+   "lines": 188,
    "is_test": true,
    "tests": [
     "aggregateFeedbackSummary",
@@ -173267,10 +173298,35 @@
   }
  },
  "git": {
-  "sha": "b626df5df3136e72cddbf2956f5b82ceb460f359",
+  "sha": "84e2b412bc9568c9bd063b2d779c79563f58a8cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "84e2b41",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat: estado de erro unico (etapa 88) (#404)",
+    "files": [
+     "src/components/ErrorBoundary.tsx",
+     "src/components/GlobalErrorBoundary.tsx",
+     "src/components/IpAccessGuard.tsx",
+     "src/components/OfflineIndicator.tsx",
+     "src/components/SectionErrorBoundary.tsx",
+     "src/components/admin/DemographicValuesPanel.tsx",
+     "src/components/feedback/FeedbackSummaryCard.tsx",
+     "src/components/mobile/NetworkStatusBar.tsx",
+     "src/components/rbac/ProtectedRoute.tsx",
+     "src/components/shop/PurchaseHistory.tsx",
+     "src/components/ui/error-state.tsx",
+     "src/lib/rotaSemelhante.ts",
+     "src/pages/NotFound.tsx",
+     "src/pages/Shop.tsx",
+     "src/test/chunkComRetry.test.tsx",
+     "src/test/errorState.test.tsx",
+     "src/test/feedback360Flow.test.tsx"
+    ]
+   },
    {
     "sha": "b626df5",
     "date": "2026-12-04",
@@ -174550,29 +174606,12 @@
      "src/test/barraDeProgressoReal.test.tsx",
      "src/test/suspensePorRota.test.ts"
     ]
-   },
-   {
-    "sha": "87c6c0b",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(carga): um unico esqueleto do splash ao conteudo (etapa 59) (#374)",
-    "files": [
-     ".impeccable/hook.cache.json",
-     "src/App.tsx",
-     "src/components/navigation/AppShellSkeleton.tsx",
-     "src/components/navigation/index.ts",
-     "src/components/rbac/ProtectedRoute.tsx",
-     "src/pages/Duels.tsx",
-     "src/pages/Profile.tsx",
-     "src/test/appAriaPwa.test.ts",
-     "src/test/cargaUnica.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/Shop.tsx",
-    8
+    9
    ],
    [
     "src/pages/Checkins.tsx",
@@ -174585,6 +174624,14 @@
    [
     "src/pages/QuestBuilder.tsx",
     6
+   ],
+   [
+    "src/components/rbac/ProtectedRoute.tsx",
+    5
+   ],
+   [
+    "src/components/shop/PurchaseHistory.tsx",
+    5
    ],
    [
     "src/components/AvatarCustomizer.tsx",
@@ -174603,19 +174650,7 @@
     5
    ],
    [
-    "src/components/rbac/ProtectedRoute.tsx",
-    5
-   ],
-   [
-    "src/pages/Duels.tsx",
-    5
-   ],
-   [
     "src/components/campaigns/CampaignImportDialog.tsx",
-    5
-   ],
-   [
-    "src/App.tsx",
     5
    ],
    [
@@ -174639,15 +174674,19 @@
     4
    ],
    [
-    "src/components/shop/PurchaseHistory.tsx",
-    4
-   ],
-   [
     "src/pages/AdminTelemetria.tsx",
     4
    ],
    [
     "src/pages/Goals.tsx",
+    4
+   ],
+   [
+    "src/pages/IncidentMetrics.tsx",
+    4
+   ],
+   [
+    "src/pages/MemoryDeckAdminPage.tsx",
     4
    ]
   ]

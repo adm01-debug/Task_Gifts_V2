@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 291,
+ "total": 292,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 282
+  "unit": 283
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 270
+   "arquivos": 271
   },
   {
    "padrao": "outro",
@@ -874,6 +874,16 @@
    "casos": 13
   },
   {
+   "arquivo": "src/test/errorState.test.tsx",
+   "tipo": "unit",
+   "linhas": 92,
+   "testa": [
+    "src/components/ui/error-state.tsx",
+    "src/lib/rotaSemelhante.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/test/escalaTipografica.test.ts",
    "tipo": "unit",
    "linhas": 31,
@@ -908,7 +918,7 @@
   {
    "arquivo": "src/test/feedback360Flow.test.tsx",
    "tipo": "unit",
-   "linhas": 183,
+   "linhas": 188,
    "testa": [
     "src/components/feedback/FeedbackRequestForm.tsx",
     "src/components/feedback/FeedbackSummaryCard.tsx",
@@ -2767,6 +2777,7 @@
   "src/components/ui/chart.tsx": 1,
   "src/components/ui/dialog.tsx": 1,
   "src/components/ui/empty-state.tsx": 1,
+  "src/components/ui/error-state.tsx": 1,
   "src/components/ui/icon-button.tsx": 1,
   "src/components/ui/resizable.tsx": 1,
   "src/components/ui/responsive-dialog.tsx": 1,
@@ -2889,7 +2900,7 @@
   "src/lib/pushOutboxHealth.ts": 1,
   "src/lib/redirecionamentoSeguro.ts": 2,
   "src/lib/requestId.ts": 1,
-  "src/lib/rotaSemelhante.ts": 2,
+  "src/lib/rotaSemelhante.ts": 3,
   "src/lib/routeChunks.ts": 1,
   "src/lib/routes.ts": 5,
   "src/lib/runbooks.ts": 1,

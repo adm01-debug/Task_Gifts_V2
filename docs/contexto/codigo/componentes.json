@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 546,
+ "total": 547,
  "orfaos": 20,
  "nomes_duplicados": {
   "CopilotAlert": [
@@ -355,7 +355,7 @@
     "DemographicValuesPanel"
    ],
    "export_default": "DemographicValuesPanel",
-   "linhas": 177,
+   "linhas": 171,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAllDemographicValues",
@@ -3043,7 +3043,7 @@
     "ErrorBoundary"
    ],
    "export_default": null,
-   "linhas": 111,
+   "linhas": 75,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],
@@ -3190,7 +3190,7 @@
     "GlobalErrorBoundary"
    ],
    "export_default": null,
-   "linhas": 145,
+   "linhas": 119,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],
@@ -3302,7 +3302,7 @@
     "IpAccessGuard"
    ],
    "export_default": null,
-   "linhas": 149,
+   "linhas": 123,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],
@@ -3834,7 +3834,7 @@
     "NetworkStatusBar"
    ],
    "export_default": null,
-   "linhas": 67,
+   "linhas": 69,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useNetworkPendingIndicator"
@@ -4232,7 +4232,7 @@
     "OfflineIndicator"
    ],
    "export_default": null,
-   "linhas": 120,
+   "linhas": 98,
    "dominio": "components",
    "hooks_locais": [
     "useOnlineStatus"
@@ -5164,7 +5164,7 @@
     "ProtectedRoute"
    ],
    "export_default": null,
-   "linhas": 188,
+   "linhas": 183,
    "dominio": "components/rbac",
    "hooks_locais": [
     "useAuth",
@@ -5325,7 +5325,7 @@
     "SectionErrorBoundary"
    ],
    "export_default": null,
-   "linhas": 93,
+   "linhas": 86,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],
@@ -5708,7 +5708,7 @@
     "PurchaseHistory"
    ],
    "export_default": null,
-   "linhas": 183,
+   "linhas": 181,
    "dominio": "components/shop",
    "hooks_locais": [
     "useUserPurchases"
@@ -6283,7 +6283,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 309,
+   "usado_por": 307,
    "orfao": false
   },
   {
@@ -6318,7 +6318,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 304,
+   "usado_por": 303,
    "orfao": false
   },
   {
@@ -6574,6 +6574,21 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 58,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ui/error-state.tsx",
+   "exports": [
+    "ErrorState",
+    "ErrorStateVariant"
+   ],
+   "export_default": null,
+   "linhas": 110,
+   "dominio": "components/ui",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 10,
    "orfao": false
   },
   {
@@ -8668,7 +8683,7 @@
     "NotFound"
    ],
    "export_default": "NotFound",
-   "linhas": 144,
+   "linhas": 95,
    "dominio": "pages",
    "hooks_locais": [
     "useSmartBack"
@@ -9152,7 +9167,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 422,
+   "linhas": 424,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",

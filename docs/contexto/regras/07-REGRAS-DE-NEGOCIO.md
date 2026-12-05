@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b626df5df3` · branch `main` · 2026-12-05 00:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `84e2b412bc` · branch `main` · 2026-12-05 01:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1161,7 +1161,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `security_weekly_digest` | escreve, filtra | `supabase/functions/security-weekly-digest/index.ts` |
 | `type` | `select` | compara, escreve | `src/components/PulseSurveyWidget.tsx`<br>`src/components/accessibility/AccessibilitySettings.tsx`<br>`src/services/pulseSurveysService.ts` |
 | `type` | `selection` | compara, escreve | `src/components/mobile/GestureHandler.tsx`<br>`src/components/mobile/HapticWrapper.tsx` |
-| `type` | `spring` | escreve | `src/components/AchievementSystem.tsx`<br>`src/components/ActivityHeatmap.tsx`<br>`src/components/ENPSSurveyWidget.tsx`<br>`src/components/ErrorBoundary.tsx`<br>`src/components/LeagueCard.tsx`<br>… +31 |
+| `type` | `spring` | escreve | `src/components/AchievementSystem.tsx`<br>`src/components/ActivityHeatmap.tsx`<br>`src/components/ENPSSurveyWidget.tsx`<br>`src/components/LeagueCard.tsx`<br>`src/components/LiveLeaderboard.tsx`<br>… +29 |
 | `type` | `start` | compara, escreve | `src/lib/boardTrailAuthoring.ts` |
 | `type` | `streak` | compara, escreve | `src/components/effects/MiniConfetti.tsx`<br>`src/hooks/useFirstTimeIndicator.ts`<br>`src/services/autoChallengesService.ts` |
 | `type` | `string` | compara, escreve | `src/components/security/SecurityAlertsPanel.tsx`<br>`supabase/functions/_shared/webauthn.ts`<br>`supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/churn-prediction/index.ts`<br>`supabase/functions/reward-approval-review/index.ts` |
@@ -1349,6 +1349,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | DifficultyFilter | all \| easy \| medium \| hard \| expert | `src/components/search/SearchFilters.tsx` |
 | ActivityType | all \| xp_gained \| level_up \| quest_completed \| kudos_given \| kudos_received \| achievement_unlocked \| streak_updated | `src/components/social/FeedFilters.tsx` |
 | PeriodType | today \| week \| month \| all \| custom | `src/components/social/FeedFilters.tsx` |
+| ErrorStateVariant | error \| not-found \| forbidden \| offline \| crash | `src/components/ui/error-state.tsx` |
 | ToastTone | success \| error \| warning \| info | `src/components/ui/sonner.tsx` |
 | HapticStyle | light \| medium \| heavy \| success \| warning \| error \| selection \| none | `src/hooks/useHaptics.ts` |
 | AppRole | admin \| manager \| employee | `src/hooks/useRBAC.ts` |
@@ -3441,8 +3442,7 @@ _nenhum item encontrado_
 |              className= | `src/components/NotificationQuietHoursCard.tsx` |
 | Nao foi possivel salvar a janela de silencio | `src/components/NotificationQuietHoursCard.tsx` |
 |            aria-live= | `src/components/OfflineIndicator.tsx` |
-| Ainda sem conexão. tentar novamente. | `src/components/OfflineIndicator.tsx` |
-| Você está offline. Alguns recursos podem estar limitados. | `src/components/OfflineIndicator.tsx` |
+| A conexão ainda está fora do ar | `src/components/OfflineIndicator.tsx` |
 |  className= | `src/components/PeerRecognition.tsx` |
 |              className= | `src/components/PushNotificationGlobalToggle.tsx` |
 | Nao foi possivel salvar a preferencia | `src/components/PushNotificationGlobalToggle.tsx` |
@@ -3457,7 +3457,6 @@ _nenhum item encontrado_
 | Não foi possível alterar o atributo | `src/components/admin/DemographicAttributesManager.tsx` |
 | Não foi possível excluir o atributo | `src/components/admin/DemographicAttributesManager.tsx` |
 | Não foi possível reordenar | `src/components/admin/DemographicAttributesManager.tsx` |
-|          className= | `src/components/admin/DemographicValuesPanel.tsx` |
 | Erro ao adicionar membro | `src/components/admin/DepartmentsManager.tsx` |
 | Erro ao atualizar gestor | `src/components/admin/DepartmentsManager.tsx` |
 | Erro ao excluir departamento | `src/components/admin/DepartmentsManager.tsx` |
@@ -3689,7 +3688,9 @@ _nenhum item encontrado_
 | Notificações foram bloqueadas. Habilite nas configurações do navegador. | `src/hooks/usePushNotifications.ts` |
 | Seu navegador não suporta notificações | `src/hooks/usePushNotifications.ts` |
 | Falha no enrollment | `src/hooks/useSalesCampaigns.ts` |
-| … +246 linhas — lista completa em `context.json` | |
+| Erro ao coletar recompensa | `src/hooks/useSeasonalEvents.ts` |
+| Sessão expirada. Entre novamente para continuar. | `src/hooks/useSeasonalEvents.ts` |
+| … +244 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3760,7 +3761,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2732 testes em 275 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2741 testes em 276 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3868,6 +3869,7 @@ _nenhum item encontrado_
 | `src/tests/unit/profiles.test.ts` | 10 | profilesService · getById · should return profile data on success · addXp … |
 | `supabase/functions/_shared/contracts/registry.contract.spec.ts` | 10 | registro de contratos cobre TODAS as edge functions · cada pasta de supabase/functions tem contrato e fixtures (nenhum endpoint sem validação) · cada contrato é coerente (nome = chave, métodos, auth, schema) · funções com corpo obrigatório têm casos de campo ausente, tipo errado e valor vazio … |
 | `src/test/auctionDelivery.simulation.test.ts` | 9 | resolveAuctionDelivery — casos determinísticos · não entrega nada quando ninguém deu lance · leilão simbólico não mexe em estoque · estoque ilimitado sempre reserva … |
+| `src/test/errorState.test.tsx` | 9 | estado de erro unico · mostra titulo, causa e as duas saidas · sem acesso nunca se disfarca de pagina inexistente · tela quebrada e anunciada como alerta, o resto como status … |
 | `src/test/goalBetExposure.test.ts` | 9 | computeGoalBetExposure · sem aportes não há exposição · ignora mercados já apurados ou anulados · classifica exposição segura … |
 | `src/test/goalBetHistory.test.ts` | 9 | computeGoalBetHistory · retorna vazio sem dados · ignora mercados ainda abertos ou travados · computa acerto, lucro e ROI … |
 | `src/test/notificationQuietHoursCard.test.tsx` | 9 | janela de silencio · comeca desligada, sugerindo 22:00-08:00 · usa o nome legado quiet_hours quando do_not_disturb esta nulo · ligar grava as quatro colunas sem apagar type_preferences … |
@@ -4307,6 +4309,7 @@ _nenhum item encontrado_
 | de negócio vindo do handler (assinatura/recurso inexistente) desabilitava | `src/lib/requestId.ts` |
 | * Curto demais e qualquer link "parece": /loja aceita no maximo 1 edicao. */ | `src/lib/rotaSemelhante.ts` |
 | * Ate `limite` rotas parecidas, da mais para a menos parecida. O 404 mostra | `src/lib/rotaSemelhante.ts` |
+| * Caminho para onde um endereco antigo deve ir, se houver. */ | `src/lib/rotaSemelhante.ts` |
 | * Papel minimo para a rota aparecer nos menus e abrir. Ausente = qualquer | `src/lib/routes.ts` |
 | texto em vez de mostrar prazo inventado. | `src/lib/semanaLiga.ts` |
 | (SECURITY DEFINER). Aqui apenas (a) embaralhamos as etapas de forma | `src/lib/sequenceGame.ts` |
@@ -4395,5 +4398,4 @@ _nenhum item encontrado_
 | estados, dupla aprovação, estorno de moedas/estoque) acontece no banco. | `src/services/purchaseGovernanceService.ts` |
 | telemetria de apoio e não pode derrubar o fluxo de inscrição. | `src/services/pushSubscriptionService.ts` |
 | Avisa a conta (todos os aparelhos veem o alerta in-app) apenas quando | `src/services/pushSubscriptionService.ts` |
-| houve mudança real de estado — reprocessar não deve gerar ruído. | `src/services/pushSubscriptionService.ts` |
-| … +65 linhas — lista completa em `context.json` | |
+| … +66 linhas — lista completa em `context.json` | |

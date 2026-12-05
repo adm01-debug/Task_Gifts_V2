@@ -3483,11 +3483,13 @@
    "arquivo": "src/lib/rotaSemelhante.ts",
    "camada": "lib",
    "exports": [
+    "ALIASES_ANTIGOS",
+    "aliasAntigo",
     "rotaSemelhante",
     "rotasSemelhantes"
    ],
    "export_default": null,
-   "linhas": 73,
+   "linhas": 90,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3500,7 +3502,7 @@
    "usado_por_modulos": [
     "pages"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -3987,7 +3989,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 218,
+   "usado_por": 219,
    "usado_por_modulos": [
     "components",
     "components/accessibility",

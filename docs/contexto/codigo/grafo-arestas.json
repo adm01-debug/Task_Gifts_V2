@@ -284,7 +284,7 @@
    "src/hooks/useENPS.ts"
   ],
   "src/components/ErrorBoundary.tsx": [
-   "src/components/ui/button.tsx",
+   "src/components/ui/error-state.tsx",
    "src/services/loggingService.ts"
   ],
   "src/components/ExecutiveReportPreferenceToggle.tsx": [
@@ -318,6 +318,7 @@
   ],
   "src/components/GlobalErrorBoundary.tsx": [
    "src/components/ui/button.tsx",
+   "src/components/ui/error-state.tsx",
    "src/lib/lazyWithRetry.ts",
    "src/services/loggingService.ts"
   ],
@@ -367,8 +368,7 @@
    "src/services/loggingService.ts"
   ],
   "src/components/IpAccessGuard.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
+   "src/components/ui/error-state.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/edgeAvailability.ts",
    "src/lib/requestId.ts",
@@ -620,8 +620,8 @@
    "src/lib/utils.ts"
   ],
   "src/components/SectionErrorBoundary.tsx": [
-   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/error-state.tsx",
    "src/services/loggingService.ts"
   ],
   "src/components/SocialFeed.tsx": [
@@ -848,6 +848,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/empty-state.tsx",
+   "src/components/ui/error-state.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/table.tsx",
@@ -2059,6 +2060,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/error-state.tsx",
    "src/components/ui/states.ts",
    "src/hooks/useAuth.tsx",
    "src/hooks/useFeedback360.ts"
@@ -2806,6 +2808,7 @@
    "src/components/navigation/GlobalBreadcrumbs.tsx",
    "src/components/navigation/IndicadorAtrasado.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/error-state.tsx",
    "src/components/ui/sonner.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useNavigationHelpers.ts",
@@ -3137,6 +3140,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/empty-state.tsx",
+   "src/components/ui/error-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useShop.ts",
@@ -3357,6 +3361,10 @@
   "src/components/ui/empty-state.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/lib/utils.ts"
+  ],
+  "src/components/ui/error-state.tsx": [
+   "src/components/ui/button.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/form.tsx": [
@@ -5247,6 +5255,7 @@
    "src/components/SEOHead.tsx",
    "src/components/navigation/BackLink.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/error-state.tsx",
    "src/hooks/useNavigationHelpers.ts",
    "src/lib/rotaSemelhante.ts",
    "src/lib/routes.ts"
@@ -5668,6 +5677,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/empty-state.tsx",
+   "src/components/ui/error-state.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/sonner.tsx",
    "src/components/ui/tabs.tsx",
