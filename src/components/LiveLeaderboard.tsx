@@ -164,7 +164,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
       <div className="p-6 border-b border-white/5 flex items-center justify-between bg-white/5 relative z-10">
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 rounded-2xl bg-amber-500/20 flex items-center justify-center shadow-glow ring-1 ring-amber-500/40">
-            <Trophy className="w-6 h-6 text-amber-500" />
+            <Trophy className="w-6 h-6 text-warning-strong" />
           </div>
           <div>
             <h3 className="font-black uppercase tracking-[0.2em] text-xs text-foreground">Tactical ranking</h3>
@@ -227,7 +227,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
                       {player.isCurrentUser ? "Operative" : player.name}
                     </p>
                     <div className="flex items-center justify-center gap-1">
-                      <Zap className="w-3 h-3 text-amber-500 fill-amber-500" />
+                      <Zap className="w-3 h-3 text-warning-strong fill-amber-500" />
                       <p className="text-xs font-black italic tracking-tighter">{formatNumber(player.xp)}</p>
                     </div>
                   </div>
@@ -287,7 +287,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
             </div>
             <div className="text-right">
               <div className="flex items-center justify-end gap-1.5 mb-1">
-                <Zap className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shadow-glow-sm" />
+                <Zap className="w-3.5 h-3.5 text-warning-strong fill-amber-500 shadow-glow-sm" />
                 <p className="font-black italic tracking-tighter text-sm text-foreground">{formatNumber(player.xp)}</p>
               </div>
               <div className="flex items-center justify-end gap-2">

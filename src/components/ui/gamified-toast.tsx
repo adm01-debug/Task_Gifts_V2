@@ -34,7 +34,7 @@ const toastStyles: Record<ToastType, {
   coins: {
     icon: <Coins className="w-5 h-5" />,
     gradient: "from-yellow-500/20 to-amber-500/20",
-    textColor: "text-yellow-500",
+    textColor: "text-warning-strong",
     emoji: "🪙",
   },
   achievement: {
@@ -46,7 +46,7 @@ const toastStyles: Record<ToastType, {
   levelUp: {
     icon: <Crown className="w-5 h-5" />,
     gradient: "from-amber-500/20 to-yellow-500/20",
-    textColor: "text-amber-500",
+    textColor: "text-warning-strong",
     emoji: "👑",
   },
   streak: {
@@ -166,7 +166,7 @@ const ToastContent = ({
              initial={{ y: 10, opacity: 0 }}
              animate={{ y: 0, opacity: 1 }}
              transition={{ delay: 0.2 }}
-             className="text-sm font-bold text-muted-foreground/80 mt-1 truncate"
+             className="text-sm font-bold text-muted-foreground mt-1 truncate"
            >
              {description}
            </motion.p>

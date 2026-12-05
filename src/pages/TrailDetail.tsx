@@ -27,7 +27,7 @@ import { Spinner } from "@/components/ui/spinner";
 const contentTypeConfig = {
   video: { icon: Video, label: "Vídeo", color: "text-red-500" },
   text: { icon: FileText, label: "Texto", color: "text-blue-500" },
-  quiz: { icon: HelpCircle, label: "Quiz", color: "text-amber-500" },
+  quiz: { icon: HelpCircle, label: "Quiz", color: "text-warning-strong" },
   flashcard: { icon: Layers, label: "Flashcards", color: "text-purple-500" },
   infographic: { icon: FileText, label: "Infográfico", color: "text-emerald-500" },
   simulation: { icon: Play, label: "Simulação", color: "text-cyan-500" },
@@ -118,7 +118,7 @@ function ModuleCard({
 
           <div className="flex items-center gap-2">
             <Badge variant="secondary" className="gap-1">
-              <Star className="h-3 w-3 text-amber-400" />
+              <Star className="h-3 w-3 text-warning-strong" />
               {module.xp_reward}
             </Badge>
             {isOpening ? (
@@ -343,7 +343,7 @@ export default function TrailDetail() {
                         <span className="text-sm font-bold">{totalModules} módulos</span>
                       </div>
                       <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-background/50 backdrop-blur-md border border-border/50">
-                        <Star className="h-4 w-4 text-amber-500" />
+                        <Star className="h-4 w-4 text-warning-strong" />
                         <span className="text-sm font-bold">{trail.xp_reward} XP Reward</span>
                       </div>
                     </div>
@@ -360,7 +360,7 @@ export default function TrailDetail() {
                             <TrendingUp className="h-5 w-5 text-primary" />
                           </div>
                           <div className="flex flex-col">
-                            <span className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground/70">Sync protocol progress</span>
+                            <span className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground">Sync protocol progress</span>
                             <span className="text-sm font-bold text-foreground">Otimização de carreira</span>
                           </div>
                         </div>
@@ -516,11 +516,11 @@ export default function TrailDetail() {
                     
                     <div className="flex items-center gap-4">
                       <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center">
-                        <Star className="h-5 w-5 text-amber-500" />
+                        <Star className="h-5 w-5 text-warning-strong" />
                       </div>
                       <div>
                         <p className="text-caption font-bold text-muted-foreground uppercase tracking-widest">XP acumulado</p>
-                        <p className="font-black text-amber-500">
+                        <p className="font-black text-warning-strong">
                           {moduleProgressList.filter(p => p.completed_at).reduce((acc, p) => {
                             const mod = trail.modules.find(m => m.id === p.module_id);
                             return acc + (mod?.xp_reward || 0);
@@ -555,7 +555,7 @@ export default function TrailDetail() {
                 <CardContent className="space-y-4">
                   <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500/10 to-transparent border-l-4 border-amber-500 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <Star className="h-6 w-6 text-amber-500" />
+                      <Star className="h-6 w-6 text-warning-strong" />
                       <div>
                         <p className="font-black text-lg">+{trail.xp_reward}</p>
                         <p className="text-caption font-bold text-muted-foreground uppercase tracking-widest">XP de bônus</p>

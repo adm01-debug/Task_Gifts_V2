@@ -262,7 +262,7 @@ export const AttendanceModule = () => {
             
             <div className="text-right">
               <div className="flex items-center gap-1 text-sm">
-                <Zap className="h-4 w-4 text-yellow-500" />
+                <Zap className="h-4 w-4 text-warning-strong" />
                 <span className="font-medium">+{settings?.xp_punctual_checkin || 15} XP</span>
               </div>
               <p className="text-xs text-muted-foreground">por check-in pontual</p>
@@ -354,7 +354,7 @@ export const AttendanceModule = () => {
       <Card variant="subtle">
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-lg">
-            <Trophy className="h-5 w-5 text-yellow-500" />
+            <Trophy className="h-5 w-5 text-warning-strong" />
             Top streaks
           </CardTitle>
         </CardHeader>

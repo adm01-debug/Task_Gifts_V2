@@ -134,7 +134,7 @@ export function PushOutboxHealthPanel() {
 
   const severityStyles: Record<string, string> = {
     ok: "text-emerald-500",
-    warning: "text-amber-500",
+    warning: "text-warning-strong",
     critical: "text-destructive",
   };
 
@@ -204,7 +204,7 @@ export function PushOutboxHealthPanel() {
             <div key={m.label} className="rounded-lg border bg-card p-3">
               <p className="text-xs text-muted-foreground">{m.label}</p>
               <p className="text-2xl font-bold">{m.value}</p>
-              {m.hint ? <p className="mt-1 text-caption text-amber-500">{m.hint}</p> : null}
+              {m.hint ? <p className="mt-1 text-caption text-warning-strong">{m.hint}</p> : null}
             </div>
           ))}
         </div>

@@ -15,7 +15,7 @@ import { type Quest } from "@/services/questsService";
 
 export const difficultyConfig = {
   easy: { label: "Fácil", color: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30" },
-  medium: { label: "Médio", color: "bg-amber-500/20 text-amber-400 border-amber-500/30" },
+  medium: { label: "Médio", color: "bg-amber-500/20 text-warning-strong border-amber-500/30" },
   hard: { label: "Difícil", color: "bg-orange-500/20 text-orange-400 border-orange-500/30" },
   expert: { label: "Expert", color: "bg-red-500/20 text-red-400 border-red-500/30" },
 };

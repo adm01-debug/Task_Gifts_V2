@@ -22,7 +22,7 @@ import { cn } from "@/lib/utils";
 
 const DIFFICULTY_COLORS = {
   easy: "bg-green-500/20 text-green-500 border-green-500/30",
-  medium: "bg-amber-500/20 text-amber-500 border-amber-500/30",
+  medium: "bg-amber-500/20 text-warning-strong border-amber-500/30",
   hard: "bg-red-500/20 text-red-500 border-red-500/30",
 };
 
@@ -83,7 +83,7 @@ export function AutoChallengesWidget() {
             <div>
               <CardTitle className="text-lg flex items-center gap-2">
                 Desafios da semana
-                <Sparkles className="w-4 h-4 text-amber-500" />
+                <Sparkles className="w-4 h-4 text-warning-strong" />
               </CardTitle>
               <CardDescription className="flex items-center gap-1">
                 <Clock className="w-3 h-3" />
@@ -175,7 +175,7 @@ export function AutoChallengesWidget() {
                     <div className="flex items-center gap-2">
                       <div className="text-right">
                         <p className="text-xs font-medium text-primary">+{challenge.xp_reward} XP</p>
-                        <p className="text-caption text-amber-500">+{challenge.coin_reward} 🪙</p>
+                        <p className="text-caption text-warning-strong">+{challenge.coin_reward} 🪙</p>
                       </div>
                       <ChevronRight
                         className={cn(
@@ -252,10 +252,10 @@ export function AutoChallengesWidget() {
                 animate={{ rotate: [0, 360] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
               >
-                <Gift className="w-8 h-8 text-amber-500" />
+                <Gift className="w-8 h-8 text-warning-strong" />
               </motion.div>
               <div>
-                <p className="font-bold text-amber-500 flex items-center gap-1">
+                <p className="font-bold text-warning-strong flex items-center gap-1">
                   <Flame className="w-4 h-4" />
                   Todos os desafios completados!
                 </p>

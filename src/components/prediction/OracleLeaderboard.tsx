@@ -26,7 +26,7 @@ const TIER_STYLE: Record<OracleTier, string> = {
   oracle: "border-primary/60 bg-primary/10 text-primary",
   analyst: "border-emerald-500/50 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
   apprentice: "border-border bg-muted text-muted-foreground",
-  contrarian: "border-amber-500/50 bg-amber-500/10 text-amber-600 dark:text-amber-400",
+  contrarian: "border-amber-500/50 bg-amber-500/10 text-amber-600 dark:text-warning-strong",
 };
 
 const MEDAL = ["🥇", "🥈", "🥉"];

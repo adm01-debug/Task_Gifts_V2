@@ -149,7 +149,7 @@ export const AnimatedTrophyIndicator = ({ rank, className = "", playSound = fals
               ease: "easeInOut",
             }}
           >
-            <Crown className="w-5 h-5 text-yellow-300 drop-shadow-lg" fill="currentColor" />
+            <Crown className="w-5 h-5 text-warning-strong drop-shadow-lg" fill="currentColor" />
           </motion.div>
         )}
 
@@ -212,7 +212,7 @@ export const AnimatedTrophyIndicator = ({ rank, className = "", playSound = fals
                 ease: "easeInOut",
               }}
             >
-              <Star className="w-3 h-3 text-yellow-300" fill="currentColor" />
+              <Star className="w-3 h-3 text-warning-strong" fill="currentColor" />
             </motion.div>
           ))}
         </>

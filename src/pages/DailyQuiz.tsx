@@ -252,7 +252,7 @@ export default function DailyQuiz() {
                 <CardHeader className="pb-4">
                   <div className="flex items-center justify-between">
                     <div className={`p-3 rounded-xl ${hasMillionaireQuestions ? 'bg-amber-500/20 group-hover:scale-110' : 'bg-muted'} transition-transform`}>
-                      <Trophy className={`w-8 h-8 ${hasMillionaireQuestions ? 'text-amber-500' : 'text-muted-foreground'}`} />
+                      <Trophy className={`w-8 h-8 ${hasMillionaireQuestions ? 'text-warning-strong' : 'text-muted-foreground'}`} />
                     </div>
                     {completedToday.millionaire && (
                       <span className="text-xs text-emerald-500 font-medium">✓ Concluído hoje</span>

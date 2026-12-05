@@ -171,7 +171,7 @@ export function WeeklyChallengeCard() {
               </div>
               
               <div className="text-center space-y-1">
-                <span className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground/60 block">OPERATIVE_ID</span>
+                <span className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground block">OPERATIVE_ID</span>
                 <h4 className="font-black text-xs text-white truncate max-w-[100px] italic">{myProfile?.display_name?.toUpperCase() || "YOU"}</h4>
                 <div className="flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-primary/20 border border-primary/30">
                   <div className="w-1 h-1 rounded-full bg-primary animate-pulse" />
@@ -229,7 +229,7 @@ export function WeeklyChallengeCard() {
               </div>
 
               <div className="text-center space-y-1">
-                <span className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground/60 block">TARGET_ID</span>
+                <span className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground block">TARGET_ID</span>
                 <h4 className="font-black text-xs text-white truncate max-w-[100px] italic">{opponentProfile?.display_name?.toUpperCase() || "ENEMY"}</h4>
                 <div className="flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-accent/20 border border-accent/30">
                   <div className="w-1 h-1 rounded-full bg-accent animate-pulse" />
@@ -250,7 +250,7 @@ export function WeeklyChallengeCard() {
               </div>
               <div className="text-right">
                 <span className="text-2xl font-black text-primary italic tracking-tighter">
-                  {Math.round(myProgress)}% <span className="text-caption text-muted-foreground/40 font-normal">VS</span> {Math.round(opponentProgress)}%
+                  {Math.round(myProgress)}% <span className="text-caption text-muted-foreground font-normal">VS</span> {Math.round(opponentProgress)}%
                 </span>
               </div>
             </div>
@@ -297,7 +297,7 @@ export function WeeklyChallengeCard() {
               </div>
             </div>
             <div className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent mx-4 hidden sm:block" />
-            <span className="text-caption font-black text-muted-foreground/40 tracking-tighter uppercase italic">PROJECTED_SPOILS_V4</span>
+            <span className="text-caption font-black text-muted-foreground tracking-tighter uppercase italic">PROJECTED_SPOILS_V4</span>
           </div>
         </CardContent>
         
@@ -305,7 +305,7 @@ export function WeeklyChallengeCard() {
         <div className="px-6 py-3 bg-white/5 border-t border-white/5 flex items-center justify-between relative z-10">
           <div className="flex items-center gap-2">
             <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse shadow-glow-primary" />
-            <span className="text-caption font-black uppercase tracking-widest text-muted-foreground/60 italic">DUEL_ENGINE_ACTIVE_STABLE</span>
+            <span className="text-caption font-black uppercase tracking-widest text-muted-foreground italic">DUEL_ENGINE_ACTIVE_STABLE</span>
           </div>
           <div className="flex gap-1">
             {[1, 2, 3, 4, 5].map(i => (

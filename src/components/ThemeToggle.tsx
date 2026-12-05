@@ -31,7 +31,7 @@ export function ThemeToggle() {
                   transition={{ duration: 0.2 }}
                   className="absolute"
                 >
-                  <Moon className="h-5 w-5 text-yellow-400" />
+                  <Moon className="h-5 w-5 text-warning-strong" />
                 </motion.span>
               ) : (
                 <motion.span

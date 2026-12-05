@@ -49,7 +49,7 @@ export function SuccessionPlanDetails({ plan, getReadinessColor, getReadinessLab
             <div className="flex items-center gap-2 mb-2">
               <AlertTriangle className={`h-5 w-5 ${
                 plan.riskAssessment.overallRisk === 'high' ? 'text-red-500' :
-                plan.riskAssessment.overallRisk === 'medium' ? 'text-yellow-500' : 'text-green-500'
+                plan.riskAssessment.overallRisk === 'medium' ? 'text-warning-strong' : 'text-green-500'
               }`} />
               <h4 className="font-semibold">Avaliação de Risco: {
                 plan.riskAssessment.overallRisk === 'high' ? 'Alto' :
@@ -74,7 +74,7 @@ export function SuccessionPlanDetails({ plan, getReadinessColor, getReadinessLab
           {plan.successors.length === 0 ? (
             <Card className="border-dashed border-2">
               <CardContent className="p-8 text-center">
-                <AlertTriangle className="h-12 w-12 text-yellow-500 mx-auto mb-3" />
+                <AlertTriangle className="h-12 w-12 text-warning-strong mx-auto mb-3" />
                 <h5 className="font-semibold text-lg mb-2">Sem candidatos identificados</h5>
                 <p className="text-muted-foreground">
                   Nenhum colaborador foi identificado como potencial sucessor para esta posição.
@@ -133,7 +133,7 @@ function CandidateCard({
   getReadinessLabel: (readiness: string) => string;
 }) {
   const getRankIcon = () => {
-    if (rank === 1) return <Crown className="h-5 w-5 text-yellow-500" />;
+    if (rank === 1) return <Crown className="h-5 w-5 text-warning-strong" />;
     if (rank === 2) return <Award className="h-5 w-5 text-gray-400" />;
     if (rank === 3) return <Award className="h-5 w-5 text-amber-600" />;
     return <Star className="h-5 w-5 text-muted-foreground" />;

@@ -194,7 +194,7 @@ export function TeamChallenges({
                       </div>
                       {challenge.teamRank && (
                         <div className="flex items-center gap-1">
-                          <Trophy className="w-3 h-3 text-amber-500" />
+                          <Trophy className="w-3 h-3 text-warning-strong" />
                           <span>#{challenge.teamRank} de {challenge.totalTeams}</span>
                         </div>
                       )}
@@ -286,7 +286,7 @@ export function TeamChallenges({
                             <span className="font-semibold">+{challenge.xpReward} XP</span>
                           </div>
                           <div className="flex items-center gap-1 text-sm">
-                            <Star className="w-4 h-4 text-amber-500" />
+                            <Star className="w-4 h-4 text-warning-strong" />
                             <span className="font-semibold">+{challenge.coinReward} coins</span>
                           </div>
                         </div>
@@ -326,7 +326,7 @@ export function MiniTeamChallenge({
         {teamRank && (
           <>
             <span className="text-muted-foreground">•</span>
-            <Trophy className="w-3 h-3 text-amber-500" />
+            <Trophy className="w-3 h-3 text-warning-strong" />
             <span className="text-amber-600">#{teamRank}</span>
           </>
         )}

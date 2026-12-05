@@ -63,7 +63,7 @@ export const LeagueCard = memo(function LeagueCard() {
 
   const getPositionIcon = useCallback((position: number | null) => {
     if (position === null) return <Minus className="h-4 w-4 text-muted-foreground" />;
-    if (position === 1) return <Crown className="h-4 w-4 text-amber-500" />;
+    if (position === 1) return <Crown className="h-4 w-4 text-warning-strong" />;
     if (position <= promotionZone) return <TrendingUp className="h-4 w-4 text-green-500" />;
     if (position > demotionZone) return <TrendingDown className="h-4 w-4 text-red-500" />;
     return <Minus className="h-4 w-4 text-muted-foreground" />;
@@ -261,10 +261,10 @@ export const LeagueCard = memo(function LeagueCard() {
             whileHover={{ y: -5 }}
             className="p-5 rounded-3xl bg-white/5 border border-white/10 flex flex-col items-center justify-center space-y-2 group shadow-xl"
           >
-            <span className="text-caption font-black text-muted-foreground uppercase tracking-[0.2em] group-hover:text-amber-500 transition-colors">Weekly intel</span>
+            <span className="text-caption font-black text-muted-foreground uppercase tracking-[0.2em] group-hover:text-warning-strong transition-colors">Weekly intel</span>
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-amber-500/10 flex items-center justify-center">
-                <Zap className="h-5 w-5 text-amber-500 fill-amber-500 shadow-glow-sm" />
+                <Zap className="h-5 w-5 text-warning-strong fill-amber-500 shadow-glow-sm" />
               </div>
               <span className="text-3xl font-black italic tracking-tighter text-shadow-glow">{formatNumber(myLeague.weekly_xp)}</span>
             </div>

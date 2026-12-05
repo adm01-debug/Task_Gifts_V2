@@ -114,7 +114,7 @@ export function ComboHistory() {
                 <Flame className="h-3 w-3" />
                 Dias com combo
               </div>
-              <p className="text-xl font-bold text-amber-500">{daysWithCombo}/7</p>
+              <p className="text-xl font-bold text-warning-strong">{daysWithCombo}/7</p>
             </motion.div>
 
             <motion.div

@@ -68,9 +68,9 @@ export const EmptyAchievements: StoryObj = {
       <CardContent className="flex flex-col items-center py-12 text-center">
         <div className="relative mb-4">
           <div className="rounded-full bg-amber-100 p-4 dark:bg-amber-900/30">
-            <Trophy className="h-8 w-8 text-amber-500" />
+            <Trophy className="h-8 w-8 text-warning-strong" />
           </div>
-          <Sparkles className="absolute -right-1 -top-1 h-5 w-5 text-amber-400" />
+          <Sparkles className="absolute -right-1 -top-1 h-5 w-5 text-warning-strong" />
         </div>
         <h3 className="text-lg font-semibold">Nenhuma conquista ainda</h3>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -193,7 +193,7 @@ export const WarningState: StoryObj = {
     <Card className="w-96 border-warning/50 bg-warning/5">
       <CardContent className="flex flex-col items-center py-12 text-center">
         <div className="mb-4 rounded-full bg-warning/20 p-4">
-          <AlertTriangle className="h-8 w-8 text-warning" />
+          <AlertTriangle className="h-8 w-8 text-warning-strong" />
         </div>
         <h3 className="text-lg font-semibold">Atenção necessária</h3>
         <p className="mt-1 text-sm text-muted-foreground">

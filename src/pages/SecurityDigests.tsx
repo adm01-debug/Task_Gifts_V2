@@ -29,7 +29,7 @@ interface DigestRow {
 function slaColor(pct: number | null): string {
   if (pct === null) return "text-muted-foreground";
   if (pct >= 95) return "text-emerald-500";
-  if (pct >= 85) return "text-amber-500";
+  if (pct >= 85) return "text-warning-strong";
   return "text-destructive";
 }
 
@@ -222,7 +222,7 @@ export default function SecurityDigests() {
                     </div>
                     <div className="rounded-lg border p-3">
                       <div className="text-xs text-muted-foreground">Alta severidade</div>
-                      <div className="text-2xl font-bold text-amber-500">{d.high}</div>
+                      <div className="text-2xl font-bold text-warning-strong">{d.high}</div>
                     </div>
                   </div>
 

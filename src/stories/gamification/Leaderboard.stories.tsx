@@ -47,7 +47,7 @@ const RankChange = ({ current, previous }: { current: number; previous: number }
 };
 
 const RankBadge = ({ rank }: { rank: number }) => {
-  if (rank === 1) return <Crown className="h-5 w-5 text-yellow-500" />;
+  if (rank === 1) return <Crown className="h-5 w-5 text-warning-strong" />;
   if (rank === 2) return <Medal className="h-5 w-5 text-gray-400" />;
   if (rank === 3) return <Medal className="h-5 w-5 text-amber-600" />;
   return <span className="w-5 text-center font-bold text-muted-foreground">{rank}</span>;
@@ -122,7 +122,7 @@ const Podium = ({ entries }: { entries: LeaderboardEntry[] }) => {
 
       {/* First Place */}
       <div className="text-center">
-        <Crown className="h-8 w-8 mx-auto mb-1 text-yellow-500" />
+        <Crown className="h-8 w-8 mx-auto mb-1 text-warning-strong" />
         <Avatar className="h-20 w-20 mx-auto mb-2 ring-4 ring-yellow-500">
           <AvatarImage src={first?.avatar} />
           <AvatarFallback>{first?.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>

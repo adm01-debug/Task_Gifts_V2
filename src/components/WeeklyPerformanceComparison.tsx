@@ -230,7 +230,7 @@ export function WeeklyPerformanceComparison() {
       previous: previousWeek.xpGained,
       format: (v: number) => v.toLocaleString('pt-BR'),
       color: "from-yellow-500/20 to-orange-500/20",
-      iconColor: "text-yellow-500"
+      iconColor: "text-warning-strong"
     },
     {
       label: "Quests",
@@ -391,7 +391,7 @@ export function WeeklyPerformanceComparison() {
                         }`}
                       />
                     </div>
-                    <p className="text-caption text-muted-foreground/70 mt-1">
+                    <p className="text-caption text-muted-foreground mt-1">
                       anterior: {metric.format(metric.previous)}
                     </p>
                   </motion.div>

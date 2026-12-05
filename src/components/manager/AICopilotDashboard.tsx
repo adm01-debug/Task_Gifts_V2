@@ -151,7 +151,7 @@ export function AICopilotDashboard() {
         </div>
         <div className="flex-1">
           <h2 className="text-2xl font-bold flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-amber-500" />
+            <Sparkles className="w-5 h-5 text-warning-strong" />
             IA copilot
           </h2>
           <p className="text-muted-foreground">Alertas inteligentes e sugestões personalizadas</p>
@@ -181,7 +181,7 @@ export function AICopilotDashboard() {
       <div className="grid md:grid-cols-2 gap-6">
         <Card className="border-border/50">
           <CardHeader className="pb-3">
-            <CardTitle className="text-lg flex items-center gap-2 text-amber-500">
+            <CardTitle className="text-lg flex items-center gap-2 text-warning-strong">
               <Clock className="w-5 h-5" />
               Atenção necessária
             </CardTitle>

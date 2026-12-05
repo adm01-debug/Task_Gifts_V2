@@ -114,7 +114,7 @@ export function ManagerConsolidatedDashboard() {
                 </div>
               </div>
               {overduePlans.length > 0 && (
-                <p className="text-xs text-amber-500 mt-2">
+                <p className="text-xs text-warning-strong mt-2">
                   {overduePlans.length} atrasado(s)
                 </p>
               )}
@@ -223,7 +223,7 @@ export function ManagerConsolidatedDashboard() {
         <Card className="border-border/50">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
-              <Award className="w-5 h-5 text-amber-500" />
+              <Award className="w-5 h-5 text-warning-strong" />
               Avaliações recentes
             </CardTitle>
             <CardDescription>Últimas avaliações 9-Box realizadas</CardDescription>
@@ -260,7 +260,7 @@ export function ManagerConsolidatedDashboard() {
         <Card className="border-border/50">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
-              <FileText className="w-5 h-5 text-amber-500" />
+              <FileText className="w-5 h-5 text-warning-strong" />
               PDIs que precisam de atenção
             </CardTitle>
             <CardDescription>Planos atrasados ou próximos do vencimento</CardDescription>
@@ -290,7 +290,7 @@ export function ManagerConsolidatedDashboard() {
                           {profile?.display_name}
                         </p>
                       </div>
-                      <Badge variant="outline" className="text-xs border-amber-500/50 text-amber-500">
+                      <Badge variant="outline" className="text-xs border-amber-500/50 text-warning-strong">
                         Atrasado
                       </Badge>
                     </div>

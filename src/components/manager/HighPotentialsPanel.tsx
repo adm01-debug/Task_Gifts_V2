@@ -56,7 +56,7 @@ export function HighPotentialsPanel({ initialDepartmentId }: HighPotentialsPanel
 
   const getScoreColor = (score: number) => {
     if (score >= 80) return "text-green-500";
-    if (score >= 60) return "text-amber-500";
+    if (score >= 60) return "text-warning-strong";
     return "text-muted-foreground";
   };
 
@@ -88,7 +88,7 @@ export function HighPotentialsPanel({ initialDepartmentId }: HighPotentialsPanel
                     </Avatar>
                     {index < 3 && (
                       <div className="absolute -top-1 -right-1">
-                        <Crown className={`h-4 w-4 ${index === 0 ? 'text-yellow-500' : index === 1 ? 'text-gray-400' : 'text-amber-600'}`} />
+                        <Crown className={`h-4 w-4 ${index === 0 ? 'text-warning-strong' : index === 1 ? 'text-gray-400' : 'text-amber-600'}`} />
                       </div>
                     )}
                   </div>
@@ -96,7 +96,7 @@ export function HighPotentialsPanel({ initialDepartmentId }: HighPotentialsPanel
                     <CardTitle className="text-base flex items-center gap-2">
                       {hipo.displayName}
                       {hipo.overallScore >= 80 && (
-                        <Sparkles className="h-4 w-4 text-yellow-500" />
+                        <Sparkles className="h-4 w-4 text-warning-strong" />
                       )}
                     </CardTitle>
                     <CardDescription>
@@ -140,7 +140,7 @@ export function HighPotentialsPanel({ initialDepartmentId }: HighPotentialsPanel
                   <div className="flex flex-wrap gap-1">
                     {hipo.strengths.map((strength, idx) => (
                       <Badge key={idx} variant="outline" className="text-xs">
-                        <Star className="h-3 w-3 mr-1 text-yellow-500" />
+                        <Star className="h-3 w-3 mr-1 text-warning-strong" />
                         {strength}
                       </Badge>
                     ))}
@@ -231,7 +231,7 @@ export function HighPotentialsPanel({ initialDepartmentId }: HighPotentialsPanel
           </div>
         ) : hiPos.length === 0 ? (
           <div className="text-center py-12">
-            <Crown className="h-12 w-12 mx-auto mb-4 text-muted-foreground/30" />
+            <Crown className="h-12 w-12 mx-auto mb-4 text-muted-foreground" />
             <h3 className="text-lg font-medium mb-2">Nenhuma análise realizada</h3>
             <p className="text-sm text-muted-foreground mb-4">
               Clique em "Identificar HiPos" para analisar os colaboradores

@@ -81,7 +81,7 @@ interface RewardCardProps {
                  <motion.div 
                    animate={{ opacity: [1, 0.5, 1] }}
                    transition={{ duration: 1, repeat: Infinity }}
-                   className="text-xs font-black text-amber-400 uppercase tracking-wide"
+                   className="text-xs font-black text-warning-strong uppercase tracking-wide"
                  >
                    Estoque crítico
                  </motion.div>
@@ -130,7 +130,7 @@ interface RewardCardProps {
                 {reward.rarity === "legendary" && (
                   <div className="absolute -top-2 -right-2">
                     <motion.div animate={{ rotate: 360 }} transition={{ duration: 10, repeat: Infinity, ease: "linear" }}>
-                      <Crown className="w-8 h-8 text-amber-300 drop-shadow-[0_0_10px_rgba(245,158,11,0.8)]" />
+                      <Crown className="w-8 h-8 text-warning-strong drop-shadow-[0_0_10px_rgba(245,158,11,0.8)]" />
                     </motion.div>
                   </div>
                 )}
@@ -158,7 +158,7 @@ interface RewardCardProps {
                 <div className="flex items-center justify-between px-4 py-3 rounded-2xl bg-zinc-900/50 border border-white/5 group-hover:border-white/10 transition-all">
                   <div className="flex items-center gap-2">
                     <div className="w-6 h-6 rounded-lg bg-amber-500/10 flex items-center justify-center border border-amber-500/20">
-                      <Coins className="w-3.5 h-3.5 text-amber-500" />
+                      <Coins className="w-3.5 h-3.5 text-warning-strong" />
                     </div>
                     <span className="text-xs font-black text-zinc-300 uppercase tracking-widest">Preço</span>
                   </div>

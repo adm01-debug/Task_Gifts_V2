@@ -156,9 +156,9 @@ export function WeeklyChallengeVictory({
                   transition={{ duration: 0.5, repeat: Infinity }}
                   className="inline-flex items-center gap-2 px-4 py-2 bg-yellow-500/30 rounded-full border border-yellow-400/50"
                 >
-                  <Sparkles className="w-5 h-5 text-yellow-400" />
-                  <span className="text-yellow-300 font-bold text-lg">VITÓRIA!</span>
-                  <Sparkles className="w-5 h-5 text-yellow-400" />
+                  <Sparkles className="w-5 h-5 text-warning-strong" />
+                  <span className="text-warning-strong font-bold text-lg">VITÓRIA!</span>
+                  <Sparkles className="w-5 h-5 text-warning-strong" />
                 </motion.div>
               </motion.div>
 
@@ -198,7 +198,7 @@ export function WeeklyChallengeVictory({
                     style={{ transformOrigin: "0 0" }}
                   >
                     <Star
-                      className="w-4 h-4 text-yellow-400 fill-yellow-400"
+                      className="w-4 h-4 text-warning-strong fill-yellow-400"
                       style={{
                         transform: `translate(${50 + i * 10}px, -50%)`,
                       }}
@@ -217,7 +217,7 @@ export function WeeklyChallengeVictory({
                   Você venceu o desafio!
                 </h2>
                 <p className="text-yellow-200/80">
-                  Parabéns! Você superou <span className="font-semibold text-yellow-300">{opponentName}</span>
+                  Parabéns! Você superou <span className="font-semibold text-warning-strong">{opponentName}</span>
                 </p>
               </motion.div>
 
@@ -268,8 +268,8 @@ export function WeeklyChallengeVictory({
                     transition={{ duration: 0.8, repeat: Infinity, delay: 0.4 }}
                     className="flex items-center gap-2 bg-yellow-500/20 px-4 py-2 rounded-xl border border-yellow-500/30"
                   >
-                    <Coins className="w-5 h-5 text-yellow-500" />
-                    <span className="font-bold text-yellow-500">+{coinReward}</span>
+                    <Coins className="w-5 h-5 text-warning-strong" />
+                    <span className="font-bold text-warning-strong">+{coinReward}</span>
                   </motion.div>
                 </div>
               </motion.div>

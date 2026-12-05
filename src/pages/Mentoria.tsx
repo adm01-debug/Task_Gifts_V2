@@ -296,7 +296,7 @@ function MissionCard({
           {mission.coin_reward > 0 && (
             <Badge
               variant="outline"
-              className="text-caption uppercase tracking-wider font-bold text-amber-400 border-amber-400/30"
+              className="text-caption uppercase tracking-wider font-bold text-warning-strong border-amber-400/30"
             >
               +{mission.coin_reward} moedas
             </Badge>

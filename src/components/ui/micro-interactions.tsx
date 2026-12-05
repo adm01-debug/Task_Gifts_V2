@@ -253,8 +253,8 @@ export const FloatingReward = memo(function FloatingReward({
   }, [vibrate]);
 
   const colors = {
-    xp: "text-amber-500",
-    coins: "text-yellow-500",
+    xp: "text-warning-strong",
+    coins: "text-warning-strong",
     badge: "text-purple-500",
   };
 

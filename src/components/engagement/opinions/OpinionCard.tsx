@@ -7,7 +7,7 @@ import type { OpinionFeedEntry, SlaState } from "@/lib/opinionChannel";
 
 const SLA_STYLES: Record<SlaState, string> = {
   overdue: "text-destructive",
-  due_soon: "text-amber-500 dark:text-amber-400",
+  due_soon: "text-warning-strong dark:text-warning-strong",
   on_track: "text-muted-foreground",
   closed: "text-muted-foreground",
 };

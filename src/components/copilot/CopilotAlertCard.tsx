@@ -35,7 +35,7 @@ export function getAlertStyle(type: CopilotAlert["type"]) {
 export function getAlertIconColor(type: CopilotAlert["type"]) {
   switch (type) {
     case "urgent": return "text-red-500";
-    case "warning": return "text-amber-500";
+    case "warning": return "text-warning-strong";
     case "positive": return "text-green-500";
     case "suggestion": return "text-blue-500";
     default: return "text-muted-foreground";

@@ -33,7 +33,7 @@ const NUMBER = new Intl.NumberFormat("pt-BR");
 function usageTone(usage: number | null): string {
   if (usage === null) return "text-muted-foreground";
   if (usage >= 1) return "text-destructive";
-  if (usage >= 0.75) return "text-warning";
+  if (usage >= 0.75) return "text-warning-strong";
   return "text-muted-foreground";
 }
 

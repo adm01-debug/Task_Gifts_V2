@@ -41,8 +41,8 @@ const getStatusConfig = (status: string) => {
       };
     default: 
       return { 
-        icon: <Clock className="h-4 w-4 text-amber-500" />, 
-        color: "text-amber-500", 
+        icon: <Clock className="h-4 w-4 text-warning-strong" />, 
+        color: "text-warning-strong", 
         bgColor: "bg-amber-500/10", 
         label: "Em execução" 
       };
@@ -161,11 +161,11 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
               </div>
             )}
             <div className="flex items-center gap-2.5 p-3 rounded-xl bg-white/[0.02] border border-white/5">
-              <TrendingUp className="h-4 w-4 text-amber-500" />
+              <TrendingUp className="h-4 w-4 text-warning-strong" />
               <div className="flex flex-col">
                 <span className="text-caption font-black text-slate-500 uppercase tracking-widest">Incentivos</span>
                 <span className="text-caption font-bold text-white uppercase flex items-center gap-1">
-                  +{goal.xp_reward} <span className="text-primary">XP</span> | +{goal.coin_reward} <span className="text-amber-500">TOKENS</span>
+                  +{goal.xp_reward} <span className="text-primary">XP</span> | +{goal.coin_reward} <span className="text-warning-strong">TOKENS</span>
                 </span>
               </div>
             </div>

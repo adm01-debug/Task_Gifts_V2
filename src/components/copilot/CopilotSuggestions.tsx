@@ -13,7 +13,7 @@ interface CopilotSuggestion {
 
 const priorityConfig = {
   high: { label: "Alta", color: "bg-red-500/20 text-red-500 border-red-500/30" },
-  medium: { label: "Média", color: "bg-amber-500/20 text-amber-500 border-amber-500/30" },
+  medium: { label: "Média", color: "bg-amber-500/20 text-warning-strong border-amber-500/30" },
   low: { label: "Baixa", color: "bg-blue-500/20 text-blue-500 border-blue-500/30" },
 };
 
@@ -24,7 +24,7 @@ export function CopilotSuggestions({ suggestions }: { suggestions: CopilotSugges
     <Card className="border-border/50">
       <CardHeader className="pb-3">
         <CardTitle className="text-lg flex items-center gap-2">
-          <Lightbulb className="w-5 h-5 text-amber-500" />
+          <Lightbulb className="w-5 h-5 text-warning-strong" />
           Sugestões inteligentes
         </CardTitle>
         <CardDescription>Recomendações baseadas nos dados da equipe</CardDescription>

@@ -230,8 +230,8 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
               <p className="text-xs text-muted-foreground">XP bônus hoje</p>
             </div>
             <div className="text-center p-2 rounded-lg bg-muted/50">
-              <Flame className="w-4 h-4 mx-auto mb-1 text-amber-500" />
-              <p className="text-lg font-bold text-amber-500">
+              <Flame className="w-4 h-4 mx-auto mb-1 text-warning-strong" />
+              <p className="text-lg font-bold text-warning-strong">
                 x{combo.max_multiplier_reached}
               </p>
               <p className="text-xs text-muted-foreground">Máximo hoje</p>
@@ -246,7 +246,7 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
                 className={`flex flex-col items-center ${
                   multiplier >= tier.multiplier
                     ? tier.color
-                    : "text-muted-foreground/40"
+                    : "text-muted-foreground"
                 }`}
               >
                 <div

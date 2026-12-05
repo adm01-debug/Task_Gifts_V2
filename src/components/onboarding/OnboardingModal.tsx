@@ -192,7 +192,7 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
             >
               <DialogHeader className="p-6 pb-4 border-b">
                 <DialogTitle className="flex items-center gap-2">
-                  <Trophy className="w-5 h-5 text-amber-500" />
+                  <Trophy className="w-5 h-5 text-warning-strong" />
                   Primeiros passos
                 </DialogTitle>
                 <div className="mt-3">
@@ -302,7 +302,7 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
                   className="p-4 border-t bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/30"
                 >
                   <div className="text-center">
-                    <Trophy className="w-8 h-8 mx-auto text-amber-500 mb-2" />
+                    <Trophy className="w-8 h-8 mx-auto text-warning-strong mb-2" />
                     <h3 className="font-bold text-lg">Parabéns!</h3>
                     <p className="text-sm text-muted-foreground">
                       Você completou o onboarding. Boa jornada!

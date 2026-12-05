@@ -48,7 +48,7 @@ export function MetricCard({
         <CardContent className="pt-6">
           <div className="flex items-start justify-between mb-4">
             <div className={`p-2 rounded-lg ${hasValue ? (isOnTarget ? 'bg-success/10' : 'bg-warning/10') : 'bg-muted/30'}`}>
-              <Icon className={`w-5 h-5 ${hasValue ? (isOnTarget ? 'text-success' : 'text-warning') : 'text-muted-foreground'}`} />
+              <Icon className={`w-5 h-5 ${hasValue ? (isOnTarget ? 'text-success' : 'text-warning-strong') : 'text-muted-foreground'}`} />
             </div>
             {trend !== undefined && trend !== null && (
               <Badge 
@@ -70,7 +70,7 @@ export function MetricCard({
                 {prefix}{typeof value === 'number' && value >= 1000 ? value.toLocaleString('pt-BR') : value}{unit}
               </p>
             ) : (
-              <p className="text-lg text-muted-foreground/70 italic">Não disponível</p>
+              <p className="text-lg text-muted-foreground italic">Não disponível</p>
             )}
             {description && <p className="text-xs text-muted-foreground">{description}</p>}
           </div>
@@ -78,9 +78,9 @@ export function MetricCard({
             <div className="flex items-center justify-between text-xs">
               <span className="text-muted-foreground">Meta: {prefix}{target}{unit}</span>
               {hasValue ? (
-                <span className={isOnTarget ? 'text-success' : 'text-warning'}>{isOnTarget ? '✓ Atingida' : 'Em progresso'}</span>
+                <span className={isOnTarget ? 'text-success' : 'text-warning-strong'}>{isOnTarget ? '✓ Atingida' : 'Em progresso'}</span>
               ) : (
-                <span className="text-muted-foreground/60">Requer integração</span>
+                <span className="text-muted-foreground">Requer integração</span>
               )}
             </div>
             <Progress

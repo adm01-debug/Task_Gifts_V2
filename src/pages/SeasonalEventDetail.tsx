@@ -297,11 +297,11 @@ export default function SeasonalEventDetail() {
 
                         {/* Rewards */}
                         <div className="flex items-center gap-3 text-sm">
-                          <span className="flex items-center gap-1 text-amber-500">
+                          <span className="flex items-center gap-1 text-warning-strong">
                             <Sparkles className="h-3.5 w-3.5" />
                             +{challenge.xp_reward} XP
                           </span>
-                          <span className="flex items-center gap-1 text-yellow-500">
+                          <span className="flex items-center gap-1 text-warning-strong">
                             <Coins className="h-3.5 w-3.5" />
                             +{challenge.coin_reward}
                           </span>

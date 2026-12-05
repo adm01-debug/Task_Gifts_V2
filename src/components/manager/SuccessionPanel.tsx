@@ -13,7 +13,7 @@ const getRiskColor = (risk: string) => {
   switch (risk) {
     case "critical": return "text-red-500 bg-red-500/10";
     case "at_risk": case "high": return "text-orange-500 bg-orange-500/10";
-    case "medium": return "text-yellow-500 bg-yellow-500/10";
+    case "medium": return "text-warning-strong bg-yellow-500/10";
     default: return "text-green-500 bg-green-500/10";
   }
 };

@@ -141,7 +141,7 @@ function TreeNodeCard({
   const statusIconColor = node.isCompleted 
     ? "text-emerald-500" 
     : node.isInProgress 
-      ? "text-amber-500"
+      ? "text-warning-strong"
       : node.isLocked
         ? "text-muted-foreground"
         : "text-primary";

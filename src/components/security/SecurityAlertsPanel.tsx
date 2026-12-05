@@ -182,7 +182,7 @@ export function SecurityAlertsPanel() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <AlertTriangle className="w-5 h-5 text-yellow-500" />
+          <AlertTriangle className="w-5 h-5 text-warning-strong" />
           Alertas de segurança
           {unresolvedAlerts.length > 0 && (
             <Badge variant="destructive">{unresolvedAlerts.length} pendentes</Badge>
@@ -299,7 +299,7 @@ export function SecurityAlertsPanel() {
                             Resolvido
                           </Badge>
                         ) : (
-                          <Badge variant="outline" className="text-yellow-500 border-yellow-500">
+                          <Badge variant="outline" className="text-warning-strong border-yellow-500">
                             <Clock className="w-3 h-3 mr-1" />
                             Pendente
                           </Badge>

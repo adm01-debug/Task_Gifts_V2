@@ -13,9 +13,9 @@ interface FeedStatsBarProps {
 
 const items = [
   { key: "total", icon: Activity, color: "text-primary", label: "Total" },
-  { key: "xpGained", icon: Zap, color: "text-yellow-500", label: "XP ganho" },
+  { key: "xpGained", icon: Zap, color: "text-warning-strong", label: "XP ganho" },
   { key: "levelUps", icon: Trophy, color: "text-purple-500", label: "Level ups" },
-  { key: "kudos", icon: Star, color: "text-amber-500", label: "Kudos" },
+  { key: "kudos", icon: Star, color: "text-warning-strong", label: "Kudos" },
   { key: "quests", icon: CheckCircle, color: "text-green-500", label: "Quests" },
 ] as const;
 

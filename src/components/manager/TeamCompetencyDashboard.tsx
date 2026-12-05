@@ -128,7 +128,7 @@ export function TeamCompetencyDashboard() {
         {[
           { icon: Target, color: "bg-primary/20", textColor: "text-primary", value: `${teamStats.avgTeamScore}%`, label: "Média da equipe" },
           { icon: TrendingUp, color: "bg-green-500/20", textColor: "text-green-500", value: teamStats.teamStrengths.length, label: "Competências fortes" },
-          { icon: AlertTriangle, color: "bg-amber-500/20", textColor: "text-amber-500", value: teamStats.teamGaps.length, label: "Gaps identificados" },
+          { icon: AlertTriangle, color: "bg-amber-500/20", textColor: "text-warning-strong", value: teamStats.teamGaps.length, label: "Gaps identificados" },
           { icon: Users, color: "bg-red-500/20", textColor: "text-red-500", value: teamStats.membersWithGaps, label: "Membros com gaps" },
         ].map((stat, i) => (
           <motion.div key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}>
@@ -149,8 +149,8 @@ export function TeamCompetencyDashboard() {
 
       {/* Gaps Alert */}
       {teamStats.teamGaps.length > 0 && (
-        <Card className="p-4 bg-amber-500/10 border-amber-500/30"><div className="flex items-start gap-3"><AlertTriangle className="w-5 h-5 text-amber-500 mt-0.5" /><div className="flex-1"><h4 className="font-semibold text-amber-400">Gaps de competência</h4><div className="flex flex-wrap gap-2 mt-3">{teamStats.teamGaps.map(gap => <Badge key={gap.area} variant="outline" className="border-amber-500/30 text-amber-400">{gap.area}: {gap.value}%</Badge>)}</div></div>
-          <Button variant="outline" size="sm" className="border-amber-500/30 text-amber-400" onClick={() => { const m = [...teamCompetencies].sort((a, b) => b.gaps.length - a.gaps.length)[0]; if (m) handleGetRecommendations(m); }} disabled={recommendationsMutation.isPending}>{recommendationsMutation.isPending ? <Spinner className="w-4 h-4" /> : <Sparkles className="w-4 h-4 mr-2" />}Sugerir Trilhas IA</Button>
+        <Card className="p-4 bg-amber-500/10 border-amber-500/30"><div className="flex items-start gap-3"><AlertTriangle className="w-5 h-5 text-warning-strong mt-0.5" /><div className="flex-1"><h4 className="font-semibold text-warning-strong">Gaps de competência</h4><div className="flex flex-wrap gap-2 mt-3">{teamStats.teamGaps.map(gap => <Badge key={gap.area} variant="outline" className="border-amber-500/30 text-warning-strong">{gap.area}: {gap.value}%</Badge>)}</div></div>
+          <Button variant="outline" size="sm" className="border-amber-500/30 text-warning-strong" onClick={() => { const m = [...teamCompetencies].sort((a, b) => b.gaps.length - a.gaps.length)[0]; if (m) handleGetRecommendations(m); }} disabled={recommendationsMutation.isPending}>{recommendationsMutation.isPending ? <Spinner className="w-4 h-4" /> : <Sparkles className="w-4 h-4 mr-2" />}Sugerir Trilhas IA</Button>
         </div></Card>
       )}
 
@@ -170,7 +170,7 @@ export function TeamCompetencyDashboard() {
                       </div>
                       <div className="flex items-center gap-4">
                         <div className="hidden md:flex items-center gap-2">
-                          {member.gaps.length > 0 && <Badge variant="outline" className="border-amber-500/30 text-amber-400 text-xs">{member.gaps.length} gap{member.gaps.length > 1 ? "s" : ""}</Badge>}
+                          {member.gaps.length > 0 && <Badge variant="outline" className="border-amber-500/30 text-warning-strong text-xs">{member.gaps.length} gap{member.gaps.length > 1 ? "s" : ""}</Badge>}
                           {member.strengths.length > 0 && <Badge variant="outline" className="border-green-500/30 text-green-400 text-xs">{member.strengths.length} forte{member.strengths.length > 1 ? "s" : ""}</Badge>}
                         </div>
                         <div className="flex items-center gap-2 min-w-[120px]"><Progress

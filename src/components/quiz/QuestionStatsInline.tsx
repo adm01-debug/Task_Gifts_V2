@@ -26,7 +26,7 @@ export default function QuestionStatsInline({ questionId }: QuestionStatsInlineP
   const rateColor = stats.rate >= 70 
     ? "text-green-500" 
     : stats.rate >= 40 
-      ? "text-yellow-500" 
+      ? "text-warning-strong" 
       : "text-red-500";
 
   return (

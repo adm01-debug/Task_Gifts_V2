@@ -19,7 +19,7 @@ export const COMBO_TIERS = [
   { minActions: 3, multiplier: 1.5, label: "Aquecendo", color: "text-blue-500", bgColor: "bg-blue-500/20" },
   { minActions: 5, multiplier: 2.0, label: "Em Chamas!", color: "text-orange-500", bgColor: "bg-orange-500/20" },
   { minActions: 8, multiplier: 2.5, label: "Imparável!", color: "text-red-500", bgColor: "bg-red-500/20" },
-  { minActions: 12, multiplier: 3.0, label: "LENDÁRIO!", color: "text-amber-500", bgColor: "bg-amber-500/20" },
+  { minActions: 12, multiplier: 3.0, label: "LENDÁRIO!", color: "text-warning-strong", bgColor: "bg-amber-500/20" },
 ] as const;
 
 export const comboService = {

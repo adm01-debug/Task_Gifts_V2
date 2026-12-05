@@ -82,7 +82,7 @@ export function ENPSTrendChart() {
   // Get score classification
   const getScoreClass = (score: number) => {
     if (score >= 50) return { label: "Excelente", color: "text-green-500", bg: "bg-green-500/20" };
-    if (score >= 0) return { label: "Bom", color: "text-yellow-500", bg: "bg-yellow-500/20" };
+    if (score >= 0) return { label: "Bom", color: "text-warning-strong", bg: "bg-yellow-500/20" };
     return { label: "Crítico", color: "text-red-500", bg: "bg-red-500/20" };
   };
 

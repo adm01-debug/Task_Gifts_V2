@@ -23,7 +23,7 @@ import { Spinner } from "@/components/ui/spinner";
 
 const statusConfig = {
   active: { label: 'Ativa', color: 'bg-green-500/20 text-green-400 border-green-500/30', icon: CheckCircle },
-  expiring_soon: { label: 'Expirando', color: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30', icon: Clock },
+  expiring_soon: { label: 'Expirando', color: 'bg-yellow-500/20 text-warning-strong border-yellow-500/30', icon: Clock },
   expired: { label: 'Expirada', color: 'bg-red-500/20 text-red-400 border-red-500/30', icon: AlertTriangle },
   revoked: { label: 'Revogada', color: 'bg-gray-500/20 text-gray-400 border-gray-500/30', icon: AlertTriangle },
 };
@@ -116,7 +116,7 @@ function CertificationCard({
 
             {userCert.expires_at && (
               <span className={`text-xs flex items-center gap-1 ${
-                isExpired ? 'text-red-400' : isExpiringSoon ? 'text-yellow-400' : 'text-muted-foreground'
+                isExpired ? 'text-red-400' : isExpiringSoon ? 'text-warning-strong' : 'text-muted-foreground'
               }`}>
                 <Clock className="w-3 h-3" />
                 {isExpired 
@@ -262,7 +262,7 @@ export function CertificationsPanel() {
           </CardTitle>
           
           {(expiringCerts?.length || 0) + (expiredCerts?.length || 0) > 0 && (
-            <Badge className="bg-yellow-500/20 text-yellow-400 border-yellow-500/30">
+            <Badge className="bg-yellow-500/20 text-warning-strong border-yellow-500/30">
               <AlertTriangle className="w-3 h-3 mr-1" />
               {(expiringCerts?.length || 0) + (expiredCerts?.length || 0)} atenção
             </Badge>
@@ -282,7 +282,7 @@ export function CertificationsPanel() {
           <Progress
             aria-label="Progresso: Conformidade - certificações obrigatórias" value={compliancePercent} className="h-2" />
           {mandatoryPending.length > 0 && (
-            <p className="text-xs text-yellow-400 mt-2 flex items-center gap-1">
+            <p className="text-xs text-warning-strong mt-2 flex items-center gap-1">
               <AlertTriangle className="w-3 h-3" />
               {mandatoryPending.length} certificação(ões) obrigatória(s) pendente(s)
             </p>
@@ -296,7 +296,7 @@ export function CertificationsPanel() {
             <div className="text-xs text-muted-foreground">Ativas</div>
           </div>
           <div className="text-center p-3 rounded-lg bg-yellow-500/10 border border-yellow-500/20">
-            <div className="text-2xl font-bold text-yellow-400">{expiringCerts?.length || 0}</div>
+            <div className="text-2xl font-bold text-warning-strong">{expiringCerts?.length || 0}</div>
             <div className="text-xs text-muted-foreground">Expirando</div>
           </div>
           <div className="text-center p-3 rounded-lg bg-red-500/10 border border-red-500/20">

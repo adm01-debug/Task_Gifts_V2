@@ -125,7 +125,7 @@ export function SurveyCreator() {
     active: "bg-green-500/10 text-green-500",
     completed: "bg-blue-500/10 text-blue-500",
     closed: "bg-blue-500/10 text-blue-500",
-    paused: "bg-yellow-500/10 text-yellow-500",
+    paused: "bg-yellow-500/10 text-warning-strong",
   };
 
   if (isLoading) {

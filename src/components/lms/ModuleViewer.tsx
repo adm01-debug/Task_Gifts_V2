@@ -953,11 +953,11 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
                  <div className="flex items-center justify-between p-4 rounded-xl bg-background/50 border border-primary/10">
                    <div className="flex items-center gap-3">
                      <div className="w-10 h-10 rounded-full bg-amber-500/10 flex items-center justify-center">
-                       <Star className="h-5 w-5 text-amber-500 fill-amber-500" />
+                       <Star className="h-5 w-5 text-warning-strong fill-amber-500" />
                      </div>
                      <span className="text-sm font-bold">XP bonus</span>
                    </div>
-                   <span className="text-xl font-black text-amber-500">+{module.xp_reward}</span>
+                   <span className="text-xl font-black text-warning-strong">+{module.xp_reward}</span>
                  </div>
 
                  <div className="flex items-center justify-between p-4 rounded-xl bg-background/50 border border-primary/10">

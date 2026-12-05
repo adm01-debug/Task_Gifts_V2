@@ -106,7 +106,7 @@ export function DailyLoginBonus({
                      "w-full aspect-square rounded-2xl flex flex-col items-center justify-center gap-1 transition-all duration-300 border relative overflow-hidden group",
                      isClaimed && "bg-emerald-500/10 border-emerald-500/30 text-emerald-500 shadow-inner",
                      isToday && "bg-primary/20 border-primary ring-2 ring-primary/20 animate-pulse cursor-pointer",
-                     isLocked && "bg-white/5 border-white/5 text-muted-foreground/40",
+                     isLocked && "bg-white/5 border-white/5 text-muted-foreground",
                      reward.isMilestone && !isClaimed && "bg-gradient-to-br from-amber-500/20 to-orange-500/20 border-amber-500/40 shadow-glow-sm"
                    )}
                 >
@@ -120,7 +120,7 @@ export function DailyLoginBonus({
                     ) : isLocked ? (
                       <Lock className="w-4 h-4" />
                     ) : reward.isMilestone ? (
-                      <Crown className="w-5 h-5 text-amber-500" />
+                      <Crown className="w-5 h-5 text-warning-strong" />
                     ) : (
                       <Gift className={cn("w-5 h-5", isToday && "text-primary")} />
                     )}
@@ -134,7 +134,7 @@ export function DailyLoginBonus({
                           exit={{ scale: 0 }}
                           className="absolute inset-0 flex items-center justify-center"
                         >
-                          <Sparkles className="w-8 h-8 text-amber-500" />
+                          <Sparkles className="w-8 h-8 text-warning-strong" />
                         </motion.div>
                       )}
                     </AnimatePresence>
@@ -186,7 +186,7 @@ export function DailyLoginBonus({
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <span className="text-blue-500 font-medium">+{availableReward.xp} XP</span>
                     <span>•</span>
-                    <span className="text-amber-500 font-medium">+{availableReward.coins} coins</span>
+                    <span className="text-warning-strong font-medium">+{availableReward.coins} coins</span>
                     {availableReward.special && (
                       <>
                         <span>•</span>
@@ -214,7 +214,7 @@ export function DailyLoginBonus({
 
         {/* Streak Bonus Info */}
         <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
-          <Star className="w-3 h-3 text-amber-500" />
+          <Star className="w-3 h-3 text-warning-strong" />
           <span>Complete 7 dias para ganhar <strong className="text-foreground">bônus especial!</strong></span>
         </div>
 

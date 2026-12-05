@@ -169,7 +169,7 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
           <CardContent>
             <ul className="space-y-1.5">
               {followUpFromLast.map((item, idx) => (
-                <li key={idx} className="text-sm text-amber-700 dark:text-amber-400 flex items-center gap-2">
+                <li key={idx} className="text-sm text-amber-700 dark:text-warning-strong flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
                   {item}
                 </li>

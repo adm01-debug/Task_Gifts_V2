@@ -153,7 +153,7 @@ export const ProfileCard: StoryObj = {
           
           <div className="flex flex-wrap gap-1 pt-2">
             <Badge variant="outline" className="text-xs">
-              <Trophy className="mr-1 h-3 w-3 text-amber-500" /> Top 10
+              <Trophy className="mr-1 h-3 w-3 text-warning-strong" /> Top 10
             </Badge>
             <Badge variant="outline" className="text-xs">
               <Star className="mr-1 h-3 w-3 text-purple-500" /> Mentor
@@ -208,7 +208,7 @@ export const LeaderboardEntry: StoryObj = {
           }`}
         >
           <span className={`w-6 text-center font-bold ${
-            user.pos === 1 ? 'text-amber-500' : 
+            user.pos === 1 ? 'text-warning-strong' : 
             user.pos === 2 ? 'text-slate-400' : 
             user.pos === 3 ? 'text-amber-700' : 'text-muted-foreground'
           }`}>

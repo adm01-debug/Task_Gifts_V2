@@ -151,7 +151,7 @@ export function LevelUpCelebration({
                     transition={{ duration: 1.5, repeat: Infinity }}
                     className="absolute -top-1 -right-1"
                   >
-                    <Sparkles className="w-6 h-6 text-yellow-400" />
+                    <Sparkles className="w-6 h-6 text-warning-strong" />
                   </motion.div>
                 </div>
               </motion.div>
@@ -184,15 +184,15 @@ export function LevelUpCelebration({
                   animate={{ x: [0, 5, 0] }}
                   transition={{ duration: 0.5, repeat: Infinity }}
                 >
-                  <ChevronUp className="w-8 h-8 text-yellow-500 rotate-90" />
+                  <ChevronUp className="w-8 h-8 text-warning-strong rotate-90" />
                 </motion.div>
 
                 <div className="text-center">
-                  <p className="text-yellow-500 text-sm font-medium">Novo</p>
+                  <p className="text-warning-strong text-sm font-medium">Novo</p>
                   <motion.p
                     animate={{ scale: [1, 1.1, 1] }}
                     transition={{ duration: 0.5, repeat: Infinity }}
-                    className="text-4xl font-bold text-yellow-500"
+                    className="text-4xl font-bold text-warning-strong"
                   >
                     {newLevel}
                   </motion.p>
@@ -231,7 +231,7 @@ export function LevelUpCelebration({
                           transition={{ delay: 0.2, type: "spring" }}
                           className="px-4 py-2 bg-yellow-500/20 rounded-full"
                         >
-                          <span className="text-yellow-500 font-semibold">
+                          <span className="text-warning-strong font-semibold">
                             +{rewards.coins} 🪙
                           </span>
                         </motion.div>

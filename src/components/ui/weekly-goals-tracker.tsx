@@ -102,7 +102,7 @@ export function WeeklyGoalsTracker({
          <div className="flex items-center justify-between">
            <div className="flex items-center gap-3">
              <div className="w-10 h-10 rounded-2xl bg-amber-500/20 flex items-center justify-center shadow-glow-sm">
-               <Target className="w-5 h-5 text-amber-500" />
+               <Target className="w-5 h-5 text-warning-strong" />
              </div>
              <div>
                <CardTitle className="text-xs font-black uppercase tracking-widest leading-none mb-1">Weekly Directives</CardTitle>
@@ -127,7 +127,7 @@ export function WeeklyGoalsTracker({
                <div>
                  <p className="text-caption font-black uppercase tracking-widest text-primary opacity-70">Total Efficiency</p>
                  <p className="text-base font-black italic tracking-tighter">
-                   {completedGoals} / {goals.length} <span className="text-muted-foreground/50 not-italic ml-1 uppercase text-caption tracking-normal font-bold">Goals Locked</span>
+                   {completedGoals} / {goals.length} <span className="text-muted-foreground not-italic ml-1 uppercase text-caption tracking-normal font-bold">Goals Locked</span>
                  </p>
                </div>
              </div>
@@ -269,8 +269,8 @@ export function WeeklyGoalsTracker({
             className="p-4 rounded-xl bg-gradient-to-r from-amber-500/10 to-orange-500/10 border border-amber-500/20 text-center"
           >
             <div className="flex items-center justify-center gap-2 mb-2">
-              <Trophy className="w-6 h-6 text-amber-500" />
-              <span className="font-bold text-amber-600 dark:text-amber-400">
+              <Trophy className="w-6 h-6 text-warning-strong" />
+              <span className="font-bold text-amber-600 dark:text-warning-strong">
                 Todas as metas completas!
               </span>
             </div>

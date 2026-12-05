@@ -36,13 +36,13 @@ import { EmptyState } from "@/components/ui/empty-state";
 
 const difficultyConfig = {
   easy: { label: 'Fácil', color: 'bg-emerald-500/20 text-emerald-500' },
-  medium: { label: 'Médio', color: 'bg-amber-500/20 text-amber-500' },
+  medium: { label: 'Médio', color: 'bg-amber-500/20 text-warning-strong' },
   hard: { label: 'Difícil', color: 'bg-red-500/20 text-red-500' },
 };
 
 const quizTypeConfig = {
   magic_cards: { label: 'Cartas mágicas', icon: Sparkles, color: 'text-primary' },
-  millionaire: { label: 'Show do milhão', icon: Trophy, color: 'text-amber-500' },
+  millionaire: { label: 'Show do milhão', icon: Trophy, color: 'text-warning-strong' },
 };
 
 function QuizAdminContent() {

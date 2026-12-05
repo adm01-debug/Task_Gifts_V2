@@ -66,7 +66,7 @@ export const TeamMemberRow = ({ member, index }: { member: TeamMember; index: nu
             aria-label="Missões concluídas pelo membro da equipe" value={progressPercent} className="h-1.5 flex-1" /><span className="text-xs text-muted-foreground whitespace-nowrap">{semAtribuicao ? "sem quests atribuídas" : `${member.questsCompleted}/${member.questsTotal}`}</span></div>
           </div>
           <div className="hidden md:flex items-center gap-6">
-            <div className="text-center"><div className="flex items-center gap-1 text-amber-400"><Flame className="w-4 h-4" /><span className="font-bold">{member.streak}</span></div><p className="text-xs text-muted-foreground">Streak</p></div>
+            <div className="text-center"><div className="flex items-center gap-1 text-warning-strong"><Flame className="w-4 h-4" /><span className="font-bold">{member.streak}</span></div><p className="text-xs text-muted-foreground">Streak</p></div>
             <div className="text-center"><p className="font-bold text-foreground">{formatNumber(member.xp)}</p><p className="text-xs text-muted-foreground">XP total</p></div>
           </div>
           <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />

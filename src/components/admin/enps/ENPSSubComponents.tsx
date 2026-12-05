@@ -241,7 +241,7 @@ export function SurveyResultsCard({ surveyId }: { surveyId: string }) {
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <Minus className="w-5 h-5 text-yellow-500" />
+              <Minus className="w-5 h-5 text-warning-strong" />
               <div className="flex-1">
                 <div className="flex justify-between text-sm mb-1"><span>Neutros (7-8)</span><span className="font-medium">{stats.passivePercent}%</span></div>
                 <Progress
@@ -259,7 +259,7 @@ export function SurveyResultsCard({ surveyId }: { surveyId: string }) {
             <div className="pt-4 border-t">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-medium">Score eNPS</span>
-                <span className={`text-2xl font-bold ${stats.score >= 50 ? "text-green-500" : stats.score >= 0 ? "text-yellow-500" : "text-red-500"}`}>
+                <span className={`text-2xl font-bold ${stats.score >= 50 ? "text-green-500" : stats.score >= 0 ? "text-warning-strong" : "text-red-500"}`}>
                   {stats.score}
                 </span>
               </div>

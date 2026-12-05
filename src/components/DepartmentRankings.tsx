@@ -69,7 +69,7 @@ interface RankingUser {
 }
 
 function getRankIcon(rank: number) {
-  if (rank === 1) return <Crown className="h-5 w-5 text-amber-400" />;
+  if (rank === 1) return <Crown className="h-5 w-5 text-warning-strong" />;
   if (rank === 2) return <Medal className="h-5 w-5 text-slate-400" />;
   if (rank === 3) return <Medal className="h-5 w-5 text-amber-600" />;
   return <span className="text-sm font-bold text-muted-foreground">#{rank}</span>;
@@ -130,7 +130,7 @@ function RankingCard({
               
               <div className="flex items-center gap-3 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1">
-                  <Star className="h-3 w-3 text-amber-400" />
+                  <Star className="h-3 w-3 text-warning-strong" />
                   {formatNumber(user.xp)} XP
                 </span>
                 <span className="flex items-center gap-1">
@@ -333,12 +333,12 @@ export default function DepartmentRankings() {
             {/* 1st Place */}
             <div className="flex flex-col items-center">
               <Avatar className="h-12 w-12 border-2 border-amber-400">
-                <AvatarFallback className="bg-amber-400/20 text-amber-400">
+                <AvatarFallback className="bg-amber-400/20 text-warning-strong">
                   {rankings[0].name.split(" ").map(n => n[0]).join("").slice(0, 2)}
                 </AvatarFallback>
               </Avatar>
               <div className="w-20 h-28 bg-amber-400/20 rounded-t-lg flex items-center justify-center mt-2">
-                <Crown className="h-8 w-8 text-amber-400" />
+                <Crown className="h-8 w-8 text-warning-strong" />
               </div>
               <span className="text-xs font-bold mt-1">1º</span>
             </div>

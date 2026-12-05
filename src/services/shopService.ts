@@ -276,7 +276,7 @@ export const shopService = {
       legendary: {
         label: "Lendário",
         color: "bg-amber-500",
-        textColor: "text-amber-500",
+        textColor: "text-warning-strong",
         borderColor: "border-amber-500",
         bgGlow: "shadow-amber-500/40",
       },

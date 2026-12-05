@@ -73,7 +73,7 @@ const defaultPowerUps: PowerUp[] = [
     icon: Star,
     multiplier: 1.5,
     duration: 60,
-    color: "text-amber-500",
+    color: "text-warning-strong",
     gradient: "from-amber-500 to-orange-500",
     cost: 120,
   },
@@ -122,7 +122,7 @@ export function PowerUps({
              </div>
            </div>
            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/60 border border-white/10 shadow-inner">
-             <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500 animate-bounce" />
+             <Star className="w-3.5 h-3.5 text-warning-strong fill-amber-500 animate-bounce" />
              <span className="text-xs font-black text-white italic tracking-wider">
                {formatNumber(userCoins)}
              </span>
@@ -190,7 +190,7 @@ export function PowerUps({
                    <div className={cn(
                      "flex items-center gap-1 px-2 py-1 rounded-lg text-caption font-black italic shadow-inner",
                      canAfford 
-                       ? "bg-amber-500/20 text-amber-500 border border-amber-500/30" 
+                       ? "bg-amber-500/20 text-warning-strong border border-amber-500/30" 
                        : "bg-destructive/20 text-destructive border border-destructive/30"
                    )}>
                      <Star className="w-3 h-3 fill-current" />

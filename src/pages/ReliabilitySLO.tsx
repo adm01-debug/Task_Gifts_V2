@@ -30,7 +30,7 @@ interface TimelineRow {
 
 function healthColor(rate: number): string {
   if (rate >= 99) return "text-emerald-500";
-  if (rate >= 95) return "text-amber-500";
+  if (rate >= 95) return "text-warning-strong";
   return "text-destructive";
 }
 

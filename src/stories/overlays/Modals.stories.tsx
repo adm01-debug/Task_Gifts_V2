@@ -304,7 +304,7 @@ export const SendKudosModal: Story = {
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Star className="h-5 w-5 text-warning" />
+            <Star className="h-5 w-5 text-warning-strong" />
             Enviar Kudos
           </DialogTitle>
           <DialogDescription>

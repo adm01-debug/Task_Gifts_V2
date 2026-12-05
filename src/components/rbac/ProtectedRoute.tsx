@@ -161,7 +161,7 @@ function AcessoNegado({ motivo, exigencia }: { motivo?: string; exigencia: strin
         description={
           <>
             <span className="block">{motivo || "Você não tem permissão para acessar esta página."}</span>
-            {exigencia && <span className="mt-1 block text-caption text-muted-foreground/80">{exigencia}</span>}
+            {exigencia && <span className="mt-1 block text-caption text-muted-foreground">{exigencia}</span>}
           </>
         }
         onRetry={solicitarAcesso}

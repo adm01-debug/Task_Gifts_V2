@@ -32,7 +32,7 @@ interface RecommendationsResponse {
 
 const priorityConfig = {
   alta: { color: "text-red-500", bgColor: "bg-red-500/10", label: "Alta" },
-  média: { color: "text-amber-500", bgColor: "bg-amber-500/10", label: "Média" },
+  média: { color: "text-warning-strong", bgColor: "bg-amber-500/10", label: "Média" },
   baixa: { color: "text-blue-500", bgColor: "bg-blue-500/10", label: "Baixa" },
 };
 
@@ -172,7 +172,7 @@ export function TrailRecommendations() {
             <CardHeader className="pb-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Lightbulb className="w-5 h-5 text-amber-500" />
+                  <Lightbulb className="w-5 h-5 text-warning-strong" />
                   <CardTitle className="text-lg">Análise do perfil</CardTitle>
                 </div>
                 <Button
@@ -204,7 +204,7 @@ export function TrailRecommendations() {
                   <p className="text-xs text-muted-foreground mb-1">Gaps identificados</p>
                   <div className="flex flex-wrap gap-1">
                     {recommendations.analysis.gaps.map((g, i) => (
-                      <Badge key={i} variant="outline" className="text-amber-500 border-amber-500/30 bg-amber-500/10">
+                      <Badge key={i} variant="outline" className="text-warning-strong border-amber-500/30 bg-amber-500/10">
                         {g}
                       </Badge>
                     ))}

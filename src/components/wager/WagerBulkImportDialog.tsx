@@ -138,7 +138,7 @@ export function WagerBulkImportDialog({ existingDates }: WagerBulkImportDialogPr
                     {importable.length} prontas
                   </Badge>
                   <Badge variant="outline" className="gap-1">
-                    <AlertTriangle className="h-3 w-3 text-amber-500" />
+                    <AlertTriangle className="h-3 w-3 text-warning-strong" />
                     {report.valid.length - importable.length} em conflito de data
                   </Badge>
                   <Badge variant="outline" className="gap-1">
@@ -161,7 +161,7 @@ export function WagerBulkImportDialog({ existingDates }: WagerBulkImportDialogPr
                               row.errors.length > 0
                                 ? "text-destructive"
                                 : row.conflict
-                                  ? "text-amber-500"
+                                  ? "text-warning-strong"
                                   : "text-emerald-500",
                             )}
                           >

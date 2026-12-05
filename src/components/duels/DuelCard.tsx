@@ -36,7 +36,7 @@ export const DuelCard = forwardRef<HTMLDivElement, DuelCardProps>(({ duel, userI
 
   const getStatusColor = () => {
     switch (duel.status) {
-      case 'pending': return 'bg-warning/20 text-warning border-warning/30';
+      case 'pending': return 'bg-warning/20 text-warning-strong border-warning/30';
       case 'accepted': return 'bg-primary/20 text-primary border-primary/30';
       case 'active': return 'bg-success/20 text-success border-success/30';
       case 'completed': return 'bg-secondary/20 text-secondary border-secondary/30';

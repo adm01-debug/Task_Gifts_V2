@@ -168,9 +168,9 @@ export function TwoFactorSetup() {
 
             <div className="bg-amber-500/10 border border-amber-500/20 p-4 rounded-lg">
               <div className="flex items-start gap-2">
-                <AlertTriangle className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
+                <AlertTriangle className="h-5 w-5 text-warning-strong shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="font-medium text-amber-600 dark:text-amber-400">
+                  <h4 className="font-medium text-amber-600 dark:text-warning-strong">
                     Códigos de backup
                   </h4>
                   <p className="text-sm text-muted-foreground mt-1 mb-3">

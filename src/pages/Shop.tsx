@@ -186,7 +186,7 @@ export default function Shop() {
      <PageShell 
        title={rotuloDoMenu("/loja")} 
        subtitle="Troque suas moedas por produtos e benefícios exclusivos"
-       icon={<Sparkles className="w-6 h-6 text-amber-500" />}
+       icon={<Sparkles className="w-6 h-6 text-warning-strong" />}
      >
        <SEOHead title={seoConfig.title} description={seoConfig.description} keywords={seoConfig.keywords} />
        {celebration && <CelebrationEffect isActive={celebration.active} type={celebration.type} onComplete={() => setCelebration(null)} />}
@@ -213,12 +213,12 @@ export default function Shop() {
                 </div>
                 
                 <div className="text-center md:text-left">
-                  <p className="text-caption md:text-xs font-black uppercase tracking-[0.4em] text-amber-500/80 mb-2">Seu saldo de moedas</p>
+                  <p className="text-caption md:text-xs font-black uppercase tracking-[0.4em] text-warning-strong/80 mb-2">Seu saldo de moedas</p>
                   <div className="flex items-baseline gap-2">
                     <h2 className="text-5xl md:text-7xl font-black italic tracking-tighter text-white drop-shadow-2xl">
                       {formatNumber(userCoins)}
                     </h2>
-                    <span className="text-lg md:text-2xl font-black text-amber-500 uppercase tracking-tighter italic">Moedas</span>
+                    <span className="text-lg md:text-2xl font-black text-warning-strong uppercase tracking-tighter italic">Moedas</span>
                   </div>
                 </div>
               </div>
@@ -372,7 +372,7 @@ export default function Shop() {
                     <div className="flex items-center justify-between p-4 rounded-2xl bg-zinc-900/50 border border-white/5">
                       <span className="text-caption font-black text-zinc-500 uppercase tracking-widest">Custo operacional</span>
                       <div className="flex items-center gap-2">
-                        <Coins className="w-4 h-4 text-amber-500" />
+                        <Coins className="w-4 h-4 text-warning-strong" />
                         <span className="text-xl font-black italic tracking-tighter text-white">
                           {selectedPromotion && selectedPromotion.discount_coins == null && selectedPromotion.discount_percent != null && (
                             <span className="text-sm text-zinc-500 line-through mr-2">{formatNumber(selectedReward.price_coins)}</span>

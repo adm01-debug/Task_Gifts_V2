@@ -140,7 +140,7 @@ interface AchievementToastProps {
             <span className="text-xs font-bold text-primary uppercase tracking-wider">
               Conquista desbloqueada!
             </span>
-            <PartyPopper className="w-4 h-4 text-warning" />
+            <PartyPopper className="w-4 h-4 text-warning-strong" />
           </motion.div>
           
           <motion.h4

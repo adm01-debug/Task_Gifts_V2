@@ -274,7 +274,7 @@ export function MagicCardQuiz({ questions, title = "Quiz Cartas mágicas", onCom
           }}
           transition={{ duration: 0.5 }}
         >
-          <Trophy className={`w-20 h-20 mx-auto mb-6 ${isPerfect ? 'text-amber-400' : 'text-primary'}`} />
+          <Trophy className={`w-20 h-20 mx-auto mb-6 ${isPerfect ? 'text-warning-strong' : 'text-primary'}`} />
         </motion.div>
         
         <h2 className="text-3xl font-bold mb-2">
@@ -295,7 +295,7 @@ export function MagicCardQuiz({ questions, title = "Quiz Cartas mágicas", onCom
             <p className="text-xs text-muted-foreground">Acertos</p>
           </Card>
           <Card className="p-4 bg-amber-500/10 border-amber-500/20">
-            <p className="text-2xl font-bold text-amber-500">{percentage}%</p>
+            <p className="text-2xl font-bold text-warning-strong">{percentage}%</p>
             <p className="text-xs text-muted-foreground">Aproveitamento</p>
           </Card>
         </div>
@@ -323,12 +323,12 @@ export function MagicCardQuiz({ questions, title = "Quiz Cartas mágicas", onCom
         </div>
         <div className="flex items-center gap-4">
           {streak >= 2 && (
-            <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30 animate-pulse">
+            <Badge className="bg-amber-500/20 text-warning-strong border-amber-500/30 animate-pulse">
               🔥 Streak x{streak}
             </Badge>
           )}
           <Badge variant="outline" className="text-lg px-4 py-2">
-            <Zap className="w-4 h-4 mr-1 text-amber-400" />
+            <Zap className="w-4 h-4 mr-1 text-warning-strong" />
             {score} pts
           </Badge>
         </div>

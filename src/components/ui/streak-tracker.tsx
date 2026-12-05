@@ -197,7 +197,7 @@ export function StreakTracker({
         {/* Stats */}
         <div className="grid grid-cols-2 gap-3 pt-2">
           <div className="flex items-center gap-2 p-2 rounded-lg bg-muted/50">
-            <Trophy className="w-4 h-4 text-yellow-500" />
+            <Trophy className="w-4 h-4 text-warning-strong" />
             <div>
               <p className="text-xs text-muted-foreground">Melhor streak</p>
               <p className="font-semibold">{data.bestStreak} dias</p>

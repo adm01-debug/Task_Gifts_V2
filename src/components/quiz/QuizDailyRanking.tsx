@@ -113,7 +113,7 @@ export function QuizDailyRanking() {
   const getRankIcon = useCallback((rank: number) => {
     switch (rank) {
       case 1:
-        return <Crown className="w-5 h-5 text-yellow-500" />;
+        return <Crown className="w-5 h-5 text-warning-strong" />;
       case 2:
         return <Medal className="w-5 h-5 text-gray-400" />;
       case 3:

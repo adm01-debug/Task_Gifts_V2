@@ -93,6 +93,9 @@
     --secondary-foreground: 0 0% 100%;
     --warning: 42 95% 48%;
     --warning-foreground: 30 100% 8%;
+    /* Texto de aviso no claro: o amarelo vivo é fundo/ícone. 28% dá 4,86:1
+       sobre o trilho cinza e 6:1 sobre o card. */
+    --warning-text: 38 92% 28%;
     --muted: 40 15% 90%;
     --muted-foreground: 225 22% 40%;
     --accent: 275 70% 45%;
@@ -144,6 +147,7 @@
     --success-foreground: 228 35% 6%;
     --warning: 45 100% 55%;
     --warning-foreground: 228 35% 6%;
+    --warning-text: 45 100% 62%;
     --muted: 228 22% 14%;
     --muted-foreground: 220 18% 70%;
     --accent: 20 90% 42%;

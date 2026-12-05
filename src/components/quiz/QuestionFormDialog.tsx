@@ -93,7 +93,7 @@ export function QuestionFormDialog({
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="magic_cards"><span className="flex items-center gap-2"><Sparkles className="w-4 h-4 text-primary" />Cartas mágicas</span></SelectItem>
-                  <SelectItem value="millionaire"><span className="flex items-center gap-2"><Trophy className="w-4 h-4 text-amber-500" />Show do milhão</span></SelectItem>
+                  <SelectItem value="millionaire"><span className="flex items-center gap-2"><Trophy className="w-4 h-4 text-warning-strong" />Show do milhão</span></SelectItem>
                 </SelectContent>
               </Select>
             </div>

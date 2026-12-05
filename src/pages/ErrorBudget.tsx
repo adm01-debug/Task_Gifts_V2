@@ -82,7 +82,7 @@ function BudgetCard({
       </CardHeader>
       <CardContent className="space-y-3">
         <div className="flex items-baseline gap-2">
-          <div className={`text-3xl font-bold ${block.status === "critical" ? "text-destructive" : block.status === "high" ? "text-orange-500" : block.status === "warning" ? "text-amber-500" : "text-emerald-500"}`}>
+          <div className={`text-3xl font-bold ${block.status === "critical" ? "text-destructive" : block.status === "high" ? "text-orange-500" : block.status === "warning" ? "text-warning-strong" : "text-emerald-500"}`}>
             {block.burn_pct}%
           </div>
           <span className="text-xs text-muted-foreground">consumido em 30d</span>

@@ -75,7 +75,7 @@ export function QuestStatsModal({ quest, open, onClose }: QuestStatsModalProps) 
             </div>
             <div className="flex items-center gap-2">
               <div className="p-2 rounded-lg bg-yellow-500/10">
-                <Coins className="h-4 w-4 text-yellow-400" />
+                <Coins className="h-4 w-4 text-warning-strong" />
               </div>
               <div>
                 <p className="text-sm font-medium">{quest.coin_reward} coins</p>

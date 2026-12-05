@@ -48,7 +48,7 @@ export function LoginAttemptsPanel() {
     const colors: Record<string, string> = {
       password: "bg-blue-500/10 text-blue-500",
       "2fa": "bg-purple-500/10 text-purple-500",
-      recovery: "bg-yellow-500/10 text-yellow-500",
+      recovery: "bg-yellow-500/10 text-warning-strong",
     };
     return colors[type] || "bg-gray-500/10 text-gray-500";
   };
@@ -58,7 +58,7 @@ export function LoginAttemptsPanel() {
       <CardHeader>
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2">
-            <ShieldAlert className="w-5 h-5 text-yellow-500" />
+            <ShieldAlert className="w-5 h-5 text-warning-strong" />
             Tentativas de login
           </CardTitle>
           <div className="relative w-64">

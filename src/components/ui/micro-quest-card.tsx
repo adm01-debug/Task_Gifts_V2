@@ -141,8 +141,8 @@ export function MicroQuestCard({ quest, onComplete, onStart }: MicroQuestCardPro
                 <span className="text-caption font-black text-primary uppercase tracking-widest">+{quest.xpReward} XP</span>
               </div>
               <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20">
-                <Star className="w-3 h-3 text-amber-500 fill-amber-500" />
-                <span className="text-caption font-black text-amber-500 uppercase tracking-widest">+{quest.coinReward}</span>
+                <Star className="w-3 h-3 text-warning-strong fill-amber-500" />
+                <span className="text-caption font-black text-warning-strong uppercase tracking-widest">+{quest.coinReward}</span>
               </div>
             </div>
           </div>

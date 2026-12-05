@@ -36,7 +36,7 @@ const variantConfig = {
   warning: {
     icon: AlertTriangle,
     iconBg: "bg-warning/10",
-    iconColor: "text-warning",
+    iconColor: "text-warning-strong",
     confirmClass: "bg-warning text-warning-foreground hover:bg-warning/90",
   },
   default: {

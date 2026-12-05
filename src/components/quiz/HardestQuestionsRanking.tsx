@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 
 const difficultyConfig: Record<string, { label: string; color: string }> = {
   easy: { label: 'Fácil', color: 'bg-emerald-500/20 text-emerald-500' },
-  medium: { label: 'Médio', color: 'bg-amber-500/20 text-amber-500' },
+  medium: { label: 'Médio', color: 'bg-amber-500/20 text-warning-strong' },
   hard: { label: 'Difícil', color: 'bg-red-500/20 text-red-500' },
 };
 
@@ -94,7 +94,7 @@ export default function HardestQuestionsRanking() {
                       text-lg font-bold
                       ${q.accuracy_rate < 30 ? 'text-red-500' : ''}
                       ${q.accuracy_rate >= 30 && q.accuracy_rate < 50 ? 'text-orange-500' : ''}
-                      ${q.accuracy_rate >= 50 ? 'text-yellow-500' : ''}
+                      ${q.accuracy_rate >= 50 ? 'text-warning-strong' : ''}
                     `}>
                       {q.accuracy_rate}%
                     </div>

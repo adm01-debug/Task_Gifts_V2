@@ -172,7 +172,7 @@ export default function RateLimitDashboard() {
                     </p>
                   </div>
                   <div className="p-3 bg-yellow-500/10 rounded-full">
-                    <ShieldAlert className="w-6 h-6 text-yellow-500" />
+                    <ShieldAlert className="w-6 h-6 text-warning-strong" />
                   </div>
                 </div>
                 <p className="text-xs text-muted-foreground mt-2">Últimas 24h</p>

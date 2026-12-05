@@ -84,7 +84,7 @@ export function WeeklyMetricCards({ metrics }: WeeklyMetricCardsProps) {
                 }`}
               />
             </div>
-            <p className="text-caption text-muted-foreground/70 mt-1">
+            <p className="text-caption text-muted-foreground mt-1">
               anterior: {metric.format(metric.previous)}
             </p>
           </motion.div>

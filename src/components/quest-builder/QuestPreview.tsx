@@ -25,7 +25,7 @@ interface QuestPreviewProps {
 
 const difficultyConfig = {
   easy: { label: "Fácil", color: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30" },
-  medium: { label: "Médio", color: "bg-amber-500/20 text-amber-400 border-amber-500/30" },
+  medium: { label: "Médio", color: "bg-amber-500/20 text-warning-strong border-amber-500/30" },
   hard: { label: "Difícil", color: "bg-orange-500/20 text-orange-400 border-orange-500/30" },
   expert: { label: "Expert", color: "bg-red-500/20 text-red-400 border-red-500/30" },
 };
@@ -87,7 +87,7 @@ export function QuestPreview({
             {xpReward} XP
           </Badge>
           
-          <Badge variant="outline" className="border-yellow-500/30 bg-yellow-500/20 text-yellow-400">
+          <Badge variant="outline" className="border-yellow-500/30 bg-yellow-500/20 text-warning-strong">
             <Coins className="mr-1 h-3 w-3" />
             {coinReward} coins
           </Badge>
@@ -167,7 +167,7 @@ export function QuestPreview({
 
         {steps.length === 0 && (
           <div className="rounded-lg border-2 border-dashed border-muted-foreground/20 p-4 text-center">
-            <CheckCircle2 className="mx-auto mb-2 h-8 w-8 text-muted-foreground/40" />
+            <CheckCircle2 className="mx-auto mb-2 h-8 w-8 text-muted-foreground" />
             <p className="text-sm text-muted-foreground">
               Adicione etapas para criar uma trilha de aprendizado
             </p>

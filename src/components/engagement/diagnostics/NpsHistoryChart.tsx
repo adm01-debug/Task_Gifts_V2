@@ -43,7 +43,7 @@ const TREND_META: Record<NpsTrend, { icon: typeof TrendingUp; label: string; ton
 
 const ZONE_TONE: Record<string, string> = {
   critical: "text-destructive",
-  attention: "text-warning",
+  attention: "text-warning-strong",
   good: "text-primary",
   excellent: "text-success",
   unknown: "text-muted-foreground",

@@ -173,8 +173,8 @@ function DailyChallengeCard({ challenge, onClaim, onStart }: DailyChallengeCardP
                   className={cn(
                     "w-3 h-3",
                     i < difficultyStars[challenge.difficulty]
-                      ? "text-yellow-500 fill-yellow-500"
-                      : "text-muted-foreground/30"
+                      ? "text-warning-strong fill-yellow-500"
+                      : "text-muted-foreground"
                   )}
                 />
               ))}
@@ -209,7 +209,7 @@ function DailyChallengeCard({ challenge, onClaim, onStart }: DailyChallengeCardP
                 <Zap className="w-3 h-3" />
                 +{challenge.xpReward} XP
               </span>
-              <span className="flex items-center gap-1 text-yellow-500">
+              <span className="flex items-center gap-1 text-warning-strong">
                 🪙 +{challenge.coinReward}
               </span>
             </div>
@@ -356,7 +356,7 @@ export function DailyChallengesWidget({
             animate={{ opacity: 1, y: 0 }}
             className="p-3 rounded-lg bg-gradient-to-r from-yellow-500/20 to-amber-500/20 border border-yellow-500/30 text-center"
           >
-            <p className="text-sm font-medium text-yellow-600 dark:text-yellow-400">
+            <p className="text-sm font-medium text-yellow-600 dark:text-warning-strong">
               🎉 Todos os desafios completos!
             </p>
             <p className="text-xs text-muted-foreground">

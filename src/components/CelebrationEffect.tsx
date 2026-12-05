@@ -191,7 +191,7 @@ export function CelebrationEffect({ isActive, type, onComplete }: CelebrationEff
                 repeatDelay: Math.random() * 0.3,
               }}
               className={`absolute w-3 h-3 ${
-                type === "legendary" ? "text-amber-400" : "text-purple-400"
+                type === "legendary" ? "text-warning-strong" : "text-purple-400"
               }`}
             >
               <svg viewBox="0 0 24 24" fill="currentColor">

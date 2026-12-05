@@ -68,7 +68,7 @@ export const PasswordStrengthIndicator = forwardRef<HTMLDivElement, PasswordStre
 
   const getStrengthIcon = () => {
     if (score <= 2) return <ShieldAlert className="h-4 w-4 text-destructive" />;
-    if (score <= 4) return <Shield className="h-4 w-4 text-yellow-500" />;
+    if (score <= 4) return <Shield className="h-4 w-4 text-warning-strong" />;
     return <ShieldCheck className="h-4 w-4 text-green-500" />;
   };
 

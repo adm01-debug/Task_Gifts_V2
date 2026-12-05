@@ -125,12 +125,12 @@ export function PersonalStatsCharts({ rarityData, difficultyData, achievementHis
       {questStats && (
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }}>
           <Card>
-            <CardHeader><CardTitle className="flex items-center gap-2"><Award className="h-5 w-5 text-amber-500" />Resumo de quests</CardTitle></CardHeader>
+            <CardHeader><CardTitle className="flex items-center gap-2"><Award className="h-5 w-5 text-warning-strong" />Resumo de quests</CardTitle></CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div className="text-center p-4 rounded-lg bg-muted/50"><div className="text-3xl font-bold text-primary">{questStats.total}</div><div className="text-sm text-muted-foreground">Total atribuídas</div></div>
                 <div className="text-center p-4 rounded-lg bg-green-500/10"><div className="text-3xl font-bold text-green-500">{questStats.completed}</div><div className="text-sm text-muted-foreground">Completadas</div></div>
-                <div className="text-center p-4 rounded-lg bg-yellow-500/10"><div className="text-3xl font-bold text-yellow-500">{questStats.inProgress}</div><div className="text-sm text-muted-foreground">Em progresso</div></div>
+                <div className="text-center p-4 rounded-lg bg-yellow-500/10"><div className="text-3xl font-bold text-warning-strong">{questStats.inProgress}</div><div className="text-sm text-muted-foreground">Em progresso</div></div>
                 <div className="text-center p-4 rounded-lg bg-purple-500/10"><div className="text-3xl font-bold text-purple-500">{formatNumber(questStats.totalXpFromQuests)}</div><div className="text-sm text-muted-foreground">XP de quests</div></div>
               </div>
             </CardContent>

@@ -48,7 +48,7 @@ const renderCustomTooltip = ({ active, payload }: TooltipContentProps) => {
       percentage >= 70
         ? { label: "Excelente", color: "text-green-400" }
         : percentage >= 40
-        ? { label: "Em desenvolvimento", color: "text-yellow-400" }
+        ? { label: "Em desenvolvimento", color: "text-warning-strong" }
         : { label: "Gap identificado", color: "text-red-400" };
 
     return (

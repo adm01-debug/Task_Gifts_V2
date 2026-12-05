@@ -48,14 +48,14 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
           <div className="absolute top-3 left-3 z-30 flex gap-2">
             {isLocked && (
               <div className="px-2 py-1 bg-black/60 backdrop-blur-md rounded-lg border border-white/10 flex items-center gap-1.5">
-                <Lock className="w-3 h-3 text-amber-500" />
+                <Lock className="w-3 h-3 text-warning-strong" />
                 <span className="text-caption font-black uppercase text-white tracking-widest">Bloqueado</span>
               </div>
             )}
             {hasCertification && !isLocked && (
               <div className="px-2 py-1 bg-amber-500/20 backdrop-blur-md rounded-lg border border-amber-500/30 flex items-center gap-1.5">
-                <Award className="w-3 h-3 text-amber-500" />
-                <span className="text-caption font-black uppercase text-amber-500 tracking-widest">Elite</span>
+                <Award className="w-3 h-3 text-warning-strong" />
+                <span className="text-caption font-black uppercase text-warning-strong tracking-widest">Elite</span>
               </div>
             )}
           </div>
@@ -71,7 +71,7 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
         </CardHeader>
         <CardContent className="flex-1 flex flex-col justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-amber-400">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-warning-strong">
               <Star className="h-3.5 w-3.5 fill-current" />
               {trail.xp_reward} XP
             </div>

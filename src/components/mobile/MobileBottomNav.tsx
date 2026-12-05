@@ -34,7 +34,7 @@ const moreNavItems: NavItem[] = [
    { icon: BarChart3, label: rotuloDoMenu("/estatisticas"), path: "/estatisticas", color: "text-blue-500" },
    { icon: MessageSquare, label: rotuloDoMenu("/feed"), path: "/feed", color: "text-green-500" },
    { icon: User, label: rotuloDoMenu("/profile"), path: "/profile", color: "text-slate-500" },
-   { icon: Sparkles, label: rotuloDoMenu("/conquistas"), path: "/conquistas", color: "text-amber-500" },
+   { icon: Sparkles, label: rotuloDoMenu("/conquistas"), path: "/conquistas", color: "text-warning-strong" },
   { icon: Bell, label: rotuloDoMenu("/announcements"), path: "/announcements", color: "text-pink-500" },
    { icon: Settings, label: rotuloDoMenu("/admin"), path: "/admin", color: "text-slate-500" },
    { icon: HelpCircle, label: rotuloDoMenu("/surveys"), path: "/surveys", color: "text-cyan-500" },

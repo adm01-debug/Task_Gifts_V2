@@ -102,7 +102,7 @@ export const StatusBadges: Story = {
       <Badge className="bg-success/20 text-success border-success/30">
         Completo
       </Badge>
-      <Badge className="bg-warning/20 text-warning border-warning/30">
+      <Badge className="bg-warning/20 text-warning-strong border-warning/30">
         Em Progresso
       </Badge>
       <Badge className="bg-muted text-muted-foreground">

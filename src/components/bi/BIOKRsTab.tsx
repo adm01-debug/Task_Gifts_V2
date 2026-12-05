@@ -69,7 +69,7 @@ export function BIOKRsTab({ okrData }: BIOKRsTabProps) {
           <p className="text-xs text-muted-foreground">OKRs atingidos</p>
         </Card>
         <Card className="card-subtle text-center p-4">
-          <div className="text-3xl font-bold text-yellow-500">{okrData.filter(o => o.atual >= o.meta * 0.7 && o.atual < o.meta).length}</div>
+          <div className="text-3xl font-bold text-warning-strong">{okrData.filter(o => o.atual >= o.meta * 0.7 && o.atual < o.meta).length}</div>
           <p className="text-xs text-muted-foreground">Em progresso</p>
         </Card>
         <Card className="card-subtle text-center p-4">

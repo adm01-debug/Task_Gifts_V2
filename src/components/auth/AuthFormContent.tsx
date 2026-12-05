@@ -165,8 +165,8 @@ export function AuthFormContent({
       {view === "login" && !isLocked && failedAttempts >= 3 && failedAttempts < 5 && (
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
           <Alert className="border-amber-500/50 bg-amber-500/10">
-            <AlertTriangle className="h-4 w-4 text-amber-500" />
-            <AlertDescription className="text-amber-600 dark:text-amber-400">
+            <AlertTriangle className="h-4 w-4 text-warning-strong" />
+            <AlertDescription className="text-amber-600 dark:text-warning-strong">
               Atenção: {5 - failedAttempts} tentativa(s) restante(s) antes do bloqueio temporário.
             </AlertDescription>
           </Alert>

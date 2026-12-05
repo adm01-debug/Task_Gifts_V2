@@ -98,10 +98,10 @@ export function TeamCertificationsPanel() {
             className="p-4 rounded-xl bg-yellow-500/5 border border-yellow-500/20"
           >
             <div className="flex items-center gap-2 mb-2">
-              <Clock className="w-4 h-4 text-yellow-400" />
+              <Clock className="w-4 h-4 text-warning-strong" />
               <span className="text-sm font-medium">Atenção</span>
             </div>
-            <div className="text-2xl font-bold text-yellow-400">{warningMembers.length}</div>
+            <div className="text-2xl font-bold text-warning-strong">{warningMembers.length}</div>
             <p className="text-xs text-muted-foreground">
               Certificações expirando em breve
             </p>
@@ -187,7 +187,7 @@ export function TeamCertificationsPanel() {
         {/* Warning Members */}
         {warningMembers.length > 0 && (
           <div className="space-y-3">
-            <h4 className="text-sm font-medium flex items-center gap-2 text-yellow-400">
+            <h4 className="text-sm font-medium flex items-center gap-2 text-warning-strong">
               <Clock className="w-4 h-4" />
               Próximas renovações
             </h4>
@@ -203,7 +203,7 @@ export function TeamCertificationsPanel() {
                 >
                   <div className="flex items-center gap-3">
                     <Avatar className="w-8 h-8">
-                      <AvatarFallback className="bg-yellow-500/20 text-yellow-400 text-xs">
+                      <AvatarFallback className="bg-yellow-500/20 text-warning-strong text-xs">
                         {member.displayName.substring(0, 2).toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
@@ -215,7 +215,7 @@ export function TeamCertificationsPanel() {
                     </div>
                   </div>
                   
-                  <Badge className="bg-yellow-500/20 text-yellow-400 border-yellow-500/30">
+                  <Badge className="bg-yellow-500/20 text-warning-strong border-yellow-500/30">
                     <Clock className="w-3 h-3 mr-1" />
                     {member.expiringCertifications} expirando
                   </Badge>
