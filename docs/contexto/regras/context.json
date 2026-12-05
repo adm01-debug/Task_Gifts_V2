@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "210811968d1b850b98371376afdbbe469f58c053",
+  "sha": "3977d1a697d46942a8abd17695eb0d7b47eebc54",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 04:52 UTC",
-  "files_total": 1832,
-  "code_files": 1714,
-  "code_lines": 303183
+  "generated_at": "2026-12-05 04:58 UTC",
+  "files_total": 1834,
+  "code_files": 1716,
+  "code_lines": 303372
  },
  "version": "1.3.2",
- "facts_hash": "51b851a13023601b",
+ "facts_hash": "b3e6d83559669c33",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 678,
-   ".ts": 659,
+   ".ts": 661,
    ".sql": 341,
    ".mjs": 27,
    ".py": 5,
@@ -48835,7 +48835,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 199
+    "deps_count": 200
    },
    {
     "path": "",
@@ -48850,7 +48850,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "",
@@ -49051,7 +49051,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 73
+    "deps_count": 74
    },
    {
     "path": "",
@@ -49599,7 +49599,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 73
+    "deps_count": 74
    },
    {
     "path": "",
@@ -49701,7 +49701,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "",
@@ -53457,6 +53457,10 @@
     "file": "src/hooks/useCertifications.ts"
    },
    {
+    "name": "useChartColors",
+    "file": "src/hooks/useChartColors.ts"
+   },
+   {
     "name": "useCheckins",
     "file": "src/hooks/useCheckins.ts"
    },
@@ -55747,7 +55751,7 @@
   {
    "module": "src/components",
    "files": 485,
-   "lines": 83442,
+   "lines": 83439,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55983,8 +55987,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 134,
-   "lines": 15322,
+   "files": 135,
+   "lines": 15413,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -56027,6 +56031,7 @@
     "useCampaignTeamsDashboard.ts: useCampaignTeamsDashboard",
     "useCelebrations.ts: useCelebrations",
     "useCertifications.ts: useCertifications, useMandatoryCertifications, useUserCertifications, useExpiringCertifications, useExpiredCertifications, useTeamCertificationStatus",
+    "useChartColors.ts: CHART_SERIES_MAX, Marca, corDaSerie, estiloDaSerie, propsLinha, propsBarra",
     "useCheckins.ts: useCheckins",
     "useChurnPrediction.ts: useChurnPrediction",
     "useClickOutside.ts: useClickOutside",
@@ -56039,10 +56044,10 @@
     "useDebounce.ts: useDebounce, useDebouncedCallback, useThrottledCallback",
     "useDemographics.ts: demographicKeys, useDemographicAttributes, useMyDemographicValues, useAllDemographicValues, useCreateDemographicAttribute, useUpdateDemographicAttribute",
     "useDepartmentWars.ts: departmentWarKeys, useDepartmentWars, useDepartmentWarBoard, useDepartmentWarMetrics, useMyWarContributions, useDepartmentWarFeed",
-    "useDepartments.ts: departmentKeys, useDepartments, useDepartment, useDepartmentWithMembers, useTeamMembers, useCreateDepartment",
-    "useDevelopmentPlans.ts: useDevelopmentPlans, useDevelopmentPlan, useMyDevelopmentPlans, useCreateDevelopmentPlan, useUpdateDevelopmentPlan, useDeleteDevelopmentPlan"
+    "useDepartments.ts: departmentKeys, useDepartments, useDepartment, useDepartmentWithMembers, useTeamMembers, useCreateDepartment"
    ],
    "docs": [
+    "useChartColors.ts: Paleta unica dos graficos (etapa 107). As cores vem dos tokens --chart-1..8, que mudam com o tema claro/escuro. Alem da cor, cada serie ganha um traco e marcador proprios: quem nao distingue verde de ambar continua lendo o grafico pela forma.",
     "useDebounce.ts: Custom debounce hook for rate-limiting user inputs Prevents excessive API calls and improves performance",
     "useI18n.ts: useI18n Hook Provides internationalization functionality for the application",
     "useSEO.ts: useSEO Hook Provides SEO utilities and page-specific configurations"
@@ -56091,6 +56096,7 @@
     "src/hooks/useCampaignTeamsDashboard.ts",
     "src/hooks/useCelebrations.ts",
     "src/hooks/useCertifications.ts",
+    "src/hooks/useChartColors.ts",
     "src/hooks/useCheckins.ts",
     "src/hooks/useChurnPrediction.ts",
     "src/hooks/useClickOutside.ts",
@@ -56143,8 +56149,7 @@
     "src/hooks/useOnboarding.ts",
     "src/hooks/useOneOnOnePreparation.ts",
     "src/hooks/useOnlineStatus.ts",
-    "src/hooks/useOpinions.ts",
-    "src/hooks/useOrganization.ts"
+    "src/hooks/useOpinions.ts"
    ]
   },
   {
@@ -56349,7 +56354,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25722,
+   "lines": 25724,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56914,8 +56919,8 @@
   },
   {
    "module": "src/test",
-   "files": 259,
-   "lines": 34286,
+   "files": 260,
+   "lines": 34385,
    "tables": [
     "kudos",
     "profiles"
@@ -66672,6 +66677,10 @@
    {
     "file": "src/hooks/useCampaignTeamsDashboard.ts",
     "text": "equipes são buscadas apenas das campanhas visíveis, evitando payload inútil."
+   },
+   {
+    "file": "src/hooks/useChartColors.ts",
+    "text": "deve agrupar as extras em \"Outros\" em vez de repetir cor."
    },
    {
     "file": "src/hooks/useDebounce.ts",
@@ -78832,6 +78841,11 @@
     "file": "src/hooks/useActionPlans.ts",
     "name": "STALE",
     "value": "60"
+   },
+   {
+    "file": "src/hooks/useChartColors.ts",
+    "name": "CHART_SERIES_MAX",
+    "value": "8"
    },
    {
     "file": "src/hooks/useEngagementDiagnostics.ts",
@@ -96139,6 +96153,30 @@
    {
     "file": "src/test/pagina404Recuperacao.test.tsx",
     "name": "sem historico interno nao mostra o Voltar"
+   },
+   {
+    "file": "src/test/paletaGraficos.test.ts",
+    "name": "paleta unica de graficos (etapa 107)"
+   },
+   {
+    "file": "src/test/paletaGraficos.test.ts",
+    "name": "nenhum grafico usa cor fixa em stroke/fill"
+   },
+   {
+    "file": "src/test/paletaGraficos.test.ts",
+    "name": "cada serie passa de 3:1 contra o card no tema %s"
+   },
+   {
+    "file": "src/test/paletaGraficos.test.ts",
+    "name": "series vizinhas se distinguem por traco e marcador alem da cor"
+   },
+   {
+    "file": "src/test/paletaGraficos.test.ts",
+    "name": "evita o par ambar/verde indistinguivel em deuteranopia"
+   },
+   {
+    "file": "src/test/paletaGraficos.test.ts",
+    "name": "BIChartComponents usa a mesma paleta"
    },
    {
     "file": "src/test/passkeysPanel.test.tsx",
@@ -137156,7 +137194,7 @@
   },
   "src/components/admin/ENPSDashboard.tsx": {
    "path": "src/components/admin/ENPSDashboard.tsx",
-   "lines": 223,
+   "lines": 224,
    "exports": [
     "function ENPSDashboard"
    ],
@@ -137170,7 +137208,7 @@
   },
   "src/components/admin/ENPSTrendChart.tsx": {
    "path": "src/components/admin/ENPSTrendChart.tsx",
-   "lines": 345,
+   "lines": 346,
    "exports": [
     "function ENPSTrendChart"
    ],
@@ -137553,14 +137591,14 @@
   },
   "src/components/admin/metrics/AdminMetricsCharts.tsx": {
    "path": "src/components/admin/metrics/AdminMetricsCharts.tsx",
-   "lines": 103,
+   "lines": 104,
    "exports": [
     "function AdminMetricsCharts"
    ]
   },
   "src/components/admin/metrics/MetricsCharts.tsx": {
    "path": "src/components/admin/metrics/MetricsCharts.tsx",
-   "lines": 179,
+   "lines": 180,
    "exports": [
     "function MetricsCharts"
    ]
@@ -137650,7 +137688,7 @@
   },
   "src/components/admin/telemetry/TelemetryCharts.tsx": {
    "path": "src/components/admin/telemetry/TelemetryCharts.tsx",
-   "lines": 153,
+   "lines": 154,
    "exports": [
     "function TelemetryCharts"
    ]
@@ -137977,11 +138015,10 @@
   },
   "src/components/bi/BIChartComponents.tsx": {
    "path": "src/components/bi/BIChartComponents.tsx",
-   "lines": 101,
+   "lines": 93,
    "exports": [
     "const KPICard",
-    "const CustomTooltip",
-    "const CHART_COLORS"
+    "const CustomTooltip"
    ]
   },
   "src/components/bi/BIDepartmentsTab.tsx": {
@@ -144001,6 +144038,34 @@
     "useIssueCertification",
     "useRenewCertification",
     "useCheckExpiringCertifications"
+   ]
+  },
+  "src/hooks/useChartColors.ts": {
+   "path": "src/hooks/useChartColors.ts",
+   "lines": 91,
+   "exports": [
+    "const CHART_SERIES_MAX",
+    "type Marca",
+    "function corDaSerie",
+    "function estiloDaSerie",
+    "function propsLinha",
+    "function propsBarra",
+    "const CORES_EIXO",
+    "function useChartColors",
+    "const CHART_COLORS"
+   ],
+   "params": [
+    {
+     "name": "CHART_SERIES_MAX",
+     "value": "8"
+    }
+   ],
+   "rule_comments": [
+    "deve agrupar as extras em \"Outros\" em vez de repetir cor."
+   ],
+   "doc": "Paleta unica dos graficos (etapa 107). As cores vem dos tokens --chart-1..8, que mudam com o tema claro/escuro. Alem da cor, cada serie ganha um traco e marcador proprios: quem nao distingue verde de ambar continua lendo o grafico pela forma.",
+   "hooks": [
+    "useChartColors"
    ]
   },
   "src/hooks/useCheckins.ts": {
@@ -152698,7 +152763,7 @@
   },
   "src/pages/EngagementReports.tsx": {
    "path": "src/pages/EngagementReports.tsx",
-   "lines": 289,
+   "lines": 290,
    "exports": [
     "function EngagementReports"
    ],
@@ -152979,7 +153044,7 @@
   },
   "src/pages/IncidentMetrics.tsx": {
    "path": "src/pages/IncidentMetrics.tsx",
-   "lines": 499,
+   "lines": 500,
    "exports": [
     "function IncidentMetrics"
    ],
@@ -166060,6 +166125,19 @@
     "sem historico interno nao mostra o Voltar"
    ]
   },
+  "src/test/paletaGraficos.test.ts": {
+   "path": "src/test/paletaGraficos.test.ts",
+   "lines": 99,
+   "is_test": true,
+   "tests": [
+    "paleta unica de graficos (etapa 107)",
+    "nenhum grafico usa cor fixa em stroke/fill",
+    "cada serie passa de 3:1 contra o card no tema %s",
+    "series vizinhas se distinguem por traco e marcador alem da cor",
+    "evita o par ambar/verde indistinguivel em deuteranopia",
+    "BIChartComponents usa a mesma paleta"
+   ]
+  },
   "src/test/passkeysPanel.test.tsx": {
    "path": "src/test/passkeysPanel.test.tsx",
    "lines": 65,
@@ -173647,10 +173725,30 @@
   }
  },
  "git": {
-  "sha": "210811968d1b850b98371376afdbbe469f58c053",
+  "sha": "3977d1a697d46942a8abd17695eb0d7b47eebc54",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "3977d1a",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat: paleta unica de graficos acessivel ao daltonismo (etapa 107) (#413)",
+    "files": [
+     "src/components/admin/ENPSDashboard.tsx",
+     "src/components/admin/ENPSTrendChart.tsx",
+     "src/components/admin/metrics/AdminMetricsCharts.tsx",
+     "src/components/admin/metrics/MetricsCharts.tsx",
+     "src/components/admin/telemetry/TelemetryCharts.tsx",
+     "src/components/bi/BIChartComponents.tsx",
+     "src/components/bi/BIDepartmentsTab.tsx",
+     "src/hooks/useChartColors.ts",
+     "src/index.css",
+     "src/pages/EngagementReports.tsx",
+     "src/pages/IncidentMetrics.tsx",
+     "src/test/paletaGraficos.test.ts"
+    ]
+   },
    {
     "sha": "2108119",
     "date": "2026-12-05",
@@ -175290,28 +175388,32 @@
      "src/test/auditLogsPaginacaoUrl.test.tsx",
      "src/test/auditoriaAtualizando.test.tsx"
     ]
-   },
-   {
-    "sha": "6105aee",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat: saldo da loja cai na hora do resgate e volta em erro (etapa 65) (#381)",
-    "files": [
-     "src/components/shop/RewardCard.tsx",
-     "src/hooks/useShop.ts",
-     "src/pages/Shop.tsx",
-     "src/test/resgateSaldoImediato.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/Shop.tsx",
-    10
+    9
    ],
    [
     "src/pages/Checkins.tsx",
     8
+   ],
+   [
+    "src/pages/EngagementReports.tsx",
+    7
+   ],
+   [
+    "src/components/admin/ENPSDashboard.tsx",
+    6
+   ],
+   [
+    "src/index.css",
+    6
+   ],
+   [
+    "src/pages/IncidentMetrics.tsx",
+    6
    ],
    [
     "src/components/MobileDrawer.tsx",
@@ -175327,10 +175429,6 @@
    ],
    [
     "src/components/shop/PurchaseHistory.tsx",
-    6
-   ],
-   [
-    "src/pages/EngagementReports.tsx",
     6
    ],
    [
@@ -175354,10 +175452,6 @@
     5
    ],
    [
-    "src/index.css",
-    5
-   ],
-   [
     "src/components/AutoChallengesWidget.tsx",
     5
    ],
@@ -175374,15 +175468,7 @@
     5
    ],
    [
-    "src/components/admin/ENPSDashboard.tsx",
-    5
-   ],
-   [
     "src/components/admin/GoalsManager.tsx",
-    5
-   ],
-   [
-    "src/components/admin/SurveyCreator.tsx",
     5
    ]
   ]

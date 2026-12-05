@@ -131,6 +131,7 @@
     "useCelebrations",
     "useCertifications",
     "useChart",
+    "useChartColors",
     "useCheckComboAchievements",
     "useCheckExpiringCertifications",
     "useCheckIn",
@@ -690,6 +691,7 @@
     "useCategoryStats",
     "useCelebrations",
     "useCertifications",
+    "useChartColors",
     "useCheckComboAchievements",
     "useCheckExpiringCertifications",
     "useCheckIn",
@@ -1534,7 +1536,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 837
+   "arquivos_puxados": 838
   },
   {
    "protegida": false,

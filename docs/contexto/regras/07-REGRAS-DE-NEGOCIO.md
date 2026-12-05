@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `210811968d` · branch `main` · 2026-12-05 04:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3977d1a697` · branch `main` · 2026-12-05 04:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2883,6 +2883,7 @@ _nenhum item encontrado_
 | `SIDEBAR_WIDTH_MOBILE` | `"18rem"` | `src/components/ui/sidebar.tsx` |
 | `MOBILE_BREAKPOINT` | `768` | `src/hooks/use-mobile.tsx` |
 | `STALE` | `60` | `src/hooks/useActionPlans.ts` |
+| `CHART_SERIES_MAX` | `8` | `src/hooks/useChartColors.ts` |
 | `STALE` | `5` | `src/hooks/useEngagementDiagnostics.ts` |
 | `ESPERA_CONTEUDO_MS` | `1000` | `src/hooks/useNavigationHelpers.ts` |
 | `STALE` | `5` | `src/hooks/useNr1Risk.ts` |
@@ -3761,7 +3762,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2794 testes em 286 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2800 testes em 287 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3921,6 +3922,7 @@ _nenhum item encontrado_
 | `src/test/navigationGuardRouter.test.tsx` | 6 | NavigationGuardProvider com data router · formulario limpo navega pelo link sem perguntar · link do router com alteracao pendente abre a confirmacao e nao navega · Voltar do navegador com alteracao pendente abre a confirmacao … |
 | `src/test/notificationPrefsCrossModule.simulation.test.ts` | 6 | preferencias compartilhadas entre modulos · nao perde tipos de outros modulos em 400 sequencias aleatorias · preserva a prioridade do modulo executivo apos escritas de outros modulos · silenciar push em lote nos jogos nao altera campanhas nem executivo … |
 | `src/test/overlayHistory.test.ts` | 6 | useOverlayHistory: Voltar do sistema fecha o overlay · abrir empilha uma entrada preservando o estado do router · popstate sem a marcacao fecha o overlay · overlay aninhado: o popstate do filho nao fecha o pai … |
+| `src/test/paletaGraficos.test.ts` | 6 | paleta unica de graficos (etapa 107) · nenhum grafico usa cor fixa em stroke/fill · cada serie passa de 3:1 contra o card no tema %s · series vizinhas se distinguem por traco e marcador alem da cor … |
 | `src/test/pontoNoServidor.test.ts` | 6 | ponto decidido no servidor · usa a RPC e devolve a pontualidade que o servidor decidiu, não a do relógio · a RPC grava o streak: o cliente não sobrescreve attendance_streaks · volta ao fluxo antigo quando a RPC ainda não existe no banco … |
 | `src/test/predictionOddsHistory.simulation.test.ts` | 6 | histórico de cotações — simulação massiva · preserva conservação do pote, normalização e coerência dos multiplicadores · é determinístico e imune à ordem de chegada das linhas · descarta linhas órfãs sem corromper a série … |
 | `src/test/prefetchPorIntencao.test.ts` | 6 | pre-carregamento por intencao (etapa 62) · o mapa cobre todas as rotas com chunk e aponta para paginas existentes · a sidebar e as barras mobile disparam prefetch no hover/foco/touch · o App pre-carrega as rotas mais usadas em ociosidade … |
@@ -4170,6 +4172,7 @@ _nenhum item encontrado_
 | Triagem: o filtro afeta apenas a exibição; a exportação segue completa | `src/components/wager/WagerIntegrityCard.tsx` |
 | * Persiste orçamento e participantes esperados (somente admin). */ | `src/components/wager/WagerMonthlyExposureCard.tsx` |
 | equipes são buscadas apenas das campanhas visíveis, evitando payload inútil. | `src/hooks/useCampaignTeamsDashboard.ts` |
+| deve agrupar as extras em "Outros" em vez de repetir cor. | `src/hooks/useChartColors.ts` |
 | @param limit - Minimum time between calls in milliseconds (default: 300ms) | `src/hooks/useDebounce.ts` |
 | \| `termo1 termo2` \| AND (both terms must match)     \| `react hook`      \| | `src/hooks/useFuseSearch.ts` |
 | render ({ ...SEARCH_PRESETS.loose, limit: 20 }), então as deps mudavam | `src/hooks/useFuseSearch.ts` |
@@ -4407,5 +4410,4 @@ _nenhum item encontrado_
 | * Executa uma decisão de governança. Toda a validação (papel, máquina de | `src/services/purchaseGovernanceService.ts` |
 | estados, dupla aprovação, estorno de moedas/estoque) acontece no banco. | `src/services/purchaseGovernanceService.ts` |
 | telemetria de apoio e não pode derrubar o fluxo de inscrição. | `src/services/pushSubscriptionService.ts` |
-| Avisa a conta (todos os aparelhos veem o alerta in-app) apenas quando | `src/services/pushSubscriptionService.ts` |
-| … +66 linhas — lista completa em `context.json` | |
+| … +67 linhas — lista completa em `context.json` | |
