@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `84e2b412bc` · branch `main` · 2026-12-05 01:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `49d3a8e35e` · branch `main` · 2026-12-05 02:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3761,7 +3761,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2741 testes em 276 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2744 testes em 276 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3938,6 +3938,7 @@ _nenhum item encontrado_
 | `src/test/breadcrumbManifesto.test.tsx` | 5 | breadcrumb a partir do manifesto de rotas · mostra a hierarquia de uma rota profunda do admin · rota /clima/admin exibe Clima e a gestao do clima · detalhe dinamico usa rotulo generico antes e o titulo real depois … |
 | `src/test/cabecalhoMobile.test.ts` | 5 | cabecalho no celular · o header do PageShell so e sticky no desktop · a barra do app e o cabecalho do fluxo mobile ficam fixos, sem depender um do outro · toda pagina que usa MobilePageLayout esconde o header do PageShell … |
 | `src/test/cargaUnica.test.ts` | 5 | carga unica do primeiro acesso (etapa 59) · auth e RBAC usam o mesmo esqueleto, sem Loader2 proprio · o Suspense de rota cai no esqueleto, nao no splash de tela cheia · as paginas com spinner proprio passam pelo esqueleto … |
+| `src/test/contrasteTokens.test.ts` | 5 | contraste dos tokens de cor · :root: branco sobre primary, primary sobre background/muted e branco sobre success passam 4,5:1 · hover bg-primary/90 continua legivel no claro · primary-vivid existe nos dois temas e o gradiente de marca usa ele … |
 | `src/test/copiarLinkTela.test.tsx` | 5 | copiar link da tela · copia a URL atual, com a query, e confirma com toast · no celular abre a share sheet em vez de copiar · cancelar a share sheet nao tenta copiar nem avisa … |
 | `src/test/goalBetShowcase.test.ts` | 5 | goalBetShowcase · V1: ignora mercados de outras campanhas e títulos comuns · V2: prioriza aberto sobre travado, apurado e rascunho · V3: desempata pelo travamento mais recente e é determinístico … |
 | `src/test/i18n.test.ts` | 5 | i18n translations · expõe pt-BR como locale padrão · cobre todos os locais suportados com nome e bandeira · mantém paridade das chaves top-level entre locais … |
@@ -4036,7 +4037,6 @@ _nenhum item encontrado_
 | `src/tests/unit/logger.test.ts` | 3 | LoggingService · should store logs and keep them under max limit · should format message with context correctly |
 | `src/tests/unit/missoes.test.ts` | 3 | missionsService.getUserProgress · ordena por period_start para a linha do periodo atual vencer no Map · nao consulta quando nao ha missoes |
 | `src/tests/unit/rotas.test.ts` | 3 | rotas usadas em navegacao por string · cada passo do onboarding aponta para uma rota registrada no App · os atalhos da busca global apontam para rotas registradas no App |
-| `src/test/contrasteTokens.test.ts` | 2 | contraste dos tokens de cor · .dark: ${fundo}-foreground sobre ${fundo} da pelo menos 4,5:1 |
 | `src/test/mensagensPtBr.test.ts` | 2 | mensagens de erro que chegam ao usuário · services e hooks não lançam Error com texto em inglês |
 | `src/test/notificacaoVoltarOrigem.test.tsx` | 2 | notificacao abre o destino com a origem registrada · navega para a loja guardando backTo da tela do sino |
 | `src/test/skeletonNasTelas.test.ts` | 2 | esqueleto dentro do PageShell (etapa 63) · %s nao tem spinner de tela cheia |

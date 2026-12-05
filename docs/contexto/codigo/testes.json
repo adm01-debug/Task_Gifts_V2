@@ -722,9 +722,9 @@
   {
    "arquivo": "src/test/contrasteTokens.test.ts",
    "tipo": "unit",
-   "linhas": 49,
+   "linhas": 76,
    "testa": [],
-   "casos": 1
+   "casos": 4
   },
   {
    "arquivo": "src/test/copiarLinkTela.test.tsx",

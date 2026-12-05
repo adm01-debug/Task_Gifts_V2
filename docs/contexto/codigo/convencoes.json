@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: laranja do tema claro com contraste 4,5:1 (etapa 94) (#407)",
    "feat: estado de erro unico (etapa 88) (#404)",
    "fix: contorno de campo com 3:1 em todas as superficies (#406)",
    "feat(ui): escala tipografica em rem com piso de 12px (etapa 87) (#403)",
-   "fix: versao duplicada da migration do resgate idempotente (#405)",
-   "feat: vocabulario unico e copy de botoes em linguagem de usuario (etapas 85-86) (#402)"
+   "fix: versao duplicada da migration do resgate idempotente (#405)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

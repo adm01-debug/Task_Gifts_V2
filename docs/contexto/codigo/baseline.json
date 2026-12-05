@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "84e2b412bc9568c9bd063b2d779c79563f58a8cc",
+  "commit": "49d3a8e35e08d27e72b441dec43e88cc3c6ab6a0",
   "branch": "main",
-  "data_commit": "2026-12-04T22:26:44-03:00",
+  "data_commit": "2026-12-04T23:20:01-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "49d3a8e",
+    "data": "2026-12-04",
+    "assunto": "fix: laranja do tema claro com contraste 4,5:1 (etapa 94) (#407)"
+   },
    {
     "sha": "84e2b41",
     "data": "2026-12-04",
@@ -126,11 +131,6 @@
     "sha": "6105aee",
     "data": "2026-12-04",
     "assunto": "feat: saldo da loja cai na hora do resgate e volta em erro (etapa 65) (#381)"
-   },
-   {
-    "sha": "0c5b0a5",
-    "data": "2026-12-04",
-    "assunto": "feat: botao com aria-busy, largura estavel e sem clique duplo (etapa 64) (#380)"
    }
   ],
   "arquivos_mudados_7d": 859,
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 72
+    "mudancas": 69
    },
    {
     "pasta": "src/components/navigation",
@@ -278,10 +278,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/WebhookSubscriptionDetail.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "AGENTS.md",
     "mudancas": 8
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "scripts/db-audit/check-migration-drift.mjs",
     "mudancas": 8
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1811,
   "arquivos_codigo": 1357,
-  "linhas_codigo": 254997,
+  "linhas_codigo": 255024,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -440,7 +440,7 @@
   },
   "src/test": {
    "arquivos": 249,
-   "linhas": 33611
+   "linhas": 33638
   },
   "src/tests": {
    "arquivos": 21,

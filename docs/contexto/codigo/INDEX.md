@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `84e2b412bc9568c9bd063b2d779c79563f58a8cc` (2026-12-04T22:26:44-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `49d3a8e35e08d27e72b441dec43e88cc3c6ab6a0` (2026-12-04T23:20:01-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1811 |
 | arquivos_codigo | 1357 |
-| linhas_codigo | 254997 |
+| linhas_codigo | 255024 |
 | rotas | 89 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -297,7 +297,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12500 nós · 33285 arestas · 927 comunidades · grafo do commit `84e2b412`
+- 12500 nós · 33285 arestas · 927 comunidades · grafo do commit `49d3a8e3`
 - comunidades maiores: lucide-react (350), react (204), select.tsx (173), cn (144), client.ts (139), date-fns (117), Mentoria.tsx (111), empty-state.tsx (98), App.tsx (94), loggingService.ts (93), SEOHead.tsx (87), Profile.tsx (87)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), q() (scripts/supabase_snapshot/snapshot.py), useIsMobile() (src/hooks/use-mobile.tsx), useRBAC() (src/hooks/useRBAC.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -389,6 +389,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `49d3a8e` fix: laranja do tema claro com contraste 4,5:1 (etapa 94) (#407)
 - 2026-12-04 `84e2b41` feat: estado de erro unico (etapa 88) (#404)
 - 2026-12-04 `b626df5` fix: contorno de campo com 3:1 em todas as superficies (#406)
 - 2026-12-04 `cb6acea` feat(ui): escala tipografica em rem com piso de 12px (etapa 87) (#403)
@@ -403,7 +404,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `5f92b8b` fix(ui): PageShell como dono unico do h1, sem titulo duplicado nas telas (etapa 78) (#394)
 - 2026-12-04 `2fbdac3` feat: formatacao unica de numeros e datas em pt-BR (#393)
 - 2026-12-04 `6b48601` fix: sistema unico de aviso com toast do Sonner (#392)
-- 2026-12-04 `7ae2896` fix(ui): dialog com teto de altura e corpo rolavel, X e botoes sempre visiveis (etapa 76) (#391)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
