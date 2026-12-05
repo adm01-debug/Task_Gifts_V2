@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 360,
+ "total": 361,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 351
+  "unit": 352
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 339
+   "arquivos": 340
   },
   {
    "padrao": "outro",
@@ -589,7 +589,7 @@
   {
    "arquivo": "src/test/buscaGlobalDestino.test.tsx",
    "tipo": "unit",
-   "linhas": 73,
+   "linhas": 77,
    "testa": [
     "src/components/GlobalSearch.tsx"
    ],
@@ -612,6 +612,15 @@
     "src/components/GlobalSearch.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/test/buscaPorPapel179.test.tsx",
+   "tipo": "unit",
+   "linhas": 89,
+   "testa": [
+    "src/components/GlobalSearch.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/test/buscaTelasAcoes173.test.tsx",
@@ -3361,7 +3370,7 @@
   "src/App.tsx": 1,
   "src/components/AtualizacaoDoApp.tsx": 1,
   "src/components/GlobalErrorBoundary.tsx": 1,
-  "src/components/GlobalSearch.tsx": 4,
+  "src/components/GlobalSearch.tsx": 5,
   "src/components/MobileDrawer.tsx": 1,
   "src/components/MobileHeader.tsx": 1,
   "src/components/NotificationCenter.tsx": 4,

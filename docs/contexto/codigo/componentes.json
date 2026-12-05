@@ -3227,7 +3227,7 @@
     "GlobalSearch"
    ],
    "export_default": null,
-   "linhas": 332,
+   "linhas": 341,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -5297,7 +5297,7 @@
     "SearchFilters"
    ],
    "export_default": null,
-   "linhas": 183,
+   "linhas": 188,
    "dominio": "components/search",
    "hooks_locais": [],
    "tabelas": [],
@@ -8622,7 +8622,7 @@
     "ManagerDashboard"
    ],
    "export_default": "ManagerDashboard",
-   "linhas": 309,
+   "linhas": 314,
    "dominio": "pages",
    "hooks_locais": [
     "useAllTeamMembers",

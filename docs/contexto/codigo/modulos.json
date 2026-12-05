@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 19017,
+   "linhas": 19026,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7159,7 +7159,7 @@
    "modulo": "components/search",
    "arquivos": 4,
    "testes": 0,
-   "linhas": 782,
+   "linhas": 787,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12140,7 +12140,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 26376,
+   "linhas": 26381,
    "itens_menu": [],
    "telas": [
     "/"
@@ -14984,7 +14984,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 317,
+   "testes": 318,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

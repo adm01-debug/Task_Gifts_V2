@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a2341387fb` · branch `main` · 2026-12-05 23:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `844595f0a5` · branch `main` · 2026-12-05 23:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3800,7 +3800,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (3065 testes em 344 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3069 testes em 345 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4043,6 +4043,7 @@ _nenhum item encontrado_
 | `src/test/acoesRapidas.test.tsx` | 4 | Ações rápidas do dashboard (etapa 97) · colaborador vê uma ação preenchida e rótulos que batem com o destino · gestor vê  · contêiner quebra linha no celular e ação tem alvo de 44px |
 | `src/test/atalhosVoltar.test.tsx` | 4 | Atalhos de teclado (etapa 27) · G seguido de B volta uma vez (history back) e a ajuda nao mente sobre o Esc · Esc sem painel aberto nao navega · Esc fecha a ajuda quando ela esta aberta |
 | `src/test/avisoDescartarRascunho.test.tsx` | 4 | fechar diálogo de anúncio com texto digitado pede confirmação · mostra o aviso e mantém o texto se a pessoa continuar editando · descartar fecha o diálogo e limpa o campo · diálogo vazio fecha direto, sem aviso |
+| `src/test/buscaPorPapel179.test.tsx` | 4 | etapa 179 — busca respeita o papel · colaborador nao recebe resultado de quest · gestor recebe resultado de quest e vai para o painel · colaborador nunca e levado a /manager |
 | `src/test/carregamentoPadronizado.test.tsx` | 4 | carregamento padronizado · nenhum Loader2 do lucide fora do ui/ · roda de carregamento sai do Spinner, nunca de div/borda manual · reticencias de carregamento usam o caractere unico |
 | `src/test/chaveApiPedeConfirmacao.test.tsx` | 4 | revogar e rotacionar chave de API pedem confirmação (etapa 111) · a lixeira abre o diálogo e só revoga depois de confirmar · cancelar mantém a chave · rotacionar também passa por confirmação |
 | `src/test/contrasteContornoCampo.test.ts` | 4 | contraste do contorno de campo · --input atinge 3:1 em todas as superfícies (${tema}) · --border segue suave, sem virar contorno pesado em cards · o campo com texto dentro usa fundo legível, não o contorno |
@@ -4103,8 +4104,7 @@ _nenhum item encontrado_
 | `src/test/atalhoCtrlKUnico.test.tsx` | 3 | atalho de busca · Ctrl+K nao abre a busca global (o atalho tem um unico dono) · o botao de busca do cabecalho continua alcancavel por teclado |
 | `src/test/auditoriaAtualizando.test.tsx` | 3 | tabela de auditoria com atualizacao em curso (etapa 66) · mantem as linhas anteriores e anuncia que esta atualizando · sem atualizacao nao mostra barra nem esmaece |
 | `src/test/backLinkCelular.test.tsx` | 3 | trilha de contexto no celular (etapa 33) · mostra o pai imediato como link acima do titulo · no desktop nao repete o link (o breadcrumb completo ja mostra a trilha) |
-| `src/test/barraDeProgressoReal.test.tsx` | 3 | barra de topo guiada por carregamento real (etapa 60) · aparece só depois de 100 ms quando o chunk da rota está baixando · uma query sem dados mantém a barra; refetch com dados não acende |
-| … +44 linhas — lista completa em `context.json` | | |
+| … +45 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4167,6 +4167,7 @@ _nenhum item encontrado_
 | Limit to 5 trails | `src/components/AICoachDialog.tsx` |
 | Ref: o intervalo de ociosidade nao pode reiniciar a cada render. | `src/components/AtualizacaoDoApp.tsx` |
 | CustomTooltip must be a simple function (not a component receiving refs) | `src/components/CompetencyRadar.tsx` |
+| Etapa 179: /manager exige papel manager; sem ele o grupo "Quests" nao pode | `src/components/GlobalSearch.tsx` |
 | Etapa 172: lista vazia por falha de rede nao pode parecer "nao encontrei". | `src/components/GlobalSearch.tsx` |
 | Fail open: indisponibilidade do verificador não pode travar o acesso. | `src/components/IpAccessGuard.tsx` |
 | O prazo do ciclo vem de `week_start` (segunda 00:00 em São Paulo) e o | `src/components/LeagueCard.tsx` |
@@ -4462,5 +4463,4 @@ _nenhum item encontrado_
 | SECURITY DEFINER e devolve apenas dados não sensíveis do certificado. | `src/services/certificationsService.ts` |
 | * Registra a aposta. Validações finais (saldo, limite, duplicidade) são do banco. */ | `src/services/dailyWagerService.ts` |
 | * Encerramento e credito de premios (apenas admin, idempotente no banco). */ | `src/services/departmentWarService.ts` |
-| * Mínimo de respondentes exigido pelo banco para revelar qualquer recorte. */ | `src/services/engagementDiagnosticsService.ts` |
-| … +89 linhas — lista completa em `context.json` | |
+| … +90 linhas — lista completa em `context.json` | |
