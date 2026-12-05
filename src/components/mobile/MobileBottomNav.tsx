@@ -1,7 +1,7 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { Home, Target, Trophy, User, BookOpen, MoreHorizontal, Gamepad2, BarChart3, MessageSquare, Sparkles, Settings, Bell, HelpCircle } from "lucide-react";
-import { motion, AnimatePresence, useDragControls } from "framer-motion";
+import { Home, Target, Trophy, User, BookOpen, MoreHorizontal, Gamepad2, BarChart3, MessageSquare, Sparkles, Settings, Bell, HelpCircle, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { prefetchRoute } from "@/lib/routeChunks";
 import { useHapticFeedback } from "@/hooks/useHaptics";
@@ -50,7 +50,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
   const haptic = useHapticFeedback();
   const [showMore, setShowMore] = useState(false);
   const sheetRef = useRef<HTMLDivElement>(null);
-  const dragControls = useDragControls();
+  const btnMaisRef = useRef<HTMLButtonElement>(null);
 
   // O Voltar do celular fecha a gaveta em vez de sair da tela (entrada propria
   // no historico); fechar pelo X, backdrop ou item do menu desfaz ela, para
@@ -60,6 +60,13 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
   const fecharGaveta = useCallback(() => {
     haptic.buttonPress();
     setShowMore(false);
+    // O foco estava dentro do sheet: sem devolve-lo ao gatilho, o leitor de
+    // tela e o teclado externo voltam para o inicio da pagina. O rAF+timeout
+    // cobre o unmount do no focado pela animacao de saida.
+    requestAnimationFrame(() => {
+      btnMaisRef.current?.focus();
+      setTimeout(() => btnMaisRef.current?.focus(), 0);
+    });
   }, [haptic]);
 
   const handleNavClick = useCallback((path: string) => {
@@ -75,6 +82,14 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
     haptic.buttonPress();
     setShowMore(prev => !prev);
   }, [haptic]);
+
+  // No celular o teclado externo e o switch control precisam comecar dentro do
+  // sheet; sem isto o Tab continuava na barra de tras.
+  useEffect(() => {
+    if (!showMore) return;
+    const primeiro = sheetRef.current?.querySelector<HTMLElement>("button, a[href]");
+    primeiro?.focus();
+  }, [showMore]);
 
   const { isAdmin, isManager } = useRBAC();
   // "Painel admin" no menu do colaborador levava direto ao Acesso Negado: o
@@ -95,7 +110,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
 
   return (
     <>
-      {/* More menu - draggable bottom sheet */}
+      {/* More menu */}
       <AnimatePresence>
         {showMore && (
           <>
@@ -112,33 +127,58 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ type: "spring", stiffness: 400, damping: 40 }}
-              drag="y"
-              dragControls={dragControls}
-              dragConstraints={{ top: 0, bottom: 0 }}
-              dragElastic={{ top: 0, bottom: 0.5 }}
-              onDragEnd={(_, info) => {
-                if (info.offset.y > 100 || info.velocity.y > 500) {
-                  fecharGaveta();
-                }
-              }}
+              id="menu-rapido"
               role="dialog"
               aria-modal="true"
-              aria-label="Menu rápido"
+              aria-labelledby="menu-rapido-titulo"
               onKeyDown={(e) => {
-                if (e.key === "Escape") fecharGaveta();
+                if (e.key === "Escape") {
+                  fecharGaveta();
+                  return;
+                }
+                // Sem o trap, Tab saia do sheet para a barra escondida atras.
+                if (e.key !== "Tab") return;
+                // Os icones usam motion.div, que tambem e focavel: contar so os
+                // focaveis externos evita o Tab parar em icone inerte.
+                const focaveis = [
+                  ...(sheetRef.current?.querySelectorAll<HTMLElement>(
+                    'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+                  ) ?? []),
+                ].filter((el) => !el.parentElement?.closest("button, a[href]"));
+                if (focaveis.length === 0) return;
+                const primeiro = focaveis[0];
+                const ultimo = focaveis[focaveis.length - 1];
+                if (e.shiftKey && document.activeElement === primeiro) {
+                  e.preventDefault();
+                  ultimo.focus();
+                } else if (!e.shiftKey && document.activeElement === ultimo) {
+                  e.preventDefault();
+                  primeiro.focus();
+                }
               }}
-              className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-[28px] shadow-2xl touch-none"
+              className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-[28px] shadow-2xl"
               style={{ paddingBottom: "max(env(safe-area-inset-bottom), 20px)" }}
             >
-              {/* Drag handle with animation */}
-               <div className="flex justify-center pt-3 pb-2 cursor-grab active:cursor-grabbing" onPointerDown={(e) => dragControls.start(e)}>
+              {/* Alca visual do sheet (nao e mais arrastavel) */}
+               <div className="flex justify-center pt-3 pb-2">
                  <div className="w-12 h-1.5 bg-muted-foreground/20 rounded-full" />
                </div>
 
               {/* Title */}
-              <div className="px-5 pb-4">
-                <h3 className="text-base font-semibold text-foreground">Menu rápido</h3>
-                <p className="text-xs text-muted-foreground mt-0.5">Acesse suas funcionalidades favoritas</p>
+              <div className="px-5 pb-4 flex items-start justify-between gap-3">
+                <div>
+                  <h3 id="menu-rapido-titulo" className="text-base font-semibold text-foreground">Menu rápido</h3>
+                  <p className="text-xs text-muted-foreground mt-0.5">Acesse suas funcionalidades favoritas</p>
+                </div>
+                {/* Alternativa visivel ao gesto de arrastar (etapa 129). */}
+                <button
+                  type="button"
+                  onClick={fecharGaveta}
+                  aria-label="Fechar menu rápido"
+                  className="p-2 -mr-1 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                >
+                  <X className="w-5 h-5" />
+                </button>
               </div>
               
               {/* Quick access grid */}
@@ -273,6 +313,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
 
             {/* More button with dot indicator */}
             <motion.button
+              ref={btnMaisRef}
               onClick={toggleMore}
               whileTap={{ scale: 0.85 }}
               className={cn(
@@ -282,6 +323,8 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
               )}
               aria-label="Mais opções"
               aria-expanded={showMore}
+              aria-haspopup="dialog"
+              aria-controls="menu-rapido"
             >
               {isMoreActive && (
                 <motion.div
