@@ -8,6 +8,8 @@ import { GlobalSearch } from "@/components/GlobalSearch";
 vi.mock("@/hooks/useTrails", () => ({ usePublishedTrails: () => ({ data: [] }) }));
 vi.mock("@/hooks/useQuests", () => ({ useQuests: () => ({ data: [] }) }));
 vi.mock("@/hooks/useProfiles", () => ({ useProfiles: () => ({ data: [] }) }));
+// O historico de busca passou a ser por pessoa (etapa 168).
+vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: { id: "u-leitor" } }) }));
 vi.mock("@/hooks/useDepartments", () => ({ useDepartments: () => ({ data: [] }) }));
 vi.mock("@/components/search/SearchFilters", () => ({
   SearchFilters: () => null,
