@@ -13,6 +13,7 @@ import { FlashSalesBanner } from "@/components/FlashSalesBanner";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 import { useShopRewards, usePurchaseReward, useActivePromotions } from "@/hooks/useShop";
 import { useProfile } from "@/hooks/useProfiles";
 import { useAuth } from "@/hooks/useAuth";
@@ -158,7 +159,10 @@ export default function Shop() {
   const selectedStock = selectedReward?.stock ?? null;
   const semEstoque = selectedStock !== null && selectedStock <= 0;
   const saldoInsuficiente = userCoins < selectedPrice;
-  const podeConfirmar = !!selectedReward && !semEstoque && !saldoInsuficiente;
+  // Etapa 158: sem conexao o resgate nao pode ser enviado (o card ja barra a
+  // abertura; isto cobre o dialogo aberto e a queda de rede no meio).
+  const { isOffline } = useOnlineStatus();
+  const podeConfirmar = !!selectedReward && !semEstoque && !saldoInsuficiente && !isOffline;
   const travadoPeloEnvio = purchaseMutation.isPending && !envioDemorouDemais;
   // Aviso de saldo/estoque fica ligado ao botao por aria-describedby.
   const avisoDoResgateId = useId();
@@ -434,7 +438,7 @@ export default function Shop() {
                 </div>
               )}
 
-              {selectedReward && !podeConfirmar && (semEstoque || saldoInsuficiente) && (
+              {selectedReward && !podeConfirmar && (semEstoque || saldoInsuficiente || isOffline) && (
                 <p
                   id={avisoDoResgateId}
                   className="text-sm font-medium text-destructive"
@@ -442,7 +446,9 @@ export default function Shop() {
                 >
                   {semEstoque
                     ? "Sem estoque — aguarde a reposição."
-                    : `Saldo insuficiente: faltam ${formatNumber(selectedPrice - userCoins)} moedas para este resgate.`}
+                    : saldoInsuficiente
+                      ? `Saldo insuficiente: faltam ${formatNumber(selectedPrice - userCoins)} moedas para este resgate.`
+                      : "Sem conexão — o resgate volta a funcionar quando a internet retornar."}
                 </p>
               )}
 
@@ -465,10 +471,10 @@ export default function Shop() {
                 <Button 
                   onClick={confirmPurchase} 
                   disabled={purchaseMutation.isPending || !podeConfirmar}
-                  aria-describedby={!podeConfirmar && (semEstoque || saldoInsuficiente) ? avisoDoResgateId : undefined}
+                  aria-describedby={!podeConfirmar && (semEstoque || saldoInsuficiente || isOffline) ? avisoDoResgateId : undefined}
                   className="h-14 flex-1 rounded-2xl font-bold text-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-all active:scale-95 shadow-[0_0_30px_rgba(255,255,255,0.1)] disabled:opacity-40 disabled:shadow-none"
                 >
-                  {purchaseMutation.isPending ? "Resgatando…" : "Confirmar resgate"}
+                  {purchaseMutation.isPending ? "Resgatando…" : isOffline ? "Sem conexão" : "Confirmar resgate"}
                 </Button>
               </DialogFooter>
             </div>
