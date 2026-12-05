@@ -106,6 +106,18 @@ const Attendance = () => {
                   <XCircle className="w-4 h-4 mr-2" />Check-out
                 </Button>
               </div>
+              {todayRecord?.check_in && (
+                <p className="text-sm text-muted-foreground text-center">
+                  {todayRecord.check_out
+                    ? `Seu dia está fechado: entrada às ${format(parseISO(todayRecord.check_in), "HH:mm")} e saída às ${format(parseISO(todayRecord.check_out), "HH:mm")}.`
+                    : `Entrada registrada às ${format(parseISO(todayRecord.check_in), "HH:mm")}. O check-out libera quando você sair.`}
+                </p>
+              )}
+              {!todayRecord?.check_in && (
+                <p className="text-sm text-muted-foreground text-center">
+                  O check-out fica disponível depois do check-in de hoje.
+                </p>
+              )}
             </CardContent>
           </Card>
 
