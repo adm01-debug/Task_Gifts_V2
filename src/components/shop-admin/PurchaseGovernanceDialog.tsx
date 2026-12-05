@@ -33,6 +33,7 @@ import { RISK_LEVEL_CONFIG, type RiskFactor, type RiskLevel } from "@/lib/purcha
 import type { ShopPurchase } from "@/services/shopService";
 import type { ApprovalAction } from "@/services/purchaseGovernanceService";
 import { Spinner } from "@/components/ui/spinner";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 export interface PurchaseGovernanceDialogProps {
   purchase: (ShopPurchase & { profile?: { display_name: string; email: string } }) | null;
@@ -65,6 +66,8 @@ function parseFactors(value: unknown): RiskFactor[] {
 export const PurchaseGovernanceDialog = forwardRef<HTMLDivElement, PurchaseGovernanceDialogProps>(
   function PurchaseGovernanceDialog({ purchase, open, onOpenChange }, ref) {
     const [reason, setReason] = useState("");
+    const [reasonError, setReasonError] = useState("");
+    const [confirmar, setConfirmar] = useState<null | "deliver" | "cancel">(null);
     const analyze = useAnalyzePurchaseRisk();
     const review = useReviewPurchase();
     const { data: trail, isLoading: trailLoading } = usePurchaseTrail(open ? purchase?.id ?? null : null);
@@ -79,14 +82,39 @@ export const PurchaseGovernanceDialog = forwardRef<HTMLDivElement, PurchaseGover
     const isTerminal = purchase.status === "delivered" || purchase.status === "cancelled";
     const awaitingSecond = Boolean(purchase.requires_dual_approval && purchase.first_approver_id);
 
-    const handleReview = (action: "approve" | "deliver" | "cancel") => {
+    const nomeColaborador =
+      purchase.profile?.display_name || purchase.profile?.email || "Colaborador";
+
+    const executar = (action: "approve" | "deliver" | "cancel") => {
+      setReasonError("");
       review.mutate(
-        { purchaseId: purchase.id, action, reason },
-        { onSuccess: () => setReason("") }
+        {
+          purchaseId: purchase.id,
+          action,
+          reason: reason.trim() || undefined,
+          coins: purchase.total_coins,
+          userName: nomeColaborador,
+        },
+        { onSuccess: () => { setReason(""); setConfirmar(null); } }
       );
     };
 
+    const handleReview = (action: "approve" | "deliver" | "cancel") => {
+      if (action === "approve") {
+        executar("approve");
+        return;
+      }
+      if (action === "cancel" && reason.trim().length < 10) {
+        setReasonError("Informe o motivo do estorno (mínimo 10 caracteres) para o colaborador.");
+        return;
+      }
+      setConfirmar(action);
+    };
+
+    const resumo = `${purchase.total_coins} moedas · ${purchase.reward?.name ?? "recompensa"} · ${nomeColaborador}`;
+
     return (
+      <>
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent ref={ref} className="max-w-2xl overflow-y-auto">
           <DialogHeader>
@@ -187,13 +215,31 @@ export const PurchaseGovernanceDialog = forwardRef<HTMLDivElement, PurchaseGover
 
           <section className="space-y-3">
             <h3 className="text-sm font-semibold">Decisão</h3>
-            <Textarea
-              value={reason}
-              onChange={(e) => setReason(e.target.value)}
-              placeholder="Justificativa (fica registrada na trilha auditável)"
-              maxLength={500}
-              rows={2}
-            />
+            <div className="space-y-1">
+              <label htmlFor="motivo-governanca" className="text-xs font-medium">
+                Motivo (obrigatório para cancelar ou estornar)
+              </label>
+              <Textarea
+                id="motivo-governanca"
+                value={reason}
+                onChange={(e) => {
+                  setReason(e.target.value);
+                  if (reasonError) setReasonError("");
+                }}
+                placeholder="Fica registrado na trilha auditável do resgate"
+                maxLength={500}
+                rows={2}
+                aria-invalid={Boolean(reasonError)}
+                aria-describedby="motivo-governanca-erro"
+              />
+              <p
+                id="motivo-governanca-erro"
+                role={reasonError ? "alert" : undefined}
+                className={cn("text-xs", reasonError ? "text-destructive" : "text-muted-foreground")}
+              >
+                {reasonError || "O motivo aparece na trilha auditável do resgate."}
+              </p>
+            </div>
             <div className="flex flex-wrap gap-2">
               <Button
                 size="sm"
@@ -270,6 +316,23 @@ export const PurchaseGovernanceDialog = forwardRef<HTMLDivElement, PurchaseGover
           </section>
         </DialogContent>
       </Dialog>
+
+      <ConfirmDialog
+        open={confirmar !== null}
+        onOpenChange={(next) => !next && !review.isPending && setConfirmar(null)}
+        title={confirmar === "cancel" ? "Estornar este resgate?" : "Marcar como entregue?"}
+        description={
+          confirmar === "cancel"
+            ? `Estornar ${purchase.total_coins} moedas para ${nomeColaborador} por "${purchase.reward?.name ?? "recompensa"}"? O resgate será cancelado, o estoque reposto e as moedas devolvidas. Não há como desfazer.`
+            : `${resumo}. Depois de marcado como entregue, o resgate fica finalizado e não pode ser aprovado, entregue ou estornado novamente.`
+        }
+        confirmText={confirmar === "cancel" ? "Estornar moedas" : "Marcar como entregue"}
+        cancelText="Voltar"
+        variant={confirmar === "cancel" ? "danger" : "warning"}
+        loading={review.isPending}
+        onConfirm={() => confirmar && executar(confirmar)}
+      />
+      </>
     );
   }
 );
