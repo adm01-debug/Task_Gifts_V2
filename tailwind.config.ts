@@ -247,6 +247,10 @@ export default {
       fontSize: {
         caption: ["0.75rem", { lineHeight: "1.125rem" }],
         label: ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.05em" }],
+        // Piso legivel de micro-rotulo: cresce junto com o ajuste de fonte
+        // (rem), nunca em px fixo (etapa 145).
+        "2xs": ["0.75rem", { lineHeight: "1rem" }],
+        "3xs": ["0.6875rem", { lineHeight: "0.9375rem" }],
       },
       transitionDuration: {
         '150': '150ms',
