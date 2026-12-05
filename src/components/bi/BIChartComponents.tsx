@@ -88,13 +88,5 @@ export const CustomTooltip = ({ active, payload, label }: {
   return null;
 };
 
-export const CHART_COLORS = [
-  "hsl(var(--primary))",
-  "hsl(var(--chart-2))",
-  "hsl(var(--chart-3))",
-  "hsl(var(--chart-4))",
-  "hsl(var(--chart-5))",
-  "hsl(142, 76%, 36%)",
-  "hsl(48, 96%, 53%)",
-  "hsl(280, 65%, 60%)"
-];
+/** Paleta unica dos graficos: ver src/hooks/useChartColors.ts. */
+export { CHART_COLORS } from "@/hooks/useChartColors";

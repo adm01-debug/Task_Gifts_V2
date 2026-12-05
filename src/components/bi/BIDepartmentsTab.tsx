@@ -22,8 +22,8 @@ import {
   PieChart as RechartsPieChart,
   Pie,
 } from "recharts";
-import { CustomTooltip, CHART_COLORS } from "./BIChartComponents";
-
+import { CustomTooltip } from "./BIChartComponents";
+import { CHART_COLORS } from "@/hooks/useChartColors";
 interface BIDepartmentsTabProps {
   deptData: Array<{
     name: string;
@@ -86,7 +86,7 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
                     labelLine={false}
                     label={({ name, percent }) => `${name} ${((percent ?? 0) * 100).toFixed(0)}%`}
                     outerRadius={120}
-                    fill="#8884d8"
+                    fill={CHART_COLORS[0]}
                     dataKey="score"
                   >
                     {deptData.map((_, index) => (
