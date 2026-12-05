@@ -13,6 +13,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { GlobalMessageProvider } from "@/components/GlobalMessageProvider";
 import { I18nProvider, useI18n } from "@/hooks/useI18n";
 import { ThemeInjector } from "@/components/theme/ThemeInjector";
+import { ReauthProvider } from "@/components/security/ReauthProvider";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -59,17 +60,20 @@ export function Providers({ children }: ProvidersProps) {
               <SoundSettingsProvider>
                 <IpAccessGuard>
                   <AuthProvider>
-                    <GamificationProvider>
-                      <AchievementNotificationProvider>
-                        <TooltipProvider>
-                          <I18nBridge>
-                            <ThemeInjector />
-                            <Sonner />
-                            {children}
-                          </I18nBridge>
-                        </TooltipProvider>
-                      </AchievementNotificationProvider>
-                    </GamificationProvider>
+                    {/* Pede a senha de novo antes de acoes sensiveis (ex.: desativar o 2FA). */}
+                    <ReauthProvider>
+                      <GamificationProvider>
+                        <AchievementNotificationProvider>
+                          <TooltipProvider>
+                            <I18nBridge>
+                              <ThemeInjector />
+                              <Sonner />
+                              {children}
+                            </I18nBridge>
+                          </TooltipProvider>
+                        </AchievementNotificationProvider>
+                      </GamificationProvider>
+                    </ReauthProvider>
                   </AuthProvider>
                 </IpAccessGuard>
               </SoundSettingsProvider>
