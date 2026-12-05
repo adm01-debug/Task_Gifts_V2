@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1069,
- "arestas": 4899,
+ "arestas": 4900,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -230,7 +230,6 @@
   "src/components/weekly/WeeklyMetricCards.tsx",
   "src/constants/texts.ts",
   "src/hooks/useMinimoVisivel.ts",
-  "src/hooks/useReducedMotion.ts",
   "src/hooks/useViewTransition.ts",
   "src/lib/auctionEngine.ts",
   "src/lib/bossAlerts.ts",

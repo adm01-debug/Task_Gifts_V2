@@ -2485,6 +2485,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/close-button.tsx",
    "src/contexts/OnboardingTourContext.tsx",
+   "src/hooks/useReducedMotion.ts",
    "src/lib/utils.ts"
   ],
   "src/components/onboarding/index.ts": [

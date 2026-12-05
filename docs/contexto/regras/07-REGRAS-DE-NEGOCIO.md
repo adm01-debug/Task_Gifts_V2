@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fa3bd46ce4` · branch `main` · 2026-12-05 10:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0eed7470aa` · branch `main` · 2026-12-05 10:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3767,7 +3767,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2868 testes em 305 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2876 testes em 307 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3974,6 +3974,7 @@ _nenhum item encontrado_
 | `src/test/tituloAbaRota.test.tsx` | 5 | titulo da aba por rota · TODA rota do App.tsx abre com titulo proprio terminando na marca · aplica o titulo ao navegar e troca quando a rota muda · usa o nome real registrado pela pagina de detalhe … |
 | `src/test/tituloMobileUnico.test.tsx` | 5 | Titulo da pagina no celular (etapa 98) · o nome da tela aparece uma unica vez de forma visivel · o header da pagina nao e sticky e nao mostra icone no celular · mostra a secao de cima como contexto no cabecalho … |
 | `src/test/tituloUnico.test.tsx` | 5 | titulo unico por pagina · paginas dentro do PageShell nao renderizam h1 proprio · o PageShell e o dono do h1 e aceita subtitle e icon · as telas do aceite nao repetem o titulo no corpo … |
+| `src/test/tourSpotlightAcessivel.test.tsx` | 5 | tour de onboarding por teclado · o card e um dialogo nomeado e recebe o foco no botao de avancar · Enter fora do card nao avanca o passo · Enter dentro do card avanca, seta esquerda volta e Esc sai … |
 | `src/test/uiLibraryContracts.test.tsx` | 5 | contratos das bibliotecas de UI instaladas · calendário seleciona uma data e navega para o próximo mês · painéis preservam orientação e tamanhos percentuais da API anterior · tooltip entrega o payload inteiro como quinto argumento do formatter … |
 | `src/test/useUrlState.test.tsx` | 5 | useUrlState · abre na aba da URL (deep link) · valor invalido na URL cai no padrao · trocar de aba atualiza a query … |
 | `src/test/youtubeEmbed.test.ts` | 5 | id de vídeo do YouTube · aceita as formas legítimas · recusa domínio que apenas contém  · recusa id fora do formato, inclusive tentativa de injetar parâmetro ou caminho … |
@@ -4034,6 +4035,7 @@ _nenhum item encontrado_
 | `src/components/shop/__tests__/RewardCardImage.test.tsx` | 3 | RewardCard imagem do premio · mostra a foto quando o premio tem image_url · cai no icone da categoria quando nao ha image_url |
 | `src/test/acaoDestrutivaConfirma.test.tsx` | 3 | exclusao de cargo pede confirmacao · mostra nome e quantas pessoas ocupam o cargo antes de excluir · manter o cargo nao chama a exclusao |
 | `src/test/altoContrastePorTokens.test.ts` | 3 | alto contraste por tokens (etapa 105) · não usa filter nem !important em bordas · texto principal, apoio e controles passam de 7:1 no tema %s |
+| `src/test/atalhoCtrlKUnico.test.tsx` | 3 | atalho de busca · Ctrl+K nao abre a busca global (o atalho tem um unico dono) · o botao de busca do cabecalho continua alcancavel por teclado |
 | `src/test/auditoriaAtualizando.test.tsx` | 3 | tabela de auditoria com atualizacao em curso (etapa 66) · mantem as linhas anteriores e anuncia que esta atualizando · sem atualizacao nao mostra barra nem esmaece |
 | `src/test/backLinkCelular.test.tsx` | 3 | trilha de contexto no celular (etapa 33) · mostra o pai imediato como link acima do titulo · no desktop nao repete o link (o breadcrumb completo ja mostra a trilha) |
 | `src/test/barraDeProgressoReal.test.tsx` | 3 | barra de topo guiada por carregamento real (etapa 60) · aparece só depois de 100 ms quando o chunk da rota está baixando · uma query sem dados mantém a barra; refetch com dados não acende |
@@ -4069,9 +4071,7 @@ _nenhum item encontrado_
 | `src/tests/unit/checkins.test.ts` | 3 | checkinsService · toggleActionItem · should flip completed status of the correct action item |
 | `src/tests/unit/logger.test.ts` | 3 | LoggingService · should store logs and keep them under max limit · should format message with context correctly |
 | `src/tests/unit/missoes.test.ts` | 3 | missionsService.getUserProgress · ordena por period_start para a linha do periodo atual vencer no Map · nao consulta quando nao ha missoes |
-| `src/tests/unit/rotas.test.ts` | 3 | rotas usadas em navegacao por string · cada passo do onboarding aponta para uma rota registrada no App · os atalhos da busca global apontam para rotas registradas no App |
-| `src/test/mensagensPtBr.test.ts` | 2 | mensagens de erro que chegam ao usuário · services e hooks não lançam Error com texto em inglês |
-| … +5 linhas — lista completa em `context.json` | | |
+| … +7 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4133,6 +4133,7 @@ _nenhum item encontrado_
 | Limit to 5 trails | `src/components/AICoachDialog.tsx` |
 | Ref: o intervalo de ociosidade nao pode reiniciar a cada render. | `src/components/AtualizacaoDoApp.tsx` |
 | CustomTooltip must be a simple function (not a component receiving refs) | `src/components/CompetencyRadar.tsx` |
+| O invólucro não pode ser focável nem um segundo botão: o gatilho | `src/components/GlobalSearch.tsx` |
 | Fail open: indisponibilidade do verificador não pode travar o acesso. | `src/components/IpAccessGuard.tsx` |
 | O prazo do ciclo vem de `week_start` (segunda 00:00 em São Paulo) e o | `src/components/LeagueCard.tsx` |
 | quando o aviso expira); as grandes continuam pedindo confirmacao. | `src/components/NotificationCenter.tsx` |
@@ -4428,5 +4429,4 @@ _nenhum item encontrado_
 | Falha de nome não pode derrubar a auditoria: degrada para "Administrador". | `src/services/luckyWheelService.ts` |
 | RPCs SECURITY DEFINER — o cliente apenas relata o desempenho. | `src/services/memoryGameService.ts` |
 | * Inclui baralhos inativos (visíveis apenas para admins pela policy de SELECT). */ | `src/services/memoryGameService.ts` |
-| * Prazo legal sugerido para tratativa conforme criticidade (NR-1 item 1.5.4). */ | `src/services/nr1RiskService.ts` |
-| … +74 linhas — lista completa em `context.json` | |
+| … +75 linhas — lista completa em `context.json` | |

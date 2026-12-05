@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 18790,
+   "linhas": 18797,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6366,7 +6366,7 @@
    "modulo": "components/onboarding",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 1070,
+   "linhas": 1103,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6382,6 +6382,7 @@
     "useOnboardingProgress",
     "useOnboardingTour",
     "useOverlayHistory",
+    "useReducedMotion",
     "useSkipOnboarding",
     "useSoundFeedback",
     "useSoundSettings",
@@ -6410,7 +6411,9 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "dialog"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -14831,7 +14834,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 278,
+   "testes": 280,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

@@ -3221,7 +3221,7 @@
     "GlobalSearch"
    ],
    "export_default": null,
-   "linhas": 207,
+   "linhas": 214,
    "dominio": "components",
    "hooks_locais": [
     "useDebounce",
@@ -4302,10 +4302,11 @@
     "TourSpotlight"
    ],
    "export_default": null,
-   "linhas": 314,
+   "linhas": 347,
    "dominio": "components/onboarding",
    "hooks_locais": [
-    "useOnboardingTour"
+    "useOnboardingTour",
+    "useReducedMotion"
    ],
    "tabelas": [],
    "edges": [],

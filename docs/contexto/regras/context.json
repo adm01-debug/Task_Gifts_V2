@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fa3bd46ce4c4d6fcb849a23e52c789980d521481",
+  "sha": "0eed7470aa1eb86652faff90480d7e74aad51127",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 10:31 UTC",
-  "files_total": 1853,
-  "code_files": 1735,
-  "code_lines": 305889
+  "generated_at": "2026-12-05 10:34 UTC",
+  "files_total": 1855,
+  "code_files": 1737,
+  "code_lines": 306093
  },
  "version": "1.3.2",
- "facts_hash": "a6d6245d88368132",
+ "facts_hash": "fbeed7f7ade9c553",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 693,
+   ".tsx": 695,
    ".ts": 665,
    ".sql": 341,
    ".mjs": 27,
@@ -49759,7 +49759,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 232
+    "deps_count": 233
    },
    {
     "path": "",
@@ -55764,7 +55764,7 @@
   {
    "module": "src/components",
    "files": 485,
-   "lines": 84274,
+   "lines": 84314,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56932,8 +56932,8 @@
   },
   {
    "module": "src/test",
-   "files": 278,
-   "lines": 35649,
+   "files": 280,
+   "lines": 35813,
    "tables": [
     "kudos",
     "profiles"
@@ -56983,6 +56983,7 @@
     "src/test/acoesRapidas.test.tsx",
     "src/test/altoContrastePorTokens.test.ts",
     "src/test/appAriaPwa.test.ts",
+    "src/test/atalhoCtrlKUnico.test.tsx",
     "src/test/atalhosVoltar.test.tsx",
     "src/test/atualizacaoDoApp.test.tsx",
     "src/test/auction.simulation.test.ts",
@@ -57056,8 +57057,7 @@
     "src/test/departmentWarConfig.simulation.test.ts",
     "src/test/destinoRedefinirSenha.test.tsx",
     "src/test/deviceLabel.simulation.test.ts",
-    "src/test/diaLocal.test.ts",
-    "src/test/dialogRolagem.test.tsx"
+    "src/test/diaLocal.test.ts"
    ]
   },
   {
@@ -66471,6 +66471,10 @@
    {
     "file": "src/components/CompetencyRadar.tsx",
     "text": "CustomTooltip must be a simple function (not a component receiving refs)"
+   },
+   {
+    "file": "src/components/GlobalSearch.tsx",
+    "text": "O invólucro não pode ser focável nem um segundo botão: o gatilho"
    },
    {
     "file": "src/components/IpAccessGuard.tsx",
@@ -89725,6 +89729,18 @@
     "name": "NetworkStatusBar e PWAInstallPrompt não dependem mais de isMobile"
    },
    {
+    "file": "src/test/atalhoCtrlKUnico.test.tsx",
+    "name": "atalho de busca"
+   },
+   {
+    "file": "src/test/atalhoCtrlKUnico.test.tsx",
+    "name": "Ctrl+K nao abre a busca global (o atalho tem um unico dono)"
+   },
+   {
+    "file": "src/test/atalhoCtrlKUnico.test.tsx",
+    "name": "o botao de busca do cabecalho continua alcancavel por teclado"
+   },
+   {
     "file": "src/test/atalhosVoltar.test.tsx",
     "name": "Atalhos de teclado (etapa 27)"
    },
@@ -98687,6 +98703,26 @@
    {
     "file": "src/test/tituloUnico.test.tsx",
     "name": "paginas com MobilePageLayout nao empilham o header do shell"
+   },
+   {
+    "file": "src/test/tourSpotlightAcessivel.test.tsx",
+    "name": "tour de onboarding por teclado"
+   },
+   {
+    "file": "src/test/tourSpotlightAcessivel.test.tsx",
+    "name": "o card e um dialogo nomeado e recebe o foco no botao de avancar"
+   },
+   {
+    "file": "src/test/tourSpotlightAcessivel.test.tsx",
+    "name": "Enter fora do card nao avanca o passo"
+   },
+   {
+    "file": "src/test/tourSpotlightAcessivel.test.tsx",
+    "name": "Enter dentro do card avanca, seta esquerda volta e Esc sai"
+   },
+   {
+    "file": "src/test/tourSpotlightAcessivel.test.tsx",
+    "name": "ao encerrar o foco volta para quem abriu o tour"
    },
    {
     "file": "src/test/tournamentBracket.simulation.test.ts",
@@ -136259,7 +136295,7 @@
   },
   "src/components/GlobalSearch.tsx": {
    "path": "src/components/GlobalSearch.tsx",
-   "lines": 207,
+   "lines": 214,
    "exports": [
     "function GlobalSearch"
    ],
@@ -136329,6 +136365,9 @@
      "value": "action",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "O invólucro não pode ser focável nem um segundo botão: o gatilho"
    ]
   },
   "src/components/GoalsWidget.tsx": {
@@ -140870,7 +140909,7 @@
   },
   "src/components/onboarding/TourSpotlight.tsx": {
    "path": "src/components/onboarding/TourSpotlight.tsx",
-   "lines": 314,
+   "lines": 347,
    "exports": [
     "const TourSpotlight"
    ],
@@ -163242,6 +163281,16 @@
     "NetworkStatusBar e PWAInstallPrompt não dependem mais de isMobile"
    ]
   },
+  "src/test/atalhoCtrlKUnico.test.tsx": {
+   "path": "src/test/atalhoCtrlKUnico.test.tsx",
+   "lines": 63,
+   "is_test": true,
+   "tests": [
+    "atalho de busca",
+    "Ctrl+K nao abre a busca global (o atalho tem um unico dono)",
+    "o botao de busca do cabecalho continua alcancavel por teclado"
+   ]
+  },
   "src/test/atalhosVoltar.test.tsx": {
    "path": "src/test/atalhosVoltar.test.tsx",
    "lines": 69,
@@ -167940,6 +167989,18 @@
     "o PageShell e o dono do h1 e aceita subtitle e icon",
     "as telas do aceite nao repetem o titulo no corpo",
     "paginas com MobilePageLayout nao empilham o header do shell"
+   ]
+  },
+  "src/test/tourSpotlightAcessivel.test.tsx": {
+   "path": "src/test/tourSpotlightAcessivel.test.tsx",
+   "lines": 101,
+   "is_test": true,
+   "tests": [
+    "tour de onboarding por teclado",
+    "o card e um dialogo nomeado e recebe o foco no botao de avancar",
+    "Enter fora do card nao avanca o passo",
+    "Enter dentro do card avanca, seta esquerda volta e Esc sai",
+    "ao encerrar o foco volta para quem abriu o tour"
    ]
   },
   "src/test/tournamentBracket.simulation.test.ts": {
@@ -174251,10 +174312,30 @@
   }
  },
  "git": {
-  "sha": "fa3bd46ce4c4d6fcb849a23e52c789980d521481",
+  "sha": "0eed7470aa1eb86652faff90480d7e74aad51127",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "0eed747",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix: tour de onboarding vira dialogo com foco no card e nao engole o Enter da pagina (#433)",
+    "files": [
+     "src/components/onboarding/TourSpotlight.tsx",
+     "src/test/tourSpotlightAcessivel.test.tsx"
+    ]
+   },
+   {
+    "sha": "1756e11",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix: Ctrl+K abre so o painel de comandos e a busca volta ao cabecalho no celular (#432)",
+    "files": [
+     "src/components/GlobalSearch.tsx",
+     "src/test/atalhoCtrlKUnico.test.tsx"
+    ]
+   },
    {
     "sha": "fa3bd46",
     "date": "2026-12-05",
@@ -175522,156 +175603,6 @@
      "src/test/voltarComDestino.test.tsx",
      "src/tests/unit/access.test.tsx"
     ]
-   },
-   {
-    "sha": "f2dd2cd",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(economia): combo e kudos decididos no servidor (#319)",
-    "files": [
-     "src/components/ComboIndicator.tsx",
-     "src/components/PeerRecognition.tsx",
-     "src/hooks/useCombo.ts",
-     "src/hooks/useKudos.ts",
-     "src/services/attendanceService.ts",
-     "src/services/comboService.ts",
-     "src/services/kudosService.ts",
-     "src/services/profilesService.ts",
-     "src/services/questsService.ts",
-     "src/services/trailsService.ts",
-     "src/test/pontoNoServidor.test.ts",
-     "src/test/questCreditadaUmaVez.test.ts",
-     "src/tests/unit/combo.test.ts",
-     "src/tests/unit/kudos.test.ts",
-     "src/tests/unit/trails.test.ts",
-     "supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql"
-    ]
-   },
-   {
-    "sha": "efe5b77",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat: carregamento de botao e de pagina padronizados (etapa 84) (#401)",
-    "files": [
-     "src/components/AICoachDialog.tsx",
-     "src/components/ActivityComments.tsx",
-     "src/components/AutoChallengesWidget.tsx",
-     "src/components/AvatarCustomizer.tsx",
-     "src/components/CertificationsPanel.tsx",
-     "src/components/ConfirmDialog.tsx",
-     "src/components/ENPSSurveyWidget.tsx",
-     "src/components/MobilePullToRefresh.tsx",
-     "src/components/PasswordStrengthIndicator.tsx",
-     "src/components/PeerRecognition.tsx",
-     "src/components/PushNotificationToggle.tsx",
-     "src/components/admin/DevelopmentPlanManager.tsx",
-     "src/components/admin/ENPSDashboard.tsx",
-     "src/components/admin/GoalsManager.tsx",
-     "src/components/admin/OrganizationSettings.tsx",
-     "src/components/admin/PDIAlertsPanel.tsx",
-     "src/components/admin/PasswordResetApprovalPanel.tsx",
-     "src/components/admin/PermissionsManager.tsx",
-     "src/components/admin/RolePermissionsManager.tsx",
-     "src/components/admin/SurveyCreator.tsx",
-     "src/components/admin/departments/DepartmentDialogs.tsx",
-     "src/components/admin/departments/DepartmentMembersList.tsx",
-     "src/components/admin/enps/ENPSSubComponents.tsx",
-     "src/components/admin/ninebox/BoxDetailView.tsx",
-     "src/components/admin/ninebox/CreateEvaluationForm.tsx",
-     "src/components/admin/pdi/CreatePlanForm.tsx",
-     "src/components/admin/pdi/PlanDetailView.tsx",
-     "src/components/admin/users/UserRow.tsx",
-     "src/components/auction/AuctionAdminForm.tsx",
-     "src/components/auction/AuctionAdminTable.tsx",
-     "src/components/auction/BidDialog.tsx",
-     "src/components/auth/AuthFormContent.tsx",
-     "src/components/auth/AuthScreens.tsx",
-     "src/components/auth/GoogleOAuthButton.tsx",
-     "src/components/auth/PasskeyLogin.tsx",
-     "src/components/board/BoardChallengeDialog.tsx",
-     "src/components/boss/BossConsolidatedReportCard.tsx",
-     "src/components/campaigns/CampaignImportDialog.tsx",
-     "src/components/campaigns/CampaignTeamsPanel.tsx",
-     "src/components/campaigns/CreateCampaignDialog.tsx",
-     "src/components/cards/SetRewardsPanel.tsx",
-     "src/components/certifications/CertificateActions.tsx",
-     "src/components/climate/ClimateSurveyAnswerForm.tsx",
-     "src/components/climate/ClimateSurveyForm.tsx",
-     "src/components/duels/CreateDuelDialog.tsx",
-     "src/components/engagement/ContinuousSurveyWidget.tsx",
-     "src/components/engagement/diagnostics/AutoInsights.tsx",
-     "src/components/engagement/diagnostics/FactorRanking.tsx",
-     "src/components/engagement/opinions/OpinionTreatmentDialog.tsx",
-     "src/components/feedback/FeedbackRequestForm.tsx",
-     "src/components/luckywheel/LuckyWheel.tsx",
-     "src/components/luckywheel/LuckyWheelAuditTrail.tsx",
-     "src/components/manager/CompetencyRecommendationsDialog.tsx",
-     "src/components/manager/HighPotentialsPanel.tsx",
-     "src/components/manager/TeamCompetencyDashboard.tsx",
-     "src/components/mobile/NetworkStatusBar.tsx",
-     "src/components/mobile/PullToRefresh.tsx",
-     "src/components/prediction/CreateMarketDialog.tsx",
-     "src/components/prediction/GoalBetDialog.tsx",
-     "src/components/prediction/StakeDialog.tsx",
-     "src/components/push/PushDeviceList.tsx",
-     "src/components/quiz/AIQuestionGenerator.tsx",
-     "src/components/quiz/MillionaireQuiz.tsx",
-     "src/components/rbac/AccessControl.tsx",
-     "src/components/rbac/PermissionMatrixTab.tsx",
-     "src/components/rbac/PermissionsTab.tsx",
-     "src/components/rbac/RolesTab.tsx",
-     "src/components/rbac/UserRolesTab.tsx",
-     "src/components/security/BlockedIPsPanel.tsx",
-     "src/components/security/PasskeysPanel.tsx",
-     "src/components/security/PushOutboxHealthPanel.tsx",
-     "src/components/security/RateLimitRulesPanel.tsx",
-     "src/components/security/ReauthProvider.tsx",
-     "src/components/security/SecurityAdminTab.tsx",
-     "src/components/security/SecurityAlertsPanel.tsx",
-     "src/components/security/SessionsPanel.tsx",
-     "src/components/sequence/SequenceProcedureStatsCard.tsx",
-     "src/components/shop-admin/PromotionFormDialog.tsx",
-     "src/components/shop-admin/PromotionsManager.tsx",
-     "src/components/shop-admin/PurchaseGovernanceDialog.tsx",
-     "src/components/shop-admin/RewardFormDialog.tsx",
-     "src/components/shop-admin/RewardsManager.tsx",
-     "src/components/shop/RewardCard.tsx",
-     "src/components/trails/AICourseBuilderDialog.tsx",
-     "src/components/trails/TrailCard.tsx",
-     "src/components/trails/TrailModuleEditor.tsx",
-     "src/components/ui/button.tsx",
-     "src/components/ui/loading-state.tsx",
-     "src/components/ui/spinner.tsx",
-     "src/components/wager/WagerMonthlyExposureCard.tsx",
-     "src/components/war/DepartmentWarConfigDialog.tsx",
-     "src/pages/BingoPage.tsx",
-     "src/pages/BoardTrailAdminPage.tsx",
-     "src/pages/CertificateVerify.tsx",
-     "src/pages/Checkins.tsx",
-     "src/pages/Duels.tsx",
-     "src/pages/ExecutiveDashboard.tsx",
-     "src/pages/Feedback.tsx",
-     "src/pages/ForgotPassword.tsx",
-     "src/pages/LuckyWheelAdmin.tsx",
-     "src/pages/MemoryDeckAdminPage.tsx",
-     "src/pages/Mentoria.tsx",
-     "src/pages/Pdi.tsx",
-     "src/pages/QuestBuilder.tsx",
-     "src/pages/RateLimitDashboard.tsx",
-     "src/pages/ResetPassword.tsx",
-     "src/pages/Runbook.tsx",
-     "src/pages/SecurityDashboard.tsx",
-     "src/pages/SequenceGamePage.tsx",
-     "src/pages/SequenceProcedureAdminPage.tsx",
-     "src/pages/TrailDetail.tsx",
-     "src/pages/WagerQuestionAdminPage.tsx",
-     "src/pages/WebhookSubscriptionDetail.tsx",
-     "src/stories/components/Button.stories.tsx",
-     "src/stories/feedback/LoadingStates.stories.tsx",
-     "src/test/botaoCarregando.test.tsx",
-     "src/test/carregamentoPadronizado.test.tsx",
-     "src/test/climateSurveysFlow.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -175688,31 +175619,11 @@
     6
    ],
    [
-    "src/components/PeerRecognition.tsx",
-    6
-   ],
-   [
     "src/components/campaigns/CampaignTeamsPanel.tsx",
-    6
-   ],
-   [
-    "src/components/admin/SurveyCreator.tsx",
     5
    ],
    [
     "src/pages/IncidentMetrics.tsx",
-    5
-   ],
-   [
-    "src/pages/WebhookSubscriptionDetail.tsx",
-    5
-   ],
-   [
-    "src/components/admin/ENPSDashboard.tsx",
-    5
-   ],
-   [
-    "src/components/admin/pdi/PlanDetailView.tsx",
     5
    ],
    [
@@ -175724,35 +175635,55 @@
     5
    ],
    [
-    "src/components/AutoChallengesWidget.tsx",
-    5
-   ],
-   [
-    "src/components/ComboIndicator.tsx",
-    5
-   ],
-   [
-    "src/components/security/PushOutboxHealthPanel.tsx",
-    5
-   ],
-   [
-    "src/pages/Mentoria.tsx",
-    5
-   ],
-   [
-    "src/components/auth/AuthFormContent.tsx",
+    "src/components/PeerRecognition.tsx",
     4
    ],
    [
-    "src/components/shop/RewardCard.tsx",
+    "src/components/admin/AnnouncementPublisher.tsx",
     4
    ],
    [
-    "src/pages/Checkins.tsx",
+    "src/components/admin/SurveyCreator.tsx",
     4
    ],
    [
-    "src/hooks/useKudos.ts",
+    "src/pages/WebhookSubscriptionDetail.tsx",
+    4
+   ],
+   [
+    "src/components/admin/ENPSDashboard.tsx",
+    4
+   ],
+   [
+    "src/components/admin/pdi/PlanDetailView.tsx",
+    4
+   ],
+   [
+    "src/pages/Postmortems.tsx",
+    4
+   ],
+   [
+    "src/components/NotificationCenter.tsx",
+    4
+   ],
+   [
+    "src/components/DepartmentMissions.tsx",
+    4
+   ],
+   [
+    "src/components/LeagueCard.tsx",
+    4
+   ],
+   [
+    "src/components/WeeklyChallengeCard.tsx",
+    4
+   ],
+   [
+    "src/components/ui/micro-quest-card.tsx",
+    4
+   ],
+   [
+    "src/components/ui/weekly-goals-tracker.tsx",
     4
    ]
   ]
