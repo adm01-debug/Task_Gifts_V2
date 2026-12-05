@@ -2,6 +2,7 @@
  import { useIsMobile } from "@/hooks/use-mobile";
 import { useLocation } from "react-router-dom";
 import { encontrarRota } from "@/lib/routes";
+import { PageTitleContext } from "@/lib/pageTitle";
 import { GlobalBreadcrumbs } from "./GlobalBreadcrumbs";
 import { CopiarLink } from "./CopiarLink";
 import { BackLink } from "./BackLink";
@@ -208,5 +209,9 @@ export const PageShell = memo(function PageShell({
  
    // O App ja envolve cada rota em PageTransition; embrulhar aqui de novo
   // duplicava a animacao (0,5 s no Voltar). So o pull-to-refresh e local.
-  return isMobile ? <PullToRefresh onRefresh={handleRefresh}>{content}</PullToRefresh> : content;
+  // O titulo da tela vai para o `document.title` via useRouteTitle (App).
+  const conteudoComTitulo = (
+    <PageTitleContext.Provider value={title}>{content}</PageTitleContext.Provider>
+  );
+  return isMobile ? <PullToRefresh onRefresh={handleRefresh}>{conteudoComTitulo}</PullToRefresh> : conteudoComTitulo;
 });
