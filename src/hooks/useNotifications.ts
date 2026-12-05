@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { showErrorToast } from "@/lib/errorMessages";
@@ -197,6 +197,9 @@ export function useDeleteNotification() {
   });
 }
 
+/** Tempo do aviso de desfazer, em ms: tempo de ler e tocar (WCAG 2.2.1). */
+export const TEMPO_DESFAZER_MS = 8000;
+
 export function useClearAllNotifications() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
@@ -216,19 +219,60 @@ export function useClearAllNotifications() {
   });
 }
 
-// Hook for sending notifications (useful for testing and internal use)
-export function useSendNotification() {
+/**
+ * Exclusão adiada de "Limpar todas": a lista some na hora e o banco só é
+ * tocado quando o aviso expira. Para isso a lista é esvaziada aqui (não por
+ * mutação), e o desfazer devolve o que estava na tela.
+ */
+export function useExclusaoAdiadaDeNotificacoes() {
   const queryClient = useQueryClient();
+  const pendente = useRef<null | {
+    userId: string;
+    rows: Notification[];
+    timer: ReturnType<typeof setTimeout>;
+  }>(null);
 
-  return useMutation({
-    mutationFn: notificationsService.create,
-    onSuccess: (data) => {
-      queryClient.invalidateQueries({
-        queryKey: notificationKeys.list(data.user_id),
-      });
-      queryClient.invalidateQueries({
-        queryKey: notificationKeys.count(data.user_id),
-      });
+  const cancelar = useCallback(() => {
+    if (pendente.current) clearTimeout(pendente.current.timer);
+    pendente.current = null;
+  }, []);
+
+  useEffect(() => cancelar, [cancelar]);
+
+  const agendar = useCallback(
+    (
+      userId: string,
+      rows: Notification[],
+      executar: () => Promise<unknown>,
+      aoFalhar?: (erro: unknown) => void
+    ) => {
+      cancelar();
+      queryClient.setQueryData<Notification[]>(notificationKeys.list(userId), []);
+      queryClient.setQueryData<number>(notificationKeys.count(userId), 0);
+      const timer = setTimeout(() => {
+        pendente.current = null;
+        executar()
+          .then(() => queryClient.invalidateQueries({ queryKey: notificationKeys.all }))
+          .catch((erro) => {
+            aoFalhar?.(erro);
+            queryClient.invalidateQueries({ queryKey: notificationKeys.all });
+          });
+      }, TEMPO_DESFAZER_MS);
+      pendente.current = { userId, rows, timer };
     },
-  });
+    [cancelar, queryClient]
+  );
+
+  const desfazer = useCallback(() => {
+    const atual = pendente.current;
+    if (!atual) return;
+    cancelar();
+    queryClient.setQueryData<Notification[]>(notificationKeys.list(atual.userId), atual.rows);
+    queryClient.setQueryData<number>(
+      notificationKeys.count(atual.userId),
+      atual.rows.filter((row) => !row.read).length
+    );
+  }, [cancelar, queryClient]);
+
+  return { agendar, desfazer, cancelar };
 }
