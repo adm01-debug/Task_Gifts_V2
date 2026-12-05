@@ -1,4 +1,4 @@
- import { memo, ReactNode, useCallback } from "react";
+ import { memo, ReactNode, useCallback, useEffect, useRef, useState } from "react";
  import { useIsMobile } from "@/hooks/use-mobile";
 import { useLocation } from "react-router-dom";
 import { encontrarRota } from "@/lib/routes";
@@ -34,6 +34,11 @@ interface PageShellProps {
   hideHeader?: boolean;
   /** Voltar da propria tela (ex.: fechar um visualizador aberto por URL). */
   onBack?: () => void;
+  /**
+   * `compact`: titulo menor e espaco vertical curto, para telas densas
+   * (tabelas e logs de admin) verem mais linhas.
+   */
+  density?: "default" | "compact";
 }
 
 /**
@@ -57,9 +62,23 @@ export const PageShell = memo(function PageShell({
    hideBackButton = false,
    hideBreadcrumbs = false,
    hideHeader = false,
+   density = "default",
  }: PageShellProps) {
+  // Desktop: ao rolar, o cabecalho encolhe para uma faixa de 56px com titulo e
+  // acoes; no topo volta ao tamanho cheio. A tabela ganha ~150px em 768px de
+  // altura. O observador acompanha uma seta invisivel de 64px no topo.
+  const [compacto, setCompacto] = useState(false);
+  const setaRef = useRef<HTMLDivElement | null>(null);
   const isMobile = useIsMobile();
   const location = useLocation();
+  useEffect(() => {
+    const seta = setaRef.current;
+    if (!seta || isMobile || hideHeader || typeof IntersectionObserver === "undefined") return;
+    const observador = new IntersectionObserver(([entrada]) => setCompacto(!entrada.isIntersecting), { threshold: 0 });
+    observador.observe(seta);
+    return () => observador.disconnect();
+  }, [isMobile, hideHeader]);
+
   // Fora das abas o MobileHeader ja mostra Voltar (mesma regra, mesmo manifesto).
   const rotaComVoltarProprio = !mainNavItems.some((item) => item.path === location.pathname);
   // Celular: o MobileHeader mostra a trilha (nome da secao acima, ou o rotulo
@@ -85,6 +104,7 @@ export const PageShell = memo(function PageShell({
  
    const content = (
      <div className={cn("min-h-screen", className)}>
+       {!isMobile && !hideHeader && <div ref={setaRef} aria-hidden="true" className="h-16" />}
        
        {isMobile && !hideHeader && (
         <MobileHeader
@@ -96,21 +116,33 @@ export const PageShell = memo(function PageShell({
       )}
  
          {!hideHeader && (
-          <header className={cn(
+          <header
+            data-compacto={!isMobile && compacto ? "true" : undefined}
+            style={!isMobile && compacto ? { position: "sticky", top: 0, zIndex: 20 } : undefined}
+            className={cn(
             "px-6 md:px-12 border-b border-border/30 shadow-xl shadow-black/5",
             // No celular o MobileHeader ja e o unico elemento fixo do topo; o titulo rola com o conteudo.
             isMobile
               ? "py-4 mb-4"
-              : "pt-8 pb-8 mb-8 sticky top-0 z-20 transition-all duration-500 bg-background/60 backdrop-blur-2xl"
+              : cn(
+                  // `sticky` entra por estilo em runtime (o observador so roda no
+                  // desktop): no celular o titulo continua rolando.
+                  "bg-background/60 backdrop-blur-2xl duration-500 motion-reduce:transition-none",
+                  density === "compact" ? "mb-4" : "mb-8",
+                  compacto ? "py-2 shadow-lg" : density === "compact" ? "py-4" : "pt-8 pb-8",
+                )
           )}>
             <div className="max-w-7xl mx-auto w-full">
-              <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-                <div className="flex items-center gap-4">
-                  {!isMobile && !hideBackButton && (
+              <div className={cn(
+                "flex flex-col lg:flex-row items-start lg:items-center justify-between",
+                !isMobile && compacto ? "gap-2" : "gap-6",
+              )}>
+                <div className="flex items-center gap-4 min-w-0">
+                  {!isMobile && !hideBackButton && !compacto && (
                     <BackLink to={backPath || backFallback} compacto onBack={onBack} />
                   )}
                   <div className="flex flex-col">
-                    {!isMobile && !hideBreadcrumbs && <GlobalBreadcrumbs className="mb-3" />}
+                    {!isMobile && !hideBreadcrumbs && !compacto && <GlobalBreadcrumbs className="mb-3" />}
                     {/* Celular: a trilha vira um link compacto para o nivel de cima,
                         acima do titulo. Alvo de toque do BackLink e >= 44px.
                         Fica desligado quando a tela ja tem Voltar (o MobileHeader
@@ -119,12 +151,12 @@ export const PageShell = memo(function PageShell({
                     {isMobile && !hideBreadcrumbs && !hideBackButton && !rotaComVoltarProprio && (
                       <BackLink className="mb-2 -ml-3 w-fit" />
                     )}
-                    <div className="flex items-center gap-4">
-                      {icon && (
+                    <div className={cn("flex items-center gap-4", compacto && "gap-2")}>
+                      {icon && !compacto && (
                         <div
                           className={cn(
                             "bg-primary/10 text-primary shadow-glow-sm ring-1 ring-primary/30 backdrop-blur-md",
-                            isMobile ? "hidden" : "p-3 rounded-2xl",
+                            isMobile ? "hidden" : density === "compact" ? "p-2 rounded-xl" : "p-3 rounded-2xl",
                           )}
                         >
                           {icon}
@@ -136,19 +168,21 @@ export const PageShell = memo(function PageShell({
                       <h1
                         className={cn(
                           "font-bold tracking-tight text-foreground leading-tight",
-                          isMobile ? "sr-only" : "text-3xl",
+                          isMobile ? "sr-only" : compacto ? "text-xl truncate" : density === "compact" ? "text-2xl" : "text-3xl",
                         )}
                       >
                         {title}
                       </h1>
                     </div>
-                    {subtitle && (
+                    {subtitle && !compacto && (
                       <p
                         className={cn(
                           "text-muted-foreground max-w-3xl font-medium",
                           isMobile
                             ? "mt-0 truncate text-sm leading-snug"
-                            : "mt-3 text-lg leading-relaxed",
+                            : density === "compact"
+                              ? "mt-1 text-sm leading-snug"
+                              : "mt-3 text-lg leading-relaxed",
                         )}
                       >
                         {subtitle}
