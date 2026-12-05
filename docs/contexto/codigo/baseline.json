@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "de77e2e0dd916529a1147640e36b62e0557f56ee",
+  "commit": "e82b53e1255f7abeca6802dc97a6169b4e5641ad",
   "branch": "main",
-  "data_commit": "2026-12-05T18:57:54-03:00",
+  "data_commit": "2026-12-05T18:57:58-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "e82b53e",
+    "data": "2026-12-05",
+    "assunto": "fix: historico de busca por usuario, com termos e limpeza no logout (etapa 168) (#463)"
+   },
    {
     "sha": "de77e2e",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "aa688e1",
     "data": "2026-12-05",
     "assunto": "feat: botoes de icone com nome em portugues e alvo de 24px (#441)"
-   },
-   {
-    "sha": "bb06708",
-    "data": "2026-12-05",
-    "assunto": "fix: barras de progresso nomeadas com valor em texto (#439)"
    }
   ],
-  "arquivos_mudados_7d": 974,
+  "arquivos_mudados_7d": 976,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1886,
-  "arquivos_codigo": 1432,
-  "linhas_codigo": 263908,
+  "arquivos_total": 1887,
+  "arquivos_codigo": 1433,
+  "linhas_codigo": 264097,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 355,
+  "testes": 356,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 486,
-   "linhas": 85343
+   "linhas": 85433
   },
   "src/constants": {
    "arquivos": 1,
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 138,
-   "linhas": 15885
+   "linhas": 15889
   },
   "src/i18n": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 312,
-   "linhas": 38687
+   "arquivos": 313,
+   "linhas": 38782
   },
   "src/tests": {
    "arquivos": 21,

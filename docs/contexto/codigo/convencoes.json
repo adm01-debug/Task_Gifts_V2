@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (334)",
+   "co-localizado (*.test) (335)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: historico de busca por usuario, com termos e limpeza no logout (etapa 168) (#463)",
    "feat: sincronizar saldo e estoque entre abas (etapa 167) (#462)",
    "feat(loja): resgate idempotente com chave de operacao (etapa 9) (#330)",
    "fix(quests): salvar quest e etapas sem duplicar no retry (etapa 164) (#461)",
-   "fix(a11y): um unico landmark main por tela (etapa 80) (#396)",
-   "feat: modo offline explicito no resgate e no check-in (etapa 126) (#428)"
+   "fix(a11y): um unico landmark main por tela (etapa 80) (#396)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

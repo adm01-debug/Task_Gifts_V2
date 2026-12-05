@@ -335,6 +335,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/command.tsx",
+   "src/hooks/useAuth.tsx",
    "src/hooks/useDebounce.ts",
    "src/hooks/useDepartments.ts",
    "src/hooks/useFuseSearch.ts",
@@ -3764,6 +3765,7 @@
   ],
   "src/hooks/useAuth.tsx": [
    "src/components/GlobalMessageProvider.tsx",
+   "src/components/search/searchUtils.ts",
    "src/hooks/useDeviceDetection.ts",
    "src/integrations/supabase/client.ts",
    "src/services/loggingService.ts"

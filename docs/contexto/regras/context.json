@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "de77e2e0dd916529a1147640e36b62e0557f56ee",
+  "sha": "e82b53e1255f7abeca6802dc97a6169b4e5641ad",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 21:58 UTC",
-  "files_total": 1897,
-  "code_files": 1779,
-  "code_lines": 311102
+  "generated_at": "2026-12-05 22:07 UTC",
+  "files_total": 1898,
+  "code_files": 1780,
+  "code_lines": 311291
  },
  "version": "1.3.2",
- "facts_hash": "7a030839e6a20d50",
+ "facts_hash": "462f40149efa911f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 724,
-   ".ts": 678,
+   ".ts": 679,
    ".sql": 341,
    ".mjs": 27,
    ".py": 5,
@@ -48701,7 +48701,7 @@
      "add_coins",
      "add_xp"
     ],
-    "deps_count": 89
+    "deps_count": 90
    },
    {
     "path": "",
@@ -48733,7 +48733,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "",
@@ -48835,7 +48835,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 206
+    "deps_count": 207
    },
    {
     "path": "",
@@ -48850,7 +48850,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 80
+    "deps_count": 81
    },
    {
     "path": "",
@@ -48927,7 +48927,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "",
@@ -48966,7 +48966,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 90
+    "deps_count": 91
    },
    {
     "path": "",
@@ -49005,7 +49005,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "",
@@ -49025,7 +49025,7 @@
      "reset_login_attempts",
      "user_has_passkeys"
     ],
-    "deps_count": 40
+    "deps_count": 41
    },
    {
     "path": "",
@@ -49070,7 +49070,7 @@
      "get_or_create_bingo_card",
      "sync_bingo_card"
     ],
-    "deps_count": 73
+    "deps_count": 74
    },
    {
     "path": "",
@@ -49129,7 +49129,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 86
+    "deps_count": 87
    },
    {
     "path": "",
@@ -49154,7 +49154,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 103
+    "deps_count": 104
    },
    {
     "path": "",
@@ -49175,7 +49175,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 27
+    "deps_count": 28
    },
    {
     "path": "",
@@ -49277,7 +49277,7 @@
      "propose_card_trade",
      "respond_card_trade"
     ],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "",
@@ -49329,7 +49329,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 97
+    "deps_count": 98
    },
    {
     "path": "",
@@ -49362,7 +49362,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -49392,7 +49392,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 99
+    "deps_count": 100
    },
    {
     "path": "",
@@ -49422,7 +49422,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 90
+    "deps_count": 91
    },
    {
     "path": "",
@@ -49456,7 +49456,7 @@
      "get_engagement_pillar_scores",
      "submit_engagement_answer"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -49482,7 +49482,7 @@
      "grade_quiz_answer",
      "quiz_fifty_fifty"
     ],
-    "deps_count": 90
+    "deps_count": 91
    },
    {
     "path": "",
@@ -49502,7 +49502,7 @@
      "get_wager_leaderboard",
      "submit_daily_wager"
     ],
-    "deps_count": 76
+    "deps_count": 77
    },
    {
     "path": "",
@@ -49533,7 +49533,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 89
+    "deps_count": 90
    },
    {
     "path": "",
@@ -49559,7 +49559,7 @@
      "settle_department_war",
      "sync_department_war_headcount"
     ],
-    "deps_count": 89
+    "deps_count": 90
    },
    {
     "path": "",
@@ -49576,7 +49576,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 84
+    "deps_count": 85
    },
    {
     "path": "",
@@ -49600,7 +49600,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 78
+    "deps_count": 79
    },
    {
     "path": "",
@@ -49665,7 +49665,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 90
+    "deps_count": 91
    },
    {
     "path": "",
@@ -49677,7 +49677,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 30
+    "deps_count": 31
    },
    {
     "path": "",
@@ -49821,7 +49821,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 100
+    "deps_count": 101
    },
    {
     "path": "",
@@ -49841,7 +49841,7 @@
      "finish_lightning_round",
      "start_lightning_round"
     ],
-    "deps_count": 73
+    "deps_count": 74
    },
    {
     "path": "",
@@ -49868,7 +49868,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 97
+    "deps_count": 98
    },
    {
     "path": "",
@@ -49895,7 +49895,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "",
@@ -49962,7 +49962,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 146
+    "deps_count": 147
    },
    {
     "path": "",
@@ -49984,7 +49984,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 78
+    "deps_count": 79
    },
    {
     "path": "",
@@ -50006,7 +50006,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -50037,7 +50037,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -50093,7 +50093,7 @@
      "set_opinion_status",
      "toggle_opinion_support"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -50126,7 +50126,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 87
+    "deps_count": 88
    },
    {
     "path": "",
@@ -50141,7 +50141,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -50172,7 +50172,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 106
+    "deps_count": 107
    },
    {
     "path": "",
@@ -50223,7 +50223,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 124
+    "deps_count": 125
    },
    {
     "path": "",
@@ -50266,7 +50266,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 132
+    "deps_count": 133
    },
    {
     "path": "",
@@ -50336,7 +50336,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 169
+    "deps_count": 170
    },
    {
     "path": "",
@@ -50388,7 +50388,7 @@
      "quiz_fifty_fifty",
      "verify_certificate"
     ],
-    "deps_count": 101
+    "deps_count": 102
    },
    {
     "path": "",
@@ -50408,7 +50408,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 86
+    "deps_count": 87
    },
    {
     "path": "",
@@ -50435,7 +50435,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 88
+    "deps_count": 89
    },
    {
     "path": "",
@@ -50508,7 +50508,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 106
+    "deps_count": 107
    },
    {
     "path": "",
@@ -50543,7 +50543,7 @@
      "recalc_campaign_progress",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 41
+    "deps_count": 42
    },
    {
     "path": "",
@@ -50562,7 +50562,7 @@
      "grant_scratch_card",
      "reveal_scratch_card"
     ],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "",
@@ -50592,7 +50592,7 @@
      "revoke_push_device",
      "user_has_passkeys"
     ],
-    "deps_count": 66
+    "deps_count": 67
    },
    {
     "path": "",
@@ -50618,7 +50618,7 @@
     "rpc_transitive": [
      "get_alert_heatmap_30d"
     ],
-    "deps_count": 29
+    "deps_count": 30
    },
    {
     "path": "",
@@ -50640,7 +50640,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "",
@@ -50664,7 +50664,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 86
+    "deps_count": 87
    },
    {
     "path": "",
@@ -50696,7 +50696,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 93
+    "deps_count": 94
    },
    {
     "path": "",
@@ -50730,7 +50730,7 @@
      "purchase_shop_reward",
      "review_purchase"
     ],
-    "deps_count": 93
+    "deps_count": 94
    },
    {
     "path": "",
@@ -50747,7 +50747,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -50783,7 +50783,7 @@
      "report_tournament_match",
      "start_tournament"
     ],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "",
@@ -50826,7 +50826,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 97
+    "deps_count": 98
    },
    {
     "path": "",
@@ -50853,7 +50853,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 99
+    "deps_count": 100
    },
    {
     "path": "",
@@ -50931,7 +50931,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "/eventos/:eventId",
@@ -50958,7 +50958,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 33
+    "deps_count": 34
    },
    {
     "path": "/quest-builder",
@@ -50996,7 +50996,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 90
+    "deps_count": 91
    },
    {
     "path": "/reset-password",
@@ -51008,7 +51008,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 28
+    "deps_count": 29
    }
   ],
   "edge_functions": [
@@ -55789,7 +55789,7 @@
   {
    "module": "src/components",
    "files": 486,
-   "lines": 85343,
+   "lines": 85433,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56027,7 +56027,7 @@
   {
    "module": "src/hooks",
    "files": 138,
-   "lines": 15885,
+   "lines": 15889,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -56959,8 +56959,8 @@
   },
   {
    "module": "src/test",
-   "files": 312,
-   "lines": 38687,
+   "files": 313,
+   "lines": 38782,
    "tables": [
     "kudos",
     "profiles"
@@ -66706,6 +66706,10 @@
    {
     "file": "src/components/rbac/ProtectedRoute.tsx",
     "text": "nao pode ver. Oferece caminho de volta em vez de um beco sem saida."
+   },
+   {
+    "file": "src/components/search/searchUtils.ts",
+    "text": "o que o gestor buscou (nome de colaborador e dado de RH) nao pode aparecer"
    },
    {
     "file": "src/components/security/PushOutboxHealthPanel.tsx",
@@ -78955,7 +78959,27 @@
    },
    {
     "file": "src/components/search/searchUtils.ts",
+    "name": "CHAVE_HISTORICO_LEGADA",
+    "value": "\"global-search-history\""
+   },
+   {
+    "file": "src/components/search/searchUtils.ts",
+    "name": "CHAVE_HISTORICO",
+    "value": "\"global-search-history\""
+   },
+   {
+    "file": "src/components/search/searchUtils.ts",
+    "name": "CHAVE_TERMOS",
+    "value": "\"global-search-terms\""
+   },
+   {
+    "file": "src/components/search/searchUtils.ts",
     "name": "MAX_RECENT_SEARCHES",
+    "value": "8"
+   },
+   {
+    "file": "src/components/search/searchUtils.ts",
+    "name": "MAX_TERMOS",
     "value": "5"
    },
    {
@@ -94683,6 +94707,34 @@
    {
     "file": "src/test/guardaNavegacaoTelas156.test.tsx",
     "name": "o dialogo diz o que sera perdido e a opcao segura e ficar"
+   },
+   {
+    "file": "src/test/historicoBuscaPorUsuario168.test.ts",
+    "name": "etapa 168 — historico de busca por usuario"
+   },
+   {
+    "file": "src/test/historicoBuscaPorUsuario168.test.ts",
+    "name": "dois usuarios no mesmo navegador nao veem o historico um do outro"
+   },
+   {
+    "file": "src/test/historicoBuscaPorUsuario168.test.ts",
+    "name": "logout limpa a chave da pessoa e a chave global antiga"
+   },
+   {
+    "file": "src/test/historicoBuscaPorUsuario168.test.ts",
+    "name": "nao lanca quando o localStorage esta bloqueado"
+   },
+   {
+    "file": "src/test/historicoBuscaPorUsuario168.test.ts",
+    "name": "guarda o termo digitado que levou a resultado, mais recente primeiro"
+   },
+   {
+    "file": "src/test/historicoBuscaPorUsuario168.test.ts",
+    "name": "nao repete o mesmo termo (case-insensitive) e ignora termo curto"
+   },
+   {
+    "file": "src/test/historicoBuscaPorUsuario168.test.ts",
+    "name": "limita a 8 itens recentes"
    },
    {
     "file": "src/test/i18n.test.ts",
@@ -137095,7 +137147,7 @@
   },
   "src/components/GlobalSearch.tsx": {
    "path": "src/components/GlobalSearch.tsx",
-   "lines": 217,
+   "lines": 221,
    "exports": [
     "function GlobalSearch"
    ],
@@ -142464,17 +142516,39 @@
   },
   "src/components/search/searchUtils.ts": {
    "path": "src/components/search/searchUtils.ts",
-   "lines": 40,
+   "lines": 126,
    "exports": [
     "interface RecentSearch",
+    "interface TermoBuscado",
+    "function chaveDoUsuario",
     "function getRecentSearches",
     "function saveRecentSearch",
     "function removeRecentSearch",
-    "function clearRecentSearches"
+    "function clearRecentSearches",
+    "function getSearchTerms",
+    "function saveSearchTerm",
+    "function removeSearchTerm",
+    "function limparHistoricoDeBusca"
    ],
    "params": [
     {
+     "name": "CHAVE_HISTORICO_LEGADA",
+     "value": "\"global-search-history\""
+    },
+    {
+     "name": "CHAVE_HISTORICO",
+     "value": "\"global-search-history\""
+    },
+    {
+     "name": "CHAVE_TERMOS",
+     "value": "\"global-search-terms\""
+    },
+    {
      "name": "MAX_RECENT_SEARCHES",
+     "value": "8"
+    },
+    {
+     "name": "MAX_TERMOS",
      "value": "5"
     }
    ],
@@ -142484,6 +142558,9 @@
      "value": "trail",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "o que o gestor buscou (nome de colaborador e dado de RH) nao pode aparecer"
    ]
   },
   "src/components/security/AlertHeatmap.tsx": {
@@ -144958,7 +145035,7 @@
   },
   "src/hooks/useAuth.tsx": {
    "path": "src/hooks/useAuth.tsx",
-   "lines": 172,
+   "lines": 176,
    "exports": [
     "const AuthProvider",
     "const useAuth"
@@ -164299,7 +164376,7 @@
   },
   "src/test/atalhoCtrlKUnico.test.tsx": {
    "path": "src/test/atalhoCtrlKUnico.test.tsx",
-   "lines": 63,
+   "lines": 65,
    "is_test": true,
    "tests": [
     "atalho de busca",
@@ -165113,7 +165190,7 @@
   },
   "src/test/buscaGlobalDestino.test.tsx": {
    "path": "src/test/buscaGlobalDestino.test.tsx",
-   "lines": 71,
+   "lines": 73,
    "is_test": true,
    "temporal": [
     "await user.click(await screen.findByText(\"Marina\", {}, { timeout: 2000 }));",
@@ -166612,6 +166689,27 @@
     "registra o interceptador so enquanto ha alteracao",
     "libera a guarda com o dialogo aberto e conclui a navegacao ao descartar",
     "o dialogo diz o que sera perdido e a opcao segura e ficar"
+   ]
+  },
+  "src/test/historicoBuscaPorUsuario168.test.ts": {
+   "path": "src/test/historicoBuscaPorUsuario168.test.ts",
+   "lines": 91,
+   "is_test": true,
+   "errors": [
+    "QuotaExceededError",
+    "SecurityError"
+   ],
+   "rule_comments": [
+    "loja/recepcao, o que o gestor buscou (nome de colaborador) nao pode aparecer"
+   ],
+   "tests": [
+    "etapa 168 — historico de busca por usuario",
+    "dois usuarios no mesmo navegador nao veem o historico um do outro",
+    "logout limpa a chave da pessoa e a chave global antiga",
+    "nao lanca quando o localStorage esta bloqueado",
+    "guarda o termo digitado que levou a resultado, mais recente primeiro",
+    "nao repete o mesmo termo (case-insensitive) e ignora termo curto",
+    "limita a 8 itens recentes"
    ]
   },
   "src/test/i18n.test.ts": {
@@ -175752,10 +175850,24 @@
   }
  },
  "git": {
-  "sha": "de77e2e0dd916529a1147640e36b62e0557f56ee",
+  "sha": "e82b53e1255f7abeca6802dc97a6169b4e5641ad",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "e82b53e",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix: historico de busca por usuario, com termos e limpeza no logout (etapa 168) (#463)",
+    "files": [
+     "src/components/GlobalSearch.tsx",
+     "src/components/search/searchUtils.ts",
+     "src/hooks/useAuth.tsx",
+     "src/test/atalhoCtrlKUnico.test.tsx",
+     "src/test/buscaGlobalDestino.test.tsx",
+     "src/test/historicoBuscaPorUsuario168.test.ts"
+    ]
+   },
    {
     "sha": "de77e2e",
     "date": "2026-12-05",
@@ -176151,21 +176263,6 @@
      "src/pages/Index.tsx",
      "src/test/sidebarDisclosure.test.tsx"
     ]
-   },
-   {
-    "sha": "f8cbaa8",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix: rolagem e transicao de rota respeitam menos movimento do sistema (#434)",
-    "files": [
-     "src/components/mobile/ScrollToTopFAB.tsx",
-     "src/components/navigation/PageTransition.tsx",
-     "src/components/sidebar/sidebarNavigation.tsx",
-     "src/index.css",
-     "src/lib/motionPreference.ts",
-     "src/test/rolagemMovimentoReduzido.test.tsx",
-     "src/test/transicaoUnica.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -176192,6 +176289,10 @@
    [
     "src/components/dashboard/DashboardHeader.tsx",
     3
+   ],
+   [
+    "src/components/GlobalSearch.tsx",
+    2
    ],
    [
     "src/components/Providers.tsx",
@@ -176243,10 +176344,6 @@
    ],
    [
     "src/components/sidebar/SidebarNavGroup.tsx",
-    2
-   ],
-   [
-    "src/components/sidebar/sidebarNavigation.tsx",
     2
    ]
   ]

@@ -3223,9 +3223,10 @@
     "GlobalSearch"
    ],
    "export_default": null,
-   "linhas": 217,
+   "linhas": 221,
    "dominio": "components",
    "hooks_locais": [
+    "useAuth",
     "useDebounce",
     "useDepartments",
     "useFuseSearch",
@@ -7695,7 +7696,7 @@
     "AuthProvider"
    ],
    "export_default": null,
-   "linhas": 172,
+   "linhas": 176,
    "dominio": "hooks",
    "hooks_locais": [
     "useDeviceDetection",
@@ -7703,7 +7704,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 109,
+   "usado_por": 110,
    "orfao": false
   },
   {

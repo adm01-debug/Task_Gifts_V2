@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 18902,
+   "linhas": 18906,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7129,7 +7129,7 @@
    "modulo": "components/search",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 431,
+   "linhas": 517,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7158,7 +7158,8 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
-    "components"
+    "components",
+    "hooks"
    ],
    "depende_de_modulos": [
     "components/ui",
@@ -9464,7 +9465,7 @@
    "modulo": "hooks",
    "arquivos": 138,
    "testes": 0,
-   "linhas": 15885,
+   "linhas": 15889,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10946,6 +10947,7 @@
     "components",
     "components/accessibility",
     "components/navigation",
+    "components/search",
     "components/ui",
     "contexts",
     "i18n",
@@ -14937,7 +14939,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 312,
+   "testes": 313,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

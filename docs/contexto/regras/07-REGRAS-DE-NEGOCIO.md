@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `de77e2e0dd` · branch `main` · 2026-12-05 21:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e82b53e125` · branch `main` · 2026-12-05 22:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2886,7 +2886,11 @@ _nenhum item encontrado_
 | `MINIMO_VISIVEL_PADRAO_MS` | `400` | `src/components/navigation/IndicadorAtrasado.tsx` |
 | `ESPERA_MS` | `100` | `src/components/navigation/TopLoadingBar.tsx` |
 | `TICK_MS` | `30` | `src/components/prediction/GoalBetCountdownBadge.tsx` |
-| `MAX_RECENT_SEARCHES` | `5` | `src/components/search/searchUtils.ts` |
+| `CHAVE_HISTORICO_LEGADA` | `"global-search-history"` | `src/components/search/searchUtils.ts` |
+| `CHAVE_HISTORICO` | `"global-search-history"` | `src/components/search/searchUtils.ts` |
+| `CHAVE_TERMOS` | `"global-search-terms"` | `src/components/search/searchUtils.ts` |
+| `MAX_RECENT_SEARCHES` | `8` | `src/components/search/searchUtils.ts` |
+| `MAX_TERMOS` | `5` | `src/components/search/searchUtils.ts` |
 | `JANELA_REAUTH_MS` | `5` | `src/components/security/ReauthProvider.tsx` |
 | `ACCEPT` | `".pdf,.txt,.md"` | `src/components/trails/AICourseBuilderDialog.tsx` |
 | `MAX_SIZE` | `10` | `src/components/trails/AICourseBuilderDialog.tsx` |
@@ -3787,7 +3791,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (3039 testes em 339 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3046 testes em 340 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3922,6 +3926,7 @@ _nenhum item encontrado_
 | `src/test/goalBetHistoryCsv.test.ts` | 7 | buildGoalBetHistoryCsv · gera cabeçalho, linhas e totais · neutraliza injeção de fórmula e escapa separador · data inválida vira campo vazio e anulado é rotulado … |
 | `src/test/goalBetOrdering.test.ts` | 7 | sortMarketsByUrgency · coloca abertos antes de travados, apurados, anulados e rascunhos · dentro dos abertos, quem fecha antes vem primeiro · encerrados saem do mais recente para o mais antigo … |
 | `src/test/goalBetting.test.ts` | 7 | goalBetting · ordena por percentual e ignora quem recusou a meta · gera rótulos únicos para homônimos (B1) · respeita o teto de opções do servidor (B2) … |
+| `src/test/historicoBuscaPorUsuario168.test.ts` | 7 | etapa 168 — historico de busca por usuario · dois usuarios no mesmo navegador nao veem o historico um do outro · logout limpa a chave da pessoa e a chave global antiga · nao lanca quando o localStorage esta bloqueado … |
 | `src/test/manifestoRotas.test.ts` | 7 | manifesto unico de rotas · toda rota de App.tsx tem entrada no manifesto · toda entrada do manifesto corresponde a uma rota registrada · todo pai declarado existe no manifesto e nao forma ciclo … |
 | `src/test/moduleViewerVoltar.test.tsx` | 7 | ModuleViewer - Voltar a trilha · o botao de fechar tem nome acessivel e atalho Esc declarado · concluir mostra a tela final com Proximo e nao fecha sozinho · sem proximo modulo a tela final so oferece voltar a trilha … |
 | `src/test/navegacaoAtiva.test.ts` | 7 | navegacaoAtiva · casa por segmento, sem confundir prefixo de palavra · ignora query, hash e barra final · so o item de caminho mais longo fica ativo … |
@@ -4090,8 +4095,7 @@ _nenhum item encontrado_
 | `src/test/botaoCarregando.test.tsx` | 3 | Button loading · troca o rotulo pelo loadingText sem perder a largura reservada · falha explicita quando pede loading com asChild |
 | `src/test/buscaGlobalDestino.test.tsx` | 3 | busca global leva ao resultado certo · usuario encontrado abre o perfil DELE, nao o de quem busca · quest abre o painel com a quest escolhida |
 | `src/test/buscaGlobalQuestDestacada.test.tsx` | 3 | QuestsList com ?quest= vindo da busca global · destaca a quest escolhida mesmo quando o filtro de status a esconderia · rola a quest destacada para a area visivel |
-| `src/test/confirmacaoNomeadaAcoes.test.tsx` | 3 | ações destrutivas usam o diálogo nomeado, não o popup do navegador · nenhum arquivo de src chama confirm() nativo · as telas de exclusão montam o ConfirmDialog |
-| … +39 linhas — lista completa em `context.json` | | |
+| … +40 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4202,6 +4206,7 @@ _nenhum item encontrado_
 | Se não precisa de verificação RBAC, apenas autenticação | `src/components/rbac/ProtectedRoute.tsx` |
 | Check if user has required access | `src/components/rbac/ProtectedRoute.tsx` |
 | nao pode ver. Oferece caminho de volta em vez de um beco sem saida. | `src/components/rbac/ProtectedRoute.tsx` |
+| o que o gestor buscou (nome de colaborador e dado de RH) nao pode aparecer | `src/components/search/searchUtils.ts` |
 | contagem e' o sinal de alerta: adiado com prazo vencido quer dizer que o | `src/components/security/PushOutboxHealthPanel.tsx` |
 | Sem dado (consulta falhou) nao pode aparecer como zero. | `src/components/security/PushOutboxHealthPanel.tsx` |
 | Etapa 120: apagar a regra de limite deixa o endpoint exposto ate alguem recriar. | `src/components/security/RateLimitRulesPanel.tsx` |
@@ -4448,5 +4453,4 @@ _nenhum item encontrado_
 | * Mínimo de respondentes exigido pelo banco para revelar qualquer recorte. */ | `src/services/engagementDiagnosticsService.ts` |
 | O banco já aplica o mínimo de respondentes por período. | `src/services/engagementDiagnosticsService.ts` |
 | (policy "Admins can view all responses"), mas o resumo dele não pode desfazer | `src/services/feedbackService.ts` |
-| `feedback_requests.relationship`), então a regra vive aqui e é aplicada pelo formulário | `src/services/feedbackService.ts` |
-| … +86 linhas — lista completa em `context.json` | |
+| … +87 linhas — lista completa em `context.json` | |

@@ -1149,7 +1149,7 @@
    "hooks_exportados": [
     "useAuth"
    ],
-   "linhas": 172,
+   "linhas": 176,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1164,7 +1164,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 109,
+   "usado_por": 110,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/ActivityComments.tsx",
@@ -1172,6 +1172,7 @@
     "src/components/ActivityReactions.tsx",
     "src/components/CommandPalette.tsx",
     "src/components/CompetencyRadar.tsx",
+    "src/components/GlobalSearch.tsx",
     "src/components/InAppNotificationToggle.tsx",
     "src/components/LiveLeaderboard.tsx",
     "src/components/MobileDrawer.tsx",
@@ -1194,8 +1195,7 @@
     "src/components/feedback/FeedbackRequestForm.tsx",
     "src/components/feedback/FeedbackSummaryCard.tsx",
     "src/components/lms/ModuleViewer.tsx",
-    "src/components/manager/QuestsList.tsx",
-    "src/components/quiz/QuizDailyRanking.tsx"
+    "src/components/manager/QuestsList.tsx"
    ],
    "coberto_por_testes": 5
   },
