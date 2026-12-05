@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 334,
+ "total": 335,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 325
+  "unit": 326
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 313
+   "arquivos": 314
   },
   {
    "padrao": "outro",
@@ -1800,6 +1800,16 @@
    "casos": 5
   },
   {
+   "arquivo": "src/test/painelAcessibilidadeAlcancavel.test.tsx",
+   "tipo": "unit",
+   "linhas": 104,
+   "testa": [
+    "src/components/accessibility/AccessibilityProvider.tsx",
+    "src/components/accessibility/AccessibilitySettings.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/test/paletaGraficos.test.ts",
    "tipo": "unit",
    "linhas": 99,
@@ -3124,7 +3134,8 @@
   "src/components/PushNotificationGlobalToggle.tsx": 1,
   "src/components/StatsGrid.tsx": 1,
   "src/components/SurveyNotificationPreferences.tsx": 1,
-  "src/components/accessibility/AccessibilityProvider.tsx": 7,
+  "src/components/accessibility/AccessibilityProvider.tsx": 8,
+  "src/components/accessibility/AccessibilitySettings.tsx": 1,
   "src/components/accessibility/MotionProvider.tsx": 1,
   "src/components/accessibility/SkipLinks.tsx": 1,
   "src/components/accessibility/index.ts": 3,

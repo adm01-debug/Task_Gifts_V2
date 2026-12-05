@@ -9,7 +9,7 @@
     "useAccessibility",
     "useAccessibilityOpcoes"
    ],
-   "linhas": 184,
+   "linhas": 218,
    "dominio": "components/accessibility",
    "tabelas": [],
    "rpcs": [],
@@ -27,7 +27,7 @@
     "src/components/accessibility/index.ts",
     "src/hooks/useHaptics.ts"
    ],
-   "coberto_por_testes": 7
+   "coberto_por_testes": 8
   },
   {
    "arquivo": "src/components/accessibility/index.ts",

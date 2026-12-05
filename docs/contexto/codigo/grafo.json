@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1073,
- "arestas": 4912,
+ "nos": 1074,
+ "arestas": 4913,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -237,6 +237,7 @@
   "src/lib/campaignTeamSplitRevert.ts",
   "src/lib/cardPackNotifications.ts",
   "src/lib/copy.ts",
+  "src/lib/deepLink.ts",
   "src/lib/pushOutbox.ts",
   "src/lib/warAutoHooks.ts",
   "src/services/predictiveFeedbackService.ts",
@@ -252,7 +253,7 @@
   },
   {
    "modulo": "pages",
-   "depende_de": 54,
+   "depende_de": 55,
    "importado_por": 2
   },
   {
@@ -331,6 +332,11 @@
    "importado_por": 1
   },
   {
+   "modulo": "components/accessibility",
+   "depende_de": 2,
+   "importado_por": 4
+  },
+  {
    "modulo": "components/auth",
    "depende_de": 5,
    "importado_por": 1
@@ -339,11 +345,6 @@
    "modulo": "components/climate",
    "depende_de": 5,
    "importado_por": 1
-  },
-  {
-   "modulo": "components/engagement",
-   "depende_de": 4,
-   "importado_por": 2
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"

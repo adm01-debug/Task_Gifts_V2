@@ -57,7 +57,7 @@
     "AccessibilityProvider"
    ],
    "export_default": null,
-   "linhas": 184,
+   "linhas": 218,
    "dominio": "components/accessibility",
    "hooks_locais": [
     "useAccessibility",
@@ -81,7 +81,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -2470,7 +2470,7 @@
     "DashboardHeader"
    ],
    "export_default": null,
-   "linhas": 297,
+   "linhas": 311,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useAuth",
@@ -3935,7 +3935,7 @@
     "MobileDrawer"
    ],
    "export_default": null,
-   "linhas": 312,
+   "linhas": 325,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -8875,7 +8875,7 @@
     "Profile"
    ],
    "export_default": "Profile",
-   "linhas": 319,
+   "linhas": 323,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
