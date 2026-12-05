@@ -43,30 +43,40 @@ interface RewardFormDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   editingReward: ShopReward | null;
-  onSave: (data: RewardFormData) => void;
+  /** Etapa 151: true quando o dialogo foi aberto como copia de outra recompensa. */
+  duplicando?: boolean;
+  onSave: (data: RewardFormData, options?: { keepOpen?: boolean }) => void;
   isSaving: boolean;
+}
+
+function dadosDaRecompensa(reward: ShopReward): RewardFormData {
+  return {
+    name: reward.name,
+    description: reward.description || "",
+    category: reward.category,
+    price_coins: reward.price_coins,
+    stock: reward.stock,
+    rarity: reward.rarity,
+    is_active: reward.is_active,
+    image_url: reward.image_url || "",
+  } as RewardFormData;
+}
+
+/** Copia os campos repetiveis e deixa nome/estoque para o admin decidir. */
+export function dadosDaCopia(reward: ShopReward): RewardFormData {
+  return { ...dadosDaRecompensa(reward), name: `${reward.name} (cópia)`, stock: null };
 }
 
 export function RewardFormDialog({
   open,
   onOpenChange,
   editingReward,
+  duplicando = false,
   onSave,
   isSaving,
 }: RewardFormDialogProps) {
-  const [formData, setFormData] = useState<RewardFormData>(
-    editingReward
-      ? {
-          name: editingReward.name,
-          description: editingReward.description || "",
-          category: editingReward.category,
-          price_coins: editingReward.price_coins,
-          stock: editingReward.stock,
-          rarity: editingReward.rarity,
-          is_active: editingReward.is_active,
-          image_url: editingReward.image_url || "",
-        } as RewardFormData
-      : emptyFormData
+  const [formData, setFormData] = useState<RewardFormData>(() =>
+    editingReward ? (duplicando ? dadosDaCopia(editingReward) : dadosDaRecompensa(editingReward)) : emptyFormData
   );
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -74,12 +84,17 @@ export function RewardFormDialog({
     onSave(formData);
   };
 
+  const handleSalvarECriarOutro = () => {
+    if (isSaving) return;
+    onSave(formData, { keepOpen: true });
+  };
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
           <DialogTitle>
-            {editingReward ? "Editar Recompensa" : "Nova recompensa"}
+            {editingReward ? "Editar Recompensa" : duplicando ? "Duplicar recompensa" : "Nova recompensa"}
           </DialogTitle>
           <DialogDescription>
             Preencha os dados da recompensa
@@ -219,6 +234,9 @@ export function RewardFormDialog({
               onClick={() => onOpenChange(false)}
             >
               Cancelar
+            </Button>
+            <Button variant="outline" type="button" disabled={isSaving} onClick={handleSalvarECriarOutro}>
+              Salvar e criar outro
             </Button>
             <Button type="submit" disabled={isSaving}>
               {isSaving ? "Salvando…" : "Salvar"}
