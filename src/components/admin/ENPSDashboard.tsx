@@ -46,6 +46,7 @@ import {
 } from "./enps/ENPSSubComponents";
 import { EmptyState } from "@/components/ui/empty-state";
 
+import { CHART_COLORS } from "@/hooks/useChartColors";
 export function ENPSDashboard() {
   const [activeTab, setActiveTab] = useState("overview");
   const [showCreateDialog, setShowCreateDialog] = useState(false);
@@ -145,7 +146,7 @@ export function ENPSDashboard() {
                       <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                       <XAxis dataKey="date" className="text-xs" /><YAxis domain={[-100, 100]} className="text-xs" />
                       <Tooltip contentStyle={{ backgroundColor: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: "8px" }} />
-                      <Area type="monotone" dataKey="enps" stroke="#6366f1" fillOpacity={1} fill="url(#colorEnps)" name="eNPS" />
+                      <Area type="monotone" dataKey="enps" stroke={CHART_COLORS[0]} fillOpacity={1} fill="url(#colorEnps)" name="eNPS" />
                     </AreaChart>
                   </ResponsiveContainer>
                 </div>
@@ -199,9 +200,9 @@ export function ENPSDashboard() {
                     <CartesianGrid strokeDasharray="3 3" className="stroke-muted" /><XAxis dataKey="date" className="text-xs" /><YAxis className="text-xs" />
                     <Tooltip contentStyle={{ backgroundColor: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: "8px" }} />
                     <Legend />
-                    <Bar dataKey="enps" name="eNPS" fill="#6366f1" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="mood" name="Humor (%)" fill="#10b981" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="participation" name="Participação (%)" fill="#f59e0b" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="enps" name="eNPS" fill={CHART_COLORS[0]} radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="mood" name="Humor (%)" fill={CHART_COLORS[2]} radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="participation" name="Participação (%)" fill={CHART_COLORS[1]} radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

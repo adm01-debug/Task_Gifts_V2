@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area, PieChart, Pie, Cell } from "recharts";
 import { useMemo } from "react";
 
+import { CHART_COLORS } from "@/hooks/useChartColors";
 interface TelemetryRow {
   id: string;
   operation: string;
@@ -102,9 +103,9 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
               <YAxis tick={{ fontSize: 10 }} />
               <Tooltip />
               <Area type="monotone" dataKey="normal" stackId="1" stroke="hsl(var(--primary))" fill="hsl(var(--primary))" fillOpacity={0.3} name="Normal" />
-              <Area type="monotone" dataKey="slow" stackId="1" stroke="#eab308" fill="#eab308" fillOpacity={0.4} name="Lenta" />
+              <Area type="monotone" dataKey="slow" stackId="1" stroke={CHART_COLORS[6]} fill={CHART_COLORS[6]} fillOpacity={0.4} name="Lenta" />
               <Area type="monotone" dataKey="very_slow" stackId="1" stroke="hsl(var(--destructive))" fill="hsl(var(--destructive))" fillOpacity={0.4} name="Muito Lenta" />
-              <Area type="monotone" dataKey="error" stackId="1" stroke="#dc2626" fill="#dc2626" fillOpacity={0.5} name="Erro" />
+              <Area type="monotone" dataKey="error" stackId="1" stroke={CHART_COLORS[5]} fill={CHART_COLORS[5]} fillOpacity={0.5} name="Erro" />
             </AreaChart>
           </ResponsiveContainer>
         </CardContent>

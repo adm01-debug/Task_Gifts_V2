@@ -22,6 +22,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { exportReport, type ReportSection } from "@/lib/exportReports";
 import { EmptyState } from "@/components/ui/empty-state";
 
+import { CHART_COLORS } from "@/hooks/useChartColors";
 export default function EngagementReports() {
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -180,8 +181,8 @@ export default function EngagementReports() {
                       </defs>
                       <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" fontSize={12} /><YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
                       <Tooltip content={<EngagementCustomTooltip />} /><Legend />
-                      <Area type="monotone" dataKey="started" name="Iniciadas" stroke="#6366f1" fillOpacity={1} fill="url(#colorStarted)" />
-                      <Area type="monotone" dataKey="completed" name="Completadas" stroke="#10b981" fillOpacity={1} fill="url(#colorCompleted)" />
+                      <Area type="monotone" dataKey="started" name="Iniciadas" stroke={CHART_COLORS[0]} fillOpacity={1} fill="url(#colorStarted)" />
+                      <Area type="monotone" dataKey="completed" name="Completadas" stroke={CHART_COLORS[2]} fillOpacity={1} fill="url(#colorCompleted)" />
                     </AreaChart>
                   </ResponsiveContainer>
                 </div>
@@ -193,7 +194,7 @@ export default function EngagementReports() {
                     <BarChart data={weeklyEngagement || []}>
                       <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis dataKey="day" stroke="hsl(var(--muted-foreground))" fontSize={12} /><YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
                       <Tooltip content={<EngagementCustomTooltip />} /><Legend />
-                      <Bar dataKey="hours" name="Horas" fill="#8b5cf6" radius={[4, 4, 0, 0]} /><Bar dataKey="quests" name="Quests" fill="#06b6d4" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="hours" name="Horas" fill={CHART_COLORS[3]} radius={[4, 4, 0, 0]} /><Bar dataKey="quests" name="Quests" fill={CHART_COLORS[4]} radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -233,7 +234,7 @@ export default function EngagementReports() {
                         <BarChart data={departmentPerformance || []} layout="vertical">
                           <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis type="number" stroke="hsl(var(--muted-foreground))" fontSize={12} /><YAxis dataKey="name" type="category" stroke="hsl(var(--muted-foreground))" fontSize={12} width={80} />
                           <Tooltip content={<EngagementCustomTooltip />} /><Legend />
-                          <Bar dataKey="completion" name="Conclusão %" fill="#10b981" radius={[0, 4, 4, 0]} /><Bar dataKey="engagement" name="Engajamento" fill="#6366f1" radius={[0, 4, 4, 0]} />
+                          <Bar dataKey="completion" name="Conclusão %" fill={CHART_COLORS[2]} radius={[0, 4, 4, 0]} /><Bar dataKey="engagement" name="Engajamento" fill={CHART_COLORS[0]} radius={[0, 4, 4, 0]} />
                         </BarChart>
                       </ResponsiveContainer>
                     )}

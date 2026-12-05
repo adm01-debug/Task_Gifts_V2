@@ -16,6 +16,7 @@ import { toast } from "sonner";
 import { BackLink } from "@/components/navigation/BackLink";
 import { EmptyState } from "@/components/ui/empty-state";
 
+import { CHART_COLORS } from "@/hooks/useChartColors";
 type SlaTarget = {
   id: string;
   alert_type: string;
@@ -217,8 +218,8 @@ export default function IncidentMetrics() {
                 <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8 }} />
                 <Legend />
                 <Line yAxisId="left" type="monotone" dataKey="incidents" stroke="hsl(var(--primary))" name="Incidentes" strokeWidth={2} />
-                <Line yAxisId="right" type="monotone" dataKey="mtta_min" stroke="#f59e0b" name="MTTA (min)" strokeWidth={2} />
-                <Line yAxisId="right" type="monotone" dataKey="mttr_min" stroke="#10b981" name="MTTR (min)" strokeWidth={2} />
+                <Line yAxisId="right" type="monotone" dataKey="mtta_min" stroke={CHART_COLORS[1]} name="MTTA (min)" strokeWidth={2} strokeDasharray="6 4" dot={{ r: 3, fill: CHART_COLORS[1] }} />
+                <Line yAxisId="right" type="monotone" dataKey="mttr_min" stroke={CHART_COLORS[0]} name="MTTR (min)" strokeWidth={2} />
               </LineChart>
             </ResponsiveContainer>
           </div>
