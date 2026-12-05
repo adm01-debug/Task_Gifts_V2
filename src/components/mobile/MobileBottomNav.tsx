@@ -199,6 +199,8 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
 
       {/* Main bottom nav with floating pill style */}
       <nav
+        id="mobile-nav"
+        aria-label="Navegação principal"
         className={cn(
           "fixed bottom-0 left-0 right-0 z-30",
           "transition-all duration-300",
