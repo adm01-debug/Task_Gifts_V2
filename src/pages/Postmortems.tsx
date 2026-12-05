@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { FileText, Save, ExternalLink, Search, Plus, Trash2, AlertTriangle, Sparkles, X, CircleDot, Flame, CheckCircle2, Clock, Pencil, Check, ArrowDownWideNarrow } from "lucide-react";
 import { toast } from "sonner";
 import { BackLink } from "@/components/navigation/BackLink";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 type Postmortem = {
   id: string;
@@ -769,6 +770,9 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
     onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao atualizar"),
   });
 
+  // Etapa 120: a lixeira fica colada no campo de titulo em lista densa.
+  const [excluirItem, setExcluirItem] = useState<string | null>(null);
+
   const remove = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from("postmortem_actions").delete().eq("id", id);
@@ -821,7 +825,7 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
                     className="text-sm font-medium border-0 px-0 focus-visible:ring-0 h-auto"
                     placeholder="Título da ação"
                   />
-                  <Button size="sm" variant="ghost" aria-label="Remover item" onClick={() => remove.mutate(it.id)} className="h-7 w-7 p-0">
+                  <Button size="sm" variant="ghost" aria-label="Remover item" onClick={() => setExcluirItem(it.id)} className="h-7 w-7 p-0">
                     <Trash2 className="w-3.5 h-3.5 text-destructive" />
                   </Button>
                 </div>
@@ -893,6 +897,21 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
           })
         )}
       </CardContent>
+      <ConfirmDialog
+        open={!!excluirItem}
+        onOpenChange={(aberto) => { if (!aberto) setExcluirItem(null); }}
+        variant="danger"
+        title="Remover este item de ação?"
+        description="O item, o responsavel e o prazo saem do plano pos-incidente. Nao da para desfazer."
+        confirmText="Remover item"
+        cancelText="Manter"
+        loading={remove.isPending}
+        onConfirm={() => {
+          if (!excluirItem) return;
+          remove.mutate(excluirItem, { onSettled: () => setExcluirItem(null) });
+        }}
+        onCancel={() => setExcluirItem(null)}
+      />
     </Card>
   );
 }
