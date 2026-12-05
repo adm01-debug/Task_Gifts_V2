@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Users, Target, Award, AlertTriangle, BarChart3, BookOpen, Flame, Filter, Brain, Crown, TrendingUp, KeyRound, ClipboardList } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -46,6 +46,11 @@ export default function ManagerDashboard() {
   const { data: profiles = [] } = useProfiles();
   const { data: departments = [] } = useDepartments();
   const { data: allTeamMembers = [] } = useAllTeamMembers();
+  // Etapa 179: busca global chega em /manager?quest=<id>; sem abrir a aba, o
+  // destaque ficaria escondido atras do painel de IA.
+  const [searchParams] = useSearchParams();
+  const abrirNaAbaDeQuests = searchParams.has("quest");
+
   const { data: activeQuests = [] } = useQuests("active");
   const isScrolled = useScrollHeader(10);
 
@@ -215,7 +220,7 @@ export default function ManagerDashboard() {
             <StatCard icon={Flame} label="Streak médio" value={`${avgStreak} dias`} color="#f59e0b" delay={0.2} />
             <StatCard icon={AlertTriangle} label="Precisam atenção" value={atRiskCount.toString()} change={atRiskCount > 0 ? "Agir" : "OK"} changeType={atRiskCount > 0 ? "negative" : "neutral"} color="#ef4444" delay={0.3} />
           </div>
-          <Tabs defaultValue="copilot" className="space-y-6">
+          <Tabs defaultValue={abrirNaAbaDeQuests ? "quests" : "copilot"} className="space-y-6">
             <TabsList className="bg-muted/50 flex-wrap">
               <TabsTrigger value="copilot" className="gap-2"><Brain className="h-4 w-4" />IA copilot</TabsTrigger>
               <TabsTrigger value="consolidated" className="gap-2"><BarChart3 className="h-4 w-4" />Consolidado</TabsTrigger>
