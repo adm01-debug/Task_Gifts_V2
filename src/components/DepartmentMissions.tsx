@@ -47,13 +47,13 @@ function MissionCard({ mission, onClaim, isClaiming }: { mission: MissionWithPro
         "relative group p-4 rounded-2xl border transition-all duration-500",
         isCompleted && !isClaimed 
           ? "bg-success/10 border-success/40 shadow-emerald-500/10" 
-          : "bg-card/40 backdrop-blur-md border-white/5 hover:border-primary/30 hover:bg-card/60",
+          : "bg-card/40 backdrop-blur-md border-border hover:border-primary/30 hover:bg-card/60",
         isClaimed && "opacity-60 grayscale-[0.5]"
       )}
     >
       <div className="flex items-center gap-4">
         <div className={cn(
-          "w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-inner bg-background/50 border border-white/5 group-hover:scale-110 transition-transform duration-500",
+          "w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-inner bg-background/50 border border-border group-hover:scale-110 transition-transform duration-500",
           isCompleted && !isClaimed && "animate-bounce"
         )}>
           {mission.icon}
@@ -70,7 +70,7 @@ function MissionCard({ mission, onClaim, isClaiming }: { mission: MissionWithPro
             </div>
           </div>
           
-          <div className="relative h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+          <div className="relative h-1.5 w-full bg-muted/60 rounded-full overflow-hidden">
             <motion.div 
               initial={{ width: 0 }}
               animate={{ width: `${progressPercent}%` }}
@@ -139,8 +139,8 @@ function DepartmentMissions() {
 
   if (isLoading) {
     return (
-      <Card variant="ultra" className="h-full flex flex-col overflow-hidden border-white/5">
-        <CardHeader className="p-5 bg-white/5">
+      <Card variant="ultra" className="h-full flex flex-col overflow-hidden border-border">
+        <CardHeader className="p-5 bg-muted/60">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <Skeleton variant="glow" shape="card" className="w-10 h-10 rounded-2xl" />
@@ -156,7 +156,7 @@ function DepartmentMissions() {
           <Skeleton variant="shimmer" className="h-10 w-full rounded-2xl" />
           <div className="space-y-3">
             {[1, 2, 3].map(i => (
-              <div key={i} className="p-4 rounded-2xl border border-white/5 bg-card/40 space-y-3">
+              <div key={i} className="p-4 rounded-2xl border border-border bg-card/40 space-y-3">
                 <div className="flex items-center gap-4">
                   <Skeleton variant="glow" shape="card" className="w-12 h-12 rounded-xl" />
                   <div className="flex-1 space-y-2">
@@ -177,8 +177,8 @@ function DepartmentMissions() {
   }
 
   return (
-    <Card variant="ultra" className="h-full flex flex-col overflow-hidden border-white/5">
-      <CardHeader className="p-5 pb-3 bg-white/5 backdrop-blur-md">
+    <Card variant="ultra" className="h-full flex flex-col overflow-hidden border-border">
+      <CardHeader className="p-5 pb-3 bg-muted/60 backdrop-blur-md">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-primary/20 flex items-center justify-center shadow-glow-sm">
@@ -191,10 +191,10 @@ function DepartmentMissions() {
           </div>
           
           <Select value={selectedDepartment} onValueChange={setSelectedDepartment}>
-            <SelectTrigger className="h-9 text-caption w-32 font-black uppercase tracking-widest border-white/10 bg-black/20 rounded-xl">
+            <SelectTrigger className="h-9 text-caption w-32 font-black uppercase tracking-widest border-border bg-black/20 rounded-xl">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent className="bg-card/95 backdrop-blur-xl border-white/10">
+            <SelectContent className="bg-card/95 backdrop-blur-xl border-border">
               <AllSelectItem label="Geral" />
               {departments.map(dept => (
                 <SelectItem key={dept.id} value={dept.id} className="text-caption font-bold">
@@ -208,7 +208,7 @@ function DepartmentMissions() {
       
       <CardContent className="p-4 pt-0 flex-1 flex flex-col space-y-4">
         <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as typeof activeTab)} className="flex-1 flex flex-col">
-          <TabsList className="grid grid-cols-3 h-10 mb-4 p-1 bg-black/20 rounded-2xl border border-white/5">
+          <TabsList className="grid grid-cols-3 h-10 mb-4 p-1 bg-black/20 rounded-2xl border border-border">
             <TabsTrigger value="daily" className="text-caption font-black uppercase tracking-widest transition-all data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-xl">DIÁRIO</TabsTrigger>
             <TabsTrigger value="weekly" className="text-caption font-black uppercase tracking-widest transition-all data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-xl">SEMANAL</TabsTrigger>
             <TabsTrigger value="monthly" className="text-caption font-black uppercase tracking-widest transition-all data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-xl">MENSAL</TabsTrigger>
@@ -249,7 +249,7 @@ function DepartmentMissions() {
         </Tabs>
       </CardContent>
       
-      <div className="px-5 py-2 bg-primary/5 border-t border-white/5 flex items-center justify-between">
+      <div className="px-5 py-2 bg-primary/5 border-t border-border flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
           <span className="text-caption font-black uppercase tracking-widest text-muted-foreground">SYSTEM_OPERATIONAL</span>

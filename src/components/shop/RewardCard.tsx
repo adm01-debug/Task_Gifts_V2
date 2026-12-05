@@ -48,8 +48,8 @@ interface RewardCardProps {
         className="h-full group"
      >
         <Card className={cn(
-          "relative overflow-hidden h-full border-none transition-all duration-500 bg-[#0d0e14] shadow-2xl ring-1 ring-white/10",
-          isHovered && "ring-white/20 shadow-[0_0_30px_rgba(0,0,0,0.5)]"
+          "relative overflow-hidden h-full border-none transition-all duration-500 bg-[#0d0e14] shadow-2xl ring-1 ring-border",
+          isHovered && "ring-border shadow-[0_0_30px_rgba(0,0,0,0.5)]"
         )}>
          {/* Rarity Background Glow */}
           <div 
@@ -71,7 +71,7 @@ interface RewardCardProps {
              <div className="flex flex-col gap-1">
                {reward.stock !== null && (
                  <Badge variant="secondary" className={cn(
-                   "bg-black/60 backdrop-blur-md text-xs font-black uppercase tracking-wider border-none text-white px-2 py-0.5",
+                   "bg-on-media/70 backdrop-blur-md text-xs font-black uppercase tracking-wider border-none text-on-media px-2 py-0.5",
                    reward.stock === 0 && "text-destructive"
                  )}>
                    {reward.stock > 0 ? `${reward.stock} UNID.` : "ESGOTADO"}
@@ -91,8 +91,8 @@ interface RewardCardProps {
              <Badge className={cn(
                "px-2 py-0.5 text-xs font-black uppercase tracking-wider border-none shadow-lg",
                reward.rarity === "legendary" ? "bg-warning/10 text-black" : 
-               reward.rarity === "epic" ? "bg-purple-500 text-white" : 
-               reward.rarity === "rare" ? "bg-blue-500 text-white" : "bg-zinc-700 text-zinc-300"
+               reward.rarity === "epic" ? "bg-purple-600 text-on-media" : 
+               reward.rarity === "rare" ? "bg-blue-600 text-on-media" : "bg-muted text-muted-foreground"
              )}>
                {rarityConfig.label}
              </Badge>
@@ -101,16 +101,16 @@ interface RewardCardProps {
           <CardContent className="pt-20 pb-6 px-6 flex flex-col h-full relative z-10">
             {/* Reward Display */}
             <div className="flex justify-center mb-8 relative">
-              <div className="absolute inset-0 bg-white/5 rounded-full blur-3xl opacity-20 group-hover:opacity-40 transition-opacity" />
+              <div className="absolute inset-0 bg-muted/60 rounded-full blur-3xl opacity-20 group-hover:opacity-40 transition-opacity" />
               
              <motion.div
                 animate={isHovered ? { scale: 1.1, rotate: [0, 2, -2, 0] } : { scale: 1 }}
                 transition={{ duration: 0.5 }}
                 className={cn(
-                  "w-24 h-24 rounded-[2rem] flex items-center justify-center text-4xl relative z-10 shadow-2xl ring-2 ring-white/20",
+                  "w-24 h-24 rounded-[2rem] flex items-center justify-center text-4xl relative z-10 shadow-2xl ring-2 ring-border",
                   reward.rarity === "legendary" ? "bg-gradient-to-br from-warning/10 to-warning/10" : 
                   reward.rarity === "epic" ? "bg-gradient-to-br from-purple-500 to-pink-600" : 
-                  reward.rarity === "rare" ? "bg-gradient-to-br from-blue-500 to-cyan-600" : "bg-zinc-800"
+                  reward.rarity === "rare" ? "bg-gradient-to-br from-blue-500 to-cyan-600" : "bg-muted"
                 )}
              >
                 <div className="absolute inset-0 bg-gradient-to-tr from-white/20 to-transparent pointer-events-none rounded-[2rem]" />
@@ -142,12 +142,12 @@ interface RewardCardProps {
                 <div className="flex items-center justify-center gap-2">
                   <span className="text-xs font-black text-primary uppercase tracking-[0.3em]">{categoryConfig.label}</span>
                 </div>
-                <h3 className="font-black italic uppercase tracking-tighter text-2xl text-center leading-none group-hover:text-white transition-colors">
+                <h3 className="font-black italic uppercase tracking-tighter text-2xl text-center leading-none text-foreground group-hover:text-primary transition-colors">
                   {reward.name}
                 </h3>
               </div>
               
-              <p className="text-xs text-zinc-300 text-center font-bold leading-tight line-clamp-3 px-2 uppercase tracking-tight">
+              <p className="text-xs text-muted-foreground text-center font-bold leading-tight line-clamp-3 px-2 uppercase tracking-tight">
                {reward.description}
              </p>
            </div>
@@ -155,14 +155,14 @@ interface RewardCardProps {
             <div className="mt-auto space-y-3">
               <div className="relative group/price">
                 <div className="absolute inset-0 bg-primary/10 blur-xl opacity-0 group-hover/price:opacity-100 transition-opacity" />
-                <div className="flex items-center justify-between px-4 py-3 rounded-2xl bg-zinc-900/50 border border-white/5 group-hover:border-white/10 transition-all">
+                <div className="flex items-center justify-between px-4 py-3 rounded-2xl bg-muted/50 border border-border group-hover:border-primary/30 transition-all">
                   <div className="flex items-center gap-2">
                     <div className="w-6 h-6 rounded-lg bg-warning/10 flex items-center justify-center border border-warning/40">
                       <Coins className="w-3.5 h-3.5 text-warning-strong" />
                     </div>
-                    <span className="text-xs font-black text-zinc-300 uppercase tracking-widest">Preço</span>
+                    <span className="text-xs font-black text-muted-foreground uppercase tracking-widest">Preço</span>
                   </div>
-                  <span className="text-2xl font-black italic tracking-tighter text-white">
+                  <span className="text-2xl font-black italic tracking-tighter text-foreground">
                     {formatNumber(reward.price_coins)}
                   </span>
                 </div>
@@ -171,14 +171,14 @@ interface RewardCardProps {
               {/* O motivo do bloqueio fica em fluxo, acima do botao: e a informacao mais util de quem nao consegue resgatar. */}
               <div id={motivoId} aria-live="polite" className="space-y-1.5">
                 {coinsLoading && (
-                  <p className="text-xs font-bold text-zinc-300 flex items-center gap-1.5">
+                  <p className="text-xs font-bold text-muted-foreground flex items-center gap-1.5">
                     <Info className="w-3.5 h-3.5" aria-hidden="true" />
                     Carregando seu saldo...
                   </p>
                 )}
                 {bloqueadoSemSaldo && (
                   <>
-                    <p className="text-xs font-bold text-red-300 flex items-center gap-1.5">
+                    <p className="text-xs font-bold text-destructive flex items-center gap-1.5">
                       <Info className="w-3.5 h-3.5" aria-hidden="true" />
                       Faltam {formatNumber(faltam)} moedas
                     </p>
@@ -188,14 +188,14 @@ interface RewardCardProps {
                       aria-valuemin={0}
                       aria-valuemax={reward.price_coins}
                       aria-valuenow={Math.min(userCoins, reward.price_coins)}
-                      className="h-1.5 rounded-full bg-white/10 overflow-hidden"
+                      className="h-1.5 rounded-full bg-muted overflow-hidden"
                     >
                       <div className="h-full rounded-full bg-warning/10" style={{ width: `${progresso}%` }} />
                     </div>
                   </>
                 )}
                 {!inStock && (
-                  <p className="text-xs font-bold text-zinc-200 flex items-center gap-1.5">
+                  <p className="text-xs font-bold text-muted-foreground flex items-center gap-1.5">
                     <Info className="w-3.5 h-3.5" aria-hidden="true" />
                     Sem estoque no momento
                   </p>
@@ -210,14 +210,14 @@ interface RewardCardProps {
                   aria-describedby={!inStock || bloqueadoSemSaldo || coinsLoading ? motivoId : undefined}
                   className={cn(
                     "w-full h-14 rounded-2xl font-black uppercase tracking-[0.2em] text-xs shadow-2xl transition-all duration-300 relative overflow-hidden",
-                    !inStock ? "bg-zinc-800 text-zinc-200 cursor-not-allowed" :
-                    !canAfford ? "bg-zinc-800 text-zinc-200 border border-white/5" :
-                    reward.rarity === "legendary" ? "bg-white text-black hover:bg-zinc-200" :
-                    reward.rarity === "epic" ? "bg-purple-600 text-white hover:bg-purple-700" :
+                    !inStock ? "bg-muted text-muted-foreground cursor-not-allowed" :
+                    !canAfford ? "bg-muted text-muted-foreground border border-border" :
+                    reward.rarity === "legendary" ? "bg-foreground text-background hover:bg-foreground/90" :
+                    reward.rarity === "epic" ? "bg-purple-600 text-on-media hover:bg-purple-700" :
                     "bg-primary text-primary-foreground dark:text-background hover:scale-[1.02] active:scale-95"
                   )}
                 >
-                   <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                   <div className="absolute inset-0 bg-gradient-to-r from-border to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                    <span className="relative z-10 flex items-center justify-center gap-2">
                      {!inStock ? "Esgotado" : coinsLoading ? "Verificando saldo" : "Resgatar"}
                      {canAfford && inStock && <Zap className="w-3 h-3 fill-current" />}
