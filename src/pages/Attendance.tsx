@@ -8,6 +8,8 @@ import { useSEO } from "@/hooks/useSEO";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { useOnlineStatus } from "@/hooks/useOnlineStatus";
+import { useId } from "react";
 import { useUserStreak, useTodayAttendance, useRecentAttendance, useCheckIn, useCheckOut, useAttendanceSettings } from "@/hooks/useAttendance";
 import { AttendanceCalendar } from "@/components/AttendanceCalendar";
 import { AttendanceCharts } from "@/components/attendance/AttendanceCharts";
@@ -64,6 +66,10 @@ const Attendance = () => {
   const targetMinutes = settings ? parseInt(settings.work_start_time.split(':')[0]) * 60 + parseInt(settings.work_start_time.split(':')[1]) : 480;
 
    const isMobile = useIsMobile();
+   // Offline o insert do ponto falha e o colaborador via so "Erro ao
+   // registrar check-in"; o botao avisa antes e evita a tentativa perdida.
+   const { isOffline } = useOnlineStatus();
+   const avisoOfflineId = useId();
  
    const pageContent = (
      <section className="container mx-auto px-4 py-6 space-y-6 max-w-7xl pb-24">
@@ -85,25 +91,35 @@ const Attendance = () => {
                   <p className="text-2xl font-bold">{todayRecord?.check_out ? format(parseISO(todayRecord.check_out), "HH:mm") : "--:--"}</p>
                 </div>
               </div>
+              {isOffline && (
+                <p id={avisoOfflineId} className="text-sm font-medium text-destructive" aria-live="polite">
+                  Sem conexão: o ponto não pode ser registrado agora. Assim que a internet voltar, registre
+                  a entrada ou saída — o horário gravado é o do registro.
+                </p>
+              )}
               <div className="flex gap-2">
                 <Button
                   className="flex-1"
                   onClick={() => checkIn.mutate()}
-                  disabled={!!todayRecord?.check_in}
+                  disabled={!!todayRecord?.check_in || isOffline}
+                  aria-describedby={isOffline ? avisoOfflineId : undefined}
+                  title={isOffline ? "Sem conexão — registre quando a internet voltar" : undefined}
                   loading={checkIn.isPending}
                   loadingText="Registrando..."
                 >
-                  <CheckCircle2 className="w-4 h-4 mr-2" />Check-in
+                  <CheckCircle2 className="w-4 h-4 mr-2" />{isOffline ? "Sem conexão (Check-in)" : "Check-in"}
                 </Button>
                 <Button
                   variant="outline"
                   className="flex-1"
                   onClick={() => checkOut.mutate()}
-                  disabled={!todayRecord?.check_in || !!todayRecord?.check_out}
+                  disabled={!todayRecord?.check_in || !!todayRecord?.check_out || isOffline}
+                  aria-describedby={isOffline ? avisoOfflineId : undefined}
+                  title={isOffline ? "Sem conexão — registre quando a internet voltar" : undefined}
                   loading={checkOut.isPending}
                   loadingText="Registrando..."
                 >
-                  <XCircle className="w-4 h-4 mr-2" />Check-out
+                  <XCircle className="w-4 h-4 mr-2" />{isOffline ? "Sem conexão (Check-out)" : "Check-out"}
                 </Button>
               </div>
               {todayRecord?.check_in && (
