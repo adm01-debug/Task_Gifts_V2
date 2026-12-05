@@ -1,8 +1,7 @@
 import { Component, ErrorInfo, ReactNode } from "react";
-import { AlertTriangle, RefreshCw } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { logger } from "@/services/loggingService";
+import { Card, CardContent } from "@/components/ui/card";
+import { ErrorState } from "@/components/ui/error-state";
 
 interface Props {
   children: ReactNode;
@@ -49,25 +48,19 @@ export class SectionErrorBoundary extends Component<Props, State> {
 
       return (
         <Card className="border-destructive/50 bg-destructive/5">
-          <CardContent className="flex flex-col items-center justify-center py-8 text-center">
-            <AlertTriangle className="h-10 w-10 text-destructive/70 mb-3" />
-            <h3 className="font-semibold text-sm mb-1">
-              {this.props.sectionName 
-                ? `Erro ao carregar ${this.props.sectionName}`
-                : 'Algo deu errado'}
-            </h3>
-            <p className="text-xs text-muted-foreground mb-4">
-              Ocorreu um erro inesperado nesta seção.
-            </p>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={this.handleRetry}
-              className="gap-2"
-            >
-              <RefreshCw className="h-3 w-3" />
-              Tentar novamente
-            </Button>
+          <CardContent className="p-0">
+            <ErrorState
+              variant="error"
+              compact
+              title={
+                this.props.sectionName
+                  ? `Erro ao carregar ${this.props.sectionName}`
+                  : "Algo deu errado"
+              }
+              description="Ocorreu um erro inesperado nesta seção. As outras partes da tela continuam funcionando."
+              onRetry={this.handleRetry}
+              homeTo={undefined}
+            />
           </CardContent>
         </Card>
       );
