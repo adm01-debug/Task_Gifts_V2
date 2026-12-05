@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Copy } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -18,6 +19,7 @@ import {
 export interface PredictionAdminRowProps {
   market: PredictionMarketRow;
   onSettle: (market: PredictionMarketRow) => void;
+  onDuplicate?: (market: PredictionMarketRow) => void;
 }
 
 const STATUS_LABEL: Record<string, string> = {
@@ -41,7 +43,7 @@ const CONFIRM_TEXT: Record<"publish" | "lock" | "void", string> = {
   void: "Anular",
 };
 
-export function PredictionAdminRow({ market, onSettle }: PredictionAdminRowProps) {
+export function PredictionAdminRow({ market, onSettle, onDuplicate }: PredictionAdminRowProps) {
   const transition = useTransitionPredictionMarket();
   const queryClient = useQueryClient();
   const [pendente, setPendente] = useState<"publish" | "lock" | "void" | null>(null);
@@ -125,6 +127,17 @@ export function PredictionAdminRow({ market, onSettle }: PredictionAdminRowProps
                 {ACTION_LABEL[action]}
               </Button>
             ))}
+          {onDuplicate && (
+            <Button
+              size="sm"
+              variant="ghost"
+              title="Criar outro mercado com as mesmas regras e opções"
+              onClick={() => onDuplicate(market)}
+            >
+              <Copy className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
+              Duplicar
+            </Button>
+          )}
         </div>
       </CardContent>
       <ConfirmDialog

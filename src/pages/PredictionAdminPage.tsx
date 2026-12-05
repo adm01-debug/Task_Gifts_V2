@@ -48,6 +48,7 @@ export default function PredictionAdminPage() {
   const [goalBetOpen, setGoalBetOpen] = useState(false);
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [settleTarget, setSettleTarget] = useState<PredictionMarketRow | null>(null);
+  const [duplicarDe, setDuplicarDe] = useState<PredictionMarketRow | null>(null);
 
   const rows = useMemo(() => markets ?? [], [markets]);
   const overview = useMemo(() => {
@@ -145,6 +146,7 @@ export default function PredictionAdminPage() {
                       key={market.id}
                       market={market}
                       onSettle={setSettleTarget}
+                      onDuplicate={setDuplicarDe}
                     />
                   ))
                 )}
@@ -178,7 +180,14 @@ export default function PredictionAdminPage() {
         </SectionErrorBoundary>
       </PageShell>
 
-      <CreateMarketDialog open={createOpen} onOpenChange={setCreateOpen} />
+      <CreateMarketDialog
+        open={createOpen}
+        onOpenChange={(aberto) => {
+          setCreateOpen(aberto);
+          if (!aberto) setDuplicarDe(null);
+        }}
+        duplicandoDe={duplicarDe}
+      />
       <GoalBetDialog open={goalBetOpen} onOpenChange={setGoalBetOpen} />
       <SettleMarketDialog
         market={settleTarget}

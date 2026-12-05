@@ -1,6 +1,6 @@
 import { useState, useCallback, forwardRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Pencil, Trash2 } from "lucide-react";
+import { Plus, Pencil, Copy, Trash2 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -22,6 +22,7 @@ import {
 } from "@/hooks/useShop";
 import { shopService, type ShopReward } from "@/services/shopService";
 import { RewardFormDialog, type RewardFormData } from "./RewardFormDialog";
+import { toast } from "sonner";
 
 export const RewardsManager = forwardRef<HTMLDivElement>(function RewardsManager(_, ref) {
   const { data: rewards, isLoading } = useAdminRewards();
@@ -31,31 +32,53 @@ export const RewardsManager = forwardRef<HTMLDivElement>(function RewardsManager
 
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingReward, setEditingReward] = useState<ShopReward | null>(null);
+  const [duplicando, setDuplicando] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState<ShopReward | null>(null);
   const [deletingRewardIds, setDeletingRewardIds] = useState<Set<string>>(new Set());
 
   const handleCreate = useCallback(() => {
     setEditingReward(null);
+    setDuplicando(false);
     setDialogOpen(true);
   }, []);
 
   const handleEdit = useCallback((reward: ShopReward) => {
     setEditingReward(reward);
+    setDuplicando(false);
     setDialogOpen(true);
   }, []);
 
-  const handleSave = useCallback((data: RewardFormData) => {
-    if (editingReward) {
+  // Etapa 151: copia sem id, abrindo o formulario preenchido com " (cópia)".
+  const handleDuplicate = useCallback((reward: ShopReward) => {
+    setEditingReward(reward);
+    setDuplicando(true);
+    setDialogOpen(true);
+  }, []);
+
+  const handleSave = useCallback((data: RewardFormData, options?: { keepOpen?: boolean }) => {
+    // "Salvar e criar outro" so faz sentido criando; em edicao mantem o comportamento de sempre.
+    const copiando = !!editingReward && duplicando;
+    const manterAberto = !!options?.keepOpen && (!editingReward || copiando);
+    if (editingReward && !copiando) {
       updateMutation.mutate(
         { id: editingReward.id, updates: data },
         { onSuccess: () => setDialogOpen(false) }
       );
     } else {
       createMutation.mutate(data, {
-        onSuccess: () => setDialogOpen(false),
+        onSuccess: () => {
+          if (manterAberto) {
+            toast.success("Recompensa criada. Continue com a próxima.");
+            // Uma copia salva nao pode ser salva de novo: vira "nova recompensa".
+            setDuplicando(false);
+            setEditingReward(null);
+          } else {
+            setDialogOpen(false);
+          }
+        },
       });
     }
-  }, [editingReward, updateMutation, createMutation]);
+  }, [editingReward, duplicando, updateMutation, createMutation]);
 
   const handleDelete = useCallback(() => {
     if (deleteConfirm) {
@@ -165,6 +188,14 @@ export const RewardsManager = forwardRef<HTMLDivElement>(function RewardsManager
                         <Button
                           variant="ghost"
                           size="sm"
+                          onClick={() => handleDuplicate(reward)}
+                          aria-label="Duplicar recompensa"
+                        >
+                          <Copy className="w-4 h-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
                           onClick={() => setDeleteConfirm(reward)}
                           aria-label="Excluir recompensa"
                           className="text-destructive hover:text-destructive"
@@ -185,6 +216,7 @@ export const RewardsManager = forwardRef<HTMLDivElement>(function RewardsManager
         open={dialogOpen}
         onOpenChange={setDialogOpen}
         editingReward={editingReward}
+        duplicando={duplicando}
         onSave={handleSave}
         isSaving={createMutation.isPending || updateMutation.isPending}
       />
