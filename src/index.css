@@ -94,7 +94,9 @@
     --destructive: 0 70% 45%;
     --destructive-foreground: 0 0% 100%;
     --border: 225 20% 85%;
-    --input: 225 20% 90%;
+    /* Controle (Input/Select/Textarea), não decoração: precisa 3:1 sobre
+       background, card, popover e muted (etapa 92). --border segue suave. */
+    --input: 225 18% 48%;
     --ring: 24 95% 37%;
     --gold: 45 100% 45%;
     --gold-foreground: 45 100% 8%;
@@ -141,7 +143,8 @@
     --destructive: 0 72% 42%;
     --destructive-foreground: 0 0% 100%;
     --border: 228 22% 18%;
-    --input: 228 22% 16%;
+    /* 48% passa 3:1 também sobre popover e muted, onde ficam os formulários */
+    --input: 228 22% 48%;
     --ring: 24 95% 37%;
     --gold: 45 100% 55%;
     --gold-foreground: 45 100% 8%;
@@ -332,9 +335,10 @@
     box-shadow: 0 0 12px hsl(var(--primary) / 0.3);
   }
 
-  /* Input enhancements - Maior contraste */
+  /* Input enhancements. O fundo é --background: usando --input (agora um
+     token de contorno escuro, 48%) o texto --foreground cairia a 3,68:1. */
   .input-enhanced {
-    @apply bg-input border border-border rounded-lg px-4 py-2;
+    @apply bg-background border border-border rounded-lg px-4 py-2;
     @apply focus:border-primary focus:bg-background;
     /* O /70 deixava o placeholder em 2,98:1 no tema claro: ilegível para
        muita gente e abaixo do mínimo da WCAG para texto. */
