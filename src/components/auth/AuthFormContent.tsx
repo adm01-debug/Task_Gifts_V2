@@ -94,6 +94,7 @@ export function AuthFormContent({
           icon={<User className="w-5 h-5" />}
           value={displayName}
           onChange={setDisplayName}
+          idAleatorio="auth-nome"
           placeholder="Seu nome no game"
           autoComplete="name"
         />
@@ -104,6 +105,7 @@ export function AuthFormContent({
         type="email"
         icon={<Mail className="w-5 h-5" />}
         value={email}
+        idAleatorio="auth-email-input"
         onChange={(v) => { setEmail(v); setErrors({ ...errors, email: undefined }); }}
         placeholder="seu@email.com"
         error={errors.email}
@@ -201,6 +203,7 @@ function InputField({
   placeholder,
   error,
   autoComplete,
+  idAleatorio,
 }: {
   label: string;
   type: string;
@@ -210,8 +213,10 @@ function InputField({
   placeholder: string;
   error?: string;
   autoComplete?: string;
+  idAleatorio?: string;
 }) {
-  const id = useId();
+  const gerado = useId();
+  const id = idAleatorio ?? gerado;
   const idErro = `${id}-erro`;
   return (
     <div>
