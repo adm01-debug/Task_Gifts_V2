@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 301,
+ "total": 302,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 292
+  "unit": 293
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 280
+   "arquivos": 281
   },
   {
    "padrao": "outro",
@@ -171,6 +171,13 @@
     "src/components/StatsGrid.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/test/altoContrastePorTokens.test.ts",
+   "tipo": "unit",
+   "linhas": 73,
+   "testa": [],
+   "casos": 2
   },
   {
    "arquivo": "src/test/appAriaPwa.test.ts",

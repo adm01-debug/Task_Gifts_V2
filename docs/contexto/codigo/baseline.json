@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a05e9a3e38f656c8fc6897173534adf9fc85cebf",
+  "commit": "ad1b27fd4408908e47c4fcf51a9d15ca5b21310e",
   "branch": "main",
-  "data_commit": "2026-12-05T01:17:39-03:00",
+  "data_commit": "2026-12-05T01:30:08-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "ad1b27f",
+    "data": "2026-12-05",
+    "assunto": "feat: alto contraste por tokens sem filter no body (etapa 105) (#411)"
+   },
    {
     "sha": "a05e9a3",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "d98b11c",
     "data": "2026-12-04",
     "assunto": "feat(metas): desfazer exclusao de template de meta (etapa 71) (#386)"
-   },
-   {
-    "sha": "58b69f5",
-    "data": "2026-12-04",
-    "assunto": "feat: indicadores de carga so aparecem depois de 150 ms (#385)"
    }
   ],
-  "arquivos_mudados_7d": 916,
+  "arquivos_mudados_7d": 917,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1820,
-  "arquivos_codigo": 1366,
-  "linhas_codigo": 255863,
+  "arquivos_total": 1821,
+  "arquivos_codigo": 1367,
+  "linhas_codigo": 255936,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 301,
+  "testes": 302,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 258,
-   "linhas": 34194
+   "arquivos": 259,
+   "linhas": 34267
   },
   "src/tests": {
    "arquivos": 21,
