@@ -32,8 +32,9 @@ export const AppSidebar = memo(function AppSidebar({
       animate={{ width: collapsed ? 80 : 280 }}
       transition={{ duration: 0.5, ease: [0.34, 1.56, 0.64, 1] }}
       className="h-screen bg-sidebar/70 backdrop-blur-2xl border-r border-sidebar-border/30 flex flex-col overflow-hidden shadow-[10px_0_50px_rgba(0,0,0,0.1)] relative z-50"
-      role="navigation"
-      aria-label="Menu lateral principal"
+      /* Sem role="navigation": ja ha um <nav> aqui dentro, e dois landmarks
+         de navegacao encadeados sao anunciados duas vezes pelo leitor. */
+      aria-label="Menu lateral"
     >
       {/* Logo */}
       <SidebarLogo collapsed={collapsed} />
@@ -44,7 +45,7 @@ export const AppSidebar = memo(function AppSidebar({
       {/* Navigation with Categories */}
       <nav
         className="flex-1 p-2 space-y-2 overflow-y-auto scrollbar-thin"
-        aria-label="Navegação principal"
+        aria-label="Menu lateral principal"
       >
         {categorias.map((category) => (
           <SidebarNavGroup
