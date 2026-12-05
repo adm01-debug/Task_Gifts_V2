@@ -415,6 +415,8 @@
    "src/components/AICoachDialog.tsx",
    "src/components/GlobalSearch.tsx",
    "src/components/ThemeToggle.tsx",
+   "src/components/sidebar/LinkDeMenu.tsx",
+   "src/components/sidebar/sidebarNavigation.tsx",
    "src/components/ui/close-button.tsx",
    "src/components/ui/drawer.tsx",
    "src/hooks/useAuth.tsx",
@@ -1838,6 +1840,8 @@
    "src/components/NotificationCenter.tsx",
    "src/components/RankingBadge.tsx",
    "src/components/ThemeToggle.tsx",
+   "src/components/sidebar/LinkDeMenu.tsx",
+   "src/components/sidebar/sidebarNavigation.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/command-trigger.tsx",
    "src/components/ui/streak-tracker.tsx",
@@ -2328,6 +2332,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/mobile/MobileBottomNav.tsx": [
+   "src/components/sidebar/LinkDeMenu.tsx",
    "src/components/sidebar/menus.tsx",
    "src/components/sidebar/sidebarNavigation.tsx",
    "src/hooks/useHaptics.ts",
@@ -3198,12 +3203,15 @@
    "src/services/shopService.ts"
   ],
   "src/components/sidebar/SidebarFooter.tsx": [
-   "src/components/LanguageSelector.tsx"
+   "src/components/LanguageSelector.tsx",
+   "src/components/sidebar/LinkDeMenu.tsx",
+   "src/components/sidebar/sidebarNavigation.tsx"
   ],
   "src/components/sidebar/SidebarLogo.tsx": [
    "src/hooks/useOrganization.ts"
   ],
   "src/components/sidebar/SidebarNavGroup.tsx": [
+   "src/components/sidebar/LinkDeMenu.tsx",
    "src/components/sidebar/sidebarNavigation.tsx",
    "src/lib/navegacaoAtiva.ts",
    "src/lib/routeChunks.ts",

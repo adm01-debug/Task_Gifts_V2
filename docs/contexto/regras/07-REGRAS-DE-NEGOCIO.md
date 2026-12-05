@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `af323c8d27` · branch `main` · 2026-12-05 13:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `420f5f9b39` · branch `main` · 2026-12-05 15:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2723,7 +2723,6 @@ _nenhum item encontrado_
 | `transition={{ delay: index * 0.05 }}` | `src/components/manager/HighPotentialsPanel.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/manager/QuestCard.tsx` |
 | `transition={{ delay: Math.min(index * 0.02, 0.3) }}` | `src/components/memory/MemoryBoard.tsx` |
-| `transition={{ delay: index * 0.04, type: "spring", stiffness: 300, damping: 24 }}` | `src/components/mobile/MobileBottomNav.tsx` |
 | `const pull = Math.min(MAX_PULL, diff * 0.4);` | `src/components/mobile/PullToRefresh.tsx` |
 | `} else if (Math.abs(offset) < threshold * 0.8 && hasTriggered) {` | `src/components/mobile/SwipeableCard.tsx` |
 | `const leftIconScale = useTransform(x, [0, threshold * 0.5, threshold], [0.5, 0.8, 1]);` | `src/components/mobile/SwipeableListItem.tsx` |
@@ -4169,6 +4168,7 @@ _nenhum item encontrado_
 | componente apenas apresenta. | `src/components/luckywheel/LuckyWheelPayoutTrend.tsx` |
 | `comparePayoutWindows` — este componente apenas apresenta. | `src/components/luckywheel/LuckyWheelWindowComparison.tsx` |
 | Aba ja ativa: nao navega, so volta ao topo (regra unica de navegacao). | `src/components/mobile/MobileBottomNav.tsx` |
+| React Router navega pelo proprio href. Aqui so a regra de historico. | `src/components/mobile/MobileBottomNav.tsx` |
 | Regra unica de item ativo (etapa 49): so o caminho mais longo que casa | `src/components/mobile/MobileBottomNav.tsx` |
 | link nao pode seguir por conta propria. | `src/components/navigation/BackLink.tsx` |
 | ?modulo=). Ela manda: fechar o modulo nao pode empilhar outra rota. O | `src/components/navigation/BackLink.tsx` |
@@ -4195,7 +4195,7 @@ _nenhum item encontrado_
 | * Quando verdadeiro, a lista fica somente leitura (após enviar). */ | `src/components/sequence/SequenceStepList.tsx` |
 | registro é lido por tipo e um valor novo não pode virar "undefined.label". | `src/components/shop/PurchaseHistory.tsx` |
 | Item ativo do grupo: o de caminho mais longo que casa (regra unica). | `src/components/sidebar/SidebarNavGroup.tsx` |
-| Mesma regra da barra inferior: trocar de area nao empilha historico. | `src/components/sidebar/SidebarNavGroup.tsx` |
+| Clique simples: a troca de area vira replace (mesma regra da barra | `src/components/sidebar/SidebarNavGroup.tsx` |
 | * A pessoa tem o papel minimo que a rota declara no manifesto? */ | `src/components/sidebar/menus.tsx` |
 | * Remove itens (e categorias que ficariam vazias) que o papel nao pode abrir. */ | `src/components/sidebar/menus.tsx` |
 | Etapa 76: mesma regra do dialog — teto no no, rolagem so no corpo. | `src/components/ui/alert-dialog.tsx` |
@@ -4436,5 +4436,4 @@ _nenhum item encontrado_
 | então um não-admin recebe apenas os próprios registros — sem vazamento. | `src/services/luckyWheelService.ts` |
 | para administradores, que só têm permissão de leitura. | `src/services/luckyWheelService.ts` |
 | Falha de nome não pode derrubar a auditoria: degrada para "Administrador". | `src/services/luckyWheelService.ts` |
-| RPCs SECURITY DEFINER — o cliente apenas relata o desempenho. | `src/services/memoryGameService.ts` |
-| … +76 linhas — lista completa em `context.json` | |
+| … +77 linhas — lista completa em `context.json` | |

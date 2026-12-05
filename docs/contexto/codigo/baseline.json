@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "af323c8d27bc34bbb3d766de061568d795054c0b",
+  "commit": "420f5f9b39a59bf08abf74339465fb42255e86a3",
   "branch": "main",
-  "data_commit": "2026-12-05T09:52:29-03:00",
+  "data_commit": "2026-12-05T12:34:57-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "420f5f9",
+    "data": "2026-12-05",
+    "assunto": "feat(navegacao): itens de menu como links de verdade (etapa 146) (#447)"
+   },
    {
     "sha": "af323c8",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "56b0c48",
     "data": "2026-12-05",
     "assunto": "feat: ponto mostra o horario real gravado e diz quando nada foi gravado (etapa 117) (#420)"
-   },
-   {
-    "sha": "fb6f0e9",
-    "data": "2026-12-05",
-    "assunto": "feat: desfazer ao limpar notificacoes, estado vazio claro e aviso de resgate completo (etapas 114, 115 e 116) (#419)"
    }
   ],
-  "arquivos_mudados_7d": 965,
+  "arquivos_mudados_7d": 967,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "pasta": "src/components/engagement",
@@ -192,8 +192,8 @@
     "mudancas": 31
    },
    {
-    "pasta": "src/components/auth",
-    "mudancas": 27
+    "pasta": "src/components/sidebar",
+    "mudancas": 28
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -214,16 +214,16 @@
     "mudancas": 19
    },
    {
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
+    "mudancas": 18
+   },
+   {
     "arquivo": "src/pages/Profile.tsx",
     "mudancas": 18
    },
    {
     "arquivo": "docs/agentes/banco.md",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "src/index.css",
@@ -234,15 +234,15 @@
     "mudancas": 13
    },
    {
+    "arquivo": "src/components/MobileDrawer.tsx",
+    "mudancas": 13
+   },
+   {
     "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 13
    },
    {
     "arquivo": "scripts/db-audit/README.md",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/components/MobileDrawer.tsx",
     "mudancas": 12
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1861,
-  "arquivos_codigo": 1407,
-  "linhas_codigo": 260532,
+  "arquivos_total": 1862,
+  "arquivos_codigo": 1408,
+  "linhas_codigo": 260647,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -395,8 +395,8 @@
    "linhas": 420
   },
   "src/components": {
-   "arquivos": 485,
-   "linhas": 84496
+   "arquivos": 486,
+   "linhas": 84598
   },
   "src/constants": {
    "arquivos": 1,
@@ -440,7 +440,7 @@
   },
   "src/test": {
    "arquivos": 292,
-   "linhas": 36860
+   "linhas": 36873
   },
   "src/tests": {
    "arquivos": 21,

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(navegacao): itens de menu como links de verdade (etapa 146) (#447)",
    "feat: painel de acessibilidade alcancavel em 3 pontos (etapa 144) (#445)",
    "feat: dialogo de resgate com linguagem clara e foco devolvido (etapa 142) (#443)",
    "feat: anuncio da troca de rota no leitor de tela (etapa 143) (#444)",
-   "feat: cabecalho fixo nao esconde mais o foco com zoom alto (#442)",
-   "feat: botoes de icone com nome em portugues e alvo de 24px (#441)"
+   "feat: cabecalho fixo nao esconde mais o foco com zoom alto (#442)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

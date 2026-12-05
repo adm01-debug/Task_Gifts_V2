@@ -2470,7 +2470,7 @@
     "DashboardHeader"
    ],
    "export_default": null,
-   "linhas": 311,
+   "linhas": 318,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useAuth",
@@ -3747,7 +3747,7 @@
     "MobileBottomNav"
    ],
    "export_default": null,
-   "linhas": 369,
+   "linhas": 378,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useHapticFeedback",
@@ -3935,7 +3935,7 @@
     "MobileDrawer"
    ],
    "export_default": null,
-   "linhas": 325,
+   "linhas": 330,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -5744,7 +5744,7 @@
     "SidebarFooter"
    ],
    "export_default": null,
-   "linhas": 54,
+   "linhas": 64,
    "dominio": "components/sidebar",
    "hooks_locais": [],
    "tabelas": [],
@@ -5774,7 +5774,7 @@
     "SidebarNavGroup"
    ],
    "export_default": null,
-   "linhas": 202,
+   "linhas": 213,
    "dominio": "components/sidebar",
    "hooks_locais": [],
    "tabelas": [],
