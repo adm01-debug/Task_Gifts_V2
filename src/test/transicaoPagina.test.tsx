@@ -34,9 +34,9 @@ const provedor = (filhos: React.ReactNode) => {
   return <QueryClientProvider client={cliente}>{filhos}</QueryClientProvider>;
 };
 
-const Inicial = () => (
+const Inicial = ({ titulo = "Tela" }: { titulo?: string }) => (
   <TransicaoParaContagem>
-    <PageShell title="Tela">
+    <PageShell title={titulo}>
       <p>conteudo</p>
     </PageShell>
   </TransicaoParaContagem>
@@ -46,7 +46,7 @@ const montar = () =>
   createMemoryRouter(
     [
       { path: "/", element: <Inicial /> },
-      { path: "/destino", element: <Inicial /> },
+      { path: "/destino", element: <Inicial titulo="Destino" /> },
     ],
     { initialEntries: ["/"] },
   );
@@ -68,8 +68,9 @@ describe("Transição de página (etapa 26)", () => {
     render(provedor(<RouterProvider router={roteador} />));
     await screen.findByText("conteudo");
     await roteador.navigate("/destino");
+    // Etapa 143: quem anuncia e o titulo da tela (PageShell), nao a URL.
     await waitFor(() =>
-      expect(document.getElementById("route-announcer")?.textContent).toBe("Página: /destino"),
+      expect(document.getElementById("route-announcer")?.textContent).toBe("Página: Destino"),
     );
     expect(document.querySelectorAll("#route-announcer")).toHaveLength(1);
     expect(contagem.montagens).toBe(1);
