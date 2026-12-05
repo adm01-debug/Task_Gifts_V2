@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 342,
+ "total": 343,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 333
+  "unit": 334
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 321
+   "arquivos": 322
   },
   {
    "padrao": "outro",
@@ -1238,6 +1238,13 @@
    "testa": [
     "src/components/shop-admin/PurchaseGovernanceDialog.tsx"
    ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/test/guardaNavegacaoTelas156.test.tsx",
+   "tipo": "unit",
+   "linhas": 36,
+   "testa": [],
    "casos": 3
   },
   {

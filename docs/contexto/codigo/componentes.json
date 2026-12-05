@@ -2385,7 +2385,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 25,
+   "usado_por": 27,
    "orfao": false
   },
   {
@@ -7651,7 +7651,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 6,
+   "usado_por": 8,
    "orfao": false
   },
   {
@@ -8572,12 +8572,13 @@
     "LuckyWheelAdmin"
    ],
    "export_default": "LuckyWheelAdmin",
-   "linhas": 419,
+   "linhas": 460,
    "dominio": "pages",
    "hooks_locais": [
     "useCreateLuckyWheelPrize",
     "useDeleteLuckyWheelPrize",
     "useLuckyWheelAdminPrizes",
+    "useNavigationGuardContext",
     "useSaveLuckyWheelPrizes"
    ],
    "tabelas": [],
@@ -9313,11 +9314,12 @@
     "WagerQuestionAdminPage"
    ],
    "export_default": "WagerQuestionAdminPage",
-   "linhas": 578,
+   "linhas": 621,
    "dominio": "pages",
    "hooks_locais": [
     "useAdminWagerQuestions",
     "useDeleteWagerQuestion",
+    "useNavigationGuardContext",
     "useSaveWagerBudgetSettings",
     "useSaveWagerQuestion",
     "useWagerBudgetSettings"

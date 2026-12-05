@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ec4334a20c` · branch `main` · 2026-12-05 17:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bb85362b00` · branch `main` · 2026-12-05 18:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3779,7 +3779,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2976 testes em 326 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2980 testes em 327 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4024,6 +4024,7 @@ _nenhum item encontrado_
 | `src/test/emptyStateUnico.test.tsx` | 4 | EmptyState unico · nenhum componente escreve vazio de lista fora do ui/empty-state · variante de busca nao encontrada oferece proximo passo · variante de erro usa alerta e acao com destino vira link |
 | `src/test/filtrosNaUrl.test.tsx` | 4 | filtro na URL · useUrlState le o valor da query string · valor fora da lista valida cai no padrao · trocar o filtro escreve na URL sem empilhar historico |
 | `src/test/governancaResgateConfirmacao.test.tsx` | 4 | governança do resgate pede confirmação · estorno sem motivo não chama a decisão · estorno com motivo mostra nome e valor antes de executar · marcar como entregue pede confirmação e cita colaborador |
+| `src/test/guardaNavegacaoTelas156.test.tsx` | 4 | %s pede confirmacao antes de sair com alteracao nao salva · registra o interceptador so enquanto ha alteracao · libera a guarda com o dialogo aberto e conclui a navegacao ao descartar · o dialogo diz o que sera perdido e a opcao segura e ficar |
 | `src/test/iconButtonAcessivel.test.tsx` | 4 | IconButton (etapa 81) · exige label no TypeScript · usa o label como nome acessível · não deixa botão sem nome acessível em conteúdo misto |
 | `src/test/lojaItemNaUrl.test.tsx` | 4 | item da loja na URL · abre direto o item pedido no link · abrir uma recompensa grava o id na URL · link com item inexistente avisa e limpa a URL |
 | `src/test/lojaResgateIdempotente.test.tsx` | 4 | resgate da loja · manda uma chave de operacao junto com a recompensa · recarregar a pagina e tentar de novo reusa a mesma chave · depois do sucesso a proxima compra usa outra chave |
@@ -4082,8 +4083,7 @@ _nenhum item encontrado_
 | `src/test/modoOfflineExplicito.test.tsx` | 3 | modo offline explicito · desabilita o resgate e diz que e por falta de conexao · a faixa offline diz o que fica bloqueado, nao promete envio depois |
 | `src/test/movimentoReduzido.test.tsx` | 3 | movimento reduzido (etapa 54) · o toggle do app vira reducedMotion=\ · PageLoader nao pulsa em laco com reduzir movimento |
 | `src/test/notificacoesDesfazer.test.tsx` | 3 | limpar todas as notificações · some da tela na hora, mas o banco só é tocado depois do aviso · desfazer cancela o commit e a lista volta idêntica |
-| `src/test/progressBarraArtesanal.test.tsx` | 3 | Progress com valor e nome (etapa 137) · valueText vira aria-valuetext, nao so o numero visual · toda barra artesanal de XP e um progressbar nomeado com valor em texto |
-| … +26 linhas — lista completa em `context.json` | | |
+| … +27 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -113,7 +113,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 25,
+   "usado_por": 27,
    "usado_por_arquivos": [
     "src/components/admin/AnnouncementPublisher.tsx",
     "src/components/admin/DevelopmentPlanManager.tsx",
@@ -137,8 +137,10 @@
     "src/hooks/useUnsavedChanges.ts",
     "src/pages/ApiKeysAdmin.tsx",
     "src/pages/IncidentMetrics.tsx",
+    "src/pages/LuckyWheelAdmin.tsx",
     "src/pages/Postmortems.tsx",
     "src/pages/SalesCampaignDetail.tsx",
+    "src/pages/WagerQuestionAdminPage.tsx",
     "src/pages/WebhookSubscriptionDetail.tsx"
    ],
    "coberto_por_testes": 0
@@ -670,13 +672,15 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 8,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/AtualizacaoDoApp.tsx",
     "src/components/navigation/BackLink.tsx",
     "src/hooks/useNavigationHelpers.ts",
+    "src/pages/LuckyWheelAdmin.tsx",
     "src/pages/QuestBuilder.tsx",
+    "src/pages/WagerQuestionAdminPage.tsx",
     "src/pages/WebhookSubscriptionNew.tsx"
    ],
    "coberto_por_testes": 4

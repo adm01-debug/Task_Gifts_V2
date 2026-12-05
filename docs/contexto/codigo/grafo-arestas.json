@@ -5201,6 +5201,7 @@
    "src/services/lightningQuizService.ts"
   ],
   "src/pages/LuckyWheelAdmin.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/SEOHead.tsx",
    "src/components/SectionErrorBoundary.tsx",
    "src/components/luckywheel/index.ts",
@@ -5216,6 +5217,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/switch.tsx",
+   "src/contexts/NavigationGuardContext.tsx",
    "src/hooks/useLuckyWheel.ts",
    "src/lib/luckyWheelOdds.ts",
    "src/services/luckyWheelService.ts"
@@ -5844,6 +5846,7 @@
    "src/services/trailsService.ts"
   ],
   "src/pages/WagerQuestionAdminPage.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/SEOHead.tsx",
    "src/components/SectionErrorBoundary.tsx",
    "src/components/navigation/index.ts",
@@ -5859,6 +5862,7 @@
    "src/components/wager/WagerBulkImportDialog.tsx",
    "src/components/wager/WagerIntegrityCard.tsx",
    "src/components/wager/WagerMonthlyExposureCard.tsx",
+   "src/contexts/NavigationGuardContext.tsx",
    "src/hooks/useWagerAdmin.ts",
    "src/lib/utils.ts",
    "src/lib/wagerAuthoring.ts",

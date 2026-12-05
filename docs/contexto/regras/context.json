@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ec4334a20cd09d495d855aa989abd2eda79f50dc",
+  "sha": "bb85362b0032bc82c9617841bb8faeef06fe927d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 17:58 UTC",
-  "files_total": 1883,
-  "code_files": 1765,
-  "code_lines": 309219
+  "generated_at": "2026-12-05 18:29 UTC",
+  "files_total": 1884,
+  "code_files": 1766,
+  "code_lines": 309339
  },
  "version": "1.3.2",
- "facts_hash": "df15442a938fad58",
+ "facts_hash": "73eea078e80aa97b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 714,
+   ".tsx": 715,
    ".ts": 674,
    ".sql": 341,
    ".mjs": 27,
@@ -49868,7 +49868,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 95
+    "deps_count": 97
    },
    {
     "path": "",
@@ -50853,7 +50853,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 97
+    "deps_count": 99
    },
    {
     "path": "",
@@ -56395,7 +56395,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 26003,
+   "lines": 26087,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56959,8 +56959,8 @@
   },
   {
    "module": "src/test",
-   "files": 299,
-   "lines": 37579,
+   "files": 300,
+   "lines": 37615,
    "tables": [
     "kudos",
     "profiles"
@@ -94615,6 +94615,22 @@
    {
     "file": "src/test/governancaResgateConfirmacao.test.tsx",
     "name": "marcar como entregue pede confirmação e cita colaborador"
+   },
+   {
+    "file": "src/test/guardaNavegacaoTelas156.test.tsx",
+    "name": "%s pede confirmacao antes de sair com alteracao nao salva"
+   },
+   {
+    "file": "src/test/guardaNavegacaoTelas156.test.tsx",
+    "name": "registra o interceptador so enquanto ha alteracao"
+   },
+   {
+    "file": "src/test/guardaNavegacaoTelas156.test.tsx",
+    "name": "libera a guarda com o dialogo aberto e conclui a navegacao ao descartar"
+   },
+   {
+    "file": "src/test/guardaNavegacaoTelas156.test.tsx",
+    "name": "o dialogo diz o que sera perdido e a opcao segura e ficar"
    },
    {
     "file": "src/test/i18n.test.ts",
@@ -154104,7 +154120,7 @@
   },
   "src/pages/LuckyWheelAdmin.tsx": {
    "path": "src/pages/LuckyWheelAdmin.tsx",
-   "lines": 419,
+   "lines": 460,
    "exports": [
     "function LuckyWheelAdmin"
    ],
@@ -155164,7 +155180,7 @@
   },
   "src/pages/WagerQuestionAdminPage.tsx": {
    "path": "src/pages/WagerQuestionAdminPage.tsx",
-   "lines": 578,
+   "lines": 621,
    "exports": [
     "function WagerQuestionAdminPage"
    ],
@@ -166238,6 +166254,17 @@
     "marcar como entregue pede confirmação e cita colaborador"
    ]
   },
+  "src/test/guardaNavegacaoTelas156.test.tsx": {
+   "path": "src/test/guardaNavegacaoTelas156.test.tsx",
+   "lines": 36,
+   "is_test": true,
+   "tests": [
+    "%s pede confirmacao antes de sair com alteracao nao salva",
+    "registra o interceptador so enquanto ha alteracao",
+    "libera a guarda com o dialogo aberto e conclui a navegacao ao descartar",
+    "o dialogo diz o que sera perdido e a opcao segura e ficar"
+   ]
+  },
   "src/test/i18n.test.ts": {
    "path": "src/test/i18n.test.ts",
    "lines": 36,
@@ -175221,10 +175248,21 @@
   }
  },
  "git": {
-  "sha": "ec4334a20cd09d495d855aa989abd2eda79f50dc",
+  "sha": "bb85362b0032bc82c9617841bb8faeef06fe927d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "bb85362",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(admin): confirmar saida com calibracao e orcamento sem salvar (etapa 156) (#455)",
+    "files": [
+     "src/pages/LuckyWheelAdmin.tsx",
+     "src/pages/WagerQuestionAdminPage.tsx",
+     "src/test/guardaNavegacaoTelas156.test.tsx"
+    ]
+   },
    {
     "sha": "ec4334a",
     "date": "2026-12-05",
@@ -175622,17 +175660,6 @@
     "files": [
      "src/components/prediction/PredictionAdminRow.tsx",
      "src/test/mercadoConfirmaAcao.test.tsx"
-    ]
-   },
-   {
-    "sha": "9a6f291",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat: kudos com destinatario no botao, XP real e desfazer (etapa 118) (#421)",
-    "files": [
-     "src/components/PeerRecognition.tsx",
-     "src/hooks/useKudos.ts",
-     "src/test/kudosDestinatarioEEnvio.test.tsx"
     ]
    }
   ],
