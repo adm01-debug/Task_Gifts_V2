@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, Lock, User, Eye, EyeOff, ArrowRight, ArrowLeft, AlertTriangle, Timer } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -59,6 +59,18 @@ export function AuthFormContent({
   onCancel2FA,
   verifying2FA,
 }: LoginFormProps) {
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Quem envia com Enter ou toca em "Entrar" e recebe erro precisa ser levado
+  // ao campo errado: o aviso fica longe do campo e a pessoa nao sabe onde esta
+  // o problema. Só quando a mensagem e nova (nao a cada tecla digitada).
+  const errosChave = `${errors.displayName ?? ""}|${errors.email ?? ""}|${errors.password ?? ""}`;
+  useEffect(() => {
+    if (!errosChave.replace(/\|/g, "")) return;
+    const campo = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
+    campo?.focus();
+  }, [errosChave]);
+
   if (view === "2fa-verify") {
     return (
       <motion.div
@@ -86,6 +98,7 @@ export function AuthFormContent({
       transition={{ duration: 0.2 }}
       onSubmit={onSubmit}
       className="space-y-5"
+      ref={formRef}
     >
       {view === "signup" && (
         <InputField
@@ -97,6 +110,7 @@ export function AuthFormContent({
           idAleatorio="auth-nome"
           placeholder="Seu nome no game"
           autoComplete="name"
+          error={errors.displayName}
         />
       )}
 
