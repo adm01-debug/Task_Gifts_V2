@@ -60,6 +60,9 @@ export const TopLoadingBar = memo(() => {
       {visivel && (
         <motion.div
           key="barra-de-progresso"
+          // Decorativa: quem anuncia o carregamento e a troca de tela e o
+          // #route-announcer (PageTransition); a barra piscaria a cada rota.
+          aria-hidden="true"
           className="fixed top-0 left-0 right-0 h-0.5 bg-primary z-[9999] origin-left"
           style={semMovimento ? undefined : { transform: `scaleX(${Math.max(progresso, 8) / 100})` }}
           initial={{ scaleX: semMovimento ? 1 : 0 }}
