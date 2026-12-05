@@ -38,10 +38,15 @@ export const NetworkStatusBar = memo(function NetworkStatusBar({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: position === "top" ? -20 : 20 }}
           className={cn(
-            "fixed left-0 right-0 z-[100] flex justify-center pointer-events-none",
+            "fixed top-0 left-0 right-0 flex justify-center pointer-events-none",
+            // Abaixo da faixa offline (z-[100]): as duas ficam no topo e hoje a
+            // pilula cobria o texto do aviso.
+            "z-[95]",
             position === "top" ? "top-0 pt-safe-top" : "bottom-0 pb-safe-bottom",
             className
           )}
+          role="status"
+          aria-live="polite"
         >
           <motion.div
             initial={{ scale: 0.9 }}
@@ -54,6 +59,7 @@ export const NetworkStatusBar = memo(function NetworkStatusBar({
             )}
           >
             <status.icon 
+              aria-hidden
               className={cn(
                 "w-4 h-4",
                 isPending && isOnline && "animate-spin"
