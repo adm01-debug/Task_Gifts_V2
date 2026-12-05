@@ -18,7 +18,7 @@ const app = readFileSync(join(raiz, "src/App.tsx"), "utf8");
 const CROMIA_GLOBAL = [
   "TopLoadingBar",
   "OfflineIndicator",
-  "SkipLinks",
+  "AtalhosDePulo",
   "KeyboardShortcutsHelp",
   "CommandPalette",
   "FloatingCommandHint",

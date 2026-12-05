@@ -154,6 +154,24 @@ function RotaCarregavel({ children }: { children: ReactNode }) {
   );
 }
 
+// Os atalhos de pulo precisam saber o tamanho da tela (o alvo da navegacao
+// muda entre a sidebar do desktop e a barra inferior do celular).
+function AtalhosDePulo() {
+  const isMobile = useIsMobile();
+  return (
+    <SkipLinks
+      links={[
+        { id: "skip-main", label: "Ir para conteúdo principal", target: "#main-content" },
+        {
+          id: "skip-nav",
+          label: "Ir para navegação",
+          target: isMobile ? "#mobile-nav" : "#main-nav",
+        },
+      ]}
+    />
+  );
+}
+
 // Global mobile components wrapper
 function MobileGlobalComponents() {
   const isMobile = useIsMobile();
@@ -331,7 +349,7 @@ function Rotas() {
           <TituloDaAba />
           <TopLoadingBar />
           <OfflineIndicator />
-          <SkipLinks />
+          <AtalhosDePulo />
           <KeyboardShortcutsHelp />
           <CommandPalette />
           <FloatingCommandHint />

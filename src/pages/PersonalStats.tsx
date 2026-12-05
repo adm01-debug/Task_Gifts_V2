@@ -103,7 +103,7 @@ export default function PersonalStats() {
   ];
 
    const content = (
-     <main className="flex-1 overflow-auto p-4 md:p-8 space-y-6">
+     <main id="main-content" tabIndex={-1} className="flex-1 overflow-auto p-4 md:p-8 space-y-6 focus:outline-none">
        <SEOHead {...seoData} />
        
        {/* Header - Desktop only */}
