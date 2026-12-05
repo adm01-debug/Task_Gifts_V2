@@ -26,6 +26,7 @@ import { useAnnouncements } from "@/hooks/useAnnouncements";
 import type { Announcement } from "@/services/announcementsService";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { useDirtyDialog } from "@/hooks/useUnsavedChanges";
 
 
 const emptyForm = {
@@ -54,6 +55,15 @@ export function AnnouncementPublisher() {
     setEditingId(null);
     setFormData(emptyForm);
   };
+
+  const rascunhoSujo =
+    formData.title.trim() !== "" || formData.content.trim() !== "" || formData.expires_at !== "";
+  const { onOpenChange: aoFecharDialogo, confirmDialog: avisoDescartar } = useDirtyDialog(rascunhoSujo, {
+    close: closeDialog,
+    title: "Descartar o anúncio?",
+    description: "O título e o texto que você escreveu não foram publicados e serão perdidos.",
+    confirmText: "Descartar",
+  });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -124,13 +134,10 @@ export function AnnouncementPublisher() {
         </div>
         <Dialog
           open={isDialogOpen}
-          onOpenChange={(open) => {
-            if (!open) closeDialog();
-            else setIsDialogOpen(true);
-          }}
+          onOpenChange={aoFecharDialogo}
         >
           <DialogTrigger asChild>
-            <Button className="gap-2" onClick={() => setEditingId(null)}>
+            <Button className="gap-2" onClick={() => { setEditingId(null); setIsDialogOpen(true); }}>
               <Plus className="w-4 h-4" />
               Novo anúncio
             </Button>
@@ -211,6 +218,7 @@ export function AnnouncementPublisher() {
             </form>
           </DialogContent>
         </Dialog>
+        {avisoDescartar}
       </div>
 
       {announcements.length === 0 ? (
