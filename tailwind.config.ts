@@ -241,6 +241,11 @@ export default {
         "wiggle": "wiggle 0.3s ease-in-out",
         "pop": "pop 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55)",
       },
+      // Escala tipografica em rem (etapa 87): cresce junto com .font-large/.font-larger.
+      fontSize: {
+        caption: ["0.75rem", { lineHeight: "1.125rem" }],
+        label: ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.05em" }],
+      },
       transitionDuration: {
         '150': '150ms',
         '200': '200ms',

@@ -82,7 +82,7 @@ export const AnimatedCoinsIndicator = ({ coins, className = "" }: AnimatedCoinsI
           }}
         >
           <div
-            className="w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold shadow-lg"
+            className="w-4 h-4 rounded-full flex items-center justify-center text-caption font-bold shadow-lg"
             style={{
               background: "linear-gradient(135deg, #fcd34d, #f59e0b, #d97706)",
               color: "#7c2d12",
@@ -203,7 +203,7 @@ export const AnimatedCoinsIndicator = ({ coins, className = "" }: AnimatedCoinsI
 
       {/* Coin count badge */}
       <motion.div
-        className="absolute -bottom-1 -left-1 bg-gradient-to-r from-amber-500 to-yellow-500 text-amber-900 text-[8px] font-bold px-1.5 py-0.5 rounded-full shadow-lg"
+        className="absolute -bottom-1 -left-1 bg-gradient-to-r from-amber-500 to-yellow-500 text-amber-900 text-caption font-bold px-1.5 py-0.5 rounded-full shadow-lg"
         animate={{
           scale: [1, 1.05, 1],
         }}

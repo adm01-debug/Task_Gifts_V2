@@ -70,12 +70,12 @@ export function DailyLoginBonus({
              </div>
              <div>
                <CardTitle className="text-xs font-black uppercase tracking-widest leading-none mb-1">Daily Protocol</CardTitle>
-               <p className="text-[10px] text-muted-foreground font-black opacity-70 uppercase tracking-tighter italic">REWARDS_SEQUENCE_ALPHA</p>
+               <p className="text-caption text-muted-foreground font-black opacity-70 uppercase tracking-tighter italic">REWARDS_SEQUENCE_ALPHA</p>
              </div>
            </div>
            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-orange-500/10 border border-orange-500/20">
              <Flame className="w-4 h-4 text-orange-500 animate-pulse" />
-             <span className="text-[10px] font-black text-orange-500 uppercase tracking-widest">{currentStreak}D STREAK</span>
+             <span className="text-caption font-black text-orange-500 uppercase tracking-widest">{currentStreak}D STREAK</span>
            </div>
          </div>
        </CardHeader>
@@ -111,7 +111,7 @@ export function DailyLoginBonus({
                    )}
                 >
                   {/* Day number */}
-                  <span className="text-[10px] font-medium">Dia {reward.day}</span>
+                  <span className="text-caption font-medium">Dia {reward.day}</span>
                   
                   {/* Icon */}
                   <div className="relative">
@@ -142,7 +142,7 @@ export function DailyLoginBonus({
 
                   {/* Reward preview */}
                   {!isClaimed && !isLocked && (
-                    <span className="text-[8px] font-bold text-primary">
+                    <span className="text-caption font-bold text-primary">
                       +{reward.xp}
                     </span>
                   )}
@@ -155,7 +155,7 @@ export function DailyLoginBonus({
                     animate={{ y: [0, -3, 0] }}
                     transition={{ duration: 1, repeat: Infinity }}
                   >
-                    <div className="px-1.5 py-0.5 rounded-full bg-primary text-[8px] font-bold text-primary-foreground">
+                    <div className="px-1.5 py-0.5 rounded-full bg-primary text-caption font-bold text-primary-foreground">
                       HOJE
                     </div>
                   </motion.div>

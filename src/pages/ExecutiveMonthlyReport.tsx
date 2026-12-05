@@ -338,7 +338,7 @@ export default function ExecutiveMonthlyReport() {
             {selected && linkedPostmortems > 0 && (
               <Link
                 to="/admin/postmortems?source=anomaly"
-                className="inline-flex items-center gap-1 text-[11px] font-normal px-2 py-0.5 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
+                className="inline-flex items-center gap-1 text-caption font-normal px-2 py-0.5 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
                 title="Ver postmortems criados a partir deste mês"
               >
                 <FileText className="w-3 h-3" aria-hidden />
@@ -426,7 +426,7 @@ export default function ExecutiveMonthlyReport() {
                   >
                     <Settings2 className="w-3.5 h-3.5" aria-hidden />
                     Limiares de anomalia
-                    <Badge variant="secondary" className="ml-1 font-mono text-[10px]">
+                    <Badge variant="secondary" className="ml-1 font-mono text-caption">
                       {relPct}% · {ppAbs}pp
                     </Badge>
                   </Button>
@@ -482,7 +482,7 @@ export default function ExecutiveMonthlyReport() {
                     </div>
                   </div>
                   <div className="flex items-center justify-between pt-1 border-t">
-                    <span className="text-[11px] text-muted-foreground">
+                    <span className="text-caption text-muted-foreground">
                       Padrão: {DEFAULT_REL_PCT}% · {DEFAULT_PP}pp
                     </span>
                     <Button
@@ -590,7 +590,7 @@ export default function ExecutiveMonthlyReport() {
                     maxLength={4000}
                     className="text-sm"
                   />
-                  <div className="text-[11px] text-muted-foreground mt-1 text-right">
+                  <div className="text-caption text-muted-foreground mt-1 text-right">
                     {commentaryDraft.length}/4000
                   </div>
                 </>
@@ -598,7 +598,7 @@ export default function ExecutiveMonthlyReport() {
                 <>
                   <p className="text-sm whitespace-pre-wrap leading-relaxed">{selected.commentary}</p>
                   {selected.commentary_updated_at && (
-                    <div className="text-[11px] text-muted-foreground mt-2">
+                    <div className="text-caption text-muted-foreground mt-2">
                       Atualizado em {new Date(selected.commentary_updated_at).toLocaleString("pt-BR")}
                     </div>
                   )}
@@ -641,7 +641,7 @@ export default function ExecutiveMonthlyReport() {
                           <td className="py-2 pr-3 font-mono text-xs">{row.alert_type}</td>
                           <td className="py-2 pr-3 text-right">{row.total}</td>
                           <td className="py-2 pr-3 text-right">
-                            <Badge variant="outline" className="text-[10px]">
+                            <Badge variant="outline" className="text-caption">
                               {row.total > 0 ? Math.round((row.resolved / row.total) * 100) : 0}%
                             </Badge>
                           </td>
@@ -714,12 +714,12 @@ function Kpi({ label, value, hint, tone = "neutral", delta, spark, sparkLowerIsB
     : "hsl(var(--muted-foreground))";
   return (
     <div className={`rounded-lg border p-3 ${toneClass}`}>
-      <div className="text-[10px] uppercase tracking-wide text-muted-foreground">{label}</div>
+      <div className="text-caption uppercase tracking-wide text-muted-foreground">{label}</div>
       <div className="flex items-baseline gap-2 mt-1">
         <div className="text-2xl font-semibold">{value}</div>
         {delta && (
           <span
-            className={`inline-flex items-center gap-0.5 text-[11px] font-medium ${deltaColor}`}
+            className={`inline-flex items-center gap-0.5 text-caption font-medium ${deltaColor}`}
             title="Variação vs. mês anterior"
             aria-label={`Variação vs mês anterior: ${delta.direction === "flat" ? "estável" : delta.direction === "up" ? "aumento" : "queda"}`}
           >
@@ -728,7 +728,7 @@ function Kpi({ label, value, hint, tone = "neutral", delta, spark, sparkLowerIsB
           </span>
         )}
       </div>
-      {hint && <div className="text-[11px] text-muted-foreground mt-0.5">{hint}</div>}
+      {hint && <div className="text-caption text-muted-foreground mt-0.5">{hint}</div>}
       {spark && spark.length >= 2 && (
         <div className="h-8 mt-2 -mx-1" aria-hidden>
           <ResponsiveContainer width="100%" height="100%">

@@ -475,13 +475,13 @@ export function RolePermissionsManager() {
                                 <div className="flex gap-2 mt-1">
                                   <Badge
                                     variant="outline"
-                                    className={`text-[10px] py-0 ${
+                                    className={`text-caption py-0 ${
                                       categoryColors[perm.category] || ""
                                     }`}
                                   >
                                     {perm.category}
                                   </Badge>
-                                  <span className="text-[10px] text-muted-foreground font-mono">
+                                  <span className="text-caption text-muted-foreground font-mono">
                                     {perm.key}
                                   </span>
                                 </div>

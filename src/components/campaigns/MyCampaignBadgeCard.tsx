@@ -81,7 +81,7 @@ export function MyCampaignBadgeCard() {
             {isChampion ? "🥇 Campeão de Campanhas" : hasBadge ? "Meta batida" : "Metas de campanha"}
           </h3>
           {isChampion && (
-            <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gradient-to-r from-yellow-400 to-amber-500 text-yellow-950">
+            <span className="text-caption font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gradient-to-r from-yellow-400 to-amber-500 text-yellow-950">
               {data.championships}× 1º lugar
             </span>
           )}

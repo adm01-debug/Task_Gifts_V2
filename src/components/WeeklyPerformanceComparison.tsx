@@ -391,7 +391,7 @@ export function WeeklyPerformanceComparison() {
                         }`}
                       />
                     </div>
-                    <p className="text-[10px] text-muted-foreground/70 mt-1">
+                    <p className="text-caption text-muted-foreground/70 mt-1">
                       anterior: {metric.format(metric.previous)}
                     </p>
                   </motion.div>

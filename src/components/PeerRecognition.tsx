@@ -89,8 +89,8 @@ const GiveKudosForm = forwardRef<HTMLDivElement, GiveKudosFormProps>(({ onSucces
             )}
           >
             <span className="text-xl">{badge.icon}</span>
-            <span className="text-[9px] leading-tight text-muted-foreground line-clamp-2">{badge.name}</span>
-            <span className="text-[9px] font-semibold text-primary">+{badge.xp_value} XP</span>
+            <span className="text-caption leading-tight text-muted-foreground line-clamp-2">{badge.name}</span>
+            <span className="text-caption font-semibold text-primary">+{badge.xp_value} XP</span>
           </button>
         ))}
       </div>
@@ -148,7 +148,7 @@ const PeerRecognitionComponent = () => {
           <CardTitle className="text-sm">Kudos</CardTitle>
         </div>
         <ResponsiveDialog open={dialogOpen} onOpenChange={setDialogOpen}>
-          <ResponsiveDialogTrigger asChild><Button size="icon-xs" variant="ghost" className="h-7 w-auto px-2 text-[10px]">Dar kudos</Button></ResponsiveDialogTrigger>
+          <ResponsiveDialogTrigger asChild><Button size="icon-xs" variant="ghost" className="h-7 w-auto px-2 text-caption">Dar kudos</Button></ResponsiveDialogTrigger>
           <ResponsiveDialogContent>
             <ResponsiveDialogHeader>
               <ResponsiveDialogTitle>Dar kudos</ResponsiveDialogTitle>
@@ -161,7 +161,7 @@ const PeerRecognitionComponent = () => {
         {recentKudos.length === 0 ? <EmptyState icon={Users} title="Sem kudos" compact /> : (
           <div className="divide-y divide-border">
             {recentKudos.map((k) => (
-              <div key={k.id} className="p-3 text-[11px]">
+              <div key={k.id} className="p-3 text-caption">
                 <p><strong>{getProfileName(k.from_user_id)}</strong> → {getProfileName(k.to_user_id)}</p>
                 <p className="text-muted-foreground mt-0.5 line-clamp-2">{k.message}</p>
               </div>

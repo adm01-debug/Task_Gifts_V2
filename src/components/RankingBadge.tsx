@@ -99,7 +99,7 @@ const sizeClasses = {
   sm: {
     container: "w-6 h-6",
     icon: "w-3 h-3",
-    label: "text-[10px]",
+    label: "text-caption",
   },
   md: {
     container: "w-10 h-10",
@@ -223,7 +223,7 @@ export function RankingBadge({
             animate={{ scale: 1 }}
             transition={{ delay: 0.2, type: "spring" }}
             className={cn(
-              "absolute -bottom-1 -right-1 flex items-center justify-center rounded-full bg-gradient-to-br text-[8px] font-bold text-white shadow-md",
+              "absolute -bottom-1 -right-1 flex items-center justify-center rounded-full bg-gradient-to-br text-caption font-bold text-white shadow-md",
               config.gradient,
               size === "sm" ? "w-3 h-3" : size === "md" ? "w-4 h-4" : "w-5 h-5"
             )}

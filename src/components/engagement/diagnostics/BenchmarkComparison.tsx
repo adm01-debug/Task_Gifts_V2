@@ -164,7 +164,7 @@ export function BenchmarkComparison({
                   <div className="flex items-center gap-2">
                     <span
                       className={cn(
-                        "rounded-full border px-2 py-0.5 text-[11px] font-medium",
+                        "rounded-full border px-2 py-0.5 text-caption font-medium",
                         BENCHMARK_POSITION_CLASS[item.position],
                       )}
                     >
@@ -185,7 +185,7 @@ export function BenchmarkComparison({
                     />
                   )}
                 </div>
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-caption text-muted-foreground">
                   Interno {item.score !== null ? item.score.toFixed(1) : "—"} · mercado{" "}
                   {item.average !== null ? item.average.toFixed(1) : "—"} · top 25%{" "}
                   {item.topQuartile !== null ? item.topQuartile.toFixed(1) : "—"} · top 10%{" "}

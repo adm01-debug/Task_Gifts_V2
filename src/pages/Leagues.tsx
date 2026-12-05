@@ -94,7 +94,7 @@ import { metaDoCiclo, percentoDoCiclo } from "@/lib/ligaBarra";
                               <benefit.icon className={`w-8 h-8 text-${benefit.color}`} />
                             </div>
                             <h4 className="font-black uppercase text-xs tracking-[0.25em] text-foreground group-hover:text-primary transition-colors">{benefit.title}</h4>
-                            <p className="text-[11px] text-muted-foreground leading-relaxed font-medium uppercase tracking-wider">{benefit.desc}</p>
+                            <p className="text-caption text-muted-foreground leading-relaxed font-medium uppercase tracking-wider">{benefit.desc}</p>
                           </motion.div>
                         ))}
                       </div>
@@ -110,7 +110,7 @@ import { metaDoCiclo, percentoDoCiclo } from "@/lib/ligaBarra";
                             <History className="h-4 w-4" />
                             Field reports
                           </CardTitle>
-                          <Badge variant="outline" className="border-primary/20 text-[8px] font-black uppercase tracking-widest text-primary/60">Archive v2.0</Badge>
+                          <Badge variant="outline" className="border-primary/20 text-caption font-black uppercase tracking-widest text-primary/60">Archive v2.0</Badge>
                         </div>
                       </CardHeader>
                       <CardContent className="p-8">
@@ -130,15 +130,15 @@ import { metaDoCiclo, percentoDoCiclo } from "@/lib/ligaBarra";
                                </div>
                                 <div className="flex flex-col gap-3">
                                  <div className="flex items-center justify-between">
-                                    <span className={`text-[11px] font-black uppercase tracking-[0.15em] italic ${entry.change_type === 'promotion' ? 'text-emerald-500' : 'text-red-500'}`}>
+                                    <span className={`text-caption font-black uppercase tracking-[0.15em] italic ${entry.change_type === 'promotion' ? 'text-emerald-500' : 'text-red-500'}`}>
                                       {entry.change_type === "promotion" ? "PROMOTION" : entry.change_type === "demotion" ? "REASSIGNED" : "MAINTAINED"}
                                    </span>
-                                    <span className="text-[9px] font-black text-muted-foreground uppercase tracking-widest">Ciclo anterior</span>
+                                    <span className="text-caption font-black text-muted-foreground uppercase tracking-widest">Ciclo anterior</span>
                                  </div>
                                   <div className="flex flex-col gap-3">
                                     <div className="flex items-center justify-between">
-                                      <Badge variant="secondary" className="text-[10px] font-black bg-primary/20 text-primary border-primary/30 py-1 px-3 italic">{entry.weekly_xp} INTEL</Badge>
-                                      <span className="text-[9px] text-muted-foreground font-black uppercase tracking-tighter">Elite performance</span>
+                                      <Badge variant="secondary" className="text-caption font-black bg-primary/20 text-primary border-primary/30 py-1 px-3 italic">{entry.weekly_xp} INTEL</Badge>
+                                      <span className="text-caption text-muted-foreground font-black uppercase tracking-tighter">Elite performance</span>
                                    </div>
                                     <div className="relative h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
                                       <motion.div 
@@ -164,23 +164,23 @@ import { metaDoCiclo, percentoDoCiclo } from "@/lib/ligaBarra";
                          </div>
                           <div className="space-y-1">
                             <h4 className="font-black uppercase text-sm tracking-[0.2em] text-foreground">Premium status</h4>
-                            <p className="text-[10px] text-primary/70 font-black uppercase tracking-widest">Active protocols</p>
+                            <p className="text-caption text-primary/70 font-black uppercase tracking-widest">Active protocols</p>
                          </div>
                        </div>
                         <div className="space-y-3">
                           <div className="flex items-center justify-between p-4 rounded-2xl bg-black/20 border border-white/10 backdrop-blur-md">
-                            <span className="text-[11px] font-black uppercase tracking-widest">Daily XP yield</span>
+                            <span className="text-caption font-black uppercase tracking-widest">Daily XP yield</span>
                            <Badge className="bg-green-500 font-black">+10%</Badge>
                          </div>
                           <div className="flex items-center justify-between p-4 rounded-2xl bg-black/20 border border-white/10 backdrop-blur-md">
-                            <span className="text-[11px] font-black uppercase tracking-widest">Tournament fee</span>
+                            <span className="text-caption font-black uppercase tracking-widest">Tournament fee</span>
                            <Badge className="bg-primary font-black">GRÁTIS</Badge>
                          </div>
                        </div>
                         <motion.button 
                           whileHover={{ scale: 1.02, boxShadow: "0 0 28px rgba(var(--primary-rgb), 0.7)" }}
                           whileTap={{ scale: 0.98 }}
-                          className="w-full py-4 rounded-2xl bg-primary text-primary-foreground font-black uppercase text-[10px] tracking-[0.3em] shadow-glow flex items-center justify-center gap-2 transition-all"
+                          className="w-full py-4 rounded-2xl bg-primary text-primary-foreground font-black uppercase text-caption tracking-[0.3em] shadow-glow flex items-center justify-center gap-2 transition-all"
                         >
                           Analyze All Divisions <ChevronRight className="w-4 h-4" />
                         </motion.button>

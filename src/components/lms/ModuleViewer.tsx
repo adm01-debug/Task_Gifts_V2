@@ -468,7 +468,7 @@ function FlashcardsContent({
         >
           <div className="absolute top-6 left-6 flex items-center gap-2 opacity-50">
              <Layers className="h-4 w-4 text-primary" />
-             <span className="text-[10px] font-black uppercase tracking-tighter">Flashcard</span>
+             <span className="text-caption font-black uppercase tracking-tighter">Flashcard</span>
           </div>
           <div className="space-y-6 translate-z-20">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-black uppercase tracking-widest border border-primary/20">
@@ -476,7 +476,7 @@ function FlashcardsContent({
             </div>
             <h4 className="text-3xl font-black leading-tight text-foreground tracking-tight">{cards[currentCard].front}</h4>
             <div className="flex flex-col items-center gap-2 mt-8 animate-bounce">
-              <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Toque para girar</span>
+              <span className="text-caption text-muted-foreground font-bold uppercase tracking-widest">Toque para girar</span>
               <ChevronRight className="h-4 w-4 rotate-90 text-primary" />
             </div>
           </div>
@@ -826,7 +826,7 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
              </div>
              <div>
                <div className="flex items-center gap-2 mb-1">
-                 <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary bg-primary/10 px-2 py-0.5 rounded-sm">
+                 <span className="text-caption font-black uppercase tracking-[0.2em] text-primary bg-primary/10 px-2 py-0.5 rounded-sm">
                    Módulo em curso
                  </span>
                </div>

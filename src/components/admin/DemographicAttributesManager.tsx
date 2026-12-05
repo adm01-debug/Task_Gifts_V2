@@ -452,7 +452,7 @@ export function DemographicAttributesManager({ podeEditar }: { podeEditar: boole
                     ))}
                   </SelectContent>
                 </Select>
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-caption text-muted-foreground">
                   {ATTRIBUTE_TYPES.find((t) => t.value === form.attribute_type)?.hint}
                 </p>
               </div>
@@ -466,7 +466,7 @@ export function DemographicAttributesManager({ podeEditar }: { podeEditar: boole
                     setForm((f) => ({ ...f, order_index: Number(e.target.value) || 0 }))
                   }
                 />
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-caption text-muted-foreground">
                   Menor número aparece antes. Empate desempata pelo nome.
                 </p>
               </div>
@@ -532,7 +532,7 @@ export function DemographicAttributesManager({ podeEditar }: { podeEditar: boole
                     <Label htmlFor={`attr-${String(campo)}`} className="text-sm font-medium">
                       {titulo}
                     </Label>
-                    <p className="text-[11px] text-muted-foreground">{ajuda}</p>
+                    <p className="text-caption text-muted-foreground">{ajuda}</p>
                   </div>
                   <Switch
                     id={`attr-${String(campo)}`}

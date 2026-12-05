@@ -197,7 +197,7 @@ const StatCard = ({ icon: Icon, label, value, change, changeType = "neutral", co
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: delay + 0.3 }}
                   className={cn(
-                    "flex items-center gap-0.5 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg border border-border/50 backdrop-blur-md",
+                    "flex items-center gap-0.5 text-caption font-black uppercase tracking-wider px-2.5 py-1 rounded-lg border border-border/50 backdrop-blur-md",
                     changeType === "positive" && "bg-success/10 text-success border-success/20",
                     changeType === "negative" && "bg-destructive/10 text-destructive border-destructive/20",
                     changeType === "neutral" && "bg-muted/50 text-muted-foreground"
