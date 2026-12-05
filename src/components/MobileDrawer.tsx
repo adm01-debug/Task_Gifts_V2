@@ -1,10 +1,13 @@
 import { motion } from "framer-motion";
  import { Flame, Zap, Trophy, Target, Users, BarChart3, Gift, Settings, Home, Medal, ClipboardList, PlusCircle, Shield, Activity, BookOpen, Clock, LineChart, ShoppingBag, MessageSquare, TrendingUp, Swords, Heart, Gamepad2, HelpCircle, Bot, Search, LogOut, Gauge, Accessibility } from "lucide-react";
 import { useState, useCallback, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { levelProgress } from "@/lib/levels";
 import { prefetchRoute } from "@/lib/routeChunks";
+import { LinkDeMenu } from "@/components/sidebar/LinkDeMenu";
+import { cliqueDeNovaAba } from "@/components/sidebar/sidebarNavigation";
+import { prepararCliqueEmItemDeMenu } from "@/components/sidebar/sidebarNavigation";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { AICoachDialog } from "@/components/AICoachDialog";
 import { GlobalSearch } from "@/components/GlobalSearch";
@@ -69,6 +72,7 @@ interface MobileDrawerProps {
 export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
   const [activeItem, setActiveItem] = useState("Dashboard");
   const navigate = useNavigate();
+  const location = useLocation();
    const { data: profile } = useCurrentProfile();
    const { signOut } = useAuth();
 
@@ -89,22 +93,20 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
     };
   }, [level, xp]);
 
-  // Memoize handlers
-  const handleItemClick = useCallback((item: NavItem) => {
+  // Item de menu e link (etapa 146): o <a href> abre em nova aba com Ctrl/Cmd
+  // sozinho; o clique comum decide o historico e fecha a gaveta.
+  const aoEscolherItem = useCallback((item: NavItem) => (evento: React.MouseEvent<HTMLAnchorElement>) => {
+    if (cliqueDeNovaAba(evento)) return;
     setActiveItem(item.label);
-    if (item.path) {
-      navigate(item.path);
-    }
+    if (item.path) prepararCliqueEmItemDeMenu(item.path, location.pathname, navigate);
     onClose();
-  }, [navigate, onClose]);
+  }, [navigate, onClose, location.pathname]);
 
-   const handleSettingsClick = useCallback(() => {
-     navigate("/profile");
-     onClose();
-   }, [navigate, onClose]);
-
-   const handleAccessibilityClick = useCallback(() => {
-     navigate("/profile#acessibilidade");
+   // Destino fora do menu (perfil, ancora da acessibilidade): push normal e
+   // fecha a gaveta; gesto de nova aba segue com o navegador.
+   const aoFecharEContinuar = useCallback((destino: string) => (evento: React.MouseEvent<HTMLAnchorElement>) => {
+     if (cliqueDeNovaAba(evento)) return;
+     navigate(destino);
      onClose();
    }, [navigate, onClose]);
  
@@ -186,16 +188,17 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
 
         {/* Navigation */}
         <nav className="p-4 space-y-2" aria-label="Navegação mobile">
-          {navItems.map((item, index) => (
-            <motion.button
+          {navItems.filter((item) => item.path).map((item, index) => (
+            <LinkDeMenu
               key={item.label}
+              to={item.path!}
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: index * 0.05 }}
-              onClick={() => handleItemClick(item)}
-              onPointerEnter={() => item.path && prefetchRoute(item.path)}
-              onFocus={() => item.path && prefetchRoute(item.path)}
-              onTouchStart={() => item.path && prefetchRoute(item.path)}
+              onClick={aoEscolherItem(item)}
+              onPointerEnter={() => prefetchRoute(item.path!)}
+              onFocus={() => prefetchRoute(item.path!)}
+              onTouchStart={() => prefetchRoute(item.path!)}
               aria-label={item.label}
               aria-current={activeItem === item.label ? "page" : undefined}
               className={cn(
@@ -224,7 +227,7 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
                   className="ml-auto w-2 h-2 rounded-full bg-primary"
                 />
               )}
-            </motion.button>
+            </LinkDeMenu>
           ))}
         </nav>
 
@@ -292,22 +295,24 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
             <ThemeToggle />
           </div>
            <div className="grid grid-cols-2 gap-2">
-             <motion.button
+             <LinkDeMenu
+               to="/profile"
                whileTap={{ scale: 0.98 }}
-               onClick={handleSettingsClick}
+               onClick={aoFecharEContinuar("/profile")}
                className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-muted transition-colors border border-transparent hover:border-border"
              >
                <Settings className="w-5 h-5 text-muted-foreground" />
                <span className="font-medium">Ajustes</span>
-             </motion.button>
-             <motion.button
+             </LinkDeMenu>
+             <LinkDeMenu
+               to="/profile#acessibilidade"
                whileTap={{ scale: 0.98 }}
-               onClick={handleAccessibilityClick}
+               onClick={aoFecharEContinuar("/profile#acessibilidade")}
                className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-muted transition-colors border border-transparent hover:border-border"
              >
                <Accessibility className="w-5 h-5 text-muted-foreground" />
                <span className="font-medium">Acessibilidade</span>
-             </motion.button>
+             </LinkDeMenu>
              <motion.button
                whileTap={{ scale: 0.98 }}
                onClick={handleSignOut}

@@ -3,7 +3,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { navegarComoAba } from "./sidebarNavigation";
+import { LinkDeMenu } from "./LinkDeMenu";
+import { cliqueDeNovaAba } from "./sidebarNavigation";
+import { prepararCliqueEmItemDeMenu } from "./sidebarNavigation";
 import { prefetchRoute } from "@/lib/routeChunks";
 import {
   ariaCurrentDoItem,
@@ -11,6 +13,11 @@ import {
   itemCobreCaminho,
 } from "@/lib/navegacaoAtiva";
 
+/**
+ * Item de menu e link de verdade (etapa 146): leitor anuncia "link", Ctrl/Cmd e
+ * clique do meio abrem em nova aba e a barra de status mostra o destino. O
+ * motion nao altera o elemento por baixo (continua <a>), so aplica animacao.
+ */
 interface NavItem {
   icon: React.ElementType;
   label: string;
@@ -58,9 +65,12 @@ export const SidebarNavGroup = memo(function SidebarNavGroup({
   // Intencao (etapa 62): baixa o chunk da rota antes do clique.
   const intencao = (path: string) => () => prefetchRoute(path);
 
-  const handleItemClick = (item: NavItem) => {
-    // Mesma regra da barra inferior: trocar de area nao empilha historico.
-    navegarComoAba(navigate, item.path, currentPath);
+  // Clique simples: a troca de area vira replace (mesma regra da barra
+  // inferior). O <a href> continua abrindo em nova aba por Ctrl/Cmd/botao do
+  // meio sozinho; o onClick do item ignora esses gestos.
+  const aoEscolherItem = (item: NavItem) => (evento: React.MouseEvent<HTMLAnchorElement>) => {
+    if (cliqueDeNovaAba(evento)) return;
+    prepararCliqueEmItemDeMenu(item.path, currentPath, navigate);
   };
 
   // Collapsed mode: show only icons in a vertical list
@@ -72,8 +82,9 @@ export const SidebarNavGroup = memo(function SidebarNavGroup({
           const isActive = ariaCurrent !== null;
           return (
             <div key={item.label} className="relative group/sidebar-item">
-              <motion.button
-                onClick={() => handleItemClick(item)}
+              <LinkDeMenu
+                to={item.path}
+                onClick={aoEscolherItem(item)}
                 onPointerEnter={intencao(item.path)}
                 onFocus={intencao(item.path)}
                 onTouchStart={intencao(item.path)}
@@ -97,8 +108,8 @@ export const SidebarNavGroup = memo(function SidebarNavGroup({
                     </span>
                   )}
                 </div>
-              </motion.button>
-              
+              </LinkDeMenu>
+
               {/* Tooltip label for collapsed mode */}
               {/* focus-within: quem anda de Tab na sidebar recolhida tambem ve o rotulo. */}
               <div role="tooltip" className="absolute left-full ml-4 px-3 py-2 bg-popover text-popover-foreground text-xs font-bold rounded-lg shadow-xl opacity-0 invisible group-hover/sidebar-item:opacity-100 group-hover/sidebar-item:visible group-focus-within/sidebar-item:opacity-100 group-focus-within/sidebar-item:visible transition-all duration-300 translate-x-[-10px] group-hover/sidebar-item:translate-x-0 group-focus-within/sidebar-item:translate-x-0 z-[60] whitespace-nowrap pointer-events-none border border-border/50 backdrop-blur-md">
@@ -156,15 +167,15 @@ export const SidebarNavGroup = memo(function SidebarNavGroup({
                 const ariaCurrent = ariaCurrentDoItem(currentPath, item.path, ativoDoGrupo);
                 const isActive = ariaCurrent !== null;
                 return (
-                  <motion.button
+                  <LinkDeMenu
                     key={item.label}
-                    onClick={() => handleItemClick(item)}
-                onPointerEnter={intencao(item.path)}
-                onFocus={intencao(item.path)}
-                onTouchStart={intencao(item.path)}
+                    to={item.path}
+                    onClick={aoEscolherItem(item)}
+                    onPointerEnter={intencao(item.path)}
+                    onFocus={intencao(item.path)}
+                    onTouchStart={intencao(item.path)}
                     whileHover={{ x: 4 }}
                     whileTap={{ scale: 0.98 }}
-                    aria-label={item.label}
                     aria-current={ariaCurrent ?? undefined}
                     className={cn(
                       "w-full flex items-center gap-3 px-3 py-2 rounded-lg transition-all duration-200",
@@ -189,7 +200,7 @@ export const SidebarNavGroup = memo(function SidebarNavGroup({
                         className="ml-auto w-1.5 h-1.5 rounded-full bg-primary"
                       />
                     )}
-                  </motion.button>
+                  </LinkDeMenu>
                 );
               })}
             </div>
