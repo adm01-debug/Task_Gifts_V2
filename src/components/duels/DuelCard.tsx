@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { DuelWithProfiles } from "@/services/duelsService";
 import { formatDistanceToNow, differenceInSeconds } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { useRealceDeNotificacao } from "@/hooks/useDestaqueDeNotificacao";
 
 interface DuelCardProps {
   duel: DuelWithProfiles;
@@ -59,10 +60,12 @@ export const DuelCard = forwardRef<HTMLDivElement, DuelCardProps>(({ duel, userI
   };
 
   const isWinner = duel.status === 'completed' && duel.winner_id === userId;
+  const { realcado, atributos } = useRealceDeNotificacao('duel', duel.id);
 
   return (
     <motion.div ref={ref} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-      className={`relative p-5 rounded-2xl border bg-card overflow-hidden ${isWinner ? 'border-gold/50 shadow-[0_0_30px_hsl(var(--gold)/0.2)]' : 'border-border'}`}>
+      data-destaque={atributos["data-destaque"]}
+      className={`relative p-5 rounded-2xl border bg-card overflow-hidden transition-shadow ${isWinner ? 'border-gold/50 shadow-[0_0_30px_hsl(var(--gold)/0.2)]' : 'border-border'} ${realcado ? 'ring-2 ring-primary ring-offset-2 ring-offset-background' : ''}`}>
       {isWinner && <div className="absolute inset-0 bg-gradient-to-br from-gold/10 via-transparent to-transparent pointer-events-none" />}
       <div className="relative z-10">
         <div className="flex items-center justify-between mb-4">

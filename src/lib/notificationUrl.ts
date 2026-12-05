@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Destino de navegacao de uma notificacao.
  *
  * A fonte da rota e' `data.url` (ou `data.deep_link`, o nome antigo que a
@@ -29,6 +29,10 @@ export const ROTA_POR_TIPO: Record<string, string> = {
   development_tip: "/profile",
   competency_celebration: "/profile",
   achievement: "/conquistas",
+  // Kudos sao publicados no feed social; a notificacao de reconhecimento antes
+  // caia em `null` e o clique nao fazia nada.
+  kudos: "/feed",
+  duel: "/duelos",
   level_up: "/estatisticas",
   xp: "/estatisticas",
   quest: "/estatisticas",
@@ -56,7 +60,7 @@ function texto(valor: unknown): string | null {
  *
  * Caminho interno passa pelas regras de `caminhoInternoSeguro`. URL absoluta
  * so' passa quando aponta para o proprio app (producao ou preview), e volta
- * como caminho — assim o clique navega dentro da SPA em vez de recarregar.
+ * como caminho â€” assim o clique navega dentro da SPA em vez de recarregar.
  */
 function destinoConfiavel(valor: unknown): string | null {
   const cru = texto(valor);
@@ -96,5 +100,29 @@ export function resolveNotificationUrl(
     if (reportId) return `/admin/executive-report?report=${encodeURIComponent(reportId)}`;
   }
 
-  return destinoConfiavel(data?.deep_link) ?? ROTA_POR_TIPO[type] ?? null;
+  const destino = destinoConfiavel(data?.deep_link) ?? ROTA_POR_TIPO[type] ?? null;
+  return destino ? comDestaque(destino, type, data) : null;
+}
+
+/**
+ * Etapa 174: `?highlight=<tipo>:<id>` leva a pagina direto ao item.
+ *
+ * Sem o parametro, o aviso de "desbloqueou o emblema X" abria a grade inteira
+ * de emblemas sem pista de qual motivou o aviso. Tipos que pagam (XP, nivel,
+ * rank) ou nao identificam uma linha ficam so' na pagina.
+ */
+const CHAVE_DO_ID_POR_TIPO: Record<string, string[]> = {
+  achievement: ["achievement_id", "achievementId"],
+  quest: ["quest_id", "questId"],
+  duel: ["duel_id", "duelId"],
+  kudos: ["kudos_id", "kudosId"],
+};
+
+export function comDestaque(destino: string, type: string, data?: Record<string, unknown> | null): string {
+  const chaves = CHAVE_DO_ID_POR_TIPO[type];
+  if (!chaves) return destino;
+  const id = chaves.map((chave) => texto(data?.[chave])).find(Boolean);
+  if (!id) return destino;
+  const separador = destino.includes("?") ? "&" : "?";
+  return `${destino}${separador}highlight=${encodeURIComponent(type)}:${encodeURIComponent(id)}`;
 }

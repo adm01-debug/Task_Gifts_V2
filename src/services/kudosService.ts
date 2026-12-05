@@ -237,6 +237,7 @@ export const kudosService = {
           ? `Você recebeu: ${badgeName} +${xpCreditado} XP`
           : `Você recebeu: ${badgeName}`,
         data: { 
+          kudos_id: data.id,
           fromUserId: kudos.from_user_id,
           badgeId: kudos.badge_id,
           message: kudos.message,
