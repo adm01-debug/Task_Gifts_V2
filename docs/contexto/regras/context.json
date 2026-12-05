@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a8ae09bc3d764fdaa7987b0b46f8f54f874acd6e",
+  "sha": "4157b0ad8a650cd6284d76732e96850b3b11b94e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 21:39 UTC",
-  "files_total": 1894,
-  "code_files": 1776,
-  "code_lines": 310710
+  "generated_at": "2026-12-05 21:41 UTC",
+  "files_total": 1895,
+  "code_files": 1777,
+  "code_lines": 310877
  },
  "version": "1.3.2",
- "facts_hash": "3bfa9c1b1daae50d",
+ "facts_hash": "7ae7fc57e36b2263",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 722,
+   ".tsx": 723,
    ".ts": 677,
    ".sql": 341,
    ".mjs": 27,
@@ -56395,7 +56395,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 26295,
+   "lines": 26368,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56959,8 +56959,8 @@
   },
   {
    "module": "src/test",
-   "files": 310,
-   "lines": 38496,
+   "files": 311,
+   "lines": 38590,
    "tables": [
     "kudos",
     "profiles"
@@ -84688,6 +84688,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/pages/Shop.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
     "file": "src/pages/SocialFeed.tsx",
     "field": "type",
     "value": "spring",
@@ -98218,6 +98224,22 @@
    {
     "file": "src/test/regraDeNomeELimiteDeLogin.test.ts",
     "name": "sem estado do banco não inventa contagem"
+   },
+   {
+    "file": "src/test/resgateComprovante.test.tsx",
+    "name": "comprovante do resgate"
+   },
+   {
+    "file": "src/test/resgateComprovante.test.tsx",
+    "name": "mostra resgate enviado com protocolo e saldo novo"
+   },
+   {
+    "file": "src/test/resgateComprovante.test.tsx",
+    "name": "continuar na loja fecha o comprovante"
+   },
+   {
+    "file": "src/test/resgateComprovante.test.tsx",
+    "name": "ver meus resgates leva para a aba de historico"
    },
    {
     "file": "src/test/resgateDizSaldoEProximoPasso.test.tsx",
@@ -116779,6 +116801,7 @@
       "compara:src/pages/CardAlbumPage.tsx",
       "compara:src/pages/Mentoria.tsx",
       "compara:src/pages/ScratchCardPage.tsx",
+      "compara:src/pages/Shop.tsx",
       "compara:src/services/positionsService.ts",
       "compara:supabase/functions/ai-course-builder/index.ts",
       "compara:supabase/functions/push-outbox-dispatcher/index.ts",
@@ -155274,7 +155297,7 @@
   },
   "src/pages/Shop.tsx": {
    "path": "src/pages/Shop.tsx",
-   "lines": 486,
+   "lines": 559,
    "exports": [
     "function Shop"
    ],
@@ -155305,6 +155328,11 @@
      "field": "type",
      "value": "epic",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
     }
    ],
    "rule_comments": [
@@ -168518,6 +168546,17 @@
     "sem estado do banco não inventa contagem"
    ]
   },
+  "src/test/resgateComprovante.test.tsx": {
+   "path": "src/test/resgateComprovante.test.tsx",
+   "lines": 94,
+   "is_test": true,
+   "tests": [
+    "comprovante do resgate",
+    "mostra resgate enviado com protocolo e saldo novo",
+    "continuar na loja fecha o comprovante",
+    "ver meus resgates leva para a aba de historico"
+   ]
+  },
   "src/test/resgateDizSaldoEProximoPasso.test.tsx": {
    "path": "src/test/resgateDizSaldoEProximoPasso.test.tsx",
    "lines": 54,
@@ -175643,10 +175682,21 @@
   }
  },
  "git": {
-  "sha": "a8ae09bc3d764fdaa7987b0b46f8f54f874acd6e",
+  "sha": "4157b0ad8a650cd6284d76732e96850b3b11b94e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "4157b0a",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(loja): resgate idempotente com chave de operacao (etapa 9) (#330)",
+    "files": [
+     "src/pages/Shop.tsx",
+     "src/test/lojaResgateIdempotente.test.tsx",
+     "src/test/resgateComprovante.test.tsx"
+    ]
+   },
    {
     "sha": "a8ae09b",
     "date": "2026-12-05",
@@ -176043,16 +176093,6 @@
      "src/components/onboarding/TourSpotlight.tsx",
      "src/test/tourSpotlightAcessivel.test.tsx"
     ]
-   },
-   {
-    "sha": "1756e11",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix: Ctrl+K abre so o painel de comandos e a busca volta ao cabecalho no celular (#432)",
-    "files": [
-     "src/components/GlobalSearch.tsx",
-     "src/test/atalhoCtrlKUnico.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -176069,12 +176109,20 @@
     4
    ],
    [
+    "src/pages/Shop.tsx",
+    3
+   ],
+   [
     "src/components/mobile/MobileBottomNav.tsx",
     3
    ],
    [
     "src/components/dashboard/DashboardHeader.tsx",
     3
+   ],
+   [
+    "src/test/lojaResgateIdempotente.test.tsx",
+    2
    ],
    [
     "src/pages/ExecutiveDashboard.tsx",
@@ -176105,10 +176153,6 @@
     2
    ],
    [
-    "src/pages/Shop.tsx",
-    2
-   ],
-   [
     "src/components/trails/TrailModuleEditor.tsx",
     2
    ],
@@ -176130,10 +176174,6 @@
    ],
    [
     "src/test/sidebarDisclosure.test.tsx",
-    2
-   ],
-   [
-    "src/App.tsx",
     2
    ]
   ]

@@ -9198,7 +9198,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 486,
+   "linhas": 559,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",
