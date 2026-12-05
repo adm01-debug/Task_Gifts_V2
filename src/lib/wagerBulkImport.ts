@@ -28,6 +28,8 @@ export interface WagerImportRow {
   errors: string[];
   /** Já existe pergunta agendada para a mesma data no banco. */
   conflict: boolean;
+  /** Motivo devolvido pelo servidor quando o envio desta linha falhou (etapa 154). */
+  retryReason?: string;
 }
 
 export interface WagerImportReport {
