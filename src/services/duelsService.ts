@@ -20,6 +20,17 @@ export interface DirectDuel {
   updated_at: string;
 }
 
+/** Janela em que o desfazer ainda é aceito (etapa 124). */
+export const JANELA_DESFAZER_DUELO_MS = 15000;
+
+export type FaseDoDuelo = "recusar" | "desfazer-recusa" | "cancelar" | "desfazer-cancelamento";
+
+/** Status anterior de cada ação que o desfazer restaura. */
+const STATUS_ANTERIOR: Record<"recusar" | "cancelar", DirectDuel["status"]> = {
+  recusar: "declined",
+  cancelar: "cancelled",
+};
+
 export interface DuelWithProfiles extends DirectDuel {
   challenger?: {
     id: string;
@@ -221,6 +232,46 @@ export const duelsService = {
 
     if (error) throw error;
     return { ...data, status: data.status as DirectDuel['status'] };
+  },
+
+  async restoreDuel(
+    duelId: string,
+    acao: "recusar" | "cancelar",
+    userId: string,
+  ): Promise<DirectDuel> {
+    const { data: atual, error: erroLeitura } = await supabase
+      .from("direct_duels")
+      .select("id, status, challenger_id, opponent_id, updated_at")
+      .eq("id", duelId)
+      .maybeSingle();
+
+    if (erroLeitura) throw erroLeitura;
+
+    if (
+      !atual ||
+      atual.status !== STATUS_ANTERIOR[acao] ||
+      (atual.challenger_id !== userId && atual.opponent_id !== userId)
+    ) {
+      throw new Error("O duelo mudou e não pode ser restaurado.");
+    }
+
+    const desde = Date.parse(atual.updated_at);
+    if (!Number.isFinite(desde) || Date.now() - desde > JANELA_DESFAZER_DUELO_MS) {
+      throw new Error("Passou do tempo de desfazer. O duelo não foi restaurado.");
+    }
+
+    const { data, error } = await supabase
+      .from("direct_duels")
+      .update({ status: "pending", updated_at: new Date().toISOString() })
+      .eq("id", duelId)
+      .eq("status", STATUS_ANTERIOR[acao])
+      .select()
+      .maybeSingle();
+
+    if (error) throw error;
+    if (!data) throw new Error("O duelo mudou e não pode ser restaurado.");
+
+    return { ...data, status: data.status as DirectDuel["status"] };
   },
 
   async updateDuelProgress(duelId: string, userId: string, currentXp: number): Promise<void> {
