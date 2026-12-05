@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { duelsService, DuelWithProfiles } from "@/services/duelsService";
 import { toast } from "sonner";
 import { showErrorToast } from "@/lib/errorMessages";
+import { showUndoToast } from "@/components/UndoToast";
 
 export const duelKeys = {
   all: ["duels"] as const,
@@ -120,34 +121,46 @@ export function useAcceptDuel() {
   });
 }
 
-export function useDeclineDuel() {
+export interface OfertaDuelo {
+  /** Nome do adversário para o aviso de sucesso e de desfazer. */
+  oponente?: string;
+}
+
+/**
+ * Recusar e cancelar compartilham o mesmo caminho de segurança (etapa 124):
+ * uma única tentativa, sem diálogo, com desfazer que confere o estado atual
+ * no servidor antes de restaurar.
+ */
+export function useDuelReverso(acao: "recusar" | "cancelar", oponente: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ duelId, userId }: { duelId: string; userId: string }) =>
-      duelsService.declineDuel(duelId),
-    onSuccess: () => {
+    mutationFn: async ({ duelId, userId }: { duelId: string; userId: string }) => {
+      const resultado = acao === "recusar"
+        ? await duelsService.declineDuel(duelId)
+        : await duelsService.cancelDuel(duelId);
       queryClient.invalidateQueries({ queryKey: duelKeys.all });
-      toast.info("Desafio recusado");
+      const verbo = acao === "recusar" ? "recusado" : "cancelado";
+      showUndoToast({
+        message: `Duelo com ${oponente} ${verbo}`,
+        undoneMessage: `Duelo com ${oponente} restaurado`,
+        onUndo: async () => {
+          await duelsService.restoreDuel(duelId, acao, userId);
+          queryClient.invalidateQueries({ queryKey: duelKeys.all });
+        },
+      });
+      return resultado;
     },
     onError: (error: Error) => {
-      showErrorToast(error, "recusar duelo");
+      showErrorToast(error, acao === "recusar" ? "recusar duelo" : "cancelar duelo");
     },
   });
 }
 
-export function useCancelDuel() {
-  const queryClient = useQueryClient();
+export function useDeclineDuel({ oponente = "" }: OfertaDuelo = {}) {
+  return useDuelReverso("recusar", oponente);
+}
 
-  return useMutation({
-    mutationFn: ({ duelId, userId }: { duelId: string; userId: string }) =>
-      duelsService.cancelDuel(duelId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: duelKeys.all });
-      toast.info("Desafio cancelado");
-    },
-    onError: () => {
-      toast.error("Erro ao cancelar duelo");
-    },
-  });
+export function useCancelDuel({ oponente = "" }: OfertaDuelo = {}) {
+  return useDuelReverso("cancelar", oponente);
 }
