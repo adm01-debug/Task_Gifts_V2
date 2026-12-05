@@ -5269,7 +5269,7 @@
    "modulo": "components/navigation",
    "arquivos": 11,
    "testes": 0,
-   "linhas": 884,
+   "linhas": 889,
    "itens_menu": [
     "Analytics",
     "Canal de opiniões",
@@ -9333,7 +9333,7 @@
    "modulo": "contexts",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 705,
+   "linhas": 721,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9402,7 +9402,7 @@
    "modulo": "hooks",
    "arquivos": 136,
    "testes": 0,
-   "linhas": 15634,
+   "linhas": 15641,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11011,9 +11011,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 123,
+   "arquivos": 124,
    "testes": 0,
-   "linhas": 23639,
+   "linhas": 23648,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12016,7 +12016,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25854,
+   "linhas": 25853,
    "itens_menu": [
     "Dashboard"
    ],
@@ -14842,7 +14842,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 282,
+   "testes": 284,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

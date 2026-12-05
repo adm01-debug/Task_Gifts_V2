@@ -4100,7 +4100,7 @@
     "PageShell"
    ],
    "export_default": null,
-   "linhas": 213,
+   "linhas": 218,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
@@ -7605,7 +7605,7 @@
     "TitulosRegistrados"
    ],
    "export_default": null,
-   "linhas": 58,
+   "linhas": 74,
    "dominio": "contexts",
    "hooks_locais": [
     "useBreadcrumbLabel",
@@ -9074,7 +9074,7 @@
     "SeasonalEventDetail"
    ],
    "export_default": "SeasonalEventDetail",
-   "linhas": 346,
+   "linhas": 345,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

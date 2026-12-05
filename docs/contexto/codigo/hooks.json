@@ -603,7 +603,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels"
    ],
-   "linhas": 58,
+   "linhas": 74,
    "dominio": "contexts",
    "tabelas": [],
    "rpcs": [],
@@ -625,7 +625,7 @@
     "src/pages/TrailDetail.tsx",
     "src/pages/WebhookSubscriptionDetail.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/contexts/GamificationContext.tsx",
@@ -3732,13 +3732,14 @@
    "hooks_exportados": [
     "useRouteTitle"
    ],
-   "linhas": 30,
+   "linhas": 37,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useBreadcrumbLabels",
+    "useContext",
     "useEffect",
     "useLocation",
     "useOrganization"
@@ -3748,7 +3749,7 @@
    "usado_por_arquivos": [
     "src/App.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useSalesCampaigns.ts",

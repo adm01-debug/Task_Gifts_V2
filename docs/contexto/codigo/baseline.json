@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bf6af29e6ef3c81424917bf78a357ecf26b1df6d",
+  "commit": "b72e1d90396c02200c6f1acedef347863ac6b23b",
   "branch": "main",
-  "data_commit": "2026-12-05T07:47:57-03:00",
+  "data_commit": "2026-12-05T08:14:57-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b72e1d9",
+    "data": "2026-12-05",
+    "assunto": "feat: titulo da aba vem do title do PageShell em todas as telas (#437)"
+   },
    {
     "sha": "bf6af29",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "a05e9a3",
     "data": "2026-12-05",
     "assunto": "feat: estado desabilitado explicado com motivo acessível (etapa 104) (#410)"
-   },
-   {
-    "sha": "5adbd0b",
-    "data": "2026-12-05",
-    "assunto": "feat: texto de aviso legível e fim da opacidade em texto (etapas 101 e 103) (#409)"
    }
   ],
-  "arquivos_mudados_7d": 951,
+  "arquivos_mudados_7d": 954,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "pasta": "src/components/manager",
@@ -218,12 +218,12 @@
     "mudancas": 17
    },
    {
-    "arquivo": "src/pages/Profile.tsx",
+    "arquivo": "src/components/navigation/PageShell.tsx",
     "mudancas": 17
    },
    {
-    "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 16
+    "arquivo": "src/pages/Profile.tsx",
+    "mudancas": 17
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1847,
-  "arquivos_codigo": 1393,
-  "linhas_codigo": 259068,
+  "arquivos_total": 1850,
+  "arquivos_codigo": 1396,
+  "linhas_codigo": 259255,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 325,
+  "testes": 327,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 485,
-   "linhas": 84341
+   "linhas": 84346
   },
   "src/constants": {
    "arquivos": 1,
@@ -404,11 +404,11 @@
   },
   "src/contexts": {
    "arquivos": 6,
-   "linhas": 705
+   "linhas": 721
   },
   "src/hooks": {
    "arquivos": 136,
-   "linhas": 15634
+   "linhas": 15641
   },
   "src/i18n": {
    "arquivos": 1,
@@ -419,8 +419,8 @@
    "linhas": 13141
   },
   "src/lib": {
-   "arquivos": 123,
-   "linhas": 23639
+   "arquivos": 124,
+   "linhas": 23648
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25854
+   "linhas": 25853
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 282,
-   "linhas": 35932
+   "arquivos": 284,
+   "linhas": 36083
   },
   "src/tests": {
    "arquivos": 21,

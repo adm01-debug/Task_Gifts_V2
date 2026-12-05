@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 233,
+ "total": 234,
  "por_camada": {
   "integrations": 3,
-  "lib": 123,
+  "lib": 124,
   "python": 3,
   "services": 101,
   "utils": 3
@@ -3059,6 +3059,32 @@
     "services"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/pageTitle.ts",
+   "camada": "lib",
+   "exports": [
+    "PageTitleContext"
+   ],
+   "export_default": null,
+   "linhas": 9,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "react"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/navigation",
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {

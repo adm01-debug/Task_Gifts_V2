@@ -2435,6 +2435,7 @@
    "src/components/navigation/GlobalBreadcrumbs.tsx",
    "src/hooks/use-mobile.tsx",
    "src/hooks/useHaptics.ts",
+   "src/lib/pageTitle.ts",
    "src/lib/routes.ts",
    "src/lib/utils.ts"
   ],
@@ -4062,6 +4063,7 @@
   "src/hooks/useRouteTitle.ts": [
    "src/contexts/BreadcrumbLabelContext.tsx",
    "src/hooks/useOrganization.ts",
+   "src/lib/pageTitle.ts",
    "src/lib/routes.ts"
   ],
   "src/hooks/useSalesCampaigns.ts": [

@@ -17,12 +17,12 @@
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (123)",
+   "src/lib (124)",
    "src/services (101)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (304)",
+   "co-localizado (*.test) (306)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: titulo da aba vem do title do PageShell em todas as telas (#437)",
    "fix: sidebar com grupos de disclosure, um unico landmark e botao de menu com estado (#435)",
    "fix: rolagem e transicao de rota respeitam menos movimento do sistema (#434)",
    "fix: tour de onboarding vira dialogo com foco no card e nao engole o Enter da pagina (#433)",
-   "fix: Ctrl+K abre so o painel de comandos e a busca volta ao cabecalho no celular (#432)",
-   "fix: menu Mais do celular prende o foco, anuncia o titulo e devolve o foco ao fechar (#431)"
+   "fix: Ctrl+K abre so o painel de comandos e a busca volta ao cabecalho no celular (#432)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
