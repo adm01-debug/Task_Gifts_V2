@@ -25,8 +25,7 @@ export default function SeasonalEventDetail() {
   const claimReward = useClaimSeasonalReward();
   const [claimingIds, setClaimingIds] = useState<Set<string>>(new Set());
   // Breadcrumb mostra o nome real do evento em vez de "Evento".
-  useBreadcrumbLabel(event?.title);
-
+  useBreadcrumbLabel(event?.title ?? "Evento");
   // Memoize handleClaim
   const handleClaim = useCallback(async (challengeId: string) => {
     setClaimingIds(prev => new Set(prev).add(challengeId));
