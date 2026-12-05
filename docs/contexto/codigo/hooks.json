@@ -113,7 +113,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "usado_por_arquivos": [
     "src/components/admin/DevelopmentPlanManager.tsx",
     "src/components/admin/ENPSDashboard.tsx",
@@ -125,6 +125,7 @@
     "src/components/security/RateLimitRulesPanel.tsx",
     "src/components/shop-admin/PurchaseGovernanceDialog.tsx",
     "src/components/trails/TrailModuleEditor.tsx",
+    "src/hooks/useUnsavedChanges.ts",
     "src/pages/ApiKeysAdmin.tsx",
     "src/pages/Duels.tsx",
     "src/pages/Postmortems.tsx"
@@ -4391,10 +4392,11 @@
   {
    "arquivo": "src/hooks/useUnsavedChanges.ts",
    "hooks_exportados": [
+    "useDirtyDialog",
     "useFormDirtyState",
     "useUnsavedChanges"
    ],
-   "linhas": 53,
+   "linhas": 85,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4402,12 +4404,13 @@
    "hooks_internos": [
     "useBeforeUnload",
     "useCallback",
-    "useEffect",
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 3,
    "usado_por_arquivos": [
+    "src/components/admin/AnnouncementPublisher.tsx",
+    "src/components/admin/SurveyCreator.tsx",
     "src/pages/Mentoria.tsx"
    ],
    "coberto_por_testes": 1

@@ -808,6 +808,7 @@
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useAnnouncements.ts",
+   "src/hooks/useUnsavedChanges.ts",
    "src/services/announcementsService.ts"
   ],
   "src/components/admin/CelebrationManager.tsx": [
@@ -1102,6 +1103,7 @@
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/usePulseSurveys.ts",
+   "src/hooks/useUnsavedChanges.ts",
    "src/services/pulseSurveysService.ts"
   ],
   "src/components/admin/UsersManager.tsx": [
@@ -4120,6 +4122,9 @@
    "src/integrations/supabase/types.ts",
    "src/lib/notificationTypePrefs.ts",
    "src/services/loggingService.ts"
+  ],
+  "src/hooks/useUnsavedChanges.ts": [
+   "src/components/ConfirmDialog.tsx"
   ],
   "src/hooks/useUserRank.ts": [
    "src/components/RankingBadge.tsx",

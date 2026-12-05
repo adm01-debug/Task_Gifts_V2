@@ -288,10 +288,11 @@
     "AnnouncementPublisher"
    ],
    "export_default": null,
-   "linhas": 296,
+   "linhas": 304,
    "dominio": "components/admin",
    "hooks_locais": [
-    "useAnnouncements"
+    "useAnnouncements",
+    "useDirtyDialog"
    ],
    "tabelas": [],
    "edges": [],
@@ -878,9 +879,10 @@
     "SurveyCreator"
    ],
    "export_default": null,
-   "linhas": 404,
+   "linhas": 418,
    "dominio": "components/admin",
    "hooks_locais": [
+    "useDirtyDialog",
     "usePulseSurveys"
    ],
    "tabelas": [],
@@ -2382,7 +2384,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "orfao": false
   },
   {
