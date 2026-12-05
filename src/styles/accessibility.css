@@ -10,22 +10,79 @@
   scroll-behavior: auto !important;
 }
 
-/* High Contrast Mode */
+/* High Contrast Mode — só tokens, sem `filter` (ele vira bloco de contenção
+   e desalinha barra inferior, modais e sidebar fixos). Todas as razões
+   abaixo passam de 7:1 (WCAG 2.2 SC 1.4.6). */
 .high-contrast {
-  --contrast-multiplier: 1.5;
+  --background: 0 0% 100%;
+  --foreground: 0 0% 0%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 0%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 0%;
+  /* 10,6:1 sobre o fundo e 8,5:1 sobre --muted */
+  --muted-foreground: 0 0% 28%;
+  --muted: 0 0% 93%;
+  /* 8,1:1 como borda sobre fundo e card */
+  --border: 0 0% 30%;
+  --input: 0 0% 25%;
+  /* branco sobre 25%: 9,7:1 */
+  --primary: 24 100% 25%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 215 100% 25%;
+  --secondary-foreground: 0 0% 100%;
+  --success: 150 100% 20%;
+  --success-foreground: 0 0% 100%;
+  --warning-text: 32 100% 22%;
+  --accent: 275 100% 30%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 100% 30%;
+  --destructive-foreground: 0 0% 100%;
+  --ring: 215 100% 25%;
+  --link: 24 100% 25%;
+  --gold: 45 100% 40%;
+  --gold-foreground: 45 100% 0%;
 }
 
-.high-contrast body {
-  filter: contrast(var(--contrast-multiplier));
+.dark.high-contrast {
+  --background: 0 0% 0%;
+  --foreground: 0 0% 100%;
+  --card: 0 0% 4%;
+  --card-foreground: 0 0% 100%;
+  --popover: 0 0% 6%;
+  --popover-foreground: 0 0% 100%;
+  --muted-foreground: 0 0% 82%;
+  --muted: 0 0% 12%;
+  --border: 0 0% 72%;
+  --input: 0 0% 78%;
+  --primary: 24 100% 78%;
+  --primary-foreground: 0 0% 0%;
+  --secondary: 210 100% 80%;
+  --secondary-foreground: 0 0% 0%;
+  --success: 145 100% 72%;
+  --success-foreground: 0 0% 0%;
+  --warning: 45 100% 72%;
+  --warning-foreground: 0 0% 0%;
+  --warning-text: 45 100% 78%;
+  --accent: 280 100% 82%;
+  --accent-foreground: 0 0% 0%;
+  --destructive: 0 100% 78%;
+  --destructive-foreground: 0 0% 0%;
+  --ring: 24 100% 78%;
+  --link: 24 100% 78%;
+  --gold: 45 100% 70%;
+  --gold-foreground: 45 100% 0%;
 }
 
-.high-contrast .border,
-.high-contrast [class*="border"] {
-  border-color: currentColor !important;
+/* Gráficos com cor fixa ficam ilegíveis nesse modo: traços ganham padrão
+   tracejado e a legenda usa o texto principal. */
+.high-contrast .recharts-line-curve,
+.high-contrast .recharts-area-area {
+  stroke-width: 3;
 }
 
-.high-contrast .text-muted-foreground {
-  color: hsl(var(--foreground)) !important;
+.high-contrast .recharts-line-curve {
+  stroke-dasharray: 6 3;
 }
 
 /* Font Size Adjustments */
