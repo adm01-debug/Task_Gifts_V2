@@ -431,6 +431,7 @@
   ],
   "src/components/MobileHeader.tsx": [
    "src/components/MobileDrawer.tsx",
+   "src/components/NotificationCenter.tsx",
    "src/components/mobile/MobileBottomNav.tsx",
    "src/components/navigation/BackLink.tsx",
    "src/hooks/use-mobile.tsx",
@@ -475,6 +476,7 @@
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useNotifications.ts",
+   "src/lib/notificacoesTexto.ts",
    "src/lib/notificationUrl.ts",
    "src/lib/utils.ts",
    "src/services/notificationsService.ts"

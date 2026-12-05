@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cb927c0890708b3beb6e267f6f34c99eedf656ab",
+  "sha": "5734ff492ef2e87207422dc01d843ba18959219d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 16:06 UTC",
-  "files_total": 1874,
-  "code_files": 1756,
-  "code_lines": 307907
+  "generated_at": "2026-12-05 16:12 UTC",
+  "files_total": 1876,
+  "code_files": 1758,
+  "code_lines": 308123
  },
  "version": "1.3.2",
- "facts_hash": "5c8abdc345a87fbe",
+ "facts_hash": "70040b9e816bad55",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,8 +203,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 708,
-   ".ts": 671,
+   ".tsx": 709,
+   ".ts": 672,
    ".sql": 341,
    ".mjs": 27,
    ".py": 5,
@@ -48701,7 +48701,7 @@
      "add_coins",
      "add_xp"
     ],
-    "deps_count": 88
+    "deps_count": 89
    },
    {
     "path": "",
@@ -48733,7 +48733,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 81
+    "deps_count": 82
    },
    {
     "path": "",
@@ -48835,7 +48835,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 204
+    "deps_count": 205
    },
    {
     "path": "",
@@ -48850,7 +48850,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 79
+    "deps_count": 80
    },
    {
     "path": "",
@@ -48868,7 +48868,7 @@
     "rpc_transitive": [
      "increment_announcement_views"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -48887,7 +48887,7 @@
      "rotate_external_api_secret",
      "set_external_api_key_active"
     ],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "",
@@ -48927,7 +48927,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 90
+    "deps_count": 91
    },
    {
     "path": "",
@@ -48966,7 +48966,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 89
+    "deps_count": 90
    },
    {
     "path": "",
@@ -49005,7 +49005,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -49051,7 +49051,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -49070,7 +49070,7 @@
      "get_or_create_bingo_card",
      "sync_bingo_card"
     ],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "",
@@ -49102,7 +49102,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 78
+    "deps_count": 79
    },
    {
     "path": "",
@@ -49129,7 +49129,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -49154,7 +49154,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "",
@@ -49277,7 +49277,7 @@
      "propose_card_trade",
      "respond_card_trade"
     ],
-    "deps_count": 81
+    "deps_count": 82
    },
    {
     "path": "",
@@ -49329,7 +49329,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -49362,7 +49362,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "",
@@ -49392,7 +49392,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 98
+    "deps_count": 99
    },
    {
     "path": "",
@@ -49422,7 +49422,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 89
+    "deps_count": 90
    },
    {
     "path": "",
@@ -49456,7 +49456,7 @@
      "get_engagement_pillar_scores",
      "submit_engagement_answer"
     ],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "",
@@ -49482,7 +49482,7 @@
      "grade_quiz_answer",
      "quiz_fifty_fifty"
     ],
-    "deps_count": 89
+    "deps_count": 90
    },
    {
     "path": "",
@@ -49502,7 +49502,7 @@
      "get_wager_leaderboard",
      "submit_daily_wager"
     ],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "",
@@ -49533,7 +49533,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 88
+    "deps_count": 89
    },
    {
     "path": "",
@@ -49559,7 +49559,7 @@
      "settle_department_war",
      "sync_department_war_headcount"
     ],
-    "deps_count": 88
+    "deps_count": 89
    },
    {
     "path": "",
@@ -49576,7 +49576,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -49600,7 +49600,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -49626,7 +49626,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "",
@@ -49665,7 +49665,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 89
+    "deps_count": 90
    },
    {
     "path": "",
@@ -49693,7 +49693,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -49759,7 +49759,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 237
+    "deps_count": 238
    },
    {
     "path": "",
@@ -49776,7 +49776,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -49821,7 +49821,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 99
+    "deps_count": 100
    },
    {
     "path": "",
@@ -49841,7 +49841,7 @@
      "finish_lightning_round",
      "start_lightning_round"
     ],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "",
@@ -49868,7 +49868,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "",
@@ -49895,7 +49895,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -49962,7 +49962,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 144
+    "deps_count": 145
    },
    {
     "path": "",
@@ -49984,7 +49984,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -50006,7 +50006,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 76
+    "deps_count": 77
    },
    {
     "path": "",
@@ -50037,7 +50037,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 90
+    "deps_count": 91
    },
    {
     "path": "",
@@ -50070,7 +50070,7 @@
      "get_nr1_risk_matrix",
      "get_nr1_summary"
     ],
-    "deps_count": 81
+    "deps_count": 82
    },
    {
     "path": "",
@@ -50093,7 +50093,7 @@
      "set_opinion_status",
      "toggle_opinion_support"
     ],
-    "deps_count": 84
+    "deps_count": 85
    },
    {
     "path": "",
@@ -50126,7 +50126,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 86
+    "deps_count": 87
    },
    {
     "path": "",
@@ -50141,7 +50141,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 76
+    "deps_count": 77
    },
    {
     "path": "",
@@ -50172,7 +50172,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 105
+    "deps_count": 106
    },
    {
     "path": "",
@@ -50223,7 +50223,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 123
+    "deps_count": 124
    },
    {
     "path": "",
@@ -50266,7 +50266,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 131
+    "deps_count": 132
    },
    {
     "path": "",
@@ -50336,7 +50336,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 165
+    "deps_count": 166
    },
    {
     "path": "",
@@ -50388,7 +50388,7 @@
      "quiz_fifty_fifty",
      "verify_certificate"
     ],
-    "deps_count": 100
+    "deps_count": 101
    },
    {
     "path": "",
@@ -50408,7 +50408,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -50435,7 +50435,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 87
+    "deps_count": 88
    },
    {
     "path": "",
@@ -50562,7 +50562,7 @@
      "grant_scratch_card",
      "reveal_scratch_card"
     ],
-    "deps_count": 71
+    "deps_count": 72
    },
    {
     "path": "",
@@ -50640,7 +50640,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 74
+    "deps_count": 75
    },
    {
     "path": "",
@@ -50664,7 +50664,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -50696,7 +50696,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "",
@@ -50730,7 +50730,7 @@
      "purchase_shop_reward",
      "review_purchase"
     ],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "",
@@ -50747,7 +50747,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "",
@@ -50762,7 +50762,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 80
+    "deps_count": 81
    },
    {
     "path": "",
@@ -50783,7 +50783,7 @@
      "report_tournament_match",
      "start_tournament"
     ],
-    "deps_count": 74
+    "deps_count": 75
    },
    {
     "path": "",
@@ -50826,7 +50826,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -50853,7 +50853,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -50931,7 +50931,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 93
+    "deps_count": 94
    },
    {
     "path": "/eventos/:eventId",
@@ -50996,7 +50996,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "/reset-password",
@@ -51719,6 +51719,13 @@
     "guard": "",
     "roles": [],
     "file": "src/test/pagina404Recuperacao.test.tsx"
+   },
+   {
+    "path": "*",
+    "component": "MobileHeader",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/sinoMobileNotificacoes.test.tsx"
    },
    {
     "path": "*",
@@ -55778,7 +55785,7 @@
   {
    "module": "src/components",
    "files": 486,
-   "lines": 84575,
+   "lines": 84641,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56225,8 +56232,8 @@
   },
   {
    "module": "src/lib",
-   "files": 127,
-   "lines": 23836,
+   "files": 128,
+   "lines": 23841,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56947,8 +56954,8 @@
   },
   {
    "module": "src/test",
-   "files": 293,
-   "lines": 36962,
+   "files": 294,
+   "lines": 37107,
    "tables": [
     "kudos",
     "profiles"
@@ -98475,6 +98482,26 @@
     "name": "na sidebar recolhida o rotulo do icone aparece no foco do teclado"
    },
    {
+    "file": "src/test/sinoMobileNotificacoes.test.tsx",
+    "name": "Sino do celular (etapa 147)"
+   },
+   {
+    "file": "src/test/sinoMobileNotificacoes.test.tsx",
+    "name": "abre a lista de notificacoes em vez de ir para o perfil"
+   },
+   {
+    "file": "src/test/sinoMobileNotificacoes.test.tsx",
+    "name": "sem nao lidas nao mostra bolinha nem conta no nome"
+   },
+   {
+    "file": "src/test/sinoMobileNotificacoes.test.tsx",
+    "name": "bolinha so existe com nao lidas e corta em 9+"
+   },
+   {
+    "file": "src/test/sinoMobileNotificacoes.test.tsx",
+    "name": "o painel do desktop continua abrindo pelo sino padrao"
+   },
+   {
     "file": "src/test/skeletonNasTelas.test.ts",
     "name": "esqueleto dentro do PageShell (etapa 63)"
    },
@@ -136872,12 +136899,9 @@
   },
   "src/components/MobileHeader.tsx": {
    "path": "src/components/MobileHeader.tsx",
-   "lines": 115,
+   "lines": 126,
    "exports": [
     "function MobileHeader"
-   ],
-   "navigates": [
-    "/profile"
    ]
   },
   "src/components/MobilePullToRefresh.tsx": {
@@ -136939,8 +136963,10 @@
   },
   "src/components/NotificationCenter.tsx": {
    "path": "src/components/NotificationCenter.tsx",
-   "lines": 382,
+   "lines": 437,
    "exports": [
+    "function ContagemDeNaoLidas",
+    "function BolinhaDeNaoLidas",
     "const NotificationCenter"
    ],
    "rule_comments": [
@@ -150704,6 +150730,14 @@
     "/ Regra unica de \"onde estou\" da navegacao (menu lateral e barra inferior)."
    ],
    "doc": "/ Regra unica de \"onde estou\" da navegacao (menu lateral e barra inferior). / / Casa por segmento: \"/leagues\" nao marca \"/leaguesX\" e \"/\" nao marca tudo. / Quando dois itens do mesmo menu casam (ex.: \"/engajamento\" e / \"/engajamento/opinioes\"), so o caminho MAIS LONGO aparece como ativo, para o / us …"
+  },
+  "src/lib/notificacoesTexto.ts": {
+   "path": "src/lib/notificacoesTexto.ts",
+   "lines": 5,
+   "exports": [
+    "function textoDoSino"
+   ],
+   "doc": "Texto acessivel do sino de notificacoes: mesma frase no celular e no desktop."
   },
   "src/lib/notificationTypePrefs.ts": {
    "path": "src/lib/notificationTypePrefs.ts",
@@ -168321,6 +168355,26 @@
     "na sidebar recolhida o rotulo do icone aparece no foco do teclado"
    ]
   },
+  "src/test/sinoMobileNotificacoes.test.tsx": {
+   "path": "src/test/sinoMobileNotificacoes.test.tsx",
+   "lines": 145,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "*",
+     "component": "MobileHeader",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "Sino do celular (etapa 147)",
+    "abre a lista de notificacoes em vez de ir para o perfil",
+    "sem nao lidas nao mostra bolinha nem conta no nome",
+    "bolinha so existe com nao lidas e corta em 9+",
+    "o painel do desktop continua abrindo pelo sino padrao"
+   ]
+  },
   "src/test/skeletonNasTelas.test.ts": {
    "path": "src/test/skeletonNasTelas.test.ts",
    "lines": 46,
@@ -174944,10 +174998,22 @@
   }
  },
  "git": {
-  "sha": "cb927c0890708b3beb6e267f6f34c99eedf656ab",
+  "sha": "5734ff492ef2e87207422dc01d843ba18959219d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "5734ff4",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(notificacoes): sino do celular abre as notificacoes reais (etapa 147) (#448)",
+    "files": [
+     "src/components/MobileHeader.tsx",
+     "src/components/NotificationCenter.tsx",
+     "src/lib/notificacoesTexto.ts",
+     "src/test/sinoMobileNotificacoes.test.tsx"
+    ]
+   },
    {
     "sha": "cb927c0",
     "date": "2026-12-05",
@@ -175342,16 +175408,6 @@
      "src/pages/Shop.tsx",
      "src/test/useTempoEsgotado.test.ts"
     ]
-   },
-   {
-    "sha": "16f62c5",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix: confirmar revogacao e rotacao de chave de API (etapa 111) (#416)",
-    "files": [
-     "src/pages/ApiKeysAdmin.tsx",
-     "src/test/chaveApiPedeConfirmacao.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -175378,6 +175434,14 @@
    [
     "src/components/navigation/PageShell.tsx",
     3
+   ],
+   [
+    "src/components/MobileHeader.tsx",
+    2
+   ],
+   [
+    "src/components/NotificationCenter.tsx",
+    2
    ],
    [
     "src/test/mobileBottomNavHistorico.test.tsx",
@@ -175425,14 +175489,6 @@
    ],
    [
     "src/pages/Index.tsx",
-    2
-   ],
-   [
-    "src/components/auth/AuthFormContent.tsx",
-    2
-   ],
-   [
-    "src/components/UndoToast.tsx",
     2
    ]
   ]

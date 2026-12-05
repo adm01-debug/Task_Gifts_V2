@@ -17,12 +17,12 @@
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (127)",
+   "src/lib (128)",
    "src/services (101)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (315)",
+   "co-localizado (*.test) (316)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(notificacoes): sino do celular abre as notificacoes reais (etapa 147) (#448)",
    "feat(navegacao): menu unico por papel e Loja no celular (etapa 148) (#449)",
    "feat(navegacao): itens de menu como links de verdade (etapa 146) (#447)",
    "feat: painel de acessibilidade alcancavel em 3 pontos (etapa 144) (#445)",
-   "feat: dialogo de resgate com linguagem clara e foco devolvido (etapa 142) (#443)",
-   "feat: anuncio da troca de rota no leitor de tela (etapa 143) (#444)"
+   "feat: dialogo de resgate com linguagem clara e foco devolvido (etapa 142) (#443)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

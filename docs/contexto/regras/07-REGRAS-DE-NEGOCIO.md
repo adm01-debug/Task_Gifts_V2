@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cb927c0890` · branch `main` · 2026-12-05 16:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5734ff492e` · branch `main` · 2026-12-05 16:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3774,7 +3774,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2949 testes em 320 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2954 testes em 321 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3985,6 +3985,7 @@ _nenhum item encontrado_
 | `src/test/regioesVivasRede.test.tsx` | 5 | estados de rede anunciados ao leitor de tela · a pilula de conexao lenta e uma regiao viva com o texto · a pilula de carregamento tambem e anunciada e nao fica sobre a faixa offline · sem trabalho pendente nao ha regiao viva vazia … |
 | `src/test/restauracaoRolagem.test.tsx` | 5 | restauracao de rolagem · abre no topo quando a navegacao e nova (PUSH) · salva a posicao de cada entrada do historico · ao Voltar (POP) restaura a posicao salva daquela entrada … |
 | `src/test/rolagemMovimentoReduzido.test.tsx` | 5 | rolagem com movimento reduzido · no sistema sem preferencia a rolagem continua suave · prefers-reduced-motion do sistema vira salto (auto) · o toggle Reduzir animacoes do app tambem vira salto … |
+| `src/test/sinoMobileNotificacoes.test.tsx` | 5 | Sino do celular (etapa 147) · abre a lista de notificacoes em vez de ir para o perfil · sem nao lidas nao mostra bolinha nem conta no nome · bolinha so existe com nao lidas e corta em 9+ … |
 | `src/test/somRespeitaPerfil.test.tsx` | 5 | sons do app respeitam a configuração do perfil (etapa 74) · com sons desligados no perfil, nenhum áudio é criado · com volume zerado, também não toca · com sons ligados, toca normalmente … |
 | `src/test/suspensePorRota.test.ts` | 5 | Suspense por rota em src/App.tsx · há o Suspense da raiz e o de cada rota (etapa 60) · as rotas estão dentro do Suspense da raiz · nenhum componente da cromia global está dentro do Suspense … |
 | `src/test/tituloAbaRota.test.tsx` | 5 | titulo da aba por rota · TODA rota do App.tsx abre com titulo proprio terminando na marca · aplica o titulo ao navegar e troca quando a rota muda · usa o nome real registrado pela pagina de detalhe … |
@@ -4077,8 +4078,7 @@ _nenhum item encontrado_
 | `src/test/pushRevocationNotice.simulation.test.ts` | 3 | buildRevocationNotice — simulação combinatória · cobre todas as combinações id × apelido × atual × relógio · é resiliente a entradas inválidas |
 | `src/test/queryKeysInvalidacao.test.ts` | 3 | chaves de invalidação do TanStack Query · toda invalidateQueries aponta para uma raiz de query que existe · a raiz das queries de perfil é a do profileKeys |
 | `src/test/questCreditadaUmaVez.test.ts` | 3 | questsService.completeQuest · primeira conclusão dispara os efeitos colaterais · conclusão repetida não repete efeito nenhum |
-| `src/test/resgateSaldoImediato.test.tsx` | 3 | resgate da loja com saldo em tela (etapa 65) · debita o saldo na hora, antes da resposta do servidor · em erro devolve o saldo e avisa que as moedas voltaram |
-| … +20 linhas — lista completa em `context.json` | | |
+| … +21 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

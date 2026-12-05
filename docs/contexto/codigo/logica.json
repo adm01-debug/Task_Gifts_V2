@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 237,
+ "total": 238,
  "por_camada": {
   "integrations": 3,
-  "lib": 127,
+  "lib": 128,
   "python": 3,
   "services": 101,
   "utils": 3
@@ -2960,6 +2960,29 @@
     "components/sidebar"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/notificacoesTexto.ts",
+   "camada": "lib",
+   "exports": [
+    "textoDoSino"
+   ],
+   "export_default": null,
+   "linhas": 5,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {

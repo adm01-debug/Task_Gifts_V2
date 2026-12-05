@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cb927c0890708b3beb6e267f6f34c99eedf656ab",
+  "commit": "5734ff492ef2e87207422dc01d843ba18959219d",
   "branch": "main",
-  "data_commit": "2026-12-05T12:59:49-03:00",
+  "data_commit": "2026-12-05T13:01:31-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "5734ff4",
+    "data": "2026-12-05",
+    "assunto": "feat(notificacoes): sino do celular abre as notificacoes reais (etapa 147) (#448)"
+   },
    {
     "sha": "cb927c0",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "7295e51",
     "data": "2026-12-05",
     "assunto": "feat: publicar, travar e anular mercado pedem confirmacao com numero de apostas e pote (etapa 119) (#422)"
-   },
-   {
-    "sha": "9a6f291",
-    "data": "2026-12-05",
-    "assunto": "feat: kudos com destinatario no botao, XP real e desfazer (etapa 118) (#421)"
    }
   ],
-  "arquivos_mudados_7d": 968,
+  "arquivos_mudados_7d": 970,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -222,12 +222,12 @@
     "mudancas": 18
    },
    {
-    "arquivo": "docs/agentes/banco.md",
+    "arquivo": "src/index.css",
     "mudancas": 15
    },
    {
-    "arquivo": "src/index.css",
-    "mudancas": 15
+    "arquivo": "docs/agentes/banco.md",
+    "mudancas": 14
    },
    {
     "arquivo": "src/components/MobileDrawer.tsx",
@@ -250,16 +250,20 @@
     "mudancas": 12
    },
    {
-    "arquivo": "scripts/db-audit/README.md",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/pages/Auth.tsx",
     "mudancas": 11
    },
    {
     "arquivo": "src/pages/QuestBuilder.tsx",
     "mudancas": 11
+   },
+   {
+    "arquivo": "scripts/db-audit/README.md",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/NotificationCenter.tsx",
+    "mudancas": 10
    },
    {
     "arquivo": "src/components/lms/ModuleViewer.tsx",
@@ -292,10 +296,6 @@
    {
     "arquivo": "docs/estado/05-edge-functions.md",
     "mudancas": 9
-   },
-   {
-    "arquivo": "scripts/supabase_snapshot/snapshot.py",
-    "mudancas": 9
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1863,
-  "arquivos_codigo": 1409,
-  "linhas_codigo": 260713,
+  "arquivos_total": 1865,
+  "arquivos_codigo": 1411,
+  "linhas_codigo": 260929,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 336,
+  "testes": 337,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 486,
-   "linhas": 84575
+   "linhas": 84641
   },
   "src/constants": {
    "arquivos": 1,
@@ -419,8 +419,8 @@
    "linhas": 13141
   },
   "src/lib": {
-   "arquivos": 127,
-   "linhas": 23836
+   "arquivos": 128,
+   "linhas": 23841
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 293,
-   "linhas": 36962
+   "arquivos": 294,
+   "linhas": 37107
   },
   "src/tests": {
    "arquivos": 21,

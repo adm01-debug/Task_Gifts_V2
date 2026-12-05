@@ -3953,7 +3953,7 @@
     "MobileHeader"
    ],
    "export_default": null,
-   "linhas": 115,
+   "linhas": 126,
    "dominio": "components",
    "hooks_locais": [
     "useIsMobile"
@@ -4179,10 +4179,12 @@
   {
    "arquivo": "src/components/NotificationCenter.tsx",
    "exports": [
+    "BolinhaDeNaoLidas",
+    "ContagemDeNaoLidas",
     "NotificationCenter"
    ],
    "export_default": null,
-   "linhas": 382,
+   "linhas": 437,
    "dominio": "components",
    "hooks_locais": [
     "useClearAllNotifications",
@@ -4194,7 +4196,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
