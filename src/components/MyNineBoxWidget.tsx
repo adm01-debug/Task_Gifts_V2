@@ -119,14 +119,16 @@ export function MyNineBoxWidget() {
                 <span className="text-muted-foreground">Desempenho</span>
                 <span className="font-semibold">{evaluation.performance_score}%</span>
               </div>
-              <Progress value={evaluation.performance_score} className="h-2" />
+              <Progress
+            aria-label="Progresso: Desempenho" value={evaluation.performance_score} className="h-2" />
             </div>
             <div className="space-y-2">
               <div className="flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">Potencial</span>
                 <span className="font-semibold">{evaluation.potential_score}%</span>
               </div>
-              <Progress value={evaluation.potential_score} className="h-2" />
+              <Progress
+            aria-label="Progresso: Potencial" value={evaluation.potential_score} className="h-2" />
             </div>
           </div>
 

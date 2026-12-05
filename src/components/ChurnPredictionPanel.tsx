@@ -311,6 +311,7 @@ export function ChurnPredictionPanel() {
             </span>
           </div>
           <Progress
+            aria-label="Progresso: Saúde geral"
             value={summary.overallHealthScore}
             className="h-2"
           />

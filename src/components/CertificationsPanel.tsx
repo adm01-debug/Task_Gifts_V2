@@ -279,7 +279,8 @@ export function CertificationsPanel() {
               {completedMandatory}/{totalMandatory}
             </span>
           </div>
-          <Progress value={compliancePercent} className="h-2" />
+          <Progress
+            aria-label="Progresso: Conformidade - certificações obrigatórias" value={compliancePercent} className="h-2" />
           {mandatoryPending.length > 0 && (
             <p className="text-xs text-yellow-400 mt-2 flex items-center gap-1">
               <AlertTriangle className="w-3 h-3" />

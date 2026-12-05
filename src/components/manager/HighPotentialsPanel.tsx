@@ -284,7 +284,8 @@ function FactorBar({ label, value, icon: Icon }: { label: string; value: number;
         </span>
         <span className="font-medium">{value}</span>
       </div>
-      <Progress value={value} className="h-1.5" />
+      <Progress
+            aria-label="Score do talento" value={value} className="h-1.5" />
     </div>
   );
 }

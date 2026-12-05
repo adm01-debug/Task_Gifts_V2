@@ -97,7 +97,8 @@ export function CampaignCard({ campaign, className }: CampaignCardProps) {
                 <span className="text-muted-foreground">Progresso global</span>
                 <span className="font-semibold text-foreground">{pct}%</span>
               </div>
-              <Progress value={pct} className="h-2" />
+              <Progress
+            aria-label="Progresso global da campanha" value={pct} className="h-2" />
             </div>
           </div>
         </Card>

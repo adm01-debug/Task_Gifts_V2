@@ -198,7 +198,8 @@ export function BossExecutiveSummaryCard({ battles, className }: BossExecutiveSu
                       {row.winRatePct}% · meta {row.targetPct}%
                     </Badge>
                   </div>
-                  <Progress value={row.winRatePct} className="mt-2 h-1.5" />
+                  <Progress
+            aria-label="Taxa de vitória do setor" value={row.winRatePct} className="mt-2 h-1.5" />
                   <p className="mt-1.5 text-caption text-muted-foreground">
                     {row.battles} batalha(s) ·{" "}
                     {row.deltaPp === null

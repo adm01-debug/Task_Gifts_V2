@@ -214,7 +214,8 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
                 <span className="text-muted-foreground">Próximo: {nextTier.label}</span>
                 <span className={nextTier.color}>x{nextTier.multiplier}</span>
               </div>
-              <Progress value={progressToNext} className="h-2" />
+              <Progress
+            aria-label="Progresso: Multiplicador de XP" value={progressToNext} className="h-2" />
               <p className="text-xs text-muted-foreground text-center">
                 +{nextTier.minActions - combo.actions_count} ações para x{nextTier.multiplier}
               </p>

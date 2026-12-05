@@ -163,7 +163,8 @@ function PlanCard({
                   </Badge>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Progress value={progressPercent} className="h-1.5 flex-1" />
+                  <Progress
+            aria-label="Progresso do plano de desenvolvimento" value={progressPercent} className="h-1.5 flex-1" />
                   <span className="text-xs text-muted-foreground whitespace-nowrap">
                     {completedActions}/{actions.length}
                   </span>

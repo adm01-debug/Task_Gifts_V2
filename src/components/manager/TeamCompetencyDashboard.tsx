@@ -173,14 +173,16 @@ export function TeamCompetencyDashboard() {
                           {member.gaps.length > 0 && <Badge variant="outline" className="border-amber-500/30 text-amber-400 text-xs">{member.gaps.length} gap{member.gaps.length > 1 ? "s" : ""}</Badge>}
                           {member.strengths.length > 0 && <Badge variant="outline" className="border-green-500/30 text-green-400 text-xs">{member.strengths.length} forte{member.strengths.length > 1 ? "s" : ""}</Badge>}
                         </div>
-                        <div className="flex items-center gap-2 min-w-[120px]"><Progress value={member.avgScore} className="h-2 flex-1" /><span className="text-sm font-medium w-10 text-right">{member.avgScore}%</span></div>
+                        <div className="flex items-center gap-2 min-w-[120px]"><Progress
+            aria-label="Progresso: Análise individual" value={member.avgScore} className="h-2 flex-1" /><span className="text-sm font-medium w-10 text-right">{member.avgScore}%</span></div>
                         {expandedMembers.has(member.userId) ? <ChevronUp className="w-4 h-4 text-muted-foreground" /> : <ChevronDown className="w-4 h-4 text-muted-foreground" />}
                       </div>
                     </div>
                   </CollapsibleTrigger>
                   <CollapsibleContent>
                     <div className="mt-4 pt-4 border-t border-border/30 grid md:grid-cols-2 gap-4">
-                      <div className="space-y-2">{member.competencies.map(c => <div key={c.area} className="flex items-center gap-2"><span className="w-6 text-center">{c.icon}</span><span className="text-sm text-muted-foreground flex-1 truncate">{c.area}</span><Progress value={c.value} className="h-2 w-24" /><span className={`text-xs font-medium w-8 text-right ${c.value < 40 ? "text-red-400" : c.value >= 70 ? "text-green-400" : "text-foreground"}`}>{c.value}%</span></div>)}</div>
+                      <div className="space-y-2">{member.competencies.map(c => <div key={c.area} className="flex items-center gap-2"><span className="w-6 text-center">{c.icon}</span><span className="text-sm text-muted-foreground flex-1 truncate">{c.area}</span><Progress
+            aria-label="Progresso: Análise individual" value={c.value} className="h-2 w-24" /><span className={`text-xs font-medium w-8 text-right ${c.value < 40 ? "text-red-400" : c.value >= 70 ? "text-green-400" : "text-foreground"}`}>{c.value}%</span></div>)}</div>
                       <div className="space-y-3">
                         {member.gaps.length > 0 && <div><p className="text-xs text-muted-foreground mb-1 flex items-center gap-1"><TrendingDown className="w-3 h-3 text-red-400" />Áreas para desenvolvimento</p><div className="flex flex-wrap gap-1">{member.gaps.map(gap => <Badge key={gap} variant="destructive" className="text-xs">{gap}</Badge>)}</div></div>}
                         {member.strengths.length > 0 && <div><p className="text-xs text-muted-foreground mb-1 flex items-center gap-1"><TrendingUp className="w-3 h-3 text-green-400" />Pontos fortes</p><div className="flex flex-wrap gap-1">{member.strengths.map(s => <Badge key={s} variant="outline" className="text-xs border-green-500/30 text-green-400">{s}</Badge>)}</div></div>}

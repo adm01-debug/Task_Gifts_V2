@@ -336,7 +336,8 @@ export function MagicCardQuiz({ questions, title = "Quiz Cartas mágicas", onCom
 
       {/* Progress */}
       <div className="space-y-2">
-        <Progress value={(currentIndex / questions.length) * 100} className="h-2" />
+        <Progress
+            aria-label="Perguntas respondidas no quiz" value={(currentIndex / questions.length) * 100} className="h-2" />
         <div className="flex justify-between text-xs text-muted-foreground">
           <span>{correctCount} acertos</span>
           <span>{questions.length - currentIndex - 1} restantes</span>
