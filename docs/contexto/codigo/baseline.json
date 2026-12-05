@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5734ff492ef2e87207422dc01d843ba18959219d",
+  "commit": "4302f1175681fe94d763157ebbba274f9e12b35a",
   "branch": "main",
-  "data_commit": "2026-12-05T13:01:31-03:00",
+  "data_commit": "2026-12-05T13:16:13-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "4302f11",
+    "data": "2026-12-05",
+    "assunto": "feat(quest-builder): rascunho local e aviso ao fechar a aba (etapa 149) (#450)"
+   },
    {
     "sha": "5734ff4",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "b2c2627",
     "data": "2026-12-05",
     "assunto": "feat(painel): exclusoes destrutivas pedem confirmacao com impacto (#423)"
-   },
-   {
-    "sha": "7295e51",
-    "data": "2026-12-05",
-    "assunto": "feat: publicar, travar e anular mercado pedem confirmacao com numero de apostas e pote (etapa 119) (#422)"
    }
   ],
-  "arquivos_mudados_7d": 970,
+  "arquivos_mudados_7d": 974,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -250,11 +250,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/pages/Auth.tsx",
-    "mudancas": 11
+    "arquivo": "src/pages/QuestBuilder.tsx",
+    "mudancas": 12
    },
    {
-    "arquivo": "src/pages/QuestBuilder.tsx",
+    "arquivo": "src/pages/Auth.tsx",
     "mudancas": 11
    },
    {
@@ -294,7 +294,7 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/estado/05-edge-functions.md",
+    "arquivo": "scripts/supabase_snapshot/snapshot.py",
     "mudancas": 9
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1865,
-  "arquivos_codigo": 1411,
-  "linhas_codigo": 260929,
+  "arquivos_total": 1868,
+  "arquivos_codigo": 1414,
+  "linhas_codigo": 261336,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 19,
   "modulos": 74,
   "componentes": 548,
-  "hooks": 165,
+  "hooks": 166,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 337,
+  "testes": 339,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 486,
-   "linhas": 84641
+   "linhas": 84702
   },
   "src/constants": {
    "arquivos": 1,
@@ -407,8 +407,8 @@
    "linhas": 730
   },
   "src/hooks": {
-   "arquivos": 136,
-   "linhas": 15748
+   "arquivos": 137,
+   "linhas": 15823
   },
   "src/i18n": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25893
+   "linhas": 25965
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 294,
-   "linhas": 37107
+   "arquivos": 296,
+   "linhas": 37306
   },
   "src/tests": {
    "arquivos": 21,

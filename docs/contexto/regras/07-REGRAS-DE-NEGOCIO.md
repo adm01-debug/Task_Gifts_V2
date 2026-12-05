@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5734ff492e` · branch `main` · 2026-12-05 16:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4302f11756` · branch `main` · 2026-12-05 16:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2889,6 +2889,9 @@ _nenhum item encontrado_
 | `MOBILE_BREAKPOINT` | `768` | `src/hooks/use-mobile.tsx` |
 | `STALE` | `60` | `src/hooks/useActionPlans.ts` |
 | `CHART_SERIES_MAX` | `8` | `src/hooks/useChartColors.ts` |
+| `VERSAO` | `1` | `src/hooks/useDraftAutosave.ts` |
+| `VALIDADE_MS` | `7` | `src/hooks/useDraftAutosave.ts` |
+| `ATRASO_MS` | `800` | `src/hooks/useDraftAutosave.ts` |
 | `STALE` | `5` | `src/hooks/useEngagementDiagnostics.ts` |
 | `JANELA_DO_G_MS` | `4000` | `src/hooks/useKeyboardShortcuts.ts` |
 | `ESPERA_CONTEUDO_MS` | `1000` | `src/hooks/useNavigationHelpers.ts` |
@@ -3190,6 +3193,7 @@ _nenhum item encontrado_
 | `if (!lastAnalysis \|\| now - parseInt(lastAnalysis) > 4 * 60 * 60 * 1000) {` | `src/hooks/useCompetencyAlerts.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useContinuousEngagement.ts` |
 | `staleTime: 2 * 60 * 1000,` | `src/hooks/useDailyWager.ts` |
+| `const VALIDADE_MS = 7 * 24 * 60 * 60 * 1000;` | `src/hooks/useDraftAutosave.ts` |
 | `const STALE = 5 * 60 * 1000;` | `src/hooks/useEngagementDiagnostics.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useEngagementReports.ts` |
 | `staleTime: 5 * 60 * 1000, // 5 minutes` | `src/hooks/useEngagementReports.ts` |
@@ -3587,6 +3591,7 @@ _nenhum item encontrado_
 | Falha na geração | `src/components/trails/AICourseBuilderDialog.tsx` |
 | Selecione um arquivo (.pdf, .txt ou .md). | `src/components/trails/AICourseBuilderDialog.tsx` |
 |  className= | `src/components/trails/ModuleDraftForm.tsx` |
+| Não foi possível criar o módulo | `src/components/trails/TrailModuleEditor.tsx` |
 | Não foi possível duplicar o módulo | `src/components/trails/TrailModuleEditor.tsx` |
 | Revise os campos destacados antes de salvar | `src/components/trails/TrailModuleEditor.tsx` |
 |  className={cn(alertVariants({ variant }), className)} {...props} /> )); Alert.displayName =  | `src/components/ui/alert.tsx` |
@@ -3702,8 +3707,7 @@ _nenhum item encontrado_
 | Notificações foram bloqueadas. Habilite nas configurações do navegador. | `src/hooks/usePushNotifications.ts` |
 | Seu navegador não suporta notificações | `src/hooks/usePushNotifications.ts` |
 | Falha no enrollment | `src/hooks/useSalesCampaigns.ts` |
-| Erro ao coletar recompensa | `src/hooks/useSeasonalEvents.ts` |
-| … +246 linhas — lista completa em `context.json` | |
+| … +247 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3774,7 +3778,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2954 testes em 321 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2963 testes em 323 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3982,6 +3986,7 @@ _nenhum item encontrado_
 | `src/test/predictionRunbooks.test.ts` | 5 | cobertura de runbooks para os alertas de previsão · gera exatamente um alerta de cada tipo no cenário base · todo alerta emitido resolve para um runbook existente · os runbooks de previsão têm as quatro fases preenchidas … |
 | `src/test/pullToRefreshResultado.test.tsx` | 5 | PullToRefresh mostra o resultado (etapa 57) · falha na atualização aparece com opção de tentar de novo · sucesso confirma que a página foi atualizada · o indicador de confirmação some sozinho depois de um instante … |
 | `src/test/pushServiceWorker.test.ts` | 5 | service worker de push · o serviço de push não registra um service worker próprio · o SW do PWA importa os handlers de push · push-handlers.js tem push e notificationclick, sem install/activate … |
+| `src/test/questBuilderRascunho149.test.tsx` | 5 | Rascunho local do QuestBuilder (etapa 149) · grava o que foi digitado e oferece retomar ao reabrir · Descartar apaga o rascunho e nao volta a oferece-lo · rascunho de formato antigo e ignorado … |
 | `src/test/regioesVivasRede.test.tsx` | 5 | estados de rede anunciados ao leitor de tela · a pilula de conexao lenta e uma regiao viva com o texto · a pilula de carregamento tambem e anunciada e nao fica sobre a faixa offline · sem trabalho pendente nao ha regiao viva vazia … |
 | `src/test/restauracaoRolagem.test.tsx` | 5 | restauracao de rolagem · abre no topo quando a navegacao e nova (PUSH) · salva a posicao de cada entrada do historico · ao Voltar (POP) restaura a posicao salva daquela entrada … |
 | `src/test/rolagemMovimentoReduzido.test.tsx` | 5 | rolagem com movimento reduzido · no sistema sem preferencia a rolagem continua suave · prefers-reduced-motion do sistema vira salto (auto) · o toggle Reduzir animacoes do app tambem vira salto … |
@@ -4036,6 +4041,7 @@ _nenhum item encontrado_
 | `src/test/templateMetaDesfazer.test.tsx` | 4 | exclusao de template com desfazer (etapa 71) · o card some na hora, avisa com Desfazer e nao chama o banco · Desfazer devolve o card sem tocar no banco · a lixeira tem nome acessivel e fica separada dos outros botoes |
 | `src/test/textoAvisoLegivel.test.ts` | 4 | etapa 101: texto de aviso e texto de apoio legíveis · --warning-text passa 4,5:1 sobre card e sobre muted nos dois temas · tailwind expõe a cor warning.strong · nenhuma cor amarela/âmbar fixa é usada como texto nos componentes |
 | `src/test/tituloAbaPageShell.test.tsx` | 4 | titulo da aba vem do PageShell · pagina com PageShell define o titulo da aba a partir do title · o titulo registrado pela tela de detalhe vence o title generico do PageShell · troca de rota troca o titulo, sem herdar o registro da tela anterior |
+| `src/test/trailModuleRascunho150.test.tsx` | 4 | Rascunho do editor de módulos de trilha (etapa 150) · guarda o modulo novo e restaura ao reabrir · erro de campo aparece ao sair do campo, nao ao abrir · salvar com sucesso apaga o rascunho e fecha o dialogo |
 | `src/test/transicaoPagina.test.tsx` | 4 | Transição de página (etapa 26) · uma única animação por rota: o PageShell não monta uma segunda transição · anuncia a nova rota na região viva e mantém uma transição só · respeita prefers-reduced-motion (sem deslocamento) |
 | `src/test/transicaoRapida.test.ts` | 4 | transição de rota sem espera de saída (etapas 52/53) · o App não usa AnimatePresence mode=\ · a transição anima só a entrada e não passa de 150 ms · a entrada do app fica em <=150 ms |
 | `src/test/transicaoUnica.test.ts` | 4 | transicao de pagina unica (etapa 72) · existe um unico arquivo PageTransition no repositorio · o PageShell nao embrulha o conteudo em PageTransition · com movimento reduzido a rota nao desliza nem desfoca |
@@ -4076,9 +4082,7 @@ _nenhum item encontrado_
 | `src/test/progressBarraArtesanal.test.tsx` | 3 | Progress com valor e nome (etapa 137) · valueText vira aria-valuetext, nao so o numero visual · toda barra artesanal de XP e um progressbar nomeado com valor em texto |
 | `src/test/pushRevocationBroadcast.simulation.test.ts` | 3 | buildRevocationBroadcast — simulação combinatória · cobre id × apelido × atual × relógio · resiste a entradas inválidas |
 | `src/test/pushRevocationNotice.simulation.test.ts` | 3 | buildRevocationNotice — simulação combinatória · cobre todas as combinações id × apelido × atual × relógio · é resiliente a entradas inválidas |
-| `src/test/queryKeysInvalidacao.test.ts` | 3 | chaves de invalidação do TanStack Query · toda invalidateQueries aponta para uma raiz de query que existe · a raiz das queries de perfil é a do profileKeys |
-| `src/test/questCreditadaUmaVez.test.ts` | 3 | questsService.completeQuest · primeira conclusão dispara os efeitos colaterais · conclusão repetida não repete efeito nenhum |
-| … +21 linhas — lista completa em `context.json` | | |
+| … +23 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4205,6 +4209,8 @@ _nenhum item encontrado_
 | equipes são buscadas apenas das campanhas visíveis, evitando payload inútil. | `src/hooks/useCampaignTeamsDashboard.ts` |
 | deve agrupar as extras em "Outros" em vez de repetir cor. | `src/hooks/useChartColors.ts` |
 | @param limit - Minimum time between calls in milliseconds (default: 300ms) | `src/hooks/useDebounce.ts` |
+| * Rascunho velho perde valor (a quest pode ter mudado); 7 dias e o limite. */ | `src/hooks/useDraftAutosave.ts` |
+| localStorage bloqueado (modo privado, cota cheia) nao pode quebrar a tela. | `src/hooks/useDraftAutosave.ts` |
 | \| `termo1 termo2` \| AND (both terms must match)     \| `react hook`      \| | `src/hooks/useFuseSearch.ts` |
 | render ({ ...SEARCH_PRESETS.loose, limit: 20 }), então as deps mudavam | `src/hooks/useFuseSearch.ts` |
 | listas grandes (UsersManager usa limit 100) isso trava a digitação. | `src/hooks/useFuseSearch.ts` |
@@ -4434,6 +4440,4 @@ _nenhum item encontrado_
 | não pode guardar e-mail nem token do usuário. | `src/services/loggingService.ts` |
 | * Inclui prêmios inativos (visível apenas para admins pela policy de SELECT). */ | `src/services/luckyWheelService.ts` |
 | então um não-admin recebe apenas os próprios registros — sem vazamento. | `src/services/luckyWheelService.ts` |
-| para administradores, que só têm permissão de leitura. | `src/services/luckyWheelService.ts` |
-| Falha de nome não pode derrubar a auditoria: degrada para "Administrador". | `src/services/luckyWheelService.ts` |
-| … +77 linhas — lista completa em `context.json` | |
+| … +79 linhas — lista completa em `context.json` | |

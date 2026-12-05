@@ -6099,7 +6099,7 @@
     "ModuleDraftFormProps"
    ],
    "export_default": null,
-   "linhas": 380,
+   "linhas": 392,
    "dominio": "components/trails",
    "hooks_locais": [],
    "tabelas": [],
@@ -6128,11 +6128,12 @@
     "TrailModuleEditorProps"
    ],
    "export_default": "TrailModuleEditor",
-   "linhas": 382,
+   "linhas": 431,
    "dominio": "components/trails",
    "hooks_locais": [
     "useCreateModule",
     "useDeleteModule",
+    "useDraftAutosave",
     "useReorderModules",
     "useUpdateModule"
    ],
@@ -8901,14 +8902,16 @@
     "QuestBuilder"
    ],
    "export_default": "QuestBuilder",
-   "linhas": 280,
+   "linhas": 352,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
     "useCreateQuest",
+    "useDraftAutosave",
     "useNavigationGuardContext",
     "useQuest",
     "useRBAC",
+    "useUnsavedChanges",
     "useUpdateQuest"
    ],
    "tabelas": [],

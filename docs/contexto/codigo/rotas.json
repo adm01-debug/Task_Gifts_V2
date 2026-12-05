@@ -234,6 +234,7 @@
     "useDevelopmentPlans",
     "useDeviceDetection",
     "useDirtyDialog",
+    "useDraftAutosave",
     "useDragControls",
     "useDuelReverso",
     "useENPS",
@@ -798,6 +799,7 @@
     "useDevelopmentPlans",
     "useDeviceDetection",
     "useDirtyDialog",
+    "useDraftAutosave",
     "useDuelReverso",
     "useENPS",
     "useENPSResponses",
@@ -1547,7 +1549,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 848
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,

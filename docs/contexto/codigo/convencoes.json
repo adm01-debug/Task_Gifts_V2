@@ -12,7 +12,7 @@
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (136)",
+   "src/hooks (137)",
    "src/components (23)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (316)",
+   "co-localizado (*.test) (318)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(quest-builder): rascunho local e aviso ao fechar a aba (etapa 149) (#450)",
    "feat(notificacoes): sino do celular abre as notificacoes reais (etapa 147) (#448)",
    "feat(navegacao): menu unico por papel e Loja no celular (etapa 148) (#449)",
    "feat(navegacao): itens de menu como links de verdade (etapa 146) (#447)",
-   "feat: painel de acessibilidade alcancavel em 3 pontos (etapa 144) (#445)",
-   "feat: dialogo de resgate com linguagem clara e foco devolvido (etapa 142) (#443)"
+   "feat: painel de acessibilidade alcancavel em 3 pontos (etapa 144) (#445)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

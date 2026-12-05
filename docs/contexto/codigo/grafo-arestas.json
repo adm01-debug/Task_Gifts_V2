@@ -3322,6 +3322,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/scroll-area.tsx",
+   "src/hooks/useDraftAutosave.ts",
    "src/hooks/useTrails.ts",
    "src/lib/trailAuthoring.ts",
    "src/services/trailsService.ts"
@@ -5517,8 +5518,10 @@
    "src/components/ui/spinner.tsx",
    "src/contexts/NavigationGuardContext.tsx",
    "src/hooks/useAuth.tsx",
+   "src/hooks/useDraftAutosave.ts",
    "src/hooks/useQuests.ts",
    "src/hooks/useRBAC.ts",
+   "src/hooks/useUnsavedChanges.ts",
    "src/services/loggingService.ts"
   ],
   "src/pages/QuizAdmin.tsx": [

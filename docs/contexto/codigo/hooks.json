@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 165,
+ "total": 166,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -1966,6 +1966,28 @@
     "src/hooks/useAuth.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useDraftAutosave.ts",
+   "hooks_exportados": [
+    "useDraftAutosave"
+   ],
+   "linhas": 75,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/trails/TrailModuleEditor.tsx",
+    "src/pages/QuestBuilder.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useDuels.ts",
@@ -4423,11 +4445,12 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/admin/AnnouncementPublisher.tsx",
     "src/components/admin/SurveyCreator.tsx",
-    "src/pages/Mentoria.tsx"
+    "src/pages/Mentoria.tsx",
+    "src/pages/QuestBuilder.tsx"
    ],
    "coberto_por_testes": 1
   },
