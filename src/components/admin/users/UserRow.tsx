@@ -69,7 +69,11 @@ export function UserRow({
       className="grid grid-cols-12 gap-4 p-4 border-b border-border/50 hover:bg-muted/20 transition-colors items-center"
     >
       <div className="col-span-1">
-        <Checkbox checked={isSelected} onCheckedChange={() => onSelect(user.id)} />
+        <Checkbox
+          checked={isSelected}
+          onCheckedChange={() => onSelect(user.id)}
+          aria-label={`Selecionar ${user.display_name || user.email}`}
+        />
       </div>
 
       <div className="col-span-3 flex items-center gap-3">
