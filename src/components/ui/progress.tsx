@@ -42,6 +42,9 @@ const Progress = React.forwardRef<
       ref={ref}
       value={limitado ?? null}
       max={100}
+      // Sem isso o leitor anuncia so a porcentagem ("64"); com o texto que a
+      // tela ja mostra ("320 de 500 XP"), ele diz o mesmo que os olhos leem.
+      aria-valuetext={texto}
       className={cn(
         "relative h-2.5 w-full overflow-hidden rounded-full bg-muted",
         className,
