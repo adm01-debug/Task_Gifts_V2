@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3b47f4defe29734b603a33487739444a47668956",
+  "commit": "2a15728154dbd2188a9b86dc9b422d2b0d0e417f",
   "branch": "main",
-  "data_commit": "2026-12-04T20:05:47-03:00",
+  "data_commit": "2026-12-04T21:26:44-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "2a15728",
+    "data": "2026-12-04",
+    "assunto": "fix: versao duplicada da migration do resgate idempotente (#405)"
+   },
    {
     "sha": "3b47f4d",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "b1e3f3b",
     "data": "2026-12-04",
     "assunto": "fix: remove PageTransition duplicado (etapa 72) (#378)"
-   },
-   {
-    "sha": "8425e38",
-    "data": "2026-12-04",
-    "assunto": "feat(ux): avisar atualizacao do PWA antes de recarregar (etapa 61) (#376)"
    }
   ],
-  "arquivos_mudados_7d": 809,
+  "arquivos_mudados_7d": 810,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -226,16 +226,16 @@
     "mudancas": 13
    },
    {
-    "arquivo": "docs/estado/05-edge-functions.md",
-    "mudancas": 12
-   },
-   {
     "arquivo": "scripts/db-audit/README.md",
     "mudancas": 12
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
     "mudancas": 12
+   },
+   {
+    "arquivo": "docs/estado/05-edge-functions.md",
+    "mudancas": 11
    },
    {
     "arquivo": "src/pages/Auth.tsx",

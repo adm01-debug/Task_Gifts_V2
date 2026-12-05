@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3b47f4defe` · branch `main` · 2026-12-04 23:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2a15728154` · branch `main` · 2026-12-05 00:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -972,12 +972,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `give_kudos` | mensagem muito longa | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
 | `give_kudos` | limite diario de kudos atingido (%) | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
 | `give_kudos` | limite semanal de kudos para esta pessoa atingido (%) | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
-| `purchase_shop_reward` | nao autenticado | `supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql` |
-| `purchase_shop_reward` | quantidade invalida | `supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql` |
-| `purchase_shop_reward` | recompensa nao encontrada | `supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql` |
-| `purchase_shop_reward` | recompensa indisponivel | `supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql` |
-| `purchase_shop_reward` | estoque insuficiente | `supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql` |
-| `purchase_shop_reward` | coins insuficientes | `supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql` |
+| `purchase_shop_reward` | nao autenticado | `supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql` |
+| `purchase_shop_reward` | quantidade invalida | `supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql` |
+| `purchase_shop_reward` | recompensa nao encontrada | `supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql` |
+| `purchase_shop_reward` | recompensa indisponivel | `supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql` |
+| `purchase_shop_reward` | estoque insuficiente | `supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql` |
+| `purchase_shop_reward` | coins insuficientes | `supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql` |
 
 ## E. Estados, máquinas de estado e transições
 

@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-05 00:27 UTC
+
+- **functions** alterado (1): `public.purchase_shop_reward(p_reward_id uuid, p_quantity integer, p_request_id uuid)`
+
 ## 2026-12-04 22:59 UTC
 
 - **functions** alterado (3): `public.economy_credit(p_user_id uuid, p_kind text, p_source_id text, p_credit text, p_bonus integer)`, `public.economy_reward_source(p_kind text, p_source_id text)`, `public.give_kudos(p_to_user_id uuid, p_message text, p_badge_id uuid, p_is_public boolean)`

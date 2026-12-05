@@ -1,4 +1,4 @@
-# Graph Report - Task_Gifts_V2  (2026-12-04)
+# Graph Report - Task_Gifts_V2  (2026-12-05)
 
 ## Corpus Check
 - 1778 files · ~1,381,216 words
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3b47f4de`
+- Built from commit: `2a157281`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

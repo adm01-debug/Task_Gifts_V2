@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3b47f4defe29734b603a33487739444a47668956` (2026-12-04T20:05:47-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2a15728154dbd2188a9b86dc9b422d2b0d0e417f` (2026-12-04T21:26:44-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -297,7 +297,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12481 nós · 33238 arestas · 909 comunidades · grafo do commit `3b47f4de`
+- 12481 nós · 33238 arestas · 909 comunidades · grafo do commit `2a157281`
 - comunidades maiores: lucide-react (338), button.tsx (178), select.tsx (175), cn (154), vitest (124), AdminPanel.tsx (120), Checkins.tsx (117), date-fns (112), App.tsx (109), useAuth (106), CardAlbumPage.tsx (103), client.ts (102)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), q() (scripts/supabase_snapshot/snapshot.py), useIsMobile() (src/hooks/use-mobile.tsx), useRBAC() (src/hooks/useRBAC.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -310,9 +310,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/Profile.tsx (16)
 - docs/agentes/mapa-repo.md (14)
 - src/components/navigation/PageShell.tsx (13)
-- docs/estado/05-edge-functions.md (12)
 - scripts/db-audit/README.md (12)
 - src/components/mobile/MobileBottomNav.tsx (12)
+- docs/estado/05-edge-functions.md (11)
 - src/pages/Auth.tsx (11)
 - src/pages/QuestBuilder.tsx (11)
 - src/pages/TrailDetail.tsx (11)
@@ -389,6 +389,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `2a15728` fix: versao duplicada da migration do resgate idempotente (#405)
 - 2026-12-04 `3b47f4d` feat: vocabulario unico e copy de botoes em linguagem de usuario (etapas 85-86) (#402)
 - 2026-12-04 `f2dd2cd` feat(economia): combo e kudos decididos no servidor (#319)
 - 2026-12-04 `efe5b77` feat: carregamento de botao e de pagina padronizados (etapa 84) (#401)
@@ -403,7 +404,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `85a848a` fix(ui): som e haptico do botao so com resultado real, nao por variante (etapa 74) (#390)
 - 2026-12-04 `258d88a` feat(campanhas): progresso com contagem e cancelar na importacao de resultados (etapa 69) (#388)
 - 2026-12-04 `9274019` feat(ui): botao de fechar unico, com alvo de 44px e nome em portugues (etapa 73) (#389)
-- 2026-12-04 `d851448` fix: tela nova sempre abre no topo (rolagem da visita anterior descartada) (#387)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

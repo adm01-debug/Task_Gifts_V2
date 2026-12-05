@@ -59343,7 +59343,7 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql",
+              "file": "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql",
               "hits": 1
             }
           ],

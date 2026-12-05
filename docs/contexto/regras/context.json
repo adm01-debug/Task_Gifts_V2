@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3b47f4defe29734b603a33487739444a47668956",
+  "sha": "2a15728154dbd2188a9b86dc9b422d2b0d0e417f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-04 23:10 UTC",
+  "generated_at": "2026-12-05 00:27 UTC",
   "files_total": 1818,
   "code_files": 1700,
   "code_lines": 302042
  },
  "version": "1.3.2",
- "facts_hash": "837484ec2c520f05",
+ "facts_hash": "126b074df9759cfb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -2102,7 +2102,7 @@
       "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql"
+      "src": "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql"
      },
      {
       "name": "ai_summary",
@@ -32108,7 +32108,7 @@
     "args": "p_reward_id uuid, p_quantity integer, p_request_id uuid DEFAULT NULL",
     "returns": "TABLE (\n  purchase_id uuid,\n  total_coins integer,\n  unit_price integer,\n  coins_restantes integer,\n  promotion_id uuid,\n  already_processed boolean\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql",
+    "src": "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_user_id uuid := auth.uid(); v_reward public.shop_rewards%ROWTYPE; v_promo public.shop_promotions%ROWTYPE; v_unit integer; v_total integer; v_coins integer; v_purchase uuid; v_ja public.shop_purchases%ROWTYPE; BEGIN IF v_user_id IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; IF p_quantity IS NULL OR p_quantity <= 0 OR p_quantity > 50 THEN RAISE EXCEPTION 'quantidade invalida' USING ERRCODE = '22023'; END IF; IF p_request_id IS NOT NULL THEN SELECT * INTO v_ja FROM public.shop_purchases WHERE user_id = v_user_id AND request_id = p_request_id; IF FOUND THEN SELECT pr.coins INTO v_coins FROM public.profiles pr WHERE pr.id = v_user_id; RETURN QUERY SELEC …",
@@ -36879,7 +36879,7 @@
     "columns": "user_id, request_id",
     "unique": true,
     "where": "WHERE request_id IS NOT NULL",
-    "src": "supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql"
+    "src": "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql"
    }
   ],
   "cron_jobs": [
@@ -37437,7 +37437,7 @@
    "supabase/migrations/20261232040000_compra_da_loja_so_pelo_servidor.sql",
    "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql",
    "supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql",
-   "supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql",
+   "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
    "src/integrations/supabase/types.ts"
@@ -47536,7 +47536,7 @@
     "object": "purchase_shop_reward",
     "objkind": "function",
     "roles": "PUBLIC, anon",
-    "src": "supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql"
+    "src": "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql"
    },
    {
     "kind": "grant",
@@ -47544,7 +47544,7 @@
     "object": "purchase_shop_reward",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql"
+    "src": "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql"
    },
    {
     "kind": "grant",
@@ -48624,32 +48624,32 @@
    {
     "function": "purchase_shop_reward",
     "msg": "nao autenticado",
-    "src": "supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql"
+    "src": "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql"
    },
    {
     "function": "purchase_shop_reward",
     "msg": "quantidade invalida",
-    "src": "supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql"
+    "src": "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql"
    },
    {
     "function": "purchase_shop_reward",
     "msg": "recompensa nao encontrada",
-    "src": "supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql"
+    "src": "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql"
    },
    {
     "function": "purchase_shop_reward",
     "msg": "recompensa indisponivel",
-    "src": "supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql"
+    "src": "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql"
    },
    {
     "function": "purchase_shop_reward",
     "msg": "estoque insuficiente",
-    "src": "supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql"
+    "src": "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql"
    },
    {
     "function": "purchase_shop_reward",
     "msg": "coins insuficientes",
-    "src": "supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql"
+    "src": "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql"
    }
   ],
   "seed": [],
@@ -112202,7 +112202,7 @@
     "args": "p_reward_id uuid, p_quantity integer, p_request_id uuid DEFAULT NULL",
     "returns": "TABLE (\n  purchase_id uuid,\n  total_coins integer,\n  unit_price integer,\n  coins_restantes integer,\n  promotion_id uuid,\n  already_processed boolean\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql",
+    "src": "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_user_id uuid := auth.uid(); v_reward public.shop_rewards%ROWTYPE; v_promo public.shop_promotions%ROWTYPE; v_unit integer; v_total integer; v_coins integer; v_purchase uuid; v_ja public.shop_purchases%ROWTYPE; BEGIN IF v_user_id IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; IF p_quantity IS NULL OR p_quantity <= 0 OR p_quantity > 50 THEN RAISE EXCEPTION 'quantidade invalida' USING ERRCODE = '22023'; END IF; IF p_request_id IS NOT NULL THEN SELECT * INTO v_ja FROM public.shop_purchases WHERE user_id = v_user_id AND request_id = p_request_id; IF FOUND THEN SELECT pr.coins INTO v_coins FROM public.profiles pr WHERE pr.id = v_user_id; RETURN QUERY SELEC …",
@@ -113611,32 +113611,32 @@
    {
     "function": "purchase_shop_reward",
     "msg": "nao autenticado",
-    "src": "supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql"
+    "src": "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql"
    },
    {
     "function": "purchase_shop_reward",
     "msg": "quantidade invalida",
-    "src": "supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql"
+    "src": "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql"
    },
    {
     "function": "purchase_shop_reward",
     "msg": "recompensa nao encontrada",
-    "src": "supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql"
+    "src": "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql"
    },
    {
     "function": "purchase_shop_reward",
     "msg": "recompensa indisponivel",
-    "src": "supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql"
+    "src": "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql"
    },
    {
     "function": "purchase_shop_reward",
     "msg": "estoque insuficiente",
-    "src": "supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql"
+    "src": "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql"
    },
    {
     "function": "purchase_shop_reward",
     "msg": "coins insuficientes",
-    "src": "supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql"
+    "src": "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql"
    }
   ],
   "db_generated": [
@@ -129883,7 +129883,7 @@
     "object": "purchase_shop_reward",
     "objkind": "function",
     "roles": "PUBLIC, anon",
-    "src": "supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql"
+    "src": "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql"
    },
    {
     "kind": "grant",
@@ -129891,7 +129891,7 @@
     "object": "purchase_shop_reward",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql"
+    "src": "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql"
    },
    {
     "kind": "grant",
@@ -173116,8 +173116,8 @@
    ],
    "uses_service_role": true
   },
-  "supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql": {
-   "path": "supabase/migrations/20261232060000_resgate_idempotente_da_loja.sql",
+  "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql": {
+   "path": "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql",
    "lines": 167
   },
   "supabase/tests/climate/assertions.sql": {
@@ -173215,10 +173215,19 @@
   }
  },
  "git": {
-  "sha": "3b47f4defe29734b603a33487739444a47668956",
+  "sha": "2a15728154dbd2188a9b86dc9b422d2b0d0e417f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "2a15728",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix: versao duplicada da migration do resgate idempotente (#405)",
+    "files": [
+     "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql"
+    ]
+   },
    {
     "sha": "3b47f4d",
     "date": "2026-12-04",
@@ -174382,18 +174391,6 @@
      "src/test/botaoFeedbackNeutro.test.tsx",
      "src/test/pullToRefreshResultado.test.tsx"
     ]
-   },
-   {
-    "sha": "05b5d3a",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(navegacao): transicao sem espera de saida em <=150 ms (etapas 52/53) (#371)",
-    "files": [
-     "src/App.tsx",
-     "src/components/navigation/PageTransition.tsx",
-     "src/pages/Index.tsx",
-     "src/test/transicaoRapida.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -174406,11 +174403,11 @@
     7
    ],
    [
-    "src/App.tsx",
-    7
+    "src/pages/QuestBuilder.tsx",
+    6
    ],
    [
-    "src/pages/QuestBuilder.tsx",
+    "src/App.tsx",
     6
    ],
    [
