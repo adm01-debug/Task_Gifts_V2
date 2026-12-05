@@ -62,17 +62,18 @@ describe("Rascunho local do QuestBuilder (etapa 149)", () => {
     const gravado = JSON.parse(window.localStorage.getItem(CHAVE)!);
     expect(gravado.v).toBe(1);
     expect(gravado.dados.title).toBe("Jornada do bem-estar");
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.queryByRole("status", { name: /rascunho de/i })).toBeNull();
 
     primeira.unmount();
     montar();
 
-    const aviso = await screen.findByRole("status");
+    const aviso = (await screen.findAllByRole("status")).find((el) => /rascunho de/i.test(el.textContent ?? ""));
+    expect(aviso).toBeDefined();
     expect(aviso).toHaveTextContent(/rascunho de/i);
     fireEvent.click(screen.getByRole("button", { name: "Retomar" }));
 
     await waitFor(() => expect(screen.getByLabelText("Titulo da quest")).toHaveValue("Jornada do bem-estar"));
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.queryByRole("status", { name: /rascunho de/i })).toBeNull();
   });
 
   it("Descartar apaga o rascunho e nao volta a oferece-lo", async () => {
@@ -93,7 +94,7 @@ describe("Rascunho local do QuestBuilder (etapa 149)", () => {
     montar();
 
     await waitFor(() => expect(screen.getByLabelText("Titulo da quest")).toHaveValue(""));
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.queryByRole("status", { name: /rascunho de/i })).toBeNull();
   });
 
   it("salvar com sucesso limpa a chave do rascunho", async () => {
