@@ -46,6 +46,7 @@ import { SEOHead } from "@/components/SEOHead";
 import { useSEO } from "@/hooks/useSEO";
 import { useSocialFeed } from "@/hooks/useSocialFeed";
 import { cn } from "@/lib/utils";
+import { useRealceDeNotificacao } from "@/hooks/useDestaqueDeNotificacao";
 import { useAuth } from "@/hooks/useAuth";
 import { EmptyState } from "@/components/ui/empty-state";
 
@@ -341,17 +342,7 @@ export default function SocialFeedPage() {
               <div className="space-y-1">
                 <AnimatePresence mode="popLayout">
                   {(filteredActivities as any[]).map((activity, index) => (
-                    <motion.div
-                      key={activity.id}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: 20 }}
-                      transition={{
-                        duration: 0.2,
-                        delay: Math.min(index * 0.03, 0.5),
-                      }}
-                      className="group relative"
-                    >
+                    <ItemDoFeed key={activity.id} activity={activity} index={index}>
                       {/* Timeline connector */}
                       {index < filteredActivities.length - 1 && (
                         <div className="absolute left-5 top-12 bottom-0 w-0.5 bg-gradient-to-b from-border to-transparent" />
@@ -439,7 +430,7 @@ export default function SocialFeedPage() {
                           </Badge>
                         )}
                       </div>
-                    </motion.div>
+                    </ItemDoFeed>
                   ))}
                 </AnimatePresence>
               </div>
@@ -450,3 +441,20 @@ export default function SocialFeedPage() {
      </PageShell>
    );
  }
+
+/** Etapa 174: o item do feed apontado por ?highlight=kudos:<id> ganha realce. */
+function ItemDoFeed({ activity, index, children }: { activity: { id: string }; index: number; children: React.ReactNode }) {
+  const { realcado, atributos } = useRealceDeNotificacao("kudos", String(activity.id));
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: -20 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: 20 }}
+      transition={{ duration: 0.2, delay: Math.min(index * 0.03, 0.5) }}
+      data-destaque={atributos["data-destaque"]}
+      className={cn("group relative rounded-lg transition-shadow", realcado && "ring-2 ring-primary ring-offset-2 ring-offset-background")}
+    >
+      {children}
+    </motion.div>
+  );
+}
