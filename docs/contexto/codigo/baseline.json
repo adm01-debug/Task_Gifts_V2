@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bb85362b0032bc82c9617841bb8faeef06fe927d",
+  "commit": "5705587c891225e9c6a5ecbc7e93ab4841a56150",
   "branch": "main",
-  "data_commit": "2026-12-05T15:20:39-03:00",
+  "data_commit": "2026-12-05T15:45:57-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "5705587",
+    "data": "2026-12-05",
+    "assunto": "fix: loja bloqueia o resgate sem conexão também no diálogo (#457)"
+   },
    {
     "sha": "bb85362",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "6dc6e3a",
     "data": "2026-12-05",
     "assunto": "feat: modo offline explicito no resgate e no check-in (etapa 126) (#429)"
-   },
-   {
-    "sha": "0eed19e",
-    "data": "2026-12-05",
-    "assunto": "feat: recusar duelo sem dialogo com desfazer seguro (#427)"
    }
   ],
-  "arquivos_mudados_7d": 971,
+  "arquivos_mudados_7d": 972,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -202,11 +202,11 @@
     "mudancas": 37
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 24
+    "arquivo": "src/pages/Shop.tsx",
+    "mudancas": 25
    },
    {
-    "arquivo": "src/pages/Shop.tsx",
+    "arquivo": "src/App.tsx",
     "mudancas": 24
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1873,
-  "arquivos_codigo": 1419,
-  "linhas_codigo": 262145,
+  "arquivos_total": 1874,
+  "arquivos_codigo": 1420,
+  "linhas_codigo": 262277,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 343,
+  "testes": 344,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 26087
+   "linhas": 26093
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 300,
-   "linhas": 37615
+   "arquivos": 301,
+   "linhas": 37741
   },
   "src/tests": {
    "arquivos": 21,

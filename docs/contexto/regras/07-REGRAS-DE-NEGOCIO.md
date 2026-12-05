@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bb85362b00` · branch `main` · 2026-12-05 18:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5705587c89` · branch `main` · 2026-12-05 18:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3779,7 +3779,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2980 testes em 327 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2985 testes em 328 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3974,6 +3974,7 @@ _nenhum item encontrado_
 | `src/test/goalBetShowcase.test.ts` | 5 | goalBetShowcase · V1: ignora mercados de outras campanhas e títulos comuns · V2: prioriza aberto sobre travado, apurado e rascunho · V3: desempata pelo travamento mais recente e é determinístico … |
 | `src/test/i18n.test.ts` | 5 | i18n translations · expõe pt-BR como locale padrão · cobre todos os locais suportados com nome e bandeira · mantém paridade das chaves top-level entre locais … |
 | `src/test/indicadorAtrasado.test.tsx` | 5 | fallback atrasado (etapa 70) · nada vai para o DOM antes de 150 ms · rota em cache (conteudo em 80 ms) nunca mostra o indicador · useMinimoVisivel segura o indicador por 400 ms … |
+| `src/test/lojaResgateBloqueios158.test.tsx` | 5 | resgate barrado no card (etapa 158) · com saldo curto o card diz quanto falta, trava o resgate e leva as quests · sem conexao o card diz sem conexao e trava o resgate · conexao cai com o dialogo aberto: confirmar fica bloqueado e explica … |
 | `src/test/luckyWheelBudget.simulation.test.ts` | 5 | luckyWheelBudget · rejeita entradas hostis · aceita vírgula decimal e arredonda em 2 casas · mantém limites em 500 cenários aleatórios … |
 | `src/test/luckyWheelBudgetWhatIf.simulation.test.ts` | 5 | simulateBudgetScenarios · é monotônico: teto maior nunca gera mais alertas (300 cenários) · break-even silencia o estouro e um centavo abaixo dispara (150 cenários) · tolera entradas hostis sem lançar … |
 | `src/test/luckyWheelWhatIfSignature.simulation.test.ts` | 5 | what-if — assinatura de auditoria · é determinística para a mesma entrada · muda quando janela, teto ou grade mudam · tolera comparação nula sem lançar … |
@@ -4082,8 +4083,7 @@ _nenhum item encontrado_
 | `src/test/mobilePageLayoutVolta.test.tsx` | 3 | MobilePageLayout - Voltar respeita a origem · volta para a tela anterior (Perfil), nao para o Dashboard · sem historico interno cai no backPath |
 | `src/test/modoOfflineExplicito.test.tsx` | 3 | modo offline explicito · desabilita o resgate e diz que e por falta de conexao · a faixa offline diz o que fica bloqueado, nao promete envio depois |
 | `src/test/movimentoReduzido.test.tsx` | 3 | movimento reduzido (etapa 54) · o toggle do app vira reducedMotion=\ · PageLoader nao pulsa em laco com reduzir movimento |
-| `src/test/notificacoesDesfazer.test.tsx` | 3 | limpar todas as notificações · some da tela na hora, mas o banco só é tocado depois do aviso · desfazer cancela o commit e a lista volta idêntica |
-| … +27 linhas — lista completa em `context.json` | | |
+| … +28 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4411,6 +4411,7 @@ _nenhum item encontrado_
 | ").eq("user_id", user?.id as string).order("created_at", { ascending: false }).limit(5); | `src/pages/SecurityDashboard.tsx` |
 | apenas fallback caso o tipo ainda não esteja cadastrado em sla_targets. | `src/pages/SecurityRunbook.tsx` |
 | Depois disso o dialogo libera a saida: requisicao pendurada nao pode prender o modal. | `src/pages/Shop.tsx` |
+| Etapa 158: sem conexao o resgate nao pode ser enviado (o card ja barra a | `src/pages/Shop.tsx` |
 | tambem fecha; aqui o botao Fechar apenas remove o parametro. */ | `src/pages/TrailDetail.tsx` |
 | o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhookSubscriptionDetail.tsx` |
 | o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhookSubscriptionDetail.tsx` |
@@ -4440,5 +4441,4 @@ _nenhum item encontrado_
 | Limit to 50 for performance | `src/services/highPotentialService.ts` |
 | Log initial placement only if this is the first time (no history row yet). | `src/services/leaguesService.ts` |
 | * Chaves cujo valor nunca deve ir para console, buffer em memória ou Sentry. */ | `src/services/loggingService.ts` |
-| não pode guardar e-mail nem token do usuário. | `src/services/loggingService.ts` |
-| … +81 linhas — lista completa em `context.json` | |
+| … +82 linhas — lista completa em `context.json` | |

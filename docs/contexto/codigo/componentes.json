@@ -9195,11 +9195,12 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 480,
+   "linhas": 486,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",
     "useAuth",
+    "useOnlineStatus",
     "useProfile",
     "usePurchaseReward",
     "useSEO",

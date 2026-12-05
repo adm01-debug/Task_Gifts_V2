@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bb85362b0032bc82c9617841bb8faeef06fe927d",
+  "sha": "5705587c891225e9c6a5ecbc7e93ab4841a56150",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 18:29 UTC",
-  "files_total": 1884,
-  "code_files": 1766,
-  "code_lines": 309339
+  "generated_at": "2026-12-05 18:53 UTC",
+  "files_total": 1885,
+  "code_files": 1767,
+  "code_lines": 309471
  },
  "version": "1.3.2",
- "facts_hash": "73eea078e80aa97b",
+ "facts_hash": "26e128bdcf737314",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 715,
+   ".tsx": 716,
    ".ts": 674,
    ".sql": 341,
    ".mjs": 27,
@@ -56395,7 +56395,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 26087,
+   "lines": 26093,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56959,8 +56959,8 @@
   },
   {
    "module": "src/test",
-   "files": 300,
-   "lines": 37615,
+   "files": 301,
+   "lines": 37741,
    "tables": [
     "kudos",
     "profiles"
@@ -67574,6 +67574,10 @@
    {
     "file": "src/pages/Shop.tsx",
     "text": "Depois disso o dialogo libera a saida: requisicao pendurada nao pode prender o modal."
+   },
+   {
+    "file": "src/pages/Shop.tsx",
+    "text": "Etapa 158: sem conexao o resgate nao pode ser enviado (o card ja barra a"
    },
    {
     "file": "src/pages/TrailDetail.tsx",
@@ -94879,6 +94883,26 @@
    {
     "file": "src/test/lojaItemNaUrl.test.tsx",
     "name": "link com item inexistente avisa e limpa a URL"
+   },
+   {
+    "file": "src/test/lojaResgateBloqueios158.test.tsx",
+    "name": "resgate barrado no card (etapa 158)"
+   },
+   {
+    "file": "src/test/lojaResgateBloqueios158.test.tsx",
+    "name": "com saldo curto o card diz quanto falta, trava o resgate e leva as quests"
+   },
+   {
+    "file": "src/test/lojaResgateBloqueios158.test.tsx",
+    "name": "sem conexao o card diz sem conexao e trava o resgate"
+   },
+   {
+    "file": "src/test/lojaResgateBloqueios158.test.tsx",
+    "name": "conexao cai com o dialogo aberto: confirmar fica bloqueado e explica"
+   },
+   {
+    "file": "src/test/lojaResgateBloqueios158.test.tsx",
+    "name": "com saldo suficiente o resgate abre o dialogo"
    },
    {
     "file": "src/test/lojaResgateIdempotente.test.tsx",
@@ -155012,7 +155036,7 @@
   },
   "src/pages/Shop.tsx": {
    "path": "src/pages/Shop.tsx",
-   "lines": 480,
+   "lines": 486,
    "exports": [
     "function Shop"
    ],
@@ -155046,7 +155070,8 @@
     }
    ],
    "rule_comments": [
-    "Depois disso o dialogo libera a saida: requisicao pendurada nao pode prender o modal."
+    "Depois disso o dialogo libera a saida: requisicao pendurada nao pode prender o modal.",
+    "Etapa 158: sem conexao o resgate nao pode ser enviado (o card ja barra a"
    ]
   },
   "src/pages/ShopAdmin.tsx": {
@@ -166411,6 +166436,18 @@
     "link com item inexistente avisa e limpa a URL"
    ]
   },
+  "src/test/lojaResgateBloqueios158.test.tsx": {
+   "path": "src/test/lojaResgateBloqueios158.test.tsx",
+   "lines": 126,
+   "is_test": true,
+   "tests": [
+    "resgate barrado no card (etapa 158)",
+    "com saldo curto o card diz quanto falta, trava o resgate e leva as quests",
+    "sem conexao o card diz sem conexao e trava o resgate",
+    "conexao cai com o dialogo aberto: confirmar fica bloqueado e explica",
+    "com saldo suficiente o resgate abre o dialogo"
+   ]
+  },
   "src/test/lojaResgateIdempotente.test.tsx": {
    "path": "src/test/lojaResgateIdempotente.test.tsx",
    "lines": 100,
@@ -175248,10 +175285,20 @@
   }
  },
  "git": {
-  "sha": "bb85362b0032bc82c9617841bb8faeef06fe927d",
+  "sha": "5705587c891225e9c6a5ecbc7e93ab4841a56150",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "5705587",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix: loja bloqueia o resgate sem conexão também no diálogo (#457)",
+    "files": [
+     "src/pages/Shop.tsx",
+     "src/test/lojaResgateBloqueios158.test.tsx"
+    ]
+   },
    {
     "sha": "bb85362",
     "date": "2026-12-05",
@@ -175651,16 +175698,6 @@
      "src/pages/Postmortems.tsx",
      "src/test/acaoDestrutivaConfirma.test.tsx"
     ]
-   },
-   {
-    "sha": "7295e51",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat: publicar, travar e anular mercado pedem confirmacao com numero de apostas e pote (etapa 119) (#422)",
-    "files": [
-     "src/components/prediction/PredictionAdminRow.tsx",
-     "src/test/mercadoConfirmaAcao.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -175685,7 +175722,7 @@
     3
    ],
    [
-    "src/components/prediction/PredictionAdminRow.tsx",
+    "src/pages/Shop.tsx",
     2
    ],
    [

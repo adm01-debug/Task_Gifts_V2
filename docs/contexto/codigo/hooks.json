@@ -27,7 +27,7 @@
     "src/components/accessibility/index.ts",
     "src/hooks/useHaptics.ts"
    ],
-   "coberto_por_testes": 9
+   "coberto_por_testes": 10
   },
   {
    "arquivo": "src/components/accessibility/index.ts",
@@ -3018,11 +3018,12 @@
     "useSyncExternalStore"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/OfflineIndicator.tsx",
     "src/components/shop/RewardCard.tsx",
-    "src/pages/Checkins.tsx"
+    "src/pages/Checkins.tsx",
+    "src/pages/Shop.tsx"
    ],
    "coberto_por_testes": 0
   },

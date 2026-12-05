@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1078,
- "arestas": 4933,
+ "arestas": 4934,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -138,7 +138,7 @@
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 24
+   "importado_por": 25
   },
   {
    "arquivo": "supabase/functions/_shared/contracts/common.ts",

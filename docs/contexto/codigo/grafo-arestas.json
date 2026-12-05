@@ -5761,6 +5761,7 @@
    "src/components/ui/sonner.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useAuth.tsx",
+   "src/hooks/useOnlineStatus.ts",
    "src/hooks/useProfiles.ts",
    "src/hooks/useSEO.ts",
    "src/hooks/useScrollHeader.ts",
