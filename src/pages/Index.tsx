@@ -170,7 +170,10 @@ function Index() {
           className="flex-1 overflow-auto relative z-10 [padding-bottom:calc(6rem+env(safe-area-inset-bottom,0px))] md:[padding-bottom:0px]"
         >
          {/* Top Header */}
-         <DashboardHeader onMenuClick={handleMenuClick} />
+         <DashboardHeader
+           onMenuClick={handleMenuClick}
+           menuExpanded={isMobile ? undefined : !sidebarCollapsed}
+         />
  
          <main id="main-content" aria-label="Dashboard principal" tabIndex={-1} className="focus:outline-none">
          {/* Dashboard Content */}
