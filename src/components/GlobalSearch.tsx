@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo } from "react";
+﻿import { useState, useEffect, useCallback, useMemo } from "react";
 import { rotuloDoMenu } from "@/lib/routes";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -23,6 +23,9 @@ import {
   type RecentSearch,
 } from "@/components/search/searchUtils";
 import { useAuth } from "@/hooks/useAuth";
+import { useRBAC } from "@/hooks/useRBAC";
+import { useShopRewards } from "@/hooks/useShop";
+import { lerEscopo, destinosVisiveis, acoesVisiveis } from "@/components/search/destinosDaBusca";
 
 interface GlobalSearchProps {
   trigger?: React.ReactNode;
@@ -48,6 +51,12 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
   const { data: profiles, isLoading: carregandoPerfis, isError: erroPerfis, refetch: refazerPerfis } =
     useProfiles({ enabled: open });
   const { data: departments } = useDepartments();
+  // Etapa 173: telas e acoes respeitam o mesmo papel do menu lateral.
+  const { isAdmin, isManager } = useRBAC();
+  const papeis = useMemo(() => ({ isAdmin, isManager }), [isAdmin, isManager]);
+  const destinos = useMemo(() => destinosVisiveis(papeis), [papeis]);
+  const acoes = useMemo(() => acoesVisiveis(papeis), [papeis]);
+  const { data: rewards } = useShopRewards();
 
   const hasActiveFilters = categoryFilter !== "all" || difficultyFilter !== "all" || selectedDepartments.length > 0;
 
@@ -87,12 +96,12 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
   }, [navigate, debouncedSearchQuery, userId]);
 
   const quickActions = useMemo(() => [
-    { id: "dashboard", label: rotuloDoMenu("/"), icon: "🏠", route: "/" },
-    { id: "trails", label: rotuloDoMenu("/trails"), icon: "📚", route: "/trails" },
-    { id: "quiz", label: rotuloDoMenu("/quiz"), icon: "🎯", route: "/quiz" },
-    { id: "shop", label: rotuloDoMenu("/loja"), icon: "🛍️", route: "/loja" },
-    { id: "achievements", label: rotuloDoMenu("/conquistas"), icon: "🏆", route: "/conquistas" },
-    { id: "profile", label: rotuloDoMenu("/profile"), icon: "👤", route: "/profile" },
+    { id: "dashboard", label: rotuloDoMenu("/"), icon: "ðŸ ", route: "/" },
+    { id: "trails", label: rotuloDoMenu("/trails"), icon: "ðŸ“š", route: "/trails" },
+    { id: "quiz", label: rotuloDoMenu("/quiz"), icon: "ðŸŽ¯", route: "/quiz" },
+    { id: "shop", label: rotuloDoMenu("/loja"), icon: "ðŸ›ï¸", route: "/loja" },
+    { id: "achievements", label: rotuloDoMenu("/conquistas"), icon: "ðŸ†", route: "/conquistas" },
+    { id: "profile", label: rotuloDoMenu("/profile"), icon: "ðŸ‘¤", route: "/profile" },
   ], []);
 
   const handleRecentSelect = useCallback((recent: RecentSearch) => {
@@ -133,9 +142,35 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
     return result;
   }, [quests, difficultyFilter, selectedDepartments]);
 
-  const trailSearchResults = useFuseSearch(preFilteredTrails, ['title', 'description'], debouncedSearchQuery, { ...SEARCH_PRESETS.content, limit: 8 });
-  const questSearchResults = useFuseSearch(preFilteredQuests, ['title', 'description'], debouncedSearchQuery, { ...SEARCH_PRESETS.content, limit: 8 });
-  const userSearchResults = useFuseSearch(profiles || [], ['display_name', 'email'], debouncedSearchQuery, { ...SEARCH_PRESETS.loose, limit: 8 });
+  // Etapa 173: prefixes escopam a busca (">" acoes, "@" pessoas, "#" trilhas, "$" loja).
+  const { escopo, termo: termoDaBusca } = useMemo(() => lerEscopo(debouncedSearchQuery), [debouncedSearchQuery]);
+  const busca_tudo = escopo === "tudo";
+  const buscaAcoes = escopo === "acoes";
+  const desejandoTrilhas = busca_tudo || escopo === "trilhas";
+  const desejandoPessoas = busca_tudo || escopo === "pessoas";
+  const desejandoLoja = busca_tudo || escopo === "loja";
+
+  const telaSearchResults = useFuseSearch(
+    escopo === "tudo" || escopo === "acoes" ? destinos : [],
+    ['label', 'keywords', 'route'],
+    termoDaBusca,
+    { ...SEARCH_PRESETS.loose, limit: 4 },
+  );
+  const acaoSearchResults = useFuseSearch(
+    busca_tudo || buscaAcoes ? acoes : [],
+    ['label', 'keywords'],
+    termoDaBusca,
+    { ...SEARCH_PRESETS.loose, limit: 4 },
+  );
+  const recompensaSearchResults = useFuseSearch(
+    desejandoLoja ? (rewards ?? []) : [],
+    ['name', 'description'],
+    termoDaBusca,
+    { ...SEARCH_PRESETS.content, limit: 5 },
+  );
+  const trailSearchResults = useFuseSearch(desejandoTrilhas ? preFilteredTrails : [], ['title', 'description'], termoDaBusca, { ...SEARCH_PRESETS.content, limit: 8 });
+  const questSearchResults = useFuseSearch(busca_tudo ? preFilteredQuests : [], ['title', 'description'], termoDaBusca, { ...SEARCH_PRESETS.content, limit: 8 });
+  const userSearchResults = useFuseSearch(desejandoPessoas ? profiles || [] : [], ['display_name', 'email'], termoDaBusca, { ...SEARCH_PRESETS.loose, limit: 8 });
 
   // Etapa 172: lista vazia por falha de rede nao pode parecer "nao encontrei".
   const estadoDaBusca = useMemo(() => {
@@ -154,6 +189,9 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
     }
     if (
       termo.length > 0 &&
+      telaSearchResults.length === 0 &&
+      acaoSearchResults.length === 0 &&
+      recompensaSearchResults.length === 0 &&
       trailSearchResults.length === 0 &&
       questSearchResults.length === 0 &&
       userSearchResults.length === 0
@@ -167,6 +205,9 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
     erroPerfis,
     carregandoTrilhas,
     carregandoPerfis,
+    telaSearchResults.length,
+    acaoSearchResults.length,
+    recompensaSearchResults.length,
     trailSearchResults.length,
     questSearchResults.length,
     userSearchResults.length,
@@ -174,6 +215,27 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
     refazerPerfis,
   ]);
 
+
+  const handleTela = useCallback((rota: string, label: string) => {
+    saveSearchTerm(debouncedSearchQuery, userId);
+    setRecentSearches(saveRecentSearch({ id: rota, type: "action", label, icon: "🧭" }, userId));
+    setOpen(false);
+    navigate(rota);
+  }, [debouncedSearchQuery, userId, navigate]);
+
+  const handleAcao = useCallback((acao: { id: string; label: string; icon: string; route: string }) => {
+    saveSearchTerm(debouncedSearchQuery, userId);
+    setRecentSearches(saveRecentSearch({ id: acao.id, type: "action", label: acao.label, icon: acao.icon }, userId));
+    setOpen(false);
+    navigate(acao.route);
+  }, [debouncedSearchQuery, userId, navigate]);
+
+  const handleRecompensa = useCallback((recompensa: { id: string; name: string; price_coins: number }) => {
+    saveSearchTerm(debouncedSearchQuery, userId);
+    setOpen(false);
+    // Abre a recompensa na loja (etapa 176 trata o param ?reward=<id>).
+    navigate(`/loja?reward=${encodeURIComponent(recompensa.id)}`);
+  }, [debouncedSearchQuery, userId, navigate]);
 
   const handleQuickAction = (action: typeof quickActions[0]) => {
     setRecentSearches(saveRecentSearch({ id: action.id, type: "action", label: action.label, icon: action.icon }, userId));
@@ -184,8 +246,8 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
   return (
     <>
       {trigger ? (
-        // O invólucro não pode ser focável nem um segundo botão: o gatilho
-        // recebido já é um <button> e o leitor de tela anunciava dois "Buscar".
+        // O invÃ³lucro nÃ£o pode ser focÃ¡vel nem um segundo botÃ£o: o gatilho
+        // recebido jÃ¡ Ã© um <button> e o leitor de tela anunciava dois "Buscar".
         <div onClick={() => setOpen(true)} className="contents">
           {trigger}
         </div>
@@ -208,7 +270,7 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
 
       <CommandDialog open={open} onOpenChange={setOpen}>
         <div className="flex items-center border-b border-border">
-          <CommandInput placeholder="Buscar trilhas, quests, usuários..." className="flex-1" value={searchQuery} onValueChange={setSearchQuery} />
+          <CommandInput placeholder="Buscar trilhas, quests, usuÃ¡rios..." className="flex-1" value={searchQuery} onValueChange={setSearchQuery} />
           <Button
             variant="ghost" size="sm"
             onClick={() => setShowFilters(!showFilters)}
@@ -255,7 +317,13 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
           userSearchResults={userSearchResults}
           handleSelect={handleSelect}
           estadoDaBusca={estadoDaBusca}
-          termoBuscado={debouncedSearchQuery.trim()}
+          termoBuscado={termoDaBusca}
+          telaSearchResults={telaSearchResults}
+          acaoSearchResults={acaoSearchResults}
+          recompensaSearchResults={recompensaSearchResults}
+          onTelaSelect={handleTela}
+          onAcaoSelect={handleAcao}
+          onRecompensaSelect={handleRecompensa}
         />
       </CommandDialog>
     </>
