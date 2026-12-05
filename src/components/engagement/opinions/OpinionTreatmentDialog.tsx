@@ -86,7 +86,7 @@ export function OpinionTreatmentDialog({ entry, onClose }: OpinionTreatmentDialo
                 {(responses.data ?? []).map((r) => (
                   <div key={r.id} className="rounded-lg border border-border/60 p-3 text-sm">
                     <div className="mb-1 flex items-center gap-2">
-                      <Badge variant={r.isInternal ? "outline" : "secondary"} className="text-[10px]">
+                      <Badge variant={r.isInternal ? "outline" : "secondary"} className="text-caption">
                         {r.isInternal ? "Nota interna" : "Resposta oficial"}
                       </Badge>
                       <span className="text-xs text-muted-foreground">

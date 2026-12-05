@@ -226,7 +226,7 @@ function PlanCard({
                           </p>
                         </div>
 
-                        <Badge className={`text-[10px] ${PRIORITY_COLORS[action.priority]}`}>
+                        <Badge className={`text-caption ${PRIORITY_COLORS[action.priority]}`}>
                           {action.priority}
                         </Badge>
                       </motion.div>

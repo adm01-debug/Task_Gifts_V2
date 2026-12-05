@@ -169,15 +169,15 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
           <div>
             <h3 className="font-black uppercase tracking-[0.2em] text-xs text-foreground">Tactical ranking</h3>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] text-primary font-black uppercase tracking-tighter italic">ALPHA_SECTOR_01</span>
-              <Badge variant="outline" className="h-4 text-[8px] border-primary/20 text-primary/70 font-black">ACTIVE</Badge>
+              <span className="text-caption text-primary font-black uppercase tracking-tighter italic">ALPHA_SECTOR_01</span>
+              <Badge variant="outline" className="h-4 text-caption border-primary/20 text-primary/70 font-black">ACTIVE</Badge>
             </div>
           </div>
         </div>
         <motion.div
           animate={{ opacity: [0.6, 1, 0.6] }}
           transition={{ duration: 1.5, repeat: Infinity }}
-          className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-[10px] font-black uppercase tracking-[0.25em] shadow-[0_0_15px_rgba(16,185,129,0.1)]"
+          className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-caption font-black uppercase tracking-[0.25em] shadow-[0_0_15px_rgba(16,185,129,0.1)]"
         >
           <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_10px_#10b981]" />
           Realtime
@@ -281,8 +281,8 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
                 {player.isCurrentUser ? "You" : player.name}
               </p>
               <div className="flex items-center gap-2">
-                <Badge variant="outline" className="px-1.5 h-4 text-[9px] border-white/10 text-muted-foreground font-black">LVL {player.level}</Badge>
-                <span className="text-[10px] text-muted-foreground font-bold tracking-widest uppercase">Operative</span>
+                <Badge variant="outline" className="px-1.5 h-4 text-caption border-white/10 text-muted-foreground font-black">LVL {player.level}</Badge>
+                <span className="text-caption text-muted-foreground font-bold tracking-widest uppercase">Operative</span>
               </div>
             </div>
             <div className="text-right">
@@ -292,7 +292,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
               </div>
               <div className="flex items-center justify-end gap-2">
                 <div className="px-2 py-0.5 rounded-full bg-black/40 border border-white/5 flex items-center gap-1.5">
-                  <span className="text-[9px] font-black text-orange-500">{player.streak}D</span>
+                  <span className="text-caption font-black text-orange-500">{player.streak}D</span>
                   <div className="w-1.5 h-1.5 rounded-full bg-orange-500 shadow-[0_0_8px_#f97316]" />
                 </div>
                 {getTrendIcon(player.trend)}
@@ -308,7 +308,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
           whileHover={{ scale: 1.02, boxShadow: "0 0 24px rgba(var(--primary-rgb), 0.45)" }}
           whileTap={{ scale: 0.98 }}
           onClick={handleViewRanking}
-          className="w-full py-4 rounded-2xl bg-white/5 border border-white/10 text-[10px] font-black uppercase tracking-[0.4em] text-primary transition-all duration-300 shadow-glow-sm"
+          className="w-full py-4 rounded-2xl bg-white/5 border border-white/10 text-caption font-black uppercase tracking-[0.4em] text-primary transition-all duration-300 shadow-glow-sm"
         >
           Access Full Archives
         </motion.button>

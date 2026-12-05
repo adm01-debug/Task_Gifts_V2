@@ -49,13 +49,13 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
             {isLocked && (
               <div className="px-2 py-1 bg-black/60 backdrop-blur-md rounded-lg border border-white/10 flex items-center gap-1.5">
                 <Lock className="w-3 h-3 text-amber-500" />
-                <span className="text-[10px] font-black uppercase text-white tracking-widest">Bloqueado</span>
+                <span className="text-caption font-black uppercase text-white tracking-widest">Bloqueado</span>
               </div>
             )}
             {hasCertification && !isLocked && (
               <div className="px-2 py-1 bg-amber-500/20 backdrop-blur-md rounded-lg border border-amber-500/30 flex items-center gap-1.5">
                 <Award className="w-3 h-3 text-amber-500" />
-                <span className="text-[10px] font-black uppercase text-amber-500 tracking-widest">Elite</span>
+                <span className="text-caption font-black uppercase text-amber-500 tracking-widest">Elite</span>
               </div>
             )}
           </div>
@@ -96,7 +96,7 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
           )}
           {enrollment && (
             <div className="space-y-2 py-1">
-              <div className="flex justify-between text-[10px] font-black uppercase tracking-widest"><span className="text-muted-foreground">Sync progress</span><span className="text-primary">{progress}%</span></div>
+              <div className="flex justify-between text-caption font-black uppercase tracking-widest"><span className="text-muted-foreground">Sync progress</span><span className="text-primary">{progress}%</span></div>
               <div className="h-1.5 w-full bg-muted/30 rounded-full overflow-hidden">
                 <motion.div 
                   initial={{ width: 0 }}

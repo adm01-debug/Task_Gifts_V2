@@ -234,7 +234,7 @@ export function AvatarCustomizer({
 
                             {/* Rarity */}
                             <p className={cn(
-                              "text-[10px] mt-1",
+                              "text-caption mt-1",
                               item.rarity === 'common' && "text-muted-foreground",
                               item.rarity === 'rare' && "text-secondary",
                               item.rarity === 'epic' && "text-accent",
@@ -254,7 +254,7 @@ export function AvatarCustomizer({
                               <div className="absolute top-1 right-1">
                                 {item.unlock_type === 'purchase' ? (
                                   <div className={cn(
-                                    "flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold",
+                                    "flex items-center gap-1 px-1.5 py-0.5 rounded text-caption font-semibold",
                                     canAfford ? "bg-gold/20 text-gold" : "bg-destructive/20 text-destructive"
                                   )}>
                                     <Coins className="w-3 h-3" />
@@ -270,7 +270,7 @@ export function AvatarCustomizer({
                               <div className="absolute inset-0 rounded-xl bg-background/60 flex items-center justify-center">
                                 <div className="text-center">
                                   <Lock className="w-4 h-4 mx-auto text-muted-foreground" />
-                                  <p className="text-[9px] text-muted-foreground mt-1 px-1">
+                                  <p className="text-caption text-muted-foreground mt-1 px-1">
                                     {item.unlockReason}
                                   </p>
                                 </div>

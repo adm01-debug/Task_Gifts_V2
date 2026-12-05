@@ -19,7 +19,7 @@ export function CollectionProgressBar({ progress }: CollectionProgressBarProps) 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {CARD_RARITIES.map((rarity) => (
           <div key={rarity} className="rounded-lg bg-muted/40 px-2 py-1.5 text-center">
-            <p className="text-[10px] uppercase tracking-wide text-muted-foreground">
+            <p className="text-caption uppercase tracking-wide text-muted-foreground">
               {RARITY_LABEL[rarity]}
             </p>
             <p className="text-sm font-semibold text-foreground">

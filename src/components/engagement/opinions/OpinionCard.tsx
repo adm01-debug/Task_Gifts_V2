@@ -33,13 +33,13 @@ export function OpinionCard({ entry, onSupport, onOpen, supportPending, classNam
     <Card className={cn("glass border-border/50", className)}>
       <CardContent className="space-y-3 p-4">
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant={URGENCY_VARIANT[entry.urgency] ?? "secondary"} className="text-[10px]">
+          <Badge variant={URGENCY_VARIANT[entry.urgency] ?? "secondary"} className="text-caption">
             {entry.urgencyLabel}
           </Badge>
-          <Badge variant="outline" className="text-[10px]">
+          <Badge variant="outline" className="text-caption">
             {entry.categoryLabel}
           </Badge>
-          <Badge variant="secondary" className="text-[10px]">
+          <Badge variant="secondary" className="text-caption">
             {entry.statusLabel}
           </Badge>
           <span className={cn("ml-auto flex items-center gap-1 text-xs", SLA_STYLES[entry.sla.state])}>

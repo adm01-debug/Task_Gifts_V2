@@ -58,11 +58,11 @@ function ContributorRow({ row }: { row: LeaderboardRow }) {
       </div>
       {(row.projectedCoins > 0 || row.projectedXp > 0) && (
         <div className="hidden shrink-0 flex-col items-end gap-1 sm:flex">
-          <Badge variant="secondary" className="gap-1 text-[11px]">
+          <Badge variant="secondary" className="gap-1 text-caption">
             <Coins className="h-3 w-3" />
             {row.projectedCoins.toLocaleString("pt-BR")}
           </Badge>
-          <Badge variant="outline" className="gap-1 text-[11px]">
+          <Badge variant="outline" className="gap-1 text-caption">
             <Sparkles className="h-3 w-3" />
             {row.projectedXp.toLocaleString("pt-BR")} XP
           </Badge>
@@ -105,7 +105,7 @@ export function BossContributorsCard({
           Ranking de contribuintes
         </CardTitle>
         {board.contributors > 0 && (
-          <Badge variant="outline" className="text-[11px]">
+          <Badge variant="outline" className="text-caption">
             {board.contributors} participante{board.contributors === 1 ? "" : "s"}
           </Badge>
         )}

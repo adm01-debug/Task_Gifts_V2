@@ -231,7 +231,7 @@ export const AnalyticsWidget = () => {
             <div className="flex items-center justify-between mb-1">
               <metric.icon className="w-4 h-4 text-muted-foreground" />
               <div
-                className={`flex items-center gap-0.5 text-[10px] font-medium ${
+                className={`flex items-center gap-0.5 text-caption font-medium ${
                   metric.positive ? "text-success" : "text-destructive"
                 }`}
               >
@@ -244,7 +244,7 @@ export const AnalyticsWidget = () => {
               </div>
             </div>
             <p className="text-lg font-bold">{metric.value}</p>
-            <p className="text-[10px] text-muted-foreground">{metric.label}</p>
+            <p className="text-caption text-muted-foreground">{metric.label}</p>
           </motion.div>
         ))}
       </div>

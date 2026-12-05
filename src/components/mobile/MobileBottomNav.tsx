@@ -182,7 +182,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
                           )} />
                         </motion.div>
                         <span className={cn(
-                          "text-[10px] font-medium leading-tight",
+                          "text-caption font-medium leading-tight",
                           active && "font-semibold"
                         )}>
                           {item.label}
@@ -258,7 +258,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
                   </motion.div>
                   <motion.span 
                     className={cn(
-                      "relative z-10 text-[10px] mt-0.5 transition-all duration-200",
+                      "relative z-10 text-caption mt-0.5 transition-all duration-200",
                       active ? "text-primary font-semibold" : "text-muted-foreground font-medium"
                     )}
                     animate={{ opacity: active ? 1 : 0.75 }}
@@ -309,7 +309,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
               </motion.div>
               <motion.span 
                 className={cn(
-                  "relative z-10 text-[10px] font-medium mt-1 transition-colors duration-200",
+                  "relative z-10 text-caption font-medium mt-1 transition-colors duration-200",
                   isMoreActive ? "text-primary font-semibold" : "text-muted-foreground"
                 )}
               >

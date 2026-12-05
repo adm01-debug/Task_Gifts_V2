@@ -60,7 +60,7 @@ export function ProfileAchievements() {
               <span className="text-3xl font-black italic text-primary">{userAchievements.length}</span>
               <span className="text-sm font-bold text-muted-foreground">/ {allAchievements.length}</span>
             </div>
-            <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Operações concluídas</span>
+            <span className="text-caption font-black uppercase tracking-widest text-muted-foreground/60">Operações concluídas</span>
           </div>
         </div>
   
@@ -115,7 +115,7 @@ export function ProfileAchievements() {
                         {/* Rarity Tag (only for elite items) */}
                         {isUnlocked && (rarity === 'epic' || rarity === 'legendary') && (
                           <div className={cn(
-                            "absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full text-[8px] font-black uppercase tracking-tighter z-10 whitespace-nowrap",
+                            "absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full text-caption font-black uppercase tracking-tighter z-10 whitespace-nowrap",
                             rarity === 'legendary' ? "bg-amber-500 text-amber-950" : "bg-purple-500 text-purple-950"
                           )}>
                             {config.label}
@@ -133,7 +133,7 @@ export function ProfileAchievements() {
                           <motion.div 
                             initial={{ scale: 0 }}
                             animate={{ scale: 1 }}
-                            className="absolute -bottom-1 -right-1 w-6 h-6 bg-emerald-500 rounded-lg flex items-center justify-center text-[10px] text-white shadow-lg border border-white/20 z-20"
+                            className="absolute -bottom-1 -right-1 w-6 h-6 bg-emerald-500 rounded-lg flex items-center justify-center text-caption text-white shadow-lg border border-white/20 z-20"
                           >
                             <Sparkles className="w-3 h-3" />
                           </motion.div>
@@ -150,24 +150,24 @@ export function ProfileAchievements() {
                         <div className="flex items-center gap-2">
                           <span className="text-sm font-black italic uppercase text-primary">{achievement.name}</span>
                           <span className={cn(
-                            "text-[8px] px-1.5 py-0.5 rounded font-black uppercase",
+                            "text-caption px-1.5 py-0.5 rounded font-black uppercase",
                             rarity === 'legendary' ? "bg-amber-500/20 text-amber-500" : 
                             rarity === 'epic' ? "bg-purple-500/20 text-purple-500" : "bg-muted text-muted-foreground"
                           )}>
                             {config.label}
                           </span>
                         </div>
-                        <p className="text-[10px] text-muted-foreground font-medium leading-tight">
+                        <p className="text-caption text-muted-foreground font-medium leading-tight">
                           {achievement.description || "Descrição de missão confidencial."}
                         </p>
                         {achievement.xp_reward && (
                           <div className="pt-1 flex items-center gap-1">
                             <Zap className="w-3 h-3 text-success" />
-                            <span className="text-[10px] font-black text-success">+{achievement.xp_reward} XP</span>
+                            <span className="text-caption font-black text-success">+{achievement.xp_reward} XP</span>
                           </div>
                         )}
                         {!isUnlocked && (
-                          <div className="pt-2 flex items-center gap-1.5 text-[8px] font-black uppercase text-amber-500/60">
+                          <div className="pt-2 flex items-center gap-1.5 text-caption font-black uppercase text-amber-500/60">
                             <Shield className="w-3 h-3" />
                             Bloqueado: nível de Acesso Requerido
                           </div>
@@ -185,7 +185,7 @@ export function ProfileAchievements() {
           whileHover={{ scale: 1.02, x: 5 }}
           whileTap={{ scale: 0.98 }}
           onClick={() => navigate("/conquistas")}
-          className="w-full py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all duration-300 text-[10px] font-black uppercase tracking-[0.3em] flex items-center justify-center gap-3 text-muted-foreground hover:text-primary group"
+          className="w-full py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all duration-300 text-caption font-black uppercase tracking-[0.3em] flex items-center justify-center gap-3 text-muted-foreground hover:text-primary group"
         >
           Acessar arsenal completo 
           <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />

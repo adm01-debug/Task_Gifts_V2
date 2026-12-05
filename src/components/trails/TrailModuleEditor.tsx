@@ -230,7 +230,7 @@ export function TrailModuleEditor({
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-semibold">{module.title}</p>
                       <div className="mt-1 flex flex-wrap items-center gap-2">
-                        <Badge variant="outline" className="text-[10px]">
+                        <Badge variant="outline" className="text-caption">
                           {CONTENT_TYPE_LABELS[module.content_type as ModuleContentType] ??
                             module.content_type}
                         </Badge>

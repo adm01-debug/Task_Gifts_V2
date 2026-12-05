@@ -27,7 +27,7 @@ export function TelemetryStatsCards({ verySlow, slow, errors, avgDuration }: Tel
             </div>
             <div>
               <p className="text-2xl font-bold">{item.value}</p>
-              <p className="text-[11px] text-muted-foreground">{item.label}</p>
+              <p className="text-caption text-muted-foreground">{item.label}</p>
             </div>
           </CardContent>
         </Card>

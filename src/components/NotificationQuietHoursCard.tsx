@@ -204,7 +204,7 @@ export function NotificationQuietHoursCard() {
                 <Label htmlFor="quiet-hours-enabled" className="text-sm font-medium">
                   Silenciar avisos push neste horario
                 </Label>
-                <p className="text-[11px] text-muted-foreground">{resumo}</p>
+                <p className="text-caption text-muted-foreground">{resumo}</p>
               </div>
               <Switch
                 id="quiet-hours-enabled"
@@ -249,7 +249,7 @@ export function NotificationQuietHoursCard() {
                 <Label htmlFor="quiet-hours-weekends" className="text-sm font-medium">
                   Aplicar tambem em sabado e domingo
                 </Label>
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-caption text-muted-foreground">
                   Desligado, a janela nao inicia no fim de semana - uma janela que comecou na sexta
                   ainda termina no sabado.
                 </p>

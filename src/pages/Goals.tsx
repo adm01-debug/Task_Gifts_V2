@@ -112,7 +112,7 @@ export default function Goals() {
                       <Shield className="h-4 w-4 text-white/5 group-hover:text-primary/20 transition-colors" />
                     </div>
                     <div className="space-y-1">
-                      <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">{stat.label}</p>
+                      <p className="text-caption font-black uppercase tracking-[0.2em] text-slate-500">{stat.label}</p>
                       <p className="text-3xl font-black italic tracking-tighter text-white">{stat.value}</p>
                     </div>
                   </CardContent>
@@ -129,40 +129,40 @@ export default function Goals() {
               </div>
               <div>
                 <h2 className="text-2xl font-black italic uppercase tracking-tighter text-white">Centro de operações</h2>
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Sistema de alinhamento estratégico</p>
+                <p className="text-caption font-black uppercase tracking-[0.2em] text-slate-500">Sistema de alinhamento estratégico</p>
               </div>
             </div>
 
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogTrigger asChild>
-                <Button className="h-14 px-8 rounded-2xl font-black uppercase tracking-[0.3em] text-[10px] bg-white text-black hover:bg-zinc-200 shadow-2xl transition-all hover:scale-105 active:scale-95">
+                <Button className="h-14 px-8 rounded-2xl font-black uppercase tracking-[0.3em] text-caption bg-white text-black hover:bg-zinc-200 shadow-2xl transition-all hover:scale-105 active:scale-95">
                   <Plus className="h-4 w-4 mr-2" /> Novo objetivo
                 </Button>
               </DialogTrigger>
               <DialogContent className="sm:max-w-[500px] bg-[#0A0C10] border-white/10 rounded-2xl p-8">
                 <DialogHeader className="mb-6">
                   <DialogTitle className="text-3xl font-black italic uppercase tracking-tighter text-white">Criar nova diretriz</DialogTitle>
-                  <p className="text-[10px] font-black uppercase tracking-widest text-slate-500 mt-1">Autorização de protocolo tático nível 1</p>
+                  <p className="text-caption font-black uppercase tracking-widest text-slate-500 mt-1">Autorização de protocolo tático nível 1</p>
                 </DialogHeader>
                 <div className="space-y-6">
                   <div className="space-y-2">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-slate-500">Título da Operação *</Label>
+                    <Label className="text-caption font-black uppercase tracking-widest text-slate-500">Título da Operação *</Label>
                     <Input value={newGoal.title} onChange={(e) => setNewGoal({ ...newGoal, title: e.target.value })} placeholder="Ex: dominação de Mercado Q3" className="bg-white/5 border-white/10 rounded-xl h-12" />
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-slate-500">Briefing técnico</Label>
+                    <Label className="text-caption font-black uppercase tracking-widest text-slate-500">Briefing técnico</Label>
                     <Textarea value={newGoal.description} onChange={(e) => setNewGoal({ ...newGoal, description: e.target.value })} placeholder="Detalhes táticos da missão..." className="bg-white/5 border-white/10 rounded-xl min-h-[100px]" />
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-500">Nível de alcance</Label>
+                      <Label className="text-caption font-black uppercase tracking-widest text-slate-500">Nível de alcance</Label>
                       <Select value={newGoal.goal_type} onValueChange={(v) => setNewGoal({ ...newGoal, goal_type: v })}>
                         <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-12"><SelectValue /></SelectTrigger>
                         <SelectContent className="bg-[#0A0C10] border-white/10"><SelectItem value="personal">Pessoal</SelectItem><SelectItem value="team">Time</SelectItem><SelectItem value="company">Empresa</SelectItem></SelectContent>
                       </Select>
                     </div>
                     <div className="space-y-2">
-                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-500">Prioridade de campo</Label>
+                      <Label className="text-caption font-black uppercase tracking-widest text-slate-500">Prioridade de campo</Label>
                       <Select value={newGoal.priority} onValueChange={(v) => setNewGoal({ ...newGoal, priority: v })}>
                         <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-12"><SelectValue /></SelectTrigger>
                         <SelectContent className="bg-[#0A0C10] border-white/10"><SelectItem value="low">Baixa</SelectItem><SelectItem value="medium">Média</SelectItem><SelectItem value="high">Alta</SelectItem></SelectContent>
@@ -170,7 +170,7 @@ export default function Goals() {
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-slate-500">Data limite de sincronização</Label>
+                    <Label className="text-caption font-black uppercase tracking-widest text-slate-500">Data limite de sincronização</Label>
                     <Input type="date" value={newGoal.due_date} onChange={(e) => setNewGoal({ ...newGoal, due_date: e.target.value })} className="bg-white/5 border-white/10 rounded-xl h-12" />
                   </div>
                   <Button onClick={handleCreateGoal} className="w-full h-14 rounded-xl font-black uppercase tracking-widest shadow-2xl" disabled={isCreating}>
@@ -192,11 +192,11 @@ export default function Goals() {
                   <TabsTrigger 
                     key={tab.id}
                     value={tab.id} 
-                    className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-4 h-auto text-[10px] font-black uppercase tracking-[0.2em] flex items-center gap-3 transition-all"
+                    className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-4 h-auto text-caption font-black uppercase tracking-[0.2em] flex items-center gap-3 transition-all"
                   >
                     <tab.icon className="w-4 h-4" />
                     {tab.label}
-                    <Badge variant="outline" className="bg-white/5 border-white/10 text-[9px] font-black px-1.5 py-0">
+                    <Badge variant="outline" className="bg-white/5 border-white/10 text-caption font-black px-1.5 py-0">
                       {tab.count}
                     </Badge>
                   </TabsTrigger>

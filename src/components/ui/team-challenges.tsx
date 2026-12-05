@@ -156,7 +156,7 @@ export function TeamChallenges({
                     <div className="flex items-center gap-2 mb-1">
                       <h4 className="font-semibold text-sm">{challenge.title}</h4>
                       <span className={cn(
-                        "px-1.5 py-0.5 rounded-full text-[10px] font-medium",
+                        "px-1.5 py-0.5 rounded-full text-caption font-medium",
                         challenge.type === "collaborative"
                           ? "bg-blue-500/10 text-blue-600"
                           : "bg-orange-500/10 text-orange-600"
@@ -182,7 +182,7 @@ export function TeamChallenges({
                     </div>
 
                     {/* Meta info */}
-                    <div className="flex items-center gap-3 mt-2 text-[10px] text-muted-foreground">
+                    <div className="flex items-center gap-3 mt-2 text-caption text-muted-foreground">
                       <div className="flex items-center gap-1">
                         <Users className="w-3 h-3" />
                         <span>{challenge.teamName}</span>
@@ -255,7 +255,7 @@ export function TeamChallenges({
                               {/* Avatar */}
                               <Avatar className="w-7 h-7">
                                 <AvatarImage src={member.avatar} />
-                                <AvatarFallback className="text-[10px]">
+                                <AvatarFallback className="text-caption">
                                   {member.name.split(" ").map(n => n[0]).join("")}
                                 </AvatarFallback>
                               </Avatar>
