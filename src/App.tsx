@@ -12,7 +12,7 @@ import { PWAInstallPrompt } from "@/components/PWAInstallPrompt";
 import { AtualizacaoDoApp } from "@/components/AtualizacaoDoApp";
 import { MobileBottomNav, NetworkStatusBar } from "@/components/mobile";
 import { ScrollToTopFABDaRota, AppShellSkeleton, IndicadorAtrasado } from "@/components/navigation";
-import { AccessibilityProvider, SkipLinks, useAccessibilityOpcoes } from "@/components/accessibility";
+import { SkipLinks, useAccessibilityOpcoes } from "@/components/accessibility";
 import { TourSpotlight, TourLauncher } from "@/components/onboarding";
 import { CommandPalette } from "@/components/CommandPalette";
 import { FloatingCommandHint } from "@/components/ui/command-trigger";
