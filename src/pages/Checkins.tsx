@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Checkbox } from "@/components/ui/checkbox";
+import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 import { useCheckins } from "@/hooks/useCheckins";
 import { toast } from "@/components/ui/sonner";
 import { format } from "date-fns";
@@ -35,6 +36,7 @@ interface Profile {
 export default function Checkins() {
   const navigate = useNavigate();
   const isMobile = useIsMobile();
+  const { isOffline } = useOnlineStatus();
   const { templates, checkins, upcomingCheckins, isLoading, createCheckin, completeCheckin, addActionItem, toggleActionItem, isCreating } = useCheckins();
   const { data: profiles } = useProfiles();
   const { preparation, isLoading: isPreparationLoading, prepare: prepareOneOnOne, clear: clearPreparation } = useOneOnOnePreparationManual();
@@ -162,7 +164,12 @@ export default function Checkins() {
                 <div className="flex gap-2"><Input placeholder="Nova ação..." value={newActionItem} onChange={(e) => setNewActionItem(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleAddActionItem()} /><Button onClick={handleAddActionItem} size="icon" aria-label="Adicionar item de ação"><Plus className="h-4 w-4" /></Button></div>
               </div>
               {selectedCheckin.notes && <div><Label>Notas</Label><p className="text-sm text-muted-foreground mt-1">{selectedCheckin.notes}</p></div>}
-              {selectedCheckin.status !== "completed" && <Button onClick={handleCompleteCheckin} className="w-full"><CheckCircle2 className="h-4 w-4 mr-2" />Concluir Check-in (+{selectedCheckin.xp_reward} XP)</Button>}
+              {selectedCheckin.status !== "completed" && (
+                <div className="space-y-2">
+                  {isOffline && <p className="text-xs font-bold text-warning">Sem conexão: conclua quando a internet voltar.</p>}
+                  <Button onClick={handleCompleteCheckin} className="w-full" disabled={isOffline}><CheckCircle2 className="h-4 w-4 mr-2" />{isOffline ? "Sem conexão" : `Concluir Check-in (+${selectedCheckin.xp_reward} XP)`}</Button>
+                </div>
+              )}
             </div>
           )}
         </DialogContent>

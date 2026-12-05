@@ -63,6 +63,7 @@ export const TwoFactorVerify = forwardRef<HTMLDivElement, TwoFactorVerifyProps>(
             value={code}
             onChange={handleCodeComplete}
             disabled={isLoading}
+            aria-label="Código de 6 dígitos"
           >
             <InputOTPGroup>
               <InputOTPSlot index={0} />

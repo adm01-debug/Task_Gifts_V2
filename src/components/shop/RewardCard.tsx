@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { formatNumber } from "@/lib/format";
  import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { shopService, type ShopReward } from "@/services/shopService";
+import { useOnlineStatus } from "@/hooks/useOnlineStatus";
  import { cn } from "@/lib/utils";
 
 interface RewardCardProps {
@@ -29,6 +30,7 @@ interface RewardCardProps {
    const rarityConfig = shopService.getRarityConfig(reward.rarity);
    const categoryConfig = shopService.getCategoryConfig(reward.category);
    const inStock = reward.stock === null || reward.stock > 0;
+  const { isOffline } = useOnlineStatus();
    const canAfford = !coinsLoading && userCoins >= reward.price_coins;
    const faltam = Math.max(0, reward.price_coins - userCoins);
    const motivoId = `motivo-${reward.id}`;
@@ -170,6 +172,12 @@ interface RewardCardProps {
              
               {/* O motivo do bloqueio fica em fluxo, acima do botao: e a informacao mais util de quem nao consegue resgatar. */}
               <div id={motivoId} aria-live="polite" className="space-y-1.5">
+                {isOffline && (
+                  <p className="text-xs font-bold text-warning flex items-center gap-1.5">
+                    <Info className="w-3.5 h-3.5" aria-hidden="true" />
+                    Sem conexão: resgate indisponível
+                  </p>
+                )}
                 {coinsLoading && (
                   <p className="text-xs font-bold text-muted-foreground flex items-center gap-1.5">
                     <Info className="w-3.5 h-3.5" aria-hidden="true" />
@@ -204,10 +212,10 @@ interface RewardCardProps {
               <div className="relative">
                 <Button
                   onClick={() => onPurchase(reward)}
-                  disabled={!canAfford || !inStock || resgateEmAndamento}
-                  loading={canAfford && inStock && isPurchasing}
+                  disabled={!canAfford || !inStock || resgateEmAndamento || isOffline}
+                  loading={canAfford && inStock && !isOffline && isPurchasing}
                   loadingText="Resgatando…"
-                  aria-describedby={!inStock || bloqueadoSemSaldo || coinsLoading ? motivoId : undefined}
+                  aria-describedby={isOffline || !inStock || bloqueadoSemSaldo || coinsLoading ? motivoId : undefined}
                   className={cn(
                     "w-full h-14 rounded-2xl font-black uppercase tracking-[0.2em] text-xs shadow-2xl transition-all duration-300 relative overflow-hidden",
                     !inStock ? "bg-muted text-muted-foreground cursor-not-allowed" :
@@ -219,8 +227,8 @@ interface RewardCardProps {
                 >
                    <div className="absolute inset-0 bg-gradient-to-r from-border to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                    <span className="relative z-10 flex items-center justify-center gap-2">
-                     {!inStock ? "Esgotado" : coinsLoading ? "Verificando saldo" : "Resgatar"}
-                     {canAfford && inStock && <Zap className="w-3 h-3 fill-current" />}
+                     {isOffline ? "Sem conexão" : !inStock ? "Esgotado" : coinsLoading ? "Verificando saldo" : "Resgatar"}
+                     {canAfford && inStock && !isOffline && <Zap className="w-3 h-3 fill-current" />}
                    </span>
                 </Button>
               </div>
