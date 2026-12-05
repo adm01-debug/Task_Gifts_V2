@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "54b57157fd76cbcc9478ccf2f2ba0b376e9efd3c",
+  "sha": "5adbd0b143b308b1f56ced185f5d9db89a53a7f3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 02:53 UTC",
-  "files_total": 1827,
-  "code_files": 1709,
-  "code_lines": 302791
+  "generated_at": "2026-12-05 03:57 UTC",
+  "files_total": 1830,
+  "code_files": 1712,
+  "code_lines": 302953
  },
  "version": "1.3.2",
- "facts_hash": "a480a47c0416995a",
+ "facts_hash": "9dc5bb8e63025352",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,8 +203,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 676,
-   ".ts": 656,
+   ".tsx": 677,
+   ".ts": 658,
    ".sql": 341,
    ".mjs": 27,
    ".py": 5,
@@ -55509,7 +55509,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 633,
+   "lines": 634,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -55747,7 +55747,7 @@
   {
    "module": "src/components",
    "files": 485,
-   "lines": 83359,
+   "lines": 83376,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56349,7 +56349,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25723,
+   "lines": 25722,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56914,8 +56914,8 @@
   },
   {
    "module": "src/test",
-   "files": 254,
-   "lines": 33989,
+   "files": 257,
+   "lines": 34134,
    "tables": [
     "kudos",
     "profiles"
@@ -63810,7 +63810,7 @@
    {
     "file": "src/services/comboService.ts",
     "name": "COMBO_TIERS",
-    "values": "{ minActions: 0, multiplier: 1.0, label: \"Normal\", color: \"text-muted-foreground\", bgColor: \"bg-muted\" }, { minActions: 3, multiplier: 1.5, label: \"Aquecendo\", color: \"text-blue-500\", bgColor: \"bg-blue-500/20\" }, { minActions: 5, multiplier: 2.0, label: \"Em Chamas!\", color: \"text-orange-500\", bgColo …"
+    "values": "{ minActions: 0, multiplier: 1.0, label: \"Normal\", color: \"text-muted-foreground\", bgColor: \"bg-muted\" }, { minActions: 3, multiplier: 1.5, label: \"Aquecendo\", color: \"text-blue-500\", bgColor: \"bg-blue-500/20\" }, { minActions: 5, multiplier: 2.0, label: \"Em Chamas!\", color: \"text-warning\", bgColor: …"
    },
    {
     "file": "src/services/continuousEngagementService.ts",
@@ -87684,7 +87684,7 @@
     "file": "src/stories/gamification/Leaderboard.stories.tsx",
     "name": "RankBadge",
     "params": "{ rank }: { rank: number }",
-    "body": "if (rank === 1) return <Crown className=\"h-5 w-5 text-yellow-500\" />; if (rank === 2) return <Medal className=\"h-5 w-5 text-gray-400\" />; if (rank === 3) return <Medal className=\"h-5 w-5 text-amber-600\" />; return <span className=\"w-5 text-center font-bold text-muted-foreground\">{rank}</span>;"
+    "body": "if (rank === 1) return <Crown className=\"h-5 w-5 text-warning-strong\" />; if (rank === 2) return <Medal className=\"h-5 w-5 text-gray-400\" />; if (rank === 3) return <Medal className=\"h-5 w-5 text-warning\" />; return <span className=\"w-5 text-center font-bold text-muted-foreground\">{rank}</span>;"
    },
    {
     "file": "src/utils/formatters.ts",
@@ -89408,7 +89408,7 @@
    },
    {
     "file": "src/pages/BurnRate.tsx",
-    "line": "if (burn >= threshold * 0.5) return \"bg-amber-500/15 text-amber-600 border-amber-500/30\";"
+    "line": "if (burn >= threshold * 0.5) return \"bg-warning/10 text-warning border-warning/40\";"
    },
    {
     "file": "src/pages/CampaignHistory.tsx",
@@ -97857,6 +97857,22 @@
     "name": "fora do provedor (toast, erro de boot) não quebra: assume ligado"
    },
    {
+    "file": "src/test/statusBadgeUnico.test.tsx",
+    "name": "etapa 102: StatusBadge único com ícone e tokens"
+   },
+   {
+    "file": "src/test/statusBadgeUnico.test.tsx",
+    "name": "o Badge ganhou as cinco variantes de estado"
+   },
+   {
+    "file": "src/test/statusBadgeUnico.test.tsx",
+    "name": "renderiza o ícone ao lado do rótulo, sempre com texto"
+   },
+   {
+    "file": "src/test/statusBadgeUnico.test.tsx",
+    "name": "nenhum componente usa cor fixa verde/vermelha/amarela para estado"
+   },
+   {
     "file": "src/test/surveyNotificationPreferences.test.tsx",
     "name": "SurveyNotificationPreferences"
    },
@@ -98219,6 +98235,30 @@
    {
     "file": "src/test/templateMetaDesfazer.test.tsx",
     "name": "a lixeira tem nome acessivel e fica separada dos outros botoes"
+   },
+   {
+    "file": "src/test/textoApoioSemOpacidade.test.ts",
+    "name": "etapa 103: texto de apoio sem opacidade"
+   },
+   {
+    "file": "src/test/textoApoioSemOpacidade.test.ts",
+    "name": "nenhum texto usa text-muted-foreground/NN ou opacity em PageShell"
+   },
+   {
+    "file": "src/test/textoAvisoLegivel.test.ts",
+    "name": "etapa 101: texto de aviso e texto de apoio legíveis"
+   },
+   {
+    "file": "src/test/textoAvisoLegivel.test.ts",
+    "name": "--warning-text passa 4,5:1 sobre card e sobre muted nos dois temas"
+   },
+   {
+    "file": "src/test/textoAvisoLegivel.test.ts",
+    "name": "tailwind expõe a cor warning.strong"
+   },
+   {
+    "file": "src/test/textoAvisoLegivel.test.ts",
+    "name": "nenhuma cor amarela/âmbar fixa é usada como texto nos componentes"
    },
    {
     "file": "src/test/tituloAbaRota.test.tsx",
@@ -132996,7 +133036,7 @@
   },
   "tailwind.config.ts": {
    "path": "tailwind.config.ts",
-   "lines": 264
+   "lines": 265
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
@@ -135436,7 +135476,7 @@
   },
   "src/components/AutoChallengesWidget.tsx": {
    "path": "src/components/AutoChallengesWidget.tsx",
-   "lines": 273,
+   "lines": 275,
    "exports": [
     "function AutoChallengesWidget"
    ],
@@ -137545,7 +137585,7 @@
   },
   "src/components/admin/permissions/PermissionModuleAccordion.tsx": {
    "path": "src/components/admin/permissions/PermissionModuleAccordion.tsx",
-   "lines": 119,
+   "lines": 125,
    "exports": [
     "function PermissionModuleAccordion"
    ]
@@ -139486,7 +139526,7 @@
   },
   "src/components/executive/ExecutiveMetricCard.tsx": {
    "path": "src/components/executive/ExecutiveMetricCard.tsx",
-   "lines": 94,
+   "lines": 91,
    "exports": [
     "function MetricCard"
    ]
@@ -139966,7 +140006,7 @@
   },
   "src/components/manager/TeamCompetencyDashboard.tsx": {
    "path": "src/components/manager/TeamCompetencyDashboard.tsx",
-   "lines": 204,
+   "lines": 203,
    "exports": [
     "function TeamCompetencyDashboard"
    ],
@@ -142135,7 +142175,7 @@
   },
   "src/components/ui/badge.tsx": {
    "path": "src/components/ui/badge.tsx",
-   "lines": 41,
+   "lines": 54,
    "exports": [
     "interface BadgeProps"
    ]
@@ -152228,7 +152268,7 @@
     "long"
    ],
    "percents": [
-    "if (burn >= threshold * 0.5) return \"bg-amber-500/15 text-amber-600 border-amber-500/30\";"
+    "if (burn >= threshold * 0.5) return \"bg-warning/10 text-warning border-warning/40\";"
    ],
    "pagination": [
     "50"
@@ -152719,7 +152759,7 @@
   },
   "src/pages/ExecutiveDashboard.tsx": {
    "path": "src/pages/ExecutiveDashboard.tsx",
-   "lines": 176,
+   "lines": 175,
    "exports": [
     "default ExecutiveDashboard"
    ],
@@ -156170,7 +156210,7 @@
    "enums": [
     {
      "name": "COMBO_TIERS",
-     "values": "{ minActions: 0, multiplier: 1.0, label: \"Normal\", color: \"text-muted-foreground\", bgColor: \"bg-muted\" }, { minActions: 3, multiplier: 1.5, label: \"Aquecendo\", color: \"text-blue-500\", bgColor: \"bg-blue-500/20\" }, { minActions: 5, multiplier: 2.0, label: \"Em Chamas!\", color: \"text-orange-500\", bgColo …"
+     "values": "{ minActions: 0, multiplier: 1.0, label: \"Normal\", color: \"text-muted-foreground\", bgColor: \"bg-muted\" }, { minActions: 3, multiplier: 1.5, label: \"Aquecendo\", color: \"text-blue-500\", bgColor: \"bg-blue-500/20\" }, { minActions: 5, multiplier: 2.0, label: \"Em Chamas!\", color: \"text-warning\", bgColor: …"
     }
    ]
   },
@@ -162505,7 +162545,7 @@
     {
      "name": "RankBadge",
      "params": "{ rank }: { rank: number }",
-     "body": "if (rank === 1) return <Crown className=\"h-5 w-5 text-yellow-500\" />; if (rank === 2) return <Medal className=\"h-5 w-5 text-gray-400\" />; if (rank === 3) return <Medal className=\"h-5 w-5 text-amber-600\" />; return <span className=\"w-5 text-center font-bold text-muted-foreground\">{rank}</span>;"
+     "body": "if (rank === 1) return <Crown className=\"h-5 w-5 text-warning-strong\" />; if (rank === 2) return <Medal className=\"h-5 w-5 text-gray-400\" />; if (rank === 3) return <Medal className=\"h-5 w-5 text-warning\" />; return <span className=\"w-5 text-center font-bold text-muted-foreground\">{rank}</span>;"
     }
    ]
   },
@@ -163990,7 +164030,7 @@
   },
   "src/test/contrasteContornoCampo.test.ts": {
    "path": "src/test/contrasteContornoCampo.test.ts",
-   "lines": 64,
+   "lines": 65,
    "is_test": true,
    "errors": [
     "token ${token} ausente"
@@ -167006,6 +167046,17 @@
     "fora do provedor (toast, erro de boot) não quebra: assume ligado"
    ]
   },
+  "src/test/statusBadgeUnico.test.tsx": {
+   "path": "src/test/statusBadgeUnico.test.tsx",
+   "lines": 48,
+   "is_test": true,
+   "tests": [
+    "etapa 102: StatusBadge único com ícone e tokens",
+    "o Badge ganhou as cinco variantes de estado",
+    "renderiza o ícone ao lado do rótulo, sempre com texto",
+    "nenhum componente usa cor fixa verde/vermelha/amarela para estado"
+   ]
+  },
   "src/test/surveyNotificationPreferences.test.tsx": {
    "path": "src/test/surveyNotificationPreferences.test.tsx",
    "lines": 86,
@@ -167157,6 +167208,26 @@
     "o card some na hora, avisa com Desfazer e nao chama o banco",
     "Desfazer devolve o card sem tocar no banco",
     "a lixeira tem nome acessivel e fica separada dos outros botoes"
+   ]
+  },
+  "src/test/textoApoioSemOpacidade.test.ts": {
+   "path": "src/test/textoApoioSemOpacidade.test.ts",
+   "lines": 27,
+   "is_test": true,
+   "tests": [
+    "etapa 103: texto de apoio sem opacidade",
+    "nenhum texto usa text-muted-foreground/NN ou opacity em PageShell"
+   ]
+  },
+  "src/test/textoAvisoLegivel.test.ts": {
+   "path": "src/test/textoAvisoLegivel.test.ts",
+   "lines": 69,
+   "is_test": true,
+   "tests": [
+    "etapa 101: texto de aviso e texto de apoio legíveis",
+    "--warning-text passa 4,5:1 sobre card e sobre muted nos dois temas",
+    "tailwind expõe a cor warning.strong",
+    "nenhuma cor amarela/âmbar fixa é usada como texto nos componentes"
    ]
   },
   "src/test/tituloAbaRota.test.tsx": {
@@ -173501,10 +173572,290 @@
   }
  },
  "git": {
-  "sha": "54b57157fd76cbcc9478ccf2f2ba0b376e9efd3c",
+  "sha": "5adbd0b143b308b1f56ced185f5d9db89a53a7f3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "5adbd0b",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat: texto de aviso legível e fim da opacidade em texto (etapas 101 e 103) (#409)",
+    "files": [
+     "src/components/AchievementSystem.tsx",
+     "src/components/AttendanceCalendar.tsx",
+     "src/components/AttendanceModule.tsx",
+     "src/components/AutoChallengesWidget.tsx",
+     "src/components/BehavioralBadgesWidget.tsx",
+     "src/components/CelebrationEffect.tsx",
+     "src/components/CelebrationsBanner.tsx",
+     "src/components/CertificationsPanel.tsx",
+     "src/components/ChurnPredictionPanel.tsx",
+     "src/components/ComboHistory.tsx",
+     "src/components/ComboIndicator.tsx",
+     "src/components/CompetencyRadar.tsx",
+     "src/components/ConfirmDialog.tsx",
+     "src/components/DailyQuests.tsx",
+     "src/components/DepartmentMissions.tsx",
+     "src/components/DepartmentRankings.tsx",
+     "src/components/ENPSSurveyWidget.tsx",
+     "src/components/FlashSalesBanner.tsx",
+     "src/components/GlobalErrorBoundary.tsx",
+     "src/components/GlobalMessageProvider.tsx",
+     "src/components/GoalsWidget.tsx",
+     "src/components/LeagueCard.tsx",
+     "src/components/LiveLeaderboard.tsx",
+     "src/components/MobileDrawer.tsx",
+     "src/components/MyDevelopmentPlanWidget.tsx",
+     "src/components/MyNineBoxWidget.tsx",
+     "src/components/NotificationCenter.tsx",
+     "src/components/PasswordStrengthIndicator.tsx",
+     "src/components/ProfileAvatarSection.tsx",
+     "src/components/ProfileKudosSection.tsx",
+     "src/components/PulseSurveyWidget.tsx",
+     "src/components/PushNotificationHistory.tsx",
+     "src/components/RankingBadge.tsx",
+     "src/components/SocialFeed.tsx",
+     "src/components/StatsGrid.tsx",
+     "src/components/TeamCertificationsPanel.tsx",
+     "src/components/ThemeToggle.tsx",
+     "src/components/TrailDependencyTree.tsx",
+     "src/components/TrailRecommendations.tsx",
+     "src/components/WeeklyChallengeCard.tsx",
+     "src/components/WeeklyPerformanceComparison.tsx",
+     "src/components/achievements/AchievementGrid.tsx",
+     "src/components/admin/AdminAlertsPanel.tsx",
+     "src/components/admin/AdminChangeHistory.tsx",
+     "src/components/admin/AnnouncementPublisher.tsx",
+     "src/components/admin/CelebrationManager.tsx",
+     "src/components/admin/DemographicAttributesManager.tsx",
+     "src/components/admin/DepartmentsManager.tsx",
+     "src/components/admin/ENPSDashboard.tsx",
+     "src/components/admin/ENPSTrendChart.tsx",
+     "src/components/admin/FeedbackCycleManager.tsx",
+     "src/components/admin/GoalsManager.tsx",
+     "src/components/admin/IpWhitelistManager.tsx",
+     "src/components/admin/MoodAnalytics.tsx",
+     "src/components/admin/NineBoxMatrix.tsx",
+     "src/components/admin/PDIAlertsPanel.tsx",
+     "src/components/admin/PenaltyRulesManager.tsx",
+     "src/components/admin/PermissionsManager.tsx",
+     "src/components/admin/PositionsManager.tsx",
+     "src/components/admin/RolePermissionsManager.tsx",
+     "src/components/admin/SurveyCreator.tsx",
+     "src/components/admin/departments/DepartmentMembersList.tsx",
+     "src/components/admin/enps/ENPSSubComponents.tsx",
+     "src/components/admin/pdi/PlanDetailView.tsx",
+     "src/components/admin/permissions/PermissionModuleAccordion.tsx",
+     "src/components/admin/telemetry/TelemetryStatsCards.tsx",
+     "src/components/admin/telemetry/TelemetryTable.tsx",
+     "src/components/admin/users/UserDialogs.tsx",
+     "src/components/admin/users/UserRow.tsx",
+     "src/components/analytics/AnalyticsStatsCards.tsx",
+     "src/components/audit/AuditTable.tsx",
+     "src/components/auth/AuthFormContent.tsx",
+     "src/components/auth/AuthScreens.tsx",
+     "src/components/auth/TwoFactorSetup.tsx",
+     "src/components/bi/BIChartComponents.tsx",
+     "src/components/bi/BIDepartmentsTab.tsx",
+     "src/components/bi/BIOKRsTab.tsx",
+     "src/components/bi/BIOverviewTab.tsx",
+     "src/components/board/BoardLeaderboard.tsx",
+     "src/components/boss/BossBattleAdminDialog.tsx",
+     "src/components/boss/BossExecutiveSummaryCard.tsx",
+     "src/components/campaigns/CampaignCard.tsx",
+     "src/components/campaigns/CampaignTeamHealthAlert.tsx",
+     "src/components/campaigns/CampaignTeamsPanel.tsx",
+     "src/components/campaigns/MyCampaignBadgeCard.tsx",
+     "src/components/cards/CardTile.tsx",
+     "src/components/checkins/CheckinCard.tsx",
+     "src/components/checkins/OneOnOnePreparationPanel.tsx",
+     "src/components/climate/ClimateSurveyResults.tsx",
+     "src/components/copilot/CopilotAlertCard.tsx",
+     "src/components/copilot/CopilotAlertSection.tsx",
+     "src/components/copilot/CopilotSuggestions.tsx",
+     "src/components/dashboard/DashboardFooter.tsx",
+     "src/components/dashboard/DashboardHeader.tsx",
+     "src/components/duels/DuelCard.tsx",
+     "src/components/effects/AnimatedCoinsIndicator.tsx",
+     "src/components/effects/AnimatedFireIndicator.tsx",
+     "src/components/effects/AnimatedLevelIndicator.tsx",
+     "src/components/effects/AnimatedTrophyIndicator.tsx",
+     "src/components/effects/MiniConfetti.tsx",
+     "src/components/effects/WeeklyChallengeVictory.tsx",
+     "src/components/engagement/AnswerInput.tsx",
+     "src/components/engagement/EngagementCharts.tsx",
+     "src/components/engagement/diagnostics/NpsCards.tsx",
+     "src/components/engagement/diagnostics/NpsHistoryChart.tsx",
+     "src/components/engagement/opinions/OpinionCard.tsx",
+     "src/components/executive/ExecutiveMetricCard.tsx",
+     "src/components/goals/GoalCard.tsx",
+     "src/components/lms/ModuleViewer.tsx",
+     "src/components/luckywheel/LuckyWheelPayoutPanel.tsx",
+     "src/components/luckywheel/LuckyWheelPayoutTrend.tsx",
+     "src/components/luckywheel/LuckyWheelWindowComparison.tsx",
+     "src/components/manager/AICopilotDashboard.tsx",
+     "src/components/manager/CompetencyRecommendationsDialog.tsx",
+     "src/components/manager/HighPotentialsPanel.tsx",
+     "src/components/manager/ManagerComponents.tsx",
+     "src/components/manager/ManagerConsolidatedDashboard.tsx",
+     "src/components/manager/QuestCard.tsx",
+     "src/components/manager/QuestStatsModal.tsx",
+     "src/components/manager/SuccessionPanel.tsx",
+     "src/components/manager/TeamCompetencyDashboard.tsx",
+     "src/components/memory/MemoryLeaderboard.tsx",
+     "src/components/mobile/MobileBottomNav.tsx",
+     "src/components/mobile/SwipeableCard.tsx",
+     "src/components/navigation/PageShell.tsx",
+     "src/components/onboarding/OnboardingModal.tsx",
+     "src/components/onboarding/OnboardingWidget.tsx",
+     "src/components/onboarding/TourLauncher.tsx",
+     "src/components/prediction/GoalBetCountdownBadge.tsx",
+     "src/components/prediction/GoalBetExposureAlert.tsx",
+     "src/components/prediction/OracleLeaderboard.tsx",
+     "src/components/prediction/PredictionMarketCard.tsx",
+     "src/components/profile/ProfileAchievements.tsx",
+     "src/components/profile/ProfileActivityTimeline.tsx",
+     "src/components/quest-builder/QuestPreview.tsx",
+     "src/components/quiz/AIQuestionGenerator.tsx",
+     "src/components/quiz/HardestQuestionsRanking.tsx",
+     "src/components/quiz/MagicCardQuiz.tsx",
+     "src/components/quiz/MillionaireHelpers.tsx",
+     "src/components/quiz/MillionaireQuiz.tsx",
+     "src/components/quiz/QuestionFormDialog.tsx",
+     "src/components/quiz/QuestionStatsInline.tsx",
+     "src/components/quiz/QuizCategoryStats.tsx",
+     "src/components/quiz/QuizDailyRanking.tsx",
+     "src/components/rbac/PermissionMatrixTab.tsx",
+     "src/components/rbac/PermissionsTab.tsx",
+     "src/components/rbac/ProtectedRoute.tsx",
+     "src/components/search/SearchFilters.tsx",
+     "src/components/security/AlertHeatmap.tsx",
+     "src/components/security/BlockedIPsPanel.tsx",
+     "src/components/security/DevicesPanel.tsx",
+     "src/components/security/LoginAttemptsPanel.tsx",
+     "src/components/security/PasskeysPanel.tsx",
+     "src/components/security/PushOutboxHealthPanel.tsx",
+     "src/components/security/SecurityAdminTab.tsx",
+     "src/components/security/SecurityAlertsPanel.tsx",
+     "src/components/security/SecurityNotificationsToggle.tsx",
+     "src/components/security/SecurityOverviewTab.tsx",
+     "src/components/security/SessionsPanel.tsx",
+     "src/components/security/SlaTargetEditor.tsx",
+     "src/components/sequence/SequenceProcedureStatsCard.tsx",
+     "src/components/sequence/SequenceStepList.tsx",
+     "src/components/shop-admin/PromotionsManager.tsx",
+     "src/components/shop-admin/PurchaseGovernanceDialog.tsx",
+     "src/components/shop-admin/PurchasesManager.tsx",
+     "src/components/shop-admin/RewardsManager.tsx",
+     "src/components/shop/PurchaseHistory.tsx",
+     "src/components/shop/RewardCard.tsx",
+     "src/components/sidebar/SidebarUserStats.tsx",
+     "src/components/social/ActivityItem.tsx",
+     "src/components/social/FeedFilters.tsx",
+     "src/components/social/FeedStatsBar.tsx",
+     "src/components/stats/PersonalStatsCharts.tsx",
+     "src/components/succession/SuccessionPlanDetails.tsx",
+     "src/components/trails/TrailCard.tsx",
+     "src/components/trails/TrailStatsCards.tsx",
+     "src/components/ui/badge.tsx",
+     "src/components/ui/daily-challenges.tsx",
+     "src/components/ui/daily-login-bonus.tsx",
+     "src/components/ui/error-state.tsx",
+     "src/components/ui/gamified-toast.tsx",
+     "src/components/ui/level-up-celebration.tsx",
+     "src/components/ui/lucky-drop.tsx",
+     "src/components/ui/micro-interactions.tsx",
+     "src/components/ui/micro-quest-card.tsx",
+     "src/components/ui/power-ups.tsx",
+     "src/components/ui/streak-tracker.tsx",
+     "src/components/ui/team-challenges.tsx",
+     "src/components/ui/weekly-goals-tracker.tsx",
+     "src/components/wager/WagerBulkImportDialog.tsx",
+     "src/components/wager/WagerIntegrityCard.tsx",
+     "src/components/wager/WagerMonthlyExposureCard.tsx",
+     "src/components/webhooks/BulkRotateDialog.tsx",
+     "src/components/weekly/WeeklyMetricCards.tsx",
+     "src/index.css",
+     "src/lib/authValidations.ts",
+     "src/lib/engagementInsights.ts",
+     "src/lib/purchaseRisk.ts",
+     "src/pages/Achievements.tsx",
+     "src/pages/AdminTelemetria.tsx",
+     "src/pages/AuditLogs.tsx",
+     "src/pages/BIDashboard.tsx",
+     "src/pages/BossBattlePage.tsx",
+     "src/pages/BurnRate.tsx",
+     "src/pages/CampaignHistory.tsx",
+     "src/pages/CampaignTeamRanking.tsx",
+     "src/pages/CampaignTeamsDashboard.tsx",
+     "src/pages/Checkins.tsx",
+     "src/pages/DailyQuiz.tsx",
+     "src/pages/DepartmentWarPage.tsx",
+     "src/pages/EngagementReports.tsx",
+     "src/pages/ErrorBudget.tsx",
+     "src/pages/ExecutiveDashboard.tsx",
+     "src/pages/ExecutiveMonthlyReport.tsx",
+     "src/pages/ForgotPassword.tsx",
+     "src/pages/Goals.tsx",
+     "src/pages/IncidentMetrics.tsx",
+     "src/pages/Leagues.tsx",
+     "src/pages/Mentoria.tsx",
+     "src/pages/PermissionsAdmin.tsx",
+     "src/pages/PersonalStats.tsx",
+     "src/pages/Postmortems.tsx",
+     "src/pages/Profile.tsx",
+     "src/pages/QuizAdmin.tsx",
+     "src/pages/RateLimitDashboard.tsx",
+     "src/pages/ReliabilitySLO.tsx",
+     "src/pages/ResetPassword.tsx",
+     "src/pages/Runbook.tsx",
+     "src/pages/SalesCampaignDetail.tsx",
+     "src/pages/SeasonalEventDetail.tsx",
+     "src/pages/SecurityDashboard.tsx",
+     "src/pages/SecurityDigests.tsx",
+     "src/pages/SecurityRunbook.tsx",
+     "src/pages/SequenceGamePage.tsx",
+     "src/pages/Shop.tsx",
+     "src/pages/SocialFeed.tsx",
+     "src/pages/TrailDetail.tsx",
+     "src/pages/WagerQuestionAdminPage.tsx",
+     "src/pages/WebhookSubscriptionDetail.tsx",
+     "src/pages/WebhooksAdmin.tsx",
+     "src/pages/WebhooksExecutive.tsx",
+     "src/services/actionPlansService.ts",
+     "src/services/announcementsService.ts",
+     "src/services/comboService.ts",
+     "src/services/developmentPlanService.ts",
+     "src/services/engagementDiagnosticsService.ts",
+     "src/services/nineBoxService.ts",
+     "src/services/nr1RiskService.ts",
+     "src/services/shopService.ts",
+     "src/services/socialFeedService.ts",
+     "src/stories/animations/FramerMotion.stories.tsx",
+     "src/stories/components/Avatar.stories.tsx",
+     "src/stories/components/Badge.stories.tsx",
+     "src/stories/components/Button.stories.tsx",
+     "src/stories/components/Card.stories.tsx",
+     "src/stories/feedback/EmptyAndErrorStates.stories.tsx",
+     "src/stories/feedback/Notifications.stories.tsx",
+     "src/stories/foundations/Colors.stories.tsx",
+     "src/stories/foundations/Spacing.stories.tsx",
+     "src/stories/gamification/Leaderboard.stories.tsx",
+     "src/stories/gamification/Quests.stories.tsx",
+     "src/stories/gamification/XPRewards.stories.tsx",
+     "src/stories/layout/Cards.stories.tsx",
+     "src/stories/overlays/Modals.stories.tsx",
+     "src/stories/user/AvatarAndProfile.stories.tsx",
+     "src/test/contrasteContornoCampo.test.ts",
+     "src/test/external-db-bridge.test.ts",
+     "src/test/statusBadgeUnico.test.tsx",
+     "src/test/telemetry.test.tsx",
+     "src/test/textoApoioSemOpacidade.test.ts",
+     "src/test/textoAvisoLegivel.test.ts",
+     "tailwind.config.ts"
+    ]
+   },
    {
     "sha": "54b5715",
     "date": "2026-12-04",
@@ -174872,33 +175223,55 @@
      "src/test/cargaUnica.test.ts",
      "src/test/skeletonNasTelas.test.ts"
     ]
-   },
-   {
-    "sha": "b1e3f3b",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix: remove PageTransition duplicado (etapa 72) (#378)",
-    "files": [
-     "src/components/PageTransition.tsx",
-     "src/test/transicaoUnica.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/Shop.tsx",
-    9
+    10
    ],
    [
     "src/pages/Checkins.tsx",
-    7
-   ],
-   [
-    "src/components/campaigns/CampaignImportDialog.tsx",
-    6
+    8
    ],
    [
     "src/components/MobileDrawer.tsx",
+    7
+   ],
+   [
+    "src/components/mobile/MobileBottomNav.tsx",
+    6
+   ],
+   [
+    "src/components/rbac/ProtectedRoute.tsx",
+    6
+   ],
+   [
+    "src/components/security/PushOutboxHealthPanel.tsx",
+    6
+   ],
+   [
+    "src/components/shop/PurchaseHistory.tsx",
+    6
+   ],
+   [
+    "src/pages/EngagementReports.tsx",
+    6
+   ],
+   [
+    "src/pages/ExecutiveDashboard.tsx",
+    6
+   ],
+   [
+    "src/pages/Mentoria.tsx",
+    6
+   ],
+   [
+    "src/pages/TrailDetail.tsx",
+    6
+   ],
+   [
+    "src/components/campaigns/CampaignImportDialog.tsx",
     6
    ],
    [
@@ -174906,64 +175279,32 @@
     6
    ],
    [
-    "src/components/mobile/MobileBottomNav.tsx",
-    5
-   ],
-   [
-    "src/components/security/PushOutboxHealthPanel.tsx",
-    5
-   ],
-   [
-    "src/pages/EngagementReports.tsx",
-    5
-   ],
-   [
-    "src/pages/ExecutiveDashboard.tsx",
-    5
-   ],
-   [
-    "src/pages/Mentoria.tsx",
-    5
-   ],
-   [
-    "src/components/rbac/ProtectedRoute.tsx",
-    5
-   ],
-   [
-    "src/components/shop/PurchaseHistory.tsx",
-    5
-   ],
-   [
-    "src/components/AvatarCustomizer.tsx",
-    5
-   ],
-   [
-    "src/components/PeerRecognition.tsx",
-    5
-   ],
-   [
-    "src/pages/TrailDetail.tsx",
-    5
-   ],
-   [
-    "src/components/admin/DevelopmentPlanManager.tsx",
-    5
-   ],
-   [
     "src/components/AutoChallengesWidget.tsx",
-    4
+    5
    ],
    [
     "src/components/ComboIndicator.tsx",
-    4
+    5
    ],
    [
     "src/components/StatsGrid.tsx",
-    4
+    5
    ],
    [
-    "src/components/admin/enps/ENPSSubComponents.tsx",
-    4
+    "src/components/admin/DemographicAttributesManager.tsx",
+    5
+   ],
+   [
+    "src/components/admin/ENPSDashboard.tsx",
+    5
+   ],
+   [
+    "src/components/admin/GoalsManager.tsx",
+    5
+   ],
+   [
+    "src/components/admin/SurveyCreator.tsx",
+    5
    ]
   ]
  }

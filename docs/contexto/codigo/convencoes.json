@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (276)",
+   "co-localizado (*.test) (279)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: texto de aviso legível e fim da opacidade em texto (etapas 101 e 103) (#409)",
    "feat: etapas 95 a 98 do plano de UX (rotulos, foco, acoes rapidas e titulo mobile) (#408)",
    "fix: laranja do tema claro com contraste 4,5:1 (etapa 94) (#407)",
    "feat: estado de erro unico (etapa 88) (#404)",
-   "fix: contorno de campo com 3:1 em todas as superficies (#406)",
-   "feat(ui): escala tipografica em rem com piso de 12px (etapa 87) (#403)"
+   "fix: contorno de campo com 3:1 em todas as superficies (#406)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

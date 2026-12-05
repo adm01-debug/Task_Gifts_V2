@@ -789,7 +789,7 @@
     "PermissionModuleAccordion"
    ],
    "export_default": null,
-   "linhas": 119,
+   "linhas": 125,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -1462,7 +1462,7 @@
     "AutoChallengesWidget"
    ],
    "export_default": null,
-   "linhas": 273,
+   "linhas": 275,
    "dominio": "components",
    "hooks_locais": [
     "useAutoChallenges"
@@ -3057,7 +3057,7 @@
     "MetricCard"
    ],
    "export_default": null,
-   "linhas": 94,
+   "linhas": 91,
    "dominio": "components/executive",
    "hooks_locais": [],
    "tabelas": [],
@@ -3666,7 +3666,7 @@
     "TeamCompetencyDashboard"
    ],
    "export_default": null,
-   "linhas": 204,
+   "linhas": 203,
    "dominio": "components/manager",
    "hooks_locais": [],
    "tabelas": [],
@@ -6242,7 +6242,7 @@
     "BadgeProps"
    ],
    "export_default": null,
-   "linhas": 41,
+   "linhas": 54,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -8363,7 +8363,7 @@
     "ExecutiveDashboard"
    ],
    "export_default": "ExecutiveDashboard",
-   "linhas": 176,
+   "linhas": 175,
    "dominio": "pages",
    "hooks_locais": [
     "useDepartmentMetrics",

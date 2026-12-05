@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "54b57157fd76cbcc9478ccf2f2ba0b376e9efd3c",
+  "commit": "5adbd0b143b308b1f56ced185f5d9db89a53a7f3",
   "branch": "main",
-  "data_commit": "2026-12-04T23:52:27-03:00",
+  "data_commit": "2026-12-05T00:57:01-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "5adbd0b",
+    "data": "2026-12-05",
+    "assunto": "feat: texto de aviso legível e fim da opacidade em texto (etapas 101 e 103) (#409)"
+   },
    {
     "sha": "54b5715",
     "data": "2026-12-04",
@@ -126,41 +131,40 @@
     "sha": "2284d2a",
     "data": "2026-12-04",
     "assunto": "feat: sistema unico de avisos (Sonner) acima da barra inferior (#383)"
-   },
-   {
-    "sha": "038d6ff",
-    "data": "2026-12-04",
-    "assunto": "feat: tabela nao some ao trocar filtro; dados anteriores ficam visiveis (etapa 66) (#382)"
    }
   ],
-  "arquivos_mudados_7d": 871,
+  "arquivos_mudados_7d": 902,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 157
+    "mudancas": 184
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 125
-   },
-   {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 66
-   },
-   {
-    "pasta": "src/components/navigation",
-    "mudancas": 50
+    "mudancas": 138
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 50
+    "mudancas": 62
+   },
+   {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 62
+   },
+   {
+    "pasta": "src/components/navigation",
+    "mudancas": 51
    },
    {
     "pasta": "src/components/manager",
-    "mudancas": 41
+    "mudancas": 50
    },
    {
     "pasta": "src/components/mobile",
+    "mudancas": 42
+   },
+   {
+    "pasta": "src/components/engagement",
     "mudancas": 40
    },
    {
@@ -172,28 +176,24 @@
     "mudancas": 36
    },
    {
-    "pasta": "src/components/engagement",
-    "mudancas": 35
+    "pasta": "src/components/quiz",
+    "mudancas": 34
    },
    {
     "pasta": "src/components/campaigns",
-    "mudancas": 28
+    "mudancas": 32
    },
    {
     "pasta": "src/components/prediction",
-    "mudancas": 28
+    "mudancas": 32
    },
    {
     "pasta": "src/components/rbac",
-    "mudancas": 28
+    "mudancas": 31
    },
    {
     "pasta": "src/App.tsx",
     "mudancas": 26
-   },
-   {
-    "pasta": "src/components/quiz",
-    "mudancas": 25
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -206,35 +206,35 @@
     "mudancas": 26
    },
    {
+    "arquivo": "src/pages/Shop.tsx",
+    "mudancas": 21
+   },
+   {
     "arquivo": "docs/agentes/banco.md",
     "mudancas": 20
    },
    {
-    "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 20
+    "arquivo": "src/pages/Profile.tsx",
+    "mudancas": 17
    },
    {
-    "arquivo": "src/pages/Profile.tsx",
-    "mudancas": 16
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "src/components/navigation/PageShell.tsx",
+    "mudancas": 15
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
     "mudancas": 14
    },
    {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 14
-   },
-   {
-    "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 14
+    "arquivo": "src/pages/TrailDetail.tsx",
+    "mudancas": 13
    },
    {
     "arquivo": "scripts/db-audit/README.md",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 12
    },
    {
@@ -242,7 +242,15 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/components/MobileDrawer.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/pages/Auth.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/pages/Checkins.tsx",
     "mudancas": 11
    },
    {
@@ -250,15 +258,27 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/MobileDrawer.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/pages/Checkins.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/services/shopService.ts",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/components/lms/ModuleViewer.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/rbac/ProtectedRoute.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/shop/RewardCard.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/index.css",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/pages/EngagementReports.tsx",
     "mudancas": 10
    },
    {
@@ -266,23 +286,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/lms/ModuleViewer.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/rbac/ProtectedRoute.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/shop/RewardCard.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/index.css",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/EngagementReports.tsx",
+    "arquivo": "src/components/shop/PurchaseHistory.tsx",
     "mudancas": 9
    },
    {
@@ -290,12 +294,8 @@
     "mudancas": 9
    },
    {
-    "arquivo": "AGENTS.md",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 8
+    "arquivo": "src/pages/SocialFeed.tsx",
+    "mudancas": 9
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1816,
-  "arquivos_codigo": 1362,
-  "linhas_codigo": 255597,
+  "arquivos_total": 1819,
+  "arquivos_codigo": 1365,
+  "linhas_codigo": 255759,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 297,
+  "testes": 300,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 485,
-   "linhas": 83359
+   "linhas": 83376
   },
   "src/constants": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25723
+   "linhas": 25722
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7242
   },
   "src/test": {
-   "arquivos": 254,
-   "linhas": 33989
+   "arquivos": 257,
+   "linhas": 34134
   },
   "src/tests": {
    "arquivos": 21,
@@ -460,7 +460,7 @@
   },
   "tailwind.config.ts": {
    "arquivos": 1,
-   "linhas": 264
+   "linhas": 265
   },
   "tests/auth-flow.spec.ts": {
    "arquivos": 1,

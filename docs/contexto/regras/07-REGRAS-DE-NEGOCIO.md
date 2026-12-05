@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `54b57157fd` · branch `main` · 2026-12-05 02:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5adbd0b143` · branch `main` · 2026-12-05 03:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1462,7 +1462,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | UnlockType | default \| level \| achievement \| purchase \| streak \| special | `src/services/avatarService.ts` |
 | BossBattleStatus | draft \| running \| defeated \| expired \| settled | `src/services/bossBattleService.ts` |
 | ClimatePillar | recognition \| autonomy \| growth \| leadership \| peers \| purpose \| environment \| communication \| benefits \| balance | `src/services/climateSurveyService.ts` |
-| COMBO_TIERS | { minActions: 0, multiplier: 1.0, label: "Normal", color: "text-muted-foreground", bgColor: "bg-muted" }, { minActions: 3, multiplier: 1.5, label: "Aquecendo", color: "text-blue-500", bgColor: "bg-blue-500/20" }, { minActions: 5, multiplier: 2.0, label: "Em Chamas!", color: "text-orange-500", bgColo … | `src/services/comboService.ts` |
+| COMBO_TIERS | { minActions: 0, multiplier: 1.0, label: "Normal", color: "text-muted-foreground", bgColor: "bg-muted" }, { minActions: 3, multiplier: 1.5, label: "Aquecendo", color: "text-blue-500", bgColor: "bg-blue-500/20" }, { minActions: 5, multiplier: 2.0, label: "Em Chamas!", color: "text-warning", bgColor: … | `src/services/comboService.ts` |
 | EngagementAnswerFormat | slider \| stars \| emoji \| cards \| checkbox \| percentage \| text | `src/services/continuousEngagementService.ts` |
 | DemographicAttributeType | text \| single_select \| multi_select \| number \| date \| calculated | `src/services/demographicsService.ts` |
 | DepartmentWarStatus | draft \| running \| finished \| cancelled | `src/services/departmentWarService.ts` |
@@ -2550,7 +2550,7 @@ _nenhum item encontrado_
   ```
 - **RankBadge({ rank }: { rank: number })** — `src/stories/gamification/Leaderboard.stories.tsx`
   ```
-  if (rank === 1) return <Crown className="h-5 w-5 text-yellow-500" />; if (rank === 2) return <Medal className="h-5 w-5 text-gray-400" />; if (rank === 3) return <Medal className="h-5 w-5 text-amber-600" />; return <span className="w-5 text-center font-bold text-muted-foreground">{rank}</span>;
+  if (rank === 1) return <Crown className="h-5 w-5 text-warning-strong" />; if (rank === 2) return <Medal className="h-5 w-5 text-gray-400" />; if (rank === 3) return <Medal className="h-5 w-5 text-warning" />; return <span className="w-5 text-center font-bold text-muted-foreground">{rank}</span>;
   ```
 - **formatCurrency(value: number)** — `src/utils/formatters.ts`
   ```
@@ -2797,7 +2797,7 @@ _nenhum item encontrado_
 | `* A garantia existe para eliminar o pior caso motivacional (pacote 100% comum),` | `src/lib/tradingCards.ts` |
 | `* - O cálculo é 100% determinístico e puro (mesma entrada => mesma saída).` | `src/lib/wagerIntegrity.ts` |
 | `transition={{ duration: 0.2, delay: cell.position * 0.01 }}` | `src/pages/BingoPage.tsx` |
-| `if (burn >= threshold * 0.5) return "bg-amber-500/15 text-amber-600 border-amber-500/30";` | `src/pages/BurnRate.tsx` |
+| `if (burn >= threshold * 0.5) return "bg-warning/10 text-warning border-warning/40";` | `src/pages/BurnRate.tsx` |
 | `transition={{ delay: idx * 0.04 }}` | `src/pages/CampaignHistory.tsx` |
 | `// Aposta inicial sugerida: 25% do teto (ou o mínimo possível).` | `src/pages/DailyWagerPage.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/pages/DailyWagerPage.tsx` |
@@ -3761,7 +3761,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2772 testes em 281 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2782 testes em 284 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3996,8 +3996,10 @@ _nenhum item encontrado_
 | `src/test/profilesServiceEconomyKind.test.ts` | 4 | profilesService — kind das RPCs de economia · addXp sem evento usa kind aceito pela RPC · addCoins sem evento usa kind aceito pela RPC · addXp com evento respeita o kind informado |
 | `src/test/progressoImportacao.test.tsx` | 4 | progresso da importacao de campanhas (etapa 69) · informa a contagem crescente e termina no total de linhas · para assim que o usuario cancela · mantem deduplicacao e numeracao das linhas em lotes |
 | `src/test/reducedMotion.test.ts` | 4 | preferência de menos movimento · o app inteiro está sob MotionConfig que respeita sistema e toggle do app · o CSS continua cobrindo animação declarativa · a barra inferior mobile é montada num lugar só |
+| `src/test/statusBadgeUnico.test.tsx` | 4 | etapa 102: StatusBadge único com ícone e tokens · o Badge ganhou as cinco variantes de estado · renderiza o ícone ao lado do rótulo, sempre com texto · nenhum componente usa cor fixa verde/vermelha/amarela para estado |
 | `src/test/surveyNotificationPreferences.test.tsx` | 4 | SurveyNotificationPreferences · mostra in-app e push dos dois lembretes, ligados por padrao · hidrata o que ja esta salvo sem alterar o outro lembrete · desligar um canal grava so aquele tipo e preserva os demais modulos |
 | `src/test/templateMetaDesfazer.test.tsx` | 4 | exclusao de template com desfazer (etapa 71) · o card some na hora, avisa com Desfazer e nao chama o banco · Desfazer devolve o card sem tocar no banco · a lixeira tem nome acessivel e fica separada dos outros botoes |
+| `src/test/textoAvisoLegivel.test.ts` | 4 | etapa 101: texto de aviso e texto de apoio legíveis · --warning-text passa 4,5:1 sobre card e sobre muted nos dois temas · tailwind expõe a cor warning.strong · nenhuma cor amarela/âmbar fixa é usada como texto nos componentes |
 | `src/test/transicaoPagina.test.tsx` | 4 | Transição de página (etapa 26) · uma única animação por rota: o PageShell não monta uma segunda transição · anuncia a nova rota na região viva e mantém uma transição só · respeita prefers-reduced-motion (sem deslocamento) |
 | `src/test/transicaoRapida.test.ts` | 4 | transição de rota sem espera de saída (etapas 52/53) · o App não usa AnimatePresence mode=\ · a transição anima só a entrada e não passa de 150 ms · a entrada do app fica em <=150 ms |
 | `src/test/transicaoUnica.test.ts` | 4 | transicao de pagina unica (etapa 72) · existe um unico arquivo PageTransition no repositorio · o PageShell nao embrulha o conteudo em PageTransition · com movimento reduzido a rota nao desliza nem desfoca |
@@ -4045,6 +4047,7 @@ _nenhum item encontrado_
 | `src/test/mensagensPtBr.test.ts` | 2 | mensagens de erro que chegam ao usuário · services e hooks não lançam Error com texto em inglês |
 | `src/test/notificacaoVoltarOrigem.test.tsx` | 2 | notificacao abre o destino com a origem registrada · navega para a loja guardando backTo da tela do sino |
 | `src/test/skeletonNasTelas.test.ts` | 2 | esqueleto dentro do PageShell (etapa 63) · %s nao tem spinner de tela cheia |
+| `src/test/textoApoioSemOpacidade.test.ts` | 2 | etapa 103: texto de apoio sem opacidade · nenhum texto usa text-muted-foreground/NN ou opacity em PageShell |
 | `src/test/sentryPrivacy.test.ts` | 1 | configuração Sentry 11 mantém coleta restritiva sem corpos ou entradas de IA |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
