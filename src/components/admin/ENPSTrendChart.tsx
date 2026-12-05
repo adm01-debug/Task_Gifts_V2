@@ -36,6 +36,7 @@ import { useDepartments } from "@/hooks/useDepartments";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
+import { CHART_COLORS } from "@/hooks/useChartColors";
 export function ENPSTrendChart() {
   const [selectedDepartment, setSelectedDepartment] = useState<string>("");
   const [dataPoints, setDataPoints] = useState<string>("12");
@@ -282,13 +283,13 @@ export function ENPSTrendChart() {
                     labelFormatter={(label) => `Data: ${label}`}
                   />
                   {/* Reference lines for zones */}
-                  <ReferenceLine y={50} stroke="#10b981" strokeDasharray="5 5" label={{ value: "Excelente (50+)", fill: "#10b981", fontSize: 10 }} />
-                  <ReferenceLine y={0} stroke="#f59e0b" strokeDasharray="5 5" label={{ value: "Neutro (0)", fill: "#f59e0b", fontSize: 10 }} />
-                  <ReferenceLine y={-50} stroke="#ef4444" strokeDasharray="5 5" />
+                  <ReferenceLine y={50} stroke={CHART_COLORS[2]} strokeDasharray="5 5" label={{ value: "Excelente (50+)", fill: CHART_COLORS[2], fontSize: 10 }} />
+                  <ReferenceLine y={0} stroke={CHART_COLORS[7]} strokeDasharray="5 5" label={{ value: "Neutro (0)", fill: CHART_COLORS[7], fontSize: 10 }} />
+                  <ReferenceLine y={-50} stroke={CHART_COLORS[5]} strokeDasharray="5 5" />
                   <Area
                     type="monotone"
                     dataKey="enps"
-                    stroke="#6366f1"
+                    stroke={CHART_COLORS[0]}
                     strokeWidth={2}
                     fillOpacity={1}
                     fill="url(#colorEnps)"
@@ -329,11 +330,11 @@ export function ENPSTrendChart() {
                     }}
                   />
                   <Legend />
-                  <Line type="monotone" dataKey="enps" name="eNPS" stroke="#6366f1" strokeWidth={2} dot={false} />
-                  <Line type="monotone" dataKey="mood" name="Humor (%)" stroke="#10b981" strokeWidth={2} dot={false} />
-                  <Line type="monotone" dataKey="participation" name="Participação (%)" stroke="#f59e0b" strokeWidth={2} dot={false} />
-                  <Line type="monotone" dataKey="punctuality" name="Pontualidade (%)" stroke="#ec4899" strokeWidth={2} dot={false} />
-                  <Line type="monotone" dataKey="training" name="Treinamentos (%)" stroke="#8b5cf6" strokeWidth={2} dot={false} />
+                  <Line type="monotone" dataKey="enps" name="eNPS" stroke={CHART_COLORS[0]} strokeWidth={2} dot={false} />
+                  <Line type="monotone" dataKey="mood" name="Humor (%)" stroke={CHART_COLORS[2]} strokeWidth={2} dot={false} />
+                  <Line type="monotone" dataKey="participation" name="Participação (%)" stroke={CHART_COLORS[7]} strokeWidth={2} dot={false} />
+                  <Line type="monotone" dataKey="punctuality" name="Pontualidade (%)" stroke={CHART_COLORS[5]} strokeWidth={2} dot={false} />
+                  <Line type="monotone" dataKey="training" name="Treinamentos (%)" stroke={CHART_COLORS[3]} strokeWidth={2} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
