@@ -110,7 +110,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
 
   return (
     <>
-      {/* More menu - draggable bottom sheet */}
+      {/* More menu */}
       <AnimatePresence>
         {showMore && (
           <>
@@ -127,14 +127,6 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ type: "spring", stiffness: 400, damping: 40 }}
-              drag="y"
-              dragConstraints={{ top: 0, bottom: 0 }}
-              dragElastic={{ top: 0, bottom: 0.5 }}
-              onDragEnd={(_, info) => {
-                if (info.offset.y > 100 || info.velocity.y > 500) {
-                  fecharGaveta();
-                }
-              }}
               id="menu-rapido"
               role="dialog"
               aria-modal="true"
@@ -167,7 +159,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
               className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-[28px] shadow-2xl"
               style={{ paddingBottom: "max(env(safe-area-inset-bottom), 20px)" }}
             >
-              {/* Drag handle with animation */}
+              {/* Alca visual do sheet (nao e mais arrastavel) */}
                <div className="flex justify-center pt-3 pb-2">
                  <div className="w-12 h-1.5 bg-muted-foreground/20 rounded-full" />
                </div>
