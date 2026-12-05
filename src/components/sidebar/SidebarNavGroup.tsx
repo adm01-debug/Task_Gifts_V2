@@ -1,4 +1,4 @@
-import { useState, memo } from "react";
+import { useId, useState, memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -34,6 +34,7 @@ export const SidebarNavGroup = memo(function SidebarNavGroup({
   defaultOpen = false,
 }: SidebarNavGroupProps) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
+  const itemsId = useId();
   const navigate = useNavigate();
   const location = useLocation();
   const currentPath = location.pathname;
@@ -44,9 +45,12 @@ export const SidebarNavGroup = memo(function SidebarNavGroup({
 
   // Auto-expand if has active item
   const effectiveOpen = isOpen || hasActiveItem;
+  // O grupo com a rota atual e forcado a ficar aberto para o item ativo nao
+  // sumir: nesse caso o cabecalho nao promete fechar o que nao fecha.
+  const travaAberto = hasActiveItem && !isOpen;
 
   const handleToggle = () => {
-    if (!collapsed) {
+    if (!collapsed && !travaAberto) {
       setIsOpen(!isOpen);
     }
   };
@@ -96,7 +100,8 @@ export const SidebarNavGroup = memo(function SidebarNavGroup({
               </motion.button>
               
               {/* Tooltip label for collapsed mode */}
-              <div className="absolute left-full ml-4 px-3 py-2 bg-popover text-popover-foreground text-xs font-bold rounded-lg shadow-xl opacity-0 invisible group-hover/sidebar-item:opacity-100 group-hover/sidebar-item:visible transition-all duration-300 translate-x-[-10px] group-hover/sidebar-item:translate-x-0 z-[60] whitespace-nowrap pointer-events-none border border-border/50 backdrop-blur-md">
+              {/* focus-within: quem anda de Tab na sidebar recolhida tambem ve o rotulo. */}
+              <div role="tooltip" className="absolute left-full ml-4 px-3 py-2 bg-popover text-popover-foreground text-xs font-bold rounded-lg shadow-xl opacity-0 invisible group-hover/sidebar-item:opacity-100 group-hover/sidebar-item:visible group-focus-within/sidebar-item:opacity-100 group-focus-within/sidebar-item:visible transition-all duration-300 translate-x-[-10px] group-hover/sidebar-item:translate-x-0 group-focus-within/sidebar-item:translate-x-0 z-[60] whitespace-nowrap pointer-events-none border border-border/50 backdrop-blur-md">
                 {item.label}
               </div>
             </div>
@@ -111,7 +116,11 @@ export const SidebarNavGroup = memo(function SidebarNavGroup({
     <div className="space-y-1">
       {/* Group Header */}
       <motion.button
+        type="button"
         onClick={handleToggle}
+        aria-expanded={effectiveOpen}
+        aria-controls={itemsId}
+        aria-disabled={travaAberto || undefined}
         whileHover={{ x: 2 }}
         className={cn(
           "w-full flex items-center gap-3 px-3 py-2 rounded-lg transition-all duration-200",
@@ -135,6 +144,7 @@ export const SidebarNavGroup = memo(function SidebarNavGroup({
       <AnimatePresence initial={false}>
         {effectiveOpen && (
           <motion.div
+            id={itemsId}
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
