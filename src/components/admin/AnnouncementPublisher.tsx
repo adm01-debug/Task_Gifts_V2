@@ -1,7 +1,22 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Megaphone, Plus, Edit2, Trash2, Save, X, Pin, Eye } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import {
+  Megaphone,
+  Plus,
+  Edit2,
+  Trash2,
+  Save,
+  X,
+  Pin,
+  Eye,
+} from "lucide-react";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -26,8 +41,8 @@ import { useAnnouncements } from "@/hooks/useAnnouncements";
 import type { Announcement } from "@/services/announcementsService";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { useDirtyDialog } from "@/hooks/useUnsavedChanges";
-
 
 const emptyForm = {
   title: "",
@@ -49,6 +64,9 @@ export function AnnouncementPublisher() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState(emptyForm);
+  const [excluirAnuncio, setExcluirAnuncio] = useState<Announcement | null>(
+    null,
+  );
 
   const closeDialog = () => {
     setIsDialogOpen(false);
@@ -57,26 +75,34 @@ export function AnnouncementPublisher() {
   };
 
   const rascunhoSujo =
-    formData.title.trim() !== "" || formData.content.trim() !== "" || formData.expires_at !== "";
-  const { onOpenChange: aoFecharDialogo, confirmDialog: avisoDescartar } = useDirtyDialog(rascunhoSujo, {
-    close: closeDialog,
-    title: "Descartar o anúncio?",
-    description: "O título e o texto que você escreveu não foram publicados e serão perdidos.",
-    confirmText: "Descartar",
-  });
+    formData.title.trim() !== "" ||
+    formData.content.trim() !== "" ||
+    formData.expires_at !== "";
+  const { onOpenChange: aoFecharDialogo, confirmDialog: avisoDescartar } =
+    useDirtyDialog(rascunhoSujo, {
+      close: closeDialog,
+      title: "Descartar o anúncio?",
+      description:
+        "O título e o texto que você escreveu não foram publicados e serão perdidos.",
+      confirmText: "Descartar",
+    });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const payload = {
       title: formData.title,
       content: formData.content,
-      category: formData.category as "general" | "urgent" | "event" | "policy" | "achievement",
+      category: formData.category as
+        "general" | "urgent" | "event" | "policy" | "achievement",
       is_pinned: formData.is_pinned,
       expires_at: formData.expires_at || undefined,
     };
 
     if (editingId) {
-      updateAnnouncement({ id: editingId, updates: payload }, { onSuccess: closeDialog });
+      updateAnnouncement(
+        { id: editingId, updates: payload },
+        { onSuccess: closeDialog },
+      );
     } else {
       createAnnouncement(payload, { onSuccess: closeDialog });
     }
@@ -89,13 +115,15 @@ export function AnnouncementPublisher() {
       content: announcement.content,
       category: announcement.category,
       is_pinned: announcement.is_pinned,
-      expires_at: announcement.expires_at ? announcement.expires_at.slice(0, 10) : "",
+      expires_at: announcement.expires_at
+        ? announcement.expires_at.slice(0, 10)
+        : "",
     });
     setIsDialogOpen(true);
   };
 
   const handleDelete = (announcement: Announcement) => {
-    if (!window.confirm(`Excluir o anúncio "${announcement.title}"? Esta ação não pode ser desfeita.`)) return;
+    setExcluirAnuncio(announcement);
     deleteAnnouncement(announcement.id);
   };
 
@@ -126,25 +154,32 @@ export function AnnouncementPublisher() {
   }
 
   return (
-    <div className="space-y-6">
+    <>
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-2xl font-bold">Anúncios</h2>
-          <p className="text-muted-foreground">Publique comunicados para toda a empresa</p>
+          <p className="text-muted-foreground">
+            Publique comunicados para toda a empresa
+          </p>
         </div>
-        <Dialog
-          open={isDialogOpen}
-          onOpenChange={aoFecharDialogo}
-        >
+        <Dialog open={isDialogOpen} onOpenChange={aoFecharDialogo}>
           <DialogTrigger asChild>
-            <Button className="gap-2" onClick={() => { setEditingId(null); setIsDialogOpen(true); }}>
+            <Button
+              className="gap-2"
+              onClick={() => {
+                setEditingId(null);
+                setIsDialogOpen(true);
+              }}
+            >
               <Plus className="w-4 h-4" />
               Novo anúncio
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>{editingId ? "Editar Anúncio" : "Novo anúncio"}</DialogTitle>
+              <DialogTitle>
+                {editingId ? "Editar Anúncio" : "Novo anúncio"}
+              </DialogTitle>
             </DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
@@ -152,7 +187,9 @@ export function AnnouncementPublisher() {
                 <Input
                   id="title"
                   value={formData.title}
-                  onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, title: e.target.value })
+                  }
                   placeholder="Título do anúncio"
                   required
                 />
@@ -162,7 +199,9 @@ export function AnnouncementPublisher() {
                 <Textarea
                   id="content"
                   value={formData.content}
-                  onChange={(e) => setFormData({ ...formData, content: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, content: e.target.value })
+                  }
                   placeholder="Escreva o conteúdo do anúncio..."
                   rows={4}
                   required
@@ -173,7 +212,9 @@ export function AnnouncementPublisher() {
                   <Label htmlFor="category">Categoria</Label>
                   <Select
                     value={formData.category}
-                    onValueChange={(value) => setFormData({ ...formData, category: value })}
+                    onValueChange={(value) =>
+                      setFormData({ ...formData, category: value })
+                    }
                   >
                     <SelectTrigger>
                       <SelectValue />
@@ -182,7 +223,7 @@ export function AnnouncementPublisher() {
                       <SelectItem value="general">Geral</SelectItem>
                       <SelectItem value="urgent">Urgente</SelectItem>
                       <SelectItem value="event">Evento</SelectItem>
-                            <SelectItem value="achievement">Conquista</SelectItem>
+                      <SelectItem value="achievement">Conquista</SelectItem>
                       <SelectItem value="policy">Política</SelectItem>
                     </SelectContent>
                   </Select>
@@ -193,7 +234,9 @@ export function AnnouncementPublisher() {
                     id="expires_at"
                     type="date"
                     value={formData.expires_at}
-                    onChange={(e) => setFormData({ ...formData, expires_at: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, expires_at: e.target.value })
+                    }
                   />
                 </div>
               </div>
@@ -202,7 +245,9 @@ export function AnnouncementPublisher() {
                 <Switch
                   id="pinned"
                   checked={formData.is_pinned}
-                  onCheckedChange={(checked) => setFormData({ ...formData, is_pinned: checked })}
+                  onCheckedChange={(checked) =>
+                    setFormData({ ...formData, is_pinned: checked })
+                  }
                 />
               </div>
               <div className="flex gap-2 justify-end">
@@ -212,7 +257,11 @@ export function AnnouncementPublisher() {
                 </Button>
                 <Button type="submit" disabled={isCreating}>
                   <Save className="w-4 h-4 mr-2" />
-                  {editingId ? "Salvar" : isCreating ? "Publicando..." : "Publicar"}
+                  {editingId
+                    ? "Salvar"
+                    : isCreating
+                      ? "Publicando..."
+                      : "Publicar"}
                 </Button>
               </div>
             </form>
@@ -226,8 +275,16 @@ export function AnnouncementPublisher() {
           <CardContent className="p-8 text-center">
             <Megaphone className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
             <h3 className="text-lg font-semibold mb-2">Nenhum anúncio</h3>
-            <p className="text-muted-foreground mb-4">Publique seu primeiro comunicado</p>
-            <Button onClick={() => { setEditingId(null); setFormData(emptyForm); setIsDialogOpen(true); }}>
+            <p className="text-muted-foreground mb-4">
+              Publique seu primeiro comunicado
+            </p>
+            <Button
+              onClick={() => {
+                setEditingId(null);
+                setFormData(emptyForm);
+                setIsDialogOpen(true);
+              }}
+            >
               <Plus className="w-4 h-4 mr-2" />
               Criar anúncio
             </Button>
@@ -251,15 +308,36 @@ export function AnnouncementPublisher() {
                       )}
                       <div>
                         <div className="flex items-center gap-2 mb-1">
-                          <CardTitle className="text-base">{announcement.title}</CardTitle>
-                          <Badge className={categoryColors[announcement.category]} variant="secondary">
+                          <CardTitle className="text-base">
+                            {announcement.title}
+                          </CardTitle>
+                          <Badge
+                            className={categoryColors[announcement.category]}
+                            variant="secondary"
+                          >
                             {categoryLabels[announcement.category]}
                           </Badge>
                         </div>
                         <CardDescription className="text-xs">
-                          Publicado em {format(new Date(announcement.published_at || announcement.created_at), "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })}
+                          Publicado em{" "}
+                          {format(
+                            new Date(
+                              announcement.published_at ||
+                                announcement.created_at,
+                            ),
+                            "dd/MM/yyyy 'às' HH:mm",
+                            { locale: ptBR },
+                          )}
                           {announcement.expires_at && (
-                            <> · Expira em {format(new Date(announcement.expires_at), "dd/MM/yyyy", { locale: ptBR })}</>
+                            <>
+                              {" "}
+                              · Expira em{" "}
+                              {format(
+                                new Date(announcement.expires_at),
+                                "dd/MM/yyyy",
+                                { locale: ptBR },
+                              )}
+                            </>
                           )}
                         </CardDescription>
                       </div>
@@ -285,7 +363,9 @@ export function AnnouncementPublisher() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-muted-foreground line-clamp-2">{announcement.content}</p>
+                  <p className="text-sm text-muted-foreground line-clamp-2">
+                    {announcement.content}
+                  </p>
                   <div className="flex items-center gap-4 mt-3 text-xs text-muted-foreground">
                     <span className="flex items-center gap-1">
                       <Eye className="w-3 h-3" />
@@ -298,6 +378,21 @@ export function AnnouncementPublisher() {
           ))}
         </div>
       )}
-    </div>
+      <ConfirmDialog
+        open={!!excluirAnuncio}
+        onOpenChange={(open) => !open && setExcluirAnuncio(null)}
+        title="Excluir anúncio?"
+        description={`O anúncio "${excluirAnuncio?.title ?? ""}" deixa de aparecer para todos.`}
+        confirmText="Excluir anúncio"
+        cancelText="Manter"
+        variant="danger"
+        onConfirm={() => {
+          if (!excluirAnuncio) return;
+          deleteAnnouncement(excluirAnuncio.id);
+          setExcluirAnuncio(null);
+        }}
+        onCancel={() => setExcluirAnuncio(null)}
+      />
+    </>
   );
 }
