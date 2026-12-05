@@ -41,7 +41,7 @@ const NotFound = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4">
+    <main id="main-content" tabIndex={-1} className="min-h-screen flex items-center justify-center bg-background p-4 focus:outline-none">
       <SEOHead
         title="Pagina nao encontrada (404)"
         description="Erro 404: o endereco nao existe ou foi movido."
@@ -87,7 +87,7 @@ const NotFound = () => {
           {canGoBack && <BackLink to="/" compacto onBack={goBack} />}
         </div>
       </ErrorState>
-    </div>
+    </main>
   );
 };
 

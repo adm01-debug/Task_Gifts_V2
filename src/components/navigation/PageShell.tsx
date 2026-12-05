@@ -209,7 +209,7 @@ export const PageShell = memo(function PageShell({
         )}
  
        {/* Content */}
-       <main id="main-content" className="focus:outline-none" tabIndex={-1}>
+       <main id="main-content" aria-label={title} className="focus:outline-none" tabIndex={-1}>
          {children}
        </main>
      </div>
