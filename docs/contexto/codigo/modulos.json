@@ -983,8 +983,10 @@
     "components/admin",
     "components/auth",
     "components/bi",
+    "components/campaigns",
     "components/climate",
     "components/dashboard",
+    "components/manager",
     "components/navigation",
     "components/prediction",
     "components/rbac",
@@ -992,6 +994,7 @@
     "components/shop-admin",
     "components/sidebar",
     "components/trails",
+    "components/webhooks",
     "contexts",
     "hooks",
     "pages"
@@ -1125,7 +1128,7 @@
    "modulo": "components/admin",
    "arquivos": 48,
    "testes": 0,
-   "linhas": 10850,
+   "linhas": 11111,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2341,7 +2344,7 @@
    "modulo": "components/auth",
    "arquivos": 7,
    "testes": 0,
-   "linhas": 919,
+   "linhas": 935,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2350,8 +2353,10 @@
     "useAccessibility",
     "useAccessibilityOpcoes",
     "useAuth",
+    "useConfirm",
     "useDeviceDetection",
     "useGlobalMessage",
+    "useOverlayHistory",
     "useReducedMotion",
     "useSoundFeedback",
     "useSoundSettings",
@@ -2640,7 +2645,7 @@
    "modulo": "components/campaigns",
    "arquivos": 11,
    "testes": 0,
-   "linhas": 2298,
+   "linhas": 2335,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2773,6 +2778,7 @@
     "pages"
    ],
    "depende_de_modulos": [
+    "components",
     "components/prediction",
     "components/ui",
     "hooks",
@@ -4068,7 +4074,7 @@
    "modulo": "components/manager",
    "arquivos": 10,
    "testes": 0,
-   "linhas": 1884,
+   "linhas": 1901,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4083,6 +4089,7 @@
     "useAuth",
     "useChurnPrediction",
     "useCompetencies",
+    "useConfirm",
     "useCreateCompetency",
     "useCreateDepartment",
     "useCreateDevelopmentPlan",
@@ -4211,6 +4218,7 @@
     "pages"
    ],
    "depende_de_modulos": [
+    "components",
     "components/copilot",
     "components/succession",
     "components/ui",
@@ -9181,7 +9189,7 @@
    "modulo": "components/webhooks",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 453,
+   "linhas": 469,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9189,6 +9197,7 @@
    "hooks_locais": [
     "useAccessibility",
     "useAccessibilityOpcoes",
+    "useConfirm",
     "useOverlayHistory",
     "useSoundFeedback",
     "useSoundSettings"
@@ -9231,6 +9240,7 @@
     "pages"
    ],
    "depende_de_modulos": [
+    "components",
     "components/ui",
     "integrations/supabase"
    ],
@@ -11981,7 +11991,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25809,
+   "linhas": 25843,
    "itens_menu": [
     "Dashboard"
    ],
@@ -14802,7 +14812,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 271,
+   "testes": 272,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

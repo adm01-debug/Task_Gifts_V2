@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "84a33dde36aa9dd1054a272292d5c9b9a4469a2d",
+  "sha": "af2d17e2ad04b994ba288bf1785065eb773f58e5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 08:40 UTC",
-  "files_total": 1846,
-  "code_files": 1728,
-  "code_lines": 304714
+  "generated_at": "2026-12-05 09:49 UTC",
+  "files_total": 1847,
+  "code_files": 1729,
+  "code_lines": 305141
  },
  "version": "1.3.2",
- "facts_hash": "84e2886c05281960",
+ "facts_hash": "ab7aeaa974b47509",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 687,
+   ".tsx": 688,
    ".ts": 664,
    ".sql": 341,
    ".mjs": 27,
@@ -49701,7 +49701,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 26
    },
    {
     "path": "",
@@ -49961,7 +49961,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 139
+    "deps_count": 141
    },
    {
     "path": "",
@@ -50335,7 +50335,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 158
+    "deps_count": 159
    },
    {
     "path": "",
@@ -50861,7 +50861,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 25
    },
    {
     "path": "",
@@ -50875,7 +50875,7 @@
      "promote_webhook_secret",
      "rotate_webhook_secret"
     ],
-    "deps_count": 26
+    "deps_count": 28
    },
    {
     "path": "",
@@ -55759,7 +55759,7 @@
   {
    "module": "src/components",
    "files": 485,
-   "lines": 83749,
+   "lines": 84096,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56363,7 +56363,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25809,
+   "lines": 25843,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56928,8 +56928,8 @@
   },
   {
    "module": "src/test",
-   "files": 271,
-   "lines": 35134,
+   "files": 272,
+   "lines": 35180,
    "tables": [
     "kudos",
     "profiles"
@@ -57037,6 +57037,7 @@
     "src/test/climateBenchmarkSegments.simulation.test.ts",
     "src/test/climateSurveyService.test.ts",
     "src/test/climateSurveysFlow.test.tsx",
+    "src/test/confirmacaoNomeadaAcoes.test.tsx",
     "src/test/continuousEngagement.simulation.test.ts",
     "src/test/contrasteContornoCampo.test.ts",
     "src/test/contrasteTokens.test.ts",
@@ -57052,8 +57053,7 @@
     "src/test/deviceLabel.simulation.test.ts",
     "src/test/diaLocal.test.ts",
     "src/test/dialogRolagem.test.tsx",
-    "src/test/edgeAvailability.test.ts",
-    "src/test/edgeErrors.simulation.test.ts"
+    "src/test/edgeAvailability.test.ts"
    ]
   },
   {
@@ -92289,6 +92289,18 @@
    {
     "file": "src/test/climateSurveysFlow.test.tsx",
     "name": "recarrega as perguntas sem obrigar a fechar o formulário"
+   },
+   {
+    "file": "src/test/confirmacaoNomeadaAcoes.test.tsx",
+    "name": "ações destrutivas usam o diálogo nomeado, não o popup do navegador"
+   },
+   {
+    "file": "src/test/confirmacaoNomeadaAcoes.test.tsx",
+    "name": "nenhum arquivo de src chama confirm() nativo"
+   },
+   {
+    "file": "src/test/confirmacaoNomeadaAcoes.test.tsx",
+    "name": "as telas de exclusão montam o ConfirmDialog"
    },
    {
     "file": "src/test/continuousEngagement.simulation.test.ts",
@@ -137285,7 +137297,7 @@
   },
   "src/components/admin/AnnouncementPublisher.tsx": {
    "path": "src/components/admin/AnnouncementPublisher.tsx",
-   "lines": 304,
+   "lines": 399,
    "exports": [
     "function AnnouncementPublisher"
    ],
@@ -137444,7 +137456,7 @@
   },
   "src/components/admin/FeedbackCycleManager.tsx": {
    "path": "src/components/admin/FeedbackCycleManager.tsx",
-   "lines": 298,
+   "lines": 316,
    "exports": [
     "function FeedbackCycleManager"
    ],
@@ -137542,7 +137554,7 @@
   },
   "src/components/admin/LeaguesManager.tsx": {
    "path": "src/components/admin/LeaguesManager.tsx",
-   "lines": 281,
+   "lines": 301,
    "exports": [
     "function LeaguesManager"
    ],
@@ -137680,7 +137692,7 @@
   },
   "src/components/admin/SurveyCreator.tsx": {
    "path": "src/components/admin/SurveyCreator.tsx",
-   "lines": 418,
+   "lines": 546,
    "exports": [
     "function SurveyCreator"
    ],
@@ -138216,7 +138228,7 @@
   },
   "src/components/auth/TwoFactorSetup.tsx": {
    "path": "src/components/auth/TwoFactorSetup.tsx",
-   "lines": 229,
+   "lines": 245,
    "exports": [
     "function TwoFactorSetup"
    ],
@@ -138708,7 +138720,7 @@
   },
   "src/components/campaigns/CampaignImportHistory.tsx": {
    "path": "src/components/campaigns/CampaignImportHistory.tsx",
-   "lines": 73,
+   "lines": 87,
    "exports": [
     "interface CampaignImportHistoryProps",
     "function CampaignImportHistory"
@@ -138807,7 +138819,7 @@
   },
   "src/components/campaigns/CampaignTeamsPanel.tsx": {
    "path": "src/components/campaigns/CampaignTeamsPanel.tsx",
-   "lines": 379,
+   "lines": 402,
    "exports": [
     "interface CampaignTeamsPanelProps",
     "function CampaignTeamsPanel"
@@ -140249,7 +140261,7 @@
   },
   "src/components/manager/QuestsList.tsx": {
    "path": "src/components/manager/QuestsList.tsx",
-   "lines": 132,
+   "lines": 149,
    "exports": [
     "function QuestsList"
    ],
@@ -143390,7 +143402,7 @@
   },
   "src/components/webhooks/EditWebhookDialog.tsx": {
    "path": "src/components/webhooks/EditWebhookDialog.tsx",
-   "lines": 322,
+   "lines": 338,
    "exports": [
     "function EditWebhookDialog"
    ],
@@ -153309,7 +153321,7 @@
   },
   "src/pages/IncidentMetrics.tsx": {
    "path": "src/pages/IncidentMetrics.tsx",
-   "lines": 500,
+   "lines": 517,
    "exports": [
     "function IncidentMetrics"
    ],
@@ -154137,7 +154149,7 @@
   },
   "src/pages/SalesCampaignDetail.tsx": {
    "path": "src/pages/SalesCampaignDetail.tsx",
-   "lines": 387,
+   "lines": 395,
    "exports": [
     "function SalesCampaignDetail"
    ],
@@ -154515,7 +154527,7 @@
   },
   "src/pages/WebhookSubscriptionDetail.tsx": {
    "path": "src/pages/WebhookSubscriptionDetail.tsx",
-   "lines": 520,
+   "lines": 529,
    "exports": [
     "function WebhookSubscriptionDetail"
    ],
@@ -164428,6 +164440,16 @@
     "recarrega as perguntas sem obrigar a fechar o formulário"
    ]
   },
+  "src/test/confirmacaoNomeadaAcoes.test.tsx": {
+   "path": "src/test/confirmacaoNomeadaAcoes.test.tsx",
+   "lines": 46,
+   "is_test": true,
+   "tests": [
+    "ações destrutivas usam o diálogo nomeado, não o popup do navegador",
+    "nenhum arquivo de src chama confirm() nativo",
+    "as telas de exclusão montam o ConfirmDialog"
+   ]
+  },
   "src/test/continuousEngagement.simulation.test.ts": {
    "path": "src/test/continuousEngagement.simulation.test.ts",
    "lines": 242,
@@ -174122,10 +174144,31 @@
   }
  },
  "git": {
-  "sha": "84a33dde36aa9dd1054a272292d5c9b9a4469a2d",
+  "sha": "af2d17e2ad04b994ba288bf1785065eb773f58e5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "af2d17e",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(ux): troca o popup do navegador por confirmação nomeada nas ações destrutivas (#425)",
+    "files": [
+     "src/components/admin/AnnouncementPublisher.tsx",
+     "src/components/admin/FeedbackCycleManager.tsx",
+     "src/components/admin/LeaguesManager.tsx",
+     "src/components/admin/SurveyCreator.tsx",
+     "src/components/auth/TwoFactorSetup.tsx",
+     "src/components/campaigns/CampaignImportHistory.tsx",
+     "src/components/campaigns/CampaignTeamsPanel.tsx",
+     "src/components/manager/QuestsList.tsx",
+     "src/components/webhooks/EditWebhookDialog.tsx",
+     "src/pages/IncidentMetrics.tsx",
+     "src/pages/SalesCampaignDetail.tsx",
+     "src/pages/WebhookSubscriptionDetail.tsx",
+     "src/test/confirmacaoNomeadaAcoes.test.tsx"
+    ]
+   },
    {
     "sha": "84a33dd",
     "date": "2026-12-05",
@@ -175658,56 +175701,15 @@
      "src/stories/components/PageShell.stories.tsx",
      "src/test/tituloUnico.test.tsx"
     ]
-   },
-   {
-    "sha": "2fbdac3",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat: formatacao unica de numeros e datas em pt-BR (#393)",
-    "files": [
-     "src/components/AnalyticsWidget.tsx",
-     "src/components/AvatarCustomizer.tsx",
-     "src/components/DepartmentRankings.tsx",
-     "src/components/LeagueCard.tsx",
-     "src/components/LiveLeaderboard.tsx",
-     "src/components/MobileDrawer.tsx",
-     "src/components/RewardsShop.tsx",
-     "src/components/StatsGrid.tsx",
-     "src/components/duels/CreateDuelDialog.tsx",
-     "src/components/manager/ManagerComponents.tsx",
-     "src/components/profile/PerfilDeOutraPessoa.tsx",
-     "src/components/quiz/QuizCategoryStats.tsx",
-     "src/components/shop/PurchaseHistory.tsx",
-     "src/components/shop/RewardCard.tsx",
-     "src/components/sidebar/SidebarUserStats.tsx",
-     "src/components/social/FeedFilters.tsx",
-     "src/components/stats/PersonalStatsCharts.tsx",
-     "src/components/ui/chart.tsx",
-     "src/components/ui/micro-interactions.tsx",
-     "src/components/ui/power-ups.tsx",
-     "src/components/ui/team-challenges.tsx",
-     "src/lib/format.ts",
-     "src/pages/EngagementReports.tsx",
-     "src/pages/PersonalStats.tsx",
-     "src/pages/Profile.tsx",
-     "src/pages/Runbook.tsx",
-     "src/pages/Shop.tsx",
-     "src/pages/SocialFeed.tsx",
-     "src/stories/data-display/StatsAndTables.stories.tsx",
-     "src/stories/gamification/Leaderboard.stories.tsx",
-     "src/stories/gamification/XPRewards.stories.tsx",
-     "src/stories/user/AvatarAndProfile.stories.tsx",
-     "src/test/formatacaoPtBr.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/Shop.tsx",
-    9
+    8
    ],
    [
-    "src/components/shop/PurchaseHistory.tsx",
+    "src/pages/IncidentMetrics.tsx",
     7
    ],
    [
@@ -175715,8 +175717,16 @@
     7
    ],
    [
-    "src/pages/EngagementReports.tsx",
-    7
+    "src/components/admin/SurveyCreator.tsx",
+    6
+   ],
+   [
+    "src/components/campaigns/CampaignTeamsPanel.tsx",
+    6
+   ],
+   [
+    "src/pages/WebhookSubscriptionDetail.tsx",
+    6
    ],
    [
     "src/components/admin/ENPSDashboard.tsx",
@@ -175727,7 +175737,11 @@
     6
    ],
    [
-    "src/pages/IncidentMetrics.tsx",
+    "src/components/shop/PurchaseHistory.tsx",
+    6
+   ],
+   [
+    "src/pages/EngagementReports.tsx",
     6
    ],
    [
@@ -175741,10 +175755,6 @@
    [
     "src/pages/Mentoria.tsx",
     6
-   ],
-   [
-    "src/components/admin/SurveyCreator.tsx",
-    5
    ],
    [
     "src/components/admin/DevelopmentPlanManager.tsx",
@@ -175763,10 +175773,6 @@
     5
    ],
    [
-    "src/components/LeagueCard.tsx",
-    5
-   ],
-   [
     "src/components/navigation/PageShell.tsx",
     5
    ],
@@ -175776,10 +175782,6 @@
    ],
    [
     "src/components/ComboIndicator.tsx",
-    5
-   ],
-   [
-    "src/components/MobileDrawer.tsx",
     5
    ]
   ]

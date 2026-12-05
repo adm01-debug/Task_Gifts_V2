@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "84a33dde36aa9dd1054a272292d5c9b9a4469a2d",
+  "commit": "af2d17e2ad04b994ba288bf1785065eb773f58e5",
   "branch": "main",
-  "data_commit": "2026-12-05T05:38:24-03:00",
+  "data_commit": "2026-12-05T06:42:31-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "af2d17e",
+    "data": "2026-12-05",
+    "assunto": "feat(ux): troca o popup do navegador por confirmação nomeada nas ações destrutivas (#425)"
+   },
    {
     "sha": "84a33dd",
     "data": "2026-12-05",
@@ -126,18 +131,13 @@
     "sha": "efe5b77",
     "data": "2026-12-04",
     "assunto": "feat: carregamento de botao e de pagina padronizados (etapa 84) (#401)"
-   },
-   {
-    "sha": "602d415",
-    "data": "2026-12-04",
-    "assunto": "feat: um unico vazio no app (etapa 83) (#400)"
    }
   ],
-  "arquivos_mudados_7d": 935,
+  "arquivos_mudados_7d": 937,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 195
+    "mudancas": 199
    },
    {
     "pasta": "src/components/ui",
@@ -176,16 +176,16 @@
     "mudancas": 36
    },
    {
+    "pasta": "src/components/campaigns",
+    "mudancas": 34
+   },
+   {
     "pasta": "src/components/quiz",
     "mudancas": 34
    },
    {
     "pasta": "src/components/prediction",
     "mudancas": 33
-   },
-   {
-    "pasta": "src/components/campaigns",
-    "mudancas": 32
    },
    {
     "pasta": "src/components/rbac",
@@ -278,6 +278,14 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/pages/IncidentMetrics.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/pages/WebhookSubscriptionDetail.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/services/shopService.ts",
     "mudancas": 10
    },
@@ -287,14 +295,6 @@
    },
    {
     "arquivo": "src/components/NotificationCenter.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/ui/button.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/EngagementReports.tsx",
     "mudancas": 9
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1835,
-  "arquivos_codigo": 1381,
-  "linhas_codigo": 257520,
+  "arquivos_total": 1836,
+  "arquivos_codigo": 1382,
+  "linhas_codigo": 257947,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 314,
+  "testes": 315,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 485,
-   "linhas": 83749
+   "linhas": 84096
   },
   "src/constants": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25809
+   "linhas": 25843
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 271,
-   "linhas": 35134
+   "arquivos": 272,
+   "linhas": 35180
   },
   "src/tests": {
    "arquivos": 21,
@@ -577,7 +577,7 @@
    "linhas": 565
   },
   {
-   "arquivo": "src/lib/exportReports.ts",
+   "arquivo": "src/components/admin/SurveyCreator.tsx",
    "linhas": 546
   }
  ],
@@ -587,7 +587,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 2,
-  "arquivos_acima_500_linhas": 29
+  "arquivos_acima_500_linhas": 31
  },
  "todos": [
   {

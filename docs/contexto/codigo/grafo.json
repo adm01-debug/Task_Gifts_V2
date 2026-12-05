@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1069,
- "arestas": 4886,
+ "arestas": 4898,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -125,6 +125,10 @@
    "importado_por": 27
   },
   {
+   "arquivo": "src/components/ConfirmDialog.tsx",
+   "importado_por": 26
+  },
+  {
    "arquivo": "src/components/ui/sonner.tsx",
    "importado_por": 26
   },
@@ -158,10 +162,6 @@
   },
   {
    "arquivo": "src/lib/routes.ts",
-   "importado_por": 21
-  },
-  {
-   "arquivo": "src/services/profilesService.ts",
    "importado_por": 21
   }
  ],
@@ -274,7 +274,7 @@
   {
    "modulo": "components",
    "depende_de": 17,
-   "importado_por": 15
+   "importado_por": 18
   },
   {
    "modulo": "integrations/supabase",
@@ -297,19 +297,19 @@
    "importado_por": 4
   },
   {
-   "modulo": "contexts",
-   "depende_de": 3,
-   "importado_por": 5
-  },
-  {
    "modulo": "components/campaigns",
-   "depende_de": 6,
+   "depende_de": 7,
    "importado_por": 1
   },
   {
    "modulo": "components/manager",
-   "depende_de": 6,
+   "depende_de": 7,
    "importado_por": 1
+  },
+  {
+   "modulo": "contexts",
+   "depende_de": 3,
+   "importado_por": 5
   },
   {
    "modulo": "components/prediction",

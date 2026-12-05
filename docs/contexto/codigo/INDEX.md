@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `84a33dde36aa9dd1054a272292d5c9b9a4469a2d` (2026-12-05T05:38:24-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `af2d17e2ad04b994ba288bf1785065eb773f58e5` (2026-12-05T06:42:31-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1349), SQL (341), Markdown (62), JavaScript (28), JSON (15), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1350), SQL (341), Markdown (62), JavaScript (28), JSON (15), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1835 |
-| arquivos_codigo | 1381 |
-| linhas_codigo | 257520 |
+| arquivos_total | 1836 |
+| arquivos_codigo | 1382 |
+| linhas_codigo | 257947 |
 | rotas | 89 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 241 |
 | migrations | 329 |
 | cron_jobs | 41 |
-| testes | 314 |
+| testes | 315 |
 | workflows | 7 |
 | scripts | 33 |
 | docs_md | 62 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (452), src/pages (87), src/contexts (6)
 - hooks: src/hooks (136), src/components (23), src/contexts (6)
 - servicos_logica: src/lib (122), src/services (101), src/integrations (3)
-- testes: co-localizado (*.test) (293), outro (14), tests/ (3)
+- testes: co-localizado (*.test) (294), outro (14), tests/ (3)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (10), scripts/ci (6), scripts/db-audit (4)
@@ -74,7 +74,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/admin | 0 | 0 | 48 | 497 | 14 | 177 |
 | components/analytics | 0 | 0 | 5 | 4 | 0 | 0 |
 | components/auction | 0 | 0 | 7 | 45 | 2 | 12 |
-| components/auth | 0 | 0 | 7 | 9 | 2 | 5 |
+| components/auth | 0 | 0 | 7 | 11 | 2 | 5 |
 | components/bi | 0 | 0 | 5 | 5 | 0 | 0 |
 | components/board | 0 | 0 | 6 | 18 | 0 | 3 |
 | components/boss | 0 | 0 | 9 | 32 | 1 | 10 |
@@ -84,7 +84,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/effects | 0 | 0 | 8 | 1 | 0 | 0 |
 | components/engagement | 0 | 0 | 19 | 16 | 0 | 8 |
 | components/luckywheel | 0 | 0 | 7 | 18 | 1 | 10 |
-| components/manager | 0 | 0 | 10 | 58 | 4 | 34 |
+| components/manager | 0 | 0 | 10 | 59 | 4 | 34 |
 | components/mobile | 0 | 0 | 16 | 497 | 14 | 177 |
 | components/navigation | 13 | 87 | 11 | 497 | 14 | 177 |
 | components/onboarding | 0 | 0 | 6 | 14 | 1 | 3 |
@@ -297,8 +297,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 12610 nós · 33571 arestas · 909 comunidades · grafo do commit `84a33dde`
-- comunidades maiores: card.tsx (225), react (222), badge.tsx (197), CardHeader (187), lucide-react (176), vitest (150), cn (131), button.tsx (129), useAuth (119), Mentoria.tsx (119), StatsGrid.tsx (117), App.tsx (104)
+- 12613 nós · 33602 arestas · 927 comunidades · grafo do commit `af2d17e2`
+- comunidades maiores: card.tsx (296), sonner (288), framer-motion (211), react (168), lucide-react (161), cn (139), AdminPanel.tsx (129), vitest (126), @tanstack/react-query (105), @testing-library/react (102), App.tsx (101), client.ts (101)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), q() (scripts/supabase_snapshot/snapshot.py), useIsMobile() (src/hooks/use-mobile.tsx), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -389,6 +389,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-05 `af2d17e` feat(ux): troca o popup do navegador por confirmação nomeada nas ações destrutivas (#425)
 - 2026-12-05 `84a33dd` feat(admin): avisar antes de descartar anuncio ou pesquisa em rascunho (#424)
 - 2026-12-05 `b2c2627` feat(painel): exclusoes destrutivas pedem confirmacao com impacto (#423)
 - 2026-12-05 `7295e51` feat: publicar, travar e anular mercado pedem confirmacao com numero de apostas e pote (etapa 119) (#422)
@@ -403,7 +404,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `2108119` feat: cabecalho denso que encolhe ao rolar no desktop (etapa 106) (#412)
 - 2026-12-05 `ad1b27f` feat: alto contraste por tokens sem filter no body (etapa 105) (#411)
 - 2026-12-05 `a05e9a3` feat: estado desabilitado explicado com motivo acessível (etapa 104) (#410)
-- 2026-12-05 `5adbd0b` feat: texto de aviso legível e fim da opacidade em texto (etapas 101 e 103) (#409)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

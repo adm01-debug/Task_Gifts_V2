@@ -798,6 +798,7 @@
    "src/components/ui/tabs.tsx"
   ],
   "src/components/admin/AnnouncementPublisher.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -918,6 +919,7 @@
    "src/hooks/useENPS.ts"
   ],
   "src/components/admin/FeedbackCycleManager.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -965,6 +967,7 @@
    "src/services/apiKeysService.ts"
   ],
   "src/components/admin/LeaguesManager.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -1093,6 +1096,7 @@
    "src/hooks/usePermissions.ts"
   ],
   "src/components/admin/SurveyCreator.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -1403,6 +1407,7 @@
    "src/services/webauthnService.ts"
   ],
   "src/components/auth/TwoFactorSetup.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -1630,6 +1635,7 @@
    "src/services/campaignImportService.ts"
   ],
   "src/components/campaigns/CampaignImportHistory.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -1669,6 +1675,7 @@
    "src/services/campaignTeamsService.ts"
   ],
   "src/components/campaigns/CampaignTeamsPanel.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/campaigns/CampaignTeamHealthAlert.tsx",
    "src/components/campaigns/CampaignTeamSplitTrail.tsx",
    "src/components/ui/avatar.tsx",
@@ -2257,6 +2264,7 @@
    "src/services/questsService.ts"
   ],
   "src/components/manager/QuestsList.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/manager/QuestCard.tsx",
    "src/components/manager/QuestStatsModal.tsx",
    "src/components/ui/button.tsx",
@@ -3642,6 +3650,7 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/components/webhooks/EditWebhookDialog.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
@@ -5071,6 +5080,7 @@
    "src/lib/utils.ts"
   ],
   "src/pages/IncidentMetrics.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/navigation/BackLink.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -5566,6 +5576,7 @@
    "src/lib/runbooks.ts"
   ],
   "src/pages/SalesCampaignDetail.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/campaigns/CampaignGoalBetPanel.tsx",
    "src/components/campaigns/CampaignImportDialog.tsx",
    "src/components/campaigns/CampaignImportHistory.tsx",
@@ -5818,6 +5829,7 @@
    "src/services/wagerAdminService.ts"
   ],
   "src/pages/WebhookSubscriptionDetail.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/navigation/BackLink.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",

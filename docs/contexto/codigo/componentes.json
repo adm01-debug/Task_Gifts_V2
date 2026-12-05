@@ -288,7 +288,7 @@
     "AnnouncementPublisher"
    ],
    "export_default": null,
-   "linhas": 304,
+   "linhas": 399,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAnnouncements",
@@ -506,7 +506,7 @@
     "FeedbackCycleManager"
    ],
    "export_default": null,
-   "linhas": 298,
+   "linhas": 316,
    "dominio": "components/admin",
    "hooks_locais": [
     "useFeedback360"
@@ -571,7 +571,7 @@
     "LeaguesManager"
    ],
    "export_default": null,
-   "linhas": 281,
+   "linhas": 301,
    "dominio": "components/admin",
    "hooks_locais": [
     "useLeagues"
@@ -879,7 +879,7 @@
     "SurveyCreator"
    ],
    "export_default": null,
-   "linhas": 418,
+   "linhas": 546,
    "dominio": "components/admin",
    "hooks_locais": [
     "useDirtyDialog",
@@ -1434,7 +1434,7 @@
     "TwoFactorSetup"
    ],
    "export_default": null,
-   "linhas": 229,
+   "linhas": 245,
    "dominio": "components/auth",
    "hooks_locais": [
     "useTwoFactor"
@@ -1928,7 +1928,7 @@
     "CampaignImportHistoryProps"
    ],
    "export_default": null,
-   "linhas": 73,
+   "linhas": 87,
    "dominio": "components/campaigns",
    "hooks_locais": [
     "useCampaignImports"
@@ -1991,7 +1991,7 @@
     "CampaignTeamsPanelProps"
    ],
    "export_default": null,
-   "linhas": 379,
+   "linhas": 402,
    "dominio": "components/campaigns",
    "hooks_locais": [
     "useCampaignTeams"
@@ -2384,7 +2384,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 14,
+   "usado_por": 26,
    "orfao": false
   },
   {
@@ -3620,7 +3620,7 @@
     "QuestsList"
    ],
    "export_default": null,
-   "linhas": 132,
+   "linhas": 149,
    "dominio": "components/manager",
    "hooks_locais": [
     "useAuth"
@@ -7514,7 +7514,7 @@
     "EditWebhookDialog"
    ],
    "export_default": null,
-   "linhas": 322,
+   "linhas": 338,
    "dominio": "components/webhooks",
    "hooks_locais": [],
    "tabelas": [
@@ -8468,7 +8468,7 @@
     "IncidentMetrics"
    ],
    "export_default": "IncidentMetrics",
-   "linhas": 500,
+   "linhas": 517,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -9018,7 +9018,7 @@
     "SalesCampaignDetail"
    ],
    "export_default": "SalesCampaignDetail",
-   "linhas": 387,
+   "linhas": 395,
    "dominio": "pages",
    "hooks_locais": [
     "useBreadcrumbLabel",
@@ -9356,7 +9356,7 @@
     "WebhookSubscriptionDetail"
    ],
    "export_default": "WebhookSubscriptionDetail",
-   "linhas": 520,
+   "linhas": 529,
    "dominio": "pages",
    "hooks_locais": [
     "useBreadcrumbLabel"
