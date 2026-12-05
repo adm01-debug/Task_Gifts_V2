@@ -1,7 +1,9 @@
+import { useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { questsService, type Quest, type QuestInsert, type QuestUpdate, type QuestStepInsert, type QuestStatus } from "@/services/questsService";
 import { useAuth } from "./useAuth";
 import { toast } from "sonner";
+import { logger } from "@/services/loggingService";
 
 export const questKeys = {
   all: ["quests"] as const,
@@ -79,6 +81,10 @@ export function useQuestStats(questId: string) {
 // Mutations
 export function useCreateQuest() {
   const queryClient = useQueryClient();
+  // Etapa 164: a quest nasce num insert e as etapas em outro. Guardar o id ja
+  // criado faz a segunda tentativa inserir so as etapas que faltaram, em vez de
+  // publicar outra quest igual.
+  const questCriadaRef = useRef<Quest | null>(null);
 
   return useMutation({
     mutationFn: async ({ 
@@ -88,7 +94,8 @@ export function useCreateQuest() {
       quest: QuestInsert; 
       steps?: Omit<QuestStepInsert, "quest_id">[] 
     }) => {
-      const createdQuest = await questsService.create(quest);
+      const createdQuest = questCriadaRef.current ?? await questsService.create(quest);
+      questCriadaRef.current = createdQuest;
       
       if (steps && steps.length > 0) {
         const stepsWithQuestId = steps.map((step, index) => ({
@@ -96,8 +103,22 @@ export function useCreateQuest() {
           quest_id: createdQuest.id,
           order_index: index,
         }));
-        await questsService.createSteps(stepsWithQuestId);
+        try {
+          await questsService.createSteps(stepsWithQuestId);
+        } catch (erro) {
+          // Sem etapas gravadas a quest nao serve a ninguem: desfaz para nao
+          // deixar quest orfa visivel aos colaboradores.
+          try {
+            await questsService.deleteSteps(createdQuest.id);
+            await questsService.delete(createdQuest.id);
+            questCriadaRef.current = null;
+          } catch (limpeza) {
+            logger.apiError("Falha ao desfazer quest sem etapas", limpeza, "useCreateQuest");
+          }
+          throw erro;
+        }
       }
+      questCriadaRef.current = null;
       
       return createdQuest;
     },

@@ -307,6 +307,9 @@ export default function QuestBuilder() {
     if (!description.trim()) { toast({ title: "Campo obrigat\u00f3rio", description: "Adicione uma descri\u00e7\u00e3o.", variant: "destructive" }); return false; }
 
     setIsSaving(true);
+    // Etapa 164: se a falha vier depois de a quest existir, a pagina passa a
+    // editar esse id para o proximo clique nao criar uma quest duplicada.
+    let criadaId: string | null = null;
     try {
       const fields = {
         title: title.trim(), description: description.trim(), icon, difficulty: difficulty as "easy" | "medium" | "hard" | "expert",
@@ -320,6 +323,7 @@ export default function QuestBuilder() {
         await updateQuest.mutateAsync({ id: editId, updates: fields, steps: mappedSteps });
       } else {
         const created = await createQuest.mutateAsync({ quest: { ...fields, created_by: user.id }, steps: mappedSteps });
+        criadaId = created.id;
         // Promove a p\u00e1gina para modo edi\u00e7\u00e3o: sem isso, cada novo clique em salvar criaria outro rascunho.
         // Com "Salvar e criar outro" a pagina volta a ser "nova quest" logo depois.
         if (status === "draft" && !opcoes?.manterAberto) setSearchParams({ edit: created.id }, { replace: true });
@@ -336,6 +340,10 @@ export default function QuestBuilder() {
       return true;
     } catch (err: unknown) {
       logger.apiError('handleSave', err, 'QuestBuilder');
+      if (criadaId && !opcoes?.manterAberto) {
+        hydratedIdRef.current = criadaId;
+        setSearchParams({ edit: criadaId }, { replace: true });
+      }
       toast({ title: "Erro ao salvar", description: err instanceof Error ? err.message : "Ocorreu um erro.", variant: "destructive" });
       return false;
     } finally { setIsSaving(false); }
