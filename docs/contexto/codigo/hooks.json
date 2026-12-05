@@ -3336,7 +3336,7 @@
     "useProfilesPublic",
     "useUpdateProfile"
    ],
-   "linhas": 144,
+   "linhas": 146,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3588,7 +3588,7 @@
     "useUpdateQuest",
     "useUpdateQuestProgress"
    ],
-   "linhas": 256,
+   "linhas": 258,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4372,7 +4372,7 @@
     "useUpdateTrail",
     "useUserEnrollments"
    ],
-   "linhas": 288,
+   "linhas": 290,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

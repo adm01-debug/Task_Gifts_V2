@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (336)",
+   "co-localizado (*.test) (337)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: busca no mobile com alvo de 44px e estados de carregamento, erro e vazio (#466)",
    "feat: aviso de notificacao com acao Ver, agrupado e sem ruido (etapa 170) (#464)",
    "fix: historico de busca por usuario, com termos e limpeza no logout (etapa 168) (#463)",
    "feat: sincronizar saldo e estoque entre abas (etapa 167) (#462)",
-   "feat(loja): resgate idempotente com chave de operacao (etapa 9) (#330)",
-   "fix(quests): salvar quest e etapas sem duplicar no retry (etapa 164) (#461)"
+   "feat(loja): resgate idempotente com chave de operacao (etapa 9) (#330)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

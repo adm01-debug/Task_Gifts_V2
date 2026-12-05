@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1aee289dc0` · branch `main` · 2026-12-05 22:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b525ba3d6c` · branch `main` · 2026-12-05 22:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1280,6 +1280,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `warning` | compara | `src/pages/ErrorBudget.tsx` |
 | `status` | `weekend` | compara, escreve | `src/components/AttendanceCalendar.tsx` |
 | `status` | `won` | compara | `src/components/auction/AuctionCard.tsx` |
+| `tipo` | `carregando` | compara, escreve | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx` |
+| `tipo` | `erro` | compara, escreve | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx` |
+| `tipo` | `multi_select` | compara | `src/services/demographicsService.ts` |
+| `tipo` | `resultados` | escreve | `src/components/GlobalSearch.tsx` |
+| `tipo` | `single_select` | compara | `src/services/demographicsService.ts` |
+| `tipo` | `vazio` | compara, escreve | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx` |
 | `etapa` | `Contabilizando` | escreve | `src/components/campaigns/CampaignImportDialog.tsx` |
 | `stage` | `idle` | compara | `src/components/campaigns/CampaignImportDialog.tsx` |
 | `stage` | `parsing` | compara | `src/components/campaigns/CampaignImportDialog.tsx` |
@@ -1316,8 +1322,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `purchase_status` | `pending` | escreve | `src/integrations/supabase/types.ts` |
 | `quest_status` | `draft` | escreve | `src/integrations/supabase/types.ts` |
 | `trail_status` | `draft` | escreve | `src/integrations/supabase/types.ts` |
-| `tipo` | `multi_select` | compara | `src/services/demographicsService.ts` |
-| `tipo` | `single_select` | compara | `src/services/demographicsService.ts` |
 
 ### E.4 Enums e listas de valores
 
@@ -3792,7 +3796,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (3050 testes em 341 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3053 testes em 342 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4096,7 +4100,7 @@ _nenhum item encontrado_
 | `src/test/barraDeProgressoReal.test.tsx` | 3 | barra de topo guiada por carregamento real (etapa 60) · aparece só depois de 100 ms quando o chunk da rota está baixando · uma query sem dados mantém a barra; refetch com dados não acende |
 | `src/test/botaoCarregando.test.tsx` | 3 | Button loading · troca o rotulo pelo loadingText sem perder a largura reservada · falha explicita quando pede loading com asChild |
 | `src/test/buscaGlobalDestino.test.tsx` | 3 | busca global leva ao resultado certo · usuario encontrado abre o perfil DELE, nao o de quem busca · quest abre o painel com a quest escolhida |
-| … +41 linhas — lista completa em `context.json` | | |
+| … +42 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4158,6 +4162,7 @@ _nenhum item encontrado_
 | Limit to 5 trails | `src/components/AICoachDialog.tsx` |
 | Ref: o intervalo de ociosidade nao pode reiniciar a cada render. | `src/components/AtualizacaoDoApp.tsx` |
 | CustomTooltip must be a simple function (not a component receiving refs) | `src/components/CompetencyRadar.tsx` |
+| Etapa 172: lista vazia por falha de rede nao pode parecer "nao encontrei". | `src/components/GlobalSearch.tsx` |
 | O invólucro não pode ser focável nem um segundo botão: o gatilho | `src/components/GlobalSearch.tsx` |
 | Fail open: indisponibilidade do verificador não pode travar o acesso. | `src/components/IpAccessGuard.tsx` |
 | O prazo do ciclo vem de `week_start` (segunda 00:00 em São Paulo) e o | `src/components/LeagueCard.tsx` |
@@ -4453,5 +4458,4 @@ _nenhum item encontrado_
 | * Encerramento e credito de premios (apenas admin, idempotente no banco). */ | `src/services/departmentWarService.ts` |
 | * Mínimo de respondentes exigido pelo banco para revelar qualquer recorte. */ | `src/services/engagementDiagnosticsService.ts` |
 | O banco já aplica o mínimo de respondentes por período. | `src/services/engagementDiagnosticsService.ts` |
-| (policy "Admins can view all responses"), mas o resumo dele não pode desfazer | `src/services/feedbackService.ts` |
-| … +87 linhas — lista completa em `context.json` | |
+| … +88 linhas — lista completa em `context.json` | |
