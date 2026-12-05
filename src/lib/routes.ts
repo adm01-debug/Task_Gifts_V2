@@ -87,7 +87,7 @@ export const routeManifest: Record<string, RotaManifesto> = {
   "/pergunta-do-dia/admin": { label: "Administrar pergunta do dia", parent: "/pergunta-do-dia", nivel: "section", icon: Settings, group: "gamificacao", minRole: "admin" },
   "/previsoes": { label: "Previsoes", parent: "/", nivel: "tab", icon: TrendingUp, group: "gamificacao" },
   "/previsoes/admin": { label: "Administrar previsoes", parent: "/previsoes", nivel: "section", icon: Settings, group: "gamificacao", minRole: "admin" },
-  "/loja": { label: "Loja", shortLabel: "Loja", keywords: ["marketplace", "recompensas", "comprar", "coins"], parent: "/", nivel: "tab", icon: Gift, group: "gamificacao" },
+  "/loja": { label: "Loja", shortLabel: "Loja", keywords: ["marketplace", "recompensas", "comprar", "coins"], bottomNav: true, parent: "/", nivel: "tab", icon: Gift, group: "gamificacao" },
   "/loja/admin": { label: "Administrar loja", parent: "/loja", nivel: "section", icon: Settings, group: "gamificacao", minRole: "admin" },
 
   // Jogos e eventos
@@ -111,7 +111,7 @@ export const routeManifest: Record<string, RotaManifesto> = {
 
   // Desenvolvimento
   "/goals": { label: "Metas", shortLabel: "Metas", keywords: ["okr", "objetivos"], bottomNav: true, parent: "/", nivel: "tab", icon: Target, group: "desenvolvimento" },
-  "/trails": { label: "Trilhas", keywords: ["cursos", "aprendizado", "learning"], bottomNav: true, parent: "/", nivel: "tab", icon: BookOpen, group: "desenvolvimento" },
+  "/trails": { label: "Trilhas", keywords: ["cursos", "aprendizado", "learning"], parent: "/", nivel: "tab", icon: BookOpen, group: "desenvolvimento" },
   "/trails/:id": { label: "Trilha", parent: "/trails", nivel: "detail", icon: BookOpen, group: "desenvolvimento", placeholder: "Detalhes da trilha" },
   "/mentoria": { label: "Mentoria", parent: "/", nivel: "tab", icon: Users, group: "desenvolvimento" },
   "/quiz": { label: "Quiz diário", shortLabel: "Quiz", keywords: ["perguntas", "game", "quiz diario"], bottomNav: true, parent: "/", nivel: "tab", icon: Brain, group: "desenvolvimento" },
