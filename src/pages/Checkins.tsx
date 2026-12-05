@@ -89,7 +89,7 @@ export default function Checkins() {
   };
 
   const pageContent = (
-    <main className="p-4 md:p-6 space-y-6 max-w-7xl mx-auto pb-24">
+    <div className="p-4 md:p-6 space-y-6 max-w-7xl mx-auto pb-24">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
         {[
           { label: "Total", value: checkins.length, icon: Users, color: "primary" },
@@ -181,7 +181,7 @@ export default function Checkins() {
           <OneOnOnePreparationPanel preparation={preparation} isLoading={isPreparationLoading} />
         </DialogContent>
       </Dialog>
-    </main>
+    </div>
   );
 
    return (

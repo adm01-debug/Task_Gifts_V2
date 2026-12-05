@@ -79,7 +79,7 @@ export default function ClimateSurveyAdmin() {
   };
 
   const content = (
-    <main className="mx-auto max-w-5xl space-y-6 p-4 pb-24 md:p-6">
+    <div className="mx-auto max-w-5xl space-y-6 p-4 pb-24 md:p-6">
       <div className="flex justify-end">
         <BackLink to="/clima" label="Area do colaborador" />
       </div>
@@ -236,7 +236,7 @@ export default function ClimateSurveyAdmin() {
           )}
         </div>
       )}
-    </main>
+    </div>
   );
 
   return (

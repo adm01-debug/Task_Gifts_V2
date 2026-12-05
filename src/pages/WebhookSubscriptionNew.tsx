@@ -159,7 +159,7 @@ export default function WebhookSubscriptionNew() {
   };
 
   return (
-    <main className="container mx-auto px-4 py-8 max-w-3xl space-y-6">
+    <div className="container mx-auto px-4 py-8 max-w-3xl space-y-6">
       <div className="flex items-center justify-between">
         <BackLink to="/admin/webhooks" />
       </div>
@@ -309,6 +309,6 @@ export default function WebhookSubscriptionNew() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </main>
+    </div>
   );
 }

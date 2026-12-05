@@ -106,7 +106,7 @@ const ExecutiveDashboard = () => {
           </div>
         </header>
 
-        <main className="container mx-auto px-4 py-6 space-y-6">
+        <div className="container mx-auto px-4 py-6 space-y-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <Card className="border-border/50 bg-primary/5"><CardContent className="pt-4"><p className="text-sm text-muted-foreground">Total colaboradores</p><p className="text-2xl font-bold">{metricsLoading ? '-' : peopleMetrics.totalUsers}</p></CardContent></Card>
             <Card className="border-border/50 bg-success/5"><CardContent className="pt-4"><p className="text-sm text-muted-foreground">Ativos hoje</p><p className="text-2xl font-bold text-success">{metricsLoading ? '-' : peopleMetrics.activeUsersToday}</p></CardContent></Card>
@@ -165,7 +165,7 @@ const ExecutiveDashboard = () => {
               </Card>
             </TabsContent>
           </Tabs>
-        </main>
+        </div>
       </div>
     </PageWrapper>
   );

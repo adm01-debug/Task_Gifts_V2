@@ -149,7 +149,7 @@ function AdminPanelContent() {
          <SEOHead {...seo} />
          <div className="bg-background">
  
-           <main className="container max-w-7xl mx-auto px-4 py-6 space-y-6">
+           <div className="container max-w-7xl mx-auto px-4 py-6 space-y-6">
              <Tabs value={activeTab} onValueChange={setActiveTab}>
             <AdminTabsList />
 
@@ -210,7 +210,7 @@ function AdminPanelContent() {
             <TabsContent value="rbac"><RBACDashboard /></TabsContent>
             <TabsContent value="password-reset"><PasswordResetApprovalPanel /></TabsContent>
              </Tabs>
-           </main>
+           </div>
          </div>
        </PageWrapper>
      </PageShell>

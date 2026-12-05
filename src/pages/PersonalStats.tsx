@@ -103,7 +103,7 @@ export default function PersonalStats() {
   ];
 
    const content = (
-     <main id="main-content" tabIndex={-1} className="flex-1 overflow-auto p-4 md:p-8 space-y-6 focus:outline-none">
+     <div className="flex-1 overflow-auto p-4 md:p-8 space-y-6">
        <SEOHead {...seoData} />
        
        {/* Header - Desktop only */}
@@ -150,7 +150,7 @@ export default function PersonalStats() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}><WeeklyPerformanceComparison /></motion.div>
 
          <PersonalStatsCharts rarityData={rarityData} difficultyData={difficultyData} achievementHistory={achievementHistory} questStats={questStats} />
-     </main>
+     </div>
    );
 
    return (

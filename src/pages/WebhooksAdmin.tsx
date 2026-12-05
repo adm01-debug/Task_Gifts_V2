@@ -169,7 +169,7 @@ export default function WebhooksAdmin() {
   };
 
   return (
-    <main className="container mx-auto px-4 py-8 space-y-6">
+    <div className="container mx-auto px-4 py-8 space-y-6">
       <header className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
@@ -422,6 +422,6 @@ export default function WebhooksAdmin() {
         onOpenChange={(o) => { setBulkOpen(o); if (!o) setSelected(new Set()); }}
         selected={filteredData.filter((r) => selected.has(r.subscription_id)).map((r) => ({ id: r.subscription_id, name: r.subscription_name }))}
       />
-    </main>
+    </div>
   );
 }

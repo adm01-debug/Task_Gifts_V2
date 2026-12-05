@@ -60,7 +60,7 @@ export default function CertificateVerify() {
   };
 
   return (
-    <main className="min-h-dvh bg-background px-4 py-10">
+    <main id="main-content" tabIndex={-1} className="min-h-dvh bg-background px-4 py-10 focus:outline-none">
       <div className="mx-auto w-full max-w-2xl space-y-6">
         <header className="text-center space-y-2">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
