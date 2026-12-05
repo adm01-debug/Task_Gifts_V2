@@ -5,6 +5,7 @@ import { rotuloDoMenu } from "@/lib/routes";
  import { Coins, Package, Star, Target, ShoppingBag, History, Sparkles, ShoppingCart, LayoutGrid, List, Search, Filter } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useUrlState } from "@/hooks/useUrlState";
+import { useTempoEsgotado } from "@/hooks/useTempoEsgotado";
 import { toast } from "@/components/ui/sonner";
 
 import { CelebrationEffect } from "@/components/CelebrationEffect";
@@ -59,6 +60,8 @@ function esquecerChaveDoResgate(rewardId: string, coins: number): void {
 
 const CATEGORIAS_LOJA = ["all", "product", "benefit", "experience"] as const;
 const ABAS_LOJA = ["shop", "history"] as const;
+// Depois disso o dialogo libera a saida: requisicao pendurada nao pode prender o modal.
+const TEMPO_MAXIMO_DE_ESPERA_MS = 15_000;
 
 export default function Shop() {
   const seoConfig = useSEO();
@@ -127,6 +130,10 @@ export default function Shop() {
   const [aba, setAba] = useUrlState("aba", "shop", ABAS_LOJA);
   const [celebration, setCelebration] = useState<{ active: boolean; type: "epic" | "legendary" } | null>(null);
   const [purchasingRewardId, setPurchasingRewardId] = useState<string | null>(null);
+  // Sem isto, fechar o dialogo (ESC, clique fora, Cancelar) no meio do envio parecia
+  // desistencia: a requisicao seguia e o resgate se efetivava. Trava o fechamento
+  // enquanto paga, com saida de emergencia se a requisicao pendurar.
+  const envioDemorouDemais = useTempoEsgotado(purchaseMutation.isPending, TEMPO_MAXIMO_DE_ESPERA_MS);
   const isScrolled = useScrollHeader(10);
 
   const triggerCelebration = useCallback((rarity: string) => {
@@ -152,6 +159,7 @@ export default function Shop() {
   const semEstoque = selectedStock !== null && selectedStock <= 0;
   const saldoInsuficiente = userCoins < selectedPrice;
   const podeConfirmar = !!selectedReward && !semEstoque && !saldoInsuficiente;
+  const travadoPeloEnvio = purchaseMutation.isPending && !envioDemorouDemais;
 
   const chaveDaCompraRef = useRef<string | null>(null);
   const saldoDaCompraRef = useRef<number>(0);
@@ -334,8 +342,12 @@ export default function Shop() {
            </Tabs>
          </div>
        </div>
-        <Dialog open={!!selectedReward} onOpenChange={() => setSelectedReward(null)}>
-          <DialogContent className="max-w-md bg-card border-border p-0 rounded-[2rem] shadow-[0_0_50px_rgba(0,0,0,0.8)]">
+        <Dialog open={!!selectedReward} onOpenChange={(aberto) => { if (!aberto && travadoPeloEnvio) return; if (!aberto) setSelectedReward(null); }}>
+          <DialogContent
+            aria-busy={purchaseMutation.isPending}
+            showClose={!travadoPeloEnvio}
+            className="max-w-md bg-card border-border p-0 rounded-[2rem] shadow-[0_0_50px_rgba(0,0,0,0.8)]"
+          >
             <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent pointer-events-none" />
             
             <div className="p-8 space-y-8 relative">
@@ -399,9 +411,17 @@ export default function Shop() {
                 </p>
               )}
 
+              {envioDemorouDemais && (
+                <p role="status" className="text-caption font-bold text-warning-strong uppercase tracking-wide">
+                  A confirmação está demorando. Confira a aba Histórico de resgates antes de tentar de novo
+                </p>
+              )}
+
               <DialogFooter className="flex flex-col sm:flex-row gap-4 pt-4">
                 <Button 
                   variant="ghost" 
+                  disabled={travadoPeloEnvio}
+                  disabledReason={travadoPeloEnvio ? "Aguarde a confirmação do resgate" : undefined}
                   onClick={() => setSelectedReward(null)}
                   className="h-14 rounded-2xl font-bold text-sm text-muted-foreground hover:text-foreground hover:bg-muted/60"
                 >

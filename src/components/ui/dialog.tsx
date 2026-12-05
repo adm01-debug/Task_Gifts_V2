@@ -5,6 +5,11 @@ import { cn } from "@/lib/utils";
 import { useOverlayHistory } from "@/hooks/useOverlayHistory";
 import { CloseButton } from "@/components/ui/close-button";
 
+interface DialogContentProps extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> {
+  /** Esconde o X quando a saida esta bloqueada por uma acao em andamento. */
+  showClose?: boolean;
+}
+
 interface DialogRaizProps extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Root> {
   /** Desliga o Voltar do sistema fechando o dialogo (fluxo que nao e overlay de pagina). */
   fecharNoVoltar?: boolean;
@@ -51,8 +56,8 @@ DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
 
 const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
->(({ className, children, ...props }, ref) => (
+  DialogContentProps
+>(({ className, children, showClose = true, ...props }, ref) => (
   <DialogPortal>
     <DialogOverlay />
     <DialogPrimitive.Content
@@ -66,9 +71,11 @@ const DialogContent = React.forwardRef<
       )}
       {...props}
     >
-      <DialogPrimitive.Close asChild>
-        <CloseButton className="absolute right-3 top-3 z-10" />
-      </DialogPrimitive.Close>
+      {showClose && (
+        <DialogPrimitive.Close asChild>
+          <CloseButton className="absolute right-3 top-3 z-10" />
+        </DialogPrimitive.Close>
+      )}
       <div
         className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-6"
         style={{ scrollPaddingBlock: "1.5rem" }}
