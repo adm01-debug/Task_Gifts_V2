@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "af2d17e2ad04b994ba288bf1785065eb773f58e5",
+  "sha": "9b84762259f5985682227009125cc617c7c6eb00",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 09:49 UTC",
-  "files_total": 1847,
-  "code_files": 1729,
-  "code_lines": 305141
+  "generated_at": "2026-12-05 09:56 UTC",
+  "files_total": 1848,
+  "code_files": 1730,
+  "code_lines": 305329
  },
  "version": "1.3.2",
- "facts_hash": "ab7aeaa974b47509",
+ "facts_hash": "5b56f1e8e42d6e7a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 688,
+   ".tsx": 689,
    ".ts": 664,
    ".sql": 341,
    ".mjs": 27,
@@ -55759,7 +55759,7 @@
   {
    "module": "src/components",
    "files": 485,
-   "lines": 84096,
+   "lines": 84193,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55996,7 +55996,7 @@
   {
    "module": "src/hooks",
    "files": 136,
-   "lines": 15610,
+   "lines": 15612,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -56363,7 +56363,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 25843,
+   "lines": 25853,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56928,8 +56928,8 @@
   },
   {
    "module": "src/test",
-   "files": 272,
-   "lines": 35180,
+   "files": 273,
+   "lines": 35259,
    "tables": [
     "kudos",
     "profiles"
@@ -64317,6 +64317,10 @@
    },
    {
     "file": "src/components/admin/OrganizationSettings.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/admin/OrganizationSettings.tsx",
     "msg": "Arquivo maior que 2MB"
    },
    {
@@ -64326,6 +64330,10 @@
    {
     "file": "src/components/admin/OrganizationSettings.tsx",
     "msg": "Domínio inválido. Ex.: minhaempresa.com"
+   },
+   {
+    "file": "src/components/admin/OrganizationSettings.tsx",
+    "msg": "Não salvamos a identidade."
    },
    {
     "file": "src/components/admin/OrganizationSettings.tsx",
@@ -64397,7 +64405,15 @@
    },
    {
     "file": "src/components/auction/AuctionAdminForm.tsx",
+    "msg": "\n            tabIndex={-1}\n            className="
+   },
+   {
+    "file": "src/components/auction/AuctionAdminForm.tsx",
     "msg": ";\nimport { Button } from "
+   },
+   {
+    "file": "src/components/auction/AuctionAdminForm.tsx",
+    "msg": "Não criamos o leilão."
    },
    {
     "file": "src/components/auction/BidDialog.tsx",
@@ -65073,7 +65089,7 @@
    },
    {
     "file": "src/hooks/useKudos.ts",
-    "msg": "Não enviamos seu kudos."
+    "msg": "Não enviamos seu reconhecimento."
    },
    {
     "file": "src/hooks/useLeagues.ts",
@@ -65297,15 +65313,7 @@
    },
    {
     "file": "src/pages/Auth.tsx",
-    "msg": "Conta bloqueada por ${Math.ceil(lr.remaining_seconds / 60)} min."
-   },
-   {
-    "file": "src/pages/Auth.tsx",
     "msg": "Conta bloqueada. tente em ${Math.ceil(lockoutStatus.remaining_seconds / 60)} min."
-   },
-   {
-    "file": "src/pages/Auth.tsx",
-    "msg": "Email ou senha incorretos"
    },
    {
     "file": "src/pages/Auth.tsx",
@@ -65318,6 +65326,10 @@
    {
     "file": "src/pages/Auth.tsx",
     "msg": "Erro ao processar autenticação. Tente novamente."
+   },
+   {
+    "file": "src/pages/Auth.tsx",
+    "msg": "Não foi possível entrar."
    },
    {
     "file": "src/pages/BingoPage.tsx",
@@ -66722,6 +66734,10 @@
    {
     "file": "src/hooks/useGoalBetUrlSync.ts",
     "text": "Limite defensivo: evita URLs gigantes e buscas patológicas."
+   },
+   {
+    "file": "src/hooks/useKudos.ts",
+    "text": "Etapa 123: erro acionável não pode sumir sozinho; só sai quando a pessoa dispensa."
    },
    {
     "file": "src/hooks/useLuckyWheel.ts",
@@ -93261,6 +93277,18 @@
    {
     "file": "src/test/engagementInsights.simulation.test.ts",
     "name": "summarizeInsights tolera entrada inválida"
+   },
+   {
+    "file": "src/test/erroFormularioRetentativa.test.tsx",
+    "name": "erro de formulário fica visível e permite nova tentativa"
+   },
+   {
+    "file": "src/test/erroFormularioRetentativa.test.tsx",
+    "name": "falha ao enviar kudos mostra aviso persistente com ação de tentar de novo"
+   },
+   {
+    "file": "src/test/erroFormularioRetentativa.test.tsx",
+    "name": "falha ao criar leilão mostra o erro na tela, mantém o que foi digitado e reenvia"
    },
    {
     "file": "src/test/errorState.test.tsx",
@@ -136610,7 +136638,7 @@
   },
   "src/components/PeerRecognition.tsx": {
    "path": "src/components/PeerRecognition.tsx",
-   "lines": 207,
+   "lines": 212,
    "exports": [
     "const PeerRecognitionLazy",
     "const PeerRecognition"
@@ -137605,14 +137633,16 @@
   },
   "src/components/admin/OrganizationSettings.tsx": {
    "path": "src/components/admin/OrganizationSettings.tsx",
-   "lines": 278,
+   "lines": 317,
    "exports": [
     "function OrganizationSettings"
    ],
    "errors": [
+    " className=",
     "Arquivo maior que 2MB",
     "Cor primária não atinge contraste WCAG AA (4.5:1)",
     "Domínio inválido. Ex.: minhaempresa.com",
+    "Não salvamos a identidade.",
     "Sem organização"
    ]
   },
@@ -138035,12 +138065,14 @@
   },
   "src/components/auction/AuctionAdminForm.tsx": {
    "path": "src/components/auction/AuctionAdminForm.tsx",
-   "lines": 232,
+   "lines": 280,
    "exports": [
     "function AuctionAdminForm"
    ],
    "errors": [
-    ";\nimport { Button } from "
+    "\n            tabIndex={-1}\n            className=",
+    ";\nimport { Button } from ",
+    "Não criamos o leilão."
    ],
    "html_constraints": [
     {
@@ -138184,7 +138216,7 @@
   },
   "src/components/auth/AuthFormContent.tsx": {
    "path": "src/components/auth/AuthFormContent.tsx",
-   "lines": 241,
+   "lines": 246,
    "exports": [
     "function AuthFormContent"
    ],
@@ -145078,7 +145110,7 @@
   },
   "src/hooks/useKudos.ts": {
    "path": "src/hooks/useKudos.ts",
-   "lines": 200,
+   "lines": 202,
    "exports": [
     "const kudosKeys",
     "function useKudosBadges",
@@ -145094,7 +145126,10 @@
     "kudos:${userId}"
    ],
    "errors": [
-    "Não enviamos seu kudos."
+    "Não enviamos seu reconhecimento."
+   ],
+   "rule_comments": [
+    "Etapa 123: erro acionável não pode sumir sozinho; só sai quando a pessoa dispensa."
    ],
    "hooks": [
     "useKudosBadges",
@@ -152455,19 +152490,18 @@
   },
   "src/pages/Auth.tsx": {
    "path": "src/pages/Auth.tsx",
-   "lines": 360,
+   "lines": 370,
    "exports": [
     "default Auth"
    ],
    "errors": [
     "Acesso bloqueado: IP não autorizado",
     "Algo deu errado. tentar novamente.",
-    "Conta bloqueada por ${Math.ceil(lr.remaining_seconds / 60)} min.",
     "Conta bloqueada. tente em ${Math.ceil(lockoutStatus.remaining_seconds / 60)} min.",
-    "Email ou senha incorretos",
     "Erro ao fazer login com Google",
     "Erro ao finalizar login",
-    "Erro ao processar autenticação. Tente novamente."
+    "Erro ao processar autenticação. Tente novamente.",
+    "Não foi possível entrar."
    ],
    "calc_fns": [
     {
@@ -164886,6 +164920,16 @@
     "summarizeInsights tolera entrada inválida"
    ]
   },
+  "src/test/erroFormularioRetentativa.test.tsx": {
+   "path": "src/test/erroFormularioRetentativa.test.tsx",
+   "lines": 79,
+   "is_test": true,
+   "tests": [
+    "erro de formulário fica visível e permite nova tentativa",
+    "falha ao enviar kudos mostra aviso persistente com ação de tentar de novo",
+    "falha ao criar leilão mostra o erro na tela, mantém o que foi digitado e reenvia"
+   ]
+  },
   "src/test/errorState.test.tsx": {
    "path": "src/test/errorState.test.tsx",
    "lines": 92,
@@ -174144,10 +174188,25 @@
   }
  },
  "git": {
-  "sha": "af2d17e2ad04b994ba288bf1785065eb773f58e5",
+  "sha": "9b84762259f5985682227009125cc617c7c6eb00",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "9b84762",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(ux): erro de formulário inline com foco e retentativa (etapa 123) (#426)",
+    "files": [
+     "src/components/PeerRecognition.tsx",
+     "src/components/admin/OrganizationSettings.tsx",
+     "src/components/auction/AuctionAdminForm.tsx",
+     "src/components/auth/AuthFormContent.tsx",
+     "src/hooks/useKudos.ts",
+     "src/pages/Auth.tsx",
+     "src/test/erroFormularioRetentativa.test.tsx"
+    ]
+   },
    {
     "sha": "af2d17e",
     "date": "2026-12-05",
@@ -175658,49 +175717,6 @@
      "src/test/tituloAbaRota.test.tsx",
      "src/test/voltarComDestino.test.tsx"
     ]
-   },
-   {
-    "sha": "5f92b8b",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(ui): PageShell como dono unico do h1, sem titulo duplicado nas telas (etapa 78) (#394)",
-    "files": [
-     "src/components/dashboard/DashboardHeader.tsx",
-     "src/components/navigation/PageShell.tsx",
-     "src/components/sidebar/SidebarLogo.tsx",
-     "src/pages/ActionPlans.tsx",
-     "src/pages/AdminPanel.tsx",
-     "src/pages/AdminTelemetria.tsx",
-     "src/pages/Announcements.tsx",
-     "src/pages/ApiKeysAdmin.tsx",
-     "src/pages/Attendance.tsx",
-     "src/pages/AuditLogs.tsx",
-     "src/pages/BIDashboard.tsx",
-     "src/pages/Checkins.tsx",
-     "src/pages/ClimateDiagnostics.tsx",
-     "src/pages/ClimateSurveyAdmin.tsx",
-     "src/pages/ClimateSurveys.tsx",
-     "src/pages/ContinuousEngagement.tsx",
-     "src/pages/DailyQuiz.tsx",
-     "src/pages/DemographicAttributesAdmin.tsx",
-     "src/pages/Duels.tsx",
-     "src/pages/EngagementReports.tsx",
-     "src/pages/Feedback.tsx",
-     "src/pages/Index.tsx",
-     "src/pages/ManagerDashboard.tsx",
-     "src/pages/Nr1Risks.tsx",
-     "src/pages/OpinionChannel.tsx",
-     "src/pages/PermissionsAdmin.tsx",
-     "src/pages/QuestBuilder.tsx",
-     "src/pages/RateLimitDashboard.tsx",
-     "src/pages/RealTimeAnalytics.tsx",
-     "src/pages/ShopAdmin.tsx",
-     "src/pages/SocialFeed.tsx",
-     "src/pages/Surveys.tsx",
-     "src/pages/TrailDetail.tsx",
-     "src/stories/components/PageShell.stories.tsx",
-     "src/test/tituloUnico.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -175715,6 +175731,10 @@
    [
     "src/index.css",
     7
+   ],
+   [
+    "src/components/PeerRecognition.tsx",
+    6
    ],
    [
     "src/components/admin/SurveyCreator.tsx",
@@ -175741,10 +175761,6 @@
     6
    ],
    [
-    "src/pages/EngagementReports.tsx",
-    6
-   ],
-   [
     "src/components/security/PushOutboxHealthPanel.tsx",
     6
    ],
@@ -175765,15 +175781,11 @@
     5
    ],
    [
-    "src/components/PeerRecognition.tsx",
-    5
-   ],
-   [
     "src/components/DailyQuests.tsx",
     5
    ],
    [
-    "src/components/navigation/PageShell.tsx",
+    "src/pages/EngagementReports.tsx",
     5
    ],
    [
@@ -175782,6 +175794,10 @@
    ],
    [
     "src/components/ComboIndicator.tsx",
+    5
+   ],
+   [
+    "src/components/admin/enps/ENPSSubComponents.tsx",
     5
    ]
   ]

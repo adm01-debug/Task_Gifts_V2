@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `af2d17e2ad` · branch `main` · 2026-12-05 09:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9b84762259` · branch `main` · 2026-12-05 09:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3472,9 +3472,11 @@ _nenhum item encontrado_
 | Erro: ${(e as Error).message} | `src/components/admin/GoalsManager.tsx` |
 | ; import {   Dialog,   DialogContent,   DialogDescription,   DialogFooter,   DialogHeader,   DialogTitle, } from  | `src/components/admin/IssuedCredentialDialog.tsx` |
 | Não foi possível copiar. Selecione e copie manualmente. | `src/components/admin/IssuedCredentialDialog.tsx` |
+|  className= | `src/components/admin/OrganizationSettings.tsx` |
 | Arquivo maior que 2MB | `src/components/admin/OrganizationSettings.tsx` |
 | Cor primária não atinge contraste WCAG AA (4.5:1) | `src/components/admin/OrganizationSettings.tsx` |
 | Domínio inválido. Ex.: minhaempresa.com | `src/components/admin/OrganizationSettings.tsx` |
+| Não salvamos a identidade. | `src/components/admin/OrganizationSettings.tsx` |
 | Sem organização | `src/components/admin/OrganizationSettings.tsx` |
 | Erro ao aprovar solicitação | `src/components/admin/PasswordResetApprovalPanel.tsx` |
 | Erro ao rejeitar solicitação | `src/components/admin/PasswordResetApprovalPanel.tsx` |
@@ -3492,7 +3494,9 @@ _nenhum item encontrado_
 | Não foi possível remover o cargo de acesso | `src/components/admin/UsersManager.tsx` |
 | Não foi possível remover os perfis de acesso | `src/components/admin/UsersManager.tsx` |
 | Erro ao gerar PDI | `src/components/admin/ninebox/BoxDetailView.tsx` |
+|              tabIndex={-1}             className= | `src/components/auction/AuctionAdminForm.tsx` |
 | ; import { Button } from  | `src/components/auction/AuctionAdminForm.tsx` |
+| Não criamos o leilão. | `src/components/auction/AuctionAdminForm.tsx` |
 | Falha de comunicação. tentar novamente. | `src/components/auction/BidDialog.tsx` |
 | ; import { PasswordStrengthIndicator } from  | `src/components/auth/AuthFormContent.tsx` |
 | >{errors.password}</p>}         {view ===  | `src/components/auth/AuthFormContent.tsx` |
@@ -3661,7 +3665,7 @@ _nenhum item encontrado_
 | Erro ao atualizar IP | `src/hooks/useIpWhitelist.ts` |
 | Erro ao remover IP | `src/hooks/useIpWhitelist.ts` |
 | Este IP já está na whitelist | `src/hooks/useIpWhitelist.ts` |
-| Não enviamos seu kudos. | `src/hooks/useKudos.ts` |
+| Não enviamos seu reconhecimento. | `src/hooks/useKudos.ts` |
 | Erro ao atualizar liga | `src/hooks/useLeagues.ts` |
 | Erro ao criar liga | `src/hooks/useLeagues.ts` |
 | Erro ao remover liga | `src/hooks/useLeagues.ts` |
@@ -3690,11 +3694,7 @@ _nenhum item encontrado_
 | Erro ao solicitar permissão de notificações | `src/hooks/usePushNotifications.ts` |
 | Notificações foram bloqueadas. Habilite nas configurações do navegador. | `src/hooks/usePushNotifications.ts` |
 | Seu navegador não suporta notificações | `src/hooks/usePushNotifications.ts` |
-| Falha no enrollment | `src/hooks/useSalesCampaigns.ts` |
-| Erro ao coletar recompensa | `src/hooks/useSeasonalEvents.ts` |
-| Sessão expirada. Entre novamente para continuar. | `src/hooks/useSeasonalEvents.ts` |
-| ,          alertId: alert.id,         url:  | `src/hooks/useSecurityPushNotifications.ts` |
-| … +243 linhas — lista completa em `context.json` | |
+| … +246 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3765,7 +3765,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2841 testes em 299 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2844 testes em 300 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4036,6 +4036,7 @@ _nenhum item encontrado_
 | `src/test/buscaGlobalQuestDestacada.test.tsx` | 3 | QuestsList com ?quest= vindo da busca global · destaca a quest escolhida mesmo quando o filtro de status a esconderia · rola a quest destacada para a area visivel |
 | `src/test/confirmacaoNomeadaAcoes.test.tsx` | 3 | ações destrutivas usam o diálogo nomeado, não o popup do navegador · nenhum arquivo de src chama confirm() nativo · as telas de exclusão montam o ConfirmDialog |
 | `src/test/coresDeJogoSeguemTema.test.ts` | 3 | cores de jogo seguem o tema (etapa 108) · sem cor fixa de tema escuro em %s · existe o token de texto sobre midia nos dois temas |
+| `src/test/erroFormularioRetentativa.test.tsx` | 3 | erro de formulário fica visível e permite nova tentativa · falha ao enviar kudos mostra aviso persistente com ação de tentar de novo · falha ao criar leilão mostra o erro na tela, mantém o que foi digitado e reenvia |
 | `src/test/escalaTipografica.test.ts` | 3 | escala tipografica · nao usa fontes de 8 a 11px em nenhum componente · declara os tokens text-caption e text-label em rem |
 | `src/test/eventoSazonalRedirect.test.tsx` | 3 | Detalhe de evento sazonal (etapa 28) · sem sessão redireciona para /auth lembrando o evento (replace) · evento inexistente oferece Voltar seguro para Conquistas |
 | `src/test/kudosDestinatarioEEnvio.test.tsx` | 3 | kudos: destinatario antes do envio · botao diz o nome do colega, trava durante o envio e o aviso usa o XP da API · duplo toque no botao dispara uma unica chamada |
@@ -4197,6 +4198,7 @@ _nenhum item encontrado_
 | listas grandes (UsersManager usa limit 100) isso trava a digitação. | `src/hooks/useFuseSearch.ts` |
 | A decisão continua sendo do administrador — isto é apenas evidência. | `src/hooks/useGoalBetSuggestion.ts` |
 | Limite defensivo: evita URLs gigantes e buscas patológicas. | `src/hooks/useGoalBetUrlSync.ts` |
+| Etapa 123: erro acionável não pode sumir sozinho; só sai quando a pessoa dispensa. | `src/hooks/useKudos.ts` |
 | * Histórico imutável de calibração (somente admins conseguem ler via RLS). */ | `src/hooks/useLuckyWheel.ts` |
 | * Tempo maximo esperando o conteudo assincrono (react-query) crescer o suficiente. */ | `src/hooks/useNavigationHelpers.ts` |
 | (conteudo curto) nao pode segurar a restauracao ate o timeout. | `src/hooks/useNavigationHelpers.ts` |
@@ -4424,5 +4426,4 @@ _nenhum item encontrado_
 | RPCs SECURITY DEFINER — o cliente apenas relata o desempenho. | `src/services/memoryGameService.ts` |
 | * Inclui baralhos inativos (visíveis apenas para admins pela policy de SELECT). */ | `src/services/memoryGameService.ts` |
 | * Prazo legal sugerido para tratativa conforme criticidade (NR-1 item 1.5.4). */ | `src/services/nr1RiskService.ts` |
-| * Prazo (em dias) efetivamente aplicado ao plano de tratativa gerado pelo banco. */ | `src/services/nr1RiskService.ts` |
-| … +73 linhas — lista completa em `context.json` | |
+| … +74 linhas — lista completa em `context.json` | |

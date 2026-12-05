@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (294)",
+   "co-localizado (*.test) (295)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(ux): erro de formulário inline com foco e retentativa (etapa 123) (#426)",
    "feat(ux): troca o popup do navegador por confirmação nomeada nas ações destrutivas (#425)",
    "feat(admin): avisar antes de descartar anuncio ou pesquisa em rascunho (#424)",
    "feat(painel): exclusoes destrutivas pedem confirmacao com impacto (#423)",
-   "feat: publicar, travar e anular mercado pedem confirmacao com numero de apostas e pote (etapa 119) (#422)",
-   "feat: kudos com destinatario no botao, XP real e desfazer (etapa 118) (#421)"
+   "feat: publicar, travar e anular mercado pedem confirmacao com numero de apostas e pote (etapa 119) (#422)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

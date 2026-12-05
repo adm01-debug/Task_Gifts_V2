@@ -682,7 +682,7 @@
     "OrganizationSettings"
    ],
    "export_default": null,
-   "linhas": 278,
+   "linhas": 317,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAuth",
@@ -1235,7 +1235,7 @@
     "AuctionAdminForm"
    ],
    "export_default": null,
-   "linhas": 232,
+   "linhas": 280,
    "dominio": "components/auction",
    "hooks_locais": [
     "useCreateAuction",
@@ -1376,7 +1376,7 @@
     "AuthFormContent"
    ],
    "export_default": null,
-   "linhas": 241,
+   "linhas": 246,
    "dominio": "components/auth",
    "hooks_locais": [],
    "tabelas": [],
@@ -4350,7 +4350,7 @@
     "PeerRecognitionLazy"
    ],
    "export_default": null,
-   "linhas": 207,
+   "linhas": 212,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -7905,7 +7905,7 @@
     "Auth"
    ],
    "export_default": "Auth",
-   "linhas": 360,
+   "linhas": 370,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

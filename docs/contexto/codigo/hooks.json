@@ -2458,7 +2458,7 @@
     "useKudosReceived",
     "useRecentKudos"
    ],
-   "linhas": 200,
+   "linhas": 202,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2481,7 +2481,7 @@
     "src/components/ProfileKudosSection.tsx",
     "src/pages/ManagerDashboard.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useLeagues.ts",

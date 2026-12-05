@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 315,
+ "total": 316,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 306
+  "unit": 307
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 294
+   "arquivos": 295
   },
   {
    "padrao": "outro",
@@ -929,6 +929,16 @@
     "src/lib/engagementInsights.ts"
    ],
    "casos": 13
+  },
+  {
+   "arquivo": "src/test/erroFormularioRetentativa.test.tsx",
+   "tipo": "unit",
+   "linhas": 79,
+   "testa": [
+    "src/components/auction/AuctionAdminForm.tsx",
+    "src/hooks/useKudos.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/test/errorState.test.tsx",
@@ -2949,6 +2959,7 @@
   "src/components/admin/GoalsManager.tsx": 1,
   "src/components/admin/PositionsManager.tsx": 1,
   "src/components/admin/telemetry/TelemetryCharts.tsx": 1,
+  "src/components/auction/AuctionAdminForm.tsx": 1,
   "src/components/audit/AuditTable.tsx": 1,
   "src/components/climate/ClimateSurveyAnswerForm.tsx": 1,
   "src/components/climate/ClimateSurveyForm.tsx": 1,
@@ -3003,7 +3014,7 @@
   "src/hooks/useFuseSearch.ts": 1,
   "src/hooks/useI18n.ts": 1,
   "src/hooks/useKeyboardShortcuts.ts": 1,
-  "src/hooks/useKudos.ts": 1,
+  "src/hooks/useKudos.ts": 2,
   "src/hooks/useMinimoVisivel.ts": 1,
   "src/hooks/useNavigationHelpers.ts": 2,
   "src/hooks/useNotifications.ts": 1,
