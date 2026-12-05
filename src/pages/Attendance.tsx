@@ -72,13 +72,13 @@ const Attendance = () => {
    const avisoOfflineId = useId();
  
    const pageContent = (
-     <section className="container mx-auto px-4 py-6 space-y-6 max-w-7xl pb-24">
+     <div className="container mx-auto px-4 py-6 space-y-6 max-w-7xl pb-24">
        {!isMobile && (
          <p className="text-muted-foreground mb-4">{format(new Date(), "EEEE, d 'de' MMMM", { locale: ptBR })}</p>
        )}
        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
-            <CardHeader><CardTitle className="flex items-center gap-2"><Clock className="w-5 h-5 text-primary" />Registro de Hoje</CardTitle></CardHeader>
+            <CardHeader><CardTitle className="flex items-center gap-2"><Clock className="w-5 h-5 text-primary" />Registro de hoje</CardTitle></CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div className="text-center p-4 rounded-lg bg-muted/50">
@@ -122,21 +122,34 @@ const Attendance = () => {
                   <XCircle className="w-4 h-4 mr-2" />{isOffline ? "Sem conexão (Check-out)" : "Check-out"}
                 </Button>
               </div>
+              {todayRecord?.check_in && (
+                <p className="text-sm text-muted-foreground text-center">
+                  {todayRecord.check_out
+                    ? `Seu dia está fechado: entrada às ${format(parseISO(todayRecord.check_in), "HH:mm")} e saída às ${format(parseISO(todayRecord.check_out), "HH:mm")}.`
+                    : `Entrada registrada às ${format(parseISO(todayRecord.check_in), "HH:mm")}. O check-out libera quando você sair.`}
+                </p>
+              )}
+              {!todayRecord?.check_in && (
+                <p className="text-sm text-muted-foreground text-center">
+                  O check-out fica disponível depois do check-in de hoje.
+                </p>
+              )}
             </CardContent>
           </Card>
 
           <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
-            <CardHeader><CardTitle className="flex items-center gap-2"><Flame className="w-5 h-5 text-streak" />Streak de Pontualidade</CardTitle></CardHeader>
+            <CardHeader><CardTitle className="flex items-center gap-2"><Flame className="w-5 h-5 text-streak" />Streak de pontualidade</CardTitle></CardHeader>
             <CardContent>
               <div className="grid grid-cols-3 gap-4 text-center">
                 <div><motion.p className="text-4xl font-bold text-streak" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", delay: 0.1 }}>{streak?.current_streak || 0}</motion.p><p className="text-sm text-muted-foreground">Atual</p></div>
                 <div><motion.p className="text-4xl font-bold text-primary" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", delay: 0.2 }}>{streak?.best_streak || 0}</motion.p><p className="text-sm text-muted-foreground">Recorde</p></div>
-                <div><motion.p className="text-4xl font-bold text-success" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", delay: 0.3 }}>{streak?.total_punctual_days || 0}</motion.p><p className="text-sm text-muted-foreground">Total Pontuais</p></div>
+                <div><motion.p className="text-4xl font-bold text-success" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", delay: 0.3 }}>{streak?.total_punctual_days || 0}</motion.p><p className="text-sm text-muted-foreground">Total pontuais</p></div>
               </div>
               {settings && streak && (
                 <div className="mt-4 pt-4 border-t border-border">
-                  <div className="flex items-center justify-between mb-2"><span className="text-sm text-muted-foreground">Próximo Milestone</span><span className="text-sm font-medium">{streak.current_streak} / {settings.streak_milestone} dias</span></div>
-                  <Progress value={(streak.current_streak / settings.streak_milestone) * 100} className="h-2" />
+                  <div className="flex items-center justify-between mb-2"><span className="text-sm text-muted-foreground">Próximo milestone</span><span className="text-sm font-medium">{streak.current_streak} / {settings.streak_milestone} dias</span></div>
+                  <Progress
+            aria-label="Progresso: Próximo milestone" value={(streak.current_streak / settings.streak_milestone) * 100} className="h-2" />
                   <p className="text-xs text-muted-foreground mt-2">+{settings.xp_streak_bonus} XP bônus ao atingir {settings.streak_milestone} dias</p>
                 </div>
               )}
@@ -146,10 +159,10 @@ const Attendance = () => {
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { label: "Taxa Pontualidade", value: `${monthlyStats.punctualityRate.toFixed(0)}%`, icon: Target, color: "success" },
-            { label: "Dias Pontuais", value: monthlyStats.punctual, icon: CheckCircle2, color: "primary" },
-            { label: "Dias Atrasados", value: monthlyStats.late, icon: Timer, color: "warning" },
-            { label: "XP Ganho", value: `+${monthlyStats.punctual * (settings?.xp_punctual_checkin || 15)}`, icon: Award, color: "xp" },
+            { label: "Taxa pontualidade", value: `${monthlyStats.punctualityRate.toFixed(0)}%`, icon: Target, color: "success" },
+            { label: "Dias pontuais", value: monthlyStats.punctual, icon: CheckCircle2, color: "primary" },
+            { label: "Dias atrasados", value: monthlyStats.late, icon: Timer, color: "warning" },
+            { label: "XP ganho", value: `+${monthlyStats.punctual * (settings?.xp_punctual_checkin || 15)}`, icon: Award, color: "xp" },
           ].map((stat, i) => (
             <motion.div key={stat.label} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.1 }}>
               <Card className="border-border/50 bg-card/50">
@@ -168,7 +181,7 @@ const Attendance = () => {
         <AttendanceCharts weeklyTrendData={weeklyTrendData} checkInTimesData={checkInTimesData} targetMinutes={targetMinutes} />
 
         <Card className="border-border/50 bg-card/50">
-          <CardHeader><CardTitle className="flex items-center gap-2"><Calendar className="w-5 h-5 text-primary" />Registros Recentes</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="flex items-center gap-2"><Calendar className="w-5 h-5 text-primary" />Registros recentes</CardTitle></CardHeader>
           <CardContent>
             <Table>
               <TableHeader><TableRow><TableHead>Data</TableHead><TableHead>Entrada</TableHead><TableHead>Saída</TableHead><TableHead>Status</TableHead></TableRow></TableHeader>
@@ -185,15 +198,15 @@ const Attendance = () => {
             </Table>
           </CardContent>
         </Card>
-       </section>
+       </div>
    );
  
    return (
-     <PageShell title="Controle de Ponto" subtitle="Registro de jornada e banco de horas" icon={<Clock className="h-6 w-6" />} hideHeader>
+     <PageShell title="Controle de ponto" subtitle="Registro de jornada e banco de horas" icon={<Clock className="h-6 w-6" />} hideHeader>
        <PageWrapper pageName="Ponto" className="bg-background">
          <SEOHead {...seoData} />
          {isMobile ? (
-           <MobilePageLayout title="Controle de Ponto" icon={Clock} backPath="/" subtitle={format(new Date(), "EEEE, d 'de' MMMM", { locale: ptBR })}>
+           <MobilePageLayout title="Controle de ponto" icon={Clock} backPath="/" subtitle={format(new Date(), "EEEE, d 'de' MMMM", { locale: ptBR })}>
              {pageContent}
            </MobilePageLayout>
          ) : (

@@ -79,7 +79,7 @@ export default function ClimateSurveyAdmin() {
   };
 
   const content = (
-    <section className="mx-auto max-w-5xl space-y-6 p-4 pb-24 md:p-6">
+    <div className="mx-auto max-w-5xl space-y-6 p-4 pb-24 md:p-6">
       <div className="flex justify-end">
         <BackLink to="/clima" label="Area do colaborador" />
       </div>
@@ -148,7 +148,7 @@ export default function ClimateSurveyAdmin() {
                   <Badge variant={survey.status === "active" ? "default" : "secondary"}>
                     {STATUS_LABELS[survey.status] ?? survey.status}
                   </Badge>
-                  <span className="text-[11px] text-muted-foreground">
+                  <span className="text-caption text-muted-foreground">
                     {new Date(survey.starts_at).toLocaleDateString("pt-BR")} —{" "}
                     {new Date(survey.ends_at).toLocaleString("pt-BR", {
                       dateStyle: "short",
@@ -236,15 +236,15 @@ export default function ClimateSurveyAdmin() {
           )}
         </div>
       )}
-    </section>
+    </div>
   );
 
   return (
-    <PageShell title="Pesquisa de Clima — Gestão" icon={<ClipboardList className="h-6 w-6" />} hideHeader>
-      <PageWrapper pageName="Gestão de Clima" className="bg-background">
+    <PageShell title="Pesquisa de clima — gestão" icon={<ClipboardList className="h-6 w-6" />} hideHeader>
+      <PageWrapper pageName="Gestão de clima" className="bg-background">
         <SEOHead {...seoData} />
         {isMobile ? (
-          <MobilePageLayout title="Gestão de Clima" icon={ClipboardList} backPath="/clima">
+          <MobilePageLayout title="Gestão de clima" icon={ClipboardList} backPath="/clima">
             {content}
           </MobilePageLayout>
         ) : (

@@ -92,10 +92,10 @@ export default function Feedback() {
           )}
         </div>
 
-      <section className="p-4 md:p-6 space-y-6 max-w-4xl mx-auto">
+      <div className="p-4 md:p-6 space-y-6 max-w-4xl mx-auto">
         <Card>
           <CardHeader>
-            <CardTitle>Ciclos Ativos</CardTitle>
+            <CardTitle>Ciclos ativos</CardTitle>
           </CardHeader>
           <CardContent>
             {cycles.length === 0 ? (
@@ -154,12 +154,12 @@ export default function Feedback() {
         </Card>
 
         <FeedbackSummaryCard />
-      </section>
+      </div>
 
       <Dialog open={!!activeRequest} onOpenChange={(open) => !open && setActiveRequest(null)}>
         <DialogContent className="sm:max-w-[520px]">
           <DialogHeader>
-            <DialogTitle>Responder Feedback</DialogTitle>
+            <DialogTitle>Responder feedback</DialogTitle>
             <DialogDescription>
               {activeRequest?.to_user?.display_name || "Colaborador"} — {activeRequest?.cycle?.name || "Ciclo 360°"}
             </DialogDescription>
@@ -204,7 +204,7 @@ export default function Feedback() {
           <DialogFooter>
             <Button variant="outline" onClick={() => setActiveRequest(null)}>Cancelar</Button>
             <Button onClick={handleSubmit} disabled={isSubmitting}>
-              {isSubmitting ? "Enviando..." : "Enviar Feedback"}
+              {isSubmitting ? "Enviando…" : "Enviar Feedback"}
             </Button>
           </DialogFooter>
         </DialogContent>

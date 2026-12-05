@@ -130,7 +130,7 @@ export default function ClimateSurveys() {
   const canManage = isAdmin || isManager;
 
   const content = (
-    <section className="mx-auto max-w-4xl space-y-6 p-4 pb-24 md:p-6">
+    <div className="mx-auto max-w-4xl space-y-6 p-4 pb-24 md:p-6">
       {!isMobile && canManage && (
         <div className="flex justify-end">
           <Button variant="outline" size="sm" asChild>
@@ -180,15 +180,15 @@ export default function ClimateSurveys() {
           ))}
         </div>
       )}
-    </section>
+    </div>
   );
 
   return (
-    <PageShell title="Pesquisa de Clima" icon={<Gauge className="h-6 w-6" />} hideHeader>
-      <PageWrapper pageName="Pesquisa de Clima" className="bg-background">
+    <PageShell title="Pesquisa de clima" icon={<Gauge className="h-6 w-6" />} hideHeader>
+      <PageWrapper pageName="Pesquisa de clima" className="bg-background">
         <SEOHead {...seoData} />
         {isMobile ? (
-          <MobilePageLayout title="Pesquisa de Clima" icon={Gauge} backPath="/">
+          <MobilePageLayout title="Pesquisa de clima" icon={Gauge} backPath="/">
             {content}
           </MobilePageLayout>
         ) : (

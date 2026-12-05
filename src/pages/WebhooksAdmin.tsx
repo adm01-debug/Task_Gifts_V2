@@ -155,7 +155,7 @@ export default function WebhooksAdmin() {
           payload: {
             source: "webhooks-admin",
             sent_at: new Date().toISOString(),
-            message: "Payload de teste enviado manualmente pelo admin",
+            message: "Teste enviado manualmente pela pessoa administradora",
           },
         },
       });
@@ -169,14 +169,14 @@ export default function WebhooksAdmin() {
   };
 
   return (
-    <section className="container mx-auto px-4 py-8 space-y-6">
+    <div className="container mx-auto px-4 py-8 space-y-6">
       <header className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
             <Webhook className="w-5 h-5 text-primary" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold">Observabilidade de Webhooks</h1>
+            <h1 className="text-2xl font-bold">Monitoramento de integrações</h1>
             <p className="text-sm text-muted-foreground">Métricas de entrega das últimas 24 horas — atualiza a cada 60s.</p>
           </div>
         </div>
@@ -216,11 +216,11 @@ export default function WebhooksAdmin() {
 
       <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
-          <CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground flex items-center gap-2"><Activity className="w-4 h-4" />Total de Entregas</CardTitle></CardHeader>
+          <CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground flex items-center gap-2"><Activity className="w-4 h-4" />Total de entregas</CardTitle></CardHeader>
           <CardContent><p className="text-3xl font-bold">{totals.total}</p></CardContent>
         </Card>
         <Card>
-          <CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-green-500" />Taxa de Sucesso Global</CardTitle></CardHeader>
+          <CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-success" />Taxa de sucesso global</CardTitle></CardHeader>
           <CardContent><p className="text-3xl font-bold">{globalSuccess}{globalSuccess !== "—" ? "%" : ""}</p></CardContent>
         </Card>
         <Card>
@@ -231,7 +231,7 @@ export default function WebhooksAdmin() {
 
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <Card>
-          <CardHeader><CardTitle className="text-base">Volume de Entregas por Hora</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="text-base">Volume de entregas por hora</CardTitle></CardHeader>
           <CardContent className="h-72">
             {hourlyLoading ? (
               <Skeleton className="h-full w-full" />
@@ -274,7 +274,7 @@ export default function WebhooksAdmin() {
 
       <Card>
         <CardHeader className="flex flex-row items-center justify-between gap-3">
-          <CardTitle>Detalhamento por Assinatura</CardTitle>
+          <CardTitle>Detalhamento por assinatura</CardTitle>
           <div className="flex items-center gap-2">
             {selected.size > 0 && (
               <Button size="sm" variant="outline" onClick={() => setBulkOpen(true)}>
@@ -367,7 +367,7 @@ export default function WebhooksAdmin() {
                         </TableCell>
                         <TableCell>
                           {hasRotation ? (
-                            <Badge variant="outline" className="border-amber-500/40 text-amber-600 dark:text-amber-400 gap-1">
+                            <Badge variant="outline" className="border-warning/40 text-warning dark:text-warning-strong gap-1">
                               <RotateCw className="w-3 h-3" />
                               {rotationLabel}
                             </Badge>
@@ -388,7 +388,7 @@ export default function WebhooksAdmin() {
                             className="h-7 px-2"
                             onClick={() => pingSubscription(row.subscription_id, row.subscription_name)}
                             disabled={pingingId === row.subscription_id}
-                            title="Enviar payload test.ping para este endpoint"
+                            title="Enviar teste para este endereço"
                           >
                             <Zap className={`w-3.5 h-3.5 mr-1 ${pingingId === row.subscription_id ? "animate-pulse" : ""}`} />
                             Testar
@@ -422,6 +422,6 @@ export default function WebhooksAdmin() {
         onOpenChange={(o) => { setBulkOpen(o); if (!o) setSelected(new Set()); }}
         selected={filteredData.filter((r) => selected.has(r.subscription_id)).map((r) => ({ id: r.subscription_id, name: r.subscription_name }))}
       />
-    </section>
+    </div>
   );
 }

@@ -19,10 +19,13 @@ describe("landmark principal único (etapa 80)", () => {
       path.join("src", "components", "navigation", "PageShell.tsx"),
       path.join("src", "components", "ui", "sidebar.tsx"),
       path.join("src", "pages", "CertificateVerify.tsx"),
+      // 404 fica fora do PageShell (roteamento no servidor nao pode depender do shell).
+      path.join("src", "pages", "NotFound.tsx"),
     ]);
     const ofensores = [...arquivos("src/pages"), ...arquivos("src/components")]
       .filter((rel) => !permitidos.has(rel))
-      .filter((rel) => /<main[\s>]/.test(fs.readFileSync(path.join(RAIZ, rel), "utf-8")));
+      // Comentarios citam "<main>" sem declarar a regiao; remove antes de procurar.
+      .filter((rel) => /<main[\s>]/.test(fs.readFileSync(path.join(RAIZ, rel), "utf-8").replace(/\/\*[\s\S]*?\*\//g, "")));
     expect(ofensores).toEqual([]);
   });
 
