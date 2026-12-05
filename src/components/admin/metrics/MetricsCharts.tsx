@@ -8,6 +8,7 @@ import {
 } from "recharts";
 import { EmptyState } from "@/components/ui/empty-state";
 
+import { CHART_COLORS } from "@/hooks/useChartColors";
 const tooltipStyle = {
   backgroundColor: 'hsl(var(--card))',
   border: '1px solid hsl(var(--border))',
@@ -56,8 +57,8 @@ export function MetricsCharts({
                     <YAxis className="text-xs" tick={{ fill: tickFill }} />
                     <Tooltip contentStyle={tooltipStyle} />
                     <Legend />
-                    <Area type="monotone" dataKey="total" name="Total Acumulado" stroke="#6366f1" fill="url(#colorTotal)" strokeWidth={2} />
-                    <Bar dataKey="novos" name="Novos" fill="#10b981" radius={[4, 4, 0, 0]} />
+                    <Area type="monotone" dataKey="total" name="Total Acumulado" stroke={CHART_COLORS[0]} fill="url(#colorTotal)" strokeWidth={2} />
+                    <Bar dataKey="novos" name="Novos" fill={CHART_COLORS[2]} radius={[4, 4, 0, 0]} />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
@@ -81,8 +82,8 @@ export function MetricsCharts({
                     <YAxis className="text-xs" tick={{ fill: tickFill }} />
                     <Tooltip contentStyle={tooltipStyle} />
                     <Legend />
-                    <Bar dataKey="checkins" name="Check-ins" fill="#6366f1" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="pontuais" name="Pontuais" fill="#10b981" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="checkins" name="Check-ins" fill={CHART_COLORS[0]} radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="pontuais" name="Pontuais" fill={CHART_COLORS[2]} radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -164,8 +165,8 @@ export function MetricsCharts({
                     <YAxis className="text-xs" tick={{ fill: tickFill }} />
                     <Tooltip contentStyle={tooltipStyle} />
                     <Legend />
-                    <Line type="monotone" dataKey="partidas" name="Partidas" stroke="#6366f1" strokeWidth={2} dot={{ fill: '#6366f1' }} />
-                    <Line type="monotone" dataKey="mediaScore" name="Score Médio" stroke="#f59e0b" strokeWidth={2} dot={{ fill: '#f59e0b' }} />
+                    <Line type="monotone" dataKey="partidas" name="Partidas" stroke={CHART_COLORS[0]} strokeWidth={2} dot={{ fill: CHART_COLORS[0] }} />
+                    <Line type="monotone" dataKey="mediaScore" name="Score Médio" stroke={CHART_COLORS[1]} strokeWidth={2} dot={{ fill: CHART_COLORS[1] }} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>

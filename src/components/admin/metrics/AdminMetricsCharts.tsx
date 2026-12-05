@@ -6,6 +6,7 @@ import {
 } from "recharts";
 import { EmptyState } from "@/components/ui/empty-state";
 
+import { CHART_COLORS } from "@/hooks/useChartColors";
 const tooltipStyle = {
   backgroundColor: 'hsl(var(--card))',
   border: '1px solid hsl(var(--border))',
@@ -89,8 +90,8 @@ export function AdminMetricsCharts({ departmentDistribution, levelDistribution, 
                   <YAxis className="text-xs" tick={{ fill: 'hsl(var(--muted-foreground))' }} />
                   <Tooltip contentStyle={tooltipStyle} />
                   <Legend />
-                  <Line type="monotone" dataKey="partidas" name="Partidas" stroke="#6366f1" strokeWidth={2} dot={{ fill: '#6366f1' }} />
-                  <Line type="monotone" dataKey="mediaScore" name="Score Médio" stroke="#f59e0b" strokeWidth={2} dot={{ fill: '#f59e0b' }} />
+                  <Line type="monotone" dataKey="partidas" name="Partidas" stroke={CHART_COLORS[0]} strokeWidth={2} dot={{ fill: CHART_COLORS[0] }} />
+                  <Line type="monotone" dataKey="mediaScore" name="Score Médio" stroke={CHART_COLORS[1]} strokeWidth={2} dot={{ fill: CHART_COLORS[1] }} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
