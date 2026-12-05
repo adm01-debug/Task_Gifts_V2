@@ -34,6 +34,8 @@ function deslizar(alvo: Element, de = 10, ate = 150) {
 }
 
 beforeEach(() => {
+  // O gesto tem rota: raiz, login e senha ficam de fora (etapa 138).
+  window.history.replaceState(null, "", "/feed");
   estado.goBack.mockReset();
   estado.canGoBack = true;
 });

@@ -1,7 +1,11 @@
 import { useEffect, useCallback, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { toast } from "sonner";
 import { useSmartBack } from "@/hooks/useNavigationHelpers";
+import {
+  aoMudarPreferenciaDeApoio,
+  lerPreferenciaDeApoio,
+  salvarPreferenciaDeApoio,
+} from "@/lib/gestosDoApp";
 
 interface KeyboardShortcut {
   key: string;
@@ -15,15 +19,47 @@ interface ShortcutGroup {
   shortcuts: KeyboardShortcut[];
 }
 
+/** Quanto tempo o "G" fica armado esperando a segunda tecla. */
+export const JANELA_DO_G_MS = 4000;
+
+/**
+ * Campo ou widget que ja usa as letras: digitar "g" ali e texto, nao atalho.
+ * SELECT (lista nativa), editores ricos e o CommandInput entram aqui.
+ */
+const SELETOR_DE_DIGITACAO = [
+  "input",
+  "textarea",
+  "select",
+  "[contenteditable]:not([contenteditable='false'])",
+  "[role='textbox']",
+  "[role='combobox']",
+  "[role='searchbox']",
+  "[role='slider']",
+].join(", ");
+
 /**
  * Hook for keyboard shortcuts
  * Power users can navigate quickly using keyboard combinations
+ *
+ * Atalhos de tecla unica exigem poder desligar (WCAG 2.1.4): quem usa ditado
+ * por voz dispara letras soltas sem querer. O estado vive em localStorage via
+ * `gestosDoApp` e o painel de Acessibilidade alterna.
  */
 export function useKeyboardShortcuts() {
   const navigate = useNavigate();
   const { goBack } = useSmartBack();
-  const [isEnabled, setIsEnabled] = useState(true);
+  const [isEnabled, setIsEnabledState] = useState(() => lerPreferenciaDeApoio("atalhosDeTeclado"));
   const [showHelp, setShowHelp] = useState(false);
+
+  const setIsEnabled = useCallback((valor: boolean) => {
+    setIsEnabledState(valor);
+    salvarPreferenciaDeApoio("atalhosDeTeclado", valor);
+  }, []);
+
+  useEffect(() => {
+    setIsEnabledState(lerPreferenciaDeApoio("atalhosDeTeclado"));
+    return aoMudarPreferenciaDeApoio("atalhosDeTeclado", setIsEnabledState);
+  }, []);
 
   // Navigation shortcuts (G + key)
   const navigationShortcuts: KeyboardShortcut[] = [
@@ -68,16 +104,16 @@ export function useKeyboardShortcuts() {
   const [gPressedTimeout, setGPressedTimeout] = useState<NodeJS.Timeout | null>(null);
 
   const handleKeyDown = useCallback((event: KeyboardEvent) => {
+    // Ctrl+G e "buscar proximo" no navegador; Alt/Cmd + letra e atalho do
+    // sistema. Nada disso e modo de navegacao do app.
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+
     // Don't trigger shortcuts when typing in inputs
-    const target = event.target as HTMLElement;
-    if (
-      target.tagName === "INPUT" ||
-      target.tagName === "TEXTAREA" ||
-      target.contentEditable === "true" ||
-      !isEnabled
-    ) {
-      return;
-    }
+    const target = event.target as HTMLElement | null;
+    if (!target || !isEnabled) return;
+    if (target.closest(SELETOR_DE_DIGITACAO)) return;
+    // Dialogo aberto (ajuda, resgate, sheet): as letras pertencem a ele.
+    if (target.closest("[role='dialog'], [role='alertdialog']")) return;
 
     const key = event.key.toLowerCase();
 
@@ -105,10 +141,10 @@ export function useKeyboardShortcuts() {
       if (gPressedTimeout) {
         clearTimeout(gPressedTimeout);
       }
-      // Auto-reset after 1.5 seconds
+      // Janela maior: 1,5 s e curto para quem tem limitacao motora
       const timeout = setTimeout(() => {
         setGPressed(false);
-      }, 1500);
+      }, JANELA_DO_G_MS);
       setGPressedTimeout(timeout);
       return;
     }
@@ -119,7 +155,7 @@ export function useKeyboardShortcuts() {
       if (shortcut) {
         event.preventDefault();
         shortcut.action();
-        toast.info(`Navegando: ${shortcut.description}`, { duration: 1500 });
+        // O anuncio da rota fica com o #route-announcer do PageTransition.
         setGPressed(false);
         if (gPressedTimeout) {
           clearTimeout(gPressedTimeout);
