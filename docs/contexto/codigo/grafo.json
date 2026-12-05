@@ -110,7 +110,7 @@
   },
   {
    "arquivo": "src/services/predictionMarketService.ts",
-   "importado_por": 31
+   "importado_por": 32
   },
   {
    "arquivo": "src/hooks/useHaptics.ts",

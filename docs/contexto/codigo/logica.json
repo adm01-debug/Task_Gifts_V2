@@ -7010,7 +7010,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 9,
+   "coberto_por_testes": 10,
    "orfao": false
   },
   {
@@ -7636,7 +7636,7 @@
     "hooks",
     "pages"
    ],
-   "coberto_por_testes": 6,
+   "coberto_por_testes": 7,
    "orfao": false
   },
   {

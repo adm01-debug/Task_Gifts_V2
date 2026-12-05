@@ -6508,7 +6508,7 @@
    "modulo": "components/prediction",
    "arquivos": 17,
    "testes": 0,
-   "linhas": 2147,
+   "linhas": 2206,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7461,7 +7461,7 @@
    "modulo": "components/shop-admin",
    "arquivos": 7,
    "testes": 0,
-   "linhas": 1494,
+   "linhas": 1544,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7568,7 +7568,8 @@
    "pacotes_externos": [
     "date-fns",
     "framer-motion",
-    "lucide-react"
+    "lucide-react",
+    "sonner"
    ]
   },
   {
@@ -8792,7 +8793,7 @@
    "modulo": "components/trails",
    "arquivos": 5,
    "testes": 0,
-   "linhas": 1238,
+   "linhas": 1274,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12075,7 +12076,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25965,
+   "linhas": 26003,
    "itens_menu": [],
    "telas": [
     "/"
@@ -14911,7 +14912,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 297,
+   "testes": 298,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

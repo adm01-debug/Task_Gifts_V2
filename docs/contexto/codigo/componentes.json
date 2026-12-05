@@ -4405,7 +4405,7 @@
     "CreateMarketDialogProps"
    ],
    "export_default": null,
-   "linhas": 237,
+   "linhas": 283,
    "dominio": "components/prediction",
    "hooks_locais": [
     "useCreatePredictionMarket"
@@ -4565,7 +4565,7 @@
     "PredictionAdminRowProps"
    ],
    "export_default": null,
-   "linhas": 148,
+   "linhas": 161,
    "dominio": "components/prediction",
    "hooks_locais": [
     "useTransitionPredictionMarket"
@@ -5683,7 +5683,7 @@
     "RewardFormDialog"
    ],
    "export_default": null,
-   "linhas": 232,
+   "linhas": 250,
    "dominio": "components/shop-admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -5697,7 +5697,7 @@
     "RewardsManager"
    ],
    "export_default": null,
-   "linhas": 219,
+   "linhas": 251,
    "dominio": "components/shop-admin",
    "hooks_locais": [
     "useAdminRewards",
@@ -6129,7 +6129,7 @@
     "TrailModuleEditorProps"
    ],
    "export_default": "TrailModuleEditor",
-   "linhas": 431,
+   "linhas": 467,
    "dominio": "components/trails",
    "hooks_locais": [
     "useCreateModule",
@@ -8843,7 +8843,7 @@
     "PredictionAdminPage"
    ],
    "export_default": "PredictionAdminPage",
-   "linhas": 190,
+   "linhas": 199,
    "dominio": "pages",
    "hooks_locais": [
     "usePredictionAdminEvents",
@@ -8903,7 +8903,7 @@
     "QuestBuilder"
    ],
    "export_default": "QuestBuilder",
-   "linhas": 352,
+   "linhas": 381,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

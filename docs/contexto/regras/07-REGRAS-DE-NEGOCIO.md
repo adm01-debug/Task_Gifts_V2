@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ed7795a509` · branch `main` · 2026-12-05 17:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d584479a9b` · branch `main` · 2026-12-05 17:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3247,7 +3247,7 @@ _nenhum item encontrado_
 | `case "custom": return customStart ? customStart.toISOString() : new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString();` | `src/pages/AdminTelemetria.tsx` |
 | `const cleanupThreshold = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `src/pages/AdminTelemetria.tsx` |
 | `const t2 = window.setTimeout(() => setFlashActive(false), 2400);` | `src/pages/Postmortems.tsx` |
-| `else { navegacaoTimer.current = window.setTimeout(() => setSaveSuccess(false), 1500); }` | `src/pages/QuestBuilder.tsx` |
+| `else if (!opcoes?.manterAberto) { navegacaoTimer.current = window.setTimeout(() => setSaveSuccess(false), 1500); }` | `src/pages/QuestBuilder.tsx` |
 | `const days = eachDayOfInterval({ start: subDays(now, 6), end: now });` | `src/pages/RealTimeAnalytics.tsx` |
 | `const hours = eachHourOfInterval({ start: subDays(now, 1), end: now });` | `src/pages/RealTimeAnalytics.tsx` |
 | `setTimeout(() => navigate(loginComDestino), 3000);` | `src/pages/ResetPassword.tsx` |
@@ -3779,7 +3779,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2969 testes em 324 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2973 testes em 325 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4036,6 +4036,7 @@ _nenhum item encontrado_
 | `src/test/profilesServiceEconomyKind.test.ts` | 4 | profilesService — kind das RPCs de economia · addXp sem evento usa kind aceito pela RPC · addCoins sem evento usa kind aceito pela RPC · addXp com evento respeita o kind informado |
 | `src/test/progressoImportacao.test.tsx` | 4 | progresso da importacao de campanhas (etapa 69) · informa a contagem crescente e termina no total de linhas · para assim que o usuario cancela · mantem deduplicacao e numeracao das linhas em lotes |
 | `src/test/reducedMotion.test.ts` | 4 | preferência de menos movimento · o app inteiro está sob MotionConfig que respeita sistema e toggle do app · o CSS continua cobrindo animação declarativa · a barra inferior mobile é montada num lugar só |
+| `src/test/salvarCriarOutro151.test.tsx` | 4 | Salvar e criar outro / Duplicar (etapa 151) · mercado copiado ganha (cópia), mantém regras e não carrega id · Salvar e criar outro grava, limpa só a pergunta e mantém o diálogo aberto · recompensa copiada herda categoria/preço e zera o estoque |
 | `src/test/sidebarDisclosure.test.tsx` | 4 | sidebar: grupos como disclosure · cabecalho expoe aria-expanded e aria-controls apontando para os itens · grupo com a rota atual fica aberto e anuncia aria-disabled · na sidebar recolhida o rotulo do icone aparece no foco do teclado |
 | `src/test/skipLinksAlvos.test.tsx` | 4 | skip links · o link de conteudo leva o foco para o <main id=main-content> · nao anuncia busca quando nenhuma tela tem campo de busca persistente · aceita o alvo de navegacao do celular |
 | `src/test/statusBadgeUnico.test.tsx` | 4 | etapa 102: StatusBadge único com ícone e tokens · o Badge ganhou as cinco variantes de estado · renderiza o ícone ao lado do rótulo, sempre com texto · nenhum componente usa cor fixa verde/vermelha/amarela para estado |
@@ -4082,8 +4083,7 @@ _nenhum item encontrado_
 | `src/test/movimentoReduzido.test.tsx` | 3 | movimento reduzido (etapa 54) · o toggle do app vira reducedMotion=\ · PageLoader nao pulsa em laco com reduzir movimento |
 | `src/test/notificacoesDesfazer.test.tsx` | 3 | limpar todas as notificações · some da tela na hora, mas o banco só é tocado depois do aviso · desfazer cancela o commit e a lista volta idêntica |
 | `src/test/progressBarraArtesanal.test.tsx` | 3 | Progress com valor e nome (etapa 137) · valueText vira aria-valuetext, nao so o numero visual · toda barra artesanal de XP e um progressbar nomeado com valor em texto |
-| `src/test/pushRevocationBroadcast.simulation.test.ts` | 3 | buildRevocationBroadcast — simulação combinatória · cobre id × apelido × atual × relógio · resiste a entradas inválidas |
-| … +24 linhas — lista completa em `context.json` | | |
+| … +25 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4199,6 +4199,7 @@ _nenhum item encontrado_
 | A validação usa exclusivamente o motor puro `validateSlaDraft`, já coberto por simulação. | `src/components/security/SlaTargetEditor.tsx` |
 | * Quando verdadeiro, a lista fica somente leitura (após enviar). */ | `src/components/sequence/SequenceStepList.tsx` |
 | registro é lido por tipo e um valor novo não pode virar "undefined.label". | `src/components/shop/PurchaseHistory.tsx` |
+| Uma copia salva nao pode ser salva de novo: vira "nova recompensa". | `src/components/shop-admin/RewardsManager.tsx` |
 | Item ativo do grupo: o de caminho mais longo que casa (regra unica). | `src/components/sidebar/SidebarNavGroup.tsx` |
 | Clique simples: a troca de area vira replace (mesma regra da barra | `src/components/sidebar/SidebarNavGroup.tsx` |
 | * A pessoa tem o papel minimo que a rota declara no manifesto? */ | `src/components/sidebar/menus.tsx` |
@@ -4440,5 +4441,4 @@ _nenhum item encontrado_
 | * Chaves cujo valor nunca deve ir para console, buffer em memória ou Sentry. */ | `src/services/loggingService.ts` |
 | não pode guardar e-mail nem token do usuário. | `src/services/loggingService.ts` |
 | * Inclui prêmios inativos (visível apenas para admins pela policy de SELECT). */ | `src/services/luckyWheelService.ts` |
-| então um não-admin recebe apenas os próprios registros — sem vazamento. | `src/services/luckyWheelService.ts` |
-| … +79 linhas — lista completa em `context.json` | |
+| … +80 linhas — lista completa em `context.json` | |

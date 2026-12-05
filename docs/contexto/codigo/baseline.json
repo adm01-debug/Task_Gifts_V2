@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ed7795a5091c6a3d64c0302ea91e98cb00a8f482",
+  "commit": "d584479a9bc52de9b846ef6d5fd7b4e6537de898",
   "branch": "main",
-  "data_commit": "2026-12-05T14:26:56-03:00",
+  "data_commit": "2026-12-05T14:41:07-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "d584479",
+    "data": "2026-12-05",
+    "assunto": "feat(cadastros): salvar e criar outro e duplicar em recompensas, mercados e modulos (etapa 151) (#451)"
+   },
    {
     "sha": "ed7795a",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "af2d17e",
     "data": "2026-12-05",
     "assunto": "feat(ux): troca o popup do navegador por confirmação nomeada nas ações destrutivas (#425)"
-   },
-   {
-    "sha": "84a33dd",
-    "data": "2026-12-05",
-    "assunto": "feat(admin): avisar antes de descartar anuncio ou pesquisa em rascunho (#424)"
    }
   ],
-  "arquivos_mudados_7d": 976,
+  "arquivos_mudados_7d": 977,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -172,6 +172,10 @@
     "mudancas": 37
    },
    {
+    "pasta": "src/components/prediction",
+    "mudancas": 35
+   },
+   {
     "pasta": "src/tests/unit",
     "mudancas": 35
    },
@@ -184,15 +188,11 @@
     "mudancas": 34
    },
    {
-    "pasta": "src/components/prediction",
-    "mudancas": 33
-   },
-   {
     "pasta": "src/components/rbac",
     "mudancas": 31
    },
    {
-    "pasta": "src/components/sidebar",
+    "pasta": "src/components/shop-admin",
     "mudancas": 29
    }
   ],
@@ -234,6 +234,10 @@
     "mudancas": 14
    },
    {
+    "arquivo": "src/pages/QuestBuilder.tsx",
+    "mudancas": 13
+   },
+   {
     "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 13
    },
@@ -247,10 +251,6 @@
    },
    {
     "arquivo": "src/pages/Checkins.tsx",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/pages/QuestBuilder.tsx",
     "mudancas": 12
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1870,
-  "arquivos_codigo": 1416,
-  "linhas_codigo": 261564,
+  "arquivos_total": 1871,
+  "arquivos_codigo": 1417,
+  "linhas_codigo": 261837,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 340,
+  "testes": 341,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 486,
-   "linhas": 84805
+   "linhas": 84950
   },
   "src/constants": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 25965
+   "linhas": 26003
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 297,
-   "linhas": 37407
+   "arquivos": 298,
+   "linhas": 37497
   },
   "src/tests": {
    "arquivos": 21,
