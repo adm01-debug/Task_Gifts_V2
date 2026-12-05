@@ -71,6 +71,15 @@ function montar(rota: string) {
   );
 }
 
+/** Etapa 157: o formulario abre na 1a etapa e avanca validando cada uma. */
+async function abrirPublicacao() {
+  const avancar = await screen.findByRole("button", { name: /Avançar/i });
+  fireEvent.click(avancar);
+  fireEvent.click(await screen.findByRole("button", { name: /Avançar/i }));
+  await waitFor(() => expect(screen.getByRole("status", { name: /^Passo 3 de/ })).toBeInTheDocument());
+  return screen.getByRole("button", { name: /^Publicar Quest$/ });
+}
+
 function campo(rotulo: RegExp | string) {
   return screen.getAllByLabelText(rotulo)[0] as HTMLInputElement;
 }
@@ -89,8 +98,6 @@ describe("QuestBuilder em modo edicao", () => {
     expect(useQuestMock).toHaveBeenCalledWith("quest-1");
     expect(await screen.findByText("Monte uma trilha de aprendizado para sua equipe")).toBeInTheDocument();
     expect(campo(/T\u00edtulo da Quest/).value).toBe("Onboarding seguro");
-    expect(screen.getByDisplayValue("Segundo passo")).toBeInTheDocument();
-    expect(screen.getByDisplayValue("Primeiro passo")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /Salvar Rascunho/i }));
 
@@ -148,7 +155,7 @@ describe("QuestBuilder em modo edicao", () => {
     fireEvent.change(campo(/T\u00edtulo da Quest/), { target: { value: "Nova" } });
     fireEvent.change(screen.getByLabelText(/Descri\u00e7\u00e3o/) as HTMLTextAreaElement, { target: { value: "Descri\u00e7\u00e3o nova" } });
 
-    const publicar = screen.getByRole("button", { name: /Publicar Quest/i });
+    const publicar = await abrirPublicacao();
     fireEvent.click(publicar);
     await waitFor(() => expect(mutateCreate).toHaveBeenCalledTimes(1));
 
@@ -168,7 +175,7 @@ describe("QuestBuilder em modo edicao", () => {
       expect(await screen.findByText("Monte uma trilha de aprendizado para sua equipe")).toBeInTheDocument();
       fireEvent.change(campo(/T\u00edtulo da Quest/), { target: { value: "Nova" } });
       fireEvent.change(screen.getByLabelText(/Descri\u00e7\u00e3o/) as HTMLTextAreaElement, { target: { value: "Descri\u00e7\u00e3o nova" } });
-      fireEvent.click(screen.getByRole("button", { name: /Publicar Quest/i }));
+      fireEvent.click(await abrirPublicacao());
       await waitFor(() => expect(mutateCreate).toHaveBeenCalledTimes(1));
 
       unmount();
