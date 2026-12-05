@@ -48,8 +48,8 @@ function MagicCard({
 }) {
   const getOptionStyle = (option: { id: string }) => {
     if (!isAnswered) return "border-border/50 hover:border-primary/50 hover:bg-primary/5";
-    if (option.id === correctOptionId) return "border-emerald-500 bg-emerald-500/20 text-emerald-400";
-    if (selectedAnswer === option.id) return "border-red-500 bg-red-500/20 text-red-400";
+    if (option.id === correctOptionId) return "border-success/40 bg-success/10 text-success";
+    if (selectedAnswer === option.id) return "border-destructive/40 bg-destructive/10 text-destructive";
     return "border-border/30 opacity-50";
   };
 
@@ -129,10 +129,10 @@ function MagicCard({
                   </span>
                   <span className="flex-1 text-sm">{option.text}</span>
                   {isAnswered && option.id === correctOptionId && (
-                    <Check className="w-5 h-5 text-emerald-500 shrink-0" />
+                    <Check className="w-5 h-5 text-success shrink-0" />
                   )}
                   {isAnswered && selectedAnswer === option.id && option.id !== correctOptionId && (
-                    <X className="w-5 h-5 text-red-500 shrink-0" />
+                    <X className="w-5 h-5 text-destructive shrink-0" />
                   )}
                 </motion.button>
               ))}
@@ -290,11 +290,11 @@ export function MagicCardQuiz({ questions, title = "Quiz Cartas mágicas", onCom
             <p className="text-2xl font-bold text-primary">{score}</p>
             <p className="text-xs text-muted-foreground">Pontos</p>
           </Card>
-          <Card className="p-4 bg-emerald-500/10 border-emerald-500/20">
-            <p className="text-2xl font-bold text-emerald-500">{correctCount}/{questions.length}</p>
+          <Card className="p-4 bg-success/10 border-success/40">
+            <p className="text-2xl font-bold text-success">{correctCount}/{questions.length}</p>
             <p className="text-xs text-muted-foreground">Acertos</p>
           </Card>
-          <Card className="p-4 bg-amber-500/10 border-amber-500/20">
+          <Card className="p-4 bg-warning/10 border-warning/40">
             <p className="text-2xl font-bold text-warning-strong">{percentage}%</p>
             <p className="text-xs text-muted-foreground">Aproveitamento</p>
           </Card>
@@ -323,7 +323,7 @@ export function MagicCardQuiz({ questions, title = "Quiz Cartas mágicas", onCom
         </div>
         <div className="flex items-center gap-4">
           {streak >= 2 && (
-            <Badge className="bg-amber-500/20 text-warning-strong border-amber-500/30 animate-pulse">
+            <Badge className="bg-warning/10 text-warning-strong border-warning/40 animate-pulse">
               🔥 Streak x{streak}
             </Badge>
           )}

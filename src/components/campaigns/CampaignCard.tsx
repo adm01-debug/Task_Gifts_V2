@@ -17,8 +17,8 @@ interface CampaignCardProps {
 const STATUS_STYLES: Record<SalesCampaign["status"], string> = {
   draft: "bg-muted text-muted-foreground",
   active: "bg-primary/15 text-primary border border-primary/30",
-  paused: "bg-yellow-500/15 text-yellow-600 border border-yellow-500/30",
-  completed: "bg-green-500/15 text-green-600 border border-green-500/30",
+  paused: "bg-warning/10 text-warning border border-warning/40",
+  completed: "bg-success/10 text-success border border-success/40",
   cancelled: "bg-destructive/15 text-destructive border border-destructive/30",
 };
 

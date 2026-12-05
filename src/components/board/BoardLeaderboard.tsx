@@ -16,7 +16,7 @@ export interface BoardLeaderboardProps {
 const MEDAL_CLASS: Record<string, string> = {
   ouro: "text-warning-strong",
   prata: "text-slate-400",
-  bronze: "text-orange-600",
+  bronze: "text-warning",
 };
 
 export function BoardLeaderboard({ trailId, totalTiles, currentUserId }: BoardLeaderboardProps) {

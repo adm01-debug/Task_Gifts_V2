@@ -33,7 +33,7 @@ const toastStyles: Record<ToastType, {
   },
   coins: {
     icon: <Coins className="w-5 h-5" />,
-    gradient: "from-yellow-500/20 to-amber-500/20",
+    gradient: "from-warning/10 to-warning/10",
     textColor: "text-warning-strong",
     emoji: "🪙",
   },
@@ -45,14 +45,14 @@ const toastStyles: Record<ToastType, {
   },
   levelUp: {
     icon: <Crown className="w-5 h-5" />,
-    gradient: "from-amber-500/20 to-yellow-500/20",
+    gradient: "from-warning/10 to-warning/10",
     textColor: "text-warning-strong",
     emoji: "👑",
   },
   streak: {
     icon: <Flame className="w-5 h-5" />,
-    gradient: "from-orange-500/20 to-red-500/20",
-    textColor: "text-orange-500",
+    gradient: "from-warning/10 to-destructive/10",
+    textColor: "text-warning",
     emoji: "🔥",
   },
   reward: {
@@ -63,24 +63,24 @@ const toastStyles: Record<ToastType, {
   },
   quest: {
     icon: <Target className="w-5 h-5" />,
-    gradient: "from-emerald-500/20 to-green-500/20",
-    textColor: "text-emerald-500",
+    gradient: "from-success/10 to-success/10",
+    textColor: "text-success",
     emoji: "🎯",
   },
   success: {
     icon: <CheckCircle2 className="w-5 h-5" />,
-    gradient: "from-green-500/20 to-emerald-500/20",
-    textColor: "text-green-500",
+    gradient: "from-success/10 to-success/10",
+    textColor: "text-success",
   },
   error: {
     icon: <XCircle className="w-5 h-5" />,
-    gradient: "from-red-500/20 to-rose-500/20",
-    textColor: "text-red-500",
+    gradient: "from-destructive/10 to-rose-500/20",
+    textColor: "text-destructive",
   },
   warning: {
     icon: <AlertCircle className="w-5 h-5" />,
-    gradient: "from-yellow-500/20 to-orange-500/20",
-    textColor: "text-yellow-600",
+    gradient: "from-warning/10 to-warning/10",
+    textColor: "text-warning",
   },
   info: {
     icon: <Info className="w-5 h-5" />,

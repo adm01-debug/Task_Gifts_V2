@@ -125,7 +125,7 @@ export const TourLauncher = memo(function TourLauncher({
                     className={cn(
                       "w-8 h-8 rounded-lg flex items-center justify-center shrink-0",
                       isCompleted
-                        ? "bg-green-500/10 text-green-500"
+                        ? "bg-success/10 text-success"
                         : "bg-primary/10 text-primary"
                     )}
                   >

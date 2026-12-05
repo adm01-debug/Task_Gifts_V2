@@ -67,7 +67,7 @@ export const EmptyAchievements: StoryObj = {
     <Card className="w-96">
       <CardContent className="flex flex-col items-center py-12 text-center">
         <div className="relative mb-4">
-          <div className="rounded-full bg-amber-100 p-4 dark:bg-amber-900/30">
+          <div className="rounded-full bg-warning/10 p-4">
             <Trophy className="h-8 w-8 text-warning-strong" />
           </div>
           <Sparkles className="absolute -right-1 -top-1 h-5 w-5 text-warning-strong" />
@@ -76,7 +76,7 @@ export const EmptyAchievements: StoryObj = {
         <p className="mt-1 text-sm text-muted-foreground">
           Complete tarefas e desafios para ganhar suas primeiras conquistas!
         </p>
-        <Button className="mt-4 bg-gradient-to-r from-amber-500 to-orange-500 text-white hover:from-amber-600 hover:to-orange-600">
+        <Button className="mt-4 bg-gradient-to-r from-warning/10 to-warning/10 text-white hover:from-warning/10 hover:to-warning/10">
           <Target className="mr-2 h-4 w-4" /> Ver desafios
         </Button>
       </CardContent>

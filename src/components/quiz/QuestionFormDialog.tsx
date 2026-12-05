@@ -128,7 +128,7 @@ export function QuestionFormDialog({
                   type="button"
                   variant={opt.is_correct ? "default" : "outline"}
                   size="icon"
-                  className={`shrink-0 ${opt.is_correct ? 'bg-emerald-500 hover:bg-emerald-600' : ''}`}
+                  className={`shrink-0 ${opt.is_correct ? 'bg-success/10 hover:bg-success/10' : ''}`}
                   onClick={() => updateOption(index, 'is_correct', true)}
                   title="Marcar como correta"
                 >

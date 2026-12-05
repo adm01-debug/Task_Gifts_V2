@@ -99,7 +99,7 @@ export function CelebrationEffect({ isActive, type, onComplete }: CelebrationEff
             <div
               className={`w-32 h-32 rounded-full blur-3xl ${
                 type === "legendary"
-                  ? "bg-gradient-to-r from-amber-400 to-orange-500"
+                  ? "bg-gradient-to-r from-warning/10 to-warning/10"
                   : "bg-gradient-to-r from-purple-400 to-pink-500"
               }`}
             />
@@ -162,7 +162,7 @@ export function CelebrationEffect({ isActive, type, onComplete }: CelebrationEff
                 delay: i * 0.2,
                 ease: "easeOut",
               }}
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 border-4 border-amber-400 rounded-full"
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 border-4 border-warning/40 rounded-full"
             />
           ))}
         </>

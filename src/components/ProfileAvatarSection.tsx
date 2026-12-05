@@ -183,7 +183,7 @@ export function ProfileAvatarSection({
                   transition={{ duration: 1.5, ease: "circOut" }}
                   className={cn(
                     "h-full rounded-full relative",
-                    collectionPercent === 100 ? "bg-emerald-500" : "bg-gradient-to-r from-primary via-secondary to-accent"
+                    collectionPercent === 100 ? "bg-success/10" : "bg-gradient-to-r from-primary via-secondary to-accent"
                   )}
                 >
                   <div className="absolute inset-0 bg-gradient-to-b from-white/20 to-transparent opacity-50" />
@@ -196,7 +196,7 @@ export function ProfileAvatarSection({
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-white/5 border border-white/5 rounded-2xl p-4 hover:bg-white/10 transition-colors group/card">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shadow-lg shadow-amber-500/10">
+                  <div className="w-10 h-10 rounded-xl bg-warning/10 border border-warning/40 flex items-center justify-center shadow-lg shadow-amber-500/10">
                     <Crown className="w-5 h-5 text-warning-strong" />
                   </div>
                   <div>
@@ -219,7 +219,7 @@ export function ProfileAvatarSection({
               </div>
             </div>
 
-            <div className="flex items-center gap-2 p-3 rounded-xl bg-amber-500/5 border border-amber-500/10">
+            <div className="flex items-center gap-2 p-3 rounded-xl bg-warning/10 border border-warning/40">
               <Lock className="w-3 h-3 text-warning-strong/60" />
               <p className="text-caption font-bold text-warning-strong/80 uppercase tracking-tight">
                 Complete missões críticas para desbloquear novos módulos táticos.
@@ -284,7 +284,7 @@ export function ProfileAvatarSection({
                   "bg-white/5 border-white/5",
                   item.rarity === 'rare' && "hover:border-blue-500/30",
                   item.rarity === 'epic' && "hover:border-purple-500/30",
-                  item.rarity === 'legendary' && "hover:border-amber-500/30",
+                  item.rarity === 'legendary' && "hover:border-warning/40",
                 )}
               >
                 {/* Status indicator */}
@@ -294,7 +294,7 @@ export function ProfileAvatarSection({
 
                 <div className={cn(
                   "w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-inner",
-                  item.rarity === 'legendary' ? "bg-amber-500/10" : 
+                  item.rarity === 'legendary' ? "bg-warning/10" : 
                   item.rarity === 'epic' ? "bg-purple-500/10" : "bg-white/5"
                 )}>
                   {item.icon}

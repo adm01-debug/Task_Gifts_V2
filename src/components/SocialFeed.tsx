@@ -176,7 +176,7 @@ export const SocialFeed = memo(function SocialFeed({ limit = 30, compact = false
                       {/* XP/Coins badge if applicable */}
                       {Boolean(activity.metadata?.xp_amount) && (
                         <motion.div
-                          className="flex items-center gap-1 text-xs font-medium text-warning-strong bg-amber-500/10 px-2 py-1 rounded-full"
+                          className="flex items-center gap-1 text-xs font-medium text-warning-strong bg-warning/10 px-2 py-1 rounded-full"
                           initial={{ opacity: 0, scale: 0 }}
                           animate={{ opacity: 1, scale: 1 }}
                           transition={{ delay: index * 0.05 + 0.3, type: "spring" }}

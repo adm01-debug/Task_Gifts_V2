@@ -130,7 +130,7 @@ import { metaDoCiclo, percentoDoCiclo } from "@/lib/ligaBarra";
                                </div>
                                 <div className="flex flex-col gap-3">
                                  <div className="flex items-center justify-between">
-                                    <span className={`text-caption font-black uppercase tracking-[0.15em] italic ${entry.change_type === 'promotion' ? 'text-emerald-500' : 'text-red-500'}`}>
+                                    <span className={`text-caption font-black uppercase tracking-[0.15em] italic ${entry.change_type === 'promotion' ? 'text-success' : 'text-destructive'}`}>
                                       {entry.change_type === "promotion" ? "PROMOTION" : entry.change_type === "demotion" ? "REASSIGNED" : "MAINTAINED"}
                                    </span>
                                     <span className="text-caption font-black text-muted-foreground uppercase tracking-widest">Ciclo anterior</span>
@@ -170,7 +170,7 @@ import { metaDoCiclo, percentoDoCiclo } from "@/lib/ligaBarra";
                         <div className="space-y-3">
                           <div className="flex items-center justify-between p-4 rounded-2xl bg-black/20 border border-white/10 backdrop-blur-md">
                             <span className="text-caption font-black uppercase tracking-widest">Daily XP yield</span>
-                           <Badge className="bg-green-500 font-black">+10%</Badge>
+                           <Badge className="bg-success/10 font-black">+10%</Badge>
                          </div>
                           <div className="flex items-center justify-between p-4 rounded-2xl bg-black/20 border border-white/10 backdrop-blur-md">
                             <span className="text-caption font-black uppercase tracking-widest">Tournament fee</span>

@@ -12,8 +12,8 @@ interface CopilotSuggestion {
 }
 
 const priorityConfig = {
-  high: { label: "Alta", color: "bg-red-500/20 text-red-500 border-red-500/30" },
-  medium: { label: "Média", color: "bg-amber-500/20 text-warning-strong border-amber-500/30" },
+  high: { label: "Alta", color: "bg-destructive/10 text-destructive border-destructive/40" },
+  medium: { label: "Média", color: "bg-warning/10 text-warning-strong border-warning/40" },
   low: { label: "Baixa", color: "bg-blue-500/20 text-blue-500 border-blue-500/30" },
 };
 

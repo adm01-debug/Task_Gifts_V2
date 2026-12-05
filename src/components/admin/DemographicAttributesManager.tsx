@@ -327,7 +327,7 @@ export function DemographicAttributesManager({ podeEditar }: { podeEditar: boole
                     {atributo.is_required && <Badge variant="outline">Obrigatório</Badge>}
                     {!atributo.is_visible_in_reports && <Badge variant="outline">Fora dos relatórios</Badge>}
                     {atributo.is_restricted && (
-                      <Badge variant="outline" className="border-amber-500/50 text-amber-600">
+                      <Badge variant="outline" className="border-warning/40 text-warning">
                         Restrito
                       </Badge>
                     )}

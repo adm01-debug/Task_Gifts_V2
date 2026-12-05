@@ -36,7 +36,7 @@ export function SecurityAdminTab({ stats, cleanupMutation }: SecurityAdminTabPro
 
       {stats?.top_blocked_ips && stats.top_blocked_ips.length > 0 && (
         <Card>
-          <CardHeader><CardTitle className="text-lg flex items-center gap-2"><Ban className="w-5 h-5 text-red-500" />Top iPs bloqueados</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="text-lg flex items-center gap-2"><Ban className="w-5 h-5 text-destructive" />Top iPs bloqueados</CardTitle></CardHeader>
           <CardContent>
             <div className="flex flex-wrap gap-2">
               {stats.top_blocked_ips.map((ip, index: number) => (

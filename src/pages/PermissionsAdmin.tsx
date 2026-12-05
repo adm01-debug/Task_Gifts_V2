@@ -79,8 +79,8 @@ export default function PermissionsAdmin() {
                     {isLoading ? <Skeleton className="h-8 w-12" /> : permissions.length}
                   </p>
                 </div>
-                <div className="p-3 bg-green-500/10 rounded-full">
-                  <Lock className="h-6 w-6 text-green-500" />
+                <div className="p-3 bg-success/10 rounded-full">
+                  <Lock className="h-6 w-6 text-success" />
                 </div>
               </div>
             </CardContent>
@@ -119,8 +119,8 @@ export default function PermissionsAdmin() {
                     )}
                   </p>
                 </div>
-                <div className="p-3 bg-orange-500/10 rounded-full">
-                  <UserCog className="h-6 w-6 text-orange-500" />
+                <div className="p-3 bg-warning/10 rounded-full">
+                  <UserCog className="h-6 w-6 text-warning" />
                 </div>
               </div>
             </CardContent>

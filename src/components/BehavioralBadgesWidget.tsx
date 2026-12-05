@@ -72,7 +72,7 @@ const rarityColors: Record<string, string> = {
   common: "text-slate-400 bg-slate-500/10 border-slate-500/20",
   rare: "text-cyan-400 bg-cyan-500/10 border-cyan-500/20",
   epic: "text-indigo-400 bg-indigo-500/10 border-indigo-500/20",
-  legendary: "text-warning-strong bg-amber-500/10 border-amber-500/20",
+  legendary: "text-warning-strong bg-warning/10 border-warning/40",
 };
 
 export function BehavioralBadgesWidget() {

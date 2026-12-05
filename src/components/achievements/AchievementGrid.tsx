@@ -42,10 +42,10 @@ const rarityConfig: Record<string, {
   legendary: {
     label: "Lenda",
     color: "text-warning-strong",
-    bgColor: "bg-amber-500/10",
-    borderColor: "border-amber-500/30",
+    bgColor: "bg-warning/10",
+    borderColor: "border-warning/40",
     glow: "shadow-amber-500/50 shadow-[0_0_40px_rgba(245,158,11,0.5)]",
-    gradient: "from-amber-500/20 to-transparent",
+    gradient: "from-warning/10 to-transparent",
   },
 };
 
@@ -195,8 +195,8 @@ export function AchievementGrid({ achievements, unlockedIds, getUnlockDate }: Ac
                           <span className="text-caption font-black text-white">+{achievement.xp_reward} <span className="text-slate-500">XP</span></span>
                         </div>
                         <div className="flex items-center gap-2">
-                          <div className="w-5 h-5 rounded bg-amber-500/20 flex items-center justify-center border border-amber-500/30">
-                            <Star className="w-3 h-3 text-warning-strong fill-amber-500" />
+                          <div className="w-5 h-5 rounded bg-warning/10 flex items-center justify-center border border-warning/40">
+                            <Star className="w-3 h-3 text-warning-strong fill-warning" />
                           </div>
                           <span className="text-caption font-black text-white">+{achievement.coin_reward} <span className="text-slate-500">TOKENS</span></span>
                         </div>

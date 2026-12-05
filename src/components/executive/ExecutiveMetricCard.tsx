@@ -51,14 +51,11 @@ export function MetricCard({
               <Icon className={`w-5 h-5 ${hasValue ? (isOnTarget ? 'text-success' : 'text-warning-strong') : 'text-muted-foreground'}`} />
             </div>
             {trend !== undefined && trend !== null && (
-              <Badge 
-                variant="outline" 
-                className={trend >= 0 
-                  ? (inverse ? 'border-destructive/50 text-destructive' : 'border-success/50 text-success')
-                  : (inverse ? 'border-success/50 text-success' : 'border-destructive/50 text-destructive')
-                }
+              <Badge
+                variant={(trend >= 0) !== inverse ? "success" : "danger"}
+                icon={trend >= 0 ? TrendingUp : TrendingDown}
+                title={trend >= 0 ? "Aumentou em relação ao período anterior" : "Caiu em relação ao período anterior"}
               >
-                {trend >= 0 ? <TrendingUp className="w-3 h-3 mr-1" /> : <TrendingDown className="w-3 h-3 mr-1" />}
                 {Math.abs(trend)}%
               </Badge>
             )}

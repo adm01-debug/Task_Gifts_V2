@@ -59,7 +59,7 @@ export default function WebhooksExecutive() {
 
   const slaColor =
     !data?.sla_pct ? "text-muted-foreground"
-    : data.sla_pct >= 99 ? "text-emerald-500"
+    : data.sla_pct >= 99 ? "text-success"
     : data.sla_pct >= 95 ? "text-warning-strong"
     : "text-destructive";
 

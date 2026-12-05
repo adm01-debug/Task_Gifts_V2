@@ -66,8 +66,8 @@ export function CelebrationManager() {
   const typeColors: Record<string, string> = {
     birthday: "bg-pink-500/10 text-pink-500",
     anniversary: "bg-purple-500/10 text-purple-500",
-    achievement: "bg-yellow-500/10 text-warning-strong",
-    promotion: "bg-green-500/10 text-green-500",
+    achievement: "bg-warning/10 text-warning-strong",
+    promotion: "bg-success/10 text-success",
     custom: "bg-blue-500/10 text-blue-500",
   };
 

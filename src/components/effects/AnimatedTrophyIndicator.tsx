@@ -14,7 +14,7 @@ const rankColors = {
     primary: "hsl(45, 100%, 50%)", // Gold
     secondary: "hsl(45, 100%, 70%)",
     glow: "hsl(45, 100%, 50%)",
-    bg: "from-yellow-400 to-amber-500",
+    bg: "from-warning/10 to-warning/10",
     label: "👑",
   },
   2: {
@@ -28,7 +28,7 @@ const rankColors = {
     primary: "hsl(25, 60%, 50%)", // Bronze
     secondary: "hsl(25, 60%, 70%)",
     glow: "hsl(25, 60%, 55%)",
-    bg: "from-amber-600 to-amber-700",
+    bg: "from-warning/10 to-amber-700",
     label: "🥉",
   },
 };

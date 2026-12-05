@@ -30,7 +30,7 @@ const activityConfig: Record<string, { icon: string; color: string; getMessage: 
   },
   quest_completed: {
     icon: "✅",
-    color: "text-green-500",
+    color: "text-success",
     getMessage: (data, userName) => `${userName} completou a quest "${data.quest_title || "Quest"}"`,
   },
   kudos_given: {
@@ -45,12 +45,12 @@ const activityConfig: Record<string, { icon: string; color: string; getMessage: 
   },
   achievement_unlocked: {
     icon: "🏆",
-    color: "text-orange-500",
+    color: "text-warning",
     getMessage: (data, userName) => `${userName} desbloqueou "${data.achievement_name || "Conquista"}"`,
   },
   streak_updated: {
     icon: "🔥",
-    color: "text-red-500",
+    color: "text-destructive",
     getMessage: (data, userName) => `${userName} está com ${data.new_streak || 0} dias de streak!`,
   },
 };

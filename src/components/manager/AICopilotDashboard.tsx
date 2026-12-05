@@ -164,7 +164,7 @@ export function AICopilotDashboard() {
 
       {urgentAlerts.length > 0 && (
         <div className="space-y-3">
-          <h3 className="text-sm font-semibold text-red-500 flex items-center gap-2">
+          <h3 className="text-sm font-semibold text-destructive flex items-center gap-2">
             <AlertTriangle className="w-4 h-4" />
             URGENTE - ação imediata necessária
           </h3>
@@ -193,7 +193,7 @@ export function AICopilotDashboard() {
                 <AnimatePresence>
                   {warningAlerts.length === 0 ? (
                     <div className="text-center py-8 text-muted-foreground">
-                      <CheckCircle2 className="w-10 h-10 mx-auto mb-2 text-green-500" />
+                      <CheckCircle2 className="w-10 h-10 mx-auto mb-2 text-success" />
                       <p>Tudo em ordem!</p>
                     </div>
                   ) : (
@@ -209,7 +209,7 @@ export function AICopilotDashboard() {
 
         <Card className="border-border/50">
           <CardHeader className="pb-3">
-            <CardTitle className="text-lg flex items-center gap-2 text-green-500">
+            <CardTitle className="text-lg flex items-center gap-2 text-success">
               <Award className="w-5 h-5" />
               Boas notícias
             </CardTitle>

@@ -133,7 +133,7 @@ export function PushOutboxHealthPanel() {
   }
 
   const severityStyles: Record<string, string> = {
-    ok: "text-emerald-500",
+    ok: "text-success",
     warning: "text-warning-strong",
     critical: "text-destructive",
   };
@@ -211,7 +211,7 @@ export function PushOutboxHealthPanel() {
 
         {report.alerts.length === 0 ? (
           <Alert>
-            <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+            <CheckCircle2 className="h-4 w-4 text-success" />
             <AlertDescription>Fila saudável — nenhum alerta ativo.</AlertDescription>
           </Alert>
         ) : (

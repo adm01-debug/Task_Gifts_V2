@@ -94,9 +94,9 @@ const moduleLabels: Record<string, string> = {
 
 const categoryColors: Record<string, string> = {
   view: "bg-blue-500/10 text-blue-500 border-blue-500/20",
-  create: "bg-green-500/10 text-green-500 border-green-500/20",
-  edit: "bg-yellow-500/10 text-warning-strong border-yellow-500/20",
-  delete: "bg-red-500/10 text-red-500 border-red-500/20",
+  create: "bg-success/10 text-success border-success/40",
+  edit: "bg-warning/10 text-warning-strong border-warning/40",
+  delete: "bg-destructive/10 text-destructive border-destructive/40",
   admin: "bg-purple-500/10 text-purple-500 border-purple-500/20",
   export: "bg-cyan-500/10 text-cyan-500 border-cyan-500/20",
 };

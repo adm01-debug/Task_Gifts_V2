@@ -24,10 +24,10 @@ interface QuestPreviewProps {
 }
 
 const difficultyConfig = {
-  easy: { label: "Fácil", color: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30" },
-  medium: { label: "Médio", color: "bg-amber-500/20 text-warning-strong border-amber-500/30" },
-  hard: { label: "Difícil", color: "bg-orange-500/20 text-orange-400 border-orange-500/30" },
-  expert: { label: "Expert", color: "bg-red-500/20 text-red-400 border-red-500/30" },
+  easy: { label: "Fácil", color: "bg-success/10 text-success border-success/40" },
+  medium: { label: "Médio", color: "bg-warning/10 text-warning-strong border-warning/40" },
+  hard: { label: "Difícil", color: "bg-warning/10 text-warning border-warning/40" },
+  expert: { label: "Expert", color: "bg-destructive/10 text-destructive border-destructive/40" },
 };
 
 export function QuestPreview({
@@ -87,7 +87,7 @@ export function QuestPreview({
             {xpReward} XP
           </Badge>
           
-          <Badge variant="outline" className="border-yellow-500/30 bg-yellow-500/20 text-warning-strong">
+          <Badge variant="outline" className="border-warning/40 bg-warning/10 text-warning-strong">
             <Coins className="mr-1 h-3 w-3" />
             {coinReward} coins
           </Badge>

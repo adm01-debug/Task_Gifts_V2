@@ -56,11 +56,11 @@ const activityTypeConfig: Record<string, { label: string; icon: React.ElementTyp
   all: { label: "Todas", icon: Activity, color: "text-primary" },
   xp_gained: { label: "XP ganho", icon: Zap, color: "text-warning-strong" },
   level_up: { label: "Level up", icon: Trophy, color: "text-purple-500" },
-  quest_completed: { label: "Quests", icon: CheckCircle, color: "text-green-500" },
+  quest_completed: { label: "Quests", icon: CheckCircle, color: "text-success" },
   kudos_given: { label: "Kudos enviados", icon: Star, color: "text-warning-strong" },
   kudos_received: { label: "Kudos recebidos", icon: Gift, color: "text-pink-500" },
-  achievement_unlocked: { label: "Conquistas", icon: Trophy, color: "text-orange-500" },
-  streak_updated: { label: "Streaks", icon: Flame, color: "text-red-500" },
+  achievement_unlocked: { label: "Conquistas", icon: Trophy, color: "text-warning" },
+  streak_updated: { label: "Streaks", icon: Flame, color: "text-destructive" },
 };
 
 const periodConfig: Record<PeriodType, { label: string; getDays: () => number | null }> = {
@@ -302,7 +302,7 @@ export default function SocialFeedPage() {
             transition={{ delay: 0.4 }}
             className="bg-card border border-border rounded-xl p-4 text-center"
           >
-            <CheckCircle className="w-5 h-5 mx-auto mb-2 text-green-500" />
+            <CheckCircle className="w-5 h-5 mx-auto mb-2 text-success" />
             <p className="text-2xl font-bold">{stats.quests}</p>
             <p className="text-xs text-muted-foreground">Quests</p>
           </motion.div>
@@ -433,7 +433,7 @@ export default function SocialFeedPage() {
                         {activity.metadata?.xp_amount && (
                           <Badge
                             variant="outline"
-                            className="shrink-0 text-warning-strong border-amber-500/30 bg-amber-500/10"
+                            className="shrink-0 text-warning-strong border-warning/40 bg-warning/10"
                           >
                             +{activity.metadata.xp_amount as number} XP
                           </Badge>

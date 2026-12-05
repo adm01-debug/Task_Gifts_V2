@@ -53,9 +53,9 @@ const SETTLE_ERROR: Record<string, string> = {
 };
 
 const PODIUM_STYLE: Record<number, string> = {
-  1: "border-amber-400/40 bg-amber-400/10",
+  1: "border-warning/40 bg-warning/10",
   2: "border-slate-300/40 bg-slate-300/10",
-  3: "border-orange-500/40 bg-orange-500/10",
+  3: "border-warning/40 bg-warning/10",
 };
 
 function formatPercent(value: number): string {

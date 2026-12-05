@@ -20,7 +20,7 @@ import type { MissionWithProgress } from "@/services/missionsService";
 const frequencyConfig = {
   daily: { label: "Dia", icon: Clock, color: "text-blue-500", bgColor: "bg-blue-500/10" },
   weekly: { label: "Sem", icon: Calendar, color: "text-purple-500", bgColor: "bg-purple-500/10" },
-  monthly: { label: "Mês", icon: Trophy, color: "text-warning-strong", bgColor: "bg-amber-500/10" },
+  monthly: { label: "Mês", icon: Trophy, color: "text-warning-strong", bgColor: "bg-warning/10" },
 };
 
 function MissionCard({ mission, onClaim, isClaiming }: { mission: MissionWithProgress; onClaim: () => void; isClaiming: boolean; }) {
@@ -46,7 +46,7 @@ function MissionCard({ mission, onClaim, isClaiming }: { mission: MissionWithPro
       className={cn(
         "relative group p-4 rounded-2xl border transition-all duration-500",
         isCompleted && !isClaimed 
-          ? "bg-emerald-500/10 border-emerald-500/40 shadow-emerald-500/10" 
+          ? "bg-success/10 border-success/40 shadow-emerald-500/10" 
           : "bg-card/40 backdrop-blur-md border-white/5 hover:border-primary/30 hover:bg-card/60",
         isClaimed && "opacity-60 grayscale-[0.5]"
       )}
@@ -76,7 +76,7 @@ function MissionCard({ mission, onClaim, isClaiming }: { mission: MissionWithPro
               animate={{ width: `${progressPercent}%` }}
               className={cn(
                 "h-full rounded-full transition-all duration-1000",
-                isCompleted ? "bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]" : "bg-primary"
+                isCompleted ? "bg-success/10 shadow-[0_0_10px_rgba(16,185,129,0.5)]" : "bg-primary"
               )}
             />
           </div>

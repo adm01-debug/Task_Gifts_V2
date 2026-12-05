@@ -51,7 +51,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
         </div>
         <div className="flex items-center gap-2">
           <Badge variant="outline" className="text-caption font-black uppercase tracking-widest bg-white/5 border-white/10 px-3 py-1">Histórico de elite</Badge>
-          <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
+          <div className="w-2 h-2 rounded-full bg-success/10 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
         </div>
       </div>
       <div className="p-8 relative z-10">
@@ -142,7 +142,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
                   {xpAmount > 0 && (
                     <motion.div
                       whileHover={{ scale: 1.1 }}
-                      className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 font-black italic text-caption tracking-tighter"
+                      className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-success/10 text-success border border-success/40 font-black italic text-caption tracking-tighter"
                     >
                       <Zap className="w-3 h-3 fill-current" />
                       +{xpAmount} XP

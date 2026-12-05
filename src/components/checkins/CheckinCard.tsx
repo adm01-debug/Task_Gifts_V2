@@ -13,7 +13,7 @@ const moodEmojis = ["😢", "😕", "😐", "🙂", "😄"];
 function getStatusBadge(status: string) {
   switch (status) {
     case "completed":
-      return <Badge variant="default" className="bg-green-500">Concluído</Badge>;
+      return <Badge variant="default" className="bg-success/10">Concluído</Badge>;
     case "in_progress":
       return <Badge variant="default" className="bg-blue-500">Em andamento</Badge>;
     case "cancelled":

@@ -146,7 +146,7 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
       <Card
         variant="elevated"
         className={`overflow-hidden transition-all duration-300 ${
-          isOnFire ? "border-orange-500/50" : ""
+          isOnFire ? "border-warning/40" : ""
         } ${glowClass}`}
       >
       <CardContent className="p-4">
@@ -225,8 +225,8 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
           {/* Stats */}
           <div className="grid grid-cols-2 gap-2 pt-2 border-t">
             <div className="text-center p-2 rounded-lg bg-muted/50">
-              <TrendingUp className="w-4 h-4 mx-auto mb-1 text-green-500" />
-              <p className="text-lg font-bold text-green-500">+{combo.total_bonus_xp}</p>
+              <TrendingUp className="w-4 h-4 mx-auto mb-1 text-success" />
+              <p className="text-lg font-bold text-success">+{combo.total_bonus_xp}</p>
               <p className="text-xs text-muted-foreground">XP bônus hoje</p>
             </div>
             <div className="text-center p-2 rounded-lg bg-muted/50">

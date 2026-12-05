@@ -79,7 +79,7 @@ export function ActivityItem({ activity, index, isLast, isLiked, onLike }: Activ
           </div>
         </div>
          {activity.metadata?.xp_amount !== undefined && (
-           <Badge variant="outline" className="shrink-0 text-warning-strong border-amber-500/30 bg-amber-500/10">
+           <Badge variant="outline" className="shrink-0 text-warning-strong border-warning/40 bg-warning/10">
              +{String(activity.metadata.xp_amount)} XP
            </Badge>
          )}

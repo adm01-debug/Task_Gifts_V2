@@ -91,10 +91,10 @@ export function AnnouncementPublisher() {
 
   const categoryColors: Record<string, string> = {
     general: "bg-blue-500/10 text-blue-500",
-    urgent: "bg-red-500/10 text-red-500",
+    urgent: "bg-destructive/10 text-destructive",
     event: "bg-purple-500/10 text-purple-500",
-    achievement: "bg-green-500/10 text-green-500",
-    policy: "bg-orange-500/10 text-orange-500",
+    achievement: "bg-success/10 text-success",
+    policy: "bg-warning/10 text-warning",
   };
 
   const categoryLabels: Record<string, string> = {

@@ -147,7 +147,7 @@ export default function CampaignHistory() {
                 <Link to={`/campanhas/${row.campaign_id}`} className="block group">
                   <Card className="p-4 md:p-5 hover:border-primary/40 hover:shadow-md transition-all">
                     <div className="flex items-start gap-4">
-                      <div className="shrink-0 h-12 w-12 rounded-xl bg-gradient-to-br from-amber-400/20 to-amber-600/10 border border-amber-500/30 flex items-center justify-center text-2xl">
+                      <div className="shrink-0 h-12 w-12 rounded-xl bg-gradient-to-br from-warning/10 to-warning/10 border border-warning/40 flex items-center justify-center text-2xl">
                         {medal || <Trophy className="h-5 w-5 text-warning-strong" />}
                       </div>
                       <div className="flex-1 min-w-0">

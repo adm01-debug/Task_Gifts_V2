@@ -35,8 +35,8 @@ async function fetchBurn(minutes: number): Promise<BurnResp> {
 
 function burnBadge(burn: number, threshold: number) {
   if (burn >= threshold) return "bg-destructive/15 text-destructive border-destructive/30";
-  if (burn >= threshold * 0.5) return "bg-amber-500/15 text-amber-600 border-amber-500/30";
-  return "bg-emerald-500/15 text-emerald-600 border-emerald-500/30";
+  if (burn >= threshold * 0.5) return "bg-warning/10 text-warning border-warning/40";
+  return "bg-success/10 text-success border-success/40";
 }
 
 export default function BurnRate() {
@@ -110,7 +110,7 @@ export default function BurnRate() {
         <div>
           <BackLink to="/admin/reliability" label="SLO de confiabilidade" />
           <h1 className="text-3xl font-bold mt-1 flex items-center gap-2">
-            <Flame className="w-7 h-7 text-orange-500" /> Burn Rate — Multi-Window (SRE)
+            <Flame className="w-7 h-7 text-warning" /> Burn Rate — Multi-Window (SRE)
           </h1>
           <p className="text-muted-foreground text-sm">
             Padrão Google SRE: alertas disparam quando <b>janela longa</b> e <b>janela curta</b> excedem o threshold simultaneamente.
@@ -207,7 +207,7 @@ export default function BurnRate() {
             {alerts.data?.map((a) => (
               <div key={a.id} className="border rounded-lg p-3 space-y-2">
                 <div className="flex items-start gap-3">
-                  <Badge variant="outline" className={a.severity === "critical" ? "bg-destructive/15 text-destructive border-destructive/30" : "bg-orange-500/15 text-orange-600 border-orange-500/30"}>
+                  <Badge variant="outline" className={a.severity === "critical" ? "bg-destructive/15 text-destructive border-destructive/30" : "bg-warning/10 text-warning border-warning/40"}>
                     {a.severity}
                   </Badge>
                   <div className="text-sm flex-1">
@@ -215,7 +215,7 @@ export default function BurnRate() {
                     <div className="text-muted-foreground">{a.description}</div>
                     <div className="text-xs text-muted-foreground mt-1">{new Date(a.created_at).toLocaleString("pt-BR")}</div>
                     {a.acknowledged_at && (
-                      <div className="text-xs mt-1 flex items-center gap-1 text-emerald-600">
+                      <div className="text-xs mt-1 flex items-center gap-1 text-success">
                         <CheckCircle2 className="w-3 h-3" /> Reconhecido em {new Date(a.acknowledged_at).toLocaleString("pt-BR")}
                         {a.acknowledgment_notes && <span className="text-muted-foreground">— {a.acknowledgment_notes}</span>}
                       </div>

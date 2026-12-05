@@ -26,7 +26,7 @@ const rarityConfig: Record<string, { colors: string; glow: string; label: string
     icon: Shield
   },
   legendary: { 
-    colors: "from-amber-400/20 via-yellow-500/10 to-orange-500/20 border-amber-500/40", 
+    colors: "from-warning/10 via-warning/10 to-warning/10 border-warning/40", 
     glow: "shadow-[0_0_25px_rgba(245,158,11,0.4)] animate-pulse", 
     label: "Lendário",
     icon: Award
@@ -116,7 +116,7 @@ export function ProfileAchievements() {
                         {isUnlocked && (rarity === 'epic' || rarity === 'legendary') && (
                           <div className={cn(
                             "absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full text-caption font-black uppercase tracking-tighter z-10 whitespace-nowrap",
-                            rarity === 'legendary' ? "bg-amber-500 text-amber-950" : "bg-purple-500 text-purple-950"
+                            rarity === 'legendary' ? "bg-warning/10 text-warning-strong" : "bg-purple-500 text-purple-950"
                           )}>
                             {config.label}
                           </div>
@@ -133,7 +133,7 @@ export function ProfileAchievements() {
                           <motion.div 
                             initial={{ scale: 0 }}
                             animate={{ scale: 1 }}
-                            className="absolute -bottom-1 -right-1 w-6 h-6 bg-emerald-500 rounded-lg flex items-center justify-center text-caption text-white shadow-lg border border-white/20 z-20"
+                            className="absolute -bottom-1 -right-1 w-6 h-6 bg-success/10 rounded-lg flex items-center justify-center text-caption text-white shadow-lg border border-white/20 z-20"
                           >
                             <Sparkles className="w-3 h-3" />
                           </motion.div>
@@ -151,7 +151,7 @@ export function ProfileAchievements() {
                           <span className="text-sm font-black italic uppercase text-primary">{achievement.name}</span>
                           <span className={cn(
                             "text-caption px-1.5 py-0.5 rounded font-black uppercase",
-                            rarity === 'legendary' ? "bg-amber-500/20 text-warning-strong" : 
+                            rarity === 'legendary' ? "bg-warning/10 text-warning-strong" : 
                             rarity === 'epic' ? "bg-purple-500/20 text-purple-500" : "bg-muted text-muted-foreground"
                           )}>
                             {config.label}

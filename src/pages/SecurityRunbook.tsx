@@ -243,9 +243,9 @@ const RUNBOOK: RunbookEntry[] = [
 ];
 
 const SEVERITY_BADGE: Record<string, string> = {
-  critical: "bg-red-500 text-white",
-  high: "bg-orange-500 text-white",
-  medium: "bg-yellow-500 text-black",
+  critical: "bg-destructive/10 text-white",
+  high: "bg-warning/10 text-white",
+  medium: "bg-warning/10 text-black",
   low: "bg-blue-500 text-white",
 };
 
@@ -446,8 +446,8 @@ export default function SecurityRunbook() {
             const ratio = avg !== null && slaMinutes > 0 ? avg / slaMinutes : null;
             const mttrColor =
               ratio === null ? "text-muted-foreground" :
-              ratio <= 1 ? "text-green-600" :
-              ratio <= 1.5 ? "text-yellow-600" : "text-red-600";
+              ratio <= 1 ? "text-success" :
+              ratio <= 1.5 ? "text-warning" : "text-destructive";
             const MttrIcon = ratio === null ? Minus : ratio <= 1 ? TrendingDown : TrendingUp;
             return (
               <Card
@@ -511,7 +511,7 @@ export default function SecurityRunbook() {
                       <p className="font-semibold text-sm">
                         {stats?.total_count ?? 0}
                         {stats?.unresolved_count ? (
-                          <span className="ml-1 text-caption text-yellow-600">
+                          <span className="ml-1 text-caption text-warning">
                             ({stats.unresolved_count} abertos)
                           </span>
                         ) : null}

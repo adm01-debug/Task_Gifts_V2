@@ -86,7 +86,7 @@ export const AchievementRarity: Story = {
         <span className="text-sm text-muted-foreground">Drop rate: 4%</span>
       </div>
       <div className="flex items-center gap-4">
-        <Badge className="bg-gradient-to-r from-rank-gold to-amber-400 text-background">
+        <Badge className="bg-gradient-to-r from-rank-gold to-warning/10 text-background">
           <Trophy className="mr-1 h-3 w-3" />
           Lendário
         </Badge>

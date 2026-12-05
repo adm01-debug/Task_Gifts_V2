@@ -311,7 +311,7 @@ export default function SeasonalEventDetail() {
                       {/* Action Button */}
                       <div className="flex-shrink-0">
                         {isClaimed ? (
-                          <Badge variant="secondary" className="bg-green-500/10 text-green-500">
+                          <Badge variant="secondary" className="bg-success/10 text-success">
                             <Check className="h-3 w-3 mr-1" />
                             Coletado
                           </Badge>

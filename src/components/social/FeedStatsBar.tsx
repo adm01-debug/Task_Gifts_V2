@@ -16,7 +16,7 @@ const items = [
   { key: "xpGained", icon: Zap, color: "text-warning-strong", label: "XP ganho" },
   { key: "levelUps", icon: Trophy, color: "text-purple-500", label: "Level ups" },
   { key: "kudos", icon: Star, color: "text-warning-strong", label: "Kudos" },
-  { key: "quests", icon: CheckCircle, color: "text-green-500", label: "Quests" },
+  { key: "quests", icon: CheckCircle, color: "text-success", label: "Quests" },
 ] as const;
 
 export function FeedStatsBar({ stats }: FeedStatsBarProps) {

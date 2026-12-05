@@ -87,7 +87,7 @@ export const WithRankBorder: Story = {
       </div>
 
       <div className="relative">
-        <div className="absolute inset-0 rounded-full bg-gradient-to-br from-rank-gold to-amber-400 p-0.5">
+        <div className="absolute inset-0 rounded-full bg-gradient-to-br from-rank-gold to-warning/10 p-0.5">
           <div className="h-full w-full rounded-full bg-background" />
         </div>
         <Avatar className="h-14 w-14 relative">
