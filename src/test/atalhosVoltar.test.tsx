@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router-dom";
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
@@ -30,9 +30,15 @@ const montar = (rotaInicial = "/destino") => {
 
 const teclar = (tecla: string) => {
   act(() => {
-    window.dispatchEvent(new KeyboardEvent("keydown", { key: tecla, bubbles: true }));
+    // event.target = document.body: tecla solta na pagina, fora de campos,
+    // dialogos e selects (etapa 139).
+    document.body.dispatchEvent(new KeyboardEvent("keydown", { key: tecla, bubbles: true }));
   });
 };
+
+beforeEach(() => {
+  localStorage.clear();
+});
 
 describe("Atalhos de teclado (etapa 27)", () => {
   it("G seguido de B volta uma vez (history back) e a ajuda nao mente sobre o Esc", async () => {
