@@ -14,12 +14,30 @@ import { BasicInfoSection, AdvancedSection, StepsSection } from "@/components/qu
 import { useNavigationGuardContext } from "@/contexts/NavigationGuardContext";
 import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogAction, AlertDialogCancel } from "@/components/ui/alert-dialog";
 import { Spinner } from "@/components/ui/spinner";
+import { useDraftAutosave } from "@/hooks/useDraftAutosave";
+import { useUnsavedChanges } from "@/hooks/useUnsavedChanges";
 
 interface QuestStep {
   id: string;
   title: string;
   description: string;
   xpReward: number;
+}
+
+/** Formato do rascunho local (etapa 149): versao propria, independente do banco. */
+interface RascunhoDaQuest {
+  title: string;
+  description: string;
+  icon: string;
+  difficulty: string;
+  xpReward: number;
+  coinReward: number;
+  hasDeadline: boolean;
+  deadlineDays: number | null;
+  hasMaxParticipants: boolean;
+  maxParticipants: number | null;
+  tags: string[];
+  steps: { title: string; description: string; xpReward: number }[];
 }
 
 export default function QuestBuilder() {
@@ -60,6 +78,43 @@ export default function QuestBuilder() {
 
   const snapshotFormulario = JSON.stringify({ title, description, icon, difficulty, xpReward, coinReward, hasDeadline, deadlineDays, hasMaxParticipants, maxParticipants, tags, steps: steps.map((s) => [s.title, s.description, s.xpReward]) });
   const isDirty = !saveSuccess && snapshotFormulario !== retrato;
+
+  // Rascunho local separado por pessoa e por quest: a mesma tela serve para
+  // criar (new) e editar (editId), entao os dois nao podem dividir chave.
+  const chaveDoRascunho = `quest-draft:v1:${user?.id ?? "anon"}:${editId ?? "new"}`;
+  const dadosDoRascunho: RascunhoDaQuest = {
+    title, description, icon, difficulty, xpReward, coinReward, hasDeadline, deadlineDays,
+    hasMaxParticipants, maxParticipants, tags,
+    steps: steps.map((s) => ({ title: s.title, description: s.description, xpReward: s.xpReward })),
+  };
+  // Nao grava antes do formulario estar completo (hidratacao da quest, base do
+  // retrato) nem depois de salvar; senao o "restaurar" apagaria a quest real.
+  const { rascunho, limpar: limparRascunho, descartar: descartarRascunho } = useDraftAutosave(
+    chaveDoRascunho,
+    dadosDoRascunho,
+    !!retrato && !saveSuccess,
+  );
+  // Fechar/recarregar a aba e o que o beforeunload cobre; Voltar e links do app
+  // passam pela guarda de navegacao acima.
+  useUnsavedChanges(isDirty);
+
+  const retomarRascunho = () => {
+    if (!rascunho) return;
+    const d = rascunho.dados;
+    setTitle(d.title ?? "");
+    setDescription(d.description ?? "");
+    setIcon(d.icon || "\ud83d\udcda");
+    setDifficulty(d.difficulty ?? "medium");
+    setXpReward(d.xpReward ?? 100);
+    setCoinReward(d.coinReward ?? 50);
+    setHasDeadline(!!d.hasDeadline);
+    setDeadlineDays(d.deadlineDays ?? null);
+    setHasMaxParticipants(!!d.hasMaxParticipants);
+    setMaxParticipants(d.maxParticipants ?? null);
+    setTags(d.tags ?? []);
+    setSteps((d.steps ?? []).map((passo, indice) => ({ id: `rascunho-${indice}`, title: passo.title, description: passo.description, xpReward: passo.xpReward })));
+    descartarRascunho();
+  };
 
   // Sem o cleanup, sair da tela durante o toast ainda dispararia a navegacao.
   useEffect(() => () => { window.clearTimeout(navegacaoTimer.current); }, []);
@@ -184,6 +239,7 @@ export default function QuestBuilder() {
       }
 
       setRetrato(snapshotFormulario);
+      limparRascunho();
       setSaveSuccess(true);
       toast({ title: status === "active" ? "Quest Publicada!" : "Rascunho Salvo!", description: status === "active" ? "A quest est\u00e1 dispon\u00edvel." : "Voc\u00ea pode continuar editando." });
       // replace: o Voltar depois de publicar vai para a tela de origem, nao
@@ -241,6 +297,22 @@ export default function QuestBuilder() {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 py-8 pb-24">
+        {rascunho && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="mb-6 flex flex-wrap items-center gap-3 rounded-xl border border-border bg-muted/50 px-4 py-3 text-sm"
+          >
+            <AlertTriangle className="h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
+            <span>
+              Rascunho de {rascunho.quando.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })} encontrado. Retomar o que voc\u00ea digitou?
+            </span>
+            <div className="ml-auto flex gap-2">
+              <Button size="sm" onClick={retomarRascunho}>Retomar</Button>
+              <Button size="sm" variant="outline" onClick={limparRascunho}>Descartar</Button>
+            </div>
+          </div>
+        )}
         <div className={`grid gap-8 ${showPreview ? "lg:grid-cols-2" : "lg:grid-cols-1 max-w-3xl mx-auto"}`}>
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="space-y-8">
             <BasicInfoSection icon={icon} setIcon={setIcon} title={title} setTitle={setTitle} description={description} setDescription={setDescription} difficulty={difficulty} setDifficulty={setDifficulty} xpReward={xpReward} setXpReward={setXpReward} coinReward={coinReward} setCoinReward={setCoinReward} />
