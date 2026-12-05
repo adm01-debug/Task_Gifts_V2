@@ -50,7 +50,7 @@ function montar() {
 
 function confirmar() {
   fireEvent.click(screen.getAllByText(/Resgatar/i)[0]);
-  fireEvent.click(screen.getByRole("button", { name: /CONFIRMAR/i }));
+  fireEvent.click(screen.getByRole("button", { name: /Confirmar resgate/i }));
 }
 
 beforeEach(() => {

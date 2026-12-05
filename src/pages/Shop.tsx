@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo, useRef, useEffect } from "react";
+import { useState, useCallback, useMemo, useRef, useEffect, useId } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { formatNumber } from "@/lib/format";
 import { rotuloDoMenu } from "@/lib/routes";
@@ -160,6 +160,32 @@ export default function Shop() {
   const saldoInsuficiente = userCoins < selectedPrice;
   const podeConfirmar = !!selectedReward && !semEstoque && !saldoInsuficiente;
   const travadoPeloEnvio = purchaseMutation.isPending && !envioDemorouDemais;
+  // Aviso de saldo/estoque fica ligado ao botao por aria-describedby.
+  const avisoDoResgateId = useId();
+  // Quem abriu o dialogo volta para o card no fim (foco devolvido).
+  const abriuODialogo = useRef<Element | null>(null);
+  const gatilhoInformado = useRef<Element | null>(null);
+  const lembrarGatilho = (elemento: Element | null) => {
+    gatilhoInformado.current = elemento;
+  };
+  useEffect(() => {
+    if (selectedReward) {
+      return;
+    }
+    const anterior = abriuODialogo.current;
+    abriuODialogo.current = null;
+    gatilhoInformado.current = null;
+    if (anterior instanceof HTMLElement && document.contains(anterior)) {
+      anterior.focus({ preventScroll: true });
+    }
+  }, [selectedReward]);
+
+  // Depois de abrir, guarda o gatilho lembrado no clique (o Radix ja moveu o foco).
+  useEffect(() => {
+    if (selectedReward && !abriuODialogo.current && gatilhoInformado.current) {
+      abriuODialogo.current = gatilhoInformado.current;
+    }
+  }, [selectedReward]);
 
   const chaveDaCompraRef = useRef<string | null>(null);
   // Comprovante do resgate: mostra status, saldo novo e para onde ir em seguida.
@@ -180,6 +206,11 @@ export default function Shop() {
 
   const handlePurchase = (reward: ShopReward) => {
     // Abre o dialogo com a chave da operacao; repetir o clique reusa a mesma.
+    lembrarGatilho(
+      document.activeElement instanceof HTMLElement && document.activeElement !== document.body
+        ? document.activeElement
+        : null,
+    );
     chaveDaCompraRef.current = chaveDoResgate(reward.id, userCoins);
     saldoDaCompraRef.current = userCoins;
     setSelectedReward(reward, "push");
@@ -424,13 +455,11 @@ export default function Shop() {
             ) : (
             <div className="p-8 space-y-8 relative">
               <DialogHeader className="space-y-2">
-                <div className="flex items-center gap-2 mb-2">
-                  <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                  <span className="text-caption font-black text-primary uppercase tracking-[0.4em]">Protocolo_de_Aquisição</span>
-                </div>
-                <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter text-foreground">Confirmar resgate</DialogTitle>
-                <DialogDescription className="text-caption font-bold uppercase tracking-widest text-muted-foreground">
-                  Autorização necessária para transferência de ativos digitais
+                <DialogTitle className="text-2xl font-bold text-foreground">Confirmar resgate</DialogTitle>
+                <DialogDescription className="text-sm text-muted-foreground">
+                  {selectedReward
+                    ? `Você vai usar ${formatNumber(selectedPrice)} moedas para resgatar ${selectedReward.name}. Saldo depois do resgate: ${formatNumber(Math.max(userCoins - selectedPrice, 0))} moedas.`
+                    : "Confira o prêmio e o custo antes de confirmar."}
                 </DialogDescription>
               </DialogHeader>
 
@@ -477,14 +506,20 @@ export default function Shop() {
                 </div>
               )}
 
-              {selectedReward && !podeConfirmar && (
-                <p className="text-caption font-black uppercase tracking-widest text-destructive">
-                  {semEstoque ? "Sem estoque — aguarde reposição" : saldoInsuficiente ? "Saldo insuficiente para este resgate" : ""}
+              {selectedReward && !podeConfirmar && (semEstoque || saldoInsuficiente) && (
+                <p
+                  id={avisoDoResgateId}
+                  className="text-sm font-medium text-destructive"
+                  aria-live="polite"
+                >
+                  {semEstoque
+                    ? "Sem estoque — aguarde a reposição."
+                    : `Saldo insuficiente: faltam ${formatNumber(selectedPrice - userCoins)} moedas para este resgate.`}
                 </p>
               )}
 
               {envioDemorouDemais && (
-                <p role="status" className="text-caption font-bold text-warning-strong uppercase tracking-wide">
+                <p role="status" className="text-sm font-medium text-warning-strong">
                   A confirmação está demorando. Confira a aba Histórico de resgates antes de tentar de novo
                 </p>
               )}
@@ -502,9 +537,10 @@ export default function Shop() {
                 <Button 
                   onClick={confirmPurchase} 
                   disabled={purchaseMutation.isPending || !podeConfirmar}
+                  aria-describedby={!podeConfirmar && (semEstoque || saldoInsuficiente) ? avisoDoResgateId : undefined}
                   className="h-14 flex-1 rounded-2xl font-bold text-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-all active:scale-95 shadow-[0_0_30px_rgba(255,255,255,0.1)] disabled:opacity-40 disabled:shadow-none"
                 >
-                  {purchaseMutation.isPending ? "Resgatando…" : semEstoque ? "Sem estoque" : saldoInsuficiente ? "Saldo insuficiente" : `Confirmar resgate por ${formatNumber(selectedPrice)} moedas`}
+                  {purchaseMutation.isPending ? "Resgatando…" : "Confirmar resgate"}
                 </Button>
               </DialogFooter>
             </div>
