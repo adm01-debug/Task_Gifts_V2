@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { kudosService, type KudosInsert, type KudosWithDetails } from "@/services/kudosService";
@@ -123,27 +123,62 @@ export function useKudosCount(userId: string) {
   });
 }
 
-export function useGiveKudos() {
+export function useGiveKudos(opcoes?: { onReenviar?: () => void }) {
   const queryClient = useQueryClient();
+  const reenviar = useRef(opcoes?.onReenviar);
+  useEffect(() => {
+    reenviar.current = opcoes?.onReenviar;
+  });
 
   return useMutation({
-    mutationFn: (kudos: KudosInsert) => kudosService.giveKudos(kudos),
-    onSuccess: (result) => {
+    mutationFn: (kudos: KudosInsert & { toName?: string }) => kudosService.giveKudos(kudos),
+    onSuccess: (result, variaveis) => {
       queryClient.invalidateQueries({ queryKey: kudosKeys.all });
       queryClient.invalidateQueries({ queryKey: ['combo'] });
-      
-      toast({
-        title: "Reconhecimento enviado! 🎉",
-        description: result.xpCreditado > 0
-          ? `Seu colega receberá ${result.xpCreditado} XP`
-          : "Reconhecimento registrado.",
+
+      const refresh = (mensagem: string, tom?: "error") => {
+        queryClient.invalidateQueries({ queryKey: kudosKeys.all });
+        if (tom === "error") toast.error(mensagem);
+        else toast.success(mensagem);
+      };
+      // Etapa 118: nomeia o colega, usa o XP que a API devolveu e oferece desfazer.
+      const nome = variaveis.toName || "seu colega";
+      const xp = result.xpCreditado;
+      const descricao = result.xpRepetido
+        ? "O XP deste badge já foi creditado nesta semana."
+        : xp > 0
+          ? `${nome} recebe +${xp} XP.`
+          : "Reconhecimento registrado.";
+      toast.success(`Kudos enviado para ${nome}.`, {
+        description: `${descricao} Visível no feed do time.`,
+        duration: 8000,
+        action: result.kudos?.id
+          ? {
+              label: "Desfazer",
+              onClick: () => {
+                const desfazer = kudosService.deleteKudos(result.kudos.id).then(
+                  () => refresh("Envio desfeito."),
+                  () => refresh("Não foi possível desfazer — o colega já pode ter lido.", "error"),
+                );
+                toast.promise(desfazer, {
+                  loading: "Desfazendo o envio...",
+                  success: "Envio desfeito.",
+                  error: "Não foi possível desfazer — o colega já pode ter lido.",
+                });
+              },
+            }
+          : undefined,
       });
     },
-    onError: () => {
-      toast({
-        title: "Erro ao enviar reconhecimento",
-        description: "Tentar novamente mais tarde.",
-        variant: "destructive",
+    onError: (error) => {
+      const mensagem = error instanceof Error ? error.message : "";
+      const limite = /limite|limit|di[aá]rio|por dia|semana/i.test(mensagem);
+      toast.error("Não enviamos seu kudos.", {
+        description: limite
+          ? "Você já usou o limite de hoje. Amanhã dá para reconhecer de novo."
+          : mensagem || "Tente de novo — nada foi publicado.",
+        action: reenviar.current ? { label: "Tentar de novo", onClick: () => reenviar.current?.() } : undefined,
+        duration: 8000,
       });
     },
   });

@@ -1,4 +1,4 @@
-import { useState, forwardRef, useCallback, useMemo, memo } from "react";
+import { useState, forwardRef, useCallback, useMemo, useRef, memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Heart, Send, Users, Sparkles, X, Search, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -31,7 +31,6 @@ const GiveKudosForm = forwardRef<HTMLDivElement, GiveKudosFormProps>(({ onSucces
   const { user } = useAuth();
   const { data: badges = [] } = useKudosBadges();
   const { data: profiles = [] } = useProfiles();
-  const giveKudos = useGiveKudos();
   
   const [selectedBadge, setSelectedBadge] = useState<KudosBadge | null>(null);
   const [selectedUser, setSelectedUser] = useState<string | null>(null);
@@ -40,6 +39,17 @@ const GiveKudosForm = forwardRef<HTMLDivElement, GiveKudosFormProps>(({ onSucces
   const [searchQuery, setSearchQuery] = useState("");
 
   const otherUsers = useMemo(() => profiles.filter(p => p.id !== user?.id), [profiles, user?.id]);
+  const selectedName = useMemo(
+    () => otherUsers.find((p) => p.id === selectedUser)?.display_name ?? "",
+    [otherUsers, selectedUser],
+  );
+  const enviandoRef = useRef(false);
+  const ultimoEnvio = useRef<Parameters<ReturnType<typeof useGiveKudos>["mutate"]>[0] | null>(null);
+  const giveKudos = useGiveKudos({
+    onReenviar: () => {
+      if (ultimoEnvio.current) giveKudos.mutate(ultimoEnvio.current);
+    },
+  });
   const searchResults = useFuseSearch(otherUsers, ['display_name', 'email'], searchQuery, { ...SEARCH_PRESETS.loose, limit: 20 });
   const filteredUsers = searchResults.map(r => r.item);
 
@@ -54,25 +64,32 @@ const GiveKudosForm = forwardRef<HTMLDivElement, GiveKudosFormProps>(({ onSucces
   }, []);
 
   const handleSubmit = useCallback(() => {
-    if (giveKudos.isPending) return;
+    if (giveKudos.isPending || enviandoRef.current) return;
     if (!user?.id || !selectedUser) return;
     if (!validateMessage(message)) return;
 
-    giveKudos.mutate({
+    ultimoEnvio.current = {
       from_user_id: user.id,
       to_user_id: selectedUser,
+      toName: selectedName,
       badge_id: selectedBadge?.id ?? null,
       message: message.trim(),
       is_public: true,
-    }, {
+    };
+    // Duplo toque nao pode publicar dois kudos: o flag fecha a janela antes do render.
+    enviandoRef.current = true;
+    giveKudos.mutate(ultimoEnvio.current, {
+      onSettled: () => { enviandoRef.current = false; },
       onSuccess: () => {
+        ultimoEnvio.current = null;
         setSelectedBadge(null);
         setSelectedUser(null);
         setMessage("");
         onSuccess();
       },
     });
-  }, [user?.id, selectedUser, message, selectedBadge?.id, giveKudos, onSuccess, validateMessage]);
+  }, [user?.id, selectedUser, selectedName, message, selectedBadge?.id, giveKudos, onSuccess, validateMessage]);
+
 
   return (
     <div ref={ref} className="space-y-4">
@@ -97,8 +114,15 @@ const GiveKudosForm = forwardRef<HTMLDivElement, GiveKudosFormProps>(({ onSucces
       <input type="text" placeholder="Para quem?" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="w-full p-2 border rounded text-sm" />
       <ScrollArea className="h-32">
         {filteredUsers.slice(0, 5).map(p => (
-           <button key={p.id} onClick={() => setSelectedUser(p.id)} className={cn("w-full p-2 text-left text-sm", selectedUser === p.id ? "bg-primary/5" : "")}>
-             {p.display_name}
+           <button
+             key={p.id}
+             type="button"
+             onClick={() => setSelectedUser(p.id)}
+             aria-pressed={selectedUser === p.id}
+             className={cn("w-full p-2 flex items-center justify-between gap-2 text-left text-sm rounded", selectedUser === p.id ? "bg-primary/10 font-medium" : "hover:bg-muted")}
+           >
+             <span>{p.display_name}</span>
+             {selectedUser === p.id && <span className="text-caption text-primary">destinatário</span>}
            </button>
         ))}
       </ScrollArea>
@@ -124,7 +148,11 @@ const GiveKudosForm = forwardRef<HTMLDivElement, GiveKudosFormProps>(({ onSucces
         disabled={!selectedUser || !message.trim() || giveKudos.isPending}
         className="w-full"
       >
-        {giveKudos.isPending ? "Enviando…" : "Enviar"}
+        {giveKudos.isPending
+          ? "Enviando…"
+          : selectedName
+            ? `Enviar kudos para ${selectedName} (visível no feed)`
+            : "Escolha um colega para enviar"}
       </Button>
     </div>
   );
