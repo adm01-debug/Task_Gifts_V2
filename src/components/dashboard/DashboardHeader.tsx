@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 
 // Icons
-import { Menu, LogOut, User } from "lucide-react";
+import { Menu, LogOut, User, Accessibility } from "lucide-react";
 
 // Components (UI)
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -72,6 +72,12 @@ export const DashboardHeader = memo(function DashboardHeader({
   const handleNavigateToProfile = useCallback(() => {
     setShowUserMenu(false);
     navigate("/profile");
+  }, [navigate]);
+
+  // O react-router nao rola para o hash; o alvo tem scroll-mt na pagina.
+  const handleNavigateToAccessibility = useCallback(() => {
+    setShowUserMenu(false);
+    navigate("/profile#acessibilidade");
   }, [navigate]);
 
   // Simplified mobile header
@@ -274,6 +280,14 @@ export const DashboardHeader = memo(function DashboardHeader({
                     >
                       <User className="w-4 h-4 transition-transform group-hover:scale-110" />
                       Meu perfil
+                    </button>
+                    <button
+                      onClick={handleNavigateToAccessibility}
+                      className="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 hover:text-primary transition-all text-sm font-bold group"
+                      role="menuitem"
+                    >
+                      <Accessibility className="w-4 h-4 transition-transform group-hover:scale-110" />
+                      Acessibilidade
                     </button>
                     <div className="h-[1px] bg-border/40 mx-2 my-1" />
                     <button

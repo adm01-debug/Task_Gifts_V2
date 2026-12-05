@@ -6,7 +6,7 @@ import {
   Type, 
   Sparkles, 
   MousePointer2,
-  Volume2,
+  Vibrate,
   RotateCcw,
   Hand,
   Keyboard
@@ -97,10 +97,10 @@ export const AccessibilitySettings = memo(function AccessibilitySettings({
           type: "toggle" as const,
         },
         {
-          id: "screenReaderMode",
-          label: "Modo leitor de tela",
-          description: "Otimiza para leitores de tela",
-          icon: <Volume2 className="h-4 w-4" />,
+          id: "hapticsEnabled",
+          label: "Vibração",
+          description: "Vibra em ações importantes (só em aparelhos com suporte)",
+          icon: <Vibrate className="h-4 w-4" />,
           type: "toggle" as const,
         },
         {
