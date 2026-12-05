@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bb0670827a` · branch `main` · 2026-12-05 12:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ab11f82bf5` · branch `main` · 2026-12-05 12:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3770,7 +3770,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2912 testes em 314 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2924 testes em 316 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3896,6 +3896,7 @@ _nenhum item encontrado_
 | `src/test/trailModuloNaUrl.test.tsx` | 8 | modulo ativo na URL da trilha · abre o viewer direto quando a URL traz ?modulo= · sem ?modulo= a pagina abre sem viewer · clicar no modulo abre e coloca ?modulo= na URL … |
 | `src/test/boardStatsExport.simulation.test.ts` | 7 | boardStatsExport — invariantes · mantém cabeçalho estável e uma linha por desafio · neutraliza CSV injection e escapa aspas/vírgulas/quebras · não quebra com payload vazio, nulo ou corrompido … |
 | `src/test/bossDepartmentComparison.simulation.test.ts` | 7 | compareDepartments — simulação massiva · mantém invariantes em 800 cenários · normaliza janela invertida · agrupa batalhas sem departamento em bucket explícito … |
+| `src/test/botoesDeIconeNomeados.test.tsx` | 7 | fechar de dialogs e sheets · Dialog expõe botão com nome  · Sheet expõe botão com nome  · sem  … |
 | `src/test/cardPackNotifications.simulation.test.ts` | 7 | notificação de pacote de cartas · gera payload válido para toda origem e tamanho 1..20 (120 cenários) · chave de dedupe é única por pacote (1000 cenários) · mesmo pacote sempre produz a mesma chave (determinismo) … |
 | `src/test/goalBetCountdown.test.ts` | 7 | computeGoalBetCountdown · ignora mercados que não estão abertos · marca como fechado quando o prazo já passou · classifica urgência por faixas … |
 | `src/test/goalBetHistoryCsv.test.ts` | 7 | buildGoalBetHistoryCsv · gera cabeçalho, linhas e totais · neutraliza injeção de fórmula e escapa separador · data inválida vira campo vazio e anulado é rotulado … |
@@ -3952,6 +3953,7 @@ _nenhum item encontrado_
 | `src/test/bossHistoryExport.simulation.test.ts` | 5 | buildBossHistoryCsv — simulação massiva · mantém invariantes em 600 cenários · ignora rascunhos e batalhas em andamento · escapa aspas duplicando-as … |
 | `src/test/bossHistoryTrend.simulation.test.ts` | 5 | buildBossHistoryTrend — simulação massiva · mantém invariantes em 700 cenários · preenche meses vazios entre extremos · calcula delta em pontos percentuais entre meses ativos … |
 | `src/test/breadcrumbManifesto.test.tsx` | 5 | breadcrumb a partir do manifesto de rotas · mostra a hierarquia de uma rota profunda do admin · rota /clima/admin exibe Clima e a gestao do clima · detalhe dinamico usa rotulo generico antes e o titulo real depois … |
+| `src/test/cabecalhoStickyFoco.test.ts` | 5 | cabecalho fixo e foco · html tem scroll-padding-top e os alvos tem scroll-margin · no celular o padding diminui junto com o MobileHeader de 56px · viewport baixo desliga o cabecalho fixo … |
 | `src/test/cargaUnica.test.ts` | 5 | carga unica do primeiro acesso (etapa 59) · auth e RBAC usam o mesmo esqueleto, sem Loader2 proprio · o Suspense de rota cai no esqueleto, nao no splash de tela cheia · as paginas com spinner proprio passam pelo esqueleto … |
 | `src/test/contrasteTokens.test.ts` | 5 | contraste dos tokens de cor · :root: branco sobre primary, primary sobre background/muted e branco sobre success passam 4,5:1 · hover bg-primary/90 continua legivel no claro · primary-vivid existe nos dois temas e o gradiente de marca usa ele … |
 | `src/test/copiarLinkTela.test.tsx` | 5 | copiar link da tela · copia a URL atual, com a query, e confirma com toast · no celular abre a share sheet em vez de copiar · cancelar a share sheet nao tenta copiar nem avisa … |
@@ -4072,9 +4074,7 @@ _nenhum item encontrado_
 | `src/test/rolagemContainer.test.tsx` | 3 | restauracao de rolagem em container interno · volta para a posicao do container ao Voltar · abre no topo quando a tela e nova (PUSH) |
 | `src/test/rotasRegistradas.test.ts` | 3 | rotas referenciadas no código · todo link/navigate literal aponta para uma rota registrada em App.tsx · as chaves do mapa de SEO são rotas registradas |
 | `src/test/swipeNavigationSemHistorico.test.tsx` | 3 | gesto de borda sem historico · nao chama Voltar quando a tela e a primeira da sessao · continua voltando quando ha historico interno |
-| `src/test/transicaoDirecional.test.tsx` | 3 | Transição direcional (etapa 50) · Voltar/Avançar (POP) entra pela esquerda; navegar (PUSH) pela direita · com prefers-reduced-motion nenhum deslocamento é aplicado |
-| `src/test/trocaConta.test.tsx` | 3 | AuthProvider: troca de conta limpa o cache · sair e entrar com outra conta nao deixa saldo nem historico do anterior · renovacao de token da mesma conta mantem o cache |
-| … +14 linhas — lista completa em `context.json` | | |
+| … +16 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

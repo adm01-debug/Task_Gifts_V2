@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (309)",
+   "co-localizado (*.test) (311)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: cabecalho fixo nao esconde mais o foco com zoom alto (#442)",
+   "feat: botoes de icone com nome em portugues e alvo de 24px (#441)",
    "fix: barras de progresso nomeadas com valor em texto (#439)",
    "feat: gesto de voltar e atalhos respeitam contexto e podem ser desligados (#440)",
-   "feat: rede e carregamento anunciados por regioes vivas (#438)",
-   "feat: titulo da aba vem do title do PageShell em todas as telas (#437)",
-   "fix: sidebar com grupos de disclosure, um unico landmark e botao de menu com estado (#435)"
+   "feat: rede e carregamento anunciados por regioes vivas (#438)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

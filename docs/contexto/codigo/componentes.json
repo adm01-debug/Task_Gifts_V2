@@ -3221,7 +3221,7 @@
     "GlobalSearch"
    ],
    "export_default": null,
-   "linhas": 214,
+   "linhas": 217,
    "dominio": "components",
    "hooks_locais": [
     "useDebounce",
@@ -4100,7 +4100,7 @@
     "PageShell"
    ],
    "export_default": null,
-   "linhas": 218,
+   "linhas": 219,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
@@ -5285,7 +5285,7 @@
     "SearchFilters"
    ],
    "export_default": null,
-   "linhas": 182,
+   "linhas": 183,
    "dominio": "components/search",
    "hooks_locais": [],
    "tabelas": [],
@@ -6387,7 +6387,7 @@
     "CloseButtonProps"
    ],
    "export_default": null,
-   "linhas": 41,
+   "linhas": 42,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
