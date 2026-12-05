@@ -38,7 +38,7 @@ describe("sidebar: grupos como disclosure", () => {
     expect(cabecalho).toHaveAttribute("aria-expanded", "true");
     const painel = document.getElementById(id!);
     expect(painel).not.toBeNull();
-    expect(within(painel!).getByRole("button", { name: "Check-ins" })).toBeInTheDocument();
+    expect(within(painel!).getByRole("link", { name: "Check-ins" })).toBeInTheDocument();
   });
 
   it("grupo com a rota atual fica aberto e anuncia aria-disabled", async () => {
@@ -57,7 +57,7 @@ describe("sidebar: grupos como disclosure", () => {
     const usuario = userEvent.setup();
     montar("/inicio", true);
 
-    const item = screen.getByRole("button", { name: "Check-ins" });
+    const item = screen.getByRole("link", { name: "Check-ins" });
     await usuario.tab();
     expect(document.activeElement).toBe(item);
     // focus-within liga as classes que revelam o tooltip.
