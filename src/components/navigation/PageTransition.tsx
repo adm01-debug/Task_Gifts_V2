@@ -76,11 +76,12 @@ export const PageTransition = forwardRef<HTMLDivElement, PageTransitionProps>(
           // filtro viva de graça. Opacidade e deslocamento bastam.
           // Só entrada: sem fase de saída a rota nova aparece imediatamente
           // (o AnimatePresence com mode="wait" custava mais 250 ms por clique).
-          initial={semMovimento ? false : { opacity: 0, x: deslocamento }}
-          animate={semMovimento ? undefined : { opacity: 1, x: 0 }}
+          // Movimento reduzido = so um fade curto (sem `x`, logo sem transform).
+          initial={semMovimento ? { opacity: 0 } : { opacity: 0, x: deslocamento }}
+          animate={semMovimento ? { opacity: 1 } : { opacity: 1, x: 0 }}
           transition={
             semMovimento
-              ? { duration: 0 }
+              ? { duration: 0.1, ease: "linear" }
               : { duration: voltando ? 0.1 : 0.15, ease: [0.23, 1, 0.32, 1] }
           }
           className={className}

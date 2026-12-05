@@ -7,12 +7,14 @@
  * - Selecionar item de lista e abrir detalhe = push (use navigate normal).
  * - Entrar/sair da conta = replace (nunca voltar ao formulario de login).
  */
+import { comportamentoDeRolagem } from "@/lib/motionPreference";
+
 export type NavegarPolitica = (path: string, opcoes?: { replace?: boolean }) => void;
 
 /** Executa a navegacao respeitando as regras acima. */
 export function navegarComoAba(navegar: NavegarPolitica, path: string, atual: string): void {
   if (path === atual) {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: comportamentoDeRolagem() });
     return;
   }
   navegar(path, { replace: true });
