@@ -1,6 +1,9 @@
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { AlertTriangle, Dices, Plus, RotateCcw, Save, Trash2, Gift } from "lucide-react";
 import { toast } from "sonner";
+
+import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { useNavigationGuardContext } from "@/contexts/NavigationGuardContext";
 
 import { PageShell } from "@/components/navigation";
 import { SEOHead } from "@/components/SEOHead";
@@ -94,6 +97,33 @@ export default function LuckyWheelAdmin() {
 
   const dirtyIds = Object.keys(edits);
   const isDirty = dirtyIds.length > 0;
+
+  // Saida com calibracao sem salvar: Voltar, swipe, link da sidebar e Voltar do
+  // navegador passam pela guarda e abrem a confirmacao abaixo.
+  const { registrarInterceptador, continuarNavegacao, cancelarNavegacao, registrarSaidaPendente } =
+    useNavigationGuardContext();
+  const [dialogoDescarteAberto, setDialogoDescarteAberto] = useState(false);
+
+  const fecharDialogoDescarte = useCallback((aberto: boolean) => {
+    setDialogoDescarteAberto(aberto);
+    // Esc e clique fora cancelam a navegacao que a guarda barrou.
+    if (!aberto) cancelarNavegacao();
+  }, [cancelarNavegacao]);
+
+  useEffect(() => {
+    if (!isDirty) return;
+    return registrarInterceptador(() => setDialogoDescarteAberto(true));
+  }, [isDirty, registrarInterceptador]);
+
+  useEffect(() => {
+    registrarSaidaPendente(dialogoDescarteAberto);
+  }, [dialogoDescarteAberto, registrarSaidaPendente]);
+
+  const descartarESair = () => {
+    setDialogoDescarteAberto(false);
+    setEdits({});
+    continuarNavegacao();
+  };
 
   const patch = (id: string, value: Partial<Draft>) => {
     setEdits((prev) => ({ ...prev, [id]: { ...prev[id], ...value } }));
@@ -413,6 +443,17 @@ export default function LuckyWheelAdmin() {
           </div>
         </SectionErrorBoundary>
       </PageShell>
+      <ConfirmDialog
+        open={dialogoDescarteAberto}
+        onOpenChange={fecharDialogoDescarte}
+        variant="warning"
+        title="Sair sem salvar a calibração?"
+        description={`${dirtyIds.length === 1 ? "1 prêmio tem" : `${dirtyIds.length} prêmios têm`} ajuste não salvo. Os novos giros continuam usando os pesos antigos.`}
+        confirmText="Sair sem salvar"
+        cancelText="Ficar e salvar"
+        onConfirm={descartarESair}
+        onCancel={() => fecharDialogoDescarte(false)}
+      />
     </>
   );
 }

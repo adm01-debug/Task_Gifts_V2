@@ -1,6 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { AlertTriangle, CalendarDays, Coins, Dices, Download, Lock, Plus, Save, Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { useNavigationGuardContext } from "@/contexts/NavigationGuardContext";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -112,6 +114,36 @@ export default function WagerQuestionAdminPage() {
     !!budgetSettings &&
     (budgetSettings.expectedPlayers !== expectedPlayers ||
       budgetSettings.monthlyCoinBudget !== monthlyBudget);
+
+  // Orcamento editado e nao salvo: sair pela sidebar, pelo Voltar ou pelo
+  // navegador passa pela guarda e pede confirmacao.
+  const { registrarInterceptador, continuarNavegacao, cancelarNavegacao, registrarSaidaPendente } =
+    useNavigationGuardContext();
+  const [dialogoDescarteAberto, setDialogoDescarteAberto] = useState(false);
+
+  const fecharDialogoDescarte = useCallback((aberto: boolean) => {
+    setDialogoDescarteAberto(aberto);
+    if (!aberto) cancelarNavegacao();
+  }, [cancelarNavegacao]);
+
+  useEffect(() => {
+    if (!budgetDirty) return;
+    return registrarInterceptador(() => setDialogoDescarteAberto(true));
+  }, [budgetDirty, registrarInterceptador]);
+
+  useEffect(() => {
+    registrarSaidaPendente(dialogoDescarteAberto);
+  }, [dialogoDescarteAberto, registrarSaidaPendente]);
+
+  // Volta os controles ao valor persistido (o mesmo que o servidor tem).
+  const descartarESair = () => {
+    setDialogoDescarteAberto(false);
+    if (budgetSettings) {
+      setExpectedPlayers(budgetSettings.expectedPlayers);
+      setMonthlyBudget(budgetSettings.monthlyCoinBudget);
+    }
+    continuarNavegacao();
+  };
 
   const handleSaveBudget = async () => {
     try {
@@ -573,6 +605,17 @@ export default function WagerQuestionAdminPage() {
           </div>
         </div>
       </SectionErrorBoundary>
+      <ConfirmDialog
+        open={dialogoDescarteAberto}
+        onOpenChange={fecharDialogoDescarte}
+        variant="warning"
+        title="Sair sem salvar o orçamento?"
+        description="A previsão de exposição e o teto mensal editados não foram salvos; o cálculo continua usando os valores antigos."
+        confirmText="Sair sem salvar"
+        cancelText="Ficar e salvar"
+        onConfirm={descartarESair}
+        onCancel={() => fecharDialogoDescarte(false)}
+      />
     </PageShell>
   );
 }
