@@ -38,7 +38,7 @@ export const PurchasesManager = forwardRef<HTMLDivElement>(function PurchasesMan
   const statusConfig = useMemo(() => ({
     pending: {
       label: "Pendente",
-      color: "bg-yellow-500",
+      color: "bg-warning/10",
       icon: <Clock className="w-4 h-4" />,
     },
     approved: {
@@ -48,12 +48,12 @@ export const PurchasesManager = forwardRef<HTMLDivElement>(function PurchasesMan
     },
     delivered: {
       label: "Entregue",
-      color: "bg-green-500",
+      color: "bg-success/10",
       icon: <Truck className="w-4 h-4" />,
     },
     cancelled: {
       label: "Cancelado",
-      color: "bg-red-500",
+      color: "bg-destructive/10",
       icon: <XCircle className="w-4 h-4" />,
     },
   } as Record<PurchaseStatus, { label: string; color: string; icon: React.ReactNode }>), []);
@@ -101,12 +101,12 @@ export const PurchasesManager = forwardRef<HTMLDivElement>(function PurchasesMan
               >
                 <Card
                   className={`${
-                    purchase.status === "pending" ? "border-yellow-500" : ""
+                    purchase.status === "pending" ? "border-warning/40" : ""
                   }`}
                 >
                   <CardContent className="py-4">
                       {awaitingSecondApproval(purchase) && (
-                        <p className="mb-3 flex items-center gap-1.5 text-xs font-medium text-amber-600">
+                        <p className="mb-3 flex items-center gap-1.5 text-xs font-medium text-warning">
                           <Clock className="w-3.5 h-3.5" />
                           Aguardando 2ª aprovação — primeira aprovação registrada
                         </p>
@@ -136,7 +136,7 @@ export const PurchasesManager = forwardRef<HTMLDivElement>(function PurchasesMan
                             )}
                           </div>
                           <div className="text-sm">
-                            <span className="text-amber-600 font-medium">
+                            <span className="text-warning font-medium">
                               🪙 {purchase.total_coins} moedas
                             </span>
                             {purchase.quantity > 1 && (

@@ -96,12 +96,12 @@ export function SecurityNotificationsToggle() {
         <div className="flex items-center justify-between p-4 rounded-lg border bg-muted/30">
           <div className="flex items-center gap-3">
             {isGranted ? (
-              <div className="p-2 rounded-full bg-green-500/10">
-                <Bell className="h-5 w-5 text-green-500" />
+              <div className="p-2 rounded-full bg-success/10">
+                <Bell className="h-5 w-5 text-success" />
               </div>
             ) : (
-              <div className="p-2 rounded-full bg-yellow-500/10">
-                <BellOff className="h-5 w-5 text-yellow-500" />
+              <div className="p-2 rounded-full bg-warning/10">
+                <BellOff className="h-5 w-5 text-warning-strong" />
               </div>
             )}
             <div>
@@ -114,7 +114,7 @@ export function SecurityNotificationsToggle() {
             </div>
           </div>
           {isGranted ? (
-            <Badge variant="outline" className="text-green-600 border-green-600">
+            <Badge variant="outline" className="text-success border-success/40">
               <CheckCircle className="h-3 w-3 mr-1" />
               Ativo
             </Badge>
@@ -134,7 +134,7 @@ export function SecurityNotificationsToggle() {
               {/* Security Alerts */}
               <div className="flex items-center justify-between py-2">
                 <div className="flex items-center gap-3">
-                  <AlertTriangle className="h-4 w-4 text-red-500" />
+                  <AlertTriangle className="h-4 w-4 text-destructive" />
                   <div>
                     <p className="text-sm font-medium">Alertas de segurança</p>
                     <p className="text-xs text-muted-foreground">
@@ -168,7 +168,7 @@ export function SecurityNotificationsToggle() {
               {/* Blocked IPs */}
               <div className="flex items-center justify-between py-2">
                 <div className="flex items-center gap-3">
-                  <AlertTriangle className="h-4 w-4 text-orange-500" />
+                  <AlertTriangle className="h-4 w-4 text-warning" />
                   <div>
                     <p className="text-sm font-medium">IPs bloqueados</p>
                     <p className="text-xs text-muted-foreground">
@@ -185,7 +185,7 @@ export function SecurityNotificationsToggle() {
               {/* Failed Logins */}
               <div className="flex items-center justify-between py-2">
                 <div className="flex items-center gap-3">
-                  <AlertTriangle className="h-4 w-4 text-yellow-500" />
+                  <AlertTriangle className="h-4 w-4 text-warning-strong" />
                   <div>
                     <p className="text-sm font-medium">Tentativas de login falhas</p>
                     <p className="text-xs text-muted-foreground">

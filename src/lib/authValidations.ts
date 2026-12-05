@@ -88,8 +88,8 @@ export function getPasswordStrength(password: string): {
   if (checks.hasSpecial) score++;
   
   if (score <= 2) return { score, label: "Fraca", color: "bg-destructive", checks };
-  if (score <= 4) return { score, label: "Média", color: "bg-yellow-500", checks };
-  return { score, label: "Forte", color: "bg-green-500", checks };
+  if (score <= 4) return { score, label: "Média", color: "bg-warning/10", checks };
+  return { score, label: "Forte", color: "bg-success/10", checks };
 }
 
 const leakedCache = new Map<string, { isLeaked: boolean; occurrences: number }>();

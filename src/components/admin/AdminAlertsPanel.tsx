@@ -18,8 +18,8 @@ const alertIcons: Record<string, typeof AlertTriangle> = {
 
 const severityColors: Record<string, string> = {
   critical: "bg-destructive text-destructive-foreground",
-  high: "bg-orange-500 text-white",
-  medium: "bg-yellow-500 text-black",
+  high: "bg-warning/10 text-white",
+  medium: "bg-warning/10 text-black",
   low: "bg-blue-500 text-white",
 };
 
@@ -84,8 +84,8 @@ export function AdminAlertsPanel() {
         <Card>
           <CardContent className="pt-6">
             <div className="flex flex-col items-center justify-center py-8 text-muted-foreground">
-              <div className="h-12 w-12 rounded-full bg-green-500/10 flex items-center justify-center mb-4">
-                <TrendingUp className="h-6 w-6 text-green-500" />
+              <div className="h-12 w-12 rounded-full bg-success/10 flex items-center justify-center mb-4">
+                <TrendingUp className="h-6 w-6 text-success" />
               </div>
               <p className="font-medium text-foreground">Tudo em ordem!</p>
               <p className="text-sm">Nenhum alerta ativo no momento</p>

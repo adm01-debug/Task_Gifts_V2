@@ -304,7 +304,7 @@ export const SendKudosModal: Story = {
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Star className="h-5 w-5 text-warning" />
+            <Star className="h-5 w-5 text-warning-strong" />
             Enviar Kudos
           </DialogTitle>
           <DialogDescription>
@@ -365,7 +365,7 @@ export const ClaimRewardModal: Story = {
       </DialogTrigger>
       <DialogContent className="sm:max-w-sm text-center">
         <DialogHeader className="text-center pt-4">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-coins to-yellow-600 flex items-center justify-center">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-coins to-warning/10 flex items-center justify-center">
             <Gift className="h-8 w-8 text-white" />
           </div>
           <DialogTitle>Day Off Extra</DialogTitle>

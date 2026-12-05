@@ -90,11 +90,11 @@ export function CompetencyRecommendationsDialog({
                   {recommendations.analysis.strengths?.length > 0 && (
                     <div>
                       <p className="text-xs text-muted-foreground mb-2 flex items-center gap-1">
-                        <TrendingUp className="w-3 h-3 text-green-400" /> Pontos fortes
+                        <TrendingUp className="w-3 h-3 text-success" /> Pontos fortes
                       </p>
                       <div className="flex flex-wrap gap-1">
                         {recommendations.analysis.strengths.map((s, i) => (
-                          <Badge key={i} variant="outline" className="text-xs border-green-500/30 text-green-400">{s}</Badge>
+                          <Badge key={i} variant="outline" className="text-xs border-success/40 text-success">{s}</Badge>
                         ))}
                       </div>
                     </div>
@@ -102,11 +102,11 @@ export function CompetencyRecommendationsDialog({
                   {recommendations.analysis.gaps?.length > 0 && (
                     <div>
                       <p className="text-xs text-muted-foreground mb-2 flex items-center gap-1">
-                        <AlertTriangle className="w-3 h-3 text-amber-400" /> Gaps identificados
+                        <AlertTriangle className="w-3 h-3 text-warning-strong" /> Gaps identificados
                       </p>
                       <div className="flex flex-wrap gap-1">
                         {recommendations.analysis.gaps.map((g, i) => (
-                          <Badge key={i} variant="outline" className="text-xs border-amber-500/30 text-amber-400">{g}</Badge>
+                          <Badge key={i} variant="outline" className="text-xs border-warning/40 text-warning-strong">{g}</Badge>
                         ))}
                       </div>
                     </div>
@@ -133,9 +133,9 @@ export function CompetencyRecommendationsDialog({
                               <BookOpen className="w-4 h-4 text-primary" />
                               <h5 className="font-medium text-foreground">{rec.title}</h5>
                               <Badge variant="outline" className={`text-xs ${
-                                rec.priority === "alta" ? "border-red-500/30 text-red-400"
-                                : rec.priority === "média" ? "border-amber-500/30 text-amber-400"
-                                : "border-green-500/30 text-green-400"
+                                rec.priority === "alta" ? "border-destructive/40 text-destructive"
+                                : rec.priority === "média" ? "border-warning/40 text-warning-strong"
+                                : "border-success/40 text-success"
                               }`}>{rec.priority}</Badge>
                             </div>
                             <p className="text-sm text-muted-foreground">{rec.reason}</p>

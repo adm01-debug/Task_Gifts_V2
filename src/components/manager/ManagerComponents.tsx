@@ -32,7 +32,7 @@ export const StatCard = ({ icon: Icon, label, value, change, changeType, color, 
     <Card className="p-4 bg-card/50 backdrop-blur-sm border-border/50 hover:border-primary/30 transition-all duration-300">
       <div className="flex items-start justify-between">
         <div className="p-2 rounded-lg" style={{ backgroundColor: `${color}20` }}><Icon className="w-5 h-5" style={{ color }} /></div>
-        {change && <div className={`flex items-center gap-1 text-xs ${changeType === "positive" ? "text-green-400" : changeType === "negative" ? "text-red-400" : "text-muted-foreground"}`}>
+        {change && <div className={`flex items-center gap-1 text-xs ${changeType === "positive" ? "text-success" : changeType === "negative" ? "text-destructive" : "text-muted-foreground"}`}>
           {changeType === "positive" ? <TrendingUp className="w-3 h-3" /> : changeType === "negative" ? <TrendingDown className="w-3 h-3" /> : null}{change}
         </div>}
       </div>
@@ -52,21 +52,21 @@ export const TeamMemberRow = ({ member, index }: { member: TeamMember; index: nu
         <div className="flex items-center gap-4">
           <div className="relative">
             <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center text-primary-foreground font-bold">{member.avatar}</div>
-            <div className={`absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-2 border-background ${member.riskLevel === "low" ? "bg-green-500" : member.riskLevel === "medium" ? "bg-yellow-500" : "bg-red-500"}`} />
+            <div className={`absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-2 border-background ${member.riskLevel === "low" ? "bg-success/10" : member.riskLevel === "medium" ? "bg-warning/10" : "bg-destructive/10"}`} />
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2">
               <h4 className="font-semibold text-foreground truncate">{member.name}</h4>
               <Badge variant="outline" className="text-xs">Lv.{member.level}</Badge>
-              {member.trend === "up" && <TrendingUp className="w-4 h-4 text-green-400" />}
-              {member.trend === "down" && <TrendingDown className="w-4 h-4 text-red-400" />}
+              {member.trend === "up" && <TrendingUp className="w-4 h-4 text-success" />}
+              {member.trend === "down" && <TrendingDown className="w-4 h-4 text-destructive" />}
             </div>
             <p className="text-xs text-muted-foreground">{member.department} • Ativo: {member.lastActive}</p>
             <div className="mt-2 flex items-center gap-2"><Progress
             aria-label="Missões concluídas pelo membro da equipe" value={progressPercent} className="h-1.5 flex-1" /><span className="text-xs text-muted-foreground whitespace-nowrap">{semAtribuicao ? "sem quests atribuídas" : `${member.questsCompleted}/${member.questsTotal}`}</span></div>
           </div>
           <div className="hidden md:flex items-center gap-6">
-            <div className="text-center"><div className="flex items-center gap-1 text-amber-400"><Flame className="w-4 h-4" /><span className="font-bold">{member.streak}</span></div><p className="text-xs text-muted-foreground">Streak</p></div>
+            <div className="text-center"><div className="flex items-center gap-1 text-warning-strong"><Flame className="w-4 h-4" /><span className="font-bold">{member.streak}</span></div><p className="text-xs text-muted-foreground">Streak</p></div>
             <div className="text-center"><p className="font-bold text-foreground">{formatNumber(member.xp)}</p><p className="text-xs text-muted-foreground">XP total</p></div>
           </div>
           <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
@@ -107,15 +107,15 @@ export const AtRiskAlert = ({ members }: { members: TeamMember[] }) => {
 
   return (
     <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-      <Card className="p-4 bg-red-500/10 border-red-500/30 backdrop-blur-sm">
+      <Card className="p-4 bg-destructive/10 border-destructive/40 backdrop-blur-sm">
         <div className="flex items-start gap-3">
-          <div className="p-2 rounded-lg bg-red-500/20"><AlertTriangle className="w-5 h-5 text-red-400" /></div>
+          <div className="p-2 rounded-lg bg-destructive/10"><AlertTriangle className="w-5 h-5 text-destructive" /></div>
           <div className="flex-1">
-            <h4 className="font-semibold text-red-400">Atenção necessária</h4>
+            <h4 className="font-semibold text-destructive">Atenção necessária</h4>
             <p className="text-sm text-muted-foreground mt-1">{atRiskMembers.length} membro{atRiskMembers.length > 1 ? "s" : ""} com baixo engajamento nos últimos 7 dias</p>
-            <div className="flex flex-wrap gap-2 mt-2">{atRiskMembers.map(member => <Badge key={member.id} variant="outline" className="border-red-500/30 text-red-400">{member.name}</Badge>)}</div>
+            <div className="flex flex-wrap gap-2 mt-2">{atRiskMembers.map(member => <Badge key={member.id} variant="outline" className="border-destructive/40 text-destructive">{member.name}</Badge>)}</div>
           </div>
-          <Button size="sm" variant="outline" className="border-red-500/30 text-red-400 hover:bg-red-500/10">Ver detalhes</Button>
+          <Button size="sm" variant="outline" className="border-destructive/40 text-destructive hover:bg-destructive/10">Ver detalhes</Button>
         </div>
       </Card>
     </motion.div>

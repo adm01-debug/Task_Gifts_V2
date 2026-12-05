@@ -27,23 +27,23 @@ const getStatusConfig = (status: string) => {
   switch (status) {
     case "completed": 
       return { 
-        icon: <CheckCircle2 className="h-4 w-4 text-emerald-500" />, 
-        color: "text-emerald-500", 
-        bgColor: "bg-emerald-500/10", 
+        icon: <CheckCircle2 className="h-4 w-4 text-success" />, 
+        color: "text-success", 
+        bgColor: "bg-success/10", 
         label: "Operação finalizada" 
       };
     case "at_risk": 
       return { 
-        icon: <AlertCircle className="h-4 w-4 text-red-500" />, 
-        color: "text-red-500", 
-        bgColor: "bg-red-500/10", 
+        icon: <AlertCircle className="h-4 w-4 text-destructive" />, 
+        color: "text-destructive", 
+        bgColor: "bg-destructive/10", 
         label: "Estado crítico" 
       };
     default: 
       return { 
-        icon: <Clock className="h-4 w-4 text-amber-500" />, 
-        color: "text-amber-500", 
-        bgColor: "bg-amber-500/10", 
+        icon: <Clock className="h-4 w-4 text-warning-strong" />, 
+        color: "text-warning-strong", 
+        bgColor: "bg-warning/10", 
         label: "Em execução" 
       };
   }
@@ -86,7 +86,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
     >
       <Card className={cn(
         "relative overflow-hidden border border-white/5 bg-[#0A0C10] transition-all duration-500",
-        isCompleted ? "shadow-[0_0_30px_rgba(16,185,129,0.15)] ring-1 ring-emerald-500/20" : "shadow-2xl ring-1 ring-white/5",
+        isCompleted ? "shadow-[0_0_30px_rgba(16,185,129,0.15)] ring-1 ring-success/20" : "shadow-2xl ring-1 ring-white/5",
         priority.glow
       )}>
         {/* Animated Scanline Effect */}
@@ -143,7 +143,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                 transition={{ duration: 1, ease: "circOut" }}
                 className={cn(
                   "absolute inset-y-0 left-0 rounded-full",
-                  isCompleted ? "bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]" : "bg-primary"
+                  isCompleted ? "bg-success/10 shadow-[0_0_10px_rgba(16,185,129,0.5)]" : "bg-primary"
                 )}
               />
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-shimmer" />
@@ -161,11 +161,11 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
               </div>
             )}
             <div className="flex items-center gap-2.5 p-3 rounded-xl bg-white/[0.02] border border-white/5">
-              <TrendingUp className="h-4 w-4 text-amber-500" />
+              <TrendingUp className="h-4 w-4 text-warning-strong" />
               <div className="flex flex-col">
                 <span className="text-caption font-black text-slate-500 uppercase tracking-widest">Incentivos</span>
                 <span className="text-caption font-bold text-white uppercase flex items-center gap-1">
-                  +{goal.xp_reward} <span className="text-primary">XP</span> | +{goal.coin_reward} <span className="text-amber-500">TOKENS</span>
+                  +{goal.xp_reward} <span className="text-primary">XP</span> | +{goal.coin_reward} <span className="text-warning-strong">TOKENS</span>
                 </span>
               </div>
             </div>
@@ -261,7 +261,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
             {!isCompleted && (
               <Button 
                 variant="outline" 
-                className="flex-1 h-12 rounded-xl border-emerald-500/30 bg-emerald-500/10 text-emerald-500 font-black uppercase tracking-widest text-caption hover:bg-emerald-500 hover:text-white transition-all shadow-lg hover:shadow-emerald-500/20" 
+                className="flex-1 h-12 rounded-xl border-success/40 bg-success/10 text-success font-black uppercase tracking-widest text-caption hover:bg-success/10 hover:text-white transition-all shadow-lg hover:shadow-emerald-500/20" 
                 onClick={() => onUpdateGoal({ goalId: goal.id, updates: { status: "completed", progress_percent: 100 } })}
               >
                 <CheckCircle2 className="h-3.5 w-3.5 mr-2" /> Finalizar missão
@@ -269,7 +269,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
             )}
             <Button 
               variant="ghost" 
-              className="h-12 px-4 rounded-xl text-slate-500 hover:text-red-500 hover:bg-red-500/10 font-black uppercase tracking-widest text-caption transition-all" 
+              className="h-12 px-4 rounded-xl text-muted-foreground hover:text-destructive hover:bg-destructive/10 font-black uppercase tracking-widest text-caption transition-all" 
               onClick={() => onDeleteGoal(goal.id)}
             >
               Cancelar

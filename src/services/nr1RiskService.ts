@@ -67,7 +67,7 @@ export const RISK_LEVEL_LABEL: Record<Nr1RiskLevel, string> = {
 /** Classes com tokens semânticos — nunca cores hard-coded. */
 export const RISK_LEVEL_CLASS: Record<Nr1RiskLevel, string> = {
   critical: "bg-destructive/15 text-destructive border-destructive/30",
-  high: "bg-warning/15 text-warning border-warning/30",
+  high: "bg-warning/15 text-warning-strong border-warning/30",
   moderate: "bg-muted text-muted-foreground border-border",
   low: "bg-success/15 text-success border-success/30",
 };

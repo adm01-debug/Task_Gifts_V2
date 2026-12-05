@@ -155,7 +155,7 @@ export const PurchaseGovernanceDialog = forwardRef<HTMLDivElement, PurchaseGover
                         <span
                           className={cn(
                             "shrink-0 tabular-nums font-medium",
-                            f.points > 0 ? "text-destructive" : "text-emerald-600"
+                            f.points > 0 ? "text-destructive" : "text-success"
                           )}
                         >
                           {f.points > 0 ? "+" : ""}

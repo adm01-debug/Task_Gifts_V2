@@ -48,20 +48,20 @@ import { ptBR } from "date-fns/locale";
 import type { Notification } from "@/services/notificationsService";
 
 const notificationIcons: Record<string, React.ReactNode> = {
-   achievement: <Trophy className="w-4 h-4 text-amber-500 drop-shadow-glow-sm" />,
-   level_up: <TrendingUp className="w-4 h-4 text-emerald-500 drop-shadow-glow-sm" />,
+   achievement: <Trophy className="w-4 h-4 text-warning-strong drop-shadow-glow-sm" />,
+   level_up: <TrendingUp className="w-4 h-4 text-success drop-shadow-glow-sm" />,
    xp: <Zap className="w-4 h-4 text-primary animate-pulse" />,
    quest: <Target className="w-4 h-4 text-sky-500" />,
    leaderboard: <TrendingUp className="w-4 h-4 text-indigo-500" />,
    competency_gap: <AlertTriangle className="w-4 h-4 text-rose-500" />,
-   development_tip: <Lightbulb className="w-4 h-4 text-amber-400" />,
-   competency_celebration: <Sparkles className="w-4 h-4 text-emerald-400 animate-spin-slow" />,
-   churn_risk: <Brain className="w-4 h-4 text-orange-500" />,
+   development_tip: <Lightbulb className="w-4 h-4 text-warning-strong" />,
+   competency_celebration: <Sparkles className="w-4 h-4 text-success animate-spin-slow" />,
+   churn_risk: <Brain className="w-4 h-4 text-warning" />,
    campaign_enrolled: <Megaphone className="w-4 h-4 text-primary" />,
    campaign_progress: <TrendingUp className="w-4 h-4 text-sky-500" />,
-   campaign_milestone: <Sparkles className="w-4 h-4 text-amber-400 animate-pulse" />,
-   campaign_completed: <PartyPopper className="w-4 h-4 text-emerald-500" />,
-   campaign_closed: <Flag className="w-4 h-4 text-amber-500" />,
+   campaign_milestone: <Sparkles className="w-4 h-4 text-warning-strong animate-pulse" />,
+   campaign_completed: <PartyPopper className="w-4 h-4 text-success" />,
+   campaign_closed: <Flag className="w-4 h-4 text-warning-strong" />,
    info: <Bell className="w-4 h-4 text-muted-foreground" />,
 };
 

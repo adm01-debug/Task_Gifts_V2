@@ -192,7 +192,7 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
             >
               <DialogHeader className="p-6 pb-4 border-b">
                 <DialogTitle className="flex items-center gap-2">
-                  <Trophy className="w-5 h-5 text-amber-500" />
+                  <Trophy className="w-5 h-5 text-warning-strong" />
                   Primeiros passos
                 </DialogTitle>
                 <div className="mt-3">
@@ -219,7 +219,7 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
                       transition={{ delay: index * 0.05 }}
                       className={`p-4 rounded-lg border transition-all ${
                         isCompleted
-                          ? "bg-green-50 dark:bg-green-950/20 border-green-200 dark:border-green-800"
+                          ? "bg-success/10 border-success/40"
                           : "bg-card hover:bg-muted/50"
                       }`}
                     >
@@ -227,7 +227,7 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
                         <div
                           className={`w-10 h-10 rounded-full flex items-center justify-center text-xl ${
                             isCompleted
-                              ? "bg-green-500 text-white"
+                              ? "bg-success/10 text-white"
                               : "bg-muted"
                           }`}
                         >
@@ -267,13 +267,13 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
                               size="sm"
                               onClick={() => handleClaimReward(step.id)}
                               disabled={claimingStepIds.has(step.id)}
-                              className="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600"
+                              className="bg-gradient-to-r from-warning/10 to-warning/10 hover:from-warning/10 hover:to-warning/10"
                             >
                               <Gift className="w-4 h-4 mr-1" />
                               {claimingStepIds.has(step.id) ? "..." : "Resgatar"}
                             </Button>
                           ) : isClaimed ? (
-                            <Badge className="bg-green-500">
+                            <Badge className="bg-success/10">
                               <Check className="w-3 h-3 mr-1" />
                               Resgatado
                             </Badge>
@@ -302,7 +302,7 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
                   className="p-4 border-t bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/30"
                 >
                   <div className="text-center">
-                    <Trophy className="w-8 h-8 mx-auto text-amber-500 mb-2" />
+                    <Trophy className="w-8 h-8 mx-auto text-warning-strong mb-2" />
                     <h3 className="font-bold text-lg">Parabéns!</h3>
                     <p className="text-sm text-muted-foreground">
                       Você completou o onboarding. Boa jornada!

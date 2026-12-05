@@ -23,7 +23,7 @@ const colorClasses: Record<string, string> = {
   success: "bg-success/20 text-success border-success/30",
   primary: "bg-primary/20 text-primary border-primary/30",
   secondary: "bg-secondary/20 text-secondary border-secondary/30",
-  warning: "bg-warning/20 text-warning border-warning/30",
+  warning: "bg-warning/20 text-warning-strong border-warning/30",
   accent: "bg-accent/20 text-accent border-accent/30",
   muted: "bg-slate-500/20 text-slate-400 border-slate-500/30",
 };
@@ -47,11 +47,11 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
             <Activity className="w-5 h-5 text-primary animate-pulse" />
             {title}
           </h3>
-          <p className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground/60">Log de operações em tempo real</p>
+          <p className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground">Log de operações em tempo real</p>
         </div>
         <div className="flex items-center gap-2">
           <Badge variant="outline" className="text-caption font-black uppercase tracking-widest bg-white/5 border-white/10 px-3 py-1">Histórico de elite</Badge>
-          <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
+          <div className="w-2 h-2 rounded-full bg-success/10 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
         </div>
       </div>
       <div className="p-8 relative z-10">
@@ -90,10 +90,10 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
       <ContentWrapper title="Atividade recente">
         <div className="text-center py-12 relative">
           <div className="w-20 h-20 rounded-full bg-muted/10 flex items-center justify-center mx-auto mb-6 border border-white/5">
-            <Shield className="w-10 h-10 text-muted-foreground/20" />
+            <Shield className="w-10 h-10 text-muted-foreground" />
           </div>
-          <h4 className="font-black italic uppercase text-muted-foreground/40 text-lg mb-2">Sem registros detectados</h4>
-          <p className="text-xs text-muted-foreground/60 font-medium uppercase tracking-widest max-w-xs mx-auto leading-relaxed">
+          <h4 className="font-black italic uppercase text-muted-foreground text-lg mb-2">Sem registros detectados</h4>
+          <p className="text-xs text-muted-foreground font-medium uppercase tracking-widest max-w-xs mx-auto leading-relaxed">
             Inicie operações táticas para popular seu log de atividade de elite.
           </p>
         </div>
@@ -142,7 +142,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
                   {xpAmount > 0 && (
                     <motion.div
                       whileHover={{ scale: 1.1 }}
-                      className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 font-black italic text-caption tracking-tighter"
+                      className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-success/10 text-success border border-success/40 font-black italic text-caption tracking-tighter"
                     >
                       <Zap className="w-3 h-3 fill-current" />
                       +{xpAmount} XP
@@ -150,7 +150,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
                   )}
                 </div>
                 
-                <div className="flex items-center gap-2 text-muted-foreground/60">
+                <div className="flex items-center gap-2 text-muted-foreground">
                   <Clock className="w-3 h-3" />
                   <p className="text-caption font-black uppercase tracking-widest">
                     {formatDistanceToNow(new Date(log.created_at), { addSuffix: true, locale: ptBR })}

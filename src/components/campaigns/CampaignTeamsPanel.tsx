@@ -40,9 +40,9 @@ export interface CampaignTeamsPanelProps {
 }
 
 const PODIUM = [
-  "bg-gradient-to-br from-yellow-300 to-amber-500 text-yellow-950 ring-2 ring-yellow-300/50",
+  "bg-gradient-to-br from-yellow-300 to-warning/10 text-warning-strong ring-2 ring-yellow-300/50",
   "bg-gradient-to-br from-slate-200 to-slate-400 text-slate-900 ring-2 ring-slate-300/50",
-  "bg-gradient-to-br from-orange-300 to-amber-700 text-orange-950 ring-2 ring-orange-400/40",
+  "bg-gradient-to-br from-orange-300 to-amber-700 text-orange-950 ring-2 ring-warning/40",
 ];
 
 /** Ranking coletivo por equipe, com gestão de membros e rateio `team_split`. */
@@ -314,7 +314,7 @@ export function CampaignTeamsPanel({
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="text-right">
-                      <div className={cn("text-xl font-black", hit ? "text-green-500" : "text-primary")}>
+                      <div className={cn("text-xl font-black", hit ? "text-success" : "text-primary")}>
                         {team.progress_percent}%
                       </div>
                     </div>

@@ -110,7 +110,7 @@ export const PageShell = memo(function PageShell({
                     <BackLink to={backPath || backFallback} compacto onBack={onBack} />
                   )}
                   <div className="flex flex-col">
-                    {!isMobile && !hideBreadcrumbs && <GlobalBreadcrumbs className="mb-3 opacity-70" />}
+                    {!isMobile && !hideBreadcrumbs && <GlobalBreadcrumbs className="mb-3" />}
                     {/* Celular: a trilha vira um link compacto para o nivel de cima,
                         acima do titulo. Alvo de toque do BackLink e >= 44px.
                         Fica desligado quando a tela ja tem Voltar (o MobileHeader
@@ -148,7 +148,7 @@ export const PageShell = memo(function PageShell({
                           "text-muted-foreground max-w-3xl font-medium",
                           isMobile
                             ? "mt-0 truncate text-sm leading-snug"
-                            : "mt-3 text-lg leading-relaxed opacity-90",
+                            : "mt-3 text-lg leading-relaxed",
                         )}
                       >
                         {subtitle}

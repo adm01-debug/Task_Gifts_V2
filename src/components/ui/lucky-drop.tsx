@@ -16,7 +16,7 @@ const rarityColors = {
   common: "from-slate-400 to-slate-500",
   rare: "from-blue-400 to-blue-600",
   epic: "from-purple-400 to-purple-600",
-  legendary: "from-amber-400 to-orange-500",
+  legendary: "from-warning/10 to-warning/10",
 };
 
 const rarityGlow = {

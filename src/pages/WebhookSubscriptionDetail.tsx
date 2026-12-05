@@ -289,7 +289,7 @@ export default function WebhookSubscriptionDetail() {
             {rotationCountdown && (
               <Badge
                 variant={rotationCountdown.expired ? "destructive" : "outline"}
-                className="flex items-center gap-1 border-amber-500/40 text-amber-600 dark:text-amber-400"
+                className="flex items-center gap-1 border-warning/40 text-warning dark:text-warning-strong"
               >
                 <KeyRound className="w-3 h-3" />
                 Rotação pendente · {rotationCountdown.label}
@@ -317,7 +317,7 @@ export default function WebhookSubscriptionDetail() {
           </CardHeader>
           <CardContent className="space-y-4">
             {rotationCountdown ? (
-              <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-3">
+              <div className="rounded-lg border border-warning/40 bg-warning/10 p-3">
                 <p className="text-sm font-medium">Janela de graça ativa</p>
                 <p className="text-xs text-muted-foreground mt-1">
                   Encerra em <span className="font-semibold text-foreground">{rotationCountdown.label}</span>

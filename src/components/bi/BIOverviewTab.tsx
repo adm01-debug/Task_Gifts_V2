@@ -93,7 +93,7 @@ export function BIOverviewTab({ trendsData, engagementData, deptData }: BIOvervi
         <Card className="card-base">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Zap className="h-5 w-5 text-yellow-500" />
+              <Zap className="h-5 w-5 text-warning-strong" />
               XP por departamento
             </CardTitle>
             <CardDescription>Distribuição de pontos de experiência</CardDescription>

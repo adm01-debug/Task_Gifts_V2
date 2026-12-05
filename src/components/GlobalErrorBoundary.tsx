@@ -76,7 +76,7 @@ function ErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
       <div className="mt-2">
         <button
           onClick={() => setShowDetails(!showDetails)}
-          className="text-xs text-muted-foreground/60 flex items-center justify-center mx-auto hover:text-muted-foreground transition-colors"
+          className="text-xs text-muted-foreground flex items-center justify-center mx-auto hover:text-muted-foreground transition-colors"
         >
           {showDetails ? <ChevronUp className="w-3 h-3 mr-1" /> : <ChevronDown className="w-3 h-3 mr-1" />}
           {showDetails ? "Ocultar detalhes" : "Detalhes técnicos (dev)"}

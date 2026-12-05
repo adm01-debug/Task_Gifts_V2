@@ -126,7 +126,7 @@ export const DevicesPanel = () => {
                           </Badge>
                         )}
                         {device.is_trusted && (
-                          <Badge variant="outline" className="text-xs text-green-600">
+                          <Badge variant="outline" className="text-xs text-success">
                             <ShieldCheck className="h-3 w-3 mr-1" />
                             Confiável
                           </Badge>

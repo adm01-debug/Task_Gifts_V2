@@ -98,7 +98,7 @@ function StarsAnswer({ value, onChange }: { value: unknown; onChange: (v: unknow
           <Star
             className={cn(
               "mx-auto h-9 w-9 transition-colors",
-              n <= active ? "fill-primary text-primary" : "text-muted-foreground/40",
+              n <= active ? "fill-primary text-primary" : "text-muted-foreground",
             )}
           />
         </button>

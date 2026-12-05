@@ -6,9 +6,9 @@ import { Flame, Clock, Users, AlertTriangle } from "lucide-react";
 import { motion } from "framer-motion";
 
 const difficultyConfig: Record<string, { label: string; color: string }> = {
-  easy: { label: 'Fácil', color: 'bg-emerald-500/20 text-emerald-500' },
-  medium: { label: 'Médio', color: 'bg-amber-500/20 text-amber-500' },
-  hard: { label: 'Difícil', color: 'bg-red-500/20 text-red-500' },
+  easy: { label: 'Fácil', color: 'bg-success/10 text-success' },
+  medium: { label: 'Médio', color: 'bg-warning/10 text-warning-strong' },
+  hard: { label: 'Difícil', color: 'bg-destructive/10 text-destructive' },
 };
 
 export default function HardestQuestionsRanking() {
@@ -38,7 +38,7 @@ export default function HardestQuestionsRanking() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Flame className="h-5 w-5 text-orange-500" />
+          <Flame className="h-5 w-5 text-warning" />
           Perguntas mais difíceis
         </CardTitle>
         <CardDescription>
@@ -59,14 +59,14 @@ export default function HardestQuestionsRanking() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: idx * 0.05 }}
                   className={`flex items-start gap-3 p-3 rounded-lg border bg-card ${
-                    isVeryHard ? 'border-orange-500/30 bg-orange-500/5' : ''
+                    isVeryHard ? 'border-warning/40 bg-warning/10' : ''
                   }`}
                 >
                   {/* Rank */}
                   <div className={`
                     flex items-center justify-center w-8 h-8 rounded-full font-bold text-sm shrink-0
-                    ${idx === 0 ? 'bg-orange-500 text-white' : ''}
-                    ${idx === 1 ? 'bg-orange-400 text-white' : ''}
+                    ${idx === 0 ? 'bg-warning/10 text-white' : ''}
+                    ${idx === 1 ? 'bg-warning/10 text-white' : ''}
                     ${idx === 2 ? 'bg-orange-300 text-orange-900' : ''}
                     ${idx > 2 ? 'bg-muted text-muted-foreground' : ''}
                   `}>
@@ -92,9 +92,9 @@ export default function HardestQuestionsRanking() {
                   <div className="flex flex-col items-end gap-1 shrink-0">
                     <div className={`
                       text-lg font-bold
-                      ${q.accuracy_rate < 30 ? 'text-red-500' : ''}
-                      ${q.accuracy_rate >= 30 && q.accuracy_rate < 50 ? 'text-orange-500' : ''}
-                      ${q.accuracy_rate >= 50 ? 'text-yellow-500' : ''}
+                      ${q.accuracy_rate < 30 ? 'text-destructive' : ''}
+                      ${q.accuracy_rate >= 30 && q.accuracy_rate < 50 ? 'text-warning' : ''}
+                      ${q.accuracy_rate >= 50 ? 'text-warning-strong' : ''}
                     `}>
                       {q.accuracy_rate}%
                     </div>
@@ -112,7 +112,7 @@ export default function HardestQuestionsRanking() {
 
                   {/* Warning indicator for very hard */}
                   {isVeryHard && (
-                    <AlertTriangle className="h-4 w-4 text-orange-500 shrink-0" />
+                    <AlertTriangle className="h-4 w-4 text-warning shrink-0" />
                   )}
                 </motion.div>
               );

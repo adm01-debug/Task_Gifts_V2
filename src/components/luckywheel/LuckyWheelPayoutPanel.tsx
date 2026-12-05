@@ -27,8 +27,8 @@ const PERIODS = [
 ] as const;
 
 const STATUS_META: Record<ReconciliationStatus, { label: string; className: string }> = {
-  ok: { label: "Dentro do esperado", className: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" },
-  watch: { label: "Em observação", className: "bg-amber-500/15 text-amber-600 dark:text-amber-400" },
+  ok: { label: "Dentro do esperado", className: "bg-success/10 text-success dark:text-success" },
+  watch: { label: "Em observação", className: "bg-warning/10 text-warning dark:text-warning-strong" },
   anomaly: { label: "Anomalia", className: "bg-destructive/15 text-destructive" },
   insufficient: { label: "Amostra pequena", className: "bg-muted text-muted-foreground" },
   unconfigured: { label: "Fora da calibração", className: "bg-destructive/15 text-destructive" },
@@ -155,7 +155,7 @@ export function LuckyWheelPayoutPanel() {
         </div>
         <div className="flex items-center gap-2">
           {severity === "ok" ? (
-            <Badge variant="secondary" className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+            <Badge variant="secondary" className="bg-success/10 text-success dark:text-success">
               <ShieldCheck className="mr-1 h-3.5 w-3.5" aria-hidden />
               Saudável
             </Badge>

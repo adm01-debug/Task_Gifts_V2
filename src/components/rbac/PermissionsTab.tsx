@@ -43,7 +43,7 @@ export function PermissionsTab({ searchTerm }: { searchTerm: string }) {
                     <TableCell className="font-medium">{perm.name}</TableCell>
                     <TableCell><code className="text-xs bg-muted px-2 py-1 rounded">{perm.key}</code></TableCell>
                     <TableCell><Badge variant="outline">{perm.category || "-"}</Badge></TableCell>
-                    <TableCell>{perm.is_system ? <Check className="h-4 w-4 text-green-500" /> : <X className="h-4 w-4 text-muted-foreground" />}</TableCell>
+                    <TableCell>{perm.is_system ? <Check className="h-4 w-4 text-success" /> : <X className="h-4 w-4 text-muted-foreground" />}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>

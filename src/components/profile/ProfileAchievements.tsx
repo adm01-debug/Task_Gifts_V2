@@ -26,7 +26,7 @@ const rarityConfig: Record<string, { colors: string; glow: string; label: string
     icon: Shield
   },
   legendary: { 
-    colors: "from-amber-400/20 via-yellow-500/10 to-orange-500/20 border-amber-500/40", 
+    colors: "from-warning/10 via-warning/10 to-warning/10 border-warning/40", 
     glow: "shadow-[0_0_25px_rgba(245,158,11,0.4)] animate-pulse", 
     label: "Lendário",
     icon: Award
@@ -50,7 +50,7 @@ export function ProfileAchievements() {
         <div className="flex items-center justify-between">
           <div className="flex flex-col">
             <h3 className="text-xl font-black italic flex items-center gap-2 uppercase tracking-tight">
-              <Trophy className="w-6 h-6 text-amber-500 drop-shadow-glow-sm" />
+              <Trophy className="w-6 h-6 text-warning-strong drop-shadow-glow-sm" />
               Arsenal de conquistas
             </h3>
             <p className="text-xs text-muted-foreground font-medium uppercase tracking-widest opacity-70">Sua coleção de feitos táticos de elite.</p>
@@ -60,7 +60,7 @@ export function ProfileAchievements() {
               <span className="text-3xl font-black italic text-primary">{userAchievements.length}</span>
               <span className="text-sm font-bold text-muted-foreground">/ {allAchievements.length}</span>
             </div>
-            <span className="text-caption font-black uppercase tracking-widest text-muted-foreground/60">Operações concluídas</span>
+            <span className="text-caption font-black uppercase tracking-widest text-muted-foreground">Operações concluídas</span>
           </div>
         </div>
   
@@ -83,7 +83,7 @@ export function ProfileAchievements() {
               <div className="w-20 h-20 rounded-full bg-muted/20 flex items-center justify-center mx-auto mb-6 opacity-20">
                 <Shield className="w-10 h-10 text-muted-foreground" />
               </div>
-              <p className="font-black italic uppercase tracking-tighter text-muted-foreground/50">Nenhuma inteligência de conquista disponível</p>
+              <p className="font-black italic uppercase tracking-tighter text-muted-foreground">Nenhuma inteligência de conquista disponível</p>
             </div>
           ) : (
             <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-6">
@@ -116,7 +116,7 @@ export function ProfileAchievements() {
                         {isUnlocked && (rarity === 'epic' || rarity === 'legendary') && (
                           <div className={cn(
                             "absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full text-caption font-black uppercase tracking-tighter z-10 whitespace-nowrap",
-                            rarity === 'legendary' ? "bg-amber-500 text-amber-950" : "bg-purple-500 text-purple-950"
+                            rarity === 'legendary' ? "bg-warning/10 text-warning-strong" : "bg-purple-500 text-purple-950"
                           )}>
                             {config.label}
                           </div>
@@ -133,7 +133,7 @@ export function ProfileAchievements() {
                           <motion.div 
                             initial={{ scale: 0 }}
                             animate={{ scale: 1 }}
-                            className="absolute -bottom-1 -right-1 w-6 h-6 bg-emerald-500 rounded-lg flex items-center justify-center text-caption text-white shadow-lg border border-white/20 z-20"
+                            className="absolute -bottom-1 -right-1 w-6 h-6 bg-success/10 rounded-lg flex items-center justify-center text-caption text-white shadow-lg border border-white/20 z-20"
                           >
                             <Sparkles className="w-3 h-3" />
                           </motion.div>
@@ -151,7 +151,7 @@ export function ProfileAchievements() {
                           <span className="text-sm font-black italic uppercase text-primary">{achievement.name}</span>
                           <span className={cn(
                             "text-caption px-1.5 py-0.5 rounded font-black uppercase",
-                            rarity === 'legendary' ? "bg-amber-500/20 text-amber-500" : 
+                            rarity === 'legendary' ? "bg-warning/10 text-warning-strong" : 
                             rarity === 'epic' ? "bg-purple-500/20 text-purple-500" : "bg-muted text-muted-foreground"
                           )}>
                             {config.label}
@@ -167,7 +167,7 @@ export function ProfileAchievements() {
                           </div>
                         )}
                         {!isUnlocked && (
-                          <div className="pt-2 flex items-center gap-1.5 text-caption font-black uppercase text-amber-500/60">
+                          <div className="pt-2 flex items-center gap-1.5 text-caption font-black uppercase text-warning-strong/60">
                             <Shield className="w-3 h-3" />
                             Bloqueado: nível de Acesso Requerido
                           </div>

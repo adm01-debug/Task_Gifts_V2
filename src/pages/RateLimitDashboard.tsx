@@ -87,9 +87,9 @@ export default function RateLimitDashboard() {
 
   const getSeverityColor = (severity: string) => {
     switch (severity) {
-      case "critical": return "bg-red-500";
-      case "high": return "bg-orange-500";
-      case "medium": return "bg-yellow-500";
+      case "critical": return "bg-destructive/10";
+      case "high": return "bg-warning/10";
+      case "medium": return "bg-warning/10";
       case "low": return "bg-blue-500";
       default: return "bg-gray-500";
     }
@@ -137,8 +137,8 @@ export default function RateLimitDashboard() {
                       {statsLoading ? <Skeleton className="h-8 w-16" /> : stats?.rate_limit_violations || 0}
                     </p>
                   </div>
-                  <div className="p-3 bg-orange-500/10 rounded-full">
-                    <Activity className="w-6 h-6 text-orange-500" />
+                  <div className="p-3 bg-warning/10 rounded-full">
+                    <Activity className="w-6 h-6 text-warning" />
                   </div>
                 </div>
                 <p className="text-xs text-muted-foreground mt-2">Últimas 24h</p>
@@ -154,8 +154,8 @@ export default function RateLimitDashboard() {
                       {statsLoading ? <Skeleton className="h-8 w-16" /> : stats?.blocked_ips || 0}
                     </p>
                   </div>
-                  <div className="p-3 bg-red-500/10 rounded-full">
-                    <Ban className="w-6 h-6 text-red-500" />
+                  <div className="p-3 bg-destructive/10 rounded-full">
+                    <Ban className="w-6 h-6 text-destructive" />
                   </div>
                 </div>
                 <p className="text-xs text-muted-foreground mt-2">Ativos agora</p>
@@ -171,8 +171,8 @@ export default function RateLimitDashboard() {
                       {statsLoading ? <Skeleton className="h-8 w-16" /> : stats?.failed_logins || 0}
                     </p>
                   </div>
-                  <div className="p-3 bg-yellow-500/10 rounded-full">
-                    <ShieldAlert className="w-6 h-6 text-yellow-500" />
+                  <div className="p-3 bg-warning/10 rounded-full">
+                    <ShieldAlert className="w-6 h-6 text-warning-strong" />
                   </div>
                 </div>
                 <p className="text-xs text-muted-foreground mt-2">Últimas 24h</p>
@@ -188,8 +188,8 @@ export default function RateLimitDashboard() {
                       {statsLoading ? <Skeleton className="h-8 w-16" /> : stats?.active_sessions || 0}
                     </p>
                   </div>
-                  <div className="p-3 bg-green-500/10 rounded-full">
-                    <Users className="w-6 h-6 text-green-500" />
+                  <div className="p-3 bg-success/10 rounded-full">
+                    <Users className="w-6 h-6 text-success" />
                   </div>
                 </div>
                 <p className="text-xs text-muted-foreground mt-2">Usuários online</p>
@@ -219,7 +219,7 @@ export default function RateLimitDashboard() {
             <Card>
               <CardHeader>
                 <CardTitle className="text-lg flex items-center gap-2">
-                  <Ban className="w-5 h-5 text-red-500" />
+                  <Ban className="w-5 h-5 text-destructive" />
                   Top iPs bloqueados
                 </CardTitle>
               </CardHeader>

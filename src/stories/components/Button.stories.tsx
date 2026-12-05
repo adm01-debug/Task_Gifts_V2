@@ -101,11 +101,11 @@ export const GamificationCTAs: Story = {
         <Zap className="mr-2 h-4 w-4" />
         Resgatar Recompensa (+50 XP)
       </Button>
-      <Button className="bg-gradient-to-r from-success to-emerald-400 hover:opacity-90">
+      <Button className="bg-gradient-to-r from-success to-success/10 hover:opacity-90">
         <Check className="mr-2 h-4 w-4" />
         Completar Quest
       </Button>
-      <Button className="bg-gradient-to-r from-coins to-amber-400 hover:opacity-90 text-background">
+      <Button className="bg-gradient-to-r from-coins to-warning/10 hover:opacity-90 text-background">
         <Coins className="mr-2 h-4 w-4" />
         Comprar Item (100 Coins)
       </Button>

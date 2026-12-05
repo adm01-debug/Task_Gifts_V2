@@ -82,7 +82,7 @@ export const ZONE_LABEL: Record<ScoreZone, string> = {
 /** Classes de token semântico por zona — nunca cores hard-coded. */
 export const ZONE_CLASS: Record<ScoreZone, string> = {
   critical: "bg-destructive/15 text-destructive border-destructive/30",
-  attention: "bg-warning/15 text-warning border-warning/30",
+  attention: "bg-warning/15 text-warning-strong border-warning/30",
   neutral: "bg-muted text-muted-foreground border-border",
   good: "bg-primary/15 text-primary border-primary/30",
   excellent: "bg-success/15 text-success border-success/30",

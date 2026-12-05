@@ -89,8 +89,8 @@ export const PromotionsManager = forwardRef<HTMLDivElement>(function PromotionsM
 
     if (!promo.is_active) return { label: "Inativa", color: "bg-muted text-muted-foreground" };
     if (now < start) return { label: "Agendada", color: "bg-blue-500 text-white" };
-    if (now > end) return { label: "Expirada", color: "bg-red-500 text-white" };
-    return { label: "Ativa", color: "bg-green-500 text-white" };
+    if (now > end) return { label: "Expirada", color: "bg-destructive/10 text-white" };
+    return { label: "Ativa", color: "bg-success/10 text-white" };
   }, []);
 
   if (isLoading) {
@@ -133,7 +133,7 @@ export const PromotionsManager = forwardRef<HTMLDivElement>(function PromotionsM
                     <CardContent className="py-3">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center text-white">
+                          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-warning/10 to-destructive/10 flex items-center justify-center text-white">
                             <Zap className="w-5 h-5" />
                           </div>
                           <div>

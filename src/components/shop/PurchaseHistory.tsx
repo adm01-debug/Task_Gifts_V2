@@ -16,12 +16,12 @@ import { ErrorState } from "@/components/ui/error-state";
  import { SkeletonPurchaseHistory } from "@/components/ui/skeleton";
 
 const statusConfig = {
-   pending: { label: "PENDENTE", color: "bg-amber-500/20 text-amber-500 border-amber-500/20", icon: Clock },
-   awaiting_second_approval: { label: "Aguardando 2ª aprovação", color: "bg-amber-500/20 text-amber-500 border-amber-500/20", icon: Clock },
+   pending: { label: "PENDENTE", color: "bg-warning/10 text-warning-strong border-warning/40", icon: Clock },
+   awaiting_second_approval: { label: "Aguardando 2ª aprovação", color: "bg-warning/10 text-warning-strong border-warning/40", icon: Clock },
    approved: { label: "APROVADO", color: "bg-blue-500/20 text-blue-500 border-blue-500/20", icon: CheckCircle2 },
-   rejected: { label: "REJEITADO", color: "bg-red-500/20 text-red-500 border-red-500/20", icon: AlertCircle },
-   delivered: { label: "ENTREGUE", color: "bg-emerald-500/20 text-emerald-500 border-emerald-500/20", icon: Package },
-   cancelled: { label: "CANCELADO", color: "bg-red-500/20 text-red-500 border-red-500/20", icon: AlertCircle },
+   rejected: { label: "REJEITADO", color: "bg-destructive/10 text-destructive border-destructive/40", icon: AlertCircle },
+   delivered: { label: "ENTREGUE", color: "bg-success/10 text-success border-success/40", icon: Package },
+   cancelled: { label: "CANCELADO", color: "bg-destructive/10 text-destructive border-destructive/40", icon: AlertCircle },
 } as const;
 
 type PurchaseStatusKey = keyof typeof statusConfig;
@@ -69,7 +69,7 @@ export function PurchaseHistory() {
        <Card className="bg-[#0d0e14] border-white/5 shadow-2xl">
          <CardContent className="py-20 text-center space-y-4">
            <div className="w-20 h-20 rounded-3xl bg-white/5 flex items-center justify-center mx-auto ring-1 ring-white/10">
-             <ShoppingBag className="w-10 h-10 text-muted-foreground/40" />
+             <ShoppingBag className="w-10 h-10 text-muted-foreground" />
            </div>
            <EmptyState
              icon={ShoppingBag}
@@ -144,8 +144,8 @@ export function PurchaseHistory() {
                        <div className="flex items-center justify-between md:justify-end gap-6 border-t md:border-t-0 border-white/5 pt-4 md:pt-0">
                          <div className="space-y-1 text-right">
                            <p className="text-caption font-black text-zinc-500 uppercase tracking-widest">INVESTIMENTO</p>
-                           <div className="flex items-center gap-2 text-amber-500">
-                             <Coins className="w-4 h-4 fill-amber-500/20" />
+                           <div className="flex items-center gap-2 text-warning-strong">
+                             <Coins className="w-4 h-4 fill-warning/20" />
                              <span className="text-xl font-black italic tracking-tighter">{formatNumber(purchase.total_coins)}</span>
                            </div>
                          </div>

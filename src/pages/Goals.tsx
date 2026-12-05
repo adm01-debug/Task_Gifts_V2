@@ -93,8 +93,8 @@ export default function Goals() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               { label: "Diretrizes ativas", value: goals.length, icon: Target, color: "text-primary", bg: "bg-primary/10" },
-              { label: "Protocolos concluídos", value: goals.filter((g) => g.status === "completed").length, icon: CheckCircle2, color: "text-emerald-500", bg: "bg-emerald-500/10" },
-              { label: "Em execução", value: goals.filter((g) => g.status === "active").length, icon: Clock, color: "text-amber-500", bg: "bg-amber-500/10" },
+              { label: "Protocolos concluídos", value: goals.filter((g) => g.status === "completed").length, icon: CheckCircle2, color: "text-success", bg: "bg-success/10" },
+              { label: "Em execução", value: goals.filter((g) => g.status === "active").length, icon: Clock, color: "text-warning-strong", bg: "bg-warning/10" },
               { label: "XP potencial", value: goals.reduce((acc, g) => acc + g.xp_reward, 0), icon: Zap, color: "text-blue-500", bg: "bg-blue-500/10" },
             ].map((stat, i) => (
               <motion.div 

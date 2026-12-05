@@ -47,11 +47,11 @@ const rarityConfig: Record<string, {
   },
   legendary: {
     label: "Lenda",
-    color: "text-amber-400",
-    bgColor: "bg-amber-500/10",
-    borderColor: "border-amber-500/30",
+    color: "text-warning-strong",
+    bgColor: "bg-warning/10",
+    borderColor: "border-warning/40",
     glow: "shadow-amber-500/50 shadow-[0_0_40px_rgba(245,158,11,0.5)]",
-    gradient: "from-amber-500/20 to-transparent",
+    gradient: "from-warning/10 to-transparent",
   },
 };
 

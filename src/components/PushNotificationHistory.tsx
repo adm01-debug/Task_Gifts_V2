@@ -25,11 +25,11 @@ function deviceLabelFromUA(ua: string | null | undefined): string {
 function statusMeta(s: PushLogStatus) {
   switch (s) {
     case "sent":
-      return { label: "Enviado", cls: "bg-emerald-500/15 text-emerald-500 border-emerald-500/30", Icon: CheckCircle2 };
+      return { label: "Enviado", cls: "bg-success/10 text-success border-success/40", Icon: CheckCircle2 };
     case "failed":
       return { label: "Falha", cls: "bg-destructive/15 text-destructive border-destructive/30", Icon: XCircle };
     case "invalidated":
-      return { label: "Inscrição inválida", cls: "bg-amber-500/15 text-amber-500 border-amber-500/30", Icon: AlertTriangle };
+      return { label: "Inscrição inválida", cls: "bg-warning/10 text-warning-strong border-warning/40", Icon: AlertTriangle };
     case "skipped":
       return { label: "Ignorado", cls: "bg-muted text-muted-foreground border-border", Icon: AlertTriangle };
   }
@@ -68,9 +68,9 @@ export function PushNotificationHistory() {
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="flex flex-wrap gap-2 text-xs">
-          <Badge variant="outline" className="border-emerald-500/30 text-emerald-500">✓ {counts.sent} enviados</Badge>
+          <Badge variant="outline" className="border-success/40 text-success">✓ {counts.sent} enviados</Badge>
           <Badge variant="outline" className="border-destructive/30 text-destructive">✕ {counts.failed} falhas</Badge>
-          <Badge variant="outline" className="border-amber-500/30 text-amber-500">! {counts.invalidated} inválidos</Badge>
+          <Badge variant="outline" className="border-warning/40 text-warning-strong">! {counts.invalidated} inválidos</Badge>
         </div>
 
         <div className="flex flex-col gap-2 sm:flex-row">

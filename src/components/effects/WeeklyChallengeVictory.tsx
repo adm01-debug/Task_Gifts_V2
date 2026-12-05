@@ -115,14 +115,14 @@ export function WeeklyChallengeVictory({
             exit={{ scale: 0.5, opacity: 0 }}
             transition={{ type: "spring", damping: 15, stiffness: 200 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-md w-full mx-4 bg-gradient-to-br from-yellow-900/90 via-amber-900/90 to-orange-900/90 rounded-3xl border-2 border-yellow-500/50 p-8 overflow-hidden"
+            className="relative max-w-md w-full mx-4 bg-gradient-to-br from-yellow-900/90 via-amber-900/90 to-orange-900/90 rounded-3xl border-2 border-warning/40 p-8 overflow-hidden"
           >
             {/* Animated background sparkles */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
               {[...Array(20)].map((_, i) => (
                 <motion.div
                   key={i}
-                  className="absolute w-1 h-1 bg-yellow-400 rounded-full"
+                  className="absolute w-1 h-1 bg-warning/10 rounded-full"
                   initial={{
                     x: Math.random() * 400,
                     y: Math.random() * 500,
@@ -142,7 +142,7 @@ export function WeeklyChallengeVictory({
             </div>
 
             {/* Glow effect */}
-            <div className="absolute inset-0 bg-gradient-to-t from-yellow-500/20 to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-warning/10 to-transparent pointer-events-none" />
 
             <div className="relative z-10 text-center space-y-6">
               {/* Victory Text */}
@@ -154,11 +154,11 @@ export function WeeklyChallengeVictory({
                 <motion.div
                   animate={{ scale: [1, 1.1, 1] }}
                   transition={{ duration: 0.5, repeat: Infinity }}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-yellow-500/30 rounded-full border border-yellow-400/50"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-warning/10 rounded-full border border-warning/40"
                 >
-                  <Sparkles className="w-5 h-5 text-yellow-400" />
-                  <span className="text-yellow-300 font-bold text-lg">VITÓRIA!</span>
-                  <Sparkles className="w-5 h-5 text-yellow-400" />
+                  <Sparkles className="w-5 h-5 text-warning-strong" />
+                  <span className="text-warning-strong font-bold text-lg">VITÓRIA!</span>
+                  <Sparkles className="w-5 h-5 text-warning-strong" />
                 </motion.div>
               </motion.div>
 
@@ -178,9 +178,9 @@ export function WeeklyChallengeVictory({
                     ],
                   }}
                   transition={{ duration: 2, repeat: Infinity }}
-                  className="inline-flex items-center justify-center w-28 h-28 rounded-full bg-gradient-to-br from-yellow-400 via-amber-500 to-orange-500"
+                  className="inline-flex items-center justify-center w-28 h-28 rounded-full bg-gradient-to-br from-warning/10 via-warning/10 to-warning/10"
                 >
-                  <Trophy className="w-16 h-16 text-yellow-900" />
+                  <Trophy className="w-16 h-16 text-warning-strong" />
                 </motion.div>
                 
                 {/* Orbiting stars */}
@@ -198,7 +198,7 @@ export function WeeklyChallengeVictory({
                     style={{ transformOrigin: "0 0" }}
                   >
                     <Star
-                      className="w-4 h-4 text-yellow-400 fill-yellow-400"
+                      className="w-4 h-4 text-warning-strong fill-warning"
                       style={{
                         transform: `translate(${50 + i * 10}px, -50%)`,
                       }}
@@ -217,7 +217,7 @@ export function WeeklyChallengeVictory({
                   Você venceu o desafio!
                 </h2>
                 <p className="text-yellow-200/80">
-                  Parabéns! Você superou <span className="font-semibold text-yellow-300">{opponentName}</span>
+                  Parabéns! Você superou <span className="font-semibold text-warning-strong">{opponentName}</span>
                 </p>
               </motion.div>
 
@@ -225,23 +225,23 @@ export function WeeklyChallengeVictory({
               <motion.div
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={stage >= 3 ? { scale: 1, opacity: 1 } : {}}
-                className="bg-black/30 rounded-2xl p-4 border border-yellow-500/20"
+                className="bg-black/30 rounded-2xl p-4 border border-warning/40"
               >
                 <div className="flex items-center justify-between gap-4">
                   <div className="text-center">
                     <p className="text-xs text-yellow-200/60 mb-1">Você</p>
-                    <p className="text-2xl font-bold text-green-400">+{xpGained}</p>
+                    <p className="text-2xl font-bold text-success">+{xpGained}</p>
                     <p className="text-xs text-yellow-200/60">XP</p>
                   </div>
                   <div className="flex flex-col items-center">
-                    <TrendingUp className="w-6 h-6 text-green-400" />
-                    <span className="text-xs text-green-400 font-medium">
+                    <TrendingUp className="w-6 h-6 text-success" />
+                    <span className="text-xs text-success font-medium">
                       +{xpGained - opponentXpGained}
                     </span>
                   </div>
                   <div className="text-center">
                     <p className="text-xs text-yellow-200/60 mb-1">{opponentName}</p>
-                    <p className="text-2xl font-bold text-red-400">+{opponentXpGained}</p>
+                    <p className="text-2xl font-bold text-destructive">+{opponentXpGained}</p>
                     <p className="text-xs text-yellow-200/60">XP</p>
                   </div>
                 </div>
@@ -266,10 +266,10 @@ export function WeeklyChallengeVictory({
                   <motion.div
                     animate={{ scale: [1, 1.1, 1] }}
                     transition={{ duration: 0.8, repeat: Infinity, delay: 0.4 }}
-                    className="flex items-center gap-2 bg-yellow-500/20 px-4 py-2 rounded-xl border border-yellow-500/30"
+                    className="flex items-center gap-2 bg-warning/10 px-4 py-2 rounded-xl border border-warning/40"
                   >
-                    <Coins className="w-5 h-5 text-yellow-500" />
-                    <span className="font-bold text-yellow-500">+{coinReward}</span>
+                    <Coins className="w-5 h-5 text-warning-strong" />
+                    <span className="font-bold text-warning-strong">+{coinReward}</span>
                   </motion.div>
                 </div>
               </motion.div>
@@ -281,7 +281,7 @@ export function WeeklyChallengeVictory({
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={onClose}
-                className="px-8 py-3 bg-gradient-to-r from-yellow-500 to-amber-500 text-yellow-900 font-bold rounded-xl shadow-lg shadow-yellow-500/30 hover:shadow-yellow-500/50 transition-shadow"
+                className="px-8 py-3 bg-gradient-to-r from-warning/10 to-warning/10 text-warning-strong font-bold rounded-xl shadow-lg shadow-yellow-500/30 hover:shadow-yellow-500/50 transition-shadow"
               >
                 Continuar Conquistando! 🚀
               </motion.button>

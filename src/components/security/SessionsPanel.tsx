@@ -131,7 +131,7 @@ export function SessionsPanel() {
       <CardHeader>
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2">
-            <Users className="w-5 h-5 text-green-500" />
+            <Users className="w-5 h-5 text-success" />
             Sessões
             <Badge variant="secondary">{activeSessions.length} ativas</Badge>
           </CardTitle>
@@ -190,7 +190,7 @@ export function SessionsPanel() {
                     <TableRow key={session.id}>
                       <TableCell>
                         {session.is_active ? (
-                          <Badge className="bg-green-500">Ativa</Badge>
+                          <Badge className="bg-success/10">Ativa</Badge>
                         ) : (
                           <Badge variant="secondary">Encerrada</Badge>
                         )}

@@ -68,8 +68,8 @@ export const PasswordStrengthIndicator = forwardRef<HTMLDivElement, PasswordStre
 
   const getStrengthIcon = () => {
     if (score <= 2) return <ShieldAlert className="h-4 w-4 text-destructive" />;
-    if (score <= 4) return <Shield className="h-4 w-4 text-yellow-500" />;
-    return <ShieldCheck className="h-4 w-4 text-green-500" />;
+    if (score <= 4) return <Shield className="h-4 w-4 text-warning-strong" />;
+    return <ShieldCheck className="h-4 w-4 text-success" />;
   };
 
   const requirements = [
@@ -124,8 +124,8 @@ export const PasswordStrengthIndicator = forwardRef<HTMLDivElement, PasswordStre
           className={cn(
             "transition-all duration-300",
             score <= 2 ? "bg-destructive/20 text-destructive border-destructive/30" : 
-            score <= 4 ? "bg-yellow-500/20 text-yellow-600 border-yellow-500/30" : 
-            "bg-green-500/20 text-green-600 border-green-500/30"
+            score <= 4 ? "bg-warning/10 text-warning border-warning/40" : 
+            "bg-success/10 text-success border-success/40"
           )}
         >
           {label}
@@ -158,7 +158,7 @@ export const PasswordStrengthIndicator = forwardRef<HTMLDivElement, PasswordStre
             transition={{ delay: index * 0.05 }}
             className={cn(
               "flex items-center gap-2 text-xs transition-colors duration-200",
-              req.met ? "text-green-600" : "text-muted-foreground"
+              req.met ? "text-success" : "text-muted-foreground"
             )}
           >
             <AnimatePresence mode="wait">
@@ -168,9 +168,9 @@ export const PasswordStrengthIndicator = forwardRef<HTMLDivElement, PasswordStre
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   exit={{ scale: 0 }}
-                  className="flex items-center justify-center w-4 h-4 rounded-full bg-green-500/20"
+                  className="flex items-center justify-center w-4 h-4 rounded-full bg-success/10"
                 >
-                  <Check className="h-3 w-3 text-green-600" />
+                  <Check className="h-3 w-3 text-success" />
                 </motion.div>
               ) : (
                 <motion.div
@@ -225,7 +225,7 @@ export const PasswordStrengthIndicator = forwardRef<HTMLDivElement, PasswordStre
                   "flex items-start gap-2 mt-2 p-2 rounded-md text-xs",
                   leakStatus.isLeaked 
                     ? "bg-destructive/10 border border-destructive/30" 
-                    : "bg-green-500/10 border border-green-500/30"
+                    : "bg-success/10 border border-success/40"
                 )}
               >
                 {leakStatus.isLeaked ? (
@@ -243,12 +243,12 @@ export const PasswordStrengthIndicator = forwardRef<HTMLDivElement, PasswordStre
                   </>
                 ) : (
                   <>
-                    <ShieldCheck className="h-4 w-4 text-green-600 shrink-0 mt-0.5" />
+                    <ShieldCheck className="h-4 w-4 text-success shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-medium text-green-600">
+                      <p className="font-medium text-success">
                         Senha não encontrada em vazamentos
                       </p>
-                      <p className="text-green-600/80 mt-0.5">
+                      <p className="text-success/80 mt-0.5">
                         Esta senha não foi exposta em vazamentos conhecidos.
                       </p>
                     </div>

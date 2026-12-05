@@ -24,14 +24,14 @@ export interface MicroQuest {
 const categoryColors = {
   learning: "from-blue-500 to-cyan-500",
   social: "from-pink-500 to-rose-500",
-  wellness: "from-green-500 to-emerald-500",
+  wellness: "from-success/10 to-success/10",
   productivity: "from-purple-500 to-violet-500",
 };
 
 const categoryBg = {
   learning: "bg-blue-500/10",
   social: "bg-pink-500/10",
-  wellness: "bg-green-500/10",
+  wellness: "bg-success/10",
   productivity: "bg-purple-500/10",
 };
 
@@ -82,7 +82,7 @@ export function MicroQuestCard({ quest, onComplete, onStart }: MicroQuestCardPro
       className={`
         relative overflow-hidden rounded-2xl border transition-all duration-500 group
         ${status === "completed" 
-          ? "bg-emerald-500/10 border-emerald-500/30 shadow-glow-sm" 
+          ? "bg-success/10 border-success/40 shadow-glow-sm" 
           : "bg-black/40 border-white/5 backdrop-blur-xl hover:border-primary/40 hover:bg-black/60 shadow-lg"}
       `}
     >
@@ -120,8 +120,8 @@ export function MicroQuestCard({ quest, onComplete, onStart }: MicroQuestCardPro
               </h4>
               {status === "completed" && (
                 <div className="flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-success/10 animate-pulse" />
+                  <CheckCircle2 className="w-4 h-4 text-success flex-shrink-0" />
                 </div>
               )}
             </div>
@@ -140,9 +140,9 @@ export function MicroQuestCard({ quest, onComplete, onStart }: MicroQuestCardPro
                 <Zap className="w-3 h-3 text-primary animate-pulse" />
                 <span className="text-caption font-black text-primary uppercase tracking-widest">+{quest.xpReward} XP</span>
               </div>
-              <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20">
-                <Star className="w-3 h-3 text-amber-500 fill-amber-500" />
-                <span className="text-caption font-black text-amber-500 uppercase tracking-widest">+{quest.coinReward}</span>
+              <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-warning/10 border border-warning/40">
+                <Star className="w-3 h-3 text-warning-strong fill-warning" />
+                <span className="text-caption font-black text-warning-strong uppercase tracking-widest">+{quest.coinReward}</span>
               </div>
             </div>
           </div>
@@ -211,9 +211,9 @@ export function MicroQuestCard({ quest, onComplete, onStart }: MicroQuestCardPro
               key="completed"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="mt-4 text-center py-2 bg-emerald-500/10 rounded-xl border border-emerald-500/20"
+              className="mt-4 text-center py-2 bg-success/10 rounded-xl border border-success/40"
             >
-              <div className="inline-flex items-center gap-2 text-emerald-400">
+              <div className="inline-flex items-center gap-2 text-success">
                 <Trophy className="w-4 h-4 animate-bounce" />
                 <span className="font-black text-caption uppercase tracking-widest italic">MISSION_ACCOMPLISHED</span>
               </div>
@@ -235,7 +235,7 @@ export const sampleMicroQuests: MicroQuest[] = [
     xpReward: 25,
     coinReward: 5,
     category: "wellness",
-    icon: <Coffee className="w-5 h-5 text-green-500" />,
+    icon: <Coffee className="w-5 h-5 text-success" />,
   },
   {
     id: "2",

@@ -210,14 +210,14 @@ export function GoalsManager() {
 
   const priorityColors = {
     low: "bg-blue-500/10 text-blue-500",
-    medium: "bg-yellow-500/10 text-yellow-500",
-    high: "bg-red-500/10 text-red-500",
+    medium: "bg-warning/10 text-warning-strong",
+    high: "bg-destructive/10 text-destructive",
   };
 
   const typeColors = {
     personal: "bg-purple-500/10 text-purple-500",
-    team: "bg-green-500/10 text-green-500",
-    company: "bg-orange-500/10 text-orange-500",
+    team: "bg-success/10 text-success",
+    company: "bg-warning/10 text-warning",
   };
 
   return (

@@ -81,9 +81,9 @@ export function ENPSTrendChart() {
 
   // Get score classification
   const getScoreClass = (score: number) => {
-    if (score >= 50) return { label: "Excelente", color: "text-green-500", bg: "bg-green-500/20" };
-    if (score >= 0) return { label: "Bom", color: "text-yellow-500", bg: "bg-yellow-500/20" };
-    return { label: "Crítico", color: "text-red-500", bg: "bg-red-500/20" };
+    if (score >= 50) return { label: "Excelente", color: "text-success", bg: "bg-success/10" };
+    if (score >= 0) return { label: "Bom", color: "text-warning-strong", bg: "bg-warning/10" };
+    return { label: "Crítico", color: "text-destructive", bg: "bg-destructive/10" };
   };
 
   const scoreClass = getScoreClass(latestScore);
@@ -194,21 +194,21 @@ export function ENPSTrendChart() {
                 <div>
                   <p className="text-xs text-muted-foreground">Variação</p>
                   <p className={`text-3xl font-bold ${
-                    trendInfo.trend === "up" ? "text-green-500" : 
-                    trendInfo.trend === "down" ? "text-red-500" : ""
+                    trendInfo.trend === "up" ? "text-success" : 
+                    trendInfo.trend === "down" ? "text-destructive" : ""
                   }`}>
                     {trendInfo.trend === "up" ? "+" : trendInfo.trend === "down" ? "-" : ""}
                     {trendInfo.value}
                   </p>
                 </div>
                 <div className={`p-3 rounded-xl ${
-                  trendInfo.trend === "up" ? "bg-green-500/20" : 
-                  trendInfo.trend === "down" ? "bg-red-500/20" : "bg-muted"
+                  trendInfo.trend === "up" ? "bg-success/10" : 
+                  trendInfo.trend === "down" ? "bg-destructive/10" : "bg-muted"
                 }`}>
                   {trendInfo.trend === "up" ? (
-                    <TrendingUp className="w-6 h-6 text-green-500" />
+                    <TrendingUp className="w-6 h-6 text-success" />
                   ) : trendInfo.trend === "down" ? (
-                    <TrendingDown className="w-6 h-6 text-red-500" />
+                    <TrendingDown className="w-6 h-6 text-destructive" />
                   ) : (
                     <Minus className="w-6 h-6 text-muted-foreground" />
                   )}

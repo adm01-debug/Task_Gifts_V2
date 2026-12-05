@@ -246,9 +246,9 @@ export default function AIQuestionGenerator({ onQuestionsGenerated }: AIQuestion
                       </div>
                       <span className={`
                         text-xs px-2 py-0.5 rounded-full shrink-0
-                        ${q.difficulty === 'easy' ? 'bg-green-500/20 text-green-500' : ''}
-                        ${q.difficulty === 'medium' ? 'bg-yellow-500/20 text-yellow-500' : ''}
-                        ${q.difficulty === 'hard' ? 'bg-red-500/20 text-red-500' : ''}
+                        ${q.difficulty === 'easy' ? 'bg-success/10 text-success' : ''}
+                        ${q.difficulty === 'medium' ? 'bg-warning/10 text-warning-strong' : ''}
+                        ${q.difficulty === 'hard' ? 'bg-destructive/10 text-destructive' : ''}
                       `}>
                         {q.difficulty}
                       </span>
@@ -257,7 +257,7 @@ export default function AIQuestionGenerator({ onQuestionsGenerated }: AIQuestion
                       {q.options.map((opt, optIdx) => (
                         <div
                           key={optIdx}
-                          className={`flex items-center gap-1 ${opt.is_correct ? 'text-green-500 font-medium' : ''}`}
+                          className={`flex items-center gap-1 ${opt.is_correct ? 'text-success font-medium' : ''}`}
                         >
                           {opt.is_correct && <Check className="h-3 w-3" />}
                           {opt.text}

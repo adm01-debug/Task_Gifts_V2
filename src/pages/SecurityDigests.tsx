@@ -28,14 +28,14 @@ interface DigestRow {
 
 function slaColor(pct: number | null): string {
   if (pct === null) return "text-muted-foreground";
-  if (pct >= 95) return "text-emerald-500";
-  if (pct >= 85) return "text-amber-500";
+  if (pct >= 95) return "text-success";
+  if (pct >= 85) return "text-warning-strong";
   return "text-destructive";
 }
 
 function trendIcon(curr: number | null, prev: number | null) {
   if (curr === null || prev === null) return <Minus className="w-4 h-4 text-muted-foreground" />;
-  if (curr > prev) return <TrendingUp className="w-4 h-4 text-emerald-500" />;
+  if (curr > prev) return <TrendingUp className="w-4 h-4 text-success" />;
   if (curr < prev) return <TrendingDown className="w-4 h-4 text-destructive" />;
   return <Minus className="w-4 h-4 text-muted-foreground" />;
 }
@@ -181,7 +181,7 @@ export default function SecurityDigests() {
                         <Users className="w-3 h-3" /> {d.ack_count} revisão{d.ack_count !== 1 ? "es" : ""}
                       </Badge>
                       {d.acknowledged_by_me ? (
-                        <Badge className="gap-1 bg-emerald-500/15 text-emerald-600 hover:bg-emerald-500/20 border-emerald-500/30">
+                        <Badge className="gap-1 bg-success/10 text-success hover:bg-success/10 border-success/40">
                           <CheckCircle2 className="w-3 h-3" /> Revisado por você
                         </Badge>
                       ) : (
@@ -222,7 +222,7 @@ export default function SecurityDigests() {
                     </div>
                     <div className="rounded-lg border p-3">
                       <div className="text-xs text-muted-foreground">Alta severidade</div>
-                      <div className="text-2xl font-bold text-amber-500">{d.high}</div>
+                      <div className="text-2xl font-bold text-warning-strong">{d.high}</div>
                     </div>
                   </div>
 

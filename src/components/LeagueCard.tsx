@@ -56,16 +56,16 @@ export const LeagueCard = memo(function LeagueCard() {
   const demotionZone = demotionSlots > 0 ? leaderboard.length - demotionSlots : Infinity;
 
   const getPositionStyle = useCallback((position: number) => {
-    if (position <= promotionZone) return "text-green-500 bg-green-500/10";
-    if (position > demotionZone) return "text-red-500 bg-red-500/10";
+    if (position <= promotionZone) return "text-success bg-success/10";
+    if (position > demotionZone) return "text-destructive bg-destructive/10";
     return "text-muted-foreground bg-muted";
   }, [promotionZone, demotionZone]);
 
   const getPositionIcon = useCallback((position: number | null) => {
     if (position === null) return <Minus className="h-4 w-4 text-muted-foreground" />;
-    if (position === 1) return <Crown className="h-4 w-4 text-amber-500" />;
-    if (position <= promotionZone) return <TrendingUp className="h-4 w-4 text-green-500" />;
-    if (position > demotionZone) return <TrendingDown className="h-4 w-4 text-red-500" />;
+    if (position === 1) return <Crown className="h-4 w-4 text-warning-strong" />;
+    if (position <= promotionZone) return <TrendingUp className="h-4 w-4 text-success" />;
+    if (position > demotionZone) return <TrendingDown className="h-4 w-4 text-destructive" />;
     return <Minus className="h-4 w-4 text-muted-foreground" />;
   }, [promotionZone, demotionZone]);
 
@@ -261,10 +261,10 @@ export const LeagueCard = memo(function LeagueCard() {
             whileHover={{ y: -5 }}
             className="p-5 rounded-3xl bg-white/5 border border-white/10 flex flex-col items-center justify-center space-y-2 group shadow-xl"
           >
-            <span className="text-caption font-black text-muted-foreground uppercase tracking-[0.2em] group-hover:text-amber-500 transition-colors">Weekly intel</span>
+            <span className="text-caption font-black text-muted-foreground uppercase tracking-[0.2em] group-hover:text-warning-strong transition-colors">Weekly intel</span>
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-amber-500/10 flex items-center justify-center">
-                <Zap className="h-5 w-5 text-amber-500 fill-amber-500 shadow-glow-sm" />
+              <div className="w-10 h-10 rounded-full bg-warning/10 flex items-center justify-center">
+                <Zap className="h-5 w-5 text-warning-strong fill-warning shadow-glow-sm" />
               </div>
               <span className="text-3xl font-black italic tracking-tighter text-shadow-glow">{formatNumber(myLeague.weekly_xp)}</span>
             </div>
@@ -274,16 +274,16 @@ export const LeagueCard = memo(function LeagueCard() {
         <div className="space-y-2 px-2">
           <div className="flex justify-between text-caption font-black uppercase tracking-widest mb-1">
             {promotionSlots > 0 ? (
-              <span className="text-green-500 flex items-center gap-1">
-                <Star className="w-3 h-3 fill-green-500" /> PROMOÇÃO (TOP {promotionSlots})
+              <span className="text-success flex items-center gap-1">
+                <Star className="w-3 h-3 fill-success" /> PROMOÇÃO (TOP {promotionSlots})
               </span>
             ) : <span />}
             {demotionSlots > 0 && (
-              <span className="text-red-500">REBAIXAMENTO (ZONA DE RISCO)</span>
+              <span className="text-destructive">REBAIXAMENTO (ZONA DE RISCO)</span>
             )}
           </div>
           <div className="relative h-4 w-full rounded-full bg-muted/50 overflow-hidden border border-white/5 p-1">
-            <div className="absolute inset-0 bg-gradient-to-r from-green-500/20 via-transparent to-red-500/20" />
+            <div className="absolute inset-0 bg-gradient-to-r from-success/10 via-transparent to-destructive/10" />
             <motion.div
               className="h-full w-4 bg-primary rounded-full shadow-[0_0_15px_rgba(var(--primary-rgb),0.5)] ring-1 ring-white/20"
               initial={{ left: "0%" }}
@@ -302,7 +302,7 @@ export const LeagueCard = memo(function LeagueCard() {
               <Trophy className="w-4 h-4" /> Global operatives
             </span>
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse shadow-[0_0_8px_#ef4444]" />
+              <span className="w-2 h-2 rounded-full bg-destructive/10 animate-pulse shadow-[0_0_8px_#ef4444]" />
               <span className="text-caption font-black uppercase tracking-widest text-muted-foreground">Live feed</span>
             </div>
           </div>

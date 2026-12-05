@@ -109,12 +109,12 @@ export function ManagerConsolidatedDashboard() {
                   <p className="text-xs text-muted-foreground">PDIs ativos</p>
                   <p className="text-3xl font-bold">{activePlans}</p>
                 </div>
-                <div className="p-3 rounded-xl bg-green-500/20">
-                  <FileText className="w-6 h-6 text-green-500" />
+                <div className="p-3 rounded-xl bg-success/10">
+                  <FileText className="w-6 h-6 text-success" />
                 </div>
               </div>
               {overduePlans.length > 0 && (
-                <p className="text-xs text-amber-500 mt-2">
+                <p className="text-xs text-warning-strong mt-2">
                   {overduePlans.length} atrasado(s)
                 </p>
               )}
@@ -130,8 +130,8 @@ export function ManagerConsolidatedDashboard() {
                   <p className="text-xs text-muted-foreground">Alto risco</p>
                   <p className="text-3xl font-bold">{highRiskUsers}</p>
                 </div>
-                <div className="p-3 rounded-xl bg-red-500/20">
-                  <AlertTriangle className="w-6 h-6 text-red-500" />
+                <div className="p-3 rounded-xl bg-destructive/10">
+                  <AlertTriangle className="w-6 h-6 text-destructive" />
                 </div>
               </div>
               <p className="text-xs text-muted-foreground mt-2">
@@ -175,7 +175,7 @@ export function ManagerConsolidatedDashboard() {
         <Card className="border-border/50">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
-              <Brain className="w-5 h-5 text-red-500" />
+              <Brain className="w-5 h-5 text-destructive" />
               Predição de churn
             </CardTitle>
             <CardDescription>Colaboradores com risco de desligamento</CardDescription>
@@ -183,7 +183,7 @@ export function ManagerConsolidatedDashboard() {
           <CardContent>
             {predictions?.filter((p) => p.riskLevel === "high").length === 0 ? (
               <div className="text-center py-6 text-muted-foreground">
-                <TrendingUp className="w-8 h-8 mx-auto mb-2 text-green-500" />
+                <TrendingUp className="w-8 h-8 mx-auto mb-2 text-success" />
                 <p>Nenhum colaborador em risco alto</p>
               </div>
             ) : (
@@ -196,7 +196,7 @@ export function ManagerConsolidatedDashboard() {
                     return (
                       <div
                         key={prediction.userId || index}
-                        className="flex items-center gap-3 p-2 rounded-lg bg-red-500/10 border border-red-500/20"
+                        className="flex items-center gap-3 p-2 rounded-lg bg-destructive/10 border border-destructive/40"
                       >
                         <Avatar className="w-8 h-8">
                           <AvatarImage src={profile?.avatar_url || ""} />
@@ -223,7 +223,7 @@ export function ManagerConsolidatedDashboard() {
         <Card className="border-border/50">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
-              <Award className="w-5 h-5 text-amber-500" />
+              <Award className="w-5 h-5 text-warning-strong" />
               Avaliações recentes
             </CardTitle>
             <CardDescription>Últimas avaliações 9-Box realizadas</CardDescription>
@@ -260,7 +260,7 @@ export function ManagerConsolidatedDashboard() {
         <Card className="border-border/50">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
-              <FileText className="w-5 h-5 text-amber-500" />
+              <FileText className="w-5 h-5 text-warning-strong" />
               PDIs que precisam de atenção
             </CardTitle>
             <CardDescription>Planos atrasados ou próximos do vencimento</CardDescription>
@@ -268,7 +268,7 @@ export function ManagerConsolidatedDashboard() {
           <CardContent>
             {overduePlans.length === 0 ? (
               <div className="text-center py-6 text-muted-foreground">
-                <Target className="w-8 h-8 mx-auto mb-2 text-green-500" />
+                <Target className="w-8 h-8 mx-auto mb-2 text-success" />
                 <p>Todos os PDIs estão em dia</p>
               </div>
             ) : (
@@ -278,7 +278,7 @@ export function ManagerConsolidatedDashboard() {
                   return (
                     <div
                       key={plan.id}
-                      className="flex items-center gap-3 p-2 rounded-lg bg-amber-500/10 border border-amber-500/20"
+                      className="flex items-center gap-3 p-2 rounded-lg bg-warning/10 border border-warning/40"
                     >
                       <Avatar className="w-8 h-8">
                         <AvatarImage src={profile?.avatar_url || ""} />
@@ -290,7 +290,7 @@ export function ManagerConsolidatedDashboard() {
                           {profile?.display_name}
                         </p>
                       </div>
-                      <Badge variant="outline" className="text-xs border-amber-500/50 text-amber-500">
+                      <Badge variant="outline" className="text-xs border-warning/40 text-warning-strong">
                         Atrasado
                       </Badge>
                     </div>

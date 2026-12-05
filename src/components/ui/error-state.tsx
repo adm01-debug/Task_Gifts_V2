@@ -83,7 +83,7 @@ export const ErrorState = forwardRef<HTMLDivElement, ErrorStateProps>(function E
       )}
 
       {detail && (
-        <p className="mt-3 max-w-md break-all font-mono text-caption text-muted-foreground/80">{detail}</p>
+        <p className="mt-3 max-w-md break-all font-mono text-caption text-muted-foreground">{detail}</p>
       )}
 
       {children}

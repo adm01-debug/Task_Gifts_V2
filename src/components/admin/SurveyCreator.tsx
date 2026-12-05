@@ -122,10 +122,10 @@ export function SurveyCreator() {
 
   const statusColors: Record<string, string> = {
     draft: "bg-gray-500/10 text-gray-500",
-    active: "bg-green-500/10 text-green-500",
+    active: "bg-success/10 text-success",
     completed: "bg-blue-500/10 text-blue-500",
     closed: "bg-blue-500/10 text-blue-500",
-    paused: "bg-yellow-500/10 text-yellow-500",
+    paused: "bg-warning/10 text-warning-strong",
   };
 
   if (isLoading) {

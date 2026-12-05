@@ -127,10 +127,10 @@ export default function BIDashboard() {
           </section>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <SectionErrorBoundary sectionName="KPI XP total"><KPICard title="XP total distribuído" value={(metrics?.totalXpEarned || 0).toLocaleString('pt-BR')} subtitle="Pontos de experiência" icon={<Zap className="h-5 w-5 text-yellow-500" />} /></SectionErrorBoundary>
-            <SectionErrorBoundary sectionName="KPI Quests"><KPICard title="Quests concluídas" value={metrics?.totalQuestsCompleted || 0} subtitle="Missões completadas" icon={<Trophy className="h-5 w-5 text-amber-500" />} /></SectionErrorBoundary>
+            <SectionErrorBoundary sectionName="KPI XP total"><KPICard title="XP total distribuído" value={(metrics?.totalXpEarned || 0).toLocaleString('pt-BR')} subtitle="Pontos de experiência" icon={<Zap className="h-5 w-5 text-warning-strong" />} /></SectionErrorBoundary>
+            <SectionErrorBoundary sectionName="KPI Quests"><KPICard title="Quests concluídas" value={metrics?.totalQuestsCompleted || 0} subtitle="Missões completadas" icon={<Trophy className="h-5 w-5 text-warning-strong" />} /></SectionErrorBoundary>
             <SectionErrorBoundary sectionName="KPI Kudos"><KPICard title="Kudos enviados" value={metrics?.totalKudos || 0} subtitle="Reconhecimentos" icon={<Award className="h-5 w-5 text-pink-500" />} /></SectionErrorBoundary>
-            <SectionErrorBoundary sectionName="KPI Nivel 5+"><KPICard title="Nível 5+" value={`${metrics?.level5Plus || 0}`} subtitle={`${metrics?.level5PlusRate || 0}% do total`} icon={<Flame className="h-5 w-5 text-orange-500" />} target={50} current={metrics?.level5PlusRate || 0} /></SectionErrorBoundary>
+            <SectionErrorBoundary sectionName="KPI Nivel 5+"><KPICard title="Nível 5+" value={`${metrics?.level5Plus || 0}`} subtitle={`${metrics?.level5PlusRate || 0}% do total`} icon={<Flame className="h-5 w-5 text-warning" />} target={50} current={metrics?.level5PlusRate || 0} /></SectionErrorBoundary>
           </div>
 
           <Tabs defaultValue="overview" className="space-y-6">

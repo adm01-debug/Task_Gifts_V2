@@ -34,10 +34,10 @@ const rankConfig: Record<
     icon: Crown,
     label: "Campeão",
     description: "1º lugar no ranking!",
-    gradient: "from-yellow-400 via-amber-500 to-yellow-600",
-    iconColor: "text-yellow-900",
+    gradient: "from-warning/10 via-warning/10 to-warning/10",
+    iconColor: "text-warning-strong",
     glowColor: "shadow-yellow-500/50",
-    borderColor: "border-yellow-400",
+    borderColor: "border-warning/40",
   },
   top3: {
     icon: Medal,
@@ -52,10 +52,10 @@ const rankConfig: Record<
     icon: Award,
     label: "Top 10",
     description: "Entre os 10 melhores!",
-    gradient: "from-orange-400 via-amber-600 to-orange-700",
+    gradient: "from-warning/10 via-warning/10 to-orange-700",
     iconColor: "text-orange-900",
     glowColor: "shadow-orange-500/50",
-    borderColor: "border-orange-400",
+    borderColor: "border-warning/40",
   },
   top50: {
     icon: Star,
@@ -70,16 +70,16 @@ const rankConfig: Record<
      icon: Sparkles,
      label: "Em ascensão",
      description: "Continue evoluindo!",
-     gradient: "from-emerald-400 via-teal-500 to-emerald-600",
-     iconColor: "text-emerald-900",
+     gradient: "from-success/10 via-teal-500 to-success/10",
+     iconColor: "text-success",
      glowColor: "shadow-emerald-500/50",
-     borderColor: "border-emerald-400",
+     borderColor: "border-success/40",
    },
    master: {
      icon: Crown,
      label: "Mestre supremo",
      description: "Poder absoluto no ranking!",
-     gradient: "from-purple-600 via-pink-600 to-red-600",
+     gradient: "from-purple-600 via-pink-600 to-destructive/10",
      iconColor: "text-white",
      glowColor: "shadow-purple-500/50",
      borderColor: "border-purple-400",
@@ -188,7 +188,7 @@ export function RankingBadge({
         {/* Glow effect for champion */}
         {tier === "champion" && animate && (
           <motion.div
-            className="absolute inset-0 rounded-full bg-gradient-to-br from-yellow-400 to-amber-500 blur-md opacity-50"
+            className="absolute inset-0 rounded-full bg-gradient-to-br from-warning/10 to-warning/10 blur-md opacity-50"
             animate={{
               scale: [1, 1.2, 1],
               opacity: [0.5, 0.8, 0.5],

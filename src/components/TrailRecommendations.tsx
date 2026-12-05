@@ -31,8 +31,8 @@ interface RecommendationsResponse {
 }
 
 const priorityConfig = {
-  alta: { color: "text-red-500", bgColor: "bg-red-500/10", label: "Alta" },
-  média: { color: "text-amber-500", bgColor: "bg-amber-500/10", label: "Média" },
+  alta: { color: "text-destructive", bgColor: "bg-destructive/10", label: "Alta" },
+  média: { color: "text-warning-strong", bgColor: "bg-warning/10", label: "Média" },
   baixa: { color: "text-blue-500", bgColor: "bg-blue-500/10", label: "Baixa" },
 };
 
@@ -172,7 +172,7 @@ export function TrailRecommendations() {
             <CardHeader className="pb-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Lightbulb className="w-5 h-5 text-amber-500" />
+                  <Lightbulb className="w-5 h-5 text-warning-strong" />
                   <CardTitle className="text-lg">Análise do perfil</CardTitle>
                 </div>
                 <Button
@@ -192,7 +192,7 @@ export function TrailRecommendations() {
                   <p className="text-xs text-muted-foreground mb-1">Pontos fortes</p>
                   <div className="flex flex-wrap gap-1">
                     {recommendations.analysis.strengths.map((s, i) => (
-                      <Badge key={i} variant="outline" className="text-green-500 border-green-500/30 bg-green-500/10">
+                      <Badge key={i} variant="outline" className="text-success border-success/40 bg-success/10">
                         {s}
                       </Badge>
                     ))}
@@ -204,7 +204,7 @@ export function TrailRecommendations() {
                   <p className="text-xs text-muted-foreground mb-1">Gaps identificados</p>
                   <div className="flex flex-wrap gap-1">
                     {recommendations.analysis.gaps.map((g, i) => (
-                      <Badge key={i} variant="outline" className="text-amber-500 border-amber-500/30 bg-amber-500/10">
+                      <Badge key={i} variant="outline" className="text-warning-strong border-warning/40 bg-warning/10">
                         {g}
                       </Badge>
                     ))}
@@ -250,8 +250,8 @@ export function TrailRecommendations() {
                       </div>
                       <p className="text-sm text-muted-foreground line-clamp-2">{rec.reason}</p>
                       <div className="flex items-center gap-2 mt-2">
-                        <TrendingUp className="w-3 h-3 text-green-500" />
-                        <span className="text-xs text-green-500">{rec.skillGap}</span>
+                        <TrendingUp className="w-3 h-3 text-success" />
+                        <span className="text-xs text-success">{rec.skillGap}</span>
                       </div>
                     </div>
                     <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0" />

@@ -75,7 +75,7 @@ export function DepartmentMembersList({
                   </p>
                 </div>
                 {member.isManager && (
-                  <Badge className="bg-amber-500/20 text-amber-500 text-xs gap-1">
+                  <Badge className="bg-warning/10 text-warning-strong text-xs gap-1">
                     <Crown className="w-3 h-3" />
                     Gestor
                   </Badge>
@@ -90,10 +90,10 @@ export function DepartmentMembersList({
                   title={member.isManager ? "Remover como gestor" : "Definir como gestor"}
                 >
                   {togglingManagerIds.has(member.memberId) ? (
-                    <Spinner className="h-4 w-4 text-amber-500" />
+                    <Spinner className="h-4 w-4 text-warning-strong" />
                   ) : (
                     <Crown
-                      className={`w-4 h-4 ${member.isManager ? "text-amber-500" : "text-muted-foreground"}`}
+                      className={`w-4 h-4 ${member.isManager ? "text-warning-strong" : "text-muted-foreground"}`}
                     />
                   )}
                 </Button>
