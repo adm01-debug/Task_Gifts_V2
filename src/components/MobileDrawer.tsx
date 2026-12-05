@@ -13,6 +13,8 @@ import { AICoachDialog } from "@/components/AICoachDialog";
 import { GlobalSearch } from "@/components/GlobalSearch";
 import { formatNumber } from "@/lib/format";
 import { rotuloDoMenu } from "@/lib/routes";
+import { useRBAC } from "@/hooks/useRBAC";
+import { categoriasDoMenu } from "@/components/sidebar/menus";
  import { useCurrentProfile } from "@/hooks/useProfiles";
  import { useAuth } from "@/hooks/useAuth";
 import {
@@ -24,55 +26,18 @@ import {
 } from "@/components/ui/drawer";
 import { CloseButton } from "@/components/ui/close-button";
 
-interface NavItem {
-  icon: React.ElementType;
-  label: string;
-  badge?: number;
-  path?: string;
-}
-
-const navItems: NavItem[] = [
-  { icon: Home, label: "Dashboard", path: "/" },
-  { icon: Target, label: rotuloDoMenu("/goals"), path: "/goals" },
-  { icon: Activity, label: "Engajamento", path: "/engajamento" },
-  { icon: ClipboardList, label: rotuloDoMenu("/checkins"), path: "/checkins" },
-  { icon: Trophy, label: "Ligas", path: "/leagues" },
-  { icon: BarChart3, label: rotuloDoMenu("/surveys"), path: "/surveys" },
-  { icon: Gauge, label: rotuloDoMenu("/clima"), path: "/clima" },
-  { icon: MessageSquare, label: rotuloDoMenu("/feedback"), path: "/feedback" },
-  { icon: Gift, label: rotuloDoMenu("/announcements"), path: "/announcements" },
-  { icon: Trophy, label: "Conquistas", path: "/conquistas" },
-  { icon: TrendingUp, label: "Estatísticas", path: "/estatisticas" },
-  { icon: Clock, label: "Ponto", path: "/ponto" },
-  { icon: Swords, label: "Duelos", path: "/duelos" },
-  { icon: Heart, label: "Mentoria", path: "/mentoria" },
-  { icon: LineChart, label: rotuloDoMenu("/executivo"), path: "/executivo" },
-  { icon: BookOpen, label: "Trilhas", path: "/trails" },
-  { icon: Gamepad2, label: "Quiz diário", path: "/quiz" },
-  { icon: HelpCircle, label: rotuloDoMenu("/quiz/admin"), path: "/quiz/admin" },
-  { icon: Target, label: rotuloDoMenu("/manager") },
-  { icon: PlusCircle, label: rotuloDoMenu("/quest-builder"), path: "/quest-builder" },
-  { icon: Users, label: rotuloDoMenu("/campanhas/equipes") },
-  { icon: ShoppingBag, label: rotuloDoMenu("/loja"), path: "/loja" },
-  { icon: ShoppingBag, label: rotuloDoMenu("/loja/admin"), path: "/loja/admin" },
-  { icon: Activity, label: "Relatórios", path: "/reports" },
-  { icon: Activity, label: "Analytics", path: "/analytics" },
-  { icon: Shield, label: rotuloDoMenu("/audit"), path: "/audit" },
-  { icon: Settings, label: rotuloDoMenu("/admin"), path: "/admin" },
-  { icon: Swords, label: rotuloDoMenu("/chefao"), path: "/chefao" },
-  { icon: HelpCircle, label: rotuloDoMenu("/pergunta-do-dia"), path: "/pergunta-do-dia" },
-  { icon: TrendingUp, label: rotuloDoMenu("/previsoes"), path: "/previsoes" },
-];
-
 interface MobileDrawerProps {
   open: boolean;
   onClose: () => void;
 }
 
 export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
-  const [activeItem, setActiveItem] = useState("Dashboard");
   const navigate = useNavigate();
   const location = useLocation();
+  const { isAdmin, isManager } = useRBAC();
+  // Uma lista so para gaveta, menu lateral e barra "Mais": o papel de cada item
+  // vem do manifesto de rotas (minRole), entao ninguem ve link que vai barrar.
+  const categorias = useMemo(() => categoriasDoMenu({ isAdmin, isManager }), [isAdmin, isManager]);
    const { data: profile } = useCurrentProfile();
    const { signOut } = useAuth();
 
@@ -95,10 +60,9 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
 
   // Item de menu e link (etapa 146): o <a href> abre em nova aba com Ctrl/Cmd
   // sozinho; o clique comum decide o historico e fecha a gaveta.
-  const aoEscolherItem = useCallback((item: NavItem) => (evento: React.MouseEvent<HTMLAnchorElement>) => {
+  const aoEscolherItem = useCallback((path: string) => (evento: React.MouseEvent<HTMLAnchorElement>) => {
     if (cliqueDeNovaAba(evento)) return;
-    setActiveItem(item.label);
-    if (item.path) prepararCliqueEmItemDeMenu(item.path, location.pathname, navigate);
+    prepararCliqueEmItemDeMenu(path, location.pathname, navigate);
     onClose();
   }, [navigate, onClose, location.pathname]);
 
@@ -187,47 +151,46 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
         </div>
 
         {/* Navigation */}
-        <nav className="p-4 space-y-2" aria-label="Navegação mobile">
-          {navItems.filter((item) => item.path).map((item, index) => (
-            <LinkDeMenu
-              key={item.label}
-              to={item.path!}
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: index * 0.05 }}
-              onClick={aoEscolherItem(item)}
-              onPointerEnter={() => prefetchRoute(item.path!)}
-              onFocus={() => prefetchRoute(item.path!)}
-              onTouchStart={() => prefetchRoute(item.path!)}
-              aria-label={item.label}
-              aria-current={activeItem === item.label ? "page" : undefined}
-              className={cn(
-                "w-full flex items-center gap-4 px-4 py-3 rounded-xl transition-all",
-                "active:scale-[0.98]",
-                activeItem === item.label
-                  ? "bg-primary/10 text-primary border border-primary/20"
-                  : "hover:bg-muted"
-              )}
-            >
-              <div className="relative">
-                <item.icon className={cn(
-                  "w-6 h-6",
-                  activeItem === item.label && "text-primary"
-                )} />
-                {item.badge && (
-                  <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-primary text-xs font-bold flex items-center justify-center text-primary-foreground">
-                    {item.badge}
-                  </span>
-                )}
-              </div>
-              <span className="font-medium text-base">{item.label}</span>
-              {activeItem === item.label && (
-                <motion.div
-                  layoutId="mobileActiveIndicator"
-                  className="ml-auto w-2 h-2 rounded-full bg-primary"
-                />
-              )}
-            </LinkDeMenu>
+        <nav className="p-4 space-y-4" aria-label="Navegação mobile">
+          {categorias.map((categoria) => (
+            <div key={categoria.title} className="space-y-1">
+              <h3 className="px-4 text-caption font-semibold uppercase tracking-wide text-muted-foreground">
+                {categoria.title}
+              </h3>
+              {categoria.items.map((item, index) => {
+                const ativo = location.pathname === item.path;
+                return (
+                  <LinkDeMenu
+                    key={item.path}
+                    to={item.path}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.05 }}
+                    onClick={aoEscolherItem(item.path)}
+                    onPointerEnter={() => prefetchRoute(item.path)}
+                    onFocus={() => prefetchRoute(item.path)}
+                    onTouchStart={() => prefetchRoute(item.path)}
+                    aria-current={ativo ? "page" : undefined}
+                    className={cn(
+                      "w-full flex items-center gap-4 px-4 py-3 rounded-xl transition-all",
+                      "active:scale-[0.98]",
+                      ativo
+                        ? "bg-primary/10 text-primary border border-primary/20"
+                        : "hover:bg-muted"
+                    )}
+                  >
+                    <item.icon className={cn("w-6 h-6 shrink-0", ativo && "text-primary")} />
+                    <span className="font-medium text-base">{item.label}</span>
+                    {ativo && (
+                      <motion.div
+                        layoutId="mobileActiveIndicator"
+                        className="ml-auto w-2 h-2 rounded-full bg-primary"
+                      />
+                    )}
+                  </LinkDeMenu>
+                );
+              })}
+            </div>
           ))}
         </nav>
 
