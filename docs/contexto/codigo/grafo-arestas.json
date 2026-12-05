@@ -3095,6 +3095,7 @@
    "src/services/shopService.ts"
   ],
   "src/components/shop-admin/PurchaseGovernanceDialog.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",

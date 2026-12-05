@@ -113,9 +113,10 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/components/rbac/UserRolesTab.tsx",
+    "src/components/shop-admin/PurchaseGovernanceDialog.tsx",
     "src/components/trails/TrailModuleEditor.tsx",
     "src/pages/ApiKeysAdmin.tsx",
     "src/pages/Duels.tsx"
@@ -3366,7 +3367,7 @@
     "usePurchaseTrail",
     "useReviewPurchase"
    ],
-   "linhas": 70,
+   "linhas": 81,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

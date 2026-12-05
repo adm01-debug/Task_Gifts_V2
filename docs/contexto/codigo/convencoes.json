@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (285)",
+   "co-localizado (*.test) (286)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: confirmar entrega e estorno de resgate com motivo obrigatorio (etapa 113) (#418)",
    "feat: travar dialogo de resgate durante o envio com saida de emergencia (etapa 112) (#417)",
    "fix: confirmar revogacao e rotacao de chave de API (etapa 111) (#416)",
    "feat: cores de jogo por tokens semanticos e token on-media (etapa 108) (#414)",
-   "feat: paleta unica de graficos acessivel ao daltonismo (etapa 107) (#413)",
-   "feat: cabecalho denso que encolhe ao rolar no desktop (etapa 106) (#412)"
+   "feat: paleta unica de graficos acessivel ao daltonismo (etapa 107) (#413)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

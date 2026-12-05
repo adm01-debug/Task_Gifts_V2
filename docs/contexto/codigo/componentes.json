@@ -2382,7 +2382,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "orfao": false
   },
   {
@@ -5640,7 +5640,7 @@
     "PurchaseGovernanceDialogProps"
    ],
    "export_default": null,
-   "linhas": 275,
+   "linhas": 338,
    "dominio": "components/shop-admin",
    "hooks_locais": [
     "useAnalyzePurchaseRisk",

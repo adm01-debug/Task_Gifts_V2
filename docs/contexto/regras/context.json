@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a2b9657e0b7358516907907cb53235d79dc4d0a6",
+  "sha": "d492b3bbf7756c21a2987c1f597afb8c9b5cf29b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 05:47 UTC",
-  "files_total": 1838,
-  "code_files": 1720,
-  "code_lines": 303627
+  "generated_at": "2026-12-05 06:17 UTC",
+  "files_total": 1839,
+  "code_files": 1721,
+  "code_lines": 303780
  },
  "version": "1.3.2",
- "facts_hash": "aea25df6f473ed6f",
+ "facts_hash": "79f5e2a5caa70bd9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 679,
+   ".tsx": 680,
    ".ts": 664,
    ".sql": 341,
    ".mjs": 27,
@@ -50729,7 +50729,7 @@
      "purchase_shop_reward",
      "review_purchase"
     ],
-    "deps_count": 88
+    "deps_count": 89
    },
    {
     "path": "",
@@ -55755,7 +55755,7 @@
   {
    "module": "src/components",
    "files": 485,
-   "lines": 83446,
+   "lines": 83509,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55992,7 +55992,7 @@
   {
    "module": "src/hooks",
    "files": 136,
-   "lines": 15436,
+   "lines": 15447,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -56923,8 +56923,8 @@
   },
   {
    "module": "src/test",
-   "files": 263,
-   "lines": 34555,
+   "files": 264,
+   "lines": 34634,
    "tables": [
     "kudos",
     "profiles"
@@ -64693,6 +64693,10 @@
    {
     "file": "src/components/sequence/SequenceProcedureStatsCard.tsx",
     "msg": "Não foi possível gerar o PDF"
+   },
+   {
+    "file": "src/components/shop-admin/PurchaseGovernanceDialog.tsx",
+    "msg": " : undefined}\n                className={cn("
    },
    {
     "file": "src/components/trails/AICourseBuilderDialog.tsx",
@@ -82814,6 +82818,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/hooks/usePurchaseGovernance.ts",
+    "field": "status",
+    "value": "cancelled",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/useSecurityPushNotifications.ts",
     "field": "type",
     "value": "security_alert",
@@ -94254,6 +94264,22 @@
    {
     "file": "src/test/goalBetting.test.ts",
     "name": "probabilidades implícitas somam 1 ou 0 (B4)"
+   },
+   {
+    "file": "src/test/governancaResgateConfirmacao.test.tsx",
+    "name": "governança do resgate pede confirmação"
+   },
+   {
+    "file": "src/test/governancaResgateConfirmacao.test.tsx",
+    "name": "estorno sem motivo não chama a decisão"
+   },
+   {
+    "file": "src/test/governancaResgateConfirmacao.test.tsx",
+    "name": "estorno com motivo mostra nome e valor antes de executar"
+   },
+   {
+    "file": "src/test/governancaResgateConfirmacao.test.tsx",
+    "name": "marcar como entregue pede confirmação e cita colaborador"
    },
    {
     "file": "src/test/i18n.test.ts",
@@ -115838,6 +115864,7 @@
       "compara:src/components/checkins/CheckinCard.tsx",
       "compara:src/components/duels/DuelCard.tsx",
       "compara:src/components/shop-admin/PurchaseGovernanceDialog.tsx",
+      "compara:src/hooks/usePurchaseGovernance.ts",
       "compara:src/lib/auctionAdmin.ts",
       "compara:supabase/functions/reward-approval-review/index.ts",
       "escreve:src/services/duelsService.ts"
@@ -141806,10 +141833,13 @@
   },
   "src/components/shop-admin/PurchaseGovernanceDialog.tsx": {
    "path": "src/components/shop-admin/PurchaseGovernanceDialog.tsx",
-   "lines": 275,
+   "lines": 338,
    "exports": [
     "interface PurchaseGovernanceDialogProps",
     "const PurchaseGovernanceDialog"
+   ],
+   "errors": [
+    " : undefined}\n                className={cn("
    ],
    "status_values": [
     {
@@ -145732,12 +145762,19 @@
   },
   "src/hooks/usePurchaseGovernance.ts": {
    "path": "src/hooks/usePurchaseGovernance.ts",
-   "lines": 70,
+   "lines": 81,
    "exports": [
     "const governanceKeys",
     "function usePurchaseTrail",
     "function useAnalyzePurchaseRisk",
     "function useReviewPurchase"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "cancelled",
+     "kind": "compara"
+    }
    ],
    "hooks": [
     "usePurchaseTrail",
@@ -165166,6 +165203,21 @@
     "probabilidades implícitas somam 1 ou 0 (B4)"
    ]
   },
+  "src/test/governancaResgateConfirmacao.test.tsx": {
+   "path": "src/test/governancaResgateConfirmacao.test.tsx",
+   "lines": 79,
+   "is_test": true,
+   "errors": [
+    ")).toBeInTheDocument());\n    expect(screen.getByRole(",
+    ").textContent).toMatch(/motivo/i);\n    expect(revisar).not.toHaveBeenCalled();\n  });\n\n  it("
+   ],
+   "tests": [
+    "governança do resgate pede confirmação",
+    "estorno sem motivo não chama a decisão",
+    "estorno com motivo mostra nome e valor antes de executar",
+    "marcar como entregue pede confirmação e cita colaborador"
+   ]
+  },
   "src/test/i18n.test.ts": {
    "path": "src/test/i18n.test.ts",
    "lines": 36,
@@ -173840,10 +173892,21 @@
   }
  },
  "git": {
-  "sha": "a2b9657e0b7358516907907cb53235d79dc4d0a6",
+  "sha": "d492b3bbf7756c21a2987c1f597afb8c9b5cf29b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "d492b3b",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat: confirmar entrega e estorno de resgate com motivo obrigatorio (etapa 113) (#418)",
+    "files": [
+     "src/components/shop-admin/PurchaseGovernanceDialog.tsx",
+     "src/hooks/usePurchaseGovernance.ts",
+     "src/test/governancaResgateConfirmacao.test.tsx"
+    ]
+   },
    {
     "sha": "a2b9657",
     "date": "2026-12-05",
@@ -175462,16 +175525,6 @@
      "src/hooks/useNavigationHelpers.ts",
      "src/test/restauracaoRolagem.test.tsx"
     ]
-   },
-   {
-    "sha": "d98b11c",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(metas): desfazer exclusao de template de meta (etapa 71) (#386)",
-    "files": [
-     "src/components/admin/GoalsManager.tsx",
-     "src/test/templateMetaDesfazer.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -175520,6 +175573,10 @@
     6
    ],
    [
+    "src/components/shop-admin/PurchaseGovernanceDialog.tsx",
+    5
+   ],
+   [
     "src/components/DailyQuests.tsx",
     5
    ],
@@ -175545,10 +175602,6 @@
    ],
    [
     "src/components/admin/DemographicAttributesManager.tsx",
-    5
-   ],
-   [
-    "src/components/admin/GoalsManager.tsx",
     5
    ],
    [
