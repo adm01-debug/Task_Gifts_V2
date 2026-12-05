@@ -331,6 +331,7 @@
   "src/components/GlobalSearch.tsx": [
    "src/components/search/SearchFilters.tsx",
    "src/components/search/SearchResultsList.tsx",
+   "src/components/search/destinosDaBusca.ts",
    "src/components/search/searchUtils.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -341,6 +342,8 @@
    "src/hooks/useFuseSearch.ts",
    "src/hooks/useProfiles.ts",
    "src/hooks/useQuests.ts",
+   "src/hooks/useRBAC.ts",
+   "src/hooks/useShop.ts",
    "src/hooks/useTrails.ts",
    "src/lib/routes.ts",
    "src/lib/utils.ts"
@@ -773,6 +776,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/empty-state.tsx",
+   "src/hooks/useDestaqueDeNotificacao.ts",
    "src/lib/utils.ts"
   ],
   "src/components/admin/AdminAlertsPanel.tsx": [
@@ -1928,6 +1932,7 @@
   ],
   "src/components/duels/DuelCard.tsx": [
    "src/components/ui/button.tsx",
+   "src/hooks/useDestaqueDeNotificacao.ts",
    "src/services/duelsService.ts"
   ],
   "src/components/effects/AnimatedCoinsIndicator.tsx": [
@@ -2923,6 +2928,7 @@
   ],
   "src/components/search/SearchResultsList.tsx": [
    "src/components/search/SearchFilters.tsx",
+   "src/components/search/destinosDaBusca.ts",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -2931,6 +2937,10 @@
    "src/components/ui/empty-state.tsx",
    "src/hooks/useFuseSearch.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/search/destinosDaBusca.ts": [
+   "src/components/sidebar/menus.tsx",
+   "src/lib/routes.ts"
   ],
   "src/components/security/AlertHeatmap.tsx": [
    "src/components/ui/button.tsx",
@@ -5810,6 +5820,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useAuth.tsx",
+   "src/hooks/useDestaqueDeNotificacao.ts",
    "src/hooks/useSEO.ts",
    "src/hooks/useSocialFeed.ts",
    "src/lib/format.ts",

@@ -134,9 +134,11 @@
     "AchievementGrid"
    ],
    "export_default": null,
-   "linhas": 229,
+   "linhas": 260,
    "dominio": "components/achievements",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useRealceDeNotificacao"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -2602,9 +2604,11 @@
     "DuelCard"
    ],
    "export_default": null,
-   "linhas": 129,
+   "linhas": 132,
    "dominio": "components/duels",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useRealceDeNotificacao"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -3223,7 +3227,7 @@
     "GlobalSearch"
    ],
    "export_default": null,
-   "linhas": 264,
+   "linhas": 332,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -3232,7 +3236,9 @@
     "useFuseSearch",
     "useProfiles",
     "usePublishedTrails",
-    "useQuests"
+    "useQuests",
+    "useRBAC",
+    "useShopRewards"
    ],
    "tabelas": [],
    "edges": [],
@@ -5305,7 +5311,7 @@
     "SearchResultsList"
    ],
    "export_default": null,
-   "linhas": 241,
+   "linhas": 327,
    "dominio": "components/search",
    "hooks_locais": [],
    "tabelas": [],
@@ -9239,10 +9245,11 @@
     "SocialFeedPage"
    ],
    "export_default": "SocialFeedPage",
-   "linhas": 453,
+   "linhas": 461,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
+    "useRealceDeNotificacao",
     "useSEO",
     "useSocialFeed"
    ],

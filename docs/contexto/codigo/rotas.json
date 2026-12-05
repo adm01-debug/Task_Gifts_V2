@@ -5,7 +5,7 @@
   "urls": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
-  "itens_menu": 19,
+  "itens_menu": 30,
   "lazy": 0
  },
  "urls": [
@@ -230,6 +230,7 @@
     "useDepartmentWars",
     "useDepartmentWithMembers",
     "useDepartments",
+    "useDestaqueDaUrl",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -425,6 +426,7 @@
     "useQuizQuestionsWithOptions",
     "useRBAC",
     "useRBACContext",
+    "useRealceDeNotificacao",
     "useReauth",
     "useRecalculatePillarScores",
     "useRecentAttendance",
@@ -796,6 +798,7 @@
     "useDepartmentWars",
     "useDepartmentWithMembers",
     "useDepartments",
+    "useDestaqueDaUrl",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -969,6 +972,7 @@
     "useQuizQuestionsWithOptions",
     "useRBAC",
     "useRBACContext",
+    "useRealceDeNotificacao",
     "useReauth",
     "useRecalculatePillarScores",
     "useRecentAttendance",
@@ -1553,7 +1557,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 852
+   "arquivos_puxados": 854
   },
   {
    "protegida": false,
@@ -4971,6 +4975,15 @@
  "vistas": [],
  "menu": [
   {
+   "rotulo": "Abrir meu PDI",
+   "destino": "/pdi",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/search/destinosDaBusca.ts",
+   "resolve_para": "src/components/navigation/PageTransition.tsx"
+  },
+  {
    "rotulo": "Ações rápidas",
    "destino": "quick-actions",
    "grupo": null,
@@ -4987,6 +5000,33 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/onboarding/tours/dashboardTour.ts",
    "resolve_para": null
+  },
+  {
+   "rotulo": "Administrar loja",
+   "destino": "/loja/admin",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/search/destinosDaBusca.ts",
+   "resolve_para": "src/components/navigation/PageTransition.tsx"
+  },
+  {
+   "rotulo": "Atualizar minhas metas",
+   "destino": "/goals",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/search/destinosDaBusca.ts",
+   "resolve_para": "src/components/navigation/PageTransition.tsx"
+  },
+  {
+   "rotulo": "Bater ponto",
+   "destino": "/ponto",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/search/destinosDaBusca.ts",
+   "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
    "rotulo": "Bem-vindo ao Dashboard! 🎉",
@@ -5007,6 +5047,24 @@
    "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
+   "rotulo": "Continuar uma trilha",
+   "destino": "/trails",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/search/destinosDaBusca.ts",
+   "resolve_para": "src/components/navigation/PageTransition.tsx"
+  },
+  {
+   "rotulo": "Criar missao",
+   "destino": "/quest-builder",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/search/destinosDaBusca.ts",
+   "resolve_para": "src/components/navigation/PageTransition.tsx"
+  },
+  {
    "rotulo": "Criar nova meta",
    "destino": "create-goal",
    "grupo": null,
@@ -5023,6 +5081,33 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/onboarding/tours/dashboardTour.ts",
    "resolve_para": null
+  },
+  {
+   "rotulo": "Editar meu perfil",
+   "destino": "/profile",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/search/destinosDaBusca.ts",
+   "resolve_para": "src/components/navigation/PageTransition.tsx"
+  },
+  {
+   "rotulo": "Enviar kudos",
+   "destino": "/feed",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/search/destinosDaBusca.ts",
+   "resolve_para": "src/components/navigation/PageTransition.tsx"
+  },
+  {
+   "rotulo": "Gerar relatorio da equipe",
+   "destino": "/reports",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/search/destinosDaBusca.ts",
+   "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
    "rotulo": "Guerra de departamentos",
@@ -5095,6 +5180,24 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/onboarding/tours/dashboardTour.ts",
    "resolve_para": null
+  },
+  {
+   "rotulo": "Resgatar recompensa",
+   "destino": "/loja",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/search/destinosDaBusca.ts",
+   "resolve_para": "src/components/navigation/PageTransition.tsx"
+  },
+  {
+   "rotulo": "Responder quiz do dia",
+   "destino": "/quiz",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/search/destinosDaBusca.ts",
+   "resolve_para": "src/components/navigation/PageTransition.tsx"
   },
   {
    "rotulo": "Sistema de metas",

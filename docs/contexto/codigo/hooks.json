@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 167,
+ "total": 168,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -1925,6 +1925,32 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useDestaqueDeNotificacao.ts",
+   "hooks_exportados": [
+    "useDestaqueDaUrl",
+    "useRealceDeNotificacao"
+   ],
+   "linhas": 96,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useSearchParams",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/achievements/AchievementGrid.tsx",
+    "src/components/duels/DuelCard.tsx",
+    "src/pages/SocialFeed.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useDevelopmentPlans.ts",
    "hooks_exportados": [
     "useCompetencies",
@@ -3719,10 +3745,11 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 37,
+   "usado_por": 38,
    "usado_por_arquivos": [
     "src/components/AppSidebar.tsx",
     "src/components/ExecutiveReportPreferenceToggle.tsx",
+    "src/components/GlobalSearch.tsx",
     "src/components/MobileDrawer.tsx",
     "src/components/StatsGrid.tsx",
     "src/components/admin/UsersManager.tsx",
@@ -3749,8 +3776,7 @@
     "src/pages/LuckyWheelPage.tsx",
     "src/pages/MemoryGamePage.tsx",
     "src/pages/Mentoria.tsx",
-    "src/pages/OpinionChannel.tsx",
-    "src/pages/Pdi.tsx"
+    "src/pages/OpinionChannel.tsx"
    ],
    "coberto_por_testes": 2
   },
@@ -4097,9 +4123,10 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 10,
+   "usado_por": 11,
    "usado_por_arquivos": [
     "src/components/FlashSalesBanner.tsx",
+    "src/components/GlobalSearch.tsx",
     "src/components/RewardsShop.tsx",
     "src/components/auction/AuctionAdminForm.tsx",
     "src/components/shop-admin/PromotionsManager.tsx",

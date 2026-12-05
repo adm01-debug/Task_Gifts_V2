@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b525ba3d6c906a9c516703e7698a4ab298955a4f",
+  "sha": "a2341387fbb7906cd35d2f96cf4be2a627408c1d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 22:28 UTC",
-  "files_total": 1900,
-  "code_files": 1782,
-  "code_lines": 311598
+  "generated_at": "2026-12-05 23:04 UTC",
+  "files_total": 1904,
+  "code_files": 1786,
+  "code_lines": 312241
  },
  "version": "1.3.2",
- "facts_hash": "9d7214c8fac62d84",
+ "facts_hash": "5cdd604f7d99b5a7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,8 +203,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 726,
-   ".ts": 679,
+   ".tsx": 728,
+   ".ts": 681,
    ".sql": 341,
    ".mjs": 27,
    ".py": 5,
@@ -48701,7 +48701,7 @@
      "add_coins",
      "add_xp"
     ],
-    "deps_count": 90
+    "deps_count": 91
    },
    {
     "path": "",
@@ -49576,7 +49576,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -49736,6 +49736,9 @@
      "roles",
      "seasonal_challenges",
      "seasonal_events",
+     "shop_promotions",
+     "shop_purchases",
+     "shop_rewards",
      "team_members",
      "trail_enrollments",
      "trail_modules",
@@ -49750,6 +49753,7 @@
     "rpc_transitive": [
      "add_coins",
      "add_xp",
+     "admin_profile_directory",
      "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
@@ -49757,9 +49761,10 @@
      "give_kudos",
      "increment_announcement_views",
      "increment_quests_completed",
-     "increment_streak"
+     "increment_streak",
+     "purchase_shop_reward"
     ],
-    "deps_count": 238
+    "deps_count": 240
    },
    {
     "path": "",
@@ -50747,7 +50752,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 84
+    "deps_count": 85
    },
    {
     "path": "",
@@ -52948,7 +52953,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 492,
+  "components_count": 493,
   "hooks": [
    {
     "name": "useContacts",
@@ -53725,6 +53730,14 @@
    {
     "name": "useSetManager",
     "file": "src/hooks/useDepartments.ts"
+   },
+   {
+    "name": "useDestaqueDaUrl",
+    "file": "src/hooks/useDestaqueDeNotificacao.ts"
+   },
+   {
+    "name": "useRealceDeNotificacao",
+    "file": "src/hooks/useDestaqueDeNotificacao.ts"
    },
    {
     "name": "useDevelopmentPlans",
@@ -55788,8 +55801,8 @@
   },
   {
    "module": "src/components",
-   "files": 486,
-   "lines": 85509,
+   "files": 487,
+   "lines": 85843,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55851,8 +55864,8 @@
     "SEOHead.tsx: SEOHead Component Provides dynamic meta tags for SEO optimization",
     "DashboardHeader.tsx: Core & Libs",
     "index.ts: Mobile-specific components",
-    "index.ts: Security module components",
-    "menus.tsx: Estrutura dos menus (lateral e barra \"Mais\"), visivel por papel. Titulo, icone e ordem do item ficam aqui; quem decide se a pessoa enxerga o item e o manifesto de rotas (`minRole` em src/lib/routes.ts), para menu e rota nunca discordarem."
+    "destinosDaBusca.ts: Etapa 173: registro unico de destinos (telas) e acoes da busca. Telas vem do manifesto de rotas (`routeManifest`), que ja' guarda rotulo, nivel e papel minimo — assim uma rota nova aparece na busca sem tocar aqui. Acoes e sinonimos ficam neste arquivo. A busca oculta o que o papel nao abre (`rotaLib …",
+    "index.ts: Security module components"
    ],
    "deps": [
     "@radix-ui/react-accordion",
@@ -56026,8 +56039,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 138,
-   "lines": 15946,
+   "files": 139,
+   "lines": 16042,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -56089,6 +56102,7 @@
     "useAdminUsers.utils.ts: Etapa 152/153: resumo das ações em lote, mantido fora do hook para ser testável.",
     "useChartColors.ts: Paleta unica dos graficos (etapa 107). As cores vem dos tokens --chart-1..8, que mudam com o tema claro/escuro. Alem da cor, cada serie ganha um traco e marcador proprios: quem nao distingue verde de ambar continua lendo o grafico pela forma.",
     "useDebounce.ts: Custom debounce hook for rate-limiting user inputs Prevents excessive API calls and improves performance",
+    "useDestaqueDeNotificacao.ts: Etapa 174: a notificacao leva de volta ao item que a motivou. O destino (`?highlight=<tipo>:<id>`) e' calculado por `resolveNotificationUrl`. Esta pagina rola ate o elemento do item (`data-destaque=\"<tipo>:<id>\"`), aplica realce por ~3s e remove o parametro da URL para o link nao repetir o efeito ao …",
     "useI18n.ts: useI18n Hook Provides internationalization functionality for the application",
     "useSEO.ts: useSEO Hook Provides SEO utilities and page-specific configurations"
    ],
@@ -56152,6 +56166,7 @@
     "src/hooks/useDemographics.ts",
     "src/hooks/useDepartmentWars.ts",
     "src/hooks/useDepartments.ts",
+    "src/hooks/useDestaqueDeNotificacao.ts",
     "src/hooks/useDevelopmentPlans.ts",
     "src/hooks/useDeviceDetection.ts",
     "src/hooks/useDraftAutosave.ts",
@@ -56189,8 +56204,7 @@
     "src/hooks/useNineBox.ts",
     "src/hooks/useNotifications.ts",
     "src/hooks/useNr1Risk.ts",
-    "src/hooks/useOnboarding.ts",
-    "src/hooks/useOneOnOnePreparation.ts"
+    "src/hooks/useOnboarding.ts"
    ]
   },
   {
@@ -56238,7 +56252,7 @@
   {
    "module": "src/lib",
    "files": 129,
-   "lines": 23922,
+   "lines": 23950,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56395,7 +56409,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 26368,
+   "lines": 26376,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56569,7 +56583,7 @@
   {
    "module": "src/services",
    "files": 101,
-   "lines": 23086,
+   "lines": 23087,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -56959,8 +56973,8 @@
   },
   {
    "module": "src/test",
-   "files": 315,
-   "lines": 38956,
+   "files": 317,
+   "lines": 39132,
    "tables": [
     "kudos",
     "profiles"
@@ -57054,6 +57068,7 @@
     "src/test/buscaGlobalDestino.test.tsx",
     "src/test/buscaGlobalQuestDestacada.test.tsx",
     "src/test/buscaMobileEstados172.test.tsx",
+    "src/test/buscaTelasAcoes173.test.tsx",
     "src/test/cabecalhoMobile.test.ts",
     "src/test/cabecalhoStickyFoco.test.ts",
     "src/test/campaignImport.simulation.test.ts",
@@ -57083,8 +57098,7 @@
     "src/test/coresDeJogoSeguemTema.test.ts",
     "src/test/dailyWager.test.ts",
     "src/test/demographicValuesPanel.test.tsx",
-    "src/test/demographicsService.test.ts",
-    "src/test/departmentWar.simulation.test.ts"
+    "src/test/demographicsService.test.ts"
    ]
   },
   {
@@ -63278,6 +63292,16 @@
     "values": "all | easy | medium | hard | expert"
    },
    {
+    "file": "src/components/search/destinosDaBusca.ts",
+    "name": "PapelMinimo",
+    "values": "admin | manager"
+   },
+   {
+    "file": "src/components/search/destinosDaBusca.ts",
+    "name": "EscopoDaBusca",
+    "values": "tudo | acoes | pessoas | trilhas | loja"
+   },
+   {
     "file": "src/components/social/FeedFilters.tsx",
     "name": "ActivityType",
     "values": "all | xp_gained | level_up | quest_completed | kudos_given | kudos_received | achievement_unlocked | streak_updated"
@@ -66516,10 +66540,6 @@
     "text": "Etapa 172: lista vazia por falha de rede nao pode parecer \"nao encontrei\"."
    },
    {
-    "file": "src/components/GlobalSearch.tsx",
-    "text": "O invólucro não pode ser focável nem um segundo botão: o gatilho"
-   },
-   {
     "file": "src/components/IpAccessGuard.tsx",
     "text": "Fail open: indisponibilidade do verificador não pode travar o acesso."
    },
@@ -66710,6 +66730,14 @@
    {
     "file": "src/components/rbac/ProtectedRoute.tsx",
     "text": "nao pode ver. Oferece caminho de volta em vez de um beco sem saida."
+   },
+   {
+    "file": "src/components/search/destinosDaBusca.ts",
+    "text": "nivel e papel minimo — assim uma rota nova aparece na busca sem tocar aqui."
+   },
+   {
+    "file": "src/components/search/destinosDaBusca.ts",
+    "text": "(`rotaLiberadaPara`), a mesma regra do menu lateral."
    },
    {
     "file": "src/components/search/searchUtils.ts",
@@ -79032,6 +79060,16 @@
     "value": "8"
    },
    {
+    "file": "src/hooks/useDestaqueDeNotificacao.ts",
+    "name": "DURACAO_REALCE_MS",
+    "value": "3"
+   },
+   {
+    "file": "src/hooks/useDestaqueDeNotificacao.ts",
+    "name": "PARAMETRO_DESTAQUE",
+    "value": "\"highlight\""
+   },
+   {
     "file": "src/hooks/useDraftAutosave.ts",
     "name": "VERSAO",
     "value": "1"
@@ -80625,6 +80663,18 @@
     "file": "src/components/GlobalSearch.tsx",
     "field": "tipo",
     "value": "resultados",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/GlobalSearch.tsx",
+    "field": "type",
+    "value": "action",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/GlobalSearch.tsx",
+    "field": "type",
+    "value": "action",
     "kind": "escreve"
    },
    {
@@ -89737,7 +89787,7 @@
    },
    {
     "file": "src/pages/SocialFeed.tsx",
-    "line": "delay: Math.min(index * 0.03, 0.5),"
+    "line": "transition={{ duration: 0.2, delay: Math.min(index * 0.03, 0.5) }}"
    },
    {
     "file": "src/pages/TrailDetail.tsx",
@@ -91506,6 +91556,30 @@
     "name": "nao consulta dados ate a busca ser aberta"
    },
    {
+    "file": "src/test/buscaTelasAcoes173.test.tsx",
+    "name": "etapa 173 — escopo da busca"
+   },
+   {
+    "file": "src/test/buscaTelasAcoes173.test.tsx",
+    "name": "le os prefixos sem apagar o termo"
+   },
+   {
+    "file": "src/test/buscaTelasAcoes173.test.tsx",
+    "name": "colaborador nao ve telas de admin nem acoes de gestor"
+   },
+   {
+    "file": "src/test/buscaTelasAcoes173.test.tsx",
+    "name": "admin ve telas /admin e acoes de admin"
+   },
+   {
+    "file": "src/test/buscaTelasAcoes173.test.tsx",
+    "name": "buscar "
+   },
+   {
+    "file": "src/test/buscaTelasAcoes173.test.tsx",
+    "name": "buscar "
+   },
+   {
     "file": "src/test/cabecalhoMobile.test.ts",
     "name": "cabecalho no celular"
    },
@@ -93116,6 +93190,30 @@
    {
     "file": "src/test/departmentWarConfig.simulation.test.ts",
     "name": "e deterministico: mesma entrada, mesmo parecer"
+   },
+   {
+    "file": "src/test/destaqueNotificacao174.test.tsx",
+    "name": "etapa 174 - deep link de notificação com contexto"
+   },
+   {
+    "file": "src/test/destaqueNotificacao174.test.tsx",
+    "name": "lê o parâmetro destacado"
+   },
+   {
+    "file": "src/test/destaqueNotificacao174.test.tsx",
+    "name": "destaca a conquista apontada pela notificação"
+   },
+   {
+    "file": "src/test/destaqueNotificacao174.test.tsx",
+    "name": "não destaca itens que não são o alvo"
+   },
+   {
+    "file": "src/test/destaqueNotificacao174.test.tsx",
+    "name": "remove o realce depois do tempo"
+   },
+   {
+    "file": "src/test/destaqueNotificacao174.test.tsx",
+    "name": "monta o destino com contexto para %s"
    },
    {
     "file": "src/test/destinoRedefinirSenha.test.tsx",
@@ -102096,6 +102194,10 @@
    {
     "file": "src/hooks/useBossBattles.ts",
     "call": "publish("
+   },
+   {
+    "file": "src/hooks/useDestaqueDeNotificacao.ts",
+    "call": ".add(\"ring-2\""
    },
    {
     "file": "src/hooks/usePushNotifications.ts",
@@ -137248,11 +137350,12 @@
   },
   "src/components/GlobalSearch.tsx": {
    "path": "src/components/GlobalSearch.tsx",
-   "lines": 264,
+   "lines": 332,
    "exports": [
     "function GlobalSearch"
    ],
    "navigates": [
+    "/loja?reward=",
     "/manager?quest=",
     "/profile?user=",
     "/trails/"
@@ -137276,6 +137379,16 @@
     {
      "field": "tipo",
      "value": "resultados",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "action",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "action",
      "kind": "escreve"
     },
     {
@@ -137340,8 +137453,7 @@
     }
    ],
    "rule_comments": [
-    "Etapa 172: lista vazia por falha de rede nao pode parecer \"nao encontrei\".",
-    "O invólucro não pode ser focável nem um segundo botão: o gatilho"
+    "Etapa 172: lista vazia por falha de rede nao pode parecer \"nao encontrei\"."
    ]
   },
   "src/components/GoalsWidget.tsx": {
@@ -138328,7 +138440,7 @@
   },
   "src/components/achievements/AchievementGrid.tsx": {
    "path": "src/components/achievements/AchievementGrid.tsx",
-   "lines": 229,
+   "lines": 260,
    "exports": [
     "function AchievementGrid"
    ],
@@ -140421,7 +140533,7 @@
   },
   "src/components/duels/DuelCard.tsx": {
    "path": "src/components/duels/DuelCard.tsx",
-   "lines": 129,
+   "lines": 132,
    "exports": [
     "const DuelCard"
    ],
@@ -142599,7 +142711,7 @@
   },
   "src/components/search/SearchResultsList.tsx": {
    "path": "src/components/search/SearchResultsList.tsx",
-   "lines": 241,
+   "lines": 327,
    "exports": [
     "function SearchResultsList"
    ],
@@ -142655,6 +142767,38 @@
      "kind": "compara"
     }
    ]
+  },
+  "src/components/search/destinosDaBusca.ts": {
+   "path": "src/components/search/destinosDaBusca.ts",
+   "lines": 146,
+   "exports": [
+    "type PapelMinimo",
+    "interface DestinoDaBusca",
+    "interface AcaoDaBusca",
+    "const SINONIMOS_DE_TELAS",
+    "const ACOES_DA_BUSCA",
+    "interface RecompensaBuscavel",
+    "function destinosVisiveis",
+    "function acoesVisiveis",
+    "type EscopoDaBusca",
+    "function lerEscopo",
+    "const SUGESTOES_DO_VAZIO"
+   ],
+   "enums": [
+    {
+     "name": "PapelMinimo",
+     "values": "admin | manager"
+    },
+    {
+     "name": "EscopoDaBusca",
+     "values": "tudo | acoes | pessoas | trilhas | loja"
+    }
+   ],
+   "rule_comments": [
+    "nivel e papel minimo — assim uma rota nova aparece na busca sem tocar aqui.",
+    "(`rotaLiberadaPara`), a mesma regra do menu lateral."
+   ],
+   "doc": "Etapa 173: registro unico de destinos (telas) e acoes da busca. Telas vem do manifesto de rotas (`routeManifest`), que ja' guarda rotulo, nivel e papel minimo — assim uma rota nova aparece na busca sem tocar aqui. Acoes e sinonimos ficam neste arquivo. A busca oculta o que o papel nao abre (`rotaLib …"
   },
   "src/components/search/searchUtils.ts": {
    "path": "src/components/search/searchUtils.ts",
@@ -145747,6 +145891,37 @@
     "useAddTeamMember",
     "useRemoveTeamMember",
     "useSetManager"
+   ]
+  },
+  "src/hooks/useDestaqueDeNotificacao.ts": {
+   "path": "src/hooks/useDestaqueDeNotificacao.ts",
+   "lines": 96,
+   "exports": [
+    "const DURACAO_REALCE_MS",
+    "const PARAMETRO_DESTAQUE",
+    "interface Destaque",
+    "function lerDestaque",
+    "function atributoDestaque",
+    "function useDestaqueDaUrl",
+    "function useRealceDeNotificacao"
+   ],
+   "params": [
+    {
+     "name": "DURACAO_REALCE_MS",
+     "value": "3"
+    },
+    {
+     "name": "PARAMETRO_DESTAQUE",
+     "value": "\"highlight\""
+    }
+   ],
+   "doc": "Etapa 174: a notificacao leva de volta ao item que a motivou. O destino (`?highlight=<tipo>:<id>`) e' calculado por `resolveNotificationUrl`. Esta pagina rola ate o elemento do item (`data-destaque=\"<tipo>:<id>\"`), aplica realce por ~3s e remove o parametro da URL para o link nao repetir o efeito ao …",
+   "hooks": [
+    "useDestaqueDaUrl",
+    "useRealceDeNotificacao"
+   ],
+   "side_effects": [
+    ".add(\"ring-2\""
    ]
   },
   "src/hooks/useDevelopmentPlans.ts": {
@@ -151463,10 +151638,11 @@
   },
   "src/lib/notificationUrl.ts": {
    "path": "src/lib/notificationUrl.ts",
-   "lines": 100,
+   "lines": 128,
    "exports": [
     "const ROTA_POR_TIPO",
-    "function resolveNotificationUrl"
+    "function resolveNotificationUrl",
+    "function comDestaque"
    ],
    "status_values": [
     {
@@ -155631,7 +155807,7 @@
   },
   "src/pages/SocialFeed.tsx": {
    "path": "src/pages/SocialFeed.tsx",
-   "lines": 453,
+   "lines": 461,
    "exports": [
     "function SocialFeedPage"
    ],
@@ -155675,7 +155851,7 @@
     "const weekAgo = subDays(now, 7);"
    ],
    "percents": [
-    "delay: Math.min(index * 0.03, 0.5),"
+    "transition={{ duration: 0.2, delay: Math.min(index * 0.03, 0.5) }}"
    ]
   },
   "src/pages/Surveys.tsx": {
@@ -159433,7 +159609,7 @@
   },
   "src/services/kudosService.ts": {
    "path": "src/services/kudosService.ts",
-   "lines": 279,
+   "lines": 280,
    "exports": [
     "interface KudosBadge",
     "interface Kudos",
@@ -165369,6 +165545,25 @@
     "nao consulta dados ate a busca ser aberta"
    ]
   },
+  "src/test/buscaTelasAcoes173.test.tsx": {
+   "path": "src/test/buscaTelasAcoes173.test.tsx",
+   "lines": 105,
+   "is_test": true,
+   "temporal": [
+    "await user.click(await screen.findByText(\"Fone Bluetooth\", {}, { timeout: 2000 }));",
+    "expect(await screen.findByText(\"Ações\", {}, { timeout: 2000 })).toBeInTheDocument();",
+    "expect(await screen.findByText(\"Bater ponto\", {}, { timeout: 2000 })).toBeInTheDocument();",
+    "expect(await screen.findByText(\"Telas\", {}, { timeout: 2000 })).toBeInTheDocument();"
+   ],
+   "tests": [
+    "etapa 173 — escopo da busca",
+    "le os prefixos sem apagar o termo",
+    "colaborador nao ve telas de admin nem acoes de gestor",
+    "admin ve telas /admin e acoes de admin",
+    "buscar ",
+    "buscar "
+   ]
+  },
   "src/test/cabecalhoMobile.test.ts": {
    "path": "src/test/cabecalhoMobile.test.ts",
    "lines": 61,
@@ -166050,6 +166245,19 @@
     "bloqueia chave de metrica invalida",
     "alerta (sem bloquear) sobre custo elevado",
     "e deterministico: mesma entrada, mesmo parecer"
+   ]
+  },
+  "src/test/destaqueNotificacao174.test.tsx": {
+   "path": "src/test/destaqueNotificacao174.test.tsx",
+   "lines": 71,
+   "is_test": true,
+   "tests": [
+    "etapa 174 - deep link de notificação com contexto",
+    "lê o parâmetro destacado",
+    "destaca a conquista apontada pela notificação",
+    "não destaca itens que não são o alvo",
+    "remove o realce depois do tempo",
+    "monta o destino com contexto para %s"
    ]
   },
   "src/test/destinoRedefinirSenha.test.tsx": {
@@ -176018,10 +176226,29 @@
   }
  },
  "git": {
-  "sha": "b525ba3d6c906a9c516703e7698a4ab298955a4f",
+  "sha": "a2341387fbb7906cd35d2f96cf4be2a627408c1d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "a234138",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat: busca por telas, acoes e recompensas com prefixos e filtro por papel (etapa 173) (#467)",
+    "files": [
+     "src/components/GlobalSearch.tsx",
+     "src/components/achievements/AchievementGrid.tsx",
+     "src/components/duels/DuelCard.tsx",
+     "src/components/search/SearchResultsList.tsx",
+     "src/components/search/destinosDaBusca.ts",
+     "src/hooks/useDestaqueDeNotificacao.ts",
+     "src/lib/notificationUrl.ts",
+     "src/pages/SocialFeed.tsx",
+     "src/services/kudosService.ts",
+     "src/test/buscaTelasAcoes173.test.tsx",
+     "src/test/destaqueNotificacao174.test.tsx"
+    ]
+   },
    {
     "sha": "b525ba3",
     "date": "2026-12-05",
@@ -176415,20 +176642,13 @@
      "src/test/swipeNavigationOverlay.test.tsx",
      "src/test/swipeNavigationSemHistorico.test.tsx"
     ]
-   },
-   {
-    "sha": "e982c1a",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat: rede e carregamento anunciados por regioes vivas (#438)",
-    "files": [
-     "src/components/mobile/NetworkStatusBar.tsx",
-     "src/components/navigation/TopLoadingBar.tsx",
-     "src/test/regioesVivasRede.test.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/components/GlobalSearch.tsx",
+    4
+   ],
    [
     "src/pages/QuestBuilder.tsx",
     4
@@ -176436,10 +176656,6 @@
    [
     "src/components/MobileDrawer.tsx",
     4
-   ],
-   [
-    "src/components/GlobalSearch.tsx",
-    3
    ],
    [
     "src/pages/Shop.tsx",
@@ -176452,6 +176668,10 @@
    [
     "src/components/mobile/MobileBottomNav.tsx",
     3
+   ],
+   [
+    "src/components/search/SearchResultsList.tsx",
+    2
    ],
    [
     "src/hooks/useProfiles.ts",
@@ -176503,10 +176723,6 @@
    ],
    [
     "src/test/mobileBottomNavHistorico.test.tsx",
-    2
-   ],
-   [
-    "src/components/dashboard/DashboardHeader.tsx",
     2
    ]
   ]

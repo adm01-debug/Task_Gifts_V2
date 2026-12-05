@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b525ba3d6c` · branch `main` · 2026-12-05 22:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a2341387fb` · branch `main` · 2026-12-05 23:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1352,6 +1352,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | EstadoAtualizacao | idle \| sucesso \| falha | `src/components/mobile/useAtualizacao.ts` |
 | CategoryFilter | all \| trails \| quests \| users | `src/components/search/SearchFilters.tsx` |
 | DifficultyFilter | all \| easy \| medium \| hard \| expert | `src/components/search/SearchFilters.tsx` |
+| PapelMinimo | admin \| manager | `src/components/search/destinosDaBusca.ts` |
+| EscopoDaBusca | tudo \| acoes \| pessoas \| trilhas \| loja | `src/components/search/destinosDaBusca.ts` |
 | ActivityType | all \| xp_gained \| level_up \| quest_completed \| kudos_given \| kudos_received \| achievement_unlocked \| streak_updated | `src/components/social/FeedFilters.tsx` |
 | PeriodType | today \| week \| month \| all \| custom | `src/components/social/FeedFilters.tsx` |
 | ErrorStateVariant | error \| not-found \| forbidden \| offline \| crash | `src/components/ui/error-state.tsx` |
@@ -2825,7 +2827,7 @@ _nenhum item encontrado_
 | `transition={{ delay: index * 0.05 }}` | `src/pages/LearningTrails.tsx` |
 | `Recompensa variável saudável: 15% a 40%` | `src/pages/LuckyWheelAdmin.tsx` |
 | `transition={{ delay: index * 0.1 }}` | `src/pages/SeasonalEventDetail.tsx` |
-| `delay: Math.min(index * 0.03, 0.5),` | `src/pages/SocialFeed.tsx` |
+| `transition={{ duration: 0.2, delay: Math.min(index * 0.03, 0.5) }}` | `src/pages/SocialFeed.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/pages/TrailDetail.tsx` |
 | `const technicalValue = Math.min(100, (moduleProgress?.length \|\| 0) * 10 + avgScore * 0.5);` | `src/services/competencyService.ts` |
 | `(avgCompletionRate * 0.4) + (activityRate * 0.4) + (Math.min(totalTrainingHours, 100) * 0.2)` | `src/services/engagementReportsService.ts` |
@@ -2904,6 +2906,8 @@ _nenhum item encontrado_
 | `MOBILE_BREAKPOINT` | `768` | `src/hooks/use-mobile.tsx` |
 | `STALE` | `60` | `src/hooks/useActionPlans.ts` |
 | `CHART_SERIES_MAX` | `8` | `src/hooks/useChartColors.ts` |
+| `DURACAO_REALCE_MS` | `3` | `src/hooks/useDestaqueDeNotificacao.ts` |
+| `PARAMETRO_DESTAQUE` | `"highlight"` | `src/hooks/useDestaqueDeNotificacao.ts` |
 | `VERSAO` | `1` | `src/hooks/useDraftAutosave.ts` |
 | `VALIDADE_MS` | `7` | `src/hooks/useDraftAutosave.ts` |
 | `ATRASO_MS` | `800` | `src/hooks/useDraftAutosave.ts` |
@@ -3796,7 +3800,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (3053 testes em 342 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3065 testes em 344 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3950,8 +3954,10 @@ _nenhum item encontrado_
 | `src/test/bossReport.simulation.test.ts` | 6 | buildBossReport — simulação massiva · mantém coerência entre seções em 600 cenários · gera CSV multi-seção seguro contra injeção de fórmula · sem janela, o resumo equivale ao motor de histórico … |
 | `src/test/bossWinRateGoals.simulation.test.ts` | 6 | evaluateWinRateGoals — simulação massiva · mantém invariantes em 800 cenários · não sobrepõe janelas: batalha do limite entra em apenas uma · detecta queda crítica de aproveitamento … |
 | `src/test/botaoFeedbackNeutro.test.tsx` | 6 | Button não promete sucesso no clique (etapa 56) · variante hero não toca som nenhum no clique (o resultado decide) · Excluir (destructive) não soa erro enquanto a ação ainda pode dar certo (etapa 74) · asChild (link) tem o mesmo toque do botão normal … |
+| `src/test/buscaTelasAcoes173.test.tsx` | 6 | etapa 173 — escopo da busca · le os prefixos sem apagar o termo · colaborador nao ve telas de admin nem acoes de gestor · admin ve telas /admin e acoes de admin … |
 | `src/test/certificates.simulation.test.ts` | 6 | certificados verificáveis — simulação · gera códigos sempre no formato público esperado (500 cenários) · nunca usa caracteres ambíguos (0, O, 1, I) · monta URL de verificação absoluta e sem barras duplicadas … |
 | `src/test/chunkComRetry.test.tsx` | 6 | recuperacao de falha de chunk (etapa 58) · reconhece o erro de chunk e ignora erro comum · tenta o import de novo apos 800 ms antes de desistir · a tela de falha de chunk oferece atualizar, sem falar em equipe notificada … |
+| `src/test/destaqueNotificacao174.test.tsx` | 6 | etapa 174 - deep link de notificação com contexto · lê o parâmetro destacado · destaca a conquista apontada pela notificação · não destaca itens que não são o alvo … |
 | `src/test/dueloDesfazer.test.ts` | 6 | duelsService.restoreDuel · restaura quando o duelo ainda está recusado e dentro da janela · avisa que o duelo mudou quando o adversário já agiu, sem gravar nada · avisa que o duelo mudou quando a gravação não encontra mais o status esperado … |
 | `src/test/fonteUnicaRotulos.test.ts` | 6 | fonte única de nomes de tela (etapa 79) · todo rótulo de menu sai do manifesto · a barra inferior é derivada do manifesto · barra inferior tem no máximo 5 itens e nunca duplica rota … |
 | `src/test/formatacaoPtBr.test.tsx` | 6 | formatacao unica em pt-BR (etapa 75) · usa ponto de milhar e virgula decimal mesmo com o aparelho em en-US · formatCoins concorda singular e plural · formatDate cobre curta, longa, data e hora … |
@@ -4098,9 +4104,7 @@ _nenhum item encontrado_
 | `src/test/auditoriaAtualizando.test.tsx` | 3 | tabela de auditoria com atualizacao em curso (etapa 66) · mantem as linhas anteriores e anuncia que esta atualizando · sem atualizacao nao mostra barra nem esmaece |
 | `src/test/backLinkCelular.test.tsx` | 3 | trilha de contexto no celular (etapa 33) · mostra o pai imediato como link acima do titulo · no desktop nao repete o link (o breadcrumb completo ja mostra a trilha) |
 | `src/test/barraDeProgressoReal.test.tsx` | 3 | barra de topo guiada por carregamento real (etapa 60) · aparece só depois de 100 ms quando o chunk da rota está baixando · uma query sem dados mantém a barra; refetch com dados não acende |
-| `src/test/botaoCarregando.test.tsx` | 3 | Button loading · troca o rotulo pelo loadingText sem perder a largura reservada · falha explicita quando pede loading com asChild |
-| `src/test/buscaGlobalDestino.test.tsx` | 3 | busca global leva ao resultado certo · usuario encontrado abre o perfil DELE, nao o de quem busca · quest abre o painel com a quest escolhida |
-| … +42 linhas — lista completa em `context.json` | | |
+| … +44 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4119,6 +4123,7 @@ _nenhum item encontrado_
 | `.add("reduce-motion"` | `src/components/accessibility/AccessibilityProvider.tsx` |
 | `publish(` | `src/hooks/useAuctions.ts` |
 | `publish(` | `src/hooks/useBossBattles.ts` |
+| `.add("ring-2"` | `src/hooks/useDestaqueDeNotificacao.ts` |
 | `notifyAchievement` | `src/hooks/usePushNotifications.ts` |
 | `notifyChallengeExpiring` | `src/hooks/usePushNotifications.ts` |
 | `notifyComboMultiplier` | `src/hooks/usePushNotifications.ts` |
@@ -4163,7 +4168,6 @@ _nenhum item encontrado_
 | Ref: o intervalo de ociosidade nao pode reiniciar a cada render. | `src/components/AtualizacaoDoApp.tsx` |
 | CustomTooltip must be a simple function (not a component receiving refs) | `src/components/CompetencyRadar.tsx` |
 | Etapa 172: lista vazia por falha de rede nao pode parecer "nao encontrei". | `src/components/GlobalSearch.tsx` |
-| O invólucro não pode ser focável nem um segundo botão: o gatilho | `src/components/GlobalSearch.tsx` |
 | Fail open: indisponibilidade do verificador não pode travar o acesso. | `src/components/IpAccessGuard.tsx` |
 | O prazo do ciclo vem de `week_start` (segunda 00:00 em São Paulo) e o | `src/components/LeagueCard.tsx` |
 | quando o aviso expira); as grandes continuam pedindo confirmacao. | `src/components/NotificationCenter.tsx` |
@@ -4212,6 +4216,8 @@ _nenhum item encontrado_
 | Se não precisa de verificação RBAC, apenas autenticação | `src/components/rbac/ProtectedRoute.tsx` |
 | Check if user has required access | `src/components/rbac/ProtectedRoute.tsx` |
 | nao pode ver. Oferece caminho de volta em vez de um beco sem saida. | `src/components/rbac/ProtectedRoute.tsx` |
+| nivel e papel minimo — assim uma rota nova aparece na busca sem tocar aqui. | `src/components/search/destinosDaBusca.ts` |
+| (`rotaLiberadaPara`), a mesma regra do menu lateral. | `src/components/search/destinosDaBusca.ts` |
 | o que o gestor buscou (nome de colaborador e dado de RH) nao pode aparecer | `src/components/search/searchUtils.ts` |
 | contagem e' o sinal de alerta: adiado com prazo vencido quer dizer que o | `src/components/security/PushOutboxHealthPanel.tsx` |
 | Sem dado (consulta falhou) nao pode aparecer como zero. | `src/components/security/PushOutboxHealthPanel.tsx` |
@@ -4457,5 +4463,4 @@ _nenhum item encontrado_
 | * Registra a aposta. Validações finais (saldo, limite, duplicidade) são do banco. */ | `src/services/dailyWagerService.ts` |
 | * Encerramento e credito de premios (apenas admin, idempotente no banco). */ | `src/services/departmentWarService.ts` |
 | * Mínimo de respondentes exigido pelo banco para revelar qualquer recorte. */ | `src/services/engagementDiagnosticsService.ts` |
-| O banco já aplica o mínimo de respondentes por período. | `src/services/engagementDiagnosticsService.ts` |
-| … +88 linhas — lista completa em `context.json` | |
+| … +89 linhas — lista completa em `context.json` | |

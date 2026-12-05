@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b525ba3d6c906a9c516703e7698a4ab298955a4f",
+  "commit": "a2341387fbb7906cd35d2f96cf4be2a627408c1d",
   "branch": "main",
-  "data_commit": "2026-12-05T19:24:13-03:00",
+  "data_commit": "2026-12-05T20:00:39-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "a234138",
+    "data": "2026-12-05",
+    "assunto": "feat: busca por telas, acoes e recompensas com prefixos e filtro por papel (etapa 173) (#467)"
+   },
    {
     "sha": "b525ba3",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "9c817cd",
     "data": "2026-12-05",
     "assunto": "feat: dialogo de resgate com linguagem clara e foco devolvido (etapa 142) (#443)"
-   },
-   {
-    "sha": "5eaef68",
-    "data": "2026-12-05",
-    "assunto": "feat: anuncio da troca de rota no leitor de tela (etapa 143) (#444)"
    }
   ],
-  "arquivos_mudados_7d": 976,
+  "arquivos_mudados_7d": 980,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -262,6 +262,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/components/GlobalSearch.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/components/NotificationCenter.tsx",
     "mudancas": 10
    },
@@ -282,19 +286,15 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/pages/SocialFeed.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "docs/agentes/mapa-repo.md",
     "mudancas": 9
    },
    {
     "arquivo": "scripts/supabase_snapshot/snapshot.py",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/GlobalSearch.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/PeerRecognition.tsx",
     "mudancas": 9
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1889,
-  "arquivos_codigo": 1435,
-  "linhas_codigo": 264404,
+  "arquivos_total": 1893,
+  "arquivos_codigo": 1439,
+  "linhas_codigo": 265047,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
-  "itens_menu": 19,
+  "itens_menu": 30,
   "modulos": 74,
   "componentes": 548,
-  "hooks": 167,
+  "hooks": 168,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 358,
+  "testes": 360,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -395,8 +395,8 @@
    "linhas": 420
   },
   "src/components": {
-   "arquivos": 486,
-   "linhas": 85509
+   "arquivos": 487,
+   "linhas": 85843
   },
   "src/constants": {
    "arquivos": 1,
@@ -407,8 +407,8 @@
    "linhas": 730
   },
   "src/hooks": {
-   "arquivos": 138,
-   "linhas": 15946
+   "arquivos": 139,
+   "linhas": 16042
   },
   "src/i18n": {
    "arquivos": 1,
@@ -420,7 +420,7 @@
   },
   "src/lib": {
    "arquivos": 129,
-   "linhas": 23922
+   "linhas": 23950
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -428,19 +428,19 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 26368
+   "linhas": 26376
   },
   "src/services": {
    "arquivos": 101,
-   "linhas": 23086
+   "linhas": 23087
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 315,
-   "linhas": 38956
+   "arquivos": 317,
+   "linhas": 39132
   },
   "src/tests": {
    "arquivos": 21,

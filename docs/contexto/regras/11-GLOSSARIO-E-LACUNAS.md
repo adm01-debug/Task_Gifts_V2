@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b525ba3d6c` · branch `main` · 2026-12-05 22:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a2341387fb` · branch `main` · 2026-12-05 23:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -274,6 +274,8 @@
 | `EstadoAtualizacao` (TS) | idle \| sucesso \| falha |  | `src/components/mobile/useAtualizacao.ts` |
 | `CategoryFilter` (TS) | all \| trails \| quests \| users |  | `src/components/search/SearchFilters.tsx` |
 | `DifficultyFilter` (TS) | all \| easy \| medium \| hard \| expert |  | `src/components/search/SearchFilters.tsx` |
+| `PapelMinimo` (TS) | admin \| manager |  | `src/components/search/destinosDaBusca.ts` |
+| `EscopoDaBusca` (TS) | tudo \| acoes \| pessoas \| trilhas \| loja |  | `src/components/search/destinosDaBusca.ts` |
 | `ActivityType` (TS) | all \| xp_gained \| level_up \| quest_completed \| kudos_given \| kudos_received \| achievement_unlocked \| streak_updated |  | `src/components/social/FeedFilters.tsx` |
 | `PeriodType` (TS) | today \| week \| month \| all \| custom |  | `src/components/social/FeedFilters.tsx` |
 | `ErrorStateVariant` (TS) | error \| not-found \| forbidden \| offline \| crash |  | `src/components/ui/error-state.tsx` |
@@ -305,9 +307,7 @@
 | `GoalStatus` (TS) | no_data \| on_track \| at_risk \| below_target |  | `src/lib/bossWinRateGoals.ts` |
 | `DropSeverity` (TS) | none \| watch \| warning \| critical |  | `src/lib/bossWinRateGoals.ts` |
 | `ReconciliationIssue` (TS) | ambiguous \| not_found \| duplicate \| invalid_data |  | `src/lib/campaignImport.ts` |
-| `TeamHealthSeverity` (TS) | critical \| warning \| info |  | `src/lib/campaignTeamHealth.ts` |
-| `TeamHealthCode` (TS) | team_without_members \| team_without_target \| team_zero_progress \| duplicate_team_name \| member_in_multiple_teams \| unassigned_participants \| team_already_awarded |  | `src/lib/campaignTeamHealth.ts` |
-| … +119 linhas — lista completa em `context.json` | | | |
+| … +121 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1079,
- "arestas": 4948,
+ "nos": 1081,
+ "arestas": 4957,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -94,7 +94,7 @@
   },
   {
    "arquivo": "src/hooks/useRBAC.ts",
-   "importado_por": 39
+   "importado_por": 40
   },
   {
    "arquivo": "src/components/SectionErrorBoundary.tsx",
@@ -145,15 +145,15 @@
    "importado_por": 24
   },
   {
+   "arquivo": "src/lib/routes.ts",
+   "importado_por": 23
+  },
+  {
    "arquivo": "src/components/ui/table.tsx",
    "importado_por": 22
   },
   {
    "arquivo": "src/lib/bossHistory.ts",
-   "importado_por": 22
-  },
-  {
-   "arquivo": "src/lib/routes.ts",
    "importado_por": 22
   },
   {
@@ -259,7 +259,7 @@
   {
    "modulo": "hooks",
    "depende_de": 10,
-   "importado_por": 45
+   "importado_por": 46
   },
   {
    "modulo": "lib",
@@ -332,6 +332,11 @@
    "importado_por": 1
   },
   {
+   "modulo": "components/sidebar",
+   "depende_de": 3,
+   "importado_por": 4
+  },
+  {
    "modulo": "components/trails",
    "depende_de": 6,
    "importado_por": 1
@@ -340,11 +345,6 @@
    "modulo": "components/accessibility",
    "depende_de": 2,
    "importado_por": 4
-  },
-  {
-   "modulo": "components/climate",
-   "depende_de": 5,
-   "importado_por": 1
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"
