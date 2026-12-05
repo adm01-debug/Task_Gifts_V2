@@ -36,6 +36,7 @@
    "src/hooks/useNavigationHelpers.ts",
    "src/hooks/useRouteTitle.ts",
    "src/hooks/useSwipeNavigation.ts",
+   "src/lib/anuncioDeRota.ts",
    "src/lib/lazyWithRetry.ts",
    "src/lib/pendingTwoFactor.ts",
    "src/lib/redirecionamentoSeguro.ts",
@@ -612,6 +613,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/SEOHead.tsx": [
+   "src/lib/anuncioDeRota.ts",
    "src/lib/routes.ts"
   ],
   "src/components/SeasonalEventBanner.tsx": [
@@ -2436,9 +2438,13 @@
    "src/components/navigation/GlobalBreadcrumbs.tsx",
    "src/hooks/use-mobile.tsx",
    "src/hooks/useHaptics.ts",
+   "src/lib/anuncioDeRota.ts",
    "src/lib/pageTitle.ts",
    "src/lib/routes.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/navigation/PageTransition.tsx": [
+   "src/lib/anuncioDeRota.ts"
   ],
   "src/components/navigation/ScrollToTopFABDaRota.tsx": [
    "src/components/mobile/index.ts"
@@ -3671,6 +3677,9 @@
   "src/contexts/AchievementNotificationContext.tsx": [
    "src/components/AchievementSystem.tsx",
    "src/hooks/useHaptics.ts"
+  ],
+  "src/contexts/BreadcrumbLabelContext.tsx": [
+   "src/lib/anuncioDeRota.ts"
   ],
   "src/contexts/GamificationContext.tsx": [
    "src/components/ui/gamified-toast.tsx",

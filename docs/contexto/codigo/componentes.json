@@ -36,7 +36,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 414,
+   "linhas": 420,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -4100,7 +4100,7 @@
     "PageShell"
    ],
    "export_default": null,
-   "linhas": 219,
+   "linhas": 226,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
@@ -4117,7 +4117,7 @@
     "PageTransition"
    ],
    "export_default": null,
-   "linhas": 97,
+   "linhas": 98,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useReducedMotion"
@@ -7605,7 +7605,7 @@
     "TitulosRegistrados"
    ],
    "export_default": null,
-   "linhas": 74,
+   "linhas": 83,
    "dominio": "contexts",
    "hooks_locais": [
     "useBreadcrumbLabel",

@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1370)",
+   "TypeScript (1372)",
    "SQL (341)",
    "Markdown (62)",
    "JavaScript (28)",
@@ -828,28 +828,28 @@
     "ocorrencias": 22
    },
    {
+    "papel": "status",
+    "ocorrencias": 17
+   },
+   {
     "papel": "admin",
     "ocorrencias": 16
    },
    {
-    "papel": "status",
-    "ocorrencias": 16
+    "papel": "dialog",
+    "ocorrencias": 10
    },
    {
     "papel": "user",
     "ocorrencias": 9
    },
    {
-    "papel": "dialog",
+    "papel": "button",
     "ocorrencias": 8
    },
    {
     "papel": "manager",
     "ocorrencias": 8
-   },
-   {
-    "papel": "button",
-    "ocorrencias": 7
    },
    {
     "papel": "progressbar",
@@ -860,16 +860,16 @@
     "ocorrencias": 6
    },
    {
+    "papel": "alertdialog",
+    "ocorrencias": 4
+   },
+   {
     "papel": "assistant",
     "ocorrencias": 3
    },
    {
     "papel": "group",
     "ocorrencias": 3
-   },
-   {
-    "papel": "alertdialog",
-    "ocorrencias": 2
    },
    {
     "papel": "grid",

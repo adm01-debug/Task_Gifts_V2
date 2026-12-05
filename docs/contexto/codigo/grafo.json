@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1072,
- "arestas": 4907,
+ "nos": 1073,
+ "arestas": 4912,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -263,7 +263,7 @@
   {
    "modulo": "lib",
    "depende_de": 3,
-   "importado_por": 47
+   "importado_por": 48
   },
   {
    "modulo": "services",
@@ -296,6 +296,11 @@
    "importado_por": 4
   },
   {
+   "modulo": "contexts",
+   "depende_de": 4,
+   "importado_por": 5
+  },
+  {
    "modulo": "components/campaigns",
    "depende_de": 7,
    "importado_por": 1
@@ -304,11 +309,6 @@
    "modulo": "components/manager",
    "depende_de": 7,
    "importado_por": 1
-  },
-  {
-   "modulo": "contexts",
-   "depende_de": 3,
-   "importado_por": 5
   },
   {
    "modulo": "components/prediction",

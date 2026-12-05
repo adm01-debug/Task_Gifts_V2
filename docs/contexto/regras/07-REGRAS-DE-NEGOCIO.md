@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ab11f82bf5` · branch `main` · 2026-12-05 12:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5eaef680a3` · branch `main` · 2026-12-05 12:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2894,6 +2894,7 @@ _nenhum item encontrado_
 | `STALE` | `30` | `src/hooks/useOpinions.ts` |
 | `SELETOR_OVERLAY` | `'[role="` | `src/hooks/useSwipeNavigation.ts` |
 | `VELOCIDADE_MINIMA` | `0.08` | `src/hooks/useSwipeNavigation.ts` |
+| `ID_DA_REGIAO` | `"route-announcer"` | `src/lib/anuncioDeRota.ts` |
 | `MIN_WINDOW_MS` | `10` | `src/lib/auctionAdmin.ts` |
 | `MAX_WINDOW_MS` | `30` | `src/lib/auctionAdmin.ts` |
 | `MAX_TITLE_LENGTH` | `120` | `src/lib/auctionAdmin.ts` |
@@ -3770,7 +3771,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2924 testes em 316 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2931 testes em 317 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3894,6 +3895,7 @@ _nenhum item encontrado_
 | `src/test/questBuilderEdicao.test.tsx` | 8 | QuestBuilder em modo edicao · carrega a quest do banco e atualiza o mesmo id ao salvar · id inexistente mostra erro com volta para quests, sem formulario · quest de outro gestor nao abre para edicao, a menos que seja admin … |
 | `src/test/semanaLiga.test.ts` | 8 | semanaLiga · o ciclo fecha 7 dias depois de week_start (segunda 00:00 em SP) · esconde o prazo quando week_start vem nulo ou inválido · formata dias, horas e minutos e zera no fim … |
 | `src/test/trailModuloNaUrl.test.tsx` | 8 | modulo ativo na URL da trilha · abre o viewer direto quando a URL traz ?modulo= · sem ?modulo= a pagina abre sem viewer · clicar no modulo abre e coloca ?modulo= na URL … |
+| `src/test/anuncioDeRotaEFoco.test.tsx` | 7 | anuncio da troca de rota e foco no conteudo · a regiao viva existe desde o primeiro quadro e anuncia o titulo do PageShell · no primeiro carregamento o foco nao e roubado do navegador · ao navegar para outra tela o titulo e anunciado e o main continua focavel … |
 | `src/test/boardStatsExport.simulation.test.ts` | 7 | boardStatsExport — invariantes · mantém cabeçalho estável e uma linha por desafio · neutraliza CSV injection e escapa aspas/vírgulas/quebras · não quebra com payload vazio, nulo ou corrompido … |
 | `src/test/bossDepartmentComparison.simulation.test.ts` | 7 | compareDepartments — simulação massiva · mantém invariantes em 800 cenários · normaliza janela invertida · agrupa batalhas sem departamento em bucket explícito … |
 | `src/test/botoesDeIconeNomeados.test.tsx` | 7 | fechar de dialogs e sheets · Dialog expõe botão com nome  · Sheet expõe botão com nome  · sem  … |
@@ -4073,8 +4075,7 @@ _nenhum item encontrado_
 | `src/test/rls.test.ts` | 3 | Anon user should be able to read public profile fields · Anon user should NOT be able to insert into profiles · Anon user should NOT be able to view private kudos |
 | `src/test/rolagemContainer.test.tsx` | 3 | restauracao de rolagem em container interno · volta para a posicao do container ao Voltar · abre no topo quando a tela e nova (PUSH) |
 | `src/test/rotasRegistradas.test.ts` | 3 | rotas referenciadas no código · todo link/navigate literal aponta para uma rota registrada em App.tsx · as chaves do mapa de SEO são rotas registradas |
-| `src/test/swipeNavigationSemHistorico.test.tsx` | 3 | gesto de borda sem historico · nao chama Voltar quando a tela e a primeira da sessao · continua voltando quando ha historico interno |
-| … +16 linhas — lista completa em `context.json` | | |
+| … +17 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

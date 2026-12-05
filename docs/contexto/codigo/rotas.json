@@ -1518,6 +1518,7 @@
     "Cargos",
     "admin",
     "alert",
+    "alertdialog",
     "assistant",
     "banner",
     "button",
@@ -1546,7 +1547,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -1579,9 +1580,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": false,
@@ -1636,9 +1640,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -1672,9 +1679,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -1708,9 +1718,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -1744,9 +1757,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -1780,9 +1796,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -1816,9 +1835,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -1852,9 +1874,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -1888,9 +1913,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -1924,9 +1952,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -1960,9 +1991,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -1996,9 +2030,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2032,9 +2069,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2068,9 +2108,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2104,9 +2147,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2140,9 +2186,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2176,9 +2225,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2212,9 +2264,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2248,9 +2303,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2284,9 +2342,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2320,9 +2381,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2356,9 +2420,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2392,9 +2459,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2428,9 +2498,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2464,9 +2537,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2500,9 +2576,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2536,9 +2615,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2572,9 +2654,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2608,9 +2693,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2644,9 +2732,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2680,9 +2771,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2716,9 +2810,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2752,9 +2849,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2788,9 +2888,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2824,9 +2927,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2860,9 +2966,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2896,9 +3005,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2932,9 +3044,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -2968,9 +3083,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3004,9 +3122,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3040,9 +3161,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3076,9 +3200,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3112,9 +3239,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3148,9 +3278,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3184,9 +3317,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3220,9 +3356,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": false,
@@ -3256,9 +3395,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3292,9 +3434,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3328,9 +3473,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3364,9 +3512,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3400,9 +3551,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3436,9 +3590,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3472,9 +3629,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3508,9 +3668,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3544,9 +3707,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3580,9 +3746,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3616,9 +3785,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3652,9 +3824,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3688,9 +3863,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3724,9 +3902,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3760,9 +3941,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3796,9 +3980,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3832,9 +4019,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3868,9 +4058,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3904,9 +4097,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3940,9 +4136,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -3976,9 +4175,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -4012,9 +4214,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -4048,9 +4253,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -4084,9 +4292,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -4120,9 +4331,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -4156,9 +4370,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": false,
@@ -4192,9 +4409,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -4228,9 +4448,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -4264,9 +4487,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -4300,9 +4526,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -4336,9 +4565,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -4372,9 +4604,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -4408,9 +4643,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -4444,9 +4682,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -4480,9 +4721,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -4516,9 +4760,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -4552,9 +4799,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -4588,9 +4838,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": true,
@@ -4624,9 +4877,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": false,
@@ -4659,9 +4915,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   },
   {
    "protegida": false,
@@ -4694,9 +4953,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 0
+   "arquivos_puxados": 1
   }
  ],
  "rotas_http_backend": [],

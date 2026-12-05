@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ab11f82bf5fca5654446cdde9538929566ca0aef",
+  "commit": "5eaef680a3b3ef22e3352b5ce80006ace654f445",
   "branch": "main",
-  "data_commit": "2026-12-05T09:05:10-03:00",
+  "data_commit": "2026-12-05T09:32:34-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "5eaef68",
+    "data": "2026-12-05",
+    "assunto": "feat: anuncio da troca de rota no leitor de tela (etapa 143) (#444)"
+   },
    {
     "sha": "ab11f82",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "a2b9657",
     "data": "2026-12-05",
     "assunto": "feat: travar dialogo de resgate durante o envio com saida de emergencia (etapa 112) (#417)"
-   },
-   {
-    "sha": "16f62c5",
-    "data": "2026-12-05",
-    "assunto": "fix: confirmar revogacao e rotacao de chave de API (etapa 111) (#416)"
    }
   ],
-  "arquivos_mudados_7d": 961,
+  "arquivos_mudados_7d": 962,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 55
+    "mudancas": 57
    },
    {
     "pasta": "src/components/manager",
@@ -202,12 +202,12 @@
     "mudancas": 37
    },
    {
-    "arquivo": "src/pages/Shop.tsx",
+    "arquivo": "src/App.tsx",
     "mudancas": 23
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 22
+    "arquivo": "src/pages/Shop.tsx",
+    "mudancas": 23
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1856,
-  "arquivos_codigo": 1402,
-  "linhas_codigo": 259947,
+  "arquivos_total": 1858,
+  "arquivos_codigo": 1404,
+  "linhas_codigo": 260174,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 332,
+  "testes": 333,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -392,11 +392,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 414
+   "linhas": 420
   },
   "src/components": {
    "arquivos": 485,
-   "linhas": 84421
+   "linhas": 84435
   },
   "src/constants": {
    "arquivos": 1,
@@ -404,7 +404,7 @@
   },
   "src/contexts": {
    "arquivos": 6,
-   "linhas": 721
+   "linhas": 730
   },
   "src/hooks": {
    "arquivos": 136,
@@ -419,8 +419,8 @@
    "linhas": 13141
   },
   "src/lib": {
-   "arquivos": 125,
-   "linhas": 23730
+   "arquivos": 126,
+   "linhas": 23814
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 289,
-   "linhas": 36511
+   "arquivos": 290,
+   "linhas": 36625
   },
   "src/tests": {
    "arquivos": 21,

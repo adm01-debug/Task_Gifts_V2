@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 18813,
+   "linhas": 18819,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2031,6 +2031,7 @@
     "Cargos",
     "admin",
     "alert",
+    "alertdialog",
     "assistant",
     "button",
     "dialog",
@@ -5222,6 +5223,7 @@
     "Cargos",
     "admin",
     "alert",
+    "alertdialog",
     "assistant",
     "button",
     "dialog",
@@ -5274,7 +5276,7 @@
    "modulo": "components/navigation",
    "arquivos": 11,
    "testes": 0,
-   "linhas": 893,
+   "linhas": 901,
    "itens_menu": [
     "Analytics",
     "Canal de opiniões",
@@ -6279,6 +6281,7 @@
     "Cargos",
     "admin",
     "alert",
+    "alertdialog",
     "assistant",
     "button",
     "dialog",
@@ -7028,6 +7031,9 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alertdialog",
+    "button",
+    "dialog",
     "link",
     "presentation",
     "status"
@@ -8449,6 +8455,7 @@
     "Cargos",
     "admin",
     "alert",
+    "alertdialog",
     "assistant",
     "button",
     "dialog",
@@ -9338,7 +9345,7 @@
    "modulo": "contexts",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 721,
+   "linhas": 730,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9381,7 +9388,11 @@
     "NODE_ENV"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "alertdialog",
+    "button",
+    "dialog"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -9397,7 +9408,8 @@
    "depende_de_modulos": [
     "components",
     "components/ui",
-    "hooks"
+    "hooks",
+    "lib"
    ],
    "pacotes_externos": [
     "react-router-dom"
@@ -10799,6 +10811,7 @@
    "papeis": [
     "alertdialog",
     "assistant",
+    "button",
     "combobox",
     "dialog",
     "mentor",
@@ -11020,9 +11033,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 125,
+   "arquivos": 126,
    "testes": 0,
-   "linhas": 23730,
+   "linhas": 23814,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11918,6 +11931,7 @@
     "Cargos",
     "admin",
     "alert",
+    "alertdialog",
     "assistant",
     "button",
     "dialog",
@@ -11996,6 +12010,7 @@
     "components/ui",
     "components/wager",
     "components/war",
+    "contexts",
     "hooks",
     "pages",
     "services",
@@ -12970,6 +12985,7 @@
     "Cargos",
     "admin",
     "alert",
+    "alertdialog",
     "assistant",
     "banner",
     "button",
@@ -14803,6 +14819,7 @@
     "Cargos",
     "admin",
     "alert",
+    "alertdialog",
     "assistant",
     "button",
     "dialog",
@@ -14851,7 +14868,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 289,
+   "testes": 290,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
