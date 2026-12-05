@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b72e1d9039` · branch `main` · 2026-12-05 11:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e982c1ab9e` · branch `main` · 2026-12-05 11:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3767,7 +3767,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (2891 testes em 311 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2896 testes em 312 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3968,6 +3968,7 @@ _nenhum item encontrado_
 | `src/test/predictionRunbooks.test.ts` | 5 | cobertura de runbooks para os alertas de previsão · gera exatamente um alerta de cada tipo no cenário base · todo alerta emitido resolve para um runbook existente · os runbooks de previsão têm as quatro fases preenchidas … |
 | `src/test/pullToRefreshResultado.test.tsx` | 5 | PullToRefresh mostra o resultado (etapa 57) · falha na atualização aparece com opção de tentar de novo · sucesso confirma que a página foi atualizada · o indicador de confirmação some sozinho depois de um instante … |
 | `src/test/pushServiceWorker.test.ts` | 5 | service worker de push · o serviço de push não registra um service worker próprio · o SW do PWA importa os handlers de push · push-handlers.js tem push e notificationclick, sem install/activate … |
+| `src/test/regioesVivasRede.test.tsx` | 5 | estados de rede anunciados ao leitor de tela · a pilula de conexao lenta e uma regiao viva com o texto · a pilula de carregamento tambem e anunciada e nao fica sobre a faixa offline · sem trabalho pendente nao ha regiao viva vazia … |
 | `src/test/restauracaoRolagem.test.tsx` | 5 | restauracao de rolagem · abre no topo quando a navegacao e nova (PUSH) · salva a posicao de cada entrada do historico · ao Voltar (POP) restaura a posicao salva daquela entrada … |
 | `src/test/rolagemMovimentoReduzido.test.tsx` | 5 | rolagem com movimento reduzido · no sistema sem preferencia a rolagem continua suave · prefers-reduced-motion do sistema vira salto (auto) · o toggle Reduzir animacoes do app tambem vira salto … |
 | `src/test/somRespeitaPerfil.test.tsx` | 5 | sons do app respeitam a configuração do perfil (etapa 74) · com sons desligados no perfil, nenhum áudio é criado · com volume zerado, também não toca · com sons ligados, toca normalmente … |
@@ -4070,8 +4071,7 @@ _nenhum item encontrado_
 | `src/test/trocaConta.test.tsx` | 3 | AuthProvider: troca de conta limpa o cache · sair e entrar com outra conta nao deixa saldo nem historico do anterior · renovacao de token da mesma conta mantem o cache |
 | `src/test/useFuseSearchIndice.test.tsx` | 3 | índice do Fuse · não é reconstruído quando o chamador recria keys/options iguais · reconstrói quando as chaves de busca mudam de verdade |
 | `src/test/voltarMobileRespeitaDestino.test.tsx` | 3 | Voltar no cabecalho do celular · usa o destino declarado pela pagina (seta do cabecalho no celular) · nao mostra a seta numa aba principal (seta do cabecalho no celular) |
-| `src/test/webhookCriacaoReplace.test.tsx` | 3 | criacao de webhook · depois de criar vai para a assinatura com replace · sem identificador nao navega para url invalida |
-| … +11 linhas — lista completa em `context.json` | | |
+| … +12 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

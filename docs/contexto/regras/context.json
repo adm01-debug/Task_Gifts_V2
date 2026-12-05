@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b72e1d90396c02200c6f1acedef347863ac6b23b",
+  "sha": "e982c1ab9e0f3720d5c3a35c87d85b15695b73b3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 11:15 UTC",
-  "files_total": 1861,
-  "code_files": 1743,
-  "code_lines": 306449
+  "generated_at": "2026-12-05 11:16 UTC",
+  "files_total": 1862,
+  "code_files": 1744,
+  "code_lines": 306534
  },
  "version": "1.3.2",
- "facts_hash": "380cf6383768f302",
+ "facts_hash": "88b3ad28a8ff4d57",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 699,
+   ".tsx": 700,
    ".ts": 667,
    ".sql": 341,
    ".mjs": 27,
@@ -55764,7 +55764,7 @@
   {
    "module": "src/components",
    "files": 485,
-   "lines": 84346,
+   "lines": 84355,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56932,8 +56932,8 @@
   },
   {
    "module": "src/test",
-   "files": 284,
-   "lines": 36083,
+   "files": 285,
+   "lines": 36159,
    "tables": [
     "kudos",
     "profiles"
@@ -97615,6 +97615,26 @@
    {
     "file": "src/test/reducedMotion.test.ts",
     "name": "a barra inferior mobile é montada num lugar só"
+   },
+   {
+    "file": "src/test/regioesVivasRede.test.tsx",
+    "name": "estados de rede anunciados ao leitor de tela"
+   },
+   {
+    "file": "src/test/regioesVivasRede.test.tsx",
+    "name": "a pilula de conexao lenta e uma regiao viva com o texto"
+   },
+   {
+    "file": "src/test/regioesVivasRede.test.tsx",
+    "name": "a pilula de carregamento tambem e anunciada e nao fica sobre a faixa offline"
+   },
+   {
+    "file": "src/test/regioesVivasRede.test.tsx",
+    "name": "sem trabalho pendente nao ha regiao viva vazia"
+   },
+   {
+    "file": "src/test/regioesVivasRede.test.tsx",
+    "name": "perder a conexao anuncia o modo offline; voltar anuncia a reconexao"
    },
    {
     "file": "src/test/regraDeNomeELimiteDeLogin.test.ts",
@@ -140679,7 +140699,7 @@
   },
   "src/components/mobile/NetworkStatusBar.tsx": {
    "path": "src/components/mobile/NetworkStatusBar.tsx",
-   "lines": 69,
+   "lines": 75,
    "exports": [
     "const NetworkStatusBar"
    ]
@@ -140914,7 +140934,7 @@
   },
   "src/components/navigation/TopLoadingBar.tsx": {
    "path": "src/components/navigation/TopLoadingBar.tsx",
-   "lines": 76,
+   "lines": 79,
    "exports": [
     "const TopLoadingBar"
    ],
@@ -167388,6 +167408,21 @@
     "a barra inferior mobile é montada num lugar só"
    ]
   },
+  "src/test/regioesVivasRede.test.tsx": {
+   "path": "src/test/regioesVivasRede.test.tsx",
+   "lines": 76,
+   "is_test": true,
+   "errors": [
+    ");\n    expect(faixa).toHaveAttribute("
+   ],
+   "tests": [
+    "estados de rede anunciados ao leitor de tela",
+    "a pilula de conexao lenta e uma regiao viva com o texto",
+    "a pilula de carregamento tambem e anunciada e nao fica sobre a faixa offline",
+    "sem trabalho pendente nao ha regiao viva vazia",
+    "perder a conexao anuncia o modo offline; voltar anuncia a reconexao"
+   ]
+  },
   "src/test/regraDeNomeELimiteDeLogin.test.ts": {
    "path": "src/test/regraDeNomeELimiteDeLogin.test.ts",
    "lines": 31,
@@ -174434,10 +174469,21 @@
   }
  },
  "git": {
-  "sha": "b72e1d90396c02200c6f1acedef347863ac6b23b",
+  "sha": "e982c1ab9e0f3720d5c3a35c87d85b15695b73b3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "e982c1a",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat: rede e carregamento anunciados por regioes vivas (#438)",
+    "files": [
+     "src/components/mobile/NetworkStatusBar.tsx",
+     "src/components/navigation/TopLoadingBar.tsx",
+     "src/test/regioesVivasRede.test.tsx"
+    ]
+   },
    {
     "sha": "b72e1d9",
     "date": "2026-12-05",
@@ -175198,22 +175244,12 @@
      "src/test/errorState.test.tsx",
      "src/test/feedback360Flow.test.tsx"
     ]
-   },
-   {
-    "sha": "b626df5",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix: contorno de campo com 3:1 em todas as superficies (#406)",
-    "files": [
-     "src/index.css",
-     "src/test/contrasteContornoCampo.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/index.css",
-    8
+    7
    ],
    [
     "src/pages/Shop.tsx",

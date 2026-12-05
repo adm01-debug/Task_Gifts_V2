@@ -3836,7 +3836,7 @@
     "NetworkStatusBar"
    ],
    "export_default": null,
-   "linhas": 69,
+   "linhas": 75,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useNetworkPendingIndicator"
@@ -4164,7 +4164,7 @@
     "TopLoadingBar"
    ],
    "export_default": null,
-   "linhas": 76,
+   "linhas": 79,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useReducedMotion",
