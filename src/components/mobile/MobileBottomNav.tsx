@@ -249,7 +249,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
       >
         <div className="mx-3 mb-2">
           <div className={cn(
-            "flex items-center justify-around gap-1 h-[68px] px-2",
+            "flex items-center justify-around gap-1 min-h-[4.25rem] py-1 px-2",
             "bg-card/70 backdrop-blur-[32px]",
             "rounded-[2.5rem]",
             "border border-white/20 dark:border-white/10",
@@ -270,7 +270,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
                   whileTap={{ scale: 0.88, y: 2 }}
                   className={cn(
                     "relative flex flex-col items-center justify-center",
-                    "flex-1 min-w-0 max-w-[76px] h-[50px] rounded-xl",
+                    "flex-1 min-w-0 max-w-[4.75rem] min-h-[3.125rem] rounded-xl",
                     "transition-colors duration-200",
                     "active:bg-muted/50"
                   )}
@@ -316,7 +316,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
               whileTap={{ scale: 0.85 }}
               className={cn(
                 "relative flex flex-col items-center justify-center",
-                "flex-1 min-w-0 max-w-[76px] h-[50px] rounded-xl",
+                "flex-1 min-w-0 max-w-[4.75rem] min-h-[3.125rem] rounded-xl",
                 "transition-colors duration-200"
               )}
               aria-label="Mais opções"
