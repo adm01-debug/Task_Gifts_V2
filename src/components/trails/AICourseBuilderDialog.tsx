@@ -189,7 +189,8 @@ export function AICourseBuilderDialog() {
                 <p className="text-xs text-muted-foreground">{job.source_file_name}</p>
               </div>
             </div>
-            <Progress value={progressValue} />
+            <Progress
+            aria-label="Progresso da geração do curso" value={progressValue} />
             {job.status === "succeeded" && (
               <p className="text-sm text-muted-foreground">
                 {job.modules_created} módulos • {job.questions_created} perguntas de quiz.

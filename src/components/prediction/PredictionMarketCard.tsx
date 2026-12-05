@@ -101,7 +101,8 @@ export function PredictionMarketCard({
                     : "—"}
                 </span>
               </div>
-              <Progress value={share} className="mt-2 h-1.5" />
+              <Progress
+            aria-label="Participação do palpite" value={share} className="mt-2 h-1.5" />
               <div className="mt-2 flex items-center justify-between gap-2">
                 <span className="text-xs text-muted-foreground">
                   {option.pool} moedas · {share.toFixed(0)}%

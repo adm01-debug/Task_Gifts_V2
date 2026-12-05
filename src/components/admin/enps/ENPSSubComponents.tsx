@@ -236,21 +236,24 @@ export function SurveyResultsCard({ surveyId }: { surveyId: string }) {
               <ThumbsUp className="w-5 h-5 text-green-500" />
               <div className="flex-1">
                 <div className="flex justify-between text-sm mb-1"><span>Promotores (9-10)</span><span className="font-medium">{stats.promoterPercent}%</span></div>
-                <Progress value={stats.promoterPercent} className="h-2" />
+                <Progress
+            aria-label="Promotores do eNPS" value={stats.promoterPercent} className="h-2" />
               </div>
             </div>
             <div className="flex items-center gap-3">
               <Minus className="w-5 h-5 text-yellow-500" />
               <div className="flex-1">
                 <div className="flex justify-between text-sm mb-1"><span>Neutros (7-8)</span><span className="font-medium">{stats.passivePercent}%</span></div>
-                <Progress value={stats.passivePercent} className="h-2" />
+                <Progress
+            aria-label="Neutros do eNPS" value={stats.passivePercent} className="h-2" />
               </div>
             </div>
             <div className="flex items-center gap-3">
               <ThumbsDown className="w-5 h-5 text-red-500" />
               <div className="flex-1">
                 <div className="flex justify-between text-sm mb-1"><span>Detratores (0-6)</span><span className="font-medium">{stats.detractorPercent}%</span></div>
-                <Progress value={stats.detractorPercent} className="h-2" />
+                <Progress
+            aria-label="Detratores do eNPS" value={stats.detractorPercent} className="h-2" />
               </div>
             </div>
             <div className="pt-4 border-t">

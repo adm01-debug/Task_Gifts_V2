@@ -190,7 +190,8 @@ export default function CampaignTeamsDashboard() {
               <span className="font-medium">Atingimento consolidado do recorte</span>
               <span className="text-muted-foreground">{globalPercent.toFixed(1)}%</span>
             </div>
-            <Progress value={globalPercent} className="h-2" />
+            <Progress
+            aria-label="Progresso: Atingimento consolidado do recorte" value={globalPercent} className="h-2" />
           </Card>
 
           {rows.length === 0 ? (
@@ -271,7 +272,8 @@ export default function CampaignTeamsDashboard() {
                           {formatNumber(row.contributionPerMember)}
                         </TableCell>
                         <TableCell>
-                          <Progress value={row.progressPercent} className="h-2" />
+                          <Progress
+            aria-label="Progresso da equipe na campanha" value={row.progressPercent} className="h-2" />
                           <div className="mt-1 text-right text-xs text-muted-foreground">
                             {row.progressPercent.toFixed(1)}%
                           </div>

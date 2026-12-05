@@ -201,6 +201,7 @@ export default function SeasonalEventDetail() {
                 <span className="text-sm text-muted-foreground">{Math.round(overallProgress)}%</span>
               </div>
               <Progress
+            aria-label="Progresso geral do evento"
                 value={overallProgress}
                 className="h-3"
                 style={
@@ -281,6 +282,7 @@ export default function SeasonalEventDetail() {
                             </span>
                           </div>
                           <Progress
+            aria-label="Progresso do evento sazonal"
                             value={progressPercent}
                             className="h-2"
                             style={

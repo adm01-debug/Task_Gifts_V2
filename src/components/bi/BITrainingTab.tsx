@@ -69,21 +69,24 @@ export function BITrainingTab({ completionTrend, metrics }: BITrainingTabProps) 
                 <span className="text-sm text-muted-foreground">Trilhas concluídas</span>
                 <span className="font-bold">{metrics?.completedTrails || 0}</span>
               </div>
-              <Progress value={(metrics?.trainingCompletionRate || 0)} className="h-2" />
+              <Progress
+            aria-label="Progresso: Trilhas concluídas" value={(metrics?.trainingCompletionRate || 0)} className="h-2" />
             </div>
             <div className="space-y-4">
               <div className="flex justify-between items-center">
                 <span className="text-sm text-muted-foreground">Matrículas totais</span>
                 <span className="font-bold">{metrics?.totalEnrollments || 0}</span>
               </div>
-              <Progress value={Math.min(100, ((metrics?.totalEnrollments || 0) / (metrics?.totalUsers || 1)) * 100)} className="h-2" />
+              <Progress
+            aria-label="Progresso: Matrículas totais" value={Math.min(100, ((metrics?.totalEnrollments || 0) / (metrics?.totalUsers || 1)) * 100)} className="h-2" />
             </div>
             <div className="space-y-4">
               <div className="flex justify-between items-center">
                 <span className="text-sm text-muted-foreground">Horas médias de treino</span>
                 <span className="font-bold">{(metrics?.avgTrainingHours || 0).toFixed(1)}h</span>
               </div>
-              <Progress value={Math.min(100, ((metrics?.avgTrainingHours || 0) / 20) * 100)} className="h-2" />
+              <Progress
+            aria-label="Progresso: Horas médias de treino" value={Math.min(100, ((metrics?.avgTrainingHours || 0) / 20) * 100)} className="h-2" />
             </div>
             <div className="pt-4 border-t border-border">
               <div className="grid grid-cols-2 gap-4">

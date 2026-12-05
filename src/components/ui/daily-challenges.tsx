@@ -192,7 +192,8 @@ function DailyChallengeCard({ challenge, onClaim, onStart }: DailyChallengeCardP
                 {challenge.timeLeft}
               </span>
             </div>
-            <Progress 
+            <Progress
+            aria-label="Progresso do desafio do dia" 
               value={progressPercent} 
               className={cn(
                 "h-2",
@@ -299,7 +300,8 @@ export function DailyChallengesWidget({
             {earnedXP}/{totalXP} XP
           </span>
         </div>
-        <Progress 
+        <Progress
+            aria-label="Progresso do desafio do dia" 
           value={(completedCount / challenges.length) * 100} 
           className="h-2"
         />
@@ -389,7 +391,8 @@ export function MiniDailyChallenges({
           {completedCount}/{challenges.length}
         </Badge>
       </div>
-      <Progress 
+      <Progress
+            aria-label="Progresso do desafio do dia" 
         value={(completedCount / challenges.length) * 100} 
         className="h-1.5"
       />

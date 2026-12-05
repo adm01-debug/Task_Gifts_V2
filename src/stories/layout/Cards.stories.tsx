@@ -72,7 +72,8 @@ export const QuestCard: StoryObj = {
             <span>Progresso</span>
             <span className="font-medium">75%</span>
           </div>
-          <Progress value={75} className="h-2" />
+          <Progress
+            aria-label="Exemplo de progresso do card" value={75} className="h-2" />
         </div>
         <div className="flex items-center gap-4 pt-2">
           <div className="flex items-center gap-1 text-xp">

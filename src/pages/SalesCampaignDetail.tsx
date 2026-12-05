@@ -149,7 +149,8 @@ export default function SalesCampaignDetail() {
         </div>
 
         <div className="mt-4">
-          <Progress value={globalPct} className="h-3" />
+          <Progress
+            aria-label="Progresso geral da campanha" value={globalPct} className="h-3" />
         </div>
       </Card>
 
@@ -199,7 +200,8 @@ export default function SalesCampaignDetail() {
                 {myPct}%
               </div>
             </div>
-            <Progress value={myPct} className="h-3" />
+            <Progress
+            aria-label="Progresso pessoal na campanha" value={myPct} className="h-3" />
 
             <div className="flex gap-2 pt-2 border-t">
               <Input

@@ -88,10 +88,11 @@ const NotificationItem = memo(({ notification, onMarkRead, onDelete, onNavigate 
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: 20 }}
        className={cn(
-         "p-4 border-b border-white/5 last:border-0 hover:bg-white/5 transition-all group relative overflow-hidden",
+         "p-4 border-b border-white/5 last:border-0 hover:bg-white/5 transition-all group relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
          url && "cursor-pointer",
          !notification.read && "bg-primary/5 before:absolute before:left-0 before:top-2 before:bottom-2 before:w-1 before:bg-primary before:rounded-r-full"
        )}
+      aria-label={`${notification.read ? "" : "Não lida: "}${notification.title}`}
       role={url ? "button" : undefined}
       tabIndex={url ? 0 : undefined}
       onClick={url ? () => onNavigate(notification) : undefined}
@@ -120,19 +121,21 @@ const NotificationItem = memo(({ notification, onMarkRead, onDelete, onNavigate 
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-0.5">
              <h4 className={cn(
-               "text-xs font-black uppercase tracking-tight truncate leading-none",
-               notification.read ? "text-muted-foreground/60" : "text-foreground"
+               "text-xs uppercase tracking-tight truncate leading-none",
+               notification.read ? "font-medium text-muted-foreground" : "font-black text-foreground"
              )}>
               {notification.title}
             </h4>
             {!notification.read && (
-              <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
+              <span className="shrink-0 rounded-full bg-primary/15 px-1.5 py-0.5 text-caption font-black uppercase tracking-widest text-primary">
+                Nova
+              </span>
             )}
           </div>
            {notification.message && (
              <p className={cn(
                "text-xs line-clamp-2 mt-1 font-medium leading-relaxed",
-               notification.read ? "text-muted-foreground/40" : "text-muted-foreground"
+               "text-muted-foreground"
              )}>
                {notification.message}
              </p>
@@ -145,32 +148,32 @@ const NotificationItem = memo(({ notification, onMarkRead, onDelete, onNavigate 
            </div>
         </div>
 
-        <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+        <div className="flex items-center gap-1 shrink-0 opacity-100 transition-opacity group-focus-within:opacity-100 md:opacity-0 md:group-hover:opacity-100">
           {!notification.read && (
             <Button
               variant="ghost"
               size="icon"
-              className="h-6 w-6"
+              className="h-11 w-11 md:h-8 md:w-8"
               onClick={(e) => {
                 e.stopPropagation();
                 onMarkRead(notification.id);
               }}
               aria-label="Marcar como lida"
             >
-              <Check className="w-3 h-3" />
+              <Check className="w-4 h-4" />
             </Button>
           )}
           <Button
             variant="ghost"
             size="icon"
-            className="h-6 w-6 text-destructive hover:text-destructive"
+            className="h-11 w-11 md:h-8 md:w-8 text-destructive hover:text-destructive"
             onClick={(e) => {
               e.stopPropagation();
               onDelete(notification.id);
             }}
             aria-label="Excluir notificação"
           >
-            <Trash2 className="w-3 h-3" />
+            <Trash2 className="w-4 h-4" />
           </Button>
         </div>
       </div>
@@ -258,7 +261,7 @@ export const NotificationCenter = () => {
       </PopoverTrigger>
       
        <PopoverContent 
-         className="w-96 p-0 bg-card/60 backdrop-blur-2xl border-white/10 shadow-2xl rounded-3xl overflow-hidden" 
+         className="w-96 p-0 bg-card/60 backdrop-blur-2xl border-white/10 shadow-2xl rounded-3xl overflow-hidden" data-clip="anel" 
          align="end"
          sideOffset={12}
        >

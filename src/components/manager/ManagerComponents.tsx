@@ -62,7 +62,8 @@ export const TeamMemberRow = ({ member, index }: { member: TeamMember; index: nu
               {member.trend === "down" && <TrendingDown className="w-4 h-4 text-red-400" />}
             </div>
             <p className="text-xs text-muted-foreground">{member.department} • Ativo: {member.lastActive}</p>
-            <div className="mt-2 flex items-center gap-2"><Progress value={progressPercent} className="h-1.5 flex-1" /><span className="text-xs text-muted-foreground whitespace-nowrap">{semAtribuicao ? "sem quests atribuídas" : `${member.questsCompleted}/${member.questsTotal}`}</span></div>
+            <div className="mt-2 flex items-center gap-2"><Progress
+            aria-label="Missões concluídas pelo membro da equipe" value={progressPercent} className="h-1.5 flex-1" /><span className="text-xs text-muted-foreground whitespace-nowrap">{semAtribuicao ? "sem quests atribuídas" : `${member.questsCompleted}/${member.questsTotal}`}</span></div>
           </div>
           <div className="hidden md:flex items-center gap-6">
             <div className="text-center"><div className="flex items-center gap-1 text-amber-400"><Flame className="w-4 h-4" /><span className="font-bold">{member.streak}</span></div><p className="text-xs text-muted-foreground">Streak</p></div>
@@ -91,7 +92,8 @@ export const DepartmentCard = ({ department, members, index }: { department: { i
           <Badge variant="secondary" className="text-xs" style={{ backgroundColor: `${department.color || "#6366f1"}20`, color: department.color || "#6366f1" }}>{deptMembers.length} membros</Badge>
         </div>
         <div className="space-y-3">
-          <div><div className="flex justify-between text-xs mb-1"><span className="text-muted-foreground">Progresso médio</span><span className="text-foreground font-medium">{avgProgress === null ? "—" : `${avgProgress}%`}</span></div><Progress value={avgProgress ?? 0} className="h-2" /></div>
+          <div><div className="flex justify-between text-xs mb-1"><span className="text-muted-foreground">Progresso médio</span><span className="text-foreground font-medium">{avgProgress === null ? "—" : `${avgProgress}%`}</span></div><Progress
+            aria-label="Progresso: XP total" value={avgProgress ?? 0} className="h-2" /></div>
           <div className="flex items-center justify-between pt-2 border-t border-border/30"><span className="text-xs text-muted-foreground">Taxa de conclusão</span><span className="text-sm font-bold" style={{ color: department.color || "#6366f1" }}>{completionRate}%</span></div>
         </div>
       </Card>

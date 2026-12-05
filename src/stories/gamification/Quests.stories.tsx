@@ -81,7 +81,8 @@ const QuestCard = ({
                 <span className="text-muted-foreground">Progresso</span>
                 <span className="font-medium">{progress}/{total}</span>
               </div>
-              <Progress value={percentage} className="h-2" />
+              <Progress
+            aria-label="Exemplo de progresso da missão" value={percentage} className="h-2" />
             </div>
 
             {deadline && (
@@ -294,7 +295,8 @@ const WeeklyChallenge = () => (
           <span>Progresso</span>
           <span className="font-bold">14/20 tarefas</span>
         </div>
-        <Progress value={70} className="h-3" />
+        <Progress
+            aria-label="Exemplo de progresso da missão" value={70} className="h-3" />
       </div>
 
       <div className="flex items-center gap-2 text-sm text-muted-foreground">

@@ -85,3 +85,23 @@ describe("MobileBottomNav - trocar de aba nao empilha historico", () => {
     expect(screen.getByTestId("rota")).toHaveTextContent("metas:/goals");
   });
 });
+
+describe("MobileBottomNav - rotulos legiveis (etapa 95)", () => {
+  it("rotulo da aba tem 12px (text-caption) e a aba ativa e anunciada", () => {
+    render(
+      <MemoryRouter initialEntries={["/goals"]} initialIndex={0}>
+        <Routes>
+          <Route path="/goals" element={<Tela nome="metas" />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    const ativa = screen.getByRole("button", { name: "Metas" });
+    expect(ativa).toHaveAttribute("aria-current", "page");
+    const rotulo = ativa.querySelector("span")!;
+    // clsx junta as duas partes com espaco; o rotulo real e o span.
+    expect(rotulo.className.replace(/\s+/g, " ")).toContain("text-caption");
+    expect(rotulo.className.split(/\s+/)).toContain("text-caption");
+    expect(rotulo.className.split(/\s+/)).toContain("font-semibold");
+    expect(screen.getByRole("button", { name: "Metas" }).className).not.toContain("w-[58px]");
+  });
+});

@@ -123,7 +123,8 @@ export function StrugglingAreasSection({ strugglingAreas, loading }: {
                   </div>
                   <Badge variant="outline" className={area.difficulty === "Expert" ? "border-red-500/50 text-red-500" : area.difficulty === "Difícil" ? "border-orange-500/50 text-orange-500" : "border-yellow-500/50 text-yellow-500"}>{area.difficulty}</Badge>
                 </div>
-                <div className="mt-3"><Progress value={100 - area.dropRate} className="h-2" /></div>
+                <div className="mt-3"><Progress
+            aria-label="Taxa de permanência da área" value={100 - area.dropRate} className="h-2" /></div>
                 <div className="mt-3 p-3 rounded bg-muted/50"><p className="text-xs text-muted-foreground"><strong>Recomendação:</strong> Considere dividir em módulos menores ou adicionar materiais de apoio.</p></div>
               </motion.div>
             ))

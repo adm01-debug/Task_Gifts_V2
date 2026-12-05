@@ -68,7 +68,8 @@ export function TeamCertificationsPanel() {
               </span>
               <span className="text-2xl font-bold text-primary">{teamComplianceRate.toFixed(0)}%</span>
             </div>
-            <Progress value={teamComplianceRate} className="h-2" />
+            <Progress
+            aria-label="Conformidade das certificações da equipe" value={teamComplianceRate} className="h-2" />
             <p className="text-xs text-muted-foreground mt-2">
               {compliantMembers.length} de {teamSize} colaboradores em dia
             </p>

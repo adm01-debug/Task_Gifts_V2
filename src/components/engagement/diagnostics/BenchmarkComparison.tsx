@@ -176,7 +176,8 @@ export function BenchmarkComparison({
                   </div>
                 </div>
                 <div className="relative">
-                  <Progress value={progress} className="h-2" />
+                  <Progress
+            aria-label="Progresso: Acima do mercado" value={progress} className="h-2" />
                   {marker !== null && (
                     <span
                       className="absolute top-1/2 h-3.5 w-0.5 -translate-y-1/2 bg-foreground/60"

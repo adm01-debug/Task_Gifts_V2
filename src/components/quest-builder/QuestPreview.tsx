@@ -130,7 +130,8 @@ export function QuestPreview({
             <span className="text-muted-foreground">Progresso</span>
             <span className="font-medium text-foreground">0/{steps.length || 1} etapas</span>
           </div>
-          <Progress value={0} className="h-2" />
+          <Progress
+            aria-label="Prévia do progresso da missão" value={0} className="h-2" />
         </div>
 
         {/* Steps preview */}

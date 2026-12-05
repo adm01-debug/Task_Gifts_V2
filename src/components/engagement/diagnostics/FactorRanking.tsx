@@ -58,6 +58,7 @@ function FactorList({ items, favorabilityBar, onGeneratePlan, generatingFactorKe
             </div>
           </div>
           <Progress
+            aria-label="Progresso: Gerar plano"
             value={
               favorabilityBar
                 ? (factor.favorability ?? 0)

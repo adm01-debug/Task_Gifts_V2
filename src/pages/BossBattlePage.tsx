@@ -163,7 +163,8 @@ export default function BossBattlePage() {
                         {activeBattle.total_hp.toLocaleString("pt-BR")} ({percent}%)
                       </span>
                     </div>
-                    <Progress value={percent} className="h-4" />
+                    <Progress
+            aria-label="Progresso: Vida do chefão" value={percent} className="h-4" />
                   </div>
 
                   <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">

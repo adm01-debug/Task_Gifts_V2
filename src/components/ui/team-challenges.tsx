@@ -178,7 +178,8 @@ export function TeamChallenges({
                           {Math.round(percentage)}%
                         </span>
                       </div>
-                      <Progress value={percentage} className="h-2" />
+                      <Progress
+            aria-label="Progresso do desafio da equipe" value={percentage} className="h-2" />
                     </div>
 
                     {/* Meta info */}

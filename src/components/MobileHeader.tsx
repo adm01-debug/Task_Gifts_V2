@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
- import { Menu, Gift, Bell, ChevronLeft } from "lucide-react";
+ import { Menu, Bell, ChevronLeft } from "lucide-react";
 import { motion } from "framer-motion";
  import { useNavigate, useLocation } from "react-router-dom";
 import { MobileDrawer } from "./MobileDrawer";
@@ -17,6 +17,8 @@ interface MobileHeaderProps {
   backFallback?: string;
   /** Voltar da propria tela (ex.: fechar modulo aberto por ?modulo=). */
   onBack?: () => void;
+  /** Texto pequeno acima do titulo (trilha da tela no manifesto). */
+  context?: string;
   className?: string;
 }
 
@@ -27,6 +29,7 @@ export function MobileHeader({
    forceShowBackButton = false,
   backFallback,
   onBack,
+  context,
   className 
 }: MobileHeaderProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -69,16 +72,23 @@ export function MobileHeader({
 
           {showTitle && (
             <motion.div 
-              className="flex items-center gap-2"
+              className="flex min-w-0 flex-1 flex-col items-center px-2"
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
             >
-              <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-sm">
-                <Gift className="w-3.5 h-3.5 text-primary-foreground" />
-              </div>
-              <span className="font-semibold text-sm">
+              {/* Celular: esta barra e o unico titulo visivel da tela (o h1 do
+                  PageShell fica em sr-only no mobile). */}
+              {context && (
+                <span className="max-w-full truncate text-caption leading-tight text-muted-foreground">
+                  {context}
+                </span>
+              )}
+              <h1
+                className="max-w-full truncate text-sm font-semibold leading-tight"
+                title={title || "Task Gifts"}
+              >
                 {title || "Task Gifts"}
-              </span>
+              </h1>
             </motion.div>
           )}
 

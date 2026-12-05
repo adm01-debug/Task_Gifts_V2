@@ -51,7 +51,8 @@ export const KPICard = ({ title, value, subtitle, icon, trend, target, current, 
                 <span className="text-muted-foreground">Meta: {target}</span>
                 <span className="font-medium">{Math.round(progress)}%</span>
               </div>
-              <Progress value={Math.min(progress, 100)} className="h-1.5" />
+              <Progress
+            aria-label="Progresso da métrica" value={Math.min(progress, 100)} className="h-1.5" />
             </div>
           )}
         </CardContent>

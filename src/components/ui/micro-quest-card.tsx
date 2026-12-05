@@ -178,16 +178,12 @@ export function MicroQuestCard({ quest, onComplete, onStart }: MicroQuestCardPro
               exit={{ opacity: 0 }}
               className="mt-4 space-y-3"
             >
-              <div className="relative h-2 rounded-full bg-white/5 border border-white/10 overflow-hidden">
-                <motion.div 
-                  className={`h-full bg-gradient-to-r ${categoryColors[quest.category]} relative`}
-                  initial={{ width: "0%" }}
-                  animate={{ width: `${progress}%` }}
-                >
-                  {/* Progress Glow */}
-                  <div className="absolute top-0 bottom-0 right-0 w-4 bg-white/30 blur-sm" />
-                </motion.div>
-              </div>
+              <Progress
+                aria-label={`Execução da missão ${quest.title}`}
+                value={progress}
+                showValue
+                className="h-2 bg-white/5 ring-1 ring-white/10"
+              />
               <Button
                 size="sm"
                 variant="glass"

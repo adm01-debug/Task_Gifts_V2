@@ -1,5 +1,15 @@
 import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
+
+/**
+ * O tailwind-merge so conhece os tamanhos de texto que vem de fabrica (xs, sm,
+ * base...). Sem registrar os nossos, `text-caption text-muted-foreground` era
+ * resolvido como dois tamanhos de texto e o caption sumia do className.
+ * Etapa 87.
+ */
+const twMerge = extendTailwindMerge({
+  extend: { theme: { text: ["caption", "label"] } },
+});
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));

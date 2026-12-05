@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, useMemo, useCallback, memo } from "react";
 import { motion, Variants } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { Zap, Flame, Trophy, Target, TrendingUp, Users, Clock, ArrowUpRight, ChevronRight } from "lucide-react";
+import { Zap, Flame, Trophy, Target, TrendingUp, Users, Clock, ArrowUpRight, ChevronRight, Heart, ShoppingBag } from "lucide-react";
+import { useRBAC } from "@/hooks/useRBAC";
 import { cn } from "@/lib/utils";
 import { useCurrentProfile } from "@/hooks/useProfiles";
 import { useUserRank } from "@/hooks/useUserRank";
@@ -393,19 +394,45 @@ const quickActionItemVariants: Variants = {
   },
 };
 
+type AcaoRapida = {
+  icon: typeof Target;
+  label: string;
+  destino: string;
+  onClick: () => void;
+  primaria?: boolean;
+};
+
 // Additional component for quick actions
+// Uma acao dominante por perfil (a mais frequente) vem preenchida; as demais
+// ficam em contorno. Rotulo sempre igual ao destino para nao induzir clique errado.
 export const QuickActions = memo(function QuickActions() {
   const navigate = useNavigate();
+  const { isManager } = useRBAC();
 
   const goToQuestBuilder = useCallback(() => navigate("/quest-builder"), [navigate]);
   const goToDuels = useCallback(() => navigate("/duelos"), [navigate]);
   const goToTrails = useCallback(() => navigate("/trails"), [navigate]);
+  const goToKudos = useCallback(() => {
+    document
+      .getElementById("reconhecimento")
+      ?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, []);
+  const goToConquistas = useCallback(() => navigate("/conquistas"), [navigate]);
+  const goToShop = useCallback(() => navigate("/loja"), [navigate]);
   
-  const actions = useMemo(() => [
-    { icon: Target, label: "Nova quest", color: "primary", onClick: goToQuestBuilder },
-    { icon: Users, label: "Desafio", color: "secondary", onClick: goToDuels },
-    { icon: Clock, label: "Evento", color: "accent", onClick: goToTrails },
-  ], [goToQuestBuilder, goToDuels, goToTrails]);
+  const actions = useMemo<AcaoRapida[]>(() => (
+    isManager
+      ? [
+          { icon: Target, label: "Criar missão", destino: "/quest-builder", onClick: goToQuestBuilder, primaria: true },
+          { icon: Users, label: "Desafio", destino: "/duelos", onClick: goToDuels },
+          { icon: Clock, label: "Trilhas", destino: "/trails", onClick: goToTrails },
+        ]
+      : [
+          { icon: Heart, label: "Dar kudos", destino: "seção Reconhecimento", onClick: goToKudos, primaria: true },
+          { icon: Trophy, label: "Conquistas", destino: "/conquistas", onClick: goToConquistas },
+          { icon: ShoppingBag, label: "Loja", destino: "/loja", onClick: goToShop },
+        ]
+  ), [isManager, goToQuestBuilder, goToDuels, goToTrails, goToKudos, goToConquistas, goToShop]);
 
   return (
     <motion.div
@@ -413,24 +440,27 @@ export const QuickActions = memo(function QuickActions() {
       variants={quickActionsContainerVariants}
       initial="hidden"
       animate="visible"
-      className="flex gap-2"
+      className="flex flex-wrap gap-2 md:gap-3"
     >
       {actions.map((action, index) => (
           <motion.button
             key={action.label}
+            type="button"
             variants={quickActionItemVariants}
             whileHover={{ 
-              scale: 1.05, 
-              y: -4,
-              boxShadow: "0 10px 20px -5px rgba(var(--primary), 0.2)"
+              scale: 1.04, 
+              y: -2,
+              boxShadow: "0 10px 20px -5px hsl(var(--primary) / 0.2)"
             }}
-            whileTap={{ scale: 0.95 }}
+            whileTap={{ scale: 0.97 }}
             onClick={action.onClick}
+            aria-label={action.destino.startsWith("/") ? `${action.label} (abre ${action.destino})` : action.label}
+            data-acao-primaria={action.primaria ? "sim" : undefined}
             className={cn(
-              "flex items-center gap-3 px-5 py-3 rounded-2xl border transition-all duration-300 backdrop-blur-md font-bold text-sm shadow-lg",
-              action.color === "primary" && "bg-primary/10 border-primary/20 hover:border-primary/40 text-primary hover:bg-primary/15",
-              action.color === "secondary" && "bg-secondary/10 border-secondary/20 hover:border-secondary/40 text-secondary hover:bg-secondary/15",
-              action.color === "accent" && "bg-accent/10 border-accent/20 hover:border-accent/40 text-accent hover:bg-accent/15"
+              "flex min-h-[44px] items-center gap-2 px-4 py-2.5 rounded-2xl border transition-all duration-300 backdrop-blur-md font-bold text-sm shadow-lg",
+              action.primaria
+                ? "bg-primary text-primary-foreground border-primary hover:bg-primary/90 shadow-primary/25"
+                : "bg-background text-foreground border-border hover:border-primary/50 hover:bg-primary/5"
             )}
           >
           <motion.div
@@ -438,12 +468,7 @@ export const QuickActions = memo(function QuickActions() {
             animate={{ rotate: 0, opacity: 1 }}
             transition={{ delay: 0.5 + index * 0.1, type: "spring", stiffness: 200 }}
           >
-            <action.icon className={cn(
-              "w-4 h-4",
-              action.color === "primary" && "text-primary",
-              action.color === "secondary" && "text-secondary",
-              action.color === "accent" && "text-accent"
-            )} />
+            <action.icon className={cn("w-4 h-4", action.primaria ? "text-primary-foreground" : "text-primary")} />
           </motion.div>
           <span className="text-sm font-medium">{action.label}</span>
           <motion.div
@@ -451,7 +476,7 @@ export const QuickActions = memo(function QuickActions() {
             animate={{ x: 0, opacity: 1 }}
             transition={{ delay: 0.6 + index * 0.1 }}
           >
-            <ArrowUpRight className="w-3 h-3 text-muted-foreground" />
+            <ArrowUpRight className={cn("w-3 h-3", action.primaria ? "text-primary-foreground/80" : "text-muted-foreground")} />
           </motion.div>
         </motion.button>
       ))}

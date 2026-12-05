@@ -1,6 +1,7 @@
  import { memo, ReactNode, useCallback } from "react";
  import { useIsMobile } from "@/hooks/use-mobile";
 import { useLocation } from "react-router-dom";
+import { encontrarRota } from "@/lib/routes";
 import { GlobalBreadcrumbs } from "./GlobalBreadcrumbs";
 import { CopiarLink } from "./CopiarLink";
 import { BackLink } from "./BackLink";
@@ -61,6 +62,12 @@ export const PageShell = memo(function PageShell({
   const location = useLocation();
   // Fora das abas o MobileHeader ja mostra Voltar (mesma regra, mesmo manifesto).
   const rotaComVoltarProprio = !mainNavItems.some((item) => item.path === location.pathname);
+  // Celular: o MobileHeader mostra a trilha (nome da secao acima, ou o rotulo
+  // da aba atual) em uma linha. E o unico lugar com navegacao em texto no topo.
+  const rotaAtual = encontrarRota(location.pathname)?.rota;
+  const contextoMobile = rotaAtual?.parent
+    ? encontrarRota(rotaAtual.parent)?.rota.label
+    : rotaAtual?.label;
 
   // A rolagem (salvar e restaurar so no Voltar) fica no App, em um unico
   // lugar: aqui o hook desmontava a cada troca de rota e zerava o topo.
@@ -80,7 +87,12 @@ export const PageShell = memo(function PageShell({
      <div className={cn("min-h-screen", className)}>
        
        {isMobile && !hideHeader && (
-        <MobileHeader title={title} backFallback={backPath || backFallback} onBack={onBack} />
+        <MobileHeader
+          title={title}
+          context={contextoMobile && contextoMobile !== title ? contextoMobile : undefined}
+          backFallback={backPath || backFallback}
+          onBack={onBack}
+        />
       )}
  
          {!hideHeader && (
@@ -109,16 +121,36 @@ export const PageShell = memo(function PageShell({
                     )}
                     <div className="flex items-center gap-4">
                       {icon && (
-                        <div className="p-3 rounded-2xl bg-primary/10 text-primary shadow-glow-sm ring-1 ring-primary/30 backdrop-blur-md">
+                        <div
+                          className={cn(
+                            "bg-primary/10 text-primary shadow-glow-sm ring-1 ring-primary/30 backdrop-blur-md",
+                            isMobile ? "hidden" : "p-3 rounded-2xl",
+                          )}
+                        >
                           {icon}
                         </div>
                       )}
-                      <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground leading-tight">
+                      {/* Mobile: o nome da tela ja esta no MobileHeader; aqui o
+                          h1 fica so para leitor de tela e sobra a dobra para o
+                          conteudo. Desktop mantem o titulo grande. */}
+                      <h1
+                        className={cn(
+                          "font-bold tracking-tight text-foreground leading-tight",
+                          isMobile ? "sr-only" : "text-3xl",
+                        )}
+                      >
                         {title}
                       </h1>
                     </div>
                     {subtitle && (
-                      <p className="text-base md:text-lg text-muted-foreground mt-3 max-w-3xl leading-relaxed opacity-90 font-medium">
+                      <p
+                        className={cn(
+                          "text-muted-foreground max-w-3xl font-medium",
+                          isMobile
+                            ? "mt-0 truncate text-sm leading-snug"
+                            : "mt-3 text-lg leading-relaxed opacity-90",
+                        )}
+                      >
                         {subtitle}
                       </p>
                     )}

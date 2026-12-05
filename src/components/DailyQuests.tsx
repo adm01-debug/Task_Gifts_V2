@@ -6,6 +6,7 @@ import { useAllMissions, useClaimMissionReward } from "@/hooks/useMissions";
 import { useCurrentProfile } from "@/hooks/useProfiles";
 import { Skeleton, SkeletonQuestList } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Progress } from "@/components/ui/progress";
 import type { MissionWithProgress } from "@/services/missionsService";
 import { tempoAteViradaDoDia } from "@/lib/diaLocal";
 
@@ -49,7 +50,7 @@ const DailyQuestsComponent = () => {
 
   if (isLoading) {
     return (
-      <div className="bg-card/40 backdrop-blur-xl rounded-[2.5rem] border border-white/5 overflow-hidden shadow-2xl h-full flex flex-col relative">
+      <div className="bg-card/40 backdrop-blur-xl rounded-[2.5rem] border border-white/5 overflow-hidden shadow-2xl h-full flex flex-col relative" data-clip="anel">
         <div className="p-8 border-b border-white/5 bg-white/5 relative">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-4">
@@ -91,7 +92,7 @@ const DailyQuestsComponent = () => {
     <motion.div
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="bg-card/40 backdrop-blur-xl rounded-3xl border border-white/5 overflow-hidden shadow-2xl h-full flex flex-col"
+      className="bg-card/40 backdrop-blur-xl rounded-3xl border border-white/5 overflow-hidden shadow-2xl h-full flex flex-col" data-clip="anel"
     >
       <div className="p-6 border-b border-white/5 bg-white/5">
         <div className="flex items-center justify-between mb-4">
@@ -115,13 +116,11 @@ const DailyQuestsComponent = () => {
             <span className="text-caption font-black text-muted-foreground tracking-widest uppercase">Sync Status: {Math.round((completedCount / (dailyMissions.length || 1)) * 100)}%</span>
             <span className="text-caption font-black text-primary italic">{completedCount}/{dailyMissions.length} COMPLETED</span>
           </div>
-          <div className="h-2 rounded-full bg-black/40 overflow-hidden p-0.5 border border-white/5">
-            <motion.div
-              initial={{ width: 0 }}
-              animate={{ width: dailyMissions.length > 0 ? `${(completedCount / dailyMissions.length) * 100}%` : "0%" }}
-              className="h-full bg-gradient-to-r from-primary via-accent to-secondary rounded-full shadow-glow-primary"
-            />
-          </div>
+          <Progress
+            aria-label="Progresso das missões do dia"
+            value={dailyMissions.length > 0 ? (completedCount / dailyMissions.length) * 100 : 0}
+            className="h-2 bg-black/40 ring-1 ring-white/5"
+          />
         </div>
 
         {claimableCount > 0 && (

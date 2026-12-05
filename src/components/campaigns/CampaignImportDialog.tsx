@@ -368,7 +368,8 @@ export function CampaignImportDialog({ campaignId, metricUnit, onApplied }: Camp
                   {progresso.etapa} — {progresso.feitas.toLocaleString("pt-BR")} de{" "}
                   {progresso.total.toLocaleString("pt-BR")} linha(s)
                 </p>
-                <Progress value={progresso.total > 0 ? (progresso.feitas / progresso.total) * 100 : undefined} />
+                <Progress
+            aria-label="Progresso: Linhas rejeitadas" value={progresso.total > 0 ? (progresso.feitas / progresso.total) * 100 : undefined} />
               </div>
             )}
 

@@ -328,7 +328,8 @@ function QuizContent({
         <span className="text-sm text-muted-foreground" aria-live="polite">
           Questão {currentQuestion + 1} de {questions.length}
         </span>
-        <Progress value={(currentQuestion / questions.length) * 100} className="w-32 h-2" />
+        <Progress
+            aria-label="Questões respondidas no módulo" value={(currentQuestion / questions.length) * 100} className="w-32 h-2" />
       </div>
 
       <h3 className="text-lg font-medium">{question.question}</h3>
@@ -435,7 +436,8 @@ function FlashcardsContent({
         <span className="text-sm text-muted-foreground">
           Card {currentCard + 1} de {cards.length}
         </span>
-        <Progress value={(reviewed.size / cards.length) * 100} className="w-32 h-2" />
+        <Progress
+            aria-label="Cartas revisadas do módulo" value={(reviewed.size / cards.length) * 100} className="w-32 h-2" />
       </div>
 
       <div 

@@ -1,11 +1,11 @@
 import { ErrorBoundary, FallbackProps } from "react-error-boundary";
+import { ErrorState } from "@/components/ui/error-state";
 import { Button } from "@/components/ui/button";
 import { RefreshCcw, Home, ChevronDown, ChevronUp, DownloadCloud, WifiOff } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { logger } from "@/services/loggingService";
 import { erroDeChunk } from "@/lib/lazyWithRetry";
-import { ErrorState } from "@/components/ui/error-state";
 
 function ErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
   const navigate = useNavigate();

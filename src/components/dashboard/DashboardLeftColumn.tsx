@@ -95,11 +95,13 @@ export const DashboardLeftColumn = memo(function DashboardLeftColumn() {
 
       <StaggeredItemLeft>
         <div className="grid md:grid-cols-2 gap-4 md:gap-6">
-          <LazyWidget fallbackHeight="200px" variant="card">
-            <SectionErrorBoundary sectionName="Reconhecimento">
-              <PeerRecognitionLazy />
-            </SectionErrorBoundary>
-          </LazyWidget>
+          <div id="reconhecimento" tabIndex={-1} className="scroll-mt-24">
+            <LazyWidget fallbackHeight="200px" variant="card">
+              <SectionErrorBoundary sectionName="Reconhecimento">
+                <PeerRecognitionLazy />
+              </SectionErrorBoundary>
+            </LazyWidget>
+          </div>
           <LazyWidget fallbackHeight="200px" variant="card">
             <SectionErrorBoundary sectionName="Duelos">
               <TeamChallengesLazy />

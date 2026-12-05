@@ -132,7 +132,8 @@ export const ProfileCard: StoryObj = {
               <span>XP para próximo nível</span>
               <span className="text-xp">2,450 / 3,000</span>
             </div>
-            <Progress value={82} className="h-2" />
+            <Progress
+            aria-label="Progresso: XP para próximo nível" value={82} className="h-2" />
           </div>
           
           <div className="flex justify-around pt-2">

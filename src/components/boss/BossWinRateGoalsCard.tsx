@@ -208,7 +208,8 @@ export function BossWinRateGoalsCard({ battles, className }: BossWinRateGoalsCar
                     </Badge>
                   </div>
                 </div>
-                <Progress value={Math.round(row.winRate * 100)} className="mt-2 h-2" />
+                <Progress
+            aria-label="Taxa de vitória contra o chefão" value={Math.round(row.winRate * 100)} className="mt-2 h-2" />
                 <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                   <span>{Math.round(row.winRate * 100)}% de vitórias</span>
                   <span>meta {Math.round(row.target * 100)}%</span>

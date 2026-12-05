@@ -52,7 +52,8 @@ export function BIOKRsTab({ okrData }: BIOKRsTabProps) {
                     </div>
                   </div>
                   <div className="relative">
-                    <Progress value={(okr.atual / okr.meta) * 100} className="h-3" />
+                    <Progress
+            aria-label="Progresso do OKR" value={(okr.atual / okr.meta) * 100} className="h-3" />
                     <div className="absolute top-0 h-3 w-0.5 bg-foreground/50" style={{ left: '100%' }} />
                   </div>
                 </motion.div>

@@ -242,7 +242,8 @@ export function SequenceProcedureStatsCard({
                           {step.noSample ? "sem amostra" : `${step.accuracy}%`}
                         </span>
                       </div>
-                      <Progress value={step.accuracy} className="h-1.5" />
+                      <Progress
+            aria-label="Progresso: Acerto por etapa" value={step.accuracy} className="h-1.5" />
                     </div>
                   ))}
                 </div>

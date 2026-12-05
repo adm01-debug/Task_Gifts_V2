@@ -135,7 +135,8 @@ export const PurchaseGovernanceDialog = forwardRef<HTMLDivElement, PurchaseGover
                     <span className="text-sm text-muted-foreground font-normal">/100</span>
                   </span>
                 </div>
-                <Progress value={purchase.risk_score ?? 0} className="h-2" />
+                <Progress
+            aria-label="Risco da compra" value={purchase.risk_score ?? 0} className="h-2" />
 
                 {purchase.ai_summary && (
                   <p className="text-sm text-muted-foreground leading-relaxed">

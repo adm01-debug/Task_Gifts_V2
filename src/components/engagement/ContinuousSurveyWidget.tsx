@@ -115,7 +115,8 @@ export function ContinuousSurveyWidget() {
             {answered}/{total}
           </Badge>
         </div>
-        <Progress value={total > 0 ? (answered / total) * 100 : 0} className="mt-3 h-2" />
+        <Progress
+            aria-label="Respostas da pesquisa contínua" value={total > 0 ? (answered / total) * 100 : 0} className="mt-3 h-2" />
       </CardHeader>
 
       <CardContent className="space-y-6">
