@@ -120,7 +120,8 @@ const Attendance = () => {
               {settings && streak && (
                 <div className="mt-4 pt-4 border-t border-border">
                   <div className="flex items-center justify-between mb-2"><span className="text-sm text-muted-foreground">Próximo milestone</span><span className="text-sm font-medium">{streak.current_streak} / {settings.streak_milestone} dias</span></div>
-                  <Progress value={(streak.current_streak / settings.streak_milestone) * 100} className="h-2" />
+                  <Progress
+            aria-label="Progresso: Próximo milestone" value={(streak.current_streak / settings.streak_milestone) * 100} className="h-2" />
                   <p className="text-xs text-muted-foreground mt-2">+{settings.xp_streak_bonus} XP bônus ao atingir {settings.streak_milestone} dias</p>
                 </div>
               )}

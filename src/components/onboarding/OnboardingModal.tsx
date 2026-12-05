@@ -200,7 +200,8 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
                     <span className="text-muted-foreground">Progresso</span>
                     <span className="font-medium">{completionPercentage}%</span>
                   </div>
-                  <Progress value={completionPercentage} className="h-2" />
+                  <Progress
+            aria-label="Progresso do onboarding" value={completionPercentage} className="h-2" />
                 </div>
               </DialogHeader>
 

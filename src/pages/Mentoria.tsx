@@ -168,7 +168,8 @@ function PairCard({
             </span>
             <span>{percent}%</span>
           </div>
-          <Progress value={percent} className="h-2" />
+          <Progress
+            aria-label="Participação da trilha de mentoria" value={percent} className="h-2" />
         </div>
 
         <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground font-semibold">

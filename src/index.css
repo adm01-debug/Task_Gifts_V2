@@ -211,8 +211,12 @@
   }
 
   /* Enhanced focus states for accessibility - PHASE 3 UPGRADE */
+  /* Contorno transparente em vez de `outline: none`: no modo de cores forçadas
+     do Windows o navegador desenha o foco em cima dele; com `none` o foco some.
+     O contorno visível continua vindo do box-shadow abaixo. */
   :focus-visible {
-    @apply outline-none;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
     box-shadow: 
       0 0 0 2px hsl(var(--background)), 
       0 0 0 4px hsl(var(--ring)),
@@ -256,6 +260,25 @@
   /* Input labels - Maior contraste */
   label {
     @apply text-foreground font-medium;
+  }
+
+  /* Cartão com overflow-hidden corta o anel externo: dentro de [data-clip] o
+     anel vira interno (offset negativo) para continuar visível. */
+  [data-clip] :focus-visible,
+  [data-clip]:focus-visible {
+    outline-offset: -2px;
+    box-shadow: inset 0 0 0 2px hsl(var(--ring));
+  }
+
+  /* Cores forçadas (alto contraste do Windows): box-shadow é descartado, então
+     o foco precisa sair do contorno transparente para uma cor de sistema. */
+  @media (forced-colors: active) {
+    :focus-visible,
+    [data-clip] :focus-visible,
+    [data-clip]:focus-visible {
+      outline: 2px solid Highlight;
+      box-shadow: none;
+    }
   }
 }
 

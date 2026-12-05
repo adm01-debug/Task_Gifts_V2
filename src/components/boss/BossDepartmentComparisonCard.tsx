@@ -159,7 +159,8 @@ export function BossDepartmentComparisonCard({
                     {Math.round(row.winRate * 100)}% · {row.victories}V/{row.defeats}D
                   </span>
                 </div>
-                <Progress value={Math.round(row.adjustedWinRate * 100)} className="h-1.5" />
+                <Progress
+            aria-label="Taxa de vitória ajustada do setor" value={Math.round(row.adjustedWinRate * 100)} className="h-1.5" />
                 <p className="text-caption text-muted-foreground">
                   {row.hpDestroyed.toLocaleString("pt-BR")} HP destruído · abate médio{" "}
                   {formatDuration(row.avgKillMs)}

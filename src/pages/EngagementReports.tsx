@@ -265,8 +265,10 @@ export default function EngagementReports() {
                   <Card className="p-5 bg-card/50 backdrop-blur-sm border-border/50">
                     <div className="flex items-center justify-between mb-4"><h4 className="font-semibold text-foreground">{dept.name}</h4><Badge variant="outline" className={dept.completion >= 80 ? "border-green-500/50 text-green-500" : dept.completion >= 60 ? "border-yellow-500/50 text-yellow-500" : "border-red-500/50 text-red-500"}>{dept.completion}%</Badge></div>
                     <div className="space-y-3">
-                      <div><div className="flex justify-between text-sm mb-1"><span className="text-muted-foreground">Conclusão</span><span className="font-medium">{dept.completion}%</span></div><Progress value={dept.completion} className="h-1.5" /></div>
-                      <div><div className="flex justify-between text-sm mb-1"><span className="text-muted-foreground">Engajamento</span><span className="font-medium">{dept.engagement}%</span></div><Progress value={dept.engagement} className="h-1.5" /></div>
+                      <div><div className="flex justify-between text-sm mb-1"><span className="text-muted-foreground">Conclusão</span><span className="font-medium">{dept.completion}%</span></div><Progress
+            aria-label="Conclusão das ações do setor" value={dept.completion} className="h-1.5" /></div>
+                      <div><div className="flex justify-between text-sm mb-1"><span className="text-muted-foreground">Engajamento</span><span className="font-medium">{dept.engagement}%</span></div><Progress
+            aria-label="Progresso: Conclusão" value={dept.engagement} className="h-1.5" /></div>
                       <div className="pt-2 border-t border-border flex justify-between text-sm"><span className="text-muted-foreground">Tempo médio</span><span className="font-medium">{dept.avgTime}h</span></div>
                     </div>
                   </Card>

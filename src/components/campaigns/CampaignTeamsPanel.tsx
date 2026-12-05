@@ -333,7 +333,8 @@ export function CampaignTeamsPanel({
                   </div>
                 </div>
 
-                <Progress value={Math.min(100, team.progress_percent)} className="h-2" />
+                <Progress
+            aria-label="Progresso da equipe na campanha" value={Math.min(100, team.progress_percent)} className="h-2" />
 
                 {teamMembers.length > 0 && (
                   <div className="flex flex-wrap gap-2 pt-1">

@@ -275,7 +275,8 @@ export const AttendanceModule = () => {
               <span>Próximo bônus</span>
               <span>{(streak?.current_streak || 0) % (settings?.streak_milestone || 5)}/{settings?.streak_milestone || 5} dias</span>
             </div>
-            <Progress 
+            <Progress
+            aria-label="Progresso: Próximo bônus" 
               value={((streak?.current_streak || 0) % (settings?.streak_milestone || 5)) / (settings?.streak_milestone || 5) * 100} 
               className="h-2"
             />

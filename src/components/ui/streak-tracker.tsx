@@ -158,7 +158,8 @@ export function StreakTracker({
             </span>
             <span className="font-medium">{data.nextMilestone} dias</span>
           </div>
-          <Progress value={progressToNextMilestone} className="h-2" />
+          <Progress
+            aria-label="Progresso: dias" value={progressToNextMilestone} className="h-2" />
           <p className="text-xs text-muted-foreground text-center">
             Faltam {data.nextMilestone - data.currentStreak} dias para o próximo marco!
           </p>

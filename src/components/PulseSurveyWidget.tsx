@@ -53,7 +53,8 @@ export function PulseSurveyWidget() {
       >
         <div className="flex items-center justify-between text-sm text-muted-foreground mb-2">
           <span>Pergunta {currentQuestionIndex + 1} de {activeSurvey.questions.length}</span>
-          <Progress 
+          <Progress
+            aria-label="Respostas da pesquisa de pulso" 
             value={((currentQuestionIndex + 1) / activeSurvey.questions.length) * 100} 
             className="w-24 h-2" 
           />

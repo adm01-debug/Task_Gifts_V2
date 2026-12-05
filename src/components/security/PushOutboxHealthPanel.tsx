@@ -195,7 +195,8 @@ export function PushOutboxHealthPanel() {
             <span className="text-muted-foreground">Score de saúde</span>
             <span className={cn("font-semibold", severityStyles[report.severity])}>{report.score}/100</span>
           </div>
-          <Progress value={report.score} />
+          <Progress
+            aria-label="Progresso: Score de saúde" value={report.score} />
         </div>
 
         <div className="grid grid-cols-2 gap-3 md:grid-cols-5">

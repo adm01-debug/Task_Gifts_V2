@@ -83,7 +83,8 @@ export function MetricCard({
                 <span className="text-muted-foreground/60">Requer integração</span>
               )}
             </div>
-            <Progress value={progress} className="h-1.5" />
+            <Progress
+            aria-label="Progresso: Requer integração" value={progress} className="h-1.5" />
           </div>
         </CardContent>
       </Card>

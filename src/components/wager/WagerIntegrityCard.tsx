@@ -230,7 +230,8 @@ export function WagerIntegrityCard({ className, limit = 50 }: WagerIntegrityCard
                 <span className="text-muted-foreground">Índice de saúde do jogo</span>
                 <span className="font-semibold text-foreground">{report.healthScore}/100</span>
               </div>
-              <Progress value={report.healthScore} />
+              <Progress
+            aria-label="Progresso: Índice de saúde do jogo" value={report.healthScore} />
             </div>
 
             <div className="grid grid-cols-3 gap-2 text-center">

@@ -164,7 +164,8 @@ function CandidateCard({
                 <span>Score de compatibilidade</span>
                 <span className="font-semibold">{candidate.matchScore}%</span>
               </div>
-              <Progress value={candidate.matchScore} className="h-2" />
+              <Progress
+            aria-label="Progresso: Score de compatibilidade" value={candidate.matchScore} className="h-2" />
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2 text-xs">
               <div className="bg-muted rounded p-2">
