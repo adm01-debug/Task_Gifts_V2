@@ -137,12 +137,12 @@
    "importado_por": 25
   },
   {
-   "arquivo": "supabase/functions/_shared/contracts/common.ts",
+   "arquivo": "src/components/ui/tooltip.tsx",
    "importado_por": 24
   },
   {
-   "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 23
+   "arquivo": "supabase/functions/_shared/contracts/common.ts",
+   "importado_por": 24
   },
   {
    "arquivo": "src/components/ui/table.tsx",

@@ -12040,7 +12040,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 25853,
+   "linhas": 25889,
    "itens_menu": [
     "Dashboard"
    ],
@@ -14868,7 +14868,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 290,
+   "testes": 291,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
