@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { TourSpotlight } from "@/components/onboarding/TourSpotlight";
 
@@ -26,6 +26,10 @@ vi.mock("@/contexts/OnboardingTourContext", () => ({
     endTour: tour.endTour,
   }),
 }));
+
+// Encerra cada render: sem isso o card da rodada anterior continuava no DOM
+// e a devolucao de foco acertava o elemento errado (falha intermitente).
+afterEach(() => cleanup());
 
 beforeEach(() => {
   Object.values(tour).forEach((fn) => fn.mockClear());
