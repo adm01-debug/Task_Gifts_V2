@@ -10,7 +10,7 @@ import type { ReactNode } from "react";
 const estado = vi.hoisted(() => ({ goBack: vi.fn(), canGoBack: true }));
 
 vi.mock("@/hooks/useNavigationHelpers", () => ({
-  useSmartBack: () => ({ goBack: estado.goBack, canGoBack: estado.canGoBack }),
+  useSmartBack: () => ({ goBack: estado.goBack, voltarPorGesto: estado.goBack, canGoBack: estado.canGoBack }),
 }));
 vi.mock("@/hooks/useHaptics", () => ({
   useHapticFeedback: () => ({ trigger: vi.fn() }),

@@ -1,0 +1,79 @@
+/**
+ * Ponto unico de evento de UX do front (etapas 183 e 193 do plano de UX).
+ *
+ * Os eventos ficam numa fila em memoria e sao entregues por quem os consome
+ * (`registrarDestinoDeEventos`). Hoje o destino e o Sentry (breadcrumb +
+ * message), que ja esta inicializado no main.tsx; quando a tabela `ux_events`
+ * entrar (etapa 193, depende de migration), o destino vira um insert em lote
+ * sem mexer nos chamadores.
+ *
+ * Nunca lanca: telemetria com erro nao pode quebrar a navegacao.
+ */
+
+export type NomeDeEvento = "nav_back";
+export type DadosDoEvento = Record<string, string | number | boolean | null | undefined>;
+
+type Destino = (evento: NomeDeEvento, dados: DadosDoEvento) => void;
+
+const destinos: Destino[] = [];
+const fila: { evento: NomeDeEvento; dados: DadosDoEvento; ts: number }[] = [];
+
+/** Limite de memoria para o caso de o destino falhar ou nao existir. */
+const TAMANHO_MAXIMO_DA_FILA = 50;
+
+function coletaPermitida(): boolean {
+  // Desligado pelo kill-switch ou pelo cabecalho Do-Not-Track do navegador.
+  if (import.meta.env.VITE_ENABLE_ANALYTICS === "false") return false;
+  if (typeof navigator !== "undefined" && navigator.doNotTrack === "1") return false;
+  return true;
+}
+
+/** Reduz a URL ao padrao da rota: ids viram `:id`, query e hash saem fora. */
+export function padraoDaRota(caminho: string): string {
+  if (!caminho) return "/";
+  const semQuery = caminho.split(/[?#]/)[0] || "/";
+  const segmentos = semQuery.split("/").filter(Boolean).map((segmento) => {
+    if (segmento.length >= 20) return ":id";
+    if (/^\d+$/.test(segmento)) return ":id";
+    if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(segmento)) return ":id";
+    return segmento;
+  });
+  return segmentos.length ? "/" + segmentos.join("/") : "/";
+}
+
+export function track(evento: NomeDeEvento, dados: DadosDoEvento = {}): void {
+  try {
+    if (!coletaPermitida()) return;
+    const registro = { evento, dados, ts: Date.now() };
+    fila.push(registro);
+    if (fila.length > TAMANHO_MAXIMO_DA_FILA) fila.shift();
+    for (const destino of destinos) {
+      try {
+        destino(evento, dados);
+      } catch {
+        // Um destino quebrado nao pode derrubar a navegacao nem os outros.
+      }
+    }
+  } catch {
+    // Ignorado de proposito: telemetria e sempre best-effort.
+  }
+}
+
+/** Liga um consumidor de eventos. Devolve a funcao que o remove. */
+export function registrarDestinoDeEventos(destino: Destino): () => void {
+  destinos.push(destino);
+  return () => {
+    const indice = destinos.indexOf(destino);
+    if (indice >= 0) destinos.splice(indice, 1);
+  };
+}
+
+/** Fila em memoria (usado pelo destino e pelos testes). */
+export function eventosNaFila() {
+  return [...fila];
+}
+
+/** So para teste: zera a fila entre casos. */
+export function limparEventos(): void {
+  fila.length = 0;
+}

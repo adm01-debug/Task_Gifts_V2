@@ -1,6 +1,10 @@
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useNavigate, useLocation, useNavigationType } from "react-router-dom";
 import { useNavigationGuardContext } from "@/contexts/NavigationGuardContext";
+import { padraoDaRota, track } from "@/lib/trackEventos";
+
+/** De onde veio o Voltar: botao do app, gesto de borda ou navegador (POP). */
+export type MetodoDeVoltar = "button" | "swipe" | "browser";
 
 /**
  * useSmartBack - Provides intelligent back navigation
@@ -16,18 +20,54 @@ export function useSmartBack(fallbackPath = "/") {
 
   const { tentarSaida } = useNavigationGuardContext();
 
-  const goBack = useCallback(() => {
-    // Guarda de formulario com alteracoes: Voltar desktop, Voltar mobile e
-    // swipe passam todos por aqui, entao um unico ponto cobre as ~89 rotas.
-    if (tentarSaida()) return;
-    if (podeVoltar) {
-      navigate(-1);
-    } else {
-      navigate(fallbackPath);
-    }
-  }, [navigate, fallbackPath, podeVoltar, tentarSaida]);
+  const voltarCom = useCallback(
+    (method: MetodoDeVoltar) => {
+      // Guarda de formulario com alteracoes: Voltar desktop, Voltar mobile e
+      // swipe passam todos por aqui, entao um unico ponto cobre as ~89 rotas.
+      if (tentarSaida()) return;
+      // Etapa 183: o que o usuario fez e se o Voltar teve de inventar o destino.
+      track("nav_back", {
+        method,
+        used_fallback: !podeVoltar,
+        from: padraoDaRota(location.pathname),
+        to: podeVoltar ? null : padraoDaRota(fallbackPath),
+      });
+      if (podeVoltar) {
+        navigate(-1);
+      } else {
+        navigate(fallbackPath);
+      }
+    },
+    [navigate, fallbackPath, podeVoltar, tentarSaida, location.pathname],
+  );
 
-  return { goBack, canGoBack: podeVoltar };
+  const goBack = useCallback(() => voltarCom("button"), [voltarCom]);
+  const voltarPorGesto = useCallback(() => voltarCom("swipe"), [voltarCom]);
+
+  return { goBack, voltarPorGesto, canGoBack: podeVoltar };
+}
+
+/**
+ * Voltar do proprio navegador (botao do aparelho, popstate) nao passa por
+ * `goBack`: e detectado pela troca de rota POP. Emite `nav_back` com
+ * `method: "browser"` para o painel comparar com botao e gesto.
+ */
+export function useTelemetriaDeVoltarDoNavegador() {
+  const location = useLocation();
+  const tipoNavegacao = useNavigationType();
+  const ultima = useRef<string | null>(null);
+
+  useEffect(() => {
+    const anterior = ultima.current;
+    ultima.current = location.pathname;
+    if (tipoNavegacao !== "POP" || !anterior) return;
+    track("nav_back", {
+      method: "browser",
+      used_fallback: false,
+      from: padraoDaRota(anterior),
+      to: padraoDaRota(location.pathname),
+    });
+  }, [location.key, location.pathname, tipoNavegacao]);
 }
 
 /**
