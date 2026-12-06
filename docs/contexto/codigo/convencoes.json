@@ -12,7 +12,7 @@
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (140)",
+   "src/hooks (141)",
    "src/components (23)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (353)",
+   "co-localizado (*.test) (354)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(telemetria): mede abandono de formulario (etapa 195) (#487)",
    "feat(telemetria): MutationCache global classifica erro de mutation (etapa 194) (#486)",
    "feat(erros): codigo de suporte e reporte real ao Sentry nos boundaries (etapa 192) (#484)",
    "docs(ux): KPIs de navegacao com baseline medido e regra de decisao (etapa 190) (#483)",
-   "feat(pesquisas): pesquisa SUS trimestral com score comparavel (etapa 187) (#481)",
-   "feat(a11y): etapa 189 - busca acessivel pelos atalhos e teste das 5 rotas (#475)"
+   "feat(pesquisas): pesquisa SUS trimestral com score comparavel (etapa 187) (#481)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

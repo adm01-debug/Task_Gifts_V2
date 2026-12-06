@@ -269,6 +269,7 @@
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
+    "useFormTelemetry",
     "useFuseSearch",
     "useGenerateActionPlanFromFactor",
     "useGenerateNr1ActionPlan",
@@ -836,6 +837,7 @@
     "useFirstTimeIndicator",
     "useFormDirtyState",
     "useFormField",
+    "useFormTelemetry",
     "useFuseSearch",
     "useGenerateActionPlanFromFactor",
     "useGenerateNr1ActionPlan",
@@ -1566,7 +1568,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 862
+   "arquivos_puxados": 863
   },
   {
    "protegida": false,

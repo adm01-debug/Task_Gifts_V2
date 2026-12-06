@@ -882,10 +882,11 @@
     "SurveyCreator"
    ],
    "export_default": null,
-   "linhas": 631,
+   "linhas": 638,
    "dominio": "components/admin",
    "hooks_locais": [
     "useDirtyDialog",
+    "useFormTelemetry",
     "usePulseSurveys"
    ],
    "tabelas": [],
@@ -3035,10 +3036,11 @@
     "ENPSSurveyWidget"
    ],
    "export_default": null,
-   "linhas": 237,
+   "linhas": 253,
    "dominio": "components",
    "hooks_locais": [
     "useActiveSurveyForUser",
+    "useFormTelemetry",
     "useSubmitENPSResponse"
    ],
    "tabelas": [],
@@ -4810,9 +4812,10 @@
     "PulseSurveyWidget"
    ],
    "export_default": null,
-   "linhas": 256,
+   "linhas": 266,
    "dominio": "components",
    "hooks_locais": [
+    "useFormTelemetry",
     "usePulseSurveys"
    ],
    "tabelas": [],

@@ -284,7 +284,8 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/textarea.tsx",
-   "src/hooks/useENPS.ts"
+   "src/hooks/useENPS.ts",
+   "src/hooks/useFormTelemetry.ts"
   ],
   "src/components/ErrorBoundary.tsx": [
    "src/components/ui/error-state.tsx",
@@ -585,6 +586,7 @@
    "src/components/ui/radio-group.tsx",
    "src/components/ui/slider.tsx",
    "src/components/ui/textarea.tsx",
+   "src/hooks/useFormTelemetry.ts",
    "src/hooks/usePulseSurveys.ts"
   ],
   "src/components/PushNotificationGlobalToggle.tsx": [
@@ -1132,6 +1134,7 @@
    "src/components/ui/spinner.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx",
+   "src/hooks/useFormTelemetry.ts",
    "src/hooks/usePulseSurveys.ts",
    "src/hooks/useUnsavedChanges.ts",
    "src/lib/sus.ts",
@@ -3934,6 +3937,9 @@
   "src/hooks/useFeedback360.ts": [
    "src/components/ui/sonner.tsx",
    "src/services/feedbackService.ts"
+  ],
+  "src/hooks/useFormTelemetry.ts": [
+   "src/lib/trackEventos.ts"
   ],
   "src/hooks/useGoalBetFilter.ts": [
    "src/lib/goalBetFilter.ts"

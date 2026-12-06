@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `45f0aa44ea` · branch `main` · 2026-12-06 03:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `db208bb827` · branch `main` · 2026-12-06 03:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3825,7 +3825,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (3159 testes em 358 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3167 testes em 359 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3949,6 +3949,7 @@ _nenhum item encontrado_
 | `src/test/codigoSuporte192.test.tsx` | 8 | codigo de suporte (etapa 192) · reporta o erro uma unica vez mesmo sob StrictMode e mostra o codigo na tela · sem DSN nao promete notificacao e nao mostra codigo · Tentar novamente reenvia so porque houve crash novo … |
 | `src/test/erroDeMutation194.test.ts` | 8 | etapa 194 - erro de mutation por rota · mutation que rejeita gera exatamente um evento, com a rota de window.location · o onError local continua rodando junto do global (toast preservado) · mutation sem chave vira  … |
 | `src/test/exportReports.test.ts` | 8 | exportReports · gera CSV com cabeçalho, título das seções e colunas declaradas · formata percentual e marca valores ausentes com - · infere colunas da primeira linha quando não declaradas … |
+| `src/test/formTelemetry195.test.tsx` | 8 | useFormTelemetry (etapa 195) · digitar sem enviar e desmontar gera um form_abandon com o ultimo campo · submit ok gera form_submit_ok e nenhum abandon · erro de validacao registra o nome do campo, nunca o valor … |
 | `src/test/loggingRedacao.test.ts` | 8 | logger: redação de PII e envio ao Sentry · não guarda e-mail, senha nem token no buffer em memória · reporta o erro ao Sentry com o contexto como tag · envolve mensagem sem Error num Error, para o Sentry ter stack … |
 | `src/test/lojaDialogoResgateClaro.test.tsx` | 8 | diálogo de confirmação de resgate · diz quantas moedas serão gastas e o saldo que sobra · não usa jargão nem texto de 10px · botões falam Cancelar e Confirmar resgate … |
 | `src/test/luckyWheelPayoutTrendCsv.simulation.test.ts` | 8 | buildPayoutTrendCsv — simulação massiva · mantém uma linha por dia da janela em 200 cenários aleatórios · nunca emite quebras de linha extras dentro das células · neutraliza tentativas de CSV injection no rótulo do período … |
@@ -4128,8 +4129,7 @@ _nenhum item encontrado_
 | `src/test/vocabularioUnico.test.ts` | 4 | vocabulario unico · fonte e marca nao usam vocabulario antigo nem marca trocada · telas de admin nao mostram role em ingles · glossario publicado bate com o codigo |
 | `src/test/webhookNovaAssinaturaDescarte.test.tsx` | 4 | WebhookSubscriptionNew - alteracoes nao salvas · Cancelar com formulario preenchido pede confirmacao · Cancelar com formulario vazio sai direto · continuar editando mantem o que foi digitado |
 | `src/tests/unit/access.test.tsx` | 4 | ProtectedRoute · should redirect to login if not authenticated · should show content if authenticated and no RBAC check needed · should show access denied if RBAC check fails |
-| `src/tests/unit/achievements.test.ts` | 4 | achievementsService · unlockAchievement · should award rewards and create notification if not already unlocked · should return alreadyUnlocked if already has it |
-| … +58 linhas — lista completa em `context.json` | | |
+| … +59 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4267,6 +4267,8 @@ _nenhum item encontrado_
 | @param limit - Minimum time between calls in milliseconds (default: 300ms) | `src/hooks/useDebounce.ts` |
 | * Rascunho velho perde valor (a quest pode ter mudado); 7 dias e o limite. */ | `src/hooks/useDraftAutosave.ts` |
 | localStorage bloqueado (modo privado, cota cheia) nao pode quebrar a tela. | `src/hooks/useDraftAutosave.ts` |
+| * Falha de validacao/envio. Passe o nome do campo que reprovou. */ | `src/hooks/useFormTelemetry.ts` |
+| Erro de validacao nao fecha o formulario: continua medindo abandono. | `src/hooks/useFormTelemetry.ts` |
 | \| `termo1 termo2` \| AND (both terms must match)     \| `react hook`      \| | `src/hooks/useFuseSearch.ts` |
 | render ({ ...SEARCH_PRESETS.loose, limit: 20 }), então as deps mudavam | `src/hooks/useFuseSearch.ts` |
 | listas grandes (UsersManager usa limit 100) isso trava a digitação. | `src/hooks/useFuseSearch.ts` |
@@ -4486,6 +4488,4 @@ _nenhum item encontrado_
 | * A autorização é feita no banco: apenas admin/manager conseguem executar a RPC. | `src/services/actionPlanGeneratorService.ts` |
 | * Chaves que passaram do prazo de rotação recomendado. */ | `src/services/apiKeysService.ts` |
 | Sem o limit, duas batidas no mesmo dia faziam o maybeSingle devolver | `src/services/attendanceService.ts` |
-| * Leilão de lance às cegas. O débito/estorno de moedas ocorre exclusivamente | `src/services/auctionService.ts` |
-| em RPC SECURITY DEFINER — o cliente apenas dispara e exibe o estado. | `src/services/auctionService.ts` |
-| … +101 linhas — lista completa em `context.json` | |
+| … +103 linhas — lista completa em `context.json` | |

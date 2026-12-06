@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "45f0aa44ea129556eff345293d443469ffcef0bd",
+  "commit": "db208bb827536ea16d370efba71f5395a511ba7b",
   "branch": "main",
-  "data_commit": "2026-12-06T00:28:26-03:00",
+  "data_commit": "2026-12-06T00:41:41-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "db208bb",
+    "data": "2026-12-06",
+    "assunto": "feat(telemetria): mede abandono de formulario (etapa 195) (#487)"
+   },
    {
     "sha": "45f0aa4",
     "data": "2026-12-06",
@@ -126,18 +131,13 @@
     "sha": "f67b0cd",
     "data": "2026-12-05",
     "assunto": "fix(a11y): um unico landmark main por tela (etapa 80) (#396)"
-   },
-   {
-    "sha": "68486ea",
-    "data": "2026-12-05",
-    "assunto": "feat: modo offline explicito no resgate e no check-in (etapa 126) (#428)"
    }
   ],
-  "arquivos_mudados_7d": 1007,
+  "arquivos_mudados_7d": 1009,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 198
+    "mudancas": 199
    },
    {
     "pasta": "src/components/ui",
@@ -202,12 +202,12 @@
     "mudancas": 37
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "src/pages/Shop.tsx",
     "mudancas": 28
    },
    {
-    "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 28
+    "arquivo": "src/App.tsx",
+    "mudancas": 27
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
@@ -230,15 +230,15 @@
     "mudancas": 15
    },
    {
-    "arquivo": "src/pages/Profile.tsx",
-    "mudancas": 14
-   },
-   {
     "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 13
    },
    {
     "arquivo": "src/pages/Checkins.tsx",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "src/pages/Profile.tsx",
     "mudancas": 13
    },
    {
@@ -263,6 +263,10 @@
    },
    {
     "arquivo": "src/components/NotificationCenter.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/admin/SurveyCreator.tsx",
     "mudancas": 10
    },
    {
@@ -292,10 +296,6 @@
    {
     "arquivo": "scripts/supabase_snapshot/snapshot.py",
     "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/GlobalErrorBoundary.tsx",
-    "mudancas": 9
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1919,
-  "arquivos_codigo": 1464,
-  "linhas_codigo": 268032,
+  "arquivos_total": 1921,
+  "arquivos_codigo": 1466,
+  "linhas_codigo": 268303,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 74,
   "componentes": 550,
-  "hooks": 169,
+  "hooks": 170,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 374,
+  "testes": 375,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 63
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 489,
-   "linhas": 86373
+   "linhas": 86406
   },
   "src/constants": {
    "arquivos": 1,
@@ -407,8 +407,8 @@
    "linhas": 730
   },
   "src/hooks": {
-   "arquivos": 140,
-   "linhas": 16215
+   "arquivos": 141,
+   "linhas": 16343
   },
   "src/i18n": {
    "arquivos": 1,
@@ -420,7 +420,7 @@
   },
   "src/lib": {
    "arquivos": 136,
-   "linhas": 24577
+   "linhas": 24586
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 331,
-   "linhas": 40566
+   "arquivos": 332,
+   "linhas": 40667
   },
   "src/tests": {
    "arquivos": 21,
@@ -558,7 +558,7 @@
   },
   {
    "arquivo": "src/components/admin/SurveyCreator.tsx",
-   "linhas": 631
+   "linhas": 638
   },
   {
    "arquivo": "src/pages/TrailDetail.tsx",
