@@ -4594,43 +4594,28 @@
    "arquivos_puxados": 1
   },
   {
-   "protegida": true,
+   "protegida": false,
    "wrappers": [
-    "ProtectedRoute",
-    "RotaCarregavel",
-    "SecurityDashboard"
+    "Navigate"
    ],
    "pai": null,
    "indice": false,
    "lazy": false,
-   "tipo": "tela",
+   "tipo": "redirect",
    "caminho": "/security-dashboard",
-   "componente": "PageTransition",
-   "arquivo": "src/components/navigation/PageTransition.tsx",
+   "componente": null,
+   "arquivo": null,
    "definida_em": "src/App.tsx",
-   "redireciona": null,
-   "hooks": [
-    "useEffect",
-    "useLocation",
-    "useNavigationType",
-    "useReducedMotion",
-    "useRef"
-   ],
-   "hooks_locais": [
-    "useReducedMotion"
-   ],
+   "redireciona": "/security",
+   "hooks": [],
+   "hooks_locais": [],
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [
-    "alertdialog",
-    "button",
-    "dialog",
-    "status"
-   ],
-   "arquivos_puxados": 1
+   "papeis": [],
+   "arquivos_puxados": 0
   },
   {
    "protegida": true,

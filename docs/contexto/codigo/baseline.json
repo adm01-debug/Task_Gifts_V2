@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "43af463fa4503e8299d5935dafa745c34626b31d",
+  "commit": "10402528a99beb47f82ef0cb6d92103fa773e4ac",
   "branch": "main",
-  "data_commit": "2026-12-06T02:37:34-03:00",
+  "data_commit": "2026-12-06T02:47:59-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "1040252",
+    "data": "2026-12-06",
+    "assunto": "refactor: defaults de recompensa do template de cargo numa constante (anexo A) (#495)"
+   },
+   {
+    "sha": "96912de",
+    "data": "2026-12-06",
+    "assunto": "fix: hover no toque, dimensoes de imagem e eNPS mobile (anexo A lote 4) (#492)"
+   },
+   {
+    "sha": "728b552",
+    "data": "2026-12-06",
+    "assunto": "fix: guard de env do Supabase tambem no build:dev (anexo A) (#494)"
+   },
+   {
+    "sha": "99410df",
+    "data": "2026-12-06",
+    "assunto": "fix: consolida /security e /security-dashboard numa unica tela (anexo A) (#493)"
+   },
    {
     "sha": "43af463",
     "data": "2026-12-06",
@@ -111,33 +131,13 @@
     "sha": "a234138",
     "data": "2026-12-05",
     "assunto": "feat: busca por telas, acoes e recompensas com prefixos e filtro por papel (etapa 173) (#467)"
-   },
-   {
-    "sha": "b525ba3",
-    "data": "2026-12-05",
-    "assunto": "feat: busca no mobile com alvo de 44px e estados de carregamento, erro e vazio (#466)"
-   },
-   {
-    "sha": "1aee289",
-    "data": "2026-12-05",
-    "assunto": "feat: aviso de notificacao com acao Ver, agrupado e sem ruido (etapa 170) (#464)"
-   },
-   {
-    "sha": "e82b53e",
-    "data": "2026-12-05",
-    "assunto": "fix: historico de busca por usuario, com termos e limpeza no logout (etapa 168) (#463)"
-   },
-   {
-    "sha": "de77e2e",
-    "data": "2026-12-05",
-    "assunto": "feat: sincronizar saldo e estoque entre abas (etapa 167) (#462)"
    }
   ],
   "arquivos_mudados_7d": 1015,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 199
+    "mudancas": 200
    },
    {
     "pasta": "src/components/ui",
@@ -202,12 +202,12 @@
     "mudancas": 37
    },
    {
-    "arquivo": "src/pages/Shop.tsx",
+    "arquivo": "src/App.tsx",
     "mudancas": 28
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 27
+    "arquivo": "src/pages/Shop.tsx",
+    "mudancas": 28
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
@@ -234,11 +234,11 @@
     "mudancas": 14
    },
    {
-    "arquivo": "src/components/GlobalSearch.tsx",
-    "mudancas": 13
+    "arquivo": "src/pages/Profile.tsx",
+    "mudancas": 14
    },
    {
-    "arquivo": "src/pages/Profile.tsx",
+    "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 13
    },
    {
@@ -246,11 +246,11 @@
     "mudancas": 13
    },
    {
-    "arquivo": "src/components/shop/PurchaseHistory.tsx",
-    "mudancas": 11
+    "arquivo": "src/components/shop/RewardCard.tsx",
+    "mudancas": 12
    },
    {
-    "arquivo": "src/components/shop/RewardCard.tsx",
+    "arquivo": "src/components/shop/PurchaseHistory.tsx",
     "mudancas": 11
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1921,
   "arquivos_codigo": 1466,
-  "linhas_codigo": 268376,
+  "linhas_codigo": 268393,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,11 +392,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 435
+   "linhas": 437
   },
   "src/components": {
    "arquivos": 489,
-   "linhas": 86406
+   "linhas": 86421
   },
   "src/constants": {
    "arquivos": 1,

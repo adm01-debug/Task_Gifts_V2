@@ -36,7 +36,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 435,
+   "linhas": 437,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -837,7 +837,7 @@
     "PositionsManager"
    ],
    "export_default": null,
-   "linhas": 445,
+   "linhas": 459,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAssignUserPosition",
@@ -5768,7 +5768,7 @@
     "RewardCard"
    ],
    "export_default": null,
-   "linhas": 241,
+   "linhas": 242,
    "dominio": "components/shop",
    "hooks_locais": [
     "useOnlineStatus"

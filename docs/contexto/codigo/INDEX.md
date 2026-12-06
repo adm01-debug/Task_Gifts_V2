@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `43af463fa4503e8299d5935dafa745c34626b31d` (2026-12-06T02:37:34-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `10402528a99beb47f82ef0cb6d92103fa773e4ac` (2026-12-06T02:47:59-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1921 |
 | arquivos_codigo | 1466 |
-| linhas_codigo | 268376 |
+| linhas_codigo | 268393 |
 | rotas | 90 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -86,7 +86,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/luckywheel | 0 | 0 | 7 | 18 | 1 | 10 |
 | components/manager | 0 | 0 | 10 | 59 | 4 | 34 |
 | components/mobile | 0 | 0 | 16 | 512 | 14 | 177 |
-| components/navigation | 13 | 88 | 11 | 512 | 14 | 177 |
+| components/navigation | 13 | 87 | 11 | 512 | 14 | 177 |
 | components/onboarding | 0 | 0 | 6 | 15 | 1 | 3 |
 | components/prediction | 0 | 0 | 17 | 35 | 3 | 14 |
 | components/quiz | 0 | 0 | 9 | 42 | 3 | 24 |
@@ -183,7 +183,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `/roleta` [tela] → src/components/navigation/PageTransition.tsx (protegida)
 - `/roleta/admin` [tela] → src/components/navigation/PageTransition.tsx (protegida)
 - `/security` [tela] → src/components/navigation/PageTransition.tsx (protegida)
-- `/security-dashboard` [tela] → src/components/navigation/PageTransition.tsx (protegida)
+- `/security-dashboard` [redirect] → **ARQUIVO NÃO RESOLVIDO**
 - `/sequencia` [tela] → src/components/navigation/PageTransition.tsx (protegida)
 - `/sequencia/admin` [tela] → src/components/navigation/PageTransition.tsx (protegida)
 - `/surveys` [tela] → src/components/navigation/PageTransition.tsx (protegida)
@@ -277,7 +277,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Permissões / papéis
 - papéis no código: alert (26), status (19), admin (16), dialog (10), user (9), button (8), manager (8), progressbar (6), system (6), alertdialog (4), assistant (3), group (3), grid (2), mentor (2), radio (2), radiogroup (2), region (2), slider (2), tab (2), tooltip (2), Cargos (1), banner (1), combobox (1), contentinfo (1), employee (1), gridcell (1), img (1), link (1), list (1), listitem (1), long (1), menu (1), menuitem (1), navigation (1), presentation (1), robot (1), role_assigned (1), searchbox (1), separator (1), short (1), tablist (1), textbox (1)
 - enums de papel: app_role: admin|manager|employee
-- guards: src/components/IpAccessGuard.tsx, src/components/engagement/diagnostics/AnonymityGuardNotice.tsx, src/components/rbac/AccessControl.tsx, src/components/rbac/ProtectedRoute.tsx, src/contexts/NavigationGuardContext.tsx · rotas protegidas: 84 · públicas: /*, /*, /forgot-password, /reset-password, /verificar, /verificar/:code
+- guards: src/components/IpAccessGuard.tsx, src/components/engagement/diagnostics/AnonymityGuardNotice.tsx, src/components/rbac/AccessControl.tsx, src/components/rbac/ProtectedRoute.tsx, src/contexts/NavigationGuardContext.tsx · rotas protegidas: 83 · públicas: /*, /*, /forgot-password, /reset-password, /verificar, /verificar/:code
 - feature flags: ENABLE_ANALYTICS
 
 ## Alertas (baseline.json → alertas)
@@ -298,26 +298,26 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13067 nós · 34920 arestas · 946 comunidades · grafo do commit `43af463f`
-- comunidades maiores: lucide-react (383), button.tsx (324), react-router-dom (261), react (198), cn (194), client.ts (149), date-fns (144), vitest (136), LearningTrails.tsx (127), Attendance.tsx (97), App.tsx (95), contracts/index.ts (93)
+- 13068 nós · 34921 arestas · 929 comunidades · grafo do commit `10402528`
+- comunidades maiores: card.tsx (408), react (324), vitest (184), lucide-react (146), @testing-library/react (145), AdminPanel.tsx (133), App.tsx (126), button.tsx (126), cn (116), EngagementReports.tsx (115), Mentoria.tsx (109), react-router-dom (101)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/db-audit/consultas.sql (37)
+- src/App.tsx (28)
 - src/pages/Shop.tsx (28)
-- src/App.tsx (27)
 - src/components/mobile/MobileBottomNav.tsx (20)
 - src/components/navigation/PageShell.tsx (20)
 - src/index.css (16)
 - src/components/MobileDrawer.tsx (15)
 - src/pages/QuestBuilder.tsx (15)
 - src/pages/Checkins.tsx (14)
+- src/pages/Profile.tsx (14)
 - src/components/GlobalSearch.tsx (13)
-- src/pages/Profile.tsx (13)
 - src/pages/TrailDetail.tsx (13)
+- src/components/shop/RewardCard.tsx (12)
 - src/components/shop/PurchaseHistory.tsx (11)
-- src/components/shop/RewardCard.tsx (11)
 - src/pages/Index.tsx (11)
 
 ## Workflows
@@ -336,7 +336,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `test:maintenance`: `node --test scripts/maintenance/maintenance.unit.mjs`
 - `dev`: `vite`
 - `build`: `node scripts/ci/check-supabase-env.mjs && vite build`
-- `build:dev`: `vite build --mode development`
+- `build:dev`: `node scripts/ci/check-supabase-env.mjs && vite build --mode development`
 - `lint`: `eslint .`
 - `lint:a11y`: `node scripts/ci/check-botoes-icone.mjs`
 - `lint:copy`: `node scripts/ci/check-copy.mjs`
@@ -390,6 +390,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-06 `1040252` refactor: defaults de recompensa do template de cargo numa constante (anexo A) (#495)
+- 2026-12-06 `96912de` fix: hover no toque, dimensoes de imagem e eNPS mobile (anexo A lote 4) (#492)
+- 2026-12-06 `728b552` fix: guard de env do Supabase tambem no build:dev (anexo A) (#494)
+- 2026-12-06 `99410df` fix: consolida /security e /security-dashboard numa unica tela (anexo A) (#493)
 - 2026-12-06 `43af463` fix: reacao otimista e toast fora da camada de service (anexo A) (#491)
 - 2026-12-06 `50ff7e9` perf: ranking por contagem agregada e limpeza de arquivo orfao (anexo A) (#490)
 - 2026-12-06 `d0013e5` fix: kill-switch de edge, erro nos checkins e scroll com menos movimento (anexo A) (#489)
@@ -401,10 +405,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `03eba6e` feat(a11y): etapa 189 - busca acessivel pelos atalhos e teste das 5 rotas (#475)
 - 2026-12-05 `1b766ee` feat(telemetria): registra rota 404 em producao (etapa 184) (#478)
 - 2026-12-05 `6aaba1b` feat(observabilidade): Sentry nomeia a transacao pelo padrao da rota (etapa 186) (#480)
-- 2026-12-05 `ab2a9bf` feat(perf): Web Vitals de campo por rota (etapa 185) (#479)
-- 2026-12-05 `8f68db7` feat(mobile,loja): Voltar do celular fecha modal e erro visivel no resgate (etapas 180 e 181) (#474)
-- 2026-12-05 `4362a2f` test(nav): etapa 188 - trava link morto comparando destino com rota (#476)
-- 2026-12-05 `6e350c6` feat(nav): etapa 183 - mede o Voltar (botao, gesto, navegador e fallback) (#477)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

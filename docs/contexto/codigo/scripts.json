@@ -78,7 +78,8 @@
    "linhas": 50,
    "env": [],
    "npm_scripts": [
-    "build"
+    "build",
+    "build:dev"
    ],
    "workflows": [],
    "orfao": false

@@ -55,7 +55,7 @@
    "automation:test": "node scripts/automation.mjs test",
    "automation:uninstall-hooks": "node scripts/automation.mjs uninstall-hooks",
    "build": "node scripts/ci/check-supabase-env.mjs && vite build",
-   "build:dev": "vite build --mode development",
+   "build:dev": "node scripts/ci/check-supabase-env.mjs && vite build --mode development",
    "contexto:codigo": "node scripts/ai-context/gerar.mjs --out docs/contexto/codigo",
    "contexto:regras": "python3 scripts/regras_negocio/generate.py --repo . --out docs/contexto/regras --profile regras --index-path docs/contexto/00-INDEX.md --no-pointer",
    "contexto:test": "node --test scripts/ai-context/gerar.unit.mjs scripts/ci/contexto-indice.unit.mjs scripts/ci/contexto-publicacao.unit.mjs scripts/ci/regras-negocio.unit.mjs scripts/ci/supabase-snapshot.unit.mjs",
@@ -1024,7 +1024,7 @@
    "src/components/rbac/ProtectedRoute.tsx",
    "src/contexts/NavigationGuardContext.tsx"
   ],
-  "rotas_protegidas": 84,
+  "rotas_protegidas": 83,
   "rotas_publicas": [
    "/*",
    "/*",

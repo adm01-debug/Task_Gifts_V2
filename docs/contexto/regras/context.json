@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "43af463fa4503e8299d5935dafa745c34626b31d",
+  "sha": "10402528a99beb47f82ef0cb6d92103fa773e4ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-06 05:46 UTC",
+  "generated_at": "2026-12-06 05:54 UTC",
   "files_total": 1932,
   "code_files": 1813,
-  "code_lines": 315570
+  "code_lines": 315587
  },
  "version": "1.3.2",
- "facts_hash": "81b5481801d83519",
+ "facts_hash": "89220962fdb12f57",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -99,7 +99,7 @@
    "test:maintenance": "node --test scripts/maintenance/maintenance.unit.mjs",
    "dev": "vite",
    "build": "node scripts/ci/check-supabase-env.mjs && vite build",
-   "build:dev": "vite build --mode development",
+   "build:dev": "node scripts/ci/check-supabase-env.mjs && vite build --mode development",
    "lint": "eslint .",
    "lint:a11y": "node scripts/ci/check-botoes-icone.mjs",
    "lint:copy": "node scripts/ci/check-copy.mjs",
@@ -52848,11 +52848,9 @@
    },
    {
     "path": "/security-dashboard",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "Navigate",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
@@ -55586,10 +55584,6 @@
    },
    {
     "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
     "file": "src/components/rbac/ProtectedRoute.tsx"
    },
    {
@@ -55842,7 +55836,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 598,
+   "lines": 600,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -55876,7 +55870,7 @@
   {
    "module": "src/components",
    "files": 489,
-   "lines": 86406,
+   "lines": 86421,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -132615,10 +132609,6 @@
    },
    {
     "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
     "file": "src/components/rbac/ProtectedRoute.tsx"
    },
    {
@@ -133257,15 +133247,6 @@
    },
    {
     "path": "/security",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/security-dashboard",
     "component": "PageTransition",
     "guard": "ProtectedRoute",
     "roles": [
@@ -136521,7 +136502,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 435,
+   "lines": 437,
    "exports": [
     "default App"
    ],
@@ -136956,11 +136937,9 @@
     },
     {
      "path": "/security-dashboard",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "Navigate",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/admin/permissions",
@@ -137150,7 +137129,6 @@
     }
    ],
    "guards": [
-    "ProtectedRoute",
     "ProtectedRoute",
     "ProtectedRoute",
     "ProtectedRoute",
@@ -139600,7 +139578,7 @@
   },
   "src/components/admin/PositionsManager.tsx": {
    "path": "src/components/admin/PositionsManager.tsx",
-   "lines": 445,
+   "lines": 459,
    "exports": [
     "const PositionsManager"
    ],
@@ -143981,7 +143959,7 @@
   },
   "src/components/shop/RewardCard.tsx": {
    "path": "src/components/shop/RewardCard.tsx",
-   "lines": 241
+   "lines": 242
   },
   "src/components/shop/__tests__/ProductGridLoading.test.tsx": {
    "path": "src/components/shop/__tests__/ProductGridLoading.test.tsx",
@@ -156386,7 +156364,7 @@
    },
    "navigates": [
     "/auth",
-    "/security-dashboard"
+    "/security"
    ],
    "errors": [
     "Erro ao atualizar nome",
@@ -177504,10 +177482,53 @@
   }
  },
  "git": {
-  "sha": "43af463fa4503e8299d5935dafa745c34626b31d",
+  "sha": "10402528a99beb47f82ef0cb6d92103fa773e4ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "1040252",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "refactor: defaults de recompensa do template de cargo numa constante (anexo A) (#495)",
+    "files": [
+     "src/components/admin/PositionsManager.tsx"
+    ]
+   },
+   {
+    "sha": "96912de",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix: hover no toque, dimensoes de imagem e eNPS mobile (anexo A lote 4) (#492)",
+    "files": [
+     "index.html",
+     "src/components/admin/enps/ENPSSubComponents.tsx",
+     "src/components/shop/RewardCard.tsx"
+    ]
+   },
+   {
+    "sha": "728b552",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix: guard de env do Supabase tambem no build:dev (anexo A) (#494)",
+    "files": [
+     "package.json"
+    ]
+   },
+   {
+    "sha": "99410df",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix: consolida /security e /security-dashboard numa unica tela (anexo A) (#493)",
+    "files": [
+     "src/App.tsx",
+     "src/lib/notificationUrl.ts",
+     "src/lib/routes.ts",
+     "src/lib/runbooks.ts",
+     "src/pages/Profile.tsx",
+     "src/pages/SecurityRunbook.tsx"
+    ]
+   },
    {
     "sha": "43af463",
     "date": "2026-12-06",
@@ -177837,55 +177858,6 @@
      "src/test/lojaResgateIdempotente.test.tsx",
      "src/test/resgateComprovante.test.tsx"
     ]
-   },
-   {
-    "sha": "a8ae09b",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(quests): salvar quest e etapas sem duplicar no retry (etapa 164) (#461)",
-    "files": [
-     "src/hooks/useQuests.ts",
-     "src/pages/QuestBuilder.tsx",
-     "src/test/questCriaAtomica164.test.tsx"
-    ]
-   },
-   {
-    "sha": "f67b0cd",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): um unico landmark main por tela (etapa 80) (#396)",
-    "files": [
-     "src/pages/ErrorBudget.tsx",
-     "src/pages/ExecutiveDashboard.tsx",
-     "src/pages/PersonalStats.tsx",
-     "src/pages/QuizAdmin.tsx",
-     "src/pages/ReliabilitySLO.tsx",
-     "src/pages/SecurityDashboard.tsx",
-     "src/pages/SecurityDigests.tsx",
-     "src/pages/SecurityRunbook.tsx",
-     "src/pages/WebhookSubscriptionNew.tsx",
-     "src/test/landmarkMainUnico.test.ts"
-    ]
-   },
-   {
-    "sha": "68486ea",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat: modo offline explicito no resgate e no check-in (etapa 126) (#428)",
-    "files": []
-   },
-   {
-    "sha": "0e49866",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(security): identidade confirmada antes de desativar o 2FA e janela de 5 min (#459)",
-    "files": [
-     "src/components/Providers.tsx",
-     "src/components/auth/TwoFactorSetup.tsx",
-     "src/components/security/ReauthProvider.tsx",
-     "src/test/reauthAcoesSensiveis160.test.tsx",
-     "src/test/twoFactorPassos159.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -177894,16 +177866,12 @@
     6
    ],
    [
+    "src/App.tsx",
+    5
+   ],
+   [
     "src/lib/trackEventos.ts",
     4
-   ],
-   [
-    "src/App.tsx",
-    4
-   ],
-   [
-    "src/components/Providers.tsx",
-    3
    ],
    [
     "src/lib/destinoSentryDeEventos.ts",
@@ -177918,11 +177886,23 @@
     3
    ],
    [
+    "src/lib/notificationUrl.ts",
+    2
+   ],
+   [
+    "src/lib/routes.ts",
+    2
+   ],
+   [
     "src/components/PulseSurveyWidget.tsx",
     2
    ],
    [
     "src/components/admin/SurveyCreator.tsx",
+    2
+   ],
+   [
+    "src/components/Providers.tsx",
     2
    ],
    [
@@ -177942,31 +177922,23 @@
     2
    ],
    [
-    "src/hooks/useQuests.ts",
-    2
-   ],
-   [
-    "src/hooks/useActivityReactions.ts",
+    "src/components/admin/PositionsManager.tsx",
     1
    ],
    [
-    "src/services/activityReactionsService.ts",
+    "index.html",
     1
    ],
    [
-    "src/hooks/useUserRank.ts",
+    "src/components/admin/enps/ENPSSubComponents.tsx",
     1
    ],
    [
-    "src/services/aiCourseBuilderService.ts",
+    "src/components/shop/RewardCard.tsx",
     1
    ],
    [
-    "src/components/mobile/MobilePageLayout.tsx",
-    1
-   ],
-   [
-    "src/hooks/useCheckins.ts",
+    "package.json",
     1
    ]
   ]
