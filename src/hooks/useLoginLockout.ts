@@ -11,7 +11,15 @@ interface LockoutStatus {
 }
 
 export function useLoginLockout(email: string) {
+  // O bloqueio NAO e controle de seguranca: `log_login_attempt` e
+  // `check_login_lockout` sao chamadas do proprio navegador, que qualquer
+  // pessoa pode pular (curl no /auth/v1/token). Quem barra a senha errada e o
+  // Supabase Auth, no servidor. O que este hook entrega e a experiencia: dizer
+  // antes de tentar, sem deixar o formulario "morto" se a RPC falhar.
+  // Por isso, quando o status nao puder ser lido, a tela AVISA e segue
+  // tentando — o servidor continua sendo o juiz.
   const [lockoutStatus, setLockoutStatus] = useState<LockoutStatus | null>(null);
+  const [statusIndisponivel, setStatusIndisponivel] = useState(false);
   const [remainingTime, setRemainingTime] = useState(0);
   const [isChecking, setIsChecking] = useState(false);
 
@@ -31,10 +39,14 @@ export function useLoginLockout(email: string) {
 
       if (error) {
         logger.apiError('checkLockout', error, 'useLoginLockout');
+        // Sem status confiavel: nao libera nem trava (null), mas o login
+        // continua valendo o que o servidor responder.
+        setStatusIndisponivel(true);
         return null;
       }
 
       const status = data as unknown as LockoutStatus;
+      setStatusIndisponivel(false);
       setLockoutStatus(status);
       setRemainingTime(status?.remaining_seconds || 0);
       return status;
@@ -130,6 +142,8 @@ export function useLoginLockout(email: string) {
     isLocked: lockoutStatus?.is_locked ?? false,
     failedAttempts: lockoutStatus?.failed_attempts ?? 0,
     isChecking,
+    /** A RPC de bloqueio falhou: a tela avisa e o login segue para o servidor. */
+    statusIndisponivel,
     checkLockout,
     logFailedAttempt,
     resetAttempts,

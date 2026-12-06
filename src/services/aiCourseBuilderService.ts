@@ -52,7 +52,8 @@ export const aiCourseBuilderService = {
     if (error || !data) {
       // Sem job, o arquivo no bucket fica orfao para sempre (ninguem sabe o
       // caminho dele para apagar depois). Remove antes de propagar o erro.
-      await supabase.storage.from(BUCKET).remove([path]).catch(() => undefined);      throw new Error(error?.message || "Falha ao criar job.");
+      await supabase.storage.from(BUCKET).remove([path]).catch(() => undefined);
+      throw new Error(error?.message || "Falha ao criar job.");
     }
     return data as AICourseJob;
   },

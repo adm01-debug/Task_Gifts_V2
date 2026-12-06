@@ -26,10 +26,11 @@ jobs:
       # não faz chamadas reais ao Supabase.
       VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || 'https://placeholder.supabase.co' }}
       VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.placeholder' }}
-      # Allowlist de edge functions: vazio em PR (sem rede no E2E), real em produção
-      # via secret. Manter vazio é seguro: o código block-all sem ela, e o smoke
-      # E2E não faz chamadas reais ao Supabase.
-      VITE_DEPLOYED_EDGE_FUNCTIONS: ${{ secrets.VITE_DEPLOYED_EDGE_FUNCTIONS || '' }}
+      # Allowlist de edge functions: vazio em PR (sem rede no E2E), real em
+      # produção via secret. O guard de build (scripts/ci/check-supabase-env.mjs)
+      # exige a env NÃO vazia, então o PR usa um nome fictício: nada é chamado
+      # no E2E e o build continua protegido contra allowlist vazia de verdade.
+      VITE_DEPLOYED_EDGE_FUNCTIONS: ${{ secrets.VITE_DEPLOYED_EDGE_FUNCTIONS || 'ci-sem-edge' }}
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -173,8 +174,10 @@ jobs:
         # abaixo roda contra ESTE build, servido por vite preview.
         run: bun run build
 
-      - name: E2E Gate (rotas publicas e guardas de auth)
-        run: bun playwright test tests/e2e/smoke.spec.ts tests/auth-flow.spec.ts
+      - name: E2E Gate (rotas publicas e guardas de auth, desktop e mobile)
+        run: |
+          bun playwright test --project=chromium tests/e2e/smoke.spec.ts tests/auth-flow.spec.ts
+          bun playwright test --project=smoke-mobile tests/e2e/smoke.spec.ts
 
       - name: E2E Nao-Bloqueante (happy paths exigem conta de teste dedicada)
         run: bun playwright test tests/e2e/happy-paths.spec.ts
