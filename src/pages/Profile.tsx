@@ -5,8 +5,8 @@ import { Input } from "@/components/ui/input";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useEffect, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
-import { PROFILE_SAFE_COLUMNS, profilesService } from "@/services/profilesService";
+import { profilesService } from "@/services/profilesService";
+import { profileUpdateSchema } from "@/lib/validations";
 import { Zap, Flame, Star, Target, Edit2 } from "lucide-react";
 import { RankingBadge } from "@/components/RankingBadge";
 import { AvatarPreview } from "@/components/AvatarPreview";
@@ -115,12 +115,7 @@ const Profile = () => {
   const fetchProfile = async () => {
     if (!user) return;
     try {
-      const { data, error } = await supabase
-        .from("profiles")
-        .select(PROFILE_SAFE_COLUMNS)
-        .eq("id", user.id)
-        .maybeSingle();
-      if (error) throw error;
+      const data = await profilesService.getById(user.id);
       if (data) setProfile(data as ProfileData);
     } catch (err: unknown) {
       logger.apiError('Profile load', err, 'Profile');
@@ -144,11 +139,12 @@ const Profile = () => {
     }
     setSavingName(true);
     try {
-      const { error } = await supabase
-        .from("profiles")
-        .update({ display_name: trimmed })
-        .eq("id", user.id);
-      if (error) throw error;
+      const parsed = profileUpdateSchema.safeParse({ display_name: trimmed });
+      if (!parsed.success) {
+        toast.error(parsed.error.issues[0]?.message ?? "Nome inválido");
+        return;
+      }
+      await profilesService.update(user.id, parsed.data);
       setProfile({ ...profile, display_name: trimmed });
       toast.success("Nome atualizado");
       // Só fecha a edição quando salvou: em erro o texto digitado continua na
