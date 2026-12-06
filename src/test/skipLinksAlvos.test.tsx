@@ -1,4 +1,6 @@
 import { describe, it, expect, beforeAll, vi } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { SkipLinks } from "@/components/accessibility/SkipLinks";
 
@@ -43,5 +45,13 @@ describe("skip links", () => {
 
     fireEvent.click(screen.getByRole("link", { name: /navegação/i }));
     expect(document.activeElement).toBe(document.getElementById("mobile-nav"));
+  });
+
+  it("o campo de busca do GlobalSearch tem o id usado pelos atalhos", () => {
+    const fonte = fs.readFileSync(
+      path.join(process.cwd(), "src", "components", "GlobalSearch.tsx"),
+      "utf-8",
+    );
+    expect(fonte).toContain('id="search-input"');
   });
 });

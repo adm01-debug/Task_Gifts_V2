@@ -286,7 +286,7 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
 
       <CommandDialog open={open} onOpenChange={(aberto) => (aberto ? setOpen(true) : fecharBusca())}>
         <div className="flex items-center border-b border-border">
-          <CommandInput placeholder="Buscar trilhas, quests, usuÃ¡rios..." className="flex-1" value={searchQuery} onValueChange={setSearchQuery} />
+          <CommandInput id="search-input" placeholder="Buscar trilhas, quests, usuÃ¡rios..." className="flex-1" value={searchQuery} onValueChange={setSearchQuery} />
           <Button
             variant="ghost" size="sm"
             onClick={() => setShowFilters(!showFilters)}
