@@ -13,6 +13,8 @@ import { TelemetryCharts } from "@/components/admin/telemetry/TelemetryCharts";
 import { TelemetryStatsCards } from "@/components/admin/telemetry/TelemetryStatsCards";
 import { TopOffendersCard } from "@/components/admin/telemetry/TopOffendersCard";
           <TelemetryTable rows={rows} isLoading={isLoading} getSeverityBadge={getSeverityBadge} />
+
+          <SatisfacaoPorRotaCard />
           </TabsContent>
           </Tabs>
 import { toast } from "sonner";
@@ -320,6 +322,8 @@ function AdminTelemetriaContent() {
 
 <<<<<<< HEAD
           <TelemetryTable rows={rows} isLoading={isLoading} getSeverityBadge={getSeverityBadge} />
+
+          <SatisfacaoPorRotaCard />
 =======
           {/* Table */}
           <Card>
