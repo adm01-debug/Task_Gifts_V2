@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 245,
+ "total": 246,
  "por_camada": {
   "integrations": 3,
-  "lib": 135,
+  "lib": 136,
   "python": 3,
   "services": 101,
   "utils": 3
@@ -1888,7 +1888,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "lib",
     "services"
@@ -1958,6 +1958,36 @@
     "lib"
    ],
    "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/erroDeMutation.ts",
+   "camada": "lib",
+   "exports": [
+    "CategoriaDeErro",
+    "ErroDeMutation",
+    "chaveDaMutation",
+    "descreverErroDeMutation",
+    "registrarErroDeMutation"
+   ],
+   "export_default": null,
+   "linhas": 146,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "@sentry/react",
+    "@tanstack/react-query"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -4190,7 +4220,7 @@
     "track"
    ],
    "export_default": null,
-   "linhas": 113,
+   "linhas": 117,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4203,7 +4233,7 @@
     "ENABLE_ANALYTICS"
    ],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "hooks",
     "lib",

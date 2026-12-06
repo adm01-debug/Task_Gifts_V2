@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 19225,
+   "linhas": 19229,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11215,9 +11215,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 135,
+   "arquivos": 136,
    "testes": 0,
-   "linhas": 24427,
+   "linhas": 24577,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12227,6 +12227,7 @@
    ],
    "pacotes_externos": [
     "@sentry/react",
+    "@tanstack/react-query",
     "clsx",
     "date-fns",
     "exceljs",
@@ -15106,7 +15107,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 330,
+   "testes": 331,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

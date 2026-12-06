@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 373,
+ "total": 374,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 364
+  "unit": 365
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 352
+   "arquivos": 353
   },
   {
    "padrao": "outro",
@@ -1032,6 +1032,15 @@
     "src/lib/engagementInsights.ts"
    ],
    "casos": 13
+  },
+  {
+   "arquivo": "src/test/erroDeMutation194.test.ts",
+   "tipo": "unit",
+   "linhas": 129,
+   "testa": [
+    "src/lib/erroDeMutation.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/test/erroFormularioRetentativa.test.tsx",
@@ -3644,6 +3653,7 @@
   "src/lib/edgeAvailability.ts": 1,
   "src/lib/edgeErrors.ts": 2,
   "src/lib/engagementInsights.ts": 1,
+  "src/lib/erroDeMutation.ts": 1,
   "src/lib/exportReports.ts": 1,
   "src/lib/format.ts": 1,
   "src/lib/gestosDoApp.ts": 1,

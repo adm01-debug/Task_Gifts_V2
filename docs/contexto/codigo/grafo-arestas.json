@@ -573,6 +573,7 @@
    "src/hooks/useAuth.tsx",
    "src/hooks/useI18n.ts",
    "src/hooks/useTheme.tsx",
+   "src/lib/erroDeMutation.ts",
    "src/lib/syncEntreAbas.ts"
   ],
   "src/components/PulseSurveyWidget.tsx": [
@@ -4329,6 +4330,10 @@
   ],
   "src/lib/engagementInsights.ts": [
    "src/lib/climateBenchmark.ts"
+  ],
+  "src/lib/erroDeMutation.ts": [
+   "src/lib/edgeErrors.ts",
+   "src/lib/trackEventos.ts"
   ],
   "src/lib/goalBetCountdown.ts": [
    "src/services/predictionMarketService.ts"

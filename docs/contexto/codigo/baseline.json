@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4af9c735a1c829b8c8b01c6baad29a38b624e256",
+  "commit": "45f0aa44ea129556eff345293d443469ffcef0bd",
   "branch": "main",
-  "data_commit": "2026-12-06T00:03:39-03:00",
+  "data_commit": "2026-12-06T00:28:26-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "45f0aa4",
+    "data": "2026-12-06",
+    "assunto": "feat(telemetria): MutationCache global classifica erro de mutation (etapa 194) (#486)"
+   },
    {
     "sha": "4af9c73",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "68486ea",
     "data": "2026-12-05",
     "assunto": "feat: modo offline explicito no resgate e no check-in (etapa 126) (#428)"
-   },
-   {
-    "sha": "0e49866",
-    "data": "2026-12-05",
-    "assunto": "feat(security): identidade confirmada antes de desativar o 2FA e janela de 5 min (#459)"
    }
   ],
-  "arquivos_mudados_7d": 1005,
+  "arquivos_mudados_7d": 1007,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 63
+    "mudancas": 62
    },
    {
     "pasta": "src/components/navigation",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 58
+    "mudancas": 56
    },
    {
     "pasta": "src/components/mobile",
@@ -226,12 +226,12 @@
     "mudancas": 15
    },
    {
-    "arquivo": "src/pages/Profile.tsx",
+    "arquivo": "src/pages/QuestBuilder.tsx",
     "mudancas": 15
    },
    {
-    "arquivo": "src/pages/QuestBuilder.tsx",
-    "mudancas": 15
+    "arquivo": "src/pages/Profile.tsx",
+    "mudancas": 14
    },
    {
     "arquivo": "src/components/GlobalSearch.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1917,
-  "arquivos_codigo": 1462,
-  "linhas_codigo": 267749,
+  "arquivos_total": 1919,
+  "arquivos_codigo": 1464,
+  "linhas_codigo": 268032,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 373,
+  "testes": 374,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 63
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 489,
-   "linhas": 86369
+   "linhas": 86373
   },
   "src/constants": {
    "arquivos": 1,
@@ -419,8 +419,8 @@
    "linhas": 13141
   },
   "src/lib": {
-   "arquivos": 135,
-   "linhas": 24427
+   "arquivos": 136,
+   "linhas": 24577
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 330,
-   "linhas": 40437
+   "arquivos": 331,
+   "linhas": 40566
   },
   "src/tests": {
    "arquivos": 21,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4af9c735a1c829b8c8b01c6baad29a38b624e256",
+  "sha": "45f0aa44ea129556eff345293d443469ffcef0bd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-06 03:07 UTC",
-  "files_total": 1928,
-  "code_files": 1809,
-  "code_lines": 314943
+  "generated_at": "2026-12-06 03:34 UTC",
+  "files_total": 1930,
+  "code_files": 1811,
+  "code_lines": 315226
  },
  "version": "1.3.2",
- "facts_hash": "e6b540bd172c2b86",
+ "facts_hash": "a03c841b07190b1f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 738,
-   ".ts": 694,
+   ".ts": 696,
    ".sql": 341,
    ".mjs": 27,
    ".py": 5,
@@ -55872,7 +55872,7 @@
   {
    "module": "src/components",
    "files": 489,
-   "lines": 86369,
+   "lines": 86373,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56321,8 +56321,8 @@
   },
   {
    "module": "src/lib",
-   "files": 135,
-   "lines": 24427,
+   "files": 136,
+   "lines": 24577,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56381,6 +56381,7 @@
    ],
    "deps": [
     "@sentry/react",
+    "@tanstack/react-query",
     "clsx",
     "date-fns",
     "lucide-react",
@@ -56443,6 +56444,7 @@
     "src/lib/edgeErrors.ts",
     "src/lib/engagementInsights.ts",
     "src/lib/envDeExecucao.ts",
+    "src/lib/erroDeMutation.ts",
     "src/lib/errorMessages.ts",
     "src/lib/exportReports.ts",
     "src/lib/format.ts",
@@ -56472,8 +56474,7 @@
     "src/lib/luckyWheelPayout.ts",
     "src/lib/luckyWheelPayoutAlerts.ts",
     "src/lib/luckyWheelPayoutComparison.ts",
-    "src/lib/luckyWheelPayoutHistory.ts",
-    "src/lib/memoryDeckAuthoring.ts"
+    "src/lib/luckyWheelPayoutHistory.ts"
    ]
   },
   {
@@ -57043,8 +57044,8 @@
   },
   {
    "module": "src/test",
-   "files": 330,
-   "lines": 40437,
+   "files": 331,
+   "lines": 40566,
    "tables": [
     "kudos",
     "profiles"
@@ -57057,8 +57058,8 @@
     "campaignImport.simulation.test.ts: Simulacao exaustiva do motor de ingestao de resultados de campanhas. Objetivo: provar que nenhuma planilha hostil produz credito indevido, duplicidade silenciosa ou excecao nao tratada.",
     "departmentWarConfig.simulation.test.ts: Simulacao massiva do motor de configuracao da Guerra de departamentos. Objetivo: provar, antes de qualquer gestor tocar na tela, que nenhuma combinacao de entradas (inclusive hostis) produz configuracao que estoure a economia, quebre invariantes ou lance excecao.",
     "edgeErrors.simulation.test.ts: Simulação exaustiva do classificador de erros de Edge Functions. Cobre ~1.000 combinações de status x corpo x header x erro local.",
-    "invokeEdgeSafe.simulation.test.ts: Simulação do backoff exponencial e da política de retry do invokeEdgeSafe.",
-    "luckyWheelPayoutHistory.simulation.test.ts: Simulação massiva da série histórica de payout da Roleta. Estratégia: gerador determinístico (LCG) produz centenas de janelas com lacunas, duplicatas, valores hostis (NaN, negativos, strings, datas inválidas) e verificamos as invariantes do motor puro."
+    "erroDeMutation194.test.ts: Etapa 194: MutationCache global mede erro de mutation por rota. Aceite do plano: (i) 1 evento por rejeicao, (ii) o onError local (toast) continua rodando, (iii) a rota sai de `window.location.pathname` — o cache vive em escopo de modulo e nao tem acesso a `useLocation`.",
+    "invokeEdgeSafe.simulation.test.ts: Simulação do backoff exponencial e da política de retry do invokeEdgeSafe."
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -63632,6 +63633,11 @@
     "values": "pillar_critical | factor_weak | market_gap | nps_decline | low_participation | strength"
    },
    {
+    "file": "src/lib/erroDeMutation.ts",
+    "name": "CategoriaDeErro",
+    "values": "auth_expired | forbidden | not_found | rate_limited | payment_required | bad_request | server_error | network | bug"
+   },
+   {
     "file": "src/lib/format.ts",
     "name": "EstiloDeData",
     "values": "short | long | datetime | time"
@@ -67270,6 +67276,10 @@
    {
     "file": "src/lib/envDeExecucao.ts",
     "text": "duplicar a regra em cada boundary."
+   },
+   {
+    "file": "src/lib/erroDeMutation.ts",
+    "text": "padrao; a melhoria (chave nas ~10 mutations de negocio) e fase 2."
    },
    {
     "file": "src/lib/errorMessages.ts",
@@ -94007,6 +94017,38 @@
    {
     "file": "src/test/engagementInsights.simulation.test.ts",
     "name": "summarizeInsights tolera entrada inválida"
+   },
+   {
+    "file": "src/test/erroDeMutation194.test.ts",
+    "name": "etapa 194 - erro de mutation por rota"
+   },
+   {
+    "file": "src/test/erroDeMutation194.test.ts",
+    "name": "mutation que rejeita gera exatamente um evento, com a rota de window.location"
+   },
+   {
+    "file": "src/test/erroDeMutation194.test.ts",
+    "name": "o onError local continua rodando junto do global (toast preservado)"
+   },
+   {
+    "file": "src/test/erroDeMutation194.test.ts",
+    "name": "mutation sem chave vira "
+   },
+   {
+    "file": "src/test/erroDeMutation194.test.ts",
+    "name": "401 vira auth_expired, nao bug"
+   },
+   {
+    "file": "src/test/erroDeMutation194.test.ts",
+    "name": "codigo 42501 (RLS negando) vira forbidden"
+   },
+   {
+    "file": "src/test/erroDeMutation194.test.ts",
+    "name": "falha de rede sem status vira network"
+   },
+   {
+    "file": "src/test/erroDeMutation194.test.ts",
+    "name": "nunca manda mensagem crua nem dado pessoal"
    },
    {
     "file": "src/test/erroFormularioRetentativa.test.tsx",
@@ -138478,7 +138520,7 @@
   },
   "src/components/Providers.tsx": {
    "path": "src/components/Providers.tsx",
-   "lines": 120,
+   "lines": 124,
    "exports": [
     "function Providers"
    ],
@@ -151098,6 +151140,26 @@
    ],
    "doc": "Leitura do ambiente em tempo de chamada (etapa 192). `import.meta.env` é estático: `vi.stubEnv` depois do import não muda o que o módulo já leu. Passar por esta função deixa o comportamento testável sem duplicar a regra em cada boundary."
   },
+  "src/lib/erroDeMutation.ts": {
+   "path": "src/lib/erroDeMutation.ts",
+   "lines": 146,
+   "exports": [
+    "type CategoriaDeErro",
+    "type ErroDeMutation",
+    "function chaveDaMutation",
+    "function descreverErroDeMutation",
+    "function registrarErroDeMutation"
+   ],
+   "enums": [
+    {
+     "name": "CategoriaDeErro",
+     "values": "auth_expired | forbidden | not_found | rate_limited | payment_required | bad_request | server_error | network | bug"
+    }
+   ],
+   "rule_comments": [
+    "padrao; a melhoria (chave nas ~10 mutations de negocio) e fase 2."
+   ]
+  },
   "src/lib/errorMessages.ts": {
    "path": "src/lib/errorMessages.ts",
    "lines": 105,
@@ -153824,7 +153886,7 @@
   },
   "src/lib/trackEventos.ts": {
    "path": "src/lib/trackEventos.ts",
-   "lines": 113,
+   "lines": 117,
    "exports": [
     "type NomeDeEvento",
     "type DadosDoEvento",
@@ -167419,6 +167481,22 @@
     "summarizeInsights tolera entrada inválida"
    ]
   },
+  "src/test/erroDeMutation194.test.ts": {
+   "path": "src/test/erroDeMutation194.test.ts",
+   "lines": 129,
+   "is_test": true,
+   "doc": "Etapa 194: MutationCache global mede erro de mutation por rota. Aceite do plano: (i) 1 evento por rejeicao, (ii) o onError local (toast) continua rodando, (iii) a rota sai de `window.location.pathname` — o cache vive em escopo de modulo e nao tem acesso a `useLocation`.",
+   "tests": [
+    "etapa 194 - erro de mutation por rota",
+    "mutation que rejeita gera exatamente um evento, com a rota de window.location",
+    "o onError local continua rodando junto do global (toast preservado)",
+    "mutation sem chave vira ",
+    "401 vira auth_expired, nao bug",
+    "codigo 42501 (RLS negando) vira forbidden",
+    "falha de rede sem status vira network",
+    "nunca manda mensagem crua nem dado pessoal"
+   ]
+  },
   "src/test/erroFormularioRetentativa.test.tsx": {
    "path": "src/test/erroFormularioRetentativa.test.tsx",
    "lines": 79,
@@ -177350,10 +177428,22 @@
   }
  },
  "git": {
-  "sha": "4af9c735a1c829b8c8b01c6baad29a38b624e256",
+  "sha": "45f0aa44ea129556eff345293d443469ffcef0bd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "45f0aa4",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(telemetria): MutationCache global classifica erro de mutation (etapa 194) (#486)",
+    "files": [
+     "src/components/Providers.tsx",
+     "src/lib/erroDeMutation.ts",
+     "src/lib/trackEventos.ts",
+     "src/test/erroDeMutation194.test.ts"
+    ]
+   },
    {
     "sha": "4af9c73",
     "date": "2026-12-06",
@@ -177737,16 +177827,6 @@
      "src/pages/Attendance.tsx",
      "src/test/pontoOffline163.test.tsx"
     ]
-   },
-   {
-    "sha": "5705587",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix: loja bloqueia o resgate sem conexão também no diálogo (#457)",
-    "files": [
-     "src/pages/Shop.tsx",
-     "src/test/lojaResgateBloqueios158.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -177759,8 +177839,12 @@
     4
    ],
    [
-    "src/pages/Shop.tsx",
-    4
+    "src/components/Providers.tsx",
+    3
+   ],
+   [
+    "src/lib/trackEventos.ts",
+    3
    ],
    [
     "src/lib/destinoSentryDeEventos.ts",
@@ -177771,11 +177855,11 @@
     3
    ],
    [
-    "src/pages/NotFound.tsx",
-    2
+    "src/pages/Shop.tsx",
+    3
    ],
    [
-    "src/lib/trackEventos.ts",
+    "src/pages/NotFound.tsx",
     2
    ],
    [
@@ -177804,10 +177888,6 @@
    ],
    [
     "src/hooks/useQuests.ts",
-    2
-   ],
-   [
-    "src/components/Providers.tsx",
     2
    ],
    [
