@@ -14,6 +14,7 @@ export type NomeDeEvento =
   | "nav_back"
   | "route_404"
   | "vital"
+  | "page_view"
   // Etapa 195: funil do formulario. `form_start` no primeiro campo tocado,
   // `form_submit_error` so com o nome do campo, `form_abandon` na saida suja.
   | "form_start"
@@ -31,10 +32,17 @@ const fila: { evento: NomeDeEvento; dados: DadosDoEvento; ts: number }[] = [];
 const TAMANHO_MAXIMO_DA_FILA = 100;
 
 function coletaPermitida(): boolean {
-  // Desligado pelo kill-switch ou pelo cabecalho Do-Not-Track do navegador.
-  if (import.meta.env.VITE_ENABLE_ANALYTICS === "false") return false;
+  // Opt-in (etapa 193): sem VITE_ENABLE_ANALYTICS="true" explicito nada sai do
+  // navegador. O .env.example traz "true" apenas como documentacao da flag; os
+  // ambientes da Vercel decidem. Desligado tambem pelo Do-Not-Track do navegador.
+  if (import.meta.env.VITE_ENABLE_ANALYTICS !== "true") return false;
   if (typeof navigator !== "undefined" && navigator.doNotTrack === "1") return false;
   return true;
+}
+
+/** Exposto para o consumidor que grava no banco decidir se vale enfileirar. */
+export function coletaDeEventosPermitida(): boolean {
+  return coletaPermitida();
 }
 
 /** Reduz a URL ao padrao da rota: ids viram `:id`, query e hash saem fora. */
