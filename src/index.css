@@ -1356,8 +1356,13 @@
   input[type="tel"],
   input[type="url"],
   input[type="search"],
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"],
+  input[type="month"],
   textarea,
-  select {
+  select,
+  [contenteditable="true"] {
     font-size: 16px !important;
   }
 }
