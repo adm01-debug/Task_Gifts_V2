@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `43296fc980656da0c61c173cc0e82ab8b1582b2f` (2026-12-05T23:23:23-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4af9c735a1c829b8c8b01c6baad29a38b624e256` (2026-12-06T00:03:39-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1427), SQL (341), Markdown (62), JavaScript (28), JSON (15), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1430), SQL (341), Markdown (63), JavaScript (28), JSON (15), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1913 |
-| arquivos_codigo | 1459 |
-| linhas_codigo | 267479 |
+| arquivos_total | 1917 |
+| arquivos_codigo | 1462 |
+| linhas_codigo | 267749 |
 | rotas | 90 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,17 +48,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 241 |
 | migrations | 329 |
 | cron_jobs | 41 |
-| testes | 372 |
+| testes | 373 |
 | workflows | 7 |
 | scripts | 33 |
-| docs_md | 62 |
+| docs_md | 63 |
 
 ## Onde ficam as coisas
 - telas: src/components (1), src/pages (1)
 - componentes: src/components (453), src/pages (88), src/contexts (6)
 - hooks: src/hooks (140), src/components (23), src/contexts (6)
-- servicos_logica: src/lib (133), src/services (101), src/integrations (3)
-- testes: co-localizado (*.test) (351), outro (14), tests/ (3)
+- servicos_logica: src/lib (135), src/services (101), src/integrations (3)
+- testes: co-localizado (*.test) (352), outro (14), tests/ (3)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (10), scripts/ci (6), scripts/db-audit (4)
@@ -98,7 +98,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/ui | 0 | 0 | 69 | 14 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 16 | 0 | 0 |
 | hooks | 0 | 0 | 140 | 524 | 10 | 161 |
-| lib | 0 | 0 | 133 | 511 | 14 | 177 |
+| lib | 0 | 0 | 135 | 511 | 14 | 177 |
 | pages | 0 | 1 | 88 | 539 | 15 | 180 |
 | services | 0 | 0 | 98 | 8 | 9 | 165 |
 | stories | 0 | 0 | 30 | 511 | 14 | 177 |
@@ -298,8 +298,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13024 nós · 34799 arestas · 943 comunidades · grafo do commit `43296fc9`
-- comunidades maiores: lucide-react (388), react (247), vitest (148), AdminPanel.tsx (141), Mentoria.tsx (129), Profile.tsx (127), skeleton.tsx (115), useAuth (114), cn (113), App.tsx (106), client.ts (105), spinner.tsx (100)
+- 13052 nós · 34862 arestas · 953 comunidades · grafo do commit `4af9c735`
+- comunidades maiores: card.tsx (269), react (266), badge.tsx (218), lucide-react (210), Card (202), vitest (167), client.ts (136), cn (132), Mentoria.tsx (111), App.tsx (107), button.tsx (107), ref_node_fs (101)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -386,10 +386,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/auditoria-rpc-2811.md` — Auditoria das RPCs do front contra o banco vivo (82 linhas)
 - `docs/incidente-migrate-helper.md` — Incidente: `migrate-helper` vaza credenciais administrativas (81 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (199 linhas)
-- subpastas de docs/: docs/estado (11), docs/agentes (8), docs/pendencias (8), docs/contexto (2), docs/planos (2)
+- subpastas de docs/: docs/estado (11), docs/agentes (8), docs/pendencias (8), docs/contexto (2), docs/planos (2), docs/ux (1)
 
 
 ## Últimos commits
+- 2026-12-06 `4af9c73` feat(erros): codigo de suporte e reporte real ao Sentry nos boundaries (etapa 192) (#484)
+- 2026-12-06 `2a6ce73` docs(ux): KPIs de navegacao com baseline medido e regra de decisao (etapa 190) (#483)
 - 2026-12-05 `43296fc` feat(pesquisas): pesquisa SUS trimestral com score comparavel (etapa 187) (#481)
 - 2026-12-05 `03eba6e` feat(a11y): etapa 189 - busca acessivel pelos atalhos e teste das 5 rotas (#475)
 - 2026-12-05 `1b766ee` feat(telemetria): registra rota 404 em producao (etapa 184) (#478)
@@ -403,8 +405,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `a20e3f5` feat(loja,duelos): link compartilhado de recompensa e de novo duelo (etapa 176) (#470)
 - 2026-12-05 `844595f` fix(busca): resultado de quest respeita o papel e abre o item (etapa 179) (#469)
 - 2026-12-05 `ee8cd4c` feat: notificação leva de volta ao item que a motivou (etapa 174) (#468)
-- 2026-12-05 `a234138` feat: busca por telas, acoes e recompensas com prefixos e filtro por papel (etapa 173) (#467)
-- 2026-12-05 `b525ba3` feat: busca no mobile com alvo de 44px e estados de carregamento, erro e vazio (#466)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

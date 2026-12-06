@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "43296fc980656da0c61c173cc0e82ab8b1582b2f",
+  "commit": "4af9c735a1c829b8c8b01c6baad29a38b624e256",
   "branch": "main",
-  "data_commit": "2026-12-05T23:23:23-03:00",
+  "data_commit": "2026-12-06T00:03:39-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "4af9c73",
+    "data": "2026-12-06",
+    "assunto": "feat(erros): codigo de suporte e reporte real ao Sentry nos boundaries (etapa 192) (#484)"
+   },
+   {
+    "sha": "2a6ce73",
+    "data": "2026-12-06",
+    "assunto": "docs(ux): KPIs de navegacao com baseline medido e regra de decisao (etapa 190) (#483)"
+   },
    {
     "sha": "43296fc",
     "data": "2026-12-05",
@@ -121,19 +131,9 @@
     "sha": "0e49866",
     "data": "2026-12-05",
     "assunto": "feat(security): identidade confirmada antes de desativar o 2FA e janela de 5 min (#459)"
-   },
-   {
-    "sha": "c1f992f",
-    "data": "2026-12-05",
-    "assunto": "fix: uma unica regiao principal por tela nas paginas de gestor (#436)"
-   },
-   {
-    "sha": "6aa8460",
-    "data": "2026-12-05",
-    "assunto": "feat: tirar do px os ultimos textos e a barra inferior (etapa 145) (#446)"
    }
   ],
-  "arquivos_mudados_7d": 1001,
+  "arquivos_mudados_7d": 1005,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -294,7 +294,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/PeerRecognition.tsx",
+    "arquivo": "src/components/GlobalErrorBoundary.tsx",
     "mudancas": 9
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1913,
-  "arquivos_codigo": 1459,
-  "linhas_codigo": 267479,
+  "arquivos_total": 1917,
+  "arquivos_codigo": 1462,
+  "linhas_codigo": 267749,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,10 +328,10 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 372,
+  "testes": 373,
   "workflows": 7,
   "scripts": 33,
-  "docs_md": 62
+  "docs_md": 63
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 489,
-   "linhas": 86299
+   "linhas": 86369
   },
   "src/constants": {
    "arquivos": 1,
@@ -419,8 +419,8 @@
    "linhas": 13141
   },
   "src/lib": {
-   "arquivos": 133,
-   "linhas": 24344
+   "arquivos": 135,
+   "linhas": 24427
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 329,
-   "linhas": 40320
+   "arquivos": 330,
+   "linhas": 40437
   },
   "src/tests": {
    "arquivos": 21,

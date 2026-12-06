@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 19155,
+   "linhas": 19225,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -942,6 +942,7 @@
     "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_ENABLE_ANALYTICS",
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -2055,6 +2056,7 @@
     "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_ENABLE_ANALYTICS",
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -2491,7 +2493,8 @@
    "canais_realtime": [],
    "env": [
     "DEV",
-    "NODE_ENV"
+    "NODE_ENV",
+    "VITE_SENTRY_DSN"
    ],
    "flags": [],
    "papeis": [],
@@ -3488,6 +3491,7 @@
     "DEV",
     "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -5280,6 +5284,7 @@
     "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_ENABLE_ANALYTICS",
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -6358,6 +6363,7 @@
     "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_ENABLE_ANALYTICS",
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -8599,6 +8605,7 @@
     "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_ENABLE_ANALYTICS",
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -11208,9 +11215,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 133,
+   "arquivos": 135,
    "testes": 0,
-   "linhas": 24344,
+   "linhas": 24427,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12112,6 +12119,7 @@
     "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_ENABLE_ANALYTICS",
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -13178,6 +13186,7 @@
     "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_ENABLE_ANALYTICS",
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -15034,6 +15043,7 @@
     "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_ENABLE_ANALYTICS",
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -15096,7 +15106,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 329,
+   "testes": 330,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

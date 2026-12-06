@@ -17,12 +17,12 @@
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (133)",
+   "src/lib (135)",
    "src/services (101)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (351)",
+   "co-localizado (*.test) (352)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(erros): codigo de suporte e reporte real ao Sentry nos boundaries (etapa 192) (#484)",
+   "docs(ux): KPIs de navegacao com baseline medido e regra de decisao (etapa 190) (#483)",
    "feat(pesquisas): pesquisa SUS trimestral com score comparavel (etapa 187) (#481)",
    "feat(a11y): etapa 189 - busca acessivel pelos atalhos e teste das 5 rotas (#475)",
-   "feat(telemetria): registra rota 404 em producao (etapa 184) (#478)",
-   "feat(observabilidade): Sentry nomeia a transacao pelo padrao da rota (etapa 186) (#480)",
-   "feat(perf): Web Vitals de campo por rota (etapa 185) (#479)"
+   "feat(telemetria): registra rota 404 em producao (etapa 184) (#478)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

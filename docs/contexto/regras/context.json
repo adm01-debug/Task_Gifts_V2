@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "43296fc980656da0c61c173cc0e82ab8b1582b2f",
+  "sha": "4af9c735a1c829b8c8b01c6baad29a38b624e256",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-06 02:27 UTC",
-  "files_total": 1924,
-  "code_files": 1806,
-  "code_lines": 314673
+  "generated_at": "2026-12-06 03:07 UTC",
+  "files_total": 1928,
+  "code_files": 1809,
+  "code_lines": 314943
  },
  "version": "1.3.2",
- "facts_hash": "9445d4f3ee6d4354",
+ "facts_hash": "e6b540bd172c2b86",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,8 +203,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 737,
-   ".ts": 692,
+   ".tsx": 738,
+   ".ts": 694,
    ".sql": 341,
    ".mjs": 27,
    ".py": 5,
@@ -48701,7 +48701,7 @@
      "add_coins",
      "add_xp"
     ],
-    "deps_count": 91
+    "deps_count": 93
    },
    {
     "path": "",
@@ -48835,7 +48835,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 209
+    "deps_count": 211
    },
    {
     "path": "",
@@ -48850,7 +48850,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 82
+    "deps_count": 84
    },
    {
     "path": "",
@@ -48868,7 +48868,7 @@
     "rpc_transitive": [
      "increment_announcement_views"
     ],
-    "deps_count": 85
+    "deps_count": 87
    },
    {
     "path": "",
@@ -48927,7 +48927,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 94
+    "deps_count": 96
    },
    {
     "path": "",
@@ -48966,7 +48966,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 91
+    "deps_count": 93
    },
    {
     "path": "",
@@ -49005,7 +49005,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 93
+    "deps_count": 95
    },
    {
     "path": "",
@@ -49051,7 +49051,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 78
+    "deps_count": 80
    },
    {
     "path": "",
@@ -49070,7 +49070,7 @@
      "get_or_create_bingo_card",
      "sync_bingo_card"
     ],
-    "deps_count": 74
+    "deps_count": 76
    },
    {
     "path": "",
@@ -49102,7 +49102,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 79
+    "deps_count": 81
    },
    {
     "path": "",
@@ -49129,7 +49129,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 87
+    "deps_count": 89
    },
    {
     "path": "",
@@ -49154,7 +49154,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 104
+    "deps_count": 106
    },
    {
     "path": "",
@@ -49277,7 +49277,7 @@
      "propose_card_trade",
      "respond_card_trade"
     ],
-    "deps_count": 83
+    "deps_count": 85
    },
    {
     "path": "",
@@ -49392,7 +49392,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 101
+    "deps_count": 103
    },
    {
     "path": "",
@@ -49422,7 +49422,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 92
+    "deps_count": 94
    },
    {
     "path": "",
@@ -49502,7 +49502,7 @@
      "get_wager_leaderboard",
      "submit_daily_wager"
     ],
-    "deps_count": 77
+    "deps_count": 79
    },
    {
     "path": "",
@@ -49559,7 +49559,7 @@
      "settle_department_war",
      "sync_department_war_headcount"
     ],
-    "deps_count": 90
+    "deps_count": 92
    },
    {
     "path": "",
@@ -49576,7 +49576,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 86
+    "deps_count": 88
    },
    {
     "path": "",
@@ -49626,7 +49626,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 73
+    "deps_count": 75
    },
    {
     "path": "",
@@ -49693,7 +49693,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 78
+    "deps_count": 80
    },
    {
     "path": "",
@@ -49764,7 +49764,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 242
+    "deps_count": 244
    },
    {
     "path": "",
@@ -49781,7 +49781,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 78
+    "deps_count": 80
    },
    {
     "path": "",
@@ -49846,7 +49846,7 @@
      "finish_lightning_round",
      "start_lightning_round"
     ],
-    "deps_count": 74
+    "deps_count": 76
    },
    {
     "path": "",
@@ -49873,7 +49873,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 98
+    "deps_count": 100
    },
    {
     "path": "",
@@ -49900,7 +49900,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 93
+    "deps_count": 95
    },
    {
     "path": "",
@@ -49967,7 +49967,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 147
+    "deps_count": 149
    },
    {
     "path": "",
@@ -49989,7 +49989,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 79
+    "deps_count": 81
    },
    {
     "path": "",
@@ -50011,7 +50011,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 78
+    "deps_count": 80
    },
    {
     "path": "",
@@ -50042,7 +50042,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 92
+    "deps_count": 94
    },
    {
     "path": "",
@@ -50058,7 +50058,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 87
+    "deps_count": 89
    },
    {
     "path": "",
@@ -50193,7 +50193,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 108
+    "deps_count": 110
    },
    {
     "path": "",
@@ -50244,7 +50244,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 125
+    "deps_count": 127
    },
    {
     "path": "",
@@ -50287,7 +50287,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 133
+    "deps_count": 135
    },
    {
     "path": "",
@@ -50357,7 +50357,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 171
+    "deps_count": 173
    },
    {
     "path": "",
@@ -50456,7 +50456,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 89
+    "deps_count": 91
    },
    {
     "path": "",
@@ -50583,7 +50583,7 @@
      "grant_scratch_card",
      "reveal_scratch_card"
     ],
-    "deps_count": 73
+    "deps_count": 75
    },
    {
     "path": "",
@@ -50661,7 +50661,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 76
+    "deps_count": 78
    },
    {
     "path": "",
@@ -50685,7 +50685,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 87
+    "deps_count": 89
    },
    {
     "path": "",
@@ -50768,7 +50768,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 86
+    "deps_count": 88
    },
    {
     "path": "",
@@ -50783,7 +50783,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 83
+    "deps_count": 85
    },
    {
     "path": "",
@@ -50804,7 +50804,7 @@
      "report_tournament_match",
      "start_tournament"
     ],
-    "deps_count": 76
+    "deps_count": 78
    },
    {
     "path": "",
@@ -50847,7 +50847,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 98
+    "deps_count": 100
    },
    {
     "path": "",
@@ -50874,7 +50874,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 100
+    "deps_count": 102
    },
    {
     "path": "",
@@ -55872,7 +55872,7 @@
   {
    "module": "src/components",
    "files": 489,
-   "lines": 86299,
+   "lines": 86369,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56321,8 +56321,8 @@
   },
   {
    "module": "src/lib",
-   "files": 133,
-   "lines": 24344,
+   "files": 135,
+   "lines": 24427,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56442,6 +56442,7 @@
     "src/lib/edgeAvailability.ts",
     "src/lib/edgeErrors.ts",
     "src/lib/engagementInsights.ts",
+    "src/lib/envDeExecucao.ts",
     "src/lib/errorMessages.ts",
     "src/lib/exportReports.ts",
     "src/lib/format.ts",
@@ -56472,8 +56473,7 @@
     "src/lib/luckyWheelPayoutAlerts.ts",
     "src/lib/luckyWheelPayoutComparison.ts",
     "src/lib/luckyWheelPayoutHistory.ts",
-    "src/lib/memoryDeckAuthoring.ts",
-    "src/lib/memoryGame.ts"
+    "src/lib/memoryDeckAuthoring.ts"
    ]
   },
   {
@@ -57043,8 +57043,8 @@
   },
   {
    "module": "src/test",
-   "files": 329,
-   "lines": 40320,
+   "files": 330,
+   "lines": 40437,
    "tables": [
     "kudos",
     "profiles"
@@ -57160,6 +57160,7 @@
     "src/test/climateBenchmarkSegments.simulation.test.ts",
     "src/test/climateSurveyService.test.ts",
     "src/test/climateSurveysFlow.test.tsx",
+    "src/test/codigoSuporte192.test.tsx",
     "src/test/confirmacaoNomeadaAcoes.test.tsx",
     "src/test/continuousEngagement.simulation.test.ts",
     "src/test/contrasteContornoCampo.test.ts",
@@ -57167,8 +57168,7 @@
     "src/test/copiarLinkTela.test.tsx",
     "src/test/copyBotoes.test.ts",
     "src/test/coresDeJogoSeguemTema.test.ts",
-    "src/test/dailyWager.test.ts",
-    "src/test/demographicValuesPanel.test.tsx"
+    "src/test/dailyWager.test.ts"
    ]
   },
   {
@@ -60653,6 +60653,7 @@
    ],
    "DEV": [
     "src/hooks/usePerformanceTrack.ts",
+    "src/lib/envDeExecucao.ts",
     "src/pages/NotFound.tsx",
     "src/services/auditService.ts",
     "src/services/loggingService.ts"
@@ -60902,6 +60903,7 @@
     "scripts/ai-context/cenarios.mjs"
    ],
    "VITE_SENTRY_DSN": [
+    "src/lib/envDeExecucao.ts",
     "src/main.tsx"
    ],
    "VITE_SUPABASE_ANON_KEY": [
@@ -63833,6 +63835,11 @@
     "file": "src/lib/pushOutboxHealth.ts",
     "name": "HealthSeverity",
     "values": "ok | warning | critical"
+   },
+   {
+    "file": "src/lib/reportError.ts",
+    "name": "OrigemDoErro",
+    "values": "global | raiz | secao"
    },
    {
     "file": "src/lib/routes.ts",
@@ -67261,6 +67268,10 @@
     "text": "* Retorna a string apenas se ela tiver conteúdo útil. */"
    },
    {
+    "file": "src/lib/envDeExecucao.ts",
+    "text": "duplicar a regra em cada boundary."
+   },
+   {
     "file": "src/lib/errorMessages.ts",
     "text": "Permission errors"
    },
@@ -67539,6 +67550,14 @@
    {
     "file": "src/lib/redirecionamentoSeguro.ts",
     "text": "para esse valor depois do login. Sem validação, qualquer um pode mandar um"
+   },
+   {
+    "file": "src/lib/reportError.ts",
+    "text": "* Nunca lanca: telemetria com erro nao pode quebrar a tela de erro."
+   },
+   {
+    "file": "src/lib/reportError.ts",
+    "text": "mostrar e a tela NAO pode prometer notificacao."
    },
    {
     "file": "src/lib/requestId.ts",
@@ -92936,6 +92955,38 @@
    {
     "file": "src/test/climateSurveysFlow.test.tsx",
     "name": "recarrega as perguntas sem obrigar a fechar o formulário"
+   },
+   {
+    "file": "src/test/codigoSuporte192.test.tsx",
+    "name": "codigo de suporte (etapa 192)"
+   },
+   {
+    "file": "src/test/codigoSuporte192.test.tsx",
+    "name": "reporta o erro uma unica vez mesmo sob StrictMode e mostra o codigo na tela"
+   },
+   {
+    "file": "src/test/codigoSuporte192.test.tsx",
+    "name": "sem DSN nao promete notificacao e nao mostra codigo"
+   },
+   {
+    "file": "src/test/codigoSuporte192.test.tsx",
+    "name": "Tentar novamente reenvia so porque houve crash novo"
+   },
+   {
+    "file": "src/test/codigoSuporte192.test.tsx",
+    "name": "detalhes tecnicos nao aparecem fora de dev"
+   },
+   {
+    "file": "src/test/codigoSuporte192.test.tsx",
+    "name": "ErrorBoundary de raiz tambem reporta e mostra o codigo"
+   },
+   {
+    "file": "src/test/codigoSuporte192.test.tsx",
+    "name": "sem codigo nao promete notificacao"
+   },
+   {
+    "file": "src/test/codigoSuporte192.test.tsx",
+    "name": "codigo curto tem 8 caracteres sem hifens"
    },
    {
     "file": "src/test/confirmacaoNomeadaAcoes.test.tsx",
@@ -137774,7 +137825,7 @@
   },
   "src/components/ErrorBoundary.tsx": {
    "path": "src/components/ErrorBoundary.tsx",
-   "lines": 75,
+   "lines": 88,
    "exports": [
     "class ErrorBoundary"
    ],
@@ -137833,7 +137884,7 @@
   },
   "src/components/GlobalErrorBoundary.tsx": {
    "path": "src/components/GlobalErrorBoundary.tsx",
-   "lines": 119,
+   "lines": 165,
    "exports": [
     "function GlobalErrorBoundary"
    ],
@@ -138611,7 +138662,7 @@
   },
   "src/components/SectionErrorBoundary.tsx": {
    "path": "src/components/SectionErrorBoundary.tsx",
-   "lines": 86,
+   "lines": 97,
    "exports": [
     "class SectionErrorBoundary",
     "function withSectionErrorBoundary"
@@ -151032,6 +151083,21 @@
     }
    ]
   },
+  "src/lib/envDeExecucao.ts": {
+   "path": "src/lib/envDeExecucao.ts",
+   "lines": 14,
+   "exports": [
+    "function envDeExecucao"
+   ],
+   "env": [
+    "DEV",
+    "VITE_SENTRY_DSN"
+   ],
+   "rule_comments": [
+    "duplicar a regra em cada boundary."
+   ],
+   "doc": "Leitura do ambiente em tempo de chamada (etapa 192). `import.meta.env` é estático: `vi.stubEnv` depois do import não muda o que o módulo já leu. Passar por esta função deixa o comportamento testável sem duplicar a regra em cada boundary."
+  },
   "src/lib/errorMessages.ts": {
    "path": "src/lib/errorMessages.ts",
    "lines": 105,
@@ -153246,6 +153312,27 @@
    "rule_comments": [
     "para esse valor depois do login. Sem validação, qualquer um pode mandar um"
    ]
+  },
+  "src/lib/reportError.ts": {
+   "path": "src/lib/reportError.ts",
+   "lines": 69,
+   "exports": [
+    "type OrigemDoErro",
+    "function reportarErro",
+    "function encurtarCodigo",
+    "function descricaoDoCrash"
+   ],
+   "enums": [
+    {
+     "name": "OrigemDoErro",
+     "values": "global | raiz | secao"
+    }
+   ],
+   "rule_comments": [
+    "* Nunca lanca: telemetria com erro nao pode quebrar a tela de erro.",
+    "mostrar e a tela NAO pode prometer notificacao."
+   ],
+   "doc": "Ponto unico de reporte de erro de tela (etapa 192 do plano de UX). O erro que estoura num error boundary NAO chega ao `window.onerror` — o React o engole. Sem este caminho, a frase \"nossa equipe foi notificada\" era falsa em todos os boundaries do app. Nunca lanca: telemetria com erro nao pode quebra …"
   },
   "src/lib/requestId.ts": {
    "path": "src/lib/requestId.ts",
@@ -166842,6 +166929,24 @@
     "recarrega as perguntas sem obrigar a fechar o formulário"
    ]
   },
+  "src/test/codigoSuporte192.test.tsx": {
+   "path": "src/test/codigoSuporte192.test.tsx",
+   "lines": 117,
+   "is_test": true,
+   "rule_comments": [
+    "(e precisa chegar ao Sentry). O que nao pode acontecer e um envio por"
+   ],
+   "tests": [
+    "codigo de suporte (etapa 192)",
+    "reporta o erro uma unica vez mesmo sob StrictMode e mostra o codigo na tela",
+    "sem DSN nao promete notificacao e nao mostra codigo",
+    "Tentar novamente reenvia so porque houve crash novo",
+    "detalhes tecnicos nao aparecem fora de dev",
+    "ErrorBoundary de raiz tambem reporta e mostra o codigo",
+    "sem codigo nao promete notificacao",
+    "codigo curto tem 8 caracteres sem hifens"
+   ]
+  },
   "src/test/confirmacaoNomeadaAcoes.test.tsx": {
    "path": "src/test/confirmacaoNomeadaAcoes.test.tsx",
    "lines": 46,
@@ -177245,10 +177350,33 @@
   }
  },
  "git": {
-  "sha": "43296fc980656da0c61c173cc0e82ab8b1582b2f",
+  "sha": "4af9c735a1c829b8c8b01c6baad29a38b624e256",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "4af9c73",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(erros): codigo de suporte e reporte real ao Sentry nos boundaries (etapa 192) (#484)",
+    "files": [
+     "src/components/ErrorBoundary.tsx",
+     "src/components/GlobalErrorBoundary.tsx",
+     "src/components/SectionErrorBoundary.tsx",
+     "src/lib/envDeExecucao.ts",
+     "src/lib/reportError.ts",
+     "src/test/codigoSuporte192.test.tsx"
+    ]
+   },
+   {
+    "sha": "2a6ce73",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "docs(ux): KPIs de navegacao com baseline medido e regra de decisao (etapa 190) (#483)",
+    "files": [
+     "docs/ux/kpis-navegacao.md"
+    ]
+   },
    {
     "sha": "43296fc",
     "date": "2026-12-05",
@@ -177618,28 +177746,6 @@
     "files": [
      "src/pages/Shop.tsx",
      "src/test/lojaResgateBloqueios158.test.tsx"
-    ]
-   },
-   {
-    "sha": "bb85362",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(admin): confirmar saida com calibracao e orcamento sem salvar (etapa 156) (#455)",
-    "files": [
-     "src/pages/LuckyWheelAdmin.tsx",
-     "src/pages/WagerQuestionAdminPage.tsx",
-     "src/test/guardaNavegacaoTelas156.test.tsx"
-    ]
-   },
-   {
-    "sha": "ec4334a",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(wager): reenvio só das perguntas que falharam na importação em lote (#453)",
-    "files": [
-     "src/components/wager/WagerBulkImportDialog.tsx",
-     "src/lib/wagerBulkImport.ts",
-     "src/test/wagerReenvioFalhas154.test.tsx"
     ]
    }
   ],

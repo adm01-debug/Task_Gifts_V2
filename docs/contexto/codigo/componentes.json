@@ -3052,7 +3052,7 @@
     "ErrorBoundary"
    ],
    "export_default": null,
-   "linhas": 75,
+   "linhas": 88,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],
@@ -3199,7 +3199,7 @@
     "GlobalErrorBoundary"
    ],
    "export_default": null,
-   "linhas": 119,
+   "linhas": 165,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],
@@ -5365,7 +5365,7 @@
     "SectionErrorBoundary"
    ],
    "export_default": null,
-   "linhas": 86,
+   "linhas": 97,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],

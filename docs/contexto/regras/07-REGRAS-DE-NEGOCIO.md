@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `43296fc980` · branch `main` · 2026-12-06 02:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4af9c735a1` · branch `main` · 2026-12-06 03:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1450,6 +1450,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | PushDeviceKind | mobile \| tablet \| desktop \| unknown | `src/lib/pushDevices.ts` |
 | OutboxStatus | pending \| processing \| deferred \| sent \| failed \| skipped | `src/lib/pushOutbox.ts` |
 | HealthSeverity | ok \| warning \| critical | `src/lib/pushOutboxHealth.ts` |
+| OrigemDoErro | global \| raiz \| secao | `src/lib/reportError.ts` |
 | NivelRota | tab \| section \| detail | `src/lib/routes.ts` |
 | PARAMETROS_SECRETOS | "token", "access_token", "refresh_token", "id_token", "code", "email", "password", | `src/lib/sentryPrivacidade.ts` |
 | SEQUENCE_REPORT_SECTIONS | "PARAMETROS", "RESUMO", "ETAPAS", "RANKING", "SERIE_DIARIA", "TENTATIVAS", | `src/lib/sequenceProcedureStatsExport.ts` |
@@ -3823,7 +3824,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (3143 testes em 356 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3151 testes em 357 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3944,6 +3945,7 @@ _nenhum item encontrado_
 | `src/test/sequenceProcedureStats.test.ts` | 9 | parseSequenceProcedureStats · devolve estrutura vazia para payloads inválidos · sanea números negativos, NaN e acertos maiores que a amostra · ordena a série diária e descarta linhas sem chave … |
 | `src/test/sequenceProcedureStatsExport.test.ts` | 9 | buildSequenceStatsCsv · emite todas as seções na ordem esperada · usa CRLF e aspas em todas as células (RFC 4180) · neutraliza fórmulas e escapa aspas/vírgulas … |
 | `src/test/useTypePreferences.test.tsx` | 9 | useTypePreferences · aplica defaults quando o banco esta vazio · hidrata valores existentes do banco · escreve de forma aditiva, preservando tipos de outros modulos … |
+| `src/test/codigoSuporte192.test.tsx` | 8 | codigo de suporte (etapa 192) · reporta o erro uma unica vez mesmo sob StrictMode e mostra o codigo na tela · sem DSN nao promete notificacao e nao mostra codigo · Tentar novamente reenvia so porque houve crash novo … |
 | `src/test/exportReports.test.ts` | 8 | exportReports · gera CSV com cabeçalho, título das seções e colunas declaradas · formata percentual e marca valores ausentes com - · infere colunas da primeira linha quando não declaradas … |
 | `src/test/loggingRedacao.test.ts` | 8 | logger: redação de PII e envio ao Sentry · não guarda e-mail, senha nem token no buffer em memória · reporta o erro ao Sentry com o contexto como tag · envolve mensagem sem Error num Error, para o Sentry ter stack … |
 | `src/test/lojaDialogoResgateClaro.test.tsx` | 8 | diálogo de confirmação de resgate · diz quantas moedas serão gastas e o saldo que sobra · não usa jargão nem texto de 10px · botões falam Cancelar e Confirmar resgate … |
@@ -4126,8 +4128,7 @@ _nenhum item encontrado_
 | `src/tests/unit/access.test.tsx` | 4 | ProtectedRoute · should redirect to login if not authenticated · should show content if authenticated and no RBAC check needed · should show access denied if RBAC check fails |
 | `src/tests/unit/achievements.test.ts` | 4 | achievementsService · unlockAchievement · should award rewards and create notification if not already unlocked · should return alreadyUnlocked if already has it |
 | `src/tests/unit/audit.test.ts` | 4 | auditService · log · should insert an audit log into the database · should silently handle errors |
-| `src/tests/unit/badges.test.ts` | 4 | Behavioral Badges Conditions · Feedback Champion Bronze condition should pass with 10 feedbacks · Check-in Regular condition should pass with 4 consecutive weeks · Goal Perfectionist should only pass if totalGoals > 0 and all are on track |
-| … +56 linhas — lista completa em `context.json` | | |
+| … +57 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4342,6 +4343,7 @@ _nenhum item encontrado_
 | (`{"code":"NOT_FOUND"}`), e não quando o handler devolveu 404 de negócio | `src/lib/edgeErrors.ts` |
 | ("assinatura não encontrada"). Um 404 de negócio não pode desabilitar a | `src/lib/edgeErrors.ts` |
 | * Retorna a string apenas se ela tiver conteúdo útil. */ | `src/lib/edgeErrors.ts` |
+| duplicar a regra em cada boundary. | `src/lib/envDeExecucao.ts` |
 | Permission errors | `src/lib/errorMessages.ts` |
 | * Regra de ouro: sem valor salvo, tudo ligado. Desligar e decisao explicita | `src/lib/gestosDoApp.ts` |
 | * Acima disto pedimos atenção; acima do limite alto, alertamos forte. */ | `src/lib/goalBetExposure.ts` |
@@ -4412,6 +4414,8 @@ _nenhum item encontrado_
 | * Com `quietHours`, o prazo e' recalculado a partir da preferencia ATUAL antes de | `src/lib/pushOutbox.ts` |
 | solta o aviso na hora, e estender a janela empurra o prazo em vez de entregar no | `src/lib/pushOutbox.ts` |
 | para esse valor depois do login. Sem validação, qualquer um pode mandar um | `src/lib/redirecionamentoSeguro.ts` |
+| * Nunca lanca: telemetria com erro nao pode quebrar a tela de erro. | `src/lib/reportError.ts` |
+| mostrar e a tela NAO pode prometer notificacao. | `src/lib/reportError.ts` |
 | Erros de rate limit/permissão são esperados: registramos como mensagem, | `src/lib/requestId.ts` |
 | * `invokeEdge` + tratamento canônico de erro + retry apenas em falhas | `src/lib/requestId.ts` |
 | limit só piora o problema que o originou. | `src/lib/requestId.ts` |
@@ -4483,7 +4487,4 @@ _nenhum item encontrado_
 | * Leilão de lance às cegas. O débito/estorno de moedas ocorre exclusivamente | `src/services/auctionService.ts` |
 | em RPC SECURITY DEFINER — o cliente apenas dispara e exibe o estado. | `src/services/auctionService.ts` |
 | * Trilha auditável append-only (somente leitura, restrita a admins pela RLS). */ | `src/services/auctionService.ts` |
-| da atividade real do usuário e credita apenas as linhas novas. | `src/services/bingoService.ts` |
-| * Todas as trilhas (inclui rascunhos/arquivadas) — apenas admin/gestor pela RLS. */ | `src/services/boardTrailService.ts` |
-| * Pré-visualização (somente leitura) de quem está travado há mais de | `src/services/boardTrailService.ts` |
-| … +97 linhas — lista completa em `context.json` | |
+| … +100 linhas — lista completa em `context.json` | |

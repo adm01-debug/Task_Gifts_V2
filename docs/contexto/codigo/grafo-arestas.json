@@ -288,6 +288,7 @@
   ],
   "src/components/ErrorBoundary.tsx": [
    "src/components/ui/error-state.tsx",
+   "src/lib/reportError.ts",
    "src/services/loggingService.ts"
   ],
   "src/components/ExecutiveReportPreferenceToggle.tsx": [
@@ -322,7 +323,9 @@
   "src/components/GlobalErrorBoundary.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/error-state.tsx",
+   "src/lib/envDeExecucao.ts",
    "src/lib/lazyWithRetry.ts",
+   "src/lib/reportError.ts",
    "src/services/loggingService.ts"
   ],
   "src/components/GlobalMessageProvider.tsx": [
@@ -643,6 +646,7 @@
   "src/components/SectionErrorBoundary.tsx": [
    "src/components/ui/card.tsx",
    "src/components/ui/error-state.tsx",
+   "src/lib/reportError.ts",
    "src/services/loggingService.ts"
   ],
   "src/components/SocialFeed.tsx": [
@@ -4411,6 +4415,9 @@
   ],
   "src/lib/pushDevices.ts": [
    "src/lib/deviceLabel.ts"
+  ],
+  "src/lib/reportError.ts": [
+   "src/lib/envDeExecucao.ts"
   ],
   "src/lib/requestId.ts": [
    "src/integrations/supabase/client.ts",
