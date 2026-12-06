@@ -5,6 +5,7 @@ import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { supabase } from "@/integrations/supabase/client";
+import { limparCachesDoUsuario } from "@/lib/logoutCleanup";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -173,6 +174,9 @@ export default function ResetPassword() {
       // Sign out and redirect to login after 3 seconds
       setTimeout(async () => {
         await supabase.auth.signOut();
+        // Anexo A25: senha trocada encerra a sessao; os caches de dado
+        // autenticado do Service Worker tambem precisam ser esquecidos.
+        await limparCachesDoUsuario();
         navigate(loginComDestino);
       }, 3000);
     } catch {
