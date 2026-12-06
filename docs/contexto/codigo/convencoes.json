@@ -17,12 +17,12 @@
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (129)",
+   "src/lib (131)",
    "src/services (101)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (342)",
+   "co-localizado (*.test) (343)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(nav): etapa 183 - mede o Voltar (botao, gesto, navegador e fallback) (#477)",
    "feat(pwa): avisa as outras janelas quando ha versao nova (etapa 178) (#473)",
    "feat(notificacoes): folha no celular, pagina /notificacoes com abas e agrupamento (etapa 175) (#471)",
    "feat(loja,duelos): link compartilhado de recompensa e de novo duelo (etapa 176) (#470)",
-   "fix(busca): resultado de quest respeita o papel e abre o item (etapa 179) (#469)",
-   "feat: notificação leva de volta ao item que a motivou (etapa 174) (#468)"
+   "fix(busca): resultado de quest respeita o papel e abre o item (etapa 179) (#469)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

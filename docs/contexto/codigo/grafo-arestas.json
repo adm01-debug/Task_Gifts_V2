@@ -4009,7 +4009,8 @@
    "src/services/moodTrackerService.ts"
   ],
   "src/hooks/useNavigationHelpers.ts": [
-   "src/contexts/NavigationGuardContext.tsx"
+   "src/contexts/NavigationGuardContext.tsx",
+   "src/lib/trackEventos.ts"
   ],
   "src/hooks/useNineBox.ts": [
    "src/hooks/useAuth.tsx",
@@ -4315,6 +4316,9 @@
   "src/lib/departmentWarConfig.ts": [
    "src/lib/departmentWar.ts"
   ],
+  "src/lib/destinoSentryDeEventos.ts": [
+   "src/lib/trackEventos.ts"
+  ],
   "src/lib/engagementInsights.ts": [
    "src/lib/climateBenchmark.ts"
   ],
@@ -4529,6 +4533,7 @@
   "src/main.tsx": [
    "src/App.tsx",
    "src/index.css",
+   "src/lib/destinoSentryDeEventos.ts",
    "src/lib/sentryPrivacidade.ts"
   ],
   "src/pages/Achievements.tsx": [

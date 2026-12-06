@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a84cd8f137da6618fbfc884af445db459e8b5b0f",
+  "commit": "6e350c6a4f5cec52ad9c321b42acfccd58f545bb",
   "branch": "main",
-  "data_commit": "2026-12-05T22:01:16-03:00",
+  "data_commit": "2026-12-05T22:34:05-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "6e350c6",
+    "data": "2026-12-05",
+    "assunto": "feat(nav): etapa 183 - mede o Voltar (botao, gesto, navegador e fallback) (#477)"
+   },
    {
     "sha": "a84cd8f",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "ed7795a",
     "data": "2026-12-05",
     "assunto": "feat(admin): seleção em lote coerente e relato de falhas parciais (#452)"
-   },
-   {
-    "sha": "4302f11",
-    "data": "2026-12-05",
-    "assunto": "feat(quest-builder): rascunho local e aviso ao fechar a aba (etapa 149) (#450)"
    }
   ],
-  "arquivos_mudados_7d": 986,
+  "arquivos_mudados_7d": 989,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
@@ -242,10 +242,6 @@
     "mudancas": 13
    },
    {
-    "arquivo": "src/components/shop/RewardCard.tsx",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 11
    },
@@ -255,6 +251,10 @@
    },
    {
     "arquivo": "src/components/shop/PurchaseHistory.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 11
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1899,
-  "arquivos_codigo": 1445,
-  "linhas_codigo": 265888,
+  "arquivos_total": 1902,
+  "arquivos_codigo": 1448,
+  "linhas_codigo": 266163,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 363,
+  "testes": 364,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -392,7 +392,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 422
+   "linhas": 424
   },
   "src/components": {
    "arquivos": 489,
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 139,
-   "linhas": 16042
+   "linhas": 16082
   },
   "src/i18n": {
    "arquivos": 1,
@@ -419,12 +419,12 @@
    "linhas": 13141
   },
   "src/lib": {
-   "arquivos": 129,
-   "linhas": 23952
+   "arquivos": 131,
+   "linhas": 24056
   },
   "src/main.tsx": {
    "arquivos": 1,
-   "linhas": 139
+   "linhas": 145
   },
   "src/pages": {
    "arquivos": 88,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 320,
-   "linhas": 39490
+   "arquivos": 321,
+   "linhas": 39613
   },
   "src/tests": {
    "arquivos": 21,

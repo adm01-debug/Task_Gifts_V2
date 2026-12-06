@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1413)",
+   "TypeScript (1416)",
    "SQL (341)",
    "Markdown (62)",
    "JavaScript (28)",
@@ -502,6 +502,7 @@
    "NODE_ENV",
    "VITE_APP_VERSION",
    "VITE_DEPLOYED_EDGE_FUNCTIONS",
+   "VITE_ENABLE_ANALYTICS",
    "VITE_SENTRY_DSN",
    "VITE_SUPABASE_ANON_KEY",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -1030,8 +1031,13 @@
   ]
  },
  "feature_flags": {
-  "total": 0,
-  "flags": [],
+  "total": 1,
+  "flags": [
+   {
+    "flag": "ENABLE_ANALYTICS",
+    "arquivos": 2
+   }
+  ],
   "tabelas_de_flag": [
    "attendance_settings",
    "geo_settings",

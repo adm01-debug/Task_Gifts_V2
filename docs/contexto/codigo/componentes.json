@@ -36,7 +36,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 422,
+   "linhas": 424,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -44,7 +44,8 @@
     "useIsMobile",
     "useRouteTitle",
     "useScrollRestoration",
-    "useSwipeNavigation"
+    "useSwipeNavigation",
+    "useTelemetriaDeVoltarDoNavegador"
    ],
    "tabelas": [],
    "edges": [],

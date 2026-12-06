@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a84cd8f137` · branch `main` · 2026-12-06 01:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6e350c6a4f` · branch `main` · 2026-12-06 01:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -283,6 +283,7 @@
 | `ErrorStateVariant` (TS) | error \| not-found \| forbidden \| offline \| crash |  | `src/components/ui/error-state.tsx` |
 | `ToastTone` (TS) | success \| error \| warning \| info |  | `src/components/ui/sonner.tsx` |
 | `HapticStyle` (TS) | light \| medium \| heavy \| success \| warning \| error \| selection \| none |  | `src/hooks/useHaptics.ts` |
+| `MetodoDeVoltar` (TS) | button \| swipe \| browser |  | `src/hooks/useNavigationHelpers.ts` |
 | `AppRole` (TS) | admin \| manager \| employee |  | `src/hooks/useRBAC.ts` |
 | `SupportedLocale` (TS) | pt-BR \| en-US \| es-ES |  | `src/i18n/translations.ts` |
 | `AuctionAdminStatus` (TS) | draft \| active \| closed \| cancelled |  | `src/lib/auctionAdmin.ts` |
@@ -306,8 +307,7 @@
 | `BossHistoryStatus` (TS) | draft \| running \| defeated \| expired \| settled |  | `src/lib/bossHistory.ts` |
 | `BOSS_HISTORY_CSV_HEADERS` (TS) | "id", "titulo", "status", "resultado", "hp_total", "hp_destruido", "hp_destruido_pct", "duracao_abate_min", "moedas", "xp", "apurado", "concluido_em", |  | `src/lib/bossHistoryExport.ts` |
 | `BOSS_REPORT_SECTIONS` (TS) | "PARAMETROS", "RESUMO", "TENDENCIA_MENSAL", "COMPARATIVO_DEPARTAMENTOS", "METAS_WIN_RATE", "BATALHAS", |  | `src/lib/bossReport.ts` |
-| `GoalStatus` (TS) | no_data \| on_track \| at_risk \| below_target |  | `src/lib/bossWinRateGoals.ts` |
-| … +123 linhas — lista completa em `context.json` | | | |
+| … +124 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 363,
+ "total": 364,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 354
+  "unit": 355
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 342
+   "arquivos": 343
   },
   {
    "padrao": "outro",
@@ -2639,6 +2639,16 @@
    "casos": 4
   },
   {
+   "arquivo": "src/test/telemetriaVoltar183.test.tsx",
+   "tipo": "unit",
+   "linhas": 123,
+   "testa": [
+    "src/hooks/useNavigationHelpers.ts",
+    "src/lib/trackEventos.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/test/telemetry.test.tsx",
    "tipo": "unit",
    "linhas": 595,
@@ -3486,7 +3496,7 @@
   "src/hooks/useKeyboardShortcuts.ts": 2,
   "src/hooks/useKudos.ts": 2,
   "src/hooks/useMinimoVisivel.ts": 1,
-  "src/hooks/useNavigationHelpers.ts": 2,
+  "src/hooks/useNavigationHelpers.ts": 3,
   "src/hooks/useNotifications.ts": 2,
   "src/hooks/useOverlayHistory.ts": 1,
   "src/hooks/useProfiles.ts": 3,
@@ -3609,6 +3619,7 @@
   "src/lib/slaTargets.ts": 1,
   "src/lib/syncEntreAbas.ts": 1,
   "src/lib/tournamentBracket.ts": 1,
+  "src/lib/trackEventos.ts": 1,
   "src/lib/tradingCards.ts": 2,
   "src/lib/validations.ts": 1,
   "src/lib/voltarPara.ts": 1,

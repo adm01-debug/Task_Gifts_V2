@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a84cd8f137da6618fbfc884af445db459e8b5b0f",
+  "sha": "6e350c6a4f5cec52ad9c321b42acfccd58f545bb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-06 01:20 UTC",
-  "files_total": 1910,
-  "code_files": 1792,
-  "code_lines": 313082
+  "generated_at": "2026-12-06 01:38 UTC",
+  "files_total": 1913,
+  "code_files": 1795,
+  "code_lines": 313357
  },
  "version": "1.3.2",
- "facts_hash": "d901aeb1a1282496",
+ "facts_hash": "81234e48f3de58ab",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,8 +203,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 733,
-   ".ts": 682,
+   ".tsx": 734,
+   ".ts": 684,
    ".sql": 341,
    ".mjs": 27,
    ".py": 5,
@@ -48733,7 +48733,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -48835,7 +48835,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 207
+    "deps_count": 208
    },
    {
     "path": "",
@@ -48850,7 +48850,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 81
+    "deps_count": 82
    },
    {
     "path": "",
@@ -48868,7 +48868,7 @@
     "rpc_transitive": [
      "increment_announcement_views"
     ],
-    "deps_count": 84
+    "deps_count": 85
    },
    {
     "path": "",
@@ -48927,7 +48927,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 93
+    "deps_count": 94
    },
    {
     "path": "",
@@ -49329,7 +49329,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 98
+    "deps_count": 99
    },
    {
     "path": "",
@@ -49362,7 +49362,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -49392,7 +49392,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 100
+    "deps_count": 101
    },
    {
     "path": "",
@@ -49422,7 +49422,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -49456,7 +49456,7 @@
      "get_engagement_pillar_scores",
      "submit_engagement_answer"
     ],
-    "deps_count": 84
+    "deps_count": 85
    },
    {
     "path": "",
@@ -49482,7 +49482,7 @@
      "grade_quiz_answer",
      "quiz_fifty_fifty"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -50091,7 +50091,7 @@
      "get_nr1_risk_matrix",
      "get_nr1_summary"
     ],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "",
@@ -50114,7 +50114,7 @@
      "set_opinion_status",
      "toggle_opinion_support"
     ],
-    "deps_count": 86
+    "deps_count": 87
    },
    {
     "path": "",
@@ -50193,7 +50193,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "",
@@ -50357,7 +50357,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 170
+    "deps_count": 171
    },
    {
     "path": "",
@@ -50409,7 +50409,7 @@
      "quiz_fifty_fifty",
      "verify_certificate"
     ],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "",
@@ -50768,7 +50768,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -50783,7 +50783,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 81
+    "deps_count": 82
    },
    {
     "path": "",
@@ -50915,7 +50915,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 17
+    "deps_count": 18
    },
    {
     "path": "/admin/webhooks/new",
@@ -50924,7 +50924,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 25
    },
    {
     "path": "/audit",
@@ -51747,6 +51747,13 @@
     "guard": "",
     "roles": [],
     "file": "src/test/sinoMobileNotificacoes.test.tsx"
+   },
+   {
+    "path": "*",
+    "component": "Tela",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/telemetriaVoltar183.test.tsx"
    },
    {
     "path": "*",
@@ -54263,6 +54270,10 @@
     "file": "src/hooks/useNavigationHelpers.ts"
    },
    {
+    "name": "useTelemetriaDeVoltarDoNavegador",
+    "file": "src/hooks/useNavigationHelpers.ts"
+   },
+   {
     "name": "useScrollRestoration",
     "file": "src/hooks/useNavigationHelpers.ts"
    },
@@ -55795,7 +55806,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 566,
+   "lines": 574,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -56067,7 +56078,7 @@
   {
    "module": "src/hooks",
    "files": 139,
-   "lines": 16042,
+   "lines": 16082,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -56278,8 +56289,8 @@
   },
   {
    "module": "src/lib",
-   "files": 129,
-   "lines": 23952,
+   "files": 131,
+   "lines": 24056,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56392,6 +56403,7 @@
     "src/lib/deepLink.ts",
     "src/lib/departmentWar.ts",
     "src/lib/departmentWarConfig.ts",
+    "src/lib/destinoSentryDeEventos.ts",
     "src/lib/deviceFingerprint.ts",
     "src/lib/deviceLabel.ts",
     "src/lib/diaLocal.ts",
@@ -56429,8 +56441,7 @@
     "src/lib/luckyWheelPayoutComparison.ts",
     "src/lib/luckyWheelPayoutHistory.ts",
     "src/lib/memoryDeckAuthoring.ts",
-    "src/lib/memoryGame.ts",
-    "src/lib/motionPreference.ts"
+    "src/lib/memoryGame.ts"
    ]
   },
   {
@@ -57000,8 +57011,8 @@
   },
   {
    "module": "src/test",
-   "files": 320,
-   "lines": 39490,
+   "files": 321,
+   "lines": 39613,
    "tables": [
     "kudos",
     "profiles"
@@ -60852,6 +60863,9 @@
    "VITE_DEPLOYED_EDGE_FUNCTIONS": [
     "src/lib/edgeAvailability.ts"
    ],
+   "VITE_ENABLE_ANALYTICS": [
+    "src/lib/trackEventos.ts"
+   ],
    "VITE_FEATURE_X": [
     "scripts/ai-context/cenarios.mjs"
    ],
@@ -63362,6 +63376,11 @@
     "file": "src/hooks/useHaptics.ts",
     "name": "HapticStyle",
     "values": "light | medium | heavy | success | warning | error | selection | none"
+   },
+   {
+    "file": "src/hooks/useNavigationHelpers.ts",
+    "name": "MetodoDeVoltar",
+    "values": "button | swipe | browser"
    },
    {
     "file": "src/hooks/useRBAC.ts",
@@ -67547,6 +67566,18 @@
    {
     "file": "src/lib/tournamentBracket.ts",
     "text": "`wins` conta apenas vitórias efetivas (byes não pagam), evitando inflação"
+   },
+   {
+    "file": "src/lib/trackEventos.ts",
+    "text": "* Nunca lanca: telemetria com erro nao pode quebrar a navegacao."
+   },
+   {
+    "file": "src/lib/trackEventos.ts",
+    "text": "* Limite de memoria para o caso de o destino falhar ou nao existir. */"
+   },
+   {
+    "file": "src/lib/trackEventos.ts",
+    "text": "Um destino quebrado nao pode derrubar a navegacao nem os outros."
    },
    {
     "file": "src/lib/tradingCards.ts",
@@ -79944,6 +79975,11 @@
     "file": "src/lib/tournamentBracket.ts",
     "name": "MAX_BRACKET_PARTICIPANTS",
     "value": "256"
+   },
+   {
+    "file": "src/lib/trackEventos.ts",
+    "name": "TAMANHO_MAXIMO_DA_FILA",
+    "value": "50"
    },
    {
     "file": "src/lib/tradingCards.ts",
@@ -99365,6 +99401,38 @@
    {
     "file": "src/test/syncEntreAbas167.test.tsx",
     "name": "cancelar para de escutar"
+   },
+   {
+    "file": "src/test/telemetriaVoltar183.test.tsx",
+    "name": "nav_back (etapa 183)"
+   },
+   {
+    "file": "src/test/telemetriaVoltar183.test.tsx",
+    "name": "com historico: used_fallback=false, method button e navigate(-1)"
+   },
+   {
+    "file": "src/test/telemetriaVoltar183.test.tsx",
+    "name": "sem historico: used_fallback=true e vai para a rota de reserva"
+   },
+   {
+    "file": "src/test/telemetriaVoltar183.test.tsx",
+    "name": "gesto de borda gera method swipe, nao button"
+   },
+   {
+    "file": "src/test/telemetriaVoltar183.test.tsx",
+    "name": "guarda ativa nao emite evento nem navega"
+   },
+   {
+    "file": "src/test/telemetriaVoltar183.test.tsx",
+    "name": "popstate do navegador emite method browser com de/para"
+   },
+   {
+    "file": "src/test/telemetriaVoltar183.test.tsx",
+    "name": "o kill-switch VITE_ENABLE_ANALYTICS=false silencia os eventos"
+   },
+   {
+    "file": "src/test/telemetriaVoltar183.test.tsx",
+    "name": "padraoDaRota troca ids por :id e descarta query"
    },
    {
     "file": "src/test/telemetry.test.tsx",
@@ -135953,7 +136021,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 422,
+   "lines": 424,
    "exports": [
     "default App"
    ],
@@ -136669,7 +136737,7 @@
   },
   "src/main.tsx": {
    "path": "src/main.tsx",
-   "lines": 139,
+   "lines": 145,
    "env": [
     "MODE",
     "VITE_APP_VERSION",
@@ -146894,10 +146962,18 @@
   },
   "src/hooks/useNavigationHelpers.ts": {
    "path": "src/hooks/useNavigationHelpers.ts",
-   "lines": 167,
+   "lines": 207,
    "exports": [
+    "type MetodoDeVoltar",
     "function useSmartBack",
+    "function useTelemetriaDeVoltarDoNavegador",
     "function useScrollRestoration"
+   ],
+   "enums": [
+    {
+     "name": "MetodoDeVoltar",
+     "values": "button | swipe | browser"
+    }
    ],
    "params": [
     {
@@ -146912,6 +146988,7 @@
    ],
    "hooks": [
     "useSmartBack",
+    "useTelemetriaDeVoltarDoNavegador",
     "useScrollRestoration"
    ],
    "calc_fns": [
@@ -150360,6 +150437,14 @@
     "const end = new Date(now.getTime() + 14 * 24 * 60 * 60 * 1000);"
    ]
   },
+  "src/lib/destinoSentryDeEventos.ts": {
+   "path": "src/lib/destinoSentryDeEventos.ts",
+   "lines": 24,
+   "exports": [
+    "function ligarDestinoSentry"
+   ],
+   "doc": "Liga os eventos de UX ao Sentry (etapa 183/193). Sem DSN configurado o `addBreadcrumb`/`captureMessage` do SDK ja sao no-op, entao nao ha custo."
+  },
   "src/lib/deviceFingerprint.ts": {
    "path": "src/lib/deviceFingerprint.ts",
    "lines": 95,
@@ -153219,6 +153304,34 @@
      "body": "const remaining = rounds - round; if (remaining === 0) return \"Final\"; if (remaining === 1) return \"Semifinal\"; if (remaining === 2) return \"Quartas de final\"; if (remaining === 3) return \"Oitavas de final\"; return `Rodada ${round}`;"
     }
    ]
+  },
+  "src/lib/trackEventos.ts": {
+   "path": "src/lib/trackEventos.ts",
+   "lines": 80,
+   "exports": [
+    "type NomeDeEvento",
+    "type DadosDoEvento",
+    "function padraoDaRota",
+    "function track",
+    "function registrarDestinoDeEventos",
+    "function eventosNaFila",
+    "function limparEventos"
+   ],
+   "env": [
+    "VITE_ENABLE_ANALYTICS"
+   ],
+   "params": [
+    {
+     "name": "TAMANHO_MAXIMO_DA_FILA",
+     "value": "50"
+    }
+   ],
+   "rule_comments": [
+    "* Nunca lanca: telemetria com erro nao pode quebrar a navegacao.",
+    "* Limite de memoria para o caso de o destino falhar ou nao existir. */",
+    "Um destino quebrado nao pode derrubar a navegacao nem os outros."
+   ],
+   "doc": "Ponto unico de evento de UX do front (etapas 183 e 193 do plano de UX). Os eventos ficam numa fila em memoria e sao entregues por quem os consome (`registrarDestinoDeEventos`). Hoje o destino e o Sentry (breadcrumb + message), que ja esta inicializado no main.tsx; quando a tabela `ux_events` entrar …"
   },
   "src/lib/tradingCards.ts": {
    "path": "src/lib/tradingCards.ts",
@@ -169873,6 +169986,29 @@
     "cancelar para de escutar"
    ]
   },
+  "src/test/telemetriaVoltar183.test.tsx": {
+   "path": "src/test/telemetriaVoltar183.test.tsx",
+   "lines": 123,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "*",
+     "component": "Tela",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "nav_back (etapa 183)",
+    "com historico: used_fallback=false, method button e navigate(-1)",
+    "sem historico: used_fallback=true e vai para a rota de reserva",
+    "gesto de borda gera method swipe, nao button",
+    "guarda ativa nao emite evento nem navega",
+    "popstate do navegador emite method browser com de/para",
+    "o kill-switch VITE_ENABLE_ANALYTICS=false silencia os eventos",
+    "padraoDaRota troca ids por :id e descarta query"
+   ]
+  },
   "src/test/telemetry.test.tsx": {
    "path": "src/test/telemetry.test.tsx",
    "lines": 595,
@@ -176454,10 +176590,28 @@
   }
  },
  "git": {
-  "sha": "a84cd8f137da6618fbfc884af445db459e8b5b0f",
+  "sha": "6e350c6a4f5cec52ad9c321b42acfccd58f545bb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "6e350c6",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(nav): etapa 183 - mede o Voltar (botao, gesto, navegador e fallback) (#477)",
+    "files": [
+     "src/App.tsx",
+     "src/hooks/useNavigationHelpers.ts",
+     "src/hooks/useSwipeNavigation.ts",
+     "src/lib/destinoSentryDeEventos.ts",
+     "src/lib/trackEventos.ts",
+     "src/main.tsx",
+     "src/test/gestoEAtalhosDesligaveis.test.tsx",
+     "src/test/swipeNavigationOverlay.test.tsx",
+     "src/test/swipeNavigationSemHistorico.test.tsx",
+     "src/test/telemetriaVoltar183.test.tsx"
+    ]
+   },
    {
     "sha": "a84cd8f",
     "date": "2026-12-05",
@@ -176850,24 +177004,9 @@
      "src/pages/Profile.tsx",
      "src/test/painelAcessibilidadeAlcancavel.test.tsx"
     ]
-   },
-   {
-    "sha": "9c817cd",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat: dialogo de resgate com linguagem clara e foco devolvido (etapa 142) (#443)",
-    "files": [
-     "src/pages/Shop.tsx",
-     "src/test/lojaDialogoResgateClaro.test.tsx",
-     "src/test/lojaResgateIdempotente.test.tsx"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "src/pages/Shop.tsx",
-    4
-   ],
    [
     "src/components/GlobalSearch.tsx",
     4
@@ -176877,16 +177016,20 @@
     4
    ],
    [
+    "src/App.tsx",
+    3
+   ],
+   [
+    "src/pages/Shop.tsx",
+    3
+   ],
+   [
     "src/components/mobile/MobileBottomNav.tsx",
     3
    ],
    [
     "src/components/MobileDrawer.tsx",
     3
-   ],
-   [
-    "src/App.tsx",
-    2
    ],
    [
     "src/components/NotificationCenter.tsx",
@@ -176929,10 +177072,6 @@
     2
    ],
    [
-    "src/test/lojaResgateIdempotente.test.tsx",
-    2
-   ],
-   [
     "src/pages/ExecutiveDashboard.tsx",
     2
    ],
@@ -176942,6 +177081,10 @@
    ],
    [
     "src/pages/WebhookSubscriptionNew.tsx",
+    2
+   ],
+   [
+    "src/pages/Attendance.tsx",
     2
    ]
   ]

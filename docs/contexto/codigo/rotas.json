@@ -531,6 +531,7 @@
     "useTeamAttendance",
     "useTeamCertificationStatus",
     "useTeamMembers",
+    "useTelemetriaDeVoltarDoNavegador",
     "useTempoEsgotado",
     "useTheme",
     "useTodayAttendance",
@@ -1072,6 +1073,7 @@
     "useTeamAttendance",
     "useTeamCertificationStatus",
     "useTeamMembers",
+    "useTelemetriaDeVoltarDoNavegador",
     "useTempoEsgotado",
     "useTheme",
     "useTodayAttendance",
@@ -1521,7 +1523,9 @@
     "war-feed-${warId}",
     "weekly-challenges-updates"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS"
+   ],
    "papeis": [
     "Cargos",
     "admin",
@@ -1559,7 +1563,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 857
+   "arquivos_puxados": 858
   },
   {
    "protegida": false,

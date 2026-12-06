@@ -2844,9 +2844,10 @@
    "arquivo": "src/hooks/useNavigationHelpers.ts",
    "hooks_exportados": [
     "useScrollRestoration",
-    "useSmartBack"
+    "useSmartBack",
+    "useTelemetriaDeVoltarDoNavegador"
    ],
-   "linhas": 167,
+   "linhas": 207,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2870,7 +2871,7 @@
     "src/pages/NotFound.tsx",
     "src/pages/WebhookSubscriptionNew.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useNetworkStatus.ts",

@@ -478,6 +478,7 @@
     "useTeamAttendance",
     "useTeamCertificationStatus",
     "useTeamMembers",
+    "useTelemetriaDeVoltarDoNavegador",
     "useTempoEsgotado",
     "useTheme",
     "useTodayAttendance",
@@ -939,10 +940,13 @@
     "DEV",
     "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
+    "VITE_ENABLE_ANALYTICS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS"
+   ],
    "papeis": [
     "Cargos",
     "admin",
@@ -1600,6 +1604,7 @@
     "useTeamAttendance",
     "useTeamCertificationStatus",
     "useTeamMembers",
+    "useTelemetriaDeVoltarDoNavegador",
     "useTempoEsgotado",
     "useTheme",
     "useTodayAttendance",
@@ -2047,10 +2052,13 @@
     "DEV",
     "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
+    "VITE_ENABLE_ANALYTICS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS"
+   ],
    "papeis": [
     "Cargos",
     "admin",
@@ -4813,6 +4821,7 @@
     "useTeamAttendance",
     "useTeamCertificationStatus",
     "useTeamMembers",
+    "useTelemetriaDeVoltarDoNavegador",
     "useTempoEsgotado",
     "useTheme",
     "useTodayAttendance",
@@ -5265,10 +5274,13 @@
     "DEV",
     "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
+    "VITE_ENABLE_ANALYTICS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS"
+   ],
    "papeis": [
     "Cargos",
     "admin",
@@ -5884,6 +5896,7 @@
     "useTeamAttendance",
     "useTeamCertificationStatus",
     "useTeamMembers",
+    "useTelemetriaDeVoltarDoNavegador",
     "useTempoEsgotado",
     "useTheme",
     "useTodayAttendance",
@@ -6338,10 +6351,13 @@
     "DEV",
     "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
+    "VITE_ENABLE_ANALYTICS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS"
+   ],
    "papeis": [
     "Cargos",
     "admin",
@@ -7105,6 +7121,7 @@
     "useSmartBack",
     "useSoundFeedback",
     "useSoundSettings",
+    "useTelemetriaDeVoltarDoNavegador",
     "useTheme"
    ],
    "hooks_definidos": [
@@ -7132,10 +7149,13 @@
     "DEV",
     "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
+    "VITE_ENABLE_ANALYTICS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS"
+   ],
    "papeis": [
     "admin",
     "alertdialog",
@@ -8123,6 +8143,7 @@
     "useTeamAttendance",
     "useTeamCertificationStatus",
     "useTeamMembers",
+    "useTelemetriaDeVoltarDoNavegador",
     "useTempoEsgotado",
     "useTheme",
     "useTodayAttendance",
@@ -8570,10 +8591,13 @@
     "DEV",
     "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
+    "VITE_ENABLE_ANALYTICS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS"
+   ],
    "papeis": [
     "Cargos",
     "admin",
@@ -9548,7 +9572,7 @@
    "modulo": "hooks",
    "arquivos": 139,
    "testes": 0,
-   "linhas": 16042,
+   "linhas": 16082,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10011,6 +10035,7 @@
     "useTeamAttendance",
     "useTeamCertificationStatus",
     "useTeamMembers",
+    "useTelemetriaDeVoltarDoNavegador",
     "useTempoEsgotado",
     "useTheme",
     "useTodayAttendance",
@@ -10370,6 +10395,7 @@
     "useMoodTracker",
     "useScrollRestoration",
     "useSmartBack",
+    "useTelemetriaDeVoltarDoNavegador",
     "useNetworkPendingIndicator",
     "useNetworkStatus",
     "useCreateNineBoxEvaluation",
@@ -10938,10 +10964,13 @@
     "DEV",
     "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
+    "VITE_ENABLE_ANALYTICS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS"
+   ],
    "papeis": [
     "alertdialog",
     "assistant",
@@ -11170,9 +11199,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 129,
+   "arquivos": 131,
    "testes": 0,
-   "linhas": 23952,
+   "linhas": 24056,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11624,6 +11653,7 @@
     "useTeamAttendance",
     "useTeamCertificationStatus",
     "useTeamMembers",
+    "useTelemetriaDeVoltarDoNavegador",
     "useTempoEsgotado",
     "useTheme",
     "useTodayAttendance",
@@ -12071,10 +12101,13 @@
     "DEV",
     "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
+    "VITE_ENABLE_ANALYTICS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS"
+   ],
    "papeis": [
     "Cargos",
     "admin",
@@ -12670,6 +12703,7 @@
     "useTeamAttendance",
     "useTeamCertificationStatus",
     "useTeamMembers",
+    "useTelemetriaDeVoltarDoNavegador",
     "useTempoEsgotado",
     "useTheme",
     "useTodayAttendance",
@@ -13131,10 +13165,13 @@
     "DEV",
     "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
+    "VITE_ENABLE_ANALYTICS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS"
+   ],
    "papeis": [
     "Cargos",
     "admin",
@@ -14535,6 +14572,7 @@
     "useTeamAttendance",
     "useTeamCertificationStatus",
     "useTeamMembers",
+    "useTelemetriaDeVoltarDoNavegador",
     "useTempoEsgotado",
     "useTheme",
     "useTodayAttendance",
@@ -14982,10 +15020,13 @@
     "DEV",
     "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
+    "VITE_ENABLE_ANALYTICS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS"
+   ],
    "papeis": [
     "Cargos",
     "admin",
@@ -15042,7 +15083,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 320,
+   "testes": 321,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

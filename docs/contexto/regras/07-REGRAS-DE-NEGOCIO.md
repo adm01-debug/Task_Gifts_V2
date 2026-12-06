@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a84cd8f137` · branch `main` · 2026-12-06 01:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6e350c6a4f` · branch `main` · 2026-12-06 01:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1361,6 +1361,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ErrorStateVariant | error \| not-found \| forbidden \| offline \| crash | `src/components/ui/error-state.tsx` |
 | ToastTone | success \| error \| warning \| info | `src/components/ui/sonner.tsx` |
 | HapticStyle | light \| medium \| heavy \| success \| warning \| error \| selection \| none | `src/hooks/useHaptics.ts` |
+| MetodoDeVoltar | button \| swipe \| browser | `src/hooks/useNavigationHelpers.ts` |
 | AppRole | admin \| manager \| employee | `src/hooks/useRBAC.ts` |
 | SupportedLocale | pt-BR \| en-US \| es-ES | `src/i18n/translations.ts` |
 | AuctionAdminStatus | draft \| active \| closed \| cancelled | `src/lib/auctionAdmin.ts` |
@@ -3077,6 +3078,7 @@ _nenhum item encontrado_
 | `CANAL_SYNC_ABAS` | `"tg-sync"` | `src/lib/syncEntreAbas.ts` |
 | `MIN_BRACKET_PARTICIPANTS` | `2` | `src/lib/tournamentBracket.ts` |
 | `MAX_BRACKET_PARTICIPANTS` | `256` | `src/lib/tournamentBracket.ts` |
+| `TAMANHO_MAXIMO_DA_FILA` | `50` | `src/lib/trackEventos.ts` |
 | `PACK_SIZE` | `5` | `src/lib/tradingCards.ts` |
 | `PACK_GUARANTEED_RARITY` | `"rare"` | `src/lib/tradingCards.ts` |
 | `TRADE_VALUE_RATIO` | `3` | `src/lib/tradingCards.ts` |
@@ -3804,7 +3806,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (3081 testes em 347 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3089 testes em 348 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3929,6 +3931,7 @@ _nenhum item encontrado_
 | `src/test/luckyWheelPayoutTrendCsv.simulation.test.ts` | 8 | buildPayoutTrendCsv — simulação massiva · mantém uma linha por dia da janela em 200 cenários aleatórios · nunca emite quebras de linha extras dentro das células · neutraliza tentativas de CSV injection no rótulo do período … |
 | `src/test/questBuilderEdicao.test.tsx` | 8 | QuestBuilder em modo edicao · carrega a quest do banco e atualiza o mesmo id ao salvar · id inexistente mostra erro com volta para quests, sem formulario · quest de outro gestor nao abre para edicao, a menos que seja admin … |
 | `src/test/semanaLiga.test.ts` | 8 | semanaLiga · o ciclo fecha 7 dias depois de week_start (segunda 00:00 em SP) · esconde o prazo quando week_start vem nulo ou inválido · formata dias, horas e minutos e zera no fim … |
+| `src/test/telemetriaVoltar183.test.tsx` | 8 | nav_back (etapa 183) · com historico: used_fallback=false, method button e navigate(-1) · sem historico: used_fallback=true e vai para a rota de reserva · gesto de borda gera method swipe, nao button … |
 | `src/test/trailModuloNaUrl.test.tsx` | 8 | modulo ativo na URL da trilha · abre o viewer direto quando a URL traz ?modulo= · sem ?modulo= a pagina abre sem viewer · clicar no modulo abre e coloca ?modulo= na URL … |
 | `src/test/anuncioDeRotaEFoco.test.tsx` | 7 | anuncio da troca de rota e foco no conteudo · a regiao viva existe desde o primeiro quadro e anuncia o titulo do PageShell · no primeiro carregamento o foco nao e roubado do navegador · ao navegar para outra tela o titulo e anunciado e o main continua focavel … |
 | `src/test/atualizacaoDoApp.test.tsx` | 7 | aviso de atualizacao do PWA (etapa 61) · nao mostra nada sem versao nova · mostra o aviso depois de 3 s e so recarrega no clique · com formulario sujo nao recarrega sozinho mesmo ocioso … |
@@ -4107,8 +4110,7 @@ _nenhum item encontrado_
 | `src/test/acaoDestrutivaConfirma.test.tsx` | 3 | exclusao de cargo pede confirmacao · mostra nome e quantas pessoas ocupam o cargo antes de excluir · manter o cargo nao chama a exclusao |
 | `src/test/altoContrastePorTokens.test.ts` | 3 | alto contraste por tokens (etapa 105) · não usa filter nem !important em bordas · texto principal, apoio e controles passam de 7:1 no tema %s |
 | `src/test/atalhoCtrlKUnico.test.tsx` | 3 | atalho de busca · Ctrl+K nao abre a busca global (o atalho tem um unico dono) · o botao de busca do cabecalho continua alcancavel por teclado |
-| `src/test/auditoriaAtualizando.test.tsx` | 3 | tabela de auditoria com atualizacao em curso (etapa 66) · mantem as linhas anteriores e anuncia que esta atualizando · sem atualizacao nao mostra barra nem esmaece |
-| … +47 linhas — lista completa em `context.json` | | |
+| … +48 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4415,6 +4417,9 @@ _nenhum item encontrado_
 | * Partida com apenas um lado: avanço automático (bye). */ | `src/lib/tournamentBracket.ts` |
 | * Menor potência de 2 >= n (mínimo 2). */ | `src/lib/tournamentBracket.ts` |
 | `wins` conta apenas vitórias efetivas (byes não pagam), evitando inflação | `src/lib/tournamentBracket.ts` |
+| * Nunca lanca: telemetria com erro nao pode quebrar a navegacao. | `src/lib/trackEventos.ts` |
+| * Limite de memoria para o caso de o destino falhar ou nao existir. */ | `src/lib/trackEventos.ts` |
+| Um destino quebrado nao pode derrubar a navegacao nem os outros. | `src/lib/trackEventos.ts` |
 | * Pool sorteável: apenas cartas ativas, em ordem canônica. | `src/lib/tradingCards.ts` |
 | * Regra central: só se troca **duplicata**. Sem isso um colaborador poderia | `src/lib/tradingCards.ts` |
 | uma operacao longa (validacao de planilha, envio em lotes). Usa | `src/lib/utils.ts` |
@@ -4464,7 +4469,4 @@ _nenhum item encontrado_
 | * Pagina de leitura usada pela agregacao (evita estourar o limite do PostgREST). */ | `src/services/campaignImportService.ts` |
 | payload enxuto (apenas `team_id`). | `src/services/campaignTeamsService.ts` |
 | apenas uma equipe por campanha — por isso usamos upsert com esse conflito. | `src/services/campaignTeamsService.ts` |
-| SECURITY DEFINER e devolve apenas dados não sensíveis do certificado. | `src/services/certificationsService.ts` |
-| * Registra a aposta. Validações finais (saldo, limite, duplicidade) são do banco. */ | `src/services/dailyWagerService.ts` |
-| * Encerramento e credito de premios (apenas admin, idempotente no banco). */ | `src/services/departmentWarService.ts` |
-| … +90 linhas — lista completa em `context.json` | |
+| … +93 linhas — lista completa em `context.json` | |
