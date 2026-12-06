@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
-import { Target, Clock, Zap, CheckCircle2, Circle, Flame, Star, Sparkles } from "lucide-react";
+import { Target, Clock, CheckCircle2, Flame, Sparkles } from "lucide-react";
 import { useState, useMemo, useCallback, memo, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { useAllMissions, useClaimMissionReward } from "@/hooks/useMissions";
 import { useCurrentProfile } from "@/hooks/useProfiles";
-import { Skeleton, SkeletonQuestList } from "@/components/ui/skeleton";
+import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Progress } from "@/components/ui/progress";
 import type { MissionWithProgress } from "@/services/missionsService";

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, KeyRound, RotateCw, Trash2 } from "lucide-react";
 import { toast } from "sonner";
@@ -43,7 +43,6 @@ export default function ApiKeysAdmin() {
   // Revogar e rotacionar derrubam a integracao na hora e nao tem volta: cada um pede confirmacao.
   const [revogar, setRevogar] = useState<ExternalApiKeySummary | null>(null);
   const [rotacionar, setRotacionar] = useState<ExternalApiKeySummary | null>(null);
-
 
   const { data, isLoading, error } = useQuery<ExternalApiKeySummary[]>({
     queryKey: ["external-api-keys"],

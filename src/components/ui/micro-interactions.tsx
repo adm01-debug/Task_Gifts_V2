@@ -209,10 +209,10 @@ export const AnimatedNumber = memo(function AnimatedNumber({
   duration = 0.5,
 }: AnimatedNumberProps) {
   const motionValue = useMotionValue(0);
-  const rounded = useTransform(motionValue, (latest) => Math.round(latest));
+  const _rounded = useTransform(motionValue, (latest) => Math.round(latest));
   
   useState(() => {
-    const controls = motionValue.set(value);
+    const _controls = motionValue.set(value);
   });
 
   return (

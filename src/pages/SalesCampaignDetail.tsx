@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useState } from "react";
+import { useParams } from "react-router-dom";
 import { useBreadcrumbLabel } from "@/contexts/BreadcrumbLabelContext";
 import { useQueryClient } from "@tanstack/react-query";
 import { useSalesCampaign } from "@/hooks/useSalesCampaigns";
@@ -51,7 +51,6 @@ export default function SalesCampaignDetail() {
   };
 
   useBreadcrumbLabel(campaign?.name ?? "Campanha");
-
 
   if (isLoading || !campaign) {
     return (

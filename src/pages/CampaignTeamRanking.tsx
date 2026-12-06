@@ -1,5 +1,5 @@
-import { useEffect, useMemo } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useMemo } from "react";
+import { useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Coins, HandCoins, Sparkles, Trophy, Users } from "lucide-react";
 
@@ -70,7 +70,6 @@ export default function CampaignTeamRanking() {
     enabled: !!id,
     staleTime: 1000 * 30,
   });
-
 
   const unit = campaign?.metric_unit ?? "un";
 

@@ -142,7 +142,7 @@ export function SecurityAlertsPanel() {
   };
 
   const unresolvedAlerts = alerts?.filter((a) => !a.is_resolved) || [];
-  const resolvedAlerts = alerts?.filter((a) => a.is_resolved) || [];
+  const _resolvedAlerts = alerts?.filter((a) => a.is_resolved) || [];
 
   const uniqueTypes = Array.from(new Set((alerts || []).map((a) => a.alert_type)));
 

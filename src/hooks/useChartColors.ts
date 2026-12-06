@@ -52,7 +52,7 @@ export function estiloDaSerie(indice: number): {
 
 /** Props prontas para `<Line>`/`<Area>` do recharts (traco + marcador distintos). */
 export function propsLinha(indice: number) {
-  const { cor, tracejado, marca, largura } = estiloDaSerie(indice);
+  const { cor, tracejado, largura } = estiloDaSerie(indice);
   return {
     stroke: cor,
     strokeWidth: largura,

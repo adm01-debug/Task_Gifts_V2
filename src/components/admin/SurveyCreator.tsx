@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import {
   BarChart3,
   Plus,
-  Edit2,
   Trash2,
   Save,
   X,

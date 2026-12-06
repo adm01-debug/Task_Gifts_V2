@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Users, Building2, HelpCircle, ShoppingBag, BookOpen, Settings, Shield, LayoutDashboard, Key, Award, ChevronRight, Search, Activity, BarChart3, Lock, KeyRound, Gavel, ListOrdered, CalendarDays, FileWarning, ClipboardList } from "lucide-react";
+import { Users, Building2, HelpCircle, ShoppingBag, BookOpen, Settings, Shield, LayoutDashboard, Award, ChevronRight, Search, Activity, BarChart3, Lock, KeyRound, Gavel, ListOrdered, CalendarDays, FileWarning, ClipboardList } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -105,7 +105,7 @@ const ABAS_ADMIN = [
 ] as const;
 
 function AdminPanelContent() {
-  const navigate = useNavigate();
+  const __navigate = useNavigate();
   // Aba na URL (?tab=seguranca): o Voltar de uma subpagina volta para a
   // mesma aba e o link fica compartilhavel com o suporte.
   const [activeTab, setActiveTab] = useUrlState("tab", "overview", ABAS_ADMIN);

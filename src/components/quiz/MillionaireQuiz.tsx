@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { Trophy, HelpCircle, Users, Phone, Percent, Timer, Zap, Check, Sparkles, ChevronRight } from "lucide-react";
+import { Trophy, HelpCircle, Users, Phone, Percent, Timer, Zap, Sparkles, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";

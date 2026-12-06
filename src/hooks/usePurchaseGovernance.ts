@@ -46,8 +46,6 @@ export function useReviewPurchase() {
       purchaseId,
       action,
       reason,
-      coins,
-      userName,
     }: {
       purchaseId: string;
       action: "approve" | "reject" | "deliver" | "cancel";

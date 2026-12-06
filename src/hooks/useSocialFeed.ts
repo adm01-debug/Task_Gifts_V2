@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { socialFeedService, FeedActivity } from "@/services/socialFeedService";
+import { socialFeedService } from "@/services/socialFeedService";
 
 export const socialFeedKeys = {
   all: ["social-feed"] as const,

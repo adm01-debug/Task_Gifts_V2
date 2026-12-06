@@ -1,9 +1,8 @@
 import React from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { 
   Brain, 
   AlertTriangle, 
-  CheckCircle2, 
   Clock, 
   Target,
   MessageSquare,
@@ -11,7 +10,6 @@ import {
   ChevronUp,
   Sparkles,
   ThumbsUp,
-  TrendingDown,
   Calendar,
   BookOpen,
   Award

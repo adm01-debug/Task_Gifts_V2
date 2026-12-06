@@ -170,7 +170,7 @@ export const profilesService = {
    * servidor) e `already` (evento repetido); a UI mostra esses valores em vez
    * de recalcular o combo no cliente (20261232060000).
    */
-  async addXp(id: string, xpAmount: number, source?: string, event?: EconomyEvent): Promise<{ profile: Profile; leveledUp: boolean; newLevel?: number; earned: number; already: boolean }> {
+  async addXp(id: string, _xpAmount: number, source?: string, event?: EconomyEvent): Promise<{ profile: Profile; leveledUp: boolean; newLevel?: number; earned: number; already: boolean }> {
       // Lê o perfil ANTES da RPC para comparar o nível pré-incremento
       const oldProfile = await this.getById(id);
     const { data, error } = await supabase.rpc("add_xp", {
@@ -207,7 +207,7 @@ export const profilesService = {
 
     return { profile: { id: row.id, xp: row.xp, level: row.level } as unknown as Profile, leveledUp, newLevel: leveledUp ? newLevel : undefined, earned, already };
   },
-  async addCoins(id: string, coinsAmount: number, event?: EconomyEvent): Promise<Profile> {
+  async addCoins(id: string, _coinsAmount: number, event?: EconomyEvent): Promise<Profile> {
     const { data, error } = await supabase.rpc("add_coins", {
       p_user_id: id,
       p_kind: event?.kind ?? "quest",

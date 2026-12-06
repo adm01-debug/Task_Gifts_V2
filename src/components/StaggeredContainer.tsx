@@ -16,7 +16,7 @@ interface StaggeredItemProps {
   index?: number;
 }
 
-const containerVariants: Variants = {
+const _containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,

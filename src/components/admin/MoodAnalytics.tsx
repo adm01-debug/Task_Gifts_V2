@@ -11,7 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useMoodTracker } from "@/hooks/useMoodTracker";
-import { format, subDays, startOfWeek, endOfWeek } from "date-fns";
+import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { LoadingStateCard } from "@/components/ui/loading-state";
 import { EmptyState } from "@/components/ui/empty-state";

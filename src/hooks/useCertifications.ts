@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { certificationsService, Certification, UserCertification } from '@/services/certificationsService';
+import { certificationsService } from '@/services/certificationsService';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { logger } from '@/services/loggingService';

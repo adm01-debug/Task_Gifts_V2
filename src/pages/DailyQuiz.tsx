@@ -64,7 +64,7 @@ function shuffleArray<T>(array: T[]): T[] {
 
 export default function DailyQuiz() {
   const seoConfig = useSEO();
-  const navigate = useNavigate();
+  const __navigate = useNavigate();
   const [activeQuiz, setActiveQuiz] = useState<"magic" | "millionaire" | null>(null);
   const saveScore = useSaveQuizScore();
   const { data: todayScores } = useUserTodayScores();
@@ -90,7 +90,7 @@ export default function DailyQuiz() {
     return transformToMillionaireQuestions(millionaireDbQuestions).slice(0, 8);
   }, [millionaireDbQuestions]);
 
-  const handleMagicComplete = (score: number, totalPoints: number, correctAnswers: number) => {
+  const handleMagicComplete = (score: number, _totalPoints: number, correctAnswers: number) => {
     saveScore.mutate({
       quiz_type: 'magic_cards',
       score,

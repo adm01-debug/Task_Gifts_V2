@@ -119,7 +119,7 @@ export function OnboardingTourProvider({ children }: { children: ReactNode }) {
     }
   }, [completedTours, chaveDoUsuario]);
 
-  const marcarSeFaltar = useCallback(
+  const _marcarSeFaltar = useCallback(
     (ids: string[]) => {
       if (ids.length === 0) return;
       setCompletedTours((prev) => {

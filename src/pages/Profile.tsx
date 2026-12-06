@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -96,7 +96,7 @@ const Profile = () => {
   const [savingName, setSavingName] = useState(false);
   const { data: rankData } = useUserRank();
   const { data: avatarConfig } = useAvatarConfig(user?.id);
-  const isScrolled = useScrollHeader(10);
+  const __isScrolled = useScrollHeader(10);
   const seoConfig = useSEO();
 
   useEffect(() => {

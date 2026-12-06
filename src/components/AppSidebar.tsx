@@ -17,7 +17,6 @@ interface AppSidebarProps {
 
 export const AppSidebar = memo(function AppSidebar({
   collapsed,
-  onToggle,
 }: AppSidebarProps) {
   const { isAdmin, isManager } = useRBAC();
   // Papel de cada item vem do manifesto de rotas (minRole): nada de lista

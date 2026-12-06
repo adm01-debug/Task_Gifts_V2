@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Target, Plus, TrendingUp, Calendar, CheckCircle2, Clock, AlertCircle, Shield, Zap, Sparkles, ChevronRight, Share2, Layers, Star } from "lucide-react";
+import { Target, Plus, TrendingUp, Calendar, CheckCircle2, Clock, AlertCircle, Layers } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -280,4 +280,3 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
     </motion.div>
   );
 }
-

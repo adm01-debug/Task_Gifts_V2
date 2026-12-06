@@ -23,7 +23,6 @@ import {
   HelpCircle,
   Home,
   Layers,
-  Lightbulb,
   Map,
   MessageCircle,
   RefreshCw,
@@ -232,7 +231,7 @@ export function encontrarRota(pathname: string): { padrao: string; rota: RotaMan
 }
 
 /** Substitui os parametros da rota pai pelos valores reais do caminho. */
-export function caminhoDoPai(padrao: string, pai: string | null, pathname: string): string | null {
+export function caminhoDoPai(_padrao: string, pai: string | null, pathname: string): string | null {
   if (!pai) return null;
   if (!pai.includes(":")) return pai;
   const valores = pathname.replace(/\/+$/, "").split("/").filter(Boolean);

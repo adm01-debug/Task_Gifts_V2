@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import {
   BarChart3,
@@ -84,7 +84,6 @@ export default function CampaignTeamsDashboard() {
     summary,
     isLoading,
   } = useCampaignTeamsDashboard();
-
 
   /** Unidade exibida: única quando o recorte é de uma só campanha. */
   const unit = useMemo(() => {

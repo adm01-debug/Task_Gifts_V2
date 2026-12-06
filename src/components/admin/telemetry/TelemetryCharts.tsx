@@ -19,7 +19,7 @@ interface TelemetryChartsProps {
 }
 
 const COLORS = ["hsl(var(--primary))", "hsl(var(--destructive))", "#eab308", "hsl(var(--muted-foreground))"];
-const SEVERITY_COLORS: Record<string, string> = {
+const _SEVERITY_COLORS: Record<string, string> = {
   normal: "hsl(var(--primary))",
   slow: "#eab308",
   very_slow: "hsl(var(--destructive))",

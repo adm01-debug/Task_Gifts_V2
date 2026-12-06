@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { trailsService, type LearningTrail, type TrailModule, type TrailPrerequisite, type CreateTrailInput, type CreateModuleInput } from "@/services/trailsService";
+import { trailsService, type LearningTrail, type TrailModule, type CreateTrailInput, type CreateModuleInput } from "@/services/trailsService";
 import { useAuth } from "./useAuth";
 import { toast } from "sonner";
 import { showErrorToast } from "@/lib/errorMessages";

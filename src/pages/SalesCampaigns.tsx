@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSalesCampaigns } from "@/hooks/useSalesCampaigns";
 import { CampaignCard } from "@/components/campaigns/CampaignCard";
 import { CreateCampaignDialog } from "@/components/campaigns/CreateCampaignDialog";
@@ -26,7 +26,6 @@ export default function SalesCampaigns() {
   const { hasRole } = useRBAC();
   const { data: departments = [] } = useDepartments();
   const canCreate = hasRole("admin") || hasRole("manager");
-
 
   const filteredCampaigns = campaigns.filter((c) => {
     if (departmentFilter === "all") return true;

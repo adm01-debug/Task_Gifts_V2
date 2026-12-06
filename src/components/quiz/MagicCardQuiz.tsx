@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Check, X, Trophy, Zap, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";

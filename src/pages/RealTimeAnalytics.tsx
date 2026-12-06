@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { format, subDays, startOfDay, endOfDay, eachHourOfInterval, eachDayOfInterval } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { Activity, Radio, RefreshCw, BarChart3 } from "lucide-react";
+import { Radio, RefreshCw, BarChart3 } from "lucide-react";
 import { AnalyticsChartTabs } from "@/components/analytics/AnalyticsChartTabs";
 import { AnalyticsStatsCards } from "@/components/analytics/AnalyticsStatsCards";
 import { ActivityByTypeCard } from "@/components/analytics/ActivityByTypeCard";

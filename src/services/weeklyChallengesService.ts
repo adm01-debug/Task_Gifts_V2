@@ -65,7 +65,7 @@ export const weeklyChallengesService = {
 
   async updateXpGained(
     challengeId: string,
-    userId: string,
+    _userId: string,
     isChallenger: boolean,
     xpGained: number
   ): Promise<void> {
@@ -94,7 +94,7 @@ export const weeklyChallengesService = {
     if (error) throw error;
   },
 
-  async findOpponent(userId: string, userRank: number): Promise<{ id: string; xp: number } | null> {
+  async findOpponent(userId: string, _userRank: number): Promise<{ id: string; xp: number } | null> {
     // Find users within ±5 positions in ranking
     const { data: profiles, error } = await supabase
       .from("profiles")

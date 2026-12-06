@@ -79,7 +79,7 @@ describe('Shop Skeleton and Loading State', () => {
   });
 
   it('should transition from skeletons to content smoothly', async () => {
-    const isLoading = true;
+    const _isLoading = true;
     const mockRewards = [
       { id: '1', name: 'Elite Armor', description: 'Legendary protection', price_coins: 500, category: 'product', rarity: 'legendary', is_active: true },
     ];
@@ -122,7 +122,7 @@ describe('Shop Skeleton and Loading State', () => {
       const { container } = render(<Shop />, { wrapper });
       
       const grid = container.querySelector('.grid');
-      const initialHeight = grid?.clientHeight;
+      const _initialHeight = grid?.clientHeight;
 
       // Simulate loading state during filter change
       (useShopRewards as any).mockReturnValue({

@@ -257,7 +257,7 @@ export function useLuckyDrop(probability: number = 0.05) {
 export function LuckyDropTrigger() {
   const { isOpen, closeDrop, openDrop } = useLuckyDrop();
   
-  const handleClaim = (reward: LuckyDropReward) => {
+  const handleClaim = (_reward: LuckyDropReward) => {
     // Reward claim handled - integration with gamification system
     // XP and coins are added via the onClaim callback
   };

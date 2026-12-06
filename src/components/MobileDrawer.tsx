@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
- import { Flame, Zap, Trophy, Target, Users, BarChart3, Gift, Settings, Home, Medal, ClipboardList, PlusCircle, Shield, Activity, BookOpen, Clock, LineChart, ShoppingBag, MessageSquare, TrendingUp, Swords, Heart, Gamepad2, HelpCircle, Bot, Search, LogOut, Gauge, Accessibility } from "lucide-react";
-import { useState, useCallback, useMemo } from "react";
+ import { Flame, Zap, Gift, Settings, Medal, Bot, Search, LogOut, Accessibility } from "lucide-react";
+import { useCallback, useMemo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { levelProgress } from "@/lib/levels";

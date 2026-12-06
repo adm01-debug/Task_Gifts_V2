@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Users, Plus, Calendar, CheckCircle2, MessageSquare, Brain, Sparkles, AlertTriangle, RefreshCw } from "lucide-react";
+import { Users, Plus, Calendar, CheckCircle2, MessageSquare, Brain, AlertTriangle, RefreshCw } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -35,7 +35,7 @@ interface Profile {
 }
 
 export default function Checkins() {
-  const navigate = useNavigate();
+  const __navigate = useNavigate();
   const isMobile = useIsMobile();
   const { isOffline } = useOnlineStatus();
   const { templates, checkins, upcomingCheckins, isLoading, isError, refetch, createCheckin, completeCheckin, addActionItem, toggleActionItem, isCreating } = useCheckins();

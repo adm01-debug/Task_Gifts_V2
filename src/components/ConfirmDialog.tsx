@@ -8,7 +8,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { AlertTriangle, Trash2, X, Ban } from "lucide-react";
+import { AlertTriangle, Trash2, Ban } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type ConfirmVariant = "danger" | "warning" | "default";

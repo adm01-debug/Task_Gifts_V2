@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useBreadcrumbLabel } from "@/contexts/BreadcrumbLabelContext";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -61,7 +61,6 @@ export default function WebhookSubscriptionDetail() {
   const [eventFilter, setEventFilter] = useState<string>("all");
   const [bulkResending, setBulkResending] = useState(false);
   const [reenviarConfirmacao, setReenviarConfirmacao] = useState(false);
-
 
   const { data: sub, isLoading: subLoading } = useQuery<Subscription | null>({
     queryKey: ["webhook-subscription", id],

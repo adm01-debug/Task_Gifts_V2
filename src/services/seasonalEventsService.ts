@@ -154,7 +154,7 @@ export const seasonalEventsService = {
     }
   },
 
-  async claimReward(userId: string, challengeId: string): Promise<{ xp: number; coins: number }> {
+  async claimReward(_userId: string, challengeId: string): Promise<{ xp: number; coins: number }> {
     // A RPC marca `claimed` e credita XP+coins atomicamente, com o valor do
     // banco como fonte de verdade (20261230000000).
     const credit = await profilesService.claimSeasonalReward(challengeId);

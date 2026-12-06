@@ -15,7 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { useActiveSurveyForUser, useSubmitENPSResponse } from "@/hooks/useENPS";
 import { useFormTelemetry } from "@/hooks/useFormTelemetry";
-import { format, differenceInDays } from "date-fns";
+import { differenceInDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
 const SCORE_COLORS: Record<string, string> = {

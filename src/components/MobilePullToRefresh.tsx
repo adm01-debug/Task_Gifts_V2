@@ -1,5 +1,5 @@
  import { ReactNode } from "react";
- import { motion, AnimatePresence } from "framer-motion";
+ import { motion } from "framer-motion";
  import { RefreshCw } from "lucide-react";
  import { usePullToRefresh } from "@/hooks/usePullToRefresh";
  import { cn } from "@/lib/utils";

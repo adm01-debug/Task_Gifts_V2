@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Target, Plus, TrendingUp, CheckCircle2, Clock, Shield, Zap, Sparkles, Filter, LayoutGrid, List, Search } from "lucide-react";
+import { Target, Plus, CheckCircle2, Clock, Shield, Zap, LayoutGrid } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -23,8 +23,8 @@ import { cn } from "@/lib/utils";
 
 export default function Goals() {
   const seoConfig = useSEO();
-  const navigate = useNavigate();
-  const isMobile = useIsMobile();
+  const __navigate = useNavigate();
+  const __isMobile = useIsMobile();
   const { goals, teamGoals, companyGoals, isLoading, createGoal, updateGoal, createKeyResult, deleteGoal, isCreating } = useGoals();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [selectedGoal, setSelectedGoal] = useState<string | null>(null);
@@ -223,4 +223,3 @@ export default function Goals() {
     </PageShell>
   );
 }
-

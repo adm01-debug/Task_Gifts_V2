@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect, useCallback } from "react";
- import { Trophy, Zap, Star, Flame, Award, PartyPopper, Sparkles, ShieldAlert } from "lucide-react";
+ import { Trophy, Zap, Star, Flame, Award, PartyPopper } from "lucide-react";
  import { Skeleton } from "@/components/ui/skeleton";
  import { useHaptics } from "@/hooks/useHaptics";
  import { useSoundEffects } from "@/hooks/useSoundEffects";

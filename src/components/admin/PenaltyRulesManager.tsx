@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Plus, Edit, AlertTriangle, Clock, RotateCcw, XCircle, CheckCircle2 } from "lucide-react";
+import { Plus, Edit, AlertTriangle, Clock, RotateCcw, XCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import { usePenaltyRules, useUpdatePenaltyRule, useCreatePenaltyRule, useTaskPenalties } from "@/hooks/usePositions";
 import { PenaltyRule } from "@/services/positionsService";

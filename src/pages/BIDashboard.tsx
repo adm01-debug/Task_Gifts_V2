@@ -23,7 +23,7 @@ import { BITrainingTab } from "@/components/bi/BITrainingTab";
 import { BIOKRsTab } from "@/components/bi/BIOKRsTab";
 
 export default function BIDashboard() {
-  const navigate = useNavigate();
+  const __navigate = useNavigate();
   const [selectedPeriod, setSelectedPeriod] = useState("30d");
   const [isRefreshing, setIsRefreshing] = useState(false);
   

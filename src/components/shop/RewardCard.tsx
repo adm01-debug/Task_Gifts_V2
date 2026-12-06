@@ -1,6 +1,6 @@
- import { forwardRef, useState } from "react";
- import { motion, AnimatePresence } from "framer-motion";
- import { Coins, Sparkles, Zap, Shield, Crown, Info } from "lucide-react";
+ import { forwardRef } from "react";
+ import { motion } from "framer-motion";
+ import { Coins, Zap, Crown, Info } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";

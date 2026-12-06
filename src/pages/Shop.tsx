@@ -2,7 +2,7 @@ import { useState, useCallback, useMemo, useRef, useEffect, useId } from "react"
 import { motion, AnimatePresence } from "framer-motion";
 import { formatNumber } from "@/lib/format";
 import { rotuloDoMenu } from "@/lib/routes";
- import { Coins, Package, Star, Target, ShoppingBag, History, Sparkles, ShoppingCart, LayoutGrid, List, Search, Filter } from "lucide-react";
+ import { Coins, Package, Star, Target, ShoppingBag, History, Sparkles, ShoppingCart, LayoutGrid, Filter } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useUrlState } from "@/hooks/useUrlState";
 import { useTempoEsgotado } from "@/hooks/useTempoEsgotado";
@@ -28,7 +28,7 @@ import { cn } from "@/lib/utils";
 import { RewardCard } from "@/components/shop/RewardCard";
 import { PurchaseHistory } from "@/components/shop/PurchaseHistory";
 import { ErrorState } from "@/components/ui/error-state";
- import { Skeleton, SkeletonShopCard } from "@/components/ui/skeleton";
+ import { SkeletonShopCard } from "@/components/ui/skeleton";
  import { EmptyState } from "@/components/ui/empty-state";
 
 /**
@@ -142,7 +142,7 @@ export default function Shop() {
   // desistencia: a requisicao seguia e o resgate se efetivava. Trava o fechamento
   // enquanto paga, com saida de emergencia se a requisicao pendurar.
   const envioDemorouDemais = useTempoEsgotado(purchaseMutation.isPending, TEMPO_MAXIMO_DE_ESPERA_MS);
-  const isScrolled = useScrollHeader(10);
+  const __isScrolled = useScrollHeader(10);
 
   const triggerCelebration = useCallback((rarity: string) => {
     if (rarity === "legendary") { setCelebration({ active: true, type: "legendary" }); playLegendaryCelebrationSound(); }
@@ -222,11 +222,10 @@ export default function Shop() {
   }, [recibo, fecharRecibo]);
   // ?item=<id> e' a propria entrada do modal: fechar troca a URL no lugar, sem
   // voltar de novo e sem sair da loja.
-  const historicoDoResgate = useHistoryModal(!!selectedReward || !!recibo, fecharResgate, {
+  const __historicoDoResgate = useHistoryModal(!!selectedReward || !!recibo, fecharResgate, {
     id: "resgate-loja",
     consumir: "substituir",
   });
-
 
   const handlePurchase = (reward: ShopReward) => {
     // Abre o dialogo com a chave da operacao; repetir o clique reusa a mesma.

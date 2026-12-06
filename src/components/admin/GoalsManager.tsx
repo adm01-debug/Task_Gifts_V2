@@ -169,7 +169,7 @@ export function GoalsManager() {
     [deleteMutation],
   );
 
-  const confirmarPendente = useCallback(() => {
+  const _confirmarPendente = useCallback(() => {
     const p = pendencia.current;
     if (!p) return;
     pendencia.current = null;

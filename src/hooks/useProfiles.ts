@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { profilesService, type Profile, type ProfileUpdate, type EconomyEvent } from "@/services/profilesService";
+import { profilesService, type ProfileUpdate, type EconomyEvent } from "@/services/profilesService";
 import { useAuth } from "./useAuth";
 import { useSoundEffects } from "./useSoundEffects";
 import { useAchievementNotification } from "@/contexts/AchievementNotificationContext";

@@ -1,6 +1,6 @@
 import { useId, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Mail, Lock, User, Eye, EyeOff, ArrowRight, ArrowLeft, AlertTriangle, Timer } from "lucide-react";
+import { motion } from "framer-motion";
+import { Mail, Lock, User, Eye, EyeOff, ArrowRight, AlertTriangle, Timer } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";

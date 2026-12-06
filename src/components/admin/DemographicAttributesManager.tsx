@@ -3,7 +3,7 @@ import { AlertTriangle, ArrowDown, ArrowUp, Lock, Pencil, Plus, RefreshCw, Trash
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   AlertDialog,
   AlertDialogAction,

@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { Home, MoreHorizontal, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -106,7 +106,6 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
   }, [ativoDaBarra?.path]);
 
   const isMoreActive = maisItensVisiveis.some(item => isActive(item.path));
-
 
   return (
     <>
