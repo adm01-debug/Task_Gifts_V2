@@ -77,6 +77,7 @@ describe("manifesto unico de rotas", () => {
       "/sequencia/admin": "/sequencia",
       "/admin/webhooks": "/admin",
       "/admin/telemetria": "/admin",
+      "/admin/saude-navegacao": "/admin",
       "/campanhas/:id": "/campanhas",
     };
     for (const [path, pai] of Object.entries(esperados)) {
