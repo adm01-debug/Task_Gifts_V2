@@ -5,6 +5,8 @@ const sentry = vi.hoisted(() => ({ init: vi.fn() }));
 vi.mock("@sentry/react", () => ({
   init: sentry.init,
   browserTracingIntegration: () => ({ name: "tracing" }),
+  reactRouterBrowserTracingIntegration: () => ({ name: "routing" }),
+  wrapReactRouterRouting: (rotas: unknown) => rotas,
   replayIntegration: () => ({ name: "replay" }),
 }));
 vi.mock("react-dom/client", () => ({ createRoot: () => ({ render: vi.fn() }) }));

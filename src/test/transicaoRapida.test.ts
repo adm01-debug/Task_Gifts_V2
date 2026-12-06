@@ -15,7 +15,10 @@ describe("transição de rota sem espera de saída (etapas 52/53)", () => {
   it("o App não usa AnimatePresence mode=\"wait\" em volta das rotas", () => {
     const app = ler("src/App.tsx");
     expect(app).not.toMatch(/<AnimatePresence[^>]*mode="wait"/);
-    expect(app).toMatch(/<Routes location=\{location\} key=\{location\.pathname\}>/);
+    // Etapa 186 envolveu as Routes no wrapper do Sentry; o que importa e que a
+    // marca de remontagem por pathname continue na rota.
+    expect(app).toMatch(/location=\{location\} key=\{location\.pathname\}/);
+    expect(app).toContain("wrapReactRouterRouting(Routes)");
   });
 
   it("a transição anima só a entrada e não passa de 150 ms", () => {

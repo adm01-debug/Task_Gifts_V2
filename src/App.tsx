@@ -1,6 +1,11 @@
 import { TopLoadingBar } from "@/components/navigation/TopLoadingBar";
 import { SinalDeCarregamentoDaRota, useAvisarSuspensao } from "@/components/navigation/SinalDeCarregamento";
 import { Routes, Route, useLocation, useNavigate, Navigate, createBrowserRouter, RouterProvider } from "react-router-dom";
+import * as Sentry from "@sentry/react";
+
+// Etapa 186: sem o wrapper o Sentry nao sabe qual rota foi montada e cai na URL
+// crua. Com ele a transacao sai como "/trails/:id".
+const RotasBase = Sentry.wrapReactRouterRouting(Routes);
 import { motion } from "framer-motion";
 import { PageTransition } from "@/components/navigation/PageTransition";
 import { OnboardingTourProvider } from "@/contexts/OnboardingTourContext";
@@ -225,7 +230,7 @@ const RotasDoApp = () => {
   // saída (250 ms) e ainda animava a entrada. A rota nova monta na hora e
   // anima só a entrada, em <=150 ms (etapa 53).
   return (
-    <Routes location={location} key={location.pathname}>
+    <RotasBase location={location} key={location.pathname}>
         <Route path="/" element={<ProtectedRoute><PageTransition><RotaCarregavel><Index /></RotaCarregavel></PageTransition></ProtectedRoute>} />
         {/* Durante a verificação do segundo fator a sessão já existe, mas o
             login ainda não está concluído: navegar para "/" aqui deixaria o
@@ -319,7 +324,7 @@ const RotasDoApp = () => {
         <Route path="/campanhas/:id" element={<ProtectedRoute><PageTransition><RotaCarregavel><SalesCampaignDetail /></RotaCarregavel></PageTransition></ProtectedRoute>} />
         <Route path="/campanhas/:id/ranking-equipes" element={<ProtectedRoute><PageTransition><RotaCarregavel><CampaignTeamRanking /></RotaCarregavel></PageTransition></ProtectedRoute>} />
         <Route path="*" element={<PageTransition><RotaCarregavel><NotFound /></RotaCarregavel></PageTransition>} />
-    </Routes>
+    </RotasBase>
   );
 };
 

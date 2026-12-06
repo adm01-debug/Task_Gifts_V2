@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import * as Sentry from "@sentry/react";
+import { createRoutesFromChildren, matchRoutes, useLocation, useNavigationType } from "react-router-dom";
 import { PARAMETROS_SECRETOS, urlSemSegredo } from "@/lib/sentryPrivacidade";
 import { ligarDestinoSentry } from "@/lib/destinoSentryDeEventos";
 import { iniciarWebVitals } from "@/lib/webVitals";
@@ -24,7 +25,14 @@ if (SENTRY_DSN) {
     environment: MODE,
     release: import.meta.env.VITE_APP_VERSION || undefined,
     integrations: [
-      Sentry.browserTracingIntegration(),
+      // Etapa 186: integracao com o react-router nomeia a transacao pelo
+      // padrao da rota (/trails/:id em vez de /trails/<uuid>).
+      Sentry.reactRouterBrowserTracingIntegration({
+        useLocation,
+        useNavigationType,
+        createRoutesFromChildren,
+        matchRoutes,
+      }),
       Sentry.replayIntegration({
         maskAllText: true,
         blockAllMedia: true,
