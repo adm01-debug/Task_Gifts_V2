@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 170,
+ "total": 171,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -638,15 +638,14 @@
     "useGamification",
     "useGamificationSafe"
    ],
-   "linhas": 140,
+   "linhas": 128,
    "dominio": "contexts",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useCallback",
-    "useContext",
-    "useEffect"
+    "useContext"
    ],
    "canais_realtime": [],
    "usado_por": 1,
@@ -694,17 +693,20 @@
     "useOnboardingTour",
     "useTour"
    ],
-   "linhas": 214,
+   "linhas": 311,
    "dominio": "contexts",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
+    "useAuth",
     "useCallback",
     "useContext",
     "useEffect",
     "useLocation",
-    "useState"
+    "useRef",
+    "useState",
+    "useTourConcluidoNoServidor"
    ],
    "canais_realtime": [],
    "usado_por": 5,
@@ -715,7 +717,7 @@
     "src/components/onboarding/tours/dashboardTour.ts",
     "src/pages/Index.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/contexts/SoundSettingsContext.tsx",
@@ -1165,7 +1167,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 110,
+   "usado_por": 112,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/ActivityComments.tsx",
@@ -3431,7 +3433,7 @@
     "useSoundEffects"
    ],
    "canais_realtime": [],
-   "usado_por": 38,
+   "usado_por": 39,
    "usado_por_arquivos": [
     "src/components/AICoachDialog.tsx",
     "src/components/AnalyticsWidget.tsx",
@@ -3462,7 +3464,7 @@
     "src/components/sidebar/SidebarUserStats.tsx",
     "src/hooks/useAICoach.ts",
     "src/hooks/useShop.ts",
-    "src/pages/AdminPanel.tsx"
+    "src/hooks/useTourNoServidor.ts"
    ],
    "coberto_por_testes": 3
   },
@@ -3800,8 +3802,9 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 38,
+   "usado_por": 39,
    "usado_por_arquivos": [
+    "src/App.tsx",
     "src/components/AppSidebar.tsx",
     "src/components/ExecutiveReportPreferenceToggle.tsx",
     "src/components/GlobalSearch.tsx",
@@ -3830,8 +3833,7 @@
     "src/pages/Feedback.tsx",
     "src/pages/LuckyWheelPage.tsx",
     "src/pages/MemoryGamePage.tsx",
-    "src/pages/Mentoria.tsx",
-    "src/pages/OpinionChannel.tsx"
+    "src/pages/Mentoria.tsx"
    ],
    "coberto_por_testes": 2
   },
@@ -4397,6 +4399,31 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/pages/TournamentsPage.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useTourNoServidor.ts",
+   "hooks_exportados": [
+    "useTourConcluidoNoServidor"
+   ],
+   "linhas": 67,
+   "dominio": "hooks",
+   "tabelas": [
+    "profiles"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/contexts/OnboardingTourContext.tsx"
    ],
    "coberto_por_testes": 0
   },

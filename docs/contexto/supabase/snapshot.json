@@ -24162,6 +24162,19 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": "Quando o usuario concluiu (ou pulou) o tour de onboarding. NULL = ainda nao viu.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tour_completed",
+        "nullable": true,
+        "position": 22,
+        "schema": "public",
+        "table": "profiles",
+        "type": "timestamp with time zone"
+      },
+      {
         "comment": null,
         "default": null,
         "generated": null,
@@ -62960,6 +62973,13 @@
           "table": "profiles"
         },
         {
+          "column": "tour_completed",
+          "grantee": "authenticated",
+          "privileges": "SELECT, UPDATE",
+          "schema": "public",
+          "table": "profiles"
+        },
+        {
           "column": "updated_at",
           "grantee": "authenticated",
           "privileges": "SELECT",
@@ -82452,6 +82472,12 @@
         "statements": 8,
         "statements_sha": "b7ce1dd3cdab3803",
         "version": "20261232060001"
+      },
+      {
+        "name": "tour_concluido_no_perfil",
+        "statements": 4,
+        "statements_sha": "8ab38e0fb0e8cefb",
+        "version": "20261232080000"
       }
     ],
     "policies": [

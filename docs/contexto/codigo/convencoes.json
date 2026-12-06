@@ -3,8 +3,8 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/components (1)",
-   "src/pages (1)"
+   "src/pages (80)",
+   "src/components (2)"
   ],
   "componentes": [
    "src/components (455)",
@@ -12,7 +12,7 @@
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (141)",
+   "src/hooks (142)",
    "src/components (23)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (354)",
+   "co-localizado (*.test) (357)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -30,7 +30,7 @@
   "migrations": "supabase/migrations",
   "scripts": [
    "scripts/db-tests (10)",
-   "scripts/ci (6)",
+   "scripts/ci (7)",
    "scripts/db-audit (4)"
   ],
   "docs": [
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "refactor(skeletons): dividir skeleton.tsx por dominio (anexo A52) (#496)",
-   "refactor: defaults de recompensa do template de cargo numa constante (anexo A) (#495)",
-   "fix: hover no toque, dimensoes de imagem e eNPS mobile (anexo A lote 4) (#492)",
-   "fix: guard de env do Supabase tambem no build:dev (anexo A) (#494)",
-   "fix: consolida /security e /security-dashboard numa unica tela (anexo A) (#493)"
+   "feat(observabilidade): release e environment corretos no Sentry (etapa 191) (#482)",
+   "feat: tour por usuario, adiar e conclusao no perfil (etapa 177) (#472)",
+   "Piso de fonte de 12px com check de CI (etapa 109) (#415)",
+   "fix(conquistas): aviso unico de badge, sem toast duplicado (anexo A10) (#501)",
+   "refactor(rotas): extrair RotaProtegida e eliminar boilerplate repetido (anexo A72) (#498)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

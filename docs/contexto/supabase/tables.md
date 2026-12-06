@@ -170,7 +170,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.prediction_markets](tables/public/prediction_markets.md) | table | sim | 2 | 17 | não |  |
 | [public.prediction_options](tables/public/prediction_options.md) | table | sim | 2 | 6 | não |  |
 | [public.prediction_stakes](tables/public/prediction_stakes.md) | table | sim | 2 | 8 | não |  |
-| [public.profiles](tables/public/profiles.md) | table | sim | 3 | 21 | não | Perfis de usuarios da plataforma — dados pessoais, cargo, departamento, XP, nivel e moedas. Central para gamificacao. |
+| [public.profiles](tables/public/profiles.md) | table | sim | 3 | 22 | não | Perfis de usuarios da plataforma — dados pessoais, cargo, departamento, XP, nivel e moedas. Central para gamificacao. |
 | [public.pulse_responses](tables/public/pulse_responses.md) | table | sim | 3 | 5 | não |  |
 | [public.pulse_surveys](tables/public/pulse_surveys.md) | table | sim | 2 | 12 | não |  |
 | [public.purchase_approvals](tables/public/purchase_approvals.md) | table | sim | 2 | 9 | não |  |

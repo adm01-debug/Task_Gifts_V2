@@ -2,11 +2,41 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2ec4bc0145d7e1500d57a0c99717deb2d4aa553f",
+  "commit": "b22325f417f78fb2b8ded38ea0839aca3fac4463",
   "branch": "main",
-  "data_commit": "2026-12-06T13:35:09-03:00",
+  "data_commit": "2026-12-06T13:37:44-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b22325f",
+    "data": "2026-12-06",
+    "assunto": "feat(observabilidade): release e environment corretos no Sentry (etapa 191) (#482)"
+   },
+   {
+    "sha": "60baa1b",
+    "data": "2026-12-06",
+    "assunto": "feat: tour por usuario, adiar e conclusao no perfil (etapa 177) (#472)"
+   },
+   {
+    "sha": "375c630",
+    "data": "2026-12-06",
+    "assunto": "Piso de fonte de 12px com check de CI (etapa 109) (#415)"
+   },
+   {
+    "sha": "b03cce9",
+    "data": "2026-12-06",
+    "assunto": "fix(conquistas): aviso unico de badge, sem toast duplicado (anexo A10) (#501)"
+   },
+   {
+    "sha": "2d6e809",
+    "data": "2026-12-06",
+    "assunto": "refactor(rotas): extrair RotaProtegida e eliminar boilerplate repetido (anexo A72) (#498)"
+   },
+   {
+    "sha": "df54bdf",
+    "data": "2026-12-06",
+    "assunto": "fix(a11y): subir piso de fonte dos graficos para 12px (anexo A69) (#497)"
+   },
    {
     "sha": "2ec4bc0",
     "data": "2026-12-06",
@@ -101,43 +131,13 @@
     "sha": "4362a2f",
     "data": "2026-12-05",
     "assunto": "test(nav): etapa 188 - trava link morto comparando destino com rota (#476)"
-   },
-   {
-    "sha": "6e350c6",
-    "data": "2026-12-05",
-    "assunto": "feat(nav): etapa 183 - mede o Voltar (botao, gesto, navegador e fallback) (#477)"
-   },
-   {
-    "sha": "a84cd8f",
-    "data": "2026-12-05",
-    "assunto": "feat(pwa): avisa as outras janelas quando ha versao nova (etapa 178) (#473)"
-   },
-   {
-    "sha": "0902726",
-    "data": "2026-12-05",
-    "assunto": "feat(notificacoes): folha no celular, pagina /notificacoes com abas e agrupamento (etapa 175) (#471)"
-   },
-   {
-    "sha": "a20e3f5",
-    "data": "2026-12-05",
-    "assunto": "feat(loja,duelos): link compartilhado de recompensa e de novo duelo (etapa 176) (#470)"
-   },
-   {
-    "sha": "844595f",
-    "data": "2026-12-05",
-    "assunto": "fix(busca): resultado de quest respeita o papel e abre o item (etapa 179) (#469)"
-   },
-   {
-    "sha": "ee8cd4c",
-    "data": "2026-12-05",
-    "assunto": "feat: notificação leva de volta ao item que a motivou (etapa 174) (#468)"
    }
   ],
-  "arquivos_mudados_7d": 1018,
+  "arquivos_mudados_7d": 1031,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 200
+    "mudancas": 202
    },
    {
     "pasta": "src/components/ui",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 62
+    "mudancas": 63
    },
    {
     "pasta": "src/components/navigation",
@@ -161,23 +161,19 @@
    },
    {
     "pasta": "src/components/manager",
-    "mudancas": 49
+    "mudancas": 50
    },
    {
     "pasta": "src/components/engagement",
-    "mudancas": 40
-   },
-   {
-    "pasta": "scripts/db-audit/consultas.sql",
-    "mudancas": 36
+    "mudancas": 41
    },
    {
     "pasta": "src/components/prediction",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "pasta": "src/components/campaigns",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "pasta": "src/components/quiz",
@@ -188,22 +184,26 @@
     "mudancas": 34
    },
    {
+    "pasta": "scripts/db-audit/consultas.sql",
+    "mudancas": 31
+   },
+   {
     "pasta": "src/components/rbac",
     "mudancas": 31
    },
    {
     "pasta": "src/components/sidebar",
-    "mudancas": 30
+    "mudancas": 31
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/db-audit/consultas.sql",
-    "mudancas": 36
+    "mudancas": 31
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "src/pages/Shop.tsx",
@@ -314,23 +314,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1923,
-  "arquivos_codigo": 1468,
-  "linhas_codigo": 268404,
+  "arquivos_total": 1929,
+  "arquivos_codigo": 1473,
+  "linhas_codigo": 268931,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 74,
   "componentes": 552,
-  "hooks": 170,
+  "hooks": 171,
   "edge_functions": 22,
   "tabelas": 241,
-  "migrations": 329,
+  "migrations": 330,
   "cron_jobs": 41,
-  "testes": 375,
+  "testes": 378,
   "workflows": 7,
-  "scripts": 33,
+  "scripts": 34,
   "docs_md": 63
  },
  "por_pasta": {
@@ -359,8 +359,8 @@
    "linhas": 710
   },
   "scripts/ci": {
-   "arquivos": 13,
-   "linhas": 2021
+   "arquivos": 14,
+   "linhas": 2074
   },
   "scripts/db-audit": {
    "arquivos": 3,
@@ -392,11 +392,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 437
+   "linhas": 449
   },
   "src/components": {
    "arquivos": 491,
-   "linhas": 86432
+   "linhas": 86440
   },
   "src/constants": {
    "arquivos": 1,
@@ -404,11 +404,11 @@
   },
   "src/contexts": {
    "arquivos": 6,
-   "linhas": 730
+   "linhas": 815
   },
   "src/hooks": {
-   "arquivos": 141,
-   "linhas": 16397
+   "arquivos": 142,
+   "linhas": 16464
   },
   "src/i18n": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/main.tsx": {
    "arquivos": 1,
-   "linhas": 158
+   "linhas": 166
   },
   "src/pages": {
    "arquivos": 88,
@@ -432,15 +432,15 @@
   },
   "src/services": {
    "arquivos": 101,
-   "linhas": 23108
+   "linhas": 23099
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 332,
-   "linhas": 40667
+   "arquivos": 335,
+   "linhas": 40966
   },
   "src/tests": {
    "arquivos": 21,
@@ -460,7 +460,7 @@
   },
   "tailwind.config.ts": {
    "arquivos": 1,
-   "linhas": 270
+   "linhas": 274
   },
   "tests/auth-flow.spec.ts": {
    "arquivos": 1,
@@ -582,8 +582,8 @@
   }
  ],
  "qualidade": {
-  "any": 90,
-  "console_log": 87,
+  "any": 89,
+  "console_log": 88,
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 2,
@@ -605,7 +605,8 @@
  ],
  "alertas": {
   "rotas_sem_arquivo": [
-   "/*"
+   "/*",
+   "/admin/telemetria"
   ],
   "componentes_ambiguos": [],
   "menu_sem_destino": [
@@ -642,6 +643,7 @@
    "notification_templates",
    "nr1_risk_categories",
    "permissions",
+   "profiles",
    "push_outbox",
    "roles",
    "security_alerts",
@@ -687,8 +689,6 @@
    "DEV",
    "MODE",
    "NODE_ENV",
-   "VITE_APP_VERSION",
-   "VITE_SENTRY_DSN",
    "VITE_SUPABASE_PUBLISHABLE_KEY"
   ],
   "ciclos_de_import": 4,

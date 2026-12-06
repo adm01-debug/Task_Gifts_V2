@@ -36,7 +36,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 437,
+   "linhas": 449,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -4340,7 +4340,7 @@
     "TourSpotlight"
    ],
    "export_default": null,
-   "linhas": 347,
+   "linhas": 355,
    "dominio": "components/onboarding",
    "hooks_locais": [
     "useOnboardingTour",
@@ -7689,7 +7689,7 @@
     "GamificationProvider"
    ],
    "export_default": null,
-   "linhas": 140,
+   "linhas": 128,
    "dominio": "contexts",
    "hooks_locais": [
     "useGamification",
@@ -7724,11 +7724,13 @@
     "TourStep"
    ],
    "export_default": null,
-   "linhas": 214,
+   "linhas": 311,
    "dominio": "contexts",
    "hooks_locais": [
+    "useAuth",
     "useOnboardingTour",
-    "useTour"
+    "useTour",
+    "useTourConcluidoNoServidor"
    ],
    "tabelas": [],
    "edges": [],
@@ -7763,7 +7765,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 110,
+   "usado_por": 112,
    "orfao": false
   },
   {

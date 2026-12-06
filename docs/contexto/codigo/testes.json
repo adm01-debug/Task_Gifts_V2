@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 375,
+ "total": 378,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 366
+  "unit": 369
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 354
+   "arquivos": 357
   },
   {
    "padrao": "outro",
@@ -2015,6 +2015,13 @@
    "casos": 6
   },
   {
+   "arquivo": "src/test/pisoFonteLegivel.test.ts",
+   "tipo": "unit",
+   "linhas": 40,
+   "testa": [],
+   "casos": 3
+  },
+  {
    "arquivo": "src/test/playerResume.simulation.test.ts",
    "tipo": "unit",
    "linhas": 146,
@@ -2525,6 +2532,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/test/sentryRelease191.test.ts",
+   "tipo": "unit",
+   "linhas": 73,
+   "testa": [
+    "src/main.tsx"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/test/sentryTokenReset.test.ts",
    "tipo": "unit",
    "linhas": 147,
@@ -2847,6 +2863,15 @@
     "src/lib/tournamentBracket.ts"
    ],
    "casos": 17
+  },
+  {
+   "arquivo": "src/test/tourOnboarding177.test.tsx",
+   "tipo": "unit",
+   "linhas": 186,
+   "testa": [
+    "src/contexts/OnboardingTourContext.tsx"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/test/tourSpotlightAcessivel.test.tsx",
@@ -3588,6 +3613,7 @@
   "src/components/wager/WagerBulkImportDialog.tsx": 1,
   "src/contexts/BreadcrumbLabelContext.tsx": 5,
   "src/contexts/NavigationGuardContext.tsx": 4,
+  "src/contexts/OnboardingTourContext.tsx": 1,
   "src/contexts/SoundSettingsContext.tsx": 1,
   "src/hooks/use-mobile.tsx": 2,
   "src/hooks/useAdminUsers.utils.ts": 1,
@@ -3746,7 +3772,7 @@
   "src/lib/warFeed.ts": 1,
   "src/lib/warLeadership.ts": 1,
   "src/lib/webVitals.ts": 1,
-  "src/main.tsx": 2,
+  "src/main.tsx": 3,
   "src/pages/ApiKeysAdmin.tsx": 1,
   "src/pages/Attendance.tsx": 2,
   "src/pages/AuditLogs.tsx": 1,
@@ -3816,7 +3842,76 @@
  },
  "sem_teste": {
   "telas": [
-   "src/pages/Index.tsx"
+   "src/components/SocialFeed.tsx",
+   "src/pages/Achievements.tsx",
+   "src/pages/ActionPlans.tsx",
+   "src/pages/AdminPanel.tsx",
+   "src/pages/Announcements.tsx",
+   "src/pages/AuctionsAdmin.tsx",
+   "src/pages/AuctionsPage.tsx",
+   "src/pages/BIDashboard.tsx",
+   "src/pages/BingoPage.tsx",
+   "src/pages/BoardTrailAdminPage.tsx",
+   "src/pages/BoardTrailPage.tsx",
+   "src/pages/BossBattlePage.tsx",
+   "src/pages/BurnRate.tsx",
+   "src/pages/CampaignHistory.tsx",
+   "src/pages/CampaignTeamRanking.tsx",
+   "src/pages/CampaignTeamsDashboard.tsx",
+   "src/pages/CardAlbumPage.tsx",
+   "src/pages/Checkins.tsx",
+   "src/pages/ClimateDiagnostics.tsx",
+   "src/pages/ClimateSurveyAdmin.tsx",
+   "src/pages/ContinuousEngagement.tsx",
+   "src/pages/DailyQuiz.tsx",
+   "src/pages/DailyWagerPage.tsx",
+   "src/pages/DemographicAttributesAdmin.tsx",
+   "src/pages/DepartmentWarPage.tsx",
+   "src/pages/Duels.tsx",
+   "src/pages/EngagementReports.tsx",
+   "src/pages/ErrorBudget.tsx",
+   "src/pages/ExecutiveDashboard.tsx",
+   "src/pages/ExecutiveMonthlyReport.tsx",
+   "src/pages/Feedback.tsx",
+   "src/pages/Goals.tsx",
+   "src/pages/IncidentMetrics.tsx",
+   "src/pages/Index.tsx",
+   "src/pages/Leagues.tsx",
+   "src/pages/LightningQuizPage.tsx",
+   "src/pages/LuckyWheelAdmin.tsx",
+   "src/pages/LuckyWheelPage.tsx",
+   "src/pages/ManagerDashboard.tsx",
+   "src/pages/MemoryDeckAdminPage.tsx",
+   "src/pages/MemoryGamePage.tsx",
+   "src/pages/Mentoria.tsx",
+   "src/pages/Notifications.tsx",
+   "src/pages/Nr1Risks.tsx",
+   "src/pages/OpinionChannel.tsx",
+   "src/pages/Pdi.tsx",
+   "src/pages/PermissionsAdmin.tsx",
+   "src/pages/PersonalStats.tsx",
+   "src/pages/Postmortems.tsx",
+   "src/pages/PredictionAdminPage.tsx",
+   "src/pages/PredictionMarketsPage.tsx",
+   "src/pages/QuizAdmin.tsx",
+   "src/pages/RateLimitDashboard.tsx",
+   "src/pages/RealTimeAnalytics.tsx",
+   "src/pages/ReliabilitySLO.tsx",
+   "src/pages/Runbook.tsx",
+   "src/pages/SalesCampaignDetail.tsx",
+   "src/pages/SalesCampaigns.tsx",
+   "src/pages/ScratchCardPage.tsx",
+   "src/pages/SecurityDigests.tsx",
+   "src/pages/SecurityRunbook.tsx",
+   "src/pages/SequenceGamePage.tsx",
+   "src/pages/SequenceProcedureAdminPage.tsx",
+   "src/pages/ShopAdmin.tsx",
+   "src/pages/Surveys.tsx",
+   "src/pages/TournamentsPage.tsx",
+   "src/pages/WagerQuestionAdminPage.tsx",
+   "src/pages/WebhookSubscriptionDetail.tsx",
+   "src/pages/WebhooksAdmin.tsx",
+   "src/pages/WebhooksExecutive.tsx"
   ],
   "hooks": [
    "src/components/AchievementSystem.tsx",
@@ -3838,7 +3933,6 @@
    "src/components/ui/sidebar.tsx",
    "src/contexts/AchievementNotificationContext.tsx",
    "src/contexts/GamificationContext.tsx",
-   "src/contexts/OnboardingTourContext.tsx",
    "src/hooks/useAchievements.ts",
    "src/hooks/useActionPlanGenerator.ts",
    "src/hooks/useActionPlans.ts",
@@ -3941,6 +4035,7 @@
    "src/hooks/useSwipeBack.ts",
    "src/hooks/useTheme.tsx",
    "src/hooks/useTournaments.ts",
+   "src/hooks/useTourNoServidor.ts",
    "src/hooks/useTradingCards.ts",
    "src/hooks/useTrails.ts",
    "src/hooks/useTwoFactor.ts",

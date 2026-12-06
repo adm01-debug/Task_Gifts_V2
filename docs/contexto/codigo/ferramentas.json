@@ -3,10 +3,10 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1436)",
-   "SQL (341)",
+   "TypeScript (1440)",
+   "SQL (342)",
    "Markdown (63)",
-   "JavaScript (28)",
+   "JavaScript (29)",
    "JSON (15)",
    "YAML (10)",
    "Shell (6)",
@@ -174,6 +174,7 @@
    "permissoes": [],
    "scripts_usados": [
     "scripts/ci/check-claude-md-integrity.mjs",
+    "scripts/ci/check-font-scale.mjs",
     "scripts/ci/check-mcp-secret.mjs",
     "scripts/db-audit/check-migration-drift.mjs"
    ],
@@ -493,12 +494,15 @@
   "declaradas_no_env_example": [
    "VITE_APP_ENV",
    "VITE_APP_NAME",
+   "VITE_APP_VERSION",
    "VITE_BITRIX_WEBHOOK_URL",
    "VITE_DEPLOYED_EDGE_FUNCTIONS",
    "VITE_ENABLE_ANALYTICS",
    "VITE_ENABLE_DEBUG",
+   "VITE_SENTRY_DSN",
    "VITE_SUPABASE_ANON_KEY",
-   "VITE_SUPABASE_URL"
+   "VITE_SUPABASE_URL",
+   "VITE_VERCEL_ENV"
   ],
   "usadas_no_front": [
    "DEV",
@@ -510,7 +514,8 @@
    "VITE_SENTRY_DSN",
    "VITE_SUPABASE_ANON_KEY",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
-   "VITE_SUPABASE_URL"
+   "VITE_SUPABASE_URL",
+   "VITE_VERCEL_ENV"
   ],
   "usadas_nas_edges": [
    "ALLOWED_ORIGINS",
@@ -558,8 +563,6 @@
    "DEV",
    "MODE",
    "NODE_ENV",
-   "VITE_APP_VERSION",
-   "VITE_SENTRY_DSN",
    "VITE_SUPABASE_PUBLISHABLE_KEY"
   ],
   "secrets_em_workflows": [
@@ -846,7 +849,7 @@
    },
    {
     "papel": "dialog",
-    "ocorrencias": 10
+    "ocorrencias": 11
    },
    {
     "papel": "user",
@@ -870,7 +873,7 @@
    },
    {
     "papel": "alertdialog",
-    "ocorrencias": 4
+    "ocorrencias": 5
    },
    {
     "papel": "assistant",
@@ -1024,12 +1027,78 @@
    "src/components/rbac/ProtectedRoute.tsx",
    "src/contexts/NavigationGuardContext.tsx"
   ],
-  "rotas_protegidas": 83,
+  "rotas_protegidas": 17,
   "rotas_publicas": [
+   "/",
    "/*",
    "/*",
+   "/admin/burn-rate",
+   "/admin/error-budget",
+   "/admin/executive-report",
+   "/admin/incident-metrics",
+   "/admin/postmortems",
+   "/admin/reliability",
+   "/admin/runbook/:type",
+   "/admin/security-digests",
+   "/admin/security-runbook",
+   "/admin/webhooks/:id",
+   "/admin/webhooks/executive",
+   "/admin/webhooks/new",
+   "/album",
+   "/analytics",
+   "/announcements",
+   "/audit",
+   "/bi",
+   "/bingo",
+   "/campanhas",
+   "/campanhas/:id",
+   "/campanhas/:id/ranking-equipes",
+   "/campanhas/equipes",
+   "/campanhas/historico",
+   "/checkins",
+   "/chefao",
+   "/clima",
+   "/conquistas",
+   "/duelos",
+   "/engajamento",
+   "/engajamento/diagnostico",
+   "/engajamento/nr1",
+   "/engajamento/opinioes",
+   "/estatisticas",
+   "/eventos/:eventId",
+   "/executivo",
+   "/feed",
+   "/feedback",
    "/forgot-password",
+   "/goals",
+   "/guerra-departamentos",
+   "/leagues",
+   "/leilao",
+   "/loja",
+   "/manager",
+   "/memoria",
+   "/mentoria",
+   "/notificacoes",
+   "/pdi",
+   "/pergunta-do-dia",
+   "/planos-acao",
+   "/ponto",
+   "/previsoes",
+   "/profile",
+   "/quest-builder",
+   "/quiz",
+   "/raspadinha",
+   "/relampago",
+   "/reports",
    "/reset-password",
+   "/roleta",
+   "/security",
+   "/sequencia",
+   "/surveys",
+   "/tabuleiro",
+   "/torneios",
+   "/trails",
+   "/trails/:id",
    "/verificar",
    "/verificar/:code"
   ],

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2ec4bc0145` · branch `main` · 2026-12-06 16:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b22325f417` · branch `main` · 2026-12-06 16:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -699,89 +699,7 @@
 
 | Rota | Guard | Roles | Arquivo |
 |---|---|---|---|
-| / | ProtectedRoute |  | `src/App.tsx` |
-| /admin | ProtectedRoute | admin | `src/App.tsx` |
-| /admin/api-keys | ProtectedRoute | admin | `src/App.tsx` |
-| /admin/atributos-demograficos | ProtectedRoute | manager | `src/App.tsx` |
-| /admin/burn-rate | ProtectedRoute | admin | `src/App.tsx` |
-| /admin/error-budget | ProtectedRoute | admin | `src/App.tsx` |
-| /admin/executive-report | ProtectedRoute | admin | `src/App.tsx` |
-| /admin/incident-metrics | ProtectedRoute | admin | `src/App.tsx` |
-| /admin/permissions | ProtectedRoute | admin | `src/App.tsx` |
-| /admin/postmortems | ProtectedRoute | admin | `src/App.tsx` |
-| /admin/reliability | ProtectedRoute | admin | `src/App.tsx` |
-| /admin/runbook/:type | ProtectedRoute | admin | `src/App.tsx` |
-| /admin/security-digests | ProtectedRoute | admin | `src/App.tsx` |
-| /admin/security-runbook | ProtectedRoute | admin | `src/App.tsx` |
-| /admin/telemetria | ProtectedRoute | admin | `src/App.tsx` |
-| /admin/webhooks | ProtectedRoute | admin | `src/App.tsx` |
-| /admin/webhooks/:id | ProtectedRoute | admin | `src/App.tsx` |
-| /admin/webhooks/executive | ProtectedRoute | admin | `src/App.tsx` |
-| /admin/webhooks/new | ProtectedRoute | admin | `src/App.tsx` |
-| /album | ProtectedRoute |  | `src/App.tsx` |
-| /analytics | ProtectedRoute | admin | `src/App.tsx` |
-| /announcements | ProtectedRoute |  | `src/App.tsx` |
 | /app | ProtectedRoute |  | `scripts/ai-context/gerar.unit.mjs` |
-| /audit | ProtectedRoute | admin | `src/App.tsx` |
-| /bi | ProtectedRoute | manager | `src/App.tsx` |
-| /bingo | ProtectedRoute |  | `src/App.tsx` |
-| /campanhas | ProtectedRoute |  | `src/App.tsx` |
-| /campanhas/:id | ProtectedRoute |  | `src/App.tsx` |
-| /campanhas/:id/ranking-equipes | ProtectedRoute |  | `src/App.tsx` |
-| /campanhas/equipes | ProtectedRoute |  | `src/App.tsx` |
-| /campanhas/historico | ProtectedRoute |  | `src/App.tsx` |
-| /checkins | ProtectedRoute | manager | `src/App.tsx` |
-| /chefao | ProtectedRoute |  | `src/App.tsx` |
-| /clima | ProtectedRoute |  | `src/App.tsx` |
-| /clima/admin | ProtectedRoute | manager | `src/App.tsx` |
-| /conquistas | ProtectedRoute |  | `src/App.tsx` |
-| /duelos | ProtectedRoute |  | `src/App.tsx` |
-| /engajamento | ProtectedRoute |  | `src/App.tsx` |
-| /engajamento/diagnostico | ProtectedRoute | manager | `src/App.tsx` |
-| /engajamento/nr1 | ProtectedRoute | manager | `src/App.tsx` |
-| /engajamento/opinioes | ProtectedRoute |  | `src/App.tsx` |
-| /estatisticas | ProtectedRoute |  | `src/App.tsx` |
-| /eventos/:eventId | ProtectedRoute |  | `src/App.tsx` |
-| /executivo | ProtectedRoute | admin | `src/App.tsx` |
-| /feed | ProtectedRoute |  | `src/App.tsx` |
-| /feedback | ProtectedRoute |  | `src/App.tsx` |
-| /goals | ProtectedRoute |  | `src/App.tsx` |
-| /guerra-departamentos | ProtectedRoute |  | `src/App.tsx` |
-| /leagues | ProtectedRoute |  | `src/App.tsx` |
-| /leilao | ProtectedRoute |  | `src/App.tsx` |
-| /leilao/admin | ProtectedRoute | admin | `src/App.tsx` |
-| /loja | ProtectedRoute |  | `src/App.tsx` |
-| /loja/admin | ProtectedRoute | admin | `src/App.tsx` |
-| /manager | ProtectedRoute | manager | `src/App.tsx` |
-| /memoria | ProtectedRoute |  | `src/App.tsx` |
-| /memoria/admin | ProtectedRoute | admin | `src/App.tsx` |
-| /mentoria | ProtectedRoute |  | `src/App.tsx` |
-| /notificacoes | ProtectedRoute |  | `src/App.tsx` |
-| /pdi | ProtectedRoute |  | `src/App.tsx` |
-| /pergunta-do-dia | ProtectedRoute |  | `src/App.tsx` |
-| /pergunta-do-dia/admin | ProtectedRoute | admin | `src/App.tsx` |
-| /planos-acao | ProtectedRoute | manager | `src/App.tsx` |
-| /ponto | ProtectedRoute |  | `src/App.tsx` |
-| /previsoes | ProtectedRoute |  | `src/App.tsx` |
-| /previsoes/admin | ProtectedRoute | admin | `src/App.tsx` |
-| /profile | ProtectedRoute |  | `src/App.tsx` |
-| /quest-builder | ProtectedRoute | manager | `src/App.tsx` |
-| /quiz | ProtectedRoute |  | `src/App.tsx` |
-| /quiz/admin | ProtectedRoute | manager | `src/App.tsx` |
-| /raspadinha | ProtectedRoute |  | `src/App.tsx` |
-| /relampago | ProtectedRoute |  | `src/App.tsx` |
-| /reports | ProtectedRoute | manager | `src/App.tsx` |
-| /roleta | ProtectedRoute |  | `src/App.tsx` |
-| /roleta/admin | ProtectedRoute | admin | `src/App.tsx` |
-| /security | ProtectedRoute | admin | `src/App.tsx` |
-| /sequencia | ProtectedRoute |  | `src/App.tsx` |
-| /sequencia/admin | ProtectedRoute | admin | `src/App.tsx` |
-| /surveys | ProtectedRoute |  | `src/App.tsx` |
-| /tabuleiro | ProtectedRoute |  | `src/App.tsx` |
-| /tabuleiro/admin | ProtectedRoute | admin | `src/App.tsx` |
-| /torneios | ProtectedRoute |  | `src/App.tsx` |
-| /trails | ProtectedRoute |  | `src/App.tsx` |
-| /trails/:id | ProtectedRoute |  | `src/App.tsx` |
 
 Guards usados: Protected, ProtectedRoute
 

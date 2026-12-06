@@ -564,6 +564,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.profiles.quests_completed | authenticated | SELECT |
 | public.profiles.status | authenticated | SELECT |
 | public.profiles.streak | authenticated | SELECT |
+| public.profiles.tour_completed | authenticated | SELECT, UPDATE |
 | public.profiles.updated_at | authenticated | SELECT |
 | public.profiles.xp | authenticated | SELECT |
 

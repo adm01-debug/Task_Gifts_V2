@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-06 16:40 UTC
+
+- **colunas** adicionado (1): `public.profiles.tour_completed`
+- **migrations** adicionado (1): `20261232080000_tour_concluido_no_perfil`
+
 ## 2026-12-05 00:28 UTC
 
 - **migrations** adicionado (1): `20261232060001_resgate_idempotente_da_loja`

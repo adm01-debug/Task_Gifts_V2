@@ -291,7 +291,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 170,
+   "usado_por": 171,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -5353,7 +5353,7 @@
     "behavioralBadgesService"
    ],
    "export_default": null,
-   "linhas": 206,
+   "linhas": 197,
    "tabelas": [
     "achievements",
     "activity_comments",
@@ -6576,7 +6576,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 109,
+   "usado_por": 110,
    "usado_por_modulos": [
     "components",
     "components/admin",

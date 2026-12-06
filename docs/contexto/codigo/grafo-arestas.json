@@ -34,6 +34,7 @@
    "src/hooks/use-mobile.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useNavigationHelpers.ts",
+   "src/hooks/useRBAC.ts",
    "src/hooks/useRouteTitle.ts",
    "src/hooks/useSwipeNavigation.ts",
    "src/lib/anuncioDeRota.ts",
@@ -3747,6 +3748,10 @@
    "src/components/ui/gamified-toast.tsx",
    "src/components/ui/level-up-celebration.tsx"
   ],
+  "src/contexts/OnboardingTourContext.tsx": [
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useTourNoServidor.ts"
+  ],
   "src/hooks/useAICoach.ts": [
    "src/hooks/useAuth.tsx",
    "src/hooks/useCompetencies.ts",
@@ -4198,6 +4203,12 @@
    "src/hooks/useNavigationHelpers.ts",
    "src/hooks/useOverlayHistory.ts",
    "src/lib/gestosDoApp.ts"
+  ],
+  "src/hooks/useTourNoServidor.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useProfiles.ts",
+   "src/integrations/supabase/client.ts",
+   "src/services/loggingService.ts"
   ],
   "src/hooks/useTournaments.ts": [
    "src/hooks/useAuth.tsx",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2ec4bc0145` · branch `main` · 2026-12-06 16:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b22325f417` · branch `main` · 2026-12-06 16:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2923,6 +2923,9 @@ _nenhum item encontrado_
 | `SIDEBAR_COOKIE_MAX_AGE` | `60` | `src/components/ui/sidebar.tsx` |
 | `SIDEBAR_WIDTH` | `"16rem"` | `src/components/ui/sidebar.tsx` |
 | `SIDEBAR_WIDTH_MOBILE` | `"18rem"` | `src/components/ui/sidebar.tsx` |
+| `CHAVE_USUARIO_ANONIMO` | `"anonimo"` | `src/contexts/OnboardingTourContext.tsx` |
+| `ATRASO_DO_AUTO_START_MS` | `800` | `src/contexts/OnboardingTourContext.tsx` |
+| `DIAS_DE_ADIAMENTO` | `7` | `src/contexts/OnboardingTourContext.tsx` |
 | `MOBILE_BREAKPOINT` | `768` | `src/hooks/use-mobile.tsx` |
 | `STALE` | `60` | `src/hooks/useActionPlans.ts` |
 | `CHART_SERIES_MAX` | `8` | `src/hooks/useChartColors.ts` |
@@ -3232,6 +3235,7 @@ _nenhum item encontrado_
 | `deadline: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000),` | `src/components/ui/team-challenges.tsx` |
 | `deadline: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),` | `src/components/ui/team-challenges.tsx` |
 | `return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));` | `src/components/ui/team-challenges.tsx` |
+| `const ate = Date.now() + DIAS_DE_ADIAMENTO * 24 * 60 * 60 * 1000;` | `src/contexts/OnboardingTourContext.tsx` |
 | `refetchInterval: 10 * 60 * 1000, // Refetch every 10 minutes` | `src/hooks/useAdminAlerts.ts` |
 | `staleTime: 5 * 60 * 1000, // 5 minutes` | `src/hooks/useAdminAlerts.ts` |
 | `await new Promise(resolve => setTimeout(resolve, 1500));` | `src/hooks/useBehavioralBadges.ts` |
@@ -3825,7 +3829,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (3167 testes em 359 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3183 testes em 362 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3956,6 +3960,7 @@ _nenhum item encontrado_
 | `src/test/questBuilderEdicao.test.tsx` | 8 | QuestBuilder em modo edicao · carrega a quest do banco e atualiza o mesmo id ao salvar · id inexistente mostra erro com volta para quests, sem formulario · quest de outro gestor nao abre para edicao, a menos que seja admin … |
 | `src/test/semanaLiga.test.ts` | 8 | semanaLiga · o ciclo fecha 7 dias depois de week_start (segunda 00:00 em SP) · esconde o prazo quando week_start vem nulo ou inválido · formata dias, horas e minutos e zera no fim … |
 | `src/test/telemetriaVoltar183.test.tsx` | 8 | nav_back (etapa 183) · com historico: used_fallback=false, method button e navigate(-1) · sem historico: used_fallback=true e vai para a rota de reserva · gesto de borda gera method swipe, nao button … |
+| `src/test/tourOnboarding177.test.tsx` | 8 | tour de onboarding (etapa 177) · começa só depois do atraso e quando o perfil não diz concluído · não inicia se o perfil já tem o tour concluído (outro aparelho) · não inicia quando a chegada veio de push/deep link … |
 | `src/test/trailModuloNaUrl.test.tsx` | 8 | modulo ativo na URL da trilha · abre o viewer direto quando a URL traz ?modulo= · sem ?modulo= a pagina abre sem viewer · clicar no modulo abre e coloca ?modulo= na URL … |
 | `src/test/anuncioDeRotaEFoco.test.tsx` | 7 | anuncio da troca de rota e foco no conteudo · a regiao viva existe desde o primeiro quadro e anuncia o titulo do PageShell · no primeiro carregamento o foco nao e roubado do navegador · ao navegar para outra tela o titulo e anunciado e o main continua focavel … |
 | `src/test/atualizacaoDoApp.test.tsx` | 7 | aviso de atualizacao do PWA (etapa 61) · nao mostra nada sem versao nova · mostra o aviso depois de 3 s e so recarrega no clique · com formulario sujo nao recarrega sozinho mesmo ocioso … |
@@ -4057,6 +4062,7 @@ _nenhum item encontrado_
 | `src/test/regioesVivasRede.test.tsx` | 5 | estados de rede anunciados ao leitor de tela · a pilula de conexao lenta e uma regiao viva com o texto · a pilula de carregamento tambem e anunciada e nao fica sobre a faixa offline · sem trabalho pendente nao ha regiao viva vazia … |
 | `src/test/restauracaoRolagem.test.tsx` | 5 | restauracao de rolagem · abre no topo quando a navegacao e nova (PUSH) · salva a posicao de cada entrada do historico · ao Voltar (POP) restaura a posicao salva daquela entrada … |
 | `src/test/rolagemMovimentoReduzido.test.tsx` | 5 | rolagem com movimento reduzido · no sistema sem preferencia a rolagem continua suave · prefers-reduced-motion do sistema vira salto (auto) · o toggle Reduzir animacoes do app tambem vira salto … |
+| `src/test/sentryRelease191.test.ts` | 5 | sem DSN o Sentry nem inicializa · release vem de VITE_APP_VERSION · preview do Vercel nao cai no environment de producao nem herda a amostragem · producao do Vercel mantem environment e amostragem baixa … |
 | `src/test/sinoMobileNotificacoes.test.tsx` | 5 | Sino do celular (etapa 147) · abre a lista de notificacoes em vez de ir para o perfil · sem nao lidas nao mostra bolinha nem conta no nome · bolinha so existe com nao lidas e corta em 9+ … |
 | `src/test/skipLinksAlvos.test.tsx` | 5 | skip links · o link de conteudo leva o foco para o <main id=main-content> · nao anuncia busca quando nenhuma tela tem campo de busca persistente · aceita o alvo de navegacao do celular … |
 | `src/test/somRespeitaPerfil.test.tsx` | 5 | sons do app respeitam a configuração do perfil (etapa 74) · com sons desligados no perfil, nenhum áudio é criado · com volume zerado, também não toca · com sons ligados, toca normalmente … |
@@ -4127,9 +4133,7 @@ _nenhum item encontrado_
 | `src/test/useTempoEsgotado.test.ts` | 4 | useTempoEsgotado · não expira antes do limite · expira quando a ação continua pendente · volta a falso quando a ação termina |
 | `src/test/validationLibraryContracts.test.ts` | 4 | migração de validação preserva mensagens e resultados · mantém mensagem obrigatória em entrada ausente · validateData retorna mensagens Zod 4 sem lançar exceção · XLSX preserva fórmulas/rich text e rejeita erros/booleanos como crédito |
 | `src/test/vocabularioUnico.test.ts` | 4 | vocabulario unico · fonte e marca nao usam vocabulario antigo nem marca trocada · telas de admin nao mostram role em ingles · glossario publicado bate com o codigo |
-| `src/test/webhookNovaAssinaturaDescarte.test.tsx` | 4 | WebhookSubscriptionNew - alteracoes nao salvas · Cancelar com formulario preenchido pede confirmacao · Cancelar com formulario vazio sai direto · continuar editando mantem o que foi digitado |
-| `src/tests/unit/access.test.tsx` | 4 | ProtectedRoute · should redirect to login if not authenticated · should show content if authenticated and no RBAC check needed · should show access denied if RBAC check fails |
-| … +59 linhas — lista completa em `context.json` | | |
+| … +62 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4188,6 +4192,7 @@ _nenhum item encontrado_
 
 | Comentário | Arquivo |
 |---|---|
+| key do pathname no RotasBase, por isso o PageTransition não pode ter key própria. | `src/App.tsx` |
 | - Em dev/preview: sem replays de sessão contínua (apenas em erro), traces amostrados. | `src/main.tsx` |
 | Limit to 5 trails | `src/components/AICoachDialog.tsx` |
 | Ref: o intervalo de ociosidade nao pode reiniciar a cada render. | `src/components/AtualizacaoDoApp.tsx` |
@@ -4487,5 +4492,4 @@ _nenhum item encontrado_
 | o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhooksAdmin.tsx` |
 | * A autorização é feita no banco: apenas admin/manager conseguem executar a RPC. | `src/services/actionPlanGeneratorService.ts` |
 | * Chaves que passaram do prazo de rotação recomendado. */ | `src/services/apiKeysService.ts` |
-| Sem o limit, duas batidas no mesmo dia faziam o maybeSingle devolver | `src/services/attendanceService.ts` |
-| … +103 linhas — lista completa em `context.json` | |
+| … +104 linhas — lista completa em `context.json` | |

@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 329,
+ "migrations": 330,
  "seeds": [],
  "avisos": [
   "17 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -23589,6 +23589,13 @@
      "default": "0",
      "ref": null
     },
+    "tour_completed": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "updated_at": {
      "tipo": "timestamp with time zone",
      "nn": true,
@@ -23685,10 +23692,12 @@
     "xp": "number"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "tour_completed"
+    ],
     "so_no_types": []
    },
-   "usada_no_front": 26,
+   "usada_no_front": 27,
    "usada_em_edges": [
     "admin-alerts",
     "churn-prediction",

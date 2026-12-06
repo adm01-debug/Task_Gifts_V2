@@ -40,6 +40,7 @@
 | 19 | `employee_id` | `text` | sim |  |  |  |
 | 20 | `contract_type` | `text` | sim | `'clt'::text` |  |  |
 | 21 | `last_access_at` | `timestamp with time zone` | sim |  |  |  |
+| 22 | `tour_completed` | `timestamp with time zone` | sim |  |  | Quando o usuario concluiu (ou pulou) o tour de onboarding. NULL = ainda nao viu. |
 
 
 ## Constraints
@@ -141,5 +142,6 @@ Grants por coluna:
 | quests_completed | authenticated | SELECT |
 | status | authenticated | SELECT |
 | streak | authenticated | SELECT |
+| tour_completed | authenticated | SELECT, UPDATE |
 | updated_at | authenticated | SELECT |
 | xp | authenticated | SELECT |

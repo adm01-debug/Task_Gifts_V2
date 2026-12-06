@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 33,
+ "total": 34,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -59,6 +59,17 @@
     "lint:copy"
    ],
    "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-font-scale.mjs",
+   "descricao": "* Piso de fonte (etapa 109 do PLANO-200-ETAPAS).",
+   "linhas": 53,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
    "orfao": false
   },
   {

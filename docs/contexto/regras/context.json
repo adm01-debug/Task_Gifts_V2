@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2ec4bc0145d7e1500d57a0c99717deb2d4aa553f",
+  "sha": "b22325f417f78fb2b8ded38ea0839aca3fac4463",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-06 16:37 UTC",
-  "files_total": 1934,
-  "code_files": 1815,
-  "code_lines": 315598
+  "generated_at": "2026-12-06 16:39 UTC",
+  "files_total": 1940,
+  "code_files": 1821,
+  "code_lines": 316153
  },
  "version": "1.3.2",
- "facts_hash": "cf37eec77f2f3a68",
+ "facts_hash": "1efba8de0ac249fe",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,10 +203,10 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 741,
-   ".ts": 697,
-   ".sql": 341,
-   ".mjs": 27,
+   ".tsx": 742,
+   ".ts": 700,
+   ".sql": 342,
+   ".mjs": 28,
    ".py": 5,
    ".js": 3,
    ".cjs": 1
@@ -454,6 +454,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20251220144518_06856092-4043-44fe-8da4-8f9501335d42.sql"
+     },
+     {
+      "name": "tour_completed",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261232080000_tour_concluido_no_perfil.sql"
      },
      {
       "name": "contract_type",
@@ -37438,6 +37445,7 @@
    "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql",
    "supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql",
    "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql",
+   "supabase/migrations/20261232080000_tour_concluido_no_perfil.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
    "src/integrations/supabase/types.ts"
@@ -48663,7 +48671,8 @@
    "column:push_outbox.deferred_until": "Fim da janela de silencio do usuario (notification_preferences.do_not_disturb_*). Preenchido apenas com status = deferred; claim_push_outbox devolve a linha para pending quando vence.",
    "table:cron_job_watch_baseline": "Primeira vez que o vigia dos jobs viu cada job. Job sem linha aqui nunca foi observado, entao nao e' tratado como parado.",
    "table:shop_purchases": "Compras da loja. Só a função purchase_shop_reward (SECURITY DEFINER) escreve; o cliente não insere/edita/apaga.",
-   "column:shop_purchases.request_id": "Chave de idempotencia enviada por purchase_shop_reward: repetir a mesma chave devolve a compra original em vez de cobrar de novo."
+   "column:shop_purchases.request_id": "Chave de idempotencia enviada por purchase_shop_reward: repetir a mesma chave devolve a compra original em vez de cobrar de novo.",
+   "column:profiles.tour_completed": "Quando o usuario concluiu (ou pulou) o tour de onboarding. NULL = ainda nao viu."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -49764,7 +49773,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 247
+    "deps_count": 248
    },
    {
     "path": "",
@@ -51764,6 +51773,13 @@
    },
    {
     "path": "*",
+    "component": "",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/tourOnboarding177.test.tsx"
+   },
+   {
+    "path": "*",
     "component": "PageShell",
     "guard": "",
     "roles": [],
@@ -51785,8 +51801,8 @@
    },
    {
     "path": "/",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
@@ -51911,11 +51927,9 @@
    },
    {
     "path": "/admin",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
@@ -51927,128 +51941,100 @@
    },
    {
     "path": "/admin/api-keys",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/admin/atributos-demograficos",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "manager"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/admin/burn-rate",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/admin/error-budget",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/admin/executive-report",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/admin/incident-metrics",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/admin/permissions",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/admin/postmortems",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/admin/reliability",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/admin/runbook/:type",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/admin/security-digests",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/admin/security-runbook",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/admin/telemetria",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/admin/webhooks",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
@@ -52060,29 +52046,23 @@
    },
    {
     "path": "/admin/webhooks/:id",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/admin/webhooks/executive",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/admin/webhooks/new",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
@@ -52101,24 +52081,22 @@
    },
    {
     "path": "/album",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/analytics",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/announcements",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
@@ -52131,11 +52109,9 @@
    },
    {
     "path": "/audit",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
@@ -52189,17 +52165,15 @@
    },
    {
     "path": "/bi",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "manager"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/bingo",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
@@ -52212,8 +52186,8 @@
    },
    {
     "path": "/campanhas",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
@@ -52226,39 +52200,37 @@
    },
    {
     "path": "/campanhas/:id",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/campanhas/:id/ranking-equipes",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/campanhas/equipes",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/campanhas/historico",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/checkins",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "manager"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
@@ -52270,31 +52242,29 @@
    },
    {
     "path": "/chefao",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/clima",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/clima/admin",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "manager"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/conquistas",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
@@ -52335,54 +52305,50 @@
    },
    {
     "path": "/duelos",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/engajamento",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/engajamento/diagnostico",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "manager"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/engajamento/nr1",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "manager"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/engajamento/opinioes",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/estatisticas",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/eventos/:eventId",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
@@ -52395,11 +52361,9 @@
    },
    {
     "path": "/executivo",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
@@ -52418,15 +52382,15 @@
    },
    {
     "path": "/feed",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/feedback",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
@@ -52446,8 +52410,8 @@
    },
    {
     "path": "/goals",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
@@ -52467,8 +52431,8 @@
    },
    {
     "path": "/guerra-departamentos",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
@@ -52488,8 +52452,8 @@
    },
    {
     "path": "/leagues",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
@@ -52502,18 +52466,16 @@
    },
    {
     "path": "/leilao",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/leilao/admin",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
@@ -52525,8 +52487,8 @@
    },
    {
     "path": "/loja",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
@@ -52567,20 +52529,16 @@
    },
    {
     "path": "/loja/admin",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/manager",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "manager"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
@@ -52592,31 +52550,29 @@
    },
    {
     "path": "/memoria",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/memoria/admin",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/mentoria",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/notificacoes",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
@@ -52664,63 +52620,57 @@
    },
    {
     "path": "/pdi",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/pergunta-do-dia",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/pergunta-do-dia/admin",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/planos-acao",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "manager"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/ponto",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/previsoes",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/previsoes/admin",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/profile",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
@@ -52733,11 +52683,9 @@
    },
    {
     "path": "/quest-builder",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "manager"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
@@ -52749,8 +52697,8 @@
    },
    {
     "path": "/quiz",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
@@ -52763,11 +52711,9 @@
    },
    {
     "path": "/quiz/admin",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "manager"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
@@ -52779,25 +52725,23 @@
    },
    {
     "path": "/raspadinha",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/relampago",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/reports",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "manager"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
@@ -52823,27 +52767,23 @@
    },
    {
     "path": "/roleta",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/roleta/admin",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/security",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
@@ -52855,54 +52795,50 @@
    },
    {
     "path": "/sequencia",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/sequencia/admin",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/surveys",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/tabuleiro",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/tabuleiro/admin",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/torneios",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
    {
     "path": "/trails",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
@@ -52915,8 +52851,8 @@
    },
    {
     "path": "/trails/:id",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
+    "component": "RotaProtegida",
+    "guard": "",
     "roles": [],
     "file": "src/App.tsx"
    },
@@ -55024,6 +54960,10 @@
     "file": "src/hooks/useTheme.tsx"
    },
    {
+    "name": "useTourConcluidoNoServidor",
+    "file": "src/hooks/useTourNoServidor.ts"
+   },
+   {
     "name": "useTournaments",
     "file": "src/hooks/useTournaments.ts"
    },
@@ -55260,330 +55200,6 @@
    },
    {
     "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
     "file": "src/components/rbac/ProtectedRoute.tsx"
    },
    {
@@ -55632,7 +55248,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 634,
+   "lines": 638,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -55705,8 +55321,8 @@
   },
   {
    "module": "scripts",
-   "files": 43,
-   "lines": 17848,
+   "files": 44,
+   "lines": 17901,
    "tables": [
     "a",
     "contacts",
@@ -55799,6 +55415,7 @@
     "scripts/ci/check-botoes-icone.mjs",
     "scripts/ci/check-claude-md-integrity.mjs",
     "scripts/ci/check-copy.mjs",
+    "scripts/ci/check-font-scale.mjs",
     "scripts/ci/check-mcp-secret.mjs",
     "scripts/ci/check-mcp-secret.unit.mjs",
     "scripts/ci/check-migration-drift.unit.mjs",
@@ -55836,7 +55453,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 600,
+   "lines": 620,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -55870,7 +55487,7 @@
   {
    "module": "src/components",
    "files": 491,
-   "lines": 86432,
+   "lines": 86440,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56076,7 +55693,7 @@
   {
    "module": "src/contexts",
    "files": 6,
-   "lines": 730,
+   "lines": 815,
    "tables": [],
    "exports": [
     "AchievementNotificationContext.tsx: useAchievementNotification, AchievementNotificationProvider",
@@ -56107,8 +55724,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 141,
-   "lines": 16397,
+   "files": 142,
+   "lines": 16464,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -56652,7 +56269,7 @@
   {
    "module": "src/services",
    "files": 101,
-   "lines": 23108,
+   "lines": 23099,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -57042,8 +56659,8 @@
   },
   {
    "module": "src/test",
-   "files": 332,
-   "lines": 40667,
+   "files": 335,
+   "lines": 40966,
    "tables": [
     "kudos",
     "profiles"
@@ -57433,8 +57050,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 329,
-   "lines": 44138,
+   "files": 330,
+   "lines": 44166,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -58746,6 +58363,7 @@
    "profiles": {
     "select": [
      "src/hooks/usePDIAlerts.ts",
+     "src/hooks/useTourNoServidor.ts",
      "src/hooks/useUserRank.ts",
      "src/hooks/useWeeklyChallenge.ts",
      "src/pages/Profile.tsx",
@@ -58780,6 +58398,7 @@
      "supabase/functions/trail-recommendations/index.ts"
     ],
     "update": [
+     "src/hooks/useTourNoServidor.ts",
      "src/pages/Profile.tsx",
      "src/services/celebrationsService.ts",
      "src/services/profilesService.ts"
@@ -60212,6 +59831,7 @@
     "quests_completed",
     "status",
     "streak",
+    "tour_completed",
     "updated_at",
     "xp"
    ],
@@ -60705,7 +60325,8 @@
     "scripts/db-audit/check-migration-drift.mjs"
    ],
    "MODE": [
-    "src/main.tsx"
+    "src/main.tsx",
+    "src/test/sentryRelease191.test.ts"
    ],
    "NODE_ENV": [
     "scripts/ai-context/cenarios.mjs",
@@ -60926,6 +60547,9 @@
     "src/test/rls.test.ts",
     "src/test/rpcAccess.test.ts",
     "src/test/setup.ts"
+   ],
+   "VITE_VERCEL_ENV": [
+    "src/main.tsx"
    ],
    "WEBAUTHN_ALLOWED_ORIGINS": [
     "supabase/functions/passkey-auth/index.ts"
@@ -66643,6 +66267,10 @@
    }
   ],
   "comments": [
+   {
+    "file": "src/App.tsx",
+    "text": "key do pathname no RotasBase, por isso o PageTransition não pode ter key própria."
+   },
    {
     "file": "src/main.tsx",
     "text": "- Em dev/preview: sem replays de sessão contínua (apenas em erro), traces amostrados."
@@ -79235,6 +78863,21 @@
     "value": "\"18rem\""
    },
    {
+    "file": "src/contexts/OnboardingTourContext.tsx",
+    "name": "CHAVE_USUARIO_ANONIMO",
+    "value": "\"anonimo\""
+   },
+   {
+    "file": "src/contexts/OnboardingTourContext.tsx",
+    "name": "ATRASO_DO_AUTO_START_MS",
+    "value": "800"
+   },
+   {
+    "file": "src/contexts/OnboardingTourContext.tsx",
+    "name": "DIAS_DE_ADIAMENTO",
+    "value": "7"
+   },
+   {
     "file": "src/hooks/use-mobile.tsx",
     "name": "MOBILE_BREAKPOINT",
     "value": "768"
@@ -88569,6 +88212,10 @@
     "line": "return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));"
    },
    {
+    "file": "src/contexts/OnboardingTourContext.tsx",
+    "line": "const ate = Date.now() + DIAS_DE_ADIAMENTO * 24 * 60 * 60 * 1000;"
+   },
+   {
     "file": "src/hooks/useAdminAlerts.ts",
     "line": "refetchInterval: 10 * 60 * 1000, // Refetch every 10 minutes"
    },
@@ -97609,6 +97256,18 @@
     "name": "nada é escrito em storage (o segredo morre com a aba)"
    },
    {
+    "file": "src/test/pisoFonteLegivel.test.ts",
+    "name": "piso de fonte de 12px (etapa 109)"
+   },
+   {
+    "file": "src/test/pisoFonteLegivel.test.ts",
+    "name": "nenhum arquivo usa text-[Npx] abaixo de 12px"
+   },
+   {
+    "file": "src/test/pisoFonteLegivel.test.ts",
+    "name": "escala tipográfica é em rem e cresce com a fonte maior"
+   },
+   {
     "file": "src/test/playerResume.simulation.test.ts",
     "name": "retomada do player — simulação"
    },
@@ -99221,6 +98880,26 @@
     "name": "etapa 186: inicializa o tracing pelo react-router, sem a integracao generica"
    },
    {
+    "file": "src/test/sentryRelease191.test.ts",
+    "name": "sem DSN o Sentry nem inicializa"
+   },
+   {
+    "file": "src/test/sentryRelease191.test.ts",
+    "name": "release vem de VITE_APP_VERSION"
+   },
+   {
+    "file": "src/test/sentryRelease191.test.ts",
+    "name": "preview do Vercel nao cai no environment de producao nem herda a amostragem"
+   },
+   {
+    "file": "src/test/sentryRelease191.test.ts",
+    "name": "producao do Vercel mantem environment e amostragem baixa"
+   },
+   {
+    "file": "src/test/sentryRelease191.test.ts",
+    "name": "fora do Vercel o environment volta a ser o MODE"
+   },
+   {
     "file": "src/test/sentryTokenReset.test.ts",
     "name": "urlSemSegredo"
    },
@@ -100299,6 +99978,38 @@
    {
     "file": "src/test/toastNotificacaoComAcao170.test.tsx",
     "name": "nao mostra aviso com a aba oculta (o contador continua)"
+   },
+   {
+    "file": "src/test/tourOnboarding177.test.tsx",
+    "name": "tour de onboarding (etapa 177)"
+   },
+   {
+    "file": "src/test/tourOnboarding177.test.tsx",
+    "name": "começa só depois do atraso e quando o perfil não diz concluído"
+   },
+   {
+    "file": "src/test/tourOnboarding177.test.tsx",
+    "name": "não inicia se o perfil já tem o tour concluído (outro aparelho)"
+   },
+   {
+    "file": "src/test/tourOnboarding177.test.tsx",
+    "name": "não inicia quando a chegada veio de push/deep link"
+   },
+   {
+    "file": "src/test/tourOnboarding177.test.tsx",
+    "name": "não inicia em /auth"
+   },
+   {
+    "file": "src/test/tourOnboarding177.test.tsx",
+    "name": "não inicia com dialog aberto na tela"
+   },
+   {
+    "file": "src/test/tourOnboarding177.test.tsx",
+    "name": "Agora não adia por 7 dias e não marca como concluído no servidor"
+   },
+   {
+    "file": "src/test/tourOnboarding177.test.tsx",
+    "name": "a conclusão local fica por usuário no localStorage"
    },
    {
     "file": "src/test/tourSpotlightAcessivel.test.tsx",
@@ -132285,330 +131996,6 @@
    },
    {
     "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
     "file": "src/components/rbac/ProtectedRoute.tsx"
    },
    {
@@ -132654,665 +132041,11 @@
   ],
   "protected_routes": [
    {
-    "path": "/",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/admin",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/admin/api-keys",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/admin/atributos-demograficos",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "manager"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/admin/burn-rate",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/admin/error-budget",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/admin/executive-report",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/admin/incident-metrics",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/admin/permissions",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/admin/postmortems",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/admin/reliability",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/admin/runbook/:type",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/admin/security-digests",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/admin/security-runbook",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/admin/telemetria",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/admin/webhooks",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/admin/webhooks/:id",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/admin/webhooks/executive",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/admin/webhooks/new",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/album",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/analytics",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/announcements",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
     "path": "/app",
     "component": "Shell",
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "scripts/ai-context/gerar.unit.mjs"
-   },
-   {
-    "path": "/audit",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/bi",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "manager"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/bingo",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/campanhas",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/campanhas/:id",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/campanhas/:id/ranking-equipes",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/campanhas/equipes",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/campanhas/historico",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/checkins",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "manager"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/chefao",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/clima",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/clima/admin",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "manager"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/conquistas",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/duelos",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/engajamento",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/engajamento/diagnostico",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "manager"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/engajamento/nr1",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "manager"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/engajamento/opinioes",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/estatisticas",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/eventos/:eventId",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/executivo",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/feed",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/feedback",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/goals",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/guerra-departamentos",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/leagues",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/leilao",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/leilao/admin",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/loja",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/loja/admin",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/manager",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "manager"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/memoria",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/memoria/admin",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/mentoria",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/notificacoes",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/pdi",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/pergunta-do-dia",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/pergunta-do-dia/admin",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/planos-acao",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "manager"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/ponto",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/previsoes",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/previsoes/admin",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/profile",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/quest-builder",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "manager"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/quiz",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/quiz/admin",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "manager"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/raspadinha",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/relampago",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/reports",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "manager"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/roleta",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/roleta/admin",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/security",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/sequencia",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/sequencia/admin",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/surveys",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/tabuleiro",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/tabuleiro/admin",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "admin"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/torneios",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/trails",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/trails/:id",
-    "component": "PageTransition",
-    "guard": "ProtectedRoute",
-    "roles": [],
-    "file": "src/App.tsx"
    }
   ],
   "middleware_matchers": [],
@@ -135185,7 +133918,7 @@
   },
   "tailwind.config.ts": {
    "path": "tailwind.config.ts",
-   "lines": 270
+   "lines": 274
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
@@ -135811,6 +134544,17 @@
      "body": "ehImperativo(t) && /set(?:Error|Errors)/.test(ctx);"
     }
    ]
+  },
+  "scripts/ci/check-font-scale.mjs": {
+   "path": "scripts/ci/check-font-scale.mjs",
+   "lines": 53,
+   "params": [
+    {
+     "name": "PISO_PX",
+     "value": "12"
+    }
+   ],
+   "doc": "!/usr/bin/env node"
   },
   "scripts/ci/check-mcp-secret.mjs": {
    "path": "scripts/ci/check-mcp-secret.mjs",
@@ -136502,15 +135246,15 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 437,
+   "lines": 449,
    "exports": [
     "default App"
    ],
    "routes": [
     {
      "path": "/",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
@@ -136545,394 +135289,350 @@
     },
     {
      "path": "/security",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/profile",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/manager",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "manager"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/quest-builder",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "manager"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/reports",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "manager"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/audit",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/analytics",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/trails",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/trails/:id",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/ponto",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/executivo",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/feed",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/conquistas",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/notificacoes",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/estatisticas",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/loja",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/eventos/:eventId",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/duelos",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/roleta",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/roleta/admin",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/leilao",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/leilao/admin",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/previsoes",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/previsoes/admin",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/raspadinha",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/album",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/relampago",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/bingo",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/memoria",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/sequencia",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/tabuleiro",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/pergunta-do-dia",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/sequencia/admin",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/memoria/admin",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/tabuleiro/admin",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/pergunta-do-dia/admin",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/torneios",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/guerra-departamentos",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/chefao",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/quiz",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/quiz/admin",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "manager"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/admin",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/bi",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "manager"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/goals",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/engajamento",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/engajamento/diagnostico",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "manager"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/engajamento/opinioes",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/planos-acao",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "manager"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/engajamento/nr1",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "manager"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/checkins",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "manager"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/pdi",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/leagues",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/mentoria",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/surveys",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/clima",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/clima/admin",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "manager"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/feedback",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/announcements",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
@@ -136943,176 +135643,140 @@
     },
     {
      "path": "/admin/permissions",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/admin/api-keys",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/admin/telemetria",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/admin/webhooks",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/admin/webhooks/executive",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/admin/security-runbook",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/admin/security-digests",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/admin/reliability",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/admin/error-budget",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/admin/burn-rate",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/admin/runbook/:type",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/admin/incident-metrics",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/admin/postmortems",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/admin/atributos-demograficos",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "manager"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/admin/executive-report",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/admin/webhooks/new",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/admin/webhooks/:id",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/loja/admin",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "admin"
-     ]
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
     },
     {
      "path": "/campanhas",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/campanhas/historico",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/campanhas/equipes",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/campanhas/:id",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
      "path": "/campanhas/:id/ranking-equipes",
-     "component": "PageTransition",
-     "guard": "ProtectedRoute",
+     "component": "RotaProtegida",
+     "guard": "",
      "roles": []
     },
     {
@@ -137129,97 +135793,20 @@
     }
    ],
    "guards": [
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
-    "ProtectedRoute",
     "ProtectedRoute"
+   ],
+   "rule_comments": [
+    "key do pathname no RotasBase, por isso o PageTransition não pode ter key própria."
    ]
   },
   "src/main.tsx": {
    "path": "src/main.tsx",
-   "lines": 158,
+   "lines": 166,
    "env": [
     "MODE",
     "VITE_APP_VERSION",
-    "VITE_SENTRY_DSN"
+    "VITE_SENTRY_DSN",
+    "VITE_VERCEL_ENV"
    ],
    "params": [
     {
@@ -142747,7 +141334,7 @@
   },
   "src/components/onboarding/TourSpotlight.tsx": {
    "path": "src/components/onboarding/TourSpotlight.tsx",
-   "lines": 347,
+   "lines": 355,
    "exports": [
     "const TourSpotlight"
    ],
@@ -145583,7 +144170,7 @@
   },
   "src/contexts/GamificationContext.tsx": {
    "path": "src/contexts/GamificationContext.tsx",
-   "lines": 140,
+   "lines": 128,
    "exports": [
     "function useGamification",
     "function useGamificationSafe",
@@ -145632,7 +144219,7 @@
   },
   "src/contexts/OnboardingTourContext.tsx": {
    "path": "src/contexts/OnboardingTourContext.tsx",
-   "lines": 214,
+   "lines": 311,
    "exports": [
     "interface TourStep",
     "interface Tour",
@@ -145643,9 +144230,26 @@
    "errors": [
     "useOnboardingTour must be used within OnboardingTourProvider"
    ],
+   "params": [
+    {
+     "name": "CHAVE_USUARIO_ANONIMO",
+     "value": "\"anonimo\""
+    },
+    {
+     "name": "ATRASO_DO_AUTO_START_MS",
+     "value": "800"
+    },
+    {
+     "name": "DIAS_DE_ADIAMENTO",
+     "value": "7"
+    }
+   ],
    "hooks": [
     "useOnboardingTour",
     "useTour"
+   ],
+   "temporal": [
+    "const ate = Date.now() + DIAS_DE_ADIAMENTO * 24 * 60 * 60 * 1000;"
    ]
   },
   "src/contexts/SoundSettingsContext.tsx": {
@@ -148720,6 +147324,33 @@
    ],
    "hooks": [
     "useTheme"
+   ]
+  },
+  "src/hooks/useTourNoServidor.ts": {
+   "path": "src/hooks/useTourNoServidor.ts",
+   "lines": 67,
+   "exports": [
+    "interface TourNoPerfil",
+    "function useTourConcluidoNoServidor"
+   ],
+   "tables": [
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "profiles": [
+     "id",
+     "tour_completed"
+    ]
+   },
+   "hooks": [
+    "useTourConcluidoNoServidor"
    ]
   },
   "src/hooks/useTournaments.ts": {
@@ -164858,7 +163489,7 @@
   },
   "src/services/behavioralBadges/index.ts": {
    "path": "src/services/behavioralBadges/index.ts",
-   "lines": 206,
+   "lines": 197,
    "tables": [
     {
      "table": "kudos",
@@ -169495,6 +168126,19 @@
     "nada é escrito em storage (o segredo morre com a aba)"
    ]
   },
+  "src/test/pisoFonteLegivel.test.ts": {
+   "path": "src/test/pisoFonteLegivel.test.ts",
+   "lines": 40,
+   "is_test": true,
+   "rule_comments": [
+    "o menor token para 12px e regredir para 0,6875rem contrariaria a regra"
+   ],
+   "tests": [
+    "piso de fonte de 12px (etapa 109)",
+    "nenhum arquivo usa text-[Npx] abaixo de 12px",
+    "escala tipográfica é em rem e cresce com a fonte maior"
+   ]
+  },
   "src/test/playerResume.simulation.test.ts": {
    "path": "src/test/playerResume.simulation.test.ts",
    "lines": 146,
@@ -170546,6 +169190,27 @@
     "etapa 186: inicializa o tracing pelo react-router, sem a integracao generica"
    ]
   },
+  "src/test/sentryRelease191.test.ts": {
+   "path": "src/test/sentryRelease191.test.ts",
+   "lines": 73,
+   "is_test": true,
+   "env": [
+    "MODE"
+   ],
+   "params": [
+    {
+     "name": "DSN",
+     "value": "\"https://public@example.test/1\""
+    }
+   ],
+   "tests": [
+    "sem DSN o Sentry nem inicializa",
+    "release vem de VITE_APP_VERSION",
+    "preview do Vercel nao cai no environment de producao nem herda a amostragem",
+    "producao do Vercel mantem environment e amostragem baixa",
+    "fora do Vercel o environment volta a ser o MODE"
+   ]
+  },
   "src/test/sentryTokenReset.test.ts": {
    "path": "src/test/sentryTokenReset.test.ts",
    "lines": 147,
@@ -171102,6 +169767,29 @@
     "mostra acao ",
     "5 kudos em menos de 10s geram um aviso agregado",
     "nao mostra aviso com a aba oculta (o contador continua)"
+   ]
+  },
+  "src/test/tourOnboarding177.test.tsx": {
+   "path": "src/test/tourOnboarding177.test.tsx",
+   "lines": 186,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "*",
+     "component": "",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "tour de onboarding (etapa 177)",
+    "começa só depois do atraso e quando o perfil não diz concluído",
+    "não inicia se o perfil já tem o tour concluído (outro aparelho)",
+    "não inicia quando a chegada veio de push/deep link",
+    "não inicia em /auth",
+    "não inicia com dialog aberto na tela",
+    "Agora não adia por 7 dias e não marca como concluído no servidor",
+    "a conclusão local fica por usuário no localStorage"
    ]
   },
   "src/test/tourSpotlightAcessivel.test.tsx": {
@@ -177399,6 +176087,10 @@
    "path": "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql",
    "lines": 167
   },
+  "supabase/migrations/20261232080000_tour_concluido_no_perfil.sql": {
+   "path": "supabase/migrations/20261232080000_tour_concluido_no_perfil.sql",
+   "lines": 28
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -177494,10 +176186,94 @@
   }
  },
  "git": {
-  "sha": "2ec4bc0145d7e1500d57a0c99717deb2d4aa553f",
+  "sha": "b22325f417f78fb2b8ded38ea0839aca3fac4463",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "b22325f",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(observabilidade): release e environment corretos no Sentry (etapa 191) (#482)",
+    "files": [
+     ".env.example",
+     "src/main.tsx",
+     "src/test/sentryRelease191.test.ts"
+    ]
+   },
+   {
+    "sha": "60baa1b",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat: tour por usuario, adiar e conclusao no perfil (etapa 177) (#472)",
+    "files": [
+     "src/components/onboarding/TourSpotlight.tsx",
+     "src/contexts/OnboardingTourContext.tsx",
+     "src/hooks/useTourNoServidor.ts",
+     "src/test/tourOnboarding177.test.tsx",
+     "supabase/migrations/20261232080000_tour_concluido_no_perfil.sql"
+    ]
+   },
+   {
+    "sha": "375c630",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "Piso de fonte de 12px com check de CI (etapa 109) (#415)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "scripts/automation.config.json",
+     "scripts/ci/check-font-scale.mjs",
+     "src/components/sidebar/SidebarUserStats.tsx",
+     "src/test/pisoFonteLegivel.test.ts",
+     "tailwind.config.ts"
+    ]
+   },
+   {
+    "sha": "b03cce9",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(conquistas): aviso unico de badge, sem toast duplicado (anexo A10) (#501)",
+    "files": [
+     "src/contexts/GamificationContext.tsx",
+     "src/services/behavioralBadges/index.ts"
+    ]
+   },
+   {
+    "sha": "2d6e809",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "refactor(rotas): extrair RotaProtegida e eliminar boilerplate repetido (anexo A72) (#498)",
+    "files": [
+     "src/App.tsx"
+    ]
+   },
+   {
+    "sha": "df54bdf",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): subir piso de fonte dos graficos para 12px (anexo A69) (#497)",
+    "files": [
+     "src/components/AnalyticsWidget.tsx",
+     "src/components/CompetencyRadar.tsx",
+     "src/components/WeeklyPerformanceComparison.tsx",
+     "src/components/admin/ENPSTrendChart.tsx",
+     "src/components/admin/telemetry/TelemetryCharts.tsx",
+     "src/components/analytics/AnalyticsChartTabs.tsx",
+     "src/components/boss/BossTrendChart.tsx",
+     "src/components/campaigns/CampaignProgressChart.tsx",
+     "src/components/engagement/diagnostics/NpsHistoryChart.tsx",
+     "src/components/luckywheel/LuckyWheelPayoutTrend.tsx",
+     "src/components/manager/TeamCompetencyDashboard.tsx",
+     "src/components/prediction/OddsHistoryChart.tsx",
+     "src/components/security/PushOutboxHealthTrend.tsx",
+     "src/pages/ErrorBudget.tsx",
+     "src/pages/ExecutiveMonthlyReport.tsx",
+     "src/pages/PersonalStats.tsx",
+     "src/pages/ReliabilitySLO.tsx",
+     "src/pages/SecurityDigests.tsx",
+     "src/pages/WebhooksAdmin.tsx"
+    ]
+   },
    {
     "sha": "2ec4bc0",
     "date": "2026-12-06",
@@ -177793,109 +176569,28 @@
      "src/test/buscaPorPapel179.test.tsx",
      "src/test/buscaTelasAcoes173.test.tsx"
     ]
-   },
-   {
-    "sha": "ee8cd4c",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat: notificação leva de volta ao item que a motivou (etapa 174) (#468)",
-    "files": []
-   },
-   {
-    "sha": "a234138",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat: busca por telas, acoes e recompensas com prefixos e filtro por papel (etapa 173) (#467)",
-    "files": [
-     "src/components/GlobalSearch.tsx",
-     "src/components/achievements/AchievementGrid.tsx",
-     "src/components/duels/DuelCard.tsx",
-     "src/components/search/SearchResultsList.tsx",
-     "src/components/search/destinosDaBusca.ts",
-     "src/hooks/useDestaqueDeNotificacao.ts",
-     "src/lib/notificationUrl.ts",
-     "src/pages/SocialFeed.tsx",
-     "src/services/kudosService.ts",
-     "src/test/buscaTelasAcoes173.test.tsx",
-     "src/test/destaqueNotificacao174.test.tsx"
-    ]
-   },
-   {
-    "sha": "b525ba3",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat: busca no mobile com alvo de 44px e estados de carregamento, erro e vazio (#466)",
-    "files": [
-     "src/components/GlobalSearch.tsx",
-     "src/components/search/SearchResultsList.tsx",
-     "src/hooks/useProfiles.ts",
-     "src/hooks/useQuests.ts",
-     "src/hooks/useTrails.ts",
-     "src/test/buscaMobileEstados172.test.tsx"
-    ]
-   },
-   {
-    "sha": "1aee289",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat: aviso de notificacao com acao Ver, agrupado e sem ruido (etapa 170) (#464)",
-    "files": [
-     "src/hooks/useNotifications.ts",
-     "src/test/toastNotificacaoComAcao170.test.tsx"
-    ]
-   },
-   {
-    "sha": "e82b53e",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix: historico de busca por usuario, com termos e limpeza no logout (etapa 168) (#463)",
-    "files": [
-     "src/components/GlobalSearch.tsx",
-     "src/components/search/searchUtils.ts",
-     "src/hooks/useAuth.tsx",
-     "src/test/atalhoCtrlKUnico.test.tsx",
-     "src/test/buscaGlobalDestino.test.tsx",
-     "src/test/historicoBuscaPorUsuario168.test.ts"
-    ]
-   },
-   {
-    "sha": "de77e2e",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat: sincronizar saldo e estoque entre abas (etapa 167) (#462)",
-    "files": [
-     "src/components/Providers.tsx",
-     "src/hooks/useProfiles.ts",
-     "src/hooks/useShop.ts",
-     "src/lib/syncEntreAbas.ts",
-     "src/test/syncEntreAbas167.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/components/GlobalSearch.tsx",
+    "src/App.tsx",
     6
    ],
    [
-    "src/App.tsx",
-    5
+    "src/main.tsx",
+    4
    ],
    [
     "src/lib/trackEventos.ts",
     4
    ],
    [
+    "src/components/GlobalSearch.tsx",
+    3
+   ],
+   [
     "src/lib/destinoSentryDeEventos.ts",
     3
-   ],
-   [
-    "src/main.tsx",
-    3
-   ],
-   [
-    "src/lib/notificationUrl.ts",
-    2
    ],
    [
     "src/lib/routes.ts",
@@ -177910,47 +176605,51 @@
     2
    ],
    [
-    "src/components/Providers.tsx",
-    2
-   ],
-   [
     "src/pages/Shop.tsx",
     2
    ],
    [
-    "src/test/buscaGlobalDestino.test.tsx",
-    2
-   ],
-   [
-    "src/test/buscaTelasAcoes173.test.tsx",
-    2
-   ],
-   [
-    "src/components/search/SearchResultsList.tsx",
-    2
-   ],
-   [
-    "src/hooks/useProfiles.ts",
-    2
-   ],
-   [
-    "src/components/ui/skeleton.tsx",
+    ".env.example",
     1
    ],
    [
-    "src/components/ui/skeletons/catalogo.tsx",
+    "src/test/sentryRelease191.test.ts",
     1
    ],
    [
-    "src/components/ui/skeletons/gamificacao.tsx",
+    "src/components/onboarding/TourSpotlight.tsx",
     1
    ],
    [
-    "src/components/admin/PositionsManager.tsx",
+    "src/contexts/OnboardingTourContext.tsx",
     1
    ],
    [
-    "index.html",
+    "src/hooks/useTourNoServidor.ts",
+    1
+   ],
+   [
+    "src/test/tourOnboarding177.test.tsx",
+    1
+   ],
+   [
+    "supabase/migrations/20261232080000_tour_concluido_no_perfil.sql",
+    1
+   ],
+   [
+    ".github/workflows/ci.yml",
+    1
+   ],
+   [
+    "scripts/automation.config.json",
+    1
+   ],
+   [
+    "scripts/ci/check-font-scale.mjs",
+    1
+   ],
+   [
+    "src/components/sidebar/SidebarUserStats.tsx",
     1
    ]
   ]
