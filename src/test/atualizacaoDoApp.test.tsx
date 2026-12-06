@@ -89,4 +89,56 @@ describe("aviso de atualizacao do PWA (etapa 61)", () => {
     });
     expect(mocks.atualizar).toHaveBeenCalledWith(true);
   });
+
+  // Etapa 178: PWA instalado + aba aberta. Quem ve a versao nova avisa a outra
+  // janela, senao ela segue em chunks antigos e quebra na proxima navegacao.
+  it("avisa as outras janelas quando encontra versao nova", () => {
+    const enviados: unknown[] = [];
+    const Original = globalThis.BroadcastChannel;
+    class CanalFalso {
+      onmessage: ((e: MessageEvent) => void) | null = null;
+      postMessage(dado: unknown) { enviados.push(dado); }
+      close() {}
+    }
+    (globalThis as unknown as { BroadcastChannel: unknown }).BroadcastChannel = CanalFalso;
+    try {
+      precisaAtualizar = true;
+      render(<AtualizacaoDoApp />);
+      expect(enviados).toContain("versao-nova");
+    } finally {
+      (globalThis as unknown as { BroadcastChannel: unknown }).BroadcastChannel = Original;
+    }
+  });
+
+  it("janela antiga (aba) recebe o aviso de quem ja viu a versao nova", async () => {
+    // O mock guarda um estado so; a janela "remetente" e' a que ja ve a versao.
+    precisaAtualizar = true;
+    const canais: Array<{ onmessage: ((e: MessageEvent) => void) | null; close: () => void }> = [];
+    const Original = globalThis.BroadcastChannel;
+    class CanalFalso {
+      onmessage: ((e: MessageEvent) => void) | null = null;
+      constructor() { canais.push(this as unknown as (typeof canais)[number]); }
+      postMessage() {}
+      close() {}
+    }
+    (globalThis as unknown as { BroadcastChannel: unknown }).BroadcastChannel = CanalFalso;
+    try {
+      render(<AtualizacaoDoApp />);
+      const escuta = canais.find((c) => typeof c.onmessage === "function");
+      expect(escuta).toBeTruthy();
+
+      await act(async () => {
+        escuta!.onmessage?.({ data: "versao-nova" } as MessageEvent);
+      });
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(3100);
+      });
+      expect(screen.getByText("Nova versão pronta")).toBeInTheDocument();
+      // O aviso nunca recarrega sozinho.
+      expect(mocks.atualizar).not.toHaveBeenCalled();
+    } finally {
+      (globalThis as unknown as { BroadcastChannel: unknown }).BroadcastChannel = Original;
+      precisaAtualizar = false;
+    }
+  });
 });
