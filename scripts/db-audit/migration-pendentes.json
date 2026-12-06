@@ -4,6 +4,7 @@
   "_formato": "chave = schema.tabela (minusculo, como no catalogo); valor = motivo legivel + referencia da branch/PR",
   "tabelas": {
     "public.ux_events": "Etapa 193 (PLANO-200-ETAPAS-UX-NAVEGACAO.md): telemetria de navegacao. Migration 20261232070000_ux_events_navegacao.sql na PR #485, aguardando autorizacao do dono (regra 8).",
-    "public.ux_feedback": "Etapa 196 (PLANO-200-ETAPAS-UX-NAVEGACAO.md): micro-feedback 'Esta tela ajudou?'. Migration 20261233070000_ux_feedback_tela.sql aguardando autorizacao do dono (regra 8)."
+    "public.ux_feedback": "Etapa 196 (PLANO-200-ETAPAS-UX-NAVEGACAO.md): micro-feedback 'Esta tela ajudou?'. Migration 20261233070000_ux_feedback_tela.sql aguardando autorizacao do dono (regra 8).",
+    "public.ux_flow_events": "Etapa 199 (PLANO-200-ETAPAS-UX-NAVEGACAO.md): funil de fluxos. Migration 20261235070000_ux_flow_events.sql aguardando autorizacao do dono (regra 8)."
   }
 }

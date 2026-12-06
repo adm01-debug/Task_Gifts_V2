@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { createMemoryRouter, RouterProvider, Outlet, Link, useLocation } from "react-router-dom";
+import { createMemoryRouter, RouterProvider, Outlet, useLocation } from "react-router-dom";
 import { useNavigationGuard } from "@/hooks/useNavigationGuard";
 
 /**
@@ -38,11 +38,7 @@ function montar(sujo: boolean) {
     ],
     { initialEntries: ["/"] },
   );
-  render(
-    <RouterProvider router={router}>
-      <Link to="/outra">ir para outra</Link>
-    </RouterProvider>,
-  );
+  render(<RouterProvider router={router} />);
   return router;
 }
 
