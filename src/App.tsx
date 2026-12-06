@@ -23,7 +23,7 @@ import { lazyWithRetry, monitorarPreloadQuebrado } from "@/lib/lazyWithRetry";
 import { prefetchEmOciosidade } from "@/lib/routeChunks";
 
 import { Shield } from "lucide-react";
-import { useScrollRestoration } from "@/hooks/useNavigationHelpers";
+import { useScrollRestoration, useTelemetriaDeVoltarDoNavegador } from "@/hooks/useNavigationHelpers";
  import { useSwipeNavigation } from "@/hooks/useSwipeNavigation";
 import { Providers } from "@/components/Providers";
 import { ProtectedRoute } from "@/components/rbac/ProtectedRoute";
@@ -201,6 +201,8 @@ function MobileGlobalComponents() {
 function ScrollRestorationProvider({ children }: { children: React.ReactNode }) {
   useScrollRestoration();
    useSwipeNavigation();
+  // Etapa 183: Voltar do proprio navegador (popstate) tambem vira nav_back.
+  useTelemetriaDeVoltarDoNavegador();
   // Troca de rota por clique em botao (nao link) tambem anuncia e leva o foco.
   useEffect(() => {
     window.addEventListener("click", navegacaoPorClique);

@@ -15,7 +15,7 @@ import { salvarPreferenciaDeApoio } from "@/lib/gestosDoApp";
 const goBack = vi.fn();
 const navigate = vi.fn();
 vi.mock("@/hooks/useNavigationHelpers", () => ({
-  useSmartBack: () => ({ goBack, canGoBack: true }),
+  useSmartBack: () => ({ goBack, voltarPorGesto: goBack, canGoBack: true }),
 }));
 vi.mock("@/hooks/useHaptics", () => ({
   useHapticFeedback: () => ({ trigger: vi.fn() }),

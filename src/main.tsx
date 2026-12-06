@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import * as Sentry from "@sentry/react";
 import { PARAMETROS_SECRETOS, urlSemSegredo } from "@/lib/sentryPrivacidade";
+import { ligarDestinoSentry } from "@/lib/destinoSentryDeEventos";
 import App from "./App.tsx";
 import "./index.css";
 
@@ -115,6 +116,11 @@ if (SENTRY_DSN) {
     },
   });
 }
+
+// Etapa 183: os eventos de UX (nav_back) pousam no Sentry como breadcrumb e
+// mensagem. Sem DSN o SDK e no-op; o kill-switch VITE_ENABLE_ANALYTICS e o
+// Do-Not-Track sao checados dentro do track().
+ligarDestinoSentry();
 
 
 // Depois de um deploy, os chunks antigos somem do CDN e qualquer import()

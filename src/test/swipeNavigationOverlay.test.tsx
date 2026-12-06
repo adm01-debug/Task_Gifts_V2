@@ -12,7 +12,7 @@ import { useSwipeNavigation } from "@/hooks/useSwipeNavigation";
 
 const goBack = vi.fn();
 vi.mock("@/hooks/useNavigationHelpers", () => ({
-  useSmartBack: () => ({ goBack, canGoBack: true }),
+  useSmartBack: () => ({ goBack, voltarPorGesto: goBack, canGoBack: true }),
 }));
 vi.mock("@/hooks/useHaptics", () => ({
   useHapticFeedback: () => ({ trigger: vi.fn() }),

@@ -77,7 +77,7 @@ const VELOCIDADE_MINIMA = 0.08;
  * ponteiro nao e a unica via: o botao Voltar segue em todas as telas).
  */
 export function useSwipeNavigation(threshold = 80, edgeSize = 30) {
-  const { goBack, canGoBack } = useSmartBack();
+  const { voltarPorGesto, canGoBack } = useSmartBack();
   const haptic = useHapticFeedback();
   const navigate = useNavigate();
   const [ligado, setLigado] = useState(() => lerPreferenciaDeApoio("gestosDeVoltar"));
@@ -145,7 +145,7 @@ export function useSwipeNavigation(threshold = 80, edgeSize = 30) {
       if (!canGoBack) return;
 
       haptic.trigger("medium");
-      goBack();
+      voltarPorGesto();
     };
 
     window.addEventListener("touchstart", handleTouchStart, { passive: true });
@@ -157,5 +157,5 @@ export function useSwipeNavigation(threshold = 80, edgeSize = 30) {
       window.removeEventListener("touchend", handleTouchEnd);
       window.removeEventListener("touchcancel", cancelar);
     };
-  }, [navigate, threshold, edgeSize, haptic, goBack, canGoBack, ligado]);
+  }, [navigate, threshold, edgeSize, haptic, voltarPorGesto, canGoBack, ligado]);
 }
