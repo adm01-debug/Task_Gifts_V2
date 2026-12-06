@@ -118,6 +118,7 @@ const SecurityDashboard = lazyComCarregador("SecurityDashboard");
 const PermissionsAdmin = lazyComCarregador("PermissionsAdmin");
 const ApiKeysAdmin = lazyComCarregador("ApiKeysAdmin");
 const AdminTelemetria = lazyComCarregador("AdminTelemetria");
+const AdminSaudeNavegacao = lazyComCarregador("AdminSaudeNavegacao");
 const WebhooksAdmin = lazyComCarregador("WebhooksAdmin");
 const WebhookSubscriptionDetail = lazyComCarregador("WebhookSubscriptionDetail");
 const WebhookSubscriptionNew = lazyComCarregador("WebhookSubscriptionNew");
@@ -343,6 +344,7 @@ const RotasDoApp = () => {
         <Route path="/campanhas/equipes" element={<RotaProtegida><CampaignTeamsDashboard /></RotaProtegida>} />
         <Route path="/campanhas/:id" element={<RotaProtegida><SalesCampaignDetail /></RotaProtegida>} />
         <Route path="/campanhas/:id/ranking-equipes" element={<RotaProtegida><CampaignTeamRanking /></RotaProtegida>} />
+        <Route path="/admin/saude-navegacao" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><AdminSaudeNavegacao /></RotaCarregavel></PageTransition></ProtectedRoute>} />
         <Route path="*" element={<PageTransition><RotaCarregavel><NotFound /></RotaCarregavel></PageTransition>} />
     </RotasBase>
   );
