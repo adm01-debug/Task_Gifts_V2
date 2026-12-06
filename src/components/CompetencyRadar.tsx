@@ -282,7 +282,7 @@ export function CompetencyRadar({
                 <PolarRadiusAxis
                   angle={30}
                   domain={[0, 100]}
-                  tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 10 }}
+                  tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }}
                   tickCount={5}
                   axisLine={false}
                 />

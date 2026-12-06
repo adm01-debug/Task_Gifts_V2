@@ -736,7 +736,7 @@ function Kpi({ label, value, hint, tone = "neutral", delta, spark, sparkLowerIsB
               <YAxis hide domain={["auto", "auto"]} />
               <ReTooltip
                 cursor={false}
-                contentStyle={{ fontSize: 11, padding: "4px 8px", borderRadius: 6 }}
+                contentStyle={{ fontSize: 12, padding: "4px 8px", borderRadius: 6 }}
                 labelFormatter={(l) => String(l)}
                 formatter={(v) => [v, label]}
               />

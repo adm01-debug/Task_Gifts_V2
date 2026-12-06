@@ -143,9 +143,9 @@ export default function SecurityDigests() {
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={chartData}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                    <XAxis dataKey="week" tick={{ fontSize: 11 }} />
-                    <YAxis yAxisId="left" domain={[0, 100]} tick={{ fontSize: 11 }} label={{ value: "SLA %", angle: -90, position: "insideLeft", fontSize: 11 }} />
-                    <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 11 }} label={{ value: "MTTR min", angle: 90, position: "insideRight", fontSize: 11 }} />
+                    <XAxis dataKey="week" tick={{ fontSize: 12 }} />
+                    <YAxis yAxisId="left" domain={[0, 100]} tick={{ fontSize: 12 }} label={{ value: "SLA %", angle: -90, position: "insideLeft", fontSize: 12 }} />
+                    <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 12 }} label={{ value: "MTTR min", angle: 90, position: "insideRight", fontSize: 12 }} />
                     <Tooltip
                       contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }}
                     />

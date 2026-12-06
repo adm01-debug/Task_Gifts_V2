@@ -99,8 +99,8 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
           <ResponsiveContainer width="100%" height={240}>
             <AreaChart data={timeline}>
               <CartesianGrid strokeDasharray="3 3" className="opacity-30" />
-              <XAxis dataKey="time" tick={{ fontSize: 10 }} />
-              <YAxis tick={{ fontSize: 10 }} />
+              <XAxis dataKey="time" tick={{ fontSize: 12 }} />
+              <YAxis tick={{ fontSize: 12 }} />
               <Tooltip />
               <Area type="monotone" dataKey="normal" stackId="1" stroke="hsl(var(--primary))" fill="hsl(var(--primary))" fillOpacity={0.3} name="Normal" />
               <Area type="monotone" dataKey="slow" stackId="1" stroke={CHART_COLORS[6]} fill={CHART_COLORS[6]} fillOpacity={0.4} name="Lenta" />
@@ -120,8 +120,8 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
           <ResponsiveContainer width="100%" height={240}>
             <BarChart data={durationByTable} layout="vertical">
               <CartesianGrid strokeDasharray="3 3" className="opacity-30" />
-              <XAxis type="number" tick={{ fontSize: 10 }} />
-              <YAxis dataKey="name" type="category" tick={{ fontSize: 10 }} width={100} />
+              <XAxis type="number" tick={{ fontSize: 12 }} />
+              <YAxis dataKey="name" type="category" tick={{ fontSize: 12 }} width={100} />
               <Tooltip />
               <Bar dataKey="avgMs" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} name="Média (ms)" />
               <Bar dataKey="maxMs" fill="hsl(var(--destructive))" radius={[0, 4, 4, 0]} name="Máxima (ms)" fillOpacity={0.5} />

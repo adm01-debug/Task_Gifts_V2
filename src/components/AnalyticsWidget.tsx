@@ -274,7 +274,7 @@ export const AnalyticsWidget = () => {
                   dataKey="day"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                  tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
                 />
                 <YAxis hide />
                 <Tooltip content={renderCustomTooltip} />
@@ -305,7 +305,7 @@ export const AnalyticsWidget = () => {
                   dataKey="team"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                  tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
                   width={50}
                 />
                 <Tooltip content={renderCustomTooltip} />

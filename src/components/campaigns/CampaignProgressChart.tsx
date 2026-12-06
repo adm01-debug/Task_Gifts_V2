@@ -187,7 +187,7 @@ export function CampaignProgressChart({
                     value: m.label,
                     position: "right",
                     fill: "hsl(var(--muted-foreground))",
-                    fontSize: 10,
+                    fontSize: 12,
                   }}
                 />
               ))}

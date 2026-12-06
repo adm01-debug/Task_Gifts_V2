@@ -283,8 +283,8 @@ export function ENPSTrendChart() {
                     labelFormatter={(label) => `Data: ${label}`}
                   />
                   {/* Reference lines for zones */}
-                  <ReferenceLine y={50} stroke={CHART_COLORS[2]} strokeDasharray="5 5" label={{ value: "Excelente (50+)", fill: CHART_COLORS[2], fontSize: 10 }} />
-                  <ReferenceLine y={0} stroke={CHART_COLORS[7]} strokeDasharray="5 5" label={{ value: "Neutro (0)", fill: CHART_COLORS[7], fontSize: 10 }} />
+                  <ReferenceLine y={50} stroke={CHART_COLORS[2]} strokeDasharray="5 5" label={{ value: "Excelente (50+)", fill: CHART_COLORS[2], fontSize: 12 }} />
+                  <ReferenceLine y={0} stroke={CHART_COLORS[7]} strokeDasharray="5 5" label={{ value: "Neutro (0)", fill: CHART_COLORS[7], fontSize: 12 }} />
                   <ReferenceLine y={-50} stroke={CHART_COLORS[5]} strokeDasharray="5 5" />
                   <Area
                     type="monotone"
