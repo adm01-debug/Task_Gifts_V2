@@ -1129,6 +1129,7 @@
    "src/components/ui/textarea.tsx",
    "src/hooks/usePulseSurveys.ts",
    "src/hooks/useUnsavedChanges.ts",
+   "src/lib/sus.ts",
    "src/services/pulseSurveysService.ts"
   ],
   "src/components/admin/UsersManager.tsx": [
@@ -5376,7 +5377,8 @@
    "src/components/ui/error-state.tsx",
    "src/hooks/useNavigationHelpers.ts",
    "src/lib/rotaSemelhante.ts",
-   "src/lib/routes.ts"
+   "src/lib/routes.ts",
+   "src/lib/trackEventos.ts"
   ],
   "src/pages/Notifications.tsx": [
    "src/components/PageWrapper.tsx",
@@ -6301,7 +6303,8 @@
    "src/services/notificationsService.ts"
   ],
   "src/services/pulseSurveysService.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/sus.ts"
   ],
   "src/services/purchaseGovernanceService.ts": [
    "src/integrations/supabase/client.ts",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ab2a9bf703` · branch `main` · 2026-12-06 02:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `43296fc980` · branch `main` · 2026-12-06 02:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1453,6 +1453,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | NivelRota | tab \| section \| detail | `src/lib/routes.ts` |
 | PARAMETROS_SECRETOS | "token", "access_token", "refresh_token", "id_token", "code", "email", "password", | `src/lib/sentryPrivacidade.ts` |
 | SEQUENCE_REPORT_SECTIONS | "PARAMETROS", "RESUMO", "ETAPAS", "RANKING", "SERIE_DIARIA", "TENTATIVAS", | `src/lib/sequenceProcedureStatsExport.ts` |
+| FaixaSus | ruim \| aceitavel \| bom \| excelente | `src/lib/sus.ts` |
 | NomeDeEvento | nav_back \| route_404 \| vital | `src/lib/trackEventos.ts` |
 | CardRarity | common \| rare \| epic \| legendary | `src/lib/tradingCards.ts` |
 | TradeRejection | same_user \| same_card \| offer_not_owned \| offer_not_duplicate \| request_not_owned \| request_not_duplicate \| unfair | `src/lib/tradingCards.ts` |
@@ -3088,6 +3089,9 @@ _nenhum item encontrado_
 | `SOP_HINT_MAX` | `240` | `src/lib/sequenceProcedureAuthoring.ts` |
 | `MAX_SLA_MINUTES` | `43` | `src/lib/slaTargets.ts` |
 | `MIN_SLA_MINUTES` | `1` | `src/lib/slaTargets.ts` |
+| `META_SUS` | `68` | `src/lib/sus.ts` |
+| `LIMITE_ACEITAVEL` | `68` | `src/lib/sus.ts` |
+| `LIMITE_BOM` | `80.3` | `src/lib/sus.ts` |
 | `CANAL_SYNC_ABAS` | `"tg-sync"` | `src/lib/syncEntreAbas.ts` |
 | `MIN_BRACKET_PARTICIPANTS` | `2` | `src/lib/tournamentBracket.ts` |
 | `MAX_BRACKET_PARTICIPANTS` | `256` | `src/lib/tournamentBracket.ts` |
@@ -3819,7 +3823,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (3111 testes em 351 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3143 testes em 356 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3909,6 +3913,7 @@ _nenhum item encontrado_
 | `src/test/goalBetPosition.test.ts` | 12 | computeGoalBetPosition · retorna vazio sem mercado ou sem aportes · ignora aportes de outros mercados · projeta rateio líquido com rake em mercado aberto … |
 | `src/test/goalBetUrlState.test.ts` | 12 | sanitizeGoalBetQuery · apara e colapsa espaços · trunca consultas patológicas · tolera valores nulos … |
 | `src/test/slaTargets.simulation.test.ts` | 12 | slaTargets — parseMinutes · rejeita entradas não numéricas · aceita vírgula decimal e espaços · slaTargets — validação hostil (cartesiano) … |
+| `src/test/sus187.test.ts` | 12 | etapa 187 - SUS (System Usability Scale) · todas as notas 5 nas impares e 1 nas pares da 100 · todas as notas 1 nas impares e 5 nas pares da 0 · respostas neutras (3 em tudo) dao 50 … |
 | `src/test/webVitals185.test.ts` | 12 | etapa 185 - Web Vitals por rota · classifica cada metrica pelas metas do Google · segmenta mobile e desktop pela largura · arredonda tempo em ms inteiro e CLS em 3 casas … |
 | `src/test/avisoUnico.test.tsx` | 11 | sistema unico de avisos (etapa 67) · Providers monta um unico Toaster (Sonner) · o Toaster antigo do Radix nao tem mais consumidores · a fachada hooks/use-toast nao existe mais (etapa 77) … |
 | `src/test/bossAlerts.simulation.test.ts` | 11 | bossAlerts — travessia de fases · emite o alerta correto em cada limiar · emite apenas a fase mais grave quando várias são cruzadas de uma vez · não alerta quando o HP sobe ou não muda … |
@@ -4003,7 +4008,9 @@ _nenhum item encontrado_
 | `src/test/rewardCard.test.tsx` | 6 | RewardCard · sem saldo: mostra quanto falta, progresso e liga o motivo ao botao · saldo carregando: nao acusa saldo insuficiente · sem estoque: explica o motivo em fluxo … |
 | `src/test/rpcAccess.test.ts` | 6 | anon deve receber 42501 ao chamar ${fn} · anon deve receber erro ao chamar get_leaderboard_api · anon deve receber erro ao chamar get_user_stats_api · anon deve receber erro ao chamar get_2fa_status de outro usuário … |
 | `src/test/savedFiltersService.test.ts` | 6 | savedFiltersService · salva usando o usuario da sessao e conflito unico por usuario+entidade+nome · recusa salvar sem sessao · ao tornar padrao, faz uma unica escrita — o gatilho do banco desmarca o anterior … |
+| `src/test/sentryNomeDeRota186.test.ts` | 6 | etapa 186 - nome de transacao por padrao de rota · App usa o wrapper do Sentry nas Routes · uuid de rota real do App cai no padrao /trails/:id · rota aninhada real do App usa o padrao com dois parametros … |
 | `src/test/swipeNavigationOverlay.test.tsx` | 6 | gesto de voltar · volta quando o deslize comeca na borda e nao ha overlay · ignora o gesto com um dialogo modal aberto · ignora o gesto dentro de area marcada para rolagem horizontal … |
+| `src/test/telemetria404_184.test.tsx` | 6 | route_404 (etapa 184) · rota inexistente grava um unico route_404 com o caminho · id na URL vira :id e a query nao vaza · remontar a mesma rota nao duplica o evento … |
 | `src/test/twoFactorPassos159.test.tsx` | 6 | ativação do 2FA em 3 passos (etapa 159) · mostra os passos numerados e o progresso · envia o código sozinho ao completar 6 dígitos e vai para o passo 3 · código inválido volta para o passo 2 com a explicação … |
 | `src/test/voltarComDestino.test.tsx` | 6 | Voltar com destino · nomeia o pai em /loja/admin · nomeia o pai em /quest-builder · respeita o destino explicito da pagina mantendo o nome … |
 | `src/tests/unit/gestor.test.ts` | 6 | risco da equipe no dashboard do gestor · acesso hoje nao vira risco alto, mesmo com streak zerado e updated_at antigo · sem data de acesso cai em risco medio, nao alto · mais de 7 dias sem acessar e risco alto … |
@@ -4046,6 +4053,7 @@ _nenhum item encontrado_
 | `src/test/restauracaoRolagem.test.tsx` | 5 | restauracao de rolagem · abre no topo quando a navegacao e nova (PUSH) · salva a posicao de cada entrada do historico · ao Voltar (POP) restaura a posicao salva daquela entrada … |
 | `src/test/rolagemMovimentoReduzido.test.tsx` | 5 | rolagem com movimento reduzido · no sistema sem preferencia a rolagem continua suave · prefers-reduced-motion do sistema vira salto (auto) · o toggle Reduzir animacoes do app tambem vira salto … |
 | `src/test/sinoMobileNotificacoes.test.tsx` | 5 | Sino do celular (etapa 147) · abre a lista de notificacoes em vez de ir para o perfil · sem nao lidas nao mostra bolinha nem conta no nome · bolinha so existe com nao lidas e corta em 9+ … |
+| `src/test/skipLinksAlvos.test.tsx` | 5 | skip links · o link de conteudo leva o foco para o <main id=main-content> · nao anuncia busca quando nenhuma tela tem campo de busca persistente · aceita o alvo de navegacao do celular … |
 | `src/test/somRespeitaPerfil.test.tsx` | 5 | sons do app respeitam a configuração do perfil (etapa 74) · com sons desligados no perfil, nenhum áudio é criado · com volume zerado, também não toca · com sons ligados, toca normalmente … |
 | `src/test/suspensePorRota.test.ts` | 5 | Suspense por rota em src/App.tsx · há o Suspense da raiz e o de cada rota (etapa 60) · as rotas estão dentro do Suspense da raiz · nenhum componente da cromia global está dentro do Suspense … |
 | `src/test/syncEntreAbas167.test.tsx` | 5 | etapa 167 — sincronizar saldo e estoque entre abas · invalida o perfil da outra aba quando uma aba publica a mudanca · nao invalida notificacoes nem kudos (ja sao cross-aba por Realtime) · usa o mesmo nome de canal nos dois lados … |
@@ -4093,12 +4101,12 @@ _nenhum item encontrado_
 | `src/test/politicaHistorico.test.ts` | 4 | politica de historico da navegacao (etapa 35) · trocar de area usa replace, sem empilhar historico · tocar na area ja ativa nao navega e volta ao topo · cinco toques na area ativa nao criam nenhuma entrada nova |
 | `src/test/profilesServiceEconomyKind.test.ts` | 4 | profilesService — kind das RPCs de economia · addXp sem evento usa kind aceito pela RPC · addCoins sem evento usa kind aceito pela RPC · addXp com evento respeita o kind informado |
 | `src/test/progressoImportacao.test.tsx` | 4 | progresso da importacao de campanhas (etapa 69) · informa a contagem crescente e termina no total de linhas · para assim que o usuario cancela · mantem deduplicacao e numeracao das linhas em lotes |
+| `src/test/pulseSus187.test.ts` | 4 | etapa 187 - SUS no motor de Pulse · reconhece a pesquisa SUS e calcula o score de cada resposta · pesquisa comum nao ganha score SUS · resposta incompleta e descartada, nao vira zero |
 | `src/test/questCriaAtomica164.test.tsx` | 4 | criar quest com etapas (etapa 164) · nova tentativa depois de falha nas etapas nao cria outra quest · quando a quest nao pode ser desfeita, a nova tentativa reaproveita o id criado · sucesso grava as etapas na ordem certa |
 | `src/test/reducedMotion.test.ts` | 4 | preferência de menos movimento · o app inteiro está sob MotionConfig que respeita sistema e toggle do app · o CSS continua cobrindo animação declarativa · a barra inferior mobile é montada num lugar só |
 | `src/test/resgateComprovante.test.tsx` | 4 | comprovante do resgate · mostra resgate enviado com protocolo e saldo novo · continuar na loja fecha o comprovante · ver meus resgates leva para a aba de historico |
 | `src/test/salvarCriarOutro151.test.tsx` | 4 | Salvar e criar outro / Duplicar (etapa 151) · mercado copiado ganha (cópia), mantém regras e não carrega id · Salvar e criar outro grava, limpa só a pergunta e mantém o diálogo aberto · recompensa copiada herda categoria/preço e zera o estoque |
 | `src/test/sidebarDisclosure.test.tsx` | 4 | sidebar: grupos como disclosure · cabecalho expoe aria-expanded e aria-controls apontando para os itens · grupo com a rota atual fica aberto e anuncia aria-disabled · na sidebar recolhida o rotulo do icone aparece no foco do teclado |
-| `src/test/skipLinksAlvos.test.tsx` | 4 | skip links · o link de conteudo leva o foco para o <main id=main-content> · nao anuncia busca quando nenhuma tela tem campo de busca persistente · aceita o alvo de navegacao do celular |
 | `src/test/statusBadgeUnico.test.tsx` | 4 | etapa 102: StatusBadge único com ícone e tokens · o Badge ganhou as cinco variantes de estado · renderiza o ícone ao lado do rótulo, sempre com texto · nenhum componente usa cor fixa verde/vermelha/amarela para estado |
 | `src/test/surveyNotificationPreferences.test.tsx` | 4 | SurveyNotificationPreferences · mostra in-app e push dos dois lembretes, ligados por padrao · hidrata o que ja esta salvo sem alterar o outro lembrete · desligar um canal grava so aquele tipo e preserva os demais modulos |
 | `src/test/templateMetaDesfazer.test.tsx` | 4 | exclusao de template com desfazer (etapa 71) · o card some na hora, avisa com Desfazer e nao chama o banco · Desfazer devolve o card sem tocar no banco · a lixeira tem nome acessivel e fica separada dos outros botoes |
@@ -4119,11 +4127,7 @@ _nenhum item encontrado_
 | `src/tests/unit/achievements.test.ts` | 4 | achievementsService · unlockAchievement · should award rewards and create notification if not already unlocked · should return alreadyUnlocked if already has it |
 | `src/tests/unit/audit.test.ts` | 4 | auditService · log · should insert an audit log into the database · should silently handle errors |
 | `src/tests/unit/badges.test.ts` | 4 | Behavioral Badges Conditions · Feedback Champion Bronze condition should pass with 10 feedbacks · Check-in Regular condition should pass with 4 consecutive weeks · Goal Perfectionist should only pass if totalGoals > 0 and all are on track |
-| `src/tests/unit/device.test.ts` | 4 | useDeviceDetection · generateFingerprint · should generate a consistent fingerprint string · should correctly identify browser and OS from user agent |
-| `src/tests/unit/kudos.test.ts` | 4 | kudosService · giveKudos · usa a RPC give_kudos e devolve o XP efetivo creditado pelo banco · propaga o erro de limite diário vindo do banco |
-| `tests/auth-flow.spec.ts` | 4 | Autenticação e Proteção de Rotas 10/10 · redirecionamento de não autenticado para /auth · página /auth exibe formulário de login · acesso à página de recuperar senha |
-| `src/components/shop/__tests__/RewardCardImage.test.tsx` | 3 | RewardCard imagem do premio · mostra a foto quando o premio tem image_url · cai no icone da categoria quando nao ha image_url |
-| … +51 linhas — lista completa em `context.json` | | |
+| … +56 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4427,6 +4431,7 @@ _nenhum item encontrado_
 | - Garantir invariantes de negócio (MTTA <= MTTR, limites máximos sãos). | `src/lib/slaTargets.ts` |
 | * Limite superior defensivo: 30 dias em minutos. */ | `src/lib/slaTargets.ts` |
 | * Limite inferior: 1 minuto (o CHECK do banco exige > 0 segundos). */ | `src/lib/slaTargets.ts` |
+| * Media da rodada. Abaixo de `minimo` respostas nao ha numero: expor seria enganoso. */ | `src/lib/sus.ts` |
 | nao pode quebrar um resgate que ja deu certo. | `src/lib/syncEntreAbas.ts` |
 | * Partida com apenas um lado: avanço automático (bye). */ | `src/lib/tournamentBracket.ts` |
 | * Menor potência de 2 >= n (mínimo 2). */ | `src/lib/tournamentBracket.ts` |
@@ -4481,5 +4486,4 @@ _nenhum item encontrado_
 | da atividade real do usuário e credita apenas as linhas novas. | `src/services/bingoService.ts` |
 | * Todas as trilhas (inclui rascunhos/arquivadas) — apenas admin/gestor pela RLS. */ | `src/services/boardTrailService.ts` |
 | * Pré-visualização (somente leitura) de quem está travado há mais de | `src/services/boardTrailService.ts` |
-| * Insere linhas em blocos para nao estourar o limite de payload do PostgREST. */ | `src/services/campaignImportService.ts` |
-| … +96 linhas — lista completa em `context.json` | |
+| … +97 linhas — lista completa em `context.json` | |

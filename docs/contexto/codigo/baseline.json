@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ab2a9bf7031907a92592ce75846e992744b7c812",
+  "commit": "43296fc980656da0c61c173cc0e82ab8b1582b2f",
   "branch": "main",
-  "data_commit": "2026-12-05T22:55:18-03:00",
+  "data_commit": "2026-12-05T23:23:23-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "43296fc",
+    "data": "2026-12-05",
+    "assunto": "feat(pesquisas): pesquisa SUS trimestral com score comparavel (etapa 187) (#481)"
+   },
+   {
+    "sha": "03eba6e",
+    "data": "2026-12-05",
+    "assunto": "feat(a11y): etapa 189 - busca acessivel pelos atalhos e teste das 5 rotas (#475)"
+   },
+   {
+    "sha": "1b766ee",
+    "data": "2026-12-05",
+    "assunto": "feat(telemetria): registra rota 404 em producao (etapa 184) (#478)"
+   },
+   {
+    "sha": "6aaba1b",
+    "data": "2026-12-05",
+    "assunto": "feat(observabilidade): Sentry nomeia a transacao pelo padrao da rota (etapa 186) (#480)"
+   },
    {
     "sha": "ab2a9bf",
     "data": "2026-12-05",
@@ -111,33 +131,13 @@
     "sha": "6aa8460",
     "data": "2026-12-05",
     "assunto": "feat: tirar do px os ultimos textos e a barra inferior (etapa 145) (#446)"
-   },
-   {
-    "sha": "4d0e959",
-    "data": "2026-12-05",
-    "assunto": "feat: divide o QuestBuilder em 3 etapas com validacao por passo (etapa 157) (#456)"
-   },
-   {
-    "sha": "0833d0d",
-    "data": "2026-12-05",
-    "assunto": "feat(ponto): avisa que está offline em vez de falhar sem explicar (#460)"
-   },
-   {
-    "sha": "5705587",
-    "data": "2026-12-05",
-    "assunto": "fix: loja bloqueia o resgate sem conexão também no diálogo (#457)"
-   },
-   {
-    "sha": "bb85362",
-    "data": "2026-12-05",
-    "assunto": "feat(admin): confirmar saida com calibracao e orcamento sem salvar (etapa 156) (#455)"
    }
   ],
-  "arquivos_mudados_7d": 994,
+  "arquivos_mudados_7d": 1001,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 197
+    "mudancas": 198
    },
    {
     "pasta": "src/components/ui",
@@ -202,12 +202,12 @@
     "mudancas": 37
    },
    {
-    "arquivo": "src/pages/Shop.tsx",
+    "arquivo": "src/App.tsx",
     "mudancas": 28
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 27
+    "arquivo": "src/pages/Shop.tsx",
+    "mudancas": 28
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
@@ -218,10 +218,6 @@
     "mudancas": 20
    },
    {
-    "arquivo": "src/pages/Profile.tsx",
-    "mudancas": 16
-   },
-   {
     "arquivo": "src/components/MobileDrawer.tsx",
     "mudancas": 15
    },
@@ -230,8 +226,16 @@
     "mudancas": 15
    },
    {
+    "arquivo": "src/pages/Profile.tsx",
+    "mudancas": 15
+   },
+   {
     "arquivo": "src/pages/QuestBuilder.tsx",
     "mudancas": 15
+   },
+   {
+    "arquivo": "src/components/GlobalSearch.tsx",
+    "mudancas": 13
    },
    {
     "arquivo": "src/pages/Checkins.tsx",
@@ -240,10 +244,6 @@
    {
     "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 13
-   },
-   {
-    "arquivo": "src/components/GlobalSearch.tsx",
-    "mudancas": 12
    },
    {
     "arquivo": "src/components/shop/PurchaseHistory.tsx",
@@ -282,6 +282,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/pages/NotFound.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/pages/SocialFeed.tsx",
     "mudancas": 10
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/components/PeerRecognition.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/ui/button.tsx",
     "mudancas": 9
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1907,
-  "arquivos_codigo": 1453,
-  "linhas_codigo": 266853,
+  "arquivos_total": 1913,
+  "arquivos_codigo": 1459,
+  "linhas_codigo": 267479,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 367,
+  "testes": 372,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -392,11 +392,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 430
+   "linhas": 435
   },
   "src/components": {
    "arquivos": 489,
-   "linhas": 86202
+   "linhas": 86299
   },
   "src/constants": {
    "arquivos": 1,
@@ -419,28 +419,28 @@
    "linhas": 13141
   },
   "src/lib": {
-   "arquivos": 132,
-   "linhas": 24254
+   "arquivos": 133,
+   "linhas": 24344
   },
   "src/main.tsx": {
    "arquivos": 1,
-   "linhas": 150
+   "linhas": 158
   },
   "src/pages": {
    "arquivos": 88,
-   "linhas": 26533
+   "linhas": 26545
   },
   "src/services": {
    "arquivos": 101,
-   "linhas": 23087
+   "linhas": 23105
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 324,
-   "linhas": 39924
+   "arquivos": 329,
+   "linhas": 40320
   },
   "src/tests": {
    "arquivos": 21,
@@ -557,6 +557,10 @@
    "linhas": 644
   },
   {
+   "arquivo": "src/components/admin/SurveyCreator.tsx",
+   "linhas": 631
+  },
+  {
    "arquivo": "src/pages/TrailDetail.tsx",
    "linhas": 631
   },
@@ -575,10 +579,6 @@
   {
    "arquivo": "src/pages/SecurityRunbook.tsx",
    "linhas": 569
-  },
-  {
-   "arquivo": "src/pages/QuestBuilder.tsx",
-   "linhas": 566
   }
  ],
  "qualidade": {

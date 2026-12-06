@@ -47,7 +47,7 @@
     "src/App.tsx",
     "src/components/Providers.tsx"
    ],
-   "coberto_por_testes": 4
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/components/AchievementSystem.tsx",

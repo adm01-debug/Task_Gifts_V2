@@ -36,7 +36,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 430,
+   "linhas": 435,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -882,7 +882,7 @@
     "SurveyCreator"
    ],
    "export_default": null,
-   "linhas": 546,
+   "linhas": 631,
    "dominio": "components/admin",
    "hooks_locais": [
     "useDirtyDialog",
@@ -4810,7 +4810,7 @@
     "PulseSurveyWidget"
    ],
    "export_default": null,
-   "linhas": 244,
+   "linhas": 256,
    "dominio": "components",
    "hooks_locais": [
     "usePulseSurveys"
@@ -8743,7 +8743,7 @@
     "NotFound"
    ],
    "export_default": "NotFound",
-   "linhas": 95,
+   "linhas": 107,
    "dominio": "pages",
    "hooks_locais": [
     "useSmartBack"
