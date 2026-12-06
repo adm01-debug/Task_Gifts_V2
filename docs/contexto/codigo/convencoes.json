@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: kill-switch de edge, erro nos checkins e scroll com menos movimento (anexo A) (#489)",
    "feat(telemetria): mede abandono de formulario (etapa 195) (#487)",
    "feat(telemetria): MutationCache global classifica erro de mutation (etapa 194) (#486)",
    "feat(erros): codigo de suporte e reporte real ao Sentry nos boundaries (etapa 192) (#484)",
-   "docs(ux): KPIs de navegacao com baseline medido e regra de decisao (etapa 190) (#483)",
-   "feat(pesquisas): pesquisa SUS trimestral com score comparavel (etapa 187) (#481)"
+   "docs(ux): KPIs de navegacao com baseline medido e regra de decisao (etapa 190) (#483)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
@@ -74,8 +74,8 @@
   "CLAUDE.md"
  ],
  "typescript": {
-  "strict": true,
-  "noImplicitAny": true,
+  "strict": false,
+  "noImplicitAny": null,
   "tsconfigs": [
    "tsconfig.app.json",
    "tsconfig.json",

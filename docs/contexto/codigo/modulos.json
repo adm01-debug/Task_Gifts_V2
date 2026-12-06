@@ -9595,7 +9595,7 @@
    "modulo": "hooks",
    "arquivos": 141,
    "testes": 0,
-   "linhas": 16343,
+   "linhas": 16349,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11228,7 +11228,7 @@
    "modulo": "lib",
    "arquivos": 136,
    "testes": 0,
-   "linhas": 24586,
+   "linhas": 24598,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12257,7 +12257,7 @@
    "modulo": "pages",
    "arquivos": 88,
    "testes": 0,
-   "linhas": 26545,
+   "linhas": 26554,
    "itens_menu": [],
    "telas": [
     "/"

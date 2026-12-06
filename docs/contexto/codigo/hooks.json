@@ -1554,7 +1554,7 @@
    "hooks_exportados": [
     "useCheckins"
    ],
-   "linhas": 74,
+   "linhas": 80,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
