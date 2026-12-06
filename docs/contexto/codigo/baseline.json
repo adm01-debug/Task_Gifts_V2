@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a20e3f5c86084ed194fbaf11d96cdca03a4a0f22",
+  "commit": "a84cd8f137da6618fbfc884af445db459e8b5b0f",
   "branch": "main",
-  "data_commit": "2026-12-05T22:01:09-03:00",
+  "data_commit": "2026-12-05T22:01:16-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "a84cd8f",
+    "data": "2026-12-05",
+    "assunto": "feat(pwa): avisa as outras janelas quando ha versao nova (etapa 178) (#473)"
+   },
+   {
+    "sha": "0902726",
+    "data": "2026-12-05",
+    "assunto": "feat(notificacoes): folha no celular, pagina /notificacoes com abas e agrupamento (etapa 175) (#471)"
+   },
    {
     "sha": "a20e3f5",
     "data": "2026-12-05",
@@ -121,19 +131,9 @@
     "sha": "4302f11",
     "data": "2026-12-05",
     "assunto": "feat(quest-builder): rascunho local e aviso ao fechar a aba (etapa 149) (#450)"
-   },
-   {
-    "sha": "5734ff4",
-    "data": "2026-12-05",
-    "assunto": "feat(notificacoes): sino do celular abre as notificacoes reais (etapa 147) (#448)"
-   },
-   {
-    "sha": "cb927c0",
-    "data": "2026-12-05",
-    "assunto": "feat(navegacao): menu unico por papel e Loja no celular (etapa 148) (#449)"
    }
   ],
-  "arquivos_mudados_7d": 982,
+  "arquivos_mudados_7d": 986,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
@@ -250,6 +250,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/components/NotificationCenter.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/components/shop/PurchaseHistory.tsx",
     "mudancas": 11
    },
@@ -260,14 +264,6 @@
    {
     "arquivo": "src/pages/WebhookSubscriptionDetail.tsx",
     "mudancas": 11
-   },
-   {
-    "arquivo": "docs/agentes/banco.md",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/components/NotificationCenter.tsx",
-    "mudancas": 10
    },
    {
     "arquivo": "src/components/lms/ModuleViewer.tsx",
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/components/PeerRecognition.tsx",
     "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/ui/button.tsx",
+    "mudancas": 9
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1895,
-  "arquivos_codigo": 1441,
-  "linhas_codigo": 265265,
-  "rotas": 89,
+  "arquivos_total": 1899,
+  "arquivos_codigo": 1445,
+  "linhas_codigo": 265888,
+  "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 74,
-  "componentes": 548,
+  "componentes": 550,
   "hooks": 168,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 362,
+  "testes": 363,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -392,11 +392,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 420
+   "linhas": 422
   },
   "src/components": {
-   "arquivos": 487,
-   "linhas": 85859
+   "arquivos": 489,
+   "linhas": 86189
   },
   "src/constants": {
    "arquivos": 1,
@@ -420,15 +420,15 @@
   },
   "src/lib": {
    "arquivos": 129,
-   "linhas": 23950
+   "linhas": 23952
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 139
   },
   "src/pages": {
-   "arquivos": 87,
-   "linhas": 26403
+   "arquivos": 88,
+   "linhas": 26509
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 319,
-   "linhas": 39307
+   "arquivos": 320,
+   "linhas": 39490
   },
   "src/tests": {
    "arquivos": 21,
@@ -587,7 +587,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 2,
-  "arquivos_acima_500_linhas": 33
+  "arquivos_acima_500_linhas": 34
  },
  "todos": [
   {

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a20e3f5c86` · branch `main` · 2026-12-06 01:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a84cd8f137` · branch `main` · 2026-12-06 01:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -756,6 +756,7 @@
 | /memoria | ProtectedRoute |  | `src/App.tsx` |
 | /memoria/admin | ProtectedRoute | admin | `src/App.tsx` |
 | /mentoria | ProtectedRoute |  | `src/App.tsx` |
+| /notificacoes | ProtectedRoute |  | `src/App.tsx` |
 | /pdi | ProtectedRoute |  | `src/App.tsx` |
 | /pergunta-do-dia | ProtectedRoute |  | `src/App.tsx` |
 | /pergunta-do-dia/admin | ProtectedRoute | admin | `src/App.tsx` |

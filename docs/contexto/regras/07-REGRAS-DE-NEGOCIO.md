@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a20e3f5c86` · branch `main` · 2026-12-06 01:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a84cd8f137` · branch `main` · 2026-12-06 01:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1350,6 +1350,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | MessageType | error \| success \| info \| warning | `src/components/GlobalMessageProvider.tsx` |
 | RankTier | master \| champion \| top3 \| top10 \| top50 \| rising | `src/components/RankingBadge.tsx` |
 | EstadoAtualizacao | idle \| sucesso \| falha | `src/components/mobile/useAtualizacao.ts` |
+| FiltroDeNotificacoes | todas \| nao-lidas | `src/components/notifications/ListaDeNotificacoes.tsx` |
+| BaldeDeNotificacoes | hoje \| ontem \| semana \| antigas | `src/components/notifications/agruparNotificacoes.ts` |
 | CategoryFilter | all \| trails \| quests \| users | `src/components/search/SearchFilters.tsx` |
 | DifficultyFilter | all \| easy \| medium \| hard \| expert | `src/components/search/SearchFilters.tsx` |
 | PapelMinimo | admin \| manager | `src/components/search/destinosDaBusca.ts` |
@@ -2867,6 +2869,8 @@ _nenhum item encontrado_
 | `OCIOSO_PARA_ATUALIZAR_MS` | `2` | `src/components/AtualizacaoDoApp.tsx` |
 | `ESPERA_ANTES_DE_AVISAR_MS` | `3` | `src/components/AtualizacaoDoApp.tsx` |
 | `CHECAGEM_DO_SW_MS` | `60` | `src/components/AtualizacaoDoApp.tsx` |
+| `CANAL_VERSAO_NOVA` | `"ta[REDACTED]"` | `src/components/AtualizacaoDoApp.tsx` |
+| `AVISO_VERSAO_NOVA` | `"versao-nova"` | `src/components/AtualizacaoDoApp.tsx` |
 | `EXECUTIVE_REPORT_TYPE` | `"executive_report"` | `src/components/ExecutiveReportPreferenceToggle.tsx` |
 | `PADRAO_INICIO` | `"22:00"` | `src/components/NotificationQuietHoursCard.tsx` |
 | `PADRAO_FIM` | `"08:00"` | `src/components/NotificationQuietHoursCard.tsx` |
@@ -3800,7 +3804,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (3072 testes em 346 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3081 testes em 347 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3927,6 +3931,7 @@ _nenhum item encontrado_
 | `src/test/semanaLiga.test.ts` | 8 | semanaLiga · o ciclo fecha 7 dias depois de week_start (segunda 00:00 em SP) · esconde o prazo quando week_start vem nulo ou inválido · formata dias, horas e minutos e zera no fim … |
 | `src/test/trailModuloNaUrl.test.tsx` | 8 | modulo ativo na URL da trilha · abre o viewer direto quando a URL traz ?modulo= · sem ?modulo= a pagina abre sem viewer · clicar no modulo abre e coloca ?modulo= na URL … |
 | `src/test/anuncioDeRotaEFoco.test.tsx` | 7 | anuncio da troca de rota e foco no conteudo · a regiao viva existe desde o primeiro quadro e anuncia o titulo do PageShell · no primeiro carregamento o foco nao e roubado do navegador · ao navegar para outra tela o titulo e anunciado e o main continua focavel … |
+| `src/test/atualizacaoDoApp.test.tsx` | 7 | aviso de atualizacao do PWA (etapa 61) · nao mostra nada sem versao nova · mostra o aviso depois de 3 s e so recarrega no clique · com formulario sujo nao recarrega sozinho mesmo ocioso … |
 | `src/test/boardStatsExport.simulation.test.ts` | 7 | boardStatsExport — invariantes · mantém cabeçalho estável e uma linha por desafio · neutraliza CSV injection e escapa aspas/vírgulas/quebras · não quebra com payload vazio, nulo ou corrompido … |
 | `src/test/bossDepartmentComparison.simulation.test.ts` | 7 | compareDepartments — simulação massiva · mantém invariantes em 800 cenários · normaliza janela invertida · agrupa batalhas sem departamento em bucket explícito … |
 | `src/test/botoesDeIconeNomeados.test.tsx` | 7 | fechar de dialogs e sheets · Dialog expõe botão com nome  · Sheet expõe botão com nome  · sem  … |
@@ -3939,6 +3944,7 @@ _nenhum item encontrado_
 | `src/test/manifestoRotas.test.ts` | 7 | manifesto unico de rotas · toda rota de App.tsx tem entrada no manifesto · toda entrada do manifesto corresponde a uma rota registrada · todo pai declarado existe no manifesto e nao forma ciclo … |
 | `src/test/moduleViewerVoltar.test.tsx` | 7 | ModuleViewer - Voltar a trilha · o botao de fechar tem nome acessivel e atalho Esc declarado · concluir mostra a tela final com Proximo e nao fecha sozinho · sem proximo modulo a tela final so oferece voltar a trilha … |
 | `src/test/navegacaoAtiva.test.ts` | 7 | navegacaoAtiva · casa por segmento, sem confundir prefixo de palavra · ignora query, hash e barra final · so o item de caminho mais longo fica ativo … |
+| `src/test/notificacoesAgrupadas175.test.tsx` | 7 | agrupamento de notificações (etapa 175) · separa Hoje, Ontem, Esta semana e Mais antigas · colapsa itens seguidos do mesmo tipo e título · painel e lista de notificações (etapa 175) … |
 | `src/test/pendingTwoFactor.test.ts` | 7 | login aguardando segundo fator · começa limpo · segura o redirecionamento desde ANTES de saber se há 2FA · sem 2FA, limpar libera o redirecionamento … |
 | `src/test/predictionOracle.simulation.test.ts` | 7 | ranking Oráculo — simulação massiva · preserva invariantes de pontuação, ordenação e elegibilidade · é indiferente à ordem de chegada dos aportes · não recompensa quem apenas copia o consenso … |
 | `src/test/progressoAcessivel.test.tsx` | 7 | Progress acessível (etapa 99) · repassa value ao Radix e expõe aria-valuenow · limita valor fora do intervalo entre 0 e 100 · sem valor fica indeterminado e não inventa número … |
@@ -3985,7 +3991,6 @@ _nenhum item encontrado_
 | `src/test/voltarComDestino.test.tsx` | 6 | Voltar com destino · nomeia o pai em /loja/admin · nomeia o pai em /quest-builder · respeita o destino explicito da pagina mantendo o nome … |
 | `src/tests/unit/gestor.test.ts` | 6 | risco da equipe no dashboard do gestor · acesso hoje nao vira risco alto, mesmo com streak zerado e updated_at antigo · sem data de acesso cai em risco medio, nao alto · mais de 7 dias sem acessar e risco alto … |
 | `src/test/appAriaPwa.test.ts` | 5 | avisos que o leitor de tela precisa ouvir · a tela de carregamento de rota tem role e aria-live · o banner de offline se anuncia sozinho · instalação do PWA e aviso de rede no desktop … |
-| `src/test/atualizacaoDoApp.test.tsx` | 5 | aviso de atualizacao do PWA (etapa 61) · nao mostra nada sem versao nova · mostra o aviso depois de 3 s e so recarrega no clique · com formulario sujo nao recarrega sozinho mesmo ocioso … |
 | `src/test/auctionNotifications.simulation.test.ts` | 5 | notificações de apuração de leilão · não notifica ninguém quando não há lances · avisa o vencedor de item esgotado em vez de vitória · respeita a preferência desligada sem suprimir o estorno … |
 | `src/test/boardStatsPdf.simulation.test.ts` | 5 | boardStatsPdf — invariantes · gera nome .pdf coerente com o CSV e cabeçalho estável · tolera payload nulo/corrompido sem lançar nem vazar NaN · boardStatsPdf — simulação em massa … |
 | `src/test/bossDepartmentComparisonExport.simulation.test.ts` | 5 | buildBossComparisonCsv — simulação massiva · mantém integridade em 600 cenários · escapa aspas, vírgulas e fórmulas nos rótulos · gera nomes de arquivo seguros e estáveis … |
@@ -4103,8 +4108,7 @@ _nenhum item encontrado_
 | `src/test/altoContrastePorTokens.test.ts` | 3 | alto contraste por tokens (etapa 105) · não usa filter nem !important em bordas · texto principal, apoio e controles passam de 7:1 no tema %s |
 | `src/test/atalhoCtrlKUnico.test.tsx` | 3 | atalho de busca · Ctrl+K nao abre a busca global (o atalho tem um unico dono) · o botao de busca do cabecalho continua alcancavel por teclado |
 | `src/test/auditoriaAtualizando.test.tsx` | 3 | tabela de auditoria com atualizacao em curso (etapa 66) · mantem as linhas anteriores e anuncia que esta atualizando · sem atualizacao nao mostra barra nem esmaece |
-| `src/test/backLinkCelular.test.tsx` | 3 | trilha de contexto no celular (etapa 33) · mostra o pai imediato como link acima do titulo · no desktop nao repete o link (o breadcrumb completo ja mostra a trilha) |
-| … +46 linhas — lista completa em `context.json` | | |
+| … +47 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1081,
- "arestas": 4957,
+ "nos": 1084,
+ "arestas": 4976,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 310
+   "importado_por": 312
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -58,7 +58,7 @@
   },
   {
    "arquivo": "src/components/navigation/index.ts",
-   "importado_por": 64
+   "importado_por": 65
   },
   {
    "arquivo": "src/components/ui/spinner.tsx",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "src/components/ui/empty-state.tsx",
-   "importado_por": 59
+   "importado_por": 60
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
@@ -78,7 +78,7 @@
   },
   {
    "arquivo": "src/components/SEOHead.tsx",
-   "importado_por": 45
+   "importado_por": 46
   },
   {
    "arquivo": "src/components/ui/avatar.tsx",
@@ -125,15 +125,15 @@
    "importado_por": 27
   },
   {
+   "arquivo": "src/hooks/use-mobile.tsx",
+   "importado_por": 27
+  },
+  {
    "arquivo": "src/hooks/useDepartments.ts",
    "importado_por": 27
   },
   {
    "arquivo": "src/components/ui/sonner.tsx",
-   "importado_por": 26
-  },
-  {
-   "arquivo": "src/hooks/use-mobile.tsx",
    "importado_por": 26
   },
   {
@@ -153,12 +153,12 @@
    "importado_por": 22
   },
   {
-   "arquivo": "src/lib/bossHistory.ts",
+   "arquivo": "src/hooks/useSEO.ts",
    "importado_por": 22
   },
   {
-   "arquivo": "src/hooks/useSEO.ts",
-   "importado_por": 21
+   "arquivo": "src/lib/bossHistory.ts",
+   "importado_por": 22
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
@@ -169,7 +169,7 @@
   "total": 3,
   "maiores": [
    {
-    "tamanho": 73,
+    "tamanho": 74,
     "arquivos": [
      "src/components/AppSidebar.tsx",
      "src/components/MobileDrawer.tsx",
@@ -253,13 +253,13 @@
   },
   {
    "modulo": "pages",
-   "depende_de": 55,
+   "depende_de": 56,
    "importado_por": 2
   },
   {
    "modulo": "hooks",
    "depende_de": 10,
-   "importado_por": 46
+   "importado_por": 47
   },
   {
    "modulo": "lib",
@@ -269,12 +269,12 @@
   {
    "modulo": "services",
    "depende_de": 4,
-   "importado_por": 33
+   "importado_por": 34
   },
   {
    "modulo": "components",
    "depende_de": 18,
-   "importado_por": 18
+   "importado_por": 19
   },
   {
    "modulo": "integrations/supabase",
@@ -322,6 +322,11 @@
    "importado_por": 1
   },
   {
+   "modulo": "components/notifications",
+   "depende_de": 5,
+   "importado_por": 2
+  },
+  {
    "modulo": "components/prediction",
    "depende_de": 5,
    "importado_por": 2
@@ -340,11 +345,6 @@
    "modulo": "components/trails",
    "depende_de": 6,
    "importado_por": 1
-  },
-  {
-   "modulo": "components/accessibility",
-   "depende_de": 2,
-   "importado_por": 4
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"

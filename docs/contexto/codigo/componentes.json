@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 548,
+ "total": 550,
  "orfaos": 20,
  "nomes_duplicados": {
   "CopilotAlert": [
@@ -36,7 +36,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 420,
+   "linhas": 422,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -1222,7 +1222,7 @@
     "AtualizacaoDoApp"
    ],
    "export_default": null,
-   "linhas": 126,
+   "linhas": 151,
    "dominio": "components",
    "hooks_locais": [
     "useNavigationGuardContext"
@@ -4190,22 +4190,25 @@
    "exports": [
     "BolinhaDeNaoLidas",
     "ContagemDeNaoLidas",
-    "NotificationCenter"
+    "NotificationCenter",
+    "NotificationItem",
+    "NotificationItemProps"
    ],
    "export_default": null,
-   "linhas": 437,
+   "linhas": 516,
    "dominio": "components",
    "hooks_locais": [
     "useClearAllNotifications",
     "useDeleteNotification",
     "useExclusaoAdiadaDeNotificacoes",
+    "useIsMobile",
     "useMarkAllAsRead",
     "useMarkAsRead",
     "useNotifications"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -4239,6 +4242,24 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/notifications/ListaDeNotificacoes.tsx",
+   "exports": [
+    "FiltroDeNotificacoes",
+    "ListaDeNotificacoes"
+   ],
+   "export_default": null,
+   "linhas": 140,
+   "dominio": "components/notifications",
+   "hooks_locais": [
+    "useMarkAllAsRead",
+    "useNotifications"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -4339,7 +4360,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 16,
+   "usado_por": 17,
    "orfao": false
   },
   {
@@ -6206,7 +6227,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 19,
+   "usado_por": 20,
    "orfao": false
   },
   {
@@ -6304,7 +6325,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 307,
+   "usado_por": 309,
    "orfao": false
   },
   {
@@ -6594,7 +6615,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 58,
+   "usado_por": 59,
    "orfao": false
   },
   {
@@ -7063,7 +7084,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -8727,6 +8748,26 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/Notifications.tsx",
+   "exports": [
+    "Notifications"
+   ],
+   "export_default": "Notifications",
+   "linhas": 106,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useClearAllNotifications",
+    "useDeleteNotification",
+    "useMarkAsRead",
+    "useNotifications",
+    "useSEO"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {

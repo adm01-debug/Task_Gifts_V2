@@ -3036,10 +3036,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components",
-    "hooks"
+    "hooks",
+    "pages"
    ],
    "coberto_por_testes": 2,
    "orfao": false
@@ -3673,7 +3674,7 @@
     "prefetchRoute"
    ],
    "export_default": null,
-   "linhas": 159,
+   "linhas": 160,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3709,7 +3710,7 @@
     "tituloDaRota"
    ],
    "export_default": null,
-   "linhas": 298,
+   "linhas": 299,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6645,10 +6646,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 10,
+   "usado_por": 12,
    "usado_por_modulos": [
     "components",
+    "components/notifications",
     "hooks",
+    "pages",
     "services"
    ],
    "coberto_por_testes": 3,

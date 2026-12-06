@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a20e3f5c86` · branch `main` · 2026-12-06 01:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a84cd8f137` · branch `main` · 2026-12-06 01:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -272,6 +272,8 @@
 | `MessageType` (TS) | error \| success \| info \| warning |  | `src/components/GlobalMessageProvider.tsx` |
 | `RankTier` (TS) | master \| champion \| top3 \| top10 \| top50 \| rising |  | `src/components/RankingBadge.tsx` |
 | `EstadoAtualizacao` (TS) | idle \| sucesso \| falha |  | `src/components/mobile/useAtualizacao.ts` |
+| `FiltroDeNotificacoes` (TS) | todas \| nao-lidas |  | `src/components/notifications/ListaDeNotificacoes.tsx` |
+| `BaldeDeNotificacoes` (TS) | hoje \| ontem \| semana \| antigas |  | `src/components/notifications/agruparNotificacoes.ts` |
 | `CategoryFilter` (TS) | all \| trails \| quests \| users |  | `src/components/search/SearchFilters.tsx` |
 | `DifficultyFilter` (TS) | all \| easy \| medium \| hard \| expert |  | `src/components/search/SearchFilters.tsx` |
 | `PapelMinimo` (TS) | admin \| manager |  | `src/components/search/destinosDaBusca.ts` |
@@ -305,9 +307,7 @@
 | `BOSS_HISTORY_CSV_HEADERS` (TS) | "id", "titulo", "status", "resultado", "hp_total", "hp_destruido", "hp_destruido_pct", "duracao_abate_min", "moedas", "xp", "apurado", "concluido_em", |  | `src/lib/bossHistoryExport.ts` |
 | `BOSS_REPORT_SECTIONS` (TS) | "PARAMETROS", "RESUMO", "TENDENCIA_MENSAL", "COMPARATIVO_DEPARTAMENTOS", "METAS_WIN_RATE", "BATALHAS", |  | `src/lib/bossReport.ts` |
 | `GoalStatus` (TS) | no_data \| on_track \| at_risk \| below_target |  | `src/lib/bossWinRateGoals.ts` |
-| `DropSeverity` (TS) | none \| watch \| warning \| critical |  | `src/lib/bossWinRateGoals.ts` |
-| `ReconciliationIssue` (TS) | ambiguous \| not_found \| duplicate \| invalid_data |  | `src/lib/campaignImport.ts` |
-| … +121 linhas — lista completa em `context.json` | | | |
+| … +123 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

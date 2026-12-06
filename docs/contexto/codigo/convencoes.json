@@ -7,8 +7,8 @@
    "src/pages (1)"
   ],
   "componentes": [
-   "src/components (452)",
-   "src/pages (87)",
+   "src/components (453)",
+   "src/pages (88)",
    "src/contexts (6)"
   ],
   "hooks": [
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (341)",
+   "co-localizado (*.test) (342)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (548)"
+  ".tsx (550)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(pwa): avisa as outras janelas quando ha versao nova (etapa 178) (#473)",
+   "feat(notificacoes): folha no celular, pagina /notificacoes com abas e agrupamento (etapa 175) (#471)",
    "feat(loja,duelos): link compartilhado de recompensa e de novo duelo (etapa 176) (#470)",
    "fix(busca): resultado de quest respeita o papel e abre o item (etapa 179) (#469)",
-   "feat: notificação leva de volta ao item que a motivou (etapa 174) (#468)",
-   "feat: busca por telas, acoes e recompensas com prefixos e filtro por papel (etapa 173) (#467)",
-   "feat: busca no mobile com alvo de 44px e estados de carregamento, erro e vazio (#466)"
+   "feat: notificação leva de volta ao item que a motivou (etapa 174) (#468)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

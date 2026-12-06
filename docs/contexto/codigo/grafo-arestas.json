@@ -478,7 +478,9 @@
    "src/components/ui/empty-state.tsx",
    "src/components/ui/popover.tsx",
    "src/components/ui/scroll-area.tsx",
+   "src/components/ui/sheet.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/hooks/use-mobile.tsx",
    "src/hooks/useNotifications.ts",
    "src/lib/notificacoesTexto.ts",
    "src/lib/notificationUrl.ts",
@@ -2487,6 +2489,14 @@
    "src/components/ui/button.tsx",
    "src/lib/notificationTypePrefs.ts"
   ],
+  "src/components/notifications/ListaDeNotificacoes.tsx": [
+   "src/components/NotificationCenter.tsx",
+   "src/components/notifications/agruparNotificacoes.ts",
+   "src/components/ui/button.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/hooks/useNotifications.ts",
+   "src/services/notificationsService.ts"
+  ],
   "src/components/onboarding/OnboardingModal.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -4451,6 +4461,7 @@
    "src/pages/MemoryDeckAdminPage.tsx",
    "src/pages/MemoryGamePage.tsx",
    "src/pages/Mentoria.tsx",
+   "src/pages/Notifications.tsx",
    "src/pages/Nr1Risks.tsx",
    "src/pages/OpinionChannel.tsx",
    "src/pages/Pdi.tsx",
@@ -5354,6 +5365,18 @@
    "src/hooks/useNavigationHelpers.ts",
    "src/lib/rotaSemelhante.ts",
    "src/lib/routes.ts"
+  ],
+  "src/pages/Notifications.tsx": [
+   "src/components/PageWrapper.tsx",
+   "src/components/SEOHead.tsx",
+   "src/components/navigation/index.ts",
+   "src/components/notifications/ListaDeNotificacoes.tsx",
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/button.tsx",
+   "src/hooks/useNotifications.ts",
+   "src/hooks/useSEO.ts",
+   "src/lib/notificationUrl.ts",
+   "src/services/notificationsService.ts"
   ],
   "src/pages/Nr1Risks.tsx": [
    "src/components/engagement/diagnostics/AnonymityGuardNotice.tsx",

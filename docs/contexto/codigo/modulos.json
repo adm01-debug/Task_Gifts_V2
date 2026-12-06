@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 19026,
+   "linhas": 19130,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -973,6 +973,8 @@
     "short",
     "slider",
     "status",
+    "tab",
+    "tablist",
     "textbox",
     "tooltip",
     "user"
@@ -1000,6 +1002,7 @@
     "components/dashboard",
     "components/manager",
     "components/navigation",
+    "components/notifications",
     "components/prediction",
     "components/rbac",
     "components/security",
@@ -2075,6 +2078,8 @@
     "separator",
     "short",
     "status",
+    "tab",
+    "tablist",
     "tooltip",
     "user"
    ],
@@ -5291,6 +5296,8 @@
     "separator",
     "short",
     "status",
+    "tab",
+    "tablist",
     "tooltip",
     "user"
    ],
@@ -5397,6 +5404,7 @@
     "/memoria",
     "/memoria/admin",
     "/mentoria",
+    "/notificacoes",
     "/pdi",
     "/pergunta-do-dia",
     "/pergunta-do-dia/admin",
@@ -6361,6 +6369,8 @@
     "separator",
     "short",
     "status",
+    "tab",
+    "tablist",
     "tooltip",
     "user"
    ],
@@ -6394,43 +6404,80 @@
   },
   {
    "modulo": "components/notifications",
-   "arquivos": 1,
+   "arquivos": 3,
    "testes": 0,
-   "linhas": 57,
+   "linhas": 283,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 1,
+   "componentes": 2,
    "hooks_locais": [
     "useAccessibility",
     "useAccessibilityOpcoes",
+    "useAuth",
+    "useClearAllNotifications",
+    "useDeleteNotification",
+    "useDeviceDetection",
+    "useExclusaoAdiadaDeNotificacoes",
+    "useGlobalMessage",
+    "useIsMobile",
+    "useIsMobileWithHydration",
+    "useMarkAllAsRead",
+    "useMarkAsRead",
+    "useNotifications",
+    "useOverlayHistory",
     "useSoundFeedback",
-    "useSoundSettings"
+    "useSoundSettings",
+    "useTheme"
    ],
    "hooks_definidos": [],
-   "edges": [],
-   "tabelas": [],
+   "edges": [
+    "competency-alerts",
+    "detect-new-device"
+   ],
+   "tabelas": [
+    "new_device_alerts",
+    "notifications",
+    "user_devices"
+   ],
    "rpcs": [],
    "buckets": [],
-   "canais_realtime": [],
+   "canais_realtime": [
+    "notifications-realtime"
+   ],
    "env": [
-    "NODE_ENV"
+    "DEV",
+    "NODE_ENV",
+    "VITE_DEPLOYED_EDGE_FUNCTIONS",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "tab",
+    "tablist"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
     "rpcs": []
    },
    "importado_por_outros_modulos": [
-    "components"
+    "components",
+    "pages"
    ],
    "depende_de_modulos": [
+    "components",
     "components/ui",
-    "lib"
+    "hooks",
+    "lib",
+    "services"
    ],
-   "pacotes_externos": []
+   "pacotes_externos": [
+    "date-fns",
+    "framer-motion",
+    "lucide-react"
+   ]
   },
   {
    "modulo": "components/onboarding",
@@ -8554,6 +8601,8 @@
     "separator",
     "short",
     "status",
+    "tab",
+    "tablist",
     "tooltip",
     "user"
    ],
@@ -10960,6 +11009,7 @@
     "components/memory",
     "components/mobile",
     "components/navigation",
+    "components/notifications",
     "components/onboarding",
     "components/prediction",
     "components/profile",
@@ -11122,7 +11172,7 @@
    "modulo": "lib",
    "arquivos": 129,
    "testes": 0,
-   "linhas": 23950,
+   "linhas": 23952,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12052,6 +12102,8 @@
     "separator",
     "short",
     "status",
+    "tab",
+    "tablist",
     "tooltip",
     "user"
    ],
@@ -12138,15 +12190,15 @@
   },
   {
    "modulo": "pages",
-   "arquivos": 87,
+   "arquivos": 88,
    "testes": 0,
-   "linhas": 26403,
+   "linhas": 26509,
    "itens_menu": [],
    "telas": [
     "/"
    ],
    "rotas_http": [],
-   "componentes": 87,
+   "componentes": 88,
    "hooks_locais": [
     "useAICoach",
     "useAcceptDuel",
@@ -13115,6 +13167,8 @@
     "separator",
     "short",
     "status",
+    "tab",
+    "tablist",
     "tooltip",
     "user"
    ],
@@ -13193,6 +13247,7 @@
     "components/memory",
     "components/mobile",
     "components/navigation",
+    "components/notifications",
     "components/onboarding",
     "components/prediction",
     "components/profile",
@@ -13917,6 +13972,7 @@
     "components/lms",
     "components/luckywheel",
     "components/manager",
+    "components/notifications",
     "components/onboarding",
     "components/prediction",
     "components/profile",
@@ -14957,6 +15013,8 @@
     "separator",
     "short",
     "status",
+    "tab",
+    "tablist",
     "tooltip",
     "user"
    ],
@@ -14984,7 +15042,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 319,
+   "testes": 320,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

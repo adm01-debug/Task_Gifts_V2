@@ -323,7 +323,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 64,
+   "usado_por": 65,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/pages/Achievements.tsx",
@@ -756,11 +756,12 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 24,
+   "usado_por": 25,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/FloatingActionButton.tsx",
     "src/components/MobileHeader.tsx",
+    "src/components/NotificationCenter.tsx",
     "src/components/dashboard/DashboardHeader.tsx",
     "src/components/mobile/MobileHidingHeader.tsx",
     "src/components/mobile/MobilePageLayout.tsx",
@@ -2955,9 +2956,11 @@
    "canais_realtime": [
     "notifications-realtime"
    ],
-   "usado_por": 1,
+   "usado_por": 3,
    "usado_por_arquivos": [
-    "src/components/NotificationCenter.tsx"
+    "src/components/NotificationCenter.tsx",
+    "src/components/notifications/ListaDeNotificacoes.tsx",
+    "src/pages/Notifications.tsx"
    ],
    "coberto_por_testes": 2
   },
@@ -4034,7 +4037,7 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 21,
+   "usado_por": 22,
    "usado_por_arquivos": [
     "src/pages/Achievements.tsx",
     "src/pages/AdminPanel.tsx",
@@ -4051,6 +4054,7 @@
     "src/pages/Index.tsx",
     "src/pages/LearningTrails.tsx",
     "src/pages/ManagerDashboard.tsx",
+    "src/pages/Notifications.tsx",
     "src/pages/PersonalStats.tsx",
     "src/pages/Profile.tsx",
     "src/pages/RealTimeAnalytics.tsx",

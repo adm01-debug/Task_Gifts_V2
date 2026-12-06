@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 89,
+  "urls": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
@@ -1554,10 +1554,12 @@
     "separator",
     "short",
     "status",
+    "tab",
+    "tablist",
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 854
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -3814,6 +3816,45 @@
    "lazy": false,
    "tipo": "tela",
    "caminho": "/mentoria",
+   "componente": "PageTransition",
+   "arquivo": "src/components/navigation/PageTransition.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useEffect",
+    "useLocation",
+    "useNavigationType",
+    "useReducedMotion",
+    "useRef"
+   ],
+   "hooks_locais": [
+    "useReducedMotion"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "alertdialog",
+    "button",
+    "dialog",
+    "status"
+   ],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "RotaCarregavel",
+    "Notifications"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/notificacoes",
    "componente": "PageTransition",
    "arquivo": "src/components/navigation/PageTransition.tsx",
    "definida_em": "src/App.tsx",
