@@ -3,14 +3,20 @@ import { afterEach, expect, it, vi } from "vitest";
 const sentry = vi.hoisted(() => ({ init: vi.fn() }));
 const main = vi.hoisted(() => ({ ligado: vi.fn(), vitals: vi.fn() }));
 
-vi.mock("@sentry/react", () => ({
-  init: sentry.init,
-  browserTracingIntegration: () => ({ name: "tracing" }),
-  replayIntegration: () => ({ name: "replay" }),
-}));
+vi.mock("@sentry/react", async (importOriginal) => {
+  // O main.tsx usa outras exportacoes do SDK (integracao de router, wrap do
+  // roteamento); herdar o modulo real evita quebrar a cada uma nova sem
+  // depender de manter a lista sincronizada no mock.
+  const real = await importOriginal<Record<string, unknown>>();
+  return {
+    ...real,
+    init: sentry.init,
+    browserTracingIntegration: () => ({ name: "tracing" }),
+    replayIntegration: () => ({ name: "replay" }),
+  };
+});
 vi.mock("react-dom/client", () => ({ createRoot: () => ({ render: vi.fn() }) }));
-vi.mock("@/App.tsx", () => ({ default: () => null }));
-vi.mock("@/lib/destinoSentryDeEventos", () => ({ ligarDestinoSentry: main.ligado }));
+vi.mock("@/App.tsx", () => ({ default: () => null }));vi.mock("@/lib/destinoSentryDeEventos", () => ({ ligarDestinoSentry: main.ligado }));
 vi.mock("@/lib/webVitals", () => ({ iniciarWebVitals: main.vitals }));
 
 const DSN = "https://public@example.test/1";
