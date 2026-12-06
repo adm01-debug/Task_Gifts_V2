@@ -24,6 +24,7 @@ import {
 } from "@/components/search/searchUtils";
 import { useAuth } from "@/hooks/useAuth";
 import { useRBAC } from "@/hooks/useRBAC";
+import { useHistoryModal } from "@/hooks/useHistoryModal";
 import { useShopRewards } from "@/hooks/useShop";
 import { lerEscopo, destinosVisiveis, acoesVisiveis } from "@/components/search/destinosDaBusca";
 
@@ -44,6 +45,13 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
 
   const debouncedSearchQuery = useDebounce(searchQuery, 300);
   const navigate = useNavigate();
+  // Etapa 180: o Voltar do celular fecha a busca em vez de sair da pagina.
+  const historicoDaBusca = useHistoryModal(open, () => setOpen(false), { id: "busca-global" });
+  /** Fecha a busca sem empilhar: clicar num resultado navega, nao "volta". */
+  const fecharBusca = useCallback(() => {
+    historicoDaBusca.descartarEntrada();
+    setOpen(false);
+  }, [historicoDaBusca]);
   // Etapa 172: nada de 4 consultas ao montar. A busca so' carrega ao abrir.
   const { data: trails, isLoading: carregandoTrilhas, isError: erroTrilhas, refetch: refazerTrilhas } =
     usePublishedTrails({ enabled: open });
@@ -87,7 +95,7 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
   const handleSelect = useCallback((type: string, id: string, label: string, icon: string) => {
     saveSearchTerm(debouncedSearchQuery, userId);
     setRecentSearches(saveRecentSearch({ id, type: type as RecentSearch["type"], label, icon }, userId));
-    setOpen(false);
+    fecharBusca();
     switch (type) {
       case "trail": navigate(`/trails/${id}`); break;
       // O painel de gestao so' filtra por ?quest= se o filtro ler a URL; a
@@ -99,7 +107,7 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
       // Antes ia sempre para o PROPRIO perfil, ignorando quem foi escolhido.
       case "user": navigate(`/profile?user=${encodeURIComponent(id)}`); break;
     }
-  }, [navigate, debouncedSearchQuery, userId, podeGerirQuests]);
+  }, [navigate, debouncedSearchQuery, userId, podeGerirQuests, fecharBusca]);
 
   const quickActions = useMemo(() => [
     { id: "dashboard", label: rotuloDoMenu("/"), icon: "ðŸ ", route: "/" },
@@ -112,7 +120,7 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
 
   const handleRecentSelect = useCallback((recent: RecentSearch) => {
     setRecentSearches(saveRecentSearch({ id: recent.id, type: recent.type, label: recent.label, icon: recent.icon }, userId));
-    setOpen(false);
+    fecharBusca();
     const actionRoutes = Object.fromEntries(quickActions.map((a) => [a.id, a.route]));
     switch (recent.type) {
       case "trail": navigate(`/trails/${recent.id}`); break;
@@ -122,7 +130,7 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
       case "user": navigate(`/profile?user=${encodeURIComponent(recent.id)}`); break;
       case "action": if (actionRoutes[recent.id]) navigate(actionRoutes[recent.id]); break;
     }
-  }, [navigate, quickActions, userId, podeGerirQuests]);
+  }, [navigate, quickActions, userId, podeGerirQuests, fecharBusca]);
 
   const handleRemoveRecent = useCallback((e: React.MouseEvent, id: string, type: string) => {
     e.stopPropagation();
@@ -227,27 +235,27 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
   const handleTela = useCallback((rota: string, label: string) => {
     saveSearchTerm(debouncedSearchQuery, userId);
     setRecentSearches(saveRecentSearch({ id: rota, type: "action", label, icon: "🧭" }, userId));
-    setOpen(false);
+    fecharBusca();
     navigate(rota);
-  }, [debouncedSearchQuery, userId, navigate]);
+  }, [debouncedSearchQuery, userId, navigate, fecharBusca]);
 
   const handleAcao = useCallback((acao: { id: string; label: string; icon: string; route: string }) => {
     saveSearchTerm(debouncedSearchQuery, userId);
     setRecentSearches(saveRecentSearch({ id: acao.id, type: "action", label: acao.label, icon: acao.icon }, userId));
-    setOpen(false);
+    fecharBusca();
     navigate(acao.route);
-  }, [debouncedSearchQuery, userId, navigate]);
+  }, [debouncedSearchQuery, userId, navigate, fecharBusca]);
 
   const handleRecompensa = useCallback((recompensa: { id: string; name: string; price_coins: number }) => {
     saveSearchTerm(debouncedSearchQuery, userId);
-    setOpen(false);
+    fecharBusca();
     // Abre a recompensa na loja (etapa 176 trata o param ?reward=<id>).
     navigate(`/loja?reward=${encodeURIComponent(recompensa.id)}`);
-  }, [debouncedSearchQuery, userId, navigate]);
+  }, [debouncedSearchQuery, userId, navigate, fecharBusca]);
 
   const handleQuickAction = (action: typeof quickActions[0]) => {
     setRecentSearches(saveRecentSearch({ id: action.id, type: "action", label: action.label, icon: action.icon }, userId));
-    setOpen(false);
+    fecharBusca();
     navigate(action.route);
   };
 
@@ -276,7 +284,7 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
         </motion.button>
       )}
 
-      <CommandDialog open={open} onOpenChange={setOpen}>
+      <CommandDialog open={open} onOpenChange={(aberto) => (aberto ? setOpen(true) : fecharBusca())}>
         <div className="flex items-center border-b border-border">
           <CommandInput placeholder="Buscar trilhas, quests, usuÃ¡rios..." className="flex-1" value={searchQuery} onValueChange={setSearchQuery} />
           <Button

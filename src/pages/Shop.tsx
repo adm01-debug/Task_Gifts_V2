@@ -12,6 +12,7 @@ import { CelebrationEffect } from "@/components/CelebrationEffect";
 import { FlashSalesBanner } from "@/components/FlashSalesBanner";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useHistoryModal } from "@/hooks/useHistoryModal";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 import { useShopRewards, usePurchaseReward, useActivePromotions } from "@/hooks/useShop";
@@ -214,6 +215,19 @@ export default function Shop() {
     }
   }, [celebracaoPendente, triggerCelebration]);
 
+  // Etapa 180: o Voltar do celular fecha a confirmacao em vez de sair da loja.
+  const fecharResgate = useCallback(() => {
+    if (recibo) fecharRecibo();
+    else setSelectedReward(null);
+  }, [recibo, fecharRecibo]);
+  // ?item=<id> e' a propria entrada do modal: fechar troca a URL no lugar, sem
+  // voltar de novo e sem sair da loja.
+  const historicoDoResgate = useHistoryModal(!!selectedReward || !!recibo, fecharResgate, {
+    id: "resgate-loja",
+    consumir: "substituir",
+  });
+
+
   const handlePurchase = (reward: ShopReward) => {
     // Abre o dialogo com a chave da operacao; repetir o clique reusa a mesma.
     lembrarGatilho(
@@ -404,7 +418,7 @@ export default function Shop() {
            </Tabs>
          </div>
        </div>
-        <Dialog open={!!selectedReward || !!recibo} onOpenChange={(aberto) => { if (!aberto && travadoPeloEnvio) return; if (!aberto) { if (recibo) fecharRecibo(); else setSelectedReward(null); } }}>
+        <Dialog open={!!selectedReward || !!recibo} onOpenChange={(aberto) => { if (!aberto && travadoPeloEnvio) return; if (!aberto) fecharResgate(); }}>
           <DialogContent
             aria-busy={purchaseMutation.isPending}
             showClose={!travadoPeloEnvio}
@@ -533,6 +547,16 @@ export default function Shop() {
               {envioDemorouDemais && (
                 <p role="status" className="text-sm font-medium text-warning-strong">
                   A confirmação está demorando. Confira a aba Histórico de resgates antes de tentar de novo
+                </p>
+              )}
+
+              {/* Etapa 181: quem fecha o aviso de erro perdia a informacao (so havia toast). */}
+              {!recibo && purchaseMutation.isError && (
+                <p role="alert" className="text-sm font-medium text-destructive">
+                  O resgate não foi concluído:{" "}
+                  {purchaseMutation.error instanceof Error
+                    ? purchaseMutation.error.message
+                    : "tente novamente."}
                 </p>
               )}
 
