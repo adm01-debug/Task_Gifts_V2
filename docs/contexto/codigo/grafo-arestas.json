@@ -3569,6 +3569,16 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/skeleton.tsx": [
+   "src/components/ui/skeletons/catalogo.tsx",
+   "src/components/ui/skeletons/gamificacao.tsx",
+   "src/lib/utils.ts"
+  ],
+  "src/components/ui/skeletons/catalogo.tsx": [
+   "src/components/ui/skeleton.tsx",
+   "src/lib/utils.ts"
+  ],
+  "src/components/ui/skeletons/gamificacao.tsx": [
+   "src/components/ui/skeleton.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/slider.tsx": [

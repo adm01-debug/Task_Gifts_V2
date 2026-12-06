@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1093,
- "arestas": 5001,
+ "nos": 1095,
+ "arestas": 5007,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 221
+   "importado_por": 223
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 170
+   "importado_por": 172
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -166,7 +166,7 @@
   }
  ],
  "ciclos": {
-  "total": 3,
+  "total": 4,
   "maiores": [
    {
     "tamanho": 74,
@@ -183,6 +183,14 @@
      "src/components/navigation/index.ts",
      "src/components/sidebar/SidebarNavGroup.tsx",
      "src/components/sidebar/index.ts"
+    ]
+   },
+   {
+    "tamanho": 3,
+    "arquivos": [
+     "src/components/ui/skeleton.tsx",
+     "src/components/ui/skeletons/catalogo.tsx",
+     "src/components/ui/skeletons/gamificacao.tsx"
     ]
    },
    {

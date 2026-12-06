@@ -9059,13 +9059,13 @@
   },
   {
    "modulo": "components/ui",
-   "arquivos": 69,
+   "arquivos": 71,
    "testes": 0,
-   "linhas": 10287,
+   "linhas": 10298,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 64,
+   "componentes": 66,
    "hooks_locais": [
     "useAccessibility",
     "useAccessibilityOpcoes",

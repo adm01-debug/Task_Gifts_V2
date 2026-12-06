@@ -7,7 +7,7 @@
    "src/pages (1)"
   ],
   "componentes": [
-   "src/components (453)",
+   "src/components (455)",
    "src/pages (88)",
    "src/contexts (6)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (550)"
+  ".tsx (552)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "refactor(skeletons): dividir skeleton.tsx por dominio (anexo A52) (#496)",
    "refactor: defaults de recompensa do template de cargo numa constante (anexo A) (#495)",
    "fix: hover no toque, dimensoes de imagem e eNPS mobile (anexo A lote 4) (#492)",
    "fix: guard de env do Supabase tambem no build:dev (anexo A) (#494)",
-   "fix: consolida /security e /security-dashboard numa unica tela (anexo A) (#493)",
-   "fix: reacao otimista e toast fora da camada de service (anexo A) (#491)"
+   "fix: consolida /security e /security-dashboard numa unica tela (anexo A) (#493)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
