@@ -3,13 +3,53 @@ import { ErrorState } from "@/components/ui/error-state";
 import { Button } from "@/components/ui/button";
 import { RefreshCcw, Home, ChevronDown, ChevronUp, DownloadCloud, WifiOff } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { logger } from "@/services/loggingService";
 import { erroDeChunk } from "@/lib/lazyWithRetry";
+import { descricaoDoCrash, encurtarCodigo, reportarErro } from "@/lib/reportError";
+import { envDeExecucao } from "@/lib/envDeExecucao";
+
+function CodigoDeSuporte({ codigo }: { codigo: string | null }) {
+  const [copiado, setCopiado] = useState(false);
+  if (!codigo) return null;
+  return (
+    <div className="flex items-center justify-center gap-2 mt-3">
+      <span className="text-xs text-muted-foreground">Código para o suporte:</span>
+      <code className="text-xs font-mono px-2 py-1 rounded-md bg-muted/60 select-all">{codigo}</code>
+      <button
+        type="button"
+        onClick={() => {
+          navigator.clipboard?.writeText(codigo).then(
+            () => setCopiado(true),
+            () => setCopiado(false),
+          );
+        }}
+        className="text-xs underline text-muted-foreground hover:text-foreground"
+      >
+        {copiado ? "Copiado" : "Copiar"}
+      </button>
+    </div>
+  );
+}
 
 function ErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
   const navigate = useNavigate();
   const [showDetails, setShowDetails] = useState(false);
+  const [codigo, setCodigo] = useState<string | null>(null);
+  // O `onError` do react-error-boundary roda no componentDidCatch, DEPOIS de
+  // comitar o fallback: o id calculado la nunca apareceria aqui. A captura
+  // acontece neste effect, com trava de ref — o StrictMode invoca effect duas
+  // vezes em dev e sem a trava o mesmo erro viraria dois eventos.
+  const jaEnviado = useRef(false);
+  useEffect(() => {
+    if (jaEnviado.current) return;
+    jaEnviado.current = true;
+    // Falha de chunk nao e bug: e deploy novo por baixo da aba aberta e a tela
+    // de "atualizar" ja resolve. Vira ruido no Sentry.
+    if (erroDeChunk(error)) return;
+    const id = reportarErro(error, { origem: "global" });
+    setCodigo(id ? encurtarCodigo(id) : null);
+  }, [error]);
 
   // Falha de chunk = o deploy mudou os arquivos por baixo da aba aberta. Nada
   // foi "notificado" a ninguem: a saida e recarregar para pegar a versao nova.
@@ -67,29 +107,34 @@ function ErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
     <ErrorState
       variant="crash"
       title="Algo deu errado"
-      description="Encontramos um problema inesperado. Nossa equipe foi notificada."
+      description={descricaoDoCrash(codigo)}
       onRetry={resetErrorBoundary}
       homeTo="/"
       homeLabel="Ir para início"
       className="min-h-screen"
     >
-      <div className="mt-2">
-        <button
-          onClick={() => setShowDetails(!showDetails)}
-          className="text-xs text-muted-foreground flex items-center justify-center mx-auto hover:text-muted-foreground transition-colors"
-        >
-          {showDetails ? <ChevronUp className="w-3 h-3 mr-1" /> : <ChevronDown className="w-3 h-3 mr-1" />}
-          {showDetails ? "Ocultar detalhes" : "Detalhes técnicos (dev)"}
-        </button>
+      <CodigoDeSuporte codigo={codigo} />
+      {/* Mensagem crua do erro so em dev: para o colaborador e ruido (e pode
+          carregar dado tecnico que nao interessa a ele). */}
+      {envDeExecucao().dev && (
+        <div className="mt-2">
+          <button
+            onClick={() => setShowDetails(!showDetails)}
+            className="text-xs text-muted-foreground flex items-center justify-center mx-auto hover:text-muted-foreground transition-colors"
+          >
+            {showDetails ? <ChevronUp className="w-3 h-3 mr-1" /> : <ChevronDown className="w-3 h-3 mr-1" />}
+            {showDetails ? "Ocultar detalhes" : "Detalhes técnicos (dev)"}
+          </button>
 
-        {showDetails && (
-          <div className="mt-4 p-4 bg-muted/50 rounded-xl text-left overflow-auto max-h-40 border border-border/20 backdrop-blur-sm">
-            <code className="text-caption text-destructive break-words font-mono">
-              {error instanceof Error ? error.message : String(error)}
-            </code>
-          </div>
-        )}
-      </div>
+          {showDetails && (
+            <div className="mt-4 p-4 bg-muted/50 rounded-xl text-left overflow-auto max-h-40 border border-border/20 backdrop-blur-sm">
+              <code className="text-caption text-destructive break-words font-mono">
+                {error instanceof Error ? error.message : String(error)}
+              </code>
+            </div>
+          )}
+        </div>
+      )}
     </ErrorState>
   );
 }
@@ -102,12 +147,13 @@ export function GlobalErrorBoundary({ children }: { children: React.ReactNode })
       // Sem isto o fallback de erro fica preso na tela: o usuário navega para
       // outra rota e continua vendo "Algo deu errado" da rota anterior.
       resetKeys={[location.pathname]}
-      // Este é o boundary que fica na volta de todas as rotas: sem onError, o
-      // crash de render morre no console e o Sentry nunca fica sabendo (a tela
-      // promete "nossa equipe foi notificada").
+      // Etapa 192: o envio ao Sentry e o codigo de suporte sao feitos dentro do
+      // fallback (com trava de envio unico). Aqui so fica o log local — o
+      // `logger.error` chama `captureException` por conta propria e, junto com o
+      // fallback, contava o MESMO crash duas vezes no Sentry.
       onError={(error, info) => {
-        logger.error("GlobalErrorBoundary caught an error", "GlobalErrorBoundary", {
-          erro: error,
+        logger.warn("GlobalErrorBoundary caught an error", "GlobalErrorBoundary", {
+          erro: error instanceof Error ? error.message : String(error),
           componentStack: info.componentStack,
         });
       }}
