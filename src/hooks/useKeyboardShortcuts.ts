@@ -37,6 +37,17 @@ const SELETOR_DE_DIGITACAO = [
   "[role='slider']",
 ].join(", ");
 
+/** Overlays que nao se declaram dialog: sheet, popover, menu, dropdown. */
+const OVERLAYS_NAO_ARIA = [
+  "[data-radix-popper-content-wrapper]",
+  "[role='menu']",
+  "[role='menubar']",
+  "[role='listbox']",
+  "[role='tooltip']",
+  "[data-state='open'][data-side]",
+  "[cmdk-root]",
+].join(", ");
+
 /**
  * Hook for keyboard shortcuts
  * Power users can navigate quickly using keyboard combinations
@@ -114,6 +125,10 @@ export function useKeyboardShortcuts() {
     if (target.closest(SELETOR_DE_DIGITACAO)) return;
     // Dialogo aberto (ajuda, resgate, sheet): as letras pertencem a ele.
     if (target.closest("[role='dialog'], [role='alertdialog']")) return;
+    // Overlay fora do padrao ARIA (sheet, popover, menu, painel de comandos,
+    // dropdown): as letras tambem pertencem a ele — sem isto, o "G" digitado
+    // numa lista aberta trocava a tela por tras.
+    if (target.closest(OVERLAYS_NAO_ARIA)) return;
 
     const key = event.key.toLowerCase();
 

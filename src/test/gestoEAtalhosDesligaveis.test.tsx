@@ -163,6 +163,22 @@ describe("atalhos de teclado (etapa 139)", () => {
     expect(result.current.gPressed).toBe(false);
   });
 
+  it("G dentro de overlay sem role=dialog (sheet, menu, lista) não arma o modo", () => {
+    const { result } = renderHook(() => useKeyboardShortcuts(), { wrapper: envolver });
+    const overlays = document.createElement("div");
+    overlays.innerHTML = `
+      <div data-radix-popper-content-wrapper><button>item popover</button></div>
+      <div role="menu"><button>item menu</button></div>
+      <div role="listbox"><button>item lista</button></div>
+    `;
+    document.body.appendChild(overlays);
+
+    for (const item of Array.from(overlays.querySelectorAll("button"))) {
+      act(() => teclar(item as HTMLElement, { key: "g" }));
+      expect(result.current.gPressed).toBe(false);
+    }
+  });
+
   it("com os atalhos desligados nem G nem ? fazem nada", () => {
     salvarPreferenciaDeApoio("atalhosDeTeclado", false);
     const { result } = renderHook(() => useKeyboardShortcuts(), { wrapper: envolver });
