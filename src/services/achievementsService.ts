@@ -97,7 +97,7 @@ export const achievementsService = {
     const coins = achievement.coin_reward ?? 0;
 
     if (xp > 0) {
-      const { error: xpError } = await (supabase as any).rpc("add_xp", {
+      const { error: xpError } = await supabase.rpc("add_xp", {
         p_user_id: userId,
         p_kind: "achiev",
         p_source_id: achievementKey,
@@ -109,7 +109,7 @@ export const achievementsService = {
     }
 
     if (coins > 0) {
-      const { error: coinsError } = await (supabase as any).rpc("add_coins", {
+      const { error: coinsError } = await supabase.rpc("add_coins", {
         p_user_id: userId,
         p_kind: "achiev",
         p_source_id: achievementKey,
@@ -261,6 +261,23 @@ export const achievementsService = {
     }
 
     return null;
+  },
+
+  /** Conquistas desbloqueadas do usuario, com os dados da conquista. */
+  async listUnlockHistory(userId: string): Promise<Array<{
+    unlocked_at: string;
+    achievements: { name: string; icon: string; rarity: string; xp_reward: number };
+  }>> {
+    const { data, error } = await supabase
+      .from("user_achievements")
+      .select("unlocked_at, achievements (name, icon, rarity, xp_reward)")
+      .eq("user_id", userId)
+      .order("unlocked_at", { ascending: true });
+    if (error) throw error;
+    return (data ?? []).filter((row) => row.achievements !== null) as Array<{
+      unlocked_at: string;
+      achievements: { name: string; icon: string; rarity: string; xp_reward: number };
+    }>;
   },
 
   async checkQuestAchievements(userId: string): Promise<Achievement | null> {

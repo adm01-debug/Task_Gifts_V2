@@ -9,6 +9,7 @@ import { Activity, Webhook, ShieldAlert, Zap, Download } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend, AreaChart, Area } from "recharts";
 import { toCSV, downloadCSV } from "@/lib/csvExport";
 import { BackLink } from "@/components/navigation/BackLink";
+import { SkeletonList } from "@/components/ui/skeleton";
 
 interface SLOData {
   window_hours: number;
@@ -135,7 +136,11 @@ export default function ReliabilitySLO() {
         </div>
 
         {sloLoading && (
-          <Card><CardContent className="p-8 text-center text-muted-foreground">Carregando métricas SLO...</CardContent></Card>
+          <Card>
+            <CardContent className="p-8" aria-busy="true" aria-label="Carregando métricas SLO">
+              <SkeletonList items={4} />
+            </CardContent>
+          </Card>
         )}
 
         {slo && (

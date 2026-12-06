@@ -168,7 +168,7 @@ export const attendanceService = {
 
     // Caminho novo: quem decide hora, fuso, pontualidade e streak é o servidor
     // (20261232040000). O relógio do celular deixa de valer para pontualidade.
-    const { data: rpc, error: erroRpc } = await (supabase as any).rpc('attendance_check_in');
+    const { data: rpc, error: erroRpc } = await supabase.rpc('attendance_check_in');
     if (erroRpc && !funcaoAusente(erroRpc)) {
       throw new Error(erroRpc.message || 'Não foi possível registrar o ponto.');
     }
@@ -354,7 +354,7 @@ export const attendanceService = {
     if (!todayRecord || todayRecord.check_out) return null;
 
     // Caminho novo: a hora de saída também vem do servidor.
-    const { error: erroRpc } = await (supabase as any).rpc('attendance_check_out');
+    const { error: erroRpc } = await supabase.rpc('attendance_check_out');
     if (!erroRpc) {
       return await this.getTodayRecord(userId);
     }

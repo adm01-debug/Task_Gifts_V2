@@ -10,6 +10,7 @@ import { toCSV, downloadCSV } from "@/lib/csvExport";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { BackLink } from "@/components/navigation/BackLink";
+import { SkeletonList } from "@/components/ui/skeleton";
 
 interface DigestRow {
   week_key: string;
@@ -115,7 +116,11 @@ export default function SecurityDigests() {
         </div>
 
         {isLoading && (
-          <Card><CardContent className="p-8 text-center text-muted-foreground">Carregando histórico...</CardContent></Card>
+          <Card>
+            <CardContent className="p-8" aria-busy="true" aria-label="Carregando histórico">
+              <SkeletonList items={4} />
+            </CardContent>
+          </Card>
         )}
 
         {error && (

@@ -1,5 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
+import { pdiService } from "@/services/pdiService";
+import { profilesService } from "@/services/profilesService";
+import { nineBoxService } from "@/services/nineBoxService";
+import { certificationsService } from "@/services/certificationsService";
 import { useAuth } from "./useAuth";
 
 export interface PDIAlert {
@@ -62,23 +65,13 @@ async function fetchPDIAlerts(_departmentId?: string): Promise<PDIAlert[]> {
   const in30Days = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
 
   // 1. PDIs vencidos ou próximos de vencer
-  const { data: pdiData } = await supabase
-    .from("development_plans")
-    .select(`
-      id,
-      title,
-      target_date,
-      status,
-      user_id
-    `)
-    .in("status", ["active", "in_progress"])
-    .order("target_date", { ascending: true });
+  const pdiData = await pdiService.getActivePlansForAlerts();
 
   // Get profiles separately
   const userIds = [...new Set((pdiData as PDIData[] | null)?.map(p => p.user_id) || [])];
-  const { data: profiles } = userIds.length > 0 
-    ? await supabase.from("profiles").select("id, display_name, avatar_url").in("id", userIds)
-    : { data: [] };
+  const profiles = userIds.length > 0
+    ? await profilesService.getPublicByIds(userIds)
+    : [];
   
   const profileMap = new Map<string, Profile>();
   (profiles as Profile[] | null)?.forEach(p => profileMap.set(p.id, p));
@@ -120,24 +113,13 @@ async function fetchPDIAlerts(_departmentId?: string): Promise<PDIAlert[]> {
   });
 
   // 2. Ações de PDI vencidas
-  const { data: actionsData } = await supabase
-    .from("development_plan_actions")
-    .select(`
-      id,
-      title,
-      due_date,
-      status,
-      plan_id
-    `)
-    .in("status", ["pending", "in_progress"])
-    .lt("due_date", now.toISOString())
-    .limit(20);
+  const actionsData = await pdiService.getOverdueActions(now.toISOString());
 
   // Get plan info for actions
   const planIds = [...new Set((actionsData as ActionData[] | null)?.map(a => a.plan_id) || [])];
-  const { data: plans } = planIds.length > 0
-    ? await supabase.from("development_plans").select("id, user_id").in("id", planIds)
-    : { data: [] };
+  const plans = planIds.length > 0
+    ? await pdiService.getPlanOwners(planIds)
+    : [];
   
   const planMap = new Map<string, { id: string; user_id: string }>();
   (plans as { id: string; user_id: string }[] | null)?.forEach(p => planMap.set(p.id, p));
@@ -162,19 +144,7 @@ async function fetchPDIAlerts(_departmentId?: string): Promise<PDIAlert[]> {
   });
 
   // 3. Avaliações 9-Box com baixo desempenho
-  const { data: lowPerformance } = await supabase
-    .from("nine_box_evaluations")
-    .select(`
-      id,
-      user_id,
-      box_position,
-      performance_score,
-      potential_score,
-      created_at
-    `)
-    .in("box_position", [1, 4]) // Baixo desempenho
-    .order("created_at", { ascending: false })
-    .limit(10);
+  const lowPerformance = await nineBoxService.getLowPerformanceEvaluations();
 
   // Deduplicate by user_id (keep only latest evaluation)
   const latestByUser = new Map<string, NineBoxEvaluation>();
@@ -201,26 +171,14 @@ async function fetchPDIAlerts(_departmentId?: string): Promise<PDIAlert[]> {
   });
 
   // 4. Certificações expirando
-  const { data: certifications } = await supabase
-    .from("user_certifications")
-    .select(`
-      id,
-      user_id,
-      expires_at,
-      status,
-      certification_id
-    `)
-    .eq("status", "active")
-    .lt("expires_at", in30Days.toISOString())
-    .gt("expires_at", now.toISOString())
-    .limit(10);
+  const certifications = await certificationsService.getExpiringAssignments(
+    now.toISOString(),
+    in30Days.toISOString(),
+  );
 
   if (certifications && certifications.length > 0) {
     const certIds = [...new Set((certifications as UserCertification[]).map(c => c.certification_id))];
-    const { data: certInfo } = await supabase
-      .from("certifications")
-      .select("id, name")
-      .in("id", certIds);
+    const certInfo = await certificationsService.getByIds(certIds);
     
     const certMap = new Map((certInfo as { id: string; name: string }[] | null)?.map(c => [c.id, c]) || []);
 

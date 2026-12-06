@@ -239,6 +239,38 @@ export const profilesService = {
     return { xp: row.xp, level: row.level, coins: row.coins, already: row.already };
   },
 
+  /**
+   * Rank do usuario na gamificacao inteira.
+   *
+   * Rank = 1 + quantos perfis tem mais XP que o meu, calculado com tres
+   * contagens agregadas no servidor (nenhuma linha de perfil trafega). Empate
+   * divide a posicao, sem depender da ordem de retorno das linhas.
+   */
+  async getRank(id: string): Promise<{ xp: number; rank: number | null; totalUsers: number; percentile: number | null }> {
+    const { data: meuPerfil, error: erroPerfil } = await supabase
+      .from("profiles")
+      .select("xp")
+      .eq("id", id)
+      .single();
+    if (erroPerfil) throw erroPerfil;
+
+    const meuXp = meuPerfil?.xp ?? 0;
+
+    const [acima, total] = await Promise.all([
+      supabase.from("profiles").select("id", { count: "exact", head: true }).gt("xp", meuXp),
+      supabase.from("profiles").select("id", { count: "exact", head: true }),
+    ]);
+    if (acima.error) throw acima.error;
+    if (total.error) throw total.error;
+
+    const totalUsers = total.count ?? 0;
+    const rank = totalUsers > 0 ? (acima.count ?? 0) + 1 : null;
+    const percentile =
+      rank !== null && totalUsers > 0 ? Math.round(((totalUsers - rank) / totalUsers) * 100) : null;
+
+    return { xp: meuXp, rank, totalUsers, percentile };
+  },
+
   async incrementStreak(id: string): Promise<Profile> {
     const { data, error } = await supabase.rpc("increment_streak", { p_user_id: id });
     if (error) throw error;

@@ -359,6 +359,30 @@ export const certificationsService = {
    * Verificação pública de autenticidade. Não exige sessão: a RPC roda como
    * SECURITY DEFINER e devolve apenas dados não sensíveis do certificado.
    */
+  /** Certificacoes ativas vencendo dentro da janela informada. */
+  async getExpiringAssignments(fromIso: string, toIso: string) {
+    const { data, error } = await supabase
+      .from("user_certifications")
+      .select("id, user_id, expires_at, status, certification_id")
+      .eq("status", "active")
+      .lt("expires_at", toIso)
+      .gt("expires_at", fromIso)
+      .limit(10);
+    if (error) throw error;
+    return data ?? [];
+  },
+
+  /** Nomes das certificacoes por id. */
+  async getByIds(ids: string[]): Promise<Array<{ id: string; name: string }>> {
+    if (ids.length === 0) return [];
+    const { data, error } = await supabase
+      .from("certifications")
+      .select("id, name")
+      .in("id", ids);
+    if (error) throw error;
+    return data ?? [];
+  },
+
   async verifyCertificate(code: string): Promise<CertificateVerification | null> {
     const normalized = code.trim().toUpperCase();
     if (normalized.length < 6) return null;

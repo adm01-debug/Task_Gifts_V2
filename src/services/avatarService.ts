@@ -140,7 +140,7 @@ export const avatarService = {
 
   async purchaseItem(userId: string, itemId: string, price: number): Promise<void> {
     // Deduct coins atomically via RPC (SECURITY DEFINER) — valida saldo no banco
-    const { error: spendError } = await (supabase as any).rpc("spend_coins", {
+    const { error: spendError } = await supabase.rpc("spend_coins", {
       p_user_id: userId,
       p_amount: price,
     });

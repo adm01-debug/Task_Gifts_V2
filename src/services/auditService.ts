@@ -201,6 +201,23 @@ export const auditService = {
     });
   },
 
+  /** Historico de XP do usuario para a tela de estatisticas pessoais. */
+  async listXpGained(userId: string, sinceIso: string): Promise<Array<{
+    created_at: string;
+    new_data: unknown;
+    metadata: unknown;
+  }>> {
+    const { data, error } = await supabase
+      .from('audit_logs')
+      .select('created_at, new_data, metadata')
+      .eq('user_id', userId)
+      .eq('action', 'xp_gained')
+      .gte('created_at', sinceIso)
+      .order('created_at', { ascending: true });
+    if (error) throw error;
+    return data ?? [];
+  },
+
   async logProfileUpdate(userId: string, oldData: Record<string, unknown>, newData: Record<string, unknown>): Promise<void> {
     await this.log({
       user_id: userId,

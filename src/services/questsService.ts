@@ -295,6 +295,16 @@ export const questsService = {
     return { assignment: data, quest, comboResult };
   },
 
+  // Stats por usuario (tela de estatisticas pessoais)
+  async getAssignmentsByUser(userId: string) {
+    const { data, error } = await supabase
+      .from("quest_assignments")
+      .select("completed_at, started_at, custom_quests (difficulty, xp_reward)")
+      .eq("user_id", userId);
+    if (error) throw error;
+    return data ?? [];
+  },
+
   // Stats
   async getQuestStats(questId: string): Promise<{
     totalAssigned: number;

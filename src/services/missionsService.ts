@@ -203,8 +203,8 @@ export const missionsService = {
     // Caminho novo: UPDATE condicional no banco (dono + concluída + ainda não
     // resgatada) numa operação só — dois cliques ou duas abas não passam os dois
     // (supabase/migrations/20261232010000).
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data: viaRpc, error: erroRpc } = await (supabase as any).rpc("claim_mission_reward", {
+     
+    const { data: viaRpc, error: erroRpc } = await supabase.rpc("claim_mission_reward", {
       p_progress_id: progressId,
     });
 
