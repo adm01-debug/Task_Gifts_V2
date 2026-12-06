@@ -16,7 +16,7 @@ export const avatarKeys = {
 };
 
 export function useAvatarItems(userId: string | undefined, userLevel: number = 1, userStreak: number = 0) {
-  const queryClient = useQueryClient();
+  const __queryClient = useQueryClient();
 
   // Initialize default items on first load
   useEffect(() => {

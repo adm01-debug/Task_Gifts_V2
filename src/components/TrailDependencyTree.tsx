@@ -112,7 +112,6 @@ function buildDependencyTree(
 
 function TreeNodeCard({ 
   node, 
-  isLast,
   parentConnector = false,
 }: { 
   node: TreeNode; 

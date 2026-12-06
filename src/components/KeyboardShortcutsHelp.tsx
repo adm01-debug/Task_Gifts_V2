@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Keyboard, X } from "lucide-react";
+import { Keyboard } from "lucide-react";
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
 import {
   Dialog,

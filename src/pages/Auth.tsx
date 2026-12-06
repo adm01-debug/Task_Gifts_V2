@@ -12,7 +12,7 @@ import { logger } from "@/services/loggingService";
 
 import { twoFactorService } from "@/services/twoFactorService";
 import { aguardandoSegundoFator, iniciarVerificacao, limparPendencia, loginPendente, marcarPendente } from "@/lib/pendingTwoFactor";
-import { CHAVE_DESTINO_POS_LOGIN, caminhoInternoSeguro, destinoPosLogin, destinoSeguro } from "@/lib/redirecionamentoSeguro";
+import { CHAVE_DESTINO_POS_LOGIN, destinoPosLogin, destinoSeguro } from "@/lib/redirecionamentoSeguro";
 import { getErrorMessage } from "@/lib/errorMessages";
 import { lovable } from "@/integrations/lovable/index";
 import { loginSchema, signupSchema, checkPasswordLeaked, tentativasRestantes } from "@/lib/authValidations";

@@ -10,8 +10,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Slider } from "@/components/ui/slider";
 import { usePulseSurveys } from "@/hooks/usePulseSurveys";
 import { useFormTelemetry } from "@/hooks/useFormTelemetry";
-import { ClipboardList, Check, ChevronRight, ChevronLeft, Send } from "lucide-react";
-import { format, differenceInDays } from "date-fns";
+import { ClipboardList, ChevronRight, ChevronLeft, Send } from "lucide-react";
+import { differenceInDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
 export function PulseSurveyWidget() {

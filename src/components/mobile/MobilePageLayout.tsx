@@ -47,7 +47,7 @@ export const MobilePageLayout = memo(function MobilePageLayout({
   subtitle,
   enableSwipeBack = true,
 }: MobilePageLayoutProps) {
-  const location = useLocation();
+  const _location = useLocation();
   const haptic = useHapticFeedback();
   const isMobile = useIsMobile();
   const isScrolled = useScrollHeader(10);

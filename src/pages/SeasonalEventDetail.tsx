@@ -6,7 +6,7 @@ import { differenceInDays, differenceInHours, format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Calendar, Clock, Gift, Sparkles, Trophy, Check, Coins } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";

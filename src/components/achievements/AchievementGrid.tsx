@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Trophy, Lock, CheckCircle2, Zap, Star, Share2, Award, SearchX, Layers } from "lucide-react";
+import { Lock, CheckCircle2, Zap, Star, Share2, Award, SearchX, Layers } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { format } from "date-fns";

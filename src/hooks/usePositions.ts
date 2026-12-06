@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { positionsService, Position, PositionTaskTemplate, UserPosition, TaskScore, TaskPenalty, PenaltyRule } from "@/services/positionsService";
+import { positionsService, Position, PositionTaskTemplate, PenaltyRule } from "@/services/positionsService";
 import { toast } from "sonner";
 
 // === POSITIONS ===

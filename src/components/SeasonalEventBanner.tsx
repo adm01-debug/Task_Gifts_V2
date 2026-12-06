@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
-import { formatDistanceToNow, differenceInDays, differenceInHours } from "date-fns";
+import { differenceInDays, differenceInHours } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { Calendar, Clock, Sparkles, Gift, ChevronRight } from "lucide-react";
+import { Clock, Gift, ChevronRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";

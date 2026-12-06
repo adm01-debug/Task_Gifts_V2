@@ -91,7 +91,7 @@ export function ProfileAchievements() {
                 const isUnlocked = unlockedIds.has(achievement.id);
                 const rarity = achievement.rarity || 'common';
                 const config = rarityConfig[rarity] || rarityConfig.common;
-                const RarityIcon = config.icon;
+                const _RarityIcon = config.icon;
 
                 return (
                   <Tooltip key={achievement.id}>

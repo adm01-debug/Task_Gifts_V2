@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { attendanceService, AttendanceRecord, AttendanceStreak, CheckInResult } from "@/services/attendanceService";
+import { attendanceService, AttendanceRecord, CheckInResult } from "@/services/attendanceService";
 import { useAuth } from "./useAuth";
 import { toast } from "sonner";
 import { logger } from "@/services/loggingService";

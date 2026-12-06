@@ -1,6 +1,6 @@
 import { useState, forwardRef, useCallback, useMemo, useRef, memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Heart, Send, Users, Sparkles, X, Search, AlertCircle } from "lucide-react";
+import { Heart, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -89,7 +89,6 @@ const GiveKudosForm = forwardRef<HTMLDivElement, GiveKudosFormProps>(({ onSucces
       },
     });
   }, [user?.id, selectedUser, selectedName, message, selectedBadge?.id, giveKudos, onSuccess, validateMessage]);
-
 
   return (
     <div ref={ref} className="space-y-4">

@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { useLocation, Link, useNavigate } from "react-router-dom";
-import { Home, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { tituloDaRota } from "@/lib/routes";
 import { Button } from "@/components/ui/button";
 import { SEOHead } from "@/components/SEOHead";

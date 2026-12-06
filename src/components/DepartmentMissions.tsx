@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback, memo, useEffect } from "react";
+import { useState, memo, useEffect } from "react";
 import { motion, AnimatePresence, useAnimation } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { 
@@ -9,15 +9,15 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { AllSelectItem } from "@/components/ui/all-select-item";
-import { Skeleton, SkeletonMissionList } from "@/components/ui/skeleton";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useDepartmentMissions, useClaimMissionReward } from "@/hooks/useMissions";
 import { useDepartments } from "@/hooks/useDepartments";
 import type { MissionWithProgress } from "@/services/missionsService";
 
-const frequencyConfig = {
+const _frequencyConfig = {
   daily: { label: "Dia", icon: Clock, color: "text-blue-500", bgColor: "bg-blue-500/10" },
   weekly: { label: "Sem", icon: Calendar, color: "text-purple-500", bgColor: "bg-purple-500/10" },
   monthly: { label: "Mês", icon: Trophy, color: "text-warning-strong", bgColor: "bg-warning/10" },

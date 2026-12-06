@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
- import { Menu, Bell, ChevronLeft } from "lucide-react";
+ import { Menu, Bell } from "lucide-react";
 import { motion } from "framer-motion";
  import { useNavigate, useLocation } from "react-router-dom";
 import { MobileDrawer } from "./MobileDrawer";
@@ -39,7 +39,7 @@ export function MobileHeader({
 }: MobileHeaderProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const isMobile = useIsMobile();
-  const navigate = useNavigate();
+  const _navigate = useNavigate();
    const location = useLocation();
 
    // Show back button if forced or if we're not on a root/tab page

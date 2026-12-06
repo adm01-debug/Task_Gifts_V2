@@ -58,7 +58,7 @@ export interface UseTypePreferencesResult {
 export function useTypePreferences(
   options: UseTypePreferencesOptions,
 ): UseTypePreferencesResult {
-  const { types, defaultsFor, priorityFor, moduleName } = options;
+  const {moduleName } = options;
   const { user } = useAuth();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState<string | null>(null);

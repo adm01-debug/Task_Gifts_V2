@@ -31,7 +31,6 @@ import {
   Fingerprint,
   Key,
   Smartphone,
-  Monitor,
   Trash2,
   Plus,
   Edit2,

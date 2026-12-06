@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Users, AlertTriangle, TrendingUp, Target, Crown, Shield, Clock, CheckCircle2, XCircle, Briefcase } from "lucide-react";
+import { AlertTriangle, TrendingUp, Target, Crown, Shield, Clock, CheckCircle2, XCircle, Briefcase } from "lucide-react";
 import { useCriticalPositions, useSuccessionManual, useSuccessionHealth } from "@/hooks/useSuccession";
 import { CriticalPosition } from "@/services/successionService";
 import { PositionsList } from "@/components/succession/PositionsList";

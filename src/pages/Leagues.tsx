@@ -1,4 +1,4 @@
- import { Trophy, TrendingUp, Shield, History, Star, Zap, Crown, Award, ChevronRight } from "lucide-react";
+ import { Shield, History, Star, Zap, Crown, Award, ChevronRight } from "lucide-react";
  import { motion } from "framer-motion";
  import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
  import { Badge } from "@/components/ui/badge";
@@ -15,8 +15,8 @@ import type { LeagueHistory } from "@/services/leaguesService";
 import { metaDoCiclo, percentoDoCiclo } from "@/lib/ligaBarra";
  
  export default function Leagues() {
-   const navigate = useNavigate();
-    const { leagues, myLeague, leaderboard, history, isLoading, error } = useLeagues();
+   const __navigate = useNavigate();
+    const { leagues, history, isLoading, error } = useLeagues();
  
    return (
      <PageShell 

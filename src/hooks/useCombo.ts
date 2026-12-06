@@ -8,10 +8,10 @@ export const comboKeys = {
 };
 
 // Store for tier-up explosion trigger
-let tierUpCallback: ((tier: number) => void) | null = null;
+let _tierUpCallback: ((tier: number) => void) | null = null;
 
 export function setTierUpCallback(callback: ((tier: number) => void) | null) {
-  tierUpCallback = callback;
+  _tierUpCallback = callback;
 }
 
 export function useTodayCombo() {

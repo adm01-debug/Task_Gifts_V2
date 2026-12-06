@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -52,7 +52,6 @@ function rankMedal(position: number | null): string | null {
 
 export default function CampaignHistory() {
   const { user } = useAuth();
-
 
   const { data, isLoading, error } = useQuery({
     queryKey: ["campaign-history", user?.id],

@@ -109,7 +109,7 @@ export function useAcceptDuel() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ duelId, userId }: { duelId: string; userId: string }) =>
+    mutationFn: ({ duelId }: { duelId: string; userId: string }) =>
       duelsService.acceptDuel(duelId),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: duelKeys.all });

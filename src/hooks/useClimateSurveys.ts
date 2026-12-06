@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { climateSurveyService, ClimateSurvey, ClimateSurveyQuestion, ClimatePillarScore } from "@/services/climateSurveyService";
+import { climateSurveyService, ClimateSurvey, ClimateSurveyQuestion } from "@/services/climateSurveyService";
 import { MIN_RESPONDENTS } from "@/services/engagementDiagnosticsService";
 import { toast } from "sonner";
 

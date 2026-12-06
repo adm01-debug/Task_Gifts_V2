@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, ReactNode, memo } from "react";
-import { Skeleton, SkeletonList, SkeletonChart, SkeletonStatCard, SkeletonWidget } from "@/components/ui/skeleton";
+import { SkeletonList, SkeletonChart, SkeletonStatCard, SkeletonWidget } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 

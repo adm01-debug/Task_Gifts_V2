@@ -1,7 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { activityCommentsService, ActivityComment } from "@/services/activityCommentsService";
+import { activityCommentsService } from "@/services/activityCommentsService";
 import { showErrorToast } from "@/lib/errorMessages";
 
 export const activityCommentsKeys = {

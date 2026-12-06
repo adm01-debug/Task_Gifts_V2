@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { kudosService, type KudosInsert, type KudosWithDetails } from "@/services/kudosService";
+import { kudosService, type KudosInsert } from "@/services/kudosService";
 import { useAuth } from "./useAuth";
 import { toast } from "@/components/ui/sonner";
 

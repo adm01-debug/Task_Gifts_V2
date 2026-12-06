@@ -19,7 +19,6 @@ import {
   useCreatePlanAction,
   useUpdatePlanAction,
   useDeletePlanAction,
-  useCompetencies,
 } from "@/hooks/useDevelopmentPlans";
 import { ACTION_TYPES, PRIORITY_COLORS } from "@/services/developmentPlanService";
 import { format } from "date-fns";

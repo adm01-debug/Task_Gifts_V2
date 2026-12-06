@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { missionsService, type DepartmentMission, type MissionWithProgress } from "@/services/missionsService";
+import { missionsService, type MissionWithProgress } from "@/services/missionsService";
 import { useAuth } from "./useAuth";
 import { toast } from "sonner";
 

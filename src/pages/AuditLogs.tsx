@@ -1,7 +1,7 @@
 import { useMemo, useCallback, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Shield, User, Activity, Clock, FileText, Settings } from "lucide-react";
+import { User, Activity, Clock, FileText, Settings } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { useRecentAuditLogsComAtualizacao } from "@/hooks/useAudit";
 import { useProfiles } from "@/hooks/useProfiles";
@@ -10,7 +10,7 @@ import { AuditFilters, actionLabels } from "@/components/audit/AuditFilters";
 import { AuditPagination, AuditTable } from "@/components/audit/AuditTable";
 import { SavedFiltersBar } from "@/components/filters/SavedFiltersBar";
 import type { SavedFilterPayload } from "@/services/savedFiltersService";
-import { format, startOfDay } from "date-fns";
+import { format } from "date-fns";
 import { paginar, usePaginaUrl } from "@/hooks/useUrlState";
 
 /** Entidade dos filtros salvos desta pagina (`saved_filters.entity_type`). */

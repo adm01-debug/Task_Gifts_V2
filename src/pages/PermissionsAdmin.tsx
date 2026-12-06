@@ -1,7 +1,7 @@
 import { RolePermissionsManager } from "@/components/admin/RolePermissionsManager";
 import { PermissionsManager } from "@/components/admin/PermissionsManager";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useQuery } from "@tanstack/react-query";
@@ -14,14 +14,13 @@ import {
   Users,
   Lock,
   UserCog,
-  ChevronLeft,
   Settings,
   Info
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 export default function PermissionsAdmin() {
-  const navigate = useNavigate();
+  const __navigate = useNavigate();
   const { permissions, roles, isLoading } = usePermissions();
 
   // Get user counts per role

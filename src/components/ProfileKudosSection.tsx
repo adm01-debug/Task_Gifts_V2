@@ -87,7 +87,7 @@ export const ProfileKudosSection = ({ userId }: ProfileKudosSectionProps) => {
   }, [kudosReceived, selectedBadge, selectedPeriod, searchQuery, profiles]);
 
   // Group badges by category for the filter
-  const badgesByCategory = useMemo(() => {
+  const _badgesByCategory = useMemo(() => {
     const grouped: Record<string, typeof badges> = {};
     badges.forEach(badge => {
       if (!grouped[badge.category]) {

@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import { Users, Target, Award, AlertTriangle, BarChart3, BookOpen, Flame, Filter, Brain, Crown, TrendingUp, KeyRound, ClipboardList } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -52,7 +52,7 @@ export default function ManagerDashboard() {
   const abrirNaAbaDeQuests = searchParams.has("quest");
 
   const { data: activeQuests = [] } = useQuests("active");
-  const isScrolled = useScrollHeader(10);
+  const __isScrolled = useScrollHeader(10);
 
   const departmentNameByUserId = useMemo(() => {
     const deptNameById = new Map(departments.map(d => [d.id, d.name]));
@@ -115,7 +115,7 @@ export default function ManagerDashboard() {
         ) / membrosComAtribuicao.length,
       )
     : null;
-  const avgCompletionLabel = avgCompletion === null ? "—" : `${avgCompletion}%`;
+  const __avgCompletionLabel = avgCompletion === null ? "—" : `${avgCompletion}%`;
   const avgStreak = teamMembers.length > 0 ? Math.round(teamMembers.reduce((acc, m) => acc + m.streak, 0) / totalMembers) : 0;
   const atRiskCount = teamMembers.filter(m => m.riskLevel === "high").length;
   const seo = useSEO();

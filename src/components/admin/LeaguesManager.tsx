@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Trophy, Plus, Edit2, Trash2, Save, X } from "lucide-react";
+import { Plus, Edit2, Trash2, Save, X } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -41,7 +41,7 @@ const defaultFormData: LeagueFormData = {
 };
 
 export function LeaguesManager() {
-  const { leagues, isLoading, createLeague, updateLeague, deleteLeague, isCreating, isUpdating, isDeleting } = useLeagues();
+  const { leagues, isLoading, createLeague, updateLeague, deleteLeague, isDeleting } = useLeagues();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [formData, setFormData] = useState<LeagueFormData>(defaultFormData);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -277,7 +277,6 @@ export function LeaguesManager() {
           ))}
         </div>
       </div>
-
 
         <ConfirmDialog
           open={!!excluirLiga}

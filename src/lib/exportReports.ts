@@ -187,7 +187,7 @@ export function exportToExcel(report: ReportData, options: ExportOptions = { for
 // PDF Export (HTML-based)
 // ============================================
 
-export function exportToPDF(report: ReportData, options: ExportOptions = { format: "pdf" }): void {
+export function exportToPDF(report: ReportData, _options: ExportOptions = { format: "pdf" }): void {
   const html = generatePDFHTML(report);
   
   // Open in new window for printing

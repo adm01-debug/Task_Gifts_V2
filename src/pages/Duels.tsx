@@ -11,13 +11,13 @@ import { useSEO } from "@/hooks/useSEO";
  import { PageShell } from "@/components/navigation";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
-import { useUserDuels, useAcceptDuel, useDeclineDuel, useCancelDuel, duelKeys } from "@/hooks/useDuels";
+import { useUserDuels, useAcceptDuel, useDeclineDuel, useCancelDuel } from "@/hooks/useDuels";
 import { DuelCard } from "@/components/duels/DuelCard";
 import { CreateDuelDialog } from "@/components/duels/CreateDuelDialog";
 import { SkeletonDuelList } from "@/components/ui/skeleton";
 
 const Duels = () => {
-  const navigate = useNavigate();
+  const __navigate = useNavigate();
   const { user, loading } = useAuth();
   // `?novo=1&oponente=<id>`: o link "desafiar" abre o dialogo de duelo ja' com
   // a pessoa escolhida, em vez de cair na pagina vazia.

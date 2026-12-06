@@ -1,6 +1,6 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { webauthnService, isWebAuthnSupported, isBiometricAvailable, WebAuthnCredential } from "@/services/webauthnService";
+import { webauthnService, isWebAuthnSupported, isBiometricAvailable } from "@/services/webauthnService";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 

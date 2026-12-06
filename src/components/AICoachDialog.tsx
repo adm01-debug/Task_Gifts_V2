@@ -1,28 +1,15 @@
-import { useState, useRef, useEffect, useMemo } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Lightbulb,
-  Copy,
-  Check,
-  Volume2,
-  VolumeX,
-  RotateCcw,
-  Maximize2,
-  Minimize2,
   Sparkles,
   Send,
-  X,
   Trash2,
   Bot,
   User,
   BookOpen,
   Clock,
   Zap,
-  Target,
-  Trophy,
-  Flame,
-  TrendingUp,
-  AlertCircle,
 } from "lucide-react";
 import { useHaptics } from "@/hooks/useHaptics";
 import { useSoundEffects } from "@/hooks/useSoundEffects";
@@ -176,7 +163,7 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
     navigate(`/trails/${trailId}`);
   };
 
-  const handleCopyMessage = async (content: string, index: number) => {
+  const _handleCopyMessage = async (content: string, index: number) => {
     try {
       await navigator.clipboard.writeText(content);
       setCopiedIndex(index);
@@ -187,7 +174,7 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
     }
   };
 
-  const handleRetryMessage = () => {
+  const _handleRetryMessage = () => {
     if (messages.length > 0) {
       const lastUserMessage = [...messages]
         .reverse()

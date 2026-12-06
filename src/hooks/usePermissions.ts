@@ -1,5 +1,5 @@
 ﻿import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { permissionsService, type Permission, type Role } from "@/services/permissionsService";
+import { permissionsService } from "@/services/permissionsService";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import { useState, useEffect } from "react";

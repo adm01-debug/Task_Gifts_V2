@@ -44,7 +44,7 @@ const TEMPLATE_FORM_PADRAO = {
 
 export const PositionsManager = () => {
   const { user } = useAuth();
-  const { data: positions = [], isLoading: loadingPositions } = usePositions();
+  const { data: positions = [], isLoading: _loadingPositions } = usePositions();
   const { data: departments = [] } = useDepartments();
   const { data: taskTemplates = [] } = useTaskTemplates();
   const { data: userPositions = [] } = useUserPositions();
@@ -75,7 +75,7 @@ export const PositionsManager = () => {
   const [templateForm, setTemplateForm] = useState({ ...TEMPLATE_FORM_PADRAO });
   const [assignForm, setAssignForm] = useState({ user_id: "", position_id: "", is_primary: true });
 
-  const handleSavePosition = async () => {
+  const _handleSavePosition = async () => {
     if (!positionForm.name) return;
     
     const data = {
@@ -115,7 +115,7 @@ export const PositionsManager = () => {
     });
   };
 
-  const handleAssignPosition = async () => {
+  const _handleAssignPosition = async () => {
     if (!assignForm.user_id || !assignForm.position_id) return;
     
     await assignPosition.mutateAsync({ userId: assignForm.user_id, positionId: assignForm.position_id, isPrimary: assignForm.is_primary });

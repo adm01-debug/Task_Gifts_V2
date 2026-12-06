@@ -37,7 +37,7 @@ export function atualizarAnuncioDeRota(titulo: string | null | undefined) {
  * `document.title`, que o useRouteTitle já escreveu) e reanuncia quando o
  * título real de um detalhe chega depois (trilhas/:id, campanhas).
  */
-export function anunciarRota(pathname: string) {
+export function anunciarRota(_pathname: string) {
   if (typeof window === "undefined") return;
   const regiao = document.getElementById(ID_DA_REGIAO);
   // Limpa para o mesmo título de outra rota voltar a ser anunciado.

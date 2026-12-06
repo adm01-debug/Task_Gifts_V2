@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -30,20 +30,14 @@ import {
   Users,
   User,
   Lock,
-  Settings,
   CheckCircle2,
   Search,
   Save,
   RotateCcw,
-  Eye,
-  Edit,
-  Trash2,
-  Plus,
   LayoutDashboard,
   UserCog,
   Building2,
   Trophy,
-  ShoppingBag,
   GraduationCap,
   MessageSquare,
   ClipboardList,

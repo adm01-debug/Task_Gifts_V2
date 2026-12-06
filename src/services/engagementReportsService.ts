@@ -1,5 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
-import { subMonths, format, startOfMonth, endOfMonth, startOfWeek, endOfWeek, addDays } from "date-fns";
+import { subMonths, format, startOfMonth, endOfMonth, startOfWeek, addDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
 export interface CompletionTrendData {

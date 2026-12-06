@@ -372,7 +372,7 @@ export const highPotentialService = {
     return 'low';
   },
 
-  generateRecommendation(score: number, factors: HighPotentialScore['factors'], risk: 'low' | 'medium' | 'high'): string {
+  generateRecommendation(score: number, _factors: HighPotentialScore['factors'], risk: 'low' | 'medium' | 'high'): string {
     if (score >= 80 && risk === 'low') {
       return 'Star Player - Incluir em programa de sucessão e retenção máxima';
     }

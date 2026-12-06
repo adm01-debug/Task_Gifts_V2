@@ -292,7 +292,7 @@ export function MiniWeeklyProgress({
   className,
 }: Pick<WeeklyGoalsTrackerProps, "goals" | "className">) {
   const completedGoals = goals.filter(g => g.current >= g.target).length;
-  const totalProgress = goals.reduce((acc, g) => acc + Math.min(g.current / g.target, 1), 0) / goals.length * 100;
+  const _totalProgress = goals.reduce((acc, g) => acc + Math.min(g.current / g.target, 1), 0) / goals.length * 100;
 
   return (
     <div className={cn("flex items-center gap-2", className)}>
