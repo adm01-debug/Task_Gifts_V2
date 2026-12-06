@@ -14,6 +14,7 @@ import { TelemetryStatsCards } from "@/components/admin/telemetry/TelemetryStats
 import { TopOffendersCard } from "@/components/admin/telemetry/TopOffendersCard";
 import { TelemetriaDeNavegacao } from "@/components/admin/telemetry/TelemetriaDeNavegacao";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { SatisfacaoPorRotaCard } from "@/components/admin/telemetry/SatisfacaoPorRotaCard";
 import { toast } from "sonner";
 import { PageShell } from "@/components/navigation";
  import { ProtectedRoute } from "@/components/rbac/ProtectedRoute";
@@ -254,6 +255,9 @@ function AdminTelemetriaContent() {
            <TelemetryStatsCards verySlow={verySlow} slow={slow} errors={errors} avgDuration={avgDuration} />
 
           <TopOffendersCard topOffenders={topOffenders} />
+
+          {/* Etapa 196: CES por tela ("Esta tela ajudou?"). */}
+          <SatisfacaoPorRotaCard />
 
           {/* Charts */}
           <TelemetryCharts rows={rows} timeFilter={timeFilter} />
