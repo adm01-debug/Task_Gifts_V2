@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Users, Plus, Calendar, CheckCircle2, MessageSquare, Brain, Sparkles } from "lucide-react";
+import { Users, Plus, Calendar, CheckCircle2, MessageSquare, Brain, Sparkles, AlertTriangle, RefreshCw } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -37,7 +37,7 @@ export default function Checkins() {
   const navigate = useNavigate();
   const isMobile = useIsMobile();
   const { isOffline } = useOnlineStatus();
-  const { templates, checkins, upcomingCheckins, isLoading, createCheckin, completeCheckin, addActionItem, toggleActionItem, isCreating } = useCheckins();
+  const { templates, checkins, upcomingCheckins, isLoading, isError, refetch, createCheckin, completeCheckin, addActionItem, toggleActionItem, isCreating } = useCheckins();
   const { data: profiles } = useProfiles();
   const { preparation, isLoading: isPreparationLoading, prepare: prepareOneOnOne, clear: clearPreparation } = useOneOnOnePreparationManual();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -124,7 +124,16 @@ export default function Checkins() {
           <TabsTrigger value="templates">Templates ({templates.length})</TabsTrigger>
         </TabsList>
         <TabsContent value="upcoming">
-          {isLoading ? <div className="text-center py-12 text-muted-foreground">Carregando…</div> : upcomingCheckins.length === 0 ? (
+          {isError ? (
+            <Card>
+              <CardContent className="py-12 text-center">
+                <AlertTriangle className="h-12 w-12 mx-auto mb-4 text-destructive" />
+                <h3 className="text-lg font-medium mb-2">Não foi possível carregar os check-ins</h3>
+                <p className="text-sm text-muted-foreground mb-4">Verifique sua conexão e tente novamente.</p>
+                <Button onClick={refetch} variant="outline"><RefreshCw className="h-4 w-4 mr-2" />Tentar novamente</Button>
+              </CardContent>
+            </Card>
+          ) : isLoading ? <div className="text-center py-12 text-muted-foreground">Carregando…</div> : upcomingCheckins.length === 0 ? (
             <Card><CardContent className="py-12 text-center"><Calendar className="h-12 w-12 mx-auto mb-4 text-muted-foreground" /><h3 className="text-lg font-medium mb-2">Nenhum check-in agendado</h3><Button onClick={() => setIsDialogOpen(true)}><Plus className="h-4 w-4 mr-2" />Agendar</Button></CardContent></Card>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">{upcomingCheckins.map((c) => <CheckinCard key={c.id} checkin={c} onSelect={setSelectedCheckin} onPrepare={handlePrepareOneOnOne} isPreparationLoading={isPreparationLoading} />)}</div>

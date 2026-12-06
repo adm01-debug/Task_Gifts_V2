@@ -1335,6 +1335,18 @@
   scroll-behavior: smooth;
 }
 
+/* O toggle do app e a preferencia do sistema tambem vencem esta classe:
+   sem isso o scroll suave continua mesmo com "menos movimento" ligado. */
+.reduce-motion .scroll-smooth-mobile {
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-smooth-mobile {
+    scroll-behavior: auto;
+  }
+}
+
 /* Prevent zoom on input focus (iOS) */
 @media screen and (max-width: 768px) {
   input[type="text"],
@@ -1344,8 +1356,13 @@
   input[type="tel"],
   input[type="url"],
   input[type="search"],
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"],
+  input[type="month"],
   textarea,
-  select {
+  select,
+  [contenteditable="true"] {
     font-size: 16px !important;
   }
 }

@@ -64,6 +64,12 @@ export function useCheckins() {
     checkins: myCheckinsQuery.data ?? [],
     upcomingCheckins: upcomingQuery.data ?? [],
     isLoading: myCheckinsQuery.isLoading,
+    isError: myCheckinsQuery.isError,
+    refetch: () => {
+      void myCheckinsQuery.refetch();
+      void upcomingQuery.refetch();
+      void templatesQuery.refetch();
+    },
     createCheckin: createCheckinMutation.mutate,
     completeCheckin: completeCheckinMutation.mutate,
     addActionItem: addActionItemMutation.mutate,

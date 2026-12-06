@@ -21,11 +21,6 @@ export default defineConfig({
     // por arquivo mas evita criar uma nova instância de jsdom a cada test file).
     // Reduz o tempo de setup de ~65% para ~20-30% do total.
     pool: "vmThreads",
-    poolOptions: {
-      vmThreads: {
-        useAtomics: true,
-      },
-    },
     // Coverage (usado em test:ci). Threshold calculado com base na cobertura
     // medida no primeiro run — subir progressivamente a cada Sprint.
     coverage: {
