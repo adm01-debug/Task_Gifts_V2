@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4de9851f3d71f421a88b9562d1c19e8895d2c75e` (2026-12-06T19:10:36-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `52d787ff1404df56079fe495a4ba30577eaf62ee` (2026-12-06T20:40:58-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1939 |
 | arquivos_codigo | 1482 |
-| linhas_codigo | 268735 |
+| linhas_codigo | 268684 |
 | rotas | 90 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -298,27 +298,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13125 nós · 35084 arestas · 952 comunidades · grafo do commit `4de9851f`
-- comunidades maiores: lucide-react (423), button.tsx (279), react (203), vitest (178), AdminPanel.tsx (169), client.ts (140), cn (114), Mentoria.tsx (114), react-router-dom (113), empty-state.tsx (112), ref_node_fs (111), useAuth (108)
+- 13122 nós · 35025 arestas · 941 comunidades · grafo do commit `52d787ff`
+- comunidades maiores: lucide-react (436), react (252), button.tsx (224), client.ts (209), cn (168), vitest (168), MobileBottomNav.tsx (140), AdminPanel.tsx (135), @testing-library/react (131), App.tsx (121), useAuth (109), Shop.tsx (102)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - src/App.tsx (30)
-- src/pages/Shop.tsx (28)
-- src/components/mobile/MobileBottomNav.tsx (20)
+- src/pages/Shop.tsx (29)
+- src/components/mobile/MobileBottomNav.tsx (21)
 - src/components/navigation/PageShell.tsx (20)
-- scripts/db-audit/consultas.sql (19)
+- scripts/db-audit/consultas.sql (16)
+- src/components/MobileDrawer.tsx (16)
 - src/index.css (16)
+- src/pages/Checkins.tsx (16)
 - src/pages/QuestBuilder.tsx (16)
-- src/components/MobileDrawer.tsx (15)
-- src/pages/Checkins.tsx (15)
-- src/pages/Profile.tsx (14)
+- src/pages/Profile.tsx (15)
+- src/pages/TrailDetail.tsx (14)
 - src/components/GlobalSearch.tsx (13)
-- src/pages/TrailDetail.tsx (13)
-- src/components/shop/RewardCard.tsx (12)
-- src/components/shop/PurchaseHistory.tsx (11)
-- src/pages/IncidentMetrics.tsx (11)
+- src/components/shop/RewardCard.tsx (13)
+- src/pages/IncidentMetrics.tsx (12)
+- src/pages/WebhookSubscriptionDetail.tsx (12)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -390,6 +390,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-06 `52d787f` refactor: remove imports e variaveis sem uso em 133 arquivos (anexo A17) (#529)
+- 2026-12-06 `b182c58` fix: lote K do anexo A (A64 tipagem das RPCs de gamificacao) (#525)
+- 2026-12-06 `a9e611a` fix: skeleton no carregamento de 9 telas (anexo A33) (#526)
+- 2026-12-06 `b698718` test: locator de email visivel no E2E (anexo A55) (#528)
 - 2026-12-06 `4de9851` refactor: tira consultas diretas ao supabase das paginas (anexo A75) (#527)
 - 2026-12-06 `fe235c6` fix: lote J do anexo A (A65, A74, A32) (#524)
 - 2026-12-06 `c9bf279` feat(observabilidade): release definido e sourcemaps ocultos no Sentry (anexo A18) (#511)
@@ -401,10 +405,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `3885855` test(services): cobre questsService (A23) (#503)
 - 2026-12-06 `2c7836c` feat(economia): ligar sinal de engajamento e saude da economia do XP (A13) (#506)
 - 2026-12-06 `c0525ed` test(loja): builder do supabase por tabela no shop.test (A16) (#505)
-- 2026-12-06 `00a4818` test(telemetria): importar o codigo real do AdminTelemetria (A15) (#504)
-- 2026-12-06 `d080e18` feat(seguranca): CSP completa, precache enxuto e caches limpos no logout (anexo A19/A24/A25/A63) (#499)
-- 2026-12-06 `b22325f` feat(observabilidade): release e environment corretos no Sentry (etapa 191) (#482)
-- 2026-12-06 `60baa1b` feat: tour por usuario, adiar e conclusao no perfil (etapa 177) (#472)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

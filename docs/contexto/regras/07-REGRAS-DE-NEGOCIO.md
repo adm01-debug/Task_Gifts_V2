@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4de9851f3d` · branch `main` · 2026-12-06 22:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `52d787ff14` · branch `main` · 2026-12-06 23:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2511,7 +2511,7 @@ _nenhum item encontrado_
   ```
   return Math.round( factors.performance * WEIGHTS.performance + factors.learning * WEIGHTS.learning + factors.engagement * WEIGHTS.engagement + factors.consistency * WEIGHTS.consistency + factors.collaboration * WEIGHTS.collaboration + factors.growth * WEIGHTS.growth );
   ```
-- **generateRecommendation(score: number, factors: HighPotentialScore['factors'], risk: 'low' | 'medium' | 'high')** — `src/services/highPotentialService.ts`
+- **generateRecommendation(score: number, _factors: HighPotentialScore['factors'], risk: 'low' | 'medium' | 'high')** — `src/services/highPotentialService.ts`
   ```
   if (score >= 80 && risk === 'low') { return 'Star Player - Incluir em programa de sucessão e retenção máxima'; } if (score >= 80 && risk !== 'low') { return 'Talento em risco - Ação urgente de retenção necessária'; } if (score >= 70) { return 'Alto potencial - Investir em desenvolvimento acelerado'; } if (score >= 60) { return 'Potencial promissor - Monitorar e desenvolver pontos fracos'; } return 'Em desenvolvimento - Acompanhar progresso regularmente';
   ```

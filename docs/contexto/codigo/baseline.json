@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4de9851f3d71f421a88b9562d1c19e8895d2c75e",
+  "commit": "52d787ff1404df56079fe495a4ba30577eaf62ee",
   "branch": "main",
-  "data_commit": "2026-12-06T19:10:36-03:00",
+  "data_commit": "2026-12-06T20:40:58-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "52d787f",
+    "data": "2026-12-06",
+    "assunto": "refactor: remove imports e variaveis sem uso em 133 arquivos (anexo A17) (#529)"
+   },
+   {
+    "sha": "b182c58",
+    "data": "2026-12-06",
+    "assunto": "fix: lote K do anexo A (A64 tipagem das RPCs de gamificacao) (#525)"
+   },
+   {
+    "sha": "a9e611a",
+    "data": "2026-12-06",
+    "assunto": "fix: skeleton no carregamento de 9 telas (anexo A33) (#526)"
+   },
+   {
+    "sha": "b698718",
+    "data": "2026-12-06",
+    "assunto": "test: locator de email visivel no E2E (anexo A55) (#528)"
+   },
    {
     "sha": "4de9851",
     "data": "2026-12-06",
@@ -111,57 +131,37 @@
     "sha": "1040252",
     "data": "2026-12-06",
     "assunto": "refactor: defaults de recompensa do template de cargo numa constante (anexo A) (#495)"
-   },
-   {
-    "sha": "96912de",
-    "data": "2026-12-06",
-    "assunto": "fix: hover no toque, dimensoes de imagem e eNPS mobile (anexo A lote 4) (#492)"
-   },
-   {
-    "sha": "728b552",
-    "data": "2026-12-06",
-    "assunto": "fix: guard de env do Supabase tambem no build:dev (anexo A) (#494)"
-   },
-   {
-    "sha": "99410df",
-    "data": "2026-12-06",
-    "assunto": "fix: consolida /security e /security-dashboard numa unica tela (anexo A) (#493)"
-   },
-   {
-    "sha": "43af463",
-    "data": "2026-12-06",
-    "assunto": "fix: reacao otimista e toast fora da camada de service (anexo A) (#491)"
    }
   ],
-  "arquivos_mudados_7d": 1068,
+  "arquivos_mudados_7d": 1089,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 206
+    "mudancas": 220
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 163
+    "mudancas": 166
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 63
+    "mudancas": 67
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 56
    },
    {
-    "pasta": "src/components/mobile",
-    "mudancas": 51
+    "pasta": "src/components/manager",
+    "mudancas": 53
    },
    {
-    "pasta": "src/components/manager",
-    "mudancas": 50
+    "pasta": "src/components/mobile",
+    "mudancas": 53
    },
    {
     "pasta": "src/components/engagement",
@@ -172,16 +172,16 @@
     "mudancas": 37
    },
    {
+    "pasta": "src/components/quiz",
+    "mudancas": 36
+   },
+   {
     "pasta": "src/components/campaigns",
     "mudancas": 35
    },
    {
     "pasta": "src/tests/unit",
     "mudancas": 35
-   },
-   {
-    "pasta": "src/components/quiz",
-    "mudancas": 34
    },
    {
     "pasta": "src/components/rbac",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
@@ -215,10 +215,18 @@
    },
    {
     "arquivo": "scripts/db-audit/consultas.sql",
-    "mudancas": 19
+    "mudancas": 16
+   },
+   {
+    "arquivo": "src/components/MobileDrawer.tsx",
+    "mudancas": 16
    },
    {
     "arquivo": "src/index.css",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "src/pages/Checkins.tsx",
     "mudancas": 16
    },
    {
@@ -226,15 +234,11 @@
     "mudancas": 16
    },
    {
-    "arquivo": "src/components/MobileDrawer.tsx",
-    "mudancas": 15
-   },
-   {
-    "arquivo": "src/pages/Checkins.tsx",
-    "mudancas": 15
-   },
-   {
     "arquivo": "src/pages/Profile.tsx",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 14
    },
    {
@@ -242,19 +246,31 @@
     "mudancas": 13
    },
    {
-    "arquivo": "src/pages/TrailDetail.tsx",
+    "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 13
    },
    {
-    "arquivo": "src/components/shop/RewardCard.tsx",
+    "arquivo": "src/pages/IncidentMetrics.tsx",
     "mudancas": 12
+   },
+   {
+    "arquivo": "src/pages/WebhookSubscriptionDetail.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/components/admin/SurveyCreator.tsx",
+    "mudancas": 11
    },
    {
     "arquivo": "src/components/shop/PurchaseHistory.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/IncidentMetrics.tsx",
+    "arquivo": "src/pages/Auth.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/pages/Duels.tsx",
     "mudancas": 11
    },
    {
@@ -262,11 +278,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/PersonalStats.tsx",
+    "arquivo": "src/pages/NotFound.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/WebhookSubscriptionDetail.tsx",
+    "arquivo": "src/pages/PersonalStats.tsx",
     "mudancas": 11
    },
    {
@@ -274,27 +290,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/admin/SurveyCreator.tsx",
+    "arquivo": "src/components/PeerRecognition.tsx",
     "mudancas": 10
    },
    {
     "arquivo": "src/components/lms/ModuleViewer.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/components/rbac/ProtectedRoute.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/pages/Auth.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/pages/Duels.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/pages/NotFound.tsx",
     "mudancas": 10
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1939,
   "arquivos_codigo": 1482,
-  "linhas_codigo": 268735,
+  "linhas_codigo": 268684,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 493,
-   "linhas": 86655
+   "linhas": 86618
   },
   "src/constants": {
    "arquivos": 1,
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 142,
-   "linhas": 16417
+   "linhas": 16415
   },
   "src/i18n": {
    "arquivos": 1,
@@ -420,7 +420,7 @@
   },
   "src/lib": {
    "arquivos": 137,
-   "linhas": 24613
+   "linhas": 24612
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 26353
+   "linhas": 26342
   },
   "src/services": {
    "arquivos": 104,
@@ -550,7 +550,7 @@
   },
   {
    "arquivo": "src/components/admin/SurveyCreator.tsx",
-   "linhas": 638
+   "linhas": 637
   },
   {
    "arquivo": "src/pages/TrailDetail.tsx",
@@ -562,7 +562,7 @@
   },
   {
    "arquivo": "src/pages/Shop.tsx",
-   "linhas": 589
+   "linhas": 588
   },
   {
    "arquivo": "src/pages/QuestBuilder.tsx",

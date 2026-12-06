@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "refactor: tira consultas diretas ao supabase das paginas (anexo A75) (#527)",
-   "fix: lote J do anexo A (A65, A74, A32) (#524)",
-   "feat(observabilidade): release definido e sourcemaps ocultos no Sentry (anexo A18) (#511)",
-   "fix: tipa rpcs de economia e tabela goal_templates (A7/A8) (#515)",
-   "fix(qualidade): barra de progresso real, eNPS responsivo e toast fora dos services (A38, A41, A49) (#514)"
+   "refactor: remove imports e variaveis sem uso em 133 arquivos (anexo A17) (#529)",
+   "fix: lote K do anexo A (A64 tipagem das RPCs de gamificacao) (#525)",
+   "fix: skeleton no carregamento de 9 telas (anexo A33) (#526)",
+   "test: locator de email visivel no E2E (anexo A55) (#528)",
+   "refactor: tira consultas diretas ao supabase das paginas (anexo A75) (#527)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

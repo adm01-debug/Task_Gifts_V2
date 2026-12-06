@@ -3515,7 +3515,7 @@
     "usePurchaseTrail",
     "useReviewPurchase"
    ],
-   "linhas": 81,
+   "linhas": 79,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

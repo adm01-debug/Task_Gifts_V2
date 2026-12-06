@@ -469,7 +469,7 @@
     "SurveyResultsCard"
    ],
    "export_default": null,
-   "linhas": 329,
+   "linhas": 328,
    "dominio": "components/admin",
    "hooks_locais": [
     "useCreateENPSSurvey",
@@ -507,7 +507,7 @@
     "ENPSTrendChart"
    ],
    "export_default": null,
-   "linhas": 346,
+   "linhas": 345,
    "dominio": "components/admin",
    "hooks_locais": [
     "useDepartments",
@@ -590,7 +590,7 @@
     "LeaguesManager"
    ],
    "export_default": null,
-   "linhas": 301,
+   "linhas": 300,
    "dominio": "components/admin",
    "hooks_locais": [
     "useLeagues"
@@ -754,7 +754,7 @@
     "STATUS_LABELS"
    ],
    "export_default": null,
-   "linhas": 237,
+   "linhas": 236,
    "dominio": "components/admin",
    "hooks_locais": [
     "useCreatePlanAction",
@@ -882,7 +882,7 @@
     "RolePermissionsManager"
    ],
    "export_default": null,
-   "linhas": 544,
+   "linhas": 538,
    "dominio": "components/admin",
    "hooks_locais": [
     "usePermissions"
@@ -898,7 +898,7 @@
     "SurveyCreator"
    ],
    "export_default": null,
-   "linhas": 638,
+   "linhas": 637,
    "dominio": "components/admin",
    "hooks_locais": [
     "useDirtyDialog",
@@ -1051,7 +1051,7 @@
     "AICoachDialog"
    ],
    "export_default": null,
-   "linhas": 485,
+   "linhas": 472,
    "dominio": "components",
    "hooks_locais": [
     "useAICoach",
@@ -1173,7 +1173,7 @@
     "AppSidebar"
    ],
    "export_default": null,
-   "linhas": 67,
+   "linhas": 66,
    "dominio": "components",
    "hooks_locais": [
     "useRBAC"
@@ -2239,7 +2239,7 @@
     "OneOnOnePreparationPanel"
    ],
    "export_default": null,
-   "linhas": 294,
+   "linhas": 292,
    "dominio": "components/checkins",
    "hooks_locais": [],
    "tabelas": [],
@@ -2588,7 +2588,7 @@
     "DepartmentRankings"
    ],
    "export_default": "DepartmentRankings",
-   "linhas": 364,
+   "linhas": 363,
    "dominio": "components",
    "hooks_locais": [
     "useDepartments",
@@ -3271,7 +3271,7 @@
     "GoalCard"
    ],
    "export_default": null,
-   "linhas": 284,
+   "linhas": 283,
    "dominio": "components/goals",
    "hooks_locais": [],
    "tabelas": [],
@@ -3616,7 +3616,7 @@
     "ManagerConsolidatedDashboard"
    ],
    "export_default": null,
-   "linhas": 306,
+   "linhas": 304,
    "dominio": "components/manager",
    "hooks_locais": [
     "useChurnPrediction",
@@ -3776,7 +3776,7 @@
     "MobileBottomNav"
    ],
    "export_default": null,
-   "linhas": 367,
+   "linhas": 366,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useHapticFeedback",
@@ -4031,7 +4031,7 @@
     "MyDevelopmentPlanWidget"
    ],
    "export_default": null,
-   "linhas": 245,
+   "linhas": 244,
    "dominio": "components",
    "hooks_locais": [
     "useDevelopmentPlan",
@@ -4405,7 +4405,7 @@
     "PeerRecognitionLazy"
    ],
    "export_default": null,
-   "linhas": 212,
+   "linhas": 211,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -5412,7 +5412,7 @@
     "BlockedIPsPanel"
    ],
    "export_default": null,
-   "linhas": 288,
+   "linhas": 287,
    "dominio": "components/security",
    "hooks_locais": [],
    "tabelas": [],
@@ -5458,7 +5458,7 @@
     "PasskeysPanel"
    ],
    "export_default": null,
-   "linhas": 378,
+   "linhas": 377,
    "dominio": "components/security",
    "hooks_locais": [
     "useTwoFactor",
@@ -6115,7 +6115,7 @@
     "TrailDependencyTree"
    ],
    "export_default": null,
-   "linhas": 476,
+   "linhas": 475,
    "dominio": "components",
    "hooks_locais": [
     "usePublishedTrails",
@@ -7918,7 +7918,7 @@
     "ApiKeysAdmin"
    ],
    "export_default": "ApiKeysAdmin",
-   "linhas": 270,
+   "linhas": 269,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -8147,7 +8147,7 @@
     "CampaignHistory"
    ],
    "export_default": "CampaignHistory",
-   "linhas": 213,
+   "linhas": 212,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth"
@@ -8165,7 +8165,7 @@
     "CampaignTeamRanking"
    ],
    "export_default": "CampaignTeamRanking",
-   "linhas": 391,
+   "linhas": 390,
    "dominio": "pages",
    "hooks_locais": [
     "useCampaignTeams",
@@ -8182,7 +8182,7 @@
     "CampaignTeamsDashboard"
    ],
    "export_default": "CampaignTeamsDashboard",
-   "linhas": 301,
+   "linhas": 300,
    "dominio": "pages",
    "hooks_locais": [
     "useCampaignTeamsDashboard"
@@ -8552,7 +8552,7 @@
     "Goals"
    ],
    "export_default": "Goals",
-   "linhas": 227,
+   "linhas": 226,
    "dominio": "pages",
    "hooks_locais": [
     "useGoals",
@@ -8623,7 +8623,7 @@
     "LearningTrails"
    ],
    "export_default": "LearningTrails",
-   "linhas": 280,
+   "linhas": 279,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8899,7 +8899,7 @@
     "PermissionsAdmin"
    ],
    "export_default": "PermissionsAdmin",
-   "linhas": 171,
+   "linhas": 170,
    "dominio": "pages",
    "hooks_locais": [
     "usePermissions"
@@ -9127,7 +9127,7 @@
     "SalesCampaignDetail"
    ],
    "export_default": "SalesCampaignDetail",
-   "linhas": 395,
+   "linhas": 394,
    "dominio": "pages",
    "hooks_locais": [
     "useBreadcrumbLabel",
@@ -9145,7 +9145,7 @@
     "SalesCampaigns"
    ],
    "export_default": "SalesCampaigns",
-   "linhas": 118,
+   "linhas": 117,
    "dominio": "pages",
    "hooks_locais": [
     "useDepartments",
@@ -9291,7 +9291,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 589,
+   "linhas": 588,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",
@@ -9466,7 +9466,7 @@
     "WebhookSubscriptionDetail"
    ],
    "export_default": "WebhookSubscriptionDetail",
-   "linhas": 529,
+   "linhas": 528,
    "dominio": "pages",
    "hooks_locais": [
     "useBreadcrumbLabel"
