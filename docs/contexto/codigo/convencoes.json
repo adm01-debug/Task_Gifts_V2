@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (360)",
+   "co-localizado (*.test) (361)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(quests): salvar quest valida pelos schemas centrais (anexo A21) (#502)",
    "test(services): cobre questsService (A23) (#503)",
    "feat(economia): ligar sinal de engajamento e saude da economia do XP (A13) (#506)",
    "test(loja): builder do supabase por tabela no shop.test (A16) (#505)",
-   "test(telemetria): importar o codigo real do AdminTelemetria (A15) (#504)",
-   "feat(seguranca): CSP completa, precache enxuto e caches limpos no logout (anexo A19/A24/A25/A63) (#499)"
+   "test(telemetria): importar o codigo real do AdminTelemetria (A15) (#504)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

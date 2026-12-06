@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `388585562b` · branch `main` · 2026-12-06 17:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `68b90332a4` · branch `main` · 2026-12-06 18:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3832,7 +3832,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (3143 testes em 365 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3149 testes em 366 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4027,6 +4027,7 @@ _nenhum item encontrado_
 | `src/test/swipeNavigationOverlay.test.tsx` | 6 | gesto de voltar · volta quando o deslize comeca na borda e nao ha overlay · ignora o gesto com um dialogo modal aberto · ignora o gesto dentro de area marcada para rolagem horizontal … |
 | `src/test/telemetria404_184.test.tsx` | 6 | route_404 (etapa 184) · rota inexistente grava um unico route_404 com o caminho · id na URL vira :id e a query nao vaza · remontar a mesma rota nao duplica o evento … |
 | `src/test/twoFactorPassos159.test.tsx` | 6 | ativação do 2FA em 3 passos (etapa 159) · mostra os passos numerados e o progresso · envia o código sozinho ao completar 6 dígitos e vai para o passo 3 · código inválido volta para o passo 2 com a explicação … |
+| `src/test/validacaoQuestBuilderForm.test.ts` | 6 | questFormSchema no salvamento da quest · aceita o formulário completo · recusa descrição curta com mensagem legível · recusa XP acima do teto em vez de salvar valor absurdo … |
 | `src/test/voltarComDestino.test.tsx` | 6 | Voltar com destino · nomeia o pai em /loja/admin · nomeia o pai em /quest-builder · respeita o destino explicito da pagina mantendo o nome … |
 | `src/tests/unit/gestor.test.ts` | 6 | risco da equipe no dashboard do gestor · acesso hoje nao vira risco alto, mesmo com streak zerado e updated_at antigo · sem data de acesso cai em risco medio, nao alto · mais de 7 dias sem acessar e risco alto … |
 | `src/test/appAriaPwa.test.ts` | 5 | avisos que o leitor de tela precisa ouvir · a tela de carregamento de rota tem role e aria-live · o banner de offline se anuncia sozinho · instalação do PWA e aviso de rede no desktop … |
@@ -4135,8 +4136,7 @@ _nenhum item encontrado_
 | `src/test/transicaoPagina.test.tsx` | 4 | Transição de página (etapa 26) · uma única animação por rota: o PageShell não monta uma segunda transição · anuncia a nova rota na região viva e mantém uma transição só · respeita prefers-reduced-motion (sem deslocamento) |
 | `src/test/transicaoRapida.test.ts` | 4 | transição de rota sem espera de saída (etapas 52/53) · o App não usa AnimatePresence mode=\ · a transição anima só a entrada e não passa de 150 ms · a entrada do app fica em <=150 ms |
 | `src/test/transicaoUnica.test.ts` | 4 | transicao de pagina unica (etapa 72) · existe um unico arquivo PageTransition no repositorio · o PageShell nao embrulha o conteudo em PageTransition · com movimento reduzido a rota nao desliza nem desfoca |
-| `src/test/useDemographicValuesCache.test.tsx` | 4 | useAllDemographicValues · guarda o resultado na chave do usuario logado · nao reaproveita o cache do admin quando outra conta entra · sem sessao nao consulta o painel |
-| … +65 linhas — lista completa em `context.json` | | |
+| … +66 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4484,6 +4484,7 @@ _nenhum item encontrado_
 | Cronômetro apenas informativo: a duração oficial é medida no servidor. | `src/pages/MemoryGamePage.tsx` |
 | Isolado do bloco de mercados: uma falha no ranking não pode | `src/pages/PredictionMarketsPage.tsx` |
 | Avancar valida apenas os campos desta etapa: erro aparece no campo e o | `src/pages/QuestBuilder.tsx` |
+| moedas, prazo, participantes, tags) v\u00eam do schema central em vez de | `src/pages/QuestBuilder.tsx` |
 | ").eq("user_id", user?.id as string).order("created_at", { ascending: false }).limit(5); | `src/pages/SecurityDashboard.tsx` |
 | apenas fallback caso o tipo ainda não esteja cadastrado em sla_targets. | `src/pages/SecurityRunbook.tsx` |
 | Depois disso o dialogo libera a saida: requisicao pendurada nao pode prender o modal. | `src/pages/Shop.tsx` |
@@ -4494,5 +4495,4 @@ _nenhum item encontrado_
 | replace: o formulario de criacao nao deve voltar com o Voltar. | `src/pages/WebhookSubscriptionNew.tsx` |
 | o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhooksAdmin.tsx` |
 | * A autorização é feita no banco: apenas admin/manager conseguem executar a RPC. | `src/services/actionPlanGeneratorService.ts` |
-| * Chaves que passaram do prazo de rotação recomendado. */ | `src/services/apiKeysService.ts` |
-| … +104 linhas — lista completa em `context.json` | |
+| … +105 linhas — lista completa em `context.json` | |

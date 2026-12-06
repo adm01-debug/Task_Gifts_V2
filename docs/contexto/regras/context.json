@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "388585562b7cb7ce27e0aff1d31985f79ebcbc79",
+  "sha": "68b90332a49d360e1d90f26bea0dcec74c8c40b9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-06 17:24 UTC",
-  "files_total": 1946,
-  "code_files": 1827,
-  "code_lines": 315779
+  "generated_at": "2026-12-06 18:16 UTC",
+  "files_total": 1947,
+  "code_files": 1828,
+  "code_lines": 315844
  },
  "version": "1.3.2",
- "facts_hash": "c4e32a36872567ad",
+ "facts_hash": "37a4d1202839f016",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 745,
-   ".ts": 703,
+   ".ts": 704,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -51034,7 +51034,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "/reset-password",
@@ -56104,7 +56104,7 @@
   {
    "module": "src/pages",
    "files": 88,
-   "lines": 26612,
+   "lines": 26628,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56668,8 +56668,8 @@
   },
   {
    "module": "src/test",
-   "files": 338,
-   "lines": 40278,
+   "files": 339,
+   "lines": 40327,
    "tables": [
     "kudos",
     "profiles"
@@ -65379,11 +65379,11 @@
    },
    {
     "file": "src/pages/QuestBuilder.tsx",
-    "msg": "Campo obrigat\\u00f3rio"
+    "msg": "Erro ao salvar"
    },
    {
     "file": "src/pages/QuestBuilder.tsx",
-    "msg": "Erro ao salvar"
+    "msg": "Revise o formul\\u00e1rio"
    },
    {
     "file": "src/pages/QuestBuilder.tsx",
@@ -67436,6 +67436,10 @@
    {
     "file": "src/pages/QuestBuilder.tsx",
     "text": "Avancar valida apenas os campos desta etapa: erro aparece no campo e o"
+   },
+   {
+    "file": "src/pages/QuestBuilder.tsx",
+    "text": "moedas, prazo, participantes, tags) v\\u00eam do schema central em vez de"
    },
    {
     "file": "src/pages/SecurityDashboard.tsx",
@@ -100412,6 +100416,30 @@
    {
     "file": "src/test/useUrlState.test.tsx",
     "name": "voltar ao padrao limpa a query"
+   },
+   {
+    "file": "src/test/validacaoQuestBuilderForm.test.ts",
+    "name": "questFormSchema no salvamento da quest"
+   },
+   {
+    "file": "src/test/validacaoQuestBuilderForm.test.ts",
+    "name": "aceita o formulário completo"
+   },
+   {
+    "file": "src/test/validacaoQuestBuilderForm.test.ts",
+    "name": "recusa descrição curta com mensagem legível"
+   },
+   {
+    "file": "src/test/validacaoQuestBuilderForm.test.ts",
+    "name": "recusa XP acima do teto em vez de salvar valor absurdo"
+   },
+   {
+    "file": "src/test/validacaoQuestBuilderForm.test.ts",
+    "name": "aceita prazo e participantes nulos (opcionais desligados)"
+   },
+   {
+    "file": "src/test/validacaoQuestBuilderForm.test.ts",
+    "name": "recusa mais de 10 tags"
    },
    {
     "file": "src/test/validationLibraryContracts.test.ts",
@@ -154927,7 +154955,7 @@
   },
   "src/pages/QuestBuilder.tsx": {
    "path": "src/pages/QuestBuilder.tsx",
-   "lines": 566,
+   "lines": 582,
    "exports": [
     "function QuestBuilder"
    ],
@@ -154936,8 +154964,8 @@
    ],
    "errors": [
     ";\nimport { Progress } from ",
-    "Campo obrigat\\u00f3rio",
     "Erro ao salvar",
+    "Revise o formul\\u00e1rio",
     "Voc\\u00ea precisa estar logado."
    ],
    "status_values": [
@@ -154971,7 +154999,8 @@
     "admin"
    ],
    "rule_comments": [
-    "Avancar valida apenas os campos desta etapa: erro aparece no campo e o"
+    "Avancar valida apenas os campos desta etapa: erro aparece no campo e o",
+    "moedas, prazo, participantes, tags) v\\u00eam do schema central em vez de"
    ],
    "calc_fns": [
     {
@@ -168598,7 +168627,7 @@
   },
   "src/test/questBuilderRascunho149.test.tsx": {
    "path": "src/test/questBuilderRascunho149.test.tsx",
-   "lines": 118,
+   "lines": 120,
    "is_test": true,
    "params": [
     {
@@ -169981,6 +170010,22 @@
     "valor invalido na URL cai no padrao",
     "trocar de aba atualiza a query",
     "voltar ao padrao limpa a query"
+   ]
+  },
+  "src/test/validacaoQuestBuilderForm.test.ts": {
+   "path": "src/test/validacaoQuestBuilderForm.test.ts",
+   "lines": 47,
+   "is_test": true,
+   "rule_comments": [
+    "validação de salvar. Estes casos cobrem os limites que a checagem anterior"
+   ],
+   "tests": [
+    "questFormSchema no salvamento da quest",
+    "aceita o formulário completo",
+    "recusa descrição curta com mensagem legível",
+    "recusa XP acima do teto em vez de salvar valor absurdo",
+    "aceita prazo e participantes nulos (opcionais desligados)",
+    "recusa mais de 10 tags"
    ]
   },
   "src/test/validationLibraryContracts.test.ts": {
@@ -176046,10 +176091,21 @@
   }
  },
  "git": {
-  "sha": "388585562b7cb7ce27e0aff1d31985f79ebcbc79",
+  "sha": "68b90332a49d360e1d90f26bea0dcec74c8c40b9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "68b9033",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(quests): salvar quest valida pelos schemas centrais (anexo A21) (#502)",
+    "files": [
+     "src/pages/QuestBuilder.tsx",
+     "src/test/questBuilderRascunho149.test.tsx",
+     "src/test/validacaoQuestBuilderForm.test.ts"
+    ]
+   },
    {
     "sha": "3885855",
     "date": "2026-12-06",
@@ -176403,15 +176459,6 @@
      "src/pages/Shop.tsx",
      "src/test/historicoModal180.test.tsx"
     ]
-   },
-   {
-    "sha": "4362a2f",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "test(nav): etapa 188 - trava link morto comparando destino com rota (#476)",
-    "files": [
-     "src/test/integridadeRotaMenu188.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -176448,6 +176495,18 @@
     2
    ],
    [
+    "src/pages/QuestBuilder.tsx",
+    1
+   ],
+   [
+    "src/test/questBuilderRascunho149.test.tsx",
+    1
+   ],
+   [
+    "src/test/validacaoQuestBuilderForm.test.ts",
+    1
+   ],
+   [
     "src/test/questsService.test.ts",
     1
    ],
@@ -176481,18 +176540,6 @@
    ],
    [
     "src/hooks/useAuth.tsx",
-    1
-   ],
-   [
-    "src/lib/logoutCleanup.ts",
-    1
-   ],
-   [
-    "src/pages/ResetPassword.tsx",
-    1
-   ],
-   [
-    "src/test/logoutCleanup.test.ts",
     1
    ]
   ]

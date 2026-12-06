@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "388585562b7cb7ce27e0aff1d31985f79ebcbc79",
+  "commit": "68b90332a49d360e1d90f26bea0dcec74c8c40b9",
   "branch": "main",
-  "data_commit": "2026-12-06T14:14:47-03:00",
+  "data_commit": "2026-12-06T15:16:00-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "68b9033",
+    "data": "2026-12-06",
+    "assunto": "feat(quests): salvar quest valida pelos schemas centrais (anexo A21) (#502)"
+   },
    {
     "sha": "3885855",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "43296fc",
     "data": "2026-12-05",
     "assunto": "feat(pesquisas): pesquisa SUS trimestral com score comparavel (etapa 187) (#481)"
-   },
-   {
-    "sha": "03eba6e",
-    "data": "2026-12-05",
-    "assunto": "feat(a11y): etapa 189 - busca acessivel pelos atalhos e teste das 5 rotas (#475)"
    }
   ],
-  "arquivos_mudados_7d": 1037,
+  "arquivos_mudados_7d": 1038,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "scripts/db-audit/consultas.sql",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
@@ -222,11 +222,11 @@
     "mudancas": 16
    },
    {
-    "arquivo": "src/components/MobileDrawer.tsx",
-    "mudancas": 15
+    "arquivo": "src/pages/QuestBuilder.tsx",
+    "mudancas": 16
    },
    {
-    "arquivo": "src/pages/QuestBuilder.tsx",
+    "arquivo": "src/components/MobileDrawer.tsx",
     "mudancas": 15
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1935,
-  "arquivos_codigo": 1479,
-  "linhas_codigo": 268557,
+  "arquivos_total": 1936,
+  "arquivos_codigo": 1480,
+  "linhas_codigo": 268622,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 381,
+  "testes": 382,
   "workflows": 7,
   "scripts": 34,
   "docs_md": 63
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 88,
-   "linhas": 26612
+   "linhas": 26628
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 338,
-   "linhas": 40278
+   "arquivos": 339,
+   "linhas": 40327
   },
   "src/tests": {
    "arquivos": 21,
@@ -569,16 +569,16 @@
    "linhas": 589
   },
   {
+   "arquivo": "src/pages/QuestBuilder.tsx",
+   "linhas": 582
+  },
+  {
    "arquivo": "src/components/admin/DemographicAttributesManager.tsx",
    "linhas": 579
   },
   {
    "arquivo": "src/pages/SecurityRunbook.tsx",
    "linhas": 569
-  },
-  {
-   "arquivo": "src/pages/QuestBuilder.tsx",
-   "linhas": 566
   }
  ],
  "qualidade": {

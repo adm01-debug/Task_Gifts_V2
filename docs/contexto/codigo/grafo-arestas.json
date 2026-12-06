@@ -5645,6 +5645,7 @@
    "src/hooks/useRBAC.ts",
    "src/hooks/useUnsavedChanges.ts",
    "src/lib/utils.ts",
+   "src/lib/validations.ts",
    "src/services/loggingService.ts"
   ],
   "src/pages/QuizAdmin.tsx": [

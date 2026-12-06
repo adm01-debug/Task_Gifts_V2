@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 381,
+ "total": 382,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 372
+  "unit": 373
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 360
+   "arquivos": 361
   },
   {
    "padrao": "outro",
@@ -2338,7 +2338,7 @@
   {
    "arquivo": "src/test/questBuilderRascunho149.test.tsx",
    "tipo": "unit",
-   "linhas": 118,
+   "linhas": 120,
    "testa": [
     "src/pages/QuestBuilder.tsx"
    ],
@@ -3077,6 +3077,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/test/validacaoQuestBuilderForm.test.ts",
+   "tipo": "unit",
+   "linhas": 47,
+   "testa": [
+    "src/lib/validations.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/test/validationLibraryContracts.test.ts",
    "tipo": "unit",
    "linhas": 35,
@@ -3794,7 +3803,7 @@
   "src/lib/tournamentBracket.ts": 1,
   "src/lib/trackEventos.ts": 4,
   "src/lib/tradingCards.ts": 2,
-  "src/lib/validations.ts": 1,
+  "src/lib/validations.ts": 2,
   "src/lib/voltarPara.ts": 1,
   "src/lib/wagerAuthoring.ts": 1,
   "src/lib/wagerBulkImport.ts": 3,
