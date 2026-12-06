@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1098,
- "arestas": 5016,
+ "nos": 1100,
+ "arestas": 5030,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -10,11 +10,11 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 303
+   "importado_por": 305
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 254
+   "importado_por": 255
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -22,11 +22,11 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 182
+   "importado_por": 183
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 172
+   "importado_por": 173
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -46,7 +46,7 @@
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
-   "importado_por": 94
+   "importado_por": 95
   },
   {
    "arquivo": "src/components/ui/label.tsx",
@@ -101,11 +101,11 @@
    "importado_por": 34
   },
   {
-   "arquivo": "src/components/ui/scroll-area.tsx",
-   "importado_por": 32
+   "arquivo": "src/lib/format.ts",
+   "importado_por": 34
   },
   {
-   "arquivo": "src/lib/format.ts",
+   "arquivo": "src/components/ui/scroll-area.tsx",
    "importado_por": 32
   },
   {
@@ -248,8 +248,6 @@
   "src/lib/deepLink.ts",
   "src/lib/pushOutbox.ts",
   "src/lib/warAutoHooks.ts",
-  "src/services/predictiveFeedbackService.ts",
-  "src/services/xpBalancingService.ts",
   "src/utils/formatters.ts",
   "src/utils/validators.ts"
  ],
@@ -277,7 +275,7 @@
   {
    "modulo": "services",
    "depende_de": 4,
-   "importado_por": 34
+   "importado_por": 35
   },
   {
    "modulo": "components",

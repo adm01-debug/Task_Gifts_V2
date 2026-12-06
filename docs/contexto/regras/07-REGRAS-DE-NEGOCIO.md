@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `00a4818b56` · branch `main` · 2026-12-06 17:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2c7836c330` · branch `main` · 2026-12-06 17:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3297,6 +3297,7 @@ _nenhum item encontrado_
 | `case "7d": return new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `src/pages/AdminTelemetria.tsx` |
 | `case "custom": return customStart ? customStart.toISOString() : new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString();` | `src/pages/AdminTelemetria.tsx` |
 | `const cleanupThreshold = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `src/pages/AdminTelemetria.tsx` |
+| `.filter((dia) => dia.date >= format(subDays(new Date(), 7), "yyyy-MM-dd"))` | `src/pages/PersonalStats.tsx` |
 | `const t2 = window.setTimeout(() => setFlashActive(false), 2400);` | `src/pages/Postmortems.tsx` |
 | `else if (!opcoes?.manterAberto) { navegacaoTimer.current = window.setTimeout(() => setSaveSuccess(false), 1500); }` | `src/pages/QuestBuilder.tsx` |
 | `const days = eachDayOfInterval({ start: subDays(now, 6), end: now });` | `src/pages/RealTimeAnalytics.tsx` |
@@ -3405,6 +3406,7 @@ _nenhum item encontrado_
 | Limite | Arquivo |
 |---|---|
 | 100 | `src/components/admin/AdminChangeHistory.tsx` |
+| 1000 | `src/components/admin/economia/SaudeDaEconomia.tsx` |
 | 500 | `src/components/campaigns/CampaignProgressChart.tsx` |
 | 200 | `src/components/security/LoginAttemptsPanel.tsx` |
 | 100 | `src/components/security/SecurityAlertsPanel.tsx` |
@@ -3830,7 +3832,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (3124 testes em 363 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3131 testes em 364 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3969,6 +3971,7 @@ _nenhum item encontrado_
 | `src/test/bossDepartmentComparison.simulation.test.ts` | 7 | compareDepartments — simulação massiva · mantém invariantes em 800 cenários · normaliza janela invertida · agrupa batalhas sem departamento em bucket explícito … |
 | `src/test/botoesDeIconeNomeados.test.tsx` | 7 | fechar de dialogs e sheets · Dialog expõe botão com nome  · Sheet expõe botão com nome  · sem  … |
 | `src/test/cardPackNotifications.simulation.test.ts` | 7 | notificação de pacote de cartas · gera payload válido para toda origem e tamanho 1..20 (120 cenários) · chave de dedupe é única por pacote (1000 cenários) · mesmo pacote sempre produz a mesma chave (determinismo) … |
+| `src/test/cardsEconomiaEEngajamento.test.tsx` | 7 | SinalDeEngajamento · mostra pontuacao, tendencia e sugestoes do motor puro · nao renderiza lista vazia quando nao ha sugestao · SaudeDaEconomia … |
 | `src/test/goalBetCountdown.test.ts` | 7 | computeGoalBetCountdown · ignora mercados que não estão abertos · marca como fechado quando o prazo já passou · classifica urgência por faixas … |
 | `src/test/goalBetHistoryCsv.test.ts` | 7 | buildGoalBetHistoryCsv · gera cabeçalho, linhas e totais · neutraliza injeção de fórmula e escapa separador · data inválida vira campo vazio e anulado é rotulado … |
 | `src/test/goalBetOrdering.test.ts` | 7 | sortMarketsByUrgency · coloca abertos antes de travados, apurados, anulados e rascunhos · dentro dos abertos, quem fecha antes vem primeiro · encerrados saem do mais recente para o mais antigo … |
@@ -4133,8 +4136,7 @@ _nenhum item encontrado_
 | `src/test/transicaoUnica.test.ts` | 4 | transicao de pagina unica (etapa 72) · existe um unico arquivo PageTransition no repositorio · o PageShell nao embrulha o conteudo em PageTransition · com movimento reduzido a rota nao desliza nem desfoca |
 | `src/test/useDemographicValuesCache.test.tsx` | 4 | useAllDemographicValues · guarda o resultado na chave do usuario logado · nao reaproveita o cache do admin quando outra conta entra · sem sessao nao consulta o painel |
 | `src/test/useTempoEsgotado.test.ts` | 4 | useTempoEsgotado · não expira antes do limite · expira quando a ação continua pendente · volta a falso quando a ação termina |
-| `src/test/validationLibraryContracts.test.ts` | 4 | migração de validação preserva mensagens e resultados · mantém mensagem obrigatória em entrada ausente · validateData retorna mensagens Zod 4 sem lançar exceção · XLSX preserva fórmulas/rich text e rejeita erros/booleanos como crédito |
-| … +63 linhas — lista completa em `context.json` | | |
+| … +64 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

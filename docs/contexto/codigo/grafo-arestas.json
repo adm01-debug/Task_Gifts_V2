@@ -1178,6 +1178,14 @@
    "src/components/ui/close-button.tsx",
    "src/components/ui/spinner.tsx"
   ],
+  "src/components/admin/economia/SaudeDaEconomia.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/format.ts",
+   "src/services/xpBalancingService.ts"
+  ],
   "src/components/admin/enps/ENPSSubComponents.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -3300,6 +3308,12 @@
    "src/components/ui/chart.tsx",
    "src/lib/format.ts"
   ],
+  "src/components/stats/SinalDeEngajamento.tsx": [
+   "src/components/ui/card.tsx",
+   "src/components/ui/progress.tsx",
+   "src/lib/format.ts",
+   "src/services/predictiveFeedbackService.ts"
+  ],
   "src/components/succession/PositionsList.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -4636,6 +4650,7 @@
    "src/components/admin/PositionsManager.tsx",
    "src/components/admin/SurveyCreator.tsx",
    "src/components/admin/UsersManager.tsx",
+   "src/components/admin/economia/SaudeDaEconomia.tsx",
    "src/components/navigation/index.ts",
    "src/components/rbac/ProtectedRoute.tsx",
    "src/components/rbac/index.ts",
@@ -5504,16 +5519,19 @@
    "src/components/mobile/index.ts",
    "src/components/navigation/index.ts",
    "src/components/stats/PersonalStatsCharts.tsx",
+   "src/components/stats/SinalDeEngajamento.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/chart.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/use-mobile.tsx",
    "src/hooks/useAchievements.ts",
+   "src/hooks/useAttendance.ts",
    "src/hooks/useAuth.tsx",
    "src/hooks/useProfiles.ts",
    "src/hooks/useSEO.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/format.ts",
+   "src/services/predictiveFeedbackService.ts",
    "src/types/charts.ts"
   ],
   "src/pages/Postmortems.tsx": [

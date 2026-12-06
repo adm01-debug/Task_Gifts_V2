@@ -1157,13 +1157,13 @@
   },
   {
    "modulo": "components/admin",
-   "arquivos": 48,
+   "arquivos": 49,
    "testes": 0,
-   "linhas": 11359,
+   "linhas": 11486,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 47,
+   "componentes": 48,
    "hooks_locais": [
     "useAICoach",
     "useAcceptDuel",
@@ -2105,7 +2105,8 @@
     "edges": [],
     "tabelas": [
      "audit_logs",
-     "goal_templates"
+     "goal_templates",
+     "profiles"
     ],
     "rpcs": []
    },
@@ -8652,13 +8653,13 @@
   },
   {
    "modulo": "components/stats",
-   "arquivos": 1,
+   "arquivos": 2,
    "testes": 0,
-   "linhas": 143,
+   "linhas": 208,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 1,
+   "componentes": 2,
    "hooks_locais": [],
    "hooks_definidos": [],
    "edges": [],
@@ -8666,7 +8667,9 @@
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "DEV"
+   ],
    "flags": [],
    "papeis": [],
    "diretos": {
@@ -8679,7 +8682,8 @@
    ],
    "depende_de_modulos": [
     "components/ui",
-    "lib"
+    "lib",
+    "services"
    ],
    "pacotes_externos": [
     "framer-motion",
@@ -12227,7 +12231,7 @@
    "modulo": "pages",
    "arquivos": 88,
    "testes": 0,
-   "linhas": 26558,
+   "linhas": 26612,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -14117,6 +14121,7 @@
     "components/sequence",
     "components/shop",
     "components/shop-admin",
+    "components/stats",
     "components/succession",
     "components/tournament",
     "components/trails",
@@ -15184,7 +15189,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 336,
+   "testes": 337,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

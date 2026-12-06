@@ -251,6 +251,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -1568,7 +1569,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 867
+   "arquivos_puxados": 871
   },
   {
    "protegida": false,
@@ -1855,6 +1856,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -3123,7 +3125,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": true,
@@ -3351,6 +3353,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -4619,7 +4622,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": true,
@@ -4847,6 +4850,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -6115,7 +6119,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -6616,6 +6620,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -7884,7 +7889,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -8741,6 +8746,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -10009,7 +10015,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -10237,6 +10243,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -11505,7 +11512,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -11733,6 +11740,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -13001,7 +13009,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -13229,6 +13237,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -14497,7 +14506,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": true,
@@ -14764,6 +14773,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -16032,7 +16042,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -16260,6 +16270,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -17528,7 +17539,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -18344,6 +18355,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -19612,7 +19624,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -19840,6 +19852,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -21108,7 +21121,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -21336,6 +21349,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -22604,7 +22618,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": true,
@@ -22832,6 +22846,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -24100,7 +24115,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -24328,6 +24343,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -25596,7 +25612,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -25824,6 +25840,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -27092,7 +27109,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -27320,6 +27337,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -28588,7 +28606,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -28816,6 +28834,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -30084,7 +30103,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -30312,6 +30331,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -31580,7 +31600,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -31808,6 +31828,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -33076,7 +33097,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -33304,6 +33325,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -34572,7 +34594,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -34899,6 +34921,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -36167,7 +36190,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -36476,6 +36499,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -37744,7 +37768,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -38011,6 +38035,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -39279,7 +39304,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -39507,6 +39532,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -40775,7 +40801,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -41003,6 +41029,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -42271,7 +42298,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -42499,6 +42526,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -43767,7 +43795,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": true,
@@ -43995,6 +44023,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -45263,7 +45292,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -45491,6 +45520,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -46759,7 +46789,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": true,
@@ -46987,6 +47017,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -48255,7 +48286,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -48483,6 +48514,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -49751,7 +49783,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -49979,6 +50011,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -51247,7 +51280,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": true,
@@ -51475,6 +51508,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -52743,7 +52777,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -52971,6 +53005,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -54239,7 +54274,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -54467,6 +54502,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -55735,7 +55771,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -55963,6 +55999,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -57231,7 +57268,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -57459,6 +57496,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -58727,7 +58765,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": true,
@@ -58955,6 +58993,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -60223,7 +60262,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -60451,6 +60490,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -61719,7 +61759,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -61947,6 +61987,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -63215,7 +63256,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -63443,6 +63484,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -64711,7 +64753,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": true,
@@ -64939,6 +64981,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -66207,7 +66250,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -66435,6 +66478,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -67703,7 +67747,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -67931,6 +67975,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -69199,7 +69244,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -69427,6 +69472,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -70695,7 +70741,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": true,
@@ -70923,6 +70969,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -72191,7 +72238,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -72419,6 +72466,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -73687,7 +73735,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -73915,6 +73963,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -75183,7 +75232,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -75411,6 +75460,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -76679,7 +76729,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -76946,6 +76996,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -78214,7 +78265,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": true,
@@ -78442,6 +78493,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -79710,7 +79762,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -79938,6 +79990,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -81206,7 +81259,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -81458,6 +81511,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -82726,7 +82780,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": true,
@@ -82954,6 +83008,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -84222,7 +84277,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -84450,6 +84505,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -85718,7 +85774,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -85946,6 +86002,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -87214,7 +87271,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": true,
@@ -87442,6 +87499,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -88710,7 +88768,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -88938,6 +88996,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -90206,7 +90265,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -90434,6 +90493,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -91702,7 +91762,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 793
+   "arquivos_puxados": 797
   },
   {
    "protegida": false,
@@ -91931,6 +91991,7 @@
     "useEngagementOverview",
     "useEngagementPillarScores",
     "useEngagementProgress",
+    "useEngagementSignals",
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
@@ -93199,7 +93260,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 799
+   "arquivos_puxados": 803
   },
   {
    "protegida": false,

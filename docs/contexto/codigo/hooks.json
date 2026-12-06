@@ -1075,10 +1075,11 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/AttendanceModule.tsx",
-    "src/pages/Attendance.tsx"
+    "src/pages/Attendance.tsx",
+    "src/pages/PersonalStats.tsx"
    ],
    "coberto_por_testes": 1
   },

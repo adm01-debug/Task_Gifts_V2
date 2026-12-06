@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 552,
+ "total": 554,
  "orfaos": 20,
  "nomes_duplicados": {
   "CopilotAlert": [
@@ -277,7 +277,7 @@
     "AdminTabsList"
    ],
    "export_default": null,
-   "linhas": 45,
+   "linhas": 46,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -440,6 +440,22 @@
     "useProfiles"
    ],
    "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/economia/SaudeDaEconomia.tsx",
+   "exports": [
+    "SaudeDaEconomia"
+   ],
+   "export_default": null,
+   "linhas": 126,
+   "dominio": "components/admin",
+   "hooks_locais": [],
+   "tabelas": [
+    "profiles"
+   ],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -5950,6 +5966,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/stats/SinalDeEngajamento.tsx",
+   "exports": [
+    "SinalDeEngajamento"
+   ],
+   "export_default": null,
+   "linhas": 65,
+   "dominio": "components/stats",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/StatsGrid.tsx",
    "exports": [
     "QuickActions",
@@ -6294,7 +6324,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 253,
+   "usado_por": 254,
    "orfao": false
   },
   {
@@ -6366,7 +6396,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 303,
+   "usado_por": 305,
    "orfao": false
   },
   {
@@ -6959,7 +6989,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 92,
+   "usado_por": 93,
    "orfao": false
   },
   {
@@ -7151,7 +7181,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 172,
+   "usado_por": 173,
    "orfao": false
   },
   {
@@ -7829,7 +7859,7 @@
     "AdminPanel"
    ],
    "export_default": "AdminPanel",
-   "linhas": 223,
+   "linhas": 225,
    "dominio": "pages",
    "hooks_locais": [
     "useAdminRewards",
@@ -8887,15 +8917,17 @@
     "PersonalStats"
    ],
    "export_default": "PersonalStats",
-   "linhas": 172,
+   "linhas": 224,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
     "useCurrentProfile",
     "useIsMobile",
     "useQuestStats",
+    "useRecentAttendance",
     "useSEO",
-    "useUserAchievements"
+    "useUserAchievements",
+    "useUserStreak"
    ],
    "tabelas": [
     "audit_logs",

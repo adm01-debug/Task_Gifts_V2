@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "00a4818b56f9eb0bd4a1bdad66f2dc3939886fc1",
+  "commit": "2c7836c33095035620a2ce1dc923f3f0ef2551c2",
   "branch": "main",
-  "data_commit": "2026-12-06T14:04:26-03:00",
+  "data_commit": "2026-12-06T14:09:46-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "2c7836c",
+    "data": "2026-12-06",
+    "assunto": "feat(economia): ligar sinal de engajamento e saude da economia do XP (A13) (#506)"
+   },
+   {
+    "sha": "c0525ed",
+    "data": "2026-12-06",
+    "assunto": "test(loja): builder do supabase por tabela no shop.test (A16) (#505)"
+   },
    {
     "sha": "00a4818",
     "data": "2026-12-06",
@@ -121,23 +131,13 @@
     "sha": "1b766ee",
     "data": "2026-12-05",
     "assunto": "feat(telemetria): registra rota 404 em producao (etapa 184) (#478)"
-   },
-   {
-    "sha": "6aaba1b",
-    "data": "2026-12-05",
-    "assunto": "feat(observabilidade): Sentry nomeia a transacao pelo padrao da rota (etapa 186) (#480)"
-   },
-   {
-    "sha": "ab2a9bf",
-    "data": "2026-12-05",
-    "assunto": "feat(perf): Web Vitals de campo por rota (etapa 185) (#479)"
    }
   ],
-  "arquivos_mudados_7d": 1033,
+  "arquivos_mudados_7d": 1036,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 202
+    "mudancas": 204
    },
    {
     "pasta": "src/components/ui",
@@ -176,11 +176,11 @@
     "mudancas": 35
    },
    {
-    "pasta": "src/components/quiz",
-    "mudancas": 34
+    "pasta": "src/tests/unit",
+    "mudancas": 35
    },
    {
-    "pasta": "src/tests/unit",
+    "pasta": "src/components/quiz",
     "mudancas": 34
    },
    {
@@ -192,18 +192,18 @@
     "mudancas": 31
    },
    {
-    "pasta": "scripts/db-audit/consultas.sql",
-    "mudancas": 30
+    "pasta": "src/App.tsx",
+    "mudancas": 29
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "scripts/db-audit/consultas.sql",
-    "mudancas": 30
-   },
-   {
     "arquivo": "src/App.tsx",
     "mudancas": 29
+   },
+   {
+    "arquivo": "scripts/db-audit/consultas.sql",
+    "mudancas": 28
    },
    {
     "arquivo": "src/pages/Shop.tsx",
@@ -290,12 +290,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/SocialFeed.tsx",
+    "arquivo": "src/pages/PersonalStats.tsx",
     "mudancas": 10
    },
    {
-    "arquivo": "scripts/supabase_snapshot/snapshot.py",
-    "mudancas": 9
+    "arquivo": "src/pages/SocialFeed.tsx",
+    "mudancas": 10
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1931,
-  "arquivos_codigo": 1475,
-  "linhas_codigo": 268055,
+  "arquivos_total": 1934,
+  "arquivos_codigo": 1478,
+  "linhas_codigo": 268423,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 74,
-  "componentes": 552,
+  "componentes": 554,
   "hooks": 171,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 379,
+  "testes": 380,
   "workflows": 7,
   "scripts": 34,
   "docs_md": 63
@@ -395,8 +395,8 @@
    "linhas": 449
   },
   "src/components": {
-   "arquivos": 491,
-   "linhas": 86440
+   "arquivos": 493,
+   "linhas": 86632
   },
   "src/constants": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 88,
-   "linhas": 26558
+   "linhas": 26612
   },
   "src/services": {
    "arquivos": 101,
@@ -439,12 +439,12 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 336,
-   "linhas": 40061
+   "arquivos": 337,
+   "linhas": 40144
   },
   "src/tests": {
    "arquivos": 21,
-   "linhas": 1682
+   "linhas": 1721
   },
   "src/types": {
    "arquivos": 2,

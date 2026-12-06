@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "00a4818b56f9eb0bd4a1bdad66f2dc3939886fc1",
+  "sha": "2c7836c33095035620a2ce1dc923f3f0ef2551c2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-06 17:07 UTC",
-  "files_total": 1942,
-  "code_files": 1823,
-  "code_lines": 315277
+  "generated_at": "2026-12-06 17:16 UTC",
+  "files_total": 1945,
+  "code_files": 1826,
+  "code_lines": 315645
  },
  "version": "1.3.2",
- "facts_hash": "c5d8b2553d8dc4aa",
+ "facts_hash": "e500b1e7ba7eb856",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 742,
+   ".tsx": 745,
    ".ts": 702,
    ".sql": 342,
    ".mjs": 28,
@@ -48844,7 +48844,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 215
+    "deps_count": 218
    },
    {
     "path": "",
@@ -50180,6 +50180,10 @@
     "tables_transitive": [
      "achievements",
      "attendance_records",
+     "attendance_settings",
+     "attendance_streaks",
+     "department_missions",
+     "department_rankings",
      "kudos",
      "new_device_alerts",
      "notifications",
@@ -50190,19 +50194,23 @@
      "trail_enrollments",
      "user_combos",
      "user_devices",
+     "user_mission_progress",
      "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
      "add_xp",
+     "attendance_check_in",
+     "attendance_check_out",
+     "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
      "get_my_profile_private",
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 113
+    "deps_count": 119
    },
    {
     "path": "",
@@ -52945,7 +52953,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 497,
+  "components_count": 499,
   "hooks": [
    {
     "name": "useContacts",
@@ -55486,8 +55494,8 @@
   },
   {
    "module": "src/components",
-   "files": 491,
-   "lines": 86440,
+   "files": 493,
+   "lines": 86632,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55496,6 +55504,7 @@
     "kudos",
     "login_attempts",
     "notification_preferences",
+    "profiles",
     "push_outbox",
     "security_alerts",
     "session_logs",
@@ -56095,7 +56104,7 @@
   {
    "module": "src/pages",
    "files": 88,
-   "lines": 26558,
+   "lines": 26612,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56659,8 +56668,8 @@
   },
   {
    "module": "src/test",
-   "files": 336,
-   "lines": 40061,
+   "files": 337,
+   "lines": 40144,
    "tables": [
     "kudos",
     "profiles"
@@ -56765,6 +56774,7 @@
     "src/test/cardPackNotifications.simulation.test.ts",
     "src/test/cardPackTriggers.simulation.test.ts",
     "src/test/cardSetRewards.simulation.test.ts",
+    "src/test/cardsEconomiaEEngajamento.test.tsx",
     "src/test/cargaUnica.test.ts",
     "src/test/carregamentoPadronizado.test.tsx",
     "src/test/certificates.simulation.test.ts",
@@ -56782,14 +56792,13 @@
     "src/test/contrasteTokens.test.ts",
     "src/test/copiarLinkTela.test.tsx",
     "src/test/copyBotoes.test.ts",
-    "src/test/coresDeJogoSeguemTema.test.ts",
-    "src/test/dailyWager.test.ts"
+    "src/test/coresDeJogoSeguemTema.test.ts"
    ]
   },
   {
    "module": "src/tests",
    "files": 21,
-   "lines": 1682,
+   "lines": 1721,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -58361,6 +58370,7 @@
    },
    "profiles": {
     "select": [
+     "src/components/admin/economia/SaudeDaEconomia.tsx",
      "src/hooks/usePDIAlerts.ts",
      "src/hooks/useTourNoServidor.ts",
      "src/hooks/useUserRank.ts",
@@ -88460,6 +88470,10 @@
     "line": "const cleanupThreshold = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();"
    },
    {
+    "file": "src/pages/PersonalStats.tsx",
+    "line": ".filter((dia) => dia.date >= format(subDays(new Date(), 7), \"yyyy-MM-dd\"))"
+   },
+   {
     "file": "src/pages/Postmortems.tsx",
     "line": "const t2 = window.setTimeout(() => setFlashActive(false), 2400);"
    },
@@ -92154,6 +92168,34 @@
    {
     "file": "src/test/cardSetRewards.simulation.test.ts",
     "name": "a chave de idempotência é determinística e discrimina usuário/marco"
+   },
+   {
+    "file": "src/test/cardsEconomiaEEngajamento.test.tsx",
+    "name": "SinalDeEngajamento"
+   },
+   {
+    "file": "src/test/cardsEconomiaEEngajamento.test.tsx",
+    "name": "mostra pontuacao, tendencia e sugestoes do motor puro"
+   },
+   {
+    "file": "src/test/cardsEconomiaEEngajamento.test.tsx",
+    "name": "nao renderiza lista vazia quando nao ha sugestao"
+   },
+   {
+    "file": "src/test/cardsEconomiaEEngajamento.test.tsx",
+    "name": "SaudeDaEconomia"
+   },
+   {
+    "file": "src/test/cardsEconomiaEEngajamento.test.tsx",
+    "name": "mostra os indicadores calculados pelo motor de balanceamento"
+   },
+   {
+    "file": "src/test/cardsEconomiaEEngajamento.test.tsx",
+    "name": "explica a falha em vez de mostrar numeros zerados"
+   },
+   {
+    "file": "src/test/cardsEconomiaEEngajamento.test.tsx",
+    "name": "avisa quando a base esta vazia"
    },
    {
     "file": "src/test/cargaUnica.test.ts",
@@ -115501,6 +115543,10 @@
     "limit": "100"
    },
    {
+    "file": "src/components/admin/economia/SaudeDaEconomia.tsx",
+    "limit": "1000"
+   },
+   {
     "file": "src/components/campaigns/CampaignProgressChart.tsx",
     "limit": "500"
    },
@@ -137553,7 +137599,7 @@
   },
   "src/components/admin/AdminTabsList.tsx": {
    "path": "src/components/admin/AdminTabsList.tsx",
-   "lines": 45,
+   "lines": 46,
    "exports": [
     "function AdminTabsList"
    ]
@@ -138073,6 +138119,30 @@
    "lines": 114,
    "exports": [
     "function DepartmentMembersList"
+   ]
+  },
+  "src/components/admin/economia/SaudeDaEconomia.tsx": {
+   "path": "src/components/admin/economia/SaudeDaEconomia.tsx",
+   "lines": 126,
+   "exports": [
+    "function SaudeDaEconomia"
+   ],
+   "tables": [
+    {
+     "table": "profiles",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "profiles": [
+     "created_at",
+     "id",
+     "level",
+     "xp"
+    ]
+   },
+   "pagination": [
+    "1000"
    ]
   },
   "src/components/admin/enps/ENPSSubComponents.tsx": {
@@ -142626,6 +142696,13 @@
    "lines": 143,
    "exports": [
     "function PersonalStatsCharts"
+   ]
+  },
+  "src/components/stats/SinalDeEngajamento.tsx": {
+   "path": "src/components/stats/SinalDeEngajamento.tsx",
+   "lines": 65,
+   "exports": [
+    "function SinalDeEngajamento"
    ]
   },
   "src/components/succession/PositionsList.tsx": {
@@ -153227,7 +153304,7 @@
   },
   "src/pages/AdminPanel.tsx": {
    "path": "src/pages/AdminPanel.tsx",
-   "lines": 223,
+   "lines": 225,
    "exports": [
     "function AdminPanel"
    ],
@@ -154578,7 +154655,7 @@
   },
   "src/pages/PersonalStats.tsx": {
    "path": "src/pages/PersonalStats.tsx",
-   "lines": 172,
+   "lines": 224,
    "exports": [
     "function PersonalStats"
    ],
@@ -154613,7 +154690,10 @@
      "started_at",
      "user_id"
     ]
-   }
+   },
+   "temporal": [
+    ".filter((dia) => dia.date >= format(subDays(new Date(), 7), \"yyyy-MM-dd\"))"
+   ]
   },
   "src/pages/Postmortems.tsx": {
    "path": "src/pages/Postmortems.tsx",
@@ -165258,6 +165338,20 @@
     "a chave de idempotência é determinística e discrimina usuário/marco"
    ]
   },
+  "src/test/cardsEconomiaEEngajamento.test.tsx": {
+   "path": "src/test/cardsEconomiaEEngajamento.test.tsx",
+   "lines": 83,
+   "is_test": true,
+   "tests": [
+    "SinalDeEngajamento",
+    "mostra pontuacao, tendencia e sugestoes do motor puro",
+    "nao renderiza lista vazia quando nao ha sugestao",
+    "SaudeDaEconomia",
+    "mostra os indicadores calculados pelo motor de balanceamento",
+    "explica a falha em vez de mostrar numeros zerados",
+    "avisa quando a base esta vazia"
+   ]
+  },
   "src/test/cargaUnica.test.ts": {
    "path": "src/test/cargaUnica.test.ts",
    "lines": 45,
@@ -170569,7 +170663,7 @@
   },
   "src/tests/unit/shop.test.ts": {
    "path": "src/tests/unit/shop.test.ts",
-   "lines": 118,
+   "lines": 157,
    "is_test": true,
    "tests": [
     "shopService",
@@ -175882,10 +175976,33 @@
   }
  },
  "git": {
-  "sha": "00a4818b56f9eb0bd4a1bdad66f2dc3939886fc1",
+  "sha": "2c7836c33095035620a2ce1dc923f3f0ef2551c2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "2c7836c",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(economia): ligar sinal de engajamento e saude da economia do XP (A13) (#506)",
+    "files": [
+     "src/components/admin/AdminTabsList.tsx",
+     "src/components/admin/economia/SaudeDaEconomia.tsx",
+     "src/components/stats/SinalDeEngajamento.tsx",
+     "src/pages/AdminPanel.tsx",
+     "src/pages/PersonalStats.tsx",
+     "src/test/cardsEconomiaEEngajamento.test.tsx"
+    ]
+   },
+   {
+    "sha": "c0525ed",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "test(loja): builder do supabase por tabela no shop.test (A16) (#505)",
+    "files": [
+     "src/tests/unit/shop.test.ts"
+    ]
+   },
    {
     "sha": "00a4818",
     "date": "2026-12-06",
@@ -176234,38 +176351,12 @@
      "src/test/swipeNavigationSemHistorico.test.tsx",
      "src/test/telemetriaVoltar183.test.tsx"
     ]
-   },
-   {
-    "sha": "a84cd8f",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(pwa): avisa as outras janelas quando ha versao nova (etapa 178) (#473)",
-    "files": [
-     "src/components/AtualizacaoDoApp.tsx",
-     "src/test/atualizacaoDoApp.test.tsx"
-    ]
-   },
-   {
-    "sha": "0902726",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(notificacoes): folha no celular, pagina /notificacoes com abas e agrupamento (etapa 175) (#471)",
-    "files": [
-     "src/App.tsx",
-     "src/components/NotificationCenter.tsx",
-     "src/components/notifications/ListaDeNotificacoes.tsx",
-     "src/components/notifications/agruparNotificacoes.ts",
-     "src/lib/routeChunks.ts",
-     "src/lib/routes.ts",
-     "src/pages/Notifications.tsx",
-     "src/test/notificacoesAgrupadas175.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/App.tsx",
-    6
+    5
    ],
    [
     "src/main.tsx",
@@ -176280,7 +176371,7 @@
     3
    ],
    [
-    "src/lib/routes.ts",
+    "src/pages/PersonalStats.tsx",
     2
    ],
    [
@@ -176294,6 +176385,30 @@
    [
     "src/components/GlobalSearch.tsx",
     2
+   ],
+   [
+    "src/components/admin/AdminTabsList.tsx",
+    1
+   ],
+   [
+    "src/components/admin/economia/SaudeDaEconomia.tsx",
+    1
+   ],
+   [
+    "src/components/stats/SinalDeEngajamento.tsx",
+    1
+   ],
+   [
+    "src/pages/AdminPanel.tsx",
+    1
+   ],
+   [
+    "src/test/cardsEconomiaEEngajamento.test.tsx",
+    1
+   ],
+   [
+    "src/tests/unit/shop.test.ts",
+    1
    ],
    [
     "src/test/external-db-bridge.test.ts",
@@ -176317,30 +176432,6 @@
    ],
    [
     "vercel.json",
-    1
-   ],
-   [
-    "vite.config.ts",
-    1
-   ],
-   [
-    ".env.example",
-    1
-   ],
-   [
-    "src/test/sentryRelease191.test.ts",
-    1
-   ],
-   [
-    "src/components/onboarding/TourSpotlight.tsx",
-    1
-   ],
-   [
-    "src/contexts/OnboardingTourContext.tsx",
-    1
-   ],
-   [
-    "src/hooks/useTourNoServidor.ts",
     1
    ]
   ]

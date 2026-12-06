@@ -7,7 +7,7 @@
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (455)",
+   "src/components (457)",
    "src/pages (88)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (358)",
+   "co-localizado (*.test) (359)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (552)"
+  ".tsx (554)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(economia): ligar sinal de engajamento e saude da economia do XP (A13) (#506)",
+   "test(loja): builder do supabase por tabela no shop.test (A16) (#505)",
    "test(telemetria): importar o codigo real do AdminTelemetria (A15) (#504)",
    "feat(seguranca): CSP completa, precache enxuto e caches limpos no logout (anexo A19/A24/A25/A63) (#499)",
-   "feat(observabilidade): release e environment corretos no Sentry (etapa 191) (#482)",
-   "feat: tour por usuario, adiar e conclusao no perfil (etapa 177) (#472)",
-   "Piso de fonte de 12px com check de CI (etapa 109) (#415)"
+   "feat(observabilidade): release e environment corretos no Sentry (etapa 191) (#482)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
