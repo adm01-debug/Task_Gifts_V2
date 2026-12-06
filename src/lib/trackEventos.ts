@@ -36,6 +36,9 @@ export function padraoDaRota(caminho: string): string {
     if (segmento.length >= 20) return ":id";
     if (/^\d+$/.test(segmento)) return ":id";
     if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(segmento)) return ":id";
+    // Slug de identificador do app (`abc123`, `usr42x`): tem digito mas nao e palavra.
+    // Palavras de rota (`loja`, `minha-area`, `pos-venda`) continuam literais.
+    if (segmento.length >= 6 && /\d/.test(segmento) && !/[A-Z]/.test(segmento)) return ":id";
     return segmento;
   });
   return segmentos.length ? "/" + segmentos.join("/") : "/";

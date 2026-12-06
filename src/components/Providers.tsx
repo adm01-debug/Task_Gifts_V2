@@ -1,5 +1,6 @@
 import { ReactNode, useEffect } from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MutationCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { registrarErroDeMutation } from "@/lib/erroDeMutation";
 import { escutarMudancas, publicarMudanca } from "@/lib/syncEntreAbas";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/hooks/useAuth";
@@ -17,6 +18,9 @@ import { ThemeInjector } from "@/components/theme/ThemeInjector";
 import { ReauthProvider } from "@/components/security/ReauthProvider";
 
 const queryClient = new QueryClient({
+  // Etapa 194: um ponto de instrumentacao cobre todas as mutations do app e
+  // registra a falha no Sentry por rota, sem tocar nos toasts locais.
+  mutationCache: new MutationCache({ onError: registrarErroDeMutation }),
   defaultOptions: {
     queries: {
       staleTime: 1000 * 60 * 5,
