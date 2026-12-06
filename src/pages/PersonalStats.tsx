@@ -135,7 +135,7 @@ export default function PersonalStats() {
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={xpHistory}>
                       <defs><linearGradient id="xpGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.4} /><stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} /></linearGradient></defs>
-                      <XAxis dataKey="displayDate" tick={{ fontSize: 10 }} interval="preserveStartEnd" /><YAxis tick={{ fontSize: 10 }} />
+                      <XAxis dataKey="displayDate" tick={{ fontSize: 12 }} interval="preserveStartEnd" /><YAxis tick={{ fontSize: 12 }} />
                       <ChartTooltip content={<ChartTooltipContent labelFormatter={(value) => `Data: ${value}`} />} />
                       <Area type="monotone" dataKey="xp" stroke="hsl(var(--primary))" fill="url(#xpGradient)" strokeWidth={2} />
                     </AreaChart>

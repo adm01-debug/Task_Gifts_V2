@@ -61,14 +61,14 @@ export function BossTrendChart({
               dataKey="label"
               tickLine={false}
               axisLine={false}
-              fontSize={11}
+              fontSize={12}
               className="fill-muted-foreground"
             />
             <YAxis
               allowDecimals={false}
               tickLine={false}
               axisLine={false}
-              fontSize={11}
+              fontSize={12}
               className="fill-muted-foreground"
             />
             <Tooltip

@@ -236,11 +236,11 @@ export default function ReliabilitySLO() {
                       <ResponsiveContainer width="100%" height="100%">
                         <LineChart data={chart}>
                           <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                          <XAxis dataKey="time" tick={{ fontSize: 10 }} />
-                          <YAxis yAxisId="left" domain={[0, 100]} tick={{ fontSize: 10 }} />
-                          <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 10 }} />
+                          <XAxis dataKey="time" tick={{ fontSize: 12 }} />
+                          <YAxis yAxisId="left" domain={[0, 100]} tick={{ fontSize: 12 }} />
+                          <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 12 }} />
                           <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }} />
-                          <Legend wrapperStyle={{ fontSize: 11 }} />
+                          <Legend wrapperStyle={{ fontSize: 12 }} />
                           <Line yAxisId="left" type="monotone" dataKey="wh_rate" name="Sucesso %" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} />
                           <Line yAxisId="right" type="monotone" dataKey="wh_p95" name="p95 (ms)" stroke="hsl(var(--destructive))" strokeWidth={2} dot={false} />
                         </LineChart>
@@ -258,10 +258,10 @@ export default function ReliabilitySLO() {
                       <ResponsiveContainer width="100%" height="100%">
                         <AreaChart data={chart}>
                           <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                          <XAxis dataKey="time" tick={{ fontSize: 10 }} />
-                          <YAxis tick={{ fontSize: 10 }} />
+                          <XAxis dataKey="time" tick={{ fontSize: 12 }} />
+                          <YAxis tick={{ fontSize: 12 }} />
                           <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }} />
-                          <Legend wrapperStyle={{ fontSize: 11 }} />
+                          <Legend wrapperStyle={{ fontSize: 12 }} />
                           <Area type="monotone" dataKey="api_total" name="Total" stroke="hsl(var(--primary))" fill="hsl(var(--primary) / 0.15)" strokeWidth={2} />
                           <Area type="monotone" dataKey="api_errors" name="Erros" stroke="hsl(var(--destructive))" fill="hsl(var(--destructive) / 0.25)" strokeWidth={2} />
                         </AreaChart>

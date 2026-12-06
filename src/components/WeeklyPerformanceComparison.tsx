@@ -135,11 +135,11 @@ function ComparisonBarChart({ data }: { data: ChartDataItem[] }) {
           margin={{ top: 5, right: 30, left: 60, bottom: 5 }}
           barGap={2}
         >
-          <XAxis type="number" tick={{ fontSize: 11 }} />
+          <XAxis type="number" tick={{ fontSize: 12 }} />
           <YAxis 
             type="category" 
             dataKey="name" 
-            tick={{ fontSize: 11 }}
+            tick={{ fontSize: 12 }}
             width={55}
           />
           <Tooltip 

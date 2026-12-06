@@ -56,7 +56,7 @@ export function AnalyticsChartTabs({ hourlyData, dailyData, categoryColors, cate
                       ))}
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                    <XAxis dataKey="hour" stroke="hsl(var(--muted-foreground))" fontSize={11} interval={2} />
+                    <XAxis dataKey="hour" stroke="hsl(var(--muted-foreground))" fontSize={12} interval={2} />
                     <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
                     <Tooltip content={<CustomTooltip />} />
                     <Legend />

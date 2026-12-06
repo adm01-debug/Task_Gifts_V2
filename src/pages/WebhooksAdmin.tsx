@@ -239,8 +239,8 @@ export default function WebhooksAdmin() {
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={hourly || []}>
                   <CartesianGrid strokeDasharray="3 3" className="stroke-border/40" />
-                  <XAxis dataKey="bucket" stroke="hsl(var(--muted-foreground))" fontSize={11} />
-                  <YAxis stroke="hsl(var(--muted-foreground))" fontSize={11} />
+                  <XAxis dataKey="bucket" stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                  <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
                   <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8 }} />
                   <Legend />
                   <Bar dataKey="successful" name="Sucesso" stackId="a" fill="hsl(var(--primary))" radius={[0, 0, 0, 0]} />
@@ -259,8 +259,8 @@ export default function WebhooksAdmin() {
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={hourly || []}>
                   <CartesianGrid strokeDasharray="3 3" className="stroke-border/40" />
-                  <XAxis dataKey="bucket" stroke="hsl(var(--muted-foreground))" fontSize={11} />
-                  <YAxis stroke="hsl(var(--muted-foreground))" fontSize={11} />
+                  <XAxis dataKey="bucket" stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                  <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
                   <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8 }} />
                   <Legend />
                   <Line type="monotone" dataKey="avg_duration_ms" name="Média" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} />
