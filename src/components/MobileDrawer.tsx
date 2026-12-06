@@ -11,6 +11,7 @@ import { prepararCliqueEmItemDeMenu } from "@/components/sidebar/sidebarNavigati
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { AICoachDialog } from "@/components/AICoachDialog";
 import { GlobalSearch } from "@/components/GlobalSearch";
+import { useHistoryModal } from "@/hooks/useHistoryModal";
 import { formatNumber } from "@/lib/format";
 import { rotuloDoMenu } from "@/lib/routes";
 import { useRBAC } from "@/hooks/useRBAC";
@@ -35,6 +36,8 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
   const navigate = useNavigate();
   const location = useLocation();
   const { isAdmin, isManager } = useRBAC();
+  // Etapa 180: Voltar do celular fecha a gaveta em vez de sair da pagina.
+  const historicoDaGaveta = useHistoryModal(open, onClose, { id: "gaveta-mobile" });
   // Uma lista so para gaveta, menu lateral e barra "Mais": o papel de cada item
   // vem do manifesto de rotas (minRole), entao ninguem ve link que vai barrar.
   const categorias = useMemo(() => categoriasDoMenu({ isAdmin, isManager }), [isAdmin, isManager]);
@@ -63,24 +66,26 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
   const aoEscolherItem = useCallback((path: string) => (evento: React.MouseEvent<HTMLAnchorElement>) => {
     if (cliqueDeNovaAba(evento)) return;
     prepararCliqueEmItemDeMenu(path, location.pathname, navigate);
+    historicoDaGaveta.descartarEntrada();
     onClose();
-  }, [navigate, onClose, location.pathname]);
+  }, [navigate, onClose, location.pathname, historicoDaGaveta]);
 
    // Destino fora do menu (perfil, ancora da acessibilidade): push normal e
    // fecha a gaveta; gesto de nova aba segue com o navegador.
    const aoFecharEContinuar = useCallback((destino: string) => (evento: React.MouseEvent<HTMLAnchorElement>) => {
      if (cliqueDeNovaAba(evento)) return;
      navigate(destino);
+     historicoDaGaveta.descartarEntrada();
      onClose();
-   }, [navigate, onClose]);
+   }, [navigate, onClose, historicoDaGaveta]);
  
    const handleSignOut = useCallback(async () => {
      await signOut();
      onClose();
-   }, [signOut, onClose]);
+   }, [signOut, onClose, historicoDaGaveta]);
 
   return (
-    <Drawer open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
+    <Drawer open={open} onOpenChange={(isOpen) => !isOpen && historicoDaGaveta.fechar()}>
       <DrawerContent className="max-h-[85vh]">
         <DrawerHeader className="border-b border-border pb-4">
           <div className="flex items-center justify-between">
