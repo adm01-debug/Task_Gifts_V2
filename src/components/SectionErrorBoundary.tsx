@@ -2,6 +2,7 @@ import { Component, ErrorInfo, ReactNode } from "react";
 import { logger } from "@/services/loggingService";
 import { Card, CardContent } from "@/components/ui/card";
 import { ErrorState } from "@/components/ui/error-state";
+import { reportarErro } from "@/lib/reportError";
 
 interface Props {
   children: ReactNode;
@@ -27,11 +28,21 @@ export class SectionErrorBoundary extends Component<Props, State> {
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     const { sectionName, onError } = this.props;
     
-    logger.error(
+    logger.warn(
       `Error in section: ${sectionName || 'Unknown'}`,
       'SectionErrorBoundary',
-      { error: error.message, stack: error.stack, componentStack: errorInfo.componentStack }
+      { error: error.message, componentStack: errorInfo.componentStack }
     );
+
+    // Etapa 192: sem isto o erro de uma secao morria no console e a secao
+    // quebrada nunca aparecia no Sentry. Fica aqui, e nao em `logger.error`,
+    // porque o loggingService tambem chama `captureException` — os dois juntos
+    // contavam o mesmo crash duas vezes.
+    reportarErro(error, {
+      origem: "secao",
+      secao: sectionName,
+      componentStack: errorInfo.componentStack,
+    });
 
     onError?.(error, errorInfo);
   }
