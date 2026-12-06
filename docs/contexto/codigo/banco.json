@@ -15678,6 +15678,22 @@
     "created_by->auth"
    ],
    "criada_em": "20261123000000_create_goal_templates.sql",
+   "colunas_types": {
+    "coin_reward": "number",
+    "created_at": "string",
+    "created_by": "string | null",
+    "description": "string | null",
+    "goal_type": "string",
+    "id": "string",
+    "priority": "string",
+    "title": "string",
+    "updated_at": "string",
+    "xp_reward": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [

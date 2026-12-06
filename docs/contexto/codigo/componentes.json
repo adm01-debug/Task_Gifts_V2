@@ -541,7 +541,7 @@
     "GoalsManager"
    ],
    "export_default": null,
-   "linhas": 422,
+   "linhas": 427,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAuth"

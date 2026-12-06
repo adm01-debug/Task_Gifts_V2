@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eb709b1b4e` · branch `main` · 2026-12-06 20:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4c0ae75df2` · branch `main` · 2026-12-06 21:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3535,6 +3535,7 @@ _nenhum item encontrado_
 | Erro ao duplicar: ${(e as Error).message} | `src/components/admin/GoalsManager.tsx` |
 | Erro ao remover: ${(e as Error).message} | `src/components/admin/GoalsManager.tsx` |
 | Erro: ${(e as Error).message} | `src/components/admin/GoalsManager.tsx` |
+| Informe o título do template. | `src/components/admin/GoalsManager.tsx` |
 | ; import {   Dialog,   DialogContent,   DialogDescription,   DialogFooter,   DialogHeader,   DialogTitle, } from  | `src/components/admin/IssuedCredentialDialog.tsx` |
 | Não foi possível copiar. Selecione e copie manualmente. | `src/components/admin/IssuedCredentialDialog.tsx` |
 |  className= | `src/components/admin/OrganizationSettings.tsx` |
@@ -3759,8 +3760,7 @@ _nenhum item encontrado_
 | Erro ao excluir pesquisa | `src/hooks/usePulseSurveys.ts` |
 | Erro ao reabrir pesquisa | `src/hooks/usePulseSurveys.ts` |
 | Erro ao solicitar permissão de notificações | `src/hooks/usePushNotifications.ts` |
-| Notificações foram bloqueadas. Habilite nas configurações do navegador. | `src/hooks/usePushNotifications.ts` |
-| … +247 linhas — lista completa em `context.json` | |
+| … +248 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

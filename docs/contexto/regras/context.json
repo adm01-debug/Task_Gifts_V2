@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "eb709b1b4e8d5585976a077e11205882f1d0a408",
+  "sha": "4c0ae75df25d37c68d94e83c3f810ef715d1153b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-06 20:27 UTC",
+  "generated_at": "2026-12-06 21:10 UTC",
   "files_total": 1948,
   "code_files": 1828,
-  "code_lines": 315862
+  "code_lines": 315958
  },
  "version": "1.3.2",
- "facts_hash": "ccf87a9f408eefa9",
+ "facts_hash": "c051d12aadcb0629",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -48769,6 +48769,7 @@
      "feedback_cycles",
      "feedback_requests",
      "feedback_responses",
+     "goal_templates",
      "ip_access_logs",
      "ip_whitelist",
      "kudos",
@@ -55495,12 +55496,13 @@
   {
    "module": "src/components",
    "files": 493,
-   "lines": 86650,
+   "lines": 86655,
    "tables": [
     "attendance_records",
     "audit_logs",
     "campaign_participants",
     "campaign_progress_events",
+    "goal_templates",
     "kudos",
     "login_attempts",
     "notification_preferences",
@@ -55921,7 +55923,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13141,
+   "lines": 13239,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -56278,7 +56280,7 @@
   {
    "module": "src/services",
    "files": 101,
-   "lines": 23096,
+   "lines": 23089,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -57833,6 +57835,20 @@
    "ghost_table": {
     "select": [
      "scripts/ai-context/gerar.unit.mjs"
+    ]
+   },
+   "goal_templates": {
+    "select": [
+     "src/components/admin/GoalsManager.tsx"
+    ],
+    "update": [
+     "src/components/admin/GoalsManager.tsx"
+    ],
+    "insert": [
+     "src/components/admin/GoalsManager.tsx"
+    ],
+    "delete": [
+     "src/components/admin/GoalsManager.tsx"
     ]
    },
    "goal_updates": {
@@ -59519,6 +59535,15 @@
    ],
    "feedback_responses": [
     "request_id"
+   ],
+   "goal_templates": [
+    "coin_reward",
+    "description",
+    "goal_type",
+    "id",
+    "priority",
+    "title",
+    "xp_reward"
    ],
    "goal_updates": [
     "goal_id"
@@ -61668,7 +61693,6 @@
    "geo_allowed_countries",
    "geo_blocking_rules",
    "geo_settings",
-   "goal_templates",
    "level_configs",
    "lightning_quiz_answers",
    "lightning_quiz_questions",
@@ -64124,6 +64148,10 @@
    {
     "file": "src/components/admin/GoalsManager.tsx",
     "msg": "Erro: ${(e as Error).message}"
+   },
+   {
+    "file": "src/components/admin/GoalsManager.tsx",
+    "msg": "Informe o título do template."
    },
    {
     "file": "src/components/admin/IssuedCredentialDialog.tsx",
@@ -137875,14 +137903,48 @@
   },
   "src/components/admin/GoalsManager.tsx": {
    "path": "src/components/admin/GoalsManager.tsx",
-   "lines": 422,
+   "lines": 427,
    "exports": [
     "function GoalsManager"
    ],
+   "tables": [
+    {
+     "table": "goal_templates",
+     "op": "select"
+    },
+    {
+     "table": "goal_templates",
+     "op": "update"
+    },
+    {
+     "table": "goal_templates",
+     "op": "insert"
+    },
+    {
+     "table": "goal_templates",
+     "op": "delete"
+    },
+    {
+     "table": "goal_templates",
+     "op": "insert"
+    }
+   ],
+   "table_cols": {
+    "goal_templates": [
+     "coin_reward",
+     "description",
+     "goal_type",
+     "id",
+     "priority",
+     "title",
+     "xp_reward"
+    ]
+   },
    "errors": [
     "Erro ao duplicar: ${(e as Error).message}",
     "Erro ao remover: ${(e as Error).message}",
-    "Erro: ${(e as Error).message}"
+    "Erro: ${(e as Error).message}",
+    "Informe o título do template."
    ],
    "html_constraints": [
     {
@@ -147666,7 +147728,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13085,
+   "lines": 13183,
    "exports": [
     "type Json",
     "type Database",
@@ -161111,7 +161173,7 @@
   },
   "src/services/profilesService.ts": {
    "path": "src/services/profilesService.ts",
-   "lines": 267,
+   "lines": 260,
    "exports": [
     "type Profile",
     "type ProfileInsert",
@@ -176088,10 +176150,21 @@
   }
  },
  "git": {
-  "sha": "eb709b1b4e8d5585976a077e11205882f1d0a408",
+  "sha": "4c0ae75df25d37c68d94e83c3f810ef715d1153b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "4c0ae75",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix: tipa rpcs de economia e tabela goal_templates (A7/A8) (#515)",
+    "files": [
+     "src/components/admin/GoalsManager.tsx",
+     "src/integrations/supabase/types.ts",
+     "src/services/profilesService.ts"
+    ]
+   },
    {
     "sha": "eb709b1",
     "date": "2026-12-06",
@@ -176435,17 +176508,6 @@
      "src/test/skipLinksAlvos.test.tsx",
      "src/test/skipLinksCincoRotas.test.tsx"
     ]
-   },
-   {
-    "sha": "1b766ee",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(telemetria): registra rota 404 em producao (etapa 184) (#478)",
-    "files": [
-     "src/lib/destinoSentryDeEventos.ts",
-     "src/pages/NotFound.tsx",
-     "src/test/telemetria404_184.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -176476,6 +176538,18 @@
    [
     "src/lib/trackEventos.ts",
     2
+   ],
+   [
+    "src/components/admin/GoalsManager.tsx",
+    1
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    1
+   ],
+   [
+    "src/services/profilesService.ts",
+    1
    ],
    [
     "src/components/navigation/TopLoadingBar.tsx",
@@ -176515,18 +176589,6 @@
    ],
    [
     "src/components/admin/AdminTabsList.tsx",
-    1
-   ],
-   [
-    "src/components/admin/economia/SaudeDaEconomia.tsx",
-    1
-   ],
-   [
-    "src/components/stats/SinalDeEngajamento.tsx",
-    1
-   ],
-   [
-    "src/pages/AdminPanel.tsx",
     1
    ]
   ]
