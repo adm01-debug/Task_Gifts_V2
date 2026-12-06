@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c9bf27925c95d66b065590f3c8eeac6f9fcd18df",
+  "commit": "fe235c637983a8292b36bdfa24dd36a6869731e0",
   "branch": "main",
-  "data_commit": "2026-12-06T17:50:24-03:00",
+  "data_commit": "2026-12-06T18:27:37-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "fe235c6",
+    "data": "2026-12-06",
+    "assunto": "fix: lote J do anexo A (A65, A74, A32) (#524)"
+   },
    {
     "sha": "c9bf279",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "50ff7e9",
     "data": "2026-12-06",
     "assunto": "perf: ranking por contagem agregada e limpeza de arquivo orfao (anexo A) (#490)"
-   },
-   {
-    "sha": "d0013e5",
-    "data": "2026-12-06",
-    "assunto": "fix: kill-switch de edge, erro nos checkins e scroll com menos movimento (anexo A) (#489)"
    }
   ],
-  "arquivos_mudados_7d": 1042,
+  "arquivos_mudados_7d": 1063,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -193,13 +193,13 @@
    },
    {
     "pasta": "src/App.tsx",
-    "mudancas": 29
+    "mudancas": 30
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "src/pages/Shop.tsx",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "scripts/db-audit/consultas.sql",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
@@ -314,15 +314,15 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1937,
-  "arquivos_codigo": 1480,
-  "linhas_codigo": 268753,
+  "arquivos_total": 1936,
+  "arquivos_codigo": 1479,
+  "linhas_codigo": 268483,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
-  "modulos": 74,
-  "componentes": 554,
+  "modulos": 73,
+  "componentes": 553,
   "hooks": 171,
   "edge_functions": 22,
   "tabelas": 241,
@@ -392,7 +392,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 449
+   "linhas": 448
   },
   "src/components": {
    "arquivos": 493,
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 142,
-   "linhas": 16471
+   "linhas": 16486
   },
   "src/i18n": {
    "arquivos": 1,
@@ -420,15 +420,15 @@
   },
   "src/lib": {
    "arquivos": 137,
-   "linhas": 24614
+   "linhas": 24613
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 168
   },
   "src/pages": {
-   "arquivos": 88,
-   "linhas": 26628
+   "arquivos": 87,
+   "linhas": 26329
   },
   "src/services": {
    "arquivos": 101,
@@ -439,12 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 339,
-   "linhas": 40327
-  },
-  "src/tests": {
-   "arquivos": 21,
-   "linhas": 1721
+   "arquivos": 360,
+   "linhas": 42064
   },
   "src/types": {
    "arquivos": 2,

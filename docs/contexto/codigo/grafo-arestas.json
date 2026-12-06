@@ -4537,7 +4537,6 @@
    "src/pages/Profile.tsx",
    "src/pages/QuestBuilder.tsx",
    "src/pages/QuizAdmin.tsx",
-   "src/pages/RateLimitDashboard.tsx",
    "src/pages/RealTimeAnalytics.tsx",
    "src/pages/ReliabilitySLO.tsx",
    "src/pages/ResetPassword.tsx",
@@ -5669,24 +5668,6 @@
    "src/hooks/useDepartments.ts",
    "src/hooks/useFuseSearch.ts",
    "src/hooks/useQuizQuestions.ts"
-  ],
-  "src/pages/RateLimitDashboard.tsx": [
-   "src/components/navigation/index.ts",
-   "src/components/rbac/AccessControl.tsx",
-   "src/components/security/BlockedIPsPanel.tsx",
-   "src/components/security/LoginAttemptsPanel.tsx",
-   "src/components/security/RateLimitRulesPanel.tsx",
-   "src/components/security/SecurityAlertsPanel.tsx",
-   "src/components/security/SessionsPanel.tsx",
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/skeleton.tsx",
-   "src/components/ui/spinner.tsx",
-   "src/components/ui/table.tsx",
-   "src/components/ui/tabs.tsx",
-   "src/integrations/supabase/client.ts"
   ],
   "src/pages/RealTimeAnalytics.tsx": [
    "src/components/PageWrapper.tsx",

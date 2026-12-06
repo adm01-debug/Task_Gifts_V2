@@ -323,7 +323,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 65,
+   "usado_por": 64,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/pages/Achievements.tsx",
@@ -2554,7 +2554,7 @@
    "hooks_exportados": [
     "useKeyboardShortcuts"
    ],
-   "linhas": 186,
+   "linhas": 201,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

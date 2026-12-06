@@ -53486,10 +53486,6 @@
         "callers": {
           "code": [
             {
-              "file": "src/pages/RateLimitDashboard.tsx",
-              "hits": 1
-            },
-            {
               "file": "src/pages/SecurityDashboard.tsx",
               "hits": 1
             },
@@ -53514,7 +53510,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 6,
           "cron": [
             "3:cleanup-old-security-logs",
             "21:daily-cleanup-security-logs-30d"
@@ -57011,15 +57007,11 @@
         "callers": {
           "code": [
             {
-              "file": "src/pages/RateLimitDashboard.tsx",
-              "hits": 1
-            },
-            {
               "file": "src/pages/SecurityDashboard.tsx",
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],

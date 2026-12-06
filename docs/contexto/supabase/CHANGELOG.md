@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-06 21:40 UTC
+
+- **functions** alterado (2): `public.cleanup_old_security_logs(p_days_to_keep integer)`, `public.get_security_stats(p_hours integer)`
+
 ## 2026-12-06 16:40 UTC
 
 - **colunas** adicionado (1): `public.profiles.tour_completed`

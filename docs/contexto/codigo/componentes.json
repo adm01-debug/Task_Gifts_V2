@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 554,
+ "total": 553,
  "orfaos": 20,
  "nomes_duplicados": {
   "CopilotAlert": [
@@ -36,7 +36,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 449,
+   "linhas": 448,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -5184,7 +5184,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -5417,7 +5417,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -5449,7 +5449,7 @@
     "login_attempts"
    ],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -5510,7 +5510,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -5559,7 +5559,7 @@
     "security_alerts"
    ],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -5608,7 +5608,7 @@
     "session_logs"
    ],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -6324,7 +6324,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 254,
+   "usado_por": 253,
    "orfao": false
   },
   {
@@ -6361,7 +6361,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 309,
+   "usado_por": 308,
    "orfao": false
   },
   {
@@ -6396,7 +6396,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 305,
+   "usado_por": 304,
    "orfao": false
   },
   {
@@ -6750,7 +6750,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 100,
+   "usado_por": 99,
    "orfao": false
   },
   {
@@ -7181,7 +7181,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 173,
+   "usado_por": 172,
    "orfao": false
   },
   {
@@ -7279,7 +7279,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 61,
+   "usado_por": 60,
    "orfao": false
   },
   {
@@ -7329,7 +7329,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 22,
+   "usado_por": 21,
    "orfao": false
   },
   {
@@ -7346,7 +7346,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 40,
+   "usado_por": 39,
    "orfao": false
   },
   {
@@ -9056,20 +9056,6 @@
     "useToggleQuizQuestionActive",
     "useUpdateQuizQuestion"
    ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/RateLimitDashboard.tsx",
-   "exports": [
-    "RateLimitDashboard"
-   ],
-   "export_default": "RateLimitDashboard",
-   "linhas": 299,
-   "dominio": "pages",
-   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,

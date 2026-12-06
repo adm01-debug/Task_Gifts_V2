@@ -1177,13 +1177,13 @@
   {
    "arquivo": "src/test/gestoEAtalhosDesligaveis.test.tsx",
    "tipo": "unit",
-   "linhas": 176,
+   "linhas": 192,
    "testa": [
     "src/hooks/useKeyboardShortcuts.ts",
     "src/hooks/useSwipeNavigation.ts",
     "src/lib/gestosDoApp.ts"
    ],
-   "casos": 11
+   "casos": 12
   },
   {
    "arquivo": "src/test/goalBetCountdown.test.ts",
@@ -3014,6 +3014,212 @@
    "casos": 14
   },
   {
+   "arquivo": "src/test/unit-legado/access.test.tsx",
+   "tipo": "unit",
+   "linhas": 65,
+   "testa": [
+    "src/components/rbac/ProtectedRoute.tsx",
+    "src/hooks/useAuth.tsx",
+    "src/hooks/useRBAC.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/test/unit-legado/achievements.test.ts",
+   "tipo": "unit",
+   "linhas": 71,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/services/achievementsService.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/test/unit-legado/audit.test.ts",
+   "tipo": "unit",
+   "linhas": 45,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/services/auditService.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/test/unit-legado/badges.test.ts",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [
+    "src/services/behavioralBadges/badges.ts",
+    "src/services/behavioralBadges/types.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/test/unit-legado/checkins.test.ts",
+   "tipo": "unit",
+   "linhas": 64,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/services/checkinsService.ts"
+   ],
+   "casos": 1
+  },
+  {
+   "arquivo": "src/test/unit-legado/combo.test.ts",
+   "tipo": "unit",
+   "linhas": 104,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/services/comboService.ts"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "src/test/unit-legado/device.test.ts",
+   "tipo": "unit",
+   "linhas": 41,
+   "testa": [
+    "src/hooks/useDeviceDetection.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/test/unit-legado/feedback.test.ts",
+   "tipo": "unit",
+   "linhas": 263,
+   "testa": [
+    "src/services/feedbackService.ts"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "src/test/unit-legado/gestor.test.ts",
+   "tipo": "unit",
+   "linhas": 30,
+   "testa": [
+    "src/components/manager/ManagerComponents.tsx"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/test/unit-legado/kudos.test.ts",
+   "tipo": "unit",
+   "linhas": 100,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/services/kudosService.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/test/unit-legado/leagues.test.ts",
+   "tipo": "unit",
+   "linhas": 86,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/services/leaguesService.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/test/unit-legado/logger.test.ts",
+   "tipo": "unit",
+   "linhas": 26,
+   "testa": [
+    "src/services/loggingService.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/test/unit-legado/missoes.test.ts",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [
+    "src/services/missionsService.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/test/unit-legado/notifications.test.ts",
+   "tipo": "unit",
+   "linhas": 58,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/services/notificationsService.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/test/unit-legado/onboarding.test.ts",
+   "tipo": "unit",
+   "linhas": 49,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/services/onboardingService.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/test/unit-legado/profiles.test.ts",
+   "tipo": "unit",
+   "linhas": 120,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/services/profilesService.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/test/unit-legado/rotas.test.ts",
+   "tipo": "unit",
+   "linhas": 39,
+   "testa": [
+    "src/services/onboardingService.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/test/unit-legado/shop.test.ts",
+   "tipo": "unit",
+   "linhas": 157,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/services/auditService.ts",
+    "src/services/notificationsService.ts",
+    "src/services/shopService.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/test/unit-legado/trails.test.ts",
+   "tipo": "unit",
+   "linhas": 100,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/services/profilesService.ts",
+    "src/services/trailsService.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/test/unit-legado/twoFactor.test.ts",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [
+    "src/services/twoFactorService.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/test/unit-legado/weeklyChallenge.test.tsx",
+   "tipo": "unit",
+   "linhas": 155,
+   "testa": [
+    "src/hooks/useWeeklyChallenge.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/test/useAuth.test.tsx",
    "tipo": "unit",
    "linhas": 111,
@@ -3291,212 +3497,6 @@
    "linhas": 31,
    "testa": [
     "src/components/lms/ModuleViewer.tsx"
-   ],
-   "casos": 4
-  },
-  {
-   "arquivo": "src/tests/unit/access.test.tsx",
-   "tipo": "unit",
-   "linhas": 65,
-   "testa": [
-    "src/components/rbac/ProtectedRoute.tsx",
-    "src/hooks/useAuth.tsx",
-    "src/hooks/useRBAC.ts"
-   ],
-   "casos": 3
-  },
-  {
-   "arquivo": "src/tests/unit/achievements.test.ts",
-   "tipo": "unit",
-   "linhas": 71,
-   "testa": [
-    "src/integrations/supabase/client.ts",
-    "src/services/achievementsService.ts"
-   ],
-   "casos": 2
-  },
-  {
-   "arquivo": "src/tests/unit/audit.test.ts",
-   "tipo": "unit",
-   "linhas": 45,
-   "testa": [
-    "src/integrations/supabase/client.ts",
-    "src/services/auditService.ts"
-   ],
-   "casos": 2
-  },
-  {
-   "arquivo": "src/tests/unit/badges.test.ts",
-   "tipo": "unit",
-   "linhas": 48,
-   "testa": [
-    "src/services/behavioralBadges/badges.ts",
-    "src/services/behavioralBadges/types.ts"
-   ],
-   "casos": 3
-  },
-  {
-   "arquivo": "src/tests/unit/checkins.test.ts",
-   "tipo": "unit",
-   "linhas": 64,
-   "testa": [
-    "src/integrations/supabase/client.ts",
-    "src/services/checkinsService.ts"
-   ],
-   "casos": 1
-  },
-  {
-   "arquivo": "src/tests/unit/combo.test.ts",
-   "tipo": "unit",
-   "linhas": 104,
-   "testa": [
-    "src/integrations/supabase/client.ts",
-    "src/services/comboService.ts"
-   ],
-   "casos": 9
-  },
-  {
-   "arquivo": "src/tests/unit/device.test.ts",
-   "tipo": "unit",
-   "linhas": 41,
-   "testa": [
-    "src/hooks/useDeviceDetection.ts"
-   ],
-   "casos": 2
-  },
-  {
-   "arquivo": "src/tests/unit/feedback.test.ts",
-   "tipo": "unit",
-   "linhas": 263,
-   "testa": [
-    "src/services/feedbackService.ts"
-   ],
-   "casos": 11
-  },
-  {
-   "arquivo": "src/tests/unit/gestor.test.ts",
-   "tipo": "unit",
-   "linhas": 30,
-   "testa": [
-    "src/components/manager/ManagerComponents.tsx"
-   ],
-   "casos": 5
-  },
-  {
-   "arquivo": "src/tests/unit/kudos.test.ts",
-   "tipo": "unit",
-   "linhas": 100,
-   "testa": [
-    "src/integrations/supabase/client.ts",
-    "src/services/kudosService.ts"
-   ],
-   "casos": 2
-  },
-  {
-   "arquivo": "src/tests/unit/leagues.test.ts",
-   "tipo": "unit",
-   "linhas": 86,
-   "testa": [
-    "src/integrations/supabase/client.ts",
-    "src/services/leaguesService.ts"
-   ],
-   "casos": 2
-  },
-  {
-   "arquivo": "src/tests/unit/logger.test.ts",
-   "tipo": "unit",
-   "linhas": 26,
-   "testa": [
-    "src/services/loggingService.ts"
-   ],
-   "casos": 2
-  },
-  {
-   "arquivo": "src/tests/unit/missoes.test.ts",
-   "tipo": "unit",
-   "linhas": 54,
-   "testa": [
-    "src/services/missionsService.ts"
-   ],
-   "casos": 2
-  },
-  {
-   "arquivo": "src/tests/unit/notifications.test.ts",
-   "tipo": "unit",
-   "linhas": 58,
-   "testa": [
-    "src/integrations/supabase/client.ts",
-    "src/services/notificationsService.ts"
-   ],
-   "casos": 2
-  },
-  {
-   "arquivo": "src/tests/unit/onboarding.test.ts",
-   "tipo": "unit",
-   "linhas": 49,
-   "testa": [
-    "src/integrations/supabase/client.ts",
-    "src/services/onboardingService.ts"
-   ],
-   "casos": 2
-  },
-  {
-   "arquivo": "src/tests/unit/profiles.test.ts",
-   "tipo": "unit",
-   "linhas": 120,
-   "testa": [
-    "src/integrations/supabase/client.ts",
-    "src/services/profilesService.ts"
-   ],
-   "casos": 5
-  },
-  {
-   "arquivo": "src/tests/unit/rotas.test.ts",
-   "tipo": "unit",
-   "linhas": 39,
-   "testa": [
-    "src/services/onboardingService.ts"
-   ],
-   "casos": 2
-  },
-  {
-   "arquivo": "src/tests/unit/shop.test.ts",
-   "tipo": "unit",
-   "linhas": 157,
-   "testa": [
-    "src/integrations/supabase/client.ts",
-    "src/services/auditService.ts",
-    "src/services/notificationsService.ts",
-    "src/services/shopService.ts"
-   ],
-   "casos": 5
-  },
-  {
-   "arquivo": "src/tests/unit/trails.test.ts",
-   "tipo": "unit",
-   "linhas": 100,
-   "testa": [
-    "src/integrations/supabase/client.ts",
-    "src/services/profilesService.ts",
-    "src/services/trailsService.ts"
-   ],
-   "casos": 2
-  },
-  {
-   "arquivo": "src/tests/unit/twoFactor.test.ts",
-   "tipo": "unit",
-   "linhas": 46,
-   "testa": [
-    "src/services/twoFactorService.ts"
-   ],
-   "casos": 4
-  },
-  {
-   "arquivo": "src/tests/unit/weeklyChallenge.test.tsx",
-   "tipo": "unit",
-   "linhas": 155,
-   "testa": [
-    "src/hooks/useWeeklyChallenge.ts"
    ],
    "casos": 4
   },
@@ -3939,13 +3939,13 @@
    "src/pages/PredictionAdminPage.tsx",
    "src/pages/PredictionMarketsPage.tsx",
    "src/pages/QuizAdmin.tsx",
-   "src/pages/RateLimitDashboard.tsx",
    "src/pages/RealTimeAnalytics.tsx",
    "src/pages/ReliabilitySLO.tsx",
    "src/pages/Runbook.tsx",
    "src/pages/SalesCampaignDetail.tsx",
    "src/pages/SalesCampaigns.tsx",
    "src/pages/ScratchCardPage.tsx",
+   "src/pages/SecurityDashboard.tsx",
    "src/pages/SecurityDigests.tsx",
    "src/pages/SecurityRunbook.tsx",
    "src/pages/SequenceGamePage.tsx",

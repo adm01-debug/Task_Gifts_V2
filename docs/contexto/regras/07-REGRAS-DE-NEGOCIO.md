@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c9bf27925c` · branch `main` · 2026-12-06 21:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fe235c6379` · branch `main` · 2026-12-06 21:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3760,7 +3760,7 @@ _nenhum item encontrado_
 | Erro ao excluir pesquisa | `src/hooks/usePulseSurveys.ts` |
 | Erro ao reabrir pesquisa | `src/hooks/usePulseSurveys.ts` |
 | Erro ao solicitar permissão de notificações | `src/hooks/usePushNotifications.ts` |
-| … +248 linhas — lista completa em `context.json` | |
+| … +247 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3831,7 +3831,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (3149 testes em 366 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3150 testes em 366 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3886,7 +3886,7 @@ _nenhum item encontrado_
 | `src/test/unifiedDevices.simulation.test.ts` | 17 | fingerprint — estabilidade e unicidade · é determinística para os mesmos sinais · muda quando qualquer sinal muda · nunca estoura com unicode nem com sinais ausentes … |
 | `src/test/warAutoHooks.simulation.test.ts` | 17 | warAutoHooks — invariantes gerais (900 cenarios) · nunca lanca e sempre devolve intents validos · e deterministico: mesmo evento, mesmo resultado · dedupe keys sao unicas dentro de um mesmo evento … |
 | `src/test/webauthnService.test.ts` | 17 | webauthnService.authenticate — login por passkey verificado no servidor · emite sessão só depois de options → get → verify e confirma o token · restrição de credenciais é repassada ao autenticador · não chama a rede quando a função não está na allowlist de deploy … |
-| `src/tests/unit/feedback.test.ts` | 17 | feedbackService · createFeedbackRequest · le a linha inserida com maybeSingle, para nao derrubar a criacao quando a policy esconde a linha · devolve o pedido quando a leitura e permitida … |
+| `src/test/unit-legado/feedback.test.ts` | 17 | feedbackService · createFeedbackRequest · le a linha inserida com maybeSingle, para nao derrubar a criacao quando a policy esconde a linha · devolve o pedido quando a leitura e permitida … |
 | `src/test/boardStats.simulation.test.ts` | 16 | boardStats — invariantes de acurácia · nunca produz acurácia fora de 0..100 em 500 cenários aleatórios · resiste a NaN, Infinity, negativos e nulos · classifica as cinco faixas de dificuldade … |
 | `src/test/bossLeaderboard.simulation.test.ts` | 16 | buildBossLeaderboard · ignora entradas sem dano ou sem usuário · consolida linhas duplicadas do mesmo usuário · atribui a mesma posição em caso de empate (1,2,2,4) … |
 | `src/test/goalBetSearch.test.ts` | 16 | normalizeSearchText · remove acentos, caixa e espaços redundantes · tolera valores nulos · parseSearchTerms … |
@@ -3899,18 +3899,18 @@ _nenhum item encontrado_
 | `src/test/climateBenchmarkSegments.simulation.test.ts` | 15 | normalização de segmento · aceita todos os valores do catálogo · é tolerante a caixa e espaços · cai no padrão para lixo de entrada … |
 | `src/test/luckyWheelPayoutComparison.simulation.test.ts` | 15 | funções estatísticas · erf é ímpar e limitada · normalCdf bate com valores tabelados · tTestPValue é monotônica e sempre em [0,1] … |
 | `src/test/sequenceProcedureAuthoring.test.ts` | 15 | validateProcedureDraft · aceita um rascunho mínimo válido · exige título · exige o mínimo de etapas … |
+| `src/test/gestoEAtalhosDesligaveis.test.tsx` | 14 | gesto de voltar (etapa 138) · volta no deslize limpo a partir da borda · não volta quando o toque nasce dentro de um campo · não volta quando o toque nasce em área com rolagem horizontal … |
 | `src/test/luckyWheelPayoutCsv.simulation.test.ts` | 14 | buildPayoutCsv — estrutura · emite as quatro seções na ordem esperada · é determinístico para o mesmo relatório e metadados · suporta relatório totalmente vazio sem quebrar as seções … |
 | `src/test/predictionAdmin.simulation.test.ts` | 14 | predictionAdmin — validação de rascunho · aceita um rascunho saudável · rejeita pergunta curta, longa e descrição excessiva · rejeita opções insuficientes, duplicadas, excessivas ou longas … |
 | `src/test/pushFlow.simulation.test.ts` | 14 | push simulation :: 1. environment detection · cobre ${matrix.length} combinações (>=64) sem falso positivo · push simulation :: 2. subscribe orchestration · percorre ${matrix.length} cenários (>=240) sem estados inconsistentes … |
 | `src/test/wagerAuthoring.test.ts` | 14 | wagerAuthoring · aceita um rascunho íntegro · rejeita enunciado curto · rejeita enunciado acima de 500 caracteres … |
 | `src/test/wagerBudgetSettings.test.ts` | 14 | clampBudget · mantém valores válidos · trunca decimais · bloqueia negativos … |
-| `src/tests/unit/combo.test.ts` | 14 | comboService · getComboTier — tier logic (pure) · returns Normal tier when actionsCount = 0 · returns correct tier at each threshold boundary … |
+| `src/test/unit-legado/combo.test.ts` | 14 | comboService · getComboTier — tier logic (pure) · returns Normal tier when actionsCount = 0 · returns correct tier at each threshold boundary … |
 | `supabase/functions/_shared/contracts/webhook-versioning.contract.spec.ts` | 14 | webhook-dispatcher — versionamento v1/v2 · versões declaradas no contrato: v1 e v2; atual = v2; sunset no futuro em relação à data de criação · detecta a versão pelo campo version (ausente ou \ · v1 com version declarada explicitamente é aceita e tratada como v1 (não 422) … |
 | `src/test/bingo.simulation.test.ts` | 13 | Bingo — geometria da cartela · possui exatamente 12 linhas de 5 casas, sem índices fora do intervalo · cada casa participa de pelo menos duas linhas (linha + coluna) · Bingo — detecção de linhas (cenários exaustivos por linha) … |
 | `src/test/boardTrail.simulation.test.ts` | 13 | boardTrail — normalização · ordena, deduplica posições e sanea valores · rejeita tabuleiros curtos ou sem chegada · boardTrail — dado determinístico … |
 | `src/test/clientUpdatePayloads.test.ts` | 13 | payloads de atualização respeitam colunas reais · avatar %s atualiza somente %s · avatar novo mantém user_id e permite limpar a seleção · datas do perfil não alteram outros campos … |
 | `src/test/feedback360Flow.test.tsx` | 13 | aggregateFeedbackSummary · ranks repeated comments by real frequency, ignoring case and extra spaces · caps the ranking at the 5 most cited comments · computes average and breakdown by relationship … |
-| `src/test/gestoEAtalhosDesligaveis.test.tsx` | 13 | gesto de voltar (etapa 138) · volta no deslize limpo a partir da borda · não volta quando o toque nasce dentro de um campo · não volta quando o toque nasce em área com rolagem horizontal … |
 | `src/test/goalBetStakePreview.test.ts` | 13 | computeGoalBetStakePreview · bloqueia sem mercado · bloqueia opção inexistente · bloqueia mercado fora de  … |
 | `src/test/memoryGame.simulation.test.ts` | 13 | buildMemoryBoard · gera duas cartas por par e limita o tamanho do tabuleiro · é determinístico para o mesmo seed e varia entre seeds · descarta pares com texto vazio e tolera baralhos menores que o limite … |
 | `src/test/auction.simulation.test.ts` | 12 | auctionEngine — regras de lance · exige o lance inicial no primeiro lance · exige incremento mínimo ao aumentar o próprio lance · retém apenas a diferença ao aumentar (caução incremental) … |
@@ -3940,7 +3940,7 @@ _nenhum item encontrado_
 | `src/test/luckyWheelComparisonAlerts.simulation.test.ts` | 10 | decideComparisonAlerts · não alerta em séries estáveis (200 sementes) · alerta regressão de custo quando o custo por giro dobra · alerta estouro de orçamento mesmo sem significância … |
 | `src/test/playerResume.simulation.test.ts` | 10 | retomada do player — simulação · isola a chave por usuário e módulo (400 combinações) · rejeita payloads hostis ou malformados · descarta sessões expiradas e relógios adiantados (300 cenários) … |
 | `src/test/pushNotificationGlobalToggle.test.tsx` | 10 | PushNotificationGlobalToggle · comeca ligado quando a conta nao tem linha (COALESCE default true) · reflete push_enabled=false salvo no banco · primeira gravacao cria a linha sem os padroes por tipo do banco … |
-| `src/tests/unit/profiles.test.ts` | 10 | profilesService · getById · should return profile data on success · addXp … |
+| `src/test/unit-legado/profiles.test.ts` | 10 | profilesService · getById · should return profile data on success · addXp … |
 | `supabase/functions/_shared/contracts/registry.contract.spec.ts` | 10 | registro de contratos cobre TODAS as edge functions · cada pasta de supabase/functions tem contrato e fixtures (nenhum endpoint sem validação) · cada contrato é coerente (nome = chave, métodos, auth, schema) · funções com corpo obrigatório têm casos de campo ausente, tipo errado e valor vazio … |
 | `src/test/auctionDelivery.simulation.test.ts` | 9 | resolveAuctionDelivery — casos determinísticos · não entrega nada quando ninguém deu lance · leilão simbólico não mexe em estoque · estoque ilimitado sempre reserva … |
 | `src/test/cabecalhoMobile.test.ts` | 9 | cabecalho no celular · o header do PageShell so e sticky no desktop · a barra do app e o cabecalho do fluxo mobile ficam fixos, sem depender um do outro · toda pagina que usa MobilePageLayout esconde o header do PageShell … |
@@ -3989,7 +3989,7 @@ _nenhum item encontrado_
 | `src/test/shopPurchaseRpc.test.ts` | 7 | compra da loja · usa a RPC transacional e manda só recompensa e quantidade · sem a RPC no banco, a compra falha em vez de cair no caminho inseguro · erro de negócio da RPC vira mensagem em português … |
 | `src/test/useAuth.test.tsx` | 7 | useAuth · sem sessão: user nulo e loading termina · com sessão: expõe user e session · getSession falhando NÃO deixa o app preso no spinner … |
 | `src/test/useUnsavedChanges.test.tsx` | 7 | useUnsavedChanges · bloqueia beforeunload quando ha alteracoes nao salvas · nao bloqueia beforeunload quando o formulario esta limpo · remove o listener ao desmontar … |
-| `src/tests/unit/shop.test.ts` | 7 | shopService · purchaseReward · registra a compra no servidor e não debita moedas pelo cliente · reconhece a repeticao da operacao e nao repete auditoria nem notificacao … |
+| `src/test/unit-legado/shop.test.ts` | 7 | shopService · purchaseReward · registra a compra no servidor e não debita moedas pelo cliente · reconhece a repeticao da operacao e nao repete auditoria nem notificacao … |
 | `tests/e2e/happy-paths.spec.ts` | 7 | Happy Paths - Task Gifts · 1. Fluxo de login redireciona para a dashboard · 2. Rota protegida /profile redireciona para /auth sem sessao · 3. Rota protegida /trails redireciona para /auth sem sessao … |
 | `src/test/auditLogsPaginacaoUrl.test.tsx` | 6 | Auditoria com paginacao na URL · abre direto na pagina pedida e mostra o intervalo · link Proxima aponta para ?page= e troca de pagina sem empilhar historico · pagina acima do total cai na ultima … |
 | `src/test/authFormAcessivel.test.tsx` | 6 | formulario de entrada acessivel · rotula email e senha e preenche o autocomplete do login · usa new-password no cadastro · liga o erro ao campo e leva o foco ao primeiro campo invalido … |
@@ -4028,7 +4028,7 @@ _nenhum item encontrado_
 | `src/test/twoFactorPassos159.test.tsx` | 6 | ativação do 2FA em 3 passos (etapa 159) · mostra os passos numerados e o progresso · envia o código sozinho ao completar 6 dígitos e vai para o passo 3 · código inválido volta para o passo 2 com a explicação … |
 | `src/test/validacaoQuestBuilderForm.test.ts` | 6 | questFormSchema no salvamento da quest · aceita o formulário completo · recusa descrição curta com mensagem legível · recusa XP acima do teto em vez de salvar valor absurdo … |
 | `src/test/voltarComDestino.test.tsx` | 6 | Voltar com destino · nomeia o pai em /loja/admin · nomeia o pai em /quest-builder · respeita o destino explicito da pagina mantendo o nome … |
-| `src/tests/unit/gestor.test.ts` | 6 | risco da equipe no dashboard do gestor · acesso hoje nao vira risco alto, mesmo com streak zerado e updated_at antigo · sem data de acesso cai em risco medio, nao alto · mais de 7 dias sem acessar e risco alto … |
+| `src/test/unit-legado/gestor.test.ts` | 6 | risco da equipe no dashboard do gestor · acesso hoje nao vira risco alto, mesmo com streak zerado e updated_at antigo · sem data de acesso cai em risco medio, nao alto · mais de 7 dias sem acessar e risco alto … |
 | `src/test/appAriaPwa.test.ts` | 5 | avisos que o leitor de tela precisa ouvir · a tela de carregamento de rota tem role e aria-live · o banner de offline se anuncia sozinho · instalação do PWA e aviso de rede no desktop … |
 | `src/test/auctionNotifications.simulation.test.ts` | 5 | notificações de apuração de leilão · não notifica ninguém quando não há lances · avisa o vencedor de item esgotado em vez de vitória · respeita a preferência desligada sem suprimir o estorno … |
 | `src/test/boardStatsPdf.simulation.test.ts` | 5 | boardStatsPdf — invariantes · gera nome .pdf coerente com o CSV e cabeçalho estável · tolera payload nulo/corrompido sem lançar nem vazar NaN · boardStatsPdf — simulação em massa … |
@@ -4080,12 +4080,12 @@ _nenhum item encontrado_
 | `src/test/uiLibraryContracts.test.tsx` | 5 | contratos das bibliotecas de UI instaladas · calendário seleciona uma data e navega para o próximo mês · painéis preservam orientação e tamanhos percentuais da API anterior · tooltip entrega o payload inteiro como quinto argumento do formatter … |
 | `src/test/useUrlState.test.tsx` | 5 | useUrlState · abre na aba da URL (deep link) · valor invalido na URL cai no padrao · trocar de aba atualiza a query … |
 | `src/test/youtubeEmbed.test.ts` | 5 | id de vídeo do YouTube · aceita as formas legítimas · recusa domínio que apenas contém  · recusa id fora do formato, inclusive tentativa de injetar parâmetro ou caminho … |
-| `src/tests/unit/leagues.test.ts` | 5 | leaguesService · addWeeklyXP · should update weekly XP if user league exists · ordem do ranking é estável … |
-| `src/tests/unit/notifications.test.ts` | 5 | notificationsService · create · should insert a notification and return it · markAsRead … |
-| `src/tests/unit/onboarding.test.ts` | 5 | onboardingService · completeStep · should return true on success · isOnboardingComplete … |
-| `src/tests/unit/trails.test.ts` | 5 | trailsService · completeModule · usa o XP devolvido pelo servidor, com o bônus de combo já aplicado · completeModule repetido … |
-| `src/tests/unit/twoFactor.test.ts` | 5 | twoFactorService.verifyToken · libera o login quando a conta nao tem 2FA (padrao liberar) · nega a reautenticacao quando a conta nao tem 2FA · nega quando a leitura da configuracao falha … |
-| `src/tests/unit/weeklyChallenge.test.tsx` | 5 | useWeeklyChallenge - notificacao do desafio · inclui o id do desafio no payload das notificacoes · mantem o desafio quando o aviso ao oponente e recusado pela RLS · gera payloads distintos em desafios de semanas diferentes (nao colide no indice unico) … |
+| `src/test/unit-legado/leagues.test.ts` | 5 | leaguesService · addWeeklyXP · should update weekly XP if user league exists · ordem do ranking é estável … |
+| `src/test/unit-legado/notifications.test.ts` | 5 | notificationsService · create · should insert a notification and return it · markAsRead … |
+| `src/test/unit-legado/onboarding.test.ts` | 5 | onboardingService · completeStep · should return true on success · isOnboardingComplete … |
+| `src/test/unit-legado/trails.test.ts` | 5 | trailsService · completeModule · usa o XP devolvido pelo servidor, com o bônus de combo já aplicado · completeModule repetido … |
+| `src/test/unit-legado/twoFactor.test.ts` | 5 | twoFactorService.verifyToken · libera o login quando a conta nao tem 2FA (padrao liberar) · nega a reautenticacao quando a conta nao tem 2FA · nega quando a leitura da configuracao falha … |
+| `src/test/unit-legado/weeklyChallenge.test.tsx` | 5 | useWeeklyChallenge - notificacao do desafio · inclui o id do desafio no payload das notificacoes · mantem o desafio quando o aviso ao oponente e recusado pela RLS · gera payloads distintos em desafios de semanas diferentes (nao colide no indice unico) … |
 | `src/components/shop/__tests__/ProductGridLoading.test.tsx` | 4 | Shop Skeleton and Loading State · should display skeletons while rewards are loading · should transition from skeletons to content smoothly · should maintain layout stability during search/filtering loading |
 | `src/test/acessoNegadoRecuperacao.test.tsx` | 4 | acesso negado · diz qual papel a rota exige · explica permissao e nivel minimo quando e o caso · oferece sair da tela sem historico e pedir acesso |
 | `src/test/acoesRapidas.test.tsx` | 4 | Ações rápidas do dashboard (etapa 97) · colaborador vê uma ação preenchida e rótulos que batem com o destino · gestor vê  · contêiner quebra linha no celular e ação tem alvo de 44px |

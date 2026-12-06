@@ -8,7 +8,7 @@
   ],
   "componentes": [
    "src/components (457)",
-   "src/pages (88)",
+   "src/pages (87)",
    "src/contexts (6)"
   ],
   "hooks": [
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (554)"
+  ".tsx (553)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: lote J do anexo A (A65, A74, A32) (#524)",
    "feat(observabilidade): release definido e sourcemaps ocultos no Sentry (anexo A18) (#511)",
    "fix: tipa rpcs de economia e tabela goal_templates (A7/A8) (#515)",
    "fix(qualidade): barra de progresso real, eNPS responsivo e toast fora dos services (A38, A41, A49) (#514)",
-   "chore(runtime): fixa Node 24 em engines e .nvmrc (A59) (#513)",
-   "chore(ci): remove BOM do dependabot.yml (A58) (#509)"
+   "chore(runtime): fixa Node 24 em engines e .nvmrc (A59) (#513)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

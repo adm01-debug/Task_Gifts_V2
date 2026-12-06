@@ -33632,7 +33632,7 @@
   {
    "nome": "cleanup_old_security_logs",
    "definida": true,
-   "usada_em": 2
+   "usada_em": 1
   },
   {
    "nome": "climate_recalculate_pillar_scores",
@@ -33962,7 +33962,7 @@
   {
    "nome": "get_security_stats",
    "definida": true,
-   "usada_em": 2
+   "usada_em": 1
   },
   {
    "nome": "get_sequence_play_set",

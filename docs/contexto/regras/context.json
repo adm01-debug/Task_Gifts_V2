@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c9bf27925c95d66b065590f3c8eeac6f9fcd18df",
+  "sha": "fe235c637983a8292b36bdfa24dd36a6869731e0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-06 21:19 UTC",
-  "files_total": 1948,
-  "code_files": 1828,
-  "code_lines": 315975
+  "generated_at": "2026-12-06 21:38 UTC",
+  "files_total": 1947,
+  "code_files": 1827,
+  "code_lines": 315705
  },
  "version": "1.3.2",
- "facts_hash": "8318f8fecab4fc5e",
+ "facts_hash": "11edf46b36dc59f7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 745,
+   ".tsx": 744,
    ".ts": 704,
    ".sql": 342,
    ".mjs": 28,
@@ -50431,26 +50431,6 @@
    },
    {
     "path": "",
-    "file": "src/pages/RateLimitDashboard.tsx",
-    "component": "RateLimitDashboard",
-    "tables_transitive": [
-     "blocked_ips",
-     "login_attempts",
-     "new_device_alerts",
-     "rate_limit_rules",
-     "role_permissions",
-     "roles",
-     "security_alerts",
-     "session_logs",
-     "user_devices",
-     "user_roles"
-    ],
-    "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 90
-   },
-   {
-    "path": "",
     "file": "src/pages/RealTimeAnalytics.tsx",
     "component": "RealTimeAnalytics",
     "tables_transitive": [
@@ -55241,15 +55221,15 @@
    },
    {
     "guard": "ProtectedRoute",
-    "file": "src/tests/unit/access.test.tsx"
+    "file": "src/test/unit-legado/access.test.tsx"
    },
    {
     "guard": "ProtectedRoute",
-    "file": "src/tests/unit/access.test.tsx"
+    "file": "src/test/unit-legado/access.test.tsx"
    },
    {
     "guard": "ProtectedRoute",
-    "file": "src/tests/unit/access.test.tsx"
+    "file": "src/test/unit-legado/access.test.tsx"
    }
   ]
  },
@@ -55462,7 +55442,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 622,
+   "lines": 621,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -55736,7 +55716,7 @@
   {
    "module": "src/hooks",
    "files": 142,
-   "lines": 16471,
+   "lines": 16486,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -55948,7 +55928,7 @@
   {
    "module": "src/lib",
    "files": 137,
-   "lines": 24614,
+   "lines": 24613,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56105,8 +56085,8 @@
   },
   {
    "module": "src/pages",
-   "files": 88,
-   "lines": 26628,
+   "files": 87,
+   "lines": 26329,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56258,7 +56238,6 @@
     "src/pages/Profile.tsx",
     "src/pages/QuestBuilder.tsx",
     "src/pages/QuizAdmin.tsx",
-    "src/pages/RateLimitDashboard.tsx",
     "src/pages/RealTimeAnalytics.tsx",
     "src/pages/ReliabilitySLO.tsx",
     "src/pages/ResetPassword.tsx",
@@ -56274,7 +56253,8 @@
     "src/pages/SequenceProcedureAdminPage.tsx",
     "src/pages/Shop.tsx",
     "src/pages/ShopAdmin.tsx",
-    "src/pages/SocialFeed.tsx"
+    "src/pages/SocialFeed.tsx",
+    "src/pages/Surveys.tsx"
    ]
   },
   {
@@ -56670,8 +56650,8 @@
   },
   {
    "module": "src/test",
-   "files": 339,
-   "lines": 40327,
+   "files": 360,
+   "lines": 42064,
    "tables": [
     "kudos",
     "profiles"
@@ -56710,6 +56690,7 @@
     "src/contexts",
     "src/hooks",
     "src/i18n",
+    "src/integrations",
     "src/lib",
     "src/pages",
     "src/services"
@@ -56795,53 +56776,6 @@
     "src/test/copiarLinkTela.test.tsx",
     "src/test/copyBotoes.test.ts",
     "src/test/coresDeJogoSeguemTema.test.ts"
-   ]
-  },
-  {
-   "module": "src/tests",
-   "files": 21,
-   "lines": 1721,
-   "tables": [],
-   "exports": [],
-   "docs": [],
-   "deps": [
-    "@tanstack/react-query",
-    "@testing-library/jest-dom",
-    "@testing-library/react",
-    "node:fs",
-    "node:path",
-    "react",
-    "react-router-dom",
-    "vitest"
-   ],
-   "imports_modules": [
-    "src/components",
-    "src/hooks",
-    "src/integrations",
-    "src/services"
-   ],
-   "file_list": [
-    "src/tests/unit/access.test.tsx",
-    "src/tests/unit/achievements.test.ts",
-    "src/tests/unit/audit.test.ts",
-    "src/tests/unit/badges.test.ts",
-    "src/tests/unit/checkins.test.ts",
-    "src/tests/unit/combo.test.ts",
-    "src/tests/unit/device.test.ts",
-    "src/tests/unit/feedback.test.ts",
-    "src/tests/unit/gestor.test.ts",
-    "src/tests/unit/kudos.test.ts",
-    "src/tests/unit/leagues.test.ts",
-    "src/tests/unit/logger.test.ts",
-    "src/tests/unit/missoes.test.ts",
-    "src/tests/unit/notifications.test.ts",
-    "src/tests/unit/onboarding.test.ts",
-    "src/tests/unit/profiles.test.ts",
-    "src/tests/unit/rotas.test.ts",
-    "src/tests/unit/shop.test.ts",
-    "src/tests/unit/trails.test.ts",
-    "src/tests/unit/twoFactor.test.ts",
-    "src/tests/unit/weeklyChallenge.test.tsx"
    ]
   },
   {
@@ -60680,7 +60614,6 @@
     "src/services/profilesService.ts"
    ],
    "cleanup_old_security_logs": [
-    "src/pages/RateLimitDashboard.tsx",
     "src/pages/SecurityDashboard.tsx"
    ],
    "climate_recalculate_pillar_scores": [
@@ -60898,7 +60831,6 @@
     "src/pages/SecurityDigests.tsx"
    ],
    "get_security_stats": [
-    "src/pages/RateLimitDashboard.tsx",
     "src/pages/SecurityDashboard.tsx"
    ],
    "get_sequence_play_set": [
@@ -65444,10 +65376,6 @@
    {
     "file": "src/pages/QuizAdmin.tsx",
     "msg": "Selecione a alternativa correta"
-   },
-   {
-    "file": "src/pages/RateLimitDashboard.tsx",
-    "msg": "Erro ao executar limpeza"
    },
    {
     "file": "src/pages/ResetPassword.tsx",
@@ -94185,6 +94113,10 @@
    },
    {
     "file": "src/test/gestoEAtalhosDesligaveis.test.tsx",
+    "name": "G dentro de overlay sem role=dialog (sheet, menu, lista) não arma o modo"
+   },
+   {
+    "file": "src/test/gestoEAtalhosDesligaveis.test.tsx",
     "name": "com os atalhos desligados nem G nem ? fazem nada"
    },
    {
@@ -101712,483 +101644,483 @@
     "name": "não quebra com URL inválida (antes, new URL lançava e derrubava o viewer)"
    },
    {
-    "file": "src/tests/unit/access.test.tsx",
+    "file": "src/test/unit-legado/access.test.tsx",
     "name": "ProtectedRoute"
    },
    {
-    "file": "src/tests/unit/access.test.tsx",
+    "file": "src/test/unit-legado/access.test.tsx",
     "name": "should redirect to login if not authenticated"
    },
    {
-    "file": "src/tests/unit/access.test.tsx",
+    "file": "src/test/unit-legado/access.test.tsx",
     "name": "should show content if authenticated and no RBAC check needed"
    },
    {
-    "file": "src/tests/unit/access.test.tsx",
+    "file": "src/test/unit-legado/access.test.tsx",
     "name": "should show access denied if RBAC check fails"
    },
    {
-    "file": "src/tests/unit/achievements.test.ts",
+    "file": "src/test/unit-legado/achievements.test.ts",
     "name": "achievementsService"
    },
    {
-    "file": "src/tests/unit/achievements.test.ts",
+    "file": "src/test/unit-legado/achievements.test.ts",
     "name": "unlockAchievement"
    },
    {
-    "file": "src/tests/unit/achievements.test.ts",
+    "file": "src/test/unit-legado/achievements.test.ts",
     "name": "should award rewards and create notification if not already unlocked"
    },
    {
-    "file": "src/tests/unit/achievements.test.ts",
+    "file": "src/test/unit-legado/achievements.test.ts",
     "name": "should return alreadyUnlocked if already has it"
    },
    {
-    "file": "src/tests/unit/audit.test.ts",
+    "file": "src/test/unit-legado/audit.test.ts",
     "name": "auditService"
    },
    {
-    "file": "src/tests/unit/audit.test.ts",
+    "file": "src/test/unit-legado/audit.test.ts",
     "name": "log"
    },
    {
-    "file": "src/tests/unit/audit.test.ts",
+    "file": "src/test/unit-legado/audit.test.ts",
     "name": "should insert an audit log into the database"
    },
    {
-    "file": "src/tests/unit/audit.test.ts",
+    "file": "src/test/unit-legado/audit.test.ts",
     "name": "should silently handle errors"
    },
    {
-    "file": "src/tests/unit/badges.test.ts",
+    "file": "src/test/unit-legado/badges.test.ts",
     "name": "Behavioral Badges Conditions"
    },
    {
-    "file": "src/tests/unit/badges.test.ts",
+    "file": "src/test/unit-legado/badges.test.ts",
     "name": "Feedback Champion Bronze condition should pass with 10 feedbacks"
    },
    {
-    "file": "src/tests/unit/badges.test.ts",
+    "file": "src/test/unit-legado/badges.test.ts",
     "name": "Check-in Regular condition should pass with 4 consecutive weeks"
    },
    {
-    "file": "src/tests/unit/badges.test.ts",
+    "file": "src/test/unit-legado/badges.test.ts",
     "name": "Goal Perfectionist should only pass if totalGoals > 0 and all are on track"
    },
    {
-    "file": "src/tests/unit/checkins.test.ts",
+    "file": "src/test/unit-legado/checkins.test.ts",
     "name": "checkinsService"
    },
    {
-    "file": "src/tests/unit/checkins.test.ts",
+    "file": "src/test/unit-legado/checkins.test.ts",
     "name": "toggleActionItem"
    },
    {
-    "file": "src/tests/unit/checkins.test.ts",
+    "file": "src/test/unit-legado/checkins.test.ts",
     "name": "should flip completed status of the correct action item"
    },
    {
-    "file": "src/tests/unit/combo.test.ts",
+    "file": "src/test/unit-legado/combo.test.ts",
     "name": "comboService"
    },
    {
-    "file": "src/tests/unit/combo.test.ts",
+    "file": "src/test/unit-legado/combo.test.ts",
     "name": "getComboTier — tier logic (pure)"
    },
    {
-    "file": "src/tests/unit/combo.test.ts",
+    "file": "src/test/unit-legado/combo.test.ts",
     "name": "returns Normal tier when actionsCount = 0"
    },
    {
-    "file": "src/tests/unit/combo.test.ts",
+    "file": "src/test/unit-legado/combo.test.ts",
     "name": "returns correct tier at each threshold boundary"
    },
    {
-    "file": "src/tests/unit/combo.test.ts",
+    "file": "src/test/unit-legado/combo.test.ts",
     "name": "handles negative inputs defensively (falls back to lowest tier)"
    },
    {
-    "file": "src/tests/unit/combo.test.ts",
+    "file": "src/test/unit-legado/combo.test.ts",
     "name": "has monotonically increasing thresholds and multipliers"
    },
    {
-    "file": "src/tests/unit/combo.test.ts",
+    "file": "src/test/unit-legado/combo.test.ts",
     "name": "getNextTier"
    },
    {
-    "file": "src/tests/unit/combo.test.ts",
+    "file": "src/test/unit-legado/combo.test.ts",
     "name": "caps at the highest tier with no next tier"
    },
    {
-    "file": "src/tests/unit/combo.test.ts",
+    "file": "src/test/unit-legado/combo.test.ts",
     "name": "returns the immediate next tier when below max"
    },
    {
-    "file": "src/tests/unit/combo.test.ts",
+    "file": "src/test/unit-legado/combo.test.ts",
     "name": "bonus XP formula"
    },
    {
-    "file": "src/tests/unit/combo.test.ts",
+    "file": "src/test/unit-legado/combo.test.ts",
     "name": "bonus = round(baseXp * (multiplier - 1))"
    },
    {
-    "file": "src/tests/unit/combo.test.ts",
+    "file": "src/test/unit-legado/combo.test.ts",
     "name": "bonus XP is zero at Normal tier"
    },
    {
-    "file": "src/tests/unit/combo.test.ts",
+    "file": "src/test/unit-legado/combo.test.ts",
     "name": "registerAction"
    },
    {
-    "file": "src/tests/unit/combo.test.ts",
+    "file": "src/test/unit-legado/combo.test.ts",
     "name": "não grava mais no cliente e devolve o combo atual do dia"
    },
    {
-    "file": "src/tests/unit/device.test.ts",
+    "file": "src/test/unit-legado/device.test.ts",
     "name": "useDeviceDetection"
    },
    {
-    "file": "src/tests/unit/device.test.ts",
+    "file": "src/test/unit-legado/device.test.ts",
     "name": "generateFingerprint"
    },
    {
-    "file": "src/tests/unit/device.test.ts",
+    "file": "src/test/unit-legado/device.test.ts",
     "name": "should generate a consistent fingerprint string"
    },
    {
-    "file": "src/tests/unit/device.test.ts",
+    "file": "src/test/unit-legado/device.test.ts",
     "name": "should correctly identify browser and OS from user agent"
    },
    {
-    "file": "src/tests/unit/feedback.test.ts",
+    "file": "src/test/unit-legado/feedback.test.ts",
     "name": "feedbackService"
    },
    {
-    "file": "src/tests/unit/feedback.test.ts",
+    "file": "src/test/unit-legado/feedback.test.ts",
     "name": "createFeedbackRequest"
    },
    {
-    "file": "src/tests/unit/feedback.test.ts",
+    "file": "src/test/unit-legado/feedback.test.ts",
     "name": "le a linha inserida com maybeSingle, para nao derrubar a criacao quando a policy esconde a linha"
    },
    {
-    "file": "src/tests/unit/feedback.test.ts",
+    "file": "src/test/unit-legado/feedback.test.ts",
     "name": "devolve o pedido quando a leitura e permitida"
    },
    {
-    "file": "src/tests/unit/feedback.test.ts",
+    "file": "src/test/unit-legado/feedback.test.ts",
     "name": "submitFeedback"
    },
    {
-    "file": "src/tests/unit/feedback.test.ts",
+    "file": "src/test/unit-legado/feedback.test.ts",
     "name": "insere a resposta e marca o pedido como enviado"
    },
    {
-    "file": "src/tests/unit/feedback.test.ts",
+    "file": "src/test/unit-legado/feedback.test.ts",
     "name": "reaproveita a resposta existente em vez de duplicar no retry"
    },
    {
-    "file": "src/tests/unit/feedback.test.ts",
+    "file": "src/test/unit-legado/feedback.test.ts",
     "name": "propaga o erro da checagem de resposta existente e nao insere nada"
    },
    {
-    "file": "src/tests/unit/feedback.test.ts",
+    "file": "src/test/unit-legado/feedback.test.ts",
     "name": "getMyPendingRequests"
    },
    {
-    "file": "src/tests/unit/feedback.test.ts",
+    "file": "src/test/unit-legado/feedback.test.ts",
     "name": "resolve quem recebe numa segunda query, sem depender de embed de profiles"
    },
    {
-    "file": "src/tests/unit/feedback.test.ts",
+    "file": "src/test/unit-legado/feedback.test.ts",
     "name": "aggregateFeedbackSummary"
    },
    {
-    "file": "src/tests/unit/feedback.test.ts",
+    "file": "src/test/unit-legado/feedback.test.ts",
     "name": "exclui respostas anonimas do resumo de quem foi avaliado"
    },
    {
-    "file": "src/tests/unit/feedback.test.ts",
+    "file": "src/test/unit-legado/feedback.test.ts",
     "name": "nao perde a resposta identificada quando o mesmo pedido tem uma anonima mais recente"
    },
    {
-    "file": "src/tests/unit/feedback.test.ts",
+    "file": "src/test/unit-legado/feedback.test.ts",
     "name": "conta uma vez so quando duas abas gravam o mesmo pedido, mantendo a resposta mais recente"
    },
    {
-    "file": "src/tests/unit/feedback.test.ts",
+    "file": "src/test/unit-legado/feedback.test.ts",
     "name": "mantem todas as respostas quando a linha nao traz request_id"
    },
    {
-    "file": "src/tests/unit/feedback.test.ts",
+    "file": "src/test/unit-legado/feedback.test.ts",
     "name": "allowedRelationshipsForCycle"
    },
    {
-    "file": "src/tests/unit/feedback.test.ts",
+    "file": "src/test/unit-legado/feedback.test.ts",
     "name": "restringe o tipo de avaliacao conforme o tipo do ciclo"
    },
    {
-    "file": "src/tests/unit/gestor.test.ts",
+    "file": "src/test/unit-legado/gestor.test.ts",
     "name": "risco da equipe no dashboard do gestor"
    },
    {
-    "file": "src/tests/unit/gestor.test.ts",
+    "file": "src/test/unit-legado/gestor.test.ts",
     "name": "acesso hoje nao vira risco alto, mesmo com streak zerado e updated_at antigo"
    },
    {
-    "file": "src/tests/unit/gestor.test.ts",
+    "file": "src/test/unit-legado/gestor.test.ts",
     "name": "sem data de acesso cai em risco medio, nao alto"
    },
    {
-    "file": "src/tests/unit/gestor.test.ts",
+    "file": "src/test/unit-legado/gestor.test.ts",
     "name": "mais de 7 dias sem acessar e risco alto"
    },
    {
-    "file": "src/tests/unit/gestor.test.ts",
+    "file": "src/test/unit-legado/gestor.test.ts",
     "name": "quem entrou ha menos de 7 dias e tratado como novo"
    },
    {
-    "file": "src/tests/unit/gestor.test.ts",
+    "file": "src/test/unit-legado/gestor.test.ts",
     "name": "data invalida nao derruba a pagina"
    },
    {
-    "file": "src/tests/unit/kudos.test.ts",
+    "file": "src/test/unit-legado/kudos.test.ts",
     "name": "kudosService"
    },
    {
-    "file": "src/tests/unit/kudos.test.ts",
+    "file": "src/test/unit-legado/kudos.test.ts",
     "name": "giveKudos"
    },
    {
-    "file": "src/tests/unit/kudos.test.ts",
+    "file": "src/test/unit-legado/kudos.test.ts",
     "name": "usa a RPC give_kudos e devolve o XP efetivo creditado pelo banco"
    },
    {
-    "file": "src/tests/unit/kudos.test.ts",
+    "file": "src/test/unit-legado/kudos.test.ts",
     "name": "propaga o erro de limite diário vindo do banco"
    },
    {
-    "file": "src/tests/unit/leagues.test.ts",
+    "file": "src/test/unit-legado/leagues.test.ts",
     "name": "leaguesService"
    },
    {
-    "file": "src/tests/unit/leagues.test.ts",
+    "file": "src/test/unit-legado/leagues.test.ts",
     "name": "addWeeklyXP"
    },
    {
-    "file": "src/tests/unit/leagues.test.ts",
+    "file": "src/test/unit-legado/leagues.test.ts",
     "name": "should update weekly XP if user league exists"
    },
    {
-    "file": "src/tests/unit/leagues.test.ts",
+    "file": "src/test/unit-legado/leagues.test.ts",
     "name": "ordem do ranking é estável"
    },
    {
-    "file": "src/tests/unit/leagues.test.ts",
+    "file": "src/test/unit-legado/leagues.test.ts",
     "name": "o leaderboard desempata por created_at e user_id, não só por weekly_xp"
    },
    {
-    "file": "src/tests/unit/logger.test.ts",
+    "file": "src/test/unit-legado/logger.test.ts",
     "name": "LoggingService"
    },
    {
-    "file": "src/tests/unit/logger.test.ts",
+    "file": "src/test/unit-legado/logger.test.ts",
     "name": "should store logs and keep them under max limit"
    },
    {
-    "file": "src/tests/unit/logger.test.ts",
+    "file": "src/test/unit-legado/logger.test.ts",
     "name": "should format message with context correctly"
    },
    {
-    "file": "src/tests/unit/missoes.test.ts",
+    "file": "src/test/unit-legado/missoes.test.ts",
     "name": "missionsService.getUserProgress"
    },
    {
-    "file": "src/tests/unit/missoes.test.ts",
+    "file": "src/test/unit-legado/missoes.test.ts",
     "name": "ordena por period_start para a linha do periodo atual vencer no Map"
    },
    {
-    "file": "src/tests/unit/missoes.test.ts",
+    "file": "src/test/unit-legado/missoes.test.ts",
     "name": "nao consulta quando nao ha missoes"
    },
    {
-    "file": "src/tests/unit/notifications.test.ts",
+    "file": "src/test/unit-legado/notifications.test.ts",
     "name": "notificationsService"
    },
    {
-    "file": "src/tests/unit/notifications.test.ts",
+    "file": "src/test/unit-legado/notifications.test.ts",
     "name": "create"
    },
    {
-    "file": "src/tests/unit/notifications.test.ts",
+    "file": "src/test/unit-legado/notifications.test.ts",
     "name": "should insert a notification and return it"
    },
    {
-    "file": "src/tests/unit/notifications.test.ts",
+    "file": "src/test/unit-legado/notifications.test.ts",
     "name": "markAsRead"
    },
    {
-    "file": "src/tests/unit/notifications.test.ts",
+    "file": "src/test/unit-legado/notifications.test.ts",
     "name": "should update the notification status to read"
    },
    {
-    "file": "src/tests/unit/onboarding.test.ts",
+    "file": "src/test/unit-legado/onboarding.test.ts",
     "name": "onboardingService"
    },
    {
-    "file": "src/tests/unit/onboarding.test.ts",
+    "file": "src/test/unit-legado/onboarding.test.ts",
     "name": "completeStep"
    },
    {
-    "file": "src/tests/unit/onboarding.test.ts",
+    "file": "src/test/unit-legado/onboarding.test.ts",
     "name": "should return true on success"
    },
    {
-    "file": "src/tests/unit/onboarding.test.ts",
+    "file": "src/test/unit-legado/onboarding.test.ts",
     "name": "isOnboardingComplete"
    },
    {
-    "file": "src/tests/unit/onboarding.test.ts",
+    "file": "src/test/unit-legado/onboarding.test.ts",
     "name": "should return true if completed_at is set"
    },
    {
-    "file": "src/tests/unit/profiles.test.ts",
+    "file": "src/test/unit-legado/profiles.test.ts",
     "name": "profilesService"
    },
    {
-    "file": "src/tests/unit/profiles.test.ts",
+    "file": "src/test/unit-legado/profiles.test.ts",
     "name": "getById"
    },
    {
-    "file": "src/tests/unit/profiles.test.ts",
+    "file": "src/test/unit-legado/profiles.test.ts",
     "name": "should return profile data on success"
    },
    {
-    "file": "src/tests/unit/profiles.test.ts",
+    "file": "src/test/unit-legado/profiles.test.ts",
     "name": "addXp"
    },
    {
-    "file": "src/tests/unit/profiles.test.ts",
+    "file": "src/test/unit-legado/profiles.test.ts",
     "name": "should call add_xp RPC and report level up"
    },
    {
-    "file": "src/tests/unit/profiles.test.ts",
+    "file": "src/test/unit-legado/profiles.test.ts",
     "name": "should not level up if threshold not reached"
    },
    {
-    "file": "src/tests/unit/profiles.test.ts",
+    "file": "src/test/unit-legado/profiles.test.ts",
     "name": "addCoins"
    },
    {
-    "file": "src/tests/unit/profiles.test.ts",
+    "file": "src/test/unit-legado/profiles.test.ts",
     "name": "should call add_coins RPC"
    },
    {
-    "file": "src/tests/unit/profiles.test.ts",
+    "file": "src/test/unit-legado/profiles.test.ts",
     "name": "incrementStreak"
    },
    {
-    "file": "src/tests/unit/profiles.test.ts",
+    "file": "src/test/unit-legado/profiles.test.ts",
     "name": "should call increment_streak RPC"
    },
    {
-    "file": "src/tests/unit/rotas.test.ts",
+    "file": "src/test/unit-legado/rotas.test.ts",
     "name": "rotas usadas em navegacao por string"
    },
    {
-    "file": "src/tests/unit/rotas.test.ts",
+    "file": "src/test/unit-legado/rotas.test.ts",
     "name": "cada passo do onboarding aponta para uma rota registrada no App"
    },
    {
-    "file": "src/tests/unit/rotas.test.ts",
+    "file": "src/test/unit-legado/rotas.test.ts",
     "name": "os atalhos da busca global apontam para rotas registradas no App"
    },
    {
-    "file": "src/tests/unit/shop.test.ts",
+    "file": "src/test/unit-legado/shop.test.ts",
     "name": "shopService"
    },
    {
-    "file": "src/tests/unit/shop.test.ts",
+    "file": "src/test/unit-legado/shop.test.ts",
     "name": "purchaseReward"
    },
    {
-    "file": "src/tests/unit/shop.test.ts",
+    "file": "src/test/unit-legado/shop.test.ts",
     "name": "registra a compra no servidor e não debita moedas pelo cliente"
    },
    {
-    "file": "src/tests/unit/shop.test.ts",
+    "file": "src/test/unit-legado/shop.test.ts",
     "name": "reconhece a repeticao da operacao e nao repete auditoria nem notificacao"
    },
    {
-    "file": "src/tests/unit/shop.test.ts",
+    "file": "src/test/unit-legado/shop.test.ts",
     "name": "propaga o motivo do servidor quando falta estoque"
    },
    {
-    "file": "src/tests/unit/shop.test.ts",
+    "file": "src/test/unit-legado/shop.test.ts",
     "name": "propaga o motivo do servidor quando faltam moedas"
    },
    {
-    "file": "src/tests/unit/shop.test.ts",
+    "file": "src/test/unit-legado/shop.test.ts",
     "name": "gera notificações distintas ao comprar o mesmo prêmio duas vezes"
    },
    {
-    "file": "src/tests/unit/trails.test.ts",
+    "file": "src/test/unit-legado/trails.test.ts",
     "name": "trailsService"
    },
    {
-    "file": "src/tests/unit/trails.test.ts",
+    "file": "src/test/unit-legado/trails.test.ts",
     "name": "completeModule"
    },
    {
-    "file": "src/tests/unit/trails.test.ts",
+    "file": "src/test/unit-legado/trails.test.ts",
     "name": "usa o XP devolvido pelo servidor, com o bônus de combo já aplicado"
    },
    {
-    "file": "src/tests/unit/trails.test.ts",
+    "file": "src/test/unit-legado/trails.test.ts",
     "name": "completeModule repetido"
    },
    {
-    "file": "src/tests/unit/trails.test.ts",
+    "file": "src/test/unit-legado/trails.test.ts",
     "name": "módulo já concluído devolve a linha existente sem creditar XP nem missão"
    },
    {
-    "file": "src/tests/unit/twoFactor.test.ts",
+    "file": "src/test/unit-legado/twoFactor.test.ts",
     "name": "twoFactorService.verifyToken"
    },
    {
-    "file": "src/tests/unit/twoFactor.test.ts",
+    "file": "src/test/unit-legado/twoFactor.test.ts",
     "name": "libera o login quando a conta nao tem 2FA (padrao liberar)"
    },
    {
-    "file": "src/tests/unit/twoFactor.test.ts",
+    "file": "src/test/unit-legado/twoFactor.test.ts",
     "name": "nega a reautenticacao quando a conta nao tem 2FA"
    },
    {
-    "file": "src/tests/unit/twoFactor.test.ts",
+    "file": "src/test/unit-legado/twoFactor.test.ts",
     "name": "nega quando a leitura da configuracao falha"
    },
    {
-    "file": "src/tests/unit/twoFactor.test.ts",
+    "file": "src/test/unit-legado/twoFactor.test.ts",
     "name": "nega codigo errado em conta com 2FA ativo"
    },
    {
-    "file": "src/tests/unit/weeklyChallenge.test.tsx",
+    "file": "src/test/unit-legado/weeklyChallenge.test.tsx",
     "name": "useWeeklyChallenge - notificacao do desafio"
    },
    {
-    "file": "src/tests/unit/weeklyChallenge.test.tsx",
+    "file": "src/test/unit-legado/weeklyChallenge.test.tsx",
     "name": "inclui o id do desafio no payload das notificacoes"
    },
    {
-    "file": "src/tests/unit/weeklyChallenge.test.tsx",
+    "file": "src/test/unit-legado/weeklyChallenge.test.tsx",
     "name": "mantem o desafio quando o aviso ao oponente e recusado pela RLS"
    },
    {
-    "file": "src/tests/unit/weeklyChallenge.test.tsx",
+    "file": "src/test/unit-legado/weeklyChallenge.test.tsx",
     "name": "gera payloads distintos em desafios de semanas diferentes (nao colide no indice unico)"
    },
    {
-    "file": "src/tests/unit/weeklyChallenge.test.tsx",
+    "file": "src/test/unit-legado/weeklyChallenge.test.tsx",
     "name": "inclui o id do desafio no aviso de vitoria"
    },
    {
@@ -131945,15 +131877,15 @@
    },
    {
     "guard": "ProtectedRoute",
-    "file": "src/tests/unit/access.test.tsx"
+    "file": "src/test/unit-legado/access.test.tsx"
    },
    {
     "guard": "ProtectedRoute",
-    "file": "src/tests/unit/access.test.tsx"
+    "file": "src/test/unit-legado/access.test.tsx"
    },
    {
     "guard": "ProtectedRoute",
-    "file": "src/tests/unit/access.test.tsx"
+    "file": "src/test/unit-legado/access.test.tsx"
    }
   ],
   "protected_routes": [
@@ -135167,7 +135099,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 449,
+   "lines": 448,
    "exports": [
     "default App"
    ],
@@ -145800,7 +145732,7 @@
   },
   "src/hooks/useKeyboardShortcuts.ts": {
    "path": "src/hooks/useKeyboardShortcuts.ts",
-   "lines": 186,
+   "lines": 201,
    "exports": [
     "const JANELA_DO_G_MS",
     "function useKeyboardShortcuts"
@@ -152132,7 +152064,7 @@
   },
   "src/lib/routeChunks.ts": {
    "path": "src/lib/routeChunks.ts",
-   "lines": 160,
+   "lines": 159,
    "exports": [
     "type CarregadorDeRota",
     "const carregadoresPorRota",
@@ -155103,20 +155035,6 @@
    ],
    "guards": [
     "ProtectedRoute"
-   ]
-  },
-  "src/pages/RateLimitDashboard.tsx": {
-   "path": "src/pages/RateLimitDashboard.tsx",
-   "lines": 299,
-   "exports": [
-    "function RateLimitDashboard"
-   ],
-   "rpc": [
-    "cleanup_old_security_logs",
-    "get_security_stats"
-   ],
-   "errors": [
-    "Erro ao executar limpeza"
    ]
   },
   "src/pages/RealTimeAnalytics.tsx": {
@@ -166426,7 +166344,7 @@
   },
   "src/test/gestoEAtalhosDesligaveis.test.tsx": {
    "path": "src/test/gestoEAtalhosDesligaveis.test.tsx",
-   "lines": 176,
+   "lines": 192,
    "is_test": true,
    "tests": [
     "gesto de voltar (etapa 138)",
@@ -166441,6 +166359,7 @@
     "Ctrl+G não arma o modo de navegação",
     "G + letra navega dentro da janela ampliada e o indicador é anunciado",
     "G dentro de select/combobox ou de diálogo não arma o modo",
+    "G dentro de overlay sem role=dialog (sheet, menu, lista) não arma o modo",
     "com os atalhos desligados nem G nem ? fazem nada"
    ]
   },
@@ -170611,8 +170530,8 @@
     "useRegisterSW"
    ]
   },
-  "src/tests/unit/access.test.tsx": {
-   "path": "src/tests/unit/access.test.tsx",
+  "src/test/unit-legado/access.test.tsx": {
+   "path": "src/test/unit-legado/access.test.tsx",
    "lines": 65,
    "is_test": true,
    "guards": [
@@ -170627,8 +170546,8 @@
     "should show access denied if RBAC check fails"
    ]
   },
-  "src/tests/unit/achievements.test.ts": {
-   "path": "src/tests/unit/achievements.test.ts",
+  "src/test/unit-legado/achievements.test.ts": {
+   "path": "src/test/unit-legado/achievements.test.ts",
    "lines": 71,
    "is_test": true,
    "tests": [
@@ -170638,8 +170557,8 @@
     "should return alreadyUnlocked if already has it"
    ]
   },
-  "src/tests/unit/audit.test.ts": {
-   "path": "src/tests/unit/audit.test.ts",
+  "src/test/unit-legado/audit.test.ts": {
+   "path": "src/test/unit-legado/audit.test.ts",
    "lines": 45,
    "is_test": true,
    "errors": [
@@ -170652,8 +170571,8 @@
     "should silently handle errors"
    ]
   },
-  "src/tests/unit/badges.test.ts": {
-   "path": "src/tests/unit/badges.test.ts",
+  "src/test/unit-legado/badges.test.ts": {
+   "path": "src/test/unit-legado/badges.test.ts",
    "lines": 48,
    "is_test": true,
    "tests": [
@@ -170663,8 +170582,8 @@
     "Goal Perfectionist should only pass if totalGoals > 0 and all are on track"
    ]
   },
-  "src/tests/unit/checkins.test.ts": {
-   "path": "src/tests/unit/checkins.test.ts",
+  "src/test/unit-legado/checkins.test.ts": {
+   "path": "src/test/unit-legado/checkins.test.ts",
    "lines": 64,
    "is_test": true,
    "tests": [
@@ -170673,8 +170592,8 @@
     "should flip completed status of the correct action item"
    ]
   },
-  "src/tests/unit/combo.test.ts": {
-   "path": "src/tests/unit/combo.test.ts",
+  "src/test/unit-legado/combo.test.ts": {
+   "path": "src/test/unit-legado/combo.test.ts",
    "lines": 104,
    "is_test": true,
    "tests": [
@@ -170694,8 +170613,8 @@
     "não grava mais no cliente e devolve o combo atual do dia"
    ]
   },
-  "src/tests/unit/device.test.ts": {
-   "path": "src/tests/unit/device.test.ts",
+  "src/test/unit-legado/device.test.ts": {
+   "path": "src/test/unit-legado/device.test.ts",
    "lines": 41,
    "is_test": true,
    "tests": [
@@ -170705,8 +170624,8 @@
     "should correctly identify browser and OS from user agent"
    ]
   },
-  "src/tests/unit/feedback.test.ts": {
-   "path": "src/tests/unit/feedback.test.ts",
+  "src/test/unit-legado/feedback.test.ts": {
+   "path": "src/test/unit-legado/feedback.test.ts",
    "lines": 263,
    "is_test": true,
    "tests": [
@@ -170729,8 +170648,8 @@
     "restringe o tipo de avaliacao conforme o tipo do ciclo"
    ]
   },
-  "src/tests/unit/gestor.test.ts": {
-   "path": "src/tests/unit/gestor.test.ts",
+  "src/test/unit-legado/gestor.test.ts": {
+   "path": "src/test/unit-legado/gestor.test.ts",
    "lines": 30,
    "is_test": true,
    "temporal": [
@@ -170745,8 +170664,8 @@
     "data invalida nao derruba a pagina"
    ]
   },
-  "src/tests/unit/kudos.test.ts": {
-   "path": "src/tests/unit/kudos.test.ts",
+  "src/test/unit-legado/kudos.test.ts": {
+   "path": "src/test/unit-legado/kudos.test.ts",
    "lines": 100,
    "is_test": true,
    "tests": [
@@ -170756,8 +170675,8 @@
     "propaga o erro de limite diário vindo do banco"
    ]
   },
-  "src/tests/unit/leagues.test.ts": {
-   "path": "src/tests/unit/leagues.test.ts",
+  "src/test/unit-legado/leagues.test.ts": {
+   "path": "src/test/unit-legado/leagues.test.ts",
    "lines": 86,
    "is_test": true,
    "tests": [
@@ -170768,8 +170687,8 @@
     "o leaderboard desempata por created_at e user_id, não só por weekly_xp"
    ]
   },
-  "src/tests/unit/logger.test.ts": {
-   "path": "src/tests/unit/logger.test.ts",
+  "src/test/unit-legado/logger.test.ts": {
+   "path": "src/test/unit-legado/logger.test.ts",
    "lines": 26,
    "is_test": true,
    "tests": [
@@ -170778,8 +170697,8 @@
     "should format message with context correctly"
    ]
   },
-  "src/tests/unit/missoes.test.ts": {
-   "path": "src/tests/unit/missoes.test.ts",
+  "src/test/unit-legado/missoes.test.ts": {
+   "path": "src/test/unit-legado/missoes.test.ts",
    "lines": 54,
    "is_test": true,
    "tests": [
@@ -170788,8 +170707,8 @@
     "nao consulta quando nao ha missoes"
    ]
   },
-  "src/tests/unit/notifications.test.ts": {
-   "path": "src/tests/unit/notifications.test.ts",
+  "src/test/unit-legado/notifications.test.ts": {
+   "path": "src/test/unit-legado/notifications.test.ts",
    "lines": 58,
    "is_test": true,
    "tests": [
@@ -170800,8 +170719,8 @@
     "should update the notification status to read"
    ]
   },
-  "src/tests/unit/onboarding.test.ts": {
-   "path": "src/tests/unit/onboarding.test.ts",
+  "src/test/unit-legado/onboarding.test.ts": {
+   "path": "src/test/unit-legado/onboarding.test.ts",
    "lines": 49,
    "is_test": true,
    "tests": [
@@ -170812,8 +170731,8 @@
     "should return true if completed_at is set"
    ]
   },
-  "src/tests/unit/profiles.test.ts": {
-   "path": "src/tests/unit/profiles.test.ts",
+  "src/test/unit-legado/profiles.test.ts": {
+   "path": "src/test/unit-legado/profiles.test.ts",
    "lines": 120,
    "is_test": true,
    "tests": [
@@ -170833,8 +170752,8 @@
     "notifyXpGain"
    ]
   },
-  "src/tests/unit/rotas.test.ts": {
-   "path": "src/tests/unit/rotas.test.ts",
+  "src/test/unit-legado/rotas.test.ts": {
+   "path": "src/test/unit-legado/rotas.test.ts",
    "lines": 39,
    "is_test": true,
    "tests": [
@@ -170843,8 +170762,8 @@
     "os atalhos da busca global apontam para rotas registradas no App"
    ]
   },
-  "src/tests/unit/shop.test.ts": {
-   "path": "src/tests/unit/shop.test.ts",
+  "src/test/unit-legado/shop.test.ts": {
+   "path": "src/test/unit-legado/shop.test.ts",
    "lines": 157,
    "is_test": true,
    "tests": [
@@ -170857,8 +170776,8 @@
     "gera notificações distintas ao comprar o mesmo prêmio duas vezes"
    ]
   },
-  "src/tests/unit/trails.test.ts": {
-   "path": "src/tests/unit/trails.test.ts",
+  "src/test/unit-legado/trails.test.ts": {
+   "path": "src/test/unit-legado/trails.test.ts",
    "lines": 100,
    "is_test": true,
    "rule_comments": [
@@ -170873,8 +170792,8 @@
     "módulo já concluído devolve a linha existente sem creditar XP nem missão"
    ]
   },
-  "src/tests/unit/twoFactor.test.ts": {
-   "path": "src/tests/unit/twoFactor.test.ts",
+  "src/test/unit-legado/twoFactor.test.ts": {
+   "path": "src/test/unit-legado/twoFactor.test.ts",
    "lines": 46,
    "is_test": true,
    "tests": [
@@ -170885,8 +170804,8 @@
     "nega codigo errado em conta com 2FA ativo"
    ]
   },
-  "src/tests/unit/weeklyChallenge.test.tsx": {
-   "path": "src/tests/unit/weeklyChallenge.test.tsx",
+  "src/test/unit-legado/weeklyChallenge.test.tsx": {
+   "path": "src/test/unit-legado/weeklyChallenge.test.tsx",
    "lines": 155,
    "is_test": true,
    "tests": [
@@ -176158,10 +176077,44 @@
   }
  },
  "git": {
-  "sha": "c9bf27925c95d66b065590f3c8eeac6f9fcd18df",
+  "sha": "fe235c637983a8292b36bdfa24dd36a6869731e0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "fe235c6",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix: lote J do anexo A (A65, A74, A32) (#524)",
+    "files": [
+     "src/App.tsx",
+     "src/hooks/useKeyboardShortcuts.ts",
+     "src/lib/routeChunks.ts",
+     "src/pages/RateLimitDashboard.tsx",
+     "src/test/gestoEAtalhosDesligaveis.test.tsx",
+     "src/test/unit-legado/access.test.tsx",
+     "src/test/unit-legado/achievements.test.ts",
+     "src/test/unit-legado/audit.test.ts",
+     "src/test/unit-legado/badges.test.ts",
+     "src/test/unit-legado/checkins.test.ts",
+     "src/test/unit-legado/combo.test.ts",
+     "src/test/unit-legado/device.test.ts",
+     "src/test/unit-legado/feedback.test.ts",
+     "src/test/unit-legado/gestor.test.ts",
+     "src/test/unit-legado/kudos.test.ts",
+     "src/test/unit-legado/leagues.test.ts",
+     "src/test/unit-legado/logger.test.ts",
+     "src/test/unit-legado/missoes.test.ts",
+     "src/test/unit-legado/notifications.test.ts",
+     "src/test/unit-legado/onboarding.test.ts",
+     "src/test/unit-legado/profiles.test.ts",
+     "src/test/unit-legado/rotas.test.ts",
+     "src/test/unit-legado/shop.test.ts",
+     "src/test/unit-legado/trails.test.ts",
+     "src/test/unit-legado/twoFactor.test.ts",
+     "src/test/unit-legado/weeklyChallenge.test.tsx"
+    ]
+   },
    {
     "sha": "c9bf279",
     "date": "2026-12-06",
@@ -176501,23 +176454,13 @@
     "files": [
      "docs/ux/kpis-navegacao.md"
     ]
-   },
-   {
-    "sha": "43296fc",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(pesquisas): pesquisa SUS trimestral com score comparavel (etapa 187) (#481)",
-    "files": [
-     "src/components/PulseSurveyWidget.tsx",
-     "src/components/admin/SurveyCreator.tsx",
-     "src/lib/sus.ts",
-     "src/services/pulseSurveysService.ts",
-     "src/test/pulseSus187.test.ts",
-     "src/test/sus187.test.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/App.tsx",
+    3
+   ],
    [
     "src/main.tsx",
     2
@@ -176539,63 +176482,59 @@
     2
    ],
    [
-    "src/App.tsx",
-    2
-   ],
-   [
-    "src/components/PulseSurveyWidget.tsx",
-    2
-   ],
-   [
-    "src/components/admin/SurveyCreator.tsx",
-    2
-   ],
-   [
     "src/lib/trackEventos.ts",
     2
    ],
    [
-    "src/components/admin/GoalsManager.tsx",
+    "src/hooks/useKeyboardShortcuts.ts",
     1
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "src/lib/routeChunks.ts",
     1
    ],
    [
-    "src/services/profilesService.ts",
+    "src/pages/RateLimitDashboard.tsx",
     1
    ],
    [
-    "src/components/navigation/TopLoadingBar.tsx",
+    "src/test/gestoEAtalhosDesligaveis.test.tsx",
     1
    ],
    [
-    "src/hooks/useActivityComments.ts",
+    "src/test/unit-legado/access.test.tsx",
     1
    ],
    [
-    "src/services/activityCommentsService.ts",
+    "src/test/unit-legado/achievements.test.ts",
     1
    ],
    [
-    ".nvmrc",
+    "src/test/unit-legado/audit.test.ts",
     1
    ],
    [
-    ".github/dependabot.yml",
+    "src/test/unit-legado/badges.test.ts",
     1
    ],
    [
-    "src/pages/QuestBuilder.tsx",
+    "src/test/unit-legado/checkins.test.ts",
     1
    ],
    [
-    "src/test/questBuilderRascunho149.test.tsx",
+    "src/test/unit-legado/combo.test.ts",
     1
    ],
    [
-    "src/test/validacaoQuestBuilderForm.test.ts",
+    "src/test/unit-legado/device.test.ts",
+    1
+   ],
+   [
+    "src/test/unit-legado/feedback.test.ts",
+    1
+   ],
+   [
+    "src/test/unit-legado/gestor.test.ts",
     1
    ]
   ]
