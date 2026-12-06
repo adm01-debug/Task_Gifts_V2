@@ -5002,45 +5002,6 @@ export type Database = {
         }
         Relationships: []
       }
-      goal_templates: {
-        Row: {
-          coin_reward: number
-          created_at: string
-          created_by: string | null
-          description: string | null
-          goal_type: string
-          id: string
-          priority: string
-          title: string
-          updated_at: string
-          xp_reward: number
-        }
-        Insert: {
-          coin_reward?: number
-          created_at?: string
-          created_by?: string | null
-          description?: string | null
-          goal_type?: string
-          id?: string
-          priority?: string
-          title: string
-          updated_at?: string
-          xp_reward?: number
-        }
-        Update: {
-          coin_reward?: number
-          created_at?: string
-          created_by?: string | null
-          description?: string | null
-          goal_type?: string
-          id?: string
-          priority?: string
-          title?: string
-          updated_at?: string
-          xp_reward?: number
-        }
-        Relationships: []
-      }
       goal_updates: {
         Row: {
           created_at: string
@@ -11396,28 +11357,6 @@ export type Database = {
       }
     }
     Functions: {
-      add_coins: {
-        Args: { p_kind: string; p_source_id: string; p_user_id: string }
-        Returns: {
-          coins: number
-          id: string
-        }[]
-      }
-      add_xp: {
-        Args: {
-          p_bonus?: number
-          p_kind: string
-          p_source_id: string
-          p_user_id: string
-        }
-        Returns: {
-          already: boolean
-          amount: number
-          id: string
-          level: number
-          xp: number
-        }[]
-      }
       _card_rarity_value: { Args: { p_rarity: string }; Returns: number }
       _card_set_milestone_split: {
         Args: { p_total: number }
@@ -12816,43 +12755,6 @@ export type Database = {
         }[]
       }
       validate_reset_token: { Args: { p_token: string }; Returns: boolean }
-      increment_quests_completed: {
-        Args: { p_user_id: string }
-        Returns: {
-          id: string
-          quests_completed: number
-        }[]
-      }
-      increment_streak: {
-        Args: { p_user_id: string }
-        Returns: {
-          best_streak: number
-          id: string
-          streak: number
-        }[]
-      }
-      claim_seasonal_reward: {
-        Args: { p_challenge_id: string }
-        Returns: {
-          already: boolean
-          challenge_id: string
-          coins: number
-          level: number
-          xp: number
-        }[]
-      }
-      complete_quest_assignment: {
-        Args: { p_assignment_id: string }
-        Returns: {
-          already: boolean
-          assignment_id: string
-          coins: number
-          level: number
-          quest_id: string
-          user_id: string
-          xp: number
-        }[]
-      }
       reset_password_with_token: {
         Args: { p_token: string; p_password: string }
         Returns: Json
