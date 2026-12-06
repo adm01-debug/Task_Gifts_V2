@@ -97,7 +97,7 @@ export const achievementsService = {
     const coins = achievement.coin_reward ?? 0;
 
     if (xp > 0) {
-      const { error: xpError } = await (supabase as any).rpc("add_xp", {
+      const { error: xpError } = await supabase.rpc("add_xp", {
         p_user_id: userId,
         p_kind: "achiev",
         p_source_id: achievementKey,
@@ -109,7 +109,7 @@ export const achievementsService = {
     }
 
     if (coins > 0) {
-      const { error: coinsError } = await (supabase as any).rpc("add_coins", {
+      const { error: coinsError } = await supabase.rpc("add_coins", {
         p_user_id: userId,
         p_kind: "achiev",
         p_source_id: achievementKey,

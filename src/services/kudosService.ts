@@ -174,8 +174,8 @@ export const kudosService = {
     // credita o XP do badge no destinatario na mesma transacao, aplicando o
     // combo vigente no servidor. O XP efetivo vem em `xp_creditado`
     // (20261232060000).
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data: rpcData, error } = await (supabase as any).rpc("give_kudos", {
+     
+    const { data: rpcData, error } = await supabase.rpc("give_kudos", {
       p_to_user_id: kudos.to_user_id,
       p_message: kudos.message,
       p_badge_id: kudos.badge_id ?? null,

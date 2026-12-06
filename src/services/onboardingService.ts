@@ -205,10 +205,10 @@ export const onboardingService = {
     // Award XP and coins via RPC (SECURITY DEFINER). O valor vem do catalogo
     // `onboarding_step_rewards()` no banco, nao do constante do front.
     const [{ error: xpError }, { error: coinsError }] = await Promise.all([
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (supabase as any).rpc("add_xp", { p_user_id: userId, p_kind: "onboard", p_source_id: stepId }),
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (supabase as any).rpc("add_coins", { p_user_id: userId, p_kind: "onboard", p_source_id: stepId }),
+       
+      supabase.rpc("add_xp", { p_user_id: userId, p_kind: "onboard", p_source_id: stepId }),
+       
+      supabase.rpc("add_coins", { p_user_id: userId, p_kind: "onboard", p_source_id: stepId }),
     ]);
 
     if (xpError || coinsError) {

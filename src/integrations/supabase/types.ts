@@ -11396,6 +11396,31 @@ export type Database = {
       }
     }
     Functions: {
+      attendance_check_in: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          record_id: string
+          check_in: string
+          is_punctual: boolean
+          late_minutes: number | null
+          current_streak: number
+          streak_updated: boolean
+          streak_milestone_reached: boolean
+        }[]
+      }
+      attendance_check_out: {
+        Args: Record<PropertyKey, never>
+        Returns: Database["public"]["Tables"]["attendance_records"]["Row"]
+      }
+      claim_mission_reward: {
+        Args: { p_progress_id: string }
+        Returns: {
+          progress_id: string
+          mission_id: string
+          xp_reward: number
+          coin_reward: number
+        }[]
+      }
       add_coins: {
         Args: { p_kind: string; p_source_id: string; p_user_id: string }
         Returns: {
@@ -12409,6 +12434,31 @@ export type Database = {
         Args: { p_source: string; p_source_ref?: string }
         Returns: Json
       }
+      purchase_shop_reward: {
+        Args: { p_reward_id: string; p_quantity: number; p_request_id?: string | null }
+        Returns: {
+          purchase_id: string
+          total_coins: number
+          unit_price: number
+          coins_restantes: number
+          promotion_id: string | null
+          already_processed: boolean
+        }[]
+      }
+      give_kudos: {
+        Args: {
+          p_to_user_id: string
+          p_message: string
+          p_badge_id?: string | null
+          p_is_public?: boolean
+        }
+        Returns: {
+          kudos_id: string
+          enviados_hoje: number
+          xp_creditado: number
+          xp_repetido: boolean
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -12750,6 +12800,10 @@ export type Database = {
       start_lightning_round: { Args: never; Returns: Json }
       start_memory_session: { Args: { p_deck_id: string }; Returns: Json }
       start_tournament: { Args: { p_tournament_id: string }; Returns: Json }
+      spend_coins: {
+        Args: { p_user_id: string; p_amount: number }
+        Returns: { id: string; coins: number }[]
+      }
       submit_daily_wager: {
         Args: { p_option: string; p_question_id: string; p_stake: number }
         Returns: Json

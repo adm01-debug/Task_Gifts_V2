@@ -212,8 +212,8 @@ export const shopService = {
     // so a recompensa e a quantidade: preco nunca vem daqui.
     // request_id e a chave de idempotencia: repetir a mesma operacao devolve a
     // compra original em vez de cobrar duas vezes.
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data: viaRpc, error: erroRpc } = await (supabase as any).rpc("purchase_shop_reward", {
+     
+    const { data: viaRpc, error: erroRpc } = await supabase.rpc("purchase_shop_reward", {
       p_reward_id: rewardId,
       p_quantity: quantity,
       p_request_id: requestId ?? null,
