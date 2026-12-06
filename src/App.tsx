@@ -30,6 +30,8 @@ import { prefetchEmOciosidade } from "@/lib/routeChunks";
 import { Shield } from "lucide-react";
 import { useScrollRestoration, useTelemetriaDeVoltarDoNavegador } from "@/hooks/useNavigationHelpers";
 import { informarRotaAtualDeVitals } from "@/lib/webVitals";
+import { iniciarColetaDeEventos } from "@/lib/coletaDeEventos";
+import { useRouteTelemetry } from "@/hooks/useRouteTelemetry";
  import { useSwipeNavigation } from "@/hooks/useSwipeNavigation";
 import { Providers } from "@/components/Providers";
 import { ProtectedRoute } from "@/components/rbac/ProtectedRoute";
@@ -237,6 +239,10 @@ const RotaProtegida = ({ role, children }: { role?: AppRole; children: React.Rea
 const RotasDoApp = () => {
   const { user } = useAuth();
   const location = useLocation();
+
+  // Etapa 193: um page_view por navegacao, com a rota em forma de padrao.
+  // Sem sessao o hook nao enfileira (anonimo fica fora de ux_events).
+  useRouteTelemetry({ papel: user ? "user" : null, release: import.meta.env.VITE_APP_VERSION ?? null });
 
   // Sem AnimatePresence/mode="wait": com ele a tela nova só montava depois da
   // saída (250 ms) e ainda animava a entrada. A rota nova monta na hora e
