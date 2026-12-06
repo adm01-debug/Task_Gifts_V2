@@ -22,6 +22,26 @@ import { TaskTemplateFormDialog } from "@/components/positions/TaskTemplateFormD
 import { AssignmentsTab } from "@/components/admin/positions/AssignmentsTab";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 
+/**
+ * Defaults de recompensa de um template de tarefa. Ficam num lugar so para o
+ * formulario de criacao, o reset apos salvar e o botao "novo template" nao
+ * divergirem entre si.
+ */
+const TEMPLATE_FORM_PADRAO = {
+  position_id: "",
+  title: "",
+  description: "",
+  frequency: "daily",
+  priority: "medium",
+  expected_duration_minutes: 60,
+  xp_reward: 50,
+  coin_reward: 25,
+  xp_penalty_late: 25,
+  xp_penalty_rework: 50,
+  deadline_hours: 24,
+  is_active: true,
+};
+
 export const PositionsManager = () => {
   const { user } = useAuth();
   const { data: positions = [], isLoading: loadingPositions } = usePositions();
@@ -52,11 +72,7 @@ export const PositionsManager = () => {
   const [excluirCargo, setExcluirCargo] = useState<Position | null>(null);
   const [excluirTemplate, setExcluirTemplate] = useState<PositionTaskTemplate | null>(null);
   const [positionForm, setPositionForm] = useState({ name: "", description: "", department_id: "", level: 1, is_active: true });
-  const [templateForm, setTemplateForm] = useState({
-    position_id: "", title: "", description: "", frequency: "daily", priority: "medium",
-    expected_duration_minutes: 60, xp_reward: 50, coin_reward: 25, xp_penalty_late: 25,
-    xp_penalty_rework: 50, deadline_hours: 24, is_active: true
-  });
+  const [templateForm, setTemplateForm] = useState({ ...TEMPLATE_FORM_PADRAO });
   const [assignForm, setAssignForm] = useState({ user_id: "", position_id: "", is_primary: true });
 
   const handleSavePosition = async () => {
@@ -95,9 +111,7 @@ export const PositionsManager = () => {
     setIsTemplateDialogOpen(false);
     setEditingTemplate(null);
     setTemplateForm({
-      position_id: "", title: "", description: "", frequency: "daily", priority: "medium",
-      expected_duration_minutes: 60, xp_reward: 50, coin_reward: 25, xp_penalty_late: 25,
-      xp_penalty_rework: 50, deadline_hours: 24, is_active: true
+      ...TEMPLATE_FORM_PADRAO
     });
   };
 
@@ -258,7 +272,7 @@ export const PositionsManager = () => {
                 <CardTitle className="text-lg">Tarefas por cargo</CardTitle>
                 <Dialog open={isTemplateDialogOpen} onOpenChange={setIsTemplateDialogOpen}>
                   <DialogTrigger asChild>
-                    <Button onClick={() => { setEditingTemplate(null); setTemplateForm({ position_id: "", title: "", description: "", frequency: "daily", priority: "medium", expected_duration_minutes: 60, xp_reward: 50, coin_reward: 25, xp_penalty_late: 25, xp_penalty_rework: 50, deadline_hours: 24, is_active: true }); }}>
+                    <Button onClick={() => { setEditingTemplate(null); setTemplateForm({ ...TEMPLATE_FORM_PADRAO }); }}>
                       <Plus className="h-4 w-4 mr-2" />
                       Nova tarefa
                     </Button>
