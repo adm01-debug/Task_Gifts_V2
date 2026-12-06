@@ -4,6 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "packageManager": "bun@1.4.4",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "maintenance:doctor": "sh scripts/maintenance/run.sh doctor --root .",
     "maintenance:check": "sh scripts/maintenance/run.sh check --root . --ref origin/main",
