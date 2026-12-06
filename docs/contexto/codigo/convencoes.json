@@ -12,7 +12,7 @@
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (139)",
+   "src/hooks (140)",
    "src/components (23)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (343)",
+   "co-localizado (*.test) (345)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(mobile,loja): Voltar do celular fecha modal e erro visivel no resgate (etapas 180 e 181) (#474)",
+   "test(nav): etapa 188 - trava link morto comparando destino com rota (#476)",
    "feat(nav): etapa 183 - mede o Voltar (botao, gesto, navegador e fallback) (#477)",
    "feat(pwa): avisa as outras janelas quando ha versao nova (etapa 178) (#473)",
-   "feat(notificacoes): folha no celular, pagina /notificacoes com abas e agrupamento (etapa 175) (#471)",
-   "feat(loja,duelos): link compartilhado de recompensa e de novo duelo (etapa 176) (#470)",
-   "fix(busca): resultado de quest respeita o papel e abre o item (etapa 179) (#469)"
+   "feat(notificacoes): folha no celular, pagina /notificacoes com abas e agrupamento (etapa 175) (#471)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

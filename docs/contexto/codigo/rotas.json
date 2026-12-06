@@ -255,6 +255,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEntradaNoHistorico",
     "useExclusaoAdiadaDeNotificacoes",
     "useExecutiveMetrics",
     "useExpireBossBattle",
@@ -287,6 +288,7 @@
     "useHiddenHeader",
     "useHighPotentials",
     "useHighPotentialsManual",
+    "useHistoryModal",
     "useI18n",
     "useI18nContext",
     "useId",
@@ -853,6 +855,7 @@
     "useHiddenHeader",
     "useHighPotentials",
     "useHighPotentialsManual",
+    "useHistoryModal",
     "useI18n",
     "useI18nContext",
     "useIncomingMentorshipRequests",
@@ -1563,7 +1566,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 858
+   "arquivos_puxados": 859
   },
   {
    "protegida": false,

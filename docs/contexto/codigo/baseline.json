@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6e350c6a4f5cec52ad9c321b42acfccd58f545bb",
+  "commit": "8f68db72645375d890a6e53d92d941b48bda9b01",
   "branch": "main",
-  "data_commit": "2026-12-05T22:34:05-03:00",
+  "data_commit": "2026-12-05T22:34:15-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8f68db7",
+    "data": "2026-12-05",
+    "assunto": "feat(mobile,loja): Voltar do celular fecha modal e erro visivel no resgate (etapas 180 e 181) (#474)"
+   },
+   {
+    "sha": "4362a2f",
+    "data": "2026-12-05",
+    "assunto": "test(nav): etapa 188 - trava link morto comparando destino com rota (#476)"
+   },
    {
     "sha": "6e350c6",
     "data": "2026-12-05",
@@ -121,19 +131,9 @@
     "sha": "ec4334a",
     "data": "2026-12-05",
     "assunto": "feat(wager): reenvio só das perguntas que falharam na importação em lote (#453)"
-   },
-   {
-    "sha": "d584479",
-    "data": "2026-12-05",
-    "assunto": "feat(cadastros): salvar e criar outro e duplicar em recompensas, mercados e modulos (etapa 151) (#451)"
-   },
-   {
-    "sha": "ed7795a",
-    "data": "2026-12-05",
-    "assunto": "feat(admin): seleção em lote coerente e relato de falhas parciais (#452)"
    }
   ],
-  "arquivos_mudados_7d": 989,
+  "arquivos_mudados_7d": 992,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "src/App.tsx",
@@ -219,7 +219,11 @@
    },
    {
     "arquivo": "src/pages/Profile.tsx",
-    "mudancas": 17
+    "mudancas": 16
+   },
+   {
+    "arquivo": "src/components/MobileDrawer.tsx",
+    "mudancas": 15
    },
    {
     "arquivo": "src/index.css",
@@ -228,10 +232,6 @@
    {
     "arquivo": "src/pages/QuestBuilder.tsx",
     "mudancas": 15
-   },
-   {
-    "arquivo": "src/components/MobileDrawer.tsx",
-    "mudancas": 14
    },
    {
     "arquivo": "src/pages/Checkins.tsx",
@@ -243,7 +243,7 @@
    },
    {
     "arquivo": "src/components/GlobalSearch.tsx",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "src/components/NotificationCenter.tsx",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1902,
-  "arquivos_codigo": 1448,
-  "linhas_codigo": 266163,
+  "arquivos_total": 1905,
+  "arquivos_codigo": 1451,
+  "linhas_codigo": 266523,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 74,
   "componentes": 550,
-  "hooks": 168,
+  "hooks": 169,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 364,
+  "testes": 366,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 489,
-   "linhas": 86189
+   "linhas": 86202
   },
   "src/constants": {
    "arquivos": 1,
@@ -407,8 +407,8 @@
    "linhas": 730
   },
   "src/hooks": {
-   "arquivos": 139,
-   "linhas": 16082
+   "arquivos": 140,
+   "linhas": 16215
   },
   "src/i18n": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 88,
-   "linhas": 26509
+   "linhas": 26533
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 321,
-   "linhas": 39613
+   "arquivos": 323,
+   "linhas": 39803
   },
   "src/tests": {
    "arquivos": 21,
@@ -565,6 +565,10 @@
    "linhas": 621
   },
   {
+   "arquivo": "src/pages/Shop.tsx",
+   "linhas": 589
+  },
+  {
    "arquivo": "src/components/admin/DemographicAttributesManager.tsx",
    "linhas": 579
   },
@@ -575,10 +579,6 @@
   {
    "arquivo": "src/pages/QuestBuilder.tsx",
    "linhas": 566
-  },
-  {
-   "arquivo": "src/pages/Shop.tsx",
-   "linhas": 565
   }
  ],
  "qualidade": {

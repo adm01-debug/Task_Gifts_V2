@@ -3228,13 +3228,14 @@
     "GlobalSearch"
    ],
    "export_default": null,
-   "linhas": 341,
+   "linhas": 349,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
     "useDebounce",
     "useDepartments",
     "useFuseSearch",
+    "useHistoryModal",
     "useProfiles",
     "usePublishedTrails",
     "useQuests",
@@ -3945,11 +3946,12 @@
     "MobileDrawer"
    ],
    "export_default": null,
-   "linhas": 293,
+   "linhas": 298,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
     "useCurrentProfile",
+    "useHistoryModal",
     "useRBAC"
    ],
    "tabelas": [],
@@ -9247,11 +9249,12 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 565,
+   "linhas": 589,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",
     "useAuth",
+    "useHistoryModal",
     "useOnlineStatus",
     "useProfile",
     "usePurchaseReward",

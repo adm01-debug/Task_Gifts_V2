@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6e350c6a4f` · branch `main` · 2026-12-06 01:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8f68db7264` · branch `main` · 2026-12-06 01:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2917,6 +2917,7 @@ _nenhum item encontrado_
 | `VALIDADE_MS` | `7` | `src/hooks/useDraftAutosave.ts` |
 | `ATRASO_MS` | `800` | `src/hooks/useDraftAutosave.ts` |
 | `STALE` | `5` | `src/hooks/useEngagementDiagnostics.ts` |
+| `CHAVE_DA_ENTRADA` | `"tgModal"` | `src/hooks/useHistoryModal.ts` |
 | `JANELA_DO_G_MS` | `4000` | `src/hooks/useKeyboardShortcuts.ts` |
 | `ESPERA_CONTEUDO_MS` | `1000` | `src/hooks/useNavigationHelpers.ts` |
 | `JANELA_AGRUPAMENTO_MS` | `10` | `src/hooks/useNotifications.ts` |
@@ -3735,7 +3736,7 @@ _nenhum item encontrado_
 | Erro ao reabrir pesquisa | `src/hooks/usePulseSurveys.ts` |
 | Erro ao solicitar permissão de notificações | `src/hooks/usePushNotifications.ts` |
 | Notificações foram bloqueadas. Habilite nas configurações do navegador. | `src/hooks/usePushNotifications.ts` |
-| … +249 linhas — lista completa em `context.json` | |
+| … +250 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3806,7 +3807,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (3089 testes em 348 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3099 testes em 350 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4007,8 +4008,10 @@ _nenhum item encontrado_
 | `src/test/estadoDesabilitadoExplicado.test.tsx` | 5 | estado desabilitado com motivo · descreve o bloqueio pelo leitor de tela e continua focavel · não executa a ação bloqueada · sem motivo, mantém o atributo disabled nativo … |
 | `src/test/focoForcedColors.test.ts` | 5 | Foco visível em cores forçadas (etapa 96) · nunca usa outline none no :focus-visible global · declara contorno de sistema dentro de forced-colors · mantém o anel interno em containers que cortam o anel externo … |
 | `src/test/goalBetShowcase.test.ts` | 5 | goalBetShowcase · V1: ignora mercados de outras campanhas e títulos comuns · V2: prioriza aberto sobre travado, apurado e rascunho · V3: desempata pelo travamento mais recente e é determinístico … |
+| `src/test/historicoModal180.test.tsx` | 5 | historico do modal no celular (etapa 180) · abrir o modal empilha uma entrada no historico · Voltar com o modal aberto fecha o modal e nao sai da pagina · fechar pelo X consome a entrada, sem sobrar Voltar extra … |
 | `src/test/i18n.test.ts` | 5 | i18n translations · expõe pt-BR como locale padrão · cobre todos os locais suportados com nome e bandeira · mantém paridade das chaves top-level entre locais … |
 | `src/test/indicadorAtrasado.test.tsx` | 5 | fallback atrasado (etapa 70) · nada vai para o DOM antes de 150 ms · rota em cache (conteudo em 80 ms) nunca mostra o indicador · useMinimoVisivel segura o indicador por 400 ms … |
+| `src/test/integridadeRotaMenu188.test.ts` | 5 | integridade rota x menu (etapa 188) · ha rotas registradas para comparar · nenhum destino estatico aponta para rota inexistente · o casador aceita %s (rota %s) … |
 | `src/test/landmarkMainUnico.test.ts` | 5 | landmark principal único (etapa 80) · só o shell, a página pública de verificação e o sidebar declaram <main> · o shell expõe o alvo do SkipLinks e aceita foco · a troca de rota move o foco para o main … |
 | `src/test/lojaResgateBloqueios158.test.tsx` | 5 | resgate barrado no card (etapa 158) · com saldo curto o card diz quanto falta, trava o resgate e leva as quests · sem conexao o card diz sem conexao e trava o resgate · conexao cai com o dialogo aberto: confirmar fica bloqueado e explica … |
 | `src/test/luckyWheelBudget.simulation.test.ts` | 5 | luckyWheelBudget · rejeita entradas hostis · aceita vírgula decimal e arredonda em 2 casas · mantém limites em 500 cenários aleatórios … |
@@ -4108,9 +4111,7 @@ _nenhum item encontrado_
 | `tests/auth-flow.spec.ts` | 4 | Autenticação e Proteção de Rotas 10/10 · redirecionamento de não autenticado para /auth · página /auth exibe formulário de login · acesso à página de recuperar senha |
 | `src/components/shop/__tests__/RewardCardImage.test.tsx` | 3 | RewardCard imagem do premio · mostra a foto quando o premio tem image_url · cai no icone da categoria quando nao ha image_url |
 | `src/test/acaoDestrutivaConfirma.test.tsx` | 3 | exclusao de cargo pede confirmacao · mostra nome e quantas pessoas ocupam o cargo antes de excluir · manter o cargo nao chama a exclusao |
-| `src/test/altoContrastePorTokens.test.ts` | 3 | alto contraste por tokens (etapa 105) · não usa filter nem !important em bordas · texto principal, apoio e controles passam de 7:1 no tema %s |
-| `src/test/atalhoCtrlKUnico.test.tsx` | 3 | atalho de busca · Ctrl+K nao abre a busca global (o atalho tem um unico dono) · o botao de busca do cabecalho continua alcancavel por teclado |
-| … +48 linhas — lista completa em `context.json` | | |
+| … +50 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4253,6 +4254,7 @@ _nenhum item encontrado_
 | listas grandes (UsersManager usa limit 100) isso trava a digitação. | `src/hooks/useFuseSearch.ts` |
 | A decisão continua sendo do administrador — isto é apenas evidência. | `src/hooks/useGoalBetSuggestion.ts` |
 | Limite defensivo: evita URLs gigantes e buscas patológicas. | `src/hooks/useGoalBetUrlSync.ts` |
+| * Etapa 180: no celular/PWA o Voltar do sistema deve fechar o modal aberto, nao | `src/hooks/useHistoryModal.ts` |
 | Etapa 123: erro acionável não pode sumir sozinho; só sai quando a pessoa dispensa. | `src/hooks/useKudos.ts` |
 | * Histórico imutável de calibração (somente admins conseguem ler via RLS). */ | `src/hooks/useLuckyWheel.ts` |
 | * Tempo maximo esperando o conteudo assincrono (react-query) crescer o suficiente. */ | `src/hooks/useNavigationHelpers.ts` |
@@ -4468,5 +4470,4 @@ _nenhum item encontrado_
 | * Insere linhas em blocos para nao estourar o limite de payload do PostgREST. */ | `src/services/campaignImportService.ts` |
 | * Pagina de leitura usada pela agregacao (evita estourar o limite do PostgREST). */ | `src/services/campaignImportService.ts` |
 | payload enxuto (apenas `team_id`). | `src/services/campaignTeamsService.ts` |
-| apenas uma equipe por campanha — por isso usamos upsert com esse conflito. | `src/services/campaignTeamsService.ts` |
-| … +93 linhas — lista completa em `context.json` | |
+| … +94 linhas — lista completa em `context.json` | |

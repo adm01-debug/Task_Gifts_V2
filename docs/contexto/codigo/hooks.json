@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 168,
+ "total": 169,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -2447,6 +2447,33 @@
     "src/components/manager/HighPotentialsPanel.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useHistoryModal.ts",
+   "hooks_exportados": [
+    "useHistoryModal"
+   ],
+   "linhas": 133,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useEntradaNoHistorico",
+    "useLocation",
+    "useNavigate",
+    "useRef"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/GlobalSearch.tsx",
+    "src/components/MobileDrawer.tsx",
+    "src/pages/Shop.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useI18n.ts",
