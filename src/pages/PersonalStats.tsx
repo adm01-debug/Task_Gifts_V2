@@ -24,6 +24,9 @@ import { ptBR } from "date-fns/locale";
 import { supabase } from "@/integrations/supabase/client";
 import { useQuery } from "@tanstack/react-query";
 import { PersonalStatsCharts } from "@/components/stats/PersonalStatsCharts";
+import { SinalDeEngajamento } from "@/components/stats/SinalDeEngajamento";
+import { useUserStreak, useRecentAttendance } from "@/hooks/useAttendance";
+import { predictEngagement } from "@/services/predictiveFeedbackService";
 
 function useXpHistory(userId: string | undefined, days: number = 30) {
   return useQuery({
@@ -73,6 +76,42 @@ function useQuestStats(userId: string | undefined) {
   });
 }
 
+/**
+ * Sinais do feedback preditivo (Anexo A / A13 — o motor existia e nunca era
+ * consumido). Tudo sai de dados que a tela ja carrega: perfil (streak, ultimo
+ * acesso), historico de XP e quests concluidas nos ultimos 7 dias.
+ */
+function useEngagementSignals(
+  profile: { streak?: number | null; last_access_at?: string | null } | null | undefined,
+  xpHistory: { date: string; xp: number }[] | undefined,
+  questStats: { completed: number } | null | undefined,
+  presencas: { is_punctual?: boolean | null }[] | undefined,
+  streakAtual: number | undefined,
+) {
+  // O "agora" e lido uma vez na montagem, nunca durante o render.
+  const [agora] = useState(() => Date.now());
+
+  const recentXpGain = (xpHistory ?? [])
+    .filter((dia) => dia.date >= format(subDays(new Date(), 7), "yyyy-MM-dd"))
+    .reduce((soma, dia) => soma + dia.xp, 0);
+    const ultimoAcesso = profile?.last_access_at ? new Date(profile.last_access_at) : null;
+    const daysInactive = ultimoAcesso
+      ? Math.max(0, Math.floor((agora - ultimoAcesso.getTime()) / 86400000))
+      : 0;
+    const comPonto = (presencas ?? []).filter((p) => p.is_punctual !== null && p.is_punctual !== undefined);
+    const punctualityRate = comPonto.length > 0
+      ? comPonto.filter((p) => p.is_punctual === true).length / comPonto.length
+      : 0.5;
+
+  return predictEngagement({
+    streak: Math.max(0, streakAtual ?? profile?.streak ?? 0),
+    daysInactive,
+    recentXpGain,
+    punctualityRate,
+    questsCompleted7d: Math.min(questStats?.completed ?? 0, 10),
+  });
+}
+
 const RARITY_COLORS = { common: "hsl(var(--muted-foreground))", rare: "hsl(217, 91%, 60%)", epic: "hsl(271, 91%, 65%)", legendary: "hsl(45, 93%, 47%)" };
 const DIFFICULTY_COLORS = { easy: "hsl(142, 76%, 36%)", medium: "hsl(45, 93%, 47%)", hard: "hsl(24, 95%, 53%)", expert: "hsl(0, 84%, 60%)" };
 
@@ -87,6 +126,15 @@ export default function PersonalStats() {
   const { data: achievementHistory } = useAchievementHistory(user?.id);
   const { data: userAchievements } = useUserAchievements();
   const { data: questStats } = useQuestStats(user?.id);
+  const { data: presencas } = useRecentAttendance(7);
+  const { data: streak } = useUserStreak();
+  const sinalDeEngajamento = useEngagementSignals(
+    profile,
+    xpHistory,
+    questStats,
+    presencas,
+    streak?.current_streak,
+  );
 
   if (profileLoading) return <PageWrapper pageName="Estatísticas" className="p-4"><Skeleton className="h-96 w-full" /></PageWrapper>;
 
@@ -125,6 +173,10 @@ export default function PersonalStats() {
             </motion.div>
           ))}
         </div>
+
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
+          <SinalDeEngajamento feedback={sinalDeEngajamento} />
+        </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
           <Card>

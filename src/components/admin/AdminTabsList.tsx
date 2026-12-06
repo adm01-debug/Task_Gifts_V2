@@ -2,12 +2,13 @@ import { TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   LayoutDashboard, TrendingUp, Users, Building2, AlertTriangle, History,
   Trophy, Target, BarChart3, MessageSquare, Megaphone, PartyPopper,
-  Heart, Briefcase, Grid3X3, FileText, Gauge, Globe, Shield, Key, Palette,
+  Heart, Briefcase, Grid3X3, FileText, Gauge, Globe, Shield, Key, Palette, Coins,
 } from "lucide-react";
 
 const tabs = [
   { value: "overview", label: "Visão geral", icon: LayoutDashboard },
   { value: "metrics", label: "Métricas", icon: TrendingUp },
+  { value: "economy", label: "Economia", icon: Coins },
   { value: "users", label: "Usuários", icon: Users },
   { value: "departments", label: "Departamentos", icon: Building2 },
   { value: "organization", label: "Organização", icon: Palette },

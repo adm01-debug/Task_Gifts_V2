@@ -42,6 +42,7 @@ import { useFuseSearch, SEARCH_PRESETS } from "@/hooks/useFuseSearch";
  import { PageShell } from "@/components/navigation";
 import { useUrlState } from "@/hooks/useUrlState";
 import { AdminTabsList } from "@/components/admin/AdminTabsList";
+import { SaudeDaEconomia } from "@/components/admin/economia/SaudeDaEconomia";
 
 interface QuickLinkProps {
   icon: React.ElementType;
@@ -188,6 +189,7 @@ function AdminPanelContent() {
               </Card>
             </TabsContent>
             <TabsContent value="metrics"><AdminMetricsDashboard /></TabsContent>
+            <TabsContent value="economy"><SaudeDaEconomia /></TabsContent>
             <TabsContent value="users"><UsersManager /></TabsContent>
             <TabsContent value="departments"><DepartmentsManager /></TabsContent>
             <TabsContent value="organization"><OrganizationSettings /></TabsContent>
