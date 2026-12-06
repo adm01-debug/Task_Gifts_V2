@@ -30,7 +30,7 @@
    "react-query"
   ],
   "gerenciador_pacotes": "bun",
-  "node": null,
+  "node": "24",
   "python": null,
   "deploy": [
    "vercel"
@@ -99,7 +99,9 @@
    "tailwindcss-animate": "^1.0.7",
    "zod": "^4.6.7"
   },
-  "engines": null,
+  "engines": {
+   "node": "24.x"
+  },
   "packageManager": "bun@1.4.4"
  },
  "python": {
@@ -112,6 +114,7 @@
   ".github/dependabot.yml",
   ".husky/commit-msg",
   ".husky/pre-commit",
+  ".nvmrc",
   "ai-context.config.json",
   "components.json",
   "eslint.config.js",

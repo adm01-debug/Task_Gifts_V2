@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "68b90332a49d360e1d90f26bea0dcec74c8c40b9",
+  "sha": "15e1f705fc41676e9e88f61d2e636654658db78c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-06 18:16 UTC",
-  "files_total": 1947,
+  "generated_at": "2026-12-06 20:20 UTC",
+  "files_total": 1948,
   "code_files": 1828,
   "code_lines": 315844
  },
@@ -176091,10 +176091,29 @@
   }
  },
  "git": {
-  "sha": "68b90332a49d360e1d90f26bea0dcec74c8c40b9",
+  "sha": "15e1f705fc41676e9e88f61d2e636654658db78c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "15e1f70",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "chore(runtime): fixa Node 24 em engines e .nvmrc (A59) (#513)",
+    "files": [
+     ".nvmrc",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "48f9e41",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "chore(ci): remove BOM do dependabot.yml (A58) (#509)",
+    "files": [
+     ".github/dependabot.yml"
+    ]
+   },
    {
     "sha": "68b9033",
     "date": "2026-12-06",
@@ -176432,50 +176451,23 @@
      "src/test/sentryTokenReset.test.ts",
      "src/test/transicaoRapida.test.ts"
     ]
-   },
-   {
-    "sha": "ab2a9bf",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(perf): Web Vitals de campo por rota (etapa 185) (#479)",
-    "files": [
-     "src/App.tsx",
-     "src/lib/destinoSentryDeEventos.ts",
-     "src/lib/trackEventos.ts",
-     "src/lib/webVitals.ts",
-     "src/main.tsx",
-     "src/test/webVitals185.test.ts"
-    ]
-   },
-   {
-    "sha": "8f68db7",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(mobile,loja): Voltar do celular fecha modal e erro visivel no resgate (etapas 180 e 181) (#474)",
-    "files": [
-     "src/components/GlobalSearch.tsx",
-     "src/components/MobileDrawer.tsx",
-     "src/hooks/useHistoryModal.ts",
-     "src/pages/Shop.tsx",
-     "src/test/historicoModal180.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/App.tsx",
-    4
-   ],
-   [
-    "src/main.tsx",
     3
    ],
    [
-    "src/lib/trackEventos.ts",
-    3
+    "package.json",
+    2
    ],
    [
     "src/pages/PersonalStats.tsx",
+    2
+   ],
+   [
+    "src/main.tsx",
     2
    ],
    [
@@ -176487,12 +176479,16 @@
     2
    ],
    [
-    "src/components/GlobalSearch.tsx",
+    "src/lib/trackEventos.ts",
     2
    ],
    [
-    "src/lib/destinoSentryDeEventos.ts",
-    2
+    ".nvmrc",
+    1
+   ],
+   [
+    ".github/dependabot.yml",
+    1
    ],
    [
     "src/pages/QuestBuilder.tsx",
@@ -176536,10 +176532,6 @@
    ],
    [
     "src/test/external-db-bridge.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useAuth.tsx",
     1
    ]
   ]

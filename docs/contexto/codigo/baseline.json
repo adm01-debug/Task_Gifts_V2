@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "68b90332a49d360e1d90f26bea0dcec74c8c40b9",
+  "commit": "15e1f705fc41676e9e88f61d2e636654658db78c",
   "branch": "main",
-  "data_commit": "2026-12-06T15:16:00-03:00",
+  "data_commit": "2026-12-06T17:15:08-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "15e1f70",
+    "data": "2026-12-06",
+    "assunto": "chore(runtime): fixa Node 24 em engines e .nvmrc (A59) (#513)"
+   },
+   {
+    "sha": "48f9e41",
+    "data": "2026-12-06",
+    "assunto": "chore(ci): remove BOM do dependabot.yml (A58) (#509)"
+   },
    {
     "sha": "68b9033",
     "data": "2026-12-06",
@@ -121,19 +131,9 @@
     "sha": "4af9c73",
     "data": "2026-12-06",
     "assunto": "feat(erros): codigo de suporte e reporte real ao Sentry nos boundaries (etapa 192) (#484)"
-   },
-   {
-    "sha": "2a6ce73",
-    "data": "2026-12-06",
-    "assunto": "docs(ux): KPIs de navegacao com baseline medido e regra de decisao (etapa 190) (#483)"
-   },
-   {
-    "sha": "43296fc",
-    "data": "2026-12-05",
-    "assunto": "feat(pesquisas): pesquisa SUS trimestral com score comparavel (etapa 187) (#481)"
    }
   ],
-  "arquivos_mudados_7d": 1038,
+  "arquivos_mudados_7d": 1040,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "scripts/db-audit/consultas.sql",
-    "mudancas": 26
+    "mudancas": 24
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1936,
+  "arquivos_total": 1937,
   "arquivos_codigo": 1480,
   "linhas_codigo": 268622,
   "rotas": 90,
