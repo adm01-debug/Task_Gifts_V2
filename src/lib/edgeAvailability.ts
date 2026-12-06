@@ -99,15 +99,27 @@ export function isEdgeAvailable(fnName: string): boolean | null {
 
 // ── Global kill switch ────────────────────────────────────────────────────────
 
+// Acesso ao localStorage sempre em try/catch: com storage bloqueado (modo
+// privado, cookies de terceiros desativados, iframe restrito) o simples
+// `localStorage.getItem` lança SecurityError e derrubaria a checagem de
+// disponibilidade das edges junto com o resto da tela.
 export function isEdgeSkillsDisabled(): boolean {
-  if (typeof localStorage === "undefined") return false;
-  return localStorage.getItem(GLOBAL_DISABLE_KEY) === "true";
+  try {
+    if (typeof localStorage === "undefined") return false;
+    return localStorage.getItem(GLOBAL_DISABLE_KEY) === "true";
+  } catch {
+    return false;
+  }
 }
 
 export function setEdgeSkillsDisabled(disabled: boolean): void {
-  if (typeof localStorage === "undefined") return;
-  if (disabled) localStorage.setItem(GLOBAL_DISABLE_KEY, "true");
-  else localStorage.removeItem(GLOBAL_DISABLE_KEY);
+  try {
+    if (typeof localStorage === "undefined") return;
+    if (disabled) localStorage.setItem(GLOBAL_DISABLE_KEY, "true");
+    else localStorage.removeItem(GLOBAL_DISABLE_KEY);
+  } catch {
+    /* storage may be disabled by the browser */
+  }
 }
 
 export function clearEdgeAvailabilityCache(): void {
