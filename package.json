@@ -11,7 +11,7 @@
     "test:maintenance": "node --test scripts/maintenance/maintenance.unit.mjs",
     "dev": "vite",
     "build": "node scripts/ci/check-supabase-env.mjs && vite build",
-    "build:dev": "vite build --mode development",
+    "build:dev": "node scripts/ci/check-supabase-env.mjs && vite build --mode development",
     "lint": "eslint .",
     "lint:a11y": "node scripts/ci/check-botoes-icone.mjs",
     "lint:copy": "node scripts/ci/check-copy.mjs",
