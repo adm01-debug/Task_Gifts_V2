@@ -33,6 +33,7 @@ import { informarRotaAtualDeVitals } from "@/lib/webVitals";
  import { useSwipeNavigation } from "@/hooks/useSwipeNavigation";
 import { Providers } from "@/components/Providers";
 import { ProtectedRoute } from "@/components/rbac/ProtectedRoute";
+import { type AppRole } from "@/hooks/useRBAC";
 import { useAuth } from "@/hooks/useAuth";
 import { useRouteTitle } from "@/hooks/useRouteTitle";
 import { GlobalErrorBoundary } from "@/components/GlobalErrorBoundary";
@@ -222,6 +223,17 @@ function ScrollRestorationProvider({ children }: { children: React.ReactNode }) 
   return <>{children}</>;
 }
 
+// Etapa A72: o trio ProtectedRoute + PageTransition + RotaCarregavel se repetia
+// em 82 rotas. O papel continua vindo de ProtectedRoute; a troca da tela usa a
+// key do pathname no RotasBase, por isso o PageTransition não pode ter key própria.
+const RotaProtegida = ({ role, children }: { role?: AppRole; children: React.ReactNode }) => (
+  <ProtectedRoute requiredRole={role}>
+    <PageTransition>
+      <RotaCarregavel>{children}</RotaCarregavel>
+    </PageTransition>
+  </ProtectedRoute>
+);
+
 const RotasDoApp = () => {
   const { user } = useAuth();
   const location = useLocation();
@@ -231,7 +243,7 @@ const RotasDoApp = () => {
   // anima só a entrada, em <=150 ms (etapa 53).
   return (
     <RotasBase location={location} key={location.pathname}>
-        <Route path="/" element={<ProtectedRoute><PageTransition><RotaCarregavel><Index /></RotaCarregavel></PageTransition></ProtectedRoute>} />
+        <Route path="/" element={<RotaProtegida><Index /></RotaProtegida>} />
         {/* Durante a verificação do segundo fator a sessão já existe, mas o
             login ainda não está concluído: navegar para "/" aqui deixaria o
             usuário entrar sem o código e desmontaria a tela que o pede. */}
@@ -241,90 +253,90 @@ const RotasDoApp = () => {
         {/* Verificação pública de certificados — acessível sem autenticação. */}
         <Route path="/verificar" element={<PageTransition><RotaCarregavel><CertificateVerify /></RotaCarregavel></PageTransition>} />
         <Route path="/verificar/:code" element={<PageTransition><RotaCarregavel><CertificateVerify /></RotaCarregavel></PageTransition>} />
-        <Route path="/security" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><RateLimitDashboard /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/profile" element={<ProtectedRoute><PageTransition><RotaCarregavel><Profile /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/manager" element={<ProtectedRoute requiredRole="manager"><PageTransition><RotaCarregavel><ManagerDashboard /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/quest-builder" element={<ProtectedRoute requiredRole="manager"><PageTransition><RotaCarregavel><QuestBuilder /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/reports" element={<ProtectedRoute requiredRole="manager"><PageTransition><RotaCarregavel><EngagementReports /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/audit" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><AuditLogs /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/analytics" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><RealTimeAnalytics /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/trails" element={<ProtectedRoute><PageTransition><RotaCarregavel><LearningTrails /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/trails/:id" element={<ProtectedRoute><PageTransition><RotaCarregavel><TrailDetail /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/ponto" element={<ProtectedRoute><PageTransition><RotaCarregavel><Attendance /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/executivo" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><ExecutiveDashboard /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/feed" element={<ProtectedRoute><PageTransition><RotaCarregavel><SocialFeed /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/conquistas" element={<ProtectedRoute><PageTransition><RotaCarregavel><Achievements /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/notificacoes" element={<ProtectedRoute><PageTransition><RotaCarregavel><Notifications /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/estatisticas" element={<ProtectedRoute><PageTransition><RotaCarregavel><PersonalStats /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/loja" element={<ProtectedRoute><PageTransition><RotaCarregavel><Shop /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/eventos/:eventId" element={<ProtectedRoute><PageTransition><RotaCarregavel><SeasonalEventDetail /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/duelos" element={<ProtectedRoute><PageTransition><RotaCarregavel><Duels /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/roleta" element={<ProtectedRoute><PageTransition><RotaCarregavel><LuckyWheelPage /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/roleta/admin" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><LuckyWheelAdmin /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/leilao" element={<ProtectedRoute><PageTransition><RotaCarregavel><AuctionsPage /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/leilao/admin" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><AuctionsAdmin /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/previsoes" element={<ProtectedRoute><PageTransition><RotaCarregavel><PredictionMarketsPage /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/previsoes/admin" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><PredictionAdminPage /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/raspadinha" element={<ProtectedRoute><PageTransition><RotaCarregavel><ScratchCardPage /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/album" element={<ProtectedRoute><PageTransition><RotaCarregavel><CardAlbumPage /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/relampago" element={<ProtectedRoute><PageTransition><RotaCarregavel><LightningQuizPage /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/bingo" element={<ProtectedRoute><PageTransition><RotaCarregavel><BingoPage /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/memoria" element={<ProtectedRoute><PageTransition><RotaCarregavel><MemoryGamePage /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/sequencia" element={<ProtectedRoute><PageTransition><RotaCarregavel><SequenceGamePage /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/tabuleiro" element={<ProtectedRoute><PageTransition><RotaCarregavel><BoardTrailPage /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/pergunta-do-dia" element={<ProtectedRoute><PageTransition><RotaCarregavel><DailyWagerPage /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/sequencia/admin" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><SequenceProcedureAdminPage /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/memoria/admin" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><MemoryDeckAdminPage /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/tabuleiro/admin" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><BoardTrailAdminPage /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/pergunta-do-dia/admin" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><WagerQuestionAdminPage /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/torneios" element={<ProtectedRoute><PageTransition><RotaCarregavel><TournamentsPage /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/guerra-departamentos" element={<ProtectedRoute><PageTransition><RotaCarregavel><DepartmentWarPage /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/chefao" element={<ProtectedRoute><PageTransition><RotaCarregavel><BossBattlePage /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/quiz" element={<ProtectedRoute><PageTransition><RotaCarregavel><DailyQuiz /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/quiz/admin" element={<ProtectedRoute requiredRole="manager"><PageTransition><RotaCarregavel><QuizAdmin /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/admin" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><AdminPanel /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/bi" element={<ProtectedRoute requiredRole="manager"><PageTransition><RotaCarregavel><BIDashboard /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/goals" element={<ProtectedRoute><PageTransition><RotaCarregavel><Goals /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/engajamento" element={<ProtectedRoute><PageTransition><RotaCarregavel><ContinuousEngagement /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/engajamento/diagnostico" element={<ProtectedRoute requiredRole="manager"><PageTransition><RotaCarregavel><ClimateDiagnostics /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/engajamento/opinioes" element={<ProtectedRoute><PageTransition><RotaCarregavel><OpinionChannel /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/planos-acao" element={<ProtectedRoute requiredRole="manager"><PageTransition><RotaCarregavel><ActionPlans /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/engajamento/nr1" element={<ProtectedRoute requiredRole="manager"><PageTransition><RotaCarregavel><Nr1Risks /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/checkins" element={<ProtectedRoute requiredRole="manager"><PageTransition><RotaCarregavel><Checkins /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/pdi" element={<ProtectedRoute><PageTransition><RotaCarregavel><Pdi /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/leagues" element={<ProtectedRoute><PageTransition><RotaCarregavel><Leagues /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/mentoria" element={<ProtectedRoute><PageTransition><RotaCarregavel><Mentoria /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/surveys" element={<ProtectedRoute><PageTransition><RotaCarregavel><Surveys /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/clima" element={<ProtectedRoute><PageTransition><RotaCarregavel><ClimateSurveys /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/clima/admin" element={<ProtectedRoute requiredRole="manager"><PageTransition><RotaCarregavel><ClimateSurveyAdmin /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/feedback" element={<ProtectedRoute><PageTransition><RotaCarregavel><Feedback /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/announcements" element={<ProtectedRoute><PageTransition><RotaCarregavel><Announcements /></RotaCarregavel></PageTransition></ProtectedRoute>} />
+        <Route path="/security" element={<RotaProtegida role="admin"><RateLimitDashboard /></RotaProtegida>} />
+        <Route path="/profile" element={<RotaProtegida><Profile /></RotaProtegida>} />
+        <Route path="/manager" element={<RotaProtegida role="manager"><ManagerDashboard /></RotaProtegida>} />
+        <Route path="/quest-builder" element={<RotaProtegida role="manager"><QuestBuilder /></RotaProtegida>} />
+        <Route path="/reports" element={<RotaProtegida role="manager"><EngagementReports /></RotaProtegida>} />
+        <Route path="/audit" element={<RotaProtegida role="admin"><AuditLogs /></RotaProtegida>} />
+        <Route path="/analytics" element={<RotaProtegida role="admin"><RealTimeAnalytics /></RotaProtegida>} />
+        <Route path="/trails" element={<RotaProtegida><LearningTrails /></RotaProtegida>} />
+        <Route path="/trails/:id" element={<RotaProtegida><TrailDetail /></RotaProtegida>} />
+        <Route path="/ponto" element={<RotaProtegida><Attendance /></RotaProtegida>} />
+        <Route path="/executivo" element={<RotaProtegida role="admin"><ExecutiveDashboard /></RotaProtegida>} />
+        <Route path="/feed" element={<RotaProtegida><SocialFeed /></RotaProtegida>} />
+        <Route path="/conquistas" element={<RotaProtegida><Achievements /></RotaProtegida>} />
+        <Route path="/notificacoes" element={<RotaProtegida><Notifications /></RotaProtegida>} />
+        <Route path="/estatisticas" element={<RotaProtegida><PersonalStats /></RotaProtegida>} />
+        <Route path="/loja" element={<RotaProtegida><Shop /></RotaProtegida>} />
+        <Route path="/eventos/:eventId" element={<RotaProtegida><SeasonalEventDetail /></RotaProtegida>} />
+        <Route path="/duelos" element={<RotaProtegida><Duels /></RotaProtegida>} />
+        <Route path="/roleta" element={<RotaProtegida><LuckyWheelPage /></RotaProtegida>} />
+        <Route path="/roleta/admin" element={<RotaProtegida role="admin"><LuckyWheelAdmin /></RotaProtegida>} />
+        <Route path="/leilao" element={<RotaProtegida><AuctionsPage /></RotaProtegida>} />
+        <Route path="/leilao/admin" element={<RotaProtegida role="admin"><AuctionsAdmin /></RotaProtegida>} />
+        <Route path="/previsoes" element={<RotaProtegida><PredictionMarketsPage /></RotaProtegida>} />
+        <Route path="/previsoes/admin" element={<RotaProtegida role="admin"><PredictionAdminPage /></RotaProtegida>} />
+        <Route path="/raspadinha" element={<RotaProtegida><ScratchCardPage /></RotaProtegida>} />
+        <Route path="/album" element={<RotaProtegida><CardAlbumPage /></RotaProtegida>} />
+        <Route path="/relampago" element={<RotaProtegida><LightningQuizPage /></RotaProtegida>} />
+        <Route path="/bingo" element={<RotaProtegida><BingoPage /></RotaProtegida>} />
+        <Route path="/memoria" element={<RotaProtegida><MemoryGamePage /></RotaProtegida>} />
+        <Route path="/sequencia" element={<RotaProtegida><SequenceGamePage /></RotaProtegida>} />
+        <Route path="/tabuleiro" element={<RotaProtegida><BoardTrailPage /></RotaProtegida>} />
+        <Route path="/pergunta-do-dia" element={<RotaProtegida><DailyWagerPage /></RotaProtegida>} />
+        <Route path="/sequencia/admin" element={<RotaProtegida role="admin"><SequenceProcedureAdminPage /></RotaProtegida>} />
+        <Route path="/memoria/admin" element={<RotaProtegida role="admin"><MemoryDeckAdminPage /></RotaProtegida>} />
+        <Route path="/tabuleiro/admin" element={<RotaProtegida role="admin"><BoardTrailAdminPage /></RotaProtegida>} />
+        <Route path="/pergunta-do-dia/admin" element={<RotaProtegida role="admin"><WagerQuestionAdminPage /></RotaProtegida>} />
+        <Route path="/torneios" element={<RotaProtegida><TournamentsPage /></RotaProtegida>} />
+        <Route path="/guerra-departamentos" element={<RotaProtegida><DepartmentWarPage /></RotaProtegida>} />
+        <Route path="/chefao" element={<RotaProtegida><BossBattlePage /></RotaProtegida>} />
+        <Route path="/quiz" element={<RotaProtegida><DailyQuiz /></RotaProtegida>} />
+        <Route path="/quiz/admin" element={<RotaProtegida role="manager"><QuizAdmin /></RotaProtegida>} />
+        <Route path="/admin" element={<RotaProtegida role="admin"><AdminPanel /></RotaProtegida>} />
+        <Route path="/bi" element={<RotaProtegida role="manager"><BIDashboard /></RotaProtegida>} />
+        <Route path="/goals" element={<RotaProtegida><Goals /></RotaProtegida>} />
+        <Route path="/engajamento" element={<RotaProtegida><ContinuousEngagement /></RotaProtegida>} />
+        <Route path="/engajamento/diagnostico" element={<RotaProtegida role="manager"><ClimateDiagnostics /></RotaProtegida>} />
+        <Route path="/engajamento/opinioes" element={<RotaProtegida><OpinionChannel /></RotaProtegida>} />
+        <Route path="/planos-acao" element={<RotaProtegida role="manager"><ActionPlans /></RotaProtegida>} />
+        <Route path="/engajamento/nr1" element={<RotaProtegida role="manager"><Nr1Risks /></RotaProtegida>} />
+        <Route path="/checkins" element={<RotaProtegida role="manager"><Checkins /></RotaProtegida>} />
+        <Route path="/pdi" element={<RotaProtegida><Pdi /></RotaProtegida>} />
+        <Route path="/leagues" element={<RotaProtegida><Leagues /></RotaProtegida>} />
+        <Route path="/mentoria" element={<RotaProtegida><Mentoria /></RotaProtegida>} />
+        <Route path="/surveys" element={<RotaProtegida><Surveys /></RotaProtegida>} />
+        <Route path="/clima" element={<RotaProtegida><ClimateSurveys /></RotaProtegida>} />
+        <Route path="/clima/admin" element={<RotaProtegida role="manager"><ClimateSurveyAdmin /></RotaProtegida>} />
+        <Route path="/feedback" element={<RotaProtegida><Feedback /></RotaProtegida>} />
+        <Route path="/announcements" element={<RotaProtegida><Announcements /></RotaProtegida>} />
         {/* Rota legada: as duas telas se chamavam "Central de seguranca". Mantida
             como redirecionamento para nao quebrar links antigos e notificacoes. */}
         <Route path="/security-dashboard" element={<Navigate to="/security" replace />} />
-        <Route path="/admin/permissions" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><PermissionsAdmin /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/admin/api-keys" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><ApiKeysAdmin /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/admin/telemetria" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><AdminTelemetria /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/admin/webhooks" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><WebhooksAdmin /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/admin/webhooks/executive" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><WebhooksExecutive /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/admin/security-runbook" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><SecurityRunbook /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/admin/security-digests" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><SecurityDigests /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/admin/reliability" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><ReliabilitySLO /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/admin/error-budget" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><ErrorBudget /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/admin/burn-rate" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><BurnRate /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/admin/runbook/:type" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><Runbook /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/admin/incident-metrics" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><IncidentMetrics /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/admin/postmortems" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><Postmortems /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/admin/atributos-demograficos" element={<ProtectedRoute requiredRole="manager"><PageTransition><RotaCarregavel><DemographicAttributesAdmin /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/admin/executive-report" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><ExecutiveMonthlyReport /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/admin/webhooks/new" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><WebhookSubscriptionNew /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/admin/webhooks/:id" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><WebhookSubscriptionDetail /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/loja/admin" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><ShopAdmin /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/campanhas" element={<ProtectedRoute><PageTransition><RotaCarregavel><SalesCampaigns /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/campanhas/historico" element={<ProtectedRoute><PageTransition><RotaCarregavel><CampaignHistory /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/campanhas/equipes" element={<ProtectedRoute><PageTransition><RotaCarregavel><CampaignTeamsDashboard /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/campanhas/:id" element={<ProtectedRoute><PageTransition><RotaCarregavel><SalesCampaignDetail /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/campanhas/:id/ranking-equipes" element={<ProtectedRoute><PageTransition><RotaCarregavel><CampaignTeamRanking /></RotaCarregavel></PageTransition></ProtectedRoute>} />
+        <Route path="/admin/permissions" element={<RotaProtegida role="admin"><PermissionsAdmin /></RotaProtegida>} />
+        <Route path="/admin/api-keys" element={<RotaProtegida role="admin"><ApiKeysAdmin /></RotaProtegida>} />
+        <Route path="/admin/telemetria" element={<RotaProtegida role="admin"><AdminTelemetria /></RotaProtegida>} />
+        <Route path="/admin/webhooks" element={<RotaProtegida role="admin"><WebhooksAdmin /></RotaProtegida>} />
+        <Route path="/admin/webhooks/executive" element={<RotaProtegida role="admin"><WebhooksExecutive /></RotaProtegida>} />
+        <Route path="/admin/security-runbook" element={<RotaProtegida role="admin"><SecurityRunbook /></RotaProtegida>} />
+        <Route path="/admin/security-digests" element={<RotaProtegida role="admin"><SecurityDigests /></RotaProtegida>} />
+        <Route path="/admin/reliability" element={<RotaProtegida role="admin"><ReliabilitySLO /></RotaProtegida>} />
+        <Route path="/admin/error-budget" element={<RotaProtegida role="admin"><ErrorBudget /></RotaProtegida>} />
+        <Route path="/admin/burn-rate" element={<RotaProtegida role="admin"><BurnRate /></RotaProtegida>} />
+        <Route path="/admin/runbook/:type" element={<RotaProtegida role="admin"><Runbook /></RotaProtegida>} />
+        <Route path="/admin/incident-metrics" element={<RotaProtegida role="admin"><IncidentMetrics /></RotaProtegida>} />
+        <Route path="/admin/postmortems" element={<RotaProtegida role="admin"><Postmortems /></RotaProtegida>} />
+        <Route path="/admin/atributos-demograficos" element={<RotaProtegida role="manager"><DemographicAttributesAdmin /></RotaProtegida>} />
+        <Route path="/admin/executive-report" element={<RotaProtegida role="admin"><ExecutiveMonthlyReport /></RotaProtegida>} />
+        <Route path="/admin/webhooks/new" element={<RotaProtegida role="admin"><WebhookSubscriptionNew /></RotaProtegida>} />
+        <Route path="/admin/webhooks/:id" element={<RotaProtegida role="admin"><WebhookSubscriptionDetail /></RotaProtegida>} />
+        <Route path="/loja/admin" element={<RotaProtegida role="admin"><ShopAdmin /></RotaProtegida>} />
+        <Route path="/campanhas" element={<RotaProtegida><SalesCampaigns /></RotaProtegida>} />
+        <Route path="/campanhas/historico" element={<RotaProtegida><CampaignHistory /></RotaProtegida>} />
+        <Route path="/campanhas/equipes" element={<RotaProtegida><CampaignTeamsDashboard /></RotaProtegida>} />
+        <Route path="/campanhas/:id" element={<RotaProtegida><SalesCampaignDetail /></RotaProtegida>} />
+        <Route path="/campanhas/:id/ranking-equipes" element={<RotaProtegida><CampaignTeamRanking /></RotaProtegida>} />
         <Route path="*" element={<PageTransition><RotaCarregavel><NotFound /></RotaCarregavel></PageTransition>} />
     </RotasBase>
   );
