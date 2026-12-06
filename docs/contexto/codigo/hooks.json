@@ -4593,7 +4593,7 @@
    "hooks_exportados": [
     "useUserRank"
    ],
-   "linhas": 61,
+   "linhas": 74,
    "dominio": "hooks",
    "tabelas": [
     "profiles"

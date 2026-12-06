@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d0013e58b05c5111b9fd3f20ff1bd400fc7e2748",
+  "sha": "50ff7e9eb910865d3c515e72b018f8a4d91b43b8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-06 05:00 UTC",
+  "generated_at": "2026-12-06 05:18 UTC",
   "files_total": 1932,
   "code_files": 1813,
-  "code_lines": 315519
+  "code_lines": 315536
  },
  "version": "1.3.2",
- "facts_hash": "977526b6bd3e7d67",
+ "facts_hash": "e1004acaaa96bd09",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -56114,7 +56114,7 @@
   {
    "module": "src/hooks",
    "files": 141,
-   "lines": 16349,
+   "lines": 16362,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -56658,7 +56658,7 @@
   {
    "module": "src/services",
    "files": 101,
-   "lines": 23105,
+   "lines": 23109,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -148924,12 +148924,20 @@
   },
   "src/hooks/useUserRank.ts": {
    "path": "src/hooks/useUserRank.ts",
-   "lines": 61,
+   "lines": 74,
    "exports": [
     "interface UserRankData",
     "function useUserRank"
    ],
    "tables": [
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    },
     {
      "table": "profiles",
      "op": "select"
@@ -157493,7 +157501,7 @@
   },
   "src/services/aiCourseBuilderService.ts": {
    "path": "src/services/aiCourseBuilderService.ts",
-   "lines": 87,
+   "lines": 91,
    "exports": [
     "type AICourseJobStatus",
     "interface AICourseJob",
@@ -177503,10 +177511,20 @@
   }
  },
  "git": {
-  "sha": "d0013e58b05c5111b9fd3f20ff1bd400fc7e2748",
+  "sha": "50ff7e9eb910865d3c515e72b018f8a4d91b43b8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "50ff7e9",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "perf: ranking por contagem agregada e limpeza de arquivo orfao (anexo A) (#490)",
+    "files": [
+     "src/hooks/useUserRank.ts",
+     "src/services/aiCourseBuilderService.ts"
+    ]
+   },
    {
     "sha": "d0013e5",
     "date": "2026-12-06",
@@ -177893,20 +177911,6 @@
      "src/pages/WebhooksAdmin.tsx",
      "src/test/landmarkPrincipalUnico.test.ts",
      "src/test/mainUnicoPorTela.test.tsx"
-    ]
-   },
-   {
-    "sha": "6aa8460",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat: tirar do px os ultimos textos e a barra inferior (etapa 145) (#446)",
-    "files": [
-     "src/components/mobile/MobileBottomNav.tsx",
-     "src/components/prediction/OracleLeaderboard.tsx",
-     "src/components/sidebar/SidebarUserStats.tsx",
-     "src/components/ui/calendar.tsx",
-     "src/test/textoNaoTravadoEmPx.test.ts",
-     "tailwind.config.ts"
     ]
    }
   ],

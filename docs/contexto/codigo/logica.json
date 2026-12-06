@@ -5052,7 +5052,7 @@
     "aiCourseBuilderService"
    ],
    "export_default": null,
-   "linhas": 87,
+   "linhas": 91,
    "tabelas": [
     "ai_course_jobs"
    ],
