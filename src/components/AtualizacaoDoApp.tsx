@@ -19,6 +19,14 @@ import { useNavigationGuardContext } from "@/contexts/NavigationGuardContext";
 const OCIOSO_PARA_ATUALIZAR_MS = 2 * 60 * 1000;
 const ESPERA_ANTES_DE_AVISAR_MS = 3 * 1000;
 const CHECAGEM_DO_SW_MS = 60 * 60 * 1000;
+/**
+ * Etapa 178: PWA instalado e aba abertos ao mesmo tempo. Cada um tem o seu
+ * service worker; quando um descobre a versao nova o outro continua velho e
+ * quebra na proxima navegacao para um chunk antigo. Quem descobre avisa e quem
+ * ainda nao sabe passa a mostrar o mesmo aviso (aplicar continua sendo clique).
+ */
+const CANAL_VERSAO_NOVA = "task-gifts-versao-nova";
+const AVISO_VERSAO_NOVA = "versao-nova";
 
 export function AtualizacaoDoApp() {
   const guarda = useNavigationGuardContext();
@@ -60,6 +68,23 @@ export function AtualizacaoDoApp() {
     guarda.continuarNavegacao();
     aplicar(true);
   }, [aplicar, guarda]);
+
+  // Etapa 178: propaga o "tem versao nova" para as outras janelas do app.
+  // Sempre escuta (o setter e' funcional, nao duplica) e so publica quando ha
+  // o que avisar: assim uma janela que fica atualizada continua avisando a outra.
+  useEffect(() => {
+    if (typeof BroadcastChannel === "undefined") return;
+    const canal = new BroadcastChannel(CANAL_VERSAO_NOVA);
+    try {
+      canal.onmessage = (evento: MessageEvent) => {
+        if (evento.data === AVISO_VERSAO_NOVA) setPrecisaAtualizar(true);
+      };
+      if (precisaAtualizar) canal.postMessage(AVISO_VERSAO_NOVA);
+    } catch {
+      // Canal fechado ou sem suporte: cada janela segue sozinha.
+    }
+    return () => canal.close();
+  }, [precisaAtualizar, setPrecisaAtualizar]);
 
   // Aviso so depois de 3 s de carregamento: nao cobre o primeiro quadro.
   useEffect(() => {
