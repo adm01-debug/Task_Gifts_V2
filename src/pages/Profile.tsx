@@ -212,7 +212,7 @@ const Profile = () => {
              variant="ghost"
              size="icon"
              className="rounded-xl"
-             onClick={() => navigate("/security-dashboard")}
+             onClick={() => navigate("/security")}
              aria-label="Configurações de segurança"
            >
              <Settings className="w-5 h-5" />

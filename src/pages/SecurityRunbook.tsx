@@ -70,7 +70,7 @@ const RUNBOOK: RunbookEntry[] = [
       "Cheque se o mesmo IP tem tentativas contra múltiplos e-mails.",
     ],
     steps: [
-      { action: "Confirmar bloqueio no painel de segurança", href: "/security-dashboard", hrefLabel: "Central de segurança" },
+      { action: "Confirmar bloqueio no painel de segurança", href: "/security", hrefLabel: "Central de segurança" },
       { action: "Elevar bloqueio para permanente se padrão persistir" },
       { action: "Forçar reset de senha e MFA se a conta alvo tiver acesso admin" },
       { action: "Registrar IP em geo_blocking_rules se vier de país fora da whitelist" },
@@ -234,7 +234,7 @@ const RUNBOOK: RunbookEntry[] = [
       "Escale para equipe apropriada se severidade real for alta.",
     ],
     steps: [
-      { action: "Registrar análise no campo de resolução", href: "/security-dashboard", hrefLabel: "Alertas" },
+      { action: "Registrar análise no campo de resolução", href: "/security", hrefLabel: "Alertas" },
       { action: "Criar runbook dedicado se este tipo se repetir" },
     ],
     owner: "Segurança",
@@ -386,7 +386,7 @@ export default function SecurityRunbook() {
               <Download className="w-4 h-4 mr-2" /> Exportar MTTR
             </Button>
             <Button asChild variant="outline">
-              <Link to="/security-dashboard">
+              <Link to="/security">
                 <Bug className="w-4 h-4 mr-2" /> Central de segurança
               </Link>
             </Button>

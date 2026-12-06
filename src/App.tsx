@@ -299,7 +299,9 @@ const RotasDoApp = () => {
         <Route path="/clima/admin" element={<ProtectedRoute requiredRole="manager"><PageTransition><RotaCarregavel><ClimateSurveyAdmin /></RotaCarregavel></PageTransition></ProtectedRoute>} />
         <Route path="/feedback" element={<ProtectedRoute><PageTransition><RotaCarregavel><Feedback /></RotaCarregavel></PageTransition></ProtectedRoute>} />
         <Route path="/announcements" element={<ProtectedRoute><PageTransition><RotaCarregavel><Announcements /></RotaCarregavel></PageTransition></ProtectedRoute>} />
-        <Route path="/security-dashboard" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><SecurityDashboard /></RotaCarregavel></PageTransition></ProtectedRoute>} />
+        {/* Rota legada: as duas telas se chamavam "Central de seguranca". Mantida
+            como redirecionamento para nao quebrar links antigos e notificacoes. */}
+        <Route path="/security-dashboard" element={<Navigate to="/security" replace />} />
         <Route path="/admin/permissions" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><PermissionsAdmin /></RotaCarregavel></PageTransition></ProtectedRoute>} />
         <Route path="/admin/api-keys" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><ApiKeysAdmin /></RotaCarregavel></PageTransition></ProtectedRoute>} />
         <Route path="/admin/telemetria" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><AdminTelemetria /></RotaCarregavel></PageTransition></ProtectedRoute>} />
