@@ -117,6 +117,7 @@ const SecurityDashboard = lazyComCarregador("SecurityDashboard");
 const PermissionsAdmin = lazyComCarregador("PermissionsAdmin");
 const ApiKeysAdmin = lazyComCarregador("ApiKeysAdmin");
 const AdminTelemetria = lazyComCarregador("AdminTelemetria");
+const AdminSaudeNavegacao = lazyComCarregador("AdminSaudeNavegacao");
 const WebhooksAdmin = lazyComCarregador("WebhooksAdmin");
 const WebhookSubscriptionDetail = lazyComCarregador("WebhookSubscriptionDetail");
 const WebhookSubscriptionNew = lazyComCarregador("WebhookSubscriptionNew");
@@ -309,6 +310,7 @@ const RotasDoApp = () => {
         <Route path="/admin/permissions" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><PermissionsAdmin /></RotaCarregavel></PageTransition></ProtectedRoute>} />
         <Route path="/admin/api-keys" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><ApiKeysAdmin /></RotaCarregavel></PageTransition></ProtectedRoute>} />
         <Route path="/admin/telemetria" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><AdminTelemetria /></RotaCarregavel></PageTransition></ProtectedRoute>} />
+        <Route path="/admin/saude-navegacao" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><AdminSaudeNavegacao /></RotaCarregavel></PageTransition></ProtectedRoute>} />
         <Route path="/admin/webhooks" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><WebhooksAdmin /></RotaCarregavel></PageTransition></ProtectedRoute>} />
         <Route path="/admin/webhooks/executive" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><WebhooksExecutive /></RotaCarregavel></PageTransition></ProtectedRoute>} />
         <Route path="/admin/security-runbook" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><SecurityRunbook /></RotaCarregavel></PageTransition></ProtectedRoute>} />
