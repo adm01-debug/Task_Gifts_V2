@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d080e18703c8a8b6ded76437d99fd4379a0f155a",
+  "sha": "00a4818b56f9eb0bd4a1bdad66f2dc3939886fc1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-06 16:42 UTC",
+  "generated_at": "2026-12-06 17:07 UTC",
   "files_total": 1942,
   "code_files": 1823,
-  "code_lines": 316216
+  "code_lines": 315277
  },
  "version": "1.3.2",
- "facts_hash": "850e775fcd2a247c",
+ "facts_hash": "c5d8b2553d8dc4aa",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -56660,7 +56660,7 @@
   {
    "module": "src/test",
    "files": 336,
-   "lines": 41000,
+   "lines": 40061,
    "tables": [
     "kudos",
     "profiles"
@@ -56682,7 +56682,6 @@
     "@testing-library/jest-dom",
     "@testing-library/react",
     "@testing-library/user-event",
-    "date-fns",
     "framer-motion",
     "fs",
     "lucide-react",
@@ -93830,323 +93829,71 @@
    },
    {
     "file": "src/test/external-db-bridge.test.ts",
-    "name": "classifySeverity"
+    "name": "formatDuration"
    },
    {
     "file": "src/test/external-db-bridge.test.ts",
-    "name": "returns "
+    "name": "mantem milissegundos abaixo de 1s"
    },
    {
     "file": "src/test/external-db-bridge.test.ts",
-    "name": "returns "
+    "name": "converte para segundos a partir de 1s com uma casa"
    },
    {
     "file": "src/test/external-db-bridge.test.ts",
-    "name": "returns "
+    "name": "formatTime"
    },
    {
     "file": "src/test/external-db-bridge.test.ts",
-    "name": "returns "
+    "name": "formata em pt-BR com dia, mes e hora"
    },
    {
     "file": "src/test/external-db-bridge.test.ts",
-    "name": "returns "
+    "name": "getTimeThreshold"
    },
    {
     "file": "src/test/external-db-bridge.test.ts",
-    "name": "returns "
+    "name": "%s fica no passado correspondente"
    },
    {
     "file": "src/test/external-db-bridge.test.ts",
-    "name": "returns "
+    "name": "custom usa a data inicial fornecida"
    },
    {
     "file": "src/test/external-db-bridge.test.ts",
-    "name": "returns "
+    "name": "custom sem data cai no padrao de 24h"
    },
    {
     "file": "src/test/external-db-bridge.test.ts",
-    "name": "boundary at exactly 3000ms"
+    "name": "exportTelemetryCSV"
    },
    {
     "file": "src/test/external-db-bridge.test.ts",
-    "name": "boundary at exactly 7999ms"
+    "name": "gera CSV com BOM, cabecalho em portugues e separador ponto e virgula"
    },
    {
     "file": "src/test/external-db-bridge.test.ts",
-    "name": "boundary at exactly 8000ms"
+    "name": "usa rpc_name quando existe, senao table_name, senao travessao"
    },
    {
     "file": "src/test/external-db-bridge.test.ts",
-    "name": "error priority over very_slow duration"
+    "name": "escreve travessao para campos nulos"
    },
    {
     "file": "src/test/external-db-bridge.test.ts",
-    "name": "handles decimal durations near boundaries"
+    "name": "revoga a URL do blob depois do download"
    },
    {
     "file": "src/test/external-db-bridge.test.ts",
-    "name": "handles max safe integer"
+    "name": "exportTelemetryPDF"
    },
    {
     "file": "src/test/external-db-bridge.test.ts",
-    "name": "handles zero with null error"
+    "name": "monta a tabela com uma linha por registro e salva o arquivo"
    },
    {
     "file": "src/test/external-db-bridge.test.ts",
-    "name": "validateTelemetryPayload"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "returns null for valid payload"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "accepts all valid operations"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "rejects missing operation"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "rejects non-string operation"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "rejects invalid operation name"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "rejects negative duration_ms"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "rejects non-numeric duration_ms"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "accepts zero duration_ms"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "accepts very large duration_ms"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "rejects null operation"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "NaN duration_ms passes validation (typeof number, not < 0)"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "rejects Infinity duration_ms"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "accepts fractional duration_ms"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "rejects boolean operation"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "rejects object operation"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "severityIcon"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "returns ❌ for error"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "returns 🔴 for very_slow"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "returns 🟡 for slow"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "returns 🟢 for normal"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "returns 🟢 for unknown"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "buildTelemetryRow"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "builds correct row for a normal select"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "builds correct row for a slow RPC call"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "builds correct row for a very slow query"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "builds correct row for an error"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "handles all null optional fields"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "preserves count_mode"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "preserves user_id exactly"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "sets severity for error even with low duration"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "handles undefined optional fields same as null"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "keeps duration_ms exact"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "supports upsert operation"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "supports count operation"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "Batch telemetry validation"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "validates all payloads in a batch"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "catches invalid payloads in a batch"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "rejects empty batch"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "rejects batch over 100 items"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "accepts batch of exactly 100 items"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "classifies severity for each batch item independently"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "validates batch of 50 valid payloads"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "all batch items get user_id"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "Request action routing"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "recognizes all valid actions"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "rejects unknown actions"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "has exactly 4 valid actions"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "actions are unique"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "Query action auto-emit telemetry"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "captures telemetry for a fast select"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "captures telemetry for a slow select"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "captures telemetry for a very slow select"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "captures telemetry for a failed query"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "captures telemetry for insert operation"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "captures telemetry for update operation"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "captures telemetry for delete operation"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "Auth validation logic"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "rejects missing Authorization header"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "rejects non-Bearer auth"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "accepts valid Bearer token"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "extracts token correctly"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "CORS headers"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "allows all origins"
+    "name": "trunca a mensagem de erro em 40 caracteres"
    },
    {
     "file": "src/test/feedback360Flow.test.tsx",
@@ -166313,124 +166060,26 @@
   },
   "src/test/external-db-bridge.test.ts": {
    "path": "src/test/external-db-bridge.test.ts",
-   "lines": 1100,
+   "lines": 161,
    "is_test": true,
-   "params": [
-    {
-     "name": "BOM",
-     "value": "\"\\uFEFF\""
-    }
-   ],
-   "rule_comments": [
-    "5. Batch telemetry validation (8 tests)",
-    "8. Auth validation logic (4 tests)"
-   ],
-   "calc_fns": [
-    {
-     "name": "validateTelemetryPayload",
-     "params": "payload: { operation: string; duration_ms: number; [key: string]: unknown; }",
-     "body": "if (!payload.operation || typeof payload.operation !== 'string') { return 'operation is required and must be a string'; } if (typeof payload.duration_ms !== 'number' || payload.duration_ms < 0) { return 'duration_ms must be a non-negative number'; } const validOps = ['select', 'insert', 'update', 'delete', 'rpc', 'count', 'upsert']; if (!validOps.includes(payload.operation)) { return `operation must be one of: ${validOps.join(', ')}`; } return null;"
-    },
-    {
-     "name": "generateCSVContent",
-     "params": "rows: Array<Record<string, unknown>>",
-     "body": "const BOM = \"\\uFEFF\"; const headers = [\"Quando\", \"Operação\", \"Tabela/RPC\", \"Duração (ms)\", \"Records\", \"Limit\", \"Offset\", \"Count Mode\", \"Severidade\", \"Erro\"]; const csvRows = rows.map(r => [ formatTime(r.created_at as string), r.operation, (r.rpc_name || r.table_name || \"-\") as string, String(r.duration_ms), r.record_count != null ? String(r.record_count) : \"-\", r.query_limit != null ? String(r.query_limit) : \"-\", r.query_offset != null ? String(r.query_offset) : \"-\", (r.count_mode || \"-\") as str …"
-    },
-    {
-     "name": "computeOffenders",
-     "params": "rows: Array<{ rpc_name: string | null; table_name: string | null; duration_ms: number }>",
-     "body": "const map = new Map<string, { count: number; totalMs: number; maxMs: number }>(); for (const r of rows) { const key = r.rpc_name || r.table_name || \"unknown\"; const prev = map.get(key) || { count: 0, totalMs: 0, maxMs: 0 }; map.set(key, { count: prev.count + 1, totalMs: prev.totalMs + r.duration_ms, maxMs: Math.max(prev.maxMs, r.duration_ms) }); } return [...map.entries()].sort((a, b) => b[1].count - a[1].count).slice(0, 8);"
-    }
-   ],
-   "temporal": [
-    "case \"1h\": return new Date(now.getTime() - 60 * 60 * 1000).toISOString();",
-    "case \"24h\": return new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString();",
-    "case \"6h\": return new Date(now.getTime() - 6 * 60 * 60 * 1000).toISOString();",
-    "case \"7d\": return new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString();",
-    "case \"custom\": return customStart ? customStart.toISOString() : new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString();",
-    "const threshold = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);"
-   ],
    "tests": [
-    "classifySeverity",
-    "returns ",
-    "returns ",
-    "returns ",
-    "returns ",
-    "returns ",
-    "returns ",
-    "returns ",
-    "returns ",
-    "boundary at exactly 3000ms",
-    "boundary at exactly 7999ms",
-    "boundary at exactly 8000ms",
-    "error priority over very_slow duration",
-    "handles decimal durations near boundaries",
-    "handles max safe integer",
-    "handles zero with null error",
-    "validateTelemetryPayload",
-    "returns null for valid payload",
-    "accepts all valid operations",
-    "rejects missing operation",
-    "rejects non-string operation",
-    "rejects invalid operation name",
-    "rejects negative duration_ms",
-    "rejects non-numeric duration_ms",
-    "accepts zero duration_ms",
-    "accepts very large duration_ms",
-    "rejects null operation",
-    "NaN duration_ms passes validation (typeof number, not < 0)",
-    "rejects Infinity duration_ms",
-    "accepts fractional duration_ms",
-    "rejects boolean operation",
-    "rejects object operation",
-    "severityIcon",
-    "returns ❌ for error",
-    "returns 🔴 for very_slow",
-    "returns 🟡 for slow",
-    "returns 🟢 for normal",
-    "returns 🟢 for unknown",
-    "buildTelemetryRow",
-    "builds correct row for a normal select",
-    "builds correct row for a slow RPC call",
-    "builds correct row for a very slow query",
-    "builds correct row for an error",
-    "handles all null optional fields",
-    "preserves count_mode",
-    "preserves user_id exactly",
-    "sets severity for error even with low duration",
-    "handles undefined optional fields same as null",
-    "keeps duration_ms exact",
-    "supports upsert operation",
-    "supports count operation",
-    "Batch telemetry validation",
-    "validates all payloads in a batch",
-    "catches invalid payloads in a batch",
-    "rejects empty batch",
-    "rejects batch over 100 items",
-    "accepts batch of exactly 100 items",
-    "classifies severity for each batch item independently",
-    "validates batch of 50 valid payloads",
-    "all batch items get user_id",
-    "Request action routing",
-    "recognizes all valid actions",
-    "rejects unknown actions",
-    "has exactly 4 valid actions",
-    "actions are unique",
-    "Query action auto-emit telemetry",
-    "captures telemetry for a fast select",
-    "captures telemetry for a slow select",
-    "captures telemetry for a very slow select",
-    "captures telemetry for a failed query",
-    "captures telemetry for insert operation",
-    "captures telemetry for update operation",
-    "captures telemetry for delete operation",
-    "Auth validation logic",
-    "rejects missing Authorization header",
-    "rejects non-Bearer auth",
-    "accepts valid Bearer token",
-    "extracts token correctly",
-    "CORS headers",
-    "allows all origins"
+    "formatDuration",
+    "mantem milissegundos abaixo de 1s",
+    "converte para segundos a partir de 1s com uma casa",
+    "formatTime",
+    "formata em pt-BR com dia, mes e hora",
+    "getTimeThreshold",
+    "%s fica no passado correspondente",
+    "custom usa a data inicial fornecida",
+    "custom sem data cai no padrao de 24h",
+    "exportTelemetryCSV",
+    "gera CSV com BOM, cabecalho em portugues e separador ponto e virgula",
+    "usa rpc_name quando existe, senao table_name, senao travessao",
+    "escreve travessao para campos nulos",
+    "revoga a URL do blob depois do download",
+    "exportTelemetryPDF",
+    "monta a tabela com uma linha por registro e salva o arquivo",
+    "trunca a mensagem de erro em 40 caracteres"
    ]
   },
   "src/test/feedback360Flow.test.tsx": {
@@ -176233,10 +175882,19 @@
   }
  },
  "git": {
-  "sha": "d080e18703c8a8b6ded76437d99fd4379a0f155a",
+  "sha": "00a4818b56f9eb0bd4a1bdad66f2dc3939886fc1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "00a4818",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "test(telemetria): importar o codigo real do AdminTelemetria (A15) (#504)",
+    "files": [
+     "src/test/external-db-bridge.test.ts"
+    ]
+   },
    {
     "sha": "d080e18",
     "date": "2026-12-06",
@@ -176602,19 +176260,6 @@
      "src/pages/Notifications.tsx",
      "src/test/notificacoesAgrupadas175.test.tsx"
     ]
-   },
-   {
-    "sha": "a20e3f5",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(loja,duelos): link compartilhado de recompensa e de novo duelo (etapa 176) (#470)",
-    "files": [
-     "src/components/duels/CreateDuelDialog.tsx",
-     "src/pages/Duels.tsx",
-     "src/pages/Shop.tsx",
-     "src/test/lojaRewardNaUrl176.test.tsx",
-     "src/test/tourSpotlightAcessivel.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -176651,8 +176296,8 @@
     2
    ],
    [
-    "src/pages/Shop.tsx",
-    2
+    "src/test/external-db-bridge.test.ts",
+    1
    ],
    [
     "src/hooks/useAuth.tsx",

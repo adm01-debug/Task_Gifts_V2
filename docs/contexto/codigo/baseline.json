@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d080e18703c8a8b6ded76437d99fd4379a0f155a",
+  "commit": "00a4818b56f9eb0bd4a1bdad66f2dc3939886fc1",
   "branch": "main",
-  "data_commit": "2026-12-06T13:39:02-03:00",
+  "data_commit": "2026-12-06T14:04:26-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "00a4818",
+    "data": "2026-12-06",
+    "assunto": "test(telemetria): importar o codigo real do AdminTelemetria (A15) (#504)"
+   },
    {
     "sha": "d080e18",
     "data": "2026-12-06",
@@ -126,11 +131,6 @@
     "sha": "ab2a9bf",
     "data": "2026-12-05",
     "assunto": "feat(perf): Web Vitals de campo por rota (etapa 185) (#479)"
-   },
-   {
-    "sha": "8f68db7",
-    "data": "2026-12-05",
-    "assunto": "feat(mobile,loja): Voltar do celular fecha modal e erro visivel no resgate (etapas 180 e 181) (#474)"
    }
   ],
   "arquivos_mudados_7d": 1033,
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1931,
   "arquivos_codigo": 1475,
-  "linhas_codigo": 268994,
+  "linhas_codigo": 268055,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -440,7 +440,7 @@
   },
   "src/test": {
    "arquivos": 336,
-   "linhas": 41000
+   "linhas": 40061
   },
   "src/tests": {
    "arquivos": 21,
@@ -582,7 +582,7 @@
   }
  ],
  "qualidade": {
-  "any": 89,
+  "any": 79,
   "console_log": 88,
   "ts_ignore": 0,
   "eslint_disable": 0,

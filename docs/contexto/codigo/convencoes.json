@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(telemetria): importar o codigo real do AdminTelemetria (A15) (#504)",
    "feat(seguranca): CSP completa, precache enxuto e caches limpos no logout (anexo A19/A24/A25/A63) (#499)",
    "feat(observabilidade): release e environment corretos no Sentry (etapa 191) (#482)",
    "feat: tour por usuario, adiar e conclusao no perfil (etapa 177) (#472)",
-   "Piso de fonte de 12px com check de CI (etapa 109) (#415)",
-   "fix(conquistas): aviso unico de badge, sem toast duplicado (anexo A10) (#501)"
+   "Piso de fonte de 12px com check de CI (etapa 109) (#415)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

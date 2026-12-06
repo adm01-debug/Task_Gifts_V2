@@ -1100,9 +1100,11 @@
   {
    "arquivo": "src/test/external-db-bridge.test.ts",
    "tipo": "unit",
-   "linhas": 1100,
-   "testa": [],
-   "casos": 165
+   "linhas": 161,
+   "testa": [
+    "src/pages/AdminTelemetria.tsx"
+   ],
+   "casos": 12
   },
   {
    "arquivo": "src/test/feedback360Flow.test.tsx",
@@ -3783,6 +3785,7 @@
   "src/lib/warLeadership.ts": 1,
   "src/lib/webVitals.ts": 1,
   "src/main.tsx": 3,
+  "src/pages/AdminTelemetria.tsx": 1,
   "src/pages/ApiKeysAdmin.tsx": 1,
   "src/pages/Attendance.tsx": 2,
   "src/pages/AuditLogs.tsx": 1,
