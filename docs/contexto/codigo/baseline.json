@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "844595f0a5e8c47b85bc77a0ace0e4fced609487",
+  "commit": "a20e3f5c86084ed194fbaf11d96cdca03a4a0f22",
   "branch": "main",
-  "data_commit": "2026-12-05T20:21:32-03:00",
+  "data_commit": "2026-12-05T22:01:09-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "a20e3f5",
+    "data": "2026-12-05",
+    "assunto": "feat(loja,duelos): link compartilhado de recompensa e de novo duelo (etapa 176) (#470)"
+   },
    {
     "sha": "844595f",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "cb927c0",
     "data": "2026-12-05",
     "assunto": "feat(navegacao): menu unico por papel e Loja no celular (etapa 148) (#449)"
-   },
-   {
-    "sha": "420f5f9",
-    "data": "2026-12-05",
-    "assunto": "feat(navegacao): itens de menu como links de verdade (etapa 146) (#447)"
    }
   ],
-  "arquivos_mudados_7d": 981,
+  "arquivos_mudados_7d": 982,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -156,12 +156,12 @@
     "mudancas": 58
    },
    {
-    "pasta": "src/components/manager",
+    "pasta": "src/components/mobile",
     "mudancas": 50
    },
    {
-    "pasta": "src/components/mobile",
-    "mudancas": 50
+    "pasta": "src/components/manager",
+    "mudancas": 49
    },
    {
     "pasta": "src/components/engagement",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "src/App.tsx",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "src/pages/Profile.tsx",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "src/index.css",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1894,
-  "arquivos_codigo": 1440,
-  "linhas_codigo": 265159,
+  "arquivos_total": 1895,
+  "arquivos_codigo": 1441,
+  "linhas_codigo": 265265,
   "rotas": 89,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 329,
   "cron_jobs": 41,
-  "testes": 361,
+  "testes": 362,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 62
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 487,
-   "linhas": 85857
+   "linhas": 85859
   },
   "src/constants": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 26381
+   "linhas": 26403
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 318,
-   "linhas": 39225
+   "arquivos": 319,
+   "linhas": 39307
   },
   "src/tests": {
    "arquivos": 21,
@@ -577,7 +577,7 @@
    "linhas": 566
   },
   {
-   "arquivo": "src/services/trailsService.ts",
+   "arquivo": "src/pages/Shop.tsx",
    "linhas": 565
   }
  ],

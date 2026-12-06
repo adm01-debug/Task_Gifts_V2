@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 361,
+ "total": 362,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 352
+  "unit": 353
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 340
+   "arquivos": 341
   },
   {
    "padrao": "outro",
@@ -1436,6 +1436,16 @@
    "casos": 3
   },
   {
+   "arquivo": "src/test/lojaRewardNaUrl176.test.tsx",
+   "tipo": "unit",
+   "linhas": 78,
+   "testa": [
+    "src/components/accessibility/AccessibilityProvider.tsx",
+    "src/pages/Shop.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/test/loteUsuarios152.test.tsx",
    "tipo": "unit",
    "linhas": 101,
@@ -2724,7 +2734,7 @@
   {
    "arquivo": "src/test/tourSpotlightAcessivel.test.tsx",
    "tipo": "unit",
-   "linhas": 101,
+   "linhas": 105,
    "testa": [
     "src/components/onboarding/TourSpotlight.tsx"
    ],
@@ -3380,7 +3390,7 @@
   "src/components/PushNotificationGlobalToggle.tsx": 1,
   "src/components/StatsGrid.tsx": 1,
   "src/components/SurveyNotificationPreferences.tsx": 1,
-  "src/components/accessibility/AccessibilityProvider.tsx": 12,
+  "src/components/accessibility/AccessibilityProvider.tsx": 13,
   "src/components/accessibility/AccessibilitySettings.tsx": 1,
   "src/components/accessibility/MotionProvider.tsx": 1,
   "src/components/accessibility/SkipLinks.tsx": 1,
@@ -3608,7 +3618,7 @@
   "src/pages/QuestBuilder.tsx": 4,
   "src/pages/ResetPassword.tsx": 1,
   "src/pages/SeasonalEventDetail.tsx": 1,
-  "src/pages/Shop.tsx": 6,
+  "src/pages/Shop.tsx": 7,
   "src/pages/TrailDetail.tsx": 1,
   "src/pages/WebhookSubscriptionNew.tsx": 2,
   "src/services/achievementsService.ts": 1,

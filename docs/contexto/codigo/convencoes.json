@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (340)",
+   "co-localizado (*.test) (341)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(loja,duelos): link compartilhado de recompensa e de novo duelo (etapa 176) (#470)",
    "fix(busca): resultado de quest respeita o papel e abre o item (etapa 179) (#469)",
    "feat: notificação leva de volta ao item que a motivou (etapa 174) (#468)",
    "feat: busca por telas, acoes e recompensas com prefixos e filtro por papel (etapa 173) (#467)",
-   "feat: busca no mobile com alvo de 44px e estados de carregamento, erro e vazio (#466)",
-   "feat: aviso de notificacao com acao Ver, agrupado e sem ruido (etapa 170) (#464)"
+   "feat: busca no mobile com alvo de 44px e estados de carregamento, erro e vazio (#466)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

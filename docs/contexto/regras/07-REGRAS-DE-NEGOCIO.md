@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `844595f0a5` · branch `main` · 2026-12-05 23:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a20e3f5c86` · branch `main` · 2026-12-06 01:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3800,7 +3800,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (3069 testes em 345 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3072 testes em 346 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4104,7 +4104,7 @@ _nenhum item encontrado_
 | `src/test/atalhoCtrlKUnico.test.tsx` | 3 | atalho de busca · Ctrl+K nao abre a busca global (o atalho tem um unico dono) · o botao de busca do cabecalho continua alcancavel por teclado |
 | `src/test/auditoriaAtualizando.test.tsx` | 3 | tabela de auditoria com atualizacao em curso (etapa 66) · mantem as linhas anteriores e anuncia que esta atualizando · sem atualizacao nao mostra barra nem esmaece |
 | `src/test/backLinkCelular.test.tsx` | 3 | trilha de contexto no celular (etapa 33) · mostra o pai imediato como link acima do titulo · no desktop nao repete o link (o breadcrumb completo ja mostra a trilha) |
-| … +45 linhas — lista completa em `context.json` | | |
+| … +46 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -3513,7 +3513,7 @@
    "modulo": "components/duels",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 205,
+   "linhas": 207,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12140,7 +12140,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 26381,
+   "linhas": 26403,
    "itens_menu": [],
    "telas": [
     "/"
@@ -14984,7 +14984,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 318,
+   "testes": 319,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

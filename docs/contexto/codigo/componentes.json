@@ -2587,7 +2587,7 @@
     "CreateDuelDialog"
    ],
    "export_default": null,
-   "linhas": 73,
+   "linhas": 75,
    "dominio": "components/duels",
    "hooks_locais": [
     "useCreateDuel",
@@ -8339,7 +8339,7 @@
     "Duels"
    ],
    "export_default": "Duels",
-   "linhas": 105,
+   "linhas": 121,
    "dominio": "pages",
    "hooks_locais": [
     "useAcceptDuel",
@@ -9205,7 +9205,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 559,
+   "linhas": 565,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",

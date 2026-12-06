@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "844595f0a5e8c47b85bc77a0ace0e4fced609487",
+  "sha": "a20e3f5c86084ed194fbaf11d96cdca03a4a0f22",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-05 23:22 UTC",
-  "files_total": 1905,
-  "code_files": 1787,
-  "code_lines": 312353
+  "generated_at": "2026-12-06 01:14 UTC",
+  "files_total": 1906,
+  "code_files": 1788,
+  "code_lines": 312459
  },
  "version": "1.3.2",
- "facts_hash": "4a672477e5ba0381",
+ "facts_hash": "6aaac344c69544a9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 729,
+   ".tsx": 730,
    ".ts": 681,
    ".sql": 341,
    ".mjs": 27,
@@ -55802,7 +55802,7 @@
   {
    "module": "src/components",
    "files": 487,
-   "lines": 85857,
+   "lines": 85859,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56409,7 +56409,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 26381,
+   "lines": 26403,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56973,8 +56973,8 @@
   },
   {
    "module": "src/test",
-   "files": 318,
-   "lines": 39225,
+   "files": 319,
+   "lines": 39307,
    "tables": [
     "kudos",
     "profiles"
@@ -95242,6 +95242,18 @@
    {
     "file": "src/test/lojaResgateIdempotente.test.tsx",
     "name": "depois do sucesso a proxima compra usa outra chave"
+   },
+   {
+    "file": "src/test/lojaRewardNaUrl176.test.tsx",
+    "name": "link compartilhado de recompensa (?reward=)"
+   },
+   {
+    "file": "src/test/lojaRewardNaUrl176.test.tsx",
+    "name": "abre a recompensa pedida no link"
+   },
+   {
+    "file": "src/test/lojaRewardNaUrl176.test.tsx",
+    "name": "link com recompensa inexistente avisa e limpa a URL"
    },
    {
     "file": "src/test/loteUsuarios152.test.tsx",
@@ -140547,7 +140559,7 @@
   },
   "src/components/duels/CreateDuelDialog.tsx": {
    "path": "src/components/duels/CreateDuelDialog.tsx",
-   "lines": 73,
+   "lines": 75,
    "exports": [
     "const CreateDuelDialog"
    ]
@@ -154452,7 +154464,7 @@
   },
   "src/pages/Duels.tsx": {
    "path": "src/pages/Duels.tsx",
-   "lines": 105,
+   "lines": 121,
    "exports": [
     "default Duels"
    ],
@@ -155776,7 +155788,7 @@
   },
   "src/pages/Shop.tsx": {
    "path": "src/pages/Shop.tsx",
-   "lines": 559,
+   "lines": 565,
    "exports": [
     "function Shop"
    ],
@@ -167310,6 +167322,16 @@
     "depois do sucesso a proxima compra usa outra chave"
    ]
   },
+  "src/test/lojaRewardNaUrl176.test.tsx": {
+   "path": "src/test/lojaRewardNaUrl176.test.tsx",
+   "lines": 78,
+   "is_test": true,
+   "tests": [
+    "link compartilhado de recompensa (?reward=)",
+    "abre a recompensa pedida no link",
+    "link com recompensa inexistente avisa e limpa a URL"
+   ]
+  },
   "src/test/loteUsuarios152.test.tsx": {
    "path": "src/test/loteUsuarios152.test.tsx",
    "lines": 101,
@@ -169892,7 +169914,7 @@
   },
   "src/test/tourSpotlightAcessivel.test.tsx": {
    "path": "src/test/tourSpotlightAcessivel.test.tsx",
-   "lines": 101,
+   "lines": 105,
    "is_test": true,
    "tests": [
     "tour de onboarding por teclado",
@@ -176261,10 +176283,23 @@
   }
  },
  "git": {
-  "sha": "844595f0a5e8c47b85bc77a0ace0e4fced609487",
+  "sha": "a20e3f5c86084ed194fbaf11d96cdca03a4a0f22",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "a20e3f5",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(loja,duelos): link compartilhado de recompensa e de novo duelo (etapa 176) (#470)",
+    "files": [
+     "src/components/duels/CreateDuelDialog.tsx",
+     "src/pages/Duels.tsx",
+     "src/pages/Shop.tsx",
+     "src/test/lojaRewardNaUrl176.test.tsx",
+     "src/test/tourSpotlightAcessivel.test.tsx"
+    ]
+   },
    {
     "sha": "844595f",
     "date": "2026-12-05",
@@ -176657,32 +176692,20 @@
      "src/index.css",
      "src/test/cabecalhoStickyFoco.test.ts"
     ]
-   },
-   {
-    "sha": "aa688e1",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat: botoes de icone com nome em portugues e alvo de 24px (#441)",
-    "files": [
-     "src/components/GlobalSearch.tsx",
-     "src/components/search/SearchFilters.tsx",
-     "src/components/ui/close-button.tsx",
-     "src/test/botoesDeIconeNomeados.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
+    "src/pages/Shop.tsx",
+    4
+   ],
+   [
     "src/components/GlobalSearch.tsx",
-    5
+    4
    ],
    [
     "src/pages/QuestBuilder.tsx",
     4
-   ],
-   [
-    "src/pages/Shop.tsx",
-    3
    ],
    [
     "src/components/navigation/PageShell.tsx",
@@ -176697,7 +176720,7 @@
     3
    ],
    [
-    "src/components/search/SearchFilters.tsx",
+    "src/pages/Duels.tsx",
     2
    ],
    [
