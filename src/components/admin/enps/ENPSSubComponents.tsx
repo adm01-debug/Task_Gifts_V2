@@ -218,18 +218,24 @@ export function SurveyResultsCard({ surveyId }: { surveyId: string }) {
       </CardHeader>
       <CardContent>
         <div className="flex flex-col sm:flex-row sm:items-center gap-6">
-          <div className="w-full max-w-[200px] aspect-square mx-auto sm:mx-0 shrink-0">
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie data={pieData} cx="50%" cy="50%" innerRadius={50} outerRadius={80} dataKey="value"
-                  label={({ percent }) => `${((percent ?? 0) * 100).toFixed(0)}%`}>
-                  {pieData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.color} />
-                  ))}
-                </Pie>
-                <Tooltip />
-              </PieChart>
-            </ResponsiveContainer>
+          <div className="relative w-full sm:flex-1 min-w-0 min-h-[240px] aspect-square max-h-[280px]">
+            {pieData.length === 0 ? (
+              <p className="flex h-full items-center justify-center text-sm text-muted-foreground">
+                Sem respostas para distribuir
+              </p>
+            ) : (
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie data={pieData} cx="50%" cy="50%" innerRadius={50} outerRadius={80} dataKey="value"
+                    label={({ percent }) => `${((percent ?? 0) * 100).toFixed(0)}%`}>
+                    {pieData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.color} />
+                    ))}
+                  </Pie>
+                  <Tooltip />
+                </PieChart>
+              </ResponsiveContainer>
+            )}
           </div>
           <div className="flex-1 space-y-4">
             <div className="flex items-center gap-3">

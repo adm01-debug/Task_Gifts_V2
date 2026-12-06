@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { activityCommentsService, ActivityComment } from "@/services/activityCommentsService";
+import { showErrorToast } from "@/lib/errorMessages";
 
 export const activityCommentsKeys = {
   all: ["activity-comments"] as const,
@@ -67,6 +68,7 @@ export function useAddComment() {
   return useMutation({
     mutationFn: ({ activityId, userId, content }: { activityId: string; userId: string; content: string }) =>
       activityCommentsService.addComment(activityId, userId, content),
+    onError: (erro) => showErrorToast(erro, "adicionar comentário"),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: activityCommentsKeys.byActivity(variables.activityId) });
       queryClient.invalidateQueries({ queryKey: activityCommentsKeys.all });
@@ -79,6 +81,7 @@ export function useDeleteComment() {
 
   return useMutation({
     mutationFn: (commentId: string) => activityCommentsService.deleteComment(commentId),
+    onError: (erro) => showErrorToast(erro, "excluir comentário"),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: activityCommentsKeys.all });
     },

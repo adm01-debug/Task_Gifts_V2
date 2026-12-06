@@ -1,6 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
 import { logger } from "@/services/loggingService";
-import { toast } from "sonner";
 
 export interface AICoachMessage {
   id: string;
@@ -24,7 +23,6 @@ export const aiCoachService = {
        return (data || []) as AICoachMessage[];
     } catch (error) {
       logger.apiError("getMessages", error, "AICoachService");
-      toast.error('Erro ao carregar mensagens do Coach AI');
       return [];
     }
    },
@@ -41,7 +39,6 @@ export const aiCoachService = {
       return data as AICoachMessage;
     } catch (error) {
       logger.apiError("saveMessage", error, "AICoachService");
-      toast.error('Erro ao salvar mensagem no histórico');
       return null;
     }
    },

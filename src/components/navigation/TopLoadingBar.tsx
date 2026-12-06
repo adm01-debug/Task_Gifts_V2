@@ -1,6 +1,6 @@
-import { useEffect, useState, memo } from "react";
+import { useCallback, useEffect, useState, memo } from "react";
 import { useLocation } from "react-router-dom";
-import { useIsFetching, useIsMutating } from "@tanstack/react-query";
+import { useIsFetching, useIsMutating, useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useRotaSuspensa } from "./SinalDeCarregamento";
 
@@ -23,7 +23,19 @@ export const TopLoadingBar = memo(() => {
   const rotaSuspensa = useRotaSuspensa();
   const buscas = useIsFetching({ predicate: (consulta) => consulta.state.data === undefined });
   const gravacoes = useIsMutating();
+  const queryClient = useQueryClient();
   const pendente = rotaSuspensa || buscas > 0 || gravacoes > 0;
+
+  const percentualReal = useCallback(() => {
+    // Progresso medido, nao inventado: fracao de queries ja finalizadas
+    // (com ou sem dados) e de mutacoes ja liquidadas. Sem itens rastreados,
+    // fica em 0 e a barra so aparece como "iniciando".
+    const consultas = queryClient.getQueryCache().getAll();
+    const total = consultas.length;
+    if (total === 0) return 0;
+    const prontas = consultas.filter((q) => q.state.status !== "pending").length;
+    return Math.round((prontas / total) * 100);
+  }, [queryClient]);
 
   const [visivel, setVisivel] = useState(false);
   const [progresso, setProgresso] = useState(0);
@@ -35,14 +47,14 @@ export const TopLoadingBar = memo(() => {
     return () => window.clearTimeout(timer);
   }, [pendente]);
 
-  // Cresce so enquanto ha trabalho: 90% e teto ate terminar de verdade.
+  // Acompanha o progresso real; o setInterval so forca o redesenho enquanto
+  // houver trabalho, senao a barra ficaria parada no valor do primeiro render.
   useEffect(() => {
     if (!pendente) return;
-    const timer = window.setInterval(() => {
-      setProgresso((atual) => (atual >= 90 ? atual : atual + (atual < 50 ? 8 : 2)));
-    }, 200);
+    setProgresso(percentualReal());
+    const timer = window.setInterval(() => setProgresso(percentualReal()), 250);
     return () => window.clearInterval(timer);
-  }, [pendente]);
+  }, [pendente, percentualReal]);
 
   // Completa e some no mesmo quadro em que o trabalho acaba.
   useEffect(() => {
