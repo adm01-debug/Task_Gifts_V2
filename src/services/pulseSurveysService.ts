@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { PERGUNTAS_SUS, susDaResposta } from "@/lib/sus";
 
 export interface PulseSurvey {
   id: string;
@@ -49,6 +50,10 @@ export interface SurveyAnalytics {
   question_stats: Record<string, QuestionStats>;
   nps_score?: number;
   average_ratings: Record<string, number>;
+  /** Etapa 187: preenchido quando a pesquisa e o SUS (10 afirmacoes fixas). */
+  sus_score?: number;
+  sus_respostas?: number;
+  sus_scores?: number[];
 }
 
 export interface QuestionStats {
@@ -231,12 +236,25 @@ export const pulseSurveysService = {
       npsScore = Math.round(((promoters - detractors) / npsResponses.length) * 100);
     }
 
+    // Etapa 187: SUS e reconhecido pelo texto das 10 afirmacoes na ordem oficial.
+    const ehSUS =
+      questions.length === PERGUNTAS_SUS.length &&
+      questions.every((q, i) => q.question === PERGUNTAS_SUS[i]);
+    let susScores: number[] | undefined;
+    if (ehSUS) {
+      const ids = questions.map(q => q.id);
+      susScores = allResponses
+        .map(r => susDaResposta(r.answers as Record<string, string | number>, ids))
+        .filter((s): s is number => s !== null);
+    }
+
     return {
       total_responses: allResponses.length,
       completion_rate: 0, // Would need total eligible users
       question_stats: questionStats,
       nps_score: npsScore,
       average_ratings: averageRatings,
+      sus_scores: susScores,
     };
   },
 

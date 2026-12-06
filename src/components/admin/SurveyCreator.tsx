@@ -32,6 +32,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { usePulseSurveys } from "@/hooks/usePulseSurveys";
+import { META_SUS, PERGUNTAS_SUS, rotuloSUS, susMedio } from "@/lib/sus";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
@@ -71,6 +72,8 @@ export function SurveyCreator() {
     starts_at: "",
     ends_at: "",
   });
+  // Etapa 187: a pesquisa de SUS segue o formato fixo das 10 afirmações.
+  const [modoSus, setModoSus] = useState(false);
 
   const rascunhoSujo =
     formData.title.trim() !== "" || formData.description.trim() !== "";
@@ -108,6 +111,35 @@ export function SurveyCreator() {
     setIsSubmitting(true);
 
     try {
+      // Etapa 187: SUS tem texto e ordem fixos; sem isto o score nao e comparavel.
+      if (modoSus) {
+        createSurvey({
+          title: formData.title,
+          description:
+            formData.description ||
+            "Avaliação de usabilidade (SUS). Escala de 1 (discordo totalmente) a 5 (concordo totalmente).",
+          questions: PERGUNTAS_SUS.map((pergunta) => ({
+            id: crypto.randomUUID(),
+            question: pergunta,
+            type: "rating" as const,
+            required: true,
+          })),
+          is_anonymous: true,
+          starts_at: formData.starts_at || undefined,
+          ends_at: formData.ends_at,
+        });
+        setIsDialogOpen(false);
+        setModoSus(false);
+        setFormData({
+          title: "",
+          description: "",
+          is_anonymous: true,
+          starts_at: "",
+          ends_at: "",
+        });
+        return;
+      }
+
       // Create default questions for pulse survey
       const defaultQuestions: SurveyQuestion[] = [
         {
@@ -202,6 +234,10 @@ export function SurveyCreator() {
     );
   }
 
+  // Etapa 187: quando a pesquisa e SUS, o painel troca o NPS pelo score.
+  const pesquisaTemSus = Boolean(analytics?.sus_scores);
+  const scoreSus = analytics?.sus_scores ? susMedio(analytics.sus_scores) : null;
+
   return (
     <>
       <div className="flex items-center justify-between">
@@ -271,6 +307,20 @@ export function SurveyCreator() {
                     required
                   />
                 </div>
+              </div>
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <Label htmlFor="modo-sus">Pesquisa de usabilidade (SUS)</Label>
+                  <p className="text-xs text-muted-foreground">
+                    Cria as 10 afirmações padrão (nota de 1 a 5) e calcula o
+                    score de 0 a 100, comparável à média de mercado {META_SUS}.
+                  </p>
+                </div>
+                <Switch
+                  id="modo-sus"
+                  checked={modoSus}
+                  onCheckedChange={setModoSus}
+                />
               </div>
               <div className="flex items-center justify-between">
                 <Label htmlFor="anonymous">Respostas anônimas</Label>
@@ -466,15 +516,50 @@ export function SurveyCreator() {
                 </Card>
                 <Card>
                   <CardContent className="p-4">
-                    <p className="text-xs text-muted-foreground">NPS</p>
-                    <p className="text-2xl font-bold">
-                      {analytics.nps_score !== undefined
-                        ? analytics.nps_score
-                        : "—"}
+                    <p className="text-xs text-muted-foreground">
+                      {scoreSus ? "SUS" : "NPS"}
                     </p>
+                    <p className="text-2xl font-bold">
+                      {scoreSus
+                        ? scoreSus.score
+                        : analytics.nps_score !== undefined
+                          ? analytics.nps_score
+                          : "—"}
+                    </p>
+                    {scoreSus && (
+                      <p className="text-xs text-muted-foreground">
+                        {rotuloSUS(scoreSus.score)}
+                      </p>
+                    )}
+                    {!scoreSus && pesquisaTemSus && (
+                      <p className="text-xs text-muted-foreground">
+                        Aguardando {5 - analytics.total_responses} resposta
+                        {5 - analytics.total_responses === 1 ? "" : "s"} para
+                        calcular (mínimo de 5)
+                      </p>
+                    )}
                   </CardContent>
                 </Card>
               </div>
+              {scoreSus && (
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between text-xs text-muted-foreground">
+                    <span>Score SUS por rodada</span>
+                    <span>Média de mercado {META_SUS}</span>
+                  </div>
+                  <div className="h-3 w-full rounded-full bg-muted relative overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-primary"
+                      style={{ width: `${scoreSus.score}%` }}
+                    />
+                    <div
+                      className="absolute top-0 h-full w-px bg-foreground/60"
+                      style={{ left: `${META_SUS}%` }}
+                      aria-hidden="true"
+                    />
+                  </div>
+                </div>
+              )}
 
               {analytics.total_responses === 0 ? (
                 <p className="text-sm text-muted-foreground text-center py-4">

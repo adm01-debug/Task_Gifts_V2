@@ -64,18 +64,30 @@ export function PulseSurveyWidget() {
 
         {question.type === 'rating' && (
           <div className="space-y-4">
-            <Slider
-              value={[Number(currentAnswer) || 5]}
-              onValueChange={([value]) => handleAnswer(question.id, value)}
-              min={1}
-              max={10}
-              step={1}
-            />
-            <div className="flex justify-between text-xs text-muted-foreground">
-              <span>Muito insatisfeito</span>
-              <span className="font-bold text-lg text-primary">{currentAnswer || 5}</span>
-              <span>Muito satisfeito</span>
-            </div>
+            {/* Escala 1-10 para satisfacao; 1-5 quando o texto declara (SUS, etapa 187). */}
+            {(() => {
+              const escalaCurta = /\(1\s*a\s*5\)/.test(question.question);
+              const minimo = 1;
+              const maximo = escalaCurta ? 5 : 10;
+              const meio = escalaCurta ? 3 : 5;
+              return (
+                <>
+                  <Slider
+                    value={[Number(currentAnswer) || meio]}
+                    onValueChange={([value]) => handleAnswer(question.id, value)}
+                    min={minimo}
+                    max={maximo}
+                    step={1}
+                    aria-label={`Nota de ${minimo} a ${maximo} para: ${question.question}`}
+                  />
+                  <div className="flex justify-between text-xs text-muted-foreground">
+                    <span>Muito insatisfeito</span>
+                    <span className="font-bold text-lg text-primary">{currentAnswer || meio}</span>
+                    <span>Muito satisfeito</span>
+                  </div>
+                </>
+              );
+            })()}
           </div>
         )}
 
