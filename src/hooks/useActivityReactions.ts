@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { activityReactionsService, ReactionCount } from "@/services/activityReactionsService";
 import { useAuth } from "@/hooks/useAuth";
+import { showErrorToast } from "@/lib/errorMessages";
 
 export const activityReactionsKeys = {
   all: ["activity-reactions"] as const,
@@ -58,7 +59,41 @@ export function useToggleReaction() {
   return useMutation({
     mutationFn: ({ activityId, userId, emoji }: { activityId: string; userId: string; emoji: string }) =>
       activityReactionsService.toggleReaction(activityId, userId, emoji),
-    onSuccess: () => {
+    onMutate: async ({ activityId, emoji }) => {
+      // Atualizacao otimista: o coracao responde ao toque e volta sozinho se o
+      // servidor recusar. Sem isso a reacao so aparecia depois do round-trip.
+      await queryClient.cancelQueries({ queryKey: activityReactionsKeys.all });
+      const anterior = queryClient.getQueriesData<Record<string, ReactionCount[]>>({
+        queryKey: activityReactionsKeys.all,
+      });
+
+      queryClient.setQueriesData<Record<string, ReactionCount[]>>(
+        { queryKey: activityReactionsKeys.all },
+        (atual) => {
+          const lista = atual?.[activityId];
+          if (!lista) return atual;
+          return {
+            ...atual,
+            [activityId]: lista.map((r) =>
+              r.emoji === emoji
+                ? {
+                    ...r,
+                    userReacted: !r.userReacted,
+                    count: Math.max(0, r.count + (r.userReacted ? -1 : 1)),
+                  }
+                : r
+            ),
+          };
+        }
+      );
+
+      return { anterior };
+    },
+    onError: (erro, _vars, contexto) => {
+      contexto?.anterior?.forEach(([chave, dados]) => queryClient.setQueryData(chave, dados));
+      showErrorToast(erro, "processar reação");
+    },
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: activityReactionsKeys.all });
     },
   });
