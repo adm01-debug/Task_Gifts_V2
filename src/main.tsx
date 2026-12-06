@@ -15,13 +15,21 @@ import "./index.css";
 //  - Session Replay com mascaramento total de texto e mídia para proteger PII.
 //  - Filtro beforeSend descarta erros de ruído conhecidos (extensões, network aborts).
 const SENTRY_DSN = import.meta.env.VITE_SENTRY_DSN as string | undefined;
+// Etapa 191: MODE e "production" em QUALQUER `vite build`, inclusive no build
+// de preview do Vercel — preview caia no mesmo environment da producao e
+// herdava a amostragem baixa. VERCEL_ENV separa os dois ("production",
+// "preview", "development"); fora do Vercel ele nao existe e cai em MODE.
 const MODE = import.meta.env.MODE;
-const IS_PROD = MODE === "production";
+const AMBIENTE_VERCEL = (import.meta.env.VITE_VERCEL_ENV as string | undefined) || "";
+const AMBIENTE = AMBIENTE_VERCEL || MODE;
+const IS_PROD = AMBIENTE === "production";
 
 if (SENTRY_DSN) {
   Sentry.init({
     dsn: SENTRY_DSN,
-    environment: MODE,
+    environment: AMBIENTE,
+    // Sem release o Sentry nao consegue agrupar "erro por versao" nem casar
+    // o stack com o source map do deploy.
     release: import.meta.env.VITE_APP_VERSION || undefined,
     integrations: [
       Sentry.browserTracingIntegration(),
