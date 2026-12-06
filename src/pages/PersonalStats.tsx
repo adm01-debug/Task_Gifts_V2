@@ -21,12 +21,14 @@ import { AreaChart, Area, XAxis, YAxis, ResponsiveContainer } from "recharts";
  import { TrendingUp, Trophy, Zap, Target, Flame, Star } from "lucide-react";
 import { format, subDays, eachDayOfInterval } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { supabase } from "@/integrations/supabase/client";
 import { useQuery } from "@tanstack/react-query";
 import { PersonalStatsCharts } from "@/components/stats/PersonalStatsCharts";
 import { SinalDeEngajamento } from "@/components/stats/SinalDeEngajamento";
 import { useUserStreak, useRecentAttendance } from "@/hooks/useAttendance";
 import { predictEngagement } from "@/services/predictiveFeedbackService";
+import { auditService } from "@/services/auditService";
+import { achievementsService } from "@/services/achievementsService";
+import { questsService } from "@/services/questsService";
 
 function useXpHistory(userId: string | undefined, days: number = 30) {
   return useQuery({
@@ -34,8 +36,7 @@ function useXpHistory(userId: string | undefined, days: number = 30) {
     queryFn: async () => {
       if (!userId) return [];
       const startDate = subDays(new Date(), days);
-      const { data, error } = await supabase.from("audit_logs").select("created_at, new_data, metadata").eq("user_id", userId).eq("action", "xp_gained").gte("created_at", startDate.toISOString()).order("created_at", { ascending: true });
-      if (error) throw error;
+      const data = await auditService.listXpGained(userId, startDate.toISOString());
       const dailyXp: Record<string, number> = {};
       data?.forEach((log) => { const day = format(new Date(log.created_at), "yyyy-MM-dd"); const xpGained = (log.metadata as { xp_gained?: number } | null)?.xp_gained || 0; dailyXp[day] = (dailyXp[day] || 0) + xpGained; });
       const allDays = eachDayOfInterval({ start: startDate, end: new Date() });
@@ -50,8 +51,7 @@ function useAchievementHistory(userId: string | undefined) {
     queryKey: ["achievement-history", userId],
     queryFn: async () => {
       if (!userId) return [];
-      const { data, error } = await supabase.from("user_achievements").select(`unlocked_at, achievements (name, icon, rarity, xp_reward)`).eq("user_id", userId).order("unlocked_at", { ascending: true });
-      if (error) throw error;
+      const data = await achievementsService.listUnlockHistory(userId);
       const monthly: Record<string, { count: number; achievements: AchievementRecord[] }> = {};
       data?.forEach((ua) => { const month = format(new Date(ua.unlocked_at), "yyyy-MM"); if (!monthly[month]) monthly[month] = { count: 0, achievements: [] }; monthly[month].count++; monthly[month].achievements.push(ua.achievements); });
       return Object.entries(monthly).map(([month, d]) => ({ month, displayMonth: format(new Date(month + "-01"), "MMM/yy", { locale: ptBR }), count: d.count, achievements: d.achievements }));
@@ -65,8 +65,7 @@ function useQuestStats(userId: string | undefined) {
     queryKey: ["quest-stats", userId],
     queryFn: async () => {
       if (!userId) return null;
-      const { data: assignments, error } = await supabase.from("quest_assignments").select(`completed_at, started_at, custom_quests (difficulty, xp_reward)`).eq("user_id", userId);
-      if (error) throw error;
+      const assignments = await questsService.getAssignmentsByUser(userId);
       const completed = assignments?.filter((a) => a.completed_at) || [];
       const inProgress = assignments?.filter((a) => !a.completed_at) || [];
       const byDifficulty = { easy: completed.filter((a) => a.custom_quests?.difficulty === "easy").length, medium: completed.filter((a) => a.custom_quests?.difficulty === "medium").length, hard: completed.filter((a) => a.custom_quests?.difficulty === "hard").length, expert: completed.filter((a) => a.custom_quests?.difficulty === "expert").length };

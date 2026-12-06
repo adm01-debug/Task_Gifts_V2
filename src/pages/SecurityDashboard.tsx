@@ -30,6 +30,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useSecurityPushNotifications } from "@/hooks/useSecurityPushNotifications";
 import { SecurityOverviewTab } from "@/components/security/SecurityOverviewTab";
 import { SecurityAdminTab } from "@/components/security/SecurityAdminTab";
+import { userDevicesService } from "@/services/userDevicesService";
 
 interface SecurityStats {
   rate_limit_violations: number;
@@ -62,21 +63,13 @@ export default function SecurityDashboard() {
 
   const { data: devices, isLoading: devicesLoading } = useQuery({
     queryKey: ["user-devices", user?.id],
-    queryFn: async () => {
-      const { data, error } = await supabase.from("user_devices").select("*").eq("user_id", user?.id as string).order("last_seen_at", { ascending: false });
-      if (error) throw error;
-      return data;
-    },
+    queryFn: () => userDevicesService.listByUser(user!.id),
     enabled: !!user?.id,
   });
 
   const { data: deviceAlerts } = useQuery({
     queryKey: ["device-alerts", user?.id],
-    queryFn: async () => {
-      const { data, error } = await supabase.from("new_device_alerts").select("*").eq("user_id", user?.id as string).order("created_at", { ascending: false }).limit(5);
-      if (error) throw error;
-      return data;
-    },
+    queryFn: () => userDevicesService.recentAlerts(user!.id),
     enabled: !!user?.id,
   });
 

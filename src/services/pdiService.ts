@@ -91,6 +91,50 @@ export const pdiService = {
     return data as unknown as PDICheckin;
   },
 
+  // --- Alertas de PDI (dados minimos) ---
+  async getActivePlansForAlerts(): Promise<Array<{
+    id: string;
+    title: string;
+    target_date: string | null;
+    status: string;
+    user_id: string;
+  }>> {
+    const { data, error } = await supabase
+      .from("development_plans")
+      .select("id, title, target_date, status, user_id")
+      .in("status", ["active", "in_progress"])
+      .order("target_date", { ascending: true });
+    if (error) throw error;
+    return data ?? [];
+  },
+
+  async getOverdueActions(nowIso: string): Promise<Array<{
+    id: string;
+    title: string;
+    due_date: string | null;
+    status: string;
+    plan_id: string;
+  }>> {
+    const { data, error } = await supabase
+      .from("development_plan_actions")
+      .select("id, title, due_date, status, plan_id")
+      .in("status", ["pending", "in_progress"])
+      .lt("due_date", nowIso)
+      .limit(20);
+    if (error) throw error;
+    return data ?? [];
+  },
+
+  async getPlanOwners(planIds: string[]): Promise<Array<{ id: string; user_id: string }>> {
+    if (planIds.length === 0) return [];
+    const { data, error } = await supabase
+      .from("development_plans")
+      .select("id, user_id")
+      .in("id", planIds);
+    if (error) throw error;
+    return data ?? [];
+  },
+
   async applyTemplate(planId: string, templateId: string): Promise<void> {
     const template = await this.getTemplateById(templateId);
     if (!template) throw new Error('Template not found');

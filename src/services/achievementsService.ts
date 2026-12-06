@@ -263,6 +263,23 @@ export const achievementsService = {
     return null;
   },
 
+  /** Conquistas desbloqueadas do usuario, com os dados da conquista. */
+  async listUnlockHistory(userId: string): Promise<Array<{
+    unlocked_at: string;
+    achievements: { name: string; icon: string; rarity: string; xp_reward: number };
+  }>> {
+    const { data, error } = await supabase
+      .from("user_achievements")
+      .select("unlocked_at, achievements (name, icon, rarity, xp_reward)")
+      .eq("user_id", userId)
+      .order("unlocked_at", { ascending: true });
+    if (error) throw error;
+    return (data ?? []).filter((row) => row.achievements !== null) as Array<{
+      unlocked_at: string;
+      achievements: { name: string; icon: string; rarity: string; xp_reward: number };
+    }>;
+  },
+
   async checkQuestAchievements(userId: string): Promise<Achievement | null> {
     const { data: profile } = await supabase
       .from("profiles")

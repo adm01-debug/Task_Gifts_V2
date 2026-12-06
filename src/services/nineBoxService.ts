@@ -115,6 +115,18 @@ export const nineBoxService = {
     return data as unknown as NineBoxDistribution;
   },
 
+  /** Avaliacoes mais recentes em posicoes de baixo desempenho (boxes 1 e 4). */
+  async getLowPerformanceEvaluations() {
+    const { data, error } = await supabase
+      .from("nine_box_evaluations")
+      .select("id, user_id, box_position, performance_score, potential_score, created_at")
+      .in("box_position", [1, 4])
+      .order("created_at", { ascending: false })
+      .limit(10);
+    if (error) throw error;
+    return data ?? [];
+  },
+
   async getAvailablePeriods() {
     const { data, error } = await supabase
       .from("nine_box_evaluations")

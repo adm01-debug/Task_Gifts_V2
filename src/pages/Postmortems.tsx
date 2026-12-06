@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import { BackLink } from "@/components/navigation/BackLink";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { SkeletonList } from "@/components/ui/skeleton";
+import { postmortemActionsService } from "@/services/postmortemActionsService";
 
 type Postmortem = {
   id: string;
@@ -751,13 +752,7 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
 
   const create = useMutation({
     mutationFn: async () => {
-      const { error } = await supabase.from("postmortem_actions").insert({
-        postmortem_id: postmortemId,
-        title: "Nova ação",
-        priority: "medium",
-        status: "open",
-      });
-      if (error) throw error;
+      await postmortemActionsService.create(postmortemId, { status: "open" });
     },
     onSuccess: () => { toast.success("Ação criada"); invalidate(); },
     onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao criar"),
@@ -766,8 +761,7 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
   const update = useMutation({
     mutationFn: async (patch: Partial<ActionItem> & { id: string }) => {
       const { id, ...rest } = patch;
-      const { error } = await supabase.from("postmortem_actions").update(rest).eq("id", id);
-      if (error) throw error;
+      await postmortemActionsService.update(id, rest);
     },
     onSuccess: () => invalidate(),
     onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao atualizar"),
@@ -778,8 +772,7 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
 
   const remove = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from("postmortem_actions").delete().eq("id", id);
-      if (error) throw error;
+      await postmortemActionsService.remove(id);
     },
     onSuccess: () => { toast.success("Ação removida"); invalidate(); },
   });
