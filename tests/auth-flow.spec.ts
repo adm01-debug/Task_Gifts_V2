@@ -18,7 +18,7 @@ test.describe('Autenticação e Proteção de Rotas 10/10', () => {
     const loginTitle = page.locator('h1, h2').filter({ hasText: 'Task Gifts' });
     await expect(loginTitle).toBeVisible();
     
-    const emailInput = page.locator('input[type="email"]:visible');
+    const emailInput = page.locator('input[type="email"]:visible').first();
     await expect(emailInput).toBeVisible();
     
     const passwordInput = page.locator('input[type="password"]');
