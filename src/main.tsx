@@ -23,7 +23,9 @@ if (SENTRY_DSN) {
   Sentry.init({
     dsn: SENTRY_DSN,
     environment: MODE,
-    release: import.meta.env.VITE_APP_VERSION || undefined,
+    // Anexo A18: sem release o Sentry agrupa todo erro num bucket "undefined".
+    // O vite define VITE_APP_VERSION no build (ver vite.config.ts).
+    release: import.meta.env.VITE_APP_VERSION,
     integrations: [
       // Etapa 186: integracao com o react-router nomeia a transacao pelo
       // padrao da rota (/trails/:id em vez de /trails/<uuid>).
