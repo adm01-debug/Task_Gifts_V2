@@ -30,7 +30,10 @@ describe("piso de fonte de 12px (etapa 109)", () => {
 
   it("escala tipográfica é em rem e cresce com a fonte maior", () => {
     expect(tailwind).toMatch(/caption:\s*\["0\.75rem"/);
-    expect(tailwind).toMatch(/"caption-xs":\s*\["0\.6875rem"/);
+    // O alias existe, mas segue o piso: 0,75rem. A etapa 145 ja havia subido
+    // o menor token para 12px e regredir para 0,6875rem contrariaria a regra
+    // que este proprio teste protege.
+    expect(tailwind).toMatch(/"caption-xs":\s*\["0\.75rem"/);
     expect(css).toMatch(/\.font-larger\s*\{[^}]*font-size:\s*125%/);
   });
 });
