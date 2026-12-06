@@ -1,6 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import { diaLocal } from "@/lib/diaLocal";
 import { usuarioDaSessao } from "@/lib/authSessao";
+import { logger } from "@/services/loggingService";
 
 export interface League {
   id: string;
@@ -107,7 +108,7 @@ export const leaguesService = {
     if (error) {
       // Don't block initialization on a profiles issue — the FK below
       // will surface the real error if the profile really is missing.
-      console.warn("[leaguesService] ensureProfile soft-fail:", error.message);
+      logger.warn(`ensureProfile soft-fail: ${error.message}`, "leaguesService");
     }
   },
 

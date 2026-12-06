@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
 
 import { useSmartBack } from "./useNavigationHelpers";
 import { useHapticFeedback } from "./useHaptics";
@@ -76,10 +75,9 @@ const VELOCIDADE_MINIMA = 0.08;
  * Pode ser desligado em Acessibilidade > "Deslizar para voltar" (gesto de
  * ponteiro nao e a unica via: o botao Voltar segue em todas as telas).
  */
-export function useSwipeNavigation(threshold = 80, edgeSize = 30) {
+export function useSwipeNavigation(threshold = 80, edgeSize = 15) {
   const { voltarPorGesto, canGoBack } = useSmartBack();
   const haptic = useHapticFeedback();
-  const navigate = useNavigate();
   const [ligado, setLigado] = useState(() => lerPreferenciaDeApoio("gestosDeVoltar"));
   const touchStart = useRef<{ x: number; y: number; t: number; alvo: EventTarget | null } | null>(
     null,
@@ -157,5 +155,10 @@ export function useSwipeNavigation(threshold = 80, edgeSize = 30) {
       window.removeEventListener("touchend", handleTouchEnd);
       window.removeEventListener("touchcancel", cancelar);
     };
-  }, [navigate, threshold, edgeSize, haptic, voltarPorGesto, canGoBack, ligado]);
+  // 1) Swipe pela borda esquerda duplica o gesto nativo do iOS/Android 13+, que
+  // ja volta uma tela. Com a metade da janela fora da borda, o gesto do app
+  // continua funcionando (e o botao Voltar segue em todas as telas) sem
+  // competir com o do sistema na mesma faixa.
+  // 2) `navigate` saiu da dependencia: a navegacao acontece em voltarPorGesto.
+  }, [threshold, edgeSize, haptic, voltarPorGesto, canGoBack, ligado]);
 }

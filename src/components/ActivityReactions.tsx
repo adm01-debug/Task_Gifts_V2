@@ -31,10 +31,20 @@ export const ActivityReactions = memo(function ActivityReactions({
   const handleReaction = useCallback(
     (emoji: string) => {
       if (!user) return;
-      toggleReaction.mutate({ activityId, userId: user.id, emoji });
+      // A reacao otimista so aparece se o servidor souber em qual lista da
+      // cache mexer: a lista vem de useActivityReactions(activityIds) por
+      // atividade, entao cada emoji entra na lista existente e, se ainda nao
+      // houver nenhuma, nasce com contagem 0 (o invalidate do onSettled
+      // confirma o numero real).
+      toggleReaction.mutate({
+        activityId,
+        userId: user.id,
+        emoji,
+        reactions,
+      });
       setIsOpen(false);
     },
-    [user, toggleReaction, activityId],
+    [user, toggleReaction, activityId, reactions],
   );
 
   return (
@@ -77,7 +87,7 @@ export const ActivityReactions = memo(function ActivityReactions({
             <Button
               variant="ghost"
               size="icon"
-              className="h-6 w-6 rounded-full opacity-50 hover:opacity-100 transition-opacity"
+              className="h-8 w-8 rounded-full transition-opacity"
               aria-label="Reagir"
             >
               <Smile className="h-3.5 w-3.5" />
@@ -91,7 +101,9 @@ export const ActivityReactions = memo(function ActivityReactions({
                   whileHover={{ scale: 1.2 }}
                   whileTap={{ scale: 0.9 }}
                   onClick={() => handleReaction(emoji)}
-                  className="text-xl p-1 hover:bg-muted rounded transition-colors"
+                  aria-label={`Reagir com ${emoji}`}
+                  aria-pressed={reactions.some((r) => r.emoji === emoji && r.userReacted)}
+                  className="text-xl min-h-9 min-w-9 hover:bg-muted rounded transition-colors"
                 >
                   {emoji}
                 </motion.button>
