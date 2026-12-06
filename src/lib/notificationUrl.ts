@@ -46,7 +46,7 @@ export const ROTA_POR_TIPO: Record<string, string> = {
   engagement_survey_reminder: "/engajamento",
   push_optin_aviso: "/profile",
   executive_report: "/admin/executive-report",
-  security: "/security-dashboard",
+  security: "/security",
   security_weekly_digest: "/admin/security-digests",
   security_digest: "/admin/security-digests",
 };

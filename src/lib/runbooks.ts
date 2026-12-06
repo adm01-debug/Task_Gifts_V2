@@ -28,7 +28,7 @@ const commonWebhookLinks = [
 
 const predictionLinks = [
   { label: "Admin de previsões", href: "/previsoes/admin" },
-  { label: "Central de segurança", href: "/security-dashboard" },
+  { label: "Central de segurança", href: "/security" },
 ];
 
 /**

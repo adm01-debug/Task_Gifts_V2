@@ -165,7 +165,7 @@ export const routeManifest: Record<string, RotaManifesto> = {
   "/quest-builder": { label: "Criar missão", parent: "/manager", nivel: "section", icon: Zap, group: "admin", minRole: "manager" },
   "/audit": { label: "Logs de auditoria", parent: "/admin", nivel: "section", icon: FileText, group: "admin", minRole: "admin" },
   "/security": { label: "Seguranca", parent: "/", nivel: "tab", icon: Shield, group: "admin", minRole: "admin" },
-  "/security-dashboard": { label: "Dashboard de seguranca", parent: "/security", nivel: "section", icon: Shield, group: "admin", minRole: "admin" },
+  "/security-dashboard": { label: "Central de seguranca", parent: "/security", nivel: "section", icon: Shield, group: "admin", minRole: "admin", placeholder: "Central de seguranca" },
   "/admin/security-runbook": { label: "Runbook de seguranca", parent: "/admin", nivel: "section", icon: BookOpen, group: "admin", minRole: "admin" },
   "/admin/runbook/:type": { label: "Runbook", parent: "/admin/security-runbook", nivel: "detail", icon: BookOpen, group: "admin", placeholder: "Runbook", minRole: "admin" },
   "/admin/burn-rate": { label: "Burn Rate", parent: "/admin", nivel: "section", icon: TrendingUp, group: "admin", minRole: "admin" },
