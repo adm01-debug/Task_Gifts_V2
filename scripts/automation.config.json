@@ -133,6 +133,14 @@
       "reason": "Guarda contra .mcp.json versionado (token de admin do banco). Roda no CI (.github/workflows/ci.yml, job quality) e tem suite em check-mcp-secret.unit.mjs."
     },
     {
+      "id": "legacy-font-scale-guard",
+      "kind": "legacy",
+      "files": ["scripts/ci/check-font-scale.mjs"],
+      "manual": ["node", "scripts/ci/check-font-scale.mjs"],
+      "triggers": ["manual"],
+      "reason": "Piso de fonte de 12px (etapa 109). Roda no CI (.github/workflows/ci.yml, job quality) e protege o .font-large/.font-larger de accessibility.css. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-cfb6af160a6179d3",
       "kind": "legacy",
       "files": ["scripts/ci/check-claude-md-integrity.mjs"],

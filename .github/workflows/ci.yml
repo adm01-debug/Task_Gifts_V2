@@ -98,6 +98,11 @@ jobs:
         # Detalhe em docs/pendencias/01-mcp-json-com-segredo.md.
         run: node scripts/ci/check-mcp-secret.mjs
 
+      - name: Piso de fonte legivel (minimo 12px em src/)
+        # Fonte em px fixo ignora o zoom do navegador e o .font-large/
+        # .font-larger de accessibility.css.
+        run: node scripts/ci/check-font-scale.mjs
+
       - name: Guarda das migrations (idempotencia + drift contra o banco)
         # Fase 1 sempre roda. Fase 2 compara com o snapshot do banco publicado na
         # branch `contexto`; sem a branch ou sem o snapshot, a fase 2 e PULADA com aviso.
