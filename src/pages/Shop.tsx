@@ -13,6 +13,7 @@ import { FlashSalesBanner } from "@/components/FlashSalesBanner";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useHistoryModal } from "@/hooks/useHistoryModal";
+import { useFlow } from "@/hooks/useFlow";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 import { useShopRewards, usePurchaseReward, useActivePromotions } from "@/hooks/useShop";
@@ -67,6 +68,8 @@ const TEMPO_MAXIMO_DE_ESPERA_MS = 15_000;
 
 export default function Shop() {
   const seoConfig = useSEO();
+  // Etapa 199: funil do resgate — quanto tempo do card ao comprovante.
+  const funilDoResgate = useFlow("resgate");
   const navigate = useNavigate();
   const { user } = useAuth();
   const { data: profile, isLoading: profileLoading } = useProfile(user?.id ?? "");
@@ -237,6 +240,7 @@ export default function Shop() {
     );
     chaveDaCompraRef.current = chaveDoResgate(reward.id, userCoins);
     saldoDaCompraRef.current = userCoins;
+    funilDoResgate.start();
     setSelectedReward(reward, "push");
   };
 
@@ -261,6 +265,12 @@ export default function Shop() {
         });
         // A celebracao so entra depois que o colaborador fecha o comprovante.
         setCelebracaoPendente(rewardRarity);
+        funilDoResgate.done();
+      },
+      // Etapa 199: sem este onError o funil nao sabia diferenciar "desistiu" de
+      // "o resgate falhou" — os dois viravam abandono.
+      onError: (erro) => {
+        funilDoResgate.fail(erro instanceof Error ? erro.message.slice(0, 80) : "desconhecido");
       },
       onSettled: () => setPurchasingRewardId(null),
     });

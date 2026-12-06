@@ -5,6 +5,7 @@ import { createRoutesFromChildren, matchRoutes, useLocation, useNavigationType }
 import { PARAMETROS_SECRETOS, urlSemSegredo } from "@/lib/sentryPrivacidade";
 import { ligarDestinoSentry } from "@/lib/destinoSentryDeEventos";
 import { iniciarWebVitals } from "@/lib/webVitals";
+import { iniciarColetaDeEventos } from "@/lib/coletaDeEventos";
 import App from "./App.tsx";
 import "./index.css";
 
@@ -134,6 +135,11 @@ ligarDestinoSentry();
 // Etapa 185: LCP, CLS, INP e TTFB de campo por rota (tambem respeitam o
 // kill-switch e o Do-Not-Track dentro do track()).
 iniciarWebVitals();
+
+// Etapa 193: os page_view da fila viram linha em ux_events (lote de 10 s e
+// envio keepalive na saida da pagina). Sem sessao ou sem a flag ligada, nada
+// e enfileirado.
+iniciarColetaDeEventos();
 
 
 // Depois de um deploy, os chunks antigos somem do CDN e qualquer import()

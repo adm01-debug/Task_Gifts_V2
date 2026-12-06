@@ -51,3 +51,9 @@ class ResizeObserverMock {
   disconnect() {}
 }
 (globalThis as any).ResizeObserver = ResizeObserverMock;
+
+// Etapa 193: a coleta de eventos de UX e opt-in (VITE_ENABLE_ANALYTICS ===
+// "true"). Sem .env no ambiente de teste a flag chega undefined e a suite
+// inteira de telemetria (183, 184, 185, 193) pararia de emitir. Os casos que
+// testam o kill-switch fazem vi.stubEnv por cima deste valor.
+(import.meta.env as Record<string, unknown>).VITE_ENABLE_ANALYTICS ??= "true";

@@ -12,6 +12,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { TelemetryCharts } from "@/components/admin/telemetry/TelemetryCharts";
 import { TelemetryStatsCards } from "@/components/admin/telemetry/TelemetryStatsCards";
 import { TopOffendersCard } from "@/components/admin/telemetry/TopOffendersCard";
+import { TelemetriaDeNavegacao } from "@/components/admin/telemetry/TelemetriaDeNavegacao";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { SatisfacaoPorRotaCard } from "@/components/admin/telemetry/SatisfacaoPorRotaCard";
 import { toast } from "sonner";
 import { PageShell } from "@/components/navigation";
  import { ProtectedRoute } from "@/components/rbac/ProtectedRoute";
@@ -219,6 +222,15 @@ function AdminTelemetriaContent() {
      >
        <PageWrapper pageName="Telemetria de queries">
          <div className="max-w-7xl mx-auto space-y-6 p-4 md:p-6 lg:p-8 pb-24">
+           <Tabs defaultValue="queries">
+           <TabsList>
+             <TabsTrigger value="queries">Queries</TabsTrigger>
+             <TabsTrigger value="navegacao">Navegação</TabsTrigger>
+           </TabsList>
+           <TabsContent value="navegacao" className="mt-6">
+             <TelemetriaDeNavegacao />
+           </TabsContent>
+           <TabsContent value="queries" className="mt-6 space-y-6">
            <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
              <div className="flex items-center gap-2">
                <Button variant="outline" size="sm" onClick={() => exportTelemetryCSV(rows)} disabled={rows.length === 0}>
@@ -243,6 +255,9 @@ function AdminTelemetriaContent() {
            <TelemetryStatsCards verySlow={verySlow} slow={slow} errors={errors} avgDuration={avgDuration} />
 
           <TopOffendersCard topOffenders={topOffenders} />
+
+          {/* Etapa 196: CES por tela ("Esta tela ajudou?"). */}
+          <SatisfacaoPorRotaCard />
 
           {/* Charts */}
           <TelemetryCharts rows={rows} timeFilter={timeFilter} />
@@ -379,6 +394,8 @@ function AdminTelemetriaContent() {
               )}
             </CardContent>
           </Card>
+           </TabsContent>
+           </Tabs>
            </div>
          </PageWrapper>
        </PageShell>

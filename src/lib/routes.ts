@@ -157,6 +157,7 @@ export const routeManifest: Record<string, RotaManifesto> = {
   "/admin/api-keys": { label: "Chaves de API", parent: "/admin", nivel: "section", icon: Shield, group: "admin", minRole: "admin" },
   "/admin/atributos-demograficos": { label: "Atributos demograficos", parent: "/admin", nivel: "section", icon: Users, group: "admin", minRole: "manager" },
   "/admin/telemetria": { label: "Telemetria", parent: "/admin", nivel: "section", icon: BarChart3, group: "admin", minRole: "admin" },
+  "/admin/saude-navegacao": { label: "Saúde da navegação", parent: "/admin", nivel: "section", icon: BarChart3, group: "admin", minRole: "admin" },
   "/admin/webhooks": { label: "Integrações", parent: "/admin", nivel: "section", icon: Zap, group: "admin", minRole: "admin" },
   "/admin/webhooks/new": { label: "Nova assinatura", parent: "/admin/webhooks", nivel: "detail", icon: Zap, group: "admin", minRole: "admin" },
   "/admin/webhooks/executive": { label: "Painel executivo", parent: "/admin/webhooks", nivel: "detail", icon: BarChart3, group: "admin", minRole: "admin" },
