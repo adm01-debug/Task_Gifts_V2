@@ -13,6 +13,7 @@ import { getRunbook, type RunbookStep } from "@/lib/runbooks";
 import { BackLink } from "@/components/navigation/BackLink";
 import { formatDate } from "@/lib/format";
 import { Spinner } from "@/components/ui/spinner";
+import { SkeletonList } from "@/components/ui/skeleton";
 
 const SEV_STYLE: Record<string, string> = {
   critical: "bg-destructive/15 text-destructive border-destructive/30",
@@ -283,7 +284,9 @@ export default function Runbook() {
           </div>
 
           {isLoading ? (
-            <div className="text-sm text-muted-foreground text-center py-6">Carregando timeline…</div>
+            <div aria-busy="true" aria-label="Carregando linha do tempo">
+              <SkeletonList items={4} />
+            </div>
           ) : filtered.length === 0 ? (
             <div className="text-sm text-muted-foreground text-center py-6">
               Nenhuma etapa registrada ainda. Clique em <strong>Registrar</strong> nas etapas acima para começar a trilha auditável.

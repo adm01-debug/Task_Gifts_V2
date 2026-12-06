@@ -18,6 +18,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 
 import { CHART_COLORS } from "@/hooks/useChartColors";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { SkeletonList } from "@/components/ui/skeleton";
 type SlaTarget = {
   id: string;
   alert_type: string;
@@ -231,7 +232,9 @@ export default function IncidentMetrics() {
         <CardHeader className="pb-2"><CardTitle className="text-base">Detalhamento por semana × tipo</CardTitle></CardHeader>
         <CardContent className="overflow-x-auto">
           {isLoading ? (
-            <div className="text-sm text-muted-foreground py-6 text-center">Carregando…</div>
+            <div aria-busy="true" aria-label="Carregando incidentes">
+              <SkeletonList items={4} />
+            </div>
           ) : filtered.length === 0 ? (
             <div className="text-sm text-muted-foreground py-6 text-center">Sem incidentes no período.</div>
           ) : (
@@ -440,7 +443,9 @@ function SlaTargetsDrawer({
 
             <div className="space-y-3">
               {isLoading ? (
-                <div className="text-sm text-muted-foreground text-center py-6">Carregando…</div>
+                <div aria-busy="true" aria-label="Carregando metas">
+                  <SkeletonList items={3} />
+                </div>
               ) : targets.length === 0 ? (
                 <EmptyState
                   compact

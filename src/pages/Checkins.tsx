@@ -25,6 +25,7 @@ import { MobilePageLayout } from "@/components/mobile";
  import { PageShell } from "@/components/navigation";
 import { CheckinCard, getStatusBadge, moodEmojis } from "@/components/checkins/CheckinCard";
 import type { Checkin, ActionItem, CheckinTemplate } from "@/services/checkinsService";
+import { SkeletonList } from "@/components/ui/skeleton";
 
 interface Profile {
   id: string;
@@ -133,7 +134,11 @@ export default function Checkins() {
                 <Button onClick={refetch} variant="outline"><RefreshCw className="h-4 w-4 mr-2" />Tentar novamente</Button>
               </CardContent>
             </Card>
-          ) : isLoading ? <div className="text-center py-12 text-muted-foreground">Carregando…</div> : upcomingCheckins.length === 0 ? (
+          ) : isLoading ? (
+            <div aria-busy="true" aria-label="Carregando check-ins">
+              <SkeletonList items={3} />
+            </div>
+          ) : upcomingCheckins.length === 0 ? (
             <Card><CardContent className="py-12 text-center"><Calendar className="h-12 w-12 mx-auto mb-4 text-muted-foreground" /><h3 className="text-lg font-medium mb-2">Nenhum check-in agendado</h3><Button onClick={() => setIsDialogOpen(true)}><Plus className="h-4 w-4 mr-2" />Agendar</Button></CardContent></Card>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">{upcomingCheckins.map((c) => <CheckinCard key={c.id} checkin={c} onSelect={setSelectedCheckin} onPrepare={handlePrepareOneOnOne} isPreparationLoading={isPreparationLoading} />)}</div>

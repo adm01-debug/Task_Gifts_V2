@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { toCSV, downloadCSV } from "@/lib/csvExport";
 import { BackLink } from "@/components/navigation/BackLink";
+import { SkeletonList } from "@/components/ui/skeleton";
 
 interface BurnResp {
   window_minutes: number;
@@ -199,7 +200,11 @@ export default function BurnRate() {
           <CardTitle>Últimos disparos (multi-window)</CardTitle>
         </CardHeader>
         <CardContent>
-          {alerts.isLoading && <div className="text-sm text-muted-foreground">Carregando…</div>}
+          {alerts.isLoading && (
+            <div aria-busy="true" aria-label="Carregando alertas de burn-rate">
+              <SkeletonList items={3} />
+            </div>
+          )}
           {alerts.data && alerts.data.length === 0 && (
             <div className="text-sm text-muted-foreground">Nenhum alerta de burn-rate registrado.</div>
           )}

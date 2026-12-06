@@ -13,6 +13,7 @@ import { FileText, Save, ExternalLink, Search, Plus, Trash2, AlertTriangle, Spar
 import { toast } from "sonner";
 import { BackLink } from "@/components/navigation/BackLink";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { SkeletonList } from "@/components/ui/skeleton";
 
 type Postmortem = {
   id: string;
@@ -622,7 +623,9 @@ export default function Postmortems() {
             </button>
             <div className="space-y-1 max-h-[70vh] overflow-y-auto">
               {isLoading ? (
-                <div className="text-xs text-muted-foreground text-center py-6">Carregando…</div>
+                <div aria-busy="true" aria-label="Carregando postmortems">
+                  <SkeletonList items={3} />
+                </div>
               ) : filtered.length === 0 ? (
                 <div className="text-xs text-muted-foreground text-center py-6">Nenhum postmortem.</div>
               ) : filtered.map((p) => {
@@ -803,7 +806,9 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
       </CardHeader>
       <CardContent className="space-y-2">
         {isLoading ? (
-          <div className="text-xs text-muted-foreground text-center py-4">Carregando…</div>
+          <div aria-busy="true" aria-label="Carregando itens">
+            <SkeletonList items={3} />
+          </div>
         ) : items.length === 0 ? (
           <div className="text-xs text-muted-foreground text-center py-6">
             Nenhuma ação registrada. Clique em "Nova ação" para começar.

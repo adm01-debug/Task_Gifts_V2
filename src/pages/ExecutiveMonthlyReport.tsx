@@ -16,6 +16,7 @@ import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { toast } from "sonner";
 import { BackLink } from "@/components/navigation/BackLink";
+import { SkeletonList } from "@/components/ui/skeleton";
 
 type Report = {
   id: string;
@@ -367,7 +368,9 @@ export default function ExecutiveMonthlyReport() {
       </Card>
 
       {isLoading ? (
-        <div className="text-sm text-muted-foreground text-center py-12">Carregando…</div>
+        <div aria-busy="true" aria-label="Carregando relatório">
+          <SkeletonList items={5} />
+        </div>
       ) : !selected ? (
         <Card><CardContent className="p-12 text-center space-y-3">
           <p className="text-sm text-muted-foreground">Nenhum relatório gerado ainda.</p>
