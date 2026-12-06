@@ -36,9 +36,10 @@ export function padraoDaRota(caminho: string): string {
     if (segmento.length >= 20) return ":id";
     if (/^\d+$/.test(segmento)) return ":id";
     if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(segmento)) return ":id";
-    // Slug de identificador do app (`abc123`, `usr42x`): tem digito mas nao e palavra.
-    // Palavras de rota (`loja`, `minha-area`, `pos-venda`) continuam literais.
-    if (segmento.length >= 6 && /\d/.test(segmento) && !/[A-Z]/.test(segmento)) return ":id";
+    // Etapa 193: slug de identificador (mistura letra e numero, sem hifen, ex.:
+    // abc123, a1b2c3). Palavra da rota — /loja, /admin, /minha-area — nao tem
+    // digito e continua literal, entao o menu nao vira tudo ":id".
+    if (!/-/.test(segmento) && /\d/.test(segmento) && /[a-z]/i.test(segmento) && segmento.length >= 5) return ":id";
     return segmento;
   });
   return segmentos.length ? "/" + segmentos.join("/") : "/";
