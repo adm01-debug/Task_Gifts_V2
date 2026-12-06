@@ -19,6 +19,7 @@ import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogFoo
 import { Spinner } from "@/components/ui/spinner";
 import { useDraftAutosave } from "@/hooks/useDraftAutosave";
 import { useUnsavedChanges } from "@/hooks/useUnsavedChanges";
+import { questFormSchema } from "@/lib/validations";
 
 interface QuestStep {
   id: string;
@@ -303,8 +304,23 @@ export default function QuestBuilder() {
 
   const handleSave = async (status: "draft" | "active", opcoes?: { manterAberto?: boolean }) => {
     if (!user) { toast({ title: "Erro", description: "Voc\u00ea precisa estar logado.", variant: "destructive" }); return false; }
-    if (!title.trim()) { toast({ title: "Campo obrigat\u00f3rio", description: "Adicione um t\u00edtulo.", variant: "destructive" }); return false; }
-    if (!description.trim()) { toast({ title: "Campo obrigat\u00f3rio", description: "Adicione uma descri\u00e7\u00e3o.", variant: "destructive" }); return false; }
+    // Anexo A21: os limites (t\u00edtulo 3-100, descri\u00e7\u00e3o 10-1000, XP 0-50.000,
+    // moedas, prazo, participantes, tags) v\u00eam do schema central em vez de
+    // checagem s\u00f3 de vazio; a mensagem do primeiro erro vira o toast.
+    const validacao = questFormSchema.safeParse({
+      title, description, icon, difficulty, xpReward, coinReward,
+      deadlineDays: hasDeadline ? deadlineDays : null,
+      maxParticipants: hasMaxParticipants ? maxParticipants : null,
+      tags, steps: [],
+    });
+    if (!validacao.success) {
+      toast({
+        title: "Revise o formul\u00e1rio",
+        description: validacao.error.issues[0]?.message ?? "H\u00e1 campos inv\u00e1lidos.",
+        variant: "destructive",
+      });
+      return false;
+    }
 
     setIsSaving(true);
     // Etapa 164: se a falha vier depois de a quest existir, a pagina passa a
