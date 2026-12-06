@@ -185,7 +185,14 @@ export default defineConfig(() => ({
           if (id.includes("@radix-ui")) return "radix";
           if (id.includes("@sentry")) return "sentry";
           if (id.includes("date-fns")) return "date";
-          return "vendor";
+          // Anexo A19: o "vendor" catch-all juntava toda lib sem regra propria num
+          // chunk so. Trocar uma lib invalidava o chunk inteiro, inclusive
+          // dependencias que nao mudaram. Separando por pacote, o navegador
+          // reaproveita o que ficou igual entre dois deploys.
+          const caminho = id.split("node_modules/").pop() ?? "";
+          const partes = caminho.split("/");
+          const pacote = partes[0].startsWith("@") ? `${partes[0]}/${partes[1] ?? ""}` : partes[0];
+          return `vendor-${pacote.replace(/[^a-zA-Z0-9-]/g, "-")}`;
         },
       },
     },

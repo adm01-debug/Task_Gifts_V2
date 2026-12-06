@@ -210,8 +210,7 @@ export const profilesService = {
     return { profile: { id: row.id, xp: row.xp, level: row.level } as unknown as Profile, leveledUp, newLevel: leveledUp ? newLevel : undefined, earned, already };
   },
   async addCoins(id: string, coinsAmount: number, event?: EconomyEvent): Promise<Profile> {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data, error } = await (supabase as any).rpc("add_coins", {
+    const { data, error } = await supabase.rpc("add_coins", {
       p_user_id: id,
       p_kind: event?.kind ?? "quest",
       p_source_id: event?.sourceId ?? "sem_evento",

@@ -52,11 +52,11 @@ export function GoalsManager() {
     queryKey: CHAVE_TEMPLATES,
     queryFn: async () => {
       const { data, error } = await supabase
-        .from("goal_templates" as never)
+        .from("goal_templates")
         .select("id, title, description, goal_type, priority, xp_reward, coin_reward")
         .order("created_at", { ascending: true });
       if (error) throw error;
-      return (data as GoalTemplate[]) || [];
+      return (data as unknown as GoalTemplate[]) || [];
     },
   });
 
@@ -64,7 +64,7 @@ export function GoalsManager() {
     mutationFn: async (tmpl: Partial<GoalTemplate> & { id?: string }) => {
       if (tmpl.id) {
         const { error } = await supabase
-          .from("goal_templates" as never)
+          .from("goal_templates")
           .update({
             title: tmpl.title,
             description: tmpl.description,
@@ -72,21 +72,21 @@ export function GoalsManager() {
             priority: tmpl.priority,
             xp_reward: tmpl.xp_reward,
             coin_reward: tmpl.coin_reward,
-          } as never)
+          })
           .eq("id", tmpl.id);
         if (error) throw error;
       } else {
         const { error } = await supabase
-          .from("goal_templates" as never)
+          .from("goal_templates")
           .insert({
-            title: tmpl.title,
+            title: tmpl.title ?? "Novo template",
             description: tmpl.description,
             goal_type: tmpl.goal_type || "personal",
             priority: tmpl.priority || "medium",
             xp_reward: tmpl.xp_reward ?? 100,
             coin_reward: tmpl.coin_reward ?? 50,
             created_by: user?.id,
-          } as never);
+          });
         if (error) throw error;
       }
     },
@@ -100,7 +100,7 @@ export function GoalsManager() {
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase
-        .from("goal_templates" as never)
+        .from("goal_templates")
         .delete()
         .eq("id", id);
       if (error) throw error;
@@ -119,7 +119,7 @@ export function GoalsManager() {
   const duplicateMutation = useMutation({
     mutationFn: async (tmpl: GoalTemplate) => {
       const { error } = await supabase
-        .from("goal_templates" as never)
+        .from("goal_templates")
         .insert({
           title: `${tmpl.title} (Cópia)`,
           description: tmpl.description,
@@ -128,7 +128,7 @@ export function GoalsManager() {
           xp_reward: tmpl.xp_reward,
           coin_reward: tmpl.coin_reward,
           created_by: user?.id,
-        } as never);
+        });
       if (error) throw error;
     },
     onSuccess: () => {
@@ -140,7 +140,12 @@ export function GoalsManager() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    upsertMutation.mutate(editingId ? { ...formData, id: editingId } : formData);
+    const titulo = (formData.title ?? "").trim();
+    if (!editingId && !titulo) {
+      toast.error("Informe o título do template.");
+      return;
+    }
+    upsertMutation.mutate({ ...formData, title: titulo || undefined, id: editingId ?? undefined });
     setIsDialogOpen(false);
     setFormData({});
     setEditingId(null);
