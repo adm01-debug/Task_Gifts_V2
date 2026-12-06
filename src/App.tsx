@@ -111,7 +111,6 @@ const Feedback = lazyComCarregador("Feedback");
 const Announcements = lazyComCarregador("Announcements");
 const ForgotPassword = lazyComCarregador("ForgotPassword");
 const ResetPassword = lazyComCarregador("ResetPassword");
-const RateLimitDashboard = lazyComCarregador("RateLimitDashboard");
 const SecurityDashboard = lazyComCarregador("SecurityDashboard");
 const PermissionsAdmin = lazyComCarregador("PermissionsAdmin");
 const ApiKeysAdmin = lazyComCarregador("ApiKeysAdmin");
@@ -253,7 +252,7 @@ const RotasDoApp = () => {
         {/* Verificação pública de certificados — acessível sem autenticação. */}
         <Route path="/verificar" element={<PageTransition><RotaCarregavel><CertificateVerify /></RotaCarregavel></PageTransition>} />
         <Route path="/verificar/:code" element={<PageTransition><RotaCarregavel><CertificateVerify /></RotaCarregavel></PageTransition>} />
-        <Route path="/security" element={<RotaProtegida role="admin"><RateLimitDashboard /></RotaProtegida>} />
+        <Route path="/security" element={<RotaProtegida role="admin"><SecurityDashboard /></RotaProtegida>} />
         <Route path="/profile" element={<RotaProtegida><Profile /></RotaProtegida>} />
         <Route path="/manager" element={<RotaProtegida role="manager"><ManagerDashboard /></RotaProtegida>} />
         <Route path="/quest-builder" element={<RotaProtegida role="manager"><QuestBuilder /></RotaProtegida>} />
