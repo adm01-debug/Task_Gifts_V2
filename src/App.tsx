@@ -57,6 +57,7 @@ const Shop = lazyComCarregador("Shop");
 const ShopAdmin = lazyComCarregador("ShopAdmin");
 const SocialFeed = lazyComCarregador("SocialFeed");
 const Achievements = lazyComCarregador("Achievements");
+const Notifications = lazyComCarregador("Notifications");
 const NotFound = lazyComCarregador("NotFound");
 const PersonalStats = lazyComCarregador("PersonalStats");
 const SeasonalEventDetail = lazyComCarregador("SeasonalEventDetail");
@@ -240,6 +241,7 @@ const RotasDoApp = () => {
         <Route path="/executivo" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><ExecutiveDashboard /></RotaCarregavel></PageTransition></ProtectedRoute>} />
         <Route path="/feed" element={<ProtectedRoute><PageTransition><RotaCarregavel><SocialFeed /></RotaCarregavel></PageTransition></ProtectedRoute>} />
         <Route path="/conquistas" element={<ProtectedRoute><PageTransition><RotaCarregavel><Achievements /></RotaCarregavel></PageTransition></ProtectedRoute>} />
+        <Route path="/notificacoes" element={<ProtectedRoute><PageTransition><RotaCarregavel><Notifications /></RotaCarregavel></PageTransition></ProtectedRoute>} />
         <Route path="/estatisticas" element={<ProtectedRoute><PageTransition><RotaCarregavel><PersonalStats /></RotaCarregavel></PageTransition></ProtectedRoute>} />
         <Route path="/loja" element={<ProtectedRoute><PageTransition><RotaCarregavel><Shop /></RotaCarregavel></PageTransition></ProtectedRoute>} />
         <Route path="/eventos/:eventId" element={<ProtectedRoute><PageTransition><RotaCarregavel><SeasonalEventDetail /></RotaCarregavel></PageTransition></ProtectedRoute>} />

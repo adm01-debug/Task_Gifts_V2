@@ -32,6 +32,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetTrigger } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { 
@@ -44,6 +45,7 @@ import {
 } from "@/hooks/useNotifications";
 import { cn } from "@/lib/utils";
 import { textoDoSino } from "@/lib/notificacoesTexto";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { resolveNotificationUrl } from "@/lib/notificationUrl";
 import { showUndoToast } from "@/components/UndoToast";
 import { formatDistanceToNow } from "date-fns";
@@ -68,14 +70,15 @@ const notificationIcons: Record<string, React.ReactNode> = {
    info: <Bell className="w-4 h-4 text-muted-foreground" />,
 };
 
-interface NotificationItemProps {
+/** Etapa 175: o item da lista tambem e' usado pela pagina /notificacoes. */
+export interface NotificationItemProps {
   notification: Notification;
   onMarkRead: (id: string) => void;
   onDelete: (id: string) => void;
   onNavigate: (notification: Notification) => void;
 }
 
-const NotificationItem = memo(({ notification, onMarkRead, onDelete, onNavigate }: NotificationItemProps) => {
+export const NotificationItem = memo(({ notification, onMarkRead, onDelete, onNavigate }: NotificationItemProps) => {
   const icon = notificationIcons[notification.type] || notificationIcons.info;
   const timeAgo = formatDistanceToNow(new Date(notification.created_at), { 
     addSuffix: true, 
@@ -290,42 +293,147 @@ export const NotificationCenter = ({ trigger }: NotificationCenterProps = {}) =>
     [markAsRead, navigate, location.pathname, location.search],
   );
 
+  // Etapa 175: no celular o sino abre uma folha inferior (Sheet) com a lista,
+  // as abas Todas/Não lidas e o link para /notificacoes; no desktop continua o
+  // popover compacto com "Ver todas".
+  const celular = useIsMobile();
+
+  const gatilho = trigger ? (
+    // O texto acessivel vai no proprio element0 do gatilho: o Radix junta
+    // as props (aria-haspopup, data-state) num clone direto.
+    React.cloneElement(trigger as React.ReactElement<{ "aria-label"?: string }>, {
+      "aria-label": textoDoSino(unreadCount),
+    })
+  ) : (
+    <Button variant="ghost" size="icon" className="relative" aria-label={textoDoSino(unreadCount)}>
+      <Bell className="w-5 h-5" />
+      <AnimatePresence>
+        {unreadCount > 0 && (
+          <motion.span
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            exit={{ scale: 0 }}
+            className="absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full bg-destructive text-destructive-foreground text-caption font-bold flex items-center justify-center"
+          >
+            {unreadCount > 9 ? "9+" : unreadCount}
+          </motion.span>
+        )}
+      </AnimatePresence>
+      {realtimeEnabled && (
+        <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-success animate-pulse" />
+      )}
+    </Button>
+  );
+
+  const lista = (maxAltura: string) => (
+    <ScrollArea className={maxAltura}>
+      {isLoading ? (
+        <div className="p-3 text-sm text-muted-foreground">Carregando…</div>
+      ) : notifications.length === 0 ? (
+        <p className="p-4 text-center text-sm text-muted-foreground">Nada por aqui. Você está em dia.</p>
+      ) : (
+        <div>
+          {notifications.slice(0, 20).map((notification) => (
+            <NotificationItem
+              key={notification.id}
+              notification={notification}
+              onMarkRead={handleMarkRead}
+              onDelete={handleDelete}
+              onNavigate={handleNavigate}
+            />
+          ))}
+        </div>
+      )}
+    </ScrollArea>
+  );
+
+  const barra = (
+    <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
+      <div className="flex items-center gap-2">
+        <Bell className="h-4 w-4 text-primary" />
+        <h3 className="text-sm font-semibold">Notificações</h3>
+        {unreadCount > 0 && (
+          <span className="rounded-full bg-primary/10 px-1.5 py-0.5 text-caption font-bold text-primary">
+            {unreadCount} novas
+          </span>
+        )}
+      </div>
+      <div className="flex items-center gap-1">
+        <Button
+          variant="ghost"
+          size="sm"
+          className="h-7 text-xs"
+          onClick={handleMarkAllRead}
+          disabled={unreadCount === 0}
+        >
+          <CheckCheck className="mr-1 h-3 w-3" />
+          Ler todas
+        </Button>
+      </div>
+    </div>
+  );
+
+  const rodape = notifications.length > 0 ? (
+    <div className="flex items-center justify-between gap-2 border-t border-border p-2">
+      <Button
+        variant="ghost"
+        size="sm"
+        className="h-8 text-xs"
+        onClick={() => {
+          setOpen(false);
+          navigate("/notificacoes", { state: { backTo: `${location.pathname}${location.search}` } });
+        }}
+      >
+        Ver todas
+      </Button>
+      <AlertDialog>
+        <AlertDialogTrigger asChild>
+          <Button variant="ghost" size="sm" className="h-8 text-xs text-destructive hover:text-destructive">
+            <Trash2 className="mr-1 h-3 w-3" />
+            Limpar todas
+          </Button>
+        </AlertDialogTrigger>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              Apagar {notifications.length} {notifications.length === 1 ? "notificação" : "notificações"}?
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              Isso remove todas as suas notificações, inclusive as não lidas. Não dá para desfazer.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction onClick={handleClearAll}>Apagar todas</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </div>
+  ) : null;
+
+  if (celular) {
+    return (
+      <>
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger asChild>{gatilho}</SheetTrigger>
+          <SheetContent side="bottom" className="p-0" aria-label="Notificações">
+            <SheetTitle className="sr-only">Notificações</SheetTitle>
+            <SheetDescription className="sr-only">
+              Avisos recentes. Use as abas para ver apenas as não lidas.
+            </SheetDescription>
+            {barra}
+            {lista("max-h-[60dvh]")}
+            {rodape}
+          </SheetContent>
+        </Sheet>
+      </>
+    );
+  }
+
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        {trigger ? (
-          // O texto acessivel vai no proprio element0 do gatilho: o Radix junta
-          // as props (aria-haspopup, data-state) num clone direto.
-          React.cloneElement(trigger as React.ReactElement<{ "aria-label"?: string }>, {
-            "aria-label": textoDoSino(unreadCount),
-          })
-        ) : (
-          <Button
-            variant="ghost"
-            size="icon"
-            className="relative"
-            aria-label={textoDoSino(unreadCount)}
-          >
-            <Bell className="w-5 h-5" />
-            <AnimatePresence>
-              {unreadCount > 0 && (
-                <motion.span
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  exit={{ scale: 0 }}
-                  className="absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full bg-destructive text-destructive-foreground text-caption font-bold flex items-center justify-center"
-                >
-                  {unreadCount > 9 ? "9+" : unreadCount}
-                </motion.span>
-              )}
-            </AnimatePresence>
-            {realtimeEnabled && (
-              <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-success animate-pulse" />
-            )}
-          </Button>
-        )}
-      </PopoverTrigger>
-      
+      <PopoverTrigger asChild>{gatilho}</PopoverTrigger>
+
        <PopoverContent 
          className="w-96 p-0 bg-card/60 backdrop-blur-2xl border-white/10 shadow-2xl rounded-3xl overflow-hidden" data-clip="anel" 
          align="end"
@@ -400,36 +508,7 @@ export const NotificationCenter = ({ trigger }: NotificationCenterProps = {}) =>
         </ScrollArea>
 
         {/* Footer */}
-        {notifications.length > 0 && (
-          <div className="p-2 border-t border-border">
-            <AlertDialog>
-              <AlertDialogTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="w-full h-8 text-xs text-destructive hover:text-destructive"
-                >
-                  <Trash2 className="w-3 h-3 mr-1" />
-                  Limpar todas
-                </Button>
-              </AlertDialogTrigger>
-              <AlertDialogContent>
-                <AlertDialogHeader>
-                  <AlertDialogTitle>
-                    Apagar {notifications.length} {notifications.length === 1 ? "notificação" : "notificações"}?
-                  </AlertDialogTitle>
-                  <AlertDialogDescription>
-                    Isso remove todas as suas notificações, inclusive as não lidas. Não dá para desfazer.
-                  </AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                  <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                  <AlertDialogAction onClick={handleClearAll}>Apagar todas</AlertDialogAction>
-                </AlertDialogFooter>
-              </AlertDialogContent>
-            </AlertDialog>
-          </div>
-        )}
+        {rodape}
       </PopoverContent>
     </Popover>
   );

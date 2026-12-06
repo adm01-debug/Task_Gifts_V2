@@ -76,6 +76,7 @@ export const routeManifest: Record<string, RotaManifesto> = {
 
   // Perfil e usuario
   "/profile": { label: "Perfil", parent: "/", nivel: "tab", icon: User, group: "usuario" },
+  "/notificacoes": { label: "Notificações", keywords: ["avisos", "sino", "historico"], parent: "/", nivel: "section", icon: Bell, group: "usuario" },
   "/estatisticas": { label: "Estatisticas", parent: "/", nivel: "section", icon: BarChart3, group: "usuario" },
 
   // Gamificacao
