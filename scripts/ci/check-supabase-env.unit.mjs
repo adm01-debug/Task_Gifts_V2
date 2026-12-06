@@ -9,6 +9,7 @@ const envCompleta = {
   VITE_SUPABASE_URL: 'https://eidsaqymojyuhprobfpn.supabase.co',
   VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_teste',
   VITE_SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiJ9.teste',
+  VITE_DEPLOYED_EDGE_FUNCTIONS: 'passkey-auth,verify-ip',
 };
 
 test('env completo passa', () => {
@@ -40,7 +41,7 @@ test('publishable key ausente falha (caso real do incidente 2026-11-11)', () => 
 test('ambas vazias e anon ausente falha', () => {
   const r = checar({});
   assert.equal(r.ok, false);
-  assert.ok(r.faltando.length === 2);
+  assert.equal(r.faltando.length, 3);
   assert.equal(r.anonOk, false);
 });
 
@@ -55,6 +56,7 @@ test('valor placeholder passa com --allow-placeholder (Dependabot)', () => {
     {
       VITE_SUPABASE_URL: 'https://placeholder.supabase.co',
       VITE_SUPABASE_PUBLISHABLE_KEY: 'eyJhbGciOiJIUzI1NiJ9.placeholder',
+      VITE_DEPLOYED_EDGE_FUNCTIONS: 'passkey-auth',
     },
     { allowPlaceholder: true },
   );
@@ -65,4 +67,21 @@ test('anon key ausente/vazia avisa e nao falha (nao usada em runtime)', () => {
   const r = checar({ ...envCompleta, VITE_SUPABASE_ANON_KEY: '' });
   assert.equal(r.ok, true);
   assert.equal(r.anonOk, false);
+});
+test('allowlist de edge vazia falha (A62)', () => {
+  const r = checar({ ...envCompleta, VITE_DEPLOYED_EDGE_FUNCTIONS: '' });
+  assert.equal(r.ok, false);
+  assert.ok(r.faltando.some((f) => f.includes('VITE_DEPLOYED_EDGE_FUNCTIONS')));
+});
+
+test('allowlist so com virgulas e espacos falha (A62)', () => {
+  const r = checar({ ...envCompleta, VITE_DEPLOYED_EDGE_FUNCTIONS: ' , ,' });
+  assert.equal(r.ok, false);
+  assert.deepEqual(r.allowlist, []);
+});
+
+test('allowlist separada por virgula vira lista normalizada (A62)', () => {
+  const r = checar({ ...envCompleta, VITE_DEPLOYED_EDGE_FUNCTIONS: ' passkey-auth , verify-ip ' });
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.allowlist, ['passkey-auth', 'verify-ip']);
 });

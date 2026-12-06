@@ -177,7 +177,9 @@ export const MobilePageLayout = memo(function MobilePageLayout({
         window.location.reload(); // Simple reload for now, but could be specific refresh
       }}>
         <motion.main 
-          className={cn("relative", className)}
+          // pt-16 (h-16 do header fixo): antes o conteudo da primeira tela
+          // ficava por baixo do cabecalho no mobile.
+          className={cn("relative pt-16", className)}
           style={{
             transform: isSwiping ? `translateX(${progress * 30}px)` : 'translateX(0)',
             transition: isSwiping ? 'none' : 'transform 0.2s ease-out'

@@ -4,7 +4,10 @@ export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
+  // 1 retry, nao 2: o segundo retry so escondia flake (teste passava na terceira
+  // tentativa e a suite ficava verde com defeito real). Com trace no primeiro
+  // retry a falha isolada continua aparecendo no log.
+  retries: process.env.CI ? 1 : 0,
   workers: process.env.CI ? 1 : undefined,
   reporter: 'html',
   use: {
@@ -19,6 +22,14 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      // Loja, dashboard e swipe são usados no celular: toque e viewport
+      // pequeno são outro caminho de CSS. Só o smoke roda no mobile para não
+      // dobrar o tempo do E2E.
+      name: 'smoke-mobile',
+      testMatch: /e2e[\\/]smoke\.spec\.ts$/,
+      use: { ...devices['Pixel 7'] },
     },
   ],
   webServer: {

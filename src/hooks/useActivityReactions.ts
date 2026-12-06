@@ -57,9 +57,22 @@ export function useToggleReaction() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ activityId, userId, emoji }: { activityId: string; userId: string; emoji: string }) =>
-      activityReactionsService.toggleReaction(activityId, userId, emoji),
-    onMutate: async ({ activityId, emoji }) => {
+    mutationFn: ({
+      activityId,
+      userId,
+      emoji,
+    }: {
+      activityId: string;
+      userId: string;
+      emoji: string;
+      /**
+       * Reacoes que a tela ja mostra. Sem elas a cache nao tinha a lista da
+       * atividade e o clique so refletia depois do round-trip (o mapa guarda
+       * as reacoes por atividade, nao e uma lista global).
+       */
+      reactions?: ReactionCount[];
+    }) => activityReactionsService.toggleReaction(activityId, userId, emoji),
+    onMutate: async ({ activityId, emoji, reactions: atuais }) => {
       // Atualizacao otimista: o coracao responde ao toque e volta sozinho se o
       // servidor recusar. Sem isso a reacao so aparecia depois do round-trip.
       await queryClient.cancelQueries({ queryKey: activityReactionsKeys.all });
@@ -70,20 +83,21 @@ export function useToggleReaction() {
       queryClient.setQueriesData<Record<string, ReactionCount[]>>(
         { queryKey: activityReactionsKeys.all },
         (atual) => {
-          const lista = atual?.[activityId];
+          const lista = atual?.[activityId] ?? atuais;
           if (!lista) return atual;
-          return {
-            ...atual,
-            [activityId]: lista.map((r) =>
-              r.emoji === emoji
-                ? {
-                    ...r,
-                    userReacted: !r.userReacted,
-                    count: Math.max(0, r.count + (r.userReacted ? -1 : 1)),
-                  }
-                : r
-            ),
-          };
+          const existente = lista.some((r) => r.emoji === emoji);
+          const proxima = existente
+            ? lista.map((r) =>
+                r.emoji === emoji
+                  ? {
+                      ...r,
+                      userReacted: !r.userReacted,
+                      count: Math.max(0, r.count + (r.userReacted ? -1 : 1)),
+                    }
+                  : r
+              )
+            : [...lista, { emoji, count: 1, userReacted: true }];
+          return { ...(atual ?? {}), [activityId]: proxima };
         }
       );
 
