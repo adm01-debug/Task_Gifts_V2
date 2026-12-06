@@ -116,8 +116,7 @@ export const profilesService = {
     */
    getMyPrivate: async (): Promise<PrivateProfile | null> => {
      try {
-       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-       const { data, error } = await (supabase as any).rpc("get_my_profile_private");
+       const { data, error } = await supabase.rpc("get_my_profile_private");
        if (error) throw error;
        const rows = (data ?? []) as PrivateProfile[];
        return rows[0] ?? null;
@@ -174,8 +173,7 @@ export const profilesService = {
   async addXp(id: string, xpAmount: number, source?: string, event?: EconomyEvent): Promise<{ profile: Profile; leveledUp: boolean; newLevel?: number; earned: number; already: boolean }> {
       // Lê o perfil ANTES da RPC para comparar o nível pré-incremento
       const oldProfile = await this.getById(id);
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data, error } = await (supabase as any).rpc("add_xp", {
+    const { data, error } = await supabase.rpc("add_xp", {
       p_user_id: id,
       // "legacy" não existe em economy_reward_source e a RPC recusa a chamada;
       // "quest" é o kind genérico válido para crédito sem evento explícito.
@@ -210,8 +208,7 @@ export const profilesService = {
     return { profile: { id: row.id, xp: row.xp, level: row.level } as unknown as Profile, leveledUp, newLevel: leveledUp ? newLevel : undefined, earned, already };
   },
   async addCoins(id: string, coinsAmount: number, event?: EconomyEvent): Promise<Profile> {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data, error } = await (supabase as any).rpc("add_coins", {
+    const { data, error } = await supabase.rpc("add_coins", {
       p_user_id: id,
       p_kind: event?.kind ?? "quest",
       p_source_id: event?.sourceId ?? "sem_evento",
@@ -227,8 +224,7 @@ export const profilesService = {
    * (`complete_quest_assignment`), evitando creditar sem fato previo.
    */
   async completeQuestAssignment(assignmentId: string): Promise<{ xp: number; level: number; coins: number; already: boolean }> {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data, error } = await (supabase as any).rpc("complete_quest_assignment", { p_assignment_id: assignmentId });
+    const { data, error } = await supabase.rpc("complete_quest_assignment", { p_assignment_id: assignmentId });
     if (error) throw error;
     const row = (data ?? [])[0] as { xp: number; level: number; coins: number; already: boolean } | undefined;
     if (!row) throw new Error("Assignment not found");
@@ -236,8 +232,7 @@ export const profilesService = {
   },
 
   async claimSeasonalReward(challengeId: string): Promise<{ xp: number; level: number; coins: number; already: boolean }> {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data, error } = await (supabase as any).rpc("claim_seasonal_reward", { p_challenge_id: challengeId });
+    const { data, error } = await supabase.rpc("claim_seasonal_reward", { p_challenge_id: challengeId });
     if (error) throw error;
     const row = (data ?? [])[0] as { xp: number; level: number; coins: number; already: boolean } | undefined;
     if (!row) throw new Error("Challenge not found");
@@ -245,8 +240,7 @@ export const profilesService = {
   },
 
   async incrementStreak(id: string): Promise<Profile> {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data, error } = await (supabase as any).rpc("increment_streak", { p_user_id: id });
+    const { data, error } = await supabase.rpc("increment_streak", { p_user_id: id });
     if (error) throw error;
     const row = (data ?? [])[0] as { id: string; streak: number; best_streak: number } | undefined;
     if (!row) throw new Error("Profile not found");
@@ -256,8 +250,7 @@ export const profilesService = {
   },
 
   async incrementQuestsCompleted(id: string): Promise<Profile> {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data, error } = await (supabase as any).rpc("increment_quests_completed", { p_user_id: id });
+    const { data, error } = await supabase.rpc("increment_quests_completed", { p_user_id: id });
     if (error) throw error;
     const row = (data ?? [])[0] as { id: string; quests_completed: number } | undefined;
     if (!row) throw new Error("Profile not found");
