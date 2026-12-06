@@ -2,6 +2,7 @@ import "https://deno.land/x/xhr@0.1.0/mod.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsHeaders, verifyUser, errorResponse } from "../_shared/security.ts";
+import { avaliarRegressaoDeUx, type LinhaDeUx } from "./uxRegression.ts";
 
 interface AlertResult {
   type: string;
@@ -198,6 +199,32 @@ serve(async (req) => {
           data: { today: recentLogs.length, average: dailyAverage },
         });
       }
+    }
+
+    // 8. Etapa 198: regressao de UX nas 2 h seguintes ao deploy, contra as 24 h
+    // anteriores. Le `ux_events`; se a tabela ainda nao existir (migration
+    // pendente) o erro e local e nao derruba os outros alertas.
+    try {
+      const duasHorasAtras = new Date(Date.now() - 2 * 60 * 60 * 1000);
+      const umDiaAntes = new Date(duasHorasAtras.getTime() - 24 * 60 * 60 * 1000);
+
+      const { data: eventosDeUx } = await supabase
+        .from("ux_events")
+        .select("event, route_pattern, occurred_at")
+        .gte("occurred_at", umDiaAntes.toISOString());
+
+      if (eventosDeUx) {
+        const corte = duasHorasAtras.getTime();
+        const recentes: LinhaDeUx[] = [];
+        const referencia: LinhaDeUx[] = [];
+        for (const linha of eventosDeUx as LinhaDeUx[]) {
+          if (new Date(linha.occurred_at).getTime() >= corte) recentes.push(linha);
+          else referencia.push(linha);
+        }
+        alerts.push(...avaliarRegressaoDeUx(recentes, referencia));
+      }
+    } catch (erroDeUx) {
+      console.warn("Regra de UX indisponivel (tabela ux_events?):", erroDeUx);
     }
 
     // Sort alerts by severity
