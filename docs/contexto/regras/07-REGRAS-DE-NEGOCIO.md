@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `15e1f705fc` · branch `main` · 2026-12-06 20:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eb709b1b4e` · branch `main` · 2026-12-06 20:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1252,7 +1252,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `online` | escreve | `src/stories/data-display/StatsAndTables.stories.tsx` |
 | `status` | `open` | compara, escreve | `src/components/prediction/PredictionAdminRow.tsx`<br>`src/components/prediction/PredictionMarketCard.tsx`<br>`src/lib/goalBetCountdown.ts`<br>`src/lib/goalBetFilter.ts`<br>`src/lib/goalBetStakePreview.ts`<br>… +4 |
 | `status` | `opened` | compara | `src/components/cards/PackList.tsx` |
-| `status` | `pending` | compara, escreve, filtra | `src/components/admin/PasswordResetApprovalPanel.tsx`<br>`src/components/cards/TradeInbox.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/engagement/plans/ActionPlanItemList.tsx`<br>`src/components/shop-admin/PurchaseGovernanceDialog.tsx`<br>… +26 |
+| `status` | `pending` | compara, escreve, filtra | `src/components/admin/PasswordResetApprovalPanel.tsx`<br>`src/components/cards/TradeInbox.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/engagement/plans/ActionPlanItemList.tsx`<br>`src/components/navigation/TopLoadingBar.tsx`<br>… +27 |
 | `status` | `processing` | compara, escreve, filtra | `src/components/trails/AICourseBuilderDialog.tsx`<br>`src/lib/pushOutbox.ts`<br>`supabase/functions/_shared/webhookSecurity.ts`<br>`supabase/functions/ai-course-builder/index.ts` |
 | `status` | `published` | compara, filtra | `src/pages/Postmortems.tsx`<br>`src/services/trailsService.ts`<br>`supabase/functions/trail-recommendations/index.ts` |
 | `status` | `punctual` | compara | `src/components/AttendanceCalendar.tsx` |
@@ -2757,7 +2757,6 @@ _nenhum item encontrado_
 | `} else if (Math.abs(offset) < threshold * 0.8 && hasTriggered) {` | `src/components/mobile/SwipeableCard.tsx` |
 | `const leftIconScale = useTransform(x, [0, threshold * 0.5, threshold], [0.5, 0.8, 1]);` | `src/components/mobile/SwipeableListItem.tsx` |
 | `const rightIconScale = useTransform(x, [-threshold, -threshold * 0.5, 0], [1, 0.8, 0.5]);` | `src/components/mobile/SwipeableListItem.tsx` |
-| `// Cresce so enquanto ha trabalho: 90% e teto ate terminar de verdade.` | `src/components/navigation/TopLoadingBar.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/onboarding/OnboardingModal.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/onboarding/TourLauncher.tsx` |
 | `transition={{ delay: i * 0.05 }}` | `src/components/profile/ProfileAchievements.tsx` |
@@ -3761,7 +3760,7 @@ _nenhum item encontrado_
 | Erro ao reabrir pesquisa | `src/hooks/usePulseSurveys.ts` |
 | Erro ao solicitar permissão de notificações | `src/hooks/usePushNotifications.ts` |
 | Notificações foram bloqueadas. Habilite nas configurações do navegador. | `src/hooks/usePushNotifications.ts` |
-| … +249 linhas — lista completa em `context.json` | |
+| … +247 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

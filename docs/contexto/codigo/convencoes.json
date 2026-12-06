@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(qualidade): barra de progresso real, eNPS responsivo e toast fora dos services (A38, A41, A49) (#514)",
    "chore(runtime): fixa Node 24 em engines e .nvmrc (A59) (#513)",
    "chore(ci): remove BOM do dependabot.yml (A58) (#509)",
    "feat(quests): salvar quest valida pelos schemas centrais (anexo A21) (#502)",
-   "test(services): cobre questsService (A23) (#503)",
-   "feat(economia): ligar sinal de engajamento e saude da economia do XP (A13) (#506)"
+   "test(services): cobre questsService (A23) (#503)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

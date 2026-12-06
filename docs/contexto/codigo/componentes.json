@@ -469,7 +469,7 @@
     "SurveyResultsCard"
    ],
    "export_default": null,
-   "linhas": 323,
+   "linhas": 329,
    "dominio": "components/admin",
    "hooks_locais": [
     "useCreateENPSSurvey",
@@ -4195,7 +4195,7 @@
     "TopLoadingBar"
    ],
    "export_default": null,
-   "linhas": 79,
+   "linhas": 91,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useReducedMotion",

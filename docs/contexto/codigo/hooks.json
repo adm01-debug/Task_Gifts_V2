@@ -873,7 +873,7 @@
     "useCommentsCounts",
     "useDeleteComment"
    ],
-   "linhas": 87,
+   "linhas": 90,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

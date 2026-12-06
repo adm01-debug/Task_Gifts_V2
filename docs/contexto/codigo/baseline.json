@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "15e1f705fc41676e9e88f61d2e636654658db78c",
+  "commit": "eb709b1b4e8d5585976a077e11205882f1d0a408",
   "branch": "main",
-  "data_commit": "2026-12-06T17:15:08-03:00",
+  "data_commit": "2026-12-06T17:15:12-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "eb709b1",
+    "data": "2026-12-06",
+    "assunto": "fix(qualidade): barra de progresso real, eNPS responsivo e toast fora dos services (A38, A41, A49) (#514)"
+   },
    {
     "sha": "15e1f70",
     "data": "2026-12-06",
@@ -126,18 +131,13 @@
     "sha": "45f0aa4",
     "data": "2026-12-06",
     "assunto": "feat(telemetria): MutationCache global classifica erro de mutation (etapa 194) (#486)"
-   },
-   {
-    "sha": "4af9c73",
-    "data": "2026-12-06",
-    "assunto": "feat(erros): codigo de suporte e reporte real ao Sentry nos boundaries (etapa 192) (#484)"
    }
   ],
-  "arquivos_mudados_7d": 1040,
+  "arquivos_mudados_7d": 1041,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 204
+    "mudancas": 205
    },
    {
     "pasta": "src/components/ui",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 58
+    "mudancas": 59
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "scripts/db-audit/consultas.sql",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1937,
   "arquivos_codigo": 1480,
-  "linhas_codigo": 268622,
+  "linhas_codigo": 268640,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 493,
-   "linhas": 86632
+   "linhas": 86650
   },
   "src/constants": {
    "arquivos": 1,
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 142,
-   "linhas": 16468
+   "linhas": 16471
   },
   "src/i18n": {
    "arquivos": 1,
@@ -432,7 +432,7 @@
   },
   "src/services": {
    "arquivos": 101,
-   "linhas": 23099
+   "linhas": 23096
   },
   "src/stories": {
    "arquivos": 30,

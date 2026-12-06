@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `15e1f705fc41676e9e88f61d2e636654658db78c` (2026-12-06T17:15:08-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `eb709b1b4e8d5585976a077e11205882f1d0a408` (2026-12-06T17:15:12-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1937 |
 | arquivos_codigo | 1480 |
-| linhas_codigo | 268622 |
+| linhas_codigo | 268640 |
 | rotas | 90 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -298,15 +298,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13124 nós · 35088 arestas · 935 comunidades · grafo do commit `15e1f705`
-- comunidades maiores: button.tsx (268), card.tsx (241), badge.tsx (211), framer-motion (199), vitest (165), CardTitle (139), client.ts (136), react (125), @testing-library/react (125), profilesService.ts (116), App.tsx (112), react-router-dom (101)
+- 13124 nós · 35091 arestas · 939 comunidades · grafo do commit `eb709b1b`
+- comunidades maiores: button.tsx (275), card.tsx (241), Card (238), react (212), lucide-react (185), vitest (149), AdminPanel.tsx (139), App.tsx (107), cn (107), StatsGrid.tsx (100), Shop.tsx (99), client.ts (98)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - src/App.tsx (29)
 - src/pages/Shop.tsx (28)
-- scripts/db-audit/consultas.sql (24)
+- scripts/db-audit/consultas.sql (23)
 - src/components/mobile/MobileBottomNav.tsx (20)
 - src/components/navigation/PageShell.tsx (20)
 - src/index.css (16)
@@ -390,6 +390,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-06 `eb709b1` fix(qualidade): barra de progresso real, eNPS responsivo e toast fora dos services (A38, A41, A49) (#514)
 - 2026-12-06 `15e1f70` chore(runtime): fixa Node 24 em engines e .nvmrc (A59) (#513)
 - 2026-12-06 `48f9e41` chore(ci): remove BOM do dependabot.yml (A58) (#509)
 - 2026-12-06 `68b9033` feat(quests): salvar quest valida pelos schemas centrais (anexo A21) (#502)
@@ -404,7 +405,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `b03cce9` fix(conquistas): aviso unico de badge, sem toast duplicado (anexo A10) (#501)
 - 2026-12-06 `2d6e809` refactor(rotas): extrair RotaProtegida e eliminar boilerplate repetido (anexo A72) (#498)
 - 2026-12-06 `df54bdf` fix(a11y): subir piso de fonte dos graficos para 12px (anexo A69) (#497)
-- 2026-12-06 `2ec4bc0` refactor(skeletons): dividir skeleton.tsx por dominio (anexo A52) (#496)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
