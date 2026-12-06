@@ -20,6 +20,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useUnsavedChanges } from "@/hooks/useUnsavedChanges";
+import { useNavigationGuard } from "@/hooks/useNavigationGuard";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
@@ -802,6 +803,12 @@ function AdminMissionsTab() {
     xpReward !== "50" ||
     coinReward !== "25";
   useUnsavedChanges(hasUnsavedChanges);
+  // Etapa 200: sair pelo menu/Voltar com a missao pela metade perdia o texto
+  // digitado sem aviso; o guard acima so cobria fechar a aba.
+  const { confirmDialog: confirmacaoDeSaida } = useNavigationGuard({
+    isDirty: hasUnsavedChanges,
+    message: "O que você digitou nesta missão não foi salvo e será perdido.",
+  });
 
   const submit = () => {
     if (!title.trim()) return;
@@ -966,6 +973,7 @@ function AdminMissionsTab() {
           </Button>
         </CardContent>
       </Card>
+      {confirmacaoDeSaida}
     </div>
   );
 }
