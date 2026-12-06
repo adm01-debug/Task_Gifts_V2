@@ -36,7 +36,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 424,
+   "linhas": 430,
    "dominio": null,
    "hooks_locais": [
     "useAuth",

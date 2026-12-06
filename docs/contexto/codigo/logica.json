@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 241,
+ "total": 242,
  "por_camada": {
   "integrations": 3,
-  "lib": 131,
+  "lib": 132,
   "python": 3,
   "services": 101,
   "utils": 3
@@ -1720,7 +1720,7 @@
     "ligarDestinoSentry"
    ],
    "export_default": null,
-   "linhas": 24,
+   "linhas": 27,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4095,12 +4095,15 @@
     "NomeDeEvento",
     "eventosNaFila",
     "limparEventos",
+    "limparQuatroCentoEQuatro",
     "padraoDaRota",
+    "referrerDeOrigem",
     "registrarDestinoDeEventos",
+    "registrarQuatroCentoEQuatro",
     "track"
    ],
    "export_default": null,
-   "linhas": 80,
+   "linhas": 113,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4113,12 +4116,12 @@
     "ENABLE_ANALYTICS"
    ],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "hooks",
     "lib"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -4667,6 +4670,38 @@
     "components/war",
     "hooks"
    ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/webVitals.ts",
+   "camada": "lib",
+   "exports": [
+    "ClassificacaoDeVital",
+    "METAS",
+    "NomeDeVital",
+    "SegmentoDeViewport",
+    "classificar",
+    "eventoDeVital",
+    "informarRotaAtualDeVitals",
+    "iniciarWebVitals",
+    "lerEntradas",
+    "reiniciarVitals",
+    "segmentoDeViewport",
+    "valorArredondado"
+   ],
+   "export_default": null,
+   "linhas": 162,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [],
    "coberto_por_testes": 1,
    "orfao": false
   },

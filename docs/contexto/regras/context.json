@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8f68db72645375d890a6e53d92d941b48bda9b01",
+  "sha": "ab2a9bf7031907a92592ce75846e992744b7c812",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-06 01:54 UTC",
-  "files_total": 1916,
-  "code_files": 1798,
-  "code_lines": 313717
+  "generated_at": "2026-12-06 02:21 UTC",
+  "files_total": 1918,
+  "code_files": 1800,
+  "code_lines": 314047
  },
  "version": "1.3.2",
- "facts_hash": "82e80bcce416a1d6",
+ "facts_hash": "8f52d9a525b44bdb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 735,
-   ".ts": 686,
+   ".ts": 688,
    ".sql": 341,
    ".mjs": 27,
    ".py": 5,
@@ -55831,7 +55831,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 574,
+   "lines": 585,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -56314,8 +56314,8 @@
   },
   {
    "module": "src/lib",
-   "files": 131,
-   "lines": 24056,
+   "files": 132,
+   "lines": 24254,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -57036,8 +57036,8 @@
   },
   {
    "module": "src/test",
-   "files": 323,
-   "lines": 39803,
+   "files": 324,
+   "lines": 39924,
    "tables": [
     "kudos",
     "profiles"
@@ -63843,6 +63843,11 @@
     "values": "\"PARAMETROS\", \"RESUMO\", \"ETAPAS\", \"RANKING\", \"SERIE_DIARIA\", \"TENTATIVAS\","
    },
    {
+    "file": "src/lib/trackEventos.ts",
+    "name": "NomeDeEvento",
+    "values": "nav_back | route_404 | vital"
+   },
+   {
     "file": "src/lib/tradingCards.ts",
     "name": "CardRarity",
     "values": "common | rare | epic | legendary"
@@ -63876,6 +63881,21 @@
     "file": "src/lib/warLeadership.ts",
     "name": "WarLeadSeverity",
     "values": "critical | warning | positive | info"
+   },
+   {
+    "file": "src/lib/webVitals.ts",
+    "name": "NomeDeVital",
+    "values": "LCP | CLS | INP | TTFB"
+   },
+   {
+    "file": "src/lib/webVitals.ts",
+    "name": "ClassificacaoDeVital",
+    "values": "bom | precisa-melhorar | ruim"
+   },
+   {
+    "file": "src/lib/webVitals.ts",
+    "name": "SegmentoDeViewport",
+    "values": "mobile | desktop"
    },
    {
     "file": "src/pages/AdminTelemetria.tsx",
@@ -67691,6 +67711,14 @@
    {
     "file": "src/lib/warLeadership.ts",
     "text": "* Momento da captura (ISO). Usado apenas para exibicao/debug. */"
+   },
+   {
+    "file": "src/lib/webVitals.ts",
+    "text": "* Regra do web.dev: <= bom, <= aceitavel conta como \"precisa melhorar\", acima e \"ruim\". */"
+   },
+   {
+    "file": "src/lib/webVitals.ts",
+    "text": "Sessoes sem interacao do usuario nao contam (regra do CLS)."
    },
    {
     "file": "src/pages/DailyWagerPage.tsx",
@@ -80017,7 +80045,7 @@
    {
     "file": "src/lib/trackEventos.ts",
     "name": "TAMANHO_MAXIMO_DA_FILA",
-    "value": "50"
+    "value": "100"
    },
    {
     "file": "src/lib/tradingCards.ts",
@@ -84313,6 +84341,36 @@
     "kind": "compara"
    },
    {
+    "file": "src/lib/webVitals.ts",
+    "field": "tipo",
+    "value": "largest-contentful-paint",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/webVitals.ts",
+    "field": "tipo",
+    "value": "layout-shift",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/webVitals.ts",
+    "field": "tipo",
+    "value": "event",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/webVitals.ts",
+    "field": "tipo",
+    "value": "navigation",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/webVitals.ts",
+    "field": "tipo",
+    "value": "event",
+    "kind": "compara"
+   },
+   {
     "file": "src/pages/Attendance.tsx",
     "field": "type",
     "value": "spring",
@@ -87859,6 +87917,12 @@
     "name": "round",
     "params": "value: number",
     "body": "return Math.round(value * 100) / 100;"
+   },
+   {
+    "file": "src/lib/webVitals.ts",
+    "name": "valorArredondado",
+    "params": "nome: NomeDeVital, valor: number",
+    "body": "return nome === \"CLS\" ? Math.round(valor * 1000) / 1000 : Math.round(valor);"
    },
    {
     "file": "src/pages/ApiKeysAdmin.tsx",
@@ -101523,6 +101587,54 @@
    {
     "file": "src/test/warLeadership.simulation.test.ts",
     "name": "lider real nunca tem alvo acima"
+   },
+   {
+    "file": "src/test/webVitals185.test.ts",
+    "name": "etapa 185 - Web Vitals por rota"
+   },
+   {
+    "file": "src/test/webVitals185.test.ts",
+    "name": "classifica cada metrica pelas metas do Google"
+   },
+   {
+    "file": "src/test/webVitals185.test.ts",
+    "name": "segmenta mobile e desktop pela largura"
+   },
+   {
+    "file": "src/test/webVitals185.test.ts",
+    "name": "arredonda tempo em ms inteiro e CLS em 3 casas"
+   },
+   {
+    "file": "src/test/webVitals185.test.ts",
+    "name": "mapeia nome para rota padrao: id vira :id no evento"
+   },
+   {
+    "file": "src/test/webVitals185.test.ts",
+    "name": "le LCP da ultima entrada de largest-contentful-paint"
+   },
+   {
+    "file": "src/test/webVitals185.test.ts",
+    "name": "CLS soma apenas deslocamentos sem interacao recente"
+   },
+   {
+    "file": "src/test/webVitals185.test.ts",
+    "name": "INP pega a maior duracao de evento"
+   },
+   {
+    "file": "src/test/webVitals185.test.ts",
+    "name": "TTFB vem do responseStart da navegacao"
+   },
+   {
+    "file": "src/test/webVitals185.test.ts",
+    "name": "tipo desconhecido nao devolve metrica"
+   },
+   {
+    "file": "src/test/webVitals185.test.ts",
+    "name": "iniciarWebVitals emite evento vital com a rota atual e o viewport"
+   },
+   {
+    "file": "src/test/webVitals185.test.ts",
+    "name": "todas as metricas tem meta definida"
    },
    {
     "file": "src/test/webauthnService.test.ts",
@@ -117693,6 +117805,18 @@
      ],
      "resultados": [
       "escreve:src/components/GlobalSearch.tsx"
+     ],
+     "largest-contentful-paint": [
+      "compara:src/lib/webVitals.ts"
+     ],
+     "layout-shift": [
+      "compara:src/lib/webVitals.ts"
+     ],
+     "event": [
+      "compara:src/lib/webVitals.ts"
+     ],
+     "navigation": [
+      "compara:src/lib/webVitals.ts"
      ],
      "single_select": [
       "compara:src/services/demographicsService.ts"
@@ -136099,7 +136223,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 424,
+   "lines": 430,
    "exports": [
     "default App"
    ],
@@ -136815,7 +136939,7 @@
   },
   "src/main.tsx": {
    "path": "src/main.tsx",
-   "lines": 145,
+   "lines": 150,
    "env": [
     "MODE",
     "VITE_APP_VERSION",
@@ -150536,11 +150660,11 @@
   },
   "src/lib/destinoSentryDeEventos.ts": {
    "path": "src/lib/destinoSentryDeEventos.ts",
-   "lines": 24,
+   "lines": 27,
    "exports": [
     "function ligarDestinoSentry"
    ],
-   "doc": "Liga os eventos de UX ao Sentry (etapa 183/193). Sem DSN configurado o `addBreadcrumb`/`captureMessage` do SDK ja sao no-op, entao nao ha custo."
+   "doc": "Liga os eventos de UX ao Sentry (etapas 183/185/193). Sem DSN configurado o `addBreadcrumb`/`captureMessage` do SDK ja sao no-op, entao nao ha custo."
   },
   "src/lib/deviceFingerprint.ts": {
    "path": "src/lib/deviceFingerprint.ts",
@@ -153404,7 +153528,7 @@
   },
   "src/lib/trackEventos.ts": {
    "path": "src/lib/trackEventos.ts",
-   "lines": 80,
+   "lines": 113,
    "exports": [
     "type NomeDeEvento",
     "type DadosDoEvento",
@@ -153412,15 +153536,24 @@
     "function track",
     "function registrarDestinoDeEventos",
     "function eventosNaFila",
-    "function limparEventos"
+    "function limparEventos",
+    "function registrarQuatroCentoEQuatro",
+    "function referrerDeOrigem",
+    "function limparQuatroCentoEQuatro"
    ],
    "env": [
     "VITE_ENABLE_ANALYTICS"
    ],
+   "enums": [
+    {
+     "name": "NomeDeEvento",
+     "values": "nav_back | route_404 | vital"
+    }
+   ],
    "params": [
     {
      "name": "TAMANHO_MAXIMO_DA_FILA",
-     "value": "50"
+     "value": "100"
     }
    ],
    "rule_comments": [
@@ -153428,7 +153561,7 @@
     "* Limite de memoria para o caso de o destino falhar ou nao existir. */",
     "Um destino quebrado nao pode derrubar a navegacao nem os outros."
    ],
-   "doc": "Ponto unico de evento de UX do front (etapas 183 e 193 do plano de UX). Os eventos ficam numa fila em memoria e sao entregues por quem os consome (`registrarDestinoDeEventos`). Hoje o destino e o Sentry (breadcrumb + message), que ja esta inicializado no main.tsx; quando a tabela `ux_events` entrar …"
+   "doc": "Ponto unico de evento de UX do front (etapas 183, 184, 185 e 193 do plano de UX). Os eventos ficam numa fila em memoria e sao entregues por quem os consome (`registrarDestinoDeEventos`). Hoje o destino e o Sentry (breadcrumb + message), que ja esta inicializado no main.tsx; quando a tabela `ux_event …"
   },
   "src/lib/tradingCards.ts": {
    "path": "src/lib/tradingCards.ts",
@@ -154178,6 +154311,77 @@
      "name": "round",
      "params": "value: number",
      "body": "return Math.round(value * 100) / 100;"
+    }
+   ]
+  },
+  "src/lib/webVitals.ts": {
+   "path": "src/lib/webVitals.ts",
+   "lines": 162,
+   "exports": [
+    "type NomeDeVital",
+    "type ClassificacaoDeVital",
+    "type SegmentoDeViewport",
+    "const METAS",
+    "function classificar",
+    "function segmentoDeViewport",
+    "function valorArredondado",
+    "function eventoDeVital",
+    "function lerEntradas",
+    "function informarRotaAtualDeVitals",
+    "function reiniciarVitals",
+    "function iniciarWebVitals"
+   ],
+   "enums": [
+    {
+     "name": "NomeDeVital",
+     "values": "LCP | CLS | INP | TTFB"
+    },
+    {
+     "name": "ClassificacaoDeVital",
+     "values": "bom | precisa-melhorar | ruim"
+    },
+    {
+     "name": "SegmentoDeViewport",
+     "values": "mobile | desktop"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "largest-contentful-paint",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "layout-shift",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "event",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "navigation",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "event",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Regra do web.dev: <= bom, <= aceitavel conta como \"precisa melhorar\", acima e \"ruim\". */",
+    "Sessoes sem interacao do usuario nao contam (regra do CLS)."
+   ],
+   "doc": "Web Vitals de campo, por rota (etapa 185 do plano de UX). Usa PerformanceObserver nativo (sem dependencia nova) para medir LCP, CLS e INP e entrega cada metrica ao `track` com o padrao da rota e o segmento de viewport. O p75 de celular de entrada costuma ser 2x o de desktop, entao mobile e desktop n …",
+   "calc_fns": [
+    {
+     "name": "valorArredondado",
+     "params": "nome: NomeDeVital, valor: number",
+     "body": "return nome === \"CLS\" ? Math.round(valor * 1000) / 1000 : Math.round(valor);"
     }
    ]
   },
@@ -171077,6 +171281,25 @@
     "lider real nunca tem alvo acima"
    ]
   },
+  "src/test/webVitals185.test.ts": {
+   "path": "src/test/webVitals185.test.ts",
+   "lines": 121,
+   "is_test": true,
+   "tests": [
+    "etapa 185 - Web Vitals por rota",
+    "classifica cada metrica pelas metas do Google",
+    "segmenta mobile e desktop pela largura",
+    "arredonda tempo em ms inteiro e CLS em 3 casas",
+    "mapeia nome para rota padrao: id vira :id no evento",
+    "le LCP da ultima entrada de largest-contentful-paint",
+    "CLS soma apenas deslocamentos sem interacao recente",
+    "INP pega a maior duracao de evento",
+    "TTFB vem do responseStart da navegacao",
+    "tipo desconhecido nao devolve metrica",
+    "iniciarWebVitals emite evento vital com a rota atual e o viewport",
+    "todas as metricas tem meta definida"
+   ]
+  },
   "src/test/webauthnService.test.ts": {
    "path": "src/test/webauthnService.test.ts",
    "lines": 414,
@@ -176738,10 +176961,24 @@
   }
  },
  "git": {
-  "sha": "8f68db72645375d890a6e53d92d941b48bda9b01",
+  "sha": "ab2a9bf7031907a92592ce75846e992744b7c812",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "ab2a9bf",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(perf): Web Vitals de campo por rota (etapa 185) (#479)",
+    "files": [
+     "src/App.tsx",
+     "src/lib/destinoSentryDeEventos.ts",
+     "src/lib/trackEventos.ts",
+     "src/lib/webVitals.ts",
+     "src/main.tsx",
+     "src/test/webVitals185.test.ts"
+    ]
+   },
    {
     "sha": "8f68db7",
     "date": "2026-12-05",
@@ -177126,20 +177363,6 @@
      "src/lib/notificacoesTexto.ts",
      "src/test/sinoMobileNotificacoes.test.tsx"
     ]
-   },
-   {
-    "sha": "cb927c0",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(navegacao): menu unico por papel e Loja no celular (etapa 148) (#449)",
-    "files": [
-     "src/components/MobileDrawer.tsx",
-     "src/components/mobile/MobileBottomNav.tsx",
-     "src/components/sidebar/menus.tsx",
-     "src/lib/routes.ts",
-     "src/test/menusPorPapel148.test.tsx",
-     "src/test/mobileBottomNavHistorico.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -177156,19 +177379,23 @@
     4
    ],
    [
-    "src/components/MobileDrawer.tsx",
+    "src/App.tsx",
+    3
+   ],
+   [
+    "src/lib/destinoSentryDeEventos.ts",
     2
    ],
    [
-    "src/App.tsx",
+    "src/lib/trackEventos.ts",
+    2
+   ],
+   [
+    "src/main.tsx",
     2
    ],
    [
     "src/components/NotificationCenter.tsx",
-    2
-   ],
-   [
-    "src/lib/routes.ts",
     2
    ],
    [
@@ -177217,10 +177444,6 @@
    ],
    [
     "src/pages/Attendance.tsx",
-    2
-   ],
-   [
-    "src/components/mobile/MobileBottomNav.tsx",
     2
    ]
   ]

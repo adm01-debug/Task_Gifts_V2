@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8f68db7264` · branch `main` · 2026-12-06 01:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ab2a9bf703` · branch `main` · 2026-12-06 02:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1282,7 +1282,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `won` | compara | `src/components/auction/AuctionCard.tsx` |
 | `tipo` | `carregando` | compara, escreve | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx` |
 | `tipo` | `erro` | compara, escreve | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx` |
+| `tipo` | `event` | compara | `src/lib/webVitals.ts` |
+| `tipo` | `largest-contentful-paint` | compara | `src/lib/webVitals.ts` |
+| `tipo` | `layout-shift` | compara | `src/lib/webVitals.ts` |
 | `tipo` | `multi_select` | compara | `src/services/demographicsService.ts` |
+| `tipo` | `navigation` | compara | `src/lib/webVitals.ts` |
 | `tipo` | `resultados` | escreve | `src/components/GlobalSearch.tsx` |
 | `tipo` | `single_select` | compara | `src/services/demographicsService.ts` |
 | `tipo` | `vazio` | compara, escreve | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx` |
@@ -1449,6 +1453,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | NivelRota | tab \| section \| detail | `src/lib/routes.ts` |
 | PARAMETROS_SECRETOS | "token", "access_token", "refresh_token", "id_token", "code", "email", "password", | `src/lib/sentryPrivacidade.ts` |
 | SEQUENCE_REPORT_SECTIONS | "PARAMETROS", "RESUMO", "ETAPAS", "RANKING", "SERIE_DIARIA", "TENTATIVAS", | `src/lib/sequenceProcedureStatsExport.ts` |
+| NomeDeEvento | nav_back \| route_404 \| vital | `src/lib/trackEventos.ts` |
 | CardRarity | common \| rare \| epic \| legendary | `src/lib/tradingCards.ts` |
 | TradeRejection | same_user \| same_card \| offer_not_owned \| offer_not_duplicate \| request_not_owned \| request_not_duplicate \| unfair | `src/lib/tradingCards.ts` |
 | MODULE_CONTENT_TYPES | "video", "text", "quiz", "flashcard", "infographic", "simulation", "checklist", | `src/lib/trailAuthoring.ts` |
@@ -1456,6 +1461,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | WagerAnomalyCode | accuracy_outlier \| perfect_streak \| net_drain \| volume_spike \| stale_activity | `src/lib/wagerIntegrity.ts` |
 | AUTO_METRIC_KEYS | "tarefa_concluida", "tarefa_no_prazo", "checkin_pontual", "trilha_concluida", "modulo_concluido", "quiz_acertado", "feedback_enviado", | `src/lib/warAutoHooks.ts` |
 | WarLeadSeverity | critical \| warning \| positive \| info | `src/lib/warLeadership.ts` |
+| NomeDeVital | LCP \| CLS \| INP \| TTFB | `src/lib/webVitals.ts` |
+| ClassificacaoDeVital | bom \| precisa-melhorar \| ruim | `src/lib/webVitals.ts` |
+| SegmentoDeViewport | mobile \| desktop | `src/lib/webVitals.ts` |
 | SeverityFilter | all \| slow \| very_slow \| error | `src/pages/AdminTelemetria.tsx` |
 | TimeFilter | 1h \| 6h \| 24h \| 7d \| custom | `src/pages/AdminTelemetria.tsx` |
 | ActionPlanStatus | planning \| active \| paused \| completed \| cancelled | `src/services/actionPlansService.ts` |
@@ -2391,6 +2399,10 @@ _nenhum item encontrado_
   ```
   return Math.round(value * 100) / 100;
   ```
+- **valorArredondado(nome: NomeDeVital, valor: number)** — `src/lib/webVitals.ts`
+  ```
+  return nome === "CLS" ? Math.round(valor * 1000) / 1000 : Math.round(valor);
+  ```
 - **invalidate()** — `src/pages/ApiKeysAdmin.tsx`
   ```
   queryClient.invalidateQueries({ queryKey: ["external-api-keys"] });
@@ -3079,7 +3091,7 @@ _nenhum item encontrado_
 | `CANAL_SYNC_ABAS` | `"tg-sync"` | `src/lib/syncEntreAbas.ts` |
 | `MIN_BRACKET_PARTICIPANTS` | `2` | `src/lib/tournamentBracket.ts` |
 | `MAX_BRACKET_PARTICIPANTS` | `256` | `src/lib/tournamentBracket.ts` |
-| `TAMANHO_MAXIMO_DA_FILA` | `50` | `src/lib/trackEventos.ts` |
+| `TAMANHO_MAXIMO_DA_FILA` | `100` | `src/lib/trackEventos.ts` |
 | `PACK_SIZE` | `5` | `src/lib/tradingCards.ts` |
 | `PACK_GUARANTEED_RARITY` | `"rare"` | `src/lib/tradingCards.ts` |
 | `TRADE_VALUE_RATIO` | `3` | `src/lib/tradingCards.ts` |
@@ -3807,7 +3819,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (3099 testes em 350 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3111 testes em 351 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3897,6 +3909,7 @@ _nenhum item encontrado_
 | `src/test/goalBetPosition.test.ts` | 12 | computeGoalBetPosition · retorna vazio sem mercado ou sem aportes · ignora aportes de outros mercados · projeta rateio líquido com rake em mercado aberto … |
 | `src/test/goalBetUrlState.test.ts` | 12 | sanitizeGoalBetQuery · apara e colapsa espaços · trunca consultas patológicas · tolera valores nulos … |
 | `src/test/slaTargets.simulation.test.ts` | 12 | slaTargets — parseMinutes · rejeita entradas não numéricas · aceita vírgula decimal e espaços · slaTargets — validação hostil (cartesiano) … |
+| `src/test/webVitals185.test.ts` | 12 | etapa 185 - Web Vitals por rota · classifica cada metrica pelas metas do Google · segmenta mobile e desktop pela largura · arredonda tempo em ms inteiro e CLS em 3 casas … |
 | `src/test/avisoUnico.test.tsx` | 11 | sistema unico de avisos (etapa 67) · Providers monta um unico Toaster (Sonner) · o Toaster antigo do Radix nao tem mais consumidores · a fachada hooks/use-toast nao existe mais (etapa 77) … |
 | `src/test/bossAlerts.simulation.test.ts` | 11 | bossAlerts — travessia de fases · emite o alerta correto em cada limiar · emite apenas a fase mais grave quando várias são cruzadas de uma vez · não alerta quando o HP sobe ou não muda … |
 | `src/test/predictiveFeedback.test.ts` | 11 | predictiveFeedbackService — pure logic · returns a bounded score between 0 and 100 · classifies critical when inactive for a week or more · classifies critical for very low score regardless of inactivity … |
@@ -4110,8 +4123,7 @@ _nenhum item encontrado_
 | `src/tests/unit/kudos.test.ts` | 4 | kudosService · giveKudos · usa a RPC give_kudos e devolve o XP efetivo creditado pelo banco · propaga o erro de limite diário vindo do banco |
 | `tests/auth-flow.spec.ts` | 4 | Autenticação e Proteção de Rotas 10/10 · redirecionamento de não autenticado para /auth · página /auth exibe formulário de login · acesso à página de recuperar senha |
 | `src/components/shop/__tests__/RewardCardImage.test.tsx` | 3 | RewardCard imagem do premio · mostra a foto quando o premio tem image_url · cai no icone da categoria quando nao ha image_url |
-| `src/test/acaoDestrutivaConfirma.test.tsx` | 3 | exclusao de cargo pede confirmacao · mostra nome e quantas pessoas ocupam o cargo antes de excluir · manter o cargo nao chama a exclusao |
-| … +50 linhas — lista completa em `context.json` | | |
+| … +51 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4442,6 +4454,8 @@ _nenhum item encontrado_
 | * O banco e a fonte de verdade dos dados; este modulo apenas normaliza a | `src/lib/warFeed.ts` |
 | * O placar vem do banco (fonte de verdade). Este modulo apenas compara dois | `src/lib/warLeadership.ts` |
 | * Momento da captura (ISO). Usado apenas para exibicao/debug. */ | `src/lib/warLeadership.ts` |
+| * Regra do web.dev: <= bom, <= aceitavel conta como "precisa melhorar", acima e "ruim". */ | `src/lib/webVitals.ts` |
+| Sessoes sem interacao do usuario nao contam (regra do CLS). | `src/lib/webVitals.ts` |
 | Aposta inicial sugerida: 25% do teto (ou o mínimo possível). | `src/pages/DailyWagerPage.tsx` |
 | Gestor apenas consulta, e nao ve valor de atributo marcado como restrito. | `src/pages/DemographicAttributesAdmin.tsx` |
 | Cronômetro server-authoritative: a UI apenas espelha o prazo persistido. | `src/pages/LightningQuizPage.tsx` |
@@ -4468,6 +4482,4 @@ _nenhum item encontrado_
 | * Todas as trilhas (inclui rascunhos/arquivadas) — apenas admin/gestor pela RLS. */ | `src/services/boardTrailService.ts` |
 | * Pré-visualização (somente leitura) de quem está travado há mais de | `src/services/boardTrailService.ts` |
 | * Insere linhas em blocos para nao estourar o limite de payload do PostgREST. */ | `src/services/campaignImportService.ts` |
-| * Pagina de leitura usada pela agregacao (evita estourar o limite do PostgREST). */ | `src/services/campaignImportService.ts` |
-| payload enxuto (apenas `team_id`). | `src/services/campaignTeamsService.ts` |
-| … +94 linhas — lista completa em `context.json` | |
+| … +96 linhas — lista completa em `context.json` | |

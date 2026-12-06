@@ -41,6 +41,7 @@
    "src/lib/pendingTwoFactor.ts",
    "src/lib/redirecionamentoSeguro.ts",
    "src/lib/routeChunks.ts",
+   "src/lib/webVitals.ts",
    "src/pages/Auth.tsx",
    "src/pages/Index.tsx"
   ],
@@ -4532,11 +4533,15 @@
    "src/lib/wagerAuthoring.ts",
    "src/services/wagerAdminService.ts"
   ],
+  "src/lib/webVitals.ts": [
+   "src/lib/trackEventos.ts"
+  ],
   "src/main.tsx": [
    "src/App.tsx",
    "src/index.css",
    "src/lib/destinoSentryDeEventos.ts",
-   "src/lib/sentryPrivacidade.ts"
+   "src/lib/sentryPrivacidade.ts",
+   "src/lib/webVitals.ts"
   ],
   "src/pages/Achievements.tsx": [
    "src/components/BehavioralBadgesWidget.tsx",
