@@ -101,7 +101,9 @@ describe("Rascunho local do QuestBuilder (etapa 149)", () => {
     mutacoes.criar.mockResolvedValue({ id: "q1" });
     montar();
     fireEvent.change(screen.getByLabelText("Titulo da quest"), { target: { value: "Quest salva" } });
-    fireEvent.change(screen.getByLabelText("Descricao da quest"), { target: { value: "Descricao" } });
+    // Anexo A21: o schema central exige descrição de 10+ caracteres; antes a
+    // tela só checava "não vazio" e salvava qualquer texto.
+    fireEvent.change(screen.getByLabelText("Descricao da quest"), { target: { value: "Descricao da quest salva" } });
     await act(async () => {
       vi.advanceTimersByTime(1000);
     });
