@@ -98,6 +98,9 @@ export default defineConfig(() => ({
         // (vendor/radix) não fiquem fora do precache do service worker.
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
+        // Anexo A19: pdf (jsPDF) e excel (exceljs) só entram no cache quando o
+        // usuário abre o recurso, nunca no precache de todo mundo.
+        globIgnores: ["**/pdf-*.js", "**/excel-*.js"],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
@@ -175,6 +178,8 @@ export default defineConfig(() => ({
           if (id.includes("@supabase")) return "supabase";
           if (id.includes("@tanstack")) return "query";
           if (id.includes("lucide-react")) return "ui";
+          // Anexo A19: pdf/excel sao usados sob demanda; o precache do SW não
+          // pode baixar essas libs para todo usuário no primeiro acesso.
           if (id.includes("jspdf")) return "pdf";
           if (id.includes("exceljs")) return "excel";
           if (id.includes("@radix-ui")) return "radix";

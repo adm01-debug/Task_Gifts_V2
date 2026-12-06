@@ -6,6 +6,7 @@ import { useDeviceDetection } from "./useDeviceDetection";
 import { logger } from "@/services/loggingService";
 import { useGlobalMessage } from "@/components/GlobalMessageProvider";
 import { limparHistoricoDeBusca } from "@/components/search/searchUtils";
+import { limparCachesDoUsuario } from "@/lib/logoutCleanup";
 
 interface AuthContextType {
   user: User | null;
@@ -150,6 +151,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
        // (e a chave global antiga) para nao aparecer para quem entrar depois.
        limparHistoricoDeBusca(user?.id);
        await supabase.auth.signOut();
+       // Anexo A25: dado autenticado em cache do Service Worker não sobrevive
+       // ao logout; sem isso a próxima pessoa no mesmo navegador o veria.
+       await limparCachesDoUsuario();
        // Clear local state if needed (most is handled by onAuthStateChange)
        window.location.href = "/auth"; // Force redirect to clear any sensitive state
      } catch (err: unknown) {
