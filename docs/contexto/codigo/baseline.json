@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4c0ae75df25d37c68d94e83c3f810ef715d1153b",
+  "commit": "c9bf27925c95d66b065590f3c8eeac6f9fcd18df",
   "branch": "main",
-  "data_commit": "2026-12-06T17:50:20-03:00",
+  "data_commit": "2026-12-06T17:50:24-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "c9bf279",
+    "data": "2026-12-06",
+    "assunto": "feat(observabilidade): release definido e sourcemaps ocultos no Sentry (anexo A18) (#511)"
+   },
    {
     "sha": "4c0ae75",
     "data": "2026-12-06",
@@ -126,11 +131,6 @@
     "sha": "d0013e5",
     "data": "2026-12-06",
     "assunto": "fix: kill-switch de edge, erro nos checkins e scroll com menos movimento (anexo A) (#489)"
-   },
-   {
-    "sha": "db208bb",
-    "data": "2026-12-06",
-    "assunto": "feat(telemetria): mede abandono de formulario (etapa 195) (#487)"
    }
   ],
   "arquivos_mudados_7d": 1042,
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "scripts/db-audit/consultas.sql",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1937,
   "arquivos_codigo": 1480,
-  "linhas_codigo": 268736,
+  "linhas_codigo": 268753,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -424,7 +424,7 @@
   },
   "src/main.tsx": {
    "arquivos": 1,
-   "linhas": 166
+   "linhas": 168
   },
   "src/pages": {
    "arquivos": 88,
@@ -472,7 +472,7 @@
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 194
+   "linhas": 209
   },
   "vitest.config.ts": {
    "arquivos": 1,
