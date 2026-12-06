@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "50ff7e9eb910865d3c515e72b018f8a4d91b43b8",
+  "commit": "43af463fa4503e8299d5935dafa745c34626b31d",
   "branch": "main",
-  "data_commit": "2026-12-06T02:16:41-03:00",
+  "data_commit": "2026-12-06T02:37:34-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "43af463",
+    "data": "2026-12-06",
+    "assunto": "fix: reacao otimista e toast fora da camada de service (anexo A) (#491)"
+   },
    {
     "sha": "50ff7e9",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "de77e2e",
     "data": "2026-12-05",
     "assunto": "feat: sincronizar saldo e estoque entre abas (etapa 167) (#462)"
-   },
-   {
-    "sha": "4157b0a",
-    "data": "2026-12-05",
-    "assunto": "feat(loja): resgate idempotente com chave de operacao (etapa 9) (#330)"
    }
   ],
-  "arquivos_mudados_7d": 1013,
+  "arquivos_mudados_7d": 1015,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1921,
   "arquivos_codigo": 1466,
-  "linhas_codigo": 268342,
+  "linhas_codigo": 268376,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 141,
-   "linhas": 16362
+   "linhas": 16397
   },
   "src/i18n": {
    "arquivos": 1,
@@ -432,7 +432,7 @@
   },
   "src/services": {
    "arquivos": 101,
-   "linhas": 23109
+   "linhas": 23108
   },
   "src/stories": {
    "arquivos": 30,

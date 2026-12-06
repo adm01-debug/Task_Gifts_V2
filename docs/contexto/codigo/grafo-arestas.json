@@ -3769,6 +3769,7 @@
   "src/hooks/useActivityReactions.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/errorMessages.ts",
    "src/services/activityReactionsService.ts"
   ],
   "src/hooks/useAdminAlerts.ts": [

@@ -4,18 +4,18 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "50ff7e9eb910865d3c515e72b018f8a4d91b43b8",
+ "commit_do_grafo": "43af463fa4503e8299d5935dafa745c34626b31d",
  "grafo_atual": true,
  "nos": 13067,
- "arestas": 34918,
+ "arestas": 34920,
  "comunidades_total": 946,
  "relacoes": {
-  "calls": 4154,
+  "calls": 4155,
   "cites": 12,
   "contains": 9937,
   "defines": 10,
   "dynamic_import": 144,
-  "imports": 9784,
+  "imports": 9785,
   "imports_from": 8191,
   "indexes": 537,
   "indirect_call": 168,
@@ -28,7 +28,7 @@
   "triggers": 134
  },
  "origem": {
-  "EXTRACTED": 34385,
+  "EXTRACTED": 34387,
   "INFERRED": 533
  },
  "comunidades": [
@@ -1427,7 +1427,7 @@
    "id": "ref_sonner",
    "rotulo": "sonner",
    "arquivo": "package.json",
-   "grau": 158,
+   "grau": 157,
    "comunidade": "button.tsx"
   },
   {
@@ -1778,6 +1778,10 @@
    "chamadas": 11
   },
   {
+   "simbolo": "showErrorToast() (src/lib/errorMessages.ts)",
+   "chamadas": 11
+  },
+  {
    "simbolo": "useFuseSearch() (src/hooks/useFuseSearch.ts)",
    "chamadas": 11
   },
@@ -1787,10 +1791,6 @@
   },
   {
    "simbolo": "read_text() (scripts/regras_negocio/generate.py)",
-   "chamadas": 10
-  },
-  {
-   "simbolo": "showErrorToast() (src/lib/errorMessages.ts)",
    "chamadas": 10
   },
   {
@@ -2211,7 +2211,7 @@
   "src/components/AchievementSystem.tsx": "useHaptics",
   "src/components/ActivityComments.tsx": "date-fns",
   "src/components/ActivityHeatmap.tsx": "LearningTrails.tsx",
-  "src/components/ActivityReactions.tsx": "useActivityComments.ts",
+  "src/components/ActivityReactions.tsx": "useActivityReactions.ts",
   "src/components/AnalyticsWidget.tsx": "react-router-dom",
   "src/components/AnnouncementsBoard.tsx": "Attendance.tsx",
   "src/components/AppSidebar.tsx": "useRBAC",
@@ -2712,8 +2712,8 @@
   "src/hooks/useAchievements.ts": "useProfiles.ts",
   "src/hooks/useActionPlanGenerator.ts": "ClimateDiagnostics.tsx",
   "src/hooks/useActionPlans.ts": "ActionPlans.tsx",
-  "src/hooks/useActivityComments.ts": "useActivityComments.ts",
-  "src/hooks/useActivityReactions.ts": "useActivityComments.ts",
+  "src/hooks/useActivityComments.ts": "useActivityReactions.ts",
+  "src/hooks/useActivityReactions.ts": "useActivityReactions.ts",
   "src/hooks/useAdminAlerts.ts": "@tanstack/react-query",
   "src/hooks/useAdminUsers.ts": "UsersManager.tsx",
   "src/hooks/useAdminUsers.utils.ts": "useAdminUsers.ts",
@@ -3083,8 +3083,8 @@
   "src/services/achievementsService.ts": "client.ts",
   "src/services/actionPlanGeneratorService.ts": "client.ts",
   "src/services/actionPlansService.ts": "ActionPlans.tsx",
-  "src/services/activityCommentsService.ts": "useActivityComments.ts",
-  "src/services/activityReactionsService.ts": "useActivityComments.ts",
+  "src/services/activityCommentsService.ts": "useActivityReactions.ts",
+  "src/services/activityReactionsService.ts": "useActivityReactions.ts",
   "src/services/adminService.ts": "AdminMetricsDashboard.tsx",
   "src/services/aiCoachService.ts": "client.ts",
   "src/services/aiCourseBuilderService.ts": "requestId.ts",

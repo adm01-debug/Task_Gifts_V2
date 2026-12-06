@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: reacao otimista e toast fora da camada de service (anexo A) (#491)",
    "perf: ranking por contagem agregada e limpeza de arquivo orfao (anexo A) (#490)",
    "fix: kill-switch de edge, erro nos checkins e scroll com menos movimento (anexo A) (#489)",
    "feat(telemetria): mede abandono de formulario (etapa 195) (#487)",
-   "feat(telemetria): MutationCache global classifica erro de mutation (etapa 194) (#486)",
-   "feat(erros): codigo de suporte e reporte real ao Sentry nos boundaries (etapa 192) (#484)"
+   "feat(telemetria): MutationCache global classifica erro de mutation (etapa 194) (#486)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
