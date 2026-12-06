@@ -7181,7 +7181,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 172,
+   "usado_por": 180,
    "orfao": false
   },
   {
@@ -8131,7 +8131,7 @@
     "BurnRate"
    ],
    "export_default": "BurnRate",
-   "linhas": 262,
+   "linhas": 267,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -8234,7 +8234,7 @@
     "Checkins"
    ],
    "export_default": "Checkins",
-   "linhas": 210,
+   "linhas": 215,
    "dominio": "pages",
    "hooks_locais": [
     "useCheckins",
@@ -8424,7 +8424,7 @@
     "Duels"
    ],
    "export_default": "Duels",
-   "linhas": 121,
+   "linhas": 125,
    "dominio": "pages",
    "hooks_locais": [
     "useAcceptDuel",
@@ -8501,7 +8501,7 @@
     "ExecutiveMonthlyReport"
    ],
    "export_default": "ExecutiveMonthlyReport",
-   "linhas": 750,
+   "linhas": 753,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -8570,7 +8570,7 @@
     "IncidentMetrics"
    ],
    "export_default": "IncidentMetrics",
-   "linhas": 517,
+   "linhas": 521,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -8917,7 +8917,7 @@
     "PersonalStats"
    ],
    "export_default": "PersonalStats",
-   "linhas": 224,
+   "linhas": 223,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8929,11 +8929,7 @@
     "useUserAchievements",
     "useUserStreak"
    ],
-   "tabelas": [
-    "audit_logs",
-    "quest_assignments",
-    "user_achievements"
-   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -8944,7 +8940,7 @@
     "Postmortems"
    ],
    "export_default": "Postmortems",
-   "linhas": 1081,
+   "linhas": 1079,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -9085,7 +9081,7 @@
     "ReliabilitySLO"
    ],
    "export_default": "ReliabilitySLO",
-   "linhas": 283,
+   "linhas": 288,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -9115,7 +9111,7 @@
     "Runbook"
    ],
    "export_default": "Runbook",
-   "linhas": 329,
+   "linhas": 332,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -9204,7 +9200,7 @@
     "SecurityDashboard"
    ],
    "export_default": "SecurityDashboard",
-   "linhas": 159,
+   "linhas": 152,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9212,10 +9208,7 @@
     "useTwoFactor",
     "useWebAuthn"
    ],
-   "tabelas": [
-    "new_device_alerts",
-    "user_devices"
-   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -9226,7 +9219,7 @@
     "SecurityDigests"
    ],
    "export_default": "SecurityDigests",
-   "linhas": 249,
+   "linhas": 254,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

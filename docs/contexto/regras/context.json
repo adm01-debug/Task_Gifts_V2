@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fe235c637983a8292b36bdfa24dd36a6869731e0",
+  "sha": "4de9851f3d71f421a88b9562d1c19e8895d2c75e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-06 21:38 UTC",
-  "files_total": 1947,
-  "code_files": 1827,
-  "code_lines": 315705
+  "generated_at": "2026-12-06 22:21 UTC",
+  "files_total": 1950,
+  "code_files": 1830,
+  "code_lines": 315957
  },
  "version": "1.3.2",
- "facts_hash": "11edf46b36dc59f7",
+ "facts_hash": "7cd7fbdc578b07a4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 744,
-   ".ts": 704,
+   ".ts": 707,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -32139,7 +32139,7 @@
      "v_reward"
     ]
    },
-   "Args": {
+   "Returns": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -32150,7 +32150,7 @@
     "raises": [],
     "tables": []
    },
-   "Returns": {
+   "Args": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -48785,6 +48785,9 @@
      "org_theme_history",
      "organizations",
      "password_reset_requests",
+     "pdi_checkins",
+     "pdi_mentors",
+     "pdi_templates",
      "penalty_rules",
      "permissions",
      "position_task_templates",
@@ -48845,7 +48848,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 218
+    "deps_count": 219
    },
    {
     "path": "",
@@ -49173,7 +49176,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 19
+    "deps_count": 22
    },
    {
     "path": "",
@@ -49645,7 +49648,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 25
    },
    {
     "path": "",
@@ -49712,7 +49715,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 27
+    "deps_count": 31
    },
    {
     "path": "",
@@ -49942,6 +49945,9 @@
      "nine_box_evaluations",
      "notifications",
      "password_reset_requests",
+     "pdi_checkins",
+     "pdi_mentors",
+     "pdi_templates",
      "positions",
      "profiles",
      "profiles_public",
@@ -49977,7 +49983,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 152
+    "deps_count": 153
    },
    {
     "path": "",
@@ -50183,6 +50189,8 @@
      "attendance_records",
      "attendance_settings",
      "attendance_streaks",
+     "audit_logs",
+     "custom_quests",
      "department_missions",
      "department_rankings",
      "kudos",
@@ -50190,9 +50198,12 @@
      "notifications",
      "profiles",
      "profiles_public",
+     "quest_assignments",
+     "quest_steps",
      "role_permissions",
      "roles",
      "trail_enrollments",
+     "user_achievements",
      "user_combos",
      "user_devices",
      "user_mission_progress",
@@ -50211,7 +50222,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 119
+    "deps_count": 120
    },
    {
     "path": "",
@@ -50220,7 +50231,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 28
    },
    {
     "path": "",
@@ -50463,7 +50474,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 18
+    "deps_count": 21
    },
    {
     "path": "",
@@ -50472,7 +50483,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 25
    },
    {
     "path": "",
@@ -50590,6 +50601,7 @@
     "tables_transitive": [
      "blocked_ips",
      "login_attempts",
+     "new_device_alerts",
      "notifications",
      "push_outbox",
      "push_subscriptions",
@@ -50597,6 +50609,7 @@
      "rate_limit_rules",
      "security_alerts",
      "session_logs",
+     "user_devices",
      "user_two_factor",
      "webauthn_challenges",
      "webauthn_credentials"
@@ -50611,7 +50624,7 @@
      "revoke_push_device",
      "user_has_passkeys"
     ],
-    "deps_count": 70
+    "deps_count": 71
    },
    {
     "path": "",
@@ -50620,7 +50633,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 18
+    "deps_count": 21
    },
    {
     "path": "",
@@ -55716,19 +55729,14 @@
   {
    "module": "src/hooks",
    "files": 142,
-   "lines": 16486,
+   "lines": 16417,
    "tables": [
-    "certifications",
-    "development_plan_actions",
-    "development_plans",
     "new_device_alerts",
-    "nine_box_evaluations",
     "notification_preferences",
     "profiles",
     "role_permissions",
     "roles",
     "team_members",
-    "user_certifications",
     "user_devices",
     "user_roles"
    ],
@@ -55903,7 +55911,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13239,
+   "lines": 13293,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -56086,21 +56094,16 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 26329,
+   "lines": 26353,
    "tables": [
-    "audit_logs",
     "campaign_participants",
     "executive_monthly_reports",
-    "new_device_alerts",
     "postmortem_actions",
     "postmortems",
     "profiles",
-    "quest_assignments",
     "runbook_executions",
     "security_alerts",
     "sla_targets",
-    "user_achievements",
-    "user_devices",
     "user_roles",
     "webhook_subscriptions"
    ],
@@ -56259,8 +56262,8 @@
   },
   {
    "module": "src/services",
-   "files": 101,
-   "lines": 23089,
+   "files": 104,
+   "lines": 23332,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -56350,6 +56353,7 @@
     "mentorship_requests",
     "module_progress",
     "mood_entries",
+    "new_device_alerts",
     "nine_box_evaluations",
     "notification_preferences",
     "notifications",
@@ -56367,6 +56371,7 @@
     "permissions",
     "position_task_templates",
     "positions",
+    "postmortem_actions",
     "prediction_admin_events",
     "prediction_markets",
     "prediction_stakes",
@@ -56397,6 +56402,7 @@
     "shop_promotions",
     "shop_purchases",
     "shop_rewards",
+    "sla_targets",
     "task_penalties",
     "task_scores",
     "team_members",
@@ -56411,6 +56417,7 @@
     "user_challenges",
     "user_combos",
     "user_demographic_values",
+    "user_devices",
     "user_leagues",
     "user_mission_progress",
     "user_positions",
@@ -56549,6 +56556,7 @@
     "src/services/pdiService.ts",
     "src/services/permissionsService.ts",
     "src/services/positionsService.ts",
+    "src/services/postmortemActionsService.ts",
     "src/services/predictionMarketService.ts",
     "src/services/predictiveFeedbackService.ts",
     "src/services/profilesService.ts",
@@ -56561,8 +56569,7 @@
     "src/services/quizService.ts",
     "src/services/quizStatsService.ts",
     "src/services/rbacService.ts",
-    "src/services/salesCampaignsService.ts",
-    "src/services/savedFiltersService.ts"
+    "src/services/salesCampaignsService.ts"
    ]
   },
   {
@@ -57286,7 +57293,6 @@
      "src/components/ActivityHeatmap.tsx",
      "src/components/WeeklyPerformanceComparison.tsx",
      "src/components/admin/AdminChangeHistory.tsx",
-     "src/pages/PersonalStats.tsx",
      "src/services/auditService.ts",
      "src/services/socialFeedService.ts",
      "supabase/functions/admin-alerts/index.ts",
@@ -57464,7 +57470,6 @@
    },
    "certifications": {
     "select": [
-     "src/hooks/usePDIAlerts.ts",
      "src/services/certificationsService.ts",
      "src/services/trailsService.ts"
     ]
@@ -57634,11 +57639,11 @@
    },
    "development_plan_actions": {
     "select": [
-     "src/hooks/usePDIAlerts.ts",
      "src/services/behavioralBadges/index.ts",
      "src/services/developmentPlanService.ts",
      "src/services/highPotentialService.ts",
-     "src/services/oneOnOnePreparationService.ts"
+     "src/services/oneOnOnePreparationService.ts",
+     "src/services/pdiService.ts"
     ],
     "insert": [
      "src/services/developmentPlanService.ts",
@@ -57654,10 +57659,10 @@
    },
    "development_plans": {
     "select": [
-     "src/hooks/usePDIAlerts.ts",
      "src/services/developmentPlanService.ts",
      "src/services/highPotentialService.ts",
-     "src/services/oneOnOnePreparationService.ts"
+     "src/services/oneOnOnePreparationService.ts",
+     "src/services/pdiService.ts"
     ],
     "insert": [
      "src/services/developmentPlanService.ts"
@@ -58074,7 +58079,7 @@
    "new_device_alerts": {
     "select": [
      "src/hooks/useDeviceDetection.ts",
-     "src/pages/SecurityDashboard.tsx"
+     "src/services/userDevicesService.ts"
     ],
     "update": [
      "src/hooks/useDeviceDetection.ts"
@@ -58082,7 +58087,6 @@
    },
    "nine_box_evaluations": {
     "select": [
-     "src/hooks/usePDIAlerts.ts",
      "src/services/highPotentialService.ts",
      "src/services/nineBoxService.ts",
      "src/services/oneOnOnePreparationService.ts"
@@ -58282,13 +58286,13 @@
      "src/pages/Postmortems.tsx"
     ],
     "insert": [
-     "src/pages/Postmortems.tsx"
+     "src/services/postmortemActionsService.ts"
     ],
     "update": [
-     "src/pages/Postmortems.tsx"
+     "src/services/postmortemActionsService.ts"
     ],
     "delete": [
-     "src/pages/Postmortems.tsx"
+     "src/services/postmortemActionsService.ts"
     ]
    },
    "postmortems": {
@@ -58321,9 +58325,7 @@
    "profiles": {
     "select": [
      "src/components/admin/economia/SaudeDaEconomia.tsx",
-     "src/hooks/usePDIAlerts.ts",
      "src/hooks/useTourNoServidor.ts",
-     "src/hooks/useUserRank.ts",
      "src/hooks/useWeeklyChallenge.ts",
      "src/pages/Profile.tsx",
      "src/services/achievementsService.ts",
@@ -58454,7 +58456,6 @@
    },
    "quest_assignments": {
     "select": [
-     "src/pages/PersonalStats.tsx",
      "src/services/competencyService.ts",
      "src/services/engagementReportsService.ts",
      "src/services/questsService.ts",
@@ -58716,11 +58717,11 @@
     "update": [
      "src/pages/IncidentMetrics.tsx"
     ],
-    "delete": [
-     "src/pages/IncidentMetrics.tsx"
-    ],
     "insert": [
-     "src/pages/IncidentMetrics.tsx"
+     "src/services/slaTargetsService.ts"
+    ],
+    "delete": [
+     "src/services/slaTargetsService.ts"
     ]
    },
    "so_teste": {
@@ -58832,7 +58833,6 @@
    },
    "user_achievements": {
     "select": [
-     "src/pages/PersonalStats.tsx",
      "src/services/achievementsService.ts",
      "src/services/competencyService.ts",
      "supabase/functions/competency-alerts/index.ts"
@@ -58870,7 +58870,6 @@
    },
    "user_certifications": {
     "select": [
-     "src/hooks/usePDIAlerts.ts",
      "src/services/certificationsService.ts",
      "src/services/engagementReportsService.ts",
      "src/services/highPotentialService.ts",
@@ -58918,7 +58917,7 @@
    "user_devices": {
     "select": [
      "src/hooks/useDeviceDetection.ts",
-     "src/pages/SecurityDashboard.tsx"
+     "src/services/userDevicesService.ts"
     ],
     "update": [
      "src/hooks/useDeviceDetection.ts"
@@ -67392,10 +67391,6 @@
    {
     "file": "src/pages/QuestBuilder.tsx",
     "text": "moedas, prazo, participantes, tags) v\\u00eam do schema central em vez de"
-   },
-   {
-    "file": "src/pages/SecurityDashboard.tsx",
-    "text": "\").eq(\"user_id\", user?.id as string).order(\"created_at\", { ascending: false }).limit(5);"
    },
    {
     "file": "src/pages/SecurityRunbook.tsx",
@@ -82942,24 +82937,6 @@
     "kind": "escreve"
    },
    {
-    "file": "src/hooks/usePDIAlerts.ts",
-    "field": "status",
-    "value": "active",
-    "kind": "filtra"
-   },
-   {
-    "file": "src/hooks/usePDIAlerts.ts",
-    "field": "status",
-    "value": "pending",
-    "kind": "filtra"
-   },
-   {
-    "file": "src/hooks/usePDIAlerts.ts",
-    "field": "status",
-    "value": "active",
-    "kind": "filtra"
-   },
-   {
     "file": "src/hooks/usePositions.ts",
     "field": "status",
     "value": "on_time",
@@ -85072,6 +85049,12 @@
     "kind": "filtra"
    },
    {
+    "file": "src/services/certificationsService.ts",
+    "field": "status",
+    "value": "active",
+    "kind": "filtra"
+   },
+   {
     "file": "src/services/checkinsService.ts",
     "field": "type",
     "value": "text",
@@ -85526,6 +85509,18 @@
     "field": "status",
     "value": "pending",
     "kind": "escreve"
+   },
+   {
+    "file": "src/services/pdiService.ts",
+    "field": "status",
+    "value": "active",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/services/pdiService.ts",
+    "field": "status",
+    "value": "pending",
+    "kind": "filtra"
    },
    {
     "file": "src/services/positionsService.ts",
@@ -114120,7 +114115,7 @@
      "v_reward"
     ]
    },
-   "Args": {
+   "Returns": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -114131,7 +114126,7 @@
     "raises": [],
     "tables": []
    },
-   "Returns": {
+   "Args": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -115597,14 +115592,6 @@
     "limit": "100"
    },
    {
-    "file": "src/hooks/usePDIAlerts.ts",
-    "limit": "10"
-   },
-   {
-    "file": "src/hooks/usePDIAlerts.ts",
-    "limit": "20"
-   },
-   {
     "file": "src/pages/AdminTelemetria.tsx",
     "limit": "500"
    },
@@ -115623,10 +115610,6 @@
    {
     "file": "src/pages/Runbook.tsx",
     "limit": "200"
-   },
-   {
-    "file": "src/pages/SecurityDashboard.tsx",
-    "limit": "5"
    },
    {
     "file": "src/pages/WebhookSubscriptionDetail.tsx",
@@ -115663,6 +115646,10 @@
    {
     "file": "src/services/campaignTeamsService.ts",
     "limit": "50"
+   },
+   {
+    "file": "src/services/certificationsService.ts",
+    "limit": "10"
    },
    {
     "file": "src/services/checkinsService.ts",
@@ -115709,6 +115696,10 @@
     "limit": "1"
    },
    {
+    "file": "src/services/nineBoxService.ts",
+    "limit": "10"
+   },
+   {
     "file": "src/services/oneOnOnePreparationService.ts",
     "limit": "1"
    },
@@ -115723,6 +115714,10 @@
    {
     "file": "src/services/passwordResetService.ts",
     "limit": "1"
+   },
+   {
+    "file": "src/services/pdiService.ts",
+    "limit": "20"
    },
    {
     "file": "src/services/predictionMarketService.ts",
@@ -117185,7 +117180,6 @@
       "escreve:src/services/questsService.ts",
       "escreve:src/services/weeklyChallengesService.ts",
       "escreve:src/stories/gamification/Quests.stories.tsx",
-      "filtra:src/hooks/usePDIAlerts.ts",
       "filtra:src/services/behavioralBadges/index.ts",
       "filtra:src/services/boardTrailService.ts",
       "filtra:src/services/certificationsService.ts",
@@ -117195,6 +117189,7 @@
       "filtra:src/services/feedbackService.ts",
       "filtra:src/services/highPotentialService.ts",
       "filtra:src/services/oneOnOnePreparationService.ts",
+      "filtra:src/services/pdiService.ts",
       "filtra:src/services/pulseSurveysService.ts",
       "filtra:src/services/weeklyChallengesService.ts",
       "filtra:supabase/functions/admin-alerts/index.ts"
@@ -117317,11 +117312,11 @@
       "escreve:src/services/scratchCardService.ts",
       "escreve:src/services/shopService.ts",
       "escreve:src/services/tournamentService.ts",
-      "filtra:src/hooks/usePDIAlerts.ts",
       "filtra:src/services/duelsService.ts",
       "filtra:src/services/feedbackService.ts",
       "filtra:src/services/mentorshipService.ts",
       "filtra:src/services/passwordResetService.ts",
+      "filtra:src/services/pdiService.ts",
       "filtra:supabase/functions/admin-alerts/index.ts"
      ],
      "closed": [
@@ -146278,82 +146273,12 @@
   },
   "src/hooks/usePDIAlerts.ts": {
    "path": "src/hooks/usePDIAlerts.ts",
-   "lines": 279,
+   "lines": 237,
    "exports": [
     "interface PDIAlert",
     "function usePDIAlerts",
     "function usePDIAlertCounts"
    ],
-   "tables": [
-    {
-     "table": "development_plans",
-     "op": "select"
-    },
-    {
-     "table": "profiles",
-     "op": "select"
-    },
-    {
-     "table": "development_plan_actions",
-     "op": "select"
-    },
-    {
-     "table": "development_plans",
-     "op": "select"
-    },
-    {
-     "table": "nine_box_evaluations",
-     "op": "select"
-    },
-    {
-     "table": "user_certifications",
-     "op": "select"
-    },
-    {
-     "table": "certifications",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "development_plans": [
-     "id",
-     "status",
-     "target_date",
-     "title",
-     "user_id"
-    ],
-    "profiles": [
-     "avatar_url",
-     "display_name",
-     "id"
-    ],
-    "development_plan_actions": [
-     "due_date",
-     "id",
-     "plan_id",
-     "status",
-     "title"
-    ],
-    "nine_box_evaluations": [
-     "box_position",
-     "created_at",
-     "id",
-     "performance_score",
-     "potential_score",
-     "user_id"
-    ],
-    "user_certifications": [
-     "certification_id",
-     "expires_at",
-     "id",
-     "status",
-     "user_id"
-    ],
-    "certifications": [
-     "id",
-     "name"
-    ]
-   },
    "status_values": [
     {
      "field": "type",
@@ -146384,21 +146309,6 @@
      "field": "type",
      "value": "certification_expiring",
      "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "active",
-     "kind": "filtra"
-    },
-    {
-     "field": "status",
-     "value": "pending",
-     "kind": "filtra"
-    },
-    {
-     "field": "status",
-     "value": "active",
-     "kind": "filtra"
     }
    ],
    "hooks": [
@@ -146409,10 +146319,6 @@
     "const in30Days = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);",
     "const in7Days = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);",
     "refetchInterval: 5 * 60 * 1000,"
-   ],
-   "pagination": [
-    "10",
-    "20"
    ]
   },
   "src/hooks/usePWAInstall.ts": {
@@ -147463,31 +147369,11 @@
   },
   "src/hooks/useUserRank.ts": {
    "path": "src/hooks/useUserRank.ts",
-   "lines": 74,
+   "lines": 47,
    "exports": [
     "interface UserRankData",
     "function useUserRank"
    ],
-   "tables": [
-    {
-     "table": "profiles",
-     "op": "select"
-    },
-    {
-     "table": "profiles",
-     "op": "select"
-    },
-    {
-     "table": "profiles",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "profiles": [
-     "id",
-     "xp"
-    ]
-   },
    "hooks": [
     "useUserRank"
    ]
@@ -147668,7 +147554,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13183,
+   "lines": 13237,
    "exports": [
     "type Json",
     "type Database",
@@ -153656,7 +153542,7 @@
   },
   "src/pages/BurnRate.tsx": {
    "path": "src/pages/BurnRate.tsx",
-   "lines": 262,
+   "lines": 267,
    "exports": [
     "function BurnRate"
    ],
@@ -153813,7 +153699,7 @@
   },
   "src/pages/Checkins.tsx": {
    "path": "src/pages/Checkins.tsx",
-   "lines": 210,
+   "lines": 215,
    "exports": [
     "function Checkins"
    ],
@@ -154006,7 +153892,7 @@
   },
   "src/pages/Duels.tsx": {
    "path": "src/pages/Duels.tsx",
-   "lines": 121,
+   "lines": 125,
    "exports": [
     "default Duels"
    ],
@@ -154171,7 +154057,7 @@
   },
   "src/pages/ExecutiveMonthlyReport.tsx": {
    "path": "src/pages/ExecutiveMonthlyReport.tsx",
-   "lines": 750,
+   "lines": 753,
    "exports": [
     "function ExecutiveMonthlyReport"
    ],
@@ -154316,7 +154202,7 @@
   },
   "src/pages/IncidentMetrics.tsx": {
    "path": "src/pages/IncidentMetrics.tsx",
-   "lines": 517,
+   "lines": 521,
    "exports": [
     "function IncidentMetrics"
    ],
@@ -154328,14 +154214,6 @@
     {
      "table": "sla_targets",
      "op": "update"
-    },
-    {
-     "table": "sla_targets",
-     "op": "delete"
-    },
-    {
-     "table": "sla_targets",
-     "op": "insert"
     }
    ],
    "table_cols": {
@@ -154732,49 +154610,17 @@
   },
   "src/pages/PersonalStats.tsx": {
    "path": "src/pages/PersonalStats.tsx",
-   "lines": 224,
+   "lines": 223,
    "exports": [
     "function PersonalStats"
    ],
-   "tables": [
-    {
-     "table": "audit_logs",
-     "op": "select"
-    },
-    {
-     "table": "user_achievements",
-     "op": "select"
-    },
-    {
-     "table": "quest_assignments",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "audit_logs": [
-     "action",
-     "created_at",
-     "metadata",
-     "new_data",
-     "user_id"
-    ],
-    "user_achievements": [
-     "unlocked_at",
-     "user_id"
-    ],
-    "quest_assignments": [
-     "completed_at",
-     "started_at",
-     "user_id"
-    ]
-   },
    "temporal": [
     ".filter((dia) => dia.date >= format(subDays(new Date(), 7), \"yyyy-MM-dd\"))"
    ]
   },
   "src/pages/Postmortems.tsx": {
    "path": "src/pages/Postmortems.tsx",
-   "lines": 1081,
+   "lines": 1079,
    "exports": [
     "function Postmortems"
    ],
@@ -154792,18 +154638,6 @@
      "op": "select"
     },
     {
-     "table": "postmortem_actions",
-     "op": "insert"
-    },
-    {
-     "table": "postmortem_actions",
-     "op": "update"
-    },
-    {
-     "table": "postmortem_actions",
-     "op": "delete"
-    },
-    {
      "table": "postmortems",
      "op": "select,update"
     },
@@ -154815,7 +154649,6 @@
    "table_cols": {
     "postmortem_actions": [
      "due_date",
-     "id",
      "postmortem_id",
      "status"
     ],
@@ -155053,7 +154886,7 @@
   },
   "src/pages/ReliabilitySLO.tsx": {
    "path": "src/pages/ReliabilitySLO.tsx",
-   "lines": 283,
+   "lines": 288,
    "exports": [
     "function ReliabilitySLO"
    ]
@@ -155104,7 +154937,7 @@
   },
   "src/pages/Runbook.tsx": {
    "path": "src/pages/Runbook.tsx",
-   "lines": 329,
+   "lines": 332,
    "exports": [
     "function Runbook"
    ],
@@ -155216,45 +155049,21 @@
   },
   "src/pages/SecurityDashboard.tsx": {
    "path": "src/pages/SecurityDashboard.tsx",
-   "lines": 159,
+   "lines": 152,
    "exports": [
     "function SecurityDashboard"
    ],
-   "tables": [
-    {
-     "table": "user_devices",
-     "op": "select"
-    },
-    {
-     "table": "new_device_alerts",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "user_devices": [
-     "user_id"
-    ],
-    "new_device_alerts": [
-     "user_id"
-    ]
-   },
    "rpc": [
     "cleanup_old_security_logs",
     "get_security_stats"
    ],
    "errors": [
     "Erro ao executar limpeza"
-   ],
-   "rule_comments": [
-    "\").eq(\"user_id\", user?.id as string).order(\"created_at\", { ascending: false }).limit(5);"
-   ],
-   "pagination": [
-    "5"
    ]
   },
   "src/pages/SecurityDigests.tsx": {
    "path": "src/pages/SecurityDigests.tsx",
-   "lines": 249,
+   "lines": 254,
    "exports": [
     "function SecurityDigests"
    ],
@@ -155681,7 +155490,7 @@
   },
   "src/services/achievementsService.ts": {
    "path": "src/services/achievementsService.ts",
-   "lines": 295,
+   "lines": 312,
    "exports": [
     "interface Achievement",
     "interface UserAchievement",
@@ -155725,6 +155534,10 @@
      "op": "select"
     },
     {
+     "table": "user_achievements",
+     "op": "select"
+    },
+    {
      "table": "profiles",
      "op": "select"
     }
@@ -155732,6 +155545,7 @@
    "table_cols": {
     "user_achievements": [
      "id",
+     "unlocked_at",
      "user_id"
     ],
     "achievements": [
@@ -156407,7 +156221,7 @@
   },
   "src/services/auditService.ts": {
    "path": "src/services/auditService.ts",
-   "lines": 226,
+   "lines": 243,
    "exports": [
     "type AuditAction",
     "interface AuditLog",
@@ -156438,6 +156252,10 @@
     {
      "table": "audit_logs",
      "op": "select"
+    },
+    {
+     "table": "audit_logs",
+     "op": "select"
     }
    ],
    "table_cols": {
@@ -156446,6 +156264,8 @@
      "created_at",
      "entity_id",
      "entity_type",
+     "metadata",
+     "new_data",
      "user_id"
     ]
    },
@@ -157204,7 +157024,7 @@
   },
   "src/services/certificationsService.ts": {
    "path": "src/services/certificationsService.ts",
-   "lines": 373,
+   "lines": 397,
    "exports": [
     "interface Certification",
     "interface UserCertification",
@@ -157283,12 +157103,21 @@
     {
      "table": "certifications",
      "op": "select"
+    },
+    {
+     "table": "user_certifications",
+     "op": "select"
+    },
+    {
+     "table": "certifications",
+     "op": "select"
     }
    ],
    "table_cols": {
     "certifications": [
      "id",
-     "is_mandatory"
+     "is_mandatory",
+     "name"
     ],
     "user_certifications": [
      "certification_id",
@@ -157380,6 +157209,11 @@
      "field": "status",
      "value": "expired",
      "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "filtra"
     }
    ],
    "rule_comments": [
@@ -157389,6 +157223,9 @@
     "(new Date(uc.expires_at).getTime() - Date.now()) / (1000 * 60 * 60 * 24)",
     "? new Date(Date.now() + (cert.validity_months || 0) * 30 * 24 * 60 * 60 * 1000).toISOString()",
     "? new Date(Date.now() + cert.validity_months * 30 * 24 * 60 * 60 * 1000).toISOString()"
+   ],
+   "pagination": [
+    "10"
    ]
   },
   "src/services/checkinsService.ts": {
@@ -160079,7 +159916,7 @@
   },
   "src/services/nineBoxService.ts": {
    "path": "src/services/nineBoxService.ts",
-   "lines": 129,
+   "lines": 141,
    "exports": [
     "interface NineBoxEvaluation",
     "interface NineBoxDistribution",
@@ -160106,12 +159943,20 @@
     {
      "table": "nine_box_evaluations",
      "op": "select"
+    },
+    {
+     "table": "nine_box_evaluations",
+     "op": "select"
     }
    ],
    "table_cols": {
     "nine_box_evaluations": [
+     "box_position",
+     "created_at",
      "evaluation_period",
      "id",
+     "performance_score",
+     "potential_score",
      "user_id"
     ]
    },
@@ -160119,7 +159964,8 @@
     "get_nine_box_distribution"
    ],
    "pagination": [
-    "1"
+    "1",
+    "10"
    ]
   },
   "src/services/notificationsService.ts": {
@@ -160664,7 +160510,7 @@
   },
   "src/services/pdiService.ts": {
    "path": "src/services/pdiService.ts",
-   "lines": 112,
+   "lines": 156,
    "exports": [
     "interface PDITemplate",
     "interface PDIMentor",
@@ -160705,6 +160551,18 @@
      "op": "insert,select"
     },
     {
+     "table": "development_plans",
+     "op": "select"
+    },
+    {
+     "table": "development_plan_actions",
+     "op": "select"
+    },
+    {
+     "table": "development_plans",
+     "op": "select"
+    },
+    {
      "table": "development_plan_actions",
      "op": "insert"
     }
@@ -160720,6 +160578,20 @@
     ],
     "pdi_checkins": [
      "plan_id"
+    ],
+    "development_plans": [
+     "id",
+     "status",
+     "target_date",
+     "title",
+     "user_id"
+    ],
+    "development_plan_actions": [
+     "due_date",
+     "id",
+     "plan_id",
+     "status",
+     "title"
     ]
    },
    "errors": [
@@ -160733,6 +160605,16 @@
      "field": "status",
      "value": "pending",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "filtra"
     }
    ],
    "calc_fns": [
@@ -160741,6 +160623,9 @@
      "params": "planId: string, templateId: string",
      "body": "const template = await this.getTemplateById(templateId); if (!template) throw new Error('Template not found'); const actions = template.actions_template.map((action, index) => ({ plan_id: planId, title: action.title, description: action.description, action_type: action.action_type, priority: action.priority, status: 'pending', progress_percent: 0, })); const { error } = await supabase.from('development_plan_actions').insert(actions); if (error) { logger.error('Failed to apply template', 'PDIServ …"
     }
+   ],
+   "pagination": [
+    "20"
    ]
   },
   "src/services/permissionsService.ts": {
@@ -160991,6 +160876,35 @@
     }
    ]
   },
+  "src/services/postmortemActionsService.ts": {
+   "path": "src/services/postmortemActionsService.ts",
+   "lines": 38,
+   "exports": [
+    "type PostmortemAction",
+    "type PostmortemActionInsert",
+    "type PostmortemActionUpdate",
+    "const postmortemActionsService"
+   ],
+   "tables": [
+    {
+     "table": "postmortem_actions",
+     "op": "insert"
+    },
+    {
+     "table": "postmortem_actions",
+     "op": "update"
+    },
+    {
+     "table": "postmortem_actions",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "postmortem_actions": [
+     "id"
+    ]
+   }
+  },
   "src/services/predictionMarketService.ts": {
    "path": "src/services/predictionMarketService.ts",
    "lines": 305,
@@ -161099,7 +161013,7 @@
   },
   "src/services/profilesService.ts": {
    "path": "src/services/profilesService.ts",
-   "lines": 260,
+   "lines": 292,
    "exports": [
     "type Profile",
     "type ProfileInsert",
@@ -161134,6 +161048,18 @@
     {
      "table": "profiles",
      "op": "select,update"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
     }
    ],
    "table_cols": {
@@ -161454,7 +161380,7 @@
   },
   "src/services/questsService.ts": {
    "path": "src/services/questsService.ts",
-   "lines": 317,
+   "lines": 327,
    "exports": [
     "interface Quest",
     "type QuestInsert",
@@ -161527,6 +161453,10 @@
     {
      "table": "quest_assignments",
      "op": "select"
+    },
+    {
+     "table": "quest_assignments",
+     "op": "select"
     }
    ],
    "table_cols": {
@@ -161538,8 +161468,10 @@
      "quest_id"
     ],
     "quest_assignments": [
+     "completed_at",
      "id",
      "quest_id",
+     "started_at",
      "user_id"
     ]
    },
@@ -162508,6 +162440,30 @@
     }
    ]
   },
+  "src/services/slaTargetsService.ts": {
+   "path": "src/services/slaTargetsService.ts",
+   "lines": 19,
+   "exports": [
+    "type SlaTarget",
+    "type SlaTargetInsert",
+    "const slaTargetsService"
+   ],
+   "tables": [
+    {
+     "table": "sla_targets",
+     "op": "insert"
+    },
+    {
+     "table": "sla_targets",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "sla_targets": [
+     "id"
+    ]
+   }
+  },
   "src/services/socialFeedService.ts": {
    "path": "src/services/socialFeedService.ts",
    "lines": 166,
@@ -163035,6 +162991,33 @@
    "percents": [
     "if (byte >= 256 - (256 % alfabeto.length)) continue;"
    ]
+  },
+  "src/services/userDevicesService.ts": {
+   "path": "src/services/userDevicesService.ts",
+   "lines": 30,
+   "exports": [
+    "type UserDevice",
+    "type NewDeviceAlert",
+    "const userDevicesService"
+   ],
+   "tables": [
+    {
+     "table": "user_devices",
+     "op": "select"
+    },
+    {
+     "table": "new_device_alerts",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "user_devices": [
+     "user_id"
+    ],
+    "new_device_alerts": [
+     "user_id"
+    ]
+   }
   },
   "src/services/wagerAdminService.ts": {
    "path": "src/services/wagerAdminService.ts",
@@ -176077,10 +176060,50 @@
   }
  },
  "git": {
-  "sha": "fe235c637983a8292b36bdfa24dd36a6869731e0",
+  "sha": "4de9851f3d71f421a88b9562d1c19e8895d2c75e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "4de9851",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "refactor: tira consultas diretas ao supabase das paginas (anexo A75) (#527)",
+    "files": [
+     ".gitignore",
+     "package.json",
+     "src/hooks/usePDIAlerts.ts",
+     "src/hooks/useUserRank.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/BurnRate.tsx",
+     "src/pages/Checkins.tsx",
+     "src/pages/Duels.tsx",
+     "src/pages/ExecutiveMonthlyReport.tsx",
+     "src/pages/IncidentMetrics.tsx",
+     "src/pages/PersonalStats.tsx",
+     "src/pages/Postmortems.tsx",
+     "src/pages/ReliabilitySLO.tsx",
+     "src/pages/Runbook.tsx",
+     "src/pages/SecurityDashboard.tsx",
+     "src/pages/SecurityDigests.tsx",
+     "src/services/achievementsService.ts",
+     "src/services/attendanceService.ts",
+     "src/services/auditService.ts",
+     "src/services/avatarService.ts",
+     "src/services/certificationsService.ts",
+     "src/services/kudosService.ts",
+     "src/services/missionsService.ts",
+     "src/services/nineBoxService.ts",
+     "src/services/onboardingService.ts",
+     "src/services/pdiService.ts",
+     "src/services/postmortemActionsService.ts",
+     "src/services/profilesService.ts",
+     "src/services/questsService.ts",
+     "src/services/shopService.ts",
+     "src/services/slaTargetsService.ts",
+     "src/services/userDevicesService.ts"
+    ]
+   },
    {
     "sha": "fe235c6",
     "date": "2026-12-06",
@@ -176445,21 +176468,48 @@
      "src/lib/reportError.ts",
      "src/test/codigoSuporte192.test.tsx"
     ]
-   },
-   {
-    "sha": "2a6ce73",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "docs(ux): KPIs de navegacao com baseline medido e regra de decisao (etapa 190) (#483)",
-    "files": [
-     "docs/ux/kpis-navegacao.md"
-    ]
    }
   ],
   "hot_files": [
    [
+    "package.json",
+    3
+   ],
+   [
+    "src/pages/PersonalStats.tsx",
+    3
+   ],
+   [
     "src/App.tsx",
     3
+   ],
+   [
+    "src/hooks/useUserRank.ts",
+    2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
+    "src/pages/Checkins.tsx",
+    2
+   ],
+   [
+    "src/pages/ExecutiveMonthlyReport.tsx",
+    2
+   ],
+   [
+    "src/pages/ReliabilitySLO.tsx",
+    2
+   ],
+   [
+    "src/pages/SecurityDigests.tsx",
+    2
+   ],
+   [
+    "src/services/profilesService.ts",
+    2
    ],
    [
     "src/main.tsx",
@@ -176474,67 +176524,31 @@
     2
    ],
    [
-    "package.json",
-    2
-   ],
-   [
-    "src/pages/PersonalStats.tsx",
-    2
-   ],
-   [
     "src/lib/trackEventos.ts",
     2
    ],
    [
-    "src/hooks/useKeyboardShortcuts.ts",
+    ".gitignore",
     1
    ],
    [
-    "src/lib/routeChunks.ts",
+    "src/hooks/usePDIAlerts.ts",
     1
    ],
    [
-    "src/pages/RateLimitDashboard.tsx",
+    "src/pages/BurnRate.tsx",
     1
    ],
    [
-    "src/test/gestoEAtalhosDesligaveis.test.tsx",
+    "src/pages/Duels.tsx",
     1
    ],
    [
-    "src/test/unit-legado/access.test.tsx",
+    "src/pages/IncidentMetrics.tsx",
     1
    ],
    [
-    "src/test/unit-legado/achievements.test.ts",
-    1
-   ],
-   [
-    "src/test/unit-legado/audit.test.ts",
-    1
-   ],
-   [
-    "src/test/unit-legado/badges.test.ts",
-    1
-   ],
-   [
-    "src/test/unit-legado/checkins.test.ts",
-    1
-   ],
-   [
-    "src/test/unit-legado/combo.test.ts",
-    1
-   ],
-   [
-    "src/test/unit-legado/device.test.ts",
-    1
-   ],
-   [
-    "src/test/unit-legado/feedback.test.ts",
-    1
-   ],
-   [
-    "src/test/unit-legado/gestor.test.ts",
+    "src/pages/Postmortems.tsx",
     1
    ]
   ]

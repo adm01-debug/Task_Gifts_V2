@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1099,
- "arestas": 5015,
+ "nos": 1102,
+ "arestas": 5037,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 172
+   "importado_por": 180
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -141,11 +141,19 @@
    "importado_por": 25
   },
   {
+   "arquivo": "src/integrations/supabase/types.ts",
+   "importado_por": 24
+  },
+  {
    "arquivo": "supabase/functions/_shared/contracts/common.ts",
    "importado_por": 24
   },
   {
    "arquivo": "src/lib/routes.ts",
+   "importado_por": 23
+  },
+  {
+   "arquivo": "src/services/profilesService.ts",
    "importado_por": 23
   },
   {
@@ -155,14 +163,6 @@
   {
    "arquivo": "src/lib/bossHistory.ts",
    "importado_por": 22
-  },
-  {
-   "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 21
-  },
-  {
-   "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 21
   }
  ],
  "ciclos": {

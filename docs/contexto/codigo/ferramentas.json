@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1446)",
+   "TypeScript (1449)",
    "SQL (342)",
    "Markdown (63)",
    "JavaScript (29)",
@@ -81,7 +81,7 @@
    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json"
   },
   "dependencias": 63,
-  "dev_dependencias": 38,
+  "dev_dependencias": 35,
   "principais": {
    "@supabase/supabase-js": "^2.119.2",
    "@tanstack/react-query": "^5.108.4",

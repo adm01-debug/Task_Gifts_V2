@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 247,
+ "total": 250,
  "por_camada": {
   "integrations": 3,
   "lib": 137,
   "python": 3,
-  "services": 101,
+  "services": 104,
   "utils": 3
  },
  "arquivos": [
@@ -324,7 +324,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 13183,
+   "linhas": 13237,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -333,7 +333,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 21,
+   "usado_por": 24,
    "usado_por_modulos": [
     "components/admin",
     "hooks",
@@ -4859,7 +4859,7 @@
     "achievementsService"
    ],
    "export_default": null,
-   "linhas": 295,
+   "linhas": 312,
    "tabelas": [
     "achievements",
     "kudos",
@@ -4878,9 +4878,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_modulos": [
     "hooks",
+    "pages",
     "services",
     "services/behavioralBadges"
    ],
@@ -5263,7 +5264,7 @@
     "auditService"
    ],
    "export_default": null,
-   "linhas": 226,
+   "linhas": 243,
    "tabelas": [
     "audit_logs"
    ],
@@ -5276,9 +5277,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_modulos": [
     "hooks",
+    "pages",
     "services"
    ],
    "coberto_por_testes": 3,
@@ -5710,7 +5712,7 @@
     "certificationsService"
    ],
    "export_default": null,
-   "linhas": 373,
+   "linhas": 397,
    "tabelas": [
     "certifications",
     "profiles",
@@ -5726,7 +5728,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components",
     "components/certifications",
@@ -6833,7 +6835,7 @@
     "nineBoxService"
    ],
    "export_default": null,
-   "linhas": 129,
+   "linhas": 141,
    "tabelas": [
     "nine_box_evaluations"
    ],
@@ -6846,7 +6848,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -7134,9 +7136,10 @@
     "pdiService"
    ],
    "export_default": null,
-   "linhas": 112,
+   "linhas": 156,
    "tabelas": [
     "development_plan_actions",
+    "development_plans",
     "pdi_checkins",
     "pdi_mentors",
     "pdi_templates"
@@ -7148,7 +7151,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
     "hooks"
    ],
@@ -7225,6 +7228,34 @@
     "hooks"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/postmortemActionsService.ts",
+   "camada": "services",
+   "exports": [
+    "PostmortemAction",
+    "PostmortemActionInsert",
+    "PostmortemActionUpdate",
+    "postmortemActionsService"
+   ],
+   "export_default": null,
+   "linhas": 38,
+   "tabelas": [
+    "postmortem_actions"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {
@@ -7323,7 +7354,7 @@
     "profilesService"
    ],
    "export_default": null,
-   "linhas": 260,
+   "linhas": 292,
    "tabelas": [
     "profiles",
     "profiles_public"
@@ -7343,7 +7374,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 17,
+   "usado_por": 19,
    "usado_por_modulos": [
     "components/manager",
     "components/profile",
@@ -7501,7 +7532,7 @@
     "questsService"
    ],
    "export_default": null,
-   "linhas": 317,
+   "linhas": 327,
    "tabelas": [
     "custom_quests",
     "quest_assignments",
@@ -7514,10 +7545,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components/manager",
-    "hooks"
+    "hooks",
+    "pages"
    ],
    "coberto_por_testes": 2,
    "orfao": false
@@ -7909,6 +7941,33 @@
    "orfao": false
   },
   {
+   "arquivo": "src/services/slaTargetsService.ts",
+   "camada": "services",
+   "exports": [
+    "SlaTarget",
+    "SlaTargetInsert",
+    "slaTargetsService"
+   ],
+   "export_default": null,
+   "linhas": 19,
+   "tabelas": [
+    "sla_targets"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
    "arquivo": "src/services/socialFeedService.ts",
    "camada": "services",
    "exports": [
@@ -8125,6 +8184,34 @@
     "pages"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/userDevicesService.ts",
+   "camada": "services",
+   "exports": [
+    "NewDeviceAlert",
+    "UserDevice",
+    "userDevicesService"
+   ],
+   "export_default": null,
+   "linhas": 30,
+   "tabelas": [
+    "new_device_alerts",
+    "user_devices"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {

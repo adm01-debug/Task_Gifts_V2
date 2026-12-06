@@ -4120,7 +4120,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 6,
+   "usada_no_front": 5,
    "usada_em_edges": [
     "admin-alerts",
     "churn-prediction",
@@ -8467,7 +8467,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 3,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
     "update_certifications_updated_at"
@@ -11747,7 +11747,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 7,
+   "usada_no_front": 6,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -19848,7 +19848,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 4,
+   "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -22784,7 +22784,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
     "trg_pm_action_completed",
@@ -23713,7 +23713,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 28,
+   "usada_no_front": 26,
    "usada_em_edges": [
     "admin-alerts",
     "churn-prediction",
@@ -25117,7 +25117,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 4,
+   "usada_no_front": 3,
    "usada_em_edges": [
     "competency-alerts",
     "trail-recommendations"
@@ -28576,7 +28576,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 3,
+   "usada_no_front": 4,
    "usada_em_edges": [],
    "triggers": [
     "trg_sla_targets_updated"
@@ -30018,7 +30018,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 3,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "competency-alerts"
    ],
@@ -30506,7 +30506,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 4,
+   "usada_no_front": 3,
    "usada_em_edges": [
     "admin-alerts"
    ],

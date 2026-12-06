@@ -4157,6 +4157,7 @@
    "src/services/pdiGeneratorService.ts",
    "src/services/pdiService.ts",
    "src/services/permissionsService.ts",
+   "src/services/postmortemActionsService.ts",
    "src/services/purchaseGovernanceService.ts",
    "src/services/pushHistoryService.ts",
    "src/services/pushSubscriptionService.ts",
@@ -4168,10 +4169,12 @@
    "src/services/seasonalEventsService.ts",
    "src/services/securityService.ts",
    "src/services/sequenceGameService.ts",
+   "src/services/slaTargetsService.ts",
    "src/services/socialFeedService.ts",
    "src/services/successionService.ts",
    "src/services/tournamentService.ts",
    "src/services/tradingCardsService.ts",
+   "src/services/userDevicesService.ts",
    "src/services/wagerIntegrityReviewEventService.ts"
   ]
  }

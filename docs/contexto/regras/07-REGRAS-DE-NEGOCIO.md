@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fe235c6379` · branch `main` · 2026-12-06 21:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4de9851f3d` · branch `main` · 2026-12-06 22:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1252,7 +1252,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `online` | escreve | `src/stories/data-display/StatsAndTables.stories.tsx` |
 | `status` | `open` | compara, escreve | `src/components/prediction/PredictionAdminRow.tsx`<br>`src/components/prediction/PredictionMarketCard.tsx`<br>`src/lib/goalBetCountdown.ts`<br>`src/lib/goalBetFilter.ts`<br>`src/lib/goalBetStakePreview.ts`<br>… +4 |
 | `status` | `opened` | compara | `src/components/cards/PackList.tsx` |
-| `status` | `pending` | compara, escreve, filtra | `src/components/admin/PasswordResetApprovalPanel.tsx`<br>`src/components/cards/TradeInbox.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/engagement/plans/ActionPlanItemList.tsx`<br>`src/components/navigation/TopLoadingBar.tsx`<br>… +27 |
+| `status` | `pending` | compara, escreve, filtra | `src/components/admin/PasswordResetApprovalPanel.tsx`<br>`src/components/cards/TradeInbox.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/engagement/plans/ActionPlanItemList.tsx`<br>`src/components/navigation/TopLoadingBar.tsx`<br>… +26 |
 | `status` | `processing` | compara, escreve, filtra | `src/components/trails/AICourseBuilderDialog.tsx`<br>`src/lib/pushOutbox.ts`<br>`supabase/functions/_shared/webhookSecurity.ts`<br>`supabase/functions/ai-course-builder/index.ts` |
 | `status` | `published` | compara, filtra | `src/pages/Postmortems.tsx`<br>`src/services/trailsService.ts`<br>`supabase/functions/trail-recommendations/index.ts` |
 | `status` | `punctual` | compara | `src/components/AttendanceCalendar.tsx` |
@@ -3410,14 +3410,11 @@ _nenhum item encontrado_
 | 200 | `src/components/security/LoginAttemptsPanel.tsx` |
 | 100 | `src/components/security/SecurityAlertsPanel.tsx` |
 | 100 | `src/components/security/SessionsPanel.tsx` |
-| 10 | `src/hooks/usePDIAlerts.ts` |
-| 20 | `src/hooks/usePDIAlerts.ts` |
 | 500 | `src/pages/AdminTelemetria.tsx` |
 | 50 | `src/pages/BurnRate.tsx` |
 | 36 | `src/pages/ExecutiveMonthlyReport.tsx` |
 | 200 | `src/pages/Postmortems.tsx` |
 | 200 | `src/pages/Runbook.tsx` |
-| 5 | `src/pages/SecurityDashboard.tsx` |
 | 50 | `src/pages/WebhookSubscriptionDetail.tsx` |
 | 1 | `src/services/attendanceService.ts` |
 | 100 | `src/services/auctionService.ts` |
@@ -3427,6 +3424,7 @@ _nenhum item encontrado_
 | 50 | `src/services/campaignImportService.ts` |
 | 500 | `src/services/campaignImportService.ts` |
 | 50 | `src/services/campaignTeamsService.ts` |
+| 10 | `src/services/certificationsService.ts` |
 | 10 | `src/services/checkinsService.ts` |
 | 30 | `src/services/departmentWarService.ts` |
 | 50 | `src/services/departmentWarService.ts` |
@@ -3438,10 +3436,12 @@ _nenhum item encontrado_
 | 400 | `src/services/luckyWheelService.ts` |
 | 30 | `src/services/mentorshipService.ts` |
 | 1 | `src/services/nineBoxService.ts` |
+| 10 | `src/services/nineBoxService.ts` |
 | 1 | `src/services/oneOnOnePreparationService.ts` |
 | 10 | `src/services/oneOnOnePreparationService.ts` |
 | 5 | `src/services/oneOnOnePreparationService.ts` |
 | 1 | `src/services/passwordResetService.ts` |
+| 20 | `src/services/pdiService.ts` |
 | 100 | `src/services/predictionMarketService.ts` |
 | 200 | `src/services/predictionMarketService.ts` |
 | 50 | `src/services/predictionMarketService.ts` |
@@ -4484,7 +4484,6 @@ _nenhum item encontrado_
 | Isolado do bloco de mercados: uma falha no ranking não pode | `src/pages/PredictionMarketsPage.tsx` |
 | Avancar valida apenas os campos desta etapa: erro aparece no campo e o | `src/pages/QuestBuilder.tsx` |
 | moedas, prazo, participantes, tags) v\u00eam do schema central em vez de | `src/pages/QuestBuilder.tsx` |
-| ").eq("user_id", user?.id as string).order("created_at", { ascending: false }).limit(5); | `src/pages/SecurityDashboard.tsx` |
 | apenas fallback caso o tipo ainda não esteja cadastrado em sla_targets. | `src/pages/SecurityRunbook.tsx` |
 | Depois disso o dialogo libera a saida: requisicao pendurada nao pode prender o modal. | `src/pages/Shop.tsx` |
 | Etapa 158: sem conexao o resgate nao pode ser enviado (o card ja barra a | `src/pages/Shop.tsx` |
@@ -4494,4 +4493,5 @@ _nenhum item encontrado_
 | replace: o formulario de criacao nao deve voltar com o Voltar. | `src/pages/WebhookSubscriptionNew.tsx` |
 | o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhooksAdmin.tsx` |
 | * A autorização é feita no banco: apenas admin/manager conseguem executar a RPC. | `src/services/actionPlanGeneratorService.ts` |
-| … +105 linhas — lista completa em `context.json` | |
+| * Chaves que passaram do prazo de rotação recomendado. */ | `src/services/apiKeysService.ts` |
+| … +104 linhas — lista completa em `context.json` | |

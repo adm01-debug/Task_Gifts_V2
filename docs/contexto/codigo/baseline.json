@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fe235c637983a8292b36bdfa24dd36a6869731e0",
+  "commit": "4de9851f3d71f421a88b9562d1c19e8895d2c75e",
   "branch": "main",
-  "data_commit": "2026-12-06T18:27:37-03:00",
+  "data_commit": "2026-12-06T19:10:36-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "4de9851",
+    "data": "2026-12-06",
+    "assunto": "refactor: tira consultas diretas ao supabase das paginas (anexo A75) (#527)"
+   },
    {
     "sha": "fe235c6",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "43af463",
     "data": "2026-12-06",
     "assunto": "fix: reacao otimista e toast fora da camada de service (anexo A) (#491)"
-   },
-   {
-    "sha": "50ff7e9",
-    "data": "2026-12-06",
-    "assunto": "perf: ranking por contagem agregada e limpeza de arquivo orfao (anexo A) (#490)"
    }
   ],
-  "arquivos_mudados_7d": 1063,
+  "arquivos_mudados_7d": 1068,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -206,16 +206,16 @@
     "mudancas": 28
    },
    {
-    "arquivo": "scripts/db-audit/consultas.sql",
-    "mudancas": 20
-   },
-   {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
     "mudancas": 20
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
     "mudancas": 20
+   },
+   {
+    "arquivo": "scripts/db-audit/consultas.sql",
+    "mudancas": 19
    },
    {
     "arquivo": "src/index.css",
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": "src/pages/Checkins.tsx",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "src/pages/Profile.tsx",
@@ -254,7 +254,15 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/pages/IncidentMetrics.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/pages/Index.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/pages/PersonalStats.tsx",
     "mudancas": 11
    },
    {
@@ -282,19 +290,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/IncidentMetrics.tsx",
+    "arquivo": "src/pages/Duels.tsx",
     "mudancas": 10
    },
    {
     "arquivo": "src/pages/NotFound.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/pages/PersonalStats.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/pages/SocialFeed.tsx",
     "mudancas": 10
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1936,
-  "arquivos_codigo": 1479,
-  "linhas_codigo": 268483,
+  "arquivos_total": 1939,
+  "arquivos_codigo": 1482,
+  "linhas_codigo": 268735,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 142,
-   "linhas": 16486
+   "linhas": 16417
   },
   "src/i18n": {
    "arquivos": 1,
@@ -416,7 +416,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 13239
+   "linhas": 13293
   },
   "src/lib": {
    "arquivos": 137,
@@ -428,11 +428,11 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 26329
+   "linhas": 26353
   },
   "src/services": {
-   "arquivos": 101,
-   "linhas": 23089
+   "arquivos": 104,
+   "linhas": 23332
   },
   "src/stories": {
    "arquivos": 30,
@@ -478,7 +478,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 13183
+   "linhas": 13237
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -498,7 +498,7 @@
   },
   {
    "arquivo": "src/pages/Postmortems.tsx",
-   "linhas": 1081
+   "linhas": 1079
   },
   {
    "arquivo": "src/components/lms/ModuleViewer.tsx",
@@ -530,7 +530,7 @@
   },
   {
    "arquivo": "src/pages/ExecutiveMonthlyReport.tsx",
-   "linhas": 750
+   "linhas": 753
   },
   {
    "arquivo": "scripts/db-audit/check-migration-drift.mjs",
@@ -578,7 +578,7 @@
   }
  ],
  "qualidade": {
-  "any": 72,
+  "any": 62,
   "console_log": 88,
   "ts_ignore": 0,
   "eslint_disable": 0,

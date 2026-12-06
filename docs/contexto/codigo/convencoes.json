@@ -18,7 +18,7 @@
   ],
   "servicos_logica": [
    "src/lib (137)",
-   "src/services (101)",
+   "src/services (104)",
    "src/integrations (3)"
   ],
   "testes": [
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "refactor: tira consultas diretas ao supabase das paginas (anexo A75) (#527)",
    "fix: lote J do anexo A (A65, A74, A32) (#524)",
    "feat(observabilidade): release definido e sourcemaps ocultos no Sentry (anexo A18) (#511)",
    "fix: tipa rpcs de economia e tabela goal_templates (A7/A8) (#515)",
-   "fix(qualidade): barra de progresso real, eNPS responsivo e toast fora dos services (A38, A41, A49) (#514)",
-   "chore(runtime): fixa Node 24 em engines e .nvmrc (A59) (#513)"
+   "fix(qualidade): barra de progresso real, eNPS responsivo e toast fora dos services (A38, A41, A49) (#514)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -3253,16 +3253,9 @@
     "usePDIAlertCounts",
     "usePDIAlerts"
    ],
-   "linhas": 279,
+   "linhas": 237,
    "dominio": "hooks",
-   "tabelas": [
-    "certifications",
-    "development_plan_actions",
-    "development_plans",
-    "nine_box_evaluations",
-    "profiles",
-    "user_certifications"
-   ],
+   "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
@@ -4621,11 +4614,9 @@
    "hooks_exportados": [
     "useUserRank"
    ],
-   "linhas": 74,
+   "linhas": 47,
    "dominio": "hooks",
-   "tabelas": [
-    "profiles"
-   ],
+   "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
