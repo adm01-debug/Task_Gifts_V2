@@ -32,6 +32,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { usePulseSurveys } from "@/hooks/usePulseSurveys";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { META_SUS, PERGUNTAS_SUS, rotuloSUS, susMedio } from "@/lib/sus";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -77,6 +78,7 @@ export function SurveyCreator() {
 
   const rascunhoSujo =
     formData.title.trim() !== "" || formData.description.trim() !== "";
+  const telemetria = useFormTelemetry("survey_creator", { dirty: rascunhoSujo });
   const fecharSemCriar = () => {
     setIsDialogOpen(false);
     setFormData({
@@ -97,13 +99,16 @@ export function SurveyCreator() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    telemetria.iniciar("title");
 
     if (!formData.title.trim()) {
+      telemetria.falhou("title");
       toast.error("Título é obrigatório");
       return;
     }
 
     if (!formData.ends_at) {
+      telemetria.falhou("ends_at");
       toast.error("Data de término é obrigatória");
       return;
     }
@@ -181,7 +186,9 @@ export function SurveyCreator() {
         starts_at: "",
         ends_at: "",
       });
+      telemetria.enviado();
     } catch {
+      telemetria.falhou();
       toast.error("Erro ao criar pesquisa");
     } finally {
       setIsSubmitting(false);

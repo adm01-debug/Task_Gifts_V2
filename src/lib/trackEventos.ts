@@ -10,7 +10,16 @@
  * Nunca lanca: telemetria com erro nao pode quebrar a navegacao.
  */
 
-export type NomeDeEvento = "nav_back" | "route_404" | "vital";
+export type NomeDeEvento =
+  | "nav_back"
+  | "route_404"
+  | "vital"
+  // Etapa 195: funil do formulario. `form_start` no primeiro campo tocado,
+  // `form_submit_error` so com o nome do campo, `form_abandon` na saida suja.
+  | "form_start"
+  | "form_submit_ok"
+  | "form_submit_error"
+  | "form_abandon";
 export type DadosDoEvento = Record<string, string | number | boolean | null | undefined>;
 
 type Destino = (evento: NomeDeEvento, dados: DadosDoEvento) => void;
