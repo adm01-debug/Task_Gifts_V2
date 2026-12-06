@@ -27,18 +27,31 @@ export function useUserRank() {
         };
       }
 
-      // Get all profiles ordered by XP to calculate rank
-      const { data: profiles, error } = await supabase
+      // Rank = 1 + quantos perfis tem mais XP que o meu. Antes a consulta
+      // baixava a tabela profiles inteira (id + xp de todos) a cada refetch de
+      // 2 min no dashboard; agora são 3 contagens agregadas no servidor.
+      const { data: meuPerfil, error: erroPerfil } = await supabase
         .from("profiles")
-        .select("id, xp")
-        .order("xp", { ascending: false });
+        .select("xp")
+        .eq("id", user.id)
+        .single();
 
-      if (error) throw error;
+      if (erroPerfil) throw erroPerfil;
 
-      const totalUsers = profiles?.length || 0;
-      const userIndex = profiles?.findIndex((p) => p.id === user.id) ?? -1;
-      const rank = userIndex >= 0 ? userIndex + 1 : null;
-      const userProfile = profiles?.find((p) => p.id === user.id);
+      const meuXp = meuPerfil?.xp ?? 0;
+
+      const [acima, total] = await Promise.all([
+        supabase.from("profiles").select("id", { count: "exact", head: true }).gt("xp", meuXp),
+        supabase.from("profiles").select("id", { count: "exact", head: true }),
+      ]);
+
+      if (acima.error) throw acima.error;
+      if (total.error) throw total.error;
+
+      const totalUsers = total.count ?? 0;
+      // Empate divide a posicao: quem chegou ao mesmo XP fica com o rank
+      // atribuido ao proprio XP, sem depender da ordem de retorno das linhas.
+      const rank = totalUsers > 0 ? (acima.count ?? 0) + 1 : null;
 
       const percentile =
         rank !== null && totalUsers > 0
@@ -50,7 +63,7 @@ export function useUserRank() {
         tier: getRankTier(rank),
         totalUsers,
         percentile,
-        xp: userProfile?.xp || 0,
+        xp: meuXp,
       };
     },
     enabled: !!user?.id,
