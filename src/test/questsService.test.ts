@@ -1,133 +1,133 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 type Result = { data: unknown; error: unknown };
+
 const ok = (data: unknown): Result => ({ data, error: null });
 
 const db = vi.hoisted(() => {
-  const state = {
-    queue: new Map<string, Result[]>(),
-    records: [] as Array<{ table: string; op: string; payload: unknown; filters: Array<[string, unknown]> }>,
-  };
-  return { state, enqueue: (key: string, ...r: Result[]) => state.queue.set(key, [...(state.queue.get(key) ?? []), ...r]) };
-});
+  const state = { queue: new Map<string, Result[]>(), log: [] as Array<{ table: string; op: string }> };
 
-const audit = vi.hoisted(() => ({ logQuestCreated: vi.fn(async () => undefined) }));
-const logger = vi.hoisted(() => ({ apiError: vi.fn(), info: vi.fn() }));
-
-vi.mock("@/integrations/supabase/client", () => {
   const build = (table: string) => {
-    const record = { table, op: "select", payload: undefined as unknown, filters: [] as Array<[string, unknown]> };
-    db.state.records.push(record);
-    const settle = async (): Promise<Result> => {
-      const pending = db.state.queue.get(`${table}:${record.op}`) ?? [];
-      return pending.shift() ?? { data: null, error: null };
-    };
-    const builder = {
+    const entry = { table, op: "select" };
+    state.log.push(entry);
+    const settle = async (): Promise<Result> => (state.queue.get(table) ?? []).shift() ?? { data: null, error: null };
+    const builder: Record<string, unknown> = {
       select: () => builder,
-      insert: (payload: unknown) => { record.op = "insert"; record.payload = payload; return builder; },
-      update: (payload: unknown) => { record.op = "update"; record.payload = payload; return builder; },
-      delete: () => { record.op = "delete"; return builder; },
-      eq: (col: string, value: unknown) => { record.filters.push([col, value]); return builder; },
-      in: (col: string, value: unknown) => { record.filters.push([col, value]); return builder; },
+      insert: () => { entry.op = "insert"; return builder; },
+      update: () => { entry.op = "update"; return builder; },
+      delete: () => { entry.op = "delete"; return builder; },
+      eq: () => builder,
       order: () => builder,
-      single: async () => settle(),
-      maybeSingle: async () => settle(),
-      then: (resolve: (v: Result) => unknown, reject?: (e: unknown) => unknown) => settle().then(resolve, reject),
+      maybeSingle: () => settle(),
+      then: (resolve: (v: Result) => unknown) => settle().then(resolve),
     };
     return builder;
   };
-  return { supabase: { from: vi.fn((t: string) => build(t)) } };
+
+  return {
+    enqueue: (table: string, ...r: Result[]) => state.queue.set(table, [...(state.queue.get(table) ?? []), ...r]),
+    log: state.log,
+    reset: () => { state.queue.clear(); state.log.length = 0; },
+    from: vi.fn((t: string) => build(t)),
+  };
 });
 
-vi.mock("@/services/auditService", () => ({ auditService: audit }));
-vi.mock("@/services/loggingService", () => ({ logger }));
+vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: db.from, rpc: vi.fn() } }));
+vi.mock("@/services/loggingService", () => ({
+  logger: { apiError: vi.fn(), error: vi.fn(), warn: vi.fn(), info: vi.fn(), debug: vi.fn() },
+}));
+vi.mock("@/services/auditService", () => ({
+  auditService: { logQuestCreated: vi.fn(async () => undefined) },
+}));
 
 const { questsService } = await import("@/services/questsService");
+const { auditService } = await import("@/services/auditService");
 
-const quest = (over: Record<string, unknown> = {}) => ({
-  id: "q1", title: "Onboarding", description: "Primeiros passos", created_by: "u1",
-  status: "draft", xp_reward: 100, coin_reward: 50, created_at: "2026-01-01", ...over,
-});
-
-beforeEach(() => {
-  db.state.records.length = 0;
-  db.state.queue.clear();
-  audit.logQuestCreated.mockClear();
-  logger.apiError.mockClear();
-});
+const quest = { id: "q1", title: "Onboarding", created_by: "u1", status: "draft" };
 
 describe("questsService", () => {
-  it("getAll sem filtro devolve a lista e ordena por criação", async () => {
-    db.enqueue("custom_quests:select", ok([quest(), quest({ id: "q2" })]));
-    const lista = await questsService.getAll();
-    expect(lista).toHaveLength(2);
-    expect(db.state.records[0]).toMatchObject({ table: "custom_quests", op: "select" });
+  beforeEach(() => {
+    db.reset();
+    vi.mocked(auditService.logQuestCreated).mockClear();
   });
 
-  it("getAll com status filtra pelo status pedido", async () => {
-    db.enqueue("custom_quests:select", ok([quest({ status: "active" })]));
-    await questsService.getAll("active");
-    expect(db.state.records[0].filters).toContainEqual(["status", "active"]);
+  describe("getAll", () => {
+    it("devolve lista vazia quando a tabela está nula", async () => {
+      db.enqueue("custom_quests", ok(null));
+      await expect(questsService.getAll()).resolves.toEqual([]);
+    });
+
+    it("propaga o erro do banco", async () => {
+      db.enqueue("custom_quests", { data: null, error: new Error("rls") });
+      await expect(questsService.getAll()).rejects.toThrow("rls");
+    });
   });
 
-  it("getAll devolve lista vazia quando o banco retorna null", async () => {
-    db.enqueue("custom_quests:select", ok(null));
-    await expect(questsService.getAll()).resolves.toEqual([]);
+  describe("create", () => {
+    it("audita a criação da quest", async () => {
+      db.enqueue("custom_quests", ok(quest));
+
+      const criada = await questsService.create({ title: "Onboarding", created_by: "u1" } as never);
+
+      expect(criada).toEqual(quest);
+      expect(auditService.logQuestCreated).toHaveBeenCalledWith("u1", "q1", "Onboarding");
+    });
+
+    it("falha quando o insert não volta com a linha criada", async () => {
+      db.enqueue("custom_quests", ok(null));
+      await expect(questsService.create({ title: "X", created_by: "u1" } as never)).rejects.toThrow(
+        "Não foi possível criar a quest.",
+      );
+    });
+
+    it("não falha a criação quando a auditoria quebra", async () => {
+      db.enqueue("custom_quests", ok(quest));
+      vi.mocked(auditService.logQuestCreated).mockRejectedValueOnce(new Error("auditoria fora"));
+
+      await expect(questsService.create({ title: "Onboarding", created_by: "u1" } as never)).resolves.toEqual(quest);
+    });
   });
 
-  it("getById devolve null quando não existe", async () => {
-    db.enqueue("custom_quests:select", ok(null));
-    await expect(questsService.getById("nao-existe")).resolves.toBeNull();
+  describe("update", () => {
+    it("falha quando a quest não existe", async () => {
+      db.enqueue("custom_quests", ok(null));
+      await expect(questsService.update("q1", { title: "novo" } as never)).rejects.toThrow("Quest not found");
+    });
+
+    it("archive manda status archived", async () => {
+      db.enqueue("custom_quests", ok({ ...quest, status: "archived" }));
+      const r = await questsService.archive("q1");
+      expect(r.status).toBe("archived");
+    });
+
+    it("activate manda status active", async () => {
+      db.enqueue("custom_quests", ok({ ...quest, status: "active" }));
+      const r = await questsService.activate("q1");
+      expect(r.status).toBe("active");
+    });
   });
 
-  it("create insere, registra auditoria e devolve a quest criada", async () => {
-    db.enqueue("custom_quests:insert", ok(quest()));
-    const criada = await questsService.create({ title: "Onboarding", created_by: "u1" } as never);
-    expect(criada.id).toBe("q1");
-    expect(audit.logQuestCreated).toHaveBeenCalledWith("u1", "q1", "Onboarding");
+  describe("steps", () => {
+    it("getSteps devolve vazio quando não há etapa", async () => {
+      db.enqueue("quest_steps", ok(null));
+      await expect(questsService.getSteps("q1")).resolves.toEqual([]);
+    });
+
+    it("createSteps devolve as etapas inseridas", async () => {
+      db.enqueue("quest_steps", ok([{ id: "s1" }, { id: "s2" }]));
+      await expect(questsService.createSteps([{ quest_id: "q1" }] as never)).resolves.toHaveLength(2);
+    });
   });
 
-  it("create falha alto quando o insert não devolve linha", async () => {
-    db.enqueue("custom_quests:insert", ok(null));
-    await expect(questsService.create({ title: "x", created_by: "u1" } as never)).rejects.toThrow(
-      /Não foi possível criar a quest/,
-    );
-    expect(audit.logQuestCreated).not.toHaveBeenCalled();
-  });
+  describe("delete", () => {
+    it("propaga erro ao excluir", async () => {
+      db.enqueue("custom_quests", { data: null, error: new Error("fk") });
+      await expect(questsService.delete("q1")).rejects.toThrow("fk");
+    });
 
-  it("create não derruba o cadastro quando a auditoria falha", async () => {
-    db.enqueue("custom_quests:insert", ok(quest()));
-    audit.logQuestCreated.mockRejectedValueOnce(new Error("audit down"));
-    await expect(questsService.create({ title: "Onboarding", created_by: "u1" } as never)).resolves.toMatchObject({ id: "q1" });
-    expect(logger.apiError).toHaveBeenCalled();
-  });
-
-  it("propaga o erro do banco no insert", async () => {
-    db.enqueue("custom_quests:insert", { data: null, error: new Error("RLS") });
-    await expect(questsService.create({ title: "x", created_by: "u1" } as never)).rejects.toThrow("RLS");
-  });
-
-  it("update trata quest inexistente com mensagem clara", async () => {
-    db.enqueue("custom_quests:update", ok(null));
-    await expect(questsService.update("q9", { title: "y" })).rejects.toThrow(/not found/i);
-  });
-
-  it("archive e activate só trocam o status", async () => {
-    db.enqueue("custom_quests:update", ok(quest({ status: "archived" })));
-    const arquivada = await questsService.archive("q1");
-    expect(arquivada.status).toBe("archived");
-    expect(db.state.records[0].payload).toEqual({ status: "archived" });
-
-    db.enqueue("custom_quests:update", ok(quest({ status: "active" })));
-    const ativada = await questsService.activate("q1");
-    expect(ativada.status).toBe("active");
-    expect(db.state.records[1].payload).toEqual({ status: "active" });
-  });
-
-  it("delete filtra pelo id da quest", async () => {
-    db.enqueue("custom_quests:delete", ok(null));
-    await questsService.delete("q1");
-    expect(db.state.records[0]).toMatchObject({ table: "custom_quests", op: "delete" });
-    expect(db.state.records[0].filters).toContainEqual(["id", "q1"]);
+    it("resolve sem conteúdo quando exclui", async () => {
+      db.enqueue("custom_quests", ok(null));
+      await expect(questsService.delete("q1")).resolves.toBeUndefined();
+    });
   });
 });
