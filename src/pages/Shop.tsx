@@ -74,7 +74,9 @@ export default function Shop() {
   // Item aberto vive em ?item=<id>: o link colado no Teams abre a recompensa
   // certa, e Voltar fecha o dialogo em vez de sair da loja.
   const [searchParams, setSearchParams] = useSearchParams();
-  const itemDaUrl = searchParams.get("item");
+  // `?reward=<id>` e' o nome usado nos links compartilhados (busca global e
+  // notificacao); `?item=` continua valendo para os links ja' enviados.
+  const itemDaUrl = searchParams.get("reward") ?? searchParams.get("item");
   const [selectedRewardId, setSelectedRewardId] = useState<string | null>(itemDaUrl);
   const selectedReward = useMemo(
     () => (selectedRewardId ? rewards?.find((r) => r.id === selectedRewardId) ?? null : null),
@@ -86,6 +88,9 @@ export default function Shop() {
     setSearchParams(
       (atuais) => {
         const proximos = new URLSearchParams(atuais);
+        // Um so' nome na URL depois da acao: o link compartilhado volta a ser
+        // canonico e fechar o dialogo nao deixa `?reward=` para tras.
+        proximos.delete("reward");
         if (reward) proximos.set("item", reward.id);
         else proximos.delete("item");
         return proximos;
@@ -116,6 +121,7 @@ export default function Shop() {
       (atuais) => {
         const proximos = new URLSearchParams(atuais);
         proximos.delete("item");
+        proximos.delete("reward");
         return proximos;
       },
       { replace: true },

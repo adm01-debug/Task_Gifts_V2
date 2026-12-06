@@ -9,10 +9,12 @@ import { formatNumber } from "@/lib/format";
 interface CreateDuelDialogProps {
   userId: string;
   onClose: () => void;
+  /** Oponente ja' escolhido no link (?oponente=<id>): abre o duelo direcionado. */
+  oponenteInicial?: string | null;
 }
 
-export const CreateDuelDialog = forwardRef<HTMLDivElement, CreateDuelDialogProps>(({ userId, onClose }, ref) => {
-  const [selectedOpponent, setSelectedOpponent] = useState<string | null>(null);
+export const CreateDuelDialog = forwardRef<HTMLDivElement, CreateDuelDialogProps>(({ userId, onClose, oponenteInicial }, ref) => {
+  const [selectedOpponent, setSelectedOpponent] = useState<string | null>(oponenteInicial ?? null);
   const [message, setMessage] = useState("");
   const [duration, setDuration] = useState(24);
 

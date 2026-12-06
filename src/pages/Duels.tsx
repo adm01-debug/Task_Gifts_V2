@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { Swords, Trophy, Target, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -19,7 +19,23 @@ import { SkeletonDuelList } from "@/components/ui/skeleton";
 const Duels = () => {
   const navigate = useNavigate();
   const { user, loading } = useAuth();
-  const [dialogOpen, setDialogOpen] = useState(false);
+  // `?novo=1&oponente=<id>`: o link "desafiar" abre o dialogo de duelo ja' com
+  // a pessoa escolhida, em vez de cair na pagina vazia.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const abrirNovo = searchParams.get("novo") === "1";
+  const oponenteDoLink = searchParams.get("oponente");
+  const [dialogOpen, setDialogOpen] = useState(abrirNovo);
+  const alterarDialogo = (aberto: boolean) => {
+    setDialogOpen(aberto);
+    if (!aberto && (abrirNovo || oponenteDoLink)) {
+      setSearchParams((atuais) => {
+        const proximos = new URLSearchParams(atuais);
+        proximos.delete("novo");
+        proximos.delete("oponente");
+        return proximos;
+      }, { replace: true });
+    }
+  };
   /** Nome do adversário do duelo que está sendo recusado/cancelado (etapa 124). */
   const [oponenteAtual, setOponenteAtual] = useState("");
   const [pendingAction, setPendingAction] = useState<{ duelId: string; type: 'accept' | 'decline' | 'cancel' } | null>(null);
@@ -67,9 +83,9 @@ const Duels = () => {
          <div className="bg-background pb-24">
            <FloatingActionButton actions={fabActions} />
           <header className="px-4 py-6 border-b border-border/50 mb-6 flex items-center justify-end">
-            <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+            <Dialog open={dialogOpen} onOpenChange={alterarDialogo}>
               <DialogTrigger asChild><Button className="gap-2"><Target className="w-4 h-4" />Novo duelo</Button></DialogTrigger>
-              <DialogContent className="max-w-md"><DialogHeader><DialogTitle className="flex items-center gap-2"><Swords className="w-5 h-5 text-destructive" />Criar desafio</DialogTitle></DialogHeader>{user && <CreateDuelDialog userId={user.id} onClose={() => setDialogOpen(false)} />}</DialogContent>
+              <DialogContent className="max-w-md"><DialogHeader><DialogTitle className="flex items-center gap-2"><Swords className="w-5 h-5 text-destructive" />Criar desafio</DialogTitle></DialogHeader>{user && <CreateDuelDialog userId={user.id} onClose={() => alterarDialogo(false)} oponenteInicial={oponenteDoLink} />}</DialogContent>
             </Dialog>
           </header>
            <div className="container max-w-4xl mx-auto px-6 py-8 space-y-8">
