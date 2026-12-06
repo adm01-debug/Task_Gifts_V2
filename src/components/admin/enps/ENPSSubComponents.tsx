@@ -217,8 +217,8 @@ export function SurveyResultsCard({ surveyId }: { surveyId: string }) {
         <CardDescription>Última pesquisa - {stats.total} respostas</CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="flex items-center gap-6">
-          <div className="w-[200px] h-[200px]">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-6">
+          <div className="w-full max-w-[200px] aspect-square mx-auto sm:mx-0 shrink-0">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie data={pieData} cx="50%" cy="50%" innerRadius={50} outerRadius={80} dataKey="value"

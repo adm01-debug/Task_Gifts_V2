@@ -25,7 +25,6 @@ interface RewardCardProps {
    { reward, userCoins, coinsLoading = false, onPurchase, purchasingRewardId, resgateEmAndamento = false },
    ref
  ) {
-    const [isHovered, setIsHovered] = useState(false);
    const isPurchasing = purchasingRewardId === reward.id;
    const rarityConfig = shopService.getRarityConfig(reward.rarity);
    const categoryConfig = shopService.getCategoryConfig(reward.category);
@@ -45,13 +44,12 @@ interface RewardCardProps {
        initial={{ opacity: 0, y: 20 }}
        animate={{ opacity: 1, y: 0 }}
         whileHover={{ y: -8 }}
-        onHoverStart={() => setIsHovered(true)}
-        onHoverEnd={() => setIsHovered(false)}
         className="h-full group"
      >
         <Card className={cn(
           "relative overflow-hidden h-full border-none transition-all duration-500 bg-[#0d0e14] shadow-2xl ring-1 ring-border",
-          isHovered && "ring-border shadow-[0_0_30px_rgba(0,0,0,0.5)]"
+          // group-hover em vez de estado React: reage igual ao toque no mobile.
+          "group-hover:ring-border group-hover:shadow-[0_0_30px_rgba(0,0,0,0.5)]"
         )}>
          {/* Rarity Background Glow */}
           <div 
@@ -106,7 +104,7 @@ interface RewardCardProps {
               <div className="absolute inset-0 bg-muted/60 rounded-full blur-3xl opacity-20 group-hover:opacity-40 transition-opacity" />
               
              <motion.div
-                animate={isHovered ? { scale: 1.1, rotate: [0, 2, -2, 0] } : { scale: 1 }}
+                whileHover={{ scale: 1.1 }}
                 transition={{ duration: 0.5 }}
                 className={cn(
                   "w-24 h-24 rounded-[2rem] flex items-center justify-center text-4xl relative z-10 shadow-2xl ring-2 ring-border",
@@ -121,6 +119,9 @@ interface RewardCardProps {
                                     src={reward.image_url}
                                     alt={reward.name}
                                     loading="lazy"
+                                    decoding="async"
+                                    width={96}
+                                    height={96}
                                     className="absolute inset-0 w-full h-full object-cover rounded-[2rem] filter group-hover:brightness-110 transition-all"
                                   />
                                 ) : (
