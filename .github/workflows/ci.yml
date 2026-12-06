@@ -33,9 +33,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
 
+      # bun.lock está em lockfileVersion 3, que só o bun 1.1.x lê. A partir do
+      # 1.2.0 o install com --frozen-lockfile aborta com "Unknown lockfile
+      # version". Pin explícito evita que "latest" quebre o job sem PR nenhum.
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: "1.1.38"
 
       - name: Install dependencies
         run: bun install --frozen-lockfile

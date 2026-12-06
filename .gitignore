@@ -52,3 +52,6 @@ deno.lock
 # Canal MCP de administracao: contem token de acesso total ao banco.
 # Nao versionar; crie localmente com a URL completa (ver .mcp.example.json).
 .mcp.json
+
+# lockfile binário antigo do bun (o versionado é bun.lock)
+bun.lockb
