@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import * as Sentry from "@sentry/react";
 import { PARAMETROS_SECRETOS, urlSemSegredo } from "@/lib/sentryPrivacidade";
 import { ligarDestinoSentry } from "@/lib/destinoSentryDeEventos";
+import { iniciarWebVitals } from "@/lib/webVitals";
 import App from "./App.tsx";
 import "./index.css";
 
@@ -121,6 +122,10 @@ if (SENTRY_DSN) {
 // mensagem. Sem DSN o SDK e no-op; o kill-switch VITE_ENABLE_ANALYTICS e o
 // Do-Not-Track sao checados dentro do track().
 ligarDestinoSentry();
+
+// Etapa 185: LCP, CLS, INP e TTFB de campo por rota (tambem respeitam o
+// kill-switch e o Do-Not-Track dentro do track()).
+iniciarWebVitals();
 
 
 // Depois de um deploy, os chunks antigos somem do CDN e qualquer import()

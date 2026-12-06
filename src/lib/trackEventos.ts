@@ -1,5 +1,5 @@
 /**
- * Ponto unico de evento de UX do front (etapas 183 e 193 do plano de UX).
+ * Ponto unico de evento de UX do front (etapas 183, 184, 185 e 193 do plano de UX).
  *
  * Os eventos ficam numa fila em memoria e sao entregues por quem os consome
  * (`registrarDestinoDeEventos`). Hoje o destino e o Sentry (breadcrumb +
@@ -10,7 +10,7 @@
  * Nunca lanca: telemetria com erro nao pode quebrar a navegacao.
  */
 
-export type NomeDeEvento = "nav_back";
+export type NomeDeEvento = "nav_back" | "route_404" | "vital";
 export type DadosDoEvento = Record<string, string | number | boolean | null | undefined>;
 
 type Destino = (evento: NomeDeEvento, dados: DadosDoEvento) => void;
@@ -19,7 +19,7 @@ const destinos: Destino[] = [];
 const fila: { evento: NomeDeEvento; dados: DadosDoEvento; ts: number }[] = [];
 
 /** Limite de memoria para o caso de o destino falhar ou nao existir. */
-const TAMANHO_MAXIMO_DA_FILA = 50;
+const TAMANHO_MAXIMO_DA_FILA = 100;
 
 function coletaPermitida(): boolean {
   // Desligado pelo kill-switch ou pelo cabecalho Do-Not-Track do navegador.
@@ -76,4 +76,37 @@ export function eventosNaFila() {
 /** So para teste: zera a fila entre casos. */
 export function limparEventos(): void {
   fila.length = 0;
+}
+
+/**
+ * Dedupe do 404 por caminho (etapa 184): StrictMode monta o efeito duas vezes e
+ * voltar para a mesma rota morta nao e um 404 novo. Devolve `true` quando o
+ * evento ja tinha sido emitido nesta sessao.
+ */
+const quatroCentoEQuatroVistos = new Set<string>();
+
+export function registrarQuatroCentoEQuatro(caminho: string, estado: unknown): boolean {
+  const chave = caminho + (estado ? JSON.stringify(estado) : "");
+  if (quatroCentoEQuatroVistos.has(chave)) return true;
+  quatroCentoEQuatroVistos.add(chave);
+  return false;
+}
+
+/** Referrer interno (mesma origem) vira o padrao da pagina anterior; externo fica "externo". */
+export function referrerDeOrigem(referrer: string): string {
+  if (!referrer) return "nenhum";
+  try {
+    const url = new URL(referrer);
+    if (typeof window !== "undefined" && url.origin === window.location.origin) {
+      return padraoDaRota(url.pathname);
+    }
+    return "externo";
+  } catch {
+    return "externo";
+  }
+}
+
+/** So para teste: esquece os 404 ja emitidos. */
+export function limparQuatroCentoEQuatro(): void {
+  quatroCentoEQuatroVistos.clear();
 }
