@@ -4,7 +4,18 @@ import path from "path";
 import { VitePWA } from "vite-plugin-pwa";
 
 // https://vitejs.dev/config/
+// Anexo A18: o release do Sentry era `undefined`, então erros de produção não
+// eram ligados ao commit que os gerou. Usa VITE_APP_VERSION (definido pelo CI)
+// ou o SHA do commit (Vercel) como identificador.
+const VERSAO_DO_APP =
+  process.env.VITE_APP_VERSION ||
+  process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ||
+  "dev";
+
 export default defineConfig(() => ({
+  define: {
+    "import.meta.env.VITE_APP_VERSION": JSON.stringify(VERSAO_DO_APP),
+  },
   server: {
     host: "::",
     port: 8080,
@@ -164,6 +175,10 @@ export default defineConfig(() => ({
     },
   },
   build: {
+    // Anexo A18: stack trace legível no Sentry. `hidden` não deixa a diretiva
+    // sourceMappingURL no bundle, então o mapa não é servido ao navegador —
+    // só quem tem acesso ao Sentry consegue desminificar.
+    sourcemap: "hidden",
     rollupOptions: {
       output: {
         // Vite 8 (rolldown) exige manualChunks como função; preserva a intenção
