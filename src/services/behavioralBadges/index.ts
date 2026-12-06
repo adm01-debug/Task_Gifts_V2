@@ -139,11 +139,6 @@ type AttendanceRow = { check_in: string };
       } as BehaviorMetrics;
     },
 
-    // Singleton instance of GamificationContext safe methods
-    _getGamification() {
-      return (window as unknown as { __GAMIFICATION_CONTEXT__?: { unlockAchievement: (name: string, description: string) => void } }).__GAMIFICATION_CONTEXT__;
-    },
-
    async checkAndAwardBadges(userId: string): Promise<string[]> {
      try {
        const metrics = await this.getUserMetrics(userId);
@@ -154,13 +149,9 @@ type AttendanceRow = { check_in: string };
           if (result.success) {
             awardedBadges.push(badge.key);
             logger.info(`Badge desbloqueado: ${badge.name} para usuário ${userId}`, "behavioralBadges");
-            
-            // Try to trigger UI toast if context was exposed
-            const gamification = this._getGamification();
-            if (gamification) {
-              gamification.unlockAchievement(badge.name, badge.description);
-            }
-            // Trigger haptic feedback
+            // Anexo A10: a UI é avisada pelo hook (useBehavioralBadges via
+            // AchievementNotification), que já toca som e vibração — o toast
+            // extra pelo window.__GAMIFICATION_CONTEXT__ duplicava o aviso.
             triggerHaptic(badge.rarity === 'legendary' || badge.rarity === 'epic' ? 'heavy' : 'medium');
           }
          }
