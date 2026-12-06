@@ -8,6 +8,7 @@ import { BackLink } from "@/components/navigation/BackLink";
 import { ErrorState } from "@/components/ui/error-state";
 import { aliasAntigo, rotasSemelhantes } from "@/lib/rotaSemelhante";
 import { useSmartBack } from "@/hooks/useNavigationHelpers";
+import { padraoDaRota, referrerDeOrigem, registrarQuatroCentoEQuatro, track } from "@/lib/trackEventos";
 
 const NotFound = () => {
   const location = useLocation();
@@ -27,6 +28,17 @@ const NotFound = () => {
     // O useRouteTitle roda antes e nao conhece esta rota; o SEOHead so cuida
     // das metatags (og/twitter), por isso o title e aplicado aqui.
   }, [location.pathname]);
+
+  // Etapa 184: em producao o 404 precisa chegar ao painel, nao so ao console.
+  // Uma vez por caminho (StrictMode/remontagem nao duplicam o evento).
+  useEffect(() => {
+    if (registrarQuatroCentoEQuatro(location.pathname, location.state)) return;
+    track("route_404", {
+      path: padraoDaRota(location.pathname),
+      referrer: referrerDeOrigem(document.referrer),
+      source: (location.state as { from?: string } | null)?.from ? "interno" : "direto",
+    });
+  }, [location.pathname, location.state]);
 
   if (import.meta.env.DEV) {
     console.warn("404 Error: User attempted to access non-existent route:", location.pathname);

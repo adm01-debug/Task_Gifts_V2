@@ -13,8 +13,8 @@ export function ligarDestinoSentry(): () => void {
       message: evento === "vital" ? `vital ${String(dados.nome)}` : evento,
       data: dados as Record<string, unknown>,
     });
-    // Vitals sao medição de rotina (ruido se virar issue); o Sentry Performance
-    // ja os consome pelo browserTracingIntegration.
+    // Vitals sao medicao de rotina (ruido se virar issue); quem os consome
+    // hoje e o track() da etapa 185 e o breadcrumb acima.
     if (evento === "vital") return;
     Sentry.captureMessage(evento, {
       level: "info",
