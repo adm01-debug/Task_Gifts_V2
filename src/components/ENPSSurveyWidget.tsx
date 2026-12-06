@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { useActiveSurveyForUser, useSubmitENPSResponse } from "@/hooks/useENPS";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { format, differenceInDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
@@ -31,15 +32,30 @@ export function ENPSSurveyWidget() {
 
   const submitResponse = useSubmitENPSResponse();
 
+  // Etapa 195: funil do eNPS (escolha da nota + comentario).
+  const telemetria = useFormTelemetry("enps_survey", {
+    dirty: selectedScore !== null || followUpAnswer.length > 0,
+    ativo: Boolean(activeSurvey) && !isSubmitted,
+  });
+
   const handleSubmit = async () => {
     if (selectedScore === null || !activeSurvey) return;
 
-    await submitResponse.mutateAsync({
-      survey_id: activeSurvey.id,
-      score: selectedScore,
-      follow_up_answer: followUpAnswer || undefined,
-    });
+    if (followUpAnswer.trim()) telemetria.marcarCampo("follow_up_answer");
+    telemetria.iniciar("score");
 
+    try {
+      await submitResponse.mutateAsync({
+        survey_id: activeSurvey.id,
+        score: selectedScore,
+        follow_up_answer: followUpAnswer || undefined,
+      });
+    } catch (erro) {
+      telemetria.falhou("score");
+      throw erro;
+    }
+
+    telemetria.enviado();
     setIsSubmitted(true);
     refetch();
   };

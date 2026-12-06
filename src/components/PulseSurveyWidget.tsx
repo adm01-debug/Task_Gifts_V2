@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Slider } from "@/components/ui/slider";
 import { usePulseSurveys } from "@/hooks/usePulseSurveys";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { ClipboardList, Check, ChevronRight, ChevronLeft, Send } from "lucide-react";
 import { format, differenceInDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -22,13 +23,22 @@ export function PulseSurveyWidget() {
   const pendingSurveys = activeSurveys.filter(s => !s.has_responded);
   const activeSurvey = pendingSurveys.find(s => s.id === activeSurveyId);
 
+  // Etapa 195: abandono por etapa do formulario multi-etapa.
+  const telemetria = useFormTelemetry("pulse_survey", {
+    dirty: Object.keys(answers).length > 0,
+    etapa: currentQuestionIndex,
+    ativo: Boolean(activeSurvey),
+  });
+
   const handleAnswer = (questionId: string, value: string | number) => {
+    telemetria.marcarCampo(questionId);
     setAnswers(prev => ({ ...prev, [questionId]: value }));
   };
 
   const handleSubmit = () => {
     if (!activeSurveyId) return;
-    
+
+    telemetria.enviado();
     submitResponse({ surveyId: activeSurveyId, answers });
     setActiveSurveyId(null);
     setCurrentQuestionIndex(0);
