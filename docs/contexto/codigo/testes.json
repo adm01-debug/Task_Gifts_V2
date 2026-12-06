@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 380,
+ "total": 381,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 371
+  "unit": 372
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 359
+   "arquivos": 360
   },
   {
    "padrao": "outro",
@@ -2363,6 +2363,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/test/questsService.test.ts",
+   "tipo": "unit",
+   "linhas": 134,
+   "testa": [
+    "src/services/questsService.ts"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "src/test/reauthAcoesSensiveis160.test.tsx",
    "tipo": "unit",
    "linhas": 105,
@@ -3846,7 +3855,7 @@
   "src/services/predictiveFeedbackService.ts": 2,
   "src/services/profilesService.ts": 4,
   "src/services/pulseSurveysService.ts": 1,
-  "src/services/questsService.ts": 1,
+  "src/services/questsService.ts": 2,
   "src/services/quizQuestionsService.ts": 1,
   "src/services/savedFiltersService.ts": 1,
   "src/services/shopService.ts": 7,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2c7836c33095035620a2ce1dc923f3f0ef2551c2",
+  "sha": "388585562b7cb7ce27e0aff1d31985f79ebcbc79",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-06 17:16 UTC",
-  "files_total": 1945,
-  "code_files": 1826,
-  "code_lines": 315645
+  "generated_at": "2026-12-06 17:24 UTC",
+  "files_total": 1946,
+  "code_files": 1827,
+  "code_lines": 315779
  },
  "version": "1.3.2",
- "facts_hash": "e500b1e7ba7eb856",
+ "facts_hash": "c4e32a36872567ad",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 745,
-   ".ts": 702,
+   ".ts": 703,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -56668,8 +56668,8 @@
   },
   {
    "module": "src/test",
-   "files": 337,
-   "lines": 40144,
+   "files": 338,
+   "lines": 40278,
    "tables": [
     "kudos",
     "profiles"
@@ -98256,6 +98256,54 @@
    {
     "file": "src/test/questCriaAtomica164.test.tsx",
     "name": "sucesso grava as etapas na ordem certa"
+   },
+   {
+    "file": "src/test/questsService.test.ts",
+    "name": "questsService"
+   },
+   {
+    "file": "src/test/questsService.test.ts",
+    "name": "getAll sem filtro devolve a lista e ordena por criação"
+   },
+   {
+    "file": "src/test/questsService.test.ts",
+    "name": "getAll com status filtra pelo status pedido"
+   },
+   {
+    "file": "src/test/questsService.test.ts",
+    "name": "getAll devolve lista vazia quando o banco retorna null"
+   },
+   {
+    "file": "src/test/questsService.test.ts",
+    "name": "getById devolve null quando não existe"
+   },
+   {
+    "file": "src/test/questsService.test.ts",
+    "name": "create insere, registra auditoria e devolve a quest criada"
+   },
+   {
+    "file": "src/test/questsService.test.ts",
+    "name": "create falha alto quando o insert não devolve linha"
+   },
+   {
+    "file": "src/test/questsService.test.ts",
+    "name": "create não derruba o cadastro quando a auditoria falha"
+   },
+   {
+    "file": "src/test/questsService.test.ts",
+    "name": "propaga o erro do banco no insert"
+   },
+   {
+    "file": "src/test/questsService.test.ts",
+    "name": "update trata quest inexistente com mensagem clara"
+   },
+   {
+    "file": "src/test/questsService.test.ts",
+    "name": "archive e activate só trocam o status"
+   },
+   {
+    "file": "src/test/questsService.test.ts",
+    "name": "delete filtra pelo id da quest"
    },
    {
     "file": "src/test/reauthAcoesSensiveis160.test.tsx",
@@ -168587,6 +168635,28 @@
     "sucesso grava as etapas na ordem certa"
    ]
   },
+  "src/test/questsService.test.ts": {
+   "path": "src/test/questsService.test.ts",
+   "lines": 134,
+   "is_test": true,
+   "tests": [
+    "questsService",
+    "getAll sem filtro devolve a lista e ordena por criação",
+    "getAll com status filtra pelo status pedido",
+    "getAll devolve lista vazia quando o banco retorna null",
+    "getById devolve null quando não existe",
+    "create insere, registra auditoria e devolve a quest criada",
+    "create falha alto quando o insert não devolve linha",
+    "create não derruba o cadastro quando a auditoria falha",
+    "propaga o erro do banco no insert",
+    "update trata quest inexistente com mensagem clara",
+    "archive e activate só trocam o status",
+    "delete filtra pelo id da quest"
+   ],
+   "side_effects": [
+    "enqueue("
+   ]
+  },
   "src/test/reauthAcoesSensiveis160.test.tsx": {
    "path": "src/test/reauthAcoesSensiveis160.test.tsx",
    "lines": 105,
@@ -175976,10 +176046,19 @@
   }
  },
  "git": {
-  "sha": "2c7836c33095035620a2ce1dc923f3f0ef2551c2",
+  "sha": "388585562b7cb7ce27e0aff1d31985f79ebcbc79",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "3885855",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "test(services): cobre questsService (A23) (#503)",
+    "files": [
+     "src/test/questsService.test.ts"
+    ]
+   },
    {
     "sha": "2c7836c",
     "date": "2026-12-06",
@@ -176333,41 +176412,19 @@
     "files": [
      "src/test/integridadeRotaMenu188.test.ts"
     ]
-   },
-   {
-    "sha": "6e350c6",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(nav): etapa 183 - mede o Voltar (botao, gesto, navegador e fallback) (#477)",
-    "files": [
-     "src/App.tsx",
-     "src/hooks/useNavigationHelpers.ts",
-     "src/hooks/useSwipeNavigation.ts",
-     "src/lib/destinoSentryDeEventos.ts",
-     "src/lib/trackEventos.ts",
-     "src/main.tsx",
-     "src/test/gestoEAtalhosDesligaveis.test.tsx",
-     "src/test/swipeNavigationOverlay.test.tsx",
-     "src/test/swipeNavigationSemHistorico.test.tsx",
-     "src/test/telemetriaVoltar183.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/App.tsx",
-    5
+    4
    ],
    [
     "src/main.tsx",
-    4
+    3
    ],
    [
     "src/lib/trackEventos.ts",
-    4
-   ],
-   [
-    "src/lib/destinoSentryDeEventos.ts",
     3
    ],
    [
@@ -176385,6 +176442,14 @@
    [
     "src/components/GlobalSearch.tsx",
     2
+   ],
+   [
+    "src/lib/destinoSentryDeEventos.ts",
+    2
+   ],
+   [
+    "src/test/questsService.test.ts",
+    1
    ],
    [
     "src/components/admin/AdminTabsList.tsx",
@@ -176428,10 +176493,6 @@
    ],
    [
     "src/test/logoutCleanup.test.ts",
-    1
-   ],
-   [
-    "vercel.json",
     1
    ]
   ]
