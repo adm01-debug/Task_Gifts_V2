@@ -636,30 +636,30 @@
         "status": "succeeded"
       },
       {
+        "end_time": "2026-12-06T16:42:00.941836+00:00",
+        "jobid": 30,
+        "return_message": "1 row",
+        "runid": 296120,
+        "seconds": 0.06,
+        "start_time": "2026-12-06T16:42:00.877775+00:00",
+        "status": "succeeded"
+      },
+      {
+        "end_time": "2026-12-06T16:41:00.247795+00:00",
+        "jobid": 30,
+        "return_message": "1 row",
+        "runid": 296119,
+        "seconds": 0.02,
+        "start_time": "2026-12-06T16:41:00.230664+00:00",
+        "status": "succeeded"
+      },
+      {
         "end_time": "2026-12-06T16:40:00.328279+00:00",
         "jobid": 30,
         "return_message": "1 row",
         "runid": 296117,
         "seconds": 0.02,
         "start_time": "2026-12-06T16:40:00.304330+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-06T16:39:00.287473+00:00",
-        "jobid": 30,
-        "return_message": "1 row",
-        "runid": 296113,
-        "seconds": 0.02,
-        "start_time": "2026-12-06T16:39:00.262505+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-06T16:38:00.215544+00:00",
-        "jobid": 30,
-        "return_message": "1 row",
-        "runid": 296112,
-        "seconds": 0.02,
-        "start_time": "2026-12-06T16:38:00.195445+00:00",
         "status": "succeeded"
       },
       {
@@ -943,12 +943,12 @@
           "total_ms": 295386
         },
         {
-          "calls": 22008,
+          "calls": 22010,
           "mean_ms": 11.24,
           "query": "SELECT net.http_post( url := (SELECT value FROM _internal.dispatch_config WHERE key = $1) || $2, headers := jsonb_build_object( $3, $4, $5, (SELECT value FROM _internal.dispatch_config WHERE key = $6) ), body := $7::json",
           "role": "postgres",
-          "rows": 22008,
-          "total_ms": 247312
+          "rows": 22010,
+          "total_ms": 247363
         },
         {
           "calls": 334,
@@ -959,12 +959,12 @@
           "total_ms": 184590
         },
         {
-          "calls": 258,
-          "mean_ms": 666.58,
+          "calls": 259,
+          "mean_ms": 665.82,
           "query": "SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE",
           "role": "postgres",
-          "rows": 23901,
-          "total_ms": 171978
+          "rows": 23994,
+          "total_ms": 172448
         },
         {
           "calls": 9224,
@@ -975,12 +975,12 @@
           "total_ms": 170815
         },
         {
-          "calls": 266,
-          "mean_ms": 608.13,
+          "calls": 267,
+          "mean_ms": 608.08,
           "query": "SELECT cp.table_schema AS schema, cp.table_name AS \"table\", cp.column_name AS \"column\", cp.grantee, string_agg(cp.privilege_type, $1 ORDER BY cp.privilege_type) AS privileges FROM information_schema.column_privileges cp ",
           "role": "postgres",
-          "rows": 3991,
-          "total_ms": 161763
+          "rows": 4007,
+          "total_ms": 162357
         },
         {
           "calls": 2199,
@@ -991,12 +991,12 @@
           "total_ms": 159562
         },
         {
-          "calls": 19058,
-          "mean_ms": 7.36,
+          "calls": 19060,
+          "mean_ms": 7.37,
           "query": "WITH pgrst_source AS (SELECT \"pgrst_call\".* FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"p_limit\" FROM json_to_record(pgrst_payload.json_data) AS _(\"p_limit\" integer) LIMIT $4) pgrst_body , LATERAL \"publ",
           "role": "service_role",
-          "rows": 19058,
-          "total_ms": 140354
+          "rows": 19060,
+          "total_ms": 140408
         },
         {
           "calls": 15893,
@@ -1015,12 +1015,12 @@
           "total_ms": 124756
         },
         {
-          "calls": 278,
-          "mean_ms": 394.77,
+          "calls": 279,
+          "mean_ms": 394.94,
           "query": "SELECT n.nspname AS schema, c.relname AS \"table\", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS \"default\", NULLIF(",
           "role": "postgres",
-          "rows": 738706,
-          "total_ms": 109747
+          "rows": 741369,
+          "total_ms": 110189
         },
         {
           "calls": 32,
@@ -5799,7 +5799,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "idx_push_outbox_status",
-        "scans": 34405,
+        "scans": 34409,
         "schema": "public",
         "table": "push_outbox"
       },
@@ -5826,7 +5826,7 @@
         "is_primary": true,
         "is_unique": true,
         "name": "push_outbox_pkey",
-        "scans": 154038,
+        "scans": 154058,
         "schema": "public",
         "table": "push_outbox"
       },
@@ -7878,13 +7878,13 @@
         "dead_rows": 60,
         "est_rows": 114,
         "heap_bytes": 106496,
-        "idx_scan": 192446,
+        "idx_scan": 192470,
         "index_bytes": 114688,
         "last_autoanalyze": "2026-11-30T12:00:42.008188+00:00",
         "last_autovacuum": "2026-11-27T20:08:59.679830+00:00",
         "name": "push_outbox",
         "schema": "public",
-        "seq_scan": 38237,
+        "seq_scan": 38241,
         "total_bytes": 262144
       },
       {
@@ -9535,7 +9535,7 @@
         "last_autovacuum": null,
         "name": "dispatch_config",
         "schema": "_internal",
-        "seq_scan": 27789,
+        "seq_scan": 27793,
         "total_bytes": 32768
       },
       {

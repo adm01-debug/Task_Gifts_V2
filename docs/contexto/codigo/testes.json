@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 378,
+ "total": 379,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 369
+  "unit": 370
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 357
+   "arquivos": 358
   },
   {
    "padrao": "outro",
@@ -1438,6 +1438,15 @@
     "src/services/loggingService.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/test/logoutCleanup.test.ts",
+   "tipo": "unit",
+   "linhas": 34,
+   "testa": [
+    "src/lib/logoutCleanup.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/test/lojaDialogoResgateClaro.test.tsx",
@@ -3711,6 +3720,7 @@
   "src/lib/levels.ts": 1,
   "src/lib/ligaBarra.ts": 1,
   "src/lib/lightningQuizScoring.ts": 1,
+  "src/lib/logoutCleanup.ts": 1,
   "src/lib/luckyWheelAudit.ts": 1,
   "src/lib/luckyWheelBudget.ts": 1,
   "src/lib/luckyWheelBudgetWhatIf.ts": 2,

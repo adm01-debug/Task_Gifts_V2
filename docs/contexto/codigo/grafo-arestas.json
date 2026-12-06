@@ -3816,6 +3816,7 @@
    "src/components/search/searchUtils.ts",
    "src/hooks/useDeviceDetection.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/logoutCleanup.ts",
    "src/services/loggingService.ts"
   ],
   "src/hooks/useAutoChallenges.ts": [
@@ -5700,6 +5701,7 @@
    "src/components/ui/spinner.tsx",
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/logoutCleanup.ts",
    "src/lib/redirecionamentoSeguro.ts",
    "src/services/loggingService.ts"
   ],

@@ -1152,7 +1152,7 @@
    "hooks_exportados": [
     "useAuth"
    ],
-   "linhas": 176,
+   "linhas": 180,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 246,
+ "total": 247,
  "por_camada": {
   "integrations": 3,
-  "lib": 136,
+  "lib": 137,
   "python": 3,
   "services": 101,
   "utils": 3
@@ -2598,6 +2598,31 @@
    "papeis": [],
    "usado_por": 1,
    "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/logoutCleanup.ts",
+   "camada": "lib",
+   "exports": [
+    "CACHES_POR_USUARIO",
+    "limparCachesDoUsuario"
+   ],
+   "export_default": null,
+   "linhas": 16,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
     "pages"
    ],
    "coberto_por_testes": 1,

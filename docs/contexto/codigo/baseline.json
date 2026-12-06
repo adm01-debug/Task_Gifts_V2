@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b22325f417f78fb2b8ded38ea0839aca3fac4463",
+  "commit": "d080e18703c8a8b6ded76437d99fd4379a0f155a",
   "branch": "main",
-  "data_commit": "2026-12-06T13:37:44-03:00",
+  "data_commit": "2026-12-06T13:39:02-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "d080e18",
+    "data": "2026-12-06",
+    "assunto": "feat(seguranca): CSP completa, precache enxuto e caches limpos no logout (anexo A19/A24/A25/A63) (#499)"
+   },
    {
     "sha": "b22325f",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "8f68db7",
     "data": "2026-12-05",
     "assunto": "feat(mobile,loja): Voltar do celular fecha modal e erro visivel no resgate (etapas 180 e 181) (#474)"
-   },
-   {
-    "sha": "4362a2f",
-    "data": "2026-12-05",
-    "assunto": "test(nav): etapa 188 - trava link morto comparando destino com rota (#476)"
    }
   ],
-  "arquivos_mudados_7d": 1031,
+  "arquivos_mudados_7d": 1033,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -184,22 +184,22 @@
     "mudancas": 34
    },
    {
-    "pasta": "scripts/db-audit/consultas.sql",
-    "mudancas": 31
-   },
-   {
     "pasta": "src/components/rbac",
     "mudancas": 31
    },
    {
     "pasta": "src/components/sidebar",
     "mudancas": 31
+   },
+   {
+    "pasta": "scripts/db-audit/consultas.sql",
+    "mudancas": 30
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/db-audit/consultas.sql",
-    "mudancas": 31
+    "mudancas": 30
    },
    {
     "arquivo": "src/App.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1929,
-  "arquivos_codigo": 1473,
-  "linhas_codigo": 268931,
+  "arquivos_total": 1931,
+  "arquivos_codigo": 1475,
+  "linhas_codigo": 268994,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 378,
+  "testes": 379,
   "workflows": 7,
   "scripts": 34,
   "docs_md": 63
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 142,
-   "linhas": 16464
+   "linhas": 16468
   },
   "src/i18n": {
    "arquivos": 1,
@@ -419,8 +419,8 @@
    "linhas": 13141
   },
   "src/lib": {
-   "arquivos": 136,
-   "linhas": 24598
+   "arquivos": 137,
+   "linhas": 24614
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 88,
-   "linhas": 26554
+   "linhas": 26558
   },
   "src/services": {
    "arquivos": 101,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 335,
-   "linhas": 40966
+   "arquivos": 336,
+   "linhas": 41000
   },
   "src/tests": {
    "arquivos": 21,
@@ -472,7 +472,7 @@
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 189
+   "linhas": 194
   },
   "vitest.config.ts": {
    "arquivos": 1,

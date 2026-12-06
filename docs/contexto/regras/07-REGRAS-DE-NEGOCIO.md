@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b22325f417` · branch `main` · 2026-12-06 16:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d080e18703` · branch `main` · 2026-12-06 16:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1418,6 +1418,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | GoalBetOutcomeKind | winner \| no_winner_option \| refund \| tie \| unmatched_winner \| ambiguous_label | `src/lib/goalBetSettlement.ts` |
 | StakePreviewBlock | no_market \| no_option \| market_closed \| invalid_amount \| below_min \| above_user_cap | `src/lib/goalBetStakePreview.ts` |
 | GoalBetBuildError | no_candidates \| too_few_options \| too_many_candidates | `src/lib/goalBetting.ts` |
+| CACHES_POR_USUARIO | "supabase-api-cache", "images-cache" | `src/lib/logoutCleanup.ts` |
 | AuditOperation | INSERT \| UPDATE \| DELETE | `src/lib/luckyWheelAudit.ts` |
 | AUDITED_FIELDS | "label", "prize_type", "amount", "weight", "color", "icon", "rarity", "is_active", | `src/lib/luckyWheelAudit.ts` |
 | ComparisonAlertSeverity | low \| medium \| high \| critical | `src/lib/luckyWheelComparisonAlerts.ts` |
@@ -3301,7 +3302,7 @@ _nenhum item encontrado_
 | `const days = eachDayOfInterval({ start: subDays(now, 6), end: now });` | `src/pages/RealTimeAnalytics.tsx` |
 | `const hours = eachHourOfInterval({ start: subDays(now, 1), end: now });` | `src/pages/RealTimeAnalytics.tsx` |
 | `setTimeout(() => navigate(loginComDestino), 3000);` | `src/pages/ResetPassword.tsx` |
-| `setTimeout(async () => { await supabase.auth.signOut(); navigate(loginComDestino); }, 3000);` | `src/pages/ResetPassword.tsx` |
+| `setTimeout(async () => { await supabase.auth.signOut(); // Anexo A25: senha trocada encerra a sessao; os caches de dado // autenticado do Service Worker tambem …` | `src/pages/ResetPassword.tsx` |
 | `staleTime: 5 * 60 * 1000,` | `src/pages/SecurityDigests.tsx` |
 | `const t = setTimeout(() => setHighlighted(null), 2500);` | `src/pages/SecurityRunbook.tsx` |
 | `staleTime: 10 * 60 * 1000,` | `src/pages/SecurityRunbook.tsx` |
@@ -3829,7 +3830,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (3183 testes em 362 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3187 testes em 363 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4101,6 +4102,7 @@ _nenhum item encontrado_
 | `src/test/guardaNavegacaoTelas156.test.tsx` | 4 | %s pede confirmacao antes de sair com alteracao nao salva · registra o interceptador so enquanto ha alteracao · libera a guarda com o dialogo aberto e conclui a navegacao ao descartar · o dialogo diz o que sera perdido e a opcao segura e ficar |
 | `src/test/iconButtonAcessivel.test.tsx` | 4 | IconButton (etapa 81) · exige label no TypeScript · usa o label como nome acessível · não deixa botão sem nome acessível em conteúdo misto |
 | `src/test/landmarkPrincipalUnico.test.ts` | 4 | landmark principal nas paginas · pagina que usa PageShell nao abre <main> proprio · nenhuma pagina abre mais de um <main> · o <main> de cada pagina tem id=main-content |
+| `src/test/logoutCleanup.test.ts` | 4 | limparCachesDoUsuario (anexo A25) · apaga só os caches de dado do usuário · não quebra quando caches.delete rejeita · não quebra em ambiente sem CacheStorage |
 | `src/test/lojaItemNaUrl.test.tsx` | 4 | item da loja na URL · abre direto o item pedido no link · abrir uma recompensa grava o id na URL · link com item inexistente avisa e limpa a URL |
 | `src/test/lojaResgateIdempotente.test.tsx` | 4 | resgate da loja · manda uma chave de operacao junto com a recompensa · recarregar a pagina e tentar de novo reusa a mesma chave · depois do sucesso a proxima compra usa outra chave |
 | `src/test/mainUnicoPorTela.test.tsx` | 4 | um unico landmark principal por tela · PageShell marca o main com nome acessivel vindo do titulo · o titulo do main acompanha o titulo da pagina · o 404 tambem e uma regiao principal unica |
@@ -4132,8 +4134,7 @@ _nenhum item encontrado_
 | `src/test/useDemographicValuesCache.test.tsx` | 4 | useAllDemographicValues · guarda o resultado na chave do usuario logado · nao reaproveita o cache do admin quando outra conta entra · sem sessao nao consulta o painel |
 | `src/test/useTempoEsgotado.test.ts` | 4 | useTempoEsgotado · não expira antes do limite · expira quando a ação continua pendente · volta a falso quando a ação termina |
 | `src/test/validationLibraryContracts.test.ts` | 4 | migração de validação preserva mensagens e resultados · mantém mensagem obrigatória em entrada ausente · validateData retorna mensagens Zod 4 sem lançar exceção · XLSX preserva fórmulas/rich text e rejeita erros/booleanos como crédito |
-| `src/test/vocabularioUnico.test.ts` | 4 | vocabulario unico · fonte e marca nao usam vocabulario antigo nem marca trocada · telas de admin nao mostram role em ingles · glossario publicado bate com o codigo |
-| … +62 linhas — lista completa em `context.json` | | |
+| … +63 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

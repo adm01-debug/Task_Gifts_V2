@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b22325f417f78fb2b8ded38ea0839aca3fac4463",
+  "sha": "d080e18703c8a8b6ded76437d99fd4379a0f155a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-06 16:39 UTC",
-  "files_total": 1940,
-  "code_files": 1821,
-  "code_lines": 316153
+  "generated_at": "2026-12-06 16:42 UTC",
+  "files_total": 1942,
+  "code_files": 1823,
+  "code_lines": 316216
  },
  "version": "1.3.2",
- "facts_hash": "1efba8de0ac249fe",
+ "facts_hash": "850e775fcd2a247c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 742,
-   ".ts": 700,
+   ".ts": 702,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -48710,7 +48710,7 @@
      "add_coins",
      "add_xp"
     ],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -48742,7 +48742,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 86
+    "deps_count": 87
    },
    {
     "path": "",
@@ -48844,7 +48844,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 214
+    "deps_count": 215
    },
    {
     "path": "",
@@ -48859,7 +48859,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 86
+    "deps_count": 87
    },
    {
     "path": "",
@@ -48936,7 +48936,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 98
+    "deps_count": 99
    },
    {
     "path": "",
@@ -48975,7 +48975,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -49014,7 +49014,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 97
+    "deps_count": 98
    },
    {
     "path": "",
@@ -49034,7 +49034,7 @@
      "reset_login_attempts",
      "user_has_passkeys"
     ],
-    "deps_count": 41
+    "deps_count": 42
    },
    {
     "path": "",
@@ -49079,7 +49079,7 @@
      "get_or_create_bingo_card",
      "sync_bingo_card"
     ],
-    "deps_count": 78
+    "deps_count": 79
    },
    {
     "path": "",
@@ -49138,7 +49138,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -49163,7 +49163,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 108
+    "deps_count": 109
    },
    {
     "path": "",
@@ -49184,7 +49184,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 30
+    "deps_count": 31
    },
    {
     "path": "",
@@ -49286,7 +49286,7 @@
      "propose_card_trade",
      "respond_card_trade"
     ],
-    "deps_count": 87
+    "deps_count": 88
    },
    {
     "path": "",
@@ -49338,7 +49338,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 101
+    "deps_count": 102
    },
    {
     "path": "",
@@ -49371,7 +49371,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 99
+    "deps_count": 100
    },
    {
     "path": "",
@@ -49401,7 +49401,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 105
+    "deps_count": 106
    },
    {
     "path": "",
@@ -49431,7 +49431,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -49465,7 +49465,7 @@
      "get_engagement_pillar_scores",
      "submit_engagement_answer"
     ],
-    "deps_count": 87
+    "deps_count": 88
    },
    {
     "path": "",
@@ -49491,7 +49491,7 @@
      "grade_quiz_answer",
      "quiz_fifty_fifty"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "",
@@ -49511,7 +49511,7 @@
      "get_wager_leaderboard",
      "submit_daily_wager"
     ],
-    "deps_count": 81
+    "deps_count": 82
    },
    {
     "path": "",
@@ -49542,7 +49542,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "",
@@ -49568,7 +49568,7 @@
      "settle_department_war",
      "sync_department_war_headcount"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "",
@@ -49585,7 +49585,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 90
+    "deps_count": 91
    },
    {
     "path": "",
@@ -49609,7 +49609,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 81
+    "deps_count": 82
    },
    {
     "path": "",
@@ -49674,7 +49674,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 93
+    "deps_count": 94
    },
    {
     "path": "",
@@ -49686,7 +49686,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 31
+    "deps_count": 32
    },
    {
     "path": "",
@@ -49773,7 +49773,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 248
+    "deps_count": 249
    },
    {
     "path": "",
@@ -49835,7 +49835,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 103
+    "deps_count": 104
    },
    {
     "path": "",
@@ -49855,7 +49855,7 @@
      "finish_lightning_round",
      "start_lightning_round"
     ],
-    "deps_count": 78
+    "deps_count": 79
    },
    {
     "path": "",
@@ -49882,7 +49882,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "",
@@ -49909,7 +49909,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 97
+    "deps_count": 98
    },
    {
     "path": "",
@@ -49976,7 +49976,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 151
+    "deps_count": 152
    },
    {
     "path": "",
@@ -49998,7 +49998,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -50020,7 +50020,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "",
@@ -50051,7 +50051,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -50067,7 +50067,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -50123,7 +50123,7 @@
      "set_opinion_status",
      "toggle_opinion_support"
     ],
-    "deps_count": 89
+    "deps_count": 90
    },
    {
     "path": "",
@@ -50156,7 +50156,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 90
+    "deps_count": 91
    },
    {
     "path": "",
@@ -50171,7 +50171,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 80
+    "deps_count": 81
    },
    {
     "path": "",
@@ -50202,7 +50202,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 112
+    "deps_count": 113
    },
    {
     "path": "",
@@ -50253,7 +50253,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 129
+    "deps_count": 130
    },
    {
     "path": "",
@@ -50296,7 +50296,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 137
+    "deps_count": 138
    },
    {
     "path": "",
@@ -50366,7 +50366,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 175
+    "deps_count": 176
    },
    {
     "path": "",
@@ -50418,7 +50418,7 @@
      "quiz_fifty_fifty",
      "verify_certificate"
     ],
-    "deps_count": 105
+    "deps_count": 106
    },
    {
     "path": "",
@@ -50438,7 +50438,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 89
+    "deps_count": 90
    },
    {
     "path": "",
@@ -50465,7 +50465,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -50538,7 +50538,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "",
@@ -50573,7 +50573,7 @@
      "recalc_campaign_progress",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 44
+    "deps_count": 45
    },
    {
     "path": "",
@@ -50592,7 +50592,7 @@
      "grant_scratch_card",
      "reveal_scratch_card"
     ],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -50622,7 +50622,7 @@
      "revoke_push_device",
      "user_has_passkeys"
     ],
-    "deps_count": 69
+    "deps_count": 70
    },
    {
     "path": "",
@@ -50648,7 +50648,7 @@
     "rpc_transitive": [
      "get_alert_heatmap_30d"
     ],
-    "deps_count": 32
+    "deps_count": 33
    },
    {
     "path": "",
@@ -50670,7 +50670,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 80
+    "deps_count": 81
    },
    {
     "path": "",
@@ -50694,7 +50694,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -50726,7 +50726,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 97
+    "deps_count": 98
    },
    {
     "path": "",
@@ -50760,7 +50760,7 @@
      "purchase_shop_reward",
      "review_purchase"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "",
@@ -50777,7 +50777,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 90
+    "deps_count": 91
    },
    {
     "path": "",
@@ -50813,7 +50813,7 @@
      "report_tournament_match",
      "start_tournament"
     ],
-    "deps_count": 80
+    "deps_count": 81
    },
    {
     "path": "",
@@ -50856,7 +50856,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "",
@@ -50883,7 +50883,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 104
+    "deps_count": 105
    },
    {
     "path": "",
@@ -50961,7 +50961,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 97
+    "deps_count": 98
    },
    {
     "path": "/eventos/:eventId",
@@ -50988,7 +50988,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "/quest-builder",
@@ -51026,7 +51026,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "/reset-password",
@@ -51038,7 +51038,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 29
+    "deps_count": 30
    }
   ],
   "edge_functions": [
@@ -55248,7 +55248,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 638,
+   "lines": 643,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -55725,7 +55725,7 @@
   {
    "module": "src/hooks",
    "files": 142,
-   "lines": 16464,
+   "lines": 16468,
    "tables": [
     "certifications",
     "development_plan_actions",
@@ -55936,8 +55936,8 @@
   },
   {
    "module": "src/lib",
-   "files": 136,
-   "lines": 24598,
+   "files": 137,
+   "lines": 24614,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56081,6 +56081,7 @@
     "src/lib/levels.ts",
     "src/lib/ligaBarra.ts",
     "src/lib/lightningQuizScoring.ts",
+    "src/lib/logoutCleanup.ts",
     "src/lib/luckyWheelAudit.ts",
     "src/lib/luckyWheelBudget.ts",
     "src/lib/luckyWheelBudgetWhatIf.ts",
@@ -56088,14 +56089,13 @@
     "src/lib/luckyWheelOdds.ts",
     "src/lib/luckyWheelPayout.ts",
     "src/lib/luckyWheelPayoutAlerts.ts",
-    "src/lib/luckyWheelPayoutComparison.ts",
-    "src/lib/luckyWheelPayoutHistory.ts"
+    "src/lib/luckyWheelPayoutComparison.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 88,
-   "lines": 26554,
+   "lines": 26558,
    "tables": [
     "audit_logs",
     "campaign_participants",
@@ -56659,8 +56659,8 @@
   },
   {
    "module": "src/test",
-   "files": 335,
-   "lines": 40966,
+   "files": 336,
+   "lines": 41000,
    "tables": [
     "kudos",
     "profiles"
@@ -63298,6 +63298,11 @@
     "file": "src/lib/goalBetting.ts",
     "name": "GoalBetBuildError",
     "values": "no_candidates | too_few_options | too_many_candidates"
+   },
+   {
+    "file": "src/lib/logoutCleanup.ts",
+    "name": "CACHES_POR_USUARIO",
+    "values": "\"supabase-api-cache\", \"images-cache\""
    },
    {
     "file": "src/lib/luckyWheelAudit.ts",
@@ -88477,7 +88482,7 @@
    },
    {
     "file": "src/pages/ResetPassword.tsx",
-    "line": "setTimeout(async () => { await supabase.auth.signOut(); navigate(loginComDestino); }, 3000);"
+    "line": "setTimeout(async () => { await supabase.auth.signOut(); // Anexo A25: senha trocada encerra a sessao; os caches de dado // autenticado do Service Worker tambem …"
    },
    {
     "file": "src/pages/SecurityDigests.tsx",
@@ -95202,6 +95207,22 @@
    {
     "file": "src/test/loggingRedacao.test.ts",
     "name": "error com Error de verdade: console mantem mensagem e stack"
+   },
+   {
+    "file": "src/test/logoutCleanup.test.ts",
+    "name": "limparCachesDoUsuario (anexo A25)"
+   },
+   {
+    "file": "src/test/logoutCleanup.test.ts",
+    "name": "apaga só os caches de dado do usuário"
+   },
+   {
+    "file": "src/test/logoutCleanup.test.ts",
+    "name": "não quebra quando caches.delete rejeita"
+   },
+   {
+    "file": "src/test/logoutCleanup.test.ts",
+    "name": "não quebra em ambiente sem CacheStorage"
    },
    {
     "file": "src/test/lojaDialogoResgateClaro.test.tsx",
@@ -133922,7 +133943,7 @@
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
-   "lines": 189,
+   "lines": 194,
    "exports": [
     "default defineConfig"
    ]
@@ -144669,7 +144690,7 @@
   },
   "src/hooks/useAuth.tsx": {
    "path": "src/hooks/useAuth.tsx",
-   "lines": 176,
+   "lines": 180,
    "exports": [
     "const AuthProvider",
     "const useAuth"
@@ -150494,6 +150515,21 @@
     }
    ]
   },
+  "src/lib/logoutCleanup.ts": {
+   "path": "src/lib/logoutCleanup.ts",
+   "lines": 16,
+   "exports": [
+    "const CACHES_POR_USUARIO",
+    "const limparCachesDoUsuario"
+   ],
+   "enums": [
+    {
+     "name": "CACHES_POR_USUARIO",
+     "values": "\"supabase-api-cache\", \"images-cache\""
+    }
+   ],
+   "doc": "Anexo A25: depois do signOut o Service Worker ainda servia respostas autenticadas do Supabase (profiles, achievements, departamentos, trilhas) que ficaram no cache `supabase-api-cache`. Isso mostrava dado da conta anterior a quem entrasse depois no mesmo navegador. Aqui apagamos só os caches de dado …"
+  },
   "src/lib/luckyWheelAudit.ts": {
    "path": "src/lib/luckyWheelAudit.ts",
    "lines": 262,
@@ -155133,7 +155169,7 @@
   },
   "src/pages/ResetPassword.tsx": {
    "path": "src/pages/ResetPassword.tsx",
-   "lines": 380,
+   "lines": 384,
    "exports": [
     "function ResetPassword"
    ],
@@ -155172,7 +155208,7 @@
    ],
    "temporal": [
     "setTimeout(() => navigate(loginComDestino), 3000);",
-    "setTimeout(async () => { await supabase.auth.signOut(); navigate(loginComDestino); }, 3000);"
+    "setTimeout(async () => { await supabase.auth.signOut(); // Anexo A25: senha trocada encerra a sessao; os caches de dado // autenticado do Service Worker tambem …"
    ]
   },
   "src/pages/Runbook.tsx": {
@@ -166978,6 +167014,17 @@
     "error com Error de verdade: console mantem mensagem e stack"
    ]
   },
+  "src/test/logoutCleanup.test.ts": {
+   "path": "src/test/logoutCleanup.test.ts",
+   "lines": 34,
+   "is_test": true,
+   "tests": [
+    "limparCachesDoUsuario (anexo A25)",
+    "apaga só os caches de dado do usuário",
+    "não quebra quando caches.delete rejeita",
+    "não quebra em ambiente sem CacheStorage"
+   ]
+  },
   "src/test/lojaDialogoResgateClaro.test.tsx": {
    "path": "src/test/lojaDialogoResgateClaro.test.tsx",
    "lines": 131,
@@ -176186,10 +176233,24 @@
   }
  },
  "git": {
-  "sha": "b22325f417f78fb2b8ded38ea0839aca3fac4463",
+  "sha": "d080e18703c8a8b6ded76437d99fd4379a0f155a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "d080e18",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(seguranca): CSP completa, precache enxuto e caches limpos no logout (anexo A19/A24/A25/A63) (#499)",
+    "files": [
+     "src/hooks/useAuth.tsx",
+     "src/lib/logoutCleanup.ts",
+     "src/pages/ResetPassword.tsx",
+     "src/test/logoutCleanup.test.ts",
+     "vercel.json",
+     "vite.config.ts"
+    ]
+   },
    {
     "sha": "b22325f",
     "date": "2026-12-06",
@@ -176554,21 +176615,6 @@
      "src/test/lojaRewardNaUrl176.test.tsx",
      "src/test/tourSpotlightAcessivel.test.tsx"
     ]
-   },
-   {
-    "sha": "844595f",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(busca): resultado de quest respeita o papel e abre o item (etapa 179) (#469)",
-    "files": [
-     "src/components/GlobalSearch.tsx",
-     "src/components/search/SearchFilters.tsx",
-     "src/components/shop/PurchaseHistory.tsx",
-     "src/pages/ManagerDashboard.tsx",
-     "src/test/buscaGlobalDestino.test.tsx",
-     "src/test/buscaPorPapel179.test.tsx",
-     "src/test/buscaTelasAcoes173.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -176583,10 +176629,6 @@
    [
     "src/lib/trackEventos.ts",
     4
-   ],
-   [
-    "src/components/GlobalSearch.tsx",
-    3
    ],
    [
     "src/lib/destinoSentryDeEventos.ts",
@@ -176605,8 +176647,36 @@
     2
    ],
    [
+    "src/components/GlobalSearch.tsx",
+    2
+   ],
+   [
     "src/pages/Shop.tsx",
     2
+   ],
+   [
+    "src/hooks/useAuth.tsx",
+    1
+   ],
+   [
+    "src/lib/logoutCleanup.ts",
+    1
+   ],
+   [
+    "src/pages/ResetPassword.tsx",
+    1
+   ],
+   [
+    "src/test/logoutCleanup.test.ts",
+    1
+   ],
+   [
+    "vercel.json",
+    1
+   ],
+   [
+    "vite.config.ts",
+    1
    ],
    [
     ".env.example",
@@ -176626,30 +176696,6 @@
    ],
    [
     "src/hooks/useTourNoServidor.ts",
-    1
-   ],
-   [
-    "src/test/tourOnboarding177.test.tsx",
-    1
-   ],
-   [
-    "supabase/migrations/20261232080000_tour_concluido_no_perfil.sql",
-    1
-   ],
-   [
-    ".github/workflows/ci.yml",
-    1
-   ],
-   [
-    "scripts/automation.config.json",
-    1
-   ],
-   [
-    "scripts/ci/check-font-scale.mjs",
-    1
-   ],
-   [
-    "src/components/sidebar/SidebarUserStats.tsx",
     1
    ]
   ]

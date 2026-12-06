@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b22325f417` · branch `main` · 2026-12-06 16:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d080e18703` · branch `main` · 2026-12-06 16:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `BossHistoryStatus` (TS) | draft \| running \| defeated \| expired \| settled |  | `src/lib/bossHistory.ts` |
 | `BOSS_HISTORY_CSV_HEADERS` (TS) | "id", "titulo", "status", "resultado", "hp_total", "hp_destruido", "hp_destruido_pct", "duracao_abate_min", "moedas", "xp", "apurado", "concluido_em", |  | `src/lib/bossHistoryExport.ts` |
 | `BOSS_REPORT_SECTIONS` (TS) | "PARAMETROS", "RESUMO", "TENDENCIA_MENSAL", "COMPARATIVO_DEPARTAMENTOS", "METAS_WIN_RATE", "BATALHAS", |  | `src/lib/bossReport.ts` |
-| … +131 linhas — lista completa em `context.json` | | | |
+| … +132 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
