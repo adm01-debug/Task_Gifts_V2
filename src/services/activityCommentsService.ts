@@ -1,6 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
 import { logger } from "./loggingService";
-import { toast } from "sonner";
 
 export interface ActivityComment {
   id: string;
@@ -88,7 +87,6 @@ export const activityCommentsService = {
       return data;
     } catch (error) {
       logger.apiError("addComment", error, "activityCommentsService");
-      toast.error("Erro ao adicionar comentário");
       throw error;
     }
   },
@@ -103,7 +101,6 @@ export const activityCommentsService = {
       if (error) throw error;
     } catch (error) {
       logger.apiError("deleteComment", error, "activityCommentsService");
-      toast.error("Erro ao excluir comentário");
       throw error;
     }
   },
