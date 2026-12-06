@@ -65,7 +65,7 @@ async function assertProtectedRoute(page, path: string) {
   });
   await page.goto(path);
   await page.waitForURL(/\/auth/, { timeout: 8000 });
-  await expect(page.locator('input[type="email"]')).toBeVisible();
+  await expect(page.locator('input[type="email"]:visible')).toBeVisible();
 }
 
 test.describe('Happy Paths - Task Gifts', () => {
@@ -78,7 +78,7 @@ test.describe('Happy Paths - Task Gifts', () => {
 
     test.skip(!HAS_CREDENTIALS, 'Sem conta de teste dedicada (E2E_EMAIL/E2E_PASSWORD)');
 
-    await page.fill('input[type="email"]', E2E_EMAIL!);
+    await page.fill('input[type="email"]:visible', E2E_EMAIL!);
     await page.fill('input[type="password"]', E2E_PASSWORD!);
     await page.click('button[type="submit"]');
 
@@ -113,7 +113,7 @@ test.describe('Happy Paths - Task Gifts', () => {
     const randomEmail = `nao.existe.${Date.now()}@taskgifts.internal`;
 
     await page.goto('/auth');
-    await page.fill('input[type="email"]', randomEmail);
+    await page.fill('input[type="email"]:visible', randomEmail);
     await page.fill('input[type="password"]', 'senha-errada-123');
     await page.click('button[type="submit"]');
 
