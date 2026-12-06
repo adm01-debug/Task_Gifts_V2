@@ -31,7 +31,9 @@ if (SENTRY_DSN) {
     environment: AMBIENTE,
     // Sem release o Sentry nao consegue agrupar "erro por versao" nem casar
     // o stack com o source map do deploy.
-    release: import.meta.env.VITE_APP_VERSION || undefined,
+    // Anexo A18: o vite sempre define VITE_APP_VERSION no build
+    // (ver vite.config.ts), por isso nao ha mais fallback para "undefined".
+    release: import.meta.env.VITE_APP_VERSION,
     integrations: [
       // Etapa 186: integracao com o react-router nomeia a transacao pelo
       // padrao da rota (/trails/:id em vez de /trails/<uuid>).
