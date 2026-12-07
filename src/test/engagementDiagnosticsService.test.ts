@@ -136,7 +136,7 @@ describe("engagementDiagnosticsService — consultas", () => {
     expect(fatores).toHaveLength(1);
     expect(nps).toHaveLength(1);
     expect(corr).toHaveLength(1);
-    expect(h.state.rpc.map((c) => c.nome)).toEqual([
+    expect(h.state.rpc.map((c: any) => c.nome)).toEqual([
       "get_engagement_pillar_scores", "get_engagement_factor_scores",
       "get_engagement_nps", "get_engagement_pillar_correlations",
     ]);
