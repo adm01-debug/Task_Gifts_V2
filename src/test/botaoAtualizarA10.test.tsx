@@ -68,7 +68,8 @@ describe("botao de atualizar (A10)", () => {
     fireEvent.click(screen.getByRole("button", { name: /atualizar dados desta tela/i }));
 
     await waitFor(() => expect(toasts.avisar).toHaveBeenCalled());
-    const chamada = toasts.avisar.mock.calls.at(-1)?.[0] as { title: string; variant: string; action?: { onClick: () => void } };
+    const chamadas = toasts.avisar.mock.calls;
+    const chamada = chamadas[chamadas.length - 1]?.[0] as { title: string; variant: string; action?: { onClick: () => void } };
     expect(chamada.title).toMatch(/n.o foi poss.vel atualizar/i);
     expect(chamada.variant).toBe("destructive");
     expect(chamada.action?.onClick).toBeTypeOf("function");
