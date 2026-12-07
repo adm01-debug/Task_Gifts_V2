@@ -85,8 +85,18 @@ export function destinoAposRedefinirSenha(search: string, padrao = "/"): string 
  * `/reset-password` expulsa para "/" quem já está autenticado — menos quando a
  * URL traz `?token=`, o link de redefinição aprovado pelo gestor. Sem essa
  * exceção, uma sessão viva em outra aba descartava o token sem aviso.
+ *
+ * O `hash` importa: o link "esqueci minha senha" do Supabase volta como
+ * `#access_token=…&type=recovery` e cria sessão na hora, então `user` fica
+ * verdadeiro antes da página renderizar. Olhar só o `search` expulsava quem
+ * clicou no e-mail para o dashboard, sem nunca trocar a senha. O fluxo PKCE
+ * equivalente chega como `?code=`, aceito pelo mesmo motivo.
  */
-export function deveRedirecionarDaRedefinicao(autenticado: boolean, search: string): boolean {
+export function deveRedirecionarDaRedefinicao(autenticado: boolean, search: string, hash = ""): boolean {
   if (!autenticado) return false;
-  return !new URLSearchParams(search).has("token");
+  const parametros = new URLSearchParams(search);
+  if (parametros.has("token") || parametros.has("code")) return false;
+  const doHash = new URLSearchParams(hash.startsWith("#") ? hash.slice(1) : hash);
+  if (doHash.get("type") === "recovery" || doHash.has("access_token")) return false;
+  return true;
 }
