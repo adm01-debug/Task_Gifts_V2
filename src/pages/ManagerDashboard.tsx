@@ -260,7 +260,7 @@ export default function ManagerDashboard() {
                           <div className="space-y-4">
                             <div className="grid grid-cols-4 gap-2">
                               {kudosBadges.slice(0, 4).map(badge => (
-                                <button key={badge.id} type="button" onClick={() => setKudosBadge(badge.id)} className={cn("p-2 rounded border text-center", kudosBadge === badge.id ? "bg-primary/10 border-primary" : "border-border")}>
+                                <button key={badge.id} type="button" onClick={() => setKudosBadge(badge.id)} aria-label={`Selo ${badge.name}`} aria-pressed={kudosBadge === badge.id} className={cn("p-2 rounded border text-center", kudosBadge === badge.id ? "bg-primary/10 border-primary" : "border-border")}>
                                   <span className="text-xl">{badge.icon}</span>
                                 </button>
                               ))}

@@ -54,6 +54,7 @@ export function DepartmentFormDialog({ open, onOpenChange, editingDept, formData
             <div className="flex flex-wrap gap-2">
               {PRESET_COLORS.map((color) => (
                 <button key={color} type="button" onClick={() => setFormData({ ...formData, color })}
+                  aria-label={`Cor ${color}`} aria-pressed={formData.color === color}
                   className={`w-8 h-8 rounded-lg border-2 transition-all ${formData.color === color ? "border-foreground scale-110" : "border-transparent hover:scale-105"}`}
                   style={{ backgroundColor: color }} />
               ))}
