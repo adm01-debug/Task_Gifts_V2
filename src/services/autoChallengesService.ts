@@ -197,7 +197,7 @@ export const autoChallengesService = {
      }
  
      if (data && data.length > 0) {
-       return data as AutoChallenge[];
+       return (data ?? []) as AutoChallenge[];
      }
  
      // Generate new challenges if none found or expired

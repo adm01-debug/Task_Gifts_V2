@@ -244,7 +244,7 @@ export const enpsService = {
 
     const { data, error } = await query;
     if (error) throw error;
-    return data as EngagementSnapshot[];
+    return (data ?? []) as EngagementSnapshot[];
   },
 
   async generateSnapshot(departmentId?: string, periodType = "weekly") {

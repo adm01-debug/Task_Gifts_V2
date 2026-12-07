@@ -99,7 +99,7 @@ export const rbacService = {
         .order("name", { ascending: true });
 
       if (error) throw error;
-      return data as Permission[];
+      return (data ?? []) as Permission[];
     } catch (error) {
       logger.apiError("getPermissions", error, "RBACService");
       return [];
@@ -114,7 +114,7 @@ export const rbacService = {
       .order("name", { ascending: true });
 
     if (error) throw error;
-    return data as Permission[];
+    return (data ?? []) as Permission[];
   },
 
   async createPermission(permission: Omit<Permission, "id">): Promise<Permission> {
@@ -158,7 +158,7 @@ export const rbacService = {
       .order("level", { ascending: false });
 
     if (error) throw error;
-    return data as Role[];
+    return (data ?? []) as Role[];
   },
 
   async getRoleByKey(key: string): Promise<Role | null> {
@@ -273,7 +273,7 @@ export const rbacService = {
       .eq("user_id", userId);
 
     if (error) throw error;
-    return data as UserRole[];
+    return (data ?? []) as UserRole[];
   },
 
   async getAllUserRoles(): Promise<UserRoleWithProfile[]> {
