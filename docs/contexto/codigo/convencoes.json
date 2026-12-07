@@ -7,12 +7,12 @@
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (455)",
+   "src/components (456)",
    "src/pages (87)",
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (145)",
+   "src/hooks (146)",
    "src/components (23)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (499)",
+   "co-localizado (*.test) (504)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (551)"
+  ".tsx (552)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(ux): cores de estado saem de tokens e ganham guarda de teste (etapa 91) (#624)",
-   "fix(ux): 404 com h1 real, foco no conteudo e saida interna (A11) (#616)",
-   "fix(test): espera o esqueleto da rota sumir no teste de movimento reduzido (#623)",
-   "fix(ux): atalhos G+tecla respeitam o papel e Esc cancela o modo (A18) (#621)",
-   "fix(ux): aviso de offline diz o que fica bloqueado e o que fazer depois (A2) (#618)"
+   "feat(ux): botao de atualizar no cabecalho, alternativa ao pull-to-refresh (A10) (#619)",
+   "fix(ux): rodape do formulario fixo na base dos dialogos (etapa 162) (#613)",
+   "fix(test): timeout realista no teste de movimento reduzido (#626)",
+   "feat(ux): skeleton, selo de notificacoes e texto de confirmacao (Anexo A: A1/A16/A9/A3/A7) (#606)",
+   "feat(ux): cores de estado saem de tokens e ganham guarda de teste (etapa 91) (#624)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

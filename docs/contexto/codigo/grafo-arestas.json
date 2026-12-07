@@ -13,6 +13,7 @@
   ],
   "src/App.tsx": [
    "src/components/AtualizacaoDoApp.tsx",
+   "src/components/BadgeDeNotificacoes.tsx",
    "src/components/CommandPalette.tsx",
    "src/components/GlobalErrorBoundary.tsx",
    "src/components/KeyboardShortcutsHelp.tsx",
@@ -160,6 +161,9 @@
   "src/components/AvatarPreview.tsx": [
    "src/hooks/useAvatar.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/BadgeDeNotificacoes.tsx": [
+   "src/hooks/useBadgeNaoLidas.ts"
   ],
   "src/components/BehavioralBadgesWidget.tsx": [
    "src/components/ui/badge.tsx",
@@ -1046,6 +1050,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/components/ui/skeleton.tsx",
    "src/hooks/useArquivoDaOrganizacao.ts",
    "src/hooks/useAuth.tsx",
    "src/hooks/useOrganization.ts",
@@ -2466,6 +2471,12 @@
    "src/lib/utils.ts",
    "src/lib/voltarPara.ts"
   ],
+  "src/components/navigation/BotaoAtualizar.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/sonner.tsx",
+   "src/hooks/use-mobile.tsx",
+   "src/lib/utils.ts"
+  ],
   "src/components/navigation/CopiarLink.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/sonner.tsx",
@@ -2486,6 +2497,7 @@
    "src/components/mobile/MobileBottomNav.tsx",
    "src/components/mobile/PullToRefresh.tsx",
    "src/components/navigation/BackLink.tsx",
+   "src/components/navigation/BotaoAtualizar.tsx",
    "src/components/navigation/CopiarLink.tsx",
    "src/components/navigation/GlobalBreadcrumbs.tsx",
    "src/components/navigation/PageContainer.tsx",
@@ -3878,6 +3890,11 @@
   "src/hooks/useAvatar.ts": [
    "src/services/avatarService.ts",
    "src/services/loggingService.ts"
+  ],
+  "src/hooks/useBadgeNaoLidas.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useNotifications.ts",
+   "src/services/notificationsService.ts"
   ],
   "src/hooks/useBehavioralBadges.ts": [
    "src/contexts/AchievementNotificationContext.tsx",

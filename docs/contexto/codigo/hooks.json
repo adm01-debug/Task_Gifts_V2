@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 174,
+ "total": 175,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -104,7 +104,7 @@
    "hooks_exportados": [
     "useConfirm"
    ],
-   "linhas": 158,
+   "linhas": 163,
    "dominio": "components",
    "tabelas": [],
    "rpcs": [],
@@ -145,7 +145,7 @@
     "src/pages/WagerQuestionAdminPage.tsx",
     "src/pages/WebhookSubscriptionDetail.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/components/dashboard/DashboardTabs.tsx",
@@ -767,7 +767,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 26,
+   "usado_por": 27,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/FloatingActionButton.tsx",
@@ -777,6 +777,7 @@
     "src/components/mobile/MobileHidingHeader.tsx",
     "src/components/mobile/MobilePageLayout.tsx",
     "src/components/mobile/SwipeablePage.tsx",
+    "src/components/navigation/BotaoAtualizar.tsx",
     "src/components/navigation/PageShell.tsx",
     "src/components/ui/responsive-dialog.tsx",
     "src/components/ui/sidebar.tsx",
@@ -1203,7 +1204,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 113,
+   "usado_por": 114,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/ActivityComments.tsx",
@@ -1289,6 +1290,28 @@
     "src/pages/Profile.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useBadgeNaoLidas.ts",
+   "hooks_exportados": [
+    "useBadgeNaoLidas"
+   ],
+   "linhas": 46,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useEffect",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/BadgeDeNotificacoes.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useBehavioralBadges.ts",
@@ -3108,10 +3131,11 @@
    "canais_realtime": [
     "notifications-realtime"
    ],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/NotificationCenter.tsx",
     "src/components/notifications/ListaDeNotificacoes.tsx",
+    "src/hooks/useBadgeNaoLidas.ts",
     "src/pages/Notifications.tsx"
    ],
    "coberto_por_testes": 2

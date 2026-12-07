@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "55d369d77444d5655d527eae11d8fa3f7b165fdc",
+  "sha": "23126c955dcc5baba6b32a744271bea8709753f9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 22:57 UTC",
-  "files_total": 2104,
-  "code_files": 1979,
-  "code_lines": 340736
+  "generated_at": "2026-12-07 23:04 UTC",
+  "files_total": 2112,
+  "code_files": 1987,
+  "code_lines": 341261
  },
  "version": "1.3.2",
- "facts_hash": "093afefe20895da9",
+ "facts_hash": "48cafb2546aa3caa",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,8 +202,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 834,
-   ".tsx": 767,
+   ".ts": 835,
+   ".tsx": 774,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -48708,7 +48708,7 @@
      "add_coins",
      "add_xp"
     ],
-    "deps_count": 99
+    "deps_count": 100
    },
    {
     "path": "",
@@ -48740,7 +48740,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 93
+    "deps_count": 94
    },
    {
     "path": "",
@@ -48760,7 +48760,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 89
+    "deps_count": 90
    },
    {
     "path": "",
@@ -48775,7 +48775,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "",
@@ -48793,7 +48793,7 @@
     "rpc_transitive": [
      "increment_announcement_views"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -48812,7 +48812,7 @@
      "rotate_external_api_secret",
      "set_external_api_key_active"
     ],
-    "deps_count": 78
+    "deps_count": 79
    },
    {
     "path": "",
@@ -48852,7 +48852,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 105
+    "deps_count": 106
    },
    {
     "path": "",
@@ -48891,7 +48891,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 99
+    "deps_count": 100
    },
    {
     "path": "",
@@ -48930,7 +48930,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 101
+    "deps_count": 102
    },
    {
     "path": "",
@@ -48976,7 +48976,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -48995,7 +48995,7 @@
      "get_or_create_bingo_card",
      "sync_bingo_card"
     ],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "",
@@ -49027,7 +49027,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 87
+    "deps_count": 88
    },
    {
     "path": "",
@@ -49054,7 +49054,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -49079,7 +49079,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 113
+    "deps_count": 114
    },
    {
     "path": "",
@@ -49202,7 +49202,7 @@
      "propose_card_trade",
      "respond_card_trade"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -49254,7 +49254,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "",
@@ -49287,7 +49287,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 106
+    "deps_count": 107
    },
    {
     "path": "",
@@ -49317,7 +49317,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 112
+    "deps_count": 113
    },
    {
     "path": "",
@@ -49347,7 +49347,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 103
+    "deps_count": 104
    },
    {
     "path": "",
@@ -49381,7 +49381,7 @@
      "get_engagement_pillar_scores",
      "submit_engagement_answer"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "",
@@ -49407,7 +49407,7 @@
      "grade_quiz_answer",
      "quiz_fifty_fifty"
     ],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "",
@@ -49427,7 +49427,7 @@
      "get_wager_leaderboard",
      "submit_daily_wager"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -49458,7 +49458,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 97
+    "deps_count": 98
    },
    {
     "path": "",
@@ -49484,7 +49484,7 @@
      "settle_department_war",
      "sync_department_war_headcount"
     ],
-    "deps_count": 98
+    "deps_count": 99
    },
    {
     "path": "",
@@ -49501,7 +49501,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -49525,7 +49525,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -49551,7 +49551,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 80
+    "deps_count": 81
    },
    {
     "path": "",
@@ -49590,7 +49590,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 98
+    "deps_count": 99
    },
    {
     "path": "",
@@ -49618,7 +49618,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 84
+    "deps_count": 85
    },
    {
     "path": "",
@@ -49689,7 +49689,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 258
+    "deps_count": 259
    },
    {
     "path": "",
@@ -49706,7 +49706,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 87
+    "deps_count": 88
    },
    {
     "path": "",
@@ -49751,7 +49751,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 110
+    "deps_count": 111
    },
    {
     "path": "",
@@ -49771,7 +49771,7 @@
      "finish_lightning_round",
      "start_lightning_round"
     ],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "",
@@ -49798,7 +49798,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 106
+    "deps_count": 107
    },
    {
     "path": "",
@@ -49825,7 +49825,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 101
+    "deps_count": 102
    },
    {
     "path": "",
@@ -49895,7 +49895,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 159
+    "deps_count": 160
    },
    {
     "path": "",
@@ -49917,7 +49917,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 87
+    "deps_count": 88
    },
    {
     "path": "",
@@ -49939,7 +49939,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 86
+    "deps_count": 87
    },
    {
     "path": "",
@@ -49970,7 +49970,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 100
+    "deps_count": 101
    },
    {
     "path": "",
@@ -49986,7 +49986,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -50019,7 +50019,7 @@
      "get_nr1_risk_matrix",
      "get_nr1_summary"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -50042,7 +50042,7 @@
      "set_opinion_status",
      "toggle_opinion_support"
     ],
-    "deps_count": 98
+    "deps_count": 99
    },
    {
     "path": "",
@@ -50075,7 +50075,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "",
@@ -50090,7 +50090,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -50134,7 +50134,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 127
+    "deps_count": 128
    },
    {
     "path": "",
@@ -50185,7 +50185,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 134
+    "deps_count": 135
    },
    {
     "path": "",
@@ -50228,7 +50228,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 142
+    "deps_count": 143
    },
    {
     "path": "",
@@ -50299,7 +50299,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 185
+    "deps_count": 186
    },
    {
     "path": "",
@@ -50351,7 +50351,7 @@
      "quiz_fifty_fifty",
      "verify_certificate"
     ],
-    "deps_count": 110
+    "deps_count": 111
    },
    {
     "path": "",
@@ -50378,7 +50378,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -50505,7 +50505,7 @@
      "grant_scratch_card",
      "reveal_scratch_card"
     ],
-    "deps_count": 81
+    "deps_count": 82
    },
    {
     "path": "",
@@ -50585,7 +50585,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 84
+    "deps_count": 85
    },
    {
     "path": "",
@@ -50609,7 +50609,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -50641,7 +50641,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 101
+    "deps_count": 102
    },
    {
     "path": "",
@@ -50675,7 +50675,7 @@
      "purchase_shop_reward",
      "review_purchase"
     ],
-    "deps_count": 100
+    "deps_count": 101
    },
    {
     "path": "",
@@ -50694,7 +50694,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "",
@@ -50709,7 +50709,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -50730,7 +50730,7 @@
      "report_tournament_match",
      "start_tournament"
     ],
-    "deps_count": 84
+    "deps_count": 85
    },
    {
     "path": "",
@@ -50773,7 +50773,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 106
+    "deps_count": 107
    },
    {
     "path": "",
@@ -50800,7 +50800,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "",
@@ -50878,7 +50878,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "/eventos/:eventId",
@@ -50943,7 +50943,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 97
+    "deps_count": 98
    },
    {
     "path": "/reset-password",
@@ -52890,7 +52890,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 498,
+  "components_count": 500,
   "hooks": [
    {
     "name": "useContacts",
@@ -53263,6 +53263,10 @@
    {
     "name": "useUpdateAvatarConfig",
     "file": "src/hooks/useAvatar.ts"
+   },
+   {
+    "name": "useBadgeNaoLidas",
+    "file": "src/hooks/useBadgeNaoLidas.ts"
    },
    {
     "name": "useBehavioralBadges",
@@ -55426,7 +55430,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 623,
+   "lines": 625,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -55459,8 +55463,8 @@
   },
   {
    "module": "src/components",
-   "files": 492,
-   "lines": 86884,
+   "files": 494,
+   "lines": 87009,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55492,6 +55496,7 @@
     "AutoChallengesWidget.tsx: AutoChallengesWidget",
     "AvatarCustomizer.tsx: AvatarCustomizer",
     "AvatarPreview.tsx: AvatarPreview, AvatarCollectionPreview",
+    "BadgeDeNotificacoes.tsx: BadgeDeNotificacoes",
     "BehavioralBadgesWidget.tsx: BehavioralBadgesWidget",
     "CampaignNotificationPreferences.tsx: CampaignNotificationPreferences",
     "CelebrationEffect.tsx: CelebrationEffect",
@@ -55516,8 +55521,7 @@
     "GlobalMessageProvider.tsx: MessageType, GlobalMessageProvider, useGlobalMessage",
     "GlobalSearch.tsx: GlobalSearch",
     "GoalsWidget.tsx: GoalsWidget",
-    "HelpTooltip.tsx: HelpTooltip, helpTexts",
-    "InAppNotificationToggle.tsx: InAppNotificationToggle"
+    "HelpTooltip.tsx: HelpTooltip, helpTexts"
    ],
    "docs": [
     "LanguageSelector.tsx: LanguageSelector Component Allows users to change the application language",
@@ -55580,6 +55584,7 @@
     "src/components/AutoChallengesWidget.tsx",
     "src/components/AvatarCustomizer.tsx",
     "src/components/AvatarPreview.tsx",
+    "src/components/BadgeDeNotificacoes.tsx",
     "src/components/BehavioralBadgesWidget.tsx",
     "src/components/CampaignNotificationPreferences.tsx",
     "src/components/CelebrationEffect.tsx",
@@ -55644,8 +55649,7 @@
     "src/components/TeamCertificationsPanel.tsx",
     "src/components/TeamChallenges.tsx",
     "src/components/ThemeToggle.tsx",
-    "src/components/TrailDependencyTree.tsx",
-    "src/components/TrailRecommendations.tsx"
+    "src/components/TrailDependencyTree.tsx"
    ]
   },
   {
@@ -55699,8 +55703,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 147,
-   "lines": 17027,
+   "files": 148,
+   "lines": 17073,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -55730,6 +55734,7 @@
     "useAuth.tsx: AuthProvider, useAuth",
     "useAutoChallenges.ts: useAutoChallenges",
     "useAvatar.ts: avatarKeys, useAvatarItems, useAvatarConfig, useUnlockItem, usePurchaseItem, useUpdateAvatarConfig",
+    "useBadgeNaoLidas.ts: LIMITE_DO_BADGE, useBadgeNaoLidas",
     "useBehavioralBadges.ts: useBehavioralBadges",
     "useBingo.ts: bingoKeys, useBingoCard, useBingoMarks, useSyncBingoCard",
     "useBoardTrail.ts: useBoardTrails, useBoardTrail, useBoardPlayerState, useAdvanceBoardTrail, useAdminBoardTrails, useBoardChallenge",
@@ -55750,8 +55755,7 @@
     "useCompetencyAlerts.ts: useCompetencyAlerts",
     "useContadoresAdmin.ts: contadoresAdminKeys, useContadoresAdmin",
     "useContinuousEngagement.ts: useActiveEngagementCycle, useMyEngagementQuestions, useEngagementProgress, useSubmitEngagementAnswer",
-    "useDailyWager.ts: dailyWagerKeys, useDailyWager, useWagerHistory, useSubmitWager, useWagerLeaderboard",
-    "useDebounce.ts: useDebounce, useDebouncedCallback, useThrottledCallback"
+    "useDailyWager.ts: dailyWagerKeys, useDailyWager, useWagerHistory, useSubmitWager, useWagerLeaderboard"
    ],
    "docs": [
     "useAdminUsers.utils.ts: Etapa 152/153: resumo das ações em lote, mantido fora do hook para ser testável.",
@@ -55801,6 +55805,7 @@
     "src/hooks/useAuth.tsx",
     "src/hooks/useAutoChallenges.ts",
     "src/hooks/useAvatar.ts",
+    "src/hooks/useBadgeNaoLidas.ts",
     "src/hooks/useBehavioralBadges.ts",
     "src/hooks/useBingo.ts",
     "src/hooks/useBoardTrail.ts",
@@ -55861,8 +55866,7 @@
     "src/hooks/useMentorship.ts",
     "src/hooks/useMinimoVisivel.ts",
     "src/hooks/useMissions.ts",
-    "src/hooks/useMoodTracker.ts",
-    "src/hooks/useNavigationHelpers.ts"
+    "src/hooks/useMoodTracker.ts"
    ]
   },
   {
@@ -56638,8 +56642,8 @@
   },
   {
    "module": "src/test",
-   "files": 498,
-   "lines": 65258,
+   "files": 503,
+   "lines": 65610,
    "tables": [
     "enps_responses",
     "kudos",
@@ -56729,6 +56733,7 @@
     "src/test/avisoUnico.test.tsx",
     "src/test/backLink.test.tsx",
     "src/test/backLinkCelular.test.tsx",
+    "src/test/badgeNaoLidas.test.tsx",
     "src/test/barraAbasRolagemA23.test.tsx",
     "src/test/barraDeProgressoReal.test.tsx",
     "src/test/behavioralBadgesService.test.ts",
@@ -56757,6 +56762,7 @@
     "src/test/bossReport.simulation.test.ts",
     "src/test/bossWinRateGoalService.test.ts",
     "src/test/bossWinRateGoals.simulation.test.ts",
+    "src/test/botaoAtualizarA10.test.tsx",
     "src/test/botaoCarregando.test.tsx",
     "src/test/botaoFeedbackNeutro.test.tsx",
     "src/test/botoesDeIconeNomeados.test.tsx",
@@ -56765,9 +56771,7 @@
     "src/test/buscaGlobalDestino.test.tsx",
     "src/test/buscaGlobalQuestDestacada.test.tsx",
     "src/test/buscaMobileEstados172.test.tsx",
-    "src/test/buscaPorPapel179.test.tsx",
-    "src/test/buscaTelasAcoes173.test.tsx",
-    "src/test/cabecalhoMobile.test.ts"
+    "src/test/buscaPorPapel179.test.tsx"
    ]
   },
   {
@@ -64522,6 +64526,10 @@
     "msg": "A IA não devolveu recomendações."
    },
    {
+    "file": "src/components/navigation/BotaoAtualizar.tsx",
+    "msg": "Não foi possível atualizar"
+   },
+   {
     "file": "src/components/navigation/CopiarLink.tsx",
     "msg": "Não foi possível copiar"
    },
@@ -66556,6 +66564,10 @@
    {
     "file": "src/components/navigation/BackLink.tsx",
     "text": "?modulo=). Ela manda: fechar o modulo nao pode empilhar outra rota. O"
+   },
+   {
+    "file": "src/components/navigation/BotaoAtualizar.tsx",
+    "text": "* Anexo A10: atualizar a tela era só pelo gesto de puxar, que existe apenas no"
    },
    {
     "file": "src/components/navigation/GlobalBreadcrumbs.tsx",
@@ -79078,6 +79090,11 @@
     "file": "src/hooks/useActionPlans.ts",
     "name": "STALE",
     "value": "60"
+   },
+   {
+    "file": "src/hooks/useBadgeNaoLidas.ts",
+    "name": "LIMITE_DO_BADGE",
+    "value": "99"
    },
    {
     "file": "src/hooks/useChartColors.ts",
@@ -91858,6 +91875,26 @@
     "name": "no desktop nao repete o link (o breadcrumb completo ja mostra a trilha)"
    },
    {
+    "file": "src/test/badgeNaoLidas.test.tsx",
+    "name": "useBadgeNaoLidas"
+   },
+   {
+    "file": "src/test/badgeNaoLidas.test.tsx",
+    "name": "mostra o numero de nao lidas no selo do app"
+   },
+   {
+    "file": "src/test/badgeNaoLidas.test.tsx",
+    "name": "limita o selo no teto do icone"
+   },
+   {
+    "file": "src/test/badgeNaoLidas.test.tsx",
+    "name": "limpa o selo quando nao ha nada pendente"
+   },
+   {
+    "file": "src/test/badgeNaoLidas.test.tsx",
+    "name": "nao consulta o banco sem usuario logado"
+   },
+   {
     "file": "src/test/barraAbasRolagemA23.test.tsx",
     "name": "barra de abas com rolagem (A23)"
    },
@@ -93352,6 +93389,30 @@
    {
     "file": "src/test/bossWinRateGoals.simulation.test.ts",
     "name": "usa tolerância para classificar risco"
+   },
+   {
+    "file": "src/test/botaoAtualizarA10.test.tsx",
+    "name": "botao de atualizar (A10)"
+   },
+   {
+    "file": "src/test/botaoAtualizarA10.test.tsx",
+    "name": "atualiza e confirma, com o rotulo acessivel"
+   },
+   {
+    "file": "src/test/botaoAtualizarA10.test.tsx",
+    "name": "trava o botao enquanto atualiza, sem disparar duas vezes"
+   },
+   {
+    "file": "src/test/botaoAtualizarA10.test.tsx",
+    "name": "falha mostra o erro com nova tentativa que refaz a atualizacao"
+   },
+   {
+    "file": "src/test/botaoAtualizarA10.test.tsx",
+    "name": "o PageShell mostra o botao no cabecalho ao lado de copiar link (fora do celular)"
+   },
+   {
+    "file": "src/test/botaoAtualizarA10.test.tsx",
+    "name": "no celular nao aparece: la o gesto de puxar atualiza e o cabecalho nao tem icone"
    },
    {
     "file": "src/test/botaoCarregando.test.tsx",
@@ -95524,6 +95585,18 @@
    {
     "file": "src/test/competencyService.test.ts",
     "name": "todas as áreas têm teto 100"
+   },
+   {
+    "file": "src/test/confirmDialogTexto.test.tsx",
+    "name": "ConfirmDialog"
+   },
+   {
+    "file": "src/test/confirmDialogTexto.test.tsx",
+    "name": "usa o texto de carregamento informado"
+   },
+   {
+    "file": "src/test/confirmDialogTexto.test.tsx",
+    "name": "mantem o rotulo da acao quando nada esta rodando"
    },
    {
     "file": "src/test/confirmacaoNomeadaAcoes.test.tsx",
@@ -106650,6 +106723,30 @@
     "name": "Anon user should NOT be able to view private kudos"
    },
    {
+    "file": "src/test/rodapeFixoFormulario162.test.tsx",
+    "name": "rodape fixo em formulario de dialogo (etapa 162)"
+   },
+   {
+    "file": "src/test/rodapeFixoFormulario162.test.tsx",
+    "name": "o rodape fica preso na base do corpo rolavel"
+   },
+   {
+    "file": "src/test/rodapeFixoFormulario162.test.tsx",
+    "name": "o rodape nao cria rolagem lateral"
+   },
+   {
+    "file": "src/test/rodapeFixoFormulario162.test.tsx",
+    "name": "o rodape continua dentro do corpo que rola"
+   },
+   {
+    "file": "src/test/rodapeFixoFormulario162.test.tsx",
+    "name": "o dialogo real de recompensa usa o rodape fixo"
+   },
+   {
+    "file": "src/test/rodapeFixoFormulario162.test.tsx",
+    "name": "campo focado e trazido para a area visivel"
+   },
+   {
     "file": "src/test/rodapeSegurancaPorPapel69.test.tsx",
     "name": "SidebarFooter — atalho de Segurança segue o minRole da rota (etapa 69)"
    },
@@ -107744,6 +107841,14 @@
    {
     "file": "src/test/skeletonNasTelas.test.ts",
     "name": "%s nao tem spinner de tela cheia"
+   },
+   {
+    "file": "src/test/skeletonOrganizacao.test.tsx",
+    "name": "OrganizationSettings no carregamento"
+   },
+   {
+    "file": "src/test/skeletonOrganizacao.test.tsx",
+    "name": "mostra esqueleto acessivel no lugar do texto solto"
    },
    {
     "file": "src/test/skipLinksAlvos.test.tsx",
@@ -145050,7 +145155,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 450,
+   "lines": 452,
    "exports": [
     "default App"
    ],
@@ -146052,6 +146157,13 @@
     "function AvatarCollectionPreview"
    ]
   },
+  "src/components/BadgeDeNotificacoes.tsx": {
+   "path": "src/components/BadgeDeNotificacoes.tsx",
+   "lines": 8,
+   "exports": [
+    "function BadgeDeNotificacoes"
+   ]
+  },
   "src/components/BehavioralBadgesWidget.tsx": {
    "path": "src/components/BehavioralBadgesWidget.tsx",
    "lines": 302,
@@ -146205,7 +146317,7 @@
   },
   "src/components/ConfirmDialog.tsx": {
    "path": "src/components/ConfirmDialog.tsx",
-   "lines": 158,
+   "lines": 163,
    "exports": [
     "type ConfirmVariant",
     "function ConfirmDialog",
@@ -147885,7 +147997,7 @@
   },
   "src/components/admin/LeaguesManager.tsx": {
    "path": "src/components/admin/LeaguesManager.tsx",
-   "lines": 318,
+   "lines": 319,
    "exports": [
     "function LeaguesManager"
    ],
@@ -147936,7 +148048,7 @@
   },
   "src/components/admin/OrganizationSettings.tsx": {
    "path": "src/components/admin/OrganizationSettings.tsx",
-   "lines": 321,
+   "lines": 342,
    "exports": [
     "function OrganizationSettings"
    ],
@@ -148023,7 +148135,7 @@
   },
   "src/components/admin/PositionsManager.tsx": {
    "path": "src/components/admin/PositionsManager.tsx",
-   "lines": 459,
+   "lines": 461,
    "exports": [
     "const PositionsManager"
    ],
@@ -150696,7 +150808,7 @@
   },
   "src/components/manager/QuestsList.tsx": {
    "path": "src/components/manager/QuestsList.tsx",
-   "lines": 149,
+   "lines": 150,
    "exports": [
     "function QuestsList"
    ],
@@ -151076,6 +151188,19 @@
     "?modulo=). Ela manda: fechar o modulo nao pode empilhar outra rota. O"
    ]
   },
+  "src/components/navigation/BotaoAtualizar.tsx": {
+   "path": "src/components/navigation/BotaoAtualizar.tsx",
+   "lines": 65,
+   "exports": [
+    "function BotaoAtualizar"
+   ],
+   "errors": [
+    "Não foi possível atualizar"
+   ],
+   "rule_comments": [
+    "* Anexo A10: atualizar a tela era só pelo gesto de puxar, que existe apenas no"
+   ]
+  },
   "src/components/navigation/CopiarLink.tsx": {
    "path": "src/components/navigation/CopiarLink.tsx",
    "lines": 58,
@@ -151137,7 +151262,7 @@
   },
   "src/components/navigation/PageShell.tsx": {
    "path": "src/components/navigation/PageShell.tsx",
-   "lines": 227,
+   "lines": 229,
    "exports": [
     "const PageShell"
    ],
@@ -153307,7 +153432,7 @@
   },
   "src/components/ui/dialog.tsx": {
    "path": "src/components/ui/dialog.tsx",
-   "lines": 135
+   "lines": 154
   },
   "src/components/ui/drawer.tsx": {
    "path": "src/components/ui/drawer.tsx",
@@ -153811,7 +153936,7 @@
   },
   "src/components/ui/tabs.tsx": {
    "path": "src/components/ui/tabs.tsx",
-   "lines": 58
+   "lines": 59
   },
   "src/components/ui/team-challenges.tsx": {
    "path": "src/components/ui/team-challenges.tsx",
@@ -154740,6 +154865,23 @@
     "useUnlockItem",
     "usePurchaseItem",
     "useUpdateAvatarConfig"
+   ]
+  },
+  "src/hooks/useBadgeNaoLidas.ts": {
+   "path": "src/hooks/useBadgeNaoLidas.ts",
+   "lines": 46,
+   "exports": [
+    "const LIMITE_DO_BADGE",
+    "function useBadgeNaoLidas"
+   ],
+   "params": [
+    {
+     "name": "LIMITE_DO_BADGE",
+     "value": "99"
+    }
+   ],
+   "hooks": [
+    "useBadgeNaoLidas"
    ]
   },
   "src/hooks/useBehavioralBadges.ts": {
@@ -175405,6 +175547,18 @@
     "no desktop nao repete o link (o breadcrumb completo ja mostra a trilha)"
    ]
   },
+  "src/test/badgeNaoLidas.test.tsx": {
+   "path": "src/test/badgeNaoLidas.test.tsx",
+   "lines": 84,
+   "is_test": true,
+   "tests": [
+    "useBadgeNaoLidas",
+    "mostra o numero de nao lidas no selo do app",
+    "limita o selo no teto do icone",
+    "limpa o selo quando nao ha nada pendente",
+    "nao consulta o banco sem usuario logado"
+   ]
+  },
   "src/test/barraAbasRolagemA23.test.tsx": {
    "path": "src/test/barraAbasRolagemA23.test.tsx",
    "lines": 68,
@@ -176015,6 +176169,19 @@
     "detecta queda crítica de aproveitamento",
     "marca meta atingida sem alerta",
     "usa tolerância para classificar risco"
+   ]
+  },
+  "src/test/botaoAtualizarA10.test.tsx": {
+   "path": "src/test/botaoAtualizarA10.test.tsx",
+   "lines": 102,
+   "is_test": true,
+   "tests": [
+    "botao de atualizar (A10)",
+    "atualiza e confirma, com o rotulo acessivel",
+    "trava o botao enquanto atualiza, sem disparar duas vezes",
+    "falha mostra o erro com nova tentativa que refaz a atualizacao",
+    "o PageShell mostra o botao no cabecalho ao lado de copiar link (fora do celular)",
+    "no celular nao aparece: la o gesto de puxar atualiza e o cabecalho nao tem icone"
    ]
   },
   "src/test/botaoCarregando.test.tsx": {
@@ -176898,6 +177065,16 @@
     "conquistas de liderança e sociais contam para liderança",
     "sequência de presença alimenta disciplina",
     "todas as áreas têm teto 100"
+   ]
+  },
+  "src/test/confirmDialogTexto.test.tsx": {
+   "path": "src/test/confirmDialogTexto.test.tsx",
+   "lines": 49,
+   "is_test": true,
+   "tests": [
+    "ConfirmDialog",
+    "usa o texto de carregamento informado",
+    "mantem o rotulo da acao quando nada esta rodando"
    ]
   },
   "src/test/confirmacaoNomeadaAcoes.test.tsx": {
@@ -179846,8 +180023,12 @@
   },
   "src/test/movimentoReduzido.test.tsx": {
    "path": "src/test/movimentoReduzido.test.tsx",
-   "lines": 56,
+   "lines": 61,
    "is_test": true,
+   "temporal": [
+    "timeout: 10000,",
+    "timeout: 15000,"
+   ],
    "tests": [
     "movimento reduzido (etapa 54)",
     "o toggle do app vira reducedMotion=\\",
@@ -182060,6 +182241,19 @@
     "1"
    ]
   },
+  "src/test/rodapeFixoFormulario162.test.tsx": {
+   "path": "src/test/rodapeFixoFormulario162.test.tsx",
+   "lines": 80,
+   "is_test": true,
+   "tests": [
+    "rodape fixo em formulario de dialogo (etapa 162)",
+    "o rodape fica preso na base do corpo rolavel",
+    "o rodape nao cria rolagem lateral",
+    "o rodape continua dentro do corpo que rola",
+    "o dialogo real de recompensa usa o rodape fixo",
+    "campo focado e trazido para a area visivel"
+   ]
+  },
   "src/test/rodapeSegurancaPorPapel69.test.tsx": {
    "path": "src/test/rodapeSegurancaPorPapel69.test.tsx",
    "lines": 46,
@@ -182624,6 +182818,15 @@
    "tests": [
     "esqueleto dentro do PageShell (etapa 63)",
     "%s nao tem spinner de tela cheia"
+   ]
+  },
+  "src/test/skeletonOrganizacao.test.tsx": {
+   "path": "src/test/skeletonOrganizacao.test.tsx",
+   "lines": 32,
+   "is_test": true,
+   "tests": [
+    "OrganizationSettings no carregamento",
+    "mostra esqueleto acessivel no lugar do texto solto"
    ]
   },
   "src/test/skipLinksAlvos.test.tsx": {
@@ -189934,10 +190137,61 @@
   }
  },
  "git": {
-  "sha": "55d369d77444d5655d527eae11d8fa3f7b165fdc",
+  "sha": "23126c955dcc5baba6b32a744271bea8709753f9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "23126c9",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(ux): botao de atualizar no cabecalho, alternativa ao pull-to-refresh (A10) (#619)",
+    "files": [
+     "src/components/navigation/BotaoAtualizar.tsx",
+     "src/components/navigation/PageShell.tsx",
+     "src/test/botaoAtualizarA10.test.tsx"
+    ]
+   },
+   {
+    "sha": "d107073",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(ux): rodape do formulario fixo na base dos dialogos (etapa 162) (#613)",
+    "files": [
+     "src/components/ui/dialog.tsx",
+     "src/test/rodapeFixoFormulario162.test.tsx"
+    ]
+   },
+   {
+    "sha": "96e07fe",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(test): timeout realista no teste de movimento reduzido (#626)",
+    "files": [
+     "src/test/movimentoReduzido.test.tsx"
+    ]
+   },
+   {
+    "sha": "c6aa25b",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(ux): skeleton, selo de notificacoes e texto de confirmacao (Anexo A: A1/A16/A9/A3/A7) (#606)",
+    "files": [
+     "src/App.tsx",
+     "src/components/BadgeDeNotificacoes.tsx",
+     "src/components/ConfirmDialog.tsx",
+     "src/components/admin/LeaguesManager.tsx",
+     "src/components/admin/OrganizationSettings.tsx",
+     "src/components/admin/PositionsManager.tsx",
+     "src/components/manager/QuestsList.tsx",
+     "src/components/ui/sheet.tsx",
+     "src/components/ui/tabs.tsx",
+     "src/hooks/useBadgeNaoLidas.ts",
+     "src/test/badgeNaoLidas.test.tsx",
+     "src/test/confirmDialogTexto.test.tsx",
+     "src/test/skeletonOrganizacao.test.tsx"
+    ]
+   },
    {
     "sha": "55d369d",
     "date": "2026-12-07",
@@ -190321,157 +190575,27 @@
      "src/pages/ManagerDashboard.tsx",
      "src/test/conquistaCompartilhar.test.tsx"
     ]
-   },
-   {
-    "sha": "758c1aa",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(mobile): gaveta Mais rola, acoes visiveis no touch e filtros sem estouro (etapas 142, 144, 145) (#587)",
-    "files": [
-     "src/components/ActivityComments.tsx",
-     "src/components/DepartmentRankings.tsx",
-     "src/components/ProfileKudosSection.tsx",
-     "src/components/SoundSettingsCard.tsx",
-     "src/components/admin/AdminChangeHistory.tsx",
-     "src/components/admin/DevelopmentPlanManager.tsx",
-     "src/components/admin/ENPSDashboard.tsx",
-     "src/components/admin/ENPSTrendChart.tsx",
-     "src/components/admin/NineBoxMatrix.tsx",
-     "src/components/admin/PDIAlertsPanel.tsx",
-     "src/components/admin/UsersManager.tsx",
-     "src/components/luckywheel/LuckyWheelPayoutPanel.tsx",
-     "src/components/manager/HighPotentialsPanel.tsx",
-     "src/components/manager/QuestCard.tsx",
-     "src/components/mobile/MobileBottomNav.tsx",
-     "src/components/quest-builder/QuestStepEditor.tsx",
-     "src/components/rbac/UserRolesTab.tsx",
-     "src/components/security/SecurityAlertsPanel.tsx",
-     "src/components/sequence/SequenceProcedureStatsCard.tsx",
-     "src/pages/BIDashboard.tsx",
-     "src/pages/QuizAdmin.tsx",
-     "src/pages/SalesCampaigns.tsx"
-    ]
-   },
-   {
-    "sha": "8e9c7cf",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(erros): traduzir erros do Auth por codigo e tirar mensagem bruta dos toasts (etapas 78, 79, 87) (#584)",
-    "files": [
-     "src/hooks/usePositions.ts",
-     "src/lib/errorMessages.ts",
-     "src/pages/Auth.tsx",
-     "src/services/certificationsService.ts",
-     "src/services/checkinsService.ts",
-     "src/services/duelsService.ts",
-     "src/services/enpsService.ts",
-     "src/services/goalsService.ts",
-     "src/services/ipWhitelistService.ts",
-     "src/services/leaguesService.ts",
-     "src/services/missionsService.ts",
-     "src/services/pdiService.ts",
-     "src/services/profilesService.ts",
-     "src/services/questsService.ts",
-     "src/services/quizQuestionsService.ts",
-     "src/services/shopService.ts",
-     "src/services/successionService.ts",
-     "src/test/checkinsService.test.ts",
-     "src/test/duelsService.test.ts",
-     "src/test/enpsService.test.ts",
-     "src/test/ipWhitelistService.test.ts",
-     "src/test/leaguesService.test.ts",
-     "src/test/missionsService.test.ts",
-     "src/test/pdiService.test.ts",
-     "src/test/profilesService.test.ts",
-     "src/test/questsService.test.ts",
-     "src/test/quizQuestionsService.test.ts",
-     "src/test/shopService.test.ts"
-    ]
-   },
-   {
-    "sha": "aa5ce50",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "perf(feed): selecionar so as colunas usadas em audit_logs (etapa 118) (#586)",
-    "files": [
-     "src/services/socialFeedService.ts"
-    ]
-   },
-   {
-    "sha": "3280c00",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): associar rotulos aos controles nos formularios (etapa 111) (#585)",
-    "files": [
-     "src/components/CampaignNotificationPreferences.tsx",
-     "src/components/GameNotificationPreferences.tsx",
-     "src/components/SurveyNotificationPreferences.tsx",
-     "src/components/admin/DemographicAttributesManager.tsx",
-     "src/components/admin/GoalsManager.tsx",
-     "src/components/admin/OrganizationSettings.tsx",
-     "src/components/admin/PenaltyRulesManager.tsx",
-     "src/components/admin/PositionsManager.tsx",
-     "src/components/admin/departments/DepartmentDialogs.tsx",
-     "src/components/admin/enps/ENPSSubComponents.tsx",
-     "src/components/admin/ninebox/CreateEvaluationForm.tsx",
-     "src/components/admin/pdi/CreatePlanForm.tsx",
-     "src/components/admin/pdi/PlanDetailView.tsx",
-     "src/components/admin/positions/AssignmentsTab.tsx",
-     "src/components/admin/users/UserDialogs.tsx",
-     "src/components/board/BoardTileRow.tsx",
-     "src/components/boss/BossBattleAdminDialog.tsx",
-     "src/components/campaigns/CampaignTeamsPanel.tsx",
-     "src/components/campaigns/CreateCampaignDialog.tsx",
-     "src/components/goals/GoalCard.tsx",
-     "src/components/positions/PositionFormDialog.tsx",
-     "src/components/positions/TaskTemplateFormDialog.tsx",
-     "src/components/prediction/CreateMarketDialog.tsx",
-     "src/components/prediction/GoalBetDialog.tsx",
-     "src/components/profile/MyDemographicValuesCard.tsx",
-     "src/components/quest-builder/QuestFormSections.tsx",
-     "src/components/quest-builder/QuestStepEditor.tsx",
-     "src/components/quiz/AIQuestionGenerator.tsx",
-     "src/components/quiz/QuestionFormDialog.tsx",
-     "src/components/security/BlockedIPsPanel.tsx",
-     "src/components/security/RateLimitRulesPanel.tsx",
-     "src/components/security/ReauthProvider.tsx",
-     "src/components/shop-admin/PromotionFormDialog.tsx",
-     "src/components/shop-admin/RewardFormDialog.tsx",
-     "src/components/trails/ModuleDraftForm.tsx",
-     "src/components/war/DepartmentWarConfigDialog.tsx",
-     "src/components/webhooks/EditWebhookDialog.tsx",
-     "src/pages/BoardTrailAdminPage.tsx",
-     "src/pages/Checkins.tsx",
-     "src/pages/Feedback.tsx",
-     "src/pages/Goals.tsx",
-     "src/pages/IncidentMetrics.tsx",
-     "src/pages/MemoryDeckAdminPage.tsx",
-     "src/pages/Mentoria.tsx",
-     "src/pages/Postmortems.tsx",
-     "src/pages/SequenceProcedureAdminPage.tsx",
-     "src/pages/WagerQuestionAdminPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/components/ProfileKudosSection.tsx",
+    "src/components/navigation/PageShell.tsx",
+    2
+   ],
+   [
+    "src/test/movimentoReduzido.test.tsx",
+    2
+   ],
+   [
+    "src/components/admin/LeaguesManager.tsx",
+    2
+   ],
+   [
+    "src/components/ui/tabs.tsx",
     2
    ],
    [
     "src/components/achievements/AchievementGrid.tsx",
-    2
-   ],
-   [
-    "src/components/admin/AdminChangeHistory.tsx",
-    2
-   ],
-   [
-    "src/components/campaigns/CampaignTeamsPanel.tsx",
-    2
-   ],
-   [
-    "src/components/goals/GoalCard.tsx",
     2
    ],
    [
@@ -190491,48 +190615,48 @@
     2
    ],
    [
-    "src/services/shopService.ts",
-    2
+    "src/components/navigation/BotaoAtualizar.tsx",
+    1
    ],
    [
-    "src/pages/Mentoria.tsx",
-    2
+    "src/test/botaoAtualizarA10.test.tsx",
+    1
    ],
    [
-    "src/pages/QuizAdmin.tsx",
-    2
+    "src/components/ui/dialog.tsx",
+    1
    ],
    [
-    "src/components/ActivityComments.tsx",
-    2
+    "src/test/rodapeFixoFormulario162.test.tsx",
+    1
    ],
    [
-    "src/components/admin/GoalsManager.tsx",
-    2
+    "src/App.tsx",
+    1
    ],
    [
-    "src/components/admin/enps/ENPSSubComponents.tsx",
-    2
+    "src/components/BadgeDeNotificacoes.tsx",
+    1
    ],
    [
-    "src/components/admin/ninebox/CreateEvaluationForm.tsx",
-    2
+    "src/components/ConfirmDialog.tsx",
+    1
    ],
    [
-    "src/components/admin/pdi/CreatePlanForm.tsx",
-    2
+    "src/components/admin/OrganizationSettings.tsx",
+    1
    ],
    [
-    "src/components/shop-admin/PromotionFormDialog.tsx",
-    2
+    "src/components/admin/PositionsManager.tsx",
+    1
    ],
    [
-    "src/components/shop-admin/RewardFormDialog.tsx",
-    2
+    "src/components/manager/QuestsList.tsx",
+    1
    ],
    [
-    "src/services/profilesService.ts",
-    2
+    "src/components/ui/sheet.tsx",
+    1
    ]
   ]
  }

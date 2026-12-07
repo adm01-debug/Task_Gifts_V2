@@ -5,9 +5,9 @@
  "modulos": [
   {
    "modulo": "components",
-   "arquivos": 83,
+   "arquivos": 84,
    "testes": 0,
-   "linhas": 19353,
+   "linhas": 19366,
    "itens_menu": [
     "Enviar kudos"
    ],
@@ -81,6 +81,7 @@
     "useAvatarConfig",
     "useAvatarItems",
     "useAvisarSuspensao",
+    "useBadgeNaoLidas",
     "useBehavioralBadges",
     "useBingoCard",
     "useBingoMarks",
@@ -1165,7 +1166,7 @@
    "modulo": "components/admin",
    "arquivos": 48,
    "testes": 0,
-   "linhas": 11434,
+   "linhas": 11458,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4173,7 +4174,7 @@
    "modulo": "components/manager",
    "arquivos": 10,
    "testes": 0,
-   "linhas": 1899,
+   "linhas": 1900,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5392,9 +5393,9 @@
   },
   {
    "modulo": "components/navigation",
-   "arquivos": 12,
+   "arquivos": 13,
    "testes": 0,
-   "linhas": 935,
+   "linhas": 1002,
    "itens_menu": [],
    "telas": [
     "/*",
@@ -5405,7 +5406,7 @@
     "/verificar/:code"
    ],
    "rotas_http": [],
-   "componentes": 10,
+   "componentes": 11,
    "hooks_locais": [
     "useAICoach",
     "useAcceptDuel",
@@ -9081,7 +9082,7 @@
    "modulo": "components/ui",
    "arquivos": 71,
    "testes": 0,
-   "linhas": 10309,
+   "linhas": 10329,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9616,9 +9617,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 145,
+   "arquivos": 146,
    "testes": 0,
-   "linhas": 16684,
+   "linhas": 16730,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9685,6 +9686,7 @@
     "useAutoChallenges",
     "useAvatarConfig",
     "useAvatarItems",
+    "useBadgeNaoLidas",
     "useBehavioralBadges",
     "useBingoCard",
     "useBingoMarks",
@@ -10221,6 +10223,7 @@
     "usePurchaseItem",
     "useUnlockItem",
     "useUpdateAvatarConfig",
+    "useBadgeNaoLidas",
     "useBehavioralBadges",
     "useBingoCard",
     "useBingoMarks",
@@ -15339,7 +15342,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 498,
+   "testes": 503,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

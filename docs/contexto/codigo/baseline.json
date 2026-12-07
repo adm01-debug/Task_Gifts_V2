@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "55d369d77444d5655d527eae11d8fa3f7b165fdc",
+  "commit": "23126c955dcc5baba6b32a744271bea8709753f9",
   "branch": "main",
-  "data_commit": "2026-12-07T19:28:14-03:00",
+  "data_commit": "2026-12-07T19:57:33-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "23126c9",
+    "data": "2026-12-07",
+    "assunto": "feat(ux): botao de atualizar no cabecalho, alternativa ao pull-to-refresh (A10) (#619)"
+   },
+   {
+    "sha": "d107073",
+    "data": "2026-12-07",
+    "assunto": "fix(ux): rodape do formulario fixo na base dos dialogos (etapa 162) (#613)"
+   },
+   {
+    "sha": "96e07fe",
+    "data": "2026-12-07",
+    "assunto": "fix(test): timeout realista no teste de movimento reduzido (#626)"
+   },
+   {
+    "sha": "c6aa25b",
+    "data": "2026-12-07",
+    "assunto": "feat(ux): skeleton, selo de notificacoes e texto de confirmacao (Anexo A: A1/A16/A9/A3/A7) (#606)"
+   },
    {
     "sha": "55d369d",
     "data": "2026-12-07",
@@ -111,37 +131,17 @@
     "sha": "2a9b750",
     "data": "2026-12-07",
     "assunto": "perf(sessao): usar sessao em memoria nos servicos em vez de GET /auth/v1/user (etapa 38) (#596)"
-   },
-   {
-    "sha": "dda4f82",
-    "data": "2026-12-07",
-    "assunto": "test(seguranca): assercoes definitivas nos testes RLS/RPC e vitest.config no typecheck (etapas 170, 175) (#591)"
-   },
-   {
-    "sha": "fe5c6cd",
-    "data": "2026-12-07",
-    "assunto": "fix(rede): verify-ip unico por sessao e realtime revalida ao reconectar (etapas 39, 37) (#590)"
-   },
-   {
-    "sha": "304b67b",
-    "data": "2026-12-07",
-    "assunto": "chore(automacao): remove registro do patch-recharts inexistente e atualiza docs (etapa 183) (#594)"
-   },
-   {
-    "sha": "242c3a2",
-    "data": "2026-12-07",
-    "assunto": "chore(limpeza): remover 5 componentes duplicados sem uso (etapa 164) (#589)"
    }
   ],
-  "arquivos_mudados_7d": 2149,
+  "arquivos_mudados_7d": 2157,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 260
+    "mudancas": 263
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 165
+    "mudancas": 166
    },
    {
     "pasta": "src/components/security",
@@ -149,15 +149,15 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 63
+    "mudancas": 64
+   },
+   {
+    "pasta": "src/components/manager",
+    "mudancas": 55
    },
    {
     "pasta": "src/components/mobile",
     "mudancas": 55
-   },
-   {
-    "pasta": "src/components/manager",
-    "mudancas": 54
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -180,12 +180,12 @@
     "mudancas": 39
    },
    {
-    "pasta": "src/components/sidebar",
+    "pasta": "src/App.tsx",
     "mudancas": 34
    },
    {
-    "pasta": "src/App.tsx",
-    "mudancas": 33
+    "pasta": "src/components/sidebar",
+    "mudancas": 34
    },
    {
     "pasta": "src/components/rbac",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": "src/pages/Shop.tsx",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "src/pages/Profile.tsx",
@@ -238,11 +238,11 @@
     "mudancas": 15
    },
    {
-    "arquivo": "src/pages/IncidentMetrics.tsx",
-    "mudancas": 15
+    "arquivo": "src/pages/Auth.tsx",
+    "mudancas": 14
    },
    {
-    "arquivo": "src/pages/Auth.tsx",
+    "arquivo": "src/pages/IncidentMetrics.tsx",
     "mudancas": 14
    },
    {
@@ -306,21 +306,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2093,
-  "arquivos_codigo": 1631,
-  "linhas_codigo": 293514,
+  "arquivos_total": 2101,
+  "arquivos_codigo": 1639,
+  "linhas_codigo": 294039,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 74,
-  "componentes": 551,
-  "hooks": 174,
+  "componentes": 552,
+  "hooks": 175,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 524,
+  "testes": 529,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 66
@@ -380,11 +380,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 450
+   "linhas": 452
   },
   "src/components": {
-   "arquivos": 492,
-   "linhas": 86884
+   "arquivos": 494,
+   "linhas": 87009
   },
   "src/constants": {
    "arquivos": 1,
@@ -395,8 +395,8 @@
    "linhas": 856
   },
   "src/hooks": {
-   "arquivos": 147,
-   "linhas": 17027
+   "arquivos": 148,
+   "linhas": 17073
   },
   "src/i18n": {
    "arquivos": 2,
@@ -427,8 +427,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 498,
-   "linhas": 65258
+   "arquivos": 503,
+   "linhas": 65610
   },
   "src/types": {
    "arquivos": 2,

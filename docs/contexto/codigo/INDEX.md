@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `55d369d77444d5655d527eae11d8fa3f7b165fdc` (2026-12-07T19:28:14-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `23126c955dcc5baba6b32a744271bea8709753f9` (2026-12-07T19:57:33-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1599), SQL (342), Markdown (66), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1607), SQL (342), Markdown (66), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2093 |
-| arquivos_codigo | 1631 |
-| linhas_codigo | 293514 |
+| arquivos_total | 2101 |
+| arquivos_codigo | 1639 |
+| linhas_codigo | 294039 |
 | rotas | 90 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 30 |
 | modulos | 74 |
-| componentes | 551 |
-| hooks | 174 |
+| componentes | 552 |
+| hooks | 175 |
 | edge_functions | 22 |
 | tabelas | 241 |
 | migrations | 330 |
 | cron_jobs | 41 |
-| testes | 524 |
+| testes | 529 |
 | workflows | 7 |
 | scripts | 33 |
 | docs_md | 66 |
 
 ## Onde ficam as coisas
 - telas: src/pages (80), src/components (2)
-- componentes: src/components (455), src/pages (87), src/contexts (6)
-- hooks: src/hooks (145), src/components (23), src/contexts (6)
+- componentes: src/components (456), src/pages (87), src/contexts (6)
+- hooks: src/hooks (146), src/components (23), src/contexts (6)
 - servicos_logica: src/lib (142), src/services (105), src/integrations (3)
-- testes: co-localizado (*.test) (499), outro (14), co-localizado (__tests__) (6)
+- testes: co-localizado (*.test) (504), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (10), scripts/ci (7), scripts/db-audit (4)
@@ -69,7 +69,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components | 1 | 1 | 83 | 538 | 15 | 179 |
+| components | 1 | 1 | 84 | 539 | 15 | 179 |
 | components/accessibility | 0 | 0 | 6 | 4 | 0 | 0 |
 | components/admin | 0 | 0 | 48 | 523 | 14 | 177 |
 | components/auction | 0 | 0 | 7 | 45 | 2 | 12 |
@@ -85,7 +85,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/luckywheel | 0 | 0 | 7 | 18 | 1 | 10 |
 | components/manager | 0 | 0 | 10 | 59 | 4 | 34 |
 | components/mobile | 0 | 0 | 16 | 523 | 14 | 177 |
-| components/navigation | 0 | 6 | 12 | 523 | 14 | 177 |
+| components/navigation | 0 | 6 | 13 | 523 | 14 | 177 |
 | components/onboarding | 0 | 0 | 6 | 30 | 2 | 7 |
 | components/prediction | 0 | 0 | 17 | 35 | 3 | 14 |
 | components/quiz | 0 | 0 | 9 | 42 | 3 | 24 |
@@ -96,7 +96,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/trails | 0 | 0 | 6 | 42 | 3 | 25 |
 | components/ui | 0 | 0 | 71 | 14 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 29 | 2 | 6 |
-| hooks | 0 | 0 | 145 | 532 | 10 | 161 |
+| hooks | 0 | 0 | 146 | 533 | 10 | 161 |
 | lib | 0 | 0 | 142 | 523 | 15 | 177 |
 | pages | 12 | 80 | 87 | 546 | 15 | 180 |
 | services | 0 | 0 | 102 | 8 | 9 | 167 |
@@ -297,24 +297,24 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13714 nós · 36443 arestas · 939 comunidades · grafo do commit `55d369d7`
-- comunidades maiores: card.tsx (327), button.tsx (283), vitest (221), react (208), client.ts (206), @tanstack/react-query (203), MobileDrawer.tsx (136), toast (134), useAuth (133), Mentoria.tsx (127), cn (123), date-fns (115)
-- símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
+- 13738 nós · 36529 arestas · 961 comunidades · grafo do commit `23126c95`
+- comunidades maiores: react (291), lucide-react (252), badge.tsx (203), client.ts (197), Skeleton (188), useAuth (166), vitest (156), toast (155), select.tsx (155), skeleton.tsx (150), Shop.tsx (130), react-router-dom (129)
+- símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- src/App.tsx (33)
+- src/App.tsx (34)
 - src/pages/Shop.tsx (29)
 - src/components/mobile/MobileBottomNav.tsx (22)
-- src/components/navigation/PageShell.tsx (21)
+- src/components/navigation/PageShell.tsx (22)
 - src/pages/Profile.tsx (18)
 - src/components/MobileDrawer.tsx (17)
 - src/pages/Checkins.tsx (17)
 - src/pages/QuestBuilder.tsx (17)
 - src/index.css (16)
 - src/components/GlobalSearch.tsx (15)
-- src/pages/IncidentMetrics.tsx (15)
 - src/pages/Auth.tsx (14)
+- src/pages/IncidentMetrics.tsx (14)
 - src/pages/TrailDetail.tsx (14)
 - src/components/admin/enps/ENPSSubComponents.tsx (12)
 - src/components/shop/RewardCard.tsx (12)
@@ -388,6 +388,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `23126c9` feat(ux): botao de atualizar no cabecalho, alternativa ao pull-to-refresh (A10) (#619)
+- 2026-12-07 `d107073` fix(ux): rodape do formulario fixo na base dos dialogos (etapa 162) (#613)
+- 2026-12-07 `96e07fe` fix(test): timeout realista no teste de movimento reduzido (#626)
+- 2026-12-07 `c6aa25b` feat(ux): skeleton, selo de notificacoes e texto de confirmacao (Anexo A: A1/A16/A9/A3/A7) (#606)
 - 2026-12-07 `55d369d` feat(ux): cores de estado saem de tokens e ganham guarda de teste (etapa 91) (#624)
 - 2026-12-07 `73c312b` fix(ux): 404 com h1 real, foco no conteudo e saida interna (A11) (#616)
 - 2026-12-07 `e494e22` fix(test): espera o esqueleto da rota sumir no teste de movimento reduzido (#623)
@@ -399,10 +403,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `e50849e` feat(ux): container de pagina com largura unica (Anexo A22) (#611)
 - 2026-12-07 `ba69b6c` feat(ux): confirmacao ao sair da conta com trabalho nao salvo (Anexo A8) (#609)
 - 2026-12-07 `01f88ca` fix(mobile): indicador de swipe e dono unico do gesto de voltar (Anexo B1) (#608)
-- 2026-12-07 `4840c4b` fix(ux): escala tipografica no card da loja e nas missoes diarias (etapa 110) (#607)
-- 2026-12-07 `b6c3932` feat(ux): telemetria de abandono nos 17 formularios restantes (etapa 195) (#600)
-- 2026-12-07 `aa0177a` feat(ux): busca guarda o escopo e leva o filtro para a lista de trilhas (A20) (#622)
-- 2026-12-07 `b8eb018` fix(ux): Ctrl+K nao abre o painel de comandos por cima de outro dialogo (A17) (#620)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

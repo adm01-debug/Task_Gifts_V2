@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 551,
+ "total": 552,
  "orfaos": 11,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -32,7 +32,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 450,
+   "linhas": 452,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -592,7 +592,7 @@
     "LeaguesManager"
    ],
    "export_default": null,
-   "linhas": 318,
+   "linhas": 319,
    "dominio": "components/admin",
    "hooks_locais": [
     "useFormTelemetry",
@@ -691,7 +691,7 @@
     "OrganizationSettings"
    ],
    "export_default": null,
-   "linhas": 321,
+   "linhas": 342,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAuth",
@@ -845,7 +845,7 @@
     "PositionsManager"
    ],
    "export_default": null,
-   "linhas": 459,
+   "linhas": 461,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAssignUserPosition",
@@ -2381,7 +2381,7 @@
     "ConfirmVariant"
    ],
    "export_default": null,
-   "linhas": 158,
+   "linhas": 163,
    "dominio": "components",
    "hooks_locais": [
     "useConfirm"
@@ -3630,7 +3630,7 @@
     "QuestsList"
    ],
    "export_default": null,
-   "linhas": 149,
+   "linhas": 150,
    "dominio": "components/manager",
    "hooks_locais": [
     "useAuth"
@@ -4061,6 +4061,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/navigation/BotaoAtualizar.tsx",
+   "exports": [
+    "BotaoAtualizar"
+   ],
+   "export_default": null,
+   "linhas": 65,
+   "dominio": "components/navigation",
+   "hooks_locais": [
+    "useIsMobile"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/navigation/CopiarLink.tsx",
    "exports": [
     "CopiarLink"
@@ -4113,7 +4129,7 @@
     "PageShell"
    ],
    "export_default": null,
-   "linhas": 227,
+   "linhas": 229,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
@@ -6371,7 +6387,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 308,
+   "usado_por": 309,
    "orfao": false
   },
   {
@@ -6586,7 +6602,7 @@
     "DialogTrigger"
    ],
    "export_default": null,
-   "linhas": 135,
+   "linhas": 154,
    "dominio": "components/ui",
    "hooks_locais": [
     "useOverlayHistory"
@@ -7191,7 +7207,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 180,
+   "usado_por": 181,
    "orfao": false
   },
   {
@@ -7274,7 +7290,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 26,
+   "usado_por": 27,
    "orfao": false
   },
   {
@@ -7351,7 +7367,7 @@
     "TabsTrigger"
    ],
    "export_default": null,
-   "linhas": 58,
+   "linhas": 59,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -7790,7 +7806,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 113,
+   "usado_por": 114,
    "orfao": false
   },
   {

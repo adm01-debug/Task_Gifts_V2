@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `55d369d774` · branch `main` · 2026-12-07 22:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `23126c955d` · branch `main` · 2026-12-07 23:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2968,6 +2968,7 @@ _nenhum item encontrado_
 | `DIAS_DE_ADIAMENTO` | `7` | `src/contexts/OnboardingTourContext.tsx` |
 | `MOBILE_BREAKPOINT` | `768` | `src/hooks/use-mobile.tsx` |
 | `STALE` | `60` | `src/hooks/useActionPlans.ts` |
+| `LIMITE_DO_BADGE` | `99` | `src/hooks/useBadgeNaoLidas.ts` |
 | `CHART_SERIES_MAX` | `8` | `src/hooks/useChartColors.ts` |
 | `DURACAO_REALCE_MS` | `3` | `src/hooks/useDestaqueDeNotificacao.ts` |
 | `PARAMETRO_DESTAQUE` | `"highlight"` | `src/hooks/useDestaqueDeNotificacao.ts` |
@@ -3217,7 +3218,7 @@ _nenhum item encontrado_
 | `DUAL_APPROVAL_THRESHOLD` | `70` | `supabase/functions/reward-approval-review/risk.ts` |
 | `MAX_ATTEMPTS` | `3` | `supabase/functions/send-campaign-push/index.ts` |
 | `BASE_BACKOFF_MS` | `500` | `supabase/functions/send-campaign-push/index.ts` |
-| `MAX_BACKOFF_MS` | `8000` | `supabase/functions/send-campaign-push/index.ts` |
+| … +1 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3644,6 +3645,7 @@ _nenhum item encontrado_
 | ; import { Badge } from  | `src/components/luckywheel/LuckyWheelWindowComparison.tsx` |
 | Não foi possível salvar o teto no servidor (valor mantido localmente) | `src/components/luckywheel/LuckyWheelWindowComparison.tsx` |
 | A IA não devolveu recomendações. | `src/components/manager/TeamCompetencyDashboard.tsx` |
+| Não foi possível atualizar | `src/components/navigation/BotaoAtualizar.tsx` |
 | Não foi possível copiar | `src/components/navigation/CopiarLink.tsx` |
 | sem clipboard | `src/components/navigation/CopiarLink.tsx` |
 | Erro inesperado ao criar o mercado. Tente novamente. | `src/components/prediction/CreateMarketDialog.tsx` |
@@ -3806,8 +3808,7 @@ _nenhum item encontrado_
 | ,          alertId: alert.id,         url:  | `src/hooks/useSecurityPushNotifications.ts` |
 | useTheme must be used within a ThemeProvider | `src/hooks/useTheme.tsx` |
 | Erro ao adicionar pré-requisito | `src/hooks/useTrails.ts` |
-| Erro ao completar módulo | `src/hooks/useTrails.ts` |
-| … +242 linhas — lista completa em `context.json` | |
+| … +243 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3878,7 +3879,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5576 testes em 508 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5598 testes em 513 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4143,6 +4144,7 @@ _nenhum item encontrado_
 | `src/test/authFormAcessivel.test.tsx` | 6 | formulario de entrada acessivel · rotula email e senha e preenche o autocomplete do login · usa new-password no cadastro · liga o erro ao campo e leva o foco ao primeiro campo invalido … |
 | `src/test/bossReport.simulation.test.ts` | 6 | buildBossReport — simulação massiva · mantém coerência entre seções em 600 cenários · gera CSV multi-seção seguro contra injeção de fórmula · sem janela, o resumo equivale ao motor de histórico … |
 | `src/test/bossWinRateGoals.simulation.test.ts` | 6 | evaluateWinRateGoals — simulação massiva · mantém invariantes em 800 cenários · não sobrepõe janelas: batalha do limite entra em apenas uma · detecta queda crítica de aproveitamento … |
+| `src/test/botaoAtualizarA10.test.tsx` | 6 | botao de atualizar (A10) · atualiza e confirma, com o rotulo acessivel · trava o botao enquanto atualiza, sem disparar duas vezes · falha mostra o erro com nova tentativa que refaz a atualizacao … |
 | `src/test/botaoFeedbackNeutro.test.tsx` | 6 | Button não promete sucesso no clique (etapa 56) · variante hero não toca som nenhum no clique (o resultado decide) · Excluir (destructive) não soa erro enquanto a ação ainda pode dar certo (etapa 74) · asChild (link) tem o mesmo toque do botão normal … |
 | `src/test/bundleHomeAdiada124.test.ts` | 6 | Chunk de entrada não puxa o dashboard (etapa 124) · a home é carregada sob demanda, com o mesmo loader das outras rotas · o login continua estático: é a primeira tela de quem não tem sessão · Heatmap só consulta quando aparece na tela (etapa 126, fase 1) … |
 | `src/test/buscaTelasAcoes173.test.tsx` | 6 | etapa 173 — escopo da busca · le os prefixos sem apagar o termo · colaborador nao ve telas de admin nem acoes de gestor · admin ve telas /admin e acoes de admin … |
@@ -4172,6 +4174,7 @@ _nenhum item encontrado_
 | `src/test/questBuilderEtapas157.test.tsx` | 6 | QuestBuilder em etapas (etapa 157) · mostra o passo atual e so publica na ultima etapa · bloqueia o avanco com os campos obrigatorios vazios e foca o primeiro · avanca preservando os dados e so libera a publicacao no passo 3 … |
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 6 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
 | `src/test/rewardCard.test.tsx` | 6 | RewardCard · sem saldo: mostra quanto falta, progresso e liga o motivo ao botao · saldo carregando: nao acusa saldo insuficiente · sem estoque: explica o motivo em fluxo … |
+| `src/test/rodapeFixoFormulario162.test.tsx` | 6 | rodape fixo em formulario de dialogo (etapa 162) · o rodape fica preso na base do corpo rolavel · o rodape nao cria rolagem lateral · o rodape continua dentro do corpo que rola … |
 | `src/test/roletaResponsivaESeo.test.ts` | 6 | roleta escala no espaco disponivel (etapa 139) · nao fixa largura/altura em px no container nem no svg · mantem o viewBox com o sistema de coordenadas dos setores · descoberta das rotas publicas (etapa 155) … |
 | `src/test/rpcAccess.test.ts` | 6 | anon deve receber 42501 ao chamar ${fn} · anon deve receber erro ao chamar get_leaderboard_api · anon deve receber erro ao chamar get_user_stats_api · anon deve receber erro ao chamar get_2fa_status de outro usuário … |
 | `src/test/savedFiltersService.test.ts` | 6 | savedFiltersService · salva usando o usuario da sessao e conflito unico por usuario+entidade+nome · recusa salvar sem sessao · ao tornar padrao, faz uma unica escrita — o gatilho do banco desmarca o anterior … |
@@ -4180,9 +4183,7 @@ _nenhum item encontrado_
 | `src/test/telemetria404_184.test.tsx` | 6 | route_404 (etapa 184) · rota inexistente grava um unico route_404 com o caminho · id na URL vira :id e a query nao vaza · remontar a mesma rota nao duplica o evento … |
 | `src/test/trailsRecompensaConclusao.test.ts` | 6 | trailsService — recompensa ao concluir trilha · credita XP e moedas da trilha na conclusão · não credita de novo uma trilha já concluída · não credita enquanto a trilha não chega a 100% … |
 | `src/test/twoFactorPassos159.test.tsx` | 6 | ativação do 2FA em 3 passos (etapa 159) · mostra os passos numerados e o progresso · envia o código sozinho ao completar 6 dígitos e vai para o passo 3 · código inválido volta para o passo 2 com a explicação … |
-| `src/test/validacaoQuestBuilderForm.test.ts` | 6 | questFormSchema no salvamento da quest · aceita o formulário completo · recusa descrição curta com mensagem legível · recusa XP acima do teto em vez de salvar valor absurdo … |
-| `src/test/voltarComDestino.test.tsx` | 6 | Voltar com destino · nomeia o pai em /loja/admin · nomeia o pai em /quest-builder · respeita o destino explicito da pagina mantendo o nome … |
-| … +208 linhas — lista completa em `context.json` | | |
+| … +213 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4280,6 +4281,7 @@ _nenhum item encontrado_
 | Regra unica de item ativo (etapa 49): so o caminho mais longo que casa | `src/components/mobile/MobileBottomNav.tsx` |
 | link nao pode seguir por conta propria. | `src/components/navigation/BackLink.tsx` |
 | ?modulo=). Ela manda: fechar o modulo nao pode empilhar outra rota. O | `src/components/navigation/BackLink.tsx` |
+| * Anexo A10: atualizar a tela era só pelo gesto de puxar, que existe apenas no | `src/components/navigation/BotaoAtualizar.tsx` |
 | Devolve o caminho real do pai (parametros preenchidos) e como o botao deve nomea-lo. | `src/components/navigation/GlobalBreadcrumbs.tsx` |
 | Fora das abas o MobileHeader ja mostra Voltar (mesma regra, mesmo manifesto). | `src/components/navigation/PageShell.tsx` |
 | * Criação de mercado com validação espelhada do servidor (falha antes do RPC). */ | `src/components/prediction/CreateMarketDialog.tsx` |
@@ -4540,5 +4542,4 @@ _nenhum item encontrado_
 | Avancar valida apenas os campos desta etapa: erro aparece no campo e o | `src/pages/QuestBuilder.tsx` |
 | moedas, prazo, participantes, tags) v\u00eam do schema central em vez de | `src/pages/QuestBuilder.tsx` |
 | apenas fallback caso o tipo ainda não esteja cadastrado em sla_targets. | `src/pages/SecurityRunbook.tsx` |
-| Depois disso o dialogo libera a saida: requisicao pendurada nao pode prender o modal. | `src/pages/Shop.tsx` |
-| … +116 linhas — lista completa em `context.json` | |
+| … +117 linhas — lista completa em `context.json` | |
