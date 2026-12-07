@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useLocation, Link, useNavigate } from "react-router-dom";
 import { Search } from "lucide-react";
 import { tituloDaRota } from "@/lib/routes";
@@ -14,6 +14,10 @@ const NotFound = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { goBack, canGoBack } = useSmartBack("/");
+  // Anexo A11: o 404 e uma pagina inteira; o foco vai para a regiao principal
+  // para o leitor de tela anunciar o novo conteudo em vez de continuar na tela
+  // anterior.
+  const mainRef = useRef<HTMLElement>(null);
   // window.history.back() nao faz nada quando o 404 e a primeira pagina da aba
   // (link compartilhado, push, atalho) e, quando faz, pode sair do app.
   // Endereco antigo com casa fixa: vai direto, sem passar pelo 404.
@@ -40,6 +44,10 @@ const NotFound = () => {
     });
   }, [location.pathname, location.state]);
 
+  useEffect(() => {
+    mainRef.current?.focus();
+  }, [location.pathname]);
+
   if (import.meta.env.DEV) {
     console.warn("404 Error: User attempted to access non-existent route:", location.pathname);
   }
@@ -53,7 +61,12 @@ const NotFound = () => {
   };
 
   return (
-    <main id="main-content" tabIndex={-1} className="min-h-dvh flex items-center justify-center bg-background p-4 focus:outline-none">
+    <main
+      id="main-content"
+      ref={mainRef}
+      tabIndex={-1}
+      className="min-h-dvh flex items-center justify-center bg-background p-4 focus:outline-none"
+    >
       <SEOHead
         title="Pagina nao encontrada (404)"
         description="Erro 404: o endereco nao existe ou foi movido."
@@ -61,6 +74,7 @@ const NotFound = () => {
       />
       <ErrorState
         variant="not-found"
+        tituloComo="h1"
         title="Pagina nao encontrada (404)"
         description="Este endereco nao existe ou foi movido. Se o link veio de uma mensagem antiga, a pagina pode ter ganhado outro nome."
         detail={caminhoPedido}
