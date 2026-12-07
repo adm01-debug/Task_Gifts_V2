@@ -206,9 +206,9 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
                       whileHover={{ scale: 1.15, rotate: isFirst ? 0 : index === 1 ? -5 : 5 }}
                       className={`
                         w-16 h-16 rounded-[1.25rem] flex items-center justify-center text-xl font-black shadow-2xl transition-all duration-300
-                        ${isFirst ? "bg-gradient-to-br from-warning/10 to-warning/10 text-white ring-4 ring-warning/20" : 
+                        ${isFirst ? "bg-gradient-to-br from-warning to-warning/85 text-warning-foreground ring-4 ring-warning/20" : 
                           index === 1 ? "bg-gradient-to-br from-slate-300 to-slate-500 text-white ring-4 ring-slate-400/20" : 
-                          "bg-gradient-to-br from-warning/10 to-medal-ouro-escuro text-white ring-4 ring-medal-ouro-forte/20"}
+                          "bg-gradient-to-br from-medal-ouro-forte to-medal-ouro-escuro text-white ring-4 ring-medal-ouro-forte/20"}
                         ${player.isCurrentUser ? "ring-offset-4 ring-offset-background" : ""}
                       `}
                     >

@@ -95,7 +95,7 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
     >
       <Card className="overflow-hidden border-2 border-warning/40 bg-gradient-to-br from-warning/10 via-destructive/10 to-pink-500/10">
         {/* Flash sale banner */}
-        <div className="bg-gradient-to-r from-warning/10 via-destructive/10 to-pink-500 text-white px-4 py-2 flex items-center justify-between">
+        <div className="bg-gradient-to-r from-warning/20 via-destructive/20 to-pink-500/20 text-foreground px-4 py-2 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Flame className="w-5 h-5 animate-pulse" />
             <span className="font-bold text-sm">{promotion.title}</span>

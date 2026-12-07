@@ -14,6 +14,9 @@ export type NomeDeEvento =
   | "nav_back"
   | "route_404"
   | "vital"
+  // Anexo A15: frustracao na navegacao (rage-click e toque morto).
+  | "nav_rage_click"
+  | "nav_toque_morto"
   // Etapa 195: funil do formulario. `form_start` no primeiro campo tocado,
   // `form_submit_error` so com o nome do campo, `form_abandon` na saida suja.
   | "form_start"

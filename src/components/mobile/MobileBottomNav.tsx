@@ -9,6 +9,7 @@ import { LinkDeMenu } from "@/components/sidebar/LinkDeMenu";
 import { cliqueDeNovaAba } from "@/components/sidebar/sidebarNavigation";
 import { prepararCliqueEmItemDeMenu } from "@/components/sidebar/sidebarNavigation";
 import { useOverlayHistory } from "@/hooks/useOverlayHistory";
+import { useDeteccaoDeFrustracao } from "@/hooks/useDeteccaoDeFrustracao";
 import { useRBAC } from "@/hooks/useRBAC";
 import { useTraducaoSegura } from "@/hooks/useI18n";
 import { itensDoMenuMaisPara } from "@/components/sidebar/menus";
@@ -108,6 +109,9 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
   }, [ativoDaBarra?.path]);
 
   const isMoreActive = maisItensVisiveis.some(item => isActive(item.path));
+
+  // Anexo A15: rage-click e toque morto nos itens da barra viram evento.
+  const { aoClicar: aoClicarNaBarra } = useDeteccaoDeFrustracao(location.pathname);
 
   return (
     <>
@@ -240,6 +244,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
       <nav
         id="mobile-nav"
         aria-label="Navegação principal"
+        onClickCapture={aoClicarNaBarra}
         className={cn(
           "fixed bottom-0 left-0 right-0 z-30",
           "transition-all duration-300",

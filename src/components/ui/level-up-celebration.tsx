@@ -273,7 +273,7 @@ export function LevelUpCelebration({
               >
                 <Button
                   onClick={onClose}
-                  className="w-full bg-gradient-to-r from-warning/10 to-warning/10 hover:from-warning/10 hover:to-warning/10 text-white font-semibold"
+                  className="w-full bg-gradient-to-r from-warning to-warning/85 hover:from-warning/90 hover:to-warning/75 text-warning-foreground font-semibold"
                   size="lg"
                 >
                   <Star className="w-4 h-4 mr-2" />
