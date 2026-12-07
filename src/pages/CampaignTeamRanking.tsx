@@ -25,6 +25,7 @@ import { previewTeamShares } from "@/lib/campaignTeamSplit";
 import { cn } from "@/lib/utils";
 import { BackLink } from "@/components/navigation/BackLink";
 import { EmptyState } from "@/components/ui/empty-state";
+import { PageContainer } from "@/components/navigation/PageContainer";
 
 /** Estética de pódio para as três primeiras equipes. */
 const PODIUM = [
@@ -174,7 +175,7 @@ export default function CampaignTeamRanking() {
   }, [results.data, ranking]);
 
   return (
-    <div className="container mx-auto max-w-6xl px-4 py-8 pb-24">
+    <PageContainer className="px-4 py-8 pb-24">
       <header className="mb-6">
         <Button asChild variant="ghost" size="sm" className="mb-3 -ml-2">
           <BackLink to={id ? `/campanhas/${id}` : "/campanhas"} label="a campanha" />
@@ -385,6 +386,6 @@ export default function CampaignTeamRanking() {
           )}
         </>
       )}
-    </div>
+    </PageContainer>
   );
 }

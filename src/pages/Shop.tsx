@@ -28,6 +28,7 @@ import { cn } from "@/lib/utils";
 import { RewardCard } from "@/components/shop/RewardCard";
 import { PurchaseHistory } from "@/components/shop/PurchaseHistory";
 import { ErrorState } from "@/components/ui/error-state";
+import { PageContainer } from "@/components/navigation/PageContainer";
  import { SkeletonShopCard } from "@/components/ui/skeleton";
  import { EmptyState } from "@/components/ui/empty-state";
 
@@ -274,7 +275,7 @@ export default function Shop() {
        <SEOHead title={seoConfig.title} description={seoConfig.description} keywords={seoConfig.keywords} />
        {celebration && <CelebrationEffect isActive={celebration.active} type={celebration.type} onComplete={() => setCelebration(null)} />}
  
-       <div className="max-w-6xl mx-auto p-4 md:p-6">
+       <PageContainer className="p-4 md:p-6">
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -416,7 +417,7 @@ export default function Shop() {
              </TabsContent>
            </Tabs>
          </div>
-       </div>
+       </PageContainer>
         <Dialog open={!!selectedReward || !!recibo} onOpenChange={(aberto) => { if (!aberto && travadoPeloEnvio) return; if (!aberto) fecharResgate(); }}>
           <DialogContent
             aria-busy={purchaseMutation.isPending}

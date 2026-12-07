@@ -14,6 +14,7 @@ import { BackLink } from "@/components/navigation/BackLink";
 import { formatDate } from "@/lib/format";
 import { Spinner } from "@/components/ui/spinner";
 import { SkeletonList } from "@/components/ui/skeleton";
+import { PageContainer } from "@/components/navigation/PageContainer";
 
 const SEV_STYLE: Record<string, string> = {
   critical: "bg-destructive/15 text-destructive border-destructive/30",
@@ -200,7 +201,7 @@ export default function Runbook() {
   }
 
   return (
-    <div className="container mx-auto p-6 max-w-5xl space-y-6">
+    <PageContainer className="p-6 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <BackLink to="/admin/security-runbook" />
@@ -327,6 +328,6 @@ export default function Runbook() {
           ))}
         </CardContent>
       </Card>
-    </div>
+    </PageContainer>
   );
 }

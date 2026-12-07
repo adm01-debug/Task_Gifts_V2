@@ -25,6 +25,7 @@ import {
   useUpdateClimateSurvey,
 } from "@/hooks/useClimateSurveys";
 import { BackLink } from "@/components/navigation/BackLink";
+import { PageContainer } from "@/components/navigation/PageContainer";
 
 const STATUS_LABELS: Record<string, string> = {
   draft: "Rascunho",
@@ -79,7 +80,7 @@ export default function ClimateSurveyAdmin() {
   };
 
   const content = (
-    <div className="mx-auto max-w-5xl space-y-6 p-4 pb-24 md:p-6">
+    <PageContainer className="space-y-6 p-4 pb-24 md:p-6">
       <div className="flex justify-end">
         <BackLink to="/clima" label="Area do colaborador" />
       </div>
@@ -236,7 +237,7 @@ export default function ClimateSurveyAdmin() {
           )}
         </div>
       )}
-    </div>
+    </PageContainer>
   );
 
   return (

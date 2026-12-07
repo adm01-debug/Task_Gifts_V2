@@ -8,6 +8,7 @@ import { useAllAchievements, useUserAchievements } from "@/hooks/useAchievements
 import { Skeleton } from "@/components/ui/skeleton";
 import { BehavioralBadgesWidget } from "@/components/BehavioralBadgesWidget";
 import { PageWrapper } from "@/components/PageWrapper";
+import { LARGURAS_DA_PAGINA } from "@/lib/larguraDaPagina";
 import { cn } from "@/lib/utils";
 import { SEOHead } from "@/components/SEOHead";
 import { useSEO } from "@/hooks/useSEO";
@@ -87,7 +88,7 @@ export default function Achievements() {
       icon={<Trophy className="w-6 h-6 text-primary" />}
       backFallback="/"
     >
-      <PageWrapper pageName="Conquistas" className="container max-w-5xl px-4 pb-24 mx-auto">
+      <PageWrapper pageName="Conquistas" className={cn("mx-auto w-full px-4 pb-24", LARGURAS_DA_PAGINA.padrao)}>
         <SEOHead title={seoConfig.title} description={seoConfig.description} keywords={seoConfig.keywords} />
         
         {isLoading ? (

@@ -14,6 +14,7 @@ import { QuizPlayQuestion } from "@/services/quizQuestionsService";
 import { toast } from "sonner";
 import { SEOHead } from "@/components/SEOHead";
 import { useSEO } from "@/hooks/useSEO";
+import { PageContainer } from "@/components/navigation/PageContainer";
  import { MobilePageLayout } from "@/components/mobile";
  import { PageShell } from "@/components/navigation";
 
@@ -130,7 +131,7 @@ export default function DailyQuiz() {
    return (
      <PageShell title="Quiz diário" subtitle="Aprenda jogando e ganhe XP" icon={<Gamepad2 className="h-6 w-6" />} hideHeader>
        <SEOHead title={seoConfig.title} description={seoConfig.description} keywords={seoConfig.keywords} />
-       <div className="container max-w-5xl mx-auto px-4 pb-24">
+       <PageContainer className="px-4 pb-24">
          <header className="py-6 border-b border-border/50 mb-6 flex items-center justify-end">
            {activeQuiz && (
              <Button variant="outline" size="sm" onClick={() => setActiveQuiz(null)} className="gap-2">
@@ -331,7 +332,7 @@ export default function DailyQuiz() {
             />
           </motion.div>
         )}
-       </div>
+       </PageContainer>
      </PageShell>
    );
 }

@@ -58,6 +58,7 @@ import {
   type PeriodType,
 } from "@/components/social/FeedFilters";
 import { FeedStatsBar } from "@/components/social/FeedStatsBar";
+import { PageContainer } from "@/components/navigation/PageContainer";
 
 export default function SocialFeedPage() {
   const navigate = useNavigate();
@@ -141,7 +142,7 @@ export default function SocialFeedPage() {
          </Button>
        </header>
  
-       <div className="p-4 md:p-6 space-y-6 max-w-5xl mx-auto pb-24">
+       <PageContainer className="p-4 md:p-6 space-y-6 pb-24">
         <FeedFilters
           activityType={activityType}
           setActivityType={setActivityType}
@@ -267,7 +268,7 @@ export default function SocialFeedPage() {
             )}
           </CardContent>
         </Card>
-       </div>
+       </PageContainer>
      </PageShell>
    );
  }

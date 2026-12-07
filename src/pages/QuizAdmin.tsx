@@ -33,6 +33,7 @@ import { useFuseSearch, SEARCH_PRESETS } from "@/hooks/useFuseSearch";
 import { Skeleton } from "@/components/ui/skeleton";
 import { QuestionFormDialog, emptyForm, type QuestionForm } from "@/components/quiz/QuestionFormDialog";
 import { EmptyState } from "@/components/ui/empty-state";
+import { PageContainer } from "@/components/navigation/PageContainer";
 
 const difficultyConfig = {
   easy: { label: 'Fácil', color: 'bg-success/10 text-success' },
@@ -111,7 +112,7 @@ function QuizAdminContent() {
 
   return (
     <div>
-      <div className="container max-w-6xl mx-auto px-4 py-8">
+      <PageContainer className="px-4 py-8">
         <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
           <BackLink compacto to="/" />
           <div className="flex items-center justify-between flex-wrap gap-4">
@@ -164,7 +165,7 @@ function QuizAdminContent() {
             <AlertDialogFooter><AlertDialogCancel>Cancelar</AlertDialogCancel><AlertDialogAction onClick={handleDelete} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">Excluir</AlertDialogAction></AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
-      </div>
+      </PageContainer>
     </div>
   );
 }
