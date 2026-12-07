@@ -71,6 +71,14 @@ export interface Translations {
     surveys: string;
     attendance: string;
     feedback: string;
+    categories: {
+      myProgress: string;
+      goals: string;
+      learning: string;
+      competition: string;
+      communication: string;
+      rewards: string;
+    };
   };
   dashboard: {
     welcome: string;
@@ -306,6 +314,14 @@ export const translations: Record<SupportedLocale, Translations> = {
       surveys: 'Pesquisas',
       attendance: 'Ponto',
       feedback: 'Feedback',
+      categories: {
+        myProgress: 'Meu progresso',
+        goals: 'Objetivos',
+        learning: 'Aprendizado',
+        competition: 'Competição',
+        communication: 'Comunicação',
+        rewards: 'Recompensas',
+      },
     },
     dashboard: {
       welcome: 'Bem-vindo',
@@ -539,6 +555,14 @@ export const translations: Record<SupportedLocale, Translations> = {
       surveys: 'Surveys',
       attendance: 'Attendance',
       feedback: 'Feedback',
+      categories: {
+        myProgress: 'My progress',
+        goals: 'Goals',
+        learning: 'Learning',
+        competition: 'Competition',
+        communication: 'Communication',
+        rewards: 'Rewards',
+      },
     },
     dashboard: {
       welcome: 'Welcome',
@@ -772,6 +796,14 @@ export const translations: Record<SupportedLocale, Translations> = {
       surveys: 'Encuestas',
       attendance: 'Asistencia',
       feedback: 'Feedback',
+      categories: {
+        myProgress: 'Mi progreso',
+        goals: 'Objetivos',
+        learning: 'Aprendizaje',
+        competition: 'Competencia',
+        communication: 'Comunicación',
+        rewards: 'Recompensas',
+      },
     },
     dashboard: {
       welcome: 'Bienvenido',

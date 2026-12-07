@@ -9,6 +9,7 @@ import {
   categoriasDoMenu,
 } from "@/components/sidebar";
 import { useRBAC } from "@/hooks/useRBAC";
+import { useTraducaoSegura } from "@/hooks/useI18n";
 
 interface AppSidebarProps {
   collapsed: boolean;
@@ -19,9 +20,10 @@ export const AppSidebar = memo(function AppSidebar({
   collapsed,
 }: AppSidebarProps) {
   const { isAdmin, isManager } = useRBAC();
+  const { t, locale } = useTraducaoSegura();
   // Papel de cada item vem do manifesto de rotas (minRole): nada de lista
   // paralela de permissoes no menu.
-  const categorias = categoriasDoMenu({ isAdmin, isManager });
+  const categorias = categoriasDoMenu({ isAdmin, isManager }, { t, locale });
 
   return (
     <motion.aside
