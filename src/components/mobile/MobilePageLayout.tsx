@@ -63,7 +63,7 @@ export const MobilePageLayout = memo(function MobilePageLayout({
   };
 
   // Swipe-back gesture support
-  const { isSwiping, progress } = useSwipeBack({
+  const { containerRef: swipeRef, isSwiping, progress } = useSwipeBack({
     onNavigate: handleBack,
     disabled: !enableSwipeBack || !showBackButton,
   });
@@ -74,8 +74,14 @@ export const MobilePageLayout = memo(function MobilePageLayout({
   }
 
   return (
-    <div 
-      ref={containerRef}
+    <div
+      ref={(no) => {
+        // Dois refs no mesmo no: o local (usado pelo componente) e o do hook
+        // de swipe (que registra os listeners). So um deles era ligado antes,
+        // entao o hook nunca escutava nada.
+        containerRef.current = no;
+        swipeRef.current = no;
+      }}
       className="min-h-dvh bg-background pb-[calc(5rem+env(safe-area-inset-bottom))]"
     >
       {/* Swipe back indicator */}
