@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { quizService, DailyRankingEntry, QuizScore } from "@/services/quizService";
 import { supabase } from "@/integrations/supabase/client";
 import { useEffect } from "react";
+import { diaLocal } from "@/lib/diaLocal";
 
 const quizKeys = {
   all: ['quiz'] as const,
@@ -31,6 +32,9 @@ export function useDailyQuizRanking(date?: string) {
           event: 'INSERT',
           schema: 'public',
           table: 'quiz_scores',
+          // O placar e' do dia: sem filtro, todo placar de qualquer data
+          // revalidava o ranking de hoje (etapa 30).
+          filter: `played_at=eq.${date ?? diaLocal()}`,
         },
         () => {
           queryClient.invalidateQueries({ queryKey: quizKeys.dailyRanking(date) });

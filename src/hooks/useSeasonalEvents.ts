@@ -30,6 +30,8 @@ export function useActiveSeasonalEvents() {
           event: "*",
           schema: "public",
           table: "seasonal_events",
+          // Evento desativado nao muda a lista visivel (etapa 30).
+          filter: "is_active=eq.true",
         },
         () => {
           queryClient.invalidateQueries({ queryKey: seasonalEventsKeys.all });

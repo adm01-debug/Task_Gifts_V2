@@ -35,15 +35,20 @@ export function useLeagues() {
   });
 
   // Realtime subscription para league_members
+  const minhaLigaId = myLeagueQuery.data?.league_id;
   useEffect(() => {
     const channel = supabase
-      .channel('league-realtime')
+      .channel(minhaLigaId ? `league-realtime:${minhaLigaId}` : 'league-realtime')
       .on(
         'postgres_changes',
         {
           event: '*',
           schema: 'public',
           table: 'league_members',
+          // Sem filtro, movimento de membro em QUALQUER liga invalidava a
+          // minha liga e o placar. Ate' saber qual e' a minha, assina sem
+          // filtro e o efeito reassina quando a liga chega (etapa 30).
+          ...(minhaLigaId ? { filter: `league_id=eq.${minhaLigaId}` } : {}),
         },
         () => {
           // Invalidar queries quando houver mudanças
@@ -67,7 +72,7 @@ export function useLeagues() {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [queryClient]);
+  }, [queryClient, minhaLigaId]);
 
   const createLeagueMutation = useMutation({
     mutationFn: (league: Omit<League, 'id' | 'created_at'>) => leaguesService.createLeague(league),
