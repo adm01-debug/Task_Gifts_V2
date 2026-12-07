@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 492,
+ "total": 493,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 483
+  "unit": 484
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 467
+   "arquivos": 468
   },
   {
    "padrao": "outro",
@@ -3052,6 +3052,15 @@
    "casos": 44
   },
   {
+   "arquivo": "src/test/pwaStorageBloqueado153.test.tsx",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [
+    "src/components/PWAInstallPrompt.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/test/queryKeysInvalidacao.test.ts",
    "tipo": "unit",
    "linhas": 58,
@@ -4589,6 +4598,7 @@
   "src/components/NotificationCenter.tsx": 5,
   "src/components/NotificationQuietHoursCard.tsx": 1,
   "src/components/OfflineIndicator.tsx": 2,
+  "src/components/PWAInstallPrompt.tsx": 1,
   "src/components/PeerRecognition.tsx": 1,
   "src/components/PushNotificationGlobalToggle.tsx": 1,
   "src/components/StatsGrid.tsx": 1,

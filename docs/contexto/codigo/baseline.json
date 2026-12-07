@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "971953802e1a8b226652877a8820e60f15cbe1e1",
+  "commit": "5f30306e939288b4a881965e47c18629f4980745",
   "branch": "main",
-  "data_commit": "2026-12-07T11:31:04-03:00",
+  "data_commit": "2026-12-07T11:31:09-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "5f30306",
+    "data": "2026-12-07",
+    "assunto": "fix(pwa): convite de instalacao tolera localStorage bloqueado (etapa 153) (#563)"
+   },
    {
     "sha": "9719538",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "de1edbd",
     "data": "2026-12-06",
     "assunto": "test: cobre planos de ação e canal de opiniões (A23) (#535)"
-   },
-   {
-    "sha": "2c9a2f6",
-    "data": "2026-12-06",
-    "assunto": "fix: conquista sazonal conclui na primeira ocorrência (A23) (#534)"
    }
   ],
-  "arquivos_mudados_7d": 1217,
+  "arquivos_mudados_7d": 1218,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2055,
-  "arquivos_codigo": 1595,
-  "linhas_codigo": 290536,
+  "arquivos_total": 2056,
+  "arquivos_codigo": 1596,
+  "linhas_codigo": 290609,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 492,
+  "testes": 493,
   "workflows": 7,
   "scripts": 34,
   "docs_md": 64
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 495,
-   "linhas": 86798
+   "linhas": 86825
   },
   "src/constants": {
    "arquivos": 1,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 466,
-   "linhas": 63120
+   "arquivos": 467,
+   "linhas": 63166
   },
   "src/types": {
    "arquivos": 2,

@@ -4934,7 +4934,7 @@
     "PWAInstallPrompt"
    ],
    "export_default": null,
-   "linhas": 286,
+   "linhas": 313,
    "dominio": "components",
    "hooks_locais": [
     "usePWAInstall"
