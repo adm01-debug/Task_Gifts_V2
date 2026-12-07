@@ -14,8 +14,9 @@ const NotFound = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { goBack, canGoBack } = useSmartBack("/");
-  // Anexo A11: o 404 e uma pagina inteira; o foco vai para o <main> para o
-  // leitor de tela anunciar o novo conteudo em vez de continuar na tela anterior.
+  // Anexo A11: o 404 e uma pagina inteira; o foco vai para a regiao principal
+  // para o leitor de tela anunciar o novo conteudo em vez de continuar na tela
+  // anterior.
   const mainRef = useRef<HTMLElement>(null);
   // window.history.back() nao faz nada quando o 404 e a primeira pagina da aba
   // (link compartilhado, push, atalho) e, quando faz, pode sair do app.
