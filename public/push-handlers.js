@@ -27,7 +27,15 @@ self.addEventListener("notificationclick", (event) => {
   event.waitUntil((async () => {
     const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
     const existing = all.find((c) => c.url.includes(target));
-    if (existing) return existing.focus();
+    // Etapa 62: focar sem navegar deixava a pessoa numa rota antiga. O padrao
+    // do web.dev foca a aba ja aberta e a leva para o destino do push.
+    if (existing) {
+      await existing.focus();
+      if ("navigate" in existing) {
+        return existing.navigate(new URL(target, self.location.origin).href);
+      }
+      return existing;
+    }
     return self.clients.openWindow(target);
   })());
 });
