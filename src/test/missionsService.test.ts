@@ -123,6 +123,34 @@ describe("missionsService", () => {
     expect(ins.args[0].period_start).toMatch(/^\d{4}-\d{2}-01$/);
   });
 
+  it("o período mensal começa no dia 1º em qualquer fuso da máquina", async () => {
+    // Regressão: montar a data com `setDate(1)` usava o fuso do servidor e,
+    // rodando em UTC, o mês começava em 30/11 (dia anterior em São Paulo).
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-07T06:29:39.159Z"));
+    db.ler("user_mission_progress", { data: null, error: null }, { data: progresso({ current_value: 0 }), error: null });
+
+    await missionsService.getOrCreateProgress("u1", missao({ frequency: "monthly" }) as any);
+
+    const ins = db.state.calls.find((c: any) => c.op === "insert");
+    expect(ins.args[0].period_start).toBe("2026-12-01");
+    expect(ins.args[0].period_end).toBe("2026-12-31");
+    vi.useRealTimers();
+  });
+
+  it("o período semanal vai de segunda a domingo", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-09T15:00:00Z")); // quarta-feira
+    db.ler("user_mission_progress", { data: null, error: null }, { data: progresso({ current_value: 0 }), error: null });
+
+    await missionsService.getOrCreateProgress("u1", missao({ frequency: "weekly" }) as any);
+
+    const ins = db.state.calls.find((c: any) => c.op === "insert");
+    expect(ins.args[0].period_start).toBe("2026-12-07"); // segunda
+    expect(ins.args[0].period_end).toBe("2026-12-13"); // domingo
+    vi.useRealTimers();
+  });
+
   it("getOrCreateProgress lança quando o insert não devolve linha", async () => {
     db.ler("user_mission_progress", { data: null, error: null }, { data: null, error: null });
     await expect(missionsService.getOrCreateProgress("u1", missao() as any))

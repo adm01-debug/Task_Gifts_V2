@@ -50,29 +50,26 @@ export interface DepartmentRanking {
 
 // Helper to get period dates
 function getPeriodDates(frequency: "daily" | "weekly" | "monthly"): { start: Date; end: Date } {
-  const now = new Date();
-  const start = new Date(now);
-  const end = new Date(now);
+  // Os limites do periodo sao dias de calendario em America/Sao_Paulo, mas as
+  // datas sao montadas em UTC puro: `new Date(ano, mes, dia)` ou `setDate()`
+  // usam o fuso da maquina, e aberto do Japao (ou no runner UTC) o mes comecava
+  // em 30/11. Meio-dia UTC fica longe de qualquer virada de dia.
+  const [ano, mes, dia] = diaLocal().split("-").map(Number);
+  /** Dia `d` do mes, normalizado (dia 0 = ultimo dia do mes anterior). */
+  const emUTC = (d: number) => new Date(Date.UTC(ano, mes - 1, d, 12, 0, 0, 0));
 
   if (frequency === "daily") {
-    start.setHours(0, 0, 0, 0);
-    end.setHours(23, 59, 59, 999);
-  } else if (frequency === "weekly") {
-    const dayOfWeek = start.getDay();
-    const diff = start.getDate() - dayOfWeek + (dayOfWeek === 0 ? -6 : 1);
-    start.setDate(diff);
-    start.setHours(0, 0, 0, 0);
-    end.setDate(start.getDate() + 6);
-    end.setHours(23, 59, 59, 999);
-  } else {
-    start.setDate(1);
-    start.setHours(0, 0, 0, 0);
-    end.setMonth(end.getMonth() + 1);
-    end.setDate(0);
-    end.setHours(23, 59, 59, 999);
+    return { start: emUTC(dia), end: emUTC(dia) };
   }
 
-  return { start, end };
+  if (frequency === "weekly") {
+    const diaDaSemana = emUTC(dia).getUTCDay();
+    const segunda = dia - ((diaDaSemana + 6) % 7);
+    return { start: emUTC(segunda), end: emUTC(segunda + 6) };
+  }
+
+  const ultimoDia = new Date(Date.UTC(ano, mes, 0)).getUTCDate();
+  return { start: emUTC(1), end: emUTC(ultimoDia) };
 }
 
 export const missionsService = {
