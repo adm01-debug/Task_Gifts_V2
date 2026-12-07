@@ -8,10 +8,7 @@ import { formatDate } from "@/lib/format";
    Activity,
     Calendar,
    Filter,
-   Heart,
-   MessageCircle,
    RefreshCw,
-   Sparkles,
    Users,
    Zap,
    Trophy,
@@ -45,6 +42,10 @@ import { PageShell } from "@/components/navigation";
 import { SEOHead } from "@/components/SEOHead";
 import { useSEO } from "@/hooks/useSEO";
 import { useSocialFeed } from "@/hooks/useSocialFeed";
+import { useCommentsCounts } from "@/hooks/useActivityComments";
+import { useActivityReactions } from "@/hooks/useActivityReactions";
+import { ActivityComments } from "@/components/ActivityComments";
+import { ActivityReactions } from "@/components/ActivityReactions";
 import { cn } from "@/lib/utils";
 import { useRealceDeNotificacao } from "@/hooks/useDestaqueDeNotificacao";
 import { useAuth } from "@/hooks/useAuth";
@@ -62,7 +63,7 @@ export default function SocialFeedPage() {
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
   const { activities, isLoading, refetch } = useSocialFeed(100);
-  const [likedItems, setLikedItems] = useState<Set<string>>(new Set());
+  const [comentariosAbertos, setComentariosAbertos] = useState<string | null>(null);
   const seoData = useSEO();
   
   // Filters
@@ -73,16 +74,14 @@ export default function SocialFeedPage() {
     to: undefined,
   });
 
-  const handleLike = useCallback((id: string) => {
-    setLikedItems((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
-      }
-      return next;
-    });
+  // Etapa 93: as acoes do item do feed passam a usar o backend que ja existe
+  // (`activity_reactions` e `activity_comments`) em vez de sumirem no hover.
+  const activityIds = useMemo(() => activities.map((a) => a.id), [activities]);
+  const { data: comentariosPorAtividade = {} } = useCommentsCounts(activityIds);
+  const { reactions: reacoesPorAtividade } = useActivityReactions(activityIds);
+
+  const alternarComentarios = useCallback((id: string) => {
+    setComentariosAbertos((atual) => (atual === id ? null : id));
   }, []);
 
   // Filter activities - memoized
@@ -232,39 +231,23 @@ export default function SocialFeedPage() {
                               })}
                             </span>
 
-                            {/* Interaction buttons */}
-                            <div className="flex items-center gap-2 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100">
-                              <motion.button
-                                onClick={() => handleLike(activity.id)}
-                                className={cn(
-                                  "flex items-center gap-1 text-xs transition-colors",
-                                  likedItems.has(activity.id)
-                                    ? "text-pink-500"
-                                    : "text-muted-foreground hover:text-pink-500"
-                                )}
-                                whileTap={{ scale: 0.9 }}
-                              >
-                                <motion.div
-                                  animate={
-                                    likedItems.has(activity.id)
-                                      ? { scale: [1, 1.3, 1] }
-                                      : {}
-                                  }
-                                >
-                                  <Heart
-                                    className="h-3.5 w-3.5"
-                                    fill={likedItems.has(activity.id) ? "currentColor" : "none"}
-                                  />
-                                </motion.div>
-                              </motion.button>
-                              <button className="text-muted-foreground hover:text-primary transition-colors">
-                                <MessageCircle className="h-3.5 w-3.5" />
-                              </button>
-                              <button className="text-muted-foreground hover:text-warning-strong transition-colors">
-                                <Sparkles className="h-3.5 w-3.5" />
-                              </button>
-                            </div>
                           </div>
+
+                          {/* Reacoes persistidas (antes eram botoes sem acao) */}
+                          <div className="mt-2">
+                            <ActivityReactions
+                              activityId={activity.id}
+                              reactions={reacoesPorAtividade[activity.id] || []}
+                            />
+                          </div>
+
+                          {/* Comentarios da atividade */}
+                          <ActivityComments
+                            activityId={activity.id}
+                            isOpen={comentariosAbertos === activity.id}
+                            onToggle={() => alternarComentarios(activity.id)}
+                            commentCount={comentariosPorAtividade[activity.id] || 0}
+                          />
                         </div>
 
                         {/* XP badge */}
