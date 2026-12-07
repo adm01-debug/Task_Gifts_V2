@@ -10,7 +10,7 @@ import { KudosRanking } from "@/components/KudosRanking";
 import { AnalyticsWidget } from "@/components/AnalyticsWidget";
 import { RewardsShop } from "@/components/RewardsShop";
 import { LeagueCard } from "@/components/LeagueCard";
-import { ActivityHeatmap, useActivityHeatmapData } from "@/components/ActivityHeatmap";
+import { ActivityHeatmap } from "@/components/ActivityHeatmap";
 import { MoodTrackerWidget } from "@/components/MoodTrackerWidget";
 import { ENPSSurveyWidget } from "@/components/ENPSSurveyWidget";
 import { StaggeredContainer, StaggeredItemRight } from "@/components/StaggeredContainer";
@@ -19,6 +19,7 @@ import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
 import { StreakTracker } from "@/components/ui/streak-tracker";
 import { DailyChallengesWidget } from "@/components/ui/daily-challenges";
 import { WeeklyGoalsTracker } from "@/components/ui/weekly-goals-tracker";
+import { ActivityHeatmapWidget } from "./ActivityHeatmapWidget";
 
 /**
  * DashboardRightColumn - Contains secondary content widgets
@@ -28,8 +29,6 @@ import { WeeklyGoalsTracker } from "@/components/ui/weekly-goals-tracker";
  * Each widget is wrapped with SectionErrorBoundary for fault isolation
  */
 export const DashboardRightColumn = memo(function DashboardRightColumn() {
-  const activityData = useActivityHeatmapData();
-  
   return (
     <StaggeredContainer
       className="space-y-6 md:space-y-8"
@@ -110,7 +109,7 @@ export const DashboardRightColumn = memo(function DashboardRightColumn() {
       <StaggeredItemRight>
         <LazyWidget fallbackHeight="200px" variant="chart">
           <SectionErrorBoundary sectionName="Mapa de Atividades">
-            <ActivityHeatmap data={activityData} />
+            <ActivityHeatmapWidget />
           </SectionErrorBoundary>
         </LazyWidget>
       </StaggeredItemRight>
