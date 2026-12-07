@@ -8,6 +8,9 @@ export default tseslint.config(
   {
     ignores: [
       "dist",
+      // Relatório do vitest --coverage (lixo gerado, com `eslint-disable`
+      // próprio que virava "problema" no lint).
+      "coverage",
       // Gerado por `supabase gen types` — não é código escrito à mão;
       // regenerar a cada mudança de schema.
       "src/integrations/supabase/types.ts",
@@ -36,6 +39,10 @@ export default tseslint.config(
       "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
       "@typescript-eslint/no-unused-vars": "off",
       // ------------------------------------------------------------------
+      // Teto de warnings congelado em 1820 (etapa 174, 2026-12-07) pelo
+      // `--max-warnings` do script `lint`. Sem o teto, warning novo entrava em
+      // PR sem fricção (o número só crescia). O combinado é baixar o teto a
+      // cada PR que zerar um grupo — nunca subir.
       // Onda 1 (2026-09-05): diagnósticos do React Compiler (eslint-plugin-
       // react-hooks v7) rebaixados para "warn". O codebase React 18 não foi
       // escrito para o Compiler; as ~140 ocorrências viram projeto dedicado
