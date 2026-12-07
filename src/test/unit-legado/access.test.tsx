@@ -4,7 +4,7 @@ import { render, screen } from '@testing-library/react';
 import { ProtectedRoute } from '../../components/rbac/ProtectedRoute';
 import { useAuth } from '../../hooks/useAuth';
 import { useRBAC } from '../../hooks/useRBAC';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import React from 'react';
 
 vi.mock('../../hooks/useAuth', () => ({
@@ -20,15 +20,66 @@ describe('ProtectedRoute', () => {
     (useAuth as any).mockReturnValue({ user: null, loading: false });
     (useRBAC as any).mockReturnValue({ canAccess: () => false, isLoading: false });
 
+    // Etapa 172: antes só se afirmava que o conteúdo não aparecia — uma tela em
+    // branco ou um loader passariam no teste. Agora a rota /auth de destino
+    // existe no router e a navegação é provada de fato, incluindo o `?redirect=`
+    // que devolve a pessoa ao lugar de origem depois do login.
     render(
       <MemoryRouter initialEntries={['/protected']}>
-        <ProtectedRoute>
-          <div data-testid="protected-content">Protected Content</div>
-        </ProtectedRoute>
+        <Routes>
+          <Route
+            path="/auth"
+            element={<div data-testid="login-screen">login</div>}
+          />
+          <Route
+            path="/protected"
+            element={
+              <ProtectedRoute>
+                <div data-testid="protected-content">Protected Content</div>
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
       </MemoryRouter>
     );
 
+    expect(screen.getByTestId('login-screen')).toBeInTheDocument();
     expect(screen.queryByTestId('protected-content')).not.toBeInTheDocument();
+  });
+
+  it('preserva o destino original na URL de login (?redirect=)', () => {
+    (useAuth as any).mockReturnValue({ user: null, loading: false });
+    (useRBAC as any).mockReturnValue({ canAccess: () => false, isLoading: false });
+
+    // O guard monta o `?redirect=` a partir de window.location (é o que o
+    // BrowserRouter entrega em produção); no jsdom a URL do MemoryRouter não
+    // aparece lá, então o endereço precisa ser refletido no window.
+    window.history.replaceState({}, '', '/checkins?aba=hoje');
+
+    function DestinoDoLogin() {
+      const location = useLocation();
+      return <div data-testid="query">{location.search}</div>;
+    }
+
+    render(
+      <MemoryRouter initialEntries={['/checkins?aba=hoje']}>
+        <Routes>
+          <Route path="/auth" element={<DestinoDoLogin />} />
+          <Route
+            path="/checkins"
+            element={
+              <ProtectedRoute>
+                <div data-testid="protected-content">Check-ins</div>
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('query').textContent).toContain(
+      encodeURIComponent('/checkins?aba=hoje')
+    );
   });
 
   it('should show content if authenticated and no RBAC check needed', () => {
