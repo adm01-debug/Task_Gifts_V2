@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { supabase } from "@/integrations/supabase/client";
 import { limparCachesDoUsuario } from "@/lib/logoutCleanup";
@@ -113,8 +114,13 @@ export default function ResetPassword() {
     checkSession();
   }, [searchParams]);
 
+  const telemetria = useFormTelemetry("reset_password", {
+    dirty: form.formState.isDirty,
+  });
+
   const onSubmit = async (data: ResetPasswordForm) => {
     setIsLoading(true);
+    telemetria.iniciar("password");
 
     try {
       const resetToken = searchParams.get("token");
@@ -132,6 +138,7 @@ export default function ResetPassword() {
           return;
         }
 
+        telemetria.enviado();
         setIsSuccess(true);
         toast.success("Senha redefinida com sucesso!");
         setTimeout(() => navigate(loginComDestino), 3000);
@@ -153,6 +160,7 @@ export default function ResetPassword() {
         return;
       }
 
+      telemetria.enviado();
       setIsSuccess(true);
       toast.success("Senha redefinida com sucesso!");
       
@@ -165,6 +173,7 @@ export default function ResetPassword() {
         navigate(loginComDestino);
       }, 3000);
     } catch {
+      telemetria.falhou("password");
       toast.error("Erro ao redefinir senha");
     } finally {
       setIsLoading(false);

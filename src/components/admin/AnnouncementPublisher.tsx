@@ -43,6 +43,7 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { useDirtyDialog } from "@/hooks/useUnsavedChanges";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 
 const emptyForm = {
   title: "",
@@ -78,6 +79,9 @@ export function AnnouncementPublisher() {
     formData.title.trim() !== "" ||
     formData.content.trim() !== "" ||
     formData.expires_at !== "";
+  const telemetria = useFormTelemetry("announcement_publisher", {
+    dirty: rascunhoSujo,
+  });
   const { onOpenChange: aoFecharDialogo, confirmDialog: avisoDescartar } =
     useDirtyDialog(rascunhoSujo, {
       close: closeDialog,
@@ -89,6 +93,7 @@ export function AnnouncementPublisher() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    telemetria.iniciar("title");
     const payload = {
       title: formData.title,
       content: formData.content,
@@ -101,10 +106,22 @@ export function AnnouncementPublisher() {
     if (editingId) {
       updateAnnouncement(
         { id: editingId, updates: payload },
-        { onSuccess: closeDialog },
+        {
+          onSuccess: () => {
+            telemetria.enviado();
+            closeDialog();
+          },
+          onError: () => telemetria.falhou("title"),
+        },
       );
     } else {
-      createAnnouncement(payload, { onSuccess: closeDialog });
+      createAnnouncement(payload, {
+        onSuccess: () => {
+          telemetria.enviado();
+          closeDialog();
+        },
+        onError: () => telemetria.falhou("title"),
+      });
     }
   };
 
@@ -181,7 +198,11 @@ export function AnnouncementPublisher() {
                 {editingId ? "Editar Anúncio" : "Novo anúncio"}
               </DialogTitle>
             </DialogHeader>
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form
+              onSubmit={handleSubmit}
+              onFocus={() => telemetria.iniciar("title")}
+              className="space-y-4"
+            >
               <div>
                 <Label htmlFor="title">Título</Label>
                 <Input

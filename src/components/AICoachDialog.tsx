@@ -31,6 +31,7 @@ import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { aiCoachMessageSchema } from "@/lib/validations";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { Spinner } from "@/components/ui/spinner";
 
 const QUICK_PROMPTS = [
@@ -139,14 +140,23 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
     }
   }, [open]);
 
+  const rascunhoSujo = input.trim() !== "";
+  const telemetria = useFormTelemetry("ai_coach", { dirty: rascunhoSujo, ativo: open });
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (input.trim() && !isLoading) {
+      telemetria.iniciar("mensagem");
       vibrate("light");
       playClickSound();
       if (await sendMessage(input)) {
+        telemetria.enviado();
         setInput("");
+      } else {
+        telemetria.falhou("mensagem");
       }
+    } else if (!input.trim()) {
+      telemetria.falhou("mensagem");
     }
   };
 
@@ -447,7 +457,10 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
             ref={inputRef}
             type="text"
             value={input}
-            onChange={(e) => setInput(e.target.value)}
+            onChange={(e) => {
+              setInput(e.target.value);
+              telemetria.marcarCampo("mensagem");
+            }}
             placeholder="Digite sua pergunta..."
             disabled={isLoading}
             className="flex-1 bg-muted rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary/50 transition-shadow disabled:cursor-not-allowed disabled:text-muted-foreground"

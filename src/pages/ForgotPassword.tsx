@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { useAuth } from "@/hooks/useAuth";
 import { useForm } from "react-hook-form";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -35,8 +36,13 @@ export default function ForgotPassword() {
     defaultValues: { email: "" },
   });
 
+  const telemetria = useFormTelemetry("forgot_password", {
+    dirty: form.formState.isDirty,
+  });
+
   const onSubmit = async (data: ForgotPasswordForm) => {
     setIsLoading(true);
+    telemetria.iniciar("email");
 
     try {
       // A RPC registra o pedido e não informa se o e-mail tem conta,
@@ -53,10 +59,12 @@ export default function ForgotPassword() {
         throw error;
       }
 
+      telemetria.enviado();
       setEmailSent(true);
       setSentEmail(data.email);
       toast.success("Solicitação registrada!");
     } catch {
+      telemetria.falhou("email");
       toast.error("Erro ao processar solicitação");
     } finally {
       setIsLoading(false);

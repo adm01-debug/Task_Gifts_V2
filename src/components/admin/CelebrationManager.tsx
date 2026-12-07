@@ -24,6 +24,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { useCelebrations } from "@/hooks/useCelebrations";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
@@ -40,16 +41,37 @@ export function CelebrationManager() {
     is_public: true,
   });
 
+  const rascunhoSujo =
+    formData.title.trim() !== "" ||
+    formData.description.trim() !== "" ||
+    formData.celebration_date !== "";
+  const telemetria = useFormTelemetry("celebration_manager", {
+    dirty: rascunhoSujo,
+    ativo: isDialogOpen,
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    telemetria.iniciar("title");
     
-    createCelebration({
-      celebration_type: formData.celebration_type,
-      title: formData.title,
-      description: formData.description || undefined,
-      celebration_date: formData.celebration_date,
-      is_public: formData.is_public,
-    });
+    if (!formData.title.trim() || !formData.celebration_date) {
+      telemetria.falhou(!formData.title.trim() ? "title" : "celebration_date");
+      return;
+    }
+
+    createCelebration(
+      {
+        celebration_type: formData.celebration_type,
+        title: formData.title,
+        description: formData.description || undefined,
+        celebration_date: formData.celebration_date,
+        is_public: formData.is_public,
+      },
+      {
+        onSuccess: () => telemetria.enviado(),
+        onError: () => telemetria.falhou("title"),
+      },
+    );
     
     setIsDialogOpen(false);
     setFormData({
@@ -118,7 +140,11 @@ export function CelebrationManager() {
                 Crie uma celebração personalizada para reconhecer conquistas da equipe.
               </DialogDescription>
             </DialogHeader>
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form
+              onSubmit={handleSubmit}
+              onFocus={() => telemetria.iniciar("title")}
+              className="space-y-4"
+            >
               <div>
                 <Label htmlFor="title">Título</Label>
                 <Input

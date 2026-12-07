@@ -15,6 +15,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { useLeagues } from "@/hooks/useLeagues";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { League } from "@/services/leaguesService";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 
@@ -46,14 +47,27 @@ export function LeaguesManager() {
   const [formData, setFormData] = useState<LeagueFormData>(defaultFormData);
   const [editingId, setEditingId] = useState<string | null>(null);
 
+  const rascunhoSujo =
+    formData.name.trim() !== "" || formData.icon.trim() !== "";
+  const telemetria = useFormTelemetry("leagues_manager", {
+    dirty: rascunhoSujo,
+    ativo: isDialogOpen,
+  });
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    telemetria.iniciar("name");
+    if (!formData.name.trim()) {
+      telemetria.falhou("name");
+      return;
+    }
     
     if (editingId) {
       updateLeague({ id: editingId, data: formData });
     } else {
       createLeague(formData);
     }
+    telemetria.enviado();
     
     setIsDialogOpen(false);
     setFormData(defaultFormData);
@@ -112,7 +126,11 @@ export function LeaguesManager() {
                   {editingId ? "Atualize os detalhes da liga." : "Crie uma nova liga para o sistema de rankings."}
                 </DialogDescription>
               </DialogHeader>
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form
+                onSubmit={handleSubmit}
+                onFocus={() => telemetria.iniciar("name")}
+                className="space-y-4"
+              >
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <Label htmlFor="name">Nome</Label>

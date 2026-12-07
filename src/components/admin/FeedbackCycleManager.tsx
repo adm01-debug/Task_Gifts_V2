@@ -22,6 +22,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { useFeedback360 } from "@/hooks/useFeedback360";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import type { FeedbackCycle } from "@/services/feedbackService";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -48,8 +49,25 @@ export function FeedbackCycleManager() {
     setFormData(emptyCycleForm);
   };
 
+  const rascunhoSujo =
+    formData.name.trim() !== "" ||
+    formData.description.trim() !== "" ||
+    formData.starts_at !== "" ||
+    formData.ends_at !== "";
+  const telemetria = useFormTelemetry("feedback_cycle", {
+    dirty: rascunhoSujo,
+    ativo: isDialogOpen,
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    telemetria.iniciar("name");
+    if (!formData.name.trim() || !formData.starts_at || !formData.ends_at) {
+      telemetria.falhou(
+        !formData.name.trim() ? "name" : !formData.starts_at ? "starts_at" : "ends_at",
+      );
+      return;
+    }
     const payload = {
       name: formData.name,
       description: formData.description,
@@ -63,6 +81,7 @@ export function FeedbackCycleManager() {
     } else {
       createCycle({ ...payload, questions: [] });
     }
+    telemetria.enviado();
     closeDialog();
   };
 
@@ -135,7 +154,11 @@ export function FeedbackCycleManager() {
               <DialogHeader>
                 <DialogTitle>{editingId ? "Editar Ciclo de Feedback" : "Novo ciclo de Feedback"}</DialogTitle>
               </DialogHeader>
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form
+                onSubmit={handleSubmit}
+                onFocus={() => telemetria.iniciar("name")}
+                className="space-y-4"
+              >
                 <div>
                   <Label htmlFor="name">Nome do ciclo</Label>
                   <Input

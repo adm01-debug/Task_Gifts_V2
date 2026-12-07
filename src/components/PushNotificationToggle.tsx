@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { usePushSubscription } from "@/hooks/usePushSubscription";
 import { usePushDevice } from "@/hooks/usePushDevice";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import {
   DEVICE_LABEL_MAX_LENGTH,
   normalizeDeviceLabel,
@@ -27,19 +28,24 @@ function DeviceNicknameField() {
     setValue(normalizeDeviceLabel(device?.device_label) ?? "");
   }, [device?.device_label]);
 
-  if (isLoading) return null;
-
   const placeholder = suggestDeviceLabel(
     device?.user_agent ?? (typeof navigator !== "undefined" ? navigator.userAgent : null),
   );
   const savedLabel = normalizeDeviceLabel(device?.device_label);
   const isDirty = (normalizeDeviceLabel(value) ?? null) !== (savedLabel ?? null);
+  const telemetria = useFormTelemetry("push_device_apelido", {
+    dirty: isDirty,
+    ativo: Boolean(device),
+  });
+
+  if (isLoading) return null;
 
   return (
     <form
       className="mt-3 space-y-2"
       onSubmit={(event) => {
         event.preventDefault();
+        telemetria.iniciar("apelido");
         save(value);
       }}
     >
@@ -53,7 +59,10 @@ function DeviceNicknameField() {
           maxLength={DEVICE_LABEL_MAX_LENGTH}
           placeholder={placeholder}
           disabled={!device || isSaving}
-          onChange={(event) => setValue(event.target.value)}
+          onChange={(event) => {
+            setValue(event.target.value);
+            telemetria.marcarCampo("apelido");
+          }}
           aria-describedby="device-nickname-help"
         />
         <Button type="submit" variant="outline" size="icon" disabled={!device || isSaving || !isDirty} aria-label="Salvar apelido">

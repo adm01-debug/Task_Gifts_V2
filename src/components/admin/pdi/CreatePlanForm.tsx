@@ -11,6 +11,7 @@ import {
   DialogHeader, DialogTitle, DialogDescription,
 } from "@/components/ui/dialog";
 import { useCreateDevelopmentPlan } from "@/hooks/useDevelopmentPlans";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 
 interface CreatePlanFormProps {
   profiles: { id: string; display_name: string | null; avatar_url: string | null }[];
@@ -25,9 +26,17 @@ export function CreatePlanForm({ profiles, onClose }: CreatePlanFormProps) {
 
   const createPlan = useCreateDevelopmentPlan();
 
+  const telemetria = useFormTelemetry("development_plan", {
+    dirty: Boolean(selectedUser || title || description),
+  });
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedUser || !title) return;
+    telemetria.iniciar("title");
+    if (!selectedUser || !title) {
+      telemetria.falhou(!selectedUser ? "selectedUser" : "title");
+      return;
+    }
 
     await createPlan.mutateAsync({
       user_id: selectedUser,
@@ -37,6 +46,7 @@ export function CreatePlanForm({ profiles, onClose }: CreatePlanFormProps) {
       status: "active",
     });
 
+    telemetria.enviado();
     onClose();
   };
 
@@ -47,7 +57,11 @@ export function CreatePlanForm({ profiles, onClose }: CreatePlanFormProps) {
         <DialogDescription>Crie um PDI para um colaborador</DialogDescription>
       </DialogHeader>
 
-      <form onSubmit={handleSubmit} className="space-y-4 mt-4">
+      <form
+        onSubmit={handleSubmit}
+        onFocus={() => telemetria.iniciar("title")}
+        className="space-y-4 mt-4"
+      >
         <div className="space-y-2">
           <Label htmlFor="create-plan-form-1">Colaborador</Label>
           <Select value={selectedUser} onValueChange={setSelectedUser}>
