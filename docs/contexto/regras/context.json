@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "293f651e8a9b2bade6ae07de998214f9e3d8c2fb",
+  "sha": "3280c00c37d5eeac67dbd48c8314e34e55f90fa0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 17:13 UTC",
+  "generated_at": "2026-12-07 17:19 UTC",
   "files_total": 2080,
   "code_files": 1957,
-  "code_lines": 338667
+  "code_lines": 338675
  },
  "version": "1.3.2",
- "facts_hash": "c87dd698acb2b2b0",
+ "facts_hash": "06f83941f9d852c2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -55277,7 +55277,7 @@
   {
    "module": "public",
    "files": 1,
-   "lines": 34,
+   "lines": 42,
    "tables": [],
    "exports": [],
    "docs": [
@@ -62465,6 +62465,61 @@
     "rules": "type=number, min=0"
    },
    {
+    "file": "src/components/admin/PenaltyRulesManager.tsx",
+    "field": "penalty-rules-manager-5",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/admin/PenaltyRulesManager.tsx",
+    "field": "penalty-rules-manager-6",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/admin/PenaltyRulesManager.tsx",
+    "field": "penalty-rules-manager-7",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/admin/PenaltyRulesManager.tsx",
+    "field": "penalty-rules-manager-8",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/admin/PenaltyRulesManager.tsx",
+    "field": "penalty-rules-manager-9",
+    "rules": "type=number, step=0.1"
+   },
+   {
+    "file": "src/components/admin/PositionsManager.tsx",
+    "field": "positions-manager-6",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/admin/PositionsManager.tsx",
+    "field": "positions-manager-7",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/admin/PositionsManager.tsx",
+    "field": "positions-manager-8",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/admin/PositionsManager.tsx",
+    "field": "positions-manager-9",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/admin/PositionsManager.tsx",
+    "field": "positions-manager-10",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/admin/PositionsManager.tsx",
+    "field": "positions-manager-11",
+    "rules": "type=number"
+   },
+   {
     "file": "src/components/admin/SurveyCreator.tsx",
     "field": "starts_at",
     "rules": "type=date"
@@ -62472,6 +62527,16 @@
    {
     "file": "src/components/admin/SurveyCreator.tsx",
     "field": "ends_at",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "field": "e-n-p-s-sub-components-4",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/admin/pdi/CreatePlanForm.tsx",
+    "field": "create-plan-form-4",
     "rules": "type=date"
    },
    {
@@ -62508,6 +62573,21 @@
     "file": "src/components/board/BoardStuckPlayersPanel.tsx",
     "field": "stuck-hours",
     "rules": "type=number, min=MIN_HOURS, max=MAX_HOURS"
+   },
+   {
+    "file": "src/components/board/BoardTileRow.tsx",
+    "field": "board-tile-row-2",
+    "rules": "type=number, min=0, max=500"
+   },
+   {
+    "file": "src/components/board/BoardTileRow.tsx",
+    "field": "board-tile-row-3",
+    "rules": "type=number, min=0, max=800"
+   },
+   {
+    "file": "src/components/board/BoardTileRow.tsx",
+    "field": "board-tile-row-4",
+    "rules": "type=number, min=-20, max=20"
    },
    {
     "file": "src/components/boss/BossBattleAdminDialog.tsx",
@@ -62565,6 +62645,46 @@
     "rules": "type=number, min=0"
    },
    {
+    "file": "src/components/campaigns/CreateCampaignDialog.tsx",
+    "field": "create-campaign-dialog-5",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/campaigns/CreateCampaignDialog.tsx",
+    "field": "create-campaign-dialog-6",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/campaigns/CreateCampaignDialog.tsx",
+    "field": "create-campaign-dialog-9",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/campaigns/CreateCampaignDialog.tsx",
+    "field": "create-campaign-dialog-10",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/campaigns/CreateCampaignDialog.tsx",
+    "field": "create-campaign-dialog-11",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/campaigns/CreateCampaignDialog.tsx",
+    "field": "create-campaign-dialog-12",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/campaigns/CreateCampaignDialog.tsx",
+    "field": "create-campaign-dialog-13",
+    "rules": "type=number, min=0"
+   },
+   {
+    "file": "src/components/campaigns/CreateCampaignDialog.tsx",
+    "field": "create-campaign-dialog-14",
+    "rules": "type=number, min=0"
+   },
+   {
     "file": "src/components/climate/ClimateSurveyForm.tsx",
     "field": "climate-start",
     "rules": "type=date"
@@ -62595,9 +62715,49 @@
     "rules": "type=date"
    },
    {
+    "file": "src/components/goals/GoalCard.tsx",
+    "field": "goal-card-2",
+    "rules": "type=number"
+   },
+   {
     "file": "src/components/luckywheel/LuckyWheelWindowComparison.tsx",
     "field": "coins-per-spin-budget",
     "rules": "disabled=budgetSyncing"
+   },
+   {
+    "file": "src/components/positions/PositionFormDialog.tsx",
+    "field": "position-form-dialog-4",
+    "rules": "type=number, min=1, max=10"
+   },
+   {
+    "file": "src/components/positions/TaskTemplateFormDialog.tsx",
+    "field": "ta",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/positions/TaskTemplateFormDialog.tsx",
+    "field": "ta",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/positions/TaskTemplateFormDialog.tsx",
+    "field": "ta",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/positions/TaskTemplateFormDialog.tsx",
+    "field": "ta",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/positions/TaskTemplateFormDialog.tsx",
+    "field": "ta",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/positions/TaskTemplateFormDialog.tsx",
+    "field": "ta",
+    "rules": "type=number"
    },
    {
     "file": "src/components/prediction/CreateMarketDialog.tsx",
@@ -62607,6 +62767,11 @@
    {
     "file": "src/components/prediction/CreateMarketDialog.tsx",
     "field": "prediction-description",
+    "rules": "max"
+   },
+   {
+    "file": "src/components/prediction/CreateMarketDialog.tsx",
+    "field": "create-market-dialog-1",
     "rules": "max"
    },
    {
@@ -62653,6 +62818,31 @@
     "file": "src/components/quest-builder/QuestFormSections.tsx",
     "field": "coins",
     "rules": "type=number, min=0"
+   },
+   {
+    "file": "src/components/quiz/QuestionFormDialog.tsx",
+    "field": "question-form-dialog-5",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/security/RateLimitRulesPanel.tsx",
+    "field": "rate-limit-rules-panel-3",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/security/RateLimitRulesPanel.tsx",
+    "field": "rate-limit-rules-panel-4",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/security/RateLimitRulesPanel.tsx",
+    "field": "rate-limit-rules-panel-5",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/security/ReauthProvider.tsx",
+    "field": "reauth-provider-1",
+    "rules": "type=password"
    },
    {
     "file": "src/components/security/SlaTargetEditor.tsx",
@@ -62785,6 +62975,11 @@
     "rules": "type=number, min=1, max=BOARD_MAX_MOVES_PER_DAY, max"
    },
    {
+    "file": "src/pages/Checkins.tsx",
+    "field": "checkins-3",
+    "rules": "type=datetime-local"
+   },
+   {
     "file": "src/pages/ExecutiveMonthlyReport.tsx",
     "field": "rel-pct",
     "rules": "type=number, min=1, max=500, step=5"
@@ -62793,6 +62988,11 @@
     "file": "src/pages/ExecutiveMonthlyReport.tsx",
     "field": "pp-abs",
     "rules": "type=number, min=1, max=100, step=1"
+   },
+   {
+    "file": "src/pages/Goals.tsx",
+    "field": "goals-5",
+    "rules": "type=date"
    },
    {
     "file": "src/pages/LuckyWheelAdmin.tsx",
@@ -62822,6 +63022,11 @@
    {
     "file": "src/pages/Pdi.tsx",
     "field": "checkin-date",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/pages/Postmortems.tsx",
+    "field": "postmortems-2",
     "rules": "type=date"
    },
    {
@@ -143177,7 +143382,7 @@
   },
   "public/push-handlers.js": {
    "path": "public/push-handlers.js",
-   "lines": 34,
+   "lines": 42,
    "status_values": [
     {
      "field": "type",
@@ -147397,6 +147602,28 @@
    "exports": [
     "const PenaltyRulesManager"
    ],
+   "html_constraints": [
+    {
+     "field": "penalty-rules-manager-5",
+     "rules": "type=number"
+    },
+    {
+     "field": "penalty-rules-manager-6",
+     "rules": "type=number"
+    },
+    {
+     "field": "penalty-rules-manager-7",
+     "rules": "type=number"
+    },
+    {
+     "field": "penalty-rules-manager-8",
+     "rules": "type=number"
+    },
+    {
+     "field": "penalty-rules-manager-9",
+     "rules": "type=number, step=0.1"
+    }
+   ],
    "percents": [
     "transition={{ delay: index * 0.05 }}"
    ]
@@ -147413,6 +147640,32 @@
    "lines": 459,
    "exports": [
     "const PositionsManager"
+   ],
+   "html_constraints": [
+    {
+     "field": "positions-manager-6",
+     "rules": "type=number"
+    },
+    {
+     "field": "positions-manager-7",
+     "rules": "type=number"
+    },
+    {
+     "field": "positions-manager-8",
+     "rules": "type=number"
+    },
+    {
+     "field": "positions-manager-9",
+     "rules": "type=number"
+    },
+    {
+     "field": "positions-manager-10",
+     "rules": "type=number"
+    },
+    {
+     "field": "positions-manager-11",
+     "rules": "type=number"
+    }
    ],
    "percents": [
     "transition={{ delay: index * 0.05 }}"
@@ -147585,6 +147838,12 @@
     "function SurveyResultsCard",
     "function SurveyDetailView"
    ],
+   "html_constraints": [
+    {
+     "field": "e-n-p-s-sub-components-4",
+     "rules": "type=date"
+    }
+   ],
    "status_values": [
     {
      "field": "status",
@@ -147637,6 +147896,12 @@
    "lines": 96,
    "exports": [
     "function CreatePlanForm"
+   ],
+   "html_constraints": [
+    {
+     "field": "create-plan-form-4",
+     "rules": "type=date"
+    }
    ],
    "status_values": [
     {
@@ -148159,6 +148424,20 @@
     "interface BoardTileRowProps",
     "function BoardTileRow"
    ],
+   "html_constraints": [
+    {
+     "field": "board-tile-row-2",
+     "rules": "type=number, min=0, max=500"
+    },
+    {
+     "field": "board-tile-row-3",
+     "rules": "type=number, min=0, max=800"
+    },
+    {
+     "field": "board-tile-row-4",
+     "rules": "type=number, min=-20, max=20"
+    }
+   ],
    "params": [
     {
      "name": "NO_CHALLENGE",
@@ -148631,6 +148910,40 @@
    "lines": 225,
    "exports": [
     "function CreateCampaignDialog"
+   ],
+   "html_constraints": [
+    {
+     "field": "create-campaign-dialog-5",
+     "rules": "type=date"
+    },
+    {
+     "field": "create-campaign-dialog-6",
+     "rules": "type=date"
+    },
+    {
+     "field": "create-campaign-dialog-9",
+     "rules": "type=number"
+    },
+    {
+     "field": "create-campaign-dialog-10",
+     "rules": "type=number"
+    },
+    {
+     "field": "create-campaign-dialog-11",
+     "rules": "type=number"
+    },
+    {
+     "field": "create-campaign-dialog-12",
+     "rules": "type=number"
+    },
+    {
+     "field": "create-campaign-dialog-13",
+     "rules": "type=number, min=0"
+    },
+    {
+     "field": "create-campaign-dialog-14",
+     "rules": "type=number, min=0"
+    }
    ],
    "status_values": [
     {
@@ -149714,6 +150027,12 @@
    "exports": [
     "function GoalCard"
    ],
+   "html_constraints": [
+    {
+     "field": "goal-card-2",
+     "rules": "type=number"
+    }
+   ],
    "status_values": [
     {
      "field": "status",
@@ -150657,6 +150976,12 @@
    "lines": 57,
    "exports": [
     "function PositionFormDialog"
+   ],
+   "html_constraints": [
+    {
+     "field": "position-form-dialog-4",
+     "rules": "type=number, min=1, max=10"
+    }
    ]
   },
   "src/components/positions/TaskTemplateFormDialog.tsx": {
@@ -150664,6 +150989,32 @@
    "lines": 83,
    "exports": [
     "function TaskTemplateFormDialog"
+   ],
+   "html_constraints": [
+    {
+     "field": "ta",
+     "rules": "type=number"
+    },
+    {
+     "field": "ta",
+     "rules": "type=number"
+    },
+    {
+     "field": "ta",
+     "rules": "type=number"
+    },
+    {
+     "field": "ta",
+     "rules": "type=number"
+    },
+    {
+     "field": "ta",
+     "rules": "type=number"
+    },
+    {
+     "field": "ta",
+     "rules": "type=number"
+    }
    ]
   },
   "src/components/prediction/CreateMarketDialog.tsx": {
@@ -150684,6 +151035,10 @@
     },
     {
      "field": "prediction-description",
+     "rules": "max"
+    },
+    {
+     "field": "create-market-dialog-1",
      "rules": "max"
     },
     {
@@ -151122,6 +151477,12 @@
     "interface QuestionForm",
     "const emptyForm",
     "function QuestionFormDialog"
+   ],
+   "html_constraints": [
+    {
+     "field": "question-form-dialog-5",
+     "rules": "type=number"
+    }
    ]
   },
   "src/components/quiz/QuestionStatsInline.tsx": {
@@ -151595,6 +151956,20 @@
     "Erro ao excluir regra",
     "Erro ao salvar regra"
    ],
+   "html_constraints": [
+    {
+     "field": "rate-limit-rules-panel-3",
+     "rules": "type=number"
+    },
+    {
+     "field": "rate-limit-rules-panel-4",
+     "rules": "type=number"
+    },
+    {
+     "field": "rate-limit-rules-panel-5",
+     "rules": "type=number"
+    }
+   ],
    "rule_comments": [
     "Etapa 120: apagar a regra de limite deixa o endpoint exposto ate alguem recriar."
    ]
@@ -151609,6 +151984,12 @@
    ],
    "errors": [
     ";\nimport { Shield, Lock, AlertTriangle } from "
+   ],
+   "html_constraints": [
+    {
+     "field": "reauth-provider-1",
+     "rules": "type=password"
+    }
    ],
    "params": [
     {
@@ -163201,6 +163582,12 @@
     "Erro ao preparar 1:1",
     "Preencha os campos obrigatórios"
    ],
+   "html_constraints": [
+    {
+     "field": "checkins-3",
+     "rules": "type=datetime-local"
+    }
+   ],
    "status_values": [
     {
      "field": "status",
@@ -163668,6 +164055,12 @@
    ],
    "errors": [
     "Título obrigatório"
+   ],
+   "html_constraints": [
+    {
+     "field": "goals-5",
+     "rules": "type=date"
+    }
    ],
    "status_values": [
     {
@@ -164144,6 +164537,12 @@
      "updated_at"
     ]
    },
+   "html_constraints": [
+    {
+     "field": "postmortems-2",
+     "rules": "type=date"
+    }
+   ],
    "status_values": [
     {
      "field": "status",
@@ -188880,10 +189279,75 @@
   }
  },
  "git": {
-  "sha": "293f651e8a9b2bade6ae07de998214f9e3d8c2fb",
+  "sha": "3280c00c37d5eeac67dbd48c8314e34e55f90fa0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "3280c00",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): associar rotulos aos controles nos formularios (etapa 111) (#585)",
+    "files": [
+     "src/components/CampaignNotificationPreferences.tsx",
+     "src/components/GameNotificationPreferences.tsx",
+     "src/components/SurveyNotificationPreferences.tsx",
+     "src/components/admin/DemographicAttributesManager.tsx",
+     "src/components/admin/GoalsManager.tsx",
+     "src/components/admin/OrganizationSettings.tsx",
+     "src/components/admin/PenaltyRulesManager.tsx",
+     "src/components/admin/PositionsManager.tsx",
+     "src/components/admin/departments/DepartmentDialogs.tsx",
+     "src/components/admin/enps/ENPSSubComponents.tsx",
+     "src/components/admin/ninebox/CreateEvaluationForm.tsx",
+     "src/components/admin/pdi/CreatePlanForm.tsx",
+     "src/components/admin/pdi/PlanDetailView.tsx",
+     "src/components/admin/positions/AssignmentsTab.tsx",
+     "src/components/admin/users/UserDialogs.tsx",
+     "src/components/board/BoardTileRow.tsx",
+     "src/components/boss/BossBattleAdminDialog.tsx",
+     "src/components/campaigns/CampaignTeamsPanel.tsx",
+     "src/components/campaigns/CreateCampaignDialog.tsx",
+     "src/components/goals/GoalCard.tsx",
+     "src/components/positions/PositionFormDialog.tsx",
+     "src/components/positions/TaskTemplateFormDialog.tsx",
+     "src/components/prediction/CreateMarketDialog.tsx",
+     "src/components/prediction/GoalBetDialog.tsx",
+     "src/components/profile/MyDemographicValuesCard.tsx",
+     "src/components/quest-builder/QuestFormSections.tsx",
+     "src/components/quest-builder/QuestStepEditor.tsx",
+     "src/components/quiz/AIQuestionGenerator.tsx",
+     "src/components/quiz/QuestionFormDialog.tsx",
+     "src/components/security/BlockedIPsPanel.tsx",
+     "src/components/security/RateLimitRulesPanel.tsx",
+     "src/components/security/ReauthProvider.tsx",
+     "src/components/shop-admin/PromotionFormDialog.tsx",
+     "src/components/shop-admin/RewardFormDialog.tsx",
+     "src/components/trails/ModuleDraftForm.tsx",
+     "src/components/war/DepartmentWarConfigDialog.tsx",
+     "src/components/webhooks/EditWebhookDialog.tsx",
+     "src/pages/BoardTrailAdminPage.tsx",
+     "src/pages/Checkins.tsx",
+     "src/pages/Feedback.tsx",
+     "src/pages/Goals.tsx",
+     "src/pages/IncidentMetrics.tsx",
+     "src/pages/MemoryDeckAdminPage.tsx",
+     "src/pages/Mentoria.tsx",
+     "src/pages/Postmortems.tsx",
+     "src/pages/SequenceProcedureAdminPage.tsx",
+     "src/pages/WagerQuestionAdminPage.tsx"
+    ]
+   },
+   {
+    "sha": "7cb7e4b",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(push): notificacao leva a aba ja aberta para a rota do destino (etapa 62) (#583)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "public/push-handlers.js"
+    ]
+   },
    {
     "sha": "293f651",
     "date": "2026-12-07",
@@ -189247,34 +189711,24 @@
      "src/components/auth/__tests__/AuthFormContent.test.tsx",
      "src/pages/__tests__/Auth.test.tsx"
     ]
-   },
-   {
-    "sha": "81bac70",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "chore(lint): congelar o teto de warnings em 1820 (etapa 174) (#552)",
-    "files": [
-     "eslint.config.js",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "e1c69a6",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "test(types): typecheck passa a cobrir o E2E e o playwright.config (etapa 175) (#550)",
-    "files": [
-     "package.json",
-     "tests/e2e/happy-paths.spec.ts",
-     "tests/e2e/smoke.spec.ts",
-     "tsconfig.tests.json"
-    ]
    }
   ],
   "hot_files": [
    [
-    "package.json",
+    "src/pages/IncidentMetrics.tsx",
     3
+   ],
+   [
+    "src/components/admin/OrganizationSettings.tsx",
+    2
+   ],
+   [
+    "src/components/admin/enps/ENPSSubComponents.tsx",
+    2
+   ],
+   [
+    "src/pages/Checkins.tsx",
+    2
    ],
    [
     "src/components/GlobalSearch.tsx",
@@ -189301,55 +189755,43 @@
     2
    ],
    [
-    "src/pages/IncidentMetrics.tsx",
-    2
-   ],
-   [
     "src/App.tsx",
     2
    ],
    [
-    "src/components/social/ActivityItem.tsx",
+    "src/components/CampaignNotificationPreferences.tsx",
     1
    ],
    [
-    "src/components/GlobalMessageProvider.tsx",
+    "src/components/GameNotificationPreferences.tsx",
     1
    ],
    [
-    "src/components/accessibility/AccessibilityProvider.tsx",
+    "src/components/SurveyNotificationPreferences.tsx",
     1
    ],
    [
-    "src/contexts/AchievementNotificationContext.tsx",
+    "src/components/admin/DemographicAttributesManager.tsx",
     1
    ],
    [
-    "src/contexts/GamificationContext.tsx",
+    "src/components/admin/GoalsManager.tsx",
     1
    ],
    [
-    "src/contexts/OnboardingTourContext.tsx",
+    "src/components/admin/PenaltyRulesManager.tsx",
     1
    ],
    [
-    "src/contexts/SoundSettingsContext.tsx",
+    "src/components/admin/PositionsManager.tsx",
     1
    ],
    [
-    "src/hooks/useAuth.tsx",
+    "src/components/admin/departments/DepartmentDialogs.tsx",
     1
    ],
    [
-    "docs/AUTOMACAO_LOCAL.md",
-    1
-   ],
-   [
-    "scripts/patch-recharts.cjs",
-    1
-   ],
-   [
-    "src/components/AttendanceModule.tsx",
+    "src/components/admin/ninebox/CreateEvaluationForm.tsx",
     1
    ]
   ]

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `293f651e8a9b2bade6ae07de998214f9e3d8c2fb` (2026-12-07T14:08:46-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3280c00c37d5eeac67dbd48c8314e34e55f90fa0` (2026-12-07T14:16:17-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2069 |
 | arquivos_codigo | 1609 |
-| linhas_codigo | 291445 |
+| linhas_codigo | 291453 |
 | rotas | 90 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -298,7 +298,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13613 nós · 36031 arestas · 979 comunidades · grafo do commit `293f651e`
+- 13613 nós · 36031 arestas · 979 comunidades · grafo do commit `3280c00c`
 - comunidades maiores: lucide-react (295), react (256), vitest (252), Badge (222), skeleton.tsx (211), client.ts (158), empty-state.tsx (132), ref_node_fs (130), badge.tsx (128), useRBAC (112), cn (112), MobileDrawer.tsx (110)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -309,13 +309,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/mobile/MobileBottomNav.tsx (22)
 - src/components/navigation/PageShell.tsx (21)
 - src/pages/Profile.tsx (19)
+- src/pages/Checkins.tsx (18)
 - src/components/MobileDrawer.tsx (17)
 - src/index.css (17)
-- src/pages/Checkins.tsx (17)
 - src/pages/QuestBuilder.tsx (16)
 - src/components/GlobalSearch.tsx (15)
+- src/pages/IncidentMetrics.tsx (15)
 - src/pages/Auth.tsx (14)
-- src/pages/IncidentMetrics.tsx (14)
 - src/pages/TrailDetail.tsx (14)
 - src/components/shop/RewardCard.tsx (13)
 - src/pages/Index.tsx (13)
@@ -389,6 +389,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `3280c00` fix(a11y): associar rotulos aos controles nos formularios (etapa 111) (#585)
+- 2026-12-07 `7cb7e4b` fix(push): notificacao leva a aba ja aberta para a rota do destino (etapa 62) (#583)
 - 2026-12-07 `293f651` fix(a11y): rotular busca de kudos, gatilho da busca global e status do login (etapas 101, 103, 104) (#582)
 - 2026-12-07 `0139e30` perf(contexts): memoizar valores de contexto e callbacks (etapa 117) (#581)
 - 2026-12-07 `aa0ebbd` chore(build): remove patch-recharts obsoleto que nao aplica mais (etapa 183) (#580)
@@ -402,8 +404,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `9d4bfd1` fix(incidentes): detalhamento por semana vira cards no celular (etapa 136) (#570)
 - 2026-12-07 `8618ca9` perf(admin): abas do painel sob demanda e contadores com count (etapa 129) (#573)
 - 2026-12-07 `e007b9c` perf(enps): questionario ativo resolvido em uma consulta (etapa 128) (#571)
-- 2026-12-07 `4026c8f` fix: varredura de contraste ignora testes e perfil mostra erro com retry (etapa 85) (#569)
-- 2026-12-07 `f049793` fix(a11y): horario da notificacao sem opacidade que derrubava o contraste (etapa 99) (#568)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

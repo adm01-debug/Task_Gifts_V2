@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `293f651e8a` · branch `main` · 2026-12-07 17:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3280c00c37` · branch `main` · 2026-12-07 17:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1900,8 +1900,21 @@ _nenhum item encontrado_
 | `xp_bonus` | type=number, min=0 | `src/components/admin/LeaguesManager.tsx` |
 | `promotion` | type=number, min=0 | `src/components/admin/LeaguesManager.tsx` |
 | `demotion` | type=number, min=0 | `src/components/admin/LeaguesManager.tsx` |
+| `penalty-rules-manager-5` | type=number | `src/components/admin/PenaltyRulesManager.tsx` |
+| `penalty-rules-manager-6` | type=number | `src/components/admin/PenaltyRulesManager.tsx` |
+| `penalty-rules-manager-7` | type=number | `src/components/admin/PenaltyRulesManager.tsx` |
+| `penalty-rules-manager-8` | type=number | `src/components/admin/PenaltyRulesManager.tsx` |
+| `penalty-rules-manager-9` | type=number, step=0.1 | `src/components/admin/PenaltyRulesManager.tsx` |
+| `positions-manager-6` | type=number | `src/components/admin/PositionsManager.tsx` |
+| `positions-manager-7` | type=number | `src/components/admin/PositionsManager.tsx` |
+| `positions-manager-8` | type=number | `src/components/admin/PositionsManager.tsx` |
+| `positions-manager-9` | type=number | `src/components/admin/PositionsManager.tsx` |
+| `positions-manager-10` | type=number | `src/components/admin/PositionsManager.tsx` |
+| `positions-manager-11` | type=number | `src/components/admin/PositionsManager.tsx` |
 | `starts_at` | type=date | `src/components/admin/SurveyCreator.tsx` |
 | `ends_at` | type=date | `src/components/admin/SurveyCreator.tsx` |
+| `e-n-p-s-sub-components-4` | type=date | `src/components/admin/enps/ENPSSubComponents.tsx` |
+| `create-plan-form-4` | type=date | `src/components/admin/pdi/CreatePlanForm.tsx` |
 | `auction-starting-bid` | type=number, min=1, step=1 | `src/components/auction/AuctionAdminForm.tsx` |
 | `auction-min-increment` | min, type=number, min=1, step=1, min | `src/components/auction/AuctionAdminForm.tsx` |
 | `auction-starts-at` | type=datetime-local | `src/components/auction/AuctionAdminForm.tsx` |
@@ -1909,6 +1922,9 @@ _nenhum item encontrado_
 | `bid-amount` | type=number, min=minNextBid | `src/components/auction/BidDialog.tsx` |
 | `passkey-email` | type=email | `src/components/auth/PasskeyLogin.tsx` |
 | `stuck-hours` | type=number, min=MIN_HOURS, max=MAX_HOURS | `src/components/board/BoardStuckPlayersPanel.tsx` |
+| `board-tile-row-2` | type=number, min=0, max=500 | `src/components/board/BoardTileRow.tsx` |
+| `board-tile-row-3` | type=number, min=0, max=800 | `src/components/board/BoardTileRow.tsx` |
+| `board-tile-row-4` | type=number, min=-20, max=20 | `src/components/board/BoardTileRow.tsx` |
 | `boss-title` | max | `src/components/boss/BossBattleAdminDialog.tsx` |
 | `boss-people` | type=number, min=1 | `src/components/boss/BossBattleAdminDialog.tsx` |
 | `boss-start` | type=datetime-local | `src/components/boss/BossBattleAdminDialog.tsx` |
@@ -1920,15 +1936,32 @@ _nenhum item encontrado_
 | `boss-coins-cap` | type=number, min=0 | `src/components/boss/BossBattleAdminDialog.tsx` |
 | `campaign-import-file` | accept=.csv,.xlsx,.xls,text/csv, disabled=stage ===  | `src/components/campaigns/CampaignImportDialog.tsx` |
 | `team-target` | type=number, min=0 | `src/components/campaigns/CampaignTeamsPanel.tsx` |
+| `create-campaign-dialog-5` | type=date | `src/components/campaigns/CreateCampaignDialog.tsx` |
+| `create-campaign-dialog-6` | type=date | `src/components/campaigns/CreateCampaignDialog.tsx` |
+| `create-campaign-dialog-9` | type=number | `src/components/campaigns/CreateCampaignDialog.tsx` |
+| `create-campaign-dialog-10` | type=number | `src/components/campaigns/CreateCampaignDialog.tsx` |
+| `create-campaign-dialog-11` | type=number | `src/components/campaigns/CreateCampaignDialog.tsx` |
+| `create-campaign-dialog-12` | type=number | `src/components/campaigns/CreateCampaignDialog.tsx` |
+| `create-campaign-dialog-13` | type=number, min=0 | `src/components/campaigns/CreateCampaignDialog.tsx` |
+| `create-campaign-dialog-14` | type=number, min=0 | `src/components/campaigns/CreateCampaignDialog.tsx` |
 | `climate-start` | type=date | `src/components/climate/ClimateSurveyForm.tsx` |
 | `climate-end` | type=date | `src/components/climate/ClimateSurveyForm.tsx` |
 | `opinion-subject` | max | `src/components/engagement/opinions/OpinionComposer.tsx` |
 | `opinion-content` | max | `src/components/engagement/opinions/OpinionComposer.tsx` |
 | `opinion-response` | max | `src/components/engagement/opinions/OpinionTreatmentDialog.tsx` |
 | `due-date` | type=date | `src/components/feedback/FeedbackRequestForm.tsx` |
+| `goal-card-2` | type=number | `src/components/goals/GoalCard.tsx` |
 | `coins-per-spin-budget` | disabled=budgetSyncing | `src/components/luckywheel/LuckyWheelWindowComparison.tsx` |
+| `position-form-dialog-4` | type=number, min=1, max=10 | `src/components/positions/PositionFormDialog.tsx` |
+| `ta` | type=number | `src/components/positions/TaskTemplateFormDialog.tsx` |
+| `ta` | type=number | `src/components/positions/TaskTemplateFormDialog.tsx` |
+| `ta` | type=number | `src/components/positions/TaskTemplateFormDialog.tsx` |
+| `ta` | type=number | `src/components/positions/TaskTemplateFormDialog.tsx` |
+| `ta` | type=number | `src/components/positions/TaskTemplateFormDialog.tsx` |
+| `ta` | type=number | `src/components/positions/TaskTemplateFormDialog.tsx` |
 | `prediction-title` | max | `src/components/prediction/CreateMarketDialog.tsx` |
 | `prediction-description` | max | `src/components/prediction/CreateMarketDialog.tsx` |
+| `create-market-dialog-1` | max | `src/components/prediction/CreateMarketDialog.tsx` |
 | `prediction-min` | min, type=number, min=1, min | `src/components/prediction/CreateMarketDialog.tsx` |
 | `prediction-max` | max, type=number, min=0, max | `src/components/prediction/CreateMarketDialog.tsx` |
 | `prediction-rake` | type=number, min=0, max=20, step=0.5 | `src/components/prediction/CreateMarketDialog.tsx` |
@@ -1938,6 +1971,11 @@ _nenhum item encontrado_
 | `goal-bet-locks` | type=datetime-local | `src/components/prediction/GoalBetDialog.tsx` |
 | `xp` | type=number, min=0 | `src/components/quest-builder/QuestFormSections.tsx` |
 | `coins` | type=number, min=0 | `src/components/quest-builder/QuestFormSections.tsx` |
+| `question-form-dialog-5` | type=number | `src/components/quiz/QuestionFormDialog.tsx` |
+| `rate-limit-rules-panel-3` | type=number | `src/components/security/RateLimitRulesPanel.tsx` |
+| `rate-limit-rules-panel-4` | type=number | `src/components/security/RateLimitRulesPanel.tsx` |
+| `rate-limit-rules-panel-5` | type=number | `src/components/security/RateLimitRulesPanel.tsx` |
+| `reauth-provider-1` | type=password | `src/components/security/ReauthProvider.tsx` |
 | `sla-notes` | max | `src/components/security/SlaTargetEditor.tsx` |
 | `discount-percent` | type=number, min=1, max=100 | `src/components/shop-admin/PromotionFormDialog.tsx` |
 | `discount-coins` | type=number, min=1 | `src/components/shop-admin/PromotionFormDialog.tsx` |
@@ -1964,14 +2002,17 @@ _nenhum item encontrado_
 | `grace` | type=number, min=1, max=168 | `src/components/webhooks/BulkRotateDialog.tsx` |
 | `grace` | type=number, min=1, max=168 | `src/components/webhooks/EditWebhookDialog.tsx` |
 | `trail-moves` | type=number, min=1, max=BOARD_MAX_MOVES_PER_DAY, max | `src/pages/BoardTrailAdminPage.tsx` |
+| `checkins-3` | type=datetime-local | `src/pages/Checkins.tsx` |
 | `rel-pct` | type=number, min=1, max=500, step=5 | `src/pages/ExecutiveMonthlyReport.tsx` |
 | `pp-abs` | type=number, min=1, max=100, step=1 | `src/pages/ExecutiveMonthlyReport.tsx` |
+| `goals-5` | type=date | `src/pages/Goals.tsx` |
 | `active-users` | type=number, min=0 | `src/pages/LuckyWheelAdmin.tsx` |
 | `participation` | type=number, min=0, max=100 | `src/pages/LuckyWheelAdmin.tsx` |
 | `mission-xp` | type=number, min=0 | `src/pages/Mentoria.tsx` |
 | `mission-coins` | type=number, min=0 | `src/pages/Mentoria.tsx` |
 | `pdi-template-months` | type=number, min=1 | `src/pages/Pdi.tsx` |
 | `checkin-date` | type=date | `src/pages/Pdi.tsx` |
+| `postmortems-2` | type=date | `src/pages/Postmortems.tsx` |
 | `wager-question` | disabled=isLocked | `src/pages/WagerQuestionAdminPage.tsx` |
 | `wager-date` | type=date, disabled=isLocked | `src/pages/WagerQuestionAdminPage.tsx` |
 | `wager-multiplier` | type=number, step=0.1, min=1.1, max=5, disabled=isLocked | `src/pages/WagerQuestionAdminPage.tsx` |

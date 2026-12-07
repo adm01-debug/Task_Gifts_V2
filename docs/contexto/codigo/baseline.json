@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "293f651e8a9b2bade6ae07de998214f9e3d8c2fb",
+  "commit": "3280c00c37d5eeac67dbd48c8314e34e55f90fa0",
   "branch": "main",
-  "data_commit": "2026-12-07T14:08:46-03:00",
+  "data_commit": "2026-12-07T14:16:17-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "3280c00",
+    "data": "2026-12-07",
+    "assunto": "fix(a11y): associar rotulos aos controles nos formularios (etapa 111) (#585)"
+   },
+   {
+    "sha": "7cb7e4b",
+    "data": "2026-12-07",
+    "assunto": "fix(push): notificacao leva a aba ja aberta para a rota do destino (etapa 62) (#583)"
+   },
    {
     "sha": "293f651",
     "data": "2026-12-07",
@@ -121,23 +131,13 @@
     "sha": "be01ddb",
     "data": "2026-12-07",
     "assunto": "fix(admin): logo da organizacao deixa de sumir no aniversario da URL (etapa 34) (#559)"
-   },
-   {
-    "sha": "e6ac7a5",
-    "data": "2026-12-07",
-    "assunto": "fix(ux): usar dvh em vez de vh nas telas (etapa 137) (#558)"
-   },
-   {
-    "sha": "5b89c39",
-    "data": "2026-12-07",
-    "assunto": "docs(env): corrigir o .env.example para o que o build exige (etapa 188) (#557)"
    }
   ],
-  "arquivos_mudados_7d": 2125,
+  "arquivos_mudados_7d": 2123,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 230
+    "mudancas": 242
    },
    {
     "pasta": "src/components/ui",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 68
+    "mudancas": 71
    },
    {
     "pasta": "src/components/navigation",
@@ -156,12 +156,12 @@
     "mudancas": 56
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 56
-   },
-   {
     "pasta": "src/components/manager",
     "mudancas": 54
+   },
+   {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 48
    },
    {
     "pasta": "src/components/engagement",
@@ -169,15 +169,15 @@
    },
    {
     "pasta": "src/components/prediction",
-    "mudancas": 38
+    "mudancas": 40
    },
    {
     "pasta": "src/components/quiz",
-    "mudancas": 37
+    "mudancas": 39
    },
    {
     "pasta": "src/components/campaigns",
-    "mudancas": 36
+    "mudancas": 38
    },
    {
     "pasta": "src/App.tsx",
@@ -218,15 +218,15 @@
     "mudancas": 19
    },
    {
+    "arquivo": "src/pages/Checkins.tsx",
+    "mudancas": 18
+   },
+   {
     "arquivo": "src/components/MobileDrawer.tsx",
     "mudancas": 17
    },
    {
     "arquivo": "src/index.css",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "src/pages/Checkins.tsx",
     "mudancas": 17
    },
    {
@@ -238,11 +238,11 @@
     "mudancas": 15
    },
    {
-    "arquivo": "src/pages/Auth.tsx",
-    "mudancas": 14
+    "arquivo": "src/pages/IncidentMetrics.tsx",
+    "mudancas": 15
    },
    {
-    "arquivo": "src/pages/IncidentMetrics.tsx",
+    "arquivo": "src/pages/Auth.tsx",
     "mudancas": 14
    },
    {
@@ -290,11 +290,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/rbac/ProtectedRoute.tsx",
+    "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/shop/PurchaseHistory.tsx",
+    "arquivo": "src/components/rbac/ProtectedRoute.tsx",
     "mudancas": 11
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2069,
   "arquivos_codigo": 1609,
-  "linhas_codigo": 291445,
+  "linhas_codigo": 291453,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -344,7 +344,7 @@
   },
   "public/push-handlers.js": {
    "arquivos": 1,
-   "linhas": 34
+   "linhas": 42
   },
   "scripts/automation.mjs": {
    "arquivos": 1,
