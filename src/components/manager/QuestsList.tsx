@@ -138,6 +138,7 @@ export function QuestsList() {
         confirmText="Excluir quest"
         cancelText="Manter"
         loading={deleteMutation.isPending}
+        loadingText="Excluindo…"
         onConfirm={() => {
           if (!excluirQuest) return;
           deleteMutation.mutate(excluirQuest.id, { onSettled: () => setExcluirQuest(null) });

@@ -432,6 +432,7 @@ export const PositionsManager = () => {
         confirmText="Excluir cargo"
         cancelText="Manter"
         loading={deletePosition.isPending}
+        loadingText="Excluindo…"
         onConfirm={() => {
           if (!excluirCargo) return;
           deletePosition.mutate(excluirCargo.id, { onSettled: () => setExcluirCargo(null) });
@@ -447,6 +448,7 @@ export const PositionsManager = () => {
         confirmText="Excluir template"
         cancelText="Manter"
         loading={deleteTemplate.isPending}
+        loadingText="Excluindo…"
         onConfirm={() => {
           if (!excluirTemplate) return;
           deleteTemplate.mutate(excluirTemplate.id, { onSettled: () => setExcluirTemplate(null) });

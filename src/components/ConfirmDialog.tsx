@@ -24,6 +24,8 @@ interface ConfirmDialogProps {
   onConfirm: () => void;
   onCancel?: () => void;
   loading?: boolean;
+  /** Texto do botao enquanto a acao roda (ex.: "Salvando…", "Excluindo…"). */
+  loadingText?: string;
 }
 
 const variantConfig = {
@@ -58,6 +60,7 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
   loading = false,
+  loadingText = "Aguarde…",
 }: ConfirmDialogProps) {
   const config = variantConfig[variant];
   const Icon = config.icon;
@@ -99,7 +102,9 @@ export function ConfirmDialog({
             className={cn(config.confirmClass)}
             disabled={loading}
           >
-            {loading ? "Aguarde…" : confirmText}
+            {/* Anexo A9: o botao diz o que esta acontecendo, e nao um
+                "Aguarde…" generico que nao informa qual acao esta em curso. */}
+            {loading ? loadingText : confirmText}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
