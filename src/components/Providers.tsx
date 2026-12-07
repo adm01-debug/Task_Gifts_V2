@@ -3,6 +3,7 @@ import { MutationCache, QueryClient, QueryClientProvider } from "@tanstack/react
 import { registrarErroDeMutation, mensagemDeErroDeMutation } from "@/lib/erroDeMutation";
 import { toast } from "sonner";
 import { escutarMudancas, publicarMudanca } from "@/lib/syncEntreAbas";
+import { conectarOnlineManager } from "@/lib/conexaoOnline";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/hooks/useAuth";
 import { AchievementNotificationProvider } from "@/contexts/AchievementNotificationContext";
@@ -36,6 +37,9 @@ const queryClient = new QueryClient({
       staleTime: 1000 * 60 * 5,
       gcTime: 1000 * 60 * 30,
       refetchOnWindowFocus: false,
+      // Anexo A19: ao voltar online, refaz o que estava na tela. O
+      // `onlineManager` e alimentado por `conectarOnlineManager` (abaixo).
+      refetchOnReconnect: true,
       // O default do TanStack Query é 3 tentativas para QUALQUER erro: sessão
       // expirada, RLS negando (42501) ou linha inexistente (PGRST116) viravam
       // 4 requisições e 3x o tempo até a tela mostrar o erro.
@@ -57,6 +61,10 @@ interface ProvidersProps {
 // Etapa 167: um unico ponto publica/escuta. O QueryCache global ve toda
 // invalidacao de queryKey (inclusive as ~10 que mexem em ["profiles"]) sem
 // precisar tocar em cada hook.
+// Anexo A19: o Query precisa saber que a conexao caiu/voltou para que
+// `refetchOnReconnect` funcione (o onlineManager nasce em `true` e fica parado).
+conectarOnlineManager();
+
 queryClient.getQueryCache().subscribe((evento) => {
   if (evento.type !== "updated") return;
   const acao = evento.action?.type;
