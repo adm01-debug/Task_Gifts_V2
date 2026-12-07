@@ -23,8 +23,10 @@ const Toaster = ({ ...props }: ToasterProps) => {
             "group toast group-[.toaster]:bg-background group-[.toaster]:text-foreground group-[.toaster]:border-border group-[.toaster]:shadow-lg",
           description: "group-[.toast]:text-muted-foreground",
           // Etapa 77: o X do aviso usa o mesmo botao de fechar do resto do app.
+          // Anexo A68: o X so aparecia ao passar o mouse (padrao do Sonner),
+          // inalcancavel no celular e por teclado. Fica sempre visivel.
           closeButton:
-            "group-[.toast]:bg-background group-[.toast]:text-foreground group-[.toast]:border-border",
+            "group-[.toast]:bg-background group-[.toast]:text-foreground group-[.toast]:border-border !opacity-100 !pointer-events-auto",
           actionButton: "group-[.toast]:bg-primary group-[.toast]:text-primary-foreground",
           cancelButton: "group-[.toast]:bg-muted group-[.toast]:text-muted-foreground",
         },

@@ -220,7 +220,12 @@ export default defineConfig(() => ({
           if (pkg.startsWith("@radix-ui")) return "radix";
           if (pkg.startsWith("@sentry")) return "sentry";
           if (pkg === "date-fns") return "date";
-          return "vendor";
+          // Anexo A19: o "vendor" catch-all juntava toda lib sem regra propria
+          // num chunk so — trocar uma lib invalidava o chunk inteiro, inclusive
+          // dependencias que nao mudaram. Separando por pacote, o navegador
+          // reaproveita o que ficou igual entre dois deploys. O "@" do escopo
+          // sai do nome (o path ja traz um "-" antes dele).
+          return `vendor-${pkg.replace(/^@/, "").replace(/[^a-zA-Z0-9-]/g, "-")}`;
         },
       },
     },
