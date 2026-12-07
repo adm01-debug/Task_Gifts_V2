@@ -148,7 +148,7 @@ export const NotificationItem = memo(({ notification, onMarkRead, onDelete, onNa
            )}
            <div className="flex items-center gap-2 mt-2">
              <div className="w-1 h-1 rounded-full bg-primary/30" />
-             <p className="text-caption font-black uppercase tracking-widest text-muted-foreground opacity-50">
+             <p className="text-caption font-black uppercase tracking-widest text-muted-foreground">
                {timeAgo}
              </p>
            </div>
