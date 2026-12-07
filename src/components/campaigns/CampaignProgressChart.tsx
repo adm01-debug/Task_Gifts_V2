@@ -145,7 +145,7 @@ export function CampaignProgressChart({
       {header}
       <div className="h-64 w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={chartData} margin={{ top: 8, right: 12, bottom: 8, left: 0 }}>
+          <LineChart accessibilityLayer data={chartData} margin={{ top: 8, right: 12, bottom: 8, left: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
             <XAxis
               dataKey="label"

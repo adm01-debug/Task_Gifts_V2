@@ -52,7 +52,7 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
             </CardHeader>
             <CardContent>
               <ResponsiveContainer width="100%" height={350}>
-                <BarChart data={deptData}>
+                <BarChart accessibilityLayer data={deptData}>
                   <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                   <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" angle={-45} textAnchor="end" height={80} />
                   <YAxis stroke="hsl(var(--muted-foreground))" />
@@ -112,7 +112,7 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={400}>
-              <RadarChart data={radarData}>
+              <RadarChart accessibilityLayer data={radarData}>
                 <PolarGrid stroke="hsl(var(--border))" />
                 <PolarAngleAxis dataKey="departamento" stroke="hsl(var(--muted-foreground))" />
                 <PolarRadiusAxis angle={30} domain={[0, 100]} stroke="hsl(var(--muted-foreground))" />

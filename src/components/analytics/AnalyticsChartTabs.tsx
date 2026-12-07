@@ -46,7 +46,7 @@ export function AnalyticsChartTabs({ hourlyData, dailyData, categoryColors, cate
             <CardContent>
               <div className="h-80">
                 <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={hourlyData}>
+                  <AreaChart accessibilityLayer data={hourlyData}>
                     <defs>
                       {Object.entries(categoryColors).map(([cat, color]) => (
                         <linearGradient key={cat} id={`color${cat}`} x1="0" y1="0" x2="0" y2="1">
@@ -80,7 +80,7 @@ export function AnalyticsChartTabs({ hourlyData, dailyData, categoryColors, cate
             <CardContent>
               <div className="h-80">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={dailyData}>
+                  <BarChart accessibilityLayer data={dailyData}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                     <XAxis dataKey="date" stroke="hsl(var(--muted-foreground))" fontSize={12} />
                     <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />

@@ -97,7 +97,7 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={240}>
-            <AreaChart data={timeline}>
+            <AreaChart accessibilityLayer data={timeline}>
               <CartesianGrid strokeDasharray="3 3" className="opacity-30" />
               <XAxis dataKey="time" tick={{ fontSize: 12 }} />
               <YAxis tick={{ fontSize: 12 }} />
@@ -118,7 +118,7 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={240}>
-            <BarChart data={durationByTable} layout="vertical">
+            <BarChart accessibilityLayer data={durationByTable} layout="vertical">
               <CartesianGrid strokeDasharray="3 3" className="opacity-30" />
               <XAxis type="number" tick={{ fontSize: 12 }} />
               <YAxis dataKey="name" type="category" tick={{ fontSize: 12 }} width={100} />
@@ -137,7 +137,7 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={240}>
-            <PieChart>
+            <PieChart accessibilityLayer>
               <Pie data={severityDistribution} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} label={({ name, value }) => `${name}: ${value}`}>
                 {severityDistribution.map((_, i) => (
                   <Cell key={i} fill={COLORS[i % COLORS.length]} />

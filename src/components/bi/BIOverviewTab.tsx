@@ -43,7 +43,7 @@ export function BIOverviewTab({ trendsData, engagementData, deptData }: BIOvervi
             </CardHeader>
             <CardContent>
               <ResponsiveContainer width="100%" height={300}>
-                <ComposedChart data={trendsData}>
+                <ComposedChart accessibilityLayer data={trendsData}>
                   <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                   <XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" />
                   <YAxis yAxisId="left" stroke="hsl(var(--muted-foreground))" />
@@ -70,7 +70,7 @@ export function BIOverviewTab({ trendsData, engagementData, deptData }: BIOvervi
             </CardHeader>
             <CardContent>
               <ResponsiveContainer width="100%" height={300}>
-                <AreaChart data={engagementData}>
+                <AreaChart accessibilityLayer data={engagementData}>
                   <defs>
                     <linearGradient id="colorActivity" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="5%" stopColor={CHART_COLORS[0]} stopOpacity={0.4}/>
@@ -100,7 +100,7 @@ export function BIOverviewTab({ trendsData, engagementData, deptData }: BIOvervi
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={deptData} layout="vertical">
+              <BarChart accessibilityLayer data={deptData} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                 <XAxis type="number" stroke="hsl(var(--muted-foreground))" />
                 <YAxis dataKey="name" type="category" width={100} stroke="hsl(var(--muted-foreground))" />

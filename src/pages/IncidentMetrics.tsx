@@ -229,7 +229,7 @@ export default function IncidentMetrics() {
         <CardContent>
           <div className="w-full h-72">
             <ResponsiveContainer>
-              <LineChart data={trend} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}>
+              <LineChart accessibilityLayer data={trend} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
                 <XAxis dataKey="week" stroke="hsl(var(--muted-foreground))" fontSize={12} />
                 <YAxis yAxisId="left" stroke="hsl(var(--muted-foreground))" fontSize={12} />

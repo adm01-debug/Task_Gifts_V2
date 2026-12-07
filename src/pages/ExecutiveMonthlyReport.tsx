@@ -735,7 +735,7 @@ function Kpi({ label, value, hint, tone = "neutral", delta, spark, sparkLowerIsB
       {spark && spark.length >= 2 && (
         <div className="h-8 mt-2 -mx-1" aria-hidden>
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={spark} margin={{ top: 2, bottom: 2, left: 2, right: 2 }}>
+            <LineChart accessibilityLayer data={spark} margin={{ top: 2, bottom: 2, left: 2, right: 2 }}>
               <YAxis hide domain={["auto", "auto"]} />
               <ReTooltip
                 cursor={false}

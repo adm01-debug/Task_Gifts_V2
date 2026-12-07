@@ -41,7 +41,7 @@ export function AdminMetricsCharts({ departmentDistribution, levelDistribution, 
             <div className="h-[250px]">
               {departmentDistribution.length > 0 ? (
                 <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
+                  <PieChart accessibilityLayer>
                     <Pie data={departmentDistribution} cx="50%" cy="50%" innerRadius={50} outerRadius={80} paddingAngle={2} dataKey="value">
                       {departmentDistribution.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
                     </Pie>
@@ -63,7 +63,7 @@ export function AdminMetricsCharts({ departmentDistribution, levelDistribution, 
           <CardContent>
             <div className="h-[250px]">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={levelDistribution} layout="vertical">
+                <BarChart accessibilityLayer data={levelDistribution} layout="vertical">
                   <CartesianGrid strokeDasharray="3 3" className="stroke-border/30" />
                   <XAxis type="number" className="text-xs" tick={{ fill: 'hsl(var(--muted-foreground))' }} />
                   <YAxis type="category" dataKey="name" className="text-xs" tick={{ fill: 'hsl(var(--muted-foreground))' }} width={50} />
@@ -84,7 +84,7 @@ export function AdminMetricsCharts({ departmentDistribution, levelDistribution, 
           <CardContent>
             <div className="h-[250px]">
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={quizActivityData}>
+                <LineChart accessibilityLayer data={quizActivityData}>
                   <CartesianGrid strokeDasharray="3 3" className="stroke-border/30" />
                   <XAxis dataKey="day" className="text-xs" tick={{ fill: 'hsl(var(--muted-foreground))' }} />
                   <YAxis className="text-xs" tick={{ fill: 'hsl(var(--muted-foreground))' }} />
