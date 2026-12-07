@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { diaLocal } from "@/lib/diaLocal";
 import { logger } from "@/services/loggingService";
 import { PROFILE_SAFE_COLUMNS } from "@/services/profilesService";
 
@@ -170,7 +171,7 @@ export const highPotentialService = {
       .from("mood_entries")
       .select("*")
       .eq("user_id", userId)
-      .gte("entry_date", thirtyDaysAgo.toISOString().split('T')[0]);
+      .gte("entry_date", diaLocal(thirtyDaysAgo));
 
     // Fetch checkins
     const { data: checkins } = await supabase
