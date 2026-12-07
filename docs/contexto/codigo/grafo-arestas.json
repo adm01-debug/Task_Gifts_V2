@@ -452,11 +452,6 @@
    "src/hooks/use-mobile.tsx",
    "src/lib/utils.ts"
   ],
-  "src/components/MobilePullToRefresh.tsx": [
-   "src/components/ui/spinner.tsx",
-   "src/hooks/usePullToRefresh.ts",
-   "src/lib/utils.ts"
-  ],
   "src/components/MoodTrackerWidget.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -794,6 +789,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/empty-state.tsx",
+   "src/components/ui/sonner.tsx",
    "src/hooks/useDestaqueDeNotificacao.ts",
    "src/lib/utils.ts"
   ],
@@ -1204,11 +1200,6 @@
    "src/components/ui/textarea.tsx",
    "src/hooks/useENPS.ts"
   ],
-  "src/components/admin/metrics/AdminMetricsCharts.tsx": [
-   "src/components/ui/card.tsx",
-   "src/components/ui/empty-state.tsx",
-   "src/hooks/useChartColors.ts"
-  ],
   "src/components/admin/metrics/MetricsCharts.tsx": [
    "src/components/ui/card.tsx",
    "src/components/ui/empty-state.tsx",
@@ -1327,12 +1318,6 @@
   ],
   "src/components/analytics/ActivityByTypeCard.tsx": [
    "src/components/ui/card.tsx"
-  ],
-  "src/components/analytics/AnalyticsBottomSection.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/empty-state.tsx",
-   "src/lib/utils.ts"
   ],
   "src/components/analytics/AnalyticsChartTabs.tsx": [
    "src/components/ui/card.tsx",
@@ -1858,12 +1843,6 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/useClimateSurveys.ts",
    "src/services/climateSurveyService.ts"
-  ],
-  "src/components/copilot/CopilotAlertCard.tsx": [
-   "src/components/ui/avatar.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/close-button.tsx"
   ],
   "src/components/copilot/CopilotAlertSection.tsx": [
    "src/components/ui/avatar.tsx",

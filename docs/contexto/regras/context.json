@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "758c1aae9f168543c81d220e1fe6f63d516c9e71",
+  "sha": "242c3a2f68124f3458d8a5820599648b2f80de10",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 17:44 UTC",
-  "files_total": 2080,
-  "code_files": 1957,
-  "code_lines": 338705
+  "generated_at": "2026-12-07 18:07 UTC",
+  "files_total": 2076,
+  "code_files": 1953,
+  "code_lines": 338327
  },
  "version": "1.3.2",
- "facts_hash": "20b6a07b858d8ff6",
+ "facts_hash": "a3d9312cdb9695dc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 823,
-   ".tsx": 756,
+   ".tsx": 752,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -52890,7 +52890,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 502,
+  "components_count": 497,
   "hooks": [
    {
     "name": "useContacts",
@@ -55455,8 +55455,8 @@
   },
   {
    "module": "src/components",
-   "files": 496,
-   "lines": 86927,
+   "files": 491,
+   "lines": 86499,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55610,7 +55610,6 @@
     "src/components/LiveLeaderboard.tsx",
     "src/components/MobileDrawer.tsx",
     "src/components/MobileHeader.tsx",
-    "src/components/MobilePullToRefresh.tsx",
     "src/components/MoodTrackerWidget.tsx",
     "src/components/MyDevelopmentPlanWidget.tsx",
     "src/components/MyNineBoxWidget.tsx",
@@ -55641,7 +55640,8 @@
     "src/components/TeamCertificationsPanel.tsx",
     "src/components/TeamChallenges.tsx",
     "src/components/ThemeToggle.tsx",
-    "src/components/TrailDependencyTree.tsx"
+    "src/components/TrailDependencyTree.tsx",
+    "src/components/TrailRecommendations.tsx"
    ]
   },
   {
@@ -56633,8 +56633,8 @@
   },
   {
    "module": "src/test",
-   "files": 478,
-   "lines": 63643,
+   "files": 479,
+   "lines": 63693,
    "tables": [
     "enps_responses",
     "kudos",
@@ -56646,10 +56646,10 @@
    "docs": [
     "bossReport.edgecases.test.ts: Casos-limite do relatório consolidado do Chefão. Foco em branches que a simulação aleatória raramente cobre: fronteiras exatas da janela, datas inválidas, meses vazios, virada de ano, saneamento de parâmetros e contagem de batalhas sem data.",
     "campaignImport.simulation.test.ts: Simulacao exaustiva do motor de ingestao de resultados de campanhas. Objetivo: provar que nenhuma planilha hostil produz credito indevido, duplicidade silenciosa ou excecao nao tratada.",
+    "conquistaCompartilhar.test.tsx: Etapa 106: o botao de compartilhar da conquista existia sem onClick e sem nome acessivel. Agora compartilha (Web Share) ou copia o link da conquista.",
     "departmentWarConfig.simulation.test.ts: Simulacao massiva do motor de configuracao da Guerra de departamentos. Objetivo: provar, antes de qualquer gestor tocar na tela, que nenhuma combinacao de entradas (inclusive hostis) produz configuracao que estoure a economia, quebre invariantes ou lance excecao.",
     "edgeErrors.simulation.test.ts: Simulação exaustiva do classificador de erros de Edge Functions. Cobre ~1.000 combinações de status x corpo x header x erro local.",
-    "erroDeMutation194.test.ts: Etapa 194: MutationCache global mede erro de mutation por rota. Aceite do plano: (i) 1 evento por rejeicao, (ii) o onError local (toast) continua rodando, (iii) a rota sai de `window.location.pathname` — o cache vive em escopo de modulo e nao tem acesso a `useLocation`.",
-    "invokeEdgeSafe.simulation.test.ts: Simulação do backoff exponencial e da política de retry do invokeEdgeSafe."
+    "erroDeMutation194.test.ts: Etapa 194: MutationCache global mede erro de mutation por rota. Aceite do plano: (i) 1 evento por rejeicao, (ii) o onError local (toast) continua rodando, (iii) a rota sai de `window.location.pathname` — o cache vive em escopo de modulo e nao tem acesso a `useLocation`."
    ],
    "deps": [
     "@\\/lib\\",
@@ -64199,6 +64199,14 @@
    {
     "file": "src/components/accessibility/AccessibilityProvider.tsx",
     "msg": "useAccessibility must be used within AccessibilityProvider"
+   },
+   {
+    "file": "src/components/achievements/AchievementGrid.tsx",
+    "msg": "Não foi possível copiar a conquista"
+   },
+   {
+    "file": "src/components/achievements/AchievementGrid.tsx",
+    "msg": "sem clipboard"
    },
    {
     "file": "src/components/admin/AdminAlertsPanel.tsx",
@@ -80796,12 +80804,6 @@
     "kind": "escreve"
    },
    {
-    "file": "src/components/MobilePullToRefresh.tsx",
-    "field": "type",
-    "value": "spring",
-    "kind": "escreve"
-   },
-   {
     "file": "src/components/MyDevelopmentPlanWidget.tsx",
     "field": "status",
     "value": "active",
@@ -81513,60 +81515,6 @@
     "file": "src/components/climate/ClimateSurveyQuestions.tsx",
     "field": "status",
     "value": "draft",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/copilot/CopilotAlertCard.tsx",
-    "field": "type",
-    "value": "urgent",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/copilot/CopilotAlertCard.tsx",
-    "field": "type",
-    "value": "urgent",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/copilot/CopilotAlertCard.tsx",
-    "field": "type",
-    "value": "warning",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/copilot/CopilotAlertCard.tsx",
-    "field": "type",
-    "value": "positive",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/copilot/CopilotAlertCard.tsx",
-    "field": "type",
-    "value": "suggestion",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/copilot/CopilotAlertCard.tsx",
-    "field": "type",
-    "value": "urgent",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/copilot/CopilotAlertCard.tsx",
-    "field": "type",
-    "value": "warning",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/copilot/CopilotAlertCard.tsx",
-    "field": "type",
-    "value": "positive",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/copilot/CopilotAlertCard.tsx",
-    "field": "type",
-    "value": "suggestion",
     "kind": "compara"
    },
    {
@@ -87374,12 +87322,6 @@
     "body": "const arr = new Uint8Array(bytes); crypto.getRandomValues(arr); return Array.from(arr, (b) => b.toString(16).padStart(2, \"0\")).join(\"\");"
    },
    {
-    "file": "src/components/weekly/WeeklyMetricCards.tsx",
-    "name": "calculateChange",
-    "params": "current: number, previous: number",
-    "body": "value: number; trend: \"up\" | \"down\" | \"same\""
-   },
-   {
     "file": "src/hooks/useCampaignImports.ts",
     "name": "invalidate",
     "params": "",
@@ -88258,6 +88200,10 @@
    {
     "file": "src/components/accessibility/AccessibilityProvider.tsx",
     "line": "setTimeout(() => { document.body.removeChild(announcement); }, 1000);"
+   },
+   {
+    "file": "src/components/achievements/AchievementGrid.tsx",
+    "line": "window.setTimeout(() => setCompartilhada(false), 2000);"
    },
    {
     "file": "src/components/admin/AdminMetricsDashboard.tsx",
@@ -89620,14 +89566,6 @@
    {
     "file": "src/components/wager/WagerLeaderboardCard.tsx",
     "line": "transition={{ delay: Math.min(index, 8) * 0.03 }}"
-   },
-   {
-    "file": "src/components/weekly/WeeklyMetricCards.tsx",
-    "line": "transition={{ delay: index * 0.05 + 0.2, duration: 0.5 }}"
-   },
-   {
-    "file": "src/components/weekly/WeeklyMetricCards.tsx",
-    "line": "transition={{ delay: index * 0.05 }}"
    },
    {
     "file": "src/hooks/useFeedback.ts",
@@ -95454,6 +95392,14 @@
    {
     "file": "src/test/confirmacaoNomeadaAcoes.test.tsx",
     "name": "as telas de exclusão montam o ConfirmDialog"
+   },
+   {
+    "file": "src/test/conquistaCompartilhar.test.tsx",
+    "name": "compartilhar conquista"
+   },
+   {
+    "file": "src/test/conquistaCompartilhar.test.tsx",
+    "name": "copia a conquista quando nao existe share sheet"
    },
    {
     "file": "src/test/continuousEngagement.simulation.test.ts",
@@ -126060,7 +126006,6 @@
       "escreve:src/components/ENPSSurveyWidget.tsx",
       "escreve:src/components/LeagueCard.tsx",
       "escreve:src/components/LiveLeaderboard.tsx",
-      "escreve:src/components/MobilePullToRefresh.tsx",
       "escreve:src/components/OfflineIndicator.tsx",
       "escreve:src/components/PWAInstallPrompt.tsx",
       "escreve:src/components/RankingBadge.tsx",
@@ -126119,7 +126064,6 @@
      ],
      "warning": [
       "compara:src/components/GlobalMessageProvider.tsx",
-      "compara:src/components/copilot/CopilotAlertCard.tsx",
       "compara:src/components/copilot/CopilotAlertSection.tsx",
       "compara:src/components/manager/AICopilotDashboard.tsx",
       "escreve:src/components/manager/AICopilotDashboard.tsx",
@@ -126187,21 +126131,17 @@
       "escreve:src/services/salesCampaignsService.ts"
      ],
      "urgent": [
-      "compara:src/components/copilot/CopilotAlertCard.tsx",
       "compara:src/components/copilot/CopilotAlertSection.tsx",
       "compara:src/components/manager/AICopilotDashboard.tsx",
-      "escreve:src/components/copilot/CopilotAlertCard.tsx",
       "escreve:src/components/copilot/CopilotAlertSection.tsx",
       "escreve:src/components/manager/AICopilotDashboard.tsx"
      ],
      "positive": [
-      "compara:src/components/copilot/CopilotAlertCard.tsx",
       "compara:src/components/copilot/CopilotAlertSection.tsx",
       "compara:src/components/manager/AICopilotDashboard.tsx",
       "escreve:src/components/manager/AICopilotDashboard.tsx"
      ],
      "suggestion": [
-      "compara:src/components/copilot/CopilotAlertCard.tsx",
       "compara:src/components/copilot/CopilotAlertSection.tsx"
      ],
      "accept": [
@@ -146122,7 +146062,7 @@
   },
   "src/components/HelpTooltip.tsx": {
    "path": "src/components/HelpTooltip.tsx",
-   "lines": 60,
+   "lines": 61,
    "exports": [
     "function HelpTooltip",
     "const helpTexts"
@@ -146256,17 +146196,6 @@
    "lines": 126,
    "exports": [
     "function MobileHeader"
-   ]
-  },
-  "src/components/MobilePullToRefresh.tsx": {
-   "path": "src/components/MobilePullToRefresh.tsx",
-   "lines": 62,
-   "status_values": [
-    {
-     "field": "type",
-     "value": "spring",
-     "kind": "escreve"
-    }
    ]
   },
   "src/components/MoodTrackerWidget.tsx": {
@@ -147093,9 +147022,13 @@
   },
   "src/components/achievements/AchievementGrid.tsx": {
    "path": "src/components/achievements/AchievementGrid.tsx",
-   "lines": 260,
+   "lines": 292,
    "exports": [
     "function AchievementGrid"
+   ],
+   "errors": [
+    "Não foi possível copiar a conquista",
+    "sem clipboard"
    ],
    "status_values": [
     {
@@ -147103,6 +147036,9 @@
      "value": "spring",
      "kind": "escreve"
     }
+   ],
+   "temporal": [
+    "window.setTimeout(() => setCompartilhada(false), 2000);"
    ],
    "percents": [
     "transition={{ delay: index * 0.05, type: \"spring\", stiffness: 100 }}"
@@ -147745,7 +147681,7 @@
   },
   "src/components/admin/departments/DepartmentDialogs.tsx": {
    "path": "src/components/admin/departments/DepartmentDialogs.tsx",
-   "lines": 134,
+   "lines": 135,
    "exports": [
     "interface DepartmentFormData",
     "const emptyForm",
@@ -147814,13 +147750,6 @@
    ],
    "temporal": [
     "const [endDate, setEndDate] = useState(format(addDays(new Date(), 7), \"yyyy-MM-dd\"));"
-   ]
-  },
-  "src/components/admin/metrics/AdminMetricsCharts.tsx": {
-   "path": "src/components/admin/metrics/AdminMetricsCharts.tsx",
-   "lines": 104,
-   "exports": [
-    "function AdminMetricsCharts"
    ]
   },
   "src/components/admin/metrics/MetricsCharts.tsx": {
@@ -147992,13 +147921,6 @@
    "percents": [
     "transition={{ delay: 0.4 + index * 0.05 }}",
     "transition={{ delay: 0.5 + index * 0.05, duration: 0.5 }}"
-   ]
-  },
-  "src/components/analytics/AnalyticsBottomSection.tsx": {
-   "path": "src/components/analytics/AnalyticsBottomSection.tsx",
-   "lines": 84,
-   "exports": [
-    "function AnalyticsBottomSection"
    ]
   },
   "src/components/analytics/AnalyticsChartTabs.tsx": {
@@ -149164,63 +149086,6 @@
    "lines": 157,
    "exports": [
     "function ClimateSurveyResults"
-   ]
-  },
-  "src/components/copilot/CopilotAlertCard.tsx": {
-   "path": "src/components/copilot/CopilotAlertCard.tsx",
-   "lines": 113,
-   "exports": [
-    "interface CopilotAlert",
-    "function getAlertStyle",
-    "function getAlertIconColor",
-    "function CopilotAlertCard"
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "urgent",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "urgent",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "warning",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "positive",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "suggestion",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "urgent",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "warning",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "positive",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "suggestion",
-     "kind": "compara"
-    }
    ]
   },
   "src/components/copilot/CopilotAlertSection.tsx": {
@@ -153767,24 +153632,6 @@
      "params": "bytes = 32",
      "body": "const arr = new Uint8Array(bytes); crypto.getRandomValues(arr); return Array.from(arr, (b) => b.toString(16).padStart(2, \"0\")).join(\"\");"
     }
-   ]
-  },
-  "src/components/weekly/WeeklyMetricCards.tsx": {
-   "path": "src/components/weekly/WeeklyMetricCards.tsx",
-   "lines": 99,
-   "exports": [
-    "function WeeklyMetricCards"
-   ],
-   "calc_fns": [
-    {
-     "name": "calculateChange",
-     "params": "current: number, previous: number",
-     "body": "value: number; trend: \"up\" | \"down\" | \"same\""
-    }
-   ],
-   "percents": [
-    "transition={{ delay: index * 0.05 + 0.2, duration: 0.5 }}",
-    "transition={{ delay: index * 0.05 }}"
    ]
   },
   "src/constants/texts.ts": {
@@ -176051,7 +175898,7 @@
   },
   "src/test/carregamentoPadronizado.test.tsx": {
    "path": "src/test/carregamentoPadronizado.test.tsx",
-   "lines": 52,
+   "lines": 51,
    "is_test": true,
    "tests": [
     "carregamento padronizado",
@@ -176405,6 +176252,16 @@
     "ações destrutivas usam o diálogo nomeado, não o popup do navegador",
     "nenhum arquivo de src chama confirm() nativo",
     "as telas de exclusão montam o ConfirmDialog"
+   ]
+  },
+  "src/test/conquistaCompartilhar.test.tsx": {
+   "path": "src/test/conquistaCompartilhar.test.tsx",
+   "lines": 51,
+   "is_test": true,
+   "doc": "Etapa 106: o botao de compartilhar da conquista existia sem onClick e sem nome acessivel. Agora compartilha (Web Share) ou copia o link da conquista.",
+   "tests": [
+    "compartilhar conquista",
+    "copia a conquista quando nao existe share sheet"
    ]
   },
   "src/test/continuousEngagement.simulation.test.ts": {
@@ -189228,10 +189085,38 @@
   }
  },
  "git": {
-  "sha": "758c1aae9f168543c81d220e1fe6f63d516c9e71",
+  "sha": "242c3a2f68124f3458d8a5820599648b2f80de10",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "242c3a2",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "chore(limpeza): remover 5 componentes duplicados sem uso (etapa 164) (#589)",
+    "files": [
+     "src/components/MobilePullToRefresh.tsx",
+     "src/components/admin/metrics/AdminMetricsCharts.tsx",
+     "src/components/analytics/AnalyticsBottomSection.tsx",
+     "src/components/copilot/CopilotAlertCard.tsx",
+     "src/components/weekly/WeeklyMetricCards.tsx",
+     "src/test/carregamentoPadronizado.test.tsx"
+    ]
+   },
+   {
+    "sha": "efec1b3",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): nome acessivel nos botoes so-icone restantes e compartilhar conquista (etapa 106) (#588)",
+    "files": [
+     "src/components/HelpTooltip.tsx",
+     "src/components/achievements/AchievementGrid.tsx",
+     "src/components/admin/departments/DepartmentDialogs.tsx",
+     "src/components/quest-builder/QuestFormSections.tsx",
+     "src/pages/ManagerDashboard.tsx",
+     "src/test/conquistaCompartilhar.test.tsx"
+    ]
+   },
    {
     "sha": "758c1aa",
     "date": "2026-12-07",
@@ -189669,48 +189554,24 @@
      "src/services/organizationService.ts",
      "src/test/organizationService.test.ts"
     ]
-   },
-   {
-    "sha": "e6ac7a5",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(ux): usar dvh em vez de vh nas telas (etapa 137) (#558)",
-    "files": [
-     "src/App.tsx",
-     "src/components/AppSidebar.tsx",
-     "src/components/ErrorBoundary.tsx",
-     "src/components/GlobalErrorBoundary.tsx",
-     "src/components/IpAccessGuard.tsx",
-     "src/components/auth/AuthScreens.tsx",
-     "src/components/mobile/MobilePageLayout.tsx",
-     "src/components/mobile/SwipeablePage.tsx",
-     "src/components/navigation/AppShellSkeleton.tsx",
-     "src/components/navigation/PageShell.tsx",
-     "src/components/rbac/ProtectedRoute.tsx",
-     "src/pages/Auth.tsx",
-     "src/pages/ForgotPassword.tsx",
-     "src/pages/Index.tsx",
-     "src/pages/NotFound.tsx",
-     "src/pages/ResetPassword.tsx",
-     "src/test/cargaUnica.test.ts",
-     "src/test/landmarkMainUnico.test.ts",
-     "src/test/skeletonNasTelas.test.ts"
-    ]
-   },
-   {
-    "sha": "5b89c39",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "docs(env): corrigir o .env.example para o que o build exige (etapa 188) (#557)",
-    "files": [
-     ".env.example"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/IncidentMetrics.tsx",
     3
+   ],
+   [
+    "src/components/admin/metrics/AdminMetricsCharts.tsx",
+    2
+   ],
+   [
+    "src/components/admin/departments/DepartmentDialogs.tsx",
+    2
+   ],
+   [
+    "src/components/quest-builder/QuestFormSections.tsx",
+    2
    ],
    [
     "src/components/admin/ENPSDashboard.tsx",
@@ -189726,10 +189587,6 @@
    ],
    [
     "src/pages/BIDashboard.tsx",
-    2
-   ],
-   [
-    "src/pages/Auth.tsx",
     2
    ],
    [
@@ -189778,14 +189635,6 @@
    ],
    [
     "src/components/auth/AuthFormContent.tsx",
-    2
-   ],
-   [
-    "src/components/ComboHistory.tsx",
-    2
-   ],
-   [
-    "src/pages/ExecutiveDashboard.tsx",
     2
    ]
   ]

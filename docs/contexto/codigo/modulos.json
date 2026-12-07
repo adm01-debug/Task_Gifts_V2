@@ -5,9 +5,9 @@
  "modulos": [
   {
    "modulo": "components",
-   "arquivos": 84,
+   "arquivos": 83,
    "testes": 0,
-   "linhas": 19337,
+   "linhas": 19276,
    "itens_menu": [
     "Enviar kudos"
    ],
@@ -15,7 +15,7 @@
     "/feed"
    ],
    "rotas_http": [],
-   "componentes": 83,
+   "componentes": 82,
    "hooks_locais": [
     "useAICoach",
     "useAcceptDuel",
@@ -364,7 +364,6 @@
     "usePublishAuction",
     "usePublishBossBattle",
     "usePublishedTrails",
-    "usePullToRefresh",
     "usePulseSurveys",
     "usePurchaseItem",
     "usePurchaseReward",
@@ -1119,7 +1118,7 @@
    "modulo": "components/achievements",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 260,
+   "linhas": 292,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1130,7 +1129,8 @@
     "useDestaqueDaUrl",
     "useRealceDeNotificacao",
     "useSoundFeedback",
-    "useSoundSettings"
+    "useSoundSettings",
+    "useTheme"
    ],
    "hooks_definidos": [],
    "edges": [],
@@ -1164,13 +1164,13 @@
   },
   {
    "modulo": "components/admin",
-   "arquivos": 49,
+   "arquivos": 48,
    "testes": 0,
-   "linhas": 11391,
+   "linhas": 11288,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 48,
+   "componentes": 47,
    "hooks_locais": [
     "useAICoach",
     "useAcceptDuel",
@@ -2153,28 +2153,21 @@
   },
   {
    "modulo": "components/analytics",
-   "arquivos": 5,
+   "arquivos": 4,
    "testes": 0,
-   "linhas": 383,
+   "linhas": 299,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 5,
-   "hooks_locais": [
-    "useAccessibility",
-    "useAccessibilityOpcoes",
-    "useSoundFeedback",
-    "useSoundSettings"
-   ],
+   "componentes": 4,
+   "hooks_locais": [],
    "hooks_definidos": [],
    "edges": [],
    "tabelas": [],
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
-   "env": [
-    "NODE_ENV"
-   ],
+   "env": [],
    "flags": [],
    "papeis": [],
    "diretos": {
@@ -3207,13 +3200,13 @@
   },
   {
    "modulo": "components/copilot",
-   "arquivos": 3,
+   "arquivos": 2,
    "testes": 0,
-   "linhas": 321,
+   "linhas": 208,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 3,
+   "componentes": 2,
    "hooks_locais": [
     "useAccessibility",
     "useAccessibilityOpcoes",
@@ -9472,37 +9465,6 @@
    ]
   },
   {
-   "modulo": "components/weekly",
-   "arquivos": 1,
-   "testes": 0,
-   "linhas": 99,
-   "itens_menu": [],
-   "telas": [],
-   "rotas_http": [],
-   "componentes": 1,
-   "hooks_locais": [],
-   "hooks_definidos": [],
-   "edges": [],
-   "tabelas": [],
-   "rpcs": [],
-   "buckets": [],
-   "canais_realtime": [],
-   "env": [],
-   "flags": [],
-   "papeis": [],
-   "diretos": {
-    "edges": [],
-    "tabelas": [],
-    "rpcs": []
-   },
-   "importado_por_outros_modulos": [],
-   "depende_de_modulos": [],
-   "pacotes_externos": [
-    "framer-motion",
-    "lucide-react"
-   ]
-  },
-  {
    "modulo": "constants",
    "arquivos": 1,
    "testes": 0,
@@ -15357,7 +15319,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 478,
+   "testes": 479,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

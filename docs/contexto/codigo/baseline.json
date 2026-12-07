@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "758c1aae9f168543c81d220e1fe6f63d516c9e71",
+  "commit": "242c3a2f68124f3458d8a5820599648b2f80de10",
   "branch": "main",
-  "data_commit": "2026-12-07T14:39:50-03:00",
+  "data_commit": "2026-12-07T14:47:25-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "242c3a2",
+    "data": "2026-12-07",
+    "assunto": "chore(limpeza): remover 5 componentes duplicados sem uso (etapa 164) (#589)"
+   },
+   {
+    "sha": "efec1b3",
+    "data": "2026-12-07",
+    "assunto": "fix(a11y): nome acessivel nos botoes so-icone restantes e compartilhar conquista (etapa 106) (#588)"
+   },
    {
     "sha": "758c1aa",
     "data": "2026-12-07",
@@ -121,23 +131,13 @@
     "sha": "ecac374",
     "data": "2026-12-07",
     "assunto": "perf(loja): historico e lista admin de resgates com limite e colunas usadas (etapa 132) (#565)"
-   },
-   {
-    "sha": "aff66f4",
-    "data": "2026-12-07",
-    "assunto": "fix(a11y): humor do check-in vira radiogroup e abas cabem no celular (etapas 100 e 138) (#564)"
-   },
-   {
-    "sha": "5f30306",
-    "data": "2026-12-07",
-    "assunto": "fix(pwa): convite de instalacao tolera localStorage bloqueado (etapa 153) (#563)"
    }
   ],
-  "arquivos_mudados_7d": 2123,
+  "arquivos_mudados_7d": 2121,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 249
+    "mudancas": 251
    },
    {
     "pasta": "src/components/ui",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "src/components/MobileDrawer.tsx",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "src/index.css",
@@ -234,12 +234,12 @@
     "mudancas": 16
    },
    {
-    "arquivo": "src/components/GlobalSearch.tsx",
+    "arquivo": "src/pages/IncidentMetrics.tsx",
     "mudancas": 15
    },
    {
-    "arquivo": "src/pages/IncidentMetrics.tsx",
-    "mudancas": 15
+    "arquivo": "src/components/GlobalSearch.tsx",
+    "mudancas": 14
    },
    {
     "arquivo": "src/pages/Auth.tsx",
@@ -259,10 +259,6 @@
    },
    {
     "arquivo": "src/components/shop/RewardCard.tsx",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/pages/NotFound.tsx",
     "mudancas": 12
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/lib/routes.ts",
     "mudancas": 11
+   },
+   {
+    "arquivo": "src/pages/Duels.tsx",
+    "mudancas": 11
    }
   ],
   "autores_30d": [
@@ -306,21 +306,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2069,
-  "arquivos_codigo": 1609,
-  "linhas_codigo": 291483,
+  "arquivos_total": 2065,
+  "arquivos_codigo": 1605,
+  "linhas_codigo": 291105,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
-  "modulos": 75,
-  "componentes": 555,
+  "modulos": 74,
+  "componentes": 550,
   "hooks": 173,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 504,
+  "testes": 505,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 64
@@ -383,8 +383,8 @@
    "linhas": 450
   },
   "src/components": {
-   "arquivos": 496,
-   "linhas": 86927
+   "arquivos": 491,
+   "linhas": 86499
   },
   "src/constants": {
    "arquivos": 1,
@@ -427,8 +427,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 478,
-   "linhas": 63643
+   "arquivos": 479,
+   "linhas": 63693
   },
   "src/types": {
    "arquivos": 2,
@@ -636,11 +636,7 @@
   ],
   "rpcs_sem_definicao": [],
   "componentes_orfaos": [
-   "src/components/admin/metrics/AdminMetricsCharts.tsx",
-   "src/components/analytics/AnalyticsBottomSection.tsx",
-   "src/components/copilot/CopilotAlertCard.tsx",
    "src/components/dashboard/DashboardTabs.tsx",
-   "src/components/MobilePullToRefresh.tsx",
    "src/components/social/ActivityItem.tsx",
    "src/components/ui/carousel.tsx",
    "src/components/ui/context-menu.tsx",
@@ -650,11 +646,9 @@
    "src/components/ui/micro-interactions.tsx",
    "src/components/ui/navigation-menu.tsx",
    "src/components/ui/sidebar.tsx",
-   "src/components/ui/toast.tsx",
-   "src/components/weekly/WeeklyMetricCards.tsx"
+   "src/components/ui/toast.tsx"
   ],
   "componentes_com_nome_duplicado": [
-   "CopilotAlert",
    "LevelUpCelebration",
    "SidebarFooter",
    "SkeletonList",

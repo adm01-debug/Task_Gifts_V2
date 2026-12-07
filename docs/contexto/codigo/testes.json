@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 504,
+ "total": 505,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 495
+  "unit": 496
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 479
+   "arquivos": 480
   },
   {
    "padrao": "outro",
@@ -1019,7 +1019,7 @@
   {
    "arquivo": "src/test/carregamentoPadronizado.test.tsx",
    "tipo": "unit",
-   "linhas": 52,
+   "linhas": 51,
    "testa": [],
    "casos": 8
   },
@@ -1180,6 +1180,15 @@
    "linhas": 46,
    "testa": [],
    "casos": 4
+  },
+  {
+   "arquivo": "src/test/conquistaCompartilhar.test.tsx",
+   "tipo": "unit",
+   "linhas": 51,
+   "testa": [
+    "src/components/achievements/AchievementGrid.tsx"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/test/continuousEngagement.simulation.test.ts",
@@ -4691,6 +4700,7 @@
   "src/components/accessibility/MotionProvider.tsx": 1,
   "src/components/accessibility/SkipLinks.tsx": 1,
   "src/components/accessibility/index.ts": 5,
+  "src/components/achievements/AchievementGrid.tsx": 1,
   "src/components/admin/AnnouncementPublisher.tsx": 1,
   "src/components/admin/DemographicValuesPanel.tsx": 1,
   "src/components/admin/GoalsManager.tsx": 1,

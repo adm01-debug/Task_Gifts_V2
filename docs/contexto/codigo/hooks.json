@@ -1571,11 +1571,10 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 9,
+   "usado_por": 8,
    "usado_por_arquivos": [
     "src/components/admin/ENPSDashboard.tsx",
     "src/components/admin/ENPSTrendChart.tsx",
-    "src/components/admin/metrics/AdminMetricsCharts.tsx",
     "src/components/admin/metrics/MetricsCharts.tsx",
     "src/components/admin/telemetry/TelemetryCharts.tsx",
     "src/components/bi/BIChartComponents.tsx",
@@ -3536,10 +3535,8 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/components/MobilePullToRefresh.tsx"
-   ],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
    "coberto_por_testes": 0
   },
   {

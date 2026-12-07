@@ -1,13 +1,9 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 555,
- "orfaos": 16,
+ "total": 550,
+ "orfaos": 11,
  "nomes_duplicados": {
-  "CopilotAlert": [
-   "src/components/copilot/CopilotAlertCard.tsx",
-   "src/components/copilot/CopilotAlertSection.tsx"
-  ],
   "LevelUpCelebration": [
    "src/components/AchievementSystem.tsx",
    "src/components/ui/level-up-celebration.tsx"
@@ -135,7 +131,7 @@
     "AchievementGrid"
    ],
    "export_default": null,
-   "linhas": 260,
+   "linhas": 292,
    "dominio": "components/achievements",
    "hooks_locais": [
     "useRealceDeNotificacao"
@@ -379,7 +375,7 @@
     "DepartmentFormDialog"
    ],
    "export_default": null,
-   "linhas": 134,
+   "linhas": 135,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -599,20 +595,6 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/admin/metrics/AdminMetricsCharts.tsx",
-   "exports": [
-    "AdminMetricsCharts"
-   ],
-   "export_default": null,
-   "linhas": 104,
-   "dominio": "components/admin",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/admin/metrics/MetricsCharts.tsx",
@@ -1079,20 +1061,6 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/analytics/AnalyticsBottomSection.tsx",
-   "exports": [
-    "AnalyticsBottomSection"
-   ],
-   "export_default": null,
-   "linhas": 84,
-   "dominio": "components/analytics",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/analytics/AnalyticsChartTabs.tsx",
@@ -2414,21 +2382,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/copilot/CopilotAlertCard.tsx",
-   "exports": [
-    "CopilotAlert",
-    "CopilotAlertCard"
-   ],
-   "export_default": null,
-   "linhas": 113,
-   "dominio": "components/copilot",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/copilot/CopilotAlertSection.tsx",
    "exports": [
     "CompactAlertCard",
@@ -3319,7 +3272,7 @@
     "HelpTooltip"
    ],
    "export_default": null,
-   "linhas": 60,
+   "linhas": 61,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],
@@ -4012,22 +3965,6 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/MobilePullToRefresh.tsx",
-   "exports": [
-    "MobilePullToRefresh"
-   ],
-   "export_default": null,
-   "linhas": 62,
-   "dominio": "components",
-   "hooks_locais": [
-    "usePullToRefresh"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/MoodTrackerWidget.tsx",
@@ -6348,7 +6285,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 44,
+   "usado_por": 43,
    "orfao": false
   },
   {
@@ -6363,7 +6300,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 253,
+   "usado_por": 252,
    "orfao": false
   },
   {
@@ -6400,7 +6337,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 309,
+   "usado_por": 308,
    "orfao": false
   },
   {
@@ -6435,7 +6372,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 304,
+   "usado_por": 301,
    "orfao": false
   },
   {
@@ -6502,7 +6439,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 13,
+   "usado_por": 12,
    "orfao": false
   },
   {
@@ -6690,7 +6627,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 59,
+   "usado_por": 57,
    "orfao": false
   },
   {
@@ -7303,7 +7240,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 25,
+   "usado_por": 26,
    "orfao": false
   },
   {
@@ -7318,7 +7255,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 60,
+   "usado_por": 59,
    "orfao": false
   },
   {
@@ -7662,21 +7599,6 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/weekly/WeeklyMetricCards.tsx",
-   "exports": [
-    "TrendIcon",
-    "WeeklyMetricCards"
-   ],
-   "export_default": null,
-   "linhas": 99,
-   "dominio": "components/weekly",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/WeeklyChallengeCard.tsx",

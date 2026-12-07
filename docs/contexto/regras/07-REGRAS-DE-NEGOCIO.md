@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `758c1aae9f` · branch `main` · 2026-12-07 17:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `242c3a2f68` · branch `main` · 2026-12-07 18:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1140,7 +1140,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `pdi_overdue` | escreve | `src/hooks/usePDIAlerts.ts` |
 | `type` | `penalty` | compara, escreve | `src/lib/boardTrail.ts`<br>`src/lib/boardTrailAuthoring.ts` |
 | `type` | `pending_purchases` | escreve | `supabase/functions/admin-alerts/index.ts` |
-| `type` | `positive` | compara, escreve | `src/components/copilot/CopilotAlertCard.tsx`<br>`src/components/copilot/CopilotAlertSection.tsx`<br>`src/components/manager/AICopilotDashboard.tsx` |
+| `type` | `positive` | compara, escreve | `src/components/copilot/CopilotAlertSection.tsx`<br>`src/components/manager/AICopilotDashboard.tsx` |
 | `type` | `prediction_lock_overdue` | escreve | `src/lib/predictionWatchdog.ts` |
 | `type` | `prediction_settlement_overdue` | escreve | `src/lib/predictionWatchdog.ts` |
 | `type` | `proportional` | escreve | `src/components/campaigns/CreateCampaignDialog.tsx`<br>`src/services/salesCampaignsService.ts` |
@@ -1161,12 +1161,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `security_weekly_digest` | escreve, filtra | `supabase/functions/security-weekly-digest/index.ts` |
 | `type` | `select` | compara, escreve | `src/components/PulseSurveyWidget.tsx`<br>`src/components/accessibility/AccessibilitySettings.tsx`<br>`src/services/pulseSurveysService.ts` |
 | `type` | `selection` | compara, escreve | `src/components/mobile/GestureHandler.tsx`<br>`src/components/mobile/HapticWrapper.tsx` |
-| `type` | `spring` | escreve | `src/components/AchievementSystem.tsx`<br>`src/components/ActivityHeatmap.tsx`<br>`src/components/ENPSSurveyWidget.tsx`<br>`src/components/LeagueCard.tsx`<br>`src/components/LiveLeaderboard.tsx`<br>… +29 |
+| `type` | `spring` | escreve | `src/components/AchievementSystem.tsx`<br>`src/components/ActivityHeatmap.tsx`<br>`src/components/ENPSSurveyWidget.tsx`<br>`src/components/LeagueCard.tsx`<br>`src/components/LiveLeaderboard.tsx`<br>… +28 |
 | `type` | `start` | compara, escreve | `src/lib/boardTrailAuthoring.ts` |
 | `type` | `streak` | compara, escreve | `src/components/effects/MiniConfetti.tsx`<br>`src/hooks/useFirstTimeIndicator.ts`<br>`src/services/autoChallengesService.ts` |
 | `type` | `string` | compara, escreve | `src/components/security/SecurityAlertsPanel.tsx`<br>`supabase/functions/_shared/webauthn.ts`<br>`supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/churn-prediction/index.ts`<br>`supabase/functions/reward-approval-review/index.ts` |
 | `type` | `success` | compara, escreve | `src/components/GlobalMessageProvider.tsx`<br>`src/components/mobile/HapticWrapper.tsx`<br>`src/hooks/useFeedback.ts`<br>`src/stories/feedback/Notifications.stories.tsx` |
-| `type` | `suggestion` | compara | `src/components/copilot/CopilotAlertCard.tsx`<br>`src/components/copilot/CopilotAlertSection.tsx` |
+| `type` | `suggestion` | compara | `src/components/copilot/CopilotAlertSection.tsx` |
 | `type` | `summary` | escreve | `src/lib/exportReports.ts`<br>`src/pages/EngagementReports.tsx`<br>`src/pages/ManagerDashboard.tsx` |
 | `type` | `suspicious_login` | compara | `src/components/security/SecurityAlertsPanel.tsx` |
 | `type` | `table` | escreve | `src/lib/exportReports.ts`<br>`src/pages/EngagementReports.tsx`<br>`src/pages/ManagerDashboard.tsx` |
@@ -1180,10 +1180,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `trophy` | compara | `src/components/effects/MiniConfetti.tsx` |
 | `type` | `tween` | escreve | `src/components/mobile/PullToRefresh.tsx`<br>`src/components/mobile/SwipeablePage.tsx` |
 | `type` | `updated` | compara | `src/components/Providers.tsx` |
-| `type` | `urgent` | compara, escreve | `src/components/copilot/CopilotAlertCard.tsx`<br>`src/components/copilot/CopilotAlertSection.tsx`<br>`src/components/manager/AICopilotDashboard.tsx` |
+| `type` | `urgent` | compara, escreve | `src/components/copilot/CopilotAlertSection.tsx`<br>`src/components/manager/AICopilotDashboard.tsx` |
 | `type` | `user` | compara | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx` |
 | `type` | `victory` | escreve | `src/hooks/useWeeklyChallenge.ts` |
-| `type` | `warning` | compara, escreve | `src/components/GlobalMessageProvider.tsx`<br>`src/components/copilot/CopilotAlertCard.tsx`<br>`src/components/copilot/CopilotAlertSection.tsx`<br>`src/components/manager/AICopilotDashboard.tsx`<br>`src/services/certificationsService.ts` |
+| `type` | `warning` | compara, escreve | `src/components/GlobalMessageProvider.tsx`<br>`src/components/copilot/CopilotAlertSection.tsx`<br>`src/components/manager/AICopilotDashboard.tsx`<br>`src/services/certificationsService.ts` |
 | `type` | `webhook_sla_below_threshold` | compara | `src/components/security/SecurityAlertsPanel.tsx` |
 | `type` | `window` | escreve | `public/push-handlers.js` |
 | `type` | `xp` | compara, escreve | `src/components/ui/lucky-drop.tsx`<br>`src/components/ui/micro-interactions.tsx`<br>`src/lib/luckyWheelPayout.ts`<br>`src/services/notificationsService.ts` |
@@ -2152,10 +2152,6 @@ _nenhum item encontrado_
   ```
   const arr = new Uint8Array(bytes); crypto.getRandomValues(arr); return Array.from(arr, (b) => b.toString(16).padStart(2, "0")).join("");
   ```
-- **calculateChange(current: number, previous: number)** — `src/components/weekly/WeeklyMetricCards.tsx`
-  ```
-  value: number; trend: "up" | "down" | "same"
-  ```
 - **invalidate()** — `src/hooks/useCampaignImports.ts`
   ```
   qc.invalidateQueries({ queryKey: ["campaign-imports", campaignId] }); qc.invalidateQueries({ queryKey: ["sales-campaign", campaignId] });
@@ -2821,8 +2817,6 @@ _nenhum item encontrado_
 | `transition={{ delay: index * 0.1 }}` | `src/components/ui/weekly-goals-tracker.tsx` |
 | `transition={{ duration: 0.5, delay: index * 0.1 }}` | `src/components/ui/weekly-goals-tracker.tsx` |
 | `transition={{ delay: Math.min(index, 8) * 0.03 }}` | `src/components/wager/WagerLeaderboardCard.tsx` |
-| `transition={{ delay: index * 0.05 + 0.2, duration: 0.5 }}` | `src/components/weekly/WeeklyMetricCards.tsx` |
-| `transition={{ delay: index * 0.05 }}` | `src/components/weekly/WeeklyMetricCards.tsx` |
 | `g.gain.exponentialRampToValueAtTime(0.01, now + i * 0.1 + 0.2);` | `src/hooks/useFeedback.ts` |
 | `g.gain.setValueAtTime(0.05 * volume, now + i * 0.1);` | `src/hooks/useFeedback.ts` |
 | `o.frequency.setValueAtTime(freq, now + i * 0.1);` | `src/hooks/useFeedback.ts` |
@@ -3245,6 +3239,7 @@ _nenhum item encontrado_
 | `staleTime: 10 * 60 * 1000,` | `src/components/WeeklyPerformanceComparison.tsx` |
 | `staleTime: 5 * 60 * 1000,` | `src/components/WeeklyPerformanceComparison.tsx` |
 | `setTimeout(() => { document.body.removeChild(announcement); }, 1000);` | `src/components/accessibility/AccessibilityProvider.tsx` |
+| `window.setTimeout(() => setCompartilhada(false), 2000);` | `src/components/achievements/AchievementGrid.tsx` |
 | `const days = eachDayOfInterval({ start: subDays(new Date(), 13), end: new Date() });` | `src/components/admin/AdminMetricsDashboard.tsx` |
 | `const months = eachMonthOfInterval({ start: subMonths(new Date(), 5), end: new Date() });` | `src/components/admin/AdminMetricsDashboard.tsx` |
 | `window.setTimeout(() => setCopied(null), 2000);` | `src/components/admin/IssuedCredentialDialog.tsx` |
@@ -3560,6 +3555,8 @@ _nenhum item encontrado_
 | Nao foi possivel salvar a preferencia | `src/components/PushNotificationGlobalToggle.tsx` |
 | Resposta inválida do serviço de recomendações. | `src/components/TrailRecommendations.tsx` |
 | useAccessibility must be used within AccessibilityProvider | `src/components/accessibility/AccessibilityProvider.tsx` |
+| Não foi possível copiar a conquista | `src/components/achievements/AchievementGrid.tsx` |
+| sem clipboard | `src/components/achievements/AchievementGrid.tsx` |
 |  className= | `src/components/admin/AdminAlertsPanel.tsx` |
 |          className= | `src/components/admin/DemographicAttributesManager.tsx` |
 | Dê um nome ao atributo | `src/components/admin/DemographicAttributesManager.tsx` |
@@ -3800,9 +3797,7 @@ _nenhum item encontrado_
 | Erro ao adicionar pré-requisito | `src/hooks/useTrails.ts` |
 | Erro ao completar módulo | `src/hooks/useTrails.ts` |
 | Erro ao criar trilha | `src/hooks/useTrails.ts` |
-| Código inválido | `src/hooks/useTwoFactor.ts` |
-| Erro ao configurar 2FA | `src/hooks/useTwoFactor.ts` |
-| … +234 linhas — lista completa em `context.json` | |
+| … +236 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3873,7 +3868,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5478 testes em 488 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5480 testes em 489 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4177,7 +4172,7 @@ _nenhum item encontrado_
 | `src/test/a11yHumorETabs.test.ts` | 5 | etapa 100 — humor do check-in e selo de kudos · o grupo de humor é um radiogroup com nome e estado por item · o selo de kudos selecionado expõe aria-pressed · etapa 138 — abas navegáveis no celular … |
 | `src/test/adminLazyPorAba129.test.ts` | 5 | etapa 129 — painel admin sob demanda · carrega cada gerenciador de aba por lazy, sem import estatico · envolve cada aba em Suspense com fallback acessivel · conta os itens com head/count em vez de baixar as cinco listas … |
 | `src/test/aiCourseBuilderService.test.ts` | 5 | aiCourseBuilderService.uploadAndCreateJob · grava o arquivo em caminho seguro e devolve o job · apaga o arquivo do bucket quando a criação do job falha · propaga o erro do job mesmo se a limpeza do bucket falhar … |
-| … +188 linhas — lista completa em `context.json` | | |
+| … +189 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
