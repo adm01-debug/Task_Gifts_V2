@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 117
+   "importado_por": 118
   },
   {
    "arquivo": "src/services/loggingService.ts",

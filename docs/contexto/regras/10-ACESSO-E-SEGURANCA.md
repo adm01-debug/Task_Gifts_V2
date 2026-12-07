@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `703baef42a` · branch `main` · 2026-12-07 13:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `80bb492bed` · branch `main` · 2026-12-07 13:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -700,6 +700,8 @@
 | Rota | Guard | Roles | Arquivo |
 |---|---|---|---|
 | /app | ProtectedRoute |  | `scripts/ai-context/gerar.unit.mjs` |
+| /checkins | ProtectedRoute |  | `src/test/unit-legado/access.test.tsx` |
+| /protected | ProtectedRoute |  | `src/test/unit-legado/access.test.tsx` |
 
 Guards usados: Protected, ProtectedRoute
 

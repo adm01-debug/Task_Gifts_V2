@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `703baef42a` · branch `main` · 2026-12-07 13:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `80bb492bed` · branch `main` · 2026-12-07 13:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3831,7 +3831,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5384 testes em 472 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5405 testes em 474 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3999,6 +3999,7 @@ _nenhum item encontrado_
 | `src/test/sus187.test.ts` | 12 | etapa 187 - SUS (System Usability Scale) · todas as notas 5 nas impares e 1 nas pares da 100 · todas as notas 1 nas impares e 5 nas pares da 0 · respostas neutras (3 em tudo) dao 50 … |
 | `src/test/wagerIntegrityReviewEventService.test.ts` | 12 | wagerIntegrityReviewEventService — leitura · filtra a janela, ordena do mais recente e limita · limite %s vira %s · normaliza a janela quando o banco devolve valor inesperado … |
 | `src/test/webVitals185.test.ts` | 12 | etapa 185 - Web Vitals por rota · classifica cada metrica pelas metas do Google · segmenta mobile e desktop pela largura · arredonda tempo em ms inteiro e CLS em 3 casas … |
+| `src/hooks/__tests__/useAuth.test.tsx` | 11 | useAuth — sessão inicial · sem sessão: user nulo e loading falso depois do flush · sessão válida popula user e session · falha de rede no getSession não deixa o app no spinner eterno … |
 | `src/test/announcementsService.test.ts` | 11 | announcementsService · marca como lida a que o usuário já leu e junta as reações por aviso · sem sessão não consulta leituras e retorna tudo como não lido · propaga a falha ao listar avisos … |
 | `src/test/avisoUnico.test.tsx` | 11 | sistema unico de avisos (etapa 67) · Providers monta um unico Toaster (Sonner) · o Toaster antigo do Radix nao tem mais consumidores · a fachada hooks/use-toast nao existe mais (etapa 77) … |
 | `src/test/bossAlerts.simulation.test.ts` | 11 | bossAlerts — travessia de fases · emite o alerta correto em cada limiar · emite apenas a fase mais grave quando várias são cruzadas de uma vez · não alerta quando o HP sobe ou não muda … |
@@ -4025,6 +4026,7 @@ _nenhum item encontrado_
 | `src/test/tradingCardsService.test.ts` | 10 | tradingCardsService · abre o pacote pelo id informado · não inventa sucesso quando a abertura volta sem corpo · propõe a troca com a mensagem opcional … |
 | `src/test/unit-legado/profiles.test.ts` | 10 | profilesService · getById · should return profile data on success · addXp … |
 | `supabase/functions/_shared/contracts/registry.contract.spec.ts` | 10 | registro de contratos cobre TODAS as edge functions · cada pasta de supabase/functions tem contrato e fixtures (nenhum endpoint sem validação) · cada contrato é coerente (nome = chave, métodos, auth, schema) · funções com corpo obrigatório têm casos de campo ausente, tipo errado e valor vazio … |
+| `src/hooks/__tests__/useShop.test.tsx` | 9 | useShopRewards · busca a lista de recompensas · useUserPurchases · não busca sem usuário autenticado … |
 | `src/test/aiCoachService.test.ts` | 9 | aiCoachService — leitura · getMessages ordena do mais antigo e aplica o limite · getMessages aceita limite customizado e devolve [] sem dado · getMessages engole o erro, avisa e devolve [] … |
 | `src/test/auctionDelivery.simulation.test.ts` | 9 | resolveAuctionDelivery — casos determinísticos · não entrega nada quando ninguém deu lance · leilão simbólico não mexe em estoque · estoque ilimitado sempre reserva … |
 | `src/test/cabecalhoMobile.test.ts` | 9 | cabecalho no celular · o header do PageShell so e sticky no desktop · a barra do app e o cabecalho do fluxo mobile ficam fixos, sem depender um do outro · toda pagina que usa MobilePageLayout esconde o header do PageShell … |
@@ -4133,9 +4135,7 @@ _nenhum item encontrado_
 | `src/test/boardStatsPdf.simulation.test.ts` | 5 | boardStatsPdf — invariantes · gera nome .pdf coerente com o CSV e cabeçalho estável · tolera payload nulo/corrompido sem lançar nem vazar NaN · boardStatsPdf — simulação em massa … |
 | `src/test/bossDepartmentComparisonExport.simulation.test.ts` | 5 | buildBossComparisonCsv — simulação massiva · mantém integridade em 600 cenários · escapa aspas, vírgulas e fórmulas nos rótulos · gera nomes de arquivo seguros e estáveis … |
 | `src/test/bossHistoryExport.simulation.test.ts` | 5 | buildBossHistoryCsv — simulação massiva · mantém invariantes em 600 cenários · ignora rascunhos e batalhas em andamento · escapa aspas duplicando-as … |
-| `src/test/bossHistoryTrend.simulation.test.ts` | 5 | buildBossHistoryTrend — simulação massiva · mantém invariantes em 700 cenários · preenche meses vazios entre extremos · calcula delta em pontos percentuais entre meses ativos … |
-| `src/test/breadcrumbManifesto.test.tsx` | 5 | breadcrumb a partir do manifesto de rotas · mostra a hierarquia de uma rota profunda do admin · rota /clima/admin exibe Clima e a gestao do clima · detalhe dinamico usa rotulo generico antes e o titulo real depois … |
-| … +172 linhas — lista completa em `context.json` | | |
+| … +174 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

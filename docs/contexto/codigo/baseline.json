@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "703baef42a8f0a480b659b840de83eec3ce478fe",
+  "commit": "80bb492bed2f714bb1c2139f038022d4ebb519cd",
   "branch": "main",
-  "data_commit": "2026-12-07T10:10:33-03:00",
+  "data_commit": "2026-12-07T10:14:16-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "80bb492",
+    "data": "2026-12-07",
+    "assunto": "test: provar o redirecionamento do ProtectedRoute para /auth (etapa 172) (#551)"
+   },
+   {
+    "sha": "12470e2",
+    "data": "2026-12-07",
+    "assunto": "test(hooks): cobrir useAuth e useShop com os providers reais (etapa 178) (#555)"
+   },
    {
     "sha": "703baef",
     "data": "2026-12-07",
@@ -121,19 +131,9 @@
     "sha": "52d787f",
     "data": "2026-12-06",
     "assunto": "refactor: remove imports e variaveis sem uso em 133 arquivos (anexo A17) (#529)"
-   },
-   {
-    "sha": "b182c58",
-    "data": "2026-12-06",
-    "assunto": "fix: lote K do anexo A (A64 tipagem das RPCs de gamificacao) (#525)"
-   },
-   {
-    "sha": "a9e611a",
-    "data": "2026-12-06",
-    "assunto": "fix: skeleton no carregamento de 9 telas (anexo A33) (#526)"
    }
   ],
-  "arquivos_mudados_7d": 1209,
+  "arquivos_mudados_7d": 1211,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2049,
-  "arquivos_codigo": 1590,
-  "linhas_codigo": 289971,
+  "arquivos_total": 2051,
+  "arquivos_codigo": 1592,
+  "linhas_codigo": 290384,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
-  "modulos": 74,
+  "modulos": 75,
   "componentes": 554,
   "hooks": 171,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 488,
+  "testes": 490,
   "workflows": 7,
   "scripts": 34,
   "docs_md": 64
@@ -407,8 +407,8 @@
    "linhas": 815
   },
   "src/hooks": {
-   "arquivos": 142,
-   "linhas": 16450
+   "arquivos": 144,
+   "linhas": 16793
   },
   "src/i18n": {
    "arquivos": 2,
@@ -440,7 +440,7 @@
   },
   "src/test": {
    "arquivos": 464,
-   "linhas": 62954
+   "linhas": 63024
   },
   "src/types": {
    "arquivos": 2,
@@ -578,7 +578,7 @@
   }
  ],
  "qualidade": {
-  "any": 1461,
+  "any": 1455,
   "console_log": 88,
   "ts_ignore": 0,
   "eslint_disable": 0,

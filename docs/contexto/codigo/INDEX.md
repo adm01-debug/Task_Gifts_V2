@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `703baef42a8f0a480b659b840de83eec3ce478fe` (2026-12-07T10:10:33-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `80bb492bed2f714bb1c2139f038022d4ebb519cd` (2026-12-07T10:14:16-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1557), SQL (342), Markdown (64), JavaScript (29), JSON (16), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1559), SQL (342), Markdown (64), JavaScript (29), JSON (16), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,21 +34,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2049 |
-| arquivos_codigo | 1590 |
-| linhas_codigo | 289971 |
+| arquivos_total | 2051 |
+| arquivos_codigo | 1592 |
+| linhas_codigo | 290384 |
 | rotas | 90 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 30 |
-| modulos | 74 |
+| modulos | 75 |
 | componentes | 554 |
 | hooks | 171 |
 | edge_functions | 22 |
 | tabelas | 241 |
 | migrations | 330 |
 | cron_jobs | 41 |
-| testes | 488 |
+| testes | 490 |
 | workflows | 7 |
 | scripts | 34 |
 | docs_md | 64 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (458), src/pages (87), src/contexts (6)
 - hooks: src/hooks (142), src/components (23), src/contexts (6)
 - servicos_logica: src/lib (137), src/services (104), src/integrations (3)
-- testes: co-localizado (*.test) (465), outro (14), co-localizado (__tests__) (4)
+- testes: co-localizado (*.test) (465), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (10), scripts/ci (7), scripts/db-audit (4)
@@ -298,8 +298,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13508 nós · 35832 arestas · 948 comunidades · grafo do commit `703baef4`
-- comunidades maiores: card.tsx (353), button.tsx (285), client.ts (178), react (169), select.tsx (167), CardDescription (157), cn (147), ref_node_fs (132), useAuth (117), App.tsx (113), Profile.tsx (104), toast (102)
+- 13533 nós · 35869 arestas · 943 comunidades · grafo do commit `80bb492b`
+- comunidades maiores: lucide-react (419), react (282), button.tsx (231), vitest (206), AdminPanel.tsx (176), @testing-library/react (169), cn (135), profilesService.ts (133), MobileBottomNav.tsx (114), Mentoria.tsx (109), App.tsx (108), useAuth (108)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -390,6 +390,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `80bb492` test: provar o redirecionamento do ProtectedRoute para /auth (etapa 172) (#551)
+- 2026-12-07 `12470e2` test(hooks): cobrir useAuth e useShop com os providers reais (etapa 178) (#555)
 - 2026-12-07 `703baef` test(auth): cobrir login, cadastro e travas do botao (etapa 177) (#554)
 - 2026-12-07 `81bac70` chore(lint): congelar o teto de warnings em 1820 (etapa 174) (#552)
 - 2026-12-07 `e1c69a6` test(types): typecheck passa a cobrir o E2E e o playwright.config (etapa 175) (#550)
@@ -403,8 +405,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `6b74598` fix(seguranca): 2FA deixa de ser fail-open no login (#541)
 - 2026-12-07 `37bf46a` fix(validacao): telas de senha usam os schemas centrais (A21) (#540)
 - 2026-12-07 `d96abe4` fix(a11y): link /profile#hash tambem move o foco para a secao (A13) (#539)
-- 2026-12-07 `d9747f5` fix(rotas): rota /security-dashboard declara o redirecionamento real (A65) (#538)
-- 2026-12-07 `fb011e5` fix: conquista notificada não aparecia no Index (A10) (#537)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

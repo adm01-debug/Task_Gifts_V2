@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 488,
+ "total": 490,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 479
+  "unit": 481
  },
  "onde_ficam": [
   {
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 4
+   "arquivos": 6
   },
   {
    "padrao": "tests/",
@@ -159,6 +159,24 @@
     "src/services/shopService.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useAuth.test.tsx",
+   "tipo": "unit",
+   "linhas": 188,
+   "testa": [
+    "src/hooks/useAuth.tsx"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useShop.test.tsx",
+   "tipo": "unit",
+   "linhas": 155,
+   "testa": [
+    "src/hooks/useShop.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/pages/__tests__/Auth.test.tsx",
@@ -3811,7 +3829,7 @@
   {
    "arquivo": "src/test/trailModuleRascunho150.test.tsx",
    "tipo": "unit",
-   "linhas": 82,
+   "linhas": 86,
    "testa": [
     "src/components/trails/TrailModuleEditor.tsx"
    ],
@@ -3928,13 +3946,13 @@
   {
    "arquivo": "src/test/unit-legado/access.test.tsx",
    "tipo": "unit",
-   "linhas": 65,
+   "linhas": 131,
    "testa": [
     "src/components/rbac/ProtectedRoute.tsx",
     "src/hooks/useAuth.tsx",
     "src/hooks/useRBAC.ts"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/test/unit-legado/achievements.test.ts",
@@ -4638,7 +4656,7 @@
   "src/hooks/use-mobile.tsx": 2,
   "src/hooks/useAdminUsers.utils.ts": 1,
   "src/hooks/useAttendance.ts": 1,
-  "src/hooks/useAuth.tsx": 5,
+  "src/hooks/useAuth.tsx": 6,
   "src/hooks/useChartColors.ts": 1,
   "src/hooks/useDemographics.ts": 1,
   "src/hooks/useDestaqueDeNotificacao.ts": 1,
@@ -4658,7 +4676,7 @@
   "src/hooks/useQuests.ts": 1,
   "src/hooks/useRBAC.ts": 3,
   "src/hooks/useRouteTitle.ts": 2,
-  "src/hooks/useShop.ts": 3,
+  "src/hooks/useShop.ts": 4,
   "src/hooks/useSocialFeed.ts": 1,
   "src/hooks/useSwipeNavigation.ts": 3,
   "src/hooks/useTempoEsgotado.ts": 1,

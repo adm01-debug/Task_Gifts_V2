@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "703baef42a8f0a480b659b840de83eec3ce478fe",
+  "sha": "80bb492bed2f714bb1c2139f038022d4ebb519cd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 13:17 UTC",
-  "files_total": 2060,
-  "code_files": 1938,
-  "code_lines": 337193
+  "generated_at": "2026-12-07 13:20 UTC",
+  "files_total": 2062,
+  "code_files": 1940,
+  "code_lines": 337606
  },
  "version": "1.3.2",
- "facts_hash": "65847f30e73e3d57",
+ "facts_hash": "8819d58d30efba90",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 808,
-   ".tsx": 751,
+   ".tsx": 753,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -52146,6 +52146,20 @@
     "file": "src/test/eventoSazonalRedirect.test.tsx"
    },
    {
+    "path": "/auth",
+    "component": "div",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/unit-legado/access.test.tsx"
+   },
+   {
+    "path": "/auth",
+    "component": "DestinoDoLogin",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/unit-legado/access.test.tsx"
+   },
+   {
     "path": "/ação",
     "component": "Acao",
     "guard": "",
@@ -52242,6 +52256,13 @@
     "guard": "",
     "roles": [],
     "file": "src/test/mobilePageLayoutVolta.test.tsx"
+   },
+   {
+    "path": "/checkins",
+    "component": "ProtectedRoute",
+    "guard": "ProtectedRoute",
+    "roles": [],
+    "file": "src/test/unit-legado/access.test.tsx"
    },
    {
     "path": "/chefao",
@@ -52683,6 +52704,13 @@
     "guard": "",
     "roles": [],
     "file": "src/test/mobilePageLayoutVolta.test.tsx"
+   },
+   {
+    "path": "/protected",
+    "component": "ProtectedRoute",
+    "guard": "ProtectedRoute",
+    "roles": [],
+    "file": "src/test/unit-legado/access.test.tsx"
    },
    {
     "path": "/quest-builder",
@@ -55252,6 +55280,10 @@
    {
     "guard": "ProtectedRoute",
     "file": "src/test/unit-legado/access.test.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
+    "file": "src/test/unit-legado/access.test.tsx"
    }
   ]
  },
@@ -55738,8 +55770,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 142,
-   "lines": 16450,
+   "files": 144,
+   "lines": 16793,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -55803,12 +55835,15 @@
    "deps": [
     "@supabase/supabase-js",
     "@tanstack/react-query",
+    "@testing-library/jest-dom",
+    "@testing-library/react",
     "date-fns",
     "fuse.js",
     "react",
     "react-dom",
     "react-router-dom",
-    "sonner"
+    "sonner",
+    "vitest"
    ],
    "imports_modules": [
     "src/components",
@@ -56674,7 +56709,7 @@
   {
    "module": "src/test",
    "files": 464,
-   "lines": 62954,
+   "lines": 63024,
    "tables": [
     "kudos",
     "profiles"
@@ -89865,6 +89900,86 @@
     "name": "cai no icone da categoria quando nao ha image_url"
    },
    {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "useAuth — sessão inicial"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "sem sessão: user nulo e loading falso depois do flush"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "sessão válida popula user e session"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "falha de rede no getSession não deixa o app no spinner eterno"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "evento de signOut (session null) limpa user e loading"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "troca de conta limpa o cache do React Query"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "desmontar cancela a inscrição de auth"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "useAuth — signIn e signUp"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "signIn com sucesso registra o dispositivo e não mostra mensagem"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "signIn com erro devolve o erro e avisa por showMessage"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "signUp repassa display_name e o redirect do app"
+   },
+   {
+    "file": "src/hooks/__tests__/useShop.test.tsx",
+    "name": "useShopRewards"
+   },
+   {
+    "file": "src/hooks/__tests__/useShop.test.tsx",
+    "name": "busca a lista de recompensas"
+   },
+   {
+    "file": "src/hooks/__tests__/useShop.test.tsx",
+    "name": "useUserPurchases"
+   },
+   {
+    "file": "src/hooks/__tests__/useShop.test.tsx",
+    "name": "não busca sem usuário autenticado"
+   },
+   {
+    "file": "src/hooks/__tests__/useShop.test.tsx",
+    "name": "busca com o id do usuário quando há sessão"
+   },
+   {
+    "file": "src/hooks/__tests__/useShop.test.tsx",
+    "name": "usePurchaseReward"
+   },
+   {
+    "file": "src/hooks/__tests__/useShop.test.tsx",
+    "name": "sucesso invalida loja e perfis, e o aviso mostra o saldo e o próximo passo"
+   },
+   {
+    "file": "src/hooks/__tests__/useShop.test.tsx",
+    "name": "repetição do mesmo resgate avisa sem cobrar de novo"
+   },
+   {
+    "file": "src/hooks/__tests__/useShop.test.tsx",
+    "name": "erro devolve o saldo debitado na hora e avisa"
+   },
+   {
     "file": "src/pages/__tests__/Auth.test.tsx",
     "name": "Auth — login"
    },
@@ -110623,6 +110738,10 @@
    {
     "file": "src/test/unit-legado/access.test.tsx",
     "name": "should redirect to login if not authenticated"
+   },
+   {
+    "file": "src/test/unit-legado/access.test.tsx",
+    "name": "preserva o destino original na URL de login (?redirect=)"
    },
    {
     "file": "src/test/unit-legado/access.test.tsx",
@@ -140860,6 +140979,10 @@
    {
     "guard": "ProtectedRoute",
     "file": "src/test/unit-legado/access.test.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
+    "file": "src/test/unit-legado/access.test.tsx"
    }
   ],
   "protected_routes": [
@@ -140869,6 +140992,20 @@
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "scripts/ai-context/gerar.unit.mjs"
+   },
+   {
+    "path": "/checkins",
+    "component": "ProtectedRoute",
+    "guard": "ProtectedRoute",
+    "roles": [],
+    "file": "src/test/unit-legado/access.test.tsx"
+   },
+   {
+    "path": "/protected",
+    "component": "ProtectedRoute",
+    "guard": "ProtectedRoute",
+    "roles": [],
+    "file": "src/test/unit-legado/access.test.tsx"
    }
   ],
   "middleware_matchers": [],
@@ -156531,6 +156668,40 @@
    ],
    "hooks": [
     "useWeeklyChallenge"
+   ]
+  },
+  "src/hooks/__tests__/useAuth.test.tsx": {
+   "path": "src/hooks/__tests__/useAuth.test.tsx",
+   "lines": 188,
+   "is_test": true,
+   "tests": [
+    "useAuth — sessão inicial",
+    "sem sessão: user nulo e loading falso depois do flush",
+    "sessão válida popula user e session",
+    "falha de rede no getSession não deixa o app no spinner eterno",
+    "evento de signOut (session null) limpa user e loading",
+    "troca de conta limpa o cache do React Query",
+    "desmontar cancela a inscrição de auth",
+    "useAuth — signIn e signUp",
+    "signIn com sucesso registra o dispositivo e não mostra mensagem",
+    "signIn com erro devolve o erro e avisa por showMessage",
+    "signUp repassa display_name e o redirect do app"
+   ]
+  },
+  "src/hooks/__tests__/useShop.test.tsx": {
+   "path": "src/hooks/__tests__/useShop.test.tsx",
+   "lines": 155,
+   "is_test": true,
+   "tests": [
+    "useShopRewards",
+    "busca a lista de recompensas",
+    "useUserPurchases",
+    "não busca sem usuário autenticado",
+    "busca com o id do usuário quando há sessão",
+    "usePurchaseReward",
+    "sucesso invalida loja e perfis, e o aviso mostra o saldo e o próximo passo",
+    "repetição do mesmo resgate avisa sem cobrar de novo",
+    "erro devolve o saldo debitado na hora e avisa"
    ]
   },
   "src/i18n/rotasDoMenu.ts": {
@@ -181482,7 +181653,7 @@
   },
   "src/test/trailModuleRascunho150.test.tsx": {
    "path": "src/test/trailModuleRascunho150.test.tsx",
-   "lines": 82,
+   "lines": 86,
    "is_test": true,
    "errors": [
     ")).toBeNull();\n\n    fireEvent.change(titulo, { target: { value: ",
@@ -181493,6 +181664,11 @@
      "name": "CHAVE",
      "value": "\"module-draft:v1:t1:new\""
     }
+   ],
+   "temporal": [
+    "await waitFor(() => expect(window.localStorage.getItem(CHAVE)).not.toBeNull(), { timeout: 5000 });",
+    "await waitFor(() => expect(window.localStorage.getItem(CHAVE)).toBeNull(), { timeout: 5000 });",
+    "{ timeout: 5000 },"
    ],
    "tests": [
     "Rascunho do editor de módulos de trilha (etapa 150)",
@@ -182573,9 +182749,36 @@
   },
   "src/test/unit-legado/access.test.tsx": {
    "path": "src/test/unit-legado/access.test.tsx",
-   "lines": 65,
+   "lines": 131,
    "is_test": true,
+   "routes": [
+    {
+     "path": "/auth",
+     "component": "div",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/protected",
+     "component": "ProtectedRoute",
+     "guard": "ProtectedRoute",
+     "roles": []
+    },
+    {
+     "path": "/auth",
+     "component": "DestinoDoLogin",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/checkins",
+     "component": "ProtectedRoute",
+     "guard": "ProtectedRoute",
+     "roles": []
+    }
+   ],
    "guards": [
+    "ProtectedRoute",
     "ProtectedRoute",
     "ProtectedRoute",
     "ProtectedRoute"
@@ -182583,6 +182786,7 @@
    "tests": [
     "ProtectedRoute",
     "should redirect to login if not authenticated",
+    "preserva o destino original na URL de login (?redirect=)",
     "should show content if authenticated and no RBAC check needed",
     "should show access denied if RBAC check fails"
    ]
@@ -188118,10 +188322,30 @@
   }
  },
  "git": {
-  "sha": "703baef42a8f0a480b659b840de83eec3ce478fe",
+  "sha": "80bb492bed2f714bb1c2139f038022d4ebb519cd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "80bb492",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "test: provar o redirecionamento do ProtectedRoute para /auth (etapa 172) (#551)",
+    "files": [
+     "src/test/trailModuleRascunho150.test.tsx",
+     "src/test/unit-legado/access.test.tsx"
+    ]
+   },
+   {
+    "sha": "12470e2",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "test(hooks): cobrir useAuth e useShop com os providers reais (etapa 178) (#555)",
+    "files": [
+     "src/hooks/__tests__/useAuth.test.tsx",
+     "src/hooks/__tests__/useShop.test.tsx"
+    ]
+   },
    {
     "sha": "703baef",
     "date": "2026-12-07",
@@ -188715,36 +188939,11 @@
      "src/test/unit-legado/twoFactor.test.ts",
      "src/test/unit-legado/weeklyChallenge.test.tsx"
     ]
-   },
-   {
-    "sha": "c9bf279",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(observabilidade): release definido e sourcemaps ocultos no Sentry (anexo A18) (#511)",
-    "files": [
-     "src/main.tsx",
-     "vite.config.ts"
-    ]
-   },
-   {
-    "sha": "4c0ae75",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix: tipa rpcs de economia e tabela goal_templates (A7/A8) (#515)",
-    "files": [
-     "src/components/admin/GoalsManager.tsx",
-     "src/integrations/supabase/types.ts",
-     "src/services/profilesService.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/Profile.tsx",
-    4
-   ],
-   [
-    "src/services/profilesService.ts",
     4
    ],
    [
@@ -188760,12 +188959,20 @@
     3
    ],
    [
+    "src/services/profilesService.ts",
+    3
+   ],
+   [
     "src/services/missionsService.ts",
     3
    ],
    [
     "src/services/certificationsService.ts",
     3
+   ],
+   [
+    "src/test/unit-legado/access.test.tsx",
+    2
    ],
    [
     "tests/e2e/happy-paths.spec.ts",
@@ -188805,10 +189012,6 @@
    ],
    [
     "src/pages/AdminTelemetria.tsx",
-    2
-   ],
-   [
-    "vite.config.ts",
     2
    ],
    [
