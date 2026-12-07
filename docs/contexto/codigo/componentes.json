@@ -3329,10 +3329,11 @@
     "KeyboardShortcutsHelp"
    ],
    "export_default": null,
-   "linhas": 87,
+   "linhas": 90,
    "dominio": "components",
    "hooks_locais": [
-    "useKeyboardShortcuts"
+    "useKeyboardShortcuts",
+    "useRBAC"
    ],
    "tabelas": [],
    "edges": [],
@@ -4270,7 +4271,7 @@
     "OfflineIndicator"
    ],
    "export_default": null,
-   "linhas": 98,
+   "linhas": 103,
    "dominio": "components",
    "hooks_locais": [
     "useOnlineStatus"
@@ -6670,7 +6671,7 @@
     "ErrorStateVariant"
    ],
    "export_default": null,
-   "linhas": 110,
+   "linhas": 117,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -8796,7 +8797,7 @@
     "NotFound"
    ],
    "export_default": "NotFound",
-   "linhas": 107,
+   "linhas": 121,
    "dominio": "pages",
    "hooks_locais": [
     "useSmartBack"

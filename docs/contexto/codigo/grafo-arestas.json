@@ -392,7 +392,8 @@
   "src/components/KeyboardShortcutsHelp.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/dialog.tsx",
-   "src/hooks/useKeyboardShortcuts.ts"
+   "src/hooks/useKeyboardShortcuts.ts",
+   "src/hooks/useRBAC.ts"
   ],
   "src/components/KudosRanking.tsx": [
    "src/components/ui/empty-state.tsx",
@@ -4043,8 +4044,10 @@
    "src/services/ipWhitelistService.ts"
   ],
   "src/hooks/useKeyboardShortcuts.ts": [
+   "src/components/sidebar/menus.tsx",
    "src/hooks/useNavigationHelpers.ts",
-   "src/lib/gestosDoApp.ts"
+   "src/lib/gestosDoApp.ts",
+   "src/lib/routes.ts"
   ],
   "src/hooks/useKudos.ts": [
    "src/components/ui/sonner.tsx",

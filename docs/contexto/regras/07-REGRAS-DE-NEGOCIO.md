@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c531edbced` · branch `main` · 2026-12-07 22:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e494e22d02` · branch `main` · 2026-12-07 22:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3878,7 +3878,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5557 testes em 504 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5573 testes em 507 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4106,6 +4106,7 @@ _nenhum item encontrado_
 | `src/test/tourOnboarding177.test.tsx` | 8 | tour de onboarding (etapa 177) · começa só depois do atraso e quando o perfil não diz concluído · não inicia se o perfil já tem o tour concluído (outro aparelho) · não inicia quando a chegada veio de push/deep link … |
 | `src/test/trailModuloNaUrl.test.tsx` | 8 | modulo ativo na URL da trilha · abre o viewer direto quando a URL traz ?modulo= · sem ?modulo= a pagina abre sem viewer · clicar no modulo abre e coloca ?modulo= na URL … |
 | `src/test/anuncioDeRotaEFoco.test.tsx` | 7 | anuncio da troca de rota e foco no conteudo · a regiao viva existe desde o primeiro quadro e anuncia o titulo do PageShell · no primeiro carregamento o foco nao e roubado do navegador · ao navegar para outra tela o titulo e anunciado e o main continua focavel … |
+| `src/test/atalhosPorPapelA18.test.tsx` | 7 | atalhos respeitam o papel (A18) · sem papel de gestor, G + Q nao existe nem aparece na ajuda · gestor tem G + Q e o atalho leva ao construtor de missoes · atalhos de tela comum continuam disponiveis para todo mundo … |
 | `src/test/atualizacaoDoApp.test.tsx` | 7 | aviso de atualizacao do PWA (etapa 61) · nao mostra nada sem versao nova · mostra o aviso depois de 3 s e so recarrega no clique · com formulario sujo nao recarrega sozinho mesmo ocioso … |
 | `src/test/avisoGlobalMutation86.test.ts` | 7 | etapa 86: aviso global de falha de mutation · mutation sem onError recebe mensagem · sessao vencida explica que precisa entrar de novo · RLS negando (42501) vira falta de permissao … |
 | `src/test/boardStatsExport.simulation.test.ts` | 7 | boardStatsExport — invariantes · mantém cabeçalho estável e uma linha por desafio · neutraliza CSV injection e escapa aspas/vírgulas/quebras · não quebra com payload vazio, nulo ou corrompido … |
@@ -4181,8 +4182,7 @@ _nenhum item encontrado_
 | `src/test/twoFactorPassos159.test.tsx` | 6 | ativação do 2FA em 3 passos (etapa 159) · mostra os passos numerados e o progresso · envia o código sozinho ao completar 6 dígitos e vai para o passo 3 · código inválido volta para o passo 2 com a explicação … |
 | `src/test/validacaoQuestBuilderForm.test.ts` | 6 | questFormSchema no salvamento da quest · aceita o formulário completo · recusa descrição curta com mensagem legível · recusa XP acima do teto em vez de salvar valor absurdo … |
 | `src/test/voltarComDestino.test.tsx` | 6 | Voltar com destino · nomeia o pai em /loja/admin · nomeia o pai em /quest-builder · respeita o destino explicito da pagina mantendo o nome … |
-| `src/test/unit-legado/gestor.test.ts` | 6 | risco da equipe no dashboard do gestor · acesso hoje nao vira risco alto, mesmo com streak zerado e updated_at antigo · sem data de acesso cai em risco medio, nao alto · mais de 7 dias sem acessar e risco alto … |
-| … +204 linhas — lista completa em `context.json` | | |
+| … +207 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4329,6 +4329,7 @@ _nenhum item encontrado_
 | A decisão continua sendo do administrador — isto é apenas evidência. | `src/hooks/useGoalBetSuggestion.ts` |
 | Limite defensivo: evita URLs gigantes e buscas patológicas. | `src/hooks/useGoalBetUrlSync.ts` |
 | * Etapa 180: no celular/PWA o Voltar do sistema deve fechar o modal aberto, nao | `src/hooks/useHistoryModal.ts` |
+| * Rota do manifesto: define o papel minimo (Anexo A18). */ | `src/hooks/useKeyboardShortcuts.ts` |
 | Etapa 123: erro acionável não pode sumir sozinho; só sai quando a pessoa dispensa. | `src/hooks/useKudos.ts` |
 | * Histórico imutável de calibração (somente admins conseguem ler via RLS). */ | `src/hooks/useLuckyWheel.ts` |
 | * Tempo maximo esperando o conteudo assincrono (react-query) crescer o suficiente. */ | `src/hooks/useNavigationHelpers.ts` |
@@ -4540,5 +4541,4 @@ _nenhum item encontrado_
 | moedas, prazo, participantes, tags) v\u00eam do schema central em vez de | `src/pages/QuestBuilder.tsx` |
 | apenas fallback caso o tipo ainda não esteja cadastrado em sla_targets. | `src/pages/SecurityRunbook.tsx` |
 | Depois disso o dialogo libera a saida: requisicao pendurada nao pode prender o modal. | `src/pages/Shop.tsx` |
-| Etapa 158: sem conexao o resgate nao pode ser enviado (o card ja barra a | `src/pages/Shop.tsx` |
-| … +115 linhas — lista completa em `context.json` | |
+| … +116 linhas — lista completa em `context.json` | |

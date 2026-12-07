@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 83,
    "testes": 0,
-   "linhas": 19345,
+   "linhas": 19353,
    "itens_menu": [
     "Enviar kudos"
    ],
@@ -8657,7 +8657,8 @@
     "components",
     "components/dashboard",
     "components/mobile",
-    "components/search"
+    "components/search",
+    "hooks"
    ],
    "depende_de_modulos": [
     "components",
@@ -9080,7 +9081,7 @@
    "modulo": "components/ui",
    "arquivos": 71,
    "testes": 0,
-   "linhas": 10302,
+   "linhas": 10309,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9617,7 +9618,7 @@
    "modulo": "hooks",
    "arquivos": 145,
    "testes": 0,
-   "linhas": 16664,
+   "linhas": 16684,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11126,6 +11127,7 @@
     "components/accessibility",
     "components/navigation",
     "components/search",
+    "components/sidebar",
     "components/ui",
     "contexts",
     "i18n",
@@ -12334,7 +12336,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 26292,
+   "linhas": 26306,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -15337,7 +15339,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 494,
+   "testes": 497,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

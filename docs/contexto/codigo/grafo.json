@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1109,
- "arestas": 5138,
+ "arestas": 5141,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -82,7 +82,7 @@
   },
   {
    "arquivo": "src/hooks/useRBAC.ts",
-   "importado_por": 44
+   "importado_por": 45
   },
   {
    "arquivo": "src/components/ui/avatar.tsx",
@@ -149,11 +149,11 @@
    "importado_por": 26
   },
   {
-   "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 24
+   "arquivo": "src/lib/routes.ts",
+   "importado_por": 25
   },
   {
-   "arquivo": "src/lib/routes.ts",
+   "arquivo": "src/integrations/supabase/types.ts",
    "importado_por": 24
   },
   {
@@ -255,7 +255,7 @@
   },
   {
    "modulo": "hooks",
-   "depende_de": 10,
+   "depende_de": 11,
    "importado_por": 47
   },
   {
@@ -299,6 +299,11 @@
    "importado_por": 3
   },
   {
+   "modulo": "components/sidebar",
+   "depende_de": 4,
+   "importado_por": 5
+  },
+  {
    "modulo": "contexts",
    "depende_de": 4,
    "importado_por": 5
@@ -317,11 +322,6 @@
    "modulo": "components/manager",
    "depende_de": 7,
    "importado_por": 1
-  },
-  {
-   "modulo": "components/sidebar",
-   "depende_de": 4,
-   "importado_por": 4
   },
   {
    "modulo": "components/notifications",

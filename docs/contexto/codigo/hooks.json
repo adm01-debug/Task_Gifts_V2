@@ -2653,7 +2653,7 @@
    "hooks_exportados": [
     "useKeyboardShortcuts"
    ],
-   "linhas": 201,
+   "linhas": 221,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2670,7 +2670,7 @@
    "usado_por_arquivos": [
     "src/components/KeyboardShortcutsHelp.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useKudos.ts",
@@ -3890,12 +3890,13 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 41,
+   "usado_por": 42,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/AppSidebar.tsx",
     "src/components/ExecutiveReportPreferenceToggle.tsx",
     "src/components/GlobalSearch.tsx",
+    "src/components/KeyboardShortcutsHelp.tsx",
     "src/components/MobileDrawer.tsx",
     "src/components/StatsGrid.tsx",
     "src/components/admin/UsersManager.tsx",
@@ -3920,8 +3921,7 @@
     "src/pages/ClimateSurveys.tsx",
     "src/pages/ContinuousEngagement.tsx",
     "src/pages/DepartmentWarPage.tsx",
-    "src/pages/Feedback.tsx",
-    "src/pages/LuckyWheelPage.tsx"
+    "src/pages/Feedback.tsx"
    ],
    "coberto_por_testes": 3
   },

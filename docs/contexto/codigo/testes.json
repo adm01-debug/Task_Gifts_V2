@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 520,
+ "total": 523,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 511
+  "unit": 514
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 495
+   "arquivos": 498
   },
   {
    "padrao": "outro",
@@ -356,6 +356,16 @@
    "casos": 2
   },
   {
+   "arquivo": "src/test/atalhosPorPapelA18.test.tsx",
+   "tipo": "unit",
+   "linhas": 103,
+   "testa": [
+    "src/hooks/useKeyboardShortcuts.ts",
+    "src/lib/gestosDoApp.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/test/atalhosVoltar.test.tsx",
    "tipo": "unit",
    "linhas": 75,
@@ -510,6 +520,15 @@
     "src/lib/erroDeMutation.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/test/avisoOfflineA2.test.tsx",
+   "tipo": "unit",
+   "linhas": 63,
+   "testa": [
+    "src/components/OfflineIndicator.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/test/avisoUnico.test.tsx",
@@ -2540,7 +2559,7 @@
   {
    "arquivo": "src/test/movimentoReduzido.test.tsx",
    "tipo": "unit",
-   "linhas": 53,
+   "linhas": 56,
    "testa": [
     "src/App.tsx",
     "src/components/accessibility/MotionProvider.tsx",
@@ -2574,6 +2593,15 @@
     "src/services/nineBoxService.ts"
    ],
    "casos": 13
+  },
+  {
+   "arquivo": "src/test/notFoundUtilA11.test.tsx",
+   "tipo": "unit",
+   "linhas": 43,
+   "testa": [
+    "src/pages/NotFound.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/test/notFoundVoltaSegura.test.tsx",
@@ -4846,7 +4874,7 @@
   "src/components/MobileHeader.tsx": 1,
   "src/components/NotificationCenter.tsx": 5,
   "src/components/NotificationQuietHoursCard.tsx": 1,
-  "src/components/OfflineIndicator.tsx": 2,
+  "src/components/OfflineIndicator.tsx": 3,
   "src/components/PWAInstallPrompt.tsx": 1,
   "src/components/PeerRecognition.tsx": 1,
   "src/components/PushNotificationGlobalToggle.tsx": 1,
@@ -4947,7 +4975,7 @@
   "src/hooks/useFuseSearch.ts": 1,
   "src/hooks/useHistoryModal.ts": 1,
   "src/hooks/useI18n.ts": 3,
-  "src/hooks/useKeyboardShortcuts.ts": 2,
+  "src/hooks/useKeyboardShortcuts.ts": 3,
   "src/hooks/useKudos.ts": 3,
   "src/hooks/useMinimoVisivel.ts": 1,
   "src/hooks/useMissions.ts": 1,
@@ -5020,7 +5048,7 @@
   "src/lib/errorMessages.ts": 1,
   "src/lib/exportReports.ts": 1,
   "src/lib/format.ts": 1,
-  "src/lib/gestosDoApp.ts": 1,
+  "src/lib/gestosDoApp.ts": 2,
   "src/lib/goalBetCountdown.ts": 1,
   "src/lib/goalBetExposure.ts": 1,
   "src/lib/goalBetFilter.ts": 1,
@@ -5114,7 +5142,7 @@
   "src/pages/Index.tsx": 1,
   "src/pages/Leagues.tsx": 1,
   "src/pages/LearningTrails.tsx": 1,
-  "src/pages/NotFound.tsx": 4,
+  "src/pages/NotFound.tsx": 5,
   "src/pages/Profile.tsx": 2,
   "src/pages/QuestBuilder.tsx": 4,
   "src/pages/ResetPassword.tsx": 1,

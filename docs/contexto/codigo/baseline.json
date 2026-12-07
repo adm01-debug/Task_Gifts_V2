@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c531edbcedd146dbfc0f94e1dcc160767606b00b",
+  "commit": "e494e22d028112711a83324a483d15a7be8c8227",
   "branch": "main",
-  "data_commit": "2026-12-07T18:54:04-03:00",
+  "data_commit": "2026-12-07T19:07:53-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "e494e22",
+    "data": "2026-12-07",
+    "assunto": "fix(test): espera o esqueleto da rota sumir no teste de movimento reduzido (#623)"
+   },
+   {
+    "sha": "8539169",
+    "data": "2026-12-07",
+    "assunto": "fix(ux): atalhos G+tecla respeitam o papel e Esc cancela o modo (A18) (#621)"
+   },
+   {
+    "sha": "b3fc739",
+    "data": "2026-12-07",
+    "assunto": "fix(ux): aviso de offline diz o que fica bloqueado e o que fazer depois (A2) (#618)"
+   },
    {
     "sha": "c531edb",
     "data": "2026-12-07",
@@ -116,24 +131,9 @@
     "sha": "758c1aa",
     "data": "2026-12-07",
     "assunto": "fix(mobile): gaveta Mais rola, acoes visiveis no touch e filtros sem estouro (etapas 142, 144, 145) (#587)"
-   },
-   {
-    "sha": "8e9c7cf",
-    "data": "2026-12-07",
-    "assunto": "fix(erros): traduzir erros do Auth por codigo e tirar mensagem bruta dos toasts (etapas 78, 79, 87) (#584)"
-   },
-   {
-    "sha": "aa5ce50",
-    "data": "2026-12-07",
-    "assunto": "perf(feed): selecionar so as colunas usadas em audit_logs (etapa 118) (#586)"
-   },
-   {
-    "sha": "3280c00",
-    "data": "2026-12-07",
-    "assunto": "fix(a11y): associar rotulos aos controles nos formularios (etapa 111) (#585)"
    }
   ],
-  "arquivos_mudados_7d": 2145,
+  "arquivos_mudados_7d": 2148,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 158
+    "mudancas": 159
    },
    {
     "pasta": "src/components/security",
@@ -294,7 +294,7 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/Index.tsx",
+    "arquivo": "src/pages/NotFound.tsx",
     "mudancas": 11
    }
   ],
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2089,
-  "arquivos_codigo": 1627,
-  "linhas_codigo": 293197,
+  "arquivos_total": 2092,
+  "arquivos_codigo": 1630,
+  "linhas_codigo": 293458,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -320,7 +320,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 520,
+  "testes": 523,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 66
@@ -384,7 +384,7 @@
   },
   "src/components": {
    "arquivos": 492,
-   "linhas": 86869
+   "linhas": 86884
   },
   "src/constants": {
    "arquivos": 1,
@@ -396,7 +396,7 @@
   },
   "src/hooks": {
    "arquivos": 147,
-   "linhas": 17007
+   "linhas": 17027
   },
   "src/i18n": {
    "arquivos": 2,
@@ -416,7 +416,7 @@
   },
   "src/pages": {
    "arquivos": 88,
-   "linhas": 26479
+   "linhas": 26493
   },
   "src/services": {
    "arquivos": 105,
@@ -427,8 +427,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 494,
-   "linhas": 65004
+   "arquivos": 497,
+   "linhas": 65216
   },
   "src/types": {
    "arquivos": 2,

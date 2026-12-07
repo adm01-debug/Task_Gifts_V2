@@ -43,9 +43,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-07 22:30:00 | succeeded | 0.08 | 0 rows |
 | 2026-12-07 21:30:00 | succeeded | 0.06 | 0 rows |
 | 2026-12-07 20:30:00 | succeeded | 0.06 | 0 rows |
-| 2026-12-07 19:30:00 | succeeded | 0.04 | 0 rows |
 
 
 ## 6 · check-overdue-postmortems
@@ -86,45 +86,45 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 22:00:00 | succeeded | 0.18 | REFRESH MATERIALIZED VIEW |
-| 2026-12-07 21:55:00 | succeeded | 0.30 | REFRESH MATERIALIZED VIEW |
-| 2026-12-07 21:50:00 | succeeded | 0.18 | REFRESH MATERIALIZED VIEW |
+| 2026-12-07 22:35:00 | succeeded | 0.24 | REFRESH MATERIALIZED VIEW |
+| 2026-12-07 22:30:00 | succeeded | 0.18 | REFRESH MATERIALIZED VIEW |
+| 2026-12-07 22:25:00 | succeeded | 0.18 | REFRESH MATERIALIZED VIEW |
 
 
 ## 13 · auto-lock-prediction-markets
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 22:00:00 | succeeded | 0.03 | 1 row |
-| 2026-12-07 21:55:00 | succeeded | 0.04 | 1 row |
-| 2026-12-07 21:50:00 | succeeded | 0.04 | 1 row |
+| 2026-12-07 22:35:00 | succeeded | 0.04 | 1 row |
+| 2026-12-07 22:30:00 | succeeded | 0.03 | 1 row |
+| 2026-12-07 22:25:00 | succeeded | 0.03 | 1 row |
 
 
 ## 14 · close-expired-auctions
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 22:00:00 | succeeded | 0.05 | 1 row |
-| 2026-12-07 21:55:00 | succeeded | 0.04 | 1 row |
-| 2026-12-07 21:50:00 | succeeded | 0.04 | 1 row |
+| 2026-12-07 22:35:00 | succeeded | 0.03 | 1 row |
+| 2026-12-07 22:30:00 | succeeded | 0.05 | 1 row |
+| 2026-12-07 22:25:00 | succeeded | 0.04 | 1 row |
 
 
 ## 15 · push-outbox-health-snapshot
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-07 22:30:00 | succeeded | 0.09 | 1 row |
+| 2026-12-07 22:15:00 | succeeded | 0.09 | 1 row |
 | 2026-12-07 22:00:00 | succeeded | 0.08 | 1 row |
-| 2026-12-07 21:45:00 | succeeded | 0.08 | 1 row |
-| 2026-12-07 21:30:00 | succeeded | 0.08 | 1 row |
 
 
 ## 16 · check-prediction-markets-health
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-07 22:30:00 | succeeded | 0.03 | 1 row |
+| 2026-12-07 22:15:00 | succeeded | 0.03 | 1 row |
 | 2026-12-07 22:00:00 | succeeded | 0.06 | 1 row |
-| 2026-12-07 21:45:00 | succeeded | 0.03 | 1 row |
-| 2026-12-07 21:30:00 | succeeded | 0.02 | 1 row |
 
 
 ## 17 · lucky-wheel-payout-snapshot
@@ -233,18 +233,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 22:03:00 | succeeded | 0.01 | 1 row |
-| 2026-12-07 22:02:00 | succeeded | 0.02 | 1 row |
-| 2026-12-07 22:01:00 | succeeded | 0.00 | 1 row |
+| 2026-12-07 22:35:00 | succeeded | 0.01 | 1 row |
+| 2026-12-07 22:34:00 | succeeded | 0.01 | 1 row |
+| 2026-12-07 22:33:00 | succeeded | 0.02 | 1 row |
 
 
 ## 31 · burn-rate-monitor-5min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 22:00:00 | succeeded | 0.02 | 1 row |
-| 2026-12-07 21:55:00 | succeeded | 0.01 | 1 row |
-| 2026-12-07 21:50:00 | succeeded | 0.03 | 1 row |
+| 2026-12-07 22:35:00 | succeeded | 0.02 | 1 row |
+| 2026-12-07 22:30:00 | succeeded | 0.04 | 1 row |
+| 2026-12-07 22:25:00 | succeeded | 0.01 | 1 row |
 
 
 ## 32 · error-budget-monitor-daily
@@ -267,18 +267,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-07 22:30:00 | succeeded | 0.05 | 1 row |
+| 2026-12-07 22:15:00 | succeeded | 0.05 | 1 row |
 | 2026-12-07 22:00:00 | succeeded | 0.03 | 1 row |
-| 2026-12-07 21:45:00 | succeeded | 0.02 | 1 row |
-| 2026-12-07 21:30:00 | succeeded | 0.02 | 1 row |
 
 
 ## 35 · expire-climate-surveys
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-07 22:30:00 | succeeded | 0.06 | 1 row |
+| 2026-12-07 22:15:00 | succeeded | 0.06 | 1 row |
 | 2026-12-07 22:00:00 | succeeded | 0.04 | 1 row |
-| 2026-12-07 21:45:00 | succeeded | 0.04 | 1 row |
-| 2026-12-07 21:30:00 | succeeded | 0.05 | 1 row |
 
 
 ## 36 · climate-survey-reminders
