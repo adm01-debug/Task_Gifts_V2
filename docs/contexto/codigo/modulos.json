@@ -11274,9 +11274,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 139,
+   "arquivos": 140,
    "testes": 0,
-   "linhas": 24791,
+   "linhas": 24817,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12301,6 +12301,7 @@
    ],
    "pacotes_externos": [
     "@sentry/react",
+    "@supabase/supabase-js",
     "@tanstack/react-query",
     "clsx",
     "date-fns",
@@ -13549,7 +13550,7 @@
    "modulo": "services",
    "arquivos": 102,
    "testes": 0,
-   "linhas": 22921,
+   "linhas": 22948,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15321,7 +15322,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 481,
+   "testes": 483,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fe5c6cdcfa` · branch `main` · 2026-12-07 18:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e63b9a46f9` · branch `main` · 2026-12-07 18:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2581,7 +2581,7 @@ _nenhum item encontrado_
   ```
 - **applyPenalty(userId: string, taskScoreId: string, penaltyType: string, xpDeducted: number, coinsDeducted: number = 0, reason?: string)** — `src/services/positionsService.ts`
   ```
-  const { data: { user } } = await supabase.auth.getUser(); const { data, error } = await supabase .rpc("apply_task_penalty", { p_user_id: userId, p_task_score_id: taskScoreId, p_penalty_type: penaltyType, p_xp_deducted: xpDeducted, p_coins_deducted: coinsDeducted, p_reason: (reason ?? null) as unknown as string, p_applied_by: (user?.id ?? null) as unknown as string }); if (error) throw error; return data as string;
+  const user = await usuarioDaSessao(); const { data, error } = await supabase .rpc("apply_task_penalty", { p_user_id: userId, p_task_score_id: taskScoreId, p_penalty_type: penaltyType, p_xp_deducted: xpDeducted, p_coins_deducted: coinsDeducted, p_reason: (reason ?? null) as unknown as string, p_applied_by: (user?.id ?? null) as unknown as string }); if (error) throw error; return data as string;
   ```
 - **computeEngagementScore(s: EngagementSignals)** — `src/services/predictiveFeedbackService.ts`
   ```
@@ -3871,7 +3871,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5487 testes em 491 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5497 testes em 493 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4123,6 +4123,7 @@ _nenhum item encontrado_
 | `src/test/questBuilderDescarte.test.tsx` | 7 | QuestBuilder - alteracoes nao salvas · Voltar sem alteracao sai direto · Voltar com titulo digitado abre o dialogo e nao navega · Descartar navega para a origem … |
 | `src/test/scratchCardOdds.simulation.test.ts` | 7 | Raspadinha — grade semeada · soma 100% de probabilidade e não tem prêmio inalcançável · não produz problemas bloqueantes de configuração · mapeia todos os rolls possíveis para um prêmio válido e contíguo … |
 | `src/test/shopPurchaseRpc.test.ts` | 7 | compra da loja · usa a RPC transacional e manda só recompensa e quantidade · sem a RPC no banco, a compra falha em vez de cair no caminho inseguro · erro de negócio da RPC vira mensagem em português … |
+| `src/test/telasDiarias177.test.tsx` | 7 | Telas diárias renderizam com dados vazios (etapa 177) · Checkins renderiza as seções de check-in mesmo sem dados · Leagues renderiza a página de ligas · Attendance renderiza registro de hoje e recentes … |
 | `src/test/useAuth.test.tsx` | 7 | useAuth · sem sessão: user nulo e loading termina · com sessão: expõe user e session · getSession falhando NÃO deixa o app preso no spinner … |
 | `src/test/useUnsavedChanges.test.tsx` | 7 | useUnsavedChanges · bloqueia beforeunload quando ha alteracoes nao salvas · nao bloqueia beforeunload quando o formulario esta limpo · remove o listener ao desmontar … |
 | `src/test/unit-legado/shop.test.ts` | 7 | shopService · purchaseReward · registra a compra no servidor e não debita moedas pelo cliente · reconhece a repeticao da operacao e nao repete auditoria nem notificacao … |
@@ -4174,8 +4175,7 @@ _nenhum item encontrado_
 | `src/components/auth/__tests__/AuthFormContent.test.tsx` | 5 | AuthFormContent · submit fica desabilitado enquanto loading · submit fica desabilitado com a conta travada no login · submit habilitado no caminho normal e dispara onSubmit … |
 | `src/test/a11yHumorETabs.test.ts` | 5 | etapa 100 — humor do check-in e selo de kudos · o grupo de humor é um radiogroup com nome e estado por item · o selo de kudos selecionado expõe aria-pressed · etapa 138 — abas navegáveis no celular … |
 | `src/test/adminLazyPorAba129.test.ts` | 5 | etapa 129 — painel admin sob demanda · carrega cada gerenciador de aba por lazy, sem import estatico · envolve cada aba em Suspense com fallback acessivel · conta os itens com head/count em vez de baixar as cinco listas … |
-| `src/test/aiCourseBuilderService.test.ts` | 5 | aiCourseBuilderService.uploadAndCreateJob · grava o arquivo em caminho seguro e devolve o job · apaga o arquivo do bucket quando a criação do job falha · propaga o erro do job mesmo se a limpeza do bucket falhar … |
-| … +191 linhas — lista completa em `context.json` | | |
+| … +193 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

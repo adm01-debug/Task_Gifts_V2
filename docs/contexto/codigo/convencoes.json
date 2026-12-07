@@ -17,12 +17,12 @@
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (139)",
+   "src/lib (140)",
    "src/services (105)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (482)",
+   "co-localizado (*.test) (484)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test: cobre as seis telas diarias com render e estado vazio (etapa 177) (#597)",
+   "perf(sessao): usar sessao em memoria nos servicos em vez de GET /auth/v1/user (etapa 38) (#596)",
+   "test(seguranca): assercoes definitivas nos testes RLS/RPC e vitest.config no typecheck (etapas 170, 175) (#591)",
    "fix(rede): verify-ip unico por sessao e realtime revalida ao reconectar (etapas 39, 37) (#590)",
-   "chore(automacao): remove registro do patch-recharts inexistente e atualiza docs (etapa 183) (#594)",
-   "chore(limpeza): remover 5 componentes duplicados sem uso (etapa 164) (#589)",
-   "fix(a11y): nome acessivel nos botoes so-icone restantes e compartilhar conquista (etapa 106) (#588)",
-   "fix(mobile): gaveta Mais rola, acoes visiveis no touch e filtros sem estouro (etapas 142, 144, 145) (#587)"
+   "chore(automacao): remove registro do patch-recharts inexistente e atualiza docs (etapa 183) (#594)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

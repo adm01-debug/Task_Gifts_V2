@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1104,
- "arestas": 5070,
+ "nos": 1105,
+ "arestas": 5097,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 182
+   "importado_por": 183
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -137,12 +137,16 @@
    "importado_por": 27
   },
   {
-   "arquivo": "src/services/profilesService.ts",
-   "importado_por": 26
+   "arquivo": "src/lib/authSessao.ts",
+   "importado_por": 27
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 25
+   "importado_por": 26
+  },
+  {
+   "arquivo": "src/services/profilesService.ts",
+   "importado_por": 26
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
@@ -158,10 +162,6 @@
   },
   {
    "arquivo": "src/hooks/useSEO.ts",
-   "importado_por": 22
-  },
-  {
-   "arquivo": "src/lib/bossHistory.ts",
    "importado_por": 22
   }
  ],

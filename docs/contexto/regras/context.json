@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fe5c6cdcfa1b5862a7608a54c2bad29ad7c1c6b1",
+  "sha": "e63b9a46f94530c6d944e8140863c84496aab513",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 18:40 UTC",
-  "files_total": 2080,
-  "code_files": 1957,
-  "code_lines": 338445
+  "generated_at": "2026-12-07 18:52 UTC",
+  "files_total": 2083,
+  "code_files": 1960,
+  "code_lines": 338751
  },
  "version": "1.3.2",
- "facts_hash": "98076d5a0a7c0ec2",
+ "facts_hash": "6a2e526981b19be8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,8 +202,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 827,
-   ".tsx": 752,
+   ".ts": 829,
+   ".tsx": 753,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -48793,7 +48793,7 @@
     "rpc_transitive": [
      "increment_announcement_views"
     ],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "",
@@ -49027,7 +49027,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 84
+    "deps_count": 85
    },
    {
     "path": "",
@@ -49079,7 +49079,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 110
+    "deps_count": 111
    },
    {
     "path": "",
@@ -49141,7 +49141,7 @@
      "revert_campaign_team_split",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 40
+    "deps_count": 41
    },
    {
     "path": "",
@@ -49177,7 +49177,7 @@
      "revert_campaign_team_split",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 34
+    "deps_count": 35
    },
    {
     "path": "",
@@ -49254,7 +49254,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 105
+    "deps_count": 106
    },
    {
     "path": "",
@@ -49407,7 +49407,7 @@
      "grade_quiz_answer",
      "quiz_fifty_fifty"
     ],
-    "deps_count": 98
+    "deps_count": 99
    },
    {
     "path": "",
@@ -49458,7 +49458,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "",
@@ -49590,7 +49590,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -49618,7 +49618,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 81
+    "deps_count": 82
    },
    {
     "path": "",
@@ -49706,7 +49706,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 84
+    "deps_count": 85
    },
    {
     "path": "",
@@ -49751,7 +49751,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "",
@@ -49895,7 +49895,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 156
+    "deps_count": 157
    },
    {
     "path": "",
@@ -50042,7 +50042,7 @@
      "set_opinion_status",
      "toggle_opinion_support"
     ],
-    "deps_count": 93
+    "deps_count": 94
    },
    {
     "path": "",
@@ -50185,7 +50185,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 131
+    "deps_count": 132
    },
    {
     "path": "",
@@ -50228,7 +50228,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 139
+    "deps_count": 140
    },
    {
     "path": "",
@@ -50299,7 +50299,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 181
+    "deps_count": 182
    },
    {
     "path": "",
@@ -50351,7 +50351,7 @@
      "quiz_fifty_fifty",
      "verify_certificate"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "",
@@ -50451,7 +50451,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 110
+    "deps_count": 111
    },
    {
     "path": "",
@@ -50486,7 +50486,7 @@
      "recalc_campaign_progress",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 45
+    "deps_count": 46
    },
    {
     "path": "",
@@ -50537,7 +50537,7 @@
      "revoke_push_device",
      "user_has_passkeys"
     ],
-    "deps_count": 71
+    "deps_count": 72
    },
    {
     "path": "",
@@ -50709,7 +50709,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -50800,7 +50800,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 106
+    "deps_count": 107
    },
    {
     "path": "",
@@ -50878,7 +50878,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 99
+    "deps_count": 100
    },
    {
     "path": "/eventos/:eventId",
@@ -55908,8 +55908,8 @@
   },
   {
    "module": "src/lib",
-   "files": 139,
-   "lines": 24791,
+   "files": 140,
+   "lines": 24817,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -55920,6 +55920,7 @@
     "anuncioDeRota.ts: atualizarAnuncioDeRota, anunciarRota, navegacaoPorClique",
     "auctionAdmin.ts: AuctionAdminStatus, AuctionDraft, IssueLevel, DraftIssue, MIN_WINDOW_MS, MAX_WINDOW_MS",
     "auctionEngine.ts: EngineBid, EngineAuction, minNextBid, escrowDelta, BidRejection, BidOutcome",
+    "authSessao.ts: usuarioDaSessao",
     "authValidations.ts: passwordSchema, emailSchema, displayNameSchema, MAX_TENTATIVAS_LOGIN, tentativasRestantes, loginSchema",
     "bingoEngine.ts: BINGO_SIZE, BINGO_CELLS, BINGO_FREE_POSITION, BINGO_TOTAL_LINES, BingoCell, BingoRewardRules",
     "boardChallenge.ts: BOARD_CHALLENGE_MAX_ATTEMPTS, BoardChallengeInput, BoardChallengeOutcome, challengeRewardFactor, resolveChallenge, buildChallengeDedupeKey",
@@ -55955,8 +55956,7 @@
     "copy.ts: TERMS, Term",
     "csvExport.ts: toCSV, downloadCSV",
     "dailyWager.ts: WagerOption, DailyWagerQuestion, DailyWagerEntry, DailyWagerState, parseWagerOptions, parseDailyWager",
-    "deepLink.ts: rolarParaOAlvoDoHash",
-    "departmentWar.ts: WarMetricWeight, WarContributionInput, WarDepartmentInput, WarScoringConfig, WarStanding, WarRewardConfig"
+    "deepLink.ts: rolarParaOAlvoDoHash"
    ],
    "docs": [
     "anuncioDeRota.ts: Regiao viva unica da troca de rota (WCAG 2.2 4.1.3). O nó é persistente: quem cria/remove o `role=\"status\"` a cada anúncio deixa vários leitores de tela em silêncio, porque o nó nasce já com o texto. Aqui ele existe desde o primeiro quadro e só o conteúdo muda. Quem avisa o título é quem sabe o títu …",
@@ -55968,6 +55968,7 @@
    ],
    "deps": [
     "@sentry/react",
+    "@supabase/supabase-js",
     "@tanstack/react-query",
     "clsx",
     "date-fns",
@@ -55985,6 +55986,7 @@
     "src/lib/anuncioDeRota.ts",
     "src/lib/auctionAdmin.ts",
     "src/lib/auctionEngine.ts",
+    "src/lib/authSessao.ts",
     "src/lib/authValidations.ts",
     "src/lib/bingoEngine.ts",
     "src/lib/boardChallenge.ts",
@@ -56060,8 +56062,7 @@
     "src/lib/luckyWheelBudgetWhatIf.ts",
     "src/lib/luckyWheelComparisonAlerts.ts",
     "src/lib/luckyWheelOdds.ts",
-    "src/lib/luckyWheelPayout.ts",
-    "src/lib/luckyWheelPayoutAlerts.ts"
+    "src/lib/luckyWheelPayout.ts"
    ]
   },
   {
@@ -56239,7 +56240,7 @@
   {
    "module": "src/services",
    "files": 105,
-   "lines": 23491,
+   "lines": 23518,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -56633,8 +56634,8 @@
   },
   {
    "module": "src/test",
-   "files": 481,
-   "lines": 63775,
+   "files": 483,
+   "lines": 64028,
    "tables": [
     "enps_responses",
     "kudos",
@@ -87983,7 +87984,7 @@
     "file": "src/services/positionsService.ts",
     "name": "applyPenalty",
     "params": "userId: string, taskScoreId: string, penaltyType: string, xpDeducted: number, coinsDeducted: number = 0, reason?: string",
-    "body": "const { data: { user } } = await supabase.auth.getUser(); const { data, error } = await supabase .rpc(\"apply_task_penalty\", { p_user_id: userId, p_task_score_id: taskScoreId, p_penalty_type: penaltyType, p_xp_deducted: xpDeducted, p_coins_deducted: coinsDeducted, p_reason: (reason ?? null) as unknown as string, p_applied_by: (user?.id ?? null) as unknown as string }); if (error) throw error; return data as string;"
+    "body": "const user = await usuarioDaSessao(); const { data, error } = await supabase .rpc(\"apply_task_penalty\", { p_user_id: userId, p_task_score_id: taskScoreId, p_penalty_type: penaltyType, p_xp_deducted: xpDeducted, p_coins_deducted: coinsDeducted, p_reason: (reason ?? null) as unknown as string, p_applied_by: (user?.id ?? null) as unknown as string }); if (error) throw error; return data as string;"
    },
    {
     "file": "src/services/predictiveFeedbackService.ts",
@@ -107844,6 +107845,34 @@
     "name": "o selo de SLA e o mesmo nos dois layouts"
    },
    {
+    "file": "src/test/telasDiarias177.test.tsx",
+    "name": "Telas diárias renderizam com dados vazios (etapa 177)"
+   },
+   {
+    "file": "src/test/telasDiarias177.test.tsx",
+    "name": "Checkins renderiza as seções de check-in mesmo sem dados"
+   },
+   {
+    "file": "src/test/telasDiarias177.test.tsx",
+    "name": "Leagues renderiza a página de ligas"
+   },
+   {
+    "file": "src/test/telasDiarias177.test.tsx",
+    "name": "Attendance renderiza registro de hoje e recentes"
+   },
+   {
+    "file": "src/test/telasDiarias177.test.tsx",
+    "name": "Index renderiza o dashboard com o título acessível"
+   },
+   {
+    "file": "src/test/telasDiarias177.test.tsx",
+    "name": "Auth renderiza o formulário de entrada quando não há sessão"
+   },
+   {
+    "file": "src/test/telasDiarias177.test.tsx",
+    "name": "Profile renderiza o perfil do usuário logado"
+   },
+   {
     "file": "src/test/telemetria404_184.test.tsx",
     "name": "route_404 (etapa 184)"
    },
@@ -109306,6 +109335,18 @@
    {
     "file": "src/test/userDevicesService.test.ts",
     "name": "recentAlerts respeita limite informado e propaga erro"
+   },
+   {
+    "file": "src/test/usuarioDaSessao38.test.ts",
+    "name": "usuarioDaSessao — sessão local em vez de GET /auth/v1/user (etapa 38)"
+   },
+   {
+    "file": "src/test/usuarioDaSessao38.test.ts",
+    "name": "devolve o usuário da sessão sem chamar getUser"
+   },
+   {
+    "file": "src/test/usuarioDaSessao38.test.ts",
+    "name": "sem sessão devolve null e não bate na rede"
    },
    {
     "file": "src/test/validacaoQuestBuilderForm.test.ts",
@@ -157549,6 +157590,13 @@
     "/** Cancelamento devolve 100% da caução ativa. */"
    ]
   },
+  "src/lib/authSessao.ts": {
+   "path": "src/lib/authSessao.ts",
+   "lines": 26,
+   "exports": [
+    "function usuarioDaSessao"
+   ]
+  },
   "src/lib/authValidations.ts": {
    "path": "src/lib/authValidations.ts",
    "lines": 167,
@@ -165691,7 +165739,7 @@
   },
   "src/services/aiCourseBuilderService.ts": {
    "path": "src/services/aiCourseBuilderService.ts",
-   "lines": 98,
+   "lines": 100,
    "exports": [
     "type AICourseJobStatus",
     "interface AICourseJob",
@@ -165738,7 +165786,7 @@
   },
   "src/services/announcementsService.ts": {
    "path": "src/services/announcementsService.ts",
-   "lines": 229,
+   "lines": 230,
    "exports": [
     "interface Announcement",
     "interface AnnouncementReaction",
@@ -166543,7 +166591,7 @@
   },
   "src/services/bossWinRateGoalService.ts": {
    "path": "src/services/bossWinRateGoalService.ts",
-   "lines": 137,
+   "lines": 138,
    "exports": [
     "interface BossWinRateGoal",
     "interface BossWinRateGoalPayload",
@@ -166592,7 +166640,7 @@
   },
   "src/services/campaignImportService.ts": {
    "path": "src/services/campaignImportService.ts",
-   "lines": 269,
+   "lines": 270,
    "exports": [
     "interface CampaignImport",
     "interface CampaignImportRow",
@@ -166709,7 +166757,7 @@
   },
   "src/services/campaignTeamsService.ts": {
    "path": "src/services/campaignTeamsService.ts",
-   "lines": 324,
+   "lines": 325,
    "exports": [
     "interface CampaignTeam",
     "interface CampaignTeamMember",
@@ -166808,7 +166856,7 @@
   },
   "src/services/celebrationsService.ts": {
    "path": "src/services/celebrationsService.ts",
-   "lines": 198,
+   "lines": 199,
    "exports": [
     "interface Celebration",
     "interface CelebrationInsert",
@@ -167076,7 +167124,7 @@
   },
   "src/services/checkinsService.ts": {
    "path": "src/services/checkinsService.ts",
-   "lines": 210,
+   "lines": 211,
    "exports": [
     "interface CheckinTemplate",
     "interface CheckinQuestion",
@@ -167437,7 +167485,7 @@
   },
   "src/services/demographicsService.ts": {
    "path": "src/services/demographicsService.ts",
-   "lines": 265,
+   "lines": 266,
    "exports": [
     "type DemographicAttribute",
     "type DemographicAttributeInsert",
@@ -168341,7 +168389,7 @@
   },
   "src/services/feedbackService.ts": {
    "path": "src/services/feedbackService.ts",
-   "lines": 493,
+   "lines": 494,
    "exports": [
     "interface FeedbackCycle",
     "interface FeedbackQuestion",
@@ -168508,7 +168556,7 @@
   },
   "src/services/goalsService.ts": {
    "path": "src/services/goalsService.ts",
-   "lines": 264,
+   "lines": 265,
    "exports": [
     "interface Goal",
     "interface KeyResult",
@@ -168811,7 +168859,7 @@
   },
   "src/services/ipWhitelistService.ts": {
    "path": "src/services/ipWhitelistService.ts",
-   "lines": 151,
+   "lines": 152,
    "exports": [
     "interface IpWhitelistEntry",
     "interface IpAccessLog",
@@ -168943,7 +168991,7 @@
   },
   "src/services/leaguesService.ts": {
    "path": "src/services/leaguesService.ts",
-   "lines": 334,
+   "lines": 335,
    "exports": [
     "interface League",
     "interface UserLeague",
@@ -169720,7 +169768,7 @@
   },
   "src/services/moodTrackerService.ts": {
    "path": "src/services/moodTrackerService.ts",
-   "lines": 209,
+   "lines": 210,
    "exports": [
     "interface MoodEntry",
     "interface MoodInsert",
@@ -170004,7 +170052,7 @@
   },
   "src/services/oneOnOnePreparationService.ts": {
    "path": "src/services/oneOnOnePreparationService.ts",
-   "lines": 452,
+   "lines": 453,
    "exports": [
     "interface OneOnOneContext",
     "interface SuggestedAgenda",
@@ -170131,7 +170179,7 @@
   },
   "src/services/opinionsService.ts": {
    "path": "src/services/opinionsService.ts",
-   "lines": 159,
+   "lines": 160,
    "exports": [
     "type OpinionScope",
     "interface OpinionResponseEntry",
@@ -170554,7 +170602,7 @@
   },
   "src/services/positionsService.ts": {
    "path": "src/services/positionsService.ts",
-   "lines": 492,
+   "lines": 493,
    "exports": [
     "interface Position",
     "interface PositionTaskTemplate",
@@ -170729,7 +170777,7 @@
     {
      "name": "applyPenalty",
      "params": "userId: string, taskScoreId: string, penaltyType: string, xpDeducted: number, coinsDeducted: number = 0, reason?: string",
-     "body": "const { data: { user } } = await supabase.auth.getUser(); const { data, error } = await supabase .rpc(\"apply_task_penalty\", { p_user_id: userId, p_task_score_id: taskScoreId, p_penalty_type: penaltyType, p_xp_deducted: xpDeducted, p_coins_deducted: coinsDeducted, p_reason: (reason ?? null) as unknown as string, p_applied_by: (user?.id ?? null) as unknown as string }); if (error) throw error; return data as string;"
+     "body": "const user = await usuarioDaSessao(); const { data, error } = await supabase .rpc(\"apply_task_penalty\", { p_user_id: userId, p_task_score_id: taskScoreId, p_penalty_type: penaltyType, p_xp_deducted: xpDeducted, p_coins_deducted: coinsDeducted, p_reason: (reason ?? null) as unknown as string, p_applied_by: (user?.id ?? null) as unknown as string }); if (error) throw error; return data as string;"
     }
    ]
   },
@@ -170965,7 +171013,7 @@
   },
   "src/services/pulseSurveysService.ts": {
    "path": "src/services/pulseSurveysService.ts",
-   "lines": 288,
+   "lines": 289,
    "exports": [
     "interface PulseSurvey",
     "interface SurveyQuestion",
@@ -171130,7 +171178,7 @@
   },
   "src/services/pushHistoryService.ts": {
    "path": "src/services/pushHistoryService.ts",
-   "lines": 66,
+   "lines": 67,
    "exports": [
     "type PushLogStatus",
     "interface PushNotificationLog",
@@ -171168,7 +171216,7 @@
   },
   "src/services/pushSubscriptionService.ts": {
    "path": "src/services/pushSubscriptionService.ts",
-   "lines": 466,
+   "lines": 467,
    "exports": [
     "const pushSubscriptionService"
    ],
@@ -171369,7 +171417,7 @@
   },
   "src/services/quizQuestionsService.ts": {
    "path": "src/services/quizQuestionsService.ts",
-   "lines": 335,
+   "lines": 336,
    "exports": [
     "interface QuizOption",
     "interface QuizQuestion",
@@ -171458,7 +171506,7 @@
   },
   "src/services/quizService.ts": {
    "path": "src/services/quizService.ts",
-   "lines": 140,
+   "lines": 141,
    "exports": [
     "interface QuizScore",
     "interface DailyRankingEntry",
@@ -171500,7 +171548,7 @@
   },
   "src/services/quizStatsService.ts": {
    "path": "src/services/quizStatsService.ts",
-   "lines": 166,
+   "lines": 167,
    "exports": [
     "interface QuizAnswer",
     "interface CategoryStats",
@@ -171696,7 +171744,7 @@
   },
   "src/services/salesCampaignsService.ts": {
    "path": "src/services/salesCampaignsService.ts",
-   "lines": 512,
+   "lines": 513,
    "exports": [
     "interface SalesCampaign",
     "interface CampaignParticipant",
@@ -171870,7 +171918,7 @@
   },
   "src/services/savedFiltersService.ts": {
    "path": "src/services/savedFiltersService.ts",
-   "lines": 88,
+   "lines": 89,
    "exports": [
     "type SavedFilter",
     "type SavedFilterInsert",
@@ -172937,7 +172985,7 @@
   },
   "src/services/wagerBudgetService.ts": {
    "path": "src/services/wagerBudgetService.ts",
-   "lines": 91,
+   "lines": 92,
    "exports": [
     "interface WagerBudgetSettings",
     "const WAGER_BUDGET_DEFAULTS",
@@ -173010,7 +173058,7 @@
   },
   "src/services/wagerIntegrityReviewService.ts": {
    "path": "src/services/wagerIntegrityReviewService.ts",
-   "lines": 129,
+   "lines": 130,
    "exports": [
     "type WagerReviewStatus",
     "interface WagerIntegrityReview",
@@ -181363,7 +181411,7 @@
   },
   "src/test/rls.test.ts": {
    "path": "src/test/rls.test.ts",
-   "lines": 63,
+   "lines": 77,
    "is_test": true,
    "tables": [
     {
@@ -181472,7 +181520,7 @@
   },
   "src/test/rpcAccess.test.ts": {
    "path": "src/test/rpcAccess.test.ts",
-   "lines": 99,
+   "lines": 107,
    "is_test": true,
    "rpc": [
     "get_2fa_status",
@@ -182173,6 +182221,20 @@
     "troca a tabela por lista de cards abaixo do breakpoint mobile",
     "o card mostra todos os numeros da linha, inclusive o alvo de SLA",
     "o selo de SLA e o mesmo nos dois layouts"
+   ]
+  },
+  "src/test/telasDiarias177.test.tsx": {
+   "path": "src/test/telasDiarias177.test.tsx",
+   "lines": 185,
+   "is_test": true,
+   "tests": [
+    "Telas diárias renderizam com dados vazios (etapa 177)",
+    "Checkins renderiza as seções de check-in mesmo sem dados",
+    "Leagues renderiza a página de ligas",
+    "Attendance renderiza registro de hoje e recentes",
+    "Index renderiza o dashboard com o título acessível",
+    "Auth renderiza o formulário de entrada quando não há sessão",
+    "Profile renderiza o perfil do usuário logado"
    ]
   },
   "src/test/telemetria404_184.test.tsx": {
@@ -182923,6 +182985,16 @@
     "listByUser devolve [] e propaga erro",
     "recentAlerts usa limite padrão 5 e o informado",
     "recentAlerts respeita limite informado e propaga erro"
+   ]
+  },
+  "src/test/usuarioDaSessao38.test.ts": {
+   "path": "src/test/usuarioDaSessao38.test.ts",
+   "lines": 46,
+   "is_test": true,
+   "tests": [
+    "usuarioDaSessao — sessão local em vez de GET /auth/v1/user (etapa 38)",
+    "devolve o usuário da sessão sem chamar getUser",
+    "sem sessão devolve null e não bate na rede"
    ]
   },
   "src/test/validacaoQuestBuilderForm.test.ts": {
@@ -189220,10 +189292,66 @@
   }
  },
  "git": {
-  "sha": "fe5c6cdcfa1b5862a7608a54c2bad29ad7c1c6b1",
+  "sha": "e63b9a46f94530c6d944e8140863c84496aab513",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "e63b9a4",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "test: cobre as seis telas diarias com render e estado vazio (etapa 177) (#597)",
+    "files": [
+     "src/test/telasDiarias177.test.tsx"
+    ]
+   },
+   {
+    "sha": "2a9b750",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "perf(sessao): usar sessao em memoria nos servicos em vez de GET /auth/v1/user (etapa 38) (#596)",
+    "files": [
+     "src/lib/authSessao.ts",
+     "src/services/aiCourseBuilderService.ts",
+     "src/services/announcementsService.ts",
+     "src/services/bossWinRateGoalService.ts",
+     "src/services/campaignImportService.ts",
+     "src/services/campaignTeamsService.ts",
+     "src/services/celebrationsService.ts",
+     "src/services/checkinsService.ts",
+     "src/services/demographicsService.ts",
+     "src/services/feedbackService.ts",
+     "src/services/goalsService.ts",
+     "src/services/ipWhitelistService.ts",
+     "src/services/leaguesService.ts",
+     "src/services/moodTrackerService.ts",
+     "src/services/oneOnOnePreparationService.ts",
+     "src/services/opinionsService.ts",
+     "src/services/positionsService.ts",
+     "src/services/pulseSurveysService.ts",
+     "src/services/pushHistoryService.ts",
+     "src/services/pushSubscriptionService.ts",
+     "src/services/quizQuestionsService.ts",
+     "src/services/quizService.ts",
+     "src/services/quizStatsService.ts",
+     "src/services/salesCampaignsService.ts",
+     "src/services/savedFiltersService.ts",
+     "src/services/wagerBudgetService.ts",
+     "src/services/wagerIntegrityReviewService.ts",
+     "src/test/usuarioDaSessao38.test.ts"
+    ]
+   },
+   {
+    "sha": "dda4f82",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "test(seguranca): assercoes definitivas nos testes RLS/RPC e vitest.config no typecheck (etapas 170, 175) (#591)",
+    "files": [
+     "src/test/rls.test.ts",
+     "src/test/rpcAccess.test.ts",
+     "tsconfig.node.json"
+    ]
+   },
    {
     "sha": "fe5c6cd",
     "date": "2026-12-07",
@@ -189654,54 +189782,31 @@
      "src/services/shopService.ts",
      "src/test/shopService.test.ts"
     ]
-   },
-   {
-    "sha": "aff66f4",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): humor do check-in vira radiogroup e abas cabem no celular (etapas 100 e 138) (#564)",
-    "files": [
-     "src/components/AvatarCustomizer.tsx",
-     "src/components/PeerRecognition.tsx",
-     "src/components/rbac/RBACDashboard.tsx",
-     "src/pages/BIDashboard.tsx",
-     "src/pages/Checkins.tsx",
-     "src/pages/ExecutiveDashboard.tsx",
-     "src/test/a11yHumorETabs.test.ts"
-    ]
-   },
-   {
-    "sha": "5f30306",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(pwa): convite de instalacao tolera localStorage bloqueado (etapa 153) (#563)",
-    "files": [
-     "src/components/PWAInstallPrompt.tsx",
-     "src/test/pwaStorageBloqueado153.test.tsx"
-    ]
-   },
-   {
-    "sha": "9719538",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "perf(hooks): tira o polling de 30-60 s onde o realtime ja invalida (etapa 122) (#562)",
-    "files": [
-     "src/hooks/useAttendance.ts",
-     "src/hooks/useCombo.ts",
-     "src/hooks/useDuels.ts",
-     "src/hooks/useWeeklyChallenge.ts",
-     "src/pages/RealTimeAnalytics.tsx",
-     "src/test/pollingSemRealtime122.test.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/services/leaguesService.ts",
+    3
+   ],
    [
     "src/pages/IncidentMetrics.tsx",
     3
    ],
    [
-    "src/hooks/useDuels.ts",
+    "src/services/checkinsService.ts",
+    2
+   ],
+   [
+    "src/services/goalsService.ts",
+    2
+   ],
+   [
+    "src/services/ipWhitelistService.ts",
+    2
+   ],
+   [
+    "src/services/quizQuestionsService.ts",
     2
    ],
    [
@@ -189737,15 +189842,7 @@
     2
    ],
    [
-    "src/pages/BIDashboard.tsx",
-    2
-   ],
-   [
     "src/services/enpsService.ts",
-    2
-   ],
-   [
-    "src/services/leaguesService.ts",
     2
    ],
    [
@@ -189766,14 +189863,6 @@
    ],
    [
     "src/components/admin/enps/ENPSSubComponents.tsx",
-    2
-   ],
-   [
-    "src/pages/Checkins.tsx",
-    2
-   ],
-   [
-    "src/components/GlobalSearch.tsx",
     2
    ]
   ]

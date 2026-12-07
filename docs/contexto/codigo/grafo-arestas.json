@@ -4318,6 +4318,9 @@
   "src/integrations/supabase/client.ts": [
    "src/integrations/supabase/types.ts"
   ],
+  "src/lib/authSessao.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/lib/boardChallenge.ts": [
    "src/lib/boardTrail.ts"
   ],
@@ -6113,10 +6116,12 @@
   ],
   "src/services/aiCourseBuilderService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts",
    "src/lib/requestId.ts"
   ],
   "src/services/announcementsService.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts"
   ],
   "src/services/apiKeysService.ts": [
    "src/integrations/supabase/client.ts"
@@ -6182,20 +6187,24 @@
   ],
   "src/services/bossWinRateGoalService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts",
    "src/services/loggingService.ts"
   ],
   "src/services/campaignImportService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts",
    "src/lib/campaignImport.ts",
    "src/services/loggingService.ts"
   ],
   "src/services/campaignTeamsService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts",
    "src/services/loggingService.ts"
   ],
   "src/services/celebrationsService.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/authSessao.ts",
    "src/lib/diaLocal.ts"
   ],
   "src/services/certificationsService.ts": [
@@ -6203,7 +6212,8 @@
    "src/services/notificationsService.ts"
   ],
   "src/services/checkinsService.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts"
   ],
   "src/services/churnPredictionService.ts": [
    "src/lib/requestId.ts",
@@ -6236,7 +6246,8 @@
   ],
   "src/services/demographicsService.ts": [
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/types.ts"
+   "src/integrations/supabase/types.ts",
+   "src/lib/authSessao.ts"
   ],
   "src/services/departmentWarAdminService.ts": [
    "src/integrations/supabase/client.ts",
@@ -6279,10 +6290,12 @@
    "src/services/loggingService.ts"
   ],
   "src/services/feedbackService.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts"
   ],
   "src/services/goalsService.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts"
   ],
   "src/services/highPotentialService.ts": [
    "src/integrations/supabase/client.ts",
@@ -6291,7 +6304,8 @@
    "src/services/profilesService.ts"
   ],
   "src/services/ipWhitelistService.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts"
   ],
   "src/services/kudosService.ts": [
    "src/integrations/supabase/client.ts",
@@ -6304,6 +6318,7 @@
   ],
   "src/services/leaguesService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts",
    "src/lib/diaLocal.ts"
   ],
   "src/services/lightningQuizService.ts": [
@@ -6336,6 +6351,7 @@
   ],
   "src/services/moodTrackerService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts",
    "src/lib/diaLocal.ts"
   ],
   "src/services/nineBoxService.ts": [
@@ -6357,10 +6373,12 @@
   ],
   "src/services/oneOnOnePreparationService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts",
    "src/services/profilesService.ts"
   ],
   "src/services/opinionsService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts",
    "src/lib/opinionChannel.ts",
    "src/services/loggingService.ts"
   ],
@@ -6384,7 +6402,8 @@
   ],
   "src/services/positionsService.ts": [
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/types.ts"
+   "src/integrations/supabase/types.ts",
+   "src/lib/authSessao.ts"
   ],
   "src/services/postmortemActionsService.ts": [
    "src/integrations/supabase/client.ts",
@@ -6408,6 +6427,7 @@
   ],
   "src/services/pulseSurveysService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts",
    "src/lib/sus.ts"
   ],
   "src/services/purchaseGovernanceService.ts": [
@@ -6417,10 +6437,12 @@
   ],
   "src/services/pushHistoryService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts",
    "src/services/loggingService.ts"
   ],
   "src/services/pushSubscriptionService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts",
    "src/lib/deviceFingerprint.ts",
    "src/lib/deviceLabel.ts",
    "src/lib/pushDevices.ts",
@@ -6439,14 +6461,17 @@
   ],
   "src/services/quizQuestionsService.ts": [
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/types.ts"
+   "src/integrations/supabase/types.ts",
+   "src/lib/authSessao.ts"
   ],
   "src/services/quizService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts",
    "src/lib/diaLocal.ts"
   ],
   "src/services/quizStatsService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts",
    "src/services/loggingService.ts"
   ],
   "src/services/rbacService.ts": [
@@ -6456,13 +6481,15 @@
   ],
   "src/services/salesCampaignsService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts",
    "src/lib/requestId.ts",
    "src/services/loggingService.ts",
    "src/services/profilesService.ts"
   ],
   "src/services/savedFiltersService.ts": [
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/types.ts"
+   "src/integrations/supabase/types.ts",
+   "src/lib/authSessao.ts"
   ],
   "src/services/scratchCardService.ts": [
    "src/integrations/supabase/client.ts",
@@ -6535,6 +6562,7 @@
   ],
   "src/services/wagerBudgetService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts",
    "src/services/loggingService.ts"
   ],
   "src/services/wagerIntegrityReviewEventService.ts": [
@@ -6546,6 +6574,7 @@
   ],
   "src/services/wagerIntegrityReviewService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts",
    "src/lib/wagerIntegrity.ts",
    "src/lib/wagerLeaderboard.ts",
    "src/services/loggingService.ts"

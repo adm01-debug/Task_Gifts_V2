@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fe5c6cdcfa1b5862a7608a54c2bad29ad7c1c6b1",
+  "commit": "e63b9a46f94530c6d944e8140863c84496aab513",
   "branch": "main",
-  "data_commit": "2026-12-07T15:38:49-03:00",
+  "data_commit": "2026-12-07T15:45:41-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "e63b9a4",
+    "data": "2026-12-07",
+    "assunto": "test: cobre as seis telas diarias com render e estado vazio (etapa 177) (#597)"
+   },
+   {
+    "sha": "2a9b750",
+    "data": "2026-12-07",
+    "assunto": "perf(sessao): usar sessao em memoria nos servicos em vez de GET /auth/v1/user (etapa 38) (#596)"
+   },
+   {
+    "sha": "dda4f82",
+    "data": "2026-12-07",
+    "assunto": "test(seguranca): assercoes definitivas nos testes RLS/RPC e vitest.config no typecheck (etapas 170, 175) (#591)"
+   },
    {
     "sha": "fe5c6cd",
     "data": "2026-12-07",
@@ -116,24 +131,9 @@
     "sha": "e007b9c",
     "data": "2026-12-07",
     "assunto": "perf(enps): questionario ativo resolvido em uma consulta (etapa 128) (#571)"
-   },
-   {
-    "sha": "4026c8f",
-    "data": "2026-12-07",
-    "assunto": "fix: varredura de contraste ignora testes e perfil mostra erro com retry (etapa 85) (#569)"
-   },
-   {
-    "sha": "f049793",
-    "data": "2026-12-07",
-    "assunto": "fix(a11y): horario da notificacao sem opacidade que derrubava o contraste (etapa 99) (#568)"
-   },
-   {
-    "sha": "6a5d285",
-    "data": "2026-12-07",
-    "assunto": "perf(dashboard): home carregada sob demanda e heatmap fora da carga inicial (etapas 124/126) (#567)"
    }
   ],
-  "arquivos_mudados_7d": 2125,
+  "arquivos_mudados_7d": 2128,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2069,
-  "arquivos_codigo": 1609,
-  "linhas_codigo": 291223,
+  "arquivos_total": 2072,
+  "arquivos_codigo": 1612,
+  "linhas_codigo": 291529,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -320,7 +320,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 507,
+  "testes": 509,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 64
@@ -407,8 +407,8 @@
    "linhas": 13293
   },
   "src/lib": {
-   "arquivos": 139,
-   "linhas": 24791
+   "arquivos": 140,
+   "linhas": 24817
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -420,15 +420,15 @@
   },
   "src/services": {
    "arquivos": 105,
-   "linhas": 23491
+   "linhas": 23518
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 481,
-   "linhas": 63775
+   "arquivos": 483,
+   "linhas": 64028
   },
   "src/types": {
    "arquivos": 2,
@@ -566,8 +566,8 @@
   }
  ],
  "qualidade": {
-  "any": 1460,
-  "console_log": 86,
+  "any": 1462,
+  "console_log": 85,
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 2,

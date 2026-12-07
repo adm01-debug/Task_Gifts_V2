@@ -28,7 +28,7 @@
     "src/components/accessibility/index.ts",
     "src/hooks/useHaptics.ts"
    ],
-   "coberto_por_testes": 13
+   "coberto_por_testes": 14
   },
   {
    "arquivo": "src/components/accessibility/index.ts",
@@ -747,7 +747,7 @@
     "src/components/SoundSettingsCard.tsx",
     "src/hooks/useFeedback.ts"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/use-mobile.tsx",
@@ -4415,7 +4415,7 @@
     "src/components/Providers.tsx",
     "src/components/ThemeToggle.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useTournaments.ts",

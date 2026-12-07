@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 253,
+ "total": 254,
  "por_camada": {
   "integrations": 3,
-  "lib": 139,
+  "lib": 140,
   "python": 3,
   "services": 105,
   "utils": 3
@@ -291,7 +291,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 169,
+   "usado_por": 170,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -452,6 +452,31 @@
    "usado_por_modulos": [],
    "coberto_por_testes": 1,
    "orfao": true
+  },
+  {
+   "arquivo": "src/lib/authSessao.ts",
+   "camada": "lib",
+   "exports": [
+    "usuarioDaSessao"
+   ],
+   "export_default": null,
+   "linhas": 26,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "@supabase/supabase-js"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 26,
+   "usado_por_modulos": [
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/lib/authValidations.ts",
@@ -5167,7 +5192,7 @@
     "aiCourseBuilderService"
    ],
    "export_default": null,
-   "linhas": 98,
+   "linhas": 100,
    "tabelas": [
     "ai_course_jobs"
    ],
@@ -5198,7 +5223,7 @@
     "announcementsService"
    ],
    "export_default": null,
-   "linhas": 229,
+   "linhas": 230,
    "tabelas": [
     "announcement_reactions",
     "announcement_reads",
@@ -5669,7 +5694,7 @@
     "bossWinRateGoalService"
    ],
    "export_default": null,
-   "linhas": 137,
+   "linhas": 138,
    "tabelas": [
     "boss_win_rate_goals"
    ],
@@ -5699,7 +5724,7 @@
     "campaignImportService"
    ],
    "export_default": null,
-   "linhas": 269,
+   "linhas": 270,
    "tabelas": [
     "campaign_result_imports",
     "campaign_result_rows"
@@ -5738,7 +5763,7 @@
     "campaignTeamsService"
    ],
    "export_default": null,
-   "linhas": 324,
+   "linhas": 325,
    "tabelas": [
     "campaign_team_members",
     "campaign_team_split_batches",
@@ -5774,7 +5799,7 @@
     "celebrationsService"
    ],
    "export_default": null,
-   "linhas": 198,
+   "linhas": 199,
    "tabelas": [
     "celebrations",
     "profiles"
@@ -5842,7 +5867,7 @@
     "checkinsService"
    ],
    "export_default": null,
-   "linhas": 210,
+   "linhas": 211,
    "tabelas": [
     "checkin_templates",
     "checkins"
@@ -6081,7 +6106,7 @@
     "valorExibivel"
    ],
    "export_default": null,
-   "linhas": 265,
+   "linhas": 266,
    "tabelas": [
     "demographic_attributes",
     "demographic_values_panel",
@@ -6439,7 +6464,7 @@
     "feedbackService"
    ],
    "export_default": null,
-   "linhas": 493,
+   "linhas": 494,
    "tabelas": [
     "feedback_cycles",
     "feedback_requests",
@@ -6475,7 +6500,7 @@
     "goalsService"
    ],
    "export_default": null,
-   "linhas": 264,
+   "linhas": 265,
    "tabelas": [
     "goal_updates",
     "goals",
@@ -6548,7 +6573,7 @@
     "ipWhitelistService"
    ],
    "export_default": null,
-   "linhas": 151,
+   "linhas": 152,
    "tabelas": [
     "ip_access_logs",
     "ip_whitelist"
@@ -6614,7 +6639,7 @@
     "leaguesService"
    ],
    "export_default": null,
-   "linhas": 334,
+   "linhas": 335,
    "tabelas": [
     "league_history",
     "leagues",
@@ -6896,7 +6921,7 @@
     "moodTrackerService"
    ],
    "export_default": null,
-   "linhas": 209,
+   "linhas": 210,
    "tabelas": [
     "mood_entries",
     "team_members"
@@ -7068,7 +7093,7 @@
     "oneOnOnePreparationService"
    ],
    "export_default": null,
-   "linhas": 452,
+   "linhas": 453,
    "tabelas": [
     "checkins",
     "development_plan_actions",
@@ -7103,7 +7128,7 @@
     "opinionsService"
    ],
    "export_default": null,
-   "linhas": 159,
+   "linhas": 160,
    "tabelas": [
     "opinion_responses",
     "opinions"
@@ -7295,7 +7320,7 @@
     "positionsService"
    ],
    "export_default": null,
-   "linhas": 492,
+   "linhas": 493,
    "tabelas": [
     "penalty_rules",
     "position_task_templates",
@@ -7490,7 +7515,7 @@
     "pulseSurveysService"
    ],
    "export_default": null,
-   "linhas": 288,
+   "linhas": 289,
    "tabelas": [
     "pulse_responses",
     "pulse_surveys"
@@ -7554,7 +7579,7 @@
     "pushHistoryService"
    ],
    "export_default": null,
-   "linhas": 66,
+   "linhas": 67,
    "tabelas": [
     "push_notification_logs",
     "push_subscriptions"
@@ -7581,7 +7606,7 @@
     "pushSubscriptionService"
    ],
    "export_default": null,
-   "linhas": 466,
+   "linhas": 467,
    "tabelas": [
     "notifications",
     "push_subscriptions",
@@ -7664,7 +7689,7 @@
     "quizQuestionsService"
    ],
    "export_default": null,
-   "linhas": 335,
+   "linhas": 336,
    "tabelas": [
     "quiz_options",
     "quiz_questions"
@@ -7699,7 +7724,7 @@
     "quizService"
    ],
    "export_default": null,
-   "linhas": 140,
+   "linhas": 141,
    "tabelas": [
     "profiles",
     "quiz_scores"
@@ -7727,7 +7752,7 @@
     "quizStatsService"
    ],
    "export_default": null,
-   "linhas": 166,
+   "linhas": 167,
    "tabelas": [
     "quiz_answers",
     "quiz_questions"
@@ -7794,7 +7819,7 @@
     "salesCampaignsService"
    ],
    "export_default": null,
-   "linhas": 512,
+   "linhas": 513,
    "tabelas": [
     "campaign_participants",
     "campaign_progress_events",
@@ -7836,7 +7861,7 @@
     "savedFiltersService"
    ],
    "export_default": null,
-   "linhas": 88,
+   "linhas": 89,
    "tabelas": [
     "saved_filters"
    ],
@@ -8351,7 +8376,7 @@
     "wagerBudgetService"
    ],
    "export_default": null,
-   "linhas": 91,
+   "linhas": 92,
    "tabelas": [
     "wager_budget_settings"
    ],
@@ -8408,7 +8433,7 @@
     "wagerIntegrityReviewService"
    ],
    "export_default": null,
-   "linhas": 129,
+   "linhas": 130,
    "tabelas": [
     "wager_integrity_reviews"
    ],
