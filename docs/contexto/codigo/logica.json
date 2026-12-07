@@ -7921,7 +7921,7 @@
     "shopService"
    ],
    "export_default": null,
-   "linhas": 467,
+   "linhas": 471,
    "tabelas": [
     "shop_promotions",
     "shop_purchases",

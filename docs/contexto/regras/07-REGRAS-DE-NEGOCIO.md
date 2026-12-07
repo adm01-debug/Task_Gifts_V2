@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aff66f4da7` · branch `main` · 2026-12-07 14:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f049793a04` · branch `main` · 2026-12-07 15:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3832,7 +3832,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5424 testes em 478 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5442 testes em 481 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3846,11 +3846,11 @@ _nenhum item encontrado_
 | `src/test/profilesService.test.ts` | 42 | profilesService — leitura pública · getPublicByIds deduplica, descarta vazios e filtra linhas sem id · getPublicByIds não consulta o banco sem ids · getPublicByIds propaga erro … |
 | `src/test/pushDevices.simulation.test.ts` | 42 | buildDeviceList — saneamento de linhas · descarta linhas sem id ou sem endpoint · nunca quebra com entrada nula/indefinida · deduplica ids repetidos mantendo a primeira ocorrência … |
 | `src/test/avatarService.test.ts` | 41 | avatarService.getAllItems · lista só itens ativos, por categoria e raridade · sem itens devolve [] · erro propaga … |
+| `src/test/shopService.test.ts` | 41 | shopService — catálogo · getRewards só traz ativas, ordenadas por raridade e preço · getRewards devolve [] com data null · getRewardsByCategory filtra categoria … |
 | `src/test/engagementReportsService.test.ts` | 40 | engagementReportsService.getCompletionTrend · devolve um ponto por mês, do mais antigo ao atual · abandono é 30% das tarefas não concluídas, arredondado · nunca reporta abandono negativo … |
 | `src/test/loggingService.test.ts` | 40 | buffer de logs · começa vazio · registra entrada com nível, mensagem, contexto e carimbo · getRecentLogs limita pela quantidade pedida e devolve os mais novos … |
 | `src/test/opinionsService.test.ts` | 40 | opinionsService.listFeed · chama a RPC com escopo, status e limite 100 · status padrão é nulo · descarta linhas que a guarda de anonimato rejeita … |
 | `src/test/positionsService.test.ts` | 39 | positionsService — cargos · lista cargos ordenados por nome · lista vazia vira [] · cargos ativos filtram por is_active … |
-| `src/test/shopService.test.ts` | 39 | shopService — catálogo · getRewards só traz ativas, ordenadas por raridade e preço · getRewards devolve [] com data null · getRewardsByCategory filtra categoria … |
 | `src/test/duelsService.test.ts` | 38 | duelsService — leitura com perfis · getUserDuels busca pelos dois lados e anexa os perfis · getUserDuels deduplica os ids ao pedir perfis · getUserDuels devolve [] e não anexa perfis sem duelos … |
 | `src/test/feedbackService.test.ts` | 37 | aggregateFeedbackSummary · média arredondada em uma casa · sem respostas devolve zero e listas vazias · respostas sem nota não entram na média nem na contagem … |
 | `src/test/behavioralBadgesService.test.ts` | 36 | behavioralBadgesService.getUserMetrics · conta feedbacks dados e recebidos · kudos consulta from_user_id e to_user_id separadamente · semanas consecutivas de check-in param na primeira falha … |
@@ -4066,6 +4066,7 @@ _nenhum item encontrado_
 | `src/test/cardPackNotifications.simulation.test.ts` | 7 | notificação de pacote de cartas · gera payload válido para toda origem e tamanho 1..20 (120 cenários) · chave de dedupe é única por pacote (1000 cenários) · mesmo pacote sempre produz a mesma chave (determinismo) … |
 | `src/test/cardsEconomiaEEngajamento.test.tsx` | 7 | SinalDeEngajamento · mostra pontuacao, tendencia e sugestoes do motor puro · nao renderiza lista vazia quando nao ha sugestao · SaudeDaEconomia … |
 | `src/test/executiveService.test.ts` | 7 | executiveService · getMetrics devolve o objeto da RPC · getMetrics propaga e registra erro · getMonthlyTrends devolve a lista e tolera data null … |
+| `src/test/feedAcoes93.test.ts` | 7 | Ações do feed alcançáveis no toque e no teclado (etapa 93) · o item do feed usa as reações persistidas, não botões decorativos · comentar abre os comentários da atividade, com a contagem real · não sobrou botão de curtir com estado local que não gravava nada … |
 | `src/test/goalBetCountdown.test.ts` | 7 | computeGoalBetCountdown · ignora mercados que não estão abertos · marca como fechado quando o prazo já passou · classifica urgência por faixas … |
 | `src/test/goalBetHistoryCsv.test.ts` | 7 | buildGoalBetHistoryCsv · gera cabeçalho, linhas e totais · neutraliza injeção de fórmula e escapa separador · data inválida vira campo vazio e anulado é rotulado … |
 | `src/test/goalBetOrdering.test.ts` | 7 | sortMarketsByUrgency · coloca abertos antes de travados, apurados, anulados e rascunhos · dentro dos abertos, quem fecha antes vem primeiro · encerrados saem do mais recente para o mais antigo … |
@@ -4093,6 +4094,7 @@ _nenhum item encontrado_
 | `src/test/bossReport.simulation.test.ts` | 6 | buildBossReport — simulação massiva · mantém coerência entre seções em 600 cenários · gera CSV multi-seção seguro contra injeção de fórmula · sem janela, o resumo equivale ao motor de histórico … |
 | `src/test/bossWinRateGoals.simulation.test.ts` | 6 | evaluateWinRateGoals — simulação massiva · mantém invariantes em 800 cenários · não sobrepõe janelas: batalha do limite entra em apenas uma · detecta queda crítica de aproveitamento … |
 | `src/test/botaoFeedbackNeutro.test.tsx` | 6 | Button não promete sucesso no clique (etapa 56) · variante hero não toca som nenhum no clique (o resultado decide) · Excluir (destructive) não soa erro enquanto a ação ainda pode dar certo (etapa 74) · asChild (link) tem o mesmo toque do botão normal … |
+| `src/test/bundleHomeAdiada124.test.ts` | 6 | Chunk de entrada não puxa o dashboard (etapa 124) · a home é carregada sob demanda, com o mesmo loader das outras rotas · o login continua estático: é a primeira tela de quem não tem sessão · Heatmap só consulta quando aparece na tela (etapa 126, fase 1) … |
 | `src/test/buscaTelasAcoes173.test.tsx` | 6 | etapa 173 — escopo da busca · le os prefixos sem apagar o termo · colaborador nao ve telas de admin nem acoes de gestor · admin ve telas /admin e acoes de admin … |
 | `src/test/certificates.simulation.test.ts` | 6 | certificados verificáveis — simulação · gera códigos sempre no formato público esperado (500 cenários) · nunca usa caracteres ambíguos (0, O, 1, I) · monta URL de verificação absoluta e sem barras duplicadas … |
 | `src/test/chunkComRetry.test.tsx` | 6 | recuperacao de falha de chunk (etapa 58) · reconhece o erro de chunk e ignora erro comum · tenta o import de novo apos 800 ms antes de desistir · a tela de falha de chunk oferece atualizar, sem falar em equipe notificada … |
@@ -4134,9 +4136,7 @@ _nenhum item encontrado_
 | `src/test/aiCourseBuilderService.test.ts` | 5 | aiCourseBuilderService.uploadAndCreateJob · grava o arquivo em caminho seguro e devolve o job · apaga o arquivo do bucket quando a criação do job falha · propaga o erro do job mesmo se a limpeza do bucket falhar … |
 | `src/test/appAriaPwa.test.ts` | 5 | avisos que o leitor de tela precisa ouvir · a tela de carregamento de rota tem role e aria-live · o banner de offline se anuncia sozinho · instalação do PWA e aviso de rede no desktop … |
 | `src/test/auctionNotifications.simulation.test.ts` | 5 | notificações de apuração de leilão · não notifica ninguém quando não há lances · avisa o vencedor de item esgotado em vez de vitória · respeita a preferência desligada sem suprimir o estorno … |
-| `src/test/auth2faFailClosed.test.tsx` | 5 | login com segundo fator (fail-closed) · reabre a sessao ANTES de ler user_two_factor e nao libera no escuro · codigo errado derruba a sessao reaberta · codigo correto conclui o login sem deslogar de novo … |
-| `src/test/boardStatsPdf.simulation.test.ts` | 5 | boardStatsPdf — invariantes · gera nome .pdf coerente com o CSV e cabeçalho estável · tolera payload nulo/corrompido sem lançar nem vazar NaN · boardStatsPdf — simulação em massa … |
-| … +178 linhas — lista completa em `context.json` | | |
+| … +181 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4495,4 +4495,4 @@ _nenhum item encontrado_
 | tambem fecha; aqui o botao Fechar apenas remove o parametro. */ | `src/pages/TrailDetail.tsx` |
 | o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhookSubscriptionDetail.tsx` |
 | o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhookSubscriptionDetail.tsx` |
-| … +110 linhas — lista completa em `context.json` | |
+| … +111 linhas — lista completa em `context.json` | |

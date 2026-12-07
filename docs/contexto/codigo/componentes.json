@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 554,
+ "total": 555,
  "orfaos": 16,
  "nomes_duplicados": {
   "CopilotAlert": [
@@ -180,7 +180,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -189,7 +189,7 @@
     "ActivityHeatmap"
    ],
    "export_default": null,
-   "linhas": 346,
+   "linhas": 349,
    "dominio": "components",
    "hooks_locais": [
     "useActivityHeatmapData",
@@ -199,7 +199,7 @@
     "audit_logs"
    ],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -216,7 +216,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -2475,6 +2475,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/dashboard/ActivityHeatmapWidget.tsx",
+   "exports": [
+    "ActivityHeatmapWidget"
+   ],
+   "export_default": null,
+   "linhas": 12,
+   "dominio": "components/dashboard",
+   "hooks_locais": [
+    "useActivityHeatmapData"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/dashboard/DashboardFooter.tsx",
    "exports": [
     "DashboardFooter"
@@ -2528,11 +2544,9 @@
     "DashboardRightColumn"
    ],
    "export_default": null,
-   "linhas": 181,
+   "linhas": 180,
    "dominio": "components/dashboard",
-   "hooks_locais": [
-    "useActivityHeatmapData"
-   ],
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -8620,7 +8634,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 0,
    "orfao": false
   },
   {
@@ -9354,10 +9368,12 @@
     "SocialFeedPage"
    ],
    "export_default": "SocialFeedPage",
-   "linhas": 308,
+   "linhas": 291,
    "dominio": "pages",
    "hooks_locais": [
+    "useActivityReactions",
     "useAuth",
+    "useCommentsCounts",
     "useRealceDeNotificacao",
     "useSEO",
     "useSocialFeed"

@@ -78,7 +78,7 @@
    "hooks_exportados": [
     "useActivityHeatmapData"
    ],
-   "linhas": 346,
+   "linhas": 349,
    "dominio": "components",
    "tabelas": [
     "audit_logs"
@@ -91,8 +91,9 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
+    "src/components/dashboard/ActivityHeatmapWidget.tsx",
     "src/components/dashboard/DashboardRightColumn.tsx"
    ],
    "coberto_por_testes": 0
@@ -886,10 +887,11 @@
    "canais_realtime": [
     "activity-comments-${activityId}"
    ],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/ActivityComments.tsx",
-    "src/components/SocialFeed.tsx"
+    "src/components/SocialFeed.tsx",
+    "src/pages/SocialFeed.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -914,10 +916,11 @@
    "canais_realtime": [
     "activity-reactions-realtime"
    ],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/ActivityReactions.tsx",
-    "src/components/SocialFeed.tsx"
+    "src/components/SocialFeed.tsx",
+    "src/pages/SocialFeed.tsx"
    ],
    "coberto_por_testes": 0
   },

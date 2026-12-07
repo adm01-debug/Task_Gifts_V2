@@ -7,7 +7,7 @@
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (458)",
+   "src/components (459)",
    "src/pages (87)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (469)",
+   "co-localizado (*.test) (472)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (554)"
+  ".tsx (555)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(a11y): humor do check-in vira radiogroup e abas cabem no celular (etapas 100 e 138) (#564)",
-   "fix(pwa): convite de instalacao tolera localStorage bloqueado (etapa 153) (#563)",
-   "perf(hooks): tira o polling de 30-60 s onde o realtime ja invalida (etapa 122) (#562)",
-   "fix(ux): roleta escala no celular e sitemap das rotas publicas (etapas 139 e 155) (#560)",
-   "fix(admin): logo da organizacao deixa de sumir no aniversario da URL (etapa 34) (#559)"
+   "fix(a11y): horario da notificacao sem opacidade que derrubava o contraste (etapa 99) (#568)",
+   "perf(dashboard): home carregada sob demanda e heatmap fora da carga inicial (etapas 124/126) (#567)",
+   "feat(feed): reacoes e comentarios reais no lugar de botoes sem acao (etapa 93) (#566)",
+   "perf(loja): historico e lista admin de resgates com limite e colunas usadas (etapa 132) (#565)",
+   "fix(a11y): humor do check-in vira radiogroup e abas cabem no celular (etapas 100 e 138) (#564)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

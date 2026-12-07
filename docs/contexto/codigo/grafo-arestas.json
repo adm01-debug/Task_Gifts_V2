@@ -43,8 +43,7 @@
    "src/lib/redirecionamentoSeguro.ts",
    "src/lib/routeChunks.ts",
    "src/lib/webVitals.ts",
-   "src/pages/Auth.tsx",
-   "src/pages/Index.tsx"
+   "src/pages/Auth.tsx"
   ],
   "src/components/AICoachDialog.tsx": [
    "src/components/ui/badge.tsx",
@@ -1871,6 +1870,9 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx"
   ],
+  "src/components/dashboard/ActivityHeatmapWidget.tsx": [
+   "src/components/ActivityHeatmap.tsx"
+  ],
   "src/components/dashboard/DashboardFooter.tsx": [
    "src/lib/utils.ts"
   ],
@@ -1931,6 +1933,7 @@
    "src/components/StaggeredContainer.tsx",
    "src/components/WeeklyChallengeCard.tsx",
    "src/components/WeeklyPerformanceComparison.tsx",
+   "src/components/dashboard/ActivityHeatmapWidget.tsx",
    "src/components/dashboard/LazyWidget.tsx",
    "src/components/ui/daily-challenges.tsx",
    "src/components/ui/streak-tracker.tsx",
@@ -5933,6 +5936,8 @@
    "src/components/ui/tabs.tsx"
   ],
   "src/pages/SocialFeed.tsx": [
+   "src/components/ActivityComments.tsx",
+   "src/components/ActivityReactions.tsx",
    "src/components/SEOHead.tsx",
    "src/components/SectionErrorBoundary.tsx",
    "src/components/mobile/MobilePageLayout.tsx",
@@ -5948,6 +5953,8 @@
    "src/components/ui/popover.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/hooks/useActivityComments.ts",
+   "src/hooks/useActivityReactions.ts",
    "src/hooks/useAuth.tsx",
    "src/hooks/useDestaqueDeNotificacao.ts",
    "src/hooks/useSEO.ts",

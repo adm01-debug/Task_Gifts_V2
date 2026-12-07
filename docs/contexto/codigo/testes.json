@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 494,
+ "total": 497,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 485
+  "unit": 488
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 469
+   "arquivos": 472
   },
   {
    "padrao": "outro",
@@ -822,6 +822,13 @@
    "casos": 4
   },
   {
+   "arquivo": "src/test/bundleHomeAdiada124.test.ts",
+   "tipo": "unit",
+   "linhas": 37,
+   "testa": [],
+   "casos": 4
+  },
+  {
    "arquivo": "src/test/buscaGlobalDestino.test.tsx",
    "tipo": "unit",
    "linhas": 77,
@@ -1184,6 +1191,13 @@
    "casos": 3
   },
   {
+   "arquivo": "src/test/contrasteRotulosInformativos99.test.ts",
+   "tipo": "unit",
+   "linhas": 20,
+   "testa": [],
+   "casos": 2
+  },
+  {
    "arquivo": "src/test/contrasteTokens.test.ts",
    "tipo": "unit",
    "linhas": 76,
@@ -1535,6 +1549,13 @@
     "src/pages/AdminTelemetria.tsx"
    ],
    "casos": 12
+  },
+  {
+   "arquivo": "src/test/feedAcoes93.test.ts",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [],
+   "casos": 6
   },
   {
    "arquivo": "src/test/feedback360Flow.test.tsx",
@@ -3515,13 +3536,13 @@
   {
    "arquivo": "src/test/shopService.test.ts",
    "tipo": "unit",
-   "linhas": 306,
+   "linhas": 335,
    "testa": [
     "src/services/auditService.ts",
     "src/services/notificationsService.ts",
     "src/services/shopService.ts"
    ],
-   "casos": 34
+   "casos": 36
   },
   {
    "arquivo": "src/test/sidebarDisclosure.test.tsx",

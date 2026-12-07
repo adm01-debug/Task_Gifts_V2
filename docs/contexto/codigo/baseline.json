@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "aff66f4da7e10e3b67a339f4b8a23a9a685285b0",
+  "commit": "f049793a04adef0c51ab72d992951689d393f42e",
   "branch": "main",
-  "data_commit": "2026-12-07T11:49:41-03:00",
+  "data_commit": "2026-12-07T11:58:14-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "f049793",
+    "data": "2026-12-07",
+    "assunto": "fix(a11y): horario da notificacao sem opacidade que derrubava o contraste (etapa 99) (#568)"
+   },
+   {
+    "sha": "6a5d285",
+    "data": "2026-12-07",
+    "assunto": "perf(dashboard): home carregada sob demanda e heatmap fora da carga inicial (etapas 124/126) (#567)"
+   },
+   {
+    "sha": "ef45876",
+    "data": "2026-12-07",
+    "assunto": "feat(feed): reacoes e comentarios reais no lugar de botoes sem acao (etapa 93) (#566)"
+   },
+   {
+    "sha": "ecac374",
+    "data": "2026-12-07",
+    "assunto": "perf(loja): historico e lista admin de resgates com limite e colunas usadas (etapa 132) (#565)"
+   },
    {
     "sha": "aff66f4",
     "data": "2026-12-07",
@@ -111,29 +131,9 @@
     "sha": "37bf46a",
     "data": "2026-12-07",
     "assunto": "fix(validacao): telas de senha usam os schemas centrais (A21) (#540)"
-   },
-   {
-    "sha": "d96abe4",
-    "data": "2026-12-07",
-    "assunto": "fix(a11y): link /profile#hash tambem move o foco para a secao (A13) (#539)"
-   },
-   {
-    "sha": "d9747f5",
-    "data": "2026-12-07",
-    "assunto": "fix(rotas): rota /security-dashboard declara o redirecionamento real (A65) (#538)"
-   },
-   {
-    "sha": "fb011e5",
-    "data": "2026-12-07",
-    "assunto": "fix: conquista notificada não aparecia no Index (A10) (#537)"
-   },
-   {
-    "sha": "5daa234",
-    "data": "2026-12-07",
-    "assunto": "test: cobre trilhas e campanhas de vendas (A23) (#536)"
    }
   ],
-  "arquivos_mudados_7d": 1219,
+  "arquivos_mudados_7d": 1223,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/App.tsx",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "pasta": "src/components/rbac",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": "src/pages/Shop.tsx",
@@ -262,8 +262,16 @@
     "mudancas": 12
    },
    {
+    "arquivo": "src/pages/SocialFeed.tsx",
+    "mudancas": 12
+   },
+   {
     "arquivo": "src/pages/WebhookSubscriptionDetail.tsx",
     "mudancas": 12
+   },
+   {
+    "arquivo": "src/components/NotificationCenter.tsx",
+    "mudancas": 11
    },
    {
     "arquivo": "src/components/PeerRecognition.tsx",
@@ -288,14 +296,6 @@
    {
     "arquivo": "src/pages/Duels.tsx",
     "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/PersonalStats.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/SocialFeed.tsx",
-    "mudancas": 11
    }
   ],
   "autores_30d": [
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2057,
-  "arquivos_codigo": 1597,
-  "linhas_codigo": 290684,
+  "arquivos_total": 2061,
+  "arquivos_codigo": 1601,
+  "linhas_codigo": 290817,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 75,
-  "componentes": 554,
+  "componentes": 555,
   "hooks": 172,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 494,
+  "testes": 497,
   "workflows": 7,
   "scripts": 34,
   "docs_md": 64
@@ -391,8 +391,8 @@
    "linhas": 450
   },
   "src/components": {
-   "arquivos": 495,
-   "linhas": 86826
+   "arquivos": 496,
+   "linhas": 86840
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,19 +424,19 @@
   },
   "src/pages": {
    "arquivos": 88,
-   "linhas": 26310
+   "linhas": 26293
   },
   "src/services": {
    "arquivos": 104,
-   "linhas": 23428
+   "linhas": 23432
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 468,
-   "linhas": 63216
+   "arquivos": 471,
+   "linhas": 63348
   },
   "src/types": {
    "arquivos": 2,
@@ -574,7 +574,7 @@
   }
  ],
  "qualidade": {
-  "any": 1456,
+  "any": 1460,
   "console_log": 88,
   "ts_ignore": 0,
   "eslint_disable": 0,
