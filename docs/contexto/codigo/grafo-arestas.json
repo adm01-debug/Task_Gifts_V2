@@ -5250,7 +5250,6 @@
    "src/services/slaTargetsService.ts"
   ],
   "src/pages/Index.tsx": [
-   "src/components/AchievementSystem.tsx",
    "src/components/AppSidebar.tsx",
    "src/components/MobileDrawer.tsx",
    "src/components/PageWrapper.tsx",

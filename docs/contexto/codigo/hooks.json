@@ -67,10 +67,9 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "usado_por_arquivos": [
-    "src/contexts/AchievementNotificationContext.tsx",
-    "src/pages/Index.tsx"
+    "src/contexts/AchievementNotificationContext.tsx"
    ],
    "coberto_por_testes": 0
   },

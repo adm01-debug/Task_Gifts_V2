@@ -161,7 +161,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -8604,10 +8604,9 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 234,
+   "linhas": 217,
    "dominio": "pages",
    "hooks_locais": [
-    "useAchievements",
     "useCompetencyAlerts",
     "useIsMobileWithHydration",
     "useListenToRankChanges",

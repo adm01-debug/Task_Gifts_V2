@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5daa234c655fcd6a497a2d1a0df38b1574a51a07",
+  "commit": "fb011e553032a5ed75d30f26735760f8ef5e5d8c",
   "branch": "main",
-  "data_commit": "2026-12-07T03:52:24-03:00",
+  "data_commit": "2026-12-07T04:30:39-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "fb011e5",
+    "data": "2026-12-07",
+    "assunto": "fix: conquista notificada não aparecia no Index (A10) (#537)"
+   },
    {
     "sha": "5daa234",
     "data": "2026-12-07",
@@ -126,11 +131,6 @@
     "sha": "d080e18",
     "data": "2026-12-06",
     "assunto": "feat(seguranca): CSP completa, precache enxuto e caches limpos no logout (anexo A19/A24/A25/A63) (#499)"
-   },
-   {
-    "sha": "b22325f",
-    "data": "2026-12-06",
-    "assunto": "feat(observabilidade): release e environment corretos no Sentry (etapa 191) (#482)"
    }
   ],
   "arquivos_mudados_7d": 1190,
@@ -214,11 +214,11 @@
     "mudancas": 20
    },
    {
-    "arquivo": "src/components/MobileDrawer.tsx",
-    "mudancas": 16
+    "arquivo": "src/index.css",
+    "mudancas": 17
    },
    {
-    "arquivo": "src/index.css",
+    "arquivo": "src/components/MobileDrawer.tsx",
     "mudancas": 16
    },
    {
@@ -254,6 +254,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": "src/pages/Index.tsx",
+    "mudancas": 12
+   },
+   {
     "arquivo": "src/pages/WebhookSubscriptionDetail.tsx",
     "mudancas": 12
    },
@@ -271,10 +275,6 @@
    },
    {
     "arquivo": "src/pages/Duels.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/Index.tsx",
     "mudancas": 11
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2036,
   "arquivos_codigo": 1579,
-  "linhas_codigo": 289196,
+  "linhas_codigo": 289179,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 26340
+   "linhas": 26323
   },
   "src/services": {
    "arquivos": 104,

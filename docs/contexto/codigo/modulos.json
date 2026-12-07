@@ -12250,7 +12250,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 26340,
+   "linhas": 26323,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -12355,7 +12355,6 @@
     "useAccessibility",
     "useAccessibilityOpcoes",
     "useAchievementNotification",
-    "useAchievements",
     "useActionPlanItems",
     "useActionPlans",
     "useActivateQuest",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5daa234c655fcd6a497a2d1a0df38b1574a51a07",
+  "sha": "fb011e553032a5ed75d30f26735760f8ef5e5d8c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 07:11 UTC",
+  "generated_at": "2026-12-07 07:36 UTC",
   "files_total": 2047,
   "code_files": 1927,
-  "code_lines": 336418
+  "code_lines": 336401
  },
  "version": "1.3.2",
- "facts_hash": "101264f9f1e097dd",
+ "facts_hash": "a7163ef4236fc519",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -49777,7 +49777,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 249
+    "deps_count": 248
    },
    {
     "path": "",
@@ -56095,7 +56095,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 26340,
+   "lines": 26323,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -162972,7 +162972,7 @@
   },
   "src/pages/Index.tsx": {
    "path": "src/pages/Index.tsx",
-   "lines": 234,
+   "lines": 217,
    "exports": [
     "default Index"
    ],
@@ -187689,10 +187689,20 @@
   }
  },
  "git": {
-  "sha": "5daa234c655fcd6a497a2d1a0df38b1574a51a07",
+  "sha": "fb011e553032a5ed75d30f26735760f8ef5e5d8c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "fb011e5",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix: conquista notificada não aparecia no Index (A10) (#537)",
+    "files": [
+     "src/index.css",
+     "src/pages/Index.tsx"
+    ]
+   },
    {
     "sha": "5daa234",
     "date": "2026-12-07",
@@ -188286,33 +188296,6 @@
     "files": [
      "src/App.tsx"
     ]
-   },
-   {
-    "sha": "df54bdf",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): subir piso de fonte dos graficos para 12px (anexo A69) (#497)",
-    "files": [
-     "src/components/AnalyticsWidget.tsx",
-     "src/components/CompetencyRadar.tsx",
-     "src/components/WeeklyPerformanceComparison.tsx",
-     "src/components/admin/ENPSTrendChart.tsx",
-     "src/components/admin/telemetry/TelemetryCharts.tsx",
-     "src/components/analytics/AnalyticsChartTabs.tsx",
-     "src/components/boss/BossTrendChart.tsx",
-     "src/components/campaigns/CampaignProgressChart.tsx",
-     "src/components/engagement/diagnostics/NpsHistoryChart.tsx",
-     "src/components/luckywheel/LuckyWheelPayoutTrend.tsx",
-     "src/components/manager/TeamCompetencyDashboard.tsx",
-     "src/components/prediction/OddsHistoryChart.tsx",
-     "src/components/security/PushOutboxHealthTrend.tsx",
-     "src/pages/ErrorBudget.tsx",
-     "src/pages/ExecutiveMonthlyReport.tsx",
-     "src/pages/PersonalStats.tsx",
-     "src/pages/ReliabilitySLO.tsx",
-     "src/pages/SecurityDigests.tsx",
-     "src/pages/WebhooksAdmin.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -188322,10 +188305,6 @@
    ],
    [
     "src/services/profilesService.ts",
-    3
-   ],
-   [
-    "src/pages/PersonalStats.tsx",
     3
    ],
    [
@@ -188373,14 +188352,6 @@
     2
    ],
    [
-    "src/components/WeeklyPerformanceComparison.tsx",
-    2
-   ],
-   [
-    "src/components/admin/ENPSTrendChart.tsx",
-    2
-   ],
-   [
     "src/components/admin/GoalsManager.tsx",
     2
    ],
@@ -188389,11 +188360,23 @@
     2
    ],
    [
-    "src/components/admin/telemetry/TelemetryCharts.tsx",
+    "src/contexts/OnboardingTourContext.tsx",
     2
    ],
    [
-    "src/components/manager/TeamCompetencyDashboard.tsx",
+    "src/hooks/useActivityComments.ts",
+    2
+   ],
+   [
+    "src/pages/AdminPanel.tsx",
+    2
+   ],
+   [
+    "src/pages/Checkins.tsx",
+    2
+   ],
+   [
+    "src/pages/Duels.tsx",
     2
    ]
   ]
