@@ -99,7 +99,7 @@ export const rbacService = {
         .order("name", { ascending: true });
 
       if (error) throw error;
-      return data as Permission[];
+      return (data ?? []) as Permission[];
     } catch (error) {
       logger.apiError("getPermissions", error, "RBACService");
       return [];
