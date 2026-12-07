@@ -12,6 +12,16 @@ const VERSAO_DO_APP =
   process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ||
   "dev";
 
+// Dependencias transitivas: sem elas, o chunk da lib ficaria incompleto e o
+// restante cairia em "vendor" (carregado em toda rota).
+const PACOTES_CHARTS = new Set([
+  "recharts", "victory-vendor", "react-smooth", "recharts-scale", "decimal.js-light",
+  "@reduxjs/toolkit", "react-redux", "reselect", "immer",
+]);
+const PACOTES_PDF = new Set(["jspdf", "jspdf-autotable", "html2canvas", "canvg", "fflate", "fast-png", "dompurify"]);
+const PACOTES_EXCEL = new Set(["exceljs", "jszip", "fast-csv", "archiver", "unzipper", "saxes", "tmp"]);
+const PACOTES_REACT = new Set(["react", "react-dom", "scheduler"]);
+
 export default defineConfig(() => ({
   define: {
     "import.meta.env.VITE_APP_VERSION": JSON.stringify(VERSAO_DO_APP),
@@ -191,22 +201,25 @@ export default defineConfig(() => ({
     sourcemap: "hidden",
     rollupOptions: {
       output: {
-        // Vite 8 (rolldown) exige manualChunks como função; preserva a intenção
-        // original de separar libs pesadas em chunks próprios.
+        // Vite 8 (rolldown) exige manualChunks como função. O casamento é por
+        // PASTA do pacote e inclui as dependencias transitivas (etapa 130):
+        // casar só o nome do pacote deixava victory-vendor/html2canvas/jszip
+        // no catch-all "vendor", carregado por toda página.
         manualChunks(id: string) {
-          if (!id.includes("node_modules")) return undefined;
-          if (id.includes("recharts")) return "charts";
-          if (id.includes("framer-motion")) return "animation";
-          if (id.includes("@supabase")) return "supabase";
-          if (id.includes("@tanstack")) return "query";
-          if (id.includes("lucide-react")) return "ui";
-          // Anexo A19: pdf/excel sao usados sob demanda; o precache do SW não
-          // pode baixar essas libs para todo usuário no primeiro acesso.
-          if (id.includes("jspdf")) return "pdf";
-          if (id.includes("exceljs")) return "excel";
-          if (id.includes("@radix-ui")) return "radix";
-          if (id.includes("@sentry")) return "sentry";
-          if (id.includes("date-fns")) return "date";
+          const pasta = id.match(/[\\/]node_modules[\\/]([^\\/]+)[\\/]/);
+          if (!pasta) return undefined;
+          const pkg = pasta[1];
+          if (PACOTES_CHARTS.has(pkg)) return "charts";
+          if (PACOTES_PDF.has(pkg)) return "pdf";
+          if (PACOTES_EXCEL.has(pkg)) return "excel";
+          if (PACOTES_REACT.has(pkg)) return "react";
+          if (pkg === "framer-motion") return "animation";
+          if (pkg.startsWith("@supabase")) return "supabase";
+          if (pkg.startsWith("@tanstack")) return "query";
+          if (pkg === "lucide-react") return "ui";
+          if (pkg.startsWith("@radix-ui")) return "radix";
+          if (pkg.startsWith("@sentry")) return "sentry";
+          if (pkg === "date-fns") return "date";
           return "vendor";
         },
       },
