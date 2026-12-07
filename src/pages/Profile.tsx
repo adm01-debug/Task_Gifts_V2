@@ -2,11 +2,12 @@ import { motion } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useEffect, useState } from "react";
 import { profilesService } from "@/services/profilesService";
 import { profileUpdateSchema } from "@/lib/validations";
+import { rolarParaOAlvoDoHash } from "@/lib/deepLink";
 import { Zap, Flame, Star, Target, Edit2 } from "lucide-react";
 import { RankingBadge } from "@/components/RankingBadge";
 import { AvatarPreview } from "@/components/AvatarPreview";
@@ -84,7 +85,6 @@ interface ProfileData {
 const Profile = () => {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
-  const location = useLocation();
   // `/profile?user=<id>` e o perfil de outra pessoa, aberto pela busca global.
   const [searchParams] = useSearchParams();
   const perfilVisitado = searchParams.get("user");
@@ -106,11 +106,12 @@ const Profile = () => {
 
   // Push de "dispositivo removido" aponta para /profile#dispositivos; o hash
   // so pode ser rolado depois que o perfil sai do estado de carregamento.
+  // rolarParaOAlvoDoHash tambem move o foco para a secao, o que faz o leitor
+  // de tela anunciar o destino em vez de manter o usuario no topo da pagina.
   useEffect(() => {
-    if (loading || loadingProfile || !location.hash) return;
-    const alvo = document.getElementById(location.hash.slice(1));
-    alvo?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [loading, loadingProfile, location.hash]);
+    if (loading || loadingProfile) return;
+    rolarParaOAlvoDoHash();
+  }, [loading, loadingProfile]);
 
   const fetchProfile = async () => {
     if (!user) return;
