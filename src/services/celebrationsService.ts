@@ -1,6 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import { diaLocal } from "@/lib/diaLocal";
 import type { Database } from "@/integrations/supabase/types";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export interface Celebration {
   id: string;
@@ -68,7 +69,7 @@ export const celebrationsService = {
   },
 
   async getMyCelebrations(): Promise<Celebration[]> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
@@ -82,7 +83,7 @@ export const celebrationsService = {
   },
 
   async createCelebration(celebration: CelebrationInsert): Promise<Celebration> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
@@ -99,7 +100,7 @@ export const celebrationsService = {
   },
 
   async updateProfileDates(birthDate?: string, hireDate?: string): Promise<void> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const updates: Pick<Database["public"]["Tables"]["profiles"]["Update"], "birth_date" | "hire_date"> = {};

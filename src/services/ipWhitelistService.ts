@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export interface IpWhitelistEntry {
   id: string;
@@ -46,7 +47,7 @@ class IpWhitelistService {
   }
 
   async addIp(input: CreateIpWhitelistInput): Promise<IpWhitelistEntry> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     
     const { data, error } = await supabase
       .from('ip_whitelist')

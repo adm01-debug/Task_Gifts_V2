@@ -2,6 +2,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { logger } from "./loggingService";
 import { invokeEdgeSafe } from "@/lib/requestId";
 import { profilesService } from "./profilesService";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export interface SalesCampaign {
   id: string;
@@ -175,7 +176,7 @@ export const salesCampaignsService = {
   },
 
   async create(payload: CampaignInsert): Promise<SalesCampaign> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Não autenticado");
     const { data, error } = await db
       .from("sales_campaigns")
@@ -221,7 +222,7 @@ export const salesCampaignsService = {
   },
 
   async getMyParticipation(campaignId: string): Promise<CampaignParticipant | null> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) return null;
     const { data, error } = await db
       .from("campaign_participants")
@@ -234,7 +235,7 @@ export const salesCampaignsService = {
   },
 
   async acceptGoal(campaignId: string, targetAdjusted?: number): Promise<CampaignParticipant> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Não autenticado");
     const campaign = await this.getById(campaignId);
     if (!campaign) throw new Error("Campanha não encontrada");
@@ -260,7 +261,7 @@ export const salesCampaignsService = {
   },
 
   async declineGoal(campaignId: string): Promise<void> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Não autenticado");
     const { error } = await db
       .from("campaign_participants")
@@ -354,7 +355,7 @@ export const salesCampaignsService = {
     justCompleted: boolean;
     milestoneCrossed: 25 | 50 | 75 | null;
   }> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     const uid = params.userId ?? user?.id;
     if (!uid) throw new Error("Não autenticado");
 

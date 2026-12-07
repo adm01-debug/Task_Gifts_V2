@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { diaLocal } from "@/lib/diaLocal";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export interface QuizScore {
   id: string;
@@ -33,7 +34,7 @@ export const quizService = {
     streak_bonus?: number;
     time_bonus?: number;
   }): Promise<QuizScore | null> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     // Sessão sem usuário é erro, não sucesso: devolver null fazia o toast
     // "Pontuação salva" aparecer sem nada ter sido gravado.
     if (!user) throw new Error("Sessão expirada. Entre novamente para salvar a pontuação.");
@@ -118,7 +119,7 @@ export const quizService = {
   },
 
   async getUserTodayScores(): Promise<QuizScore[]> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) return [];
 
     const today = diaLocal();

@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { diaLocal } from "@/lib/diaLocal";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export interface MoodEntry {
   id: string;
@@ -52,7 +53,7 @@ export const MOOD_FACTORS = [
 
 export const moodTrackerService = {
   async getTodayMood(): Promise<MoodEntry | null> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) return null;
 
     const today = diaLocal();
@@ -75,7 +76,7 @@ export const moodTrackerService = {
   },
 
   async getMyMoodHistory(days = 30): Promise<MoodEntry[]> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const startDate = new Date();
@@ -96,7 +97,7 @@ export const moodTrackerService = {
   },
 
   async submitMood(mood: MoodInsert): Promise<MoodEntry> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const today = diaLocal();

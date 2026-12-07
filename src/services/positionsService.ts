@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 type PositionInsert = Database["public"]["Tables"]["positions"]["Insert"];
 type TaskTemplateInsert = Database["public"]["Tables"]["position_task_templates"]["Insert"];
@@ -295,7 +296,7 @@ export const positionsService = {
   },
 
   async getMyTaskScores(): Promise<TaskScore[]> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) return [];
     
     return this.getTaskScores(user.id);
@@ -354,7 +355,7 @@ export const positionsService = {
     coinsDeducted: number = 0, 
     reason?: string
   ): Promise<string> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     
     const { data, error } = await supabase
       .rpc("apply_task_penalty", {

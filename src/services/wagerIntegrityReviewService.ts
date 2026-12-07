@@ -2,6 +2,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { logger } from "./loggingService";
 import type { WagerAnomalyCode } from "@/lib/wagerIntegrity";
 import type { WagerLeaderboardWindow } from "@/lib/wagerLeaderboard";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export type WagerReviewStatus = "investigating" | "confirmed" | "false_positive";
 
@@ -93,7 +94,7 @@ export const wagerIntegrityReviewService = {
     notes?: string | null;
     metric?: number;
   }): Promise<WagerIntegrityReview> {
-    const { data: auth } = await supabase.auth.getUser();
+    const auth = { user: await usuarioDaSessao() };
     const reviewerId = auth?.user?.id ?? null;
     if (!reviewerId) throw new Error("Sessão expirada. Entre novamente para registrar a apuração.");
 

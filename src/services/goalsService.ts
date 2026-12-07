@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export interface Goal {
   id: string;
@@ -72,7 +73,7 @@ export interface KeyResultInsert {
 
 export const goalsService = {
   async getMyGoals(): Promise<Goal[]> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
@@ -133,7 +134,7 @@ export const goalsService = {
   },
 
   async createGoal(goal: GoalInsert): Promise<Goal> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
@@ -182,7 +183,7 @@ export const goalsService = {
   },
 
   async updateKeyResult(krId: string, currentValue: number, note?: string): Promise<KeyResult> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     // Get previous value

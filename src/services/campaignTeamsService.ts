@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { logger } from "./loggingService";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 /** Equipe de uma campanha de vendas (meta coletiva). */
 export interface CampaignTeam {
@@ -199,7 +200,7 @@ export const campaignTeamsService = {
   },
 
   async create(payload: CampaignTeamInsert): Promise<CampaignTeam> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     const { data, error } = await db
       .from("campaign_teams")
       .insert({ ...payload, created_by: user?.id ?? null })

@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export interface QuizOption {
   id: string;
@@ -137,7 +138,7 @@ export const quizQuestionsService = {
   },
 
   async createQuestion(data: CreateQuestionData): Promise<QuizQuestion> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     // Create question

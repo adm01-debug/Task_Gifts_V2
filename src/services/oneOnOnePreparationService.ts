@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { PROFILE_SAFE_COLUMNS } from "@/services/profilesService";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export interface OneOnOneContext {
   employee: {
@@ -103,7 +104,7 @@ interface MoodEntry {
 
 export const oneOnOnePreparationService = {
   async getEmployeeContext(employeeId: string): Promise<OneOnOneContext> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     // Fetch employee profile

@@ -6,6 +6,7 @@ import type {
   TablesInsert,
   TablesUpdate,
 } from "@/integrations/supabase/types";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export type DemographicAttribute = Tables<"demographic_attributes">;
 export type DemographicAttributeInsert = TablesInsert<"demographic_attributes">;
@@ -167,7 +168,7 @@ export const demographicsService = {
    * proprio perfil e gravaria em cima dela.
    */
   async listMyValues(): Promise<DemographicValue[]> {
-    const { data: auth } = await supabase.auth.getUser();
+    const auth = { user: await usuarioDaSessao() };
     const userId = auth.user?.id;
     if (!userId) return [];
 
@@ -220,7 +221,7 @@ export const demographicsService = {
     numberValue?: number | null;
     dateValue?: string | null;
   }): Promise<DemographicValue> {
-    const { data: auth } = await supabase.auth.getUser();
+    const auth = { user: await usuarioDaSessao() };
     const userId = auth.user?.id;
     if (!userId) throw new Error("Sem usuário autenticado");
 

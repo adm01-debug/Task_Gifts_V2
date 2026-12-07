@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { logger } from "./loggingService";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 /** Configuração única de orçamento da Pergunta do dia. */
 export interface WagerBudgetSettings {
@@ -62,7 +63,7 @@ export const wagerBudgetService = {
     monthlyCoinBudget: number;
     expectedPlayers: number;
   }): Promise<WagerBudgetSettings> {
-    const { data: auth } = await supabase.auth.getUser();
+    const auth = { user: await usuarioDaSessao() };
     const payload = {
       id: true,
       monthly_coin_budget: clampBudget(input.monthlyCoinBudget),

@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { Json, Tables, TablesInsert } from "@/integrations/supabase/types";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export type SavedFilter = Tables<"saved_filters">;
 export type SavedFilterInsert = TablesInsert<"saved_filters">;
@@ -36,7 +37,7 @@ export const savedFiltersService = {
     filters: SavedFilterPayload;
     isDefault?: boolean;
   }): Promise<SavedFilter> {
-    const { data: auth } = await supabase.auth.getUser();
+    const auth = { user: await usuarioDaSessao() };
     const userId = auth.user?.id;
     if (!userId) throw new Error("Sem usuario autenticado");
 

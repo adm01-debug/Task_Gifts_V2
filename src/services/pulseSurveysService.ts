@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { PERGUNTAS_SUS, susDaResposta } from "@/lib/sus";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export interface PulseSurvey {
   id: string;
@@ -67,7 +68,7 @@ export interface QuestionStats {
 
 export const pulseSurveysService = {
   async getActiveSurveys(): Promise<PulseSurvey[]> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data: surveys, error } = await supabase
@@ -96,7 +97,7 @@ export const pulseSurveysService = {
   },
 
   async getMySurveys(): Promise<PulseSurvey[]> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
@@ -129,7 +130,7 @@ export const pulseSurveysService = {
   },
 
   async createSurvey(survey: SurveyInsert): Promise<PulseSurvey> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const insertPayload = {
@@ -158,7 +159,7 @@ export const pulseSurveysService = {
   },
 
   async submitResponse(surveyId: string, answers: Record<string, string | number>): Promise<PulseResponse> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
