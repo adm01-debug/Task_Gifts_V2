@@ -134,11 +134,11 @@ export default function BIDashboard() {
           </div>
 
           <Tabs defaultValue="overview" className="space-y-6">
-            <TabsList className="grid w-full max-w-md grid-cols-4">
-              <TabsTrigger value="overview">Visão geral</TabsTrigger>
-              <TabsTrigger value="departments">Departamentos</TabsTrigger>
-              <TabsTrigger value="training">Treinamento</TabsTrigger>
-              <TabsTrigger value="okrs">OKRs</TabsTrigger>
+            <TabsList className="flex w-full max-w-md gap-1 overflow-x-auto md:grid md:grid-cols-4">
+              <TabsTrigger value="overview" className="shrink-0">Visão geral</TabsTrigger>
+              <TabsTrigger value="departments" className="shrink-0">Departamentos</TabsTrigger>
+              <TabsTrigger value="training" className="shrink-0">Treinamento</TabsTrigger>
+              <TabsTrigger value="okrs" className="shrink-0">OKRs</TabsTrigger>
             </TabsList>
 
             <TabsContent value="overview"><BIOverviewTab trendsData={trendsData} engagementData={engagementData} deptData={deptData} /></TabsContent>

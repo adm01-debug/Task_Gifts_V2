@@ -98,6 +98,7 @@ const GiveKudosForm = forwardRef<HTMLDivElement, GiveKudosFormProps>(({ onSucces
             key={badge.id}
             type="button"
             onClick={() => setSelectedBadge(badge)}
+            aria-pressed={selectedBadge?.id === badge.id}
             title={`${badge.name} · +${badge.xp_value} XP`}
             className={cn(
               "p-2 rounded border text-center flex flex-col items-center gap-1",

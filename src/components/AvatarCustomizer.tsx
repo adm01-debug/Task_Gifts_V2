@@ -189,11 +189,11 @@ export function AvatarCustomizer({
           {/* Items */}
           <div className="flex-1 flex flex-col">
             <Tabs value={activeCategory} onValueChange={(v) => setActiveCategory(v as AvatarCategory)}>
-              <TabsList className="w-full grid grid-cols-5 mb-4">
+              <TabsList className="mb-4 flex w-full gap-1 overflow-x-auto md:grid md:grid-cols-5">
                 {(Object.keys(categoryConfig) as AvatarCategory[]).map(cat => {
                   const Icon = categoryConfig[cat].icon;
                   return (
-                    <TabsTrigger key={cat} value={cat} className="flex-col gap-1 py-2">
+                    <TabsTrigger key={cat} value={cat} className="shrink-0 flex-col gap-1 py-2">
                       <Icon className="w-4 h-4" />
                       <span className="text-xs hidden md:block">{categoryConfig[cat].label}</span>
                     </TabsTrigger>

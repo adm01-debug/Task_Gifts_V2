@@ -24,6 +24,9 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { MobilePageLayout } from "@/components/mobile";
  import { PageShell } from "@/components/navigation";
 import { CheckinCard, getStatusBadge, moodEmojis } from "@/components/checkins/CheckinCard";
+
+/** Nome de cada nivel de humor, na mesma ordem de `moodEmojis`. */
+const nomesDeHumor = ["Muito mal", "Mal", "Neutro", "Bem", "Muito bem"];
 import type { Checkin, ActionItem, CheckinTemplate } from "@/services/checkinsService";
 import { SkeletonList } from "@/components/ui/skeleton";
 
@@ -170,7 +173,28 @@ export default function Checkins() {
                 {getStatusBadge(selectedCheckin.status)}
               </div>
               {selectedCheckin.status !== "completed" && (
-                <div><Label className="mb-2 block">Como você está se sentindo?</Label><div className="flex gap-2">{moodEmojis.map((emoji, i) => <Button key={i} variant={moodRating === i + 1 ? "default" : "outline"} size="lg" onClick={() => setMoodRating(i + 1)} className="text-2xl">{emoji}</Button>)}</div></div>
+                <div>
+                  <Label id="mood-label" className="mb-2 block">Como você está se sentindo?</Label>
+                  {/* Um emoji sozinho nao tem nome lido por leitor de tela, e a
+                      selecao era comunicada apenas por cor. O grupo segue o
+                      padrao de radio do ARIA APG. */}
+                  <div role="radiogroup" aria-labelledby="mood-label" className="flex gap-2">
+                    {moodEmojis.map((emoji, i) => (
+                      <Button
+                        key={i}
+                        role="radio"
+                        aria-checked={moodRating === i + 1}
+                        aria-label={`${i + 1} de 5: ${nomesDeHumor[i]}`}
+                        variant={moodRating === i + 1 ? "default" : "outline"}
+                        size="lg"
+                        onClick={() => setMoodRating(i + 1)}
+                        className="text-2xl"
+                      >
+                        {emoji}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
               )}
               <div>
                 <Label className="mb-2 block">Ações de acompanhamento</Label>
