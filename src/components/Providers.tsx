@@ -4,6 +4,7 @@ import { registrarErroDeMutation, mensagemDeErroDeMutation } from "@/lib/erroDeM
 import { toast } from "sonner";
 import { escutarMudancas, publicarMudanca } from "@/lib/syncEntreAbas";
 import { conectarOnlineManager } from "@/lib/conexaoOnline";
+import { atualizarAoVoltarDoSegundoPlano } from "@/lib/segundoPlano";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/hooks/useAuth";
 import { AchievementNotificationProvider } from "@/contexts/AchievementNotificationContext";
@@ -79,16 +80,21 @@ queryClient.getQueryCache().subscribe((evento) => {
 
 /** Recebe dos outras abas o que mudou e refaz o fetch das mesmas chaves. */
 function SincronizacaoEntreAbas() {
-  useEffect(
-    () =>
-      escutarMudancas((chaves) => {
-        chaves.forEach((chave) => {
-          if (chave[0] === "notifications" || chave[0] === "kudos") return;
-          queryClient.invalidateQueries({ queryKey: chave });
-        });
-      }),
-    [],
-  );
+  useEffect(() => {
+    const pararSincronizacao = escutarMudancas((chaves) => {
+      chaves.forEach((chave) => {
+        if (chave[0] === "notifications" || chave[0] === "kudos") return;
+        queryClient.invalidateQueries({ queryKey: chave });
+      });
+    });
+    // Etapa 171: ao voltar do segundo plano (celular/PWA) a tela estava com o
+    // dado de quando o usuario saiu; revalida o que esta aberto agora.
+    const pararSegundoPlano = atualizarAoVoltarDoSegundoPlano(queryClient);
+    return () => {
+      pararSincronizacao();
+      pararSegundoPlano?.();
+    };
+  }, []);
   return null;
 }
 
