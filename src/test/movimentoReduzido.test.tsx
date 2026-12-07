@@ -45,11 +45,16 @@ describe("movimento reduzido (etapa 54)", () => {
     const { MotionProvider } = await import("@/components/accessibility/MotionProvider");
     const App = (await import("@/App")).default;
     const { container } = render(<MotionProvider><App /></MotionProvider>);
-    await vi.waitFor(() => expect(screen.getAllByRole("status").length).toBeGreaterThan(0));
+    await vi.waitFor(() => expect(screen.getAllByRole("status").length).toBeGreaterThan(0), {
+      timeout: 10000,
+    });
     // Sem animate-pulse: o texto de carregamento fica estatico. Espera porque
-    // o esqueleto da rota pode pulsar enquanto o chunk ainda esta carregando.
-    await vi.waitFor(() =>
-      expect(container.querySelectorAll(".animate-pulse")).toHaveLength(0),
-    );
+    // o esqueleto da rota pode pulsar enquanto o chunk lazy ainda carrega — no
+    // CI, com coverage instrumentado, esse chunk leva bem mais que o timeout
+    // padrao de 1s do waitFor (falhou nas PRs #610, #613 e #619).
+    await vi.waitFor(() => expect(container.querySelectorAll(".animate-pulse")).toHaveLength(0), {
+      timeout: 15000,
+      interval: 100,
+    });
   });
 });
