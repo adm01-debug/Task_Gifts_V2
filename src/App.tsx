@@ -39,7 +39,6 @@ import { useRouteTitle } from "@/hooks/useRouteTitle";
 import { GlobalErrorBoundary } from "@/components/GlobalErrorBoundary";
 
 // Eagerly loaded routes (critical path)
-import Index from "./pages/Index";
 import Auth from "./pages/Auth";
 import { aguardandoSegundoFator } from "@/lib/pendingTwoFactor";
 import { destinoPosLogin, deveRedirecionarDaRedefinicao } from "@/lib/redirecionamentoSeguro";
@@ -48,6 +47,7 @@ import { destinoPosLogin, deveRedirecionarDaRedefinicao } from "@/lib/redirecion
 /** Page de /pages com o mesmo loader do prefetch (src/lib/routeChunks.ts). */
 const lazyComCarregador = (pagina: string) =>
   lazyWithRetry(() => import(`./pages/${pagina}.tsx` as string));
+const Index = lazyComCarregador("Index");
 const Profile = lazyComCarregador("Profile");
 const CertificateVerify = lazyComCarregador("CertificateVerify");
 const ManagerDashboard = lazyComCarregador("ManagerDashboard");

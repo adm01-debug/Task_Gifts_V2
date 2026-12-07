@@ -331,7 +331,10 @@ export function useActivityHeatmapData(): ActivityData[] {
         .from("audit_logs")
         .select("created_at")
         .eq("user_id", user!.id)
-        .gte("created_at", since);
+        .gte("created_at", since)
+        // O PostgREST corta em 1000 linhas: sem ordem, o recorte do ano podia
+        // vir de meses aleatórios. Ordenado, o que sobra são os dias recentes.
+        .order("created_at", { ascending: false });
       if (error) throw error;
       const counts: Record<string, number> = {};
       for (const row of data ?? []) {
