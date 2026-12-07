@@ -8,6 +8,7 @@ import {
   type ParseResult,
   type ResolvedResultRow,
 } from "@/lib/campaignImport";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 /** Lote de importacao persistido. */
 export interface CampaignImport {
@@ -115,7 +116,7 @@ export const campaignImportService = {
     source?: string;
     onProgress?: (enviadas: number, total: number) => void;
   }): Promise<string> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Nao autenticado");
 
     const valid = params.rows.filter((r) => r.status === "valid");

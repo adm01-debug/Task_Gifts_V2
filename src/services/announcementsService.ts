@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export interface Announcement {
   id: string;
@@ -50,7 +51,7 @@ export const CATEGORY_CONFIG: Record<Announcement['category'], { icon: string; c
 
 export const announcementsService = {
   async getAnnouncements(limit = 20): Promise<Announcement[]> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     
     const { data, error } = await supabase
       .from("announcements")
@@ -115,7 +116,7 @@ export const announcementsService = {
   },
 
   async createAnnouncement(announcement: AnnouncementInsert): Promise<Announcement> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
@@ -160,7 +161,7 @@ export const announcementsService = {
   },
 
   async markAsRead(announcementId: string): Promise<void> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) return;
 
     await supabase
@@ -180,7 +181,7 @@ export const announcementsService = {
   },
 
   async addReaction(announcementId: string, emoji: string): Promise<void> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { error } = await supabase
@@ -197,7 +198,7 @@ export const announcementsService = {
   },
 
   async removeReaction(announcementId: string, emoji: string): Promise<void> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { error } = await supabase

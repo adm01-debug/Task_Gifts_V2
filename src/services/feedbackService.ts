@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export interface FeedbackCycle {
   id: string;
@@ -248,7 +249,7 @@ export const feedbackService = {
   },
 
   async getMyPendingRequests(): Promise<FeedbackRequest[]> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
@@ -277,7 +278,7 @@ export const feedbackService = {
   },
 
   async getReceivedFeedback(): Promise<FeedbackRequest[]> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
@@ -306,7 +307,7 @@ export const feedbackService = {
   },
 
   async createCycle(cycle: CycleInsert): Promise<FeedbackCycle> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase

@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { invokeEdgeSafe } from "@/lib/requestId";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export type AICourseJobStatus = "pending" | "processing" | "succeeded" | "failed";
 
@@ -25,7 +26,8 @@ const BUCKET = "course-uploads";
 
 export const aiCourseBuilderService = {
   async uploadAndCreateJob(file: File, promptHint: string | null): Promise<AICourseJob> {
-    const { data: userRes, error: userErr } = await supabase.auth.getUser();
+    const userRes = { user: await usuarioDaSessao() };
+    const userErr = userRes.user ? null : { message: "sem sessao" };
     if (userErr || !userRes.user) throw new Error("Sessão expirada, faça login novamente.");
     const userId = userRes.user.id;
 

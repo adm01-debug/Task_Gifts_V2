@@ -13,6 +13,7 @@ import {
   type PushDeviceRow,
 } from "@/lib/pushDevices";
 import { getDeviceFingerprint } from "@/lib/deviceFingerprint";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const db = supabase as any;
@@ -97,7 +98,7 @@ export const pushSubscriptionService = {
     const auth = json.keys?.auth;
     if (!sub.endpoint || !p256dh || !auth) return { ok: false, reason: "invalid_subscription" };
 
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) return { ok: false, reason: "not_authenticated" };
 
     // Preserva o apelido já salvo pelo usuário quando a renovação não traz um novo.
@@ -163,7 +164,7 @@ export const pushSubscriptionService = {
       const reg = await navigator.serviceWorker.getRegistration("/");
       const sub = await reg?.pushManager.getSubscription();
       if (!sub?.endpoint) return null;
-      const { data: { user } } = await supabase.auth.getUser();
+      const user = await usuarioDaSessao();
       if (!user) return null;
       const { data, error } = await db
         .from("push_subscriptions")
@@ -186,7 +187,7 @@ export const pushSubscriptionService = {
   async renameCurrentDevice(label: string): Promise<{ ok: boolean; label: string | null; reason?: string }> {
     const normalized = normalizeDeviceLabel(label);
     try {
-      const { data: { user } } = await supabase.auth.getUser();
+      const user = await usuarioDaSessao();
       if (!user) return { ok: false, label: null, reason: "not_authenticated" };
       const current = await this.getCurrentDevice();
       if (!current) return { ok: false, label: null, reason: "no_subscription" };
@@ -214,7 +215,7 @@ export const pushSubscriptionService = {
   /** Histórico curto de sincronizações do usuário logado. */
   async listSyncEvents(limit = 20): Promise<PushSyncEvent[]> {
     try {
-      const { data: { user } } = await supabase.auth.getUser();
+      const user = await usuarioDaSessao();
       if (!user) return [];
       const { data, error } = await db
         .from("push_sync_events")
@@ -248,7 +249,7 @@ export const pushSubscriptionService = {
    */
   async listDevices(): Promise<PushDeviceRow[]> {
     try {
-      const { data: { user } } = await supabase.auth.getUser();
+      const user = await usuarioDaSessao();
       if (!user) return [];
       const { data, error } = await db.rpc("get_account_devices");
       if (error) throw error;
@@ -365,7 +366,7 @@ export const pushSubscriptionService = {
     const notice = buildRevocationNotice(entry);
     if (!notice) return;
     try {
-      const { data: { user } } = await supabase.auth.getUser();
+      const user = await usuarioDaSessao();
       if (!user) return;
       await db.from("notifications").insert({
         user_id: user.id,
@@ -411,7 +412,7 @@ export const pushSubscriptionService = {
       const sub = await reg?.pushManager.getSubscription();
       if (sub) {
         const endpoint = sub.endpoint;
-        const { data: { user } } = await supabase.auth.getUser();
+        const user = await usuarioDaSessao();
         const { data: row } = user
           ? await db
               .from("push_subscriptions")

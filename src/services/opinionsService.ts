@@ -8,6 +8,7 @@ import {
   type OpinionStatus,
   type RawOpinionRow,
 } from "@/lib/opinionChannel";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 /** Escopos do feed: "mine" = minhas manifestações, "queue" = fila de tratativa (RH/gestor). */
 export type OpinionScope = "mine" | "queue";
@@ -52,7 +53,7 @@ export const opinionsService = {
     const { valid, errors, value } = validateOpinionDraft(draft);
     if (!valid) throw new Error(errors.join(" "));
 
-    const { data: auth } = await supabase.auth.getUser();
+    const auth = { user: await usuarioDaSessao() };
     const userId = auth.user?.id;
     if (!userId) throw new Error("Sessão expirada. Entre novamente para enviar.");
 

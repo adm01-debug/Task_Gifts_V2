@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { logger } from "./loggingService";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export interface QuizAnswer {
   id: string;
@@ -27,7 +28,7 @@ export const quizStatsService = {
     is_correct: boolean;
     time_spent_ms?: number;
   }): Promise<QuizAnswer | null> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) return null;
 
     const { data: answer, error } = await supabase

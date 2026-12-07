@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export interface CheckinTemplate {
   id: string;
@@ -67,7 +68,7 @@ export const checkinsService = {
   },
 
   async getMyCheckins(): Promise<Checkin[]> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
@@ -85,7 +86,7 @@ export const checkinsService = {
   },
 
   async getUpcomingCheckins(): Promise<Checkin[]> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
@@ -106,7 +107,7 @@ export const checkinsService = {
   },
 
   async createCheckin(checkin: CheckinInsert): Promise<Checkin> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase

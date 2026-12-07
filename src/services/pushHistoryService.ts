@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { logger } from "./loggingService";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export type PushLogStatus = "sent" | "failed" | "invalidated" | "skipped";
 
@@ -28,7 +29,7 @@ export const pushHistoryService = {
   /** Lista o histórico do usuário atual. Opcionalmente filtra por subscription (dispositivo). */
   async listMine(params: { subscriptionId?: string | null; limit?: number } = {}): Promise<PushNotificationLog[]> {
     try {
-      const { data: { user } } = await supabase.auth.getUser();
+      const user = await usuarioDaSessao();
       if (!user) return [];
       let q = db
         .from("push_notification_logs")
@@ -49,7 +50,7 @@ export const pushHistoryService = {
   /** Lista dispositivos ativos/desativados do usuário para filtro. */
   async listMyDevices(): Promise<Array<{ id: string; device_label: string | null; endpoint: string; disabled_at: string | null; last_used_at: string | null }>> {
     try {
-      const { data: { user } } = await supabase.auth.getUser();
+      const user = await usuarioDaSessao();
       if (!user) return [];
       const { data, error } = await db
         .from("push_subscriptions")

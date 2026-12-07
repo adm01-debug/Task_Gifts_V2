@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { diaLocal } from "@/lib/diaLocal";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export interface League {
   id: string;
@@ -58,7 +59,7 @@ export const leaguesService = {
   },
 
   async getMyLeague(): Promise<UserLeague | null> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) return null;
 
     const { data, error } = await supabase
@@ -87,7 +88,7 @@ export const leaguesService = {
     // user from before the trigger was applied), we create the row here
     // using upsert on the primary key so the FK on user_leagues.user_id
     // → profiles.id is satisfied.
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) return;
 
     const email = user.email ?? "";
@@ -212,7 +213,7 @@ export const leaguesService = {
   },
 
   async getMyLeagueHistory(limit = 10): Promise<LeagueHistory[]> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) return [];
 
     const { data, error } = await supabase
