@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (484)",
+   "co-localizado (*.test) (485)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(sidebar): atalho de Seguranca do rodape respeita o minRole da rota (etapa 69) (#595)",
    "fix(servicos): distinguir registro inexistente de falta de permissao nos updates por id (etapa 36) (#593)",
    "test: cobre as seis telas diarias com render e estado vazio (etapa 177) (#597)",
    "perf(sessao): usar sessao em memoria nos servicos em vez de GET /auth/v1/user (etapa 38) (#596)",
-   "test(seguranca): assercoes definitivas nos testes RLS/RPC e vitest.config no typecheck (etapas 170, 175) (#591)",
-   "fix(rede): verify-ip unico por sessao e realtime revalida ao reconectar (etapas 39, 37) (#590)"
+   "test(seguranca): assercoes definitivas nos testes RLS/RPC e vitest.config no typecheck (etapas 170, 175) (#591)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -3245,7 +3245,10 @@
   "src/components/sidebar/SidebarFooter.tsx": [
    "src/components/LanguageSelector.tsx",
    "src/components/sidebar/LinkDeMenu.tsx",
-   "src/components/sidebar/sidebarNavigation.tsx"
+   "src/components/sidebar/menus.tsx",
+   "src/components/sidebar/sidebarNavigation.tsx",
+   "src/hooks/useRBAC.ts",
+   "src/lib/routes.ts"
   ],
   "src/components/sidebar/SidebarLogo.tsx": [
    "src/hooks/useArquivoDaOrganizacao.ts",

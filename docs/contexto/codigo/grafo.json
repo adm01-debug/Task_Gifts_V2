@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1105,
- "arestas": 5097,
+ "arestas": 5100,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -81,11 +81,11 @@
    "importado_por": 46
   },
   {
-   "arquivo": "src/components/ui/avatar.tsx",
-   "importado_por": 43
+   "arquivo": "src/hooks/useRBAC.ts",
+   "importado_por": 44
   },
   {
-   "arquivo": "src/hooks/useRBAC.ts",
+   "arquivo": "src/components/ui/avatar.tsx",
    "importado_por": 43
   },
   {
@@ -153,12 +153,12 @@
    "importado_por": 24
   },
   {
-   "arquivo": "supabase/functions/_shared/contracts/common.ts",
+   "arquivo": "src/lib/routes.ts",
    "importado_por": 24
   },
   {
-   "arquivo": "src/lib/routes.ts",
-   "importado_por": 23
+   "arquivo": "supabase/functions/_shared/contracts/common.ts",
+   "importado_por": 24
   },
   {
    "arquivo": "src/hooks/useSEO.ts",

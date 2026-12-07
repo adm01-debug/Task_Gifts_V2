@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 509,
+ "total": 510,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 500
+  "unit": 501
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 484
+   "arquivos": 485
   },
   {
    "padrao": "outro",
@@ -3387,6 +3387,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/test/rodapeSegurancaPorPapel69.test.tsx",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [
+    "src/components/sidebar/SidebarFooter.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/test/rolagemContainer.test.tsx",
    "tipo": "unit",
    "linhas": 118,
@@ -4792,6 +4801,7 @@
   "src/components/shop-admin/PurchaseGovernanceDialog.tsx": 1,
   "src/components/shop-admin/RewardFormDialog.tsx": 1,
   "src/components/shop/RewardCard.tsx": 3,
+  "src/components/sidebar/SidebarFooter.tsx": 1,
   "src/components/sidebar/SidebarNavGroup.tsx": 1,
   "src/components/sidebar/menus.tsx": 3,
   "src/components/sidebar/sidebarNavigation.tsx": 2,

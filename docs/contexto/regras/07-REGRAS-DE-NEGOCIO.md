@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f3d8888a4c` · branch `main` · 2026-12-07 18:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `42d2c55bbe` · branch `main` · 2026-12-07 19:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3871,7 +3871,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5502 testes em 493 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5506 testes em 494 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4175,7 +4175,7 @@ _nenhum item encontrado_
 | `src/components/auth/__tests__/AuthFormContent.test.tsx` | 5 | AuthFormContent · submit fica desabilitado enquanto loading · submit fica desabilitado com a conta travada no login · submit habilitado no caminho normal e dispara onSubmit … |
 | `src/test/a11yHumorETabs.test.ts` | 5 | etapa 100 — humor do check-in e selo de kudos · o grupo de humor é um radiogroup com nome e estado por item · o selo de kudos selecionado expõe aria-pressed · etapa 138 — abas navegáveis no celular … |
 | `src/test/adminLazyPorAba129.test.ts` | 5 | etapa 129 — painel admin sob demanda · carrega cada gerenciador de aba por lazy, sem import estatico · envolve cada aba em Suspense com fallback acessivel · conta os itens com head/count em vez de baixar as cinco listas … |
-| … +193 linhas — lista completa em `context.json` | | |
+| … +194 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

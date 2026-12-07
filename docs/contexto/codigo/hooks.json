@@ -3849,7 +3849,7 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 40,
+   "usado_por": 41,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/AppSidebar.tsx",
@@ -3868,6 +3868,7 @@
     "src/components/rbac/ProtectedRoute.tsx",
     "src/components/rbac/RBACProvider.tsx",
     "src/components/rbac/UserRolesTab.tsx",
+    "src/components/sidebar/SidebarFooter.tsx",
     "src/components/trails/TrailFormDialog.tsx",
     "src/hooks/useAdminUsers.ts",
     "src/pages/ActionPlans.tsx",
@@ -3879,8 +3880,7 @@
     "src/pages/ContinuousEngagement.tsx",
     "src/pages/DepartmentWarPage.tsx",
     "src/pages/Feedback.tsx",
-    "src/pages/LuckyWheelPage.tsx",
-    "src/pages/MemoryGamePage.tsx"
+    "src/pages/LuckyWheelPage.tsx"
    ],
    "coberto_por_testes": 3
   },

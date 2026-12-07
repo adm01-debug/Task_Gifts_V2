@@ -5755,9 +5755,11 @@
     "SidebarFooter"
    ],
    "export_default": null,
-   "linhas": 64,
+   "linhas": 89,
    "dominio": "components/sidebar",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useRBAC"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f3d8888a4cf3406f81494c6eee0aad0fbc2ec742",
+  "commit": "42d2c55bbe0289f5c78bc2282ba5028c72d83470",
   "branch": "main",
-  "data_commit": "2026-12-07T15:54:48-03:00",
+  "data_commit": "2026-12-07T16:02:03-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "42d2c55",
+    "data": "2026-12-07",
+    "assunto": "fix(sidebar): atalho de Seguranca do rodape respeita o minRole da rota (etapa 69) (#595)"
+   },
    {
     "sha": "f3d8888",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "9d4bfd1",
     "data": "2026-12-07",
     "assunto": "fix(incidentes): detalhamento por semana vira cards no celular (etapa 136) (#570)"
-   },
-   {
-    "sha": "8618ca9",
-    "data": "2026-12-07",
-    "assunto": "perf(admin): abas do painel sob demanda e contadores com count (etapa 129) (#573)"
    }
   ],
-  "arquivos_mudados_7d": 2128,
+  "arquivos_mudados_7d": 2129,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 158
+    "mudancas": 157
    },
    {
     "pasta": "src/components/security",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 55
+    "mudancas": 54
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -184,11 +184,11 @@
     "mudancas": 34
    },
    {
-    "pasta": "src/components/rbac",
-    "mudancas": 33
+    "pasta": "src/components/sidebar",
+    "mudancas": 34
    },
    {
-    "pasta": "src/components/sidebar",
+    "pasta": "src/components/rbac",
     "mudancas": 33
    },
    {
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2072,
-  "arquivos_codigo": 1612,
-  "linhas_codigo": 291567,
+  "arquivos_total": 2073,
+  "arquivos_codigo": 1613,
+  "linhas_codigo": 291638,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -320,7 +320,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 509,
+  "testes": 510,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 64
@@ -384,7 +384,7 @@
   },
   "src/components": {
    "arquivos": 491,
-   "linhas": 86465
+   "linhas": 86490
   },
   "src/constants": {
    "arquivos": 1,
@@ -427,8 +427,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 483,
-   "linhas": 64057
+   "arquivos": 484,
+   "linhas": 64103
   },
   "src/types": {
    "arquivos": 2,
