@@ -104,7 +104,15 @@ export const profilesService = {
    },
 
    getAll: async (): Promise<Profile[]> => {
-     const { data, error } = await supabase.from("profiles").select(PUBLIC_PROFILE_COLUMNS).order("xp", { ascending: false });
+     // Anexo B11: sem teto explicito o PostgREST corta em `max-rows` e a lista
+     // chega truncada sem aviso. O teto declarado aqui e o mesmo limite do
+     // servidor, entao o comportamento fica previsivel e documentado.
+     const LIMITE_DE_LISTAGEM = 1000;
+     const { data, error } = await supabase
+       .from("profiles")
+       .select(PUBLIC_PROFILE_COLUMNS)
+       .order("xp", { ascending: false })
+       .limit(LIMITE_DE_LISTAGEM);
      if (error) throw error;
      return (data ?? []) as unknown as Profile[];
    },

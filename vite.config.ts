@@ -142,14 +142,21 @@ export default defineConfig(() => ({
             },
           },
           {
-            // Cache Supabase API responses for offline support
+            // Anexo B16: era StaleWhileRevalidate com 24h. O service worker
+            // servia o corpo antigo enquanto atualizava o cache em segundo
+            // plano, então o React Query recebia XP, moedas e ranking de até
+            // um dia atrás — e o invalidateQueries depois de comprar na loja
+            // também caía no cache, deixando a UI "uma busca atrás".
+            // NetworkFirst busca fresco (3 s de teto) e só usa o cache quando
+            // a rede falha, que é o caso em que offline importa.
             urlPattern: /^https:\/\/.*\.supabase\.co\/rest\/v1\/(profiles|achievements|departments|learning_trails).*/i,
-            handler: "StaleWhileRevalidate",
+            handler: "NetworkFirst",
             options: {
               cacheName: "supabase-api-cache",
+              networkTimeoutSeconds: 3,
               expiration: {
                 maxEntries: 50,
-                maxAgeSeconds: 60 * 60 * 24, // 24 hours
+                maxAgeSeconds: 60 * 5, // 5 minutos de fallback offline
               },
               cacheableResponse: {
                 statuses: [0, 200],

@@ -1,3 +1,4 @@
+import type { Permission } from "@/services/permissionsService";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -16,15 +17,6 @@ const categoryStyles: Record<string, { variant: "info" | "success" | "warning" |
   admin: { variant: "danger", Icon: ShieldAlert },
   export: { variant: "neutral", Icon: Download },
 };
-
-interface Permission {
-  id: string;
-  key: string;
-  name: string;
-  description: string | null;
-  module: string;
-  category: string;
-}
 
 interface PermissionModuleAccordionProps {
   filteredGroupedPermissions: Record<string, Permission[]>;
