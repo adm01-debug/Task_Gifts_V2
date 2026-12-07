@@ -1,5 +1,6 @@
 import type { Config } from "tailwindcss";
 import tailwindcssAnimate from "tailwindcss-animate";
+import typography from "@tailwindcss/typography";
 
 export default {
   darkMode: ["class"],
@@ -270,5 +271,7 @@ export default {
       },
     },
   },
-  plugins: [tailwindcssAnimate],
+  // `prose` do ModuleViewer (aula do LMS) so gera CSS se o plugin estiver
+  // registrado; sem ele o conteudo do modulo ficava sem estilo nenhum.
+  plugins: [tailwindcssAnimate, typography],
 } satisfies Config;
