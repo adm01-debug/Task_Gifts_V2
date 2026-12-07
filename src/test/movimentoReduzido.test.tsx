@@ -46,7 +46,10 @@ describe("movimento reduzido (etapa 54)", () => {
     const App = (await import("@/App")).default;
     const { container } = render(<MotionProvider><App /></MotionProvider>);
     await vi.waitFor(() => expect(screen.getAllByRole("status").length).toBeGreaterThan(0));
-    // Sem animate-pulse: o texto de carregamento fica estatico.
-    expect(container.querySelectorAll(".animate-pulse")).toHaveLength(0);
+    // Sem animate-pulse: o texto de carregamento fica estatico. Espera porque
+    // o esqueleto da rota pode pulsar enquanto o chunk ainda esta carregando.
+    await vi.waitFor(() =>
+      expect(container.querySelectorAll(".animate-pulse")).toHaveLength(0),
+    );
   });
 });
