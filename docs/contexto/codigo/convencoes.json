@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (466)",
+   "co-localizado (*.test) (467)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "perf(hooks): tira o polling de 30-60 s onde o realtime ja invalida (etapa 122) (#562)",
    "fix(ux): roleta escala no celular e sitemap das rotas publicas (etapas 139 e 155) (#560)",
    "fix(admin): logo da organizacao deixa de sumir no aniversario da URL (etapa 34) (#559)",
    "fix(ux): usar dvh em vez de vh nas telas (etapa 137) (#558)",
-   "docs(env): corrigir o .env.example para o que o build exige (etapa 188) (#557)",
-   "test: provar o redirecionamento do ProtectedRoute para /auth (etapa 172) (#551)"
+   "docs(env): corrigir o .env.example para o que o build exige (etapa 188) (#557)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 491,
+ "total": 492,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 482
+  "unit": 483
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 466
+   "arquivos": 467
   },
   {
    "padrao": "outro",
@@ -2726,6 +2726,13 @@
     "src/components/sidebar/sidebarNavigation.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/test/pollingSemRealtime122.test.ts",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "src/test/pontoDizHorarioERede.test.tsx",

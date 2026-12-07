@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `13c1761879` · branch `main` · 2026-12-07 14:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `971953802e` · branch `main` · 2026-12-07 14:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2125,7 +2125,7 @@ _nenhum item encontrado_
   ```
 - **invalidar()** — `src/hooks/useDuels.ts`
   ```
-  queryClient.invalidateQueries({ queryKey: duelKeys.user(userId) }); queryClient.invalidateQueries({ queryKey: duelKeys.active(userId) });
+  // duelKeys.all cobre user/active/opponents: a lista de "todos os duelos // ativos" também para de depender de polling de 30 s. queryClient.invalidateQueries({ queryKey: duelKeys.all });
   ```
 - **storeRank(userId: string, rank: number)** — `src/hooks/useListenToRankChanges.ts`
   ```
@@ -3832,7 +3832,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5411 testes em 475 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5416 testes em 476 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4136,7 +4136,7 @@ _nenhum item encontrado_
 | `src/test/auth2faFailClosed.test.tsx` | 5 | login com segundo fator (fail-closed) · reabre a sessao ANTES de ler user_two_factor e nao libera no escuro · codigo errado derruba a sessao reaberta · codigo correto conclui o login sem deslogar de novo … |
 | `src/test/boardStatsPdf.simulation.test.ts` | 5 | boardStatsPdf — invariantes · gera nome .pdf coerente com o CSV e cabeçalho estável · tolera payload nulo/corrompido sem lançar nem vazar NaN · boardStatsPdf — simulação em massa … |
 | `src/test/bossDepartmentComparisonExport.simulation.test.ts` | 5 | buildBossComparisonCsv — simulação massiva · mantém integridade em 600 cenários · escapa aspas, vírgulas e fórmulas nos rótulos · gera nomes de arquivo seguros e estáveis … |
-| … +175 linhas — lista completa em `context.json` | | |
+| … +176 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -1084,7 +1084,7 @@
     "useTodayAttendance",
     "useUserStreak"
    ],
-   "linhas": 168,
+   "linhas": 167,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1676,7 +1676,7 @@
     "useComboHistory",
     "useTodayCombo"
    ],
-   "linhas": 52,
+   "linhas": 51,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2077,7 +2077,7 @@
     "usePotentialOpponents",
     "useUserDuels"
    ],
-   "linhas": 167,
+   "linhas": 166,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4786,7 +4786,7 @@
    "hooks_exportados": [
     "useWeeklyChallenge"
    ],
-   "linhas": 255,
+   "linhas": 254,
    "dominio": "hooks",
    "tabelas": [
     "profiles"

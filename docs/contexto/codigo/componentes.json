@@ -9085,7 +9085,7 @@
     "RealTimeAnalytics"
    ],
    "export_default": "RealTimeAnalytics",
-   "linhas": 144,
+   "linhas": 147,
    "dominio": "pages",
    "hooks_locais": [
     "useProfiles",

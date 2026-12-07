@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "13c17618798f06791f4c6ea8ac823b38eae0b931",
+  "commit": "971953802e1a8b226652877a8820e60f15cbe1e1",
   "branch": "main",
-  "data_commit": "2026-12-07T11:11:12-03:00",
+  "data_commit": "2026-12-07T11:31:04-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "9719538",
+    "data": "2026-12-07",
+    "assunto": "perf(hooks): tira o polling de 30-60 s onde o realtime ja invalida (etapa 122) (#562)"
+   },
    {
     "sha": "13c1761",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "2c9a2f6",
     "data": "2026-12-06",
     "assunto": "fix: conquista sazonal conclui na primeira ocorrência (A23) (#534)"
-   },
-   {
-    "sha": "b1c641c",
-    "data": "2026-12-06",
-    "assunto": "fix: getPermissions devolve lista vazia em vez de null (A9/A23) (#533)"
    }
   ],
-  "arquivos_mudados_7d": 1216,
+  "arquivos_mudados_7d": 1217,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -301,22 +301,18 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 298
+    "commits": 299
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 1
-   },
-   {
-    "autor": "diag",
     "commits": 1
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 2054,
-  "arquivos_codigo": 1594,
-  "linhas_codigo": 290491,
+  "arquivos_total": 2055,
+  "arquivos_codigo": 1595,
+  "linhas_codigo": 290536,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +324,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 491,
+  "testes": 492,
   "workflows": 7,
   "scripts": 34,
   "docs_md": 64
@@ -408,7 +404,7 @@
   },
   "src/hooks": {
    "arquivos": 145,
-   "linhas": 16824
+   "linhas": 16820
   },
   "src/i18n": {
    "arquivos": 2,
@@ -428,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 88,
-   "linhas": 26283
+   "linhas": 26286
   },
   "src/services": {
    "arquivos": 104,
@@ -439,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 465,
-   "linhas": 63074
+   "arquivos": 466,
+   "linhas": 63120
   },
   "src/types": {
    "arquivos": 2,
@@ -588,7 +584,7 @@
  "todos": [
   {
    "arquivo": "src/hooks/useDuels.ts",
-   "linha": 27,
+   "linha": 28,
    "tipo": "TODO",
    "texto": "duelo da organização e revalidava as"
   },

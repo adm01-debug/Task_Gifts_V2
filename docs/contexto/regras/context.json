@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "13c17618798f06791f4c6ea8ac823b38eae0b931",
+  "sha": "971953802e1a8b226652877a8820e60f15cbe1e1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 14:13 UTC",
-  "files_total": 2065,
-  "code_files": 1942,
-  "code_lines": 337713
+  "generated_at": "2026-12-07 14:35 UTC",
+  "files_total": 2066,
+  "code_files": 1943,
+  "code_lines": 337758
  },
  "version": "1.3.2",
- "facts_hash": "399807dfc663d6f5",
+ "facts_hash": "659d28763879b527",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 810,
+   ".ts": 811,
    ".tsx": 753,
    ".sql": 342,
    ".mjs": 28,
@@ -55779,7 +55779,7 @@
   {
    "module": "src/hooks",
    "files": 145,
-   "lines": 16824,
+   "lines": 16820,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -56150,7 +56150,7 @@
   {
    "module": "src/pages",
    "files": 88,
-   "lines": 26283,
+   "lines": 26286,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -56716,8 +56716,8 @@
   },
   {
    "module": "src/test",
-   "files": 465,
-   "lines": 63074,
+   "files": 466,
+   "lines": 63120,
    "tables": [
     "kudos",
     "profiles"
@@ -87280,7 +87280,7 @@
     "file": "src/hooks/useDuels.ts",
     "name": "invalidar",
     "params": "",
-    "body": "queryClient.invalidateQueries({ queryKey: duelKeys.user(userId) }); queryClient.invalidateQueries({ queryKey: duelKeys.active(userId) });"
+    "body": "// duelKeys.all cobre user/active/opponents: a lista de \"todos os duelos // ativos\" também para de depender de polling de 30 s. queryClient.invalidateQueries({ queryKey: duelKeys.all });"
    },
    {
     "file": "src/hooks/useListenToRankChanges.ts",
@@ -103215,6 +103215,26 @@
    {
     "file": "src/test/politicaHistorico.test.ts",
     "name": "cinco toques na area ativa nao criam nenhuma entrada nova"
+   },
+   {
+    "file": "src/test/pollingSemRealtime122.test.ts",
+    "name": "etapa 122 — polling só onde não há realtime"
+   },
+   {
+    "file": "src/test/pollingSemRealtime122.test.ts",
+    "name": "%s assina realtime e não faz polling"
+   },
+   {
+    "file": "src/test/pollingSemRealtime122.test.ts",
+    "name": "%s não faz polling de dado que só muda por ação do usuário"
+   },
+   {
+    "file": "src/test/pollingSemRealtime122.test.ts",
+    "name": "a invalidação dos duelos cobre todas as listas"
+   },
+   {
+    "file": "src/test/pollingSemRealtime122.test.ts",
+    "name": "analytics ao vivo mantém realtime e usa fallback de 5 min, não 30 s"
    },
    {
     "file": "src/test/pontoDizHorarioERede.test.tsx",
@@ -153703,7 +153723,7 @@
   },
   "src/hooks/useAttendance.ts": {
    "path": "src/hooks/useAttendance.ts",
-   "lines": 168,
+   "lines": 167,
    "exports": [
     "const attendanceKeys",
     "function useAttendanceSettings",
@@ -154156,7 +154176,7 @@
   },
   "src/hooks/useCombo.ts": {
    "path": "src/hooks/useCombo.ts",
-   "lines": 52,
+   "lines": 51,
    "exports": [
     "const comboKeys",
     "function setTierUpCallback",
@@ -154501,7 +154521,7 @@
   },
   "src/hooks/useDuels.ts": {
    "path": "src/hooks/useDuels.ts",
-   "lines": 167,
+   "lines": 166,
    "exports": [
     "const duelKeys",
     "function useUserDuels",
@@ -154533,7 +154553,7 @@
     {
      "name": "invalidar",
      "params": "",
-     "body": "queryClient.invalidateQueries({ queryKey: duelKeys.user(userId) }); queryClient.invalidateQueries({ queryKey: duelKeys.active(userId) });"
+     "body": "// duelKeys.all cobre user/active/opponents: a lista de \"todos os duelos // ativos\" também para de depender de polling de 30 s. queryClient.invalidateQueries({ queryKey: duelKeys.all });"
     }
    ]
   },
@@ -156670,7 +156690,7 @@
   },
   "src/hooks/useWeeklyChallenge.ts": {
    "path": "src/hooks/useWeeklyChallenge.ts",
-   "lines": 255,
+   "lines": 254,
    "exports": [
     "interface VictoryData",
     "function useWeeklyChallenge"
@@ -164113,7 +164133,7 @@
   },
   "src/pages/RealTimeAnalytics.tsx": {
    "path": "src/pages/RealTimeAnalytics.tsx",
-   "lines": 144,
+   "lines": 147,
    "exports": [
     "function RealTimeAnalytics"
    ],
@@ -179272,6 +179292,18 @@
     "cinco toques na area ativa nao criam nenhuma entrada nova"
    ]
   },
+  "src/test/pollingSemRealtime122.test.ts": {
+   "path": "src/test/pollingSemRealtime122.test.ts",
+   "lines": 46,
+   "is_test": true,
+   "tests": [
+    "etapa 122 — polling só onde não há realtime",
+    "%s assina realtime e não faz polling",
+    "%s não faz polling de dado que só muda por ação do usuário",
+    "a invalidação dos duelos cobre todas as listas",
+    "analytics ao vivo mantém realtime e usa fallback de 5 min, não 30 s"
+   ]
+  },
   "src/test/pontoDizHorarioERede.test.tsx": {
    "path": "src/test/pontoDizHorarioERede.test.tsx",
    "lines": 76,
@@ -188391,10 +188423,24 @@
   }
  },
  "git": {
-  "sha": "13c17618798f06791f4c6ea8ac823b38eae0b931",
+  "sha": "971953802e1a8b226652877a8820e60f15cbe1e1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "9719538",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "perf(hooks): tira o polling de 30-60 s onde o realtime ja invalida (etapa 122) (#562)",
+    "files": [
+     "src/hooks/useAttendance.ts",
+     "src/hooks/useCombo.ts",
+     "src/hooks/useDuels.ts",
+     "src/hooks/useWeeklyChallenge.ts",
+     "src/pages/RealTimeAnalytics.tsx",
+     "src/test/pollingSemRealtime122.test.ts"
+    ]
+   },
    {
     "sha": "13c1761",
     "date": "2026-12-07",
@@ -188969,13 +189015,6 @@
      "src/services/seasonalEventsService.ts",
      "src/services/weeklyChallengesService.ts"
     ]
-   },
-   {
-    "sha": "b182c58",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix: lote K do anexo A (A64 tipagem das RPCs de gamificacao) (#525)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -188998,6 +189037,22 @@
    [
     "src/pages/ForgotPassword.tsx",
     3
+   ],
+   [
+    "src/hooks/useAttendance.ts",
+    2
+   ],
+   [
+    "src/hooks/useCombo.ts",
+    2
+   ],
+   [
+    "src/hooks/useDuels.ts",
+    2
+   ],
+   [
+    "src/pages/RealTimeAnalytics.tsx",
+    2
    ],
    [
     "src/test/organizationService.test.ts",
@@ -189041,22 +189096,6 @@
    ],
    [
     "src/components/admin/RolePermissionsManager.tsx",
-    2
-   ],
-   [
-    "src/hooks/useSocialFeed.ts",
-    2
-   ],
-   [
-    "src/pages/AdminTelemetria.tsx",
-    2
-   ],
-   [
-    "src/services/profilesService.ts",
-    2
-   ],
-   [
-    "src/services/missionsService.ts",
     2
    ]
   ]
