@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2c9a2f6dcf7ebb41c3ebb13eb2c3d24bc7da8873",
+  "commit": "de1edbd4eedf5bc94af36be7762ccded21261a5d",
   "branch": "main",
-  "data_commit": "2026-12-06T22:41:23-03:00",
+  "data_commit": "2026-12-06T23:19:16-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "de1edbd",
+    "data": "2026-12-06",
+    "assunto": "test: cobre planos de ação e canal de opiniões (A23) (#535)"
+   },
    {
     "sha": "2c9a2f6",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "60baa1b",
     "data": "2026-12-06",
     "assunto": "feat: tour por usuario, adiar e conclusao no perfil (etapa 177) (#472)"
-   },
-   {
-    "sha": "375c630",
-    "data": "2026-12-06",
-    "assunto": "Piso de fonte de 12px com check de CI (etapa 109) (#415)"
    }
   ],
-  "arquivos_mudados_7d": 1115,
+  "arquivos_mudados_7d": 1120,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -234,12 +234,12 @@
     "mudancas": 16
    },
    {
-    "arquivo": "scripts/db-audit/consultas.sql",
+    "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 14
    },
    {
-    "arquivo": "src/pages/TrailDetail.tsx",
-    "mudancas": 14
+    "arquivo": "scripts/db-audit/consultas.sql",
+    "mudancas": 13
    },
    {
     "arquivo": "src/components/GlobalSearch.tsx",
@@ -314,11 +314,11 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1961,
-  "arquivos_codigo": 1504,
-  "linhas_codigo": 271281,
+  "arquivos_total": 1966,
+  "arquivos_codigo": 1509,
+  "linhas_codigo": 271890,
   "rotas": 90,
-  "rotas_http_backend": 0,
+  "rotas_http_backend": 3,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 73,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 403,
+  "testes": 408,
   "workflows": 7,
   "scripts": 34,
   "docs_md": 63
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 381,
-   "linhas": 44467
+   "arquivos": 386,
+   "linhas": 45076
   },
   "src/types": {
    "arquivos": 2,
@@ -578,7 +578,7 @@
   }
  ],
  "qualidade": {
-  "any": 105,
+  "any": 131,
   "console_log": 88,
   "ts_ignore": 0,
   "eslint_disable": 0,

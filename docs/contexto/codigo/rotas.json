@@ -3,7 +3,7 @@
  "format_version": 2,
  "resumo": {
   "urls": 90,
-  "rotas_http_backend": 0,
+  "rotas_http_backend": 3,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "lazy": 0
@@ -91957,7 +91957,29 @@
    "arquivos_puxados": 1
   }
  ],
- "rotas_http_backend": [],
+ "rotas_http_backend": [
+  {
+   "metodo": "GET",
+   "caminho": "t1",
+   "arquivo": "src/test/campaignTeamsService.test.ts",
+   "tabelas": [],
+   "env": []
+  },
+  {
+   "metodo": "GET",
+   "caminho": "t2",
+   "arquivo": "src/test/campaignTeamsService.test.ts",
+   "tabelas": [],
+   "env": []
+  },
+  {
+   "metodo": "GET",
+   "caminho": "t3",
+   "arquivo": "src/test/campaignTeamsService.test.ts",
+   "tabelas": [],
+   "env": []
+  }
+ ],
  "vistas": [],
  "menu": [
   {

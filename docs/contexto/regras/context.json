@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2c9a2f6dcf7ebb41c3ebb13eb2c3d24bc7da8873",
+  "sha": "de1edbd4eedf5bc94af36be7762ccded21261a5d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 01:57 UTC",
-  "files_total": 1972,
-  "code_files": 1852,
-  "code_lines": 318503
+  "generated_at": "2026-12-07 02:22 UTC",
+  "files_total": 1977,
+  "code_files": 1857,
+  "code_lines": 319112
  },
  "version": "1.3.2",
- "facts_hash": "dfea640898c9d562",
+ "facts_hash": "ca4490fe0a08de6b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 745,
-   ".ts": 728,
+   ".ts": 733,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -56657,8 +56657,8 @@
   },
   {
    "module": "src/test",
-   "files": 381,
-   "lines": 44467,
+   "files": 386,
+   "lines": 45076,
    "tables": [
     "kudos",
     "profiles"
@@ -56706,6 +56706,7 @@
     "src/test/acaoDestrutivaConfirma.test.tsx",
     "src/test/acessoNegadoRecuperacao.test.tsx",
     "src/test/acoesRapidas.test.tsx",
+    "src/test/actionPlansService.test.ts",
     "src/test/aiCourseBuilderService.test.ts",
     "src/test/altoContrastePorTokens.test.ts",
     "src/test/announcementsService.test.ts",
@@ -56723,6 +56724,7 @@
     "src/test/auditLogsPaginacaoUrl.test.tsx",
     "src/test/auditoriaAtualizando.test.tsx",
     "src/test/authFormAcessivel.test.tsx",
+    "src/test/autoChallengesService.test.ts",
     "src/test/avisoDescartarRascunho.test.tsx",
     "src/test/avisoUnico.test.tsx",
     "src/test/backLink.test.tsx",
@@ -56766,6 +56768,7 @@
     "src/test/campaignTeamMetrics.test.ts",
     "src/test/campaignTeamSplit.simulation.test.ts",
     "src/test/campaignTeamSplitRevert.simulation.test.ts",
+    "src/test/campaignTeamsService.test.ts",
     "src/test/cardPackNotifications.simulation.test.ts",
     "src/test/cardPackTriggers.simulation.test.ts",
     "src/test/cardSetRewards.simulation.test.ts",
@@ -56779,10 +56782,7 @@
     "src/test/clientUpdatePayloads.test.ts",
     "src/test/climateBenchmark.simulation.test.ts",
     "src/test/climateBenchmarkSegments.simulation.test.ts",
-    "src/test/climateSurveyService.test.ts",
-    "src/test/climateSurveysFlow.test.tsx",
-    "src/test/codigoSuporte192.test.tsx",
-    "src/test/competencyService.test.ts"
+    "src/test/climateSurveyService.test.ts"
    ]
   },
   {
@@ -89862,6 +89862,46 @@
     "name": "contêiner quebra linha no celular e ação tem alvo de 44px"
    },
    {
+    "file": "src/test/actionPlansService.test.ts",
+    "name": "actionPlansService"
+   },
+   {
+    "file": "src/test/actionPlansService.test.ts",
+    "name": "lista vazia quando não há planos"
+   },
+   {
+    "file": "src/test/actionPlansService.test.ts",
+    "name": "filtra pela situação pedida"
+   },
+   {
+    "file": "src/test/actionPlansService.test.ts",
+    "name": "lista as ações de um plano"
+   },
+   {
+    "file": "src/test/actionPlansService.test.ts",
+    "name": "ação concluída vai a 100% e recebe data de conclusão"
+   },
+   {
+    "file": "src/test/actionPlansService.test.ts",
+    "name": "ação em andamento fica em 50% e perde a data de conclusão"
+   },
+   {
+    "file": "src/test/actionPlansService.test.ts",
+    "name": "ação pendente volta a 0%"
+   },
+   {
+    "file": "src/test/actionPlansService.test.ts",
+    "name": "plano concluído recebe data de conclusão"
+   },
+   {
+    "file": "src/test/actionPlansService.test.ts",
+    "name": "plano reaberto perde a data de conclusão"
+   },
+   {
+    "file": "src/test/actionPlansService.test.ts",
+    "name": "erro do banco propaga em vez de sumir"
+   },
+   {
     "file": "src/test/aiCourseBuilderService.test.ts",
     "name": "aiCourseBuilderService.uploadAndCreateJob"
    },
@@ -90392,6 +90432,46 @@
    {
     "file": "src/test/authFormAcessivel.test.tsx",
     "name": "Enter no formulario chama o envio"
+   },
+   {
+    "file": "src/test/autoChallengesService.test.ts",
+    "name": "autoChallengesService.updateChallengeProgress"
+   },
+   {
+    "file": "src/test/autoChallengesService.test.ts",
+    "name": "sem desafio ativo não faz nada"
+   },
+   {
+    "file": "src/test/autoChallengesService.test.ts",
+    "name": "ignora desafio já concluído ao escolher o próximo"
+   },
+   {
+    "file": "src/test/autoChallengesService.test.ts",
+    "name": "soma o incremento sem passar da meta"
+   },
+   {
+    "file": "src/test/autoChallengesService.test.ts",
+    "name": "marca concluído só ao atingir a meta"
+   },
+   {
+    "file": "src/test/autoChallengesService.test.ts",
+    "name": "falha ao gravar não estoura na tela"
+   },
+   {
+    "file": "src/test/autoChallengesService.test.ts",
+    "name": "autoChallengesService.getChallengeStats"
+   },
+   {
+    "file": "src/test/autoChallengesService.test.ts",
+    "name": "lista vazia zera tudo"
+   },
+   {
+    "file": "src/test/autoChallengesService.test.ts",
+    "name": "separa concluídos de em andamento e soma só o XP ganho"
+   },
+   {
+    "file": "src/test/autoChallengesService.test.ts",
+    "name": "desafio pausado não conta como em andamento"
    },
    {
     "file": "src/test/avisoDescartarRascunho.test.tsx",
@@ -92196,6 +92276,74 @@
    {
     "file": "src/test/campaignTeamSplitRevert.simulation.test.ts",
     "name": "conserva invariantes em todas as combinações"
+   },
+   {
+    "file": "src/test/campaignTeamsService.test.ts",
+    "name": "campaignTeamsService.countMembersByCampaigns"
+   },
+   {
+    "file": "src/test/campaignTeamsService.test.ts",
+    "name": "lista vazia não consulta o banco"
+   },
+   {
+    "file": "src/test/campaignTeamsService.test.ts",
+    "name": "ignora ids vazios e repetidos"
+   },
+   {
+    "file": "src/test/campaignTeamsService.test.ts",
+    "name": "agrupa os membros por equipe"
+   },
+   {
+    "file": "src/test/campaignTeamsService.test.ts",
+    "name": "falha de leitura devolve mapa vazio em vez de derrubar a tela"
+   },
+   {
+    "file": "src/test/campaignTeamsService.test.ts",
+    "name": "campaignTeamsService.awardTeamSplit"
+   },
+   {
+    "file": "src/test/campaignTeamsService.test.ts",
+    "name": "devolve a contagem de equipes e membros premiados"
+   },
+   {
+    "file": "src/test/campaignTeamsService.test.ts",
+    "name": "sem corpo não inventa números"
+   },
+   {
+    "file": "src/test/campaignTeamsService.test.ts",
+    "name": "erro propagam para a tela poder avisar"
+   },
+   {
+    "file": "src/test/campaignTeamsService.test.ts",
+    "name": "campaignTeamsService.revertSplitBatch"
+   },
+   {
+    "file": "src/test/campaignTeamsService.test.ts",
+    "name": "envia o motivo sem espaços sobrando"
+   },
+   {
+    "file": "src/test/campaignTeamsService.test.ts",
+    "name": "motivo em branco vira nulo"
+   },
+   {
+    "file": "src/test/campaignTeamsService.test.ts",
+    "name": "lote inexistente devolve motivo controlado"
+   },
+   {
+    "file": "src/test/campaignTeamsService.test.ts",
+    "name": "campaignTeamsService listagens com erro"
+   },
+   {
+    "file": "src/test/campaignTeamsService.test.ts",
+    "name": "histórico de rateio vazio em vez de estourar"
+   },
+   {
+    "file": "src/test/campaignTeamsService.test.ts",
+    "name": "linhas do lote vazias em vez de estourar"
+   },
+   {
+    "file": "src/test/campaignTeamsService.test.ts",
+    "name": "membros vazios em vez de estourar"
    },
    {
     "file": "src/test/cardPackNotifications.simulation.test.ts",
@@ -94060,6 +94208,50 @@
    {
     "file": "src/test/engagementInsights.simulation.test.ts",
     "name": "summarizeInsights tolera entrada inválida"
+   },
+   {
+    "file": "src/test/enpsService.test.ts",
+    "name": "enpsService.getSurveyStats"
+   },
+   {
+    "file": "src/test/enpsService.test.ts",
+    "name": "sem respostas o resultado é zero, sem divisão por zero"
+   },
+   {
+    "file": "src/test/enpsService.test.ts",
+    "name": "10 promotores e 10 detratores dão nota zero"
+   },
+   {
+    "file": "src/test/enpsService.test.ts",
+    "name": "só promotores dão 100"
+   },
+   {
+    "file": "src/test/enpsService.test.ts",
+    "name": "só detratores dão -100"
+   },
+   {
+    "file": "src/test/enpsService.test.ts",
+    "name": "neutros não movem a nota, mas contam no total e no percentual"
+   },
+   {
+    "file": "src/test/enpsService.test.ts",
+    "name": "arredonda a nota para o inteiro mais próximo"
+   },
+   {
+    "file": "src/test/enpsService.test.ts",
+    "name": "erro do banco propaga"
+   },
+   {
+    "file": "src/test/enpsService.test.ts",
+    "name": "enpsService.hasResponded"
+   },
+   {
+    "file": "src/test/enpsService.test.ts",
+    "name": "falso quando a pessoa ainda não respondeu"
+   },
+   {
+    "file": "src/test/enpsService.test.ts",
+    "name": "verdadeiro quando já existe resposta da pessoa"
    },
    {
     "file": "src/test/erroDeMutation194.test.ts",
@@ -97432,6 +97624,70 @@
    {
     "file": "src/test/opinionChannel.simulation.test.ts",
     "name": "gera semente 5W2H sem vazar identidade"
+   },
+   {
+    "file": "src/test/opinionsService.test.ts",
+    "name": "opinionsService.create"
+   },
+   {
+    "file": "src/test/opinionsService.test.ts",
+    "name": "grava a manifestação em nome de quem enviou"
+   },
+   {
+    "file": "src/test/opinionsService.test.ts",
+    "name": "recusa texto curto sem gravar"
+   },
+   {
+    "file": "src/test/opinionsService.test.ts",
+    "name": "recusa categoria inventada sem gravar"
+   },
+   {
+    "file": "src/test/opinionsService.test.ts",
+    "name": "exige sessão para enviar"
+   },
+   {
+    "file": "src/test/opinionsService.test.ts",
+    "name": "erro do banco vira mensagem para o usuário"
+   },
+   {
+    "file": "src/test/opinionsService.test.ts",
+    "name": "opinionsService RPCs"
+   },
+   {
+    "file": "src/test/opinionsService.test.ts",
+    "name": "feed vazio devolve lista vazia"
+   },
+   {
+    "file": "src/test/opinionsService.test.ts",
+    "name": "descarta linha do feed sem id (não pode virar cartão fantasma)"
+   },
+   {
+    "file": "src/test/opinionsService.test.ts",
+    "name": "apoio devolve estado e contagem"
+   },
+   {
+    "file": "src/test/opinionsService.test.ts",
+    "name": "apoio com resposta vazia não inventa contagem"
+   },
+   {
+    "file": "src/test/opinionsService.test.ts",
+    "name": "resposta padrão não é interna"
+   },
+   {
+    "file": "src/test/opinionsService.test.ts",
+    "name": "resposta interna e mudança de situação são enviadas juntas"
+   },
+   {
+    "file": "src/test/opinionsService.test.ts",
+    "name": "gerar plano exige id de volta"
+   },
+   {
+    "file": "src/test/opinionsService.test.ts",
+    "name": "gerar plano devolve o id criado"
+   },
+   {
+    "file": "src/test/opinionsService.test.ts",
+    "name": "falha ao mudar situação vira mensagem para o usuário"
    },
    {
     "file": "src/test/origemVoltarRegistrada.test.tsx",
@@ -165182,6 +165438,23 @@
     "contêiner quebra linha no celular e ação tem alvo de 44px"
    ]
   },
+  "src/test/actionPlansService.test.ts": {
+   "path": "src/test/actionPlansService.test.ts",
+   "lines": 91,
+   "is_test": true,
+   "tests": [
+    "actionPlansService",
+    "lista vazia quando não há planos",
+    "filtra pela situação pedida",
+    "lista as ações de um plano",
+    "ação concluída vai a 100% e recebe data de conclusão",
+    "ação em andamento fica em 50% e perde a data de conclusão",
+    "ação pendente volta a 0%",
+    "plano concluído recebe data de conclusão",
+    "plano reaberto perde a data de conclusão",
+    "erro do banco propaga em vez de sumir"
+   ]
+  },
   "src/test/aiCourseBuilderService.test.ts": {
    "path": "src/test/aiCourseBuilderService.test.ts",
    "lines": 73,
@@ -165510,6 +165783,23 @@
     "liga o erro ao campo e leva o foco ao primeiro campo invalido",
     "mostra o erro do nome de exibicao no cadastro",
     "Enter no formulario chama o envio"
+   ]
+  },
+  "src/test/autoChallengesService.test.ts": {
+   "path": "src/test/autoChallengesService.test.ts",
+   "lines": 106,
+   "is_test": true,
+   "tests": [
+    "autoChallengesService.updateChallengeProgress",
+    "sem desafio ativo não faz nada",
+    "ignora desafio já concluído ao escolher o próximo",
+    "soma o incremento sem passar da meta",
+    "marca concluído só ao atingir a meta",
+    "falha ao gravar não estoura na tela",
+    "autoChallengesService.getChallengeStats",
+    "lista vazia zera tudo",
+    "separa concluídos de em andamento e soma só o XP ganho",
+    "desafio pausado não conta como em andamento"
    ]
   },
   "src/test/avisoDescartarRascunho.test.tsx": {
@@ -166402,6 +166692,30 @@
     "conserva invariantes em todas as combinações"
    ]
   },
+  "src/test/campaignTeamsService.test.ts": {
+   "path": "src/test/campaignTeamsService.test.ts",
+   "lines": 149,
+   "is_test": true,
+   "tests": [
+    "campaignTeamsService.countMembersByCampaigns",
+    "lista vazia não consulta o banco",
+    "ignora ids vazios e repetidos",
+    "agrupa os membros por equipe",
+    "falha de leitura devolve mapa vazio em vez de derrubar a tela",
+    "campaignTeamsService.awardTeamSplit",
+    "devolve a contagem de equipes e membros premiados",
+    "sem corpo não inventa números",
+    "erro propagam para a tela poder avisar",
+    "campaignTeamsService.revertSplitBatch",
+    "envia o motivo sem espaços sobrando",
+    "motivo em branco vira nulo",
+    "lote inexistente devolve motivo controlado",
+    "campaignTeamsService listagens com erro",
+    "histórico de rateio vazio em vez de estourar",
+    "linhas do lote vazias em vez de estourar",
+    "membros vazios em vez de estourar"
+   ]
+  },
   "src/test/cardPackNotifications.simulation.test.ts": {
    "path": "src/test/cardPackNotifications.simulation.test.ts",
    "lines": 68,
@@ -167227,6 +167541,24 @@
     "cenário combinatório completo mantém invariantes",
     "ordenação é determinística e idempotente",
     "summarizeInsights tolera entrada inválida"
+   ]
+  },
+  "src/test/enpsService.test.ts": {
+   "path": "src/test/enpsService.test.ts",
+   "lines": 127,
+   "is_test": true,
+   "tests": [
+    "enpsService.getSurveyStats",
+    "sem respostas o resultado é zero, sem divisão por zero",
+    "10 promotores e 10 detratores dão nota zero",
+    "só promotores dão 100",
+    "só detratores dão -100",
+    "neutros não movem a nota, mas contam no total e no percentual",
+    "arredonda a nota para o inteiro mais próximo",
+    "erro do banco propaga",
+    "enpsService.hasResponded",
+    "falso quando a pessoa ainda não respondeu",
+    "verdadeiro quando já existe resposta da pessoa"
    ]
   },
   "src/test/erroDeMutation194.test.ts": {
@@ -169082,6 +169414,29 @@
     "ordena a fila por atraso, urgência e apoio",
     "buildOpinionActionPlanSeed",
     "gera semente 5W2H sem vazar identidade"
+   ]
+  },
+  "src/test/opinionsService.test.ts": {
+   "path": "src/test/opinionsService.test.ts",
+   "lines": 136,
+   "is_test": true,
+   "tests": [
+    "opinionsService.create",
+    "grava a manifestação em nome de quem enviou",
+    "recusa texto curto sem gravar",
+    "recusa categoria inventada sem gravar",
+    "exige sessão para enviar",
+    "erro do banco vira mensagem para o usuário",
+    "opinionsService RPCs",
+    "feed vazio devolve lista vazia",
+    "descarta linha do feed sem id (não pode virar cartão fantasma)",
+    "apoio devolve estado e contagem",
+    "apoio com resposta vazia não inventa contagem",
+    "resposta padrão não é interna",
+    "resposta interna e mudança de situação são enviadas juntas",
+    "gerar plano exige id de volta",
+    "gerar plano devolve o id criado",
+    "falha ao mudar situação vira mensagem para o usuário"
    ]
   },
   "src/test/origemVoltarRegistrada.test.tsx": {
@@ -177447,10 +177802,23 @@
   }
  },
  "git": {
-  "sha": "2c9a2f6dcf7ebb41c3ebb13eb2c3d24bc7da8873",
+  "sha": "de1edbd4eedf5bc94af36be7762ccded21261a5d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "de1edbd",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "test: cobre planos de ação e canal de opiniões (A23) (#535)",
+    "files": [
+     "src/test/actionPlansService.test.ts",
+     "src/test/autoChallengesService.test.ts",
+     "src/test/campaignTeamsService.test.ts",
+     "src/test/enpsService.test.ts",
+     "src/test/opinionsService.test.ts"
+    ]
+   },
    {
     "sha": "2c9a2f6",
     "date": "2026-12-06",
@@ -177982,15 +178350,6 @@
      "src/components/ui/skeletons/catalogo.tsx",
      "src/components/ui/skeletons/gamificacao.tsx"
     ]
-   },
-   {
-    "sha": "1040252",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "refactor: defaults de recompensa do template de cargo numa constante (anexo A) (#495)",
-    "files": [
-     "src/components/admin/PositionsManager.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -178035,10 +178394,6 @@
     2
    ],
    [
-    "src/components/admin/PositionsManager.tsx",
-    2
-   ],
-   [
     "src/components/admin/enps/ENPSSubComponents.tsx",
     2
    ],
@@ -178072,6 +178427,10 @@
    ],
    [
     "src/pages/IncidentMetrics.tsx",
+    2
+   ],
+   [
+    "src/pages/WebhooksAdmin.tsx",
     2
    ]
   ]

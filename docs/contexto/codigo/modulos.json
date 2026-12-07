@@ -15208,11 +15208,15 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 381,
+   "testes": 386,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
-   "rotas_http": [],
+   "rotas_http": [
+    "GET t1",
+    "GET t2",
+    "GET t3"
+   ],
    "componentes": 0,
    "hooks_locais": [],
    "hooks_definidos": [],
