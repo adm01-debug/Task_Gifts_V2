@@ -496,15 +496,12 @@
  "changelog_topo": null,
  "env": {
   "declaradas_no_env_example": [
-   "VITE_APP_ENV",
-   "VITE_APP_NAME",
    "VITE_APP_VERSION",
-   "VITE_BITRIX_WEBHOOK_URL",
    "VITE_DEPLOYED_EDGE_FUNCTIONS",
    "VITE_ENABLE_ANALYTICS",
-   "VITE_ENABLE_DEBUG",
    "VITE_SENTRY_DSN",
    "VITE_SUPABASE_ANON_KEY",
+   "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
    "VITE_VERCEL_ENV"
   ],
@@ -566,8 +563,7 @@
   "usadas_mas_nao_declaradas": [
    "DEV",
    "MODE",
-   "NODE_ENV",
-   "VITE_SUPABASE_PUBLISHABLE_KEY"
+   "NODE_ENV"
   ],
   "secrets_em_workflows": [
    "E2E_EMAIL",
@@ -803,7 +799,6 @@
    "SLACK_ALERT_WEBHOOK_URL",
    "UPSTASH_REDIS_REST_TOKEN",
    "UPSTASH_REDIS_REST_URL",
-   "VITE_BITRIX_WEBHOOK_URL",
    "VITE_SENTRY_DSN",
    "WEBHOOK_HEALTH_MIN_SAMPLE",
    "WEBHOOK_HEALTH_THRESHOLD"

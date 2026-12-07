@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `80bb492bed2f714bb1c2139f038022d4ebb519cd` (2026-12-07T10:14:16-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5b89c39404493b841eca8667feda18cf3022f8a8` (2026-12-07T10:22:12-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -272,7 +272,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - SDKs: Sentry, Supabase, react-query, zod
 - hosts mais citados: openrouter.ai, a.png, edge.local, task-gifts-v2.vercel.app, app.exemplo.com, evil.com, exemplo.com, fcm.googleapis.com, i.pravatar.cc, www.youtube.com, a.b.exemplo.com, a.com, api.example.test, api.pwnedpasswords.com, api.resend.com
 - webhooks recebidos: burn-rate-monitor, dispatch-critical-alert, error-budget-monitor, passkey-auth, push-outbox-dispatcher, push-public-key, security-weekly-digest, webhook-health-monitor
-- env de integração (só nomes): CRON_SECRET, INTERNAL_FUNCTION_SECRET, OPENROUTER_API_KEY, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENV, SLACK_ALERT_WEBHOOK_URL, UPSTASH_REDIS_REST_TOKEN, UPSTASH_REDIS_REST_URL, VITE_BITRIX_WEBHOOK_URL, VITE_SENTRY_DSN, WEBHOOK_HEALTH_MIN_SAMPLE, WEBHOOK_HEALTH_THRESHOLD
+- env de integração (só nomes): CRON_SECRET, INTERNAL_FUNCTION_SECRET, OPENROUTER_API_KEY, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENV, SLACK_ALERT_WEBHOOK_URL, UPSTASH_REDIS_REST_TOKEN, UPSTASH_REDIS_REST_URL, VITE_SENTRY_DSN, WEBHOOK_HEALTH_MIN_SAMPLE, WEBHOOK_HEALTH_THRESHOLD
 
 ## Permissões / papéis
 - papéis no código: alert (26), admin (19), status (19), dialog (11), manager (11), user (10), button (8), progressbar (6), system (6), alertdialog (5), assistant (3), employee (3), group (3), mentor (3), menu (3), tooltip (3), grid (2), listbox (2), radio (2), radiogroup (2), region (2), slider (2), tab (2), Cargos (1), banner (1), combobox (1), contentinfo (1), gridcell (1), img (1), link (1), list (1), listitem (1), long (1), menubar (1), menuitem (1), navigation (1), papel_fantasma (1), presentation (1), robot (1), role_assigned (1), searchbox (1), separator (1), short (1), super_admin (1), tablist (1), textbox (1)
@@ -293,12 +293,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes_orfaos: 16 — ex.: src/components/admin/metrics/AdminMetricsCharts.tsx, src/components/analytics/AnalyticsBottomSection.tsx, src/components/copilot/CopilotAlertCard.tsx
 - componentes_com_nome_duplicado: 6 — ex.: CopilotAlert, LevelUpCelebration, SidebarFooter
 - scripts_orfaos: 2 — ex.: scripts/db-tests/esquema-ponto-no-servidor.sql, scripts/db-tests/ponto-no-servidor.sql
-- env_usadas_nao_declaradas: 4 — ex.: DEV, MODE, NODE_ENV
+- env_usadas_nao_declaradas: 3 — ex.: DEV, MODE, NODE_ENV
 - ciclos_de_import: 4
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13533 nós · 35869 arestas · 943 comunidades · grafo do commit `80bb492b`
+- 13533 nós · 35869 arestas · 943 comunidades · grafo do commit `5b89c394`
 - comunidades maiores: lucide-react (419), react (282), button.tsx (231), vitest (206), AdminPanel.tsx (176), @testing-library/react (169), cn (135), profilesService.ts (133), MobileBottomNav.tsx (114), Mentoria.tsx (109), App.tsx (108), useAuth (108)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -390,6 +390,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `5b89c39` docs(env): corrigir o .env.example para o que o build exige (etapa 188) (#557)
 - 2026-12-07 `80bb492` test: provar o redirecionamento do ProtectedRoute para /auth (etapa 172) (#551)
 - 2026-12-07 `12470e2` test(hooks): cobrir useAuth e useShop com os providers reais (etapa 178) (#555)
 - 2026-12-07 `703baef` test(auth): cobrir login, cadastro e travas do botao (etapa 177) (#554)
@@ -404,7 +405,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `5df214b` fix(missoes): resgate legado so credita se o UPDATE atingir a linha (#542)
 - 2026-12-07 `6b74598` fix(seguranca): 2FA deixa de ser fail-open no login (#541)
 - 2026-12-07 `37bf46a` fix(validacao): telas de senha usam os schemas centrais (A21) (#540)
-- 2026-12-07 `d96abe4` fix(a11y): link /profile#hash tambem move o foco para a secao (A13) (#539)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

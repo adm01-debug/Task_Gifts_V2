@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "80bb492bed2f714bb1c2139f038022d4ebb519cd",
+  "commit": "5b89c39404493b841eca8667feda18cf3022f8a8",
   "branch": "main",
-  "data_commit": "2026-12-07T10:14:16-03:00",
+  "data_commit": "2026-12-07T10:22:12-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "5b89c39",
+    "data": "2026-12-07",
+    "assunto": "docs(env): corrigir o .env.example para o que o build exige (etapa 188) (#557)"
+   },
    {
     "sha": "80bb492",
     "data": "2026-12-07",
@@ -126,11 +131,6 @@
     "sha": "1ac08ff",
     "data": "2026-12-06",
     "assunto": "feat: criacao manual de trilha e validacao central nos formularios (A21) (#530)"
-   },
-   {
-    "sha": "52d787f",
-    "data": "2026-12-06",
-    "assunto": "refactor: remove imports e variaveis sem uso em 133 arquivos (anexo A17) (#529)"
    }
   ],
   "arquivos_mudados_7d": 1211,
@@ -680,8 +680,7 @@
   "env_usadas_nao_declaradas": [
    "DEV",
    "MODE",
-   "NODE_ENV",
-   "VITE_SUPABASE_PUBLISHABLE_KEY"
+   "NODE_ENV"
   ],
   "ciclos_de_import": 4,
   "possiveis_segredos_no_codigo": []
