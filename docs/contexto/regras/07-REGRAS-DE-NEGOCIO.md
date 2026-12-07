@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `37bf46ae26` · branch `main` · 2026-12-07 08:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6b74598679` · branch `main` · 2026-12-07 09:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3829,7 +3829,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5334 testes em 464 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5339 testes em 465 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4122,6 +4122,7 @@ _nenhum item encontrado_
 | `src/test/aiCourseBuilderService.test.ts` | 5 | aiCourseBuilderService.uploadAndCreateJob · grava o arquivo em caminho seguro e devolve o job · apaga o arquivo do bucket quando a criação do job falha · propaga o erro do job mesmo se a limpeza do bucket falhar … |
 | `src/test/appAriaPwa.test.ts` | 5 | avisos que o leitor de tela precisa ouvir · a tela de carregamento de rota tem role e aria-live · o banner de offline se anuncia sozinho · instalação do PWA e aviso de rede no desktop … |
 | `src/test/auctionNotifications.simulation.test.ts` | 5 | notificações de apuração de leilão · não notifica ninguém quando não há lances · avisa o vencedor de item esgotado em vez de vitória · respeita a preferência desligada sem suprimir o estorno … |
+| `src/test/auth2faFailClosed.test.tsx` | 5 | login com segundo fator (fail-closed) · reabre a sessao ANTES de ler user_two_factor e nao libera no escuro · codigo errado derruba a sessao reaberta · codigo correto conclui o login sem deslogar de novo … |
 | `src/test/boardStatsPdf.simulation.test.ts` | 5 | boardStatsPdf — invariantes · gera nome .pdf coerente com o CSV e cabeçalho estável · tolera payload nulo/corrompido sem lançar nem vazar NaN · boardStatsPdf — simulação em massa … |
 | `src/test/bossDepartmentComparisonExport.simulation.test.ts` | 5 | buildBossComparisonCsv — simulação massiva · mantém integridade em 600 cenários · escapa aspas, vírgulas e fórmulas nos rótulos · gera nomes de arquivo seguros e estáveis … |
 | `src/test/bossHistoryExport.simulation.test.ts` | 5 | buildBossHistoryCsv — simulação massiva · mantém invariantes em 600 cenários · ignora rascunhos e batalhas em andamento · escapa aspas duplicando-as … |
@@ -4132,8 +4133,7 @@ _nenhum item encontrado_
 | `src/test/contrasteTokens.test.ts` | 5 | contraste dos tokens de cor · :root: branco sobre primary, primary sobre background/muted e branco sobre success passam 4,5:1 · hover bg-primary/90 continua legivel no claro · primary-vivid existe nos dois temas e o gradiente de marca usa ele … |
 | `src/test/copiarLinkTela.test.tsx` | 5 | copiar link da tela · copia a URL atual, com a query, e confirma com toast · no celular abre a share sheet em vez de copiar · cancelar a share sheet nao tenta copiar nem avisa … |
 | `src/test/estadoDesabilitadoExplicado.test.tsx` | 5 | estado desabilitado com motivo · descreve o bloqueio pelo leitor de tela e continua focavel · não executa a ação bloqueada · sem motivo, mantém o atributo disabled nativo … |
-| `src/test/focoForcedColors.test.ts` | 5 | Foco visível em cores forçadas (etapa 96) · nunca usa outline none no :focus-visible global · declara contorno de sistema dentro de forced-colors · mantém o anel interno em containers que cortam o anel externo … |
-| … +164 linhas — lista completa em `context.json` | | |
+| … +165 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4475,6 +4475,7 @@ _nenhum item encontrado_
 | * Momento da captura (ISO). Usado apenas para exibicao/debug. */ | `src/lib/warLeadership.ts` |
 | * Regra do web.dev: <= bom, <= aceitavel conta como "precisa melhorar", acima e "ruim". */ | `src/lib/webVitals.ts` |
 | Sessoes sem interacao do usuario nao contam (regra do CLS). | `src/lib/webVitals.ts` |
+| Código errado: a sessão reaberta acima não pode sobreviver, senão o | `src/pages/Auth.tsx` |
 | Aposta inicial sugerida: 25% do teto (ou o mínimo possível). | `src/pages/DailyWagerPage.tsx` |
 | Gestor apenas consulta, e nao ve valor de atributo marcado como restrito. | `src/pages/DemographicAttributesAdmin.tsx` |
 | Cronômetro server-authoritative: a UI apenas espelha o prazo persistido. | `src/pages/LightningQuizPage.tsx` |
@@ -4491,5 +4492,4 @@ _nenhum item encontrado_
 | o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhookSubscriptionDetail.tsx` |
 | replace: o formulario de criacao nao deve voltar com o Voltar. | `src/pages/WebhookSubscriptionNew.tsx` |
 | o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhooksAdmin.tsx` |
-| * A autorização é feita no banco: apenas admin/manager conseguem executar a RPC. | `src/services/actionPlanGeneratorService.ts` |
-| … +106 linhas — lista completa em `context.json` | |
+| … +107 linhas — lista completa em `context.json` | |

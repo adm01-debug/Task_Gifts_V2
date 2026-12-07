@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "37bf46ae26877e94e962a3029e24d9a841ab8ae1",
+  "commit": "6b74598679a1d0e7d490e3d41ea99b1bc58b5669",
   "branch": "main",
-  "data_commit": "2026-12-07T05:35:27-03:00",
+  "data_commit": "2026-12-07T06:09:00-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "6b74598",
+    "data": "2026-12-07",
+    "assunto": "fix(seguranca): 2FA deixa de ser fail-open no login (#541)"
+   },
    {
     "sha": "37bf46a",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "3885855",
     "data": "2026-12-06",
     "assunto": "test(services): cobre questsService (A23) (#503)"
-   },
-   {
-    "sha": "2c7836c",
-    "data": "2026-12-06",
-    "assunto": "feat(economia): ligar sinal de engajamento e saude da economia do XP (A13) (#506)"
    }
   ],
-  "arquivos_mudados_7d": 1193,
+  "arquivos_mudados_7d": 1194,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -246,6 +246,10 @@
     "mudancas": 13
    },
    {
+    "arquivo": "src/pages/Auth.tsx",
+    "mudancas": 12
+   },
+   {
     "arquivo": "src/pages/IncidentMetrics.tsx",
     "mudancas": 12
    },
@@ -271,10 +275,6 @@
    },
    {
     "arquivo": "src/lib/routes.ts",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/Auth.tsx",
     "mudancas": 11
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2038,
-  "arquivos_codigo": 1581,
-  "linhas_codigo": 289262,
+  "arquivos_total": 2039,
+  "arquivos_codigo": 1582,
+  "linhas_codigo": 289404,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 480,
+  "testes": 481,
   "workflows": 7,
   "scripts": 34,
   "docs_md": 63
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 26306
+   "linhas": 26328
   },
   "src/services": {
    "arquivos": 104,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 458,
-   "linhas": 62457
+   "arquivos": 459,
+   "linhas": 62577
   },
   "src/types": {
    "arquivos": 2,

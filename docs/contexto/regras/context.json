@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "37bf46ae26877e94e962a3029e24d9a841ab8ae1",
+  "sha": "6b74598679a1d0e7d490e3d41ea99b1bc58b5669",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 08:49 UTC",
-  "files_total": 2049,
-  "code_files": 1929,
-  "code_lines": 336484
+  "generated_at": "2026-12-07 09:16 UTC",
+  "files_total": 2050,
+  "code_files": 1930,
+  "code_lines": 336626
  },
  "version": "1.3.2",
- "facts_hash": "e2ad5db3fb3070c6",
+ "facts_hash": "00ea54e66e7596a4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 805,
-   ".tsx": 745,
+   ".tsx": 746,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -56095,7 +56095,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 26306,
+   "lines": 26328,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -56657,8 +56657,8 @@
   },
   {
    "module": "src/test",
-   "files": 458,
-   "lines": 62457,
+   "files": 459,
+   "lines": 62577,
    "tables": [
     "kudos",
     "profiles"
@@ -56732,6 +56732,7 @@
     "src/test/auditLogsPaginacaoUrl.test.tsx",
     "src/test/auditService.test.ts",
     "src/test/auditoriaAtualizando.test.tsx",
+    "src/test/auth2faFailClosed.test.tsx",
     "src/test/authFormAcessivel.test.tsx",
     "src/test/autoChallengesService.test.ts",
     "src/test/avatarService.test.ts",
@@ -56782,8 +56783,7 @@
     "src/test/campaignTeamHealth.simulation.test.ts",
     "src/test/campaignTeamMetrics.test.ts",
     "src/test/campaignTeamSplit.simulation.test.ts",
-    "src/test/campaignTeamSplitRevert.simulation.test.ts",
-    "src/test/campaignTeamsService.test.ts"
+    "src/test/campaignTeamSplitRevert.simulation.test.ts"
    ]
   },
   {
@@ -65092,15 +65092,15 @@
    },
    {
     "file": "src/pages/Auth.tsx",
-    "msg": "Erro ao finalizar login"
-   },
-   {
-    "file": "src/pages/Auth.tsx",
     "msg": "Erro ao processar autenticação. Tente novamente."
    },
    {
     "file": "src/pages/Auth.tsx",
     "msg": "Não foi possível entrar."
+   },
+   {
+    "file": "src/pages/Auth.tsx",
+    "msg": "Verificação expirada. Entre novamente."
    },
    {
     "file": "src/pages/BingoPage.tsx",
@@ -67349,6 +67349,10 @@
    {
     "file": "src/lib/webVitals.ts",
     "text": "Sessoes sem interacao do usuario nao contam (regra do CLS)."
+   },
+   {
+    "file": "src/pages/Auth.tsx",
+    "text": "Código errado: a sessão reaberta acima não pode sobreviver, senão o"
    },
    {
     "file": "src/pages/DailyWagerPage.tsx",
@@ -90975,6 +90979,26 @@
    {
     "file": "src/test/auditoriaAtualizando.test.tsx",
     "name": "sem atualizacao nao mostra barra nem esmaece"
+   },
+   {
+    "file": "src/test/auth2faFailClosed.test.tsx",
+    "name": "login com segundo fator (fail-closed)"
+   },
+   {
+    "file": "src/test/auth2faFailClosed.test.tsx",
+    "name": "reabre a sessao ANTES de ler user_two_factor e nao libera no escuro"
+   },
+   {
+    "file": "src/test/auth2faFailClosed.test.tsx",
+    "name": "codigo errado derruba a sessao reaberta"
+   },
+   {
+    "file": "src/test/auth2faFailClosed.test.tsx",
+    "name": "codigo correto conclui o login sem deslogar de novo"
+   },
+   {
+    "file": "src/test/auth2faFailClosed.test.tsx",
+    "name": "sem a credencial em memoria recusa sem consultar o banco"
    },
    {
     "file": "src/test/authFormAcessivel.test.tsx",
@@ -162185,7 +162209,7 @@
   },
   "src/pages/Auth.tsx": {
    "path": "src/pages/Auth.tsx",
-   "lines": 370,
+   "lines": 392,
    "exports": [
     "default Auth"
    ],
@@ -162194,9 +162218,12 @@
     "Algo deu errado. tentar novamente.",
     "Conta bloqueada. tente em ${Math.ceil(lockoutStatus.remaining_seconds / 60)} min.",
     "Erro ao fazer login com Google",
-    "Erro ao finalizar login",
     "Erro ao processar autenticação. Tente novamente.",
-    "Não foi possível entrar."
+    "Não foi possível entrar.",
+    "Verificação expirada. Entre novamente."
+   ],
+   "rule_comments": [
+    "Código errado: a sessão reaberta acima não pode sobreviver, senão o"
    ],
    "calc_fns": [
     {
@@ -173485,6 +173512,18 @@
     "tabela de auditoria com atualizacao em curso (etapa 66)",
     "mantem as linhas anteriores e anuncia que esta atualizando",
     "sem atualizacao nao mostra barra nem esmaece"
+   ]
+  },
+  "src/test/auth2faFailClosed.test.tsx": {
+   "path": "src/test/auth2faFailClosed.test.tsx",
+   "lines": 120,
+   "is_test": true,
+   "tests": [
+    "login com segundo fator (fail-closed)",
+    "reabre a sessao ANTES de ler user_two_factor e nao libera no escuro",
+    "codigo errado derruba a sessao reaberta",
+    "codigo correto conclui o login sem deslogar de novo",
+    "sem a credencial em memoria recusa sem consultar o banco"
    ]
   },
   "src/test/authFormAcessivel.test.tsx": {
@@ -187736,10 +187775,20 @@
   }
  },
  "git": {
-  "sha": "37bf46ae26877e94e962a3029e24d9a841ab8ae1",
+  "sha": "6b74598679a1d0e7d490e3d41ea99b1bc58b5669",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "6b74598",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): 2FA deixa de ser fail-open no login (#541)",
+    "files": [
+     "src/pages/Auth.tsx",
+     "src/test/auth2faFailClosed.test.tsx"
+    ]
+   },
    {
     "sha": "37bf46a",
     "date": "2026-12-07",
@@ -188329,19 +188378,6 @@
      "src/main.tsx",
      "src/test/sentryRelease191.test.ts"
     ]
-   },
-   {
-    "sha": "60baa1b",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat: tour por usuario, adiar e conclusao no perfil (etapa 177) (#472)",
-    "files": [
-     "src/components/onboarding/TourSpotlight.tsx",
-     "src/contexts/OnboardingTourContext.tsx",
-     "src/hooks/useTourNoServidor.ts",
-     "src/test/tourOnboarding177.test.tsx",
-     "supabase/migrations/20261232080000_tour_concluido_no_perfil.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -188356,6 +188392,10 @@
    [
     "src/services/profilesService.ts",
     3
+   ],
+   [
+    "src/pages/Auth.tsx",
+    2
    ],
    [
     "src/pages/ForgotPassword.tsx",
@@ -188415,10 +188455,6 @@
    ],
    [
     "src/components/admin/enps/ENPSSubComponents.tsx",
-    2
-   ],
-   [
-    "src/contexts/OnboardingTourContext.tsx",
     2
    ],
    [
