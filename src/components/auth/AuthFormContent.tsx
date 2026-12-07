@@ -31,6 +31,8 @@ interface LoginFormProps {
   loading: boolean;
   isLocked: boolean;
   failedAttempts: number;
+  /** A RPC de bloqueio não respondeu: a tela avisa e o servidor decide o login. */
+  lockoutIndisponivel?: boolean;
   formatRemainingTime: () => string;
   onSubmit: (e: React.FormEvent) => void;
   onVerify2FA: (code: string) => Promise<boolean>;
@@ -53,6 +55,7 @@ export function AuthFormContent({
   loading,
   isLocked,
   failedAttempts,
+  lockoutIndisponivel,
   formatRemainingTime,
   onSubmit,
   onVerify2FA,
@@ -184,6 +187,18 @@ export function AuthFormContent({
             <AlertTriangle className="h-4 w-4 text-warning-strong" />
             <AlertDescription className="text-warning dark:text-warning-strong">
               Atenção: {5 - failedAttempts} tentativa(s) restante(s) antes do bloqueio temporário.
+            </AlertDescription>
+          </Alert>
+        </motion.div>
+      )}
+
+      {view === "login" && !isLocked && lockoutIndisponivel && (
+        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
+          <Alert className="border-muted-foreground/30 bg-muted/40">
+            <AlertTriangle className="h-4 w-4 text-muted-foreground" />
+            <AlertDescription className="text-muted-foreground">
+              Não foi possível consultar o status de bloqueio agora. O login continua
+              valendo — a senha é conferida pelo servidor.
             </AlertDescription>
           </Alert>
         </motion.div>

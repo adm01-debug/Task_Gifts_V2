@@ -65,7 +65,7 @@ async function assertProtectedRoute(page, path: string) {
   });
   await page.goto(path);
   await page.waitForURL(/\/auth/, { timeout: 8000 });
-  await expect(page.locator('input[type="email"]:visible')).toBeVisible();
+  await expect(page.locator('input[type="email"]:visible').first()).toBeVisible();
 }
 
 test.describe('Happy Paths - Task Gifts', () => {

@@ -13,7 +13,7 @@ test.describe('Smoke — bootstrap da aplicação', () => {
     });
 
     await page.goto('/auth', { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('input[type="email"]:visible')).toBeVisible();
+    await expect(page.locator('input[type="email"]:visible').first()).toBeVisible();
 
     const critical = errors.filter(
       (e) => !/favicon|Sentry|manifest|sw\.js|analytics|service worker/i.test(e),
@@ -68,7 +68,7 @@ test.describe('Smoke — bootstrap da aplicação', () => {
   test('responsividade mobile no /auth', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/auth');
-    const email = page.locator('input[type="email"]:visible');
+    const email = page.locator('input[type="email"]:visible').first();
     await expect(email).toBeVisible();
     const box = await email.boundingBox();
     expect(box?.width).toBeGreaterThan(200);
@@ -94,7 +94,7 @@ test.describe('Smoke — bootstrap da aplicação', () => {
 test.describe('Smoke — acessibilidade básica', () => {
   test('/auth tem landmark e labels', async ({ page }) => {
     await page.goto('/auth');
-    const emailInput = page.locator('input[type="email"]:visible');
+    const emailInput = page.locator('input[type="email"]:visible').first();
     await expect(emailInput).toBeVisible();
     // Deve ter algum label associado ou aria-label
     const hasLabel = await emailInput.evaluate((el: HTMLInputElement) => {
