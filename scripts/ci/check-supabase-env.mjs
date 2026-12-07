@@ -34,7 +34,10 @@ export function checar(env, { allowPlaceholder = false } = {}) {
 
 const direto = process.argv[1] && import.meta.url.endsWith(process.argv[1].split(/[\\/]/).pop());
 if (direto) {
-  const allow = process.argv.includes('--allow-placeholder');
+  // PR do Dependabot nunca herda secrets (politica do GitHub): o workflow marca
+  // CI_ALLOW_PLACEHOLDER=1 para o build nao morrer no guard com placeholder.
+  const allow =
+    process.argv.includes('--allow-placeholder') || process.env.CI_ALLOW_PLACEHOLDER === '1';
   const r = checar(process.env, { allowPlaceholder: allow });
   if (r.ok && r.anonOk) {
     console.log('check-supabase-env: OK — envs do Supabase presentes.');

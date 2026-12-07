@@ -66,3 +66,12 @@ test('anon key ausente/vazia avisa e nao falha (nao usada em runtime)', () => {
   assert.equal(r.ok, true);
   assert.equal(r.anonOk, false);
 });
+test('CI_ALLOW_PLACEHOLDER libera placeholder (PR do Dependabot)', () => {
+  const env = {
+    VITE_SUPABASE_URL: 'https://placeholder.supabase.co',
+    VITE_SUPABASE_PUBLISHABLE_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.placeholder',
+    CI_ALLOW_PLACEHOLDER: '1',
+  };
+  const r = checar(env, { allowPlaceholder: env.CI_ALLOW_PLACEHOLDER === '1' });
+  assert.equal(r.ok, true);
+});

@@ -171,7 +171,12 @@ jobs:
         # guard de scripts/ci/check-supabase-env.mjs, import circular, asset
         # inexistente) so aparecia no deploy da Vercel, em producao. O E2E
         # abaixo roda contra ESTE build, servido por vite preview.
+        # Dependabot nao herda secrets -> o guard de env (que ja libera
+        # placeholder no test:guard-env) precisa da mesma liberacao aqui, senao
+        # nenhuma PR de dependencia consegue ficar verde.
         run: bun run build
+        env:
+          CI_ALLOW_PLACEHOLDER: ${{ github.actor == 'dependabot[bot]' && '1' || '' }}
 
       - name: E2E Gate (rotas publicas e guardas de auth)
         run: bun playwright test tests/e2e/smoke.spec.ts tests/auth-flow.spec.ts
