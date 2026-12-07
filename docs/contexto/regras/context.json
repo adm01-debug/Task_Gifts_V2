@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b7a27f3195f0524e9127aab83a5a20ef7104a78a",
+  "sha": "aa0ebbded239e8ea157da2681430e753eec17c2f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 17:05 UTC",
-  "files_total": 2081,
-  "code_files": 1958,
-  "code_lines": 338621
+  "generated_at": "2026-12-07 17:10 UTC",
+  "files_total": 2080,
+  "code_files": 1957,
+  "code_lines": 338567
  },
  "version": "1.3.2",
- "facts_hash": "7bbc5c5d0b54916e",
+ "facts_hash": "5a58e6bea6535b4c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -112,7 +112,6 @@
    "preview": "vite preview",
    "prepare": "husky",
    "graph:setup": "bash scripts/graphify/setup.sh",
-   "postinstall": "node ./scripts/patch-recharts.cjs",
    "contexto:codigo": "node scripts/ai-context/gerar.mjs --out docs/contexto/codigo",
    "contexto:regras": "python3 scripts/regras_negocio/generate.py --repo . --out docs/contexto/regras --profile regras --index-path docs/contexto/00-INDEX.md --no-pointer",
    "contexto:test": "node --test scripts/ai-context/gerar.unit.mjs scripts/ci/contexto-indice.unit.mjs scripts/ci/contexto-publicacao.unit.mjs scripts/ci/regras-negocio.unit.mjs scripts/ci/supabase-snapshot.unit.mjs",
@@ -208,8 +207,7 @@
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
-   ".js": 3,
-   ".cjs": 1
+   ".js": 3
   },
   "monorepo_packages": [],
   "supabase_config": {
@@ -55293,8 +55291,8 @@
   },
   {
    "module": "scripts",
-   "files": 44,
-   "lines": 17901,
+   "files": 43,
+   "lines": 17843,
    "tables": [
     "a",
     "contacts",
@@ -55332,10 +55330,10 @@
    "docs": [
     "automation.mjs: !/usr/bin/env node",
     "graphify-local.mjs: !/usr/bin/env node",
-    "patch-recharts.cjs: !/usr/bin/env node",
     "cenarios.mjs: Simulação de cenários do gerador: monta centenas de repositórios sintéticos (variantes de SQL, rotas, menus, edges, workflows, monorepo, Python, arquivos corrompidos, fuzz) e confere: não trava, erros_do_gerador vazio, saída determinística e extração esperada. Rodar: node scripts/ai-context/cenarios …",
     "gerar.mjs: !/usr/bin/env node Gera o contexto de projeto para agentes de IA (padrão: inventario/ia/*). Zero dependências. Node >= 18. Genérico: funciona em qualquer repositório. JS/TS (React, Next, Vue, Svelte, Nuxt, Remix, Astro, Express/Hono/Fastify/Nest), Python (FastAPI/Flask/Django), e qualquer outra ling …",
-    "gerar.unit.mjs: Teste do gerador de contexto (scripts/ai-context/gerar.mjs). Monta um repositório sintético em pasta temporária cobrindo os casos que o gerador precisa entender (rotas aninhadas, lazy, menu, hooks, edge functions, migrations em ordem, barrel re-export, backend HTTP, Python, nested tsconfig) e confer …"
+    "gerar.unit.mjs: Teste do gerador de contexto (scripts/ai-context/gerar.mjs). Monta um repositório sintético em pasta temporária cobrindo os casos que o gerador precisa entender (rotas aninhadas, lazy, menu, hooks, edge functions, migrations em ordem, barrel re-export, backend HTTP, Python, nested tsconfig) e confer …",
+    "check-botoes-icone.mjs: !/usr/bin/env node"
    ],
    "deps": [
     "#",
@@ -55380,7 +55378,6 @@
     "scripts/automation.unit.mjs",
     "scripts/graphify-local.mjs",
     "scripts/graphify-local.unit.mjs",
-    "scripts/patch-recharts.cjs",
     "scripts/ai-context/cenarios.mjs",
     "scripts/ai-context/gerar.mjs",
     "scripts/ai-context/gerar.unit.mjs",
@@ -55459,7 +55456,7 @@
   {
    "module": "src/components",
    "files": 496,
-   "lines": 86864,
+   "lines": 86866,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56242,7 +56239,7 @@
   {
    "module": "src/services",
    "files": 105,
-   "lines": 23489,
+   "lines": 23491,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -143285,21 +143282,6 @@
     "PATH"
    ]
   },
-  "scripts/patch-recharts.cjs": {
-   "path": "scripts/patch-recharts.cjs",
-   "lines": 58,
-   "params": [
-    {
-     "name": "MARKER",
-     "value": "\"// project-patch: recharts-suppress-fixed-numbers-warning\""
-    },
-    {
-     "name": "ANCHOR",
-     "value": "\"console.warn(msg);\""
-    }
-   ],
-   "doc": "!/usr/bin/env node"
-  },
   "scripts/ai-context/cenarios.mjs": {
    "path": "scripts/ai-context/cenarios.mjs",
    "lines": 173,
@@ -145404,7 +145386,7 @@
   },
   "src/components/AttendanceModule.tsx": {
    "path": "src/components/AttendanceModule.tsx",
-   "lines": 411,
+   "lines": 412,
    "exports": [
     "const AttendanceModule"
    ],
@@ -145590,7 +145572,7 @@
   },
   "src/components/ComboHistory.tsx": {
    "path": "src/components/ComboHistory.tsx",
-   "lines": 216,
+   "lines": 217,
    "exports": [
     "function ComboHistory"
    ]
@@ -168326,7 +168308,7 @@
   },
   "src/services/highPotentialService.ts": {
    "path": "src/services/highPotentialService.ts",
-   "lines": 484,
+   "lines": 485,
    "exports": [
     "interface HighPotentialScore",
     "interface HiPoMetrics",
@@ -168655,7 +168637,7 @@
   },
   "src/services/leaguesService.ts": {
    "path": "src/services/leaguesService.ts",
-   "lines": 333,
+   "lines": 334,
    "exports": [
     "interface League",
     "interface UserLeague",
@@ -188898,10 +188880,34 @@
   }
  },
  "git": {
-  "sha": "b7a27f3195f0524e9127aab83a5a20ef7104a78a",
+  "sha": "aa0ebbded239e8ea157da2681430e753eec17c2f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "aa0ebbd",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "chore(build): remove patch-recharts obsoleto que nao aplica mais (etapa 183) (#580)",
+    "files": [
+     "docs/AUTOMACAO_LOCAL.md",
+     "package.json",
+     "scripts/patch-recharts.cjs"
+    ]
+   },
+   {
+    "sha": "a1abacf",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(fuso): dia-calendario local em combo, presenca, ligas, missoes e alto potencial (etapa 51) (#579)",
+    "files": [
+     "src/components/AttendanceModule.tsx",
+     "src/components/ComboHistory.tsx",
+     "src/services/highPotentialService.ts",
+     "src/services/leaguesService.ts",
+     "src/services/missionsService.ts"
+    ]
+   },
    {
     "sha": "b7a27f3",
     "date": "2026-12-07",
@@ -189255,40 +189261,16 @@
     "files": [
      "tailwind.config.ts"
     ]
-   },
-   {
-    "sha": "03bdd34",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(i18n): menu lateral, gaveta e barra Mais passam a traduzir (etapa 165) (#547)",
-    "files": [
-     "src/components/AppSidebar.tsx",
-     "src/components/LanguageSelector.tsx",
-     "src/components/MobileDrawer.tsx",
-     "src/components/mobile/MobileBottomNav.tsx",
-     "src/components/sidebar/menus.tsx",
-     "src/hooks/useI18n.ts",
-     "src/i18n/rotasDoMenu.ts",
-     "src/i18n/translations.ts",
-     "src/test/i18nMenu165.test.tsx"
-    ]
-   },
-   {
-    "sha": "9d76dd0",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(auth): link de recuperacao de senha nao expulsa mais para o dashboard (etapa 166) (#546)",
-    "files": [
-     "src/App.tsx",
-     "src/lib/redirecionamentoSeguro.ts",
-     "src/test/destinoRedefinirSenha.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/App.tsx",
+    "package.json",
     3
+   ],
+   [
+    "src/components/ComboHistory.tsx",
+    2
    ],
    [
     "src/pages/__tests__/Auth.test.tsx",
@@ -189303,7 +189285,7 @@
     2
    ],
    [
-    "src/components/AppSidebar.tsx",
+    "src/App.tsx",
     2
    ],
    [
@@ -189311,8 +189293,28 @@
     2
    ],
    [
-    "package.json",
-    2
+    "docs/AUTOMACAO_LOCAL.md",
+    1
+   ],
+   [
+    "scripts/patch-recharts.cjs",
+    1
+   ],
+   [
+    "src/components/AttendanceModule.tsx",
+    1
+   ],
+   [
+    "src/services/highPotentialService.ts",
+    1
+   ],
+   [
+    "src/services/leaguesService.ts",
+    1
+   ],
+   [
+    "src/services/missionsService.ts",
+    1
    ],
    [
     "src/components/auth/AuthFormContent.tsx",
@@ -189340,30 +189342,6 @@
    ],
    [
     "src/components/AnalyticsWidget.tsx",
-    1
-   ],
-   [
-    "src/components/ComboHistory.tsx",
-    1
-   ],
-   [
-    "src/components/CompetencyRadar.tsx",
-    1
-   ],
-   [
-    "src/components/admin/ENPSDashboard.tsx",
-    1
-   ],
-   [
-    "src/components/admin/ENPSTrendChart.tsx",
-    1
-   ],
-   [
-    "src/components/admin/enps/ENPSSubComponents.tsx",
-    1
-   ],
-   [
-    "src/components/admin/metrics/AdminMetricsCharts.tsx",
     1
    ]
   ]

@@ -1219,7 +1219,7 @@
     "AttendanceModule"
    ],
    "export_default": null,
-   "linhas": 411,
+   "linhas": 412,
    "dominio": "components",
    "hooks_locais": [
     "useAttendanceSettings",
@@ -2335,7 +2335,7 @@
     "ComboHistory"
    ],
    "export_default": null,
-   "linhas": 216,
+   "linhas": 217,
    "dominio": "components",
    "hooks_locais": [
     "useComboHistory"

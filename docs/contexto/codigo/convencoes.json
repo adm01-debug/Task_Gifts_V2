@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(build): remove patch-recharts obsoleto que nao aplica mais (etapa 183) (#580)",
+   "fix(fuso): dia-calendario local em combo, presenca, ligas, missoes e alto potencial (etapa 51) (#579)",
    "feat(i18n): traduzir rotulos e botoes do formulario de autenticacao (#575)",
    "feat(erros): aviso global quando mutation sem onError falha (etapa 86) (#572)",
-   "feat(a11y): habilita accessibilityLayer e navegacao por teclado nos graficos recharts (etapa 110) (#578)",
-   "perf(build): separar dependencias transitivas dos chunks pesados (etapa 130) (#577)",
-   "perf(realtime): canais de liga, placar e evento sazonal com filtro (etapa 30) (#574)"
+   "feat(a11y): habilita accessibilityLayer e navegacao por teclado nos graficos recharts (etapa 110) (#578)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

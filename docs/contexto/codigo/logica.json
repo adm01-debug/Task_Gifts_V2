@@ -1822,7 +1822,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 10,
+   "usado_por": 14,
    "usado_por_modulos": [
     "components",
     "hooks",
@@ -6452,7 +6452,7 @@
     "highPotentialService"
    ],
    "export_default": null,
-   "linhas": 484,
+   "linhas": 485,
    "tabelas": [
     "attendance_records",
     "checkins",
@@ -6562,7 +6562,7 @@
     "leaguesService"
    ],
    "export_default": null,
-   "linhas": 333,
+   "linhas": 334,
    "tabelas": [
     "league_history",
     "leagues",

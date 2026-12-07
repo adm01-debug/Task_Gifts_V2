@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b7a27f3195f0524e9127aab83a5a20ef7104a78a",
+  "commit": "aa0ebbded239e8ea157da2681430e753eec17c2f",
   "branch": "main",
-  "data_commit": "2026-12-07T13:50:50-03:00",
+  "data_commit": "2026-12-07T13:58:35-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "aa0ebbd",
+    "data": "2026-12-07",
+    "assunto": "chore(build): remove patch-recharts obsoleto que nao aplica mais (etapa 183) (#580)"
+   },
+   {
+    "sha": "a1abacf",
+    "data": "2026-12-07",
+    "assunto": "fix(fuso): dia-calendario local em combo, presenca, ligas, missoes e alto potencial (etapa 51) (#579)"
+   },
    {
     "sha": "b7a27f3",
     "data": "2026-12-07",
@@ -121,19 +131,9 @@
     "sha": "12470e2",
     "data": "2026-12-07",
     "assunto": "test(hooks): cobrir useAuth e useShop com os providers reais (etapa 178) (#555)"
-   },
-   {
-    "sha": "703baef",
-    "data": "2026-12-07",
-    "assunto": "test(auth): cobrir login, cadastro e travas do botao (etapa 177) (#554)"
-   },
-   {
-    "sha": "81bac70",
-    "data": "2026-12-07",
-    "assunto": "chore(lint): congelar o teto de warnings em 1820 (etapa 174) (#552)"
    }
   ],
-  "arquivos_mudados_7d": 1232,
+  "arquivos_mudados_7d": 1234,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -274,6 +274,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/components/NotificationCenter.tsx",
     "mudancas": 11
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/components/shop/PurchaseHistory.tsx",
     "mudancas": 11
-   },
-   {
-    "arquivo": "src/lib/routes.ts",
-    "mudancas": 11
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2070,
-  "arquivos_codigo": 1610,
-  "linhas_codigo": 291399,
+  "arquivos_total": 2069,
+  "arquivos_codigo": 1609,
+  "linhas_codigo": 291345,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "cron_jobs": 41,
   "testes": 504,
   "workflows": 7,
-  "scripts": 34,
+  "scripts": 33,
   "docs_md": 64
  },
  "por_pasta": {
@@ -374,10 +374,6 @@
    "arquivos": 4,
    "linhas": 3045
   },
-  "scripts/patch-recharts.cjs": {
-   "arquivos": 1,
-   "linhas": 58
-  },
   "scripts/regras_negocio": {
    "arquivos": 3,
    "linhas": 2539
@@ -392,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 496,
-   "linhas": 86864
+   "linhas": 86866
   },
   "src/constants": {
    "arquivos": 1,
@@ -428,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 105,
-   "linhas": 23489
+   "linhas": 23491
   },
   "src/stories": {
    "arquivos": 30,
@@ -575,7 +571,7 @@
  ],
  "qualidade": {
   "any": 1460,
-  "console_log": 88,
+  "console_log": 86,
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 2,

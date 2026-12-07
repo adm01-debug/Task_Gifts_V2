@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 34,
+ "total": 33,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -324,17 +324,6 @@
    "linhas": 110,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/patch-recharts.cjs",
-   "descricao": "* Idempotent patch: silences recharts ResponsiveContainer \"fixed numbers\" warning.",
-   "linhas": 58,
-   "env": [],
-   "npm_scripts": [
-    "postinstall"
-   ],
    "workflows": [],
    "orfao": false
   },

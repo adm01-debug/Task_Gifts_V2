@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b7a27f3195f0524e9127aab83a5a20ef7104a78a` (2026-12-07T13:50:50-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `aa0ebbded239e8ea157da2681430e753eec17c2f` (2026-12-07T13:58:35-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1577), SQL (342), Markdown (64), JavaScript (29), JSON (16), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1577), SQL (342), Markdown (64), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2070 |
-| arquivos_codigo | 1610 |
-| linhas_codigo | 291399 |
+| arquivos_total | 2069 |
+| arquivos_codigo | 1609 |
+| linhas_codigo | 291345 |
 | rotas | 90 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -50,7 +50,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | cron_jobs | 41 |
 | testes | 504 |
 | workflows | 7 |
-| scripts | 34 |
+| scripts | 33 |
 | docs_md | 64 |
 
 ## Onde ficam as coisas
@@ -298,8 +298,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13618 nós · 36024 arestas · 963 comunidades · grafo do commit `b7a27f31`
-- comunidades maiores: lucide-react (312), react (238), framer-motion (209), select.tsx (187), vitest (167), profilesService.ts (162), cn (158), supabase/types.ts (116), AdminPanel.tsx (113), Checkins.tsx (100), useAuth (99), Mentoria.tsx (98)
+- 13613 nós · 36027 arestas · 950 comunidades · grafo do commit `aa0ebbde`
+- comunidades maiores: lucide-react (376), button.tsx (289), vitest (228), skeleton.tsx (210), @tanstack/react-query (161), client.ts (161), date-fns (145), ref_node_fs (141), cn (135), react (123), react-router-dom (121), App.tsx (120)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -349,7 +349,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `preview`: `vite preview`
 - `prepare`: `husky`
 - `graph:setup`: `bash scripts/graphify/setup.sh`
-- `postinstall`: `node ./scripts/patch-recharts.cjs`
 - `contexto:codigo`: `node scripts/ai-context/gerar.mjs --out docs/contexto/codigo`
 - `contexto:regras`: `python3 scripts/regras_negocio/generate.py --repo . --out docs/contexto/regras --profile regras --index-path docs/contexto/00-INDEX.md --no-pointer`
 - `contexto:test`: `node --test scripts/ai-context/gerar.unit.mjs scripts/ci/contexto-indice.unit.mjs scripts/ci/contexto-publicacao.unit.mjs scripts/ci/regras-negocio.unit.mjs scripts/ci/supabase-snapshot.unit.mjs`
@@ -382,7 +381,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `SYSTEM_INVENTORY_AUDIT.md` — 📊 Relatório de Auditoria Enterprise & Inventário Minucioso do Sistema (81 linhas)
 - `SYSTEM_RELIABILITY_AUDIT.md` — 🛡️ Relatório de Auditoria de Confiabilidade e Robustez (Versão 10/10) (49 linhas)
 - `audit_report.md` — 📊 Relatório de Auditoria Enterprise & Inventário Minucioso do Sistema (81 linhas)
-- `docs/AUTOMACAO_LOCAL.md` — Automação local — Task_Gifts_V2 (82 linhas)
+- `docs/AUTOMACAO_LOCAL.md` — Automação local — Task_Gifts_V2 (81 linhas)
 - `docs/auditoria-rpc-2811.md` — Auditoria das RPCs do front contra o banco vivo (82 linhas)
 - `docs/incidente-migrate-helper.md` — Incidente: `migrate-helper` vaza credenciais administrativas (81 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (199 linhas)
@@ -390,6 +389,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `aa0ebbd` chore(build): remove patch-recharts obsoleto que nao aplica mais (etapa 183) (#580)
+- 2026-12-07 `a1abacf` fix(fuso): dia-calendario local em combo, presenca, ligas, missoes e alto potencial (etapa 51) (#579)
 - 2026-12-07 `b7a27f3` feat(i18n): traduzir rotulos e botoes do formulario de autenticacao (#575)
 - 2026-12-07 `bb88052` feat(erros): aviso global quando mutation sem onError falha (etapa 86) (#572)
 - 2026-12-07 `42e019c` feat(a11y): habilita accessibilityLayer e navegacao por teclado nos graficos recharts (etapa 110) (#578)
@@ -403,8 +404,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `f049793` fix(a11y): horario da notificacao sem opacidade que derrubava o contraste (etapa 99) (#568)
 - 2026-12-07 `6a5d285` perf(dashboard): home carregada sob demanda e heatmap fora da carga inicial (etapas 124/126) (#567)
 - 2026-12-07 `ef45876` feat(feed): reacoes e comentarios reais no lugar de botoes sem acao (etapa 93) (#566)
-- 2026-12-07 `ecac374` perf(loja): historico e lista admin de resgates com limite e colunas usadas (etapa 132) (#565)
-- 2026-12-07 `aff66f4` fix(a11y): humor do check-in vira radiogroup e abas cabem no celular (etapas 100 e 138) (#564)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -131,6 +131,7 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/useAttendance.ts",
    "src/hooks/useProfiles.ts",
+   "src/lib/diaLocal.ts",
    "src/lib/utils.ts"
   ],
   "src/components/AtualizacaoDoApp.tsx": [
@@ -210,6 +211,7 @@
    "src/components/ui/chart.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useCombo.ts",
+   "src/lib/diaLocal.ts",
    "src/services/comboService.ts"
   ],
   "src/components/ComboIndicator.tsx": [
@@ -6293,6 +6295,7 @@
   ],
   "src/services/highPotentialService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/diaLocal.ts",
    "src/services/loggingService.ts",
    "src/services/profilesService.ts"
   ],
@@ -6309,7 +6312,8 @@
    "src/services/profilesService.ts"
   ],
   "src/services/leaguesService.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/diaLocal.ts"
   ],
   "src/services/lightningQuizService.ts": [
    "src/integrations/supabase/client.ts",
