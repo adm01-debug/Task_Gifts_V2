@@ -15,6 +15,7 @@ import { useHistoryModal } from "@/hooks/useHistoryModal";
 import { formatNumber } from "@/lib/format";
 import { rotuloDoMenu } from "@/lib/routes";
 import { useRBAC } from "@/hooks/useRBAC";
+import { useTraducaoSegura } from "@/hooks/useI18n";
 import { categoriasDoMenu } from "@/components/sidebar/menus";
  import { useCurrentProfile } from "@/hooks/useProfiles";
  import { useAuth } from "@/hooks/useAuth";
@@ -36,11 +37,15 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
   const navigate = useNavigate();
   const location = useLocation();
   const { isAdmin, isManager } = useRBAC();
+  const { t, locale } = useTraducaoSegura();
   // Etapa 180: Voltar do celular fecha a gaveta em vez de sair da pagina.
   const historicoDaGaveta = useHistoryModal(open, onClose, { id: "gaveta-mobile" });
   // Uma lista so para gaveta, menu lateral e barra "Mais": o papel de cada item
   // vem do manifesto de rotas (minRole), entao ninguem ve link que vai barrar.
-  const categorias = useMemo(() => categoriasDoMenu({ isAdmin, isManager }), [isAdmin, isManager]);
+  const categorias = useMemo(
+    () => categoriasDoMenu({ isAdmin, isManager }, { t, locale }),
+    [isAdmin, isManager, t, locale],
+  );
    const { data: profile } = useCurrentProfile();
    const { signOut } = useAuth();
 

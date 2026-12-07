@@ -10,6 +10,7 @@ import { cliqueDeNovaAba } from "@/components/sidebar/sidebarNavigation";
 import { prepararCliqueEmItemDeMenu } from "@/components/sidebar/sidebarNavigation";
 import { useOverlayHistory } from "@/hooks/useOverlayHistory";
 import { useRBAC } from "@/hooks/useRBAC";
+import { useTraducaoSegura } from "@/hooks/useI18n";
 import { itensDoMenuMaisPara } from "@/components/sidebar/menus";
 import { itemAtivo } from "@/lib/navegacaoAtiva";
 import { rotasDaBarraInferior } from "@/lib/routes";
@@ -91,11 +92,12 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
   }, [showMore]);
 
   const { isAdmin, isManager } = useRBAC();
+  const { t, locale } = useTraducaoSegura();
   // "Painel admin" no menu do colaborador levava direto ao Acesso Negado: o
   // menu "Mais" passa pelo mesmo filtro de papel das rotas.
   const maisItensVisiveis = useMemo(
-    () => itensDoMenuMaisPara({ isAdmin, isManager }),
-    [isAdmin, isManager],
+    () => itensDoMenuMaisPara({ isAdmin, isManager }, { t, locale }),
+    [isAdmin, isManager, t, locale],
   );
 
   // Regra unica de item ativo (etapa 49): so o caminho mais longo que casa

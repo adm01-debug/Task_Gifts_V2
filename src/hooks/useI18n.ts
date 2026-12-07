@@ -24,28 +24,6 @@ interface I18nContextValue {
 const LOCALE_STORAGE_KEY = 'app-locale';
 
 /**
- * Detects the user's preferred locale from browser settings
- */
-function detectBrowserLocale(): SupportedLocale {
-  if (typeof navigator === 'undefined') return defaultLocale;
-  
-  const browserLocale = navigator.language;
-  
-  // Check for exact match
-  if (browserLocale in translations) {
-    return browserLocale as SupportedLocale;
-  }
-  
-  // Check for language match (e.g., 'en' matches 'en-US')
-  const languageCode = browserLocale.split('-')[0];
-  const matchedLocale = Object.keys(translations).find(
-    locale => locale.startsWith(languageCode)
-  ) as SupportedLocale | undefined;
-  
-  return matchedLocale || defaultLocale;
-}
-
-/**
  * Gets the stored locale from localStorage
  */
 function getStoredLocale(): SupportedLocale | null {
@@ -68,7 +46,10 @@ function getStoredLocale(): SupportedLocale | null {
  */
 export function useI18n(): I18nContextValue {
   const [locale, setLocaleState] = useState<SupportedLocale>(() => {
-    return getStoredLocale() || detectBrowserLocale();
+    // pt-BR e o padrao do produto: o idioma do navegador nao troca o app
+    // sozinho (quem tem o Windows em ingles veria o sistema em ingles sem ter
+    // pedido). So a escolha explicita no seletor muda o idioma.
+    return getStoredLocale() ?? defaultLocale;
   });
 
   // Persist locale changes
@@ -155,6 +136,29 @@ export function useI18nContext(): I18nContextValue {
     throw new Error('useI18nContext must be used within an I18nProvider');
   }
   return context;
+}
+
+/**
+ * Traducao para componente que pode ser montado fora do `Providers` (teste de
+ * unidade, story do Storybook, tela isolada): usa o contexto quando existe e cai
+ * para a preferencia salva no navegador quando nao. Sem isso, o menu lateral e o
+ * seletor de idioma explodiam em qualquer render sem provider.
+ */
+export function useTraducaoSegura(): { locale: SupportedLocale; t: Translations } {
+  const contexto = useContext(I18nContext);
+  const [preferido] = useState<SupportedLocale>(() => getStoredLocale() ?? defaultLocale);
+  if (contexto) return { locale: contexto.locale, t: contexto.t };
+  return { locale: preferido, t: translations[preferido] };
+}
+
+/**
+ * Estado de i18n para componente que pode renderizar fora do `Providers`
+ * (teste, story): herda o contexto e, sem ele, cria o proprio estado.
+ */
+export function useI18nSeguro(): I18nContextValue {
+  const contexto = useContext(I18nContext);
+  const proprio = useI18n();
+  return contexto ?? proprio;
 }
 
 // Locale display names

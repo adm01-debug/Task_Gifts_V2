@@ -43,6 +43,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { rotuloDoMenu, routeManifest } from "@/lib/routes";
+import { traduzirCategoriaDoMenu, traduzirRotuloDoMenu } from "@/i18n/rotasDoMenu";
+import type { SupportedLocale, Translations } from "@/i18n/translations";
 
 export interface ItemMenu {
   icon: LucideIcon;
@@ -56,6 +58,12 @@ export interface CategoriaMenu {
   icon: LucideIcon;
   defaultOpen: boolean;
   items: ItemMenu[];
+}
+
+/** Dicionario + idioma para traduzir os rotulos do menu. */
+export interface TraducaoDoMenu {
+  t: Translations;
+  locale: SupportedLocale;
 }
 
 /** Papeis efetivos de quem esta vendo o menu. */
@@ -192,11 +200,30 @@ export const itensDoMenuMais: ItemMenu[] = [
 ];
 
 /** Itens do "Mais" que o papel de quem esta logado pode abrir. */
-export function itensDoMenuMaisPara(papeis: PapeisDoUsuario): ItemMenu[] {
-  return filtrarPorPapel([{ items: itensDoMenuMais }], papeis)[0]?.items ?? [];
+export function itensDoMenuMaisPara(papeis: PapeisDoUsuario, traducao?: TraducaoDoMenu): ItemMenu[] {
+  const itens = filtrarPorPapel([{ items: itensDoMenuMais }], papeis)[0]?.items ?? [];
+  if (!traducao) return itens;
+  const { t, locale } = traducao;
+  return itens.map((item) => ({ ...item, label: traduzirRotuloDoMenu(item.path, item.label, t, locale) }));
 }
 
-/** Categorias do menu lateral ja filtradas pelo papel de quem esta logado. */
-export function categoriasDoMenu(papeis: PapeisDoUsuario): CategoriaMenu[] {
-  return filtrarPorPapel(navCategories, papeis);
+/**
+ * Categorias do menu lateral ja filtradas pelo papel de quem esta logado.
+ *
+ * `t` e opcional para nao obrigar chamador fora de React (testes, scripts) a
+ * montar o dicionario: sem ele o rotulo do manifesto em portugues e devolvido
+ * como esta, que e o comportamento dos locales sem traducao.
+ */
+export function categoriasDoMenu(papeis: PapeisDoUsuario, traducao?: TraducaoDoMenu): CategoriaMenu[] {
+  const categorias = filtrarPorPapel(navCategories, papeis);
+  if (!traducao) return categorias;
+  const { t, locale } = traducao;
+  return categorias.map((categoria) => ({
+    ...categoria,
+    title: traduzirCategoriaDoMenu(categoria.title, t, locale),
+    items: categoria.items.map((item) => ({
+      ...item,
+      label: traduzirRotuloDoMenu(item.path, item.label, t, locale),
+    })),
+  }));
 }
