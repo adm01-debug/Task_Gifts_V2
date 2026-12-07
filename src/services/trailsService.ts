@@ -339,6 +339,27 @@ export const trailsService = {
         logger.apiError("Failed to update trail mission progress", e, "trailsService");
       }
 
+      // Recompensa da trilha: `xp_reward`/`coin_reward` só eram gravados ao
+      // criar a trilha; quem concluía não recebia nada. O evento usa o id do
+      // enrollment, então a fonte é única por (user, trail) e reenviar não
+      // credita de novo. A falha aqui não derruba a conclusão.
+      try {
+        const { data: trilha } = await supabase
+          .from("learning_trails")
+          .select("xp_reward, coin_reward")
+          .eq("id", trailId)
+          .maybeSingle();
+
+        if (trilha && Number(trilha.xp_reward) > 0) {
+          await profilesService.addXp(userId, Number(trilha.xp_reward), 'trail_completed', { kind: 'trail', sourceId: data.id });
+        }
+        if (trilha && Number(trilha.coin_reward) > 0) {
+          await profilesService.addCoins(userId, Number(trilha.coin_reward), { kind: 'trail', sourceId: data.id });
+        }
+      } catch (e) {
+        logger.apiError("Failed to credit trail reward", e, "trailsService");
+      }
+
       // Check for trail achievements
       try {
         await achievementsService.checkTrailAchievements(userId);
