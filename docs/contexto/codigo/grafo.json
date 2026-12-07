@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1103,
- "arestas": 5054,
+ "nos": 1104,
+ "arestas": 5060,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -323,6 +323,11 @@
    "importado_por": 1
   },
   {
+   "modulo": "components/sidebar",
+   "depende_de": 4,
+   "importado_por": 4
+  },
+  {
    "modulo": "components/notifications",
    "depende_de": 5,
    "importado_por": 2
@@ -336,11 +341,6 @@
    "modulo": "components/rbac",
    "depende_de": 6,
    "importado_por": 1
-  },
-  {
-   "modulo": "components/sidebar",
-   "depende_de": 3,
-   "importado_por": 4
   },
   {
    "modulo": "components/trails",

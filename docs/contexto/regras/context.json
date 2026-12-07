@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9d76dd0cdd94e2c6bbcd4524a6e1fd09d7cce9ba",
+  "sha": "03bdd34184b4d61da4064cf2c45ca015ae5145f1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 11:36 UTC",
-  "files_total": 2054,
-  "code_files": 1933,
-  "code_lines": 336632
+  "generated_at": "2026-12-07 11:51 UTC",
+  "files_total": 2056,
+  "code_files": 1935,
+  "code_lines": 336869
  },
  "version": "1.3.2",
- "facts_hash": "bcdfb823346e0c3b",
+ "facts_hash": "9026b5c3ed358cea",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,8 +203,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 806,
-   ".tsx": 748,
+   ".ts": 807,
+   ".tsx": 749,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -48710,7 +48710,7 @@
      "add_coins",
      "add_xp"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -48742,7 +48742,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 87
+    "deps_count": 90
    },
    {
     "path": "",
@@ -48848,7 +48848,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 220
+    "deps_count": 221
    },
    {
     "path": "",
@@ -48863,7 +48863,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 89
+    "deps_count": 90
    },
    {
     "path": "",
@@ -48881,7 +48881,7 @@
     "rpc_transitive": [
      "increment_announcement_views"
     ],
-    "deps_count": 89
+    "deps_count": 92
    },
    {
     "path": "",
@@ -48900,7 +48900,7 @@
      "rotate_external_api_secret",
      "set_external_api_key_active"
     ],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "",
@@ -48940,7 +48940,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 99
+    "deps_count": 102
    },
    {
     "path": "",
@@ -48979,7 +48979,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -49018,7 +49018,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 98
+    "deps_count": 99
    },
    {
     "path": "",
@@ -49064,7 +49064,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "",
@@ -49083,7 +49083,7 @@
      "get_or_create_bingo_card",
      "sync_bingo_card"
     ],
-    "deps_count": 79
+    "deps_count": 80
    },
    {
     "path": "",
@@ -49115,7 +49115,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -49142,7 +49142,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "",
@@ -49167,7 +49167,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "",
@@ -49290,7 +49290,7 @@
      "propose_card_trade",
      "respond_card_trade"
     ],
-    "deps_count": 88
+    "deps_count": 89
    },
    {
     "path": "",
@@ -49342,7 +49342,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 102
+    "deps_count": 105
    },
    {
     "path": "",
@@ -49375,7 +49375,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 100
+    "deps_count": 103
    },
    {
     "path": "",
@@ -49405,7 +49405,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 106
+    "deps_count": 109
    },
    {
     "path": "",
@@ -49435,7 +49435,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 97
+    "deps_count": 100
    },
    {
     "path": "",
@@ -49469,7 +49469,7 @@
      "get_engagement_pillar_scores",
      "submit_engagement_answer"
     ],
-    "deps_count": 88
+    "deps_count": 91
    },
    {
     "path": "",
@@ -49495,7 +49495,7 @@
      "grade_quiz_answer",
      "quiz_fifty_fifty"
     ],
-    "deps_count": 95
+    "deps_count": 98
    },
    {
     "path": "",
@@ -49515,7 +49515,7 @@
      "get_wager_leaderboard",
      "submit_daily_wager"
     ],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "",
@@ -49546,7 +49546,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 93
+    "deps_count": 94
    },
    {
     "path": "",
@@ -49572,7 +49572,7 @@
      "settle_department_war",
      "sync_department_war_headcount"
     ],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -49589,7 +49589,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -49613,7 +49613,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "",
@@ -49639,7 +49639,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -49678,7 +49678,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "",
@@ -49706,7 +49706,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 80
+    "deps_count": 81
    },
    {
     "path": "",
@@ -49777,7 +49777,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 248
+    "deps_count": 251
    },
    {
     "path": "",
@@ -49794,7 +49794,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "",
@@ -49839,7 +49839,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 106
+    "deps_count": 107
    },
    {
     "path": "",
@@ -49859,7 +49859,7 @@
      "finish_lightning_round",
      "start_lightning_round"
     ],
-    "deps_count": 79
+    "deps_count": 80
    },
    {
     "path": "",
@@ -49886,7 +49886,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 103
+    "deps_count": 104
    },
    {
     "path": "",
@@ -49913,7 +49913,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 98
+    "deps_count": 99
    },
    {
     "path": "",
@@ -49983,7 +49983,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 154
+    "deps_count": 155
    },
    {
     "path": "",
@@ -50005,7 +50005,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 84
+    "deps_count": 85
    },
    {
     "path": "",
@@ -50027,7 +50027,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -50058,7 +50058,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 97
+    "deps_count": 98
    },
    {
     "path": "",
@@ -50074,7 +50074,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "",
@@ -50107,7 +50107,7 @@
      "get_nr1_risk_matrix",
      "get_nr1_summary"
     ],
-    "deps_count": 85
+    "deps_count": 88
    },
    {
     "path": "",
@@ -50130,7 +50130,7 @@
      "set_opinion_status",
      "toggle_opinion_support"
     ],
-    "deps_count": 90
+    "deps_count": 93
    },
    {
     "path": "",
@@ -50163,7 +50163,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -50178,7 +50178,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "",
@@ -50222,7 +50222,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 120
+    "deps_count": 123
    },
    {
     "path": "",
@@ -50273,7 +50273,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 130
+    "deps_count": 131
    },
    {
     "path": "",
@@ -50316,7 +50316,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 138
+    "deps_count": 139
    },
    {
     "path": "",
@@ -50387,7 +50387,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 179
+    "deps_count": 180
    },
    {
     "path": "",
@@ -50439,7 +50439,7 @@
      "quiz_fifty_fifty",
      "verify_certificate"
     ],
-    "deps_count": 106
+    "deps_count": 107
    },
    {
     "path": "",
@@ -50466,7 +50466,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "",
@@ -50593,7 +50593,7 @@
      "grant_scratch_card",
      "reveal_scratch_card"
     ],
-    "deps_count": 78
+    "deps_count": 79
    },
    {
     "path": "",
@@ -50673,7 +50673,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 81
+    "deps_count": 82
    },
    {
     "path": "",
@@ -50697,7 +50697,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "",
@@ -50729,7 +50729,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 98
+    "deps_count": 99
    },
    {
     "path": "",
@@ -50763,7 +50763,7 @@
      "purchase_shop_reward",
      "review_purchase"
     ],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -50780,7 +50780,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 93
+    "deps_count": 94
    },
    {
     "path": "",
@@ -50795,7 +50795,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 88
+    "deps_count": 91
    },
    {
     "path": "",
@@ -50816,7 +50816,7 @@
      "report_tournament_match",
      "start_tournament"
     ],
-    "deps_count": 81
+    "deps_count": 82
    },
    {
     "path": "",
@@ -50859,7 +50859,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 103
+    "deps_count": 104
    },
    {
     "path": "",
@@ -50886,7 +50886,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 105
+    "deps_count": 106
    },
    {
     "path": "",
@@ -50964,7 +50964,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 98
+    "deps_count": 99
    },
    {
     "path": "/eventos/:eventId",
@@ -51029,7 +51029,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "/reset-password",
@@ -54007,6 +54007,14 @@
     "file": "src/hooks/useI18n.ts"
    },
    {
+    "name": "useTraducaoSegura",
+    "file": "src/hooks/useI18n.ts"
+   },
+   {
+    "name": "useI18nSeguro",
+    "file": "src/hooks/useI18n.ts"
+   },
+   {
     "name": "useIpWhitelist",
     "file": "src/hooks/useIpWhitelist.ts"
    },
@@ -55490,7 +55498,7 @@
   {
    "module": "src/components",
    "files": 494,
-   "lines": 86663,
+   "lines": 86703,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55730,7 +55738,7 @@
   {
    "module": "src/hooks",
    "files": 142,
-   "lines": 16446,
+   "lines": 16450,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -55894,18 +55902,21 @@
   },
   {
    "module": "src/i18n",
-   "files": 1,
-   "lines": 945,
+   "files": 2,
+   "lines": 1055,
    "tables": [],
    "exports": [
+    "rotasDoMenu.ts: traduzirRotuloDoMenu, traduzirCategoriaDoMenu",
     "translations.ts: SupportedLocale, Translations, translations, defaultLocale"
    ],
    "docs": [
+    "rotasDoMenu.ts: Rotulos traduziveis do menu lateral e da barra \"Mais\". O manifesto de rotas (`src/lib/routes.ts`) guarda o rotulo em portugues, que e a fonte unica de texto de menu. Aqui fica apenas o mapa rota -> chave do dicionario: sem ele o dicionario de `src/i18n/translations.ts` nunca era consultado e o selet …",
     "translations.ts: Internationalization (i18n) System Provides translations for the entire application"
    ],
    "deps": [],
    "imports_modules": [],
    "file_list": [
+    "src/i18n/rotasDoMenu.ts",
     "src/i18n/translations.ts"
    ]
   },
@@ -56657,8 +56668,8 @@
   },
   {
    "module": "src/test",
-   "files": 462,
-   "lines": 62843,
+   "files": 463,
+   "lines": 62926,
    "tables": [
     "kudos",
     "profiles"
@@ -66619,6 +66630,10 @@
    {
     "file": "src/hooks/useWeeklyChallenge.ts",
     "text": "recusa do aviso ao oponente nao pode derrubar o desafio."
+   },
+   {
+    "file": "src/i18n/rotasDoMenu.ts",
+    "text": "e a fonte unica de texto de menu. Aqui fica apenas o mapa rota -> chave do"
    },
    {
     "file": "src/lib/auctionAdmin.ts",
@@ -98699,6 +98714,42 @@
    {
     "file": "src/test/i18n.test.ts",
     "name": "garante paridade profunda para common/auth"
+   },
+   {
+    "file": "src/test/i18nMenu165.test.tsx",
+    "name": "Traducao do menu (etapa 165)"
+   },
+   {
+    "file": "src/test/i18nMenu165.test.tsx",
+    "name": "troca para en-US os rotulos de Sidebar, Painel e Loja"
+   },
+   {
+    "file": "src/test/i18nMenu165.test.tsx",
+    "name": "es-ES traduz e mantem a mesma quantidade de itens"
+   },
+   {
+    "file": "src/test/i18nMenu165.test.tsx",
+    "name": "rota sem chave no dicionario mantem o rotulo do manifesto"
+   },
+   {
+    "file": "src/test/i18nMenu165.test.tsx",
+    "name": "barra "
+   },
+   {
+    "file": "src/test/i18nMenu165.test.tsx",
+    "name": "sem dicionario devolve os rotulos em portugues (comportamento antigo)"
+   },
+   {
+    "file": "src/test/i18nMenu165.test.tsx",
+    "name": "pt-BR mantem exatamente o texto do manifesto (zero regressao visual)"
+   },
+   {
+    "file": "src/test/i18nMenu165.test.tsx",
+    "name": "Seletor de idioma propaga pelo contexto (etapa 165)"
+   },
+   {
+    "file": "src/test/i18nMenu165.test.tsx",
+    "name": "usa o locale do provider, nao um estado isolado"
    },
    {
     "file": "src/test/iconButtonAcessivel.test.tsx",
@@ -144738,7 +144789,7 @@
   },
   "src/components/AppSidebar.tsx": {
    "path": "src/components/AppSidebar.tsx",
-   "lines": 66,
+   "lines": 68,
    "exports": [
     "const AppSidebar"
    ]
@@ -145533,7 +145584,7 @@
   },
   "src/components/LanguageSelector.tsx": {
    "path": "src/components/LanguageSelector.tsx",
-   "lines": 65,
+   "lines": 69,
    "exports": [
     "const LanguageSelector"
    ],
@@ -145588,7 +145639,7 @@
   },
   "src/components/MobileDrawer.tsx": {
    "path": "src/components/MobileDrawer.tsx",
-   "lines": 298,
+   "lines": 303,
    "exports": [
     "const MobileDrawer"
    ],
@@ -149701,7 +149752,7 @@
   },
   "src/components/mobile/MobileBottomNav.tsx": {
    "path": "src/components/mobile/MobileBottomNav.tsx",
-   "lines": 366,
+   "lines": 368,
    "exports": [
     "const mainNavItems",
     "const MobileBottomNav"
@@ -151538,10 +151589,11 @@
   },
   "src/components/sidebar/menus.tsx": {
    "path": "src/components/sidebar/menus.tsx",
-   "lines": 203,
+   "lines": 230,
    "exports": [
     "interface ItemMenu",
     "interface CategoriaMenu",
+    "interface TraducaoDoMenu",
     "interface PapeisDoUsuario",
     "function rotaLiberadaPara",
     "function filtrarPorPapel",
@@ -154577,11 +154629,13 @@
   },
   "src/hooks/useI18n.ts": {
    "path": "src/hooks/useI18n.ts",
-   "lines": 173,
+   "lines": 177,
    "exports": [
     "function useI18n",
     "const I18nProvider",
     "function useI18nContext",
+    "function useTraducaoSegura",
+    "function useI18nSeguro",
     "const localeDisplayNames",
     "const localeFlags"
    ],
@@ -154591,7 +154645,9 @@
    "doc": "useI18n Hook Provides internationalization functionality for the application",
    "hooks": [
     "useI18n",
-    "useI18nContext"
+    "useI18nContext",
+    "useTraducaoSegura",
+    "useI18nSeguro"
    ]
   },
   "src/hooks/useIpWhitelist.ts": {
@@ -156404,9 +156460,21 @@
     "useWeeklyChallenge"
    ]
   },
+  "src/i18n/rotasDoMenu.ts": {
+   "path": "src/i18n/rotasDoMenu.ts",
+   "lines": 78,
+   "exports": [
+    "function traduzirRotuloDoMenu",
+    "function traduzirCategoriaDoMenu"
+   ],
+   "rule_comments": [
+    "e a fonte unica de texto de menu. Aqui fica apenas o mapa rota -> chave do"
+   ],
+   "doc": "Rotulos traduziveis do menu lateral e da barra \"Mais\". O manifesto de rotas (`src/lib/routes.ts`) guarda o rotulo em portugues, que e a fonte unica de texto de menu. Aqui fica apenas o mapa rota -> chave do dicionario: sem ele o dicionario de `src/i18n/translations.ts` nunca era consultado e o selet …"
+  },
   "src/i18n/translations.ts": {
    "path": "src/i18n/translations.ts",
-   "lines": 945,
+   "lines": 977,
    "exports": [
     "type SupportedLocale",
     "interface Translations",
@@ -176865,6 +176933,25 @@
     "garante paridade profunda para common/auth"
    ]
   },
+  "src/test/i18nMenu165.test.tsx": {
+   "path": "src/test/i18nMenu165.test.tsx",
+   "lines": 83,
+   "is_test": true,
+   "rule_comments": [
+    "Sem interacao: o que importa e nao lancar \"must be used within an"
+   ],
+   "tests": [
+    "Traducao do menu (etapa 165)",
+    "troca para en-US os rotulos de Sidebar, Painel e Loja",
+    "es-ES traduz e mantem a mesma quantidade de itens",
+    "rota sem chave no dicionario mantem o rotulo do manifesto",
+    "barra ",
+    "sem dicionario devolve os rotulos em portugues (comportamento antigo)",
+    "pt-BR mantem exatamente o texto do manifesto (zero regressao visual)",
+    "Seletor de idioma propaga pelo contexto (etapa 165)",
+    "usa o locale do provider, nao um estado isolado"
+   ]
+  },
   "src/test/iconButtonAcessivel.test.tsx": {
    "path": "src/test/iconButtonAcessivel.test.tsx",
    "lines": 39,
@@ -187931,10 +188018,27 @@
   }
  },
  "git": {
-  "sha": "9d76dd0cdd94e2c6bbcd4524a6e1fd09d7cce9ba",
+  "sha": "03bdd34184b4d61da4064cf2c45ca015ae5145f1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "03bdd34",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(i18n): menu lateral, gaveta e barra Mais passam a traduzir (etapa 165) (#547)",
+    "files": [
+     "src/components/AppSidebar.tsx",
+     "src/components/LanguageSelector.tsx",
+     "src/components/MobileDrawer.tsx",
+     "src/components/mobile/MobileBottomNav.tsx",
+     "src/components/sidebar/menus.tsx",
+     "src/hooks/useI18n.ts",
+     "src/i18n/rotasDoMenu.ts",
+     "src/i18n/translations.ts",
+     "src/test/i18nMenu165.test.tsx"
+    ]
+   },
    {
     "sha": "9d76dd0",
     "date": "2026-12-07",
@@ -188532,20 +188636,6 @@
     "files": [
      "src/test/questsService.test.ts"
     ]
-   },
-   {
-    "sha": "2c7836c",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(economia): ligar sinal de engajamento e saude da economia do XP (A13) (#506)",
-    "files": [
-     "src/components/admin/AdminTabsList.tsx",
-     "src/components/admin/economia/SaudeDaEconomia.tsx",
-     "src/components/stats/SinalDeEngajamento.tsx",
-     "src/pages/AdminPanel.tsx",
-     "src/pages/PersonalStats.tsx",
-     "src/test/cardsEconomiaEEngajamento.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -188568,6 +188658,18 @@
    [
     "src/services/certificationsService.ts",
     3
+   ],
+   [
+    "src/components/AppSidebar.tsx",
+    2
+   ],
+   [
+    "src/components/MobileDrawer.tsx",
+    2
+   ],
+   [
+    "src/components/mobile/MobileBottomNav.tsx",
+    2
    ],
    [
     "src/lib/redirecionamentoSeguro.ts",
@@ -188615,18 +188717,6 @@
    ],
    [
     "src/test/actionPlansService.test.ts",
-    2
-   ],
-   [
-    "src/test/autoChallengesService.test.ts",
-    2
-   ],
-   [
-    "src/test/campaignTeamsService.test.ts",
-    2
-   ],
-   [
-    "src/test/enpsService.test.ts",
     2
    ]
   ]

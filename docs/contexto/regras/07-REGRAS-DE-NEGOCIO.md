@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9d76dd0cdd` · branch `main` · 2026-12-07 11:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `03bdd34184` · branch `main` · 2026-12-07 11:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3831,7 +3831,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5361 testes em 468 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5370 testes em 469 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4031,6 +4031,7 @@ _nenhum item encontrado_
 | `src/test/errorState.test.tsx` | 9 | estado de erro unico · mostra titulo, causa e as duas saidas · sem acesso nunca se disfarca de pagina inexistente · tela quebrada e anunciada como alerta, o resto como status … |
 | `src/test/goalBetExposure.test.ts` | 9 | computeGoalBetExposure · sem aportes não há exposição · ignora mercados já apurados ou anulados · classifica exposição segura … |
 | `src/test/goalBetHistory.test.ts` | 9 | computeGoalBetHistory · retorna vazio sem dados · ignora mercados ainda abertos ou travados · computa acerto, lucro e ROI … |
+| `src/test/i18nMenu165.test.tsx` | 9 | Traducao do menu (etapa 165) · troca para en-US os rotulos de Sidebar, Painel e Loja · es-ES traduz e mantem a mesma quantidade de itens · rota sem chave no dicionario mantem o rotulo do manifesto … |
 | `src/test/notificationQuietHoursCard.test.tsx` | 9 | janela de silencio · comeca desligada, sugerindo 22:00-08:00 · usa o nome legado quiet_hours quando do_not_disturb esta nulo · ligar grava as quatro colunas sem apagar type_preferences … |
 | `src/test/predictionWatchdog.simulation.test.ts` | 9 | predictionWatchdog — regras individuais · ignora rascunhos e estados terminais · respeita a carência antes de acusar falha do cron · cobra a apuração só depois de 24h travado … |
 | `src/test/rbacHierarquiaPapeis.test.tsx` | 9 | hierarquia de papéis no RBAC · admin satisfaz manager e employee · manager NÃO satisfaz admin · employee só satisfaz employee … |
@@ -4134,8 +4135,7 @@ _nenhum item encontrado_
 | `src/test/breadcrumbManifesto.test.tsx` | 5 | breadcrumb a partir do manifesto de rotas · mostra a hierarquia de uma rota profunda do admin · rota /clima/admin exibe Clima e a gestao do clima · detalhe dinamico usa rotulo generico antes e o titulo real depois … |
 | `src/test/cabecalhoStickyFoco.test.ts` | 5 | cabecalho fixo e foco · html tem scroll-padding-top e os alvos tem scroll-margin · no celular o padding diminui junto com o MobileHeader de 56px · viewport baixo desliga o cabecalho fixo … |
 | `src/test/cargaUnica.test.ts` | 5 | carga unica do primeiro acesso (etapa 59) · auth e RBAC usam o mesmo esqueleto, sem Loader2 proprio · o Suspense de rota cai no esqueleto, nao no splash de tela cheia · as paginas com spinner proprio passam pelo esqueleto … |
-| `src/test/contrasteTokens.test.ts` | 5 | contraste dos tokens de cor · :root: branco sobre primary, primary sobre background/muted e branco sobre success passam 4,5:1 · hover bg-primary/90 continua legivel no claro · primary-vivid existe nos dois temas e o gradiente de marca usa ele … |
-| … +168 linhas — lista completa em `context.json` | | |
+| … +169 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4296,6 +4296,7 @@ _nenhum item encontrado_
 | * Usado apenas em logs, para identificar o modulo de origem. */ | `src/hooks/useTypePreferences.ts` |
 | placares nao deve provocar re-render extra, e o primeiro ciclo apenas | `src/hooks/useWarLeadership.ts` |
 | recusa do aviso ao oponente nao pode derrubar o desafio. | `src/hooks/useWeeklyChallenge.ts` |
+| e a fonte unica de texto de menu. Aqui fica apenas o mapa rota -> chave do | `src/i18n/rotasDoMenu.ts` |
 | Regra crítica: encerrar (`close`) apura vencedor e consome a caução; cancelar | `src/lib/auctionAdmin.ts` |
 | - cada participante recebe no máximo UMA notificação; | `src/lib/auctionAdmin.ts` |
 | - preferências desligadas suprimem a notificação, nunca o estorno; | `src/lib/auctionAdmin.ts` |
@@ -4493,5 +4494,4 @@ _nenhum item encontrado_
 | o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhookSubscriptionDetail.tsx` |
 | o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhookSubscriptionDetail.tsx` |
 | replace: o formulario de criacao nao deve voltar com o Voltar. | `src/pages/WebhookSubscriptionNew.tsx` |
-| o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhooksAdmin.tsx` |
-| … +108 linhas — lista completa em `context.json` | |
+| … +109 linhas — lista completa em `context.json` | |

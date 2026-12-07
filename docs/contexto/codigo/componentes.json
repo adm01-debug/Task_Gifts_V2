@@ -1173,10 +1173,11 @@
     "AppSidebar"
    ],
    "export_default": null,
-   "linhas": 66,
+   "linhas": 68,
    "dominio": "components",
    "hooks_locais": [
-    "useRBAC"
+    "useRBAC",
+    "useTraducaoSegura"
    ],
    "tabelas": [],
    "edges": [],
@@ -3383,10 +3384,10 @@
     "LanguageSelector"
    ],
    "export_default": null,
-   "linhas": 65,
+   "linhas": 69,
    "dominio": "components",
    "hooks_locais": [
-    "useI18n"
+    "useI18nSeguro"
    ],
    "tabelas": [],
    "edges": [],
@@ -3776,12 +3777,13 @@
     "MobileBottomNav"
    ],
    "export_default": null,
-   "linhas": 366,
+   "linhas": 368,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useHapticFeedback",
     "useOverlayHistory",
-    "useRBAC"
+    "useRBAC",
+    "useTraducaoSegura"
    ],
    "tabelas": [],
    "edges": [],
@@ -3964,13 +3966,14 @@
     "MobileDrawer"
    ],
    "export_default": null,
-   "linhas": 298,
+   "linhas": 303,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
     "useCurrentProfile",
     "useHistoryModal",
-    "useRBAC"
+    "useRBAC",
+    "useTraducaoSegura"
    ],
    "tabelas": [],
    "edges": [],

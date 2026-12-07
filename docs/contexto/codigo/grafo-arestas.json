@@ -112,6 +112,7 @@
   ],
   "src/components/AppSidebar.tsx": [
    "src/components/sidebar/index.ts",
+   "src/hooks/useI18n.ts",
    "src/hooks/useRBAC.ts"
   ],
   "src/components/AttendanceCalendar.tsx": [
@@ -433,6 +434,7 @@
    "src/components/ui/drawer.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useHistoryModal.ts",
+   "src/hooks/useI18n.ts",
    "src/hooks/useProfiles.ts",
    "src/hooks/useRBAC.ts",
    "src/lib/format.ts",
@@ -2375,6 +2377,7 @@
    "src/components/sidebar/menus.tsx",
    "src/components/sidebar/sidebarNavigation.tsx",
    "src/hooks/useHaptics.ts",
+   "src/hooks/useI18n.ts",
    "src/hooks/useOverlayHistory.ts",
    "src/hooks/useRBAC.ts",
    "src/lib/navegacaoAtiva.ts",
@@ -3283,6 +3286,8 @@
    "src/components/sidebar/menus.tsx"
   ],
   "src/components/sidebar/menus.tsx": [
+   "src/i18n/rotasDoMenu.ts",
+   "src/i18n/translations.ts",
    "src/lib/routes.ts"
   ],
   "src/components/sidebar/sidebarNavigation.tsx": [
@@ -4305,6 +4310,9 @@
    "src/services/notificationsService.ts",
    "src/services/profilesService.ts",
    "src/services/weeklyChallengesService.ts"
+  ],
+  "src/i18n/rotasDoMenu.ts": [
+   "src/i18n/translations.ts"
   ],
   "src/integrations/lovable/index.ts": [
    "src/integrations/supabase/client.ts"

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9d76dd0cdd94e2c6bbcd4524a6e1fd09d7cce9ba",
+  "commit": "03bdd34184b4d61da4064cf2c45ca015ae5145f1",
   "branch": "main",
-  "data_commit": "2026-12-07T08:18:45-03:00",
+  "data_commit": "2026-12-07T08:47:16-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "03bdd34",
+    "data": "2026-12-07",
+    "assunto": "feat(i18n): menu lateral, gaveta e barra Mais passam a traduzir (etapa 165) (#547)"
+   },
    {
     "sha": "9d76dd0",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "4c0ae75",
     "data": "2026-12-06",
     "assunto": "fix: tipa rpcs de economia e tabela goal_templates (A7/A8) (#515)"
-   },
-   {
-    "sha": "eb709b1",
-    "data": "2026-12-06",
-    "assunto": "fix(qualidade): barra de progresso real, eNPS responsivo e toast fora dos services (A38, A41, A49) (#514)"
    }
   ],
-  "arquivos_mudados_7d": 1200,
+  "arquivos_mudados_7d": 1204,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -156,11 +156,11 @@
     "mudancas": 56
    },
    {
-    "pasta": "src/components/manager",
-    "mudancas": 53
+    "pasta": "src/components/mobile",
+    "mudancas": 54
    },
    {
-    "pasta": "src/components/mobile",
+    "pasta": "src/components/manager",
     "mudancas": 53
    },
    {
@@ -188,11 +188,11 @@
     "mudancas": 32
    },
    {
-    "pasta": "src/components/rbac",
-    "mudancas": 31
+    "pasta": "src/components/sidebar",
+    "mudancas": 32
    },
    {
-    "pasta": "src/components/sidebar",
+    "pasta": "src/components/rbac",
     "mudancas": 31
    }
   ],
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
@@ -218,12 +218,12 @@
     "mudancas": 18
    },
    {
-    "arquivo": "src/index.css",
+    "arquivo": "src/components/MobileDrawer.tsx",
     "mudancas": 17
    },
    {
-    "arquivo": "src/components/MobileDrawer.tsx",
-    "mudancas": 16
+    "arquivo": "src/index.css",
+    "mudancas": 17
    },
    {
     "arquivo": "src/pages/Checkins.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2043,
-  "arquivos_codigo": 1585,
-  "linhas_codigo": 289410,
+  "arquivos_total": 2045,
+  "arquivos_codigo": 1587,
+  "linhas_codigo": 289647,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 484,
+  "testes": 485,
   "workflows": 7,
   "scripts": 34,
   "docs_md": 64
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 494,
-   "linhas": 86663
+   "linhas": 86703
   },
   "src/constants": {
    "arquivos": 1,
@@ -408,11 +408,11 @@
   },
   "src/hooks": {
    "arquivos": 142,
-   "linhas": 16446
+   "linhas": 16450
   },
   "src/i18n": {
-   "arquivos": 1,
-   "linhas": 945
+   "arquivos": 2,
+   "linhas": 1055
   },
   "src/integrations": {
    "arquivos": 3,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 462,
-   "linhas": 62843
+   "arquivos": 463,
+   "linhas": 62926
   },
   "src/types": {
    "arquivos": 2,
@@ -505,12 +505,12 @@
    "linhas": 1017
   },
   {
-   "arquivo": "src/pages/Mentoria.tsx",
-   "linhas": 970
+   "arquivo": "src/i18n/translations.ts",
+   "linhas": 977
   },
   {
-   "arquivo": "src/i18n/translations.ts",
-   "linhas": 945
+   "arquivo": "src/pages/Mentoria.tsx",
+   "linhas": 970
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",

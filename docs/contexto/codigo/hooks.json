@@ -2506,9 +2506,11 @@
    "arquivo": "src/hooks/useI18n.ts",
    "hooks_exportados": [
     "useI18n",
-    "useI18nContext"
+    "useI18nContext",
+    "useI18nSeguro",
+    "useTraducaoSegura"
    ],
-   "linhas": 173,
+   "linhas": 177,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2520,12 +2522,15 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 5,
    "usado_por_arquivos": [
+    "src/components/AppSidebar.tsx",
     "src/components/LanguageSelector.tsx",
-    "src/components/Providers.tsx"
+    "src/components/MobileDrawer.tsx",
+    "src/components/Providers.tsx",
+    "src/components/mobile/MobileBottomNav.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useIpWhitelist.ts",
