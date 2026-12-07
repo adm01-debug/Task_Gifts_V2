@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e494e22d028112711a83324a483d15a7be8c8227",
+  "commit": "55d369d77444d5655d527eae11d8fa3f7b165fdc",
   "branch": "main",
-  "data_commit": "2026-12-07T19:07:53-03:00",
+  "data_commit": "2026-12-07T19:28:14-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "55d369d",
+    "data": "2026-12-07",
+    "assunto": "feat(ux): cores de estado saem de tokens e ganham guarda de teste (etapa 91) (#624)"
+   },
+   {
+    "sha": "73c312b",
+    "data": "2026-12-07",
+    "assunto": "fix(ux): 404 com h1 real, foco no conteudo e saida interna (A11) (#616)"
+   },
    {
     "sha": "e494e22",
     "data": "2026-12-07",
@@ -121,27 +131,17 @@
     "sha": "242c3a2",
     "data": "2026-12-07",
     "assunto": "chore(limpeza): remover 5 componentes duplicados sem uso (etapa 164) (#589)"
-   },
-   {
-    "sha": "efec1b3",
-    "data": "2026-12-07",
-    "assunto": "fix(a11y): nome acessivel nos botoes so-icone restantes e compartilhar conquista (etapa 106) (#588)"
-   },
-   {
-    "sha": "758c1aa",
-    "data": "2026-12-07",
-    "assunto": "fix(mobile): gaveta Mais rola, acoes visiveis no touch e filtros sem estouro (etapas 142, 144, 145) (#587)"
    }
   ],
-  "arquivos_mudados_7d": 2148,
+  "arquivos_mudados_7d": 2149,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 259
+    "mudancas": 260
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 159
+    "mudancas": 165
    },
    {
     "pasta": "src/components/security",
@@ -168,16 +168,16 @@
     "mudancas": 42
    },
    {
+    "pasta": "src/components/quiz",
+    "mudancas": 41
+   },
+   {
     "pasta": "src/components/prediction",
     "mudancas": 40
    },
    {
-    "pasta": "src/components/quiz",
-    "mudancas": 39
-   },
-   {
     "pasta": "src/components/campaigns",
-    "mudancas": 37
+    "mudancas": 39
    },
    {
     "pasta": "src/components/sidebar",
@@ -230,11 +230,11 @@
     "mudancas": 17
    },
    {
-    "arquivo": "src/components/GlobalSearch.tsx",
-    "mudancas": 15
+    "arquivo": "src/index.css",
+    "mudancas": 16
    },
    {
-    "arquivo": "src/index.css",
+    "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 15
    },
    {
@@ -270,6 +270,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": "src/components/NotificationCenter.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/components/PeerRecognition.tsx",
     "mudancas": 11
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/pages/ExecutiveDashboard.tsx",
     "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/NotFound.tsx",
-    "mudancas": 11
    }
   ],
   "autores_30d": [
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2092,
-  "arquivos_codigo": 1630,
-  "linhas_codigo": 293458,
+  "arquivos_total": 2093,
+  "arquivos_codigo": 1631,
+  "linhas_codigo": 293514,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -320,7 +320,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 523,
+  "testes": 524,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 66
@@ -427,8 +427,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 497,
-   "linhas": 65216
+   "arquivos": 498,
+   "linhas": 65258
   },
   "src/types": {
    "arquivos": 2,
@@ -444,7 +444,7 @@
   },
   "tailwind.config.ts": {
    "arquivos": 1,
-   "linhas": 277
+   "linhas": 291
   },
   "tests/auth-flow.spec.ts": {
    "arquivos": 1,

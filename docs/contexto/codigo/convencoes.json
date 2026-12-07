@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (498)",
+   "co-localizado (*.test) (499)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(ux): cores de estado saem de tokens e ganham guarda de teste (etapa 91) (#624)",
+   "fix(ux): 404 com h1 real, foco no conteudo e saida interna (A11) (#616)",
    "fix(test): espera o esqueleto da rota sumir no teste de movimento reduzido (#623)",
    "fix(ux): atalhos G+tecla respeitam o papel e Esc cancela o modo (A18) (#621)",
-   "fix(ux): aviso de offline diz o que fica bloqueado e o que fazer depois (A2) (#618)",
-   "fix(ux): barra de abas com rolagem horizontal no celular (A23) (#615)",
-   "feat(ux): teste A/B deterministico no cliente com useExperiment (A24) (#614)"
+   "fix(ux): aviso de offline diz o que fica bloqueado e o que fazer depois (A2) (#618)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

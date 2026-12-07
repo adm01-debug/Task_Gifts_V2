@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e494e22d028112711a83324a483d15a7be8c8227",
+  "sha": "55d369d77444d5655d527eae11d8fa3f7b165fdc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 22:44 UTC",
-  "files_total": 2103,
-  "code_files": 1978,
-  "code_lines": 340680
+  "generated_at": "2026-12-07 22:57 UTC",
+  "files_total": 2104,
+  "code_files": 1979,
+  "code_lines": 340736
  },
  "version": "1.3.2",
- "facts_hash": "b1c380fafd7e9db0",
+ "facts_hash": "093afefe20895da9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,7 +202,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 833,
+   ".ts": 834,
    ".tsx": 767,
    ".sql": 342,
    ".mjs": 28,
@@ -55221,7 +55221,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 688,
+   "lines": 702,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -56638,8 +56638,8 @@
   },
   {
    "module": "src/test",
-   "files": 497,
-   "lines": 65216,
+   "files": 498,
+   "lines": 65258,
    "tables": [
     "enps_responses",
     "kudos",
@@ -95876,6 +95876,18 @@
    {
     "file": "src/test/coresDeJogoSeguemTema.test.ts",
     "name": "existe o token de texto sobre midia nos dois temas"
+   },
+   {
+    "file": "src/test/coresSemanticas91.test.ts",
+    "name": "cores semanticas (etapa 91)"
+   },
+   {
+    "file": "src/test/coresSemanticas91.test.ts",
+    "name": "nenhum arquivo usa cor crua para estado"
+   },
+   {
+    "file": "src/test/coresSemanticas91.test.ts",
+    "name": "os tokens de medalha existem e sao usados"
    },
    {
     "file": "src/test/ctrlKRespeitaModalA17.test.tsx",
@@ -143721,7 +143733,7 @@
   },
   "tailwind.config.ts": {
    "path": "tailwind.config.ts",
-   "lines": 277
+   "lines": 291
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
@@ -177066,6 +177078,16 @@
     "existe o token de texto sobre midia nos dois temas"
    ]
   },
+  "src/test/coresSemanticas91.test.ts": {
+   "path": "src/test/coresSemanticas91.test.ts",
+   "lines": 42,
+   "is_test": true,
+   "tests": [
+    "cores semanticas (etapa 91)",
+    "nenhum arquivo usa cor crua para estado",
+    "os tokens de medalha existem e sao usados"
+   ]
+  },
   "src/test/ctrlKRespeitaModalA17.test.tsx": {
    "path": "src/test/ctrlKRespeitaModalA17.test.tsx",
    "lines": 71,
@@ -189912,10 +189934,66 @@
   }
  },
  "git": {
-  "sha": "e494e22d028112711a83324a483d15a7be8c8227",
+  "sha": "55d369d77444d5655d527eae11d8fa3f7b165fdc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "55d369d",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(ux): cores de estado saem de tokens e ganham guarda de teste (etapa 91) (#624)",
+    "files": [
+     "src/components/AttendanceModule.tsx",
+     "src/components/CelebrationsBanner.tsx",
+     "src/components/DepartmentMissions.tsx",
+     "src/components/KudosRanking.tsx",
+     "src/components/LiveLeaderboard.tsx",
+     "src/components/MoodTrackerWidget.tsx",
+     "src/components/NotificationCenter.tsx",
+     "src/components/ProfileAvatarSection.tsx",
+     "src/components/ProfileKudosSection.tsx",
+     "src/components/RankingBadge.tsx",
+     "src/components/WeeklyPerformanceComparison.tsx",
+     "src/components/achievements/AchievementGrid.tsx",
+     "src/components/admin/AdminChangeHistory.tsx",
+     "src/components/analytics/MostActiveUsersCard.tsx",
+     "src/components/campaigns/CampaignTeamsPanel.tsx",
+     "src/components/campaigns/MyCampaignBadgeCard.tsx",
+     "src/components/effects/AnimatedCoinsIndicator.tsx",
+     "src/components/effects/AnimatedTrophyIndicator.tsx",
+     "src/components/effects/WeeklyChallengeVictory.tsx",
+     "src/components/goals/GoalCard.tsx",
+     "src/components/lms/ModuleViewer.tsx",
+     "src/components/onboarding/OnboardingModal.tsx",
+     "src/components/quiz/HardestQuestionsRanking.tsx",
+     "src/components/quiz/MillionaireQuiz.tsx",
+     "src/components/ui/gamified-toast.tsx",
+     "src/components/ui/level-up-celebration.tsx",
+     "src/components/ui/lucky-drop.tsx",
+     "src/components/ui/micro-interactions.tsx",
+     "src/components/ui/micro-quest-card.tsx",
+     "src/components/ui/weekly-goals-tracker.tsx",
+     "src/index.css",
+     "src/pages/Achievements.tsx",
+     "src/pages/CampaignTeamRanking.tsx",
+     "src/pages/CampaignTeamsDashboard.tsx",
+     "src/pages/SalesCampaignDetail.tsx",
+     "src/services/developmentPlanService.ts",
+     "src/services/shopService.ts",
+     "src/stories/animations/FramerMotion.stories.tsx",
+     "src/stories/foundations/Colors.stories.tsx",
+     "src/test/coresSemanticas91.test.ts",
+     "tailwind.config.ts"
+    ]
+   },
+   {
+    "sha": "73c312b",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(ux): 404 com h1 real, foco no conteudo e saida interna (A11) (#616)",
+    "files": []
+   },
    {
     "sha": "e494e22",
     "date": "2026-12-07",
@@ -190373,31 +190451,49 @@
      "src/pages/SequenceProcedureAdminPage.tsx",
      "src/pages/WagerQuestionAdminPage.tsx"
     ]
-   },
-   {
-    "sha": "7cb7e4b",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(push): notificacao leva a aba ja aberta para a rota do destino (etapa 62) (#583)",
-    "files": [
-     ".impeccable/hook.cache.json",
-     "public/push-handlers.js"
-    ]
-   },
-   {
-    "sha": "293f651",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): rotular busca de kudos, gatilho da busca global e status do login (etapas 101, 103, 104) (#582)",
-    "files": [
-     "src/components/GlobalSearch.tsx",
-     "src/components/PeerRecognition.tsx",
-     "src/components/auth/AuthFormContent.tsx",
-     "src/components/social/ActivityItem.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/components/ProfileKudosSection.tsx",
+    2
+   ],
+   [
+    "src/components/achievements/AchievementGrid.tsx",
+    2
+   ],
+   [
+    "src/components/admin/AdminChangeHistory.tsx",
+    2
+   ],
+   [
+    "src/components/campaigns/CampaignTeamsPanel.tsx",
+    2
+   ],
+   [
+    "src/components/goals/GoalCard.tsx",
+    2
+   ],
+   [
+    "src/components/onboarding/OnboardingModal.tsx",
+    2
+   ],
+   [
+    "src/pages/Achievements.tsx",
+    2
+   ],
+   [
+    "src/pages/CampaignTeamRanking.tsx",
+    2
+   ],
+   [
+    "src/pages/SalesCampaignDetail.tsx",
+    2
+   ],
+   [
+    "src/services/shopService.ts",
+    2
+   ],
    [
     "src/pages/Mentoria.tsx",
     2
@@ -190435,47 +190531,7 @@
     2
    ],
    [
-    "src/components/GlobalSearch.tsx",
-    2
-   ],
-   [
     "src/services/profilesService.ts",
-    2
-   ],
-   [
-    "src/test/profilesService.test.ts",
-    2
-   ],
-   [
-    "src/services/checkinsService.ts",
-    2
-   ],
-   [
-    "src/services/goalsService.ts",
-    2
-   ],
-   [
-    "src/services/ipWhitelistService.ts",
-    2
-   ],
-   [
-    "src/services/leaguesService.ts",
-    2
-   ],
-   [
-    "src/services/quizQuestionsService.ts",
-    2
-   ],
-   [
-    "src/pages/Auth.tsx",
-    2
-   ],
-   [
-    "src/components/admin/departments/DepartmentDialogs.tsx",
-    2
-   ],
-   [
-    "src/components/quest-builder/QuestFormSections.tsx",
     2
    ]
   ]
