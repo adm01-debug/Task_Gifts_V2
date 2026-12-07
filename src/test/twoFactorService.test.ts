@@ -167,13 +167,13 @@ describe("twoFactorService.verifyAndEnable", () => {
   it("falha quando o 2FA nunca foi configurado", async () => {
     h.ler("user_two_factor", { data: null, error: null });
 
-    await expect(twoFactorService.verifyAndEnable("u1", "123456")).rejects.toThrow("2FA not configured");
+    await expect(twoFactorService.verifyAndEnable("u1", "123456")).rejects.toThrow("2FA não configurado.");
   });
 
   it("falha quando o segredo está vazio", async () => {
     h.ler("user_two_factor", { data: { totp_secret: "" }, error: null });
 
-    await expect(twoFactorService.verifyAndEnable("u1", "123456")).rejects.toThrow("2FA not configured");
+    await expect(twoFactorService.verifyAndEnable("u1", "123456")).rejects.toThrow("2FA não configurado.");
   });
 
   it("erro ao ativar propaga", async () => {

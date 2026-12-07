@@ -157,8 +157,12 @@ export const profilesService = {
 
   async update(id: string, updates: ProfileUpdate): Promise<Profile> {
     try {
-      const { data, error } = await supabase.from("profiles").update(updates).eq("id", id).select(PROFILE_SAFE_COLUMNS).single();
+      // Etapa 36: UPDATE por id com 0 linhas (registro removido ou RLS
+      // filtrando) virava PGRST116 genérico. maybeSingle + mensagem diz o que
+      // aconteceu.
+      const { data, error } = await supabase.from("profiles").update(updates).eq("id", id).select(PROFILE_SAFE_COLUMNS).maybeSingle();
       if (error) throw error;
+      if (!data) throw new Error("Perfil não encontrado ou sem permissão para alterar.");
       return data as unknown as Profile;
     } catch (error) {
       logger.apiError("updateProfile", error, "ProfilesService");

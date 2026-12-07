@@ -255,3 +255,14 @@ describe("trailsService", () => {
     await expect(trailsService.getPublishedTrails()).rejects.toBeTruthy();
   });
 });
+
+describe("trailsService — UPDATE sem linha devolve motivo claro (etapa 36)", () => {
+  it("updateTrail avisa que a trilha nao existe/sem permissao", async () => {
+    db.state.error = null;
+    db.state.rows.set("learning_trails", ok(null));
+
+    await expect(trailsService.updateTrail("t-inexistente", { title: "X" })).rejects.toThrow(
+      "Trilha não encontrada ou sem permissão para alterar.",
+    );
+  });
+});

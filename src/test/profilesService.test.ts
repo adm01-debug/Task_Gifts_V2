@@ -57,6 +57,24 @@ beforeEach(() => {
   for (const k of Object.keys(dep) as Array<keyof typeof dep>) dep[k].mockClear();
 });
 
+describe("profilesService.update — 0 linhas nao e erro generico (etapa 36)", () => {
+  it("diz que o perfil nao existe/sem permissao em vez de PGRST116", async () => {
+    db.ler("profiles", { data: null, error: null });
+
+    await expect(profilesService.update("u-inexistente", { display_name: "Novo" })).rejects.toThrow(
+      "Perfil não encontrado ou sem permissão para alterar.",
+    );
+  });
+
+  it("devolve o perfil quando o UPDATE atinge a linha", async () => {
+    db.ler("profiles", { data: { id: "u1", display_name: "Novo" }, error: null });
+
+    await expect(profilesService.update("u1", { display_name: "Novo" })).resolves.toMatchObject({
+      display_name: "Novo",
+    });
+  });
+});
+
 describe("profilesService — leitura pública", () => {
   it("getPublicByIds deduplica, descarta vazios e filtra linhas sem id", async () => {
     db.ler("profiles_public", { data: [{ id: "u1", display_name: "Ana" }, { id: null }, { id: "u2" }], error: null });
