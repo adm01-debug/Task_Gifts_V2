@@ -23,6 +23,7 @@ import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 import { BackLink } from "@/components/navigation/BackLink";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { PageContainer } from "@/components/navigation/PageContainer";
 
 export default function SalesCampaignDetail() {
   const { id } = useParams<{ id: string }>();
@@ -54,11 +55,11 @@ export default function SalesCampaignDetail() {
 
   if (isLoading || !campaign) {
     return (
-      <div className="container mx-auto max-w-6xl px-4 py-8 space-y-4">
+      <PageContainer className="px-4 py-8 space-y-4">
         <Skeleton className="h-8 w-64" />
         <Skeleton className="h-32" />
         <Skeleton className="h-64" />
-      </div>
+      </PageContainer>
     );
   }
 
@@ -106,7 +107,7 @@ export default function SalesCampaignDetail() {
 
   return (
     <>
-      <div className="container mx-auto max-w-6xl px-4 py-8 pb-24 space-y-6">
+      <PageContainer className="px-4 py-8 pb-24 space-y-6">
         <BackLink to="/campanhas" />
 
         {/* Hero */}
@@ -374,7 +375,7 @@ export default function SalesCampaignDetail() {
             </div>
           )}
         </Card>
-      </div>
+      </PageContainer>
 
         <ConfirmDialog
           open={pedindoEnrollar}

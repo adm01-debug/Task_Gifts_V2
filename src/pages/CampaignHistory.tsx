@@ -11,6 +11,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { logger } from "@/services/loggingService";
 import { BackLink } from "@/components/navigation/BackLink";
+import { PageContainer } from "@/components/navigation/PageContainer";
 
 interface CompletedCampaignRow {
   id: string;
@@ -86,7 +87,7 @@ export default function CampaignHistory() {
   }, [data]);
 
   return (
-    <div className="container mx-auto max-w-5xl px-4 py-8 pb-24">
+    <PageContainer className="px-4 py-8 pb-24">
       <header className="mb-8">
         <Button variant="ghost" size="sm" asChild className="mb-4 -ml-2">
           <BackLink to="/campanhas" label="campanhas" />
@@ -186,7 +187,7 @@ export default function CampaignHistory() {
           })}
         </div>
       )}
-    </div>
+    </PageContainer>
   );
 }
 

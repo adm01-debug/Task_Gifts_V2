@@ -73,6 +73,7 @@ import type {
 } from "@/services/mentorshipService";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Spinner } from "@/components/ui/spinner";
+import { PageContainer } from "@/components/navigation/PageContainer";
 
 const MISSION_TYPE_LABEL: Record<MentorshipMissionType, string> = {
   mentor_only: "Só o mentor",
@@ -382,7 +383,7 @@ export default function Mentoria() {
           description="Encontre um mentor ou mentorado, cumpra missões em dupla e ganhe XP e moedas."
         />
 
-        <div className="container max-w-6xl mx-auto p-4 md:p-8 space-y-8 pb-32">
+        <PageContainer className="p-4 md:p-8 space-y-8 pb-32">
           {error && (
             <div className="rounded-2xl border border-destructive/30 bg-destructive/5 p-6">
               <h3 className="text-base font-black uppercase tracking-wider text-destructive">
@@ -598,7 +599,7 @@ export default function Mentoria() {
               )}
             </Tabs>
           )}
-        </div>
+        </PageContainer>
       </PageWrapper>
     </PageShell>
   );

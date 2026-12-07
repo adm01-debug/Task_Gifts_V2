@@ -11,6 +11,7 @@ import { BackLink } from "./BackLink";
 import { MobileHeader } from "../MobileHeader";
 import { cn } from "@/lib/utils";
 import { mainNavItems } from "../mobile/MobileBottomNav";
+import { PageContainer } from "@/components/navigation/PageContainer";
  import { PullToRefresh } from "../mobile/PullToRefresh";
  import { useQueryClient } from "@tanstack/react-query";
  import { useHapticFeedback } from "@/hooks/useHaptics";
@@ -141,7 +142,7 @@ export const PageShell = memo(function PageShell({
                   compacto ? "py-2 shadow-lg" : density === "compact" ? "py-4" : "pt-8 pb-8",
                 )
           )}>
-            <div className="max-w-7xl mx-auto w-full">
+            <PageContainer>
               <div className={cn(
                 "flex flex-col lg:flex-row items-start lg:items-center justify-between",
                 !isMobile && compacto ? "gap-2" : "gap-6",
@@ -204,7 +205,7 @@ export const PageShell = memo(function PageShell({
                   <CopiarLink />
                 </div>
               </div>
-            </div>
+            </PageContainer>
           </header>
         )}
  
