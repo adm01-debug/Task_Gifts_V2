@@ -31,7 +31,6 @@ export function useTodayCombo() {
       return combo;
     },
     enabled: !!user?.id,
-    refetchInterval: 30000,
   });
 }
 

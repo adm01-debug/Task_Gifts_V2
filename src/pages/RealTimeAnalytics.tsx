@@ -52,7 +52,10 @@ export default function RealTimeAnalytics() {
 
   useEffect(() => {
     if (!isLive) return;
-    const interval = setInterval(() => { refetch(); setLastUpdate(new Date()); }, 30000);
+    // O realtime acima já atualiza a cada INSERT; este intervalo é só a rede de
+    // segurança para quando o canal cair (300 s, não 30 s). Trazer 1000 linhas
+    // de audit_logs a cada 30 s por aba aberta era o maior custo da tela.
+    const interval = setInterval(() => { refetch(); setLastUpdate(new Date()); }, 300_000);
     return () => clearInterval(interval);
   }, [isLive, refetch]);
 

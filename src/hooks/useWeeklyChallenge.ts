@@ -134,7 +134,6 @@ export function useWeeklyChallenge() {
     },
     enabled: !!user?.id,
     staleTime: 30000,
-    refetchInterval: 60000,
   });
 
   // Subscribe to realtime updates

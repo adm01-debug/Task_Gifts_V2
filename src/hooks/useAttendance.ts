@@ -39,7 +39,6 @@ export function useTodayAttendance() {
     queryKey: attendanceKeys.today(user?.id || ''),
     queryFn: () => attendanceService.getTodayRecord(user?.id || ''),
     enabled: !!user?.id,
-    refetchInterval: 60000, // Refresh every minute
   });
 }
 
