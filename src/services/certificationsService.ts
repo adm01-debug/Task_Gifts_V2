@@ -79,8 +79,11 @@ export const certificationsService = {
 
     if (error) throw error;
     
+    const registros = data ?? [];
+    if (registros.length === 0) return [];
+
     // Fetch certification details
-    const certIds = data.map(uc => uc.certification_id);
+    const certIds = registros.map(uc => uc.certification_id);
     const { data: certs } = await supabase
       .from('certifications')
       .select('*')
@@ -88,7 +91,7 @@ export const certificationsService = {
 
     const certsMap = new Map(certs?.map(c => [c.id, c]) || []);
     
-    return data.map(uc => ({
+    return registros.map(uc => ({
       ...uc,
       certification: certsMap.get(uc.certification_id) as Certification
     })) as UserCertification[];
@@ -109,8 +112,12 @@ export const certificationsService = {
 
     if (error) throw error;
 
+    // Usuário sem certificação cadastrada vem como null, não [].
+    const registros = data ?? [];
+    if (registros.length === 0) return [];
+
     // Fetch certification details
-    const certIds = data.map(uc => uc.certification_id);
+    const certIds = registros.map(uc => uc.certification_id);
     const { data: certs } = await supabase
       .from('certifications')
       .select('*')
@@ -118,7 +125,7 @@ export const certificationsService = {
 
     const certsMap = new Map(certs?.map(c => [c.id, c]) || []);
     
-    return data.map(uc => ({
+    return registros.map(uc => ({
       ...uc,
       certification: certsMap.get(uc.certification_id) as Certification
     })) as UserCertification[];
@@ -134,7 +141,10 @@ export const certificationsService = {
 
     if (error) throw error;
 
-    const certIds = data.map(uc => uc.certification_id);
+    const registros = data ?? [];
+    if (registros.length === 0) return [];
+
+    const certIds = registros.map(uc => uc.certification_id);
     const { data: certs } = await supabase
       .from('certifications')
       .select('*')
@@ -142,7 +152,7 @@ export const certificationsService = {
 
     const certsMap = new Map(certs?.map(c => [c.id, c]) || []);
     
-    return data.map(uc => ({
+    return registros.map(uc => ({
       ...uc,
       certification: certsMap.get(uc.certification_id) as Certification
     })) as UserCertification[];
