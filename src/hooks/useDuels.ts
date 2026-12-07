@@ -20,8 +20,9 @@ export function useUserDuels(userId: string | undefined) {
     if (!userId) return;
 
     const invalidar = () => {
-      queryClient.invalidateQueries({ queryKey: duelKeys.user(userId) });
-      queryClient.invalidateQueries({ queryKey: duelKeys.active(userId) });
+      // duelKeys.all cobre user/active/opponents: a lista de "todos os duelos
+      // ativos" também para de depender de polling de 30 s.
+      queryClient.invalidateQueries({ queryKey: duelKeys.all });
     };
 
     // Sem filtro, todo mundo recebia TODO duelo da organização e revalidava as
@@ -59,7 +60,6 @@ export function useActiveDuel(userId: string | undefined) {
     queryKey: duelKeys.active(userId || ""),
     queryFn: () => duelsService.getActiveDuel(userId!),
     enabled: !!userId,
-    refetchInterval: 30000, // Refresh every 30 seconds for live updates
   });
 }
 
@@ -67,7 +67,6 @@ export function useActiveDuels() {
   return useQuery<DuelWithProfiles[]>({
     queryKey: [...duelKeys.all, "all-active"],
     queryFn: () => duelsService.getAllActiveDuels(),
-    refetchInterval: 30000,
   });
 }
 
