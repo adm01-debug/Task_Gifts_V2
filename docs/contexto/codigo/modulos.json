@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 83,
    "testes": 0,
-   "linhas": 19276,
+   "linhas": 19242,
    "itens_menu": [
     "Enviar kudos"
    ],
@@ -998,8 +998,7 @@
    ],
    "diretos": {
     "edges": [
-     "trail-recommendations",
-     "verify-ip"
+     "trail-recommendations"
     ],
     "tabelas": [
      "attendance_records",
@@ -3595,6 +3594,7 @@
     "duels:${userId}"
    ],
    "env": [
+    "DEV",
     "NODE_ENV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -9605,7 +9605,7 @@
    "modulo": "hooks",
    "arquivos": 144,
    "testes": 0,
-   "linhas": 16516,
+   "linhas": 16532,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11274,9 +11274,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 137,
+   "arquivos": 139,
    "testes": 0,
-   "linhas": 24712,
+   "linhas": 24791,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11821,6 +11821,7 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
+    "verify-ip",
     "webhook-ping"
    ],
    "tabelas": [
@@ -12230,7 +12231,9 @@
     "user"
    ],
    "diretos": {
-    "edges": [],
+    "edges": [
+     "verify-ip"
+    ],
     "tabelas": [
      "lucky_wheel_settings",
      "lucky_wheel_settings_audit",
@@ -12316,7 +12319,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 26233,
+   "linhas": 26208,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -13403,7 +13406,6 @@
    ],
    "diretos": {
     "edges": [
-     "verify-ip",
      "webhook-ping"
     ],
     "tabelas": [
@@ -15319,7 +15321,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 479,
+   "testes": 481,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

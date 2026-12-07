@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 251,
+ "total": 253,
  "por_camada": {
   "integrations": 3,
-  "lib": 137,
+  "lib": 139,
   "python": 3,
   "services": 105,
   "utils": 3
@@ -291,7 +291,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 170,
+   "usado_por": 169,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -1858,7 +1858,6 @@
    "papeis": [],
    "usado_por": 6,
    "usado_por_modulos": [
-    "components",
     "components/security",
     "hooks",
     "lib",
@@ -2486,6 +2485,34 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/ipAccess.ts",
+   "camada": "lib",
+   "exports": [
+    "IpVerificationResult",
+    "limparCacheAcessoIp",
+    "verificarAcessoIp"
+   ],
+   "export_default": null,
+   "linhas": 60,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "verify-ip"
+   ],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components",
+    "pages"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -3687,6 +3714,29 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/realtimeStatus.ts",
+   "camada": "lib",
+   "exports": [
+    "tratarStatusRealtime"
+   ],
+   "export_default": null,
+   "linhas": 19,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/redirecionamentoSeguro.ts",
    "camada": "lib",
    "exports": [
@@ -3765,12 +3815,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 18,
+   "usado_por": 17,
    "usado_por_modulos": [
     "components",
     "components/manager",
     "components/quiz",
     "hooks",
+    "lib",
     "pages",
     "services"
    ],
@@ -6643,7 +6694,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 110,
+   "usado_por": 111,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -6661,7 +6712,7 @@
     "services",
     "services/behavioralBadges"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {

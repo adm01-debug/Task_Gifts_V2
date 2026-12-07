@@ -384,10 +384,7 @@
   ],
   "src/components/IpAccessGuard.tsx": [
    "src/components/ui/error-state.tsx",
-   "src/integrations/supabase/client.ts",
-   "src/lib/edgeAvailability.ts",
-   "src/lib/requestId.ts",
-   "src/services/loggingService.ts"
+   "src/lib/ipAccess.ts"
   ],
   "src/components/KeyboardShortcutsHelp.tsx": [
    "src/components/ui/badge.tsx",
@@ -3800,6 +3797,7 @@
   "src/hooks/useActivityComments.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/errorMessages.ts",
+   "src/lib/realtimeStatus.ts",
    "src/services/activityCommentsService.ts"
   ],
   "src/hooks/useActivityReactions.ts": [
@@ -3960,6 +3958,7 @@
    "src/components/UndoToast.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/errorMessages.ts",
+   "src/lib/realtimeStatus.ts",
    "src/services/duelsService.ts"
   ],
   "src/hooks/useENPS.ts": [
@@ -4021,11 +4020,13 @@
    "src/components/ui/sonner.tsx",
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/realtimeStatus.ts",
    "src/services/kudosService.ts"
   ],
   "src/hooks/useLeagues.ts": [
    "src/components/ui/sonner.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/realtimeStatus.ts",
    "src/services/leaguesService.ts"
   ],
   "src/hooks/useLightningQuiz.ts": [
@@ -4439,6 +4440,11 @@
   "src/lib/goalBetting.ts": [
    "src/lib/predictionAdmin.ts"
   ],
+  "src/lib/ipAccess.ts": [
+   "src/lib/edgeAvailability.ts",
+   "src/lib/requestId.ts",
+   "src/services/loggingService.ts"
+  ],
   "src/lib/lazyWithRetry.ts": [
    "src/services/loggingService.ts"
   ],
@@ -4484,6 +4490,9 @@
   ],
   "src/lib/pushDevices.ts": [
    "src/lib/deviceLabel.ts"
+  ],
+  "src/lib/realtimeStatus.ts": [
+   "src/services/loggingService.ts"
   ],
   "src/lib/reportError.ts": [
    "src/lib/envDeExecucao.ts"
@@ -4788,9 +4797,9 @@
    "src/lib/authValidations.ts",
    "src/lib/edgeAvailability.ts",
    "src/lib/errorMessages.ts",
+   "src/lib/ipAccess.ts",
    "src/lib/pendingTwoFactor.ts",
    "src/lib/redirecionamentoSeguro.ts",
-   "src/lib/requestId.ts",
    "src/services/loggingService.ts",
    "src/services/twoFactorService.ts"
   ],

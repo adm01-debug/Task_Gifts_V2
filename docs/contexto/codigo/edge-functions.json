@@ -772,8 +772,7 @@
     "clientIp.ts"
    ],
    "chamada_pelo_front": [
-    "src/components/IpAccessGuard.tsx",
-    "src/pages/Auth.tsx"
+    "src/lib/ipAccess.ts"
    ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,

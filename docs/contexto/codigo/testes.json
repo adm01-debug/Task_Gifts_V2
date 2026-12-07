@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 505,
+ "total": 507,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 496
+  "unit": 498
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 480
+   "arquivos": 482
   },
   {
    "padrao": "outro",
@@ -1933,6 +1933,16 @@
    "casos": 4
   },
   {
+   "arquivo": "src/test/ipAcessoVerificadoUmaVez.test.ts",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [
+    "src/lib/ipAccess.ts",
+    "src/services/loggingService.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/test/ipWhitelistService.test.ts",
    "tipo": "unit",
    "linhas": 101,
@@ -3264,6 +3274,15 @@
    "linhas": 31,
    "testa": [],
    "casos": 4
+  },
+  {
+   "arquivo": "src/test/realtimeStatusReconexao.test.ts",
+   "tipo": "unit",
+   "linhas": 30,
+   "testa": [
+    "src/lib/realtimeStatus.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/test/reauthAcoesSensiveis160.test.tsx",
@@ -4866,6 +4885,7 @@
   "src/lib/goalBetStakePreview.ts": 1,
   "src/lib/goalBetUrlState.ts": 1,
   "src/lib/goalBetting.ts": 2,
+  "src/lib/ipAccess.ts": 1,
   "src/lib/lazyWithRetry.ts": 1,
   "src/lib/levels.ts": 1,
   "src/lib/ligaBarra.ts": 1,
@@ -4900,6 +4920,7 @@
   "src/lib/pushDevices.ts": 4,
   "src/lib/pushOutbox.ts": 1,
   "src/lib/pushOutboxHealth.ts": 1,
+  "src/lib/realtimeStatus.ts": 1,
   "src/lib/redirecionamentoSeguro.ts": 2,
   "src/lib/reportError.ts": 1,
   "src/lib/requestId.ts": 1,
@@ -4999,7 +5020,7 @@
   "src/services/kudosService.ts": 2,
   "src/services/leaguesService.ts": 3,
   "src/services/lightningQuizService.ts": 1,
-  "src/services/loggingService.ts": 4,
+  "src/services/loggingService.ts": 5,
   "src/services/luckyWheelService.ts": 1,
   "src/services/memoryGameService.ts": 1,
   "src/services/mentorshipService.ts": 1,

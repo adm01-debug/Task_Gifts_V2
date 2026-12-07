@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "242c3a2f68124f3458d8a5820599648b2f80de10",
+  "commit": "fe5c6cdcfa1b5862a7608a54c2bad29ad7c1c6b1",
   "branch": "main",
-  "data_commit": "2026-12-07T14:47:25-03:00",
+  "data_commit": "2026-12-07T15:38:49-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "fe5c6cd",
+    "data": "2026-12-07",
+    "assunto": "fix(rede): verify-ip unico por sessao e realtime revalida ao reconectar (etapas 39, 37) (#590)"
+   },
+   {
+    "sha": "304b67b",
+    "data": "2026-12-07",
+    "assunto": "chore(automacao): remove registro do patch-recharts inexistente e atualiza docs (etapa 183) (#594)"
+   },
    {
     "sha": "242c3a2",
     "data": "2026-12-07",
@@ -121,19 +131,9 @@
     "sha": "6a5d285",
     "data": "2026-12-07",
     "assunto": "perf(dashboard): home carregada sob demanda e heatmap fora da carga inicial (etapas 124/126) (#567)"
-   },
-   {
-    "sha": "ef45876",
-    "data": "2026-12-07",
-    "assunto": "feat(feed): reacoes e comentarios reais no lugar de botoes sem acao (etapa 93) (#566)"
-   },
-   {
-    "sha": "ecac374",
-    "data": "2026-12-07",
-    "assunto": "perf(loja): historico e lista admin de resgates com limite e colunas usadas (etapa 132) (#565)"
    }
   ],
-  "arquivos_mudados_7d": 2121,
+  "arquivos_mudados_7d": 2125,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 159
+    "mudancas": 158
    },
    {
     "pasta": "src/components/security",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 62
+    "mudancas": 61
    },
    {
     "pasta": "src/components/manager",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/auth",
-    "mudancas": 32
+    "mudancas": 31
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
@@ -211,15 +211,15 @@
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "src/pages/Profile.tsx",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "src/pages/Checkins.tsx",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "src/components/MobileDrawer.tsx",
@@ -234,6 +234,10 @@
     "mudancas": 16
    },
    {
+    "arquivo": "src/pages/Auth.tsx",
+    "mudancas": 15
+   },
+   {
     "arquivo": "src/pages/IncidentMetrics.tsx",
     "mudancas": 15
    },
@@ -242,23 +246,15 @@
     "mudancas": 14
    },
    {
-    "arquivo": "src/pages/Auth.tsx",
-    "mudancas": 14
-   },
-   {
     "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 14
    },
    {
-    "arquivo": "src/pages/Index.tsx",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "src/components/PeerRecognition.tsx",
+    "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/shop/RewardCard.tsx",
+    "arquivo": "src/pages/Index.tsx",
     "mudancas": 12
    },
    {
@@ -266,15 +262,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/pages/SocialFeed.tsx",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/pages/WebhookSubscriptionDetail.tsx",
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/NotificationCenter.tsx",
+    "arquivo": "src/components/PeerRecognition.tsx",
     "mudancas": 11
    },
    {
@@ -286,15 +278,23 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/shop/PurchaseHistory.tsx",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/lib/routes.ts",
     "mudancas": 11
    },
    {
     "arquivo": "src/pages/Duels.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/pages/EngagementReports.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/pages/ExecutiveDashboard.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/pages/NotFound.tsx",
     "mudancas": 11
    }
   ],
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2065,
-  "arquivos_codigo": 1605,
-  "linhas_codigo": 291105,
+  "arquivos_total": 2069,
+  "arquivos_codigo": 1609,
+  "linhas_codigo": 291223,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -320,7 +320,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 505,
+  "testes": 507,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 64
@@ -384,7 +384,7 @@
   },
   "src/components": {
    "arquivos": 491,
-   "linhas": 86499
+   "linhas": 86465
   },
   "src/constants": {
    "arquivos": 1,
@@ -396,7 +396,7 @@
   },
   "src/hooks": {
    "arquivos": 146,
-   "linhas": 16859
+   "linhas": 16875
   },
   "src/i18n": {
    "arquivos": 2,
@@ -407,8 +407,8 @@
    "linhas": 13293
   },
   "src/lib": {
-   "arquivos": 137,
-   "linhas": 24712
+   "arquivos": 139,
+   "linhas": 24791
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -416,7 +416,7 @@
   },
   "src/pages": {
    "arquivos": 88,
-   "linhas": 26420
+   "linhas": 26395
   },
   "src/services": {
    "arquivos": 105,
@@ -427,8 +427,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 479,
-   "linhas": 63693
+   "arquivos": 481,
+   "linhas": 63775
   },
   "src/types": {
    "arquivos": 2,
@@ -576,7 +576,7 @@
  "todos": [
   {
    "arquivo": "src/hooks/useDuels.ts",
-   "linha": 28,
+   "linha": 29,
    "tipo": "TODO",
    "texto": "duelo da organização e revalidava as"
   },

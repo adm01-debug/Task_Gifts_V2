@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `242c3a2f68` · branch `main` · 2026-12-07 18:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fe5c6cdcfa` · branch `main` · 2026-12-07 18:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1199,10 +1199,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `role` | `system` | escreve | `supabase/functions/ai-coach/index.ts`<br>`supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/churn-prediction/index.ts`<br>`supabase/functions/generate-quiz-questions/index.ts`<br>`supabase/functions/reward-approval-review/index.ts`<br>… +1 |
 | `role` | `user` | compara, escreve, filtra | `src/components/AICoachDialog.tsx`<br>`src/hooks/useAICoach.ts`<br>`src/services/aiCoachService.ts`<br>`src/services/behavioralBadges/index.ts`<br>`supabase/functions/_shared/contracts/_fixtures/index.ts`<br>… +5 |
 | `status` | `Ausente` | escreve | `src/stories/user/AvatarAndProfile.stories.tsx` |
+| `status` | `CHANNEL_ERROR` | compara | `src/lib/realtimeStatus.ts` |
+| `status` | `CLOSED` | compara | `src/lib/realtimeStatus.ts` |
 | `status` | `Ocupado` | escreve | `src/stories/user/AvatarAndProfile.stories.tsx` |
 | `status` | `Offline` | escreve | `src/stories/user/AvatarAndProfile.stories.tsx` |
 | `status` | `Online` | escreve | `src/stories/user/AvatarAndProfile.stories.tsx` |
 | `status` | `SUBSCRIBED` | compara | `src/hooks/useNotifications.ts` |
+| `status` | `TIMED_OUT` | compara | `src/lib/realtimeStatus.ts` |
 | `status` | `absent` | compara, escreve | `src/components/AttendanceCalendar.tsx` |
 | `status` | `accepted` | compara, escreve | `src/components/duels/DuelCard.tsx`<br>`src/hooks/useMentorship.ts`<br>`src/pages/Mentoria.tsx`<br>`src/services/mentorshipService.ts` |
 | `status` | `active` | compara, escreve, filtra | `src/components/CertificationsPanel.tsx`<br>`src/components/GoalsWidget.tsx`<br>`src/components/MyDevelopmentPlanWidget.tsx`<br>`src/components/TeamChallenges.tsx`<br>`src/components/admin/DevelopmentPlanManager.tsx`<br>… +41 |
@@ -3868,7 +3871,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5480 testes em 489 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5487 testes em 491 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4172,7 +4175,7 @@ _nenhum item encontrado_
 | `src/test/a11yHumorETabs.test.ts` | 5 | etapa 100 — humor do check-in e selo de kudos · o grupo de humor é um radiogroup com nome e estado por item · o selo de kudos selecionado expõe aria-pressed · etapa 138 — abas navegáveis no celular … |
 | `src/test/adminLazyPorAba129.test.ts` | 5 | etapa 129 — painel admin sob demanda · carrega cada gerenciador de aba por lazy, sem import estatico · envolve cada aba em Suspense com fallback acessivel · conta os itens com head/count em vez de baixar as cinco listas … |
 | `src/test/aiCourseBuilderService.test.ts` | 5 | aiCourseBuilderService.uploadAndCreateJob · grava o arquivo em caminho seguro e devolve o job · apaga o arquivo do bucket quando a criação do job falha · propaga o erro do job mesmo se a limpeza do bucket falhar … |
-| … +189 linhas — lista completa em `context.json` | | |
+| … +191 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4238,7 +4241,6 @@ _nenhum item encontrado_
 | CustomTooltip must be a simple function (not a component receiving refs) | `src/components/CompetencyRadar.tsx` |
 | Etapa 179: /manager exige papel manager; sem ele o grupo "Quests" nao pode | `src/components/GlobalSearch.tsx` |
 | Etapa 172: lista vazia por falha de rede nao pode parecer "nao encontrei". | `src/components/GlobalSearch.tsx` |
-| Fail open: indisponibilidade do verificador não pode travar o acesso. | `src/components/IpAccessGuard.tsx` |
 | O prazo do ciclo vem de `week_start` (segunda 00:00 em São Paulo) e o | `src/components/LeagueCard.tsx` |
 | quando o aviso expira); as grandes continuam pedindo confirmacao. | `src/components/NotificationCenter.tsx` |
 | Campo de hora vazio nao pode virar `:00` no banco: o tipo `time` recusa e o | `src/components/NotificationQuietHoursCard.tsx` |
@@ -4408,6 +4410,8 @@ _nenhum item encontrado_
 | * Tamanho máximo aceito para a busca vinda da URL. */ | `src/lib/goalBetUrlState.ts` |
 | `place_prediction_stake`, `settle_prediction_market`); aqui apenas | `src/lib/goalBetting.ts` |
 | * Rótulos únicos e dentro do limite de tamanho. Homônimos recebem sufixo | `src/lib/goalBetting.ts` |
+| de rede e risco de 429 no rate limit da edge. O resultado é o mesmo para toda | `src/lib/ipAccess.ts` |
+| Fail open continua (indisponibilidade não pode travar o acesso), mas com | `src/lib/ipAccess.ts` |
 | usado apenas para (a) prever a recompensa na UI e (b) permitir simulação | `src/lib/lightningQuizScoring.ts` |
 | * Segundos restantes até o prazo, nunca negativo. */ | `src/lib/lightningQuizScoring.ts` |
 | feito por trigger no servidor, de onde o cliente apenas LÊ. Assim o histórico | `src/lib/luckyWheelAudit.ts` |
@@ -4530,5 +4534,4 @@ _nenhum item encontrado_
 | Depois disso o dialogo libera a saida: requisicao pendurada nao pode prender o modal. | `src/pages/Shop.tsx` |
 | Etapa 158: sem conexao o resgate nao pode ser enviado (o card ja barra a | `src/pages/Shop.tsx` |
 | tambem fecha; aqui o botao Fechar apenas remove o parametro. */ | `src/pages/TrailDetail.tsx` |
-| o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhookSubscriptionDetail.tsx` |
-| … +113 linhas — lista completa em `context.json` | |
+| … +114 linhas — lista completa em `context.json` | |

@@ -17,12 +17,12 @@
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (137)",
+   "src/lib (139)",
    "src/services (105)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (480)",
+   "co-localizado (*.test) (482)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(rede): verify-ip unico por sessao e realtime revalida ao reconectar (etapas 39, 37) (#590)",
+   "chore(automacao): remove registro do patch-recharts inexistente e atualiza docs (etapa 183) (#594)",
    "chore(limpeza): remover 5 componentes duplicados sem uso (etapa 164) (#589)",
    "fix(a11y): nome acessivel nos botoes so-icone restantes e compartilhar conquista (etapa 106) (#588)",
-   "fix(mobile): gaveta Mais rola, acoes visiveis no touch e filtros sem estouro (etapas 142, 144, 145) (#587)",
-   "fix(erros): traduzir erros do Auth por codigo e tirar mensagem bruta dos toasts (etapas 78, 79, 87) (#584)",
-   "perf(feed): selecionar so as colunas usadas em audit_logs (etapa 118) (#586)"
+   "fix(mobile): gaveta Mais rola, acoes visiveis no touch e filtros sem estouro (etapas 142, 144, 145) (#587)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

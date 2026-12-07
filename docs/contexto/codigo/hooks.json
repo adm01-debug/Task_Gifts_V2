@@ -881,7 +881,7 @@
     "useCommentsCounts",
     "useDeleteComment"
    ],
-   "linhas": 90,
+   "linhas": 95,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2107,7 +2107,7 @@
     "usePotentialOpponents",
     "useUserDuels"
    ],
-   "linhas": 166,
+   "linhas": 167,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2642,7 +2642,7 @@
     "useKudosReceived",
     "useRecentKudos"
    ],
-   "linhas": 202,
+   "linhas": 205,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2672,7 +2672,7 @@
    "hooks_exportados": [
     "useLeagues"
    ],
-   "linhas": 150,
+   "linhas": 157,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

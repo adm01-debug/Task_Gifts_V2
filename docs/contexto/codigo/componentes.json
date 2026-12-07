@@ -3304,13 +3304,11 @@
     "IpAccessGuard"
    ],
    "export_default": null,
-   "linhas": 123,
+   "linhas": 89,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],
-   "edges": [
-    "verify-ip"
-   ],
+   "edges": [],
    "usado_por": 1,
    "orfao": false
   },
@@ -7965,16 +7963,14 @@
     "Auth"
    ],
    "export_default": "Auth",
-   "linhas": 397,
+   "linhas": 372,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
     "useLoginLockout"
    ],
    "tabelas": [],
-   "edges": [
-    "verify-ip"
-   ],
+   "edges": [],
    "usado_por": 1,
    "orfao": false
   },
