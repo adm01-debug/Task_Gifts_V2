@@ -97,6 +97,7 @@ export function AuthFormContent({
       exit={{ opacity: 0, x: view === "login" ? 20 : -20 }}
       transition={{ duration: 0.2 }}
       onSubmit={onSubmit}
+      aria-busy={loading}
       className="space-y-5"
       ref={formRef}
     >
@@ -196,7 +197,10 @@ export function AuthFormContent({
         variant="default"
       >
         {loading ? (
-          <Spinner className="w-5 h-5" />
+          <Spinner
+            className="w-5 h-5"
+            label={view === "login" ? "Entrando…" : "Criando conta…"}
+          />
         ) : isLocked && view === "login" ? (
           <><Timer className="w-5 h-5 mr-2" />Aguarde {formatRemainingTime()}</>
         ) : (

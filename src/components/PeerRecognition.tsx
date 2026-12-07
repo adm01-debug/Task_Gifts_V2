@@ -2,6 +2,8 @@ import { useState, forwardRef, useCallback, useMemo, useRef, memo } from "react"
 import { motion, AnimatePresence } from "framer-motion";
 import { Heart, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import {
   ResponsiveDialog,
@@ -111,22 +113,43 @@ const GiveKudosForm = forwardRef<HTMLDivElement, GiveKudosFormProps>(({ onSucces
           </button>
         ))}
       </div>
-      <input type="text" placeholder="Para quem?" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="w-full p-2 border rounded text-sm" />
+      <Label htmlFor="kudos-para">Para quem?</Label>
+      <Input
+        id="kudos-para"
+        type="text"
+        role="combobox"
+        aria-expanded={filteredUsers.length > 0}
+        aria-controls="kudos-resultados"
+        placeholder="Para quem?"
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
+        className="text-sm"
+      />
       <ScrollArea className="h-32">
+        <div
+          id="kudos-resultados"
+          role="listbox"
+          aria-label="Colegas encontrados"
+          aria-live="polite"
+        >
         {filteredUsers.slice(0, 5).map(p => (
            <button
              key={p.id}
              type="button"
+             role="option"
+             aria-selected={selectedUser === p.id}
              onClick={() => setSelectedUser(p.id)}
-             aria-pressed={selectedUser === p.id}
              className={cn("w-full p-2 flex items-center justify-between gap-2 text-left text-sm rounded", selectedUser === p.id ? "bg-primary/10 font-medium" : "hover:bg-muted")}
            >
              <span>{p.display_name}</span>
              {selectedUser === p.id && <span className="text-caption text-primary">destinatário</span>}
            </button>
         ))}
+        </div>
       </ScrollArea>
+      <Label htmlFor="kudos-mensagem">Mensagem</Label>
       <Textarea
+        id="kudos-mensagem"
         placeholder="Mensagem..."
         value={message}
         onChange={e => {
