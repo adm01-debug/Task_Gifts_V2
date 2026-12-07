@@ -139,7 +139,7 @@ export function OrganizationSettings() {
   };
 
   if (isLoading) {
-    // Anexo A1: skeleton com a forma do formulario (e nao um "Carregando..."),
+    // Anexo A1: skeleton com a forma do formulario, nao um texto de "Carregando"
     // para a tela nao pular quando os campos chegam.
     return (
       <Card aria-busy="true" aria-live="polite">
