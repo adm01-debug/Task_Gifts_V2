@@ -205,20 +205,23 @@ describe("weeklyChallengesService.findOpponent", () => {
   it("quem está no fim do ranking usa a faixa de candidatos disponível", async () => {
     const quatro = perfis.slice(0, 4);
     h.ler("profiles", { data: quatro, error: null });
+    vi.spyOn(Math, "random").mockReturnValue(0);
 
     const r = await weeklyChallengesService.findOpponent("u3", 4);
 
-    // candidatos: u1 (distância 2) e u2 (distância 1) — nunca o u0, que está fora da faixa
-    expect(["u1", "u2"]).toContain(r?.id);
+    // sorteio = 0 → o primeiro da faixa disponível (u0, a 3 posições do fim)
+    expect(r?.id).toBe("u0");
   });
 
   it("fora da faixa de ±5 cai no perfil mais próximo do topo", async () => {
     const cinco = perfis.slice(0, 5);
     h.ler("profiles", { data: cinco, error: null });
+    vi.spyOn(Math, "random").mockReturnValue(0.999);
 
     const r = await weeklyChallengesService.findOpponent("u0", 1);
 
-    expect(["u1", "u2", "u3", "u4"]).toContain(r?.id);
+    // sorteio = 0.999 → o último da faixa
+    expect(r?.id).toBe("u4");
   });
 
   it("ordena o ranking por XP decrescente", async () => {
