@@ -217,7 +217,7 @@ export const PageShell = memo(function PageShell({
          {children}
        </main>
        {/* Etapa 196: CES por rota, discreto e no rodape. */}
-       <ScreenFeedback />
+       <ScreenFeedback key={location.pathname} />
      </div>
    );
  

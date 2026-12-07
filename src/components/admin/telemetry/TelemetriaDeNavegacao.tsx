@@ -24,11 +24,11 @@ type LinhaDeRota = { route_pattern: string; eventos: number; pessoas: number };
 export function TelemetriaDeNavegacao() {
   const [periodo, setPeriodo] = useState<Periodo>("7d");
 
-  const desde = new Date(Date.now() - DIAS[periodo] * 24 * 60 * 60 * 1000).toISOString();
 
   const { data: rotas = [], isLoading } = useQuery<LinhaDeRota[]>({
     queryKey: ["ux-events-rotas", periodo],
     queryFn: async () => {
+      const desde = new Date(Date.now() - DIAS[periodo] * 24 * 60 * 60 * 1000).toISOString();
       // O PostgREST nao faz GROUP BY; a agregacao acontece aqui, com teto de
       // 5000 linhas (o periodo curto cabe) para nao arrastar a tabela inteira.
       const { data, error } = await supabase

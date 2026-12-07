@@ -131,7 +131,7 @@ export default function Shop() {
       },
       { replace: true },
     );
-  }, [rewards, itemDaUrl, setSearchParams, toast]);
+  }, [rewards, itemDaUrl, setSearchParams]);
   
   // Categoria na URL (?categoria=experience): abrir uma recompensa e voltar
   // nao joga o colaborador de novo no in?cio da loja.

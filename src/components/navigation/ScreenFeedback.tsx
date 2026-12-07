@@ -40,8 +40,6 @@ export function ScreenFeedback() {
   // Reavalia so quando muda de rota: o prompt aparece depois de a pessoa
   // usar a tela (2 s), nao no primeiro pixel.
   useEffect(() => {
-    setEstado("fechado");
-    setComentario("");
     if (rotaBloqueada(location.pathname) || !devePerguntar(rota)) return;
     const temporizador = window.setTimeout(() => {
       if (!rotaBloqueada(window.location.pathname) && devePerguntar(rota)) {
