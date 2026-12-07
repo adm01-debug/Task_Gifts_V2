@@ -14,6 +14,9 @@ describe("etapa 103: texto de apoio sem opacidade", () => {
           continue;
         }
         if (!/\.(ts|tsx)$/.test(entrada.name)) continue;
+        // Testes citam a classe de proposito (para garantir a ausencia dela),
+        // entao nao entram na varredura — so o codigo de UI entra.
+        if (/\.test\.(ts|tsx)$/.test(entrada.name)) continue;
         const texto = readFileSync(completo, "utf8");
         if (/\btext-muted-foreground\/[0-9]/.test(texto)) achados.push(completo);
       }
