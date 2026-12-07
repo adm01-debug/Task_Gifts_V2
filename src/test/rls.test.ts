@@ -15,6 +15,15 @@ const getAnonClient = () => {
   return createClient(supabaseUrl, supabaseAnonKey);
 };
 
+// Etapa 170: quando o ambiente não tem as chaves, o teste é pulado — mas o
+// pulo precisa ser visível, senão uma policy aberta para anon passa batido no
+// log do CI.
+if (!hasEnv) {
+  console.warn(
+    '[rls.test] pulado: VITE_SUPABASE_URL/VITE_SUPABASE_ANON_KEY ausentes no ambiente',
+  );
+}
+
 const describeIf = hasEnv ? describe : describe.skip;
 
 describeIf('RLS Policies - Profiles Table', () => {
@@ -25,23 +34,27 @@ describeIf('RLS Policies - Profiles Table', () => {
       .select('id, display_name')
       .limit(1);
     
-    // In a secured system, either public profiles are readable or this should fail
-    // Given the audit "RLS em 100% das 143 tabelas", we expect a controlled result
+    // Etapa 170: antes os dois ramos passavam (o ramo de erro não afirmava
+    // nada). Anon só pode ler profiles se houver GRANT + policy; bloqueio
+    // legítimo é 42501/PGRST301, e leitura liberada tem que devolver array.
     if (error) {
-      console.log('RLS blocked anon read as expected or due to no data');
+      expect(['42501', 'PGRST301']).toContain(error.code ?? '');
     } else {
-      expect(data).toBeDefined();
+      expect(Array.isArray(data)).toBe(true);
     }
   });
 
   it('Anon user should NOT be able to insert into profiles', async () => {
     const anonClient = getAnonClient();
+    // `username` não existe em profiles (colunas em
+    // 20251212191618_c4be8585: id, email, display_name, ...): a versão anterior
+    // aceitava PGRST204 (coluna inexistente) e portanto nunca provava bloqueio.
     const { error } = await anonClient
       .from('profiles')
-      .insert({ id: '00000000-0000-0000-0000-000000000000', username: 'test' });
-    
-    expect(error).toBeDefined();
-    expect(['42501', 'PGRST204']).toContain(error?.code); // Insufficient Privilege or RLS violation return code
+      .insert({ id: '00000000-0000-0000-0000-000000000000', display_name: 'teste-rls' });
+
+    expect(error).not.toBeNull();
+    expect(['42501', 'PGRST301']).toContain(error?.code ?? '');
   });
 });
 
@@ -52,11 +65,12 @@ describeIf('RLS Policies - Kudos Table', () => {
       .from('kudos')
       .select('*');
     
-    // Should return empty array or error depending on policy
-    if (data) {
-      expect(data.length).toBe(0);
-    } else if (error) {
-      expect(error.code).toBe('42501');
+    // Etapa 170: se nem data nem error vierem, nenhuma asserção rodava. Anon
+    // não tem policy em kudos: ou a RLS filtra tudo ([]) ou falta GRANT (42501).
+    if (error) {
+      expect(['42501', 'PGRST301']).toContain(error.code ?? '');
+    } else {
+      expect(data).toEqual([]);
     }
   });
 });
