@@ -19,6 +19,8 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { CHART_COLORS } from "@/hooks/useChartColors";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { SkeletonList } from "@/components/ui/skeleton";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { cn } from "@/lib/utils";
 import { slaTargetsService } from "@/services/slaTargetsService";
 type SlaTarget = {
   id: string;
@@ -42,6 +44,17 @@ type Row = {
   mtta_breached: boolean | null;
   mttr_breached: boolean | null;
 };
+
+/** Etapa 136: o selo de SLA e o mesmo na tabela (desktop) e no card (celular). */
+function SlaBadge({ row }: { row: Row }) {
+  if (row.mtta_target_seconds == null && row.mttr_target_seconds == null) {
+    return <span className="text-caption text-muted-foreground">sem SLA</span>;
+  }
+  if (row.mtta_breached || row.mttr_breached) {
+    return <Badge variant="outline" className="bg-destructive/15 text-destructive border-destructive/30">breach</Badge>;
+  }
+  return <Badge variant="outline" className="bg-success/10 text-success border-success/40">ok</Badge>;
+}
 
 function fmtDuration(sec: number | null | undefined) {
   if (sec == null || Number.isNaN(sec)) return "—";
@@ -89,6 +102,9 @@ export default function IncidentMetrics() {
     () => (typeFilter === "all" ? data : data.filter((r) => r.alert_type === typeFilter)),
     [data, typeFilter]
   );
+  // Etapa 136: abaixo de 768px a tabela de 9 colunas vira lista de cards — rolar
+  // a tabela na horizontal escondia justamente a coluna de SLA.
+  const ehCelular = useIsMobile();
 
   const totals = useMemo(() => {
     let inc = 0, ack = 0, res = 0, mttaSum = 0, mttaN = 0, mttrSum = 0, mttrN = 0;
@@ -238,6 +254,44 @@ export default function IncidentMetrics() {
             </div>
           ) : filtered.length === 0 ? (
             <div className="text-sm text-muted-foreground py-6 text-center">Sem incidentes no período.</div>
+          ) : ehCelular ? (
+            <ul className="space-y-3" aria-label="Detalhamento por semana e tipo">
+              {filtered.map((r, i) => (
+                <li
+                  key={i}
+                  className={cn(
+                    "rounded-xl border border-border p-3 space-y-2",
+                    (r.mtta_breached || r.mttr_breached) && "bg-destructive/5 border-destructive/30",
+                  )}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-sm font-medium">{new Date(r.week_start).toLocaleDateString("pt-BR")}</span>
+                    <SlaBadge row={r} />
+                  </div>
+                  <Badge variant="outline" className="font-mono text-caption">{r.alert_type}</Badge>
+                  <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
+                    <div className="flex justify-between"><dt className="text-muted-foreground">Incidentes</dt><dd className="font-semibold">{r.incidents}</dd></div>
+                    <div className="flex justify-between"><dt className="text-muted-foreground">Ack</dt><dd>{r.acknowledged}</dd></div>
+                    <div className="flex justify-between"><dt className="text-muted-foreground">Resolved</dt><dd>{r.resolved}</dd></div>
+                    <div className="flex justify-between"><dt className="text-muted-foreground">P95 MTTR</dt><dd>{fmtDuration(r.p95_mttr_seconds)}</dd></div>
+                    <div className="flex justify-between">
+                      <dt className="text-muted-foreground">MTTA</dt>
+                      <dd className={r.mtta_breached ? "text-destructive font-semibold" : undefined}>
+                        {fmtDuration(r.mtta_seconds)}
+                        {r.mtta_target_seconds != null && <span className="text-muted-foreground"> / {fmtDuration(r.mtta_target_seconds)}</span>}
+                      </dd>
+                    </div>
+                    <div className="flex justify-between">
+                      <dt className="text-muted-foreground">MTTR</dt>
+                      <dd className={r.mttr_breached ? "text-destructive font-semibold" : undefined}>
+                        {fmtDuration(r.mttr_seconds)}
+                        {r.mttr_target_seconds != null && <span className="text-muted-foreground"> / {fmtDuration(r.mttr_target_seconds)}</span>}
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+              ))}
+            </ul>
           ) : (
             /* Sem o wrapper, a tabela empurra a largura da página inteira no
                celular e o usuário rola o layout todo para ver a última coluna. */
@@ -278,13 +332,7 @@ export default function IncidentMetrics() {
                     </td>
                     <td className="py-2 px-2 text-right text-muted-foreground">{fmtDuration(r.p95_mttr_seconds)}</td>
                     <td className="py-2 px-2 text-right">
-                      {r.mtta_target_seconds == null && r.mttr_target_seconds == null ? (
-                        <span className="text-caption text-muted-foreground">sem SLA</span>
-                      ) : r.mtta_breached || r.mttr_breached ? (
-                        <Badge variant="outline" className="bg-destructive/15 text-destructive border-destructive/30">breach</Badge>
-                      ) : (
-                        <Badge variant="outline" className="bg-success/10 text-success border-success/40">ok</Badge>
-                      )}
+                      <SlaBadge row={r} />
                     </td>
                   </tr>
                 ))}
