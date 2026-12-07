@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback, ReactNode } from "react";
+import { createContext, useContext, useState, useCallback, ReactNode, useMemo } from "react";
 import { LevelUpCelebration } from "@/components/ui/level-up-celebration";
 import { gamifiedToast } from "@/components/ui/gamified-toast";
 
@@ -100,15 +100,18 @@ export function GamificationProvider({ children }: GamificationProviderProps) {
     gamifiedToast.streak(days);
   }, []);
 
-  const value: GamificationContextType = {
-    celebrateLevelUp,
-    toast: gamifiedToast,
-    rewardXP,
-    rewardCoins,
-    unlockAchievement,
-    completeQuest,
-    updateStreak,
-  };
+  const value: GamificationContextType = useMemo(
+    () => ({
+      celebrateLevelUp,
+      toast: gamifiedToast,
+      rewardXP,
+      rewardCoins,
+      unlockAchievement,
+      completeQuest,
+      updateStreak,
+    }),
+    [celebrateLevelUp, gamifiedToast, rewardXP, rewardCoins, unlockAchievement, completeQuest, updateStreak]
+  );
 
   return (
     <GamificationContext.Provider value={value}>

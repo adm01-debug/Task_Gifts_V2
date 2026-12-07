@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode, forwardRef } from "react";
+import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode, forwardRef, useMemo } from "react";
 
 interface AccessibilitySettings {
   reducedMotion: boolean;
@@ -192,16 +192,13 @@ export const AccessibilityProvider = forwardRef<HTMLDivElement, { children: Reac
       }, 1000);
     }, []);
 
+    const valorDoContexto = useMemo(
+      () => ({ settings, updateSetting, toggleSetting, resetSettings, announceToScreenReader }),
+      [settings, updateSetting, toggleSetting, resetSettings, announceToScreenReader]
+    );
+
     return (
-      <AccessibilityContext.Provider
-        value={{
-          settings,
-          updateSetting,
-          toggleSetting,
-          resetSettings,
-          announceToScreenReader,
-        }}
-      >
+      <AccessibilityContext.Provider value={valorDoContexto}>
         {children}
       </AccessibilityContext.Provider>
     );
