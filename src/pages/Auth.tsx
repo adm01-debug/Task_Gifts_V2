@@ -373,7 +373,12 @@ const Auth = () => {
 
             {view !== "2fa-verify" && (
                           <>
-                            <GoogleOAuthButton loading={googleLoading} onClick={handleGoogleLogin} />
+                            {/* O broker do Google (~oauth/initiate) so existe no host da Lovable;
+                                no site publicado o rewrite devolve o index.html. Mesmo padrao do
+                                passkey: o botao so aparece quando o login Google esta publicado. */}
+                            {isFunctionDeployed("oauth-google") && (
+                              <GoogleOAuthButton loading={googleLoading} onClick={handleGoogleLogin} />
+                            )}
                             {/* Login por passkey só aparece quando a edge function está publicada
                                 (VITE_DEPLOYED_EDGE_FUNCTIONS), evitando botão morto em produção. */}
                             {view === "login" && isFunctionDeployed("passkey-auth") && (
