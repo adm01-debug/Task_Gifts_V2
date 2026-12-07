@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 478,
+ "total": 479,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 469
+  "unit": 470
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 457
+   "arquivos": 458
   },
   {
    "padrao": "outro",
@@ -1176,6 +1176,15 @@
     "src/services/dailyWagerService.ts"
    ],
    "casos": 13
+  },
+  {
+   "arquivo": "src/test/deepLinkHash.test.ts",
+   "tipo": "unit",
+   "linhas": 50,
+   "testa": [
+    "src/lib/deepLink.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/test/demographicsService.test.ts",
@@ -4605,6 +4614,7 @@
   "src/lib/climateBenchmark.ts": 3,
   "src/lib/copy.ts": 1,
   "src/lib/dailyWager.ts": 1,
+  "src/lib/deepLink.ts": 1,
   "src/lib/departmentWar.ts": 1,
   "src/lib/departmentWarConfig.ts": 2,
   "src/lib/deviceFingerprint.ts": 1,

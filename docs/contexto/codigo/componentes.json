@@ -9011,7 +9011,7 @@
     "Profile"
    ],
    "export_default": "Profile",
-   "linhas": 319,
+   "linhas": 320,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

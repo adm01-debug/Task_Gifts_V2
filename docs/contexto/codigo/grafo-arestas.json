@@ -5646,6 +5646,7 @@
    "src/hooks/useSEO.ts",
    "src/hooks/useScrollHeader.ts",
    "src/hooks/useUserRank.ts",
+   "src/lib/deepLink.ts",
    "src/lib/format.ts",
    "src/lib/levels.ts",
    "src/lib/utils.ts",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d9747f55b4` · branch `main` · 2026-12-07 07:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d96abe4e6a` · branch `main` · 2026-12-07 07:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3833,7 +3833,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5325 testes em 462 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5329 testes em 463 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4137,7 +4137,7 @@ _nenhum item encontrado_
 | `src/test/copiarLinkTela.test.tsx` | 5 | copiar link da tela · copia a URL atual, com a query, e confirma com toast · no celular abre a share sheet em vez de copiar · cancelar a share sheet nao tenta copiar nem avisa … |
 | `src/test/estadoDesabilitadoExplicado.test.tsx` | 5 | estado desabilitado com motivo · descreve o bloqueio pelo leitor de tela e continua focavel · não executa a ação bloqueada · sem motivo, mantém o atributo disabled nativo … |
 | `src/test/focoForcedColors.test.ts` | 5 | Foco visível em cores forçadas (etapa 96) · nunca usa outline none no :focus-visible global · declara contorno de sistema dentro de forced-colors · mantém o anel interno em containers que cortam o anel externo … |
-| … +162 linhas — lista completa em `context.json` | | |
+| … +163 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

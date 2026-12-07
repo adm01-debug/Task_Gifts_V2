@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1103,
- "arestas": 5048,
+ "arestas": 5049,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -245,7 +245,6 @@
   "src/lib/campaignTeamSplitRevert.ts",
   "src/lib/cardPackNotifications.ts",
   "src/lib/copy.ts",
-  "src/lib/deepLink.ts",
   "src/lib/pushOutbox.ts",
   "src/lib/warAutoHooks.ts",
   "src/utils/formatters.ts",

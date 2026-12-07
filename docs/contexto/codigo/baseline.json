@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d9747f55b4c1c018f4449bc2fcfdb6293bc49597",
+  "commit": "d96abe4e6a5fda8dba2e0b1140655baaddc4e785",
   "branch": "main",
-  "data_commit": "2026-12-07T04:42:01-03:00",
+  "data_commit": "2026-12-07T04:49:59-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "d96abe4",
+    "data": "2026-12-07",
+    "assunto": "fix(a11y): link /profile#hash tambem move o foco para a secao (A13) (#539)"
+   },
    {
     "sha": "d9747f5",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "c0525ed",
     "data": "2026-12-06",
     "assunto": "test(loja): builder do supabase por tabela no shop.test (A16) (#505)"
-   },
-   {
-    "sha": "00a4818",
-    "data": "2026-12-06",
-    "assunto": "test(telemetria): importar o codigo real do AdminTelemetria (A15) (#504)"
    }
   ],
-  "arquivos_mudados_7d": 1190,
+  "arquivos_mudados_7d": 1191,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -218,15 +218,15 @@
     "mudancas": 17
    },
    {
+    "arquivo": "src/pages/Profile.tsx",
+    "mudancas": 17
+   },
+   {
     "arquivo": "src/components/MobileDrawer.tsx",
     "mudancas": 16
    },
    {
     "arquivo": "src/pages/Checkins.tsx",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "src/pages/Profile.tsx",
     "mudancas": 16
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2036,
-  "arquivos_codigo": 1579,
-  "linhas_codigo": 289179,
+  "arquivos_total": 2037,
+  "arquivos_codigo": 1580,
+  "linhas_codigo": 289230,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 478,
+  "testes": 479,
   "workflows": 7,
   "scripts": 34,
   "docs_md": 63
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 26323
+   "linhas": 26324
   },
   "src/services": {
    "arquivos": 104,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 456,
-   "linhas": 62372
+   "arquivos": 457,
+   "linhas": 62422
   },
   "src/types": {
    "arquivos": 2,
