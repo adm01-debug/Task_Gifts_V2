@@ -58,7 +58,7 @@ async function buscar(texto: string) {
   const user = userEvent.setup();
   renderizar();
   await user.click(screen.getByRole("button", { name: "Buscar" }));
-  await user.type(await screen.findByPlaceholderText(/buscar/i), texto);
+  if (texto) await user.type(await screen.findByPlaceholderText(/buscar/i), texto);
   return user;
 }
 
@@ -73,5 +73,28 @@ describe("busca global leva ao resultado certo", () => {
     const user = await buscar("Seguranca");
     await user.click(await screen.findByText("Seguranca no trabalho", {}, { timeout: 2000 }));
     expect(navigate).toHaveBeenCalledWith("/manager?quest=q1");
+  });
+
+  // Etapa 57: os atalhos iam para /shop e /achievements, rotas que nao existem
+  // em App.tsx, e caiam no NotFound.
+  it.each([
+    ["Loja", "/loja"],
+    ["Conquistas", "/conquistas"],
+  ])("atalho %s leva para %s", async (rotulo, rota) => {
+    const user = await buscar("");
+    await user.click((await screen.findAllByText(rotulo, {}, { timeout: 2000 }))[0]);
+    expect(navigate).toHaveBeenCalledWith(rota);
+  });
+
+  // Historico gravado antes da etapa 57: o atalho usava o id "shop" e a tela
+  // salvava a propria rota "/shop"; nenhuma das duas existe mais.
+  it.each([["shop"], ["/shop"]])("historico com id %s volta para /loja", async (id) => {
+    localStorage.setItem(
+      "global-search-history:hist-usuario:u-leitor",
+      JSON.stringify([{ id, type: "action", label: "Historico loja", icon: "L" }]),
+    );
+    const user = await buscar("");
+    await user.click(await screen.findByText("Historico loja", {}, { timeout: 2000 }));
+    expect(navigate).toHaveBeenCalledWith("/loja");
   });
 });

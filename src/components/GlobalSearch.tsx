@@ -32,6 +32,9 @@ interface GlobalSearchProps {
   trigger?: React.ReactNode;
 }
 
+// Rotas que o historico de busca gravou antes da etapa 57 (rotas em ingles).
+const ROTAS_LEGADAS: Record<string, string> = { "/shop": "/loja", "/achievements": "/conquistas" };
+
 export function GlobalSearch({ trigger }: GlobalSearchProps) {
   const [open, setOpen] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
@@ -128,7 +131,14 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
         if (podeGerirQuests) navigate(`/manager?quest=${encodeURIComponent(recent.id)}`);
         break;
       case "user": navigate(`/profile?user=${encodeURIComponent(recent.id)}`); break;
-      case "action": if (actionRoutes[recent.id]) navigate(actionRoutes[recent.id]); break;
+      // Etapa 57: atalhos antigos usavam /shop e /achievements, e handleTela
+      // grava a propria rota como id ("/loja"), que nunca esta em actionRoutes.
+      case "action": {
+        const destino =
+          actionRoutes[recent.id] ?? ROTAS_LEGADAS[recent.id] ?? (recent.id.startsWith("/") ? recent.id : "");
+        if (destino) navigate(destino);
+        break;
+      }
     }
   }, [navigate, quickActions, userId, podeGerirQuests, fecharBusca]);
 
