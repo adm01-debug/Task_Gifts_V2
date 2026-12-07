@@ -37,5 +37,25 @@ de outro agente) ou **registrar como superado** (o autor já substituiu). Nada f
 
 ## Primitivos de UI e stories
 
-Os 5 primitivos de `components/ui/` e as 32 stories apontados no plano foram verificados
-depois das ligações acima; nenhum deles bloqueia build, lint ou teste.
+`components/ui/` tem 12 arquivos sem nenhum import: `aspect-ratio`, `carousel`,
+`context-menu`, `hover-card`, `menubar`, `navigation-menu`, `resizable`, `sidebar`,
+`toast`, `toaster`, `icon-button` e `micro-interactions`.
+
+Os dez primeiros são primitivos do shadcn instalados pelo CLI e nunca adotados. Não são
+trabalho de agente e não bloqueiam nada; apagá-los não gera valor e quebraria qualquer
+adoção futura.
+
+Os dois últimos **são** trabalho de agente e ficam registrados como pendência:
+
+- `components/ui/icon-button.tsx` — 61 linhas, botão só-de-ícone com `label` obrigatório
+  (nome acessível + tooltip). Tem teste dedicado (`src/test/iconButtonAcessivel.test.tsx`)
+  e **zero adoção**. O app tem 114 `size="icon"`, dos quais 34 já declaram `aria-label`;
+  esses 34 são os candidatos naturais à migração, em PR própria por tocar ~20 arquivos.
+- `components/ui/micro-interactions.tsx` — 472 linhas com 12 primitivos de animação
+  (`Ripple`, `PressableButton`, `HeartLike`, `AnimatedNumber`, `FloatingReward`,
+  `AnimatedProgress`, `Shakeable`, `BounceIn`, `GlowPulse`, `StaggerContainer`,
+  `StaggerItem`). Biblioteca pronta e não adotada; adotar em massa muda a sensação de
+  uso do produto inteiro — decisão do dono, não de código.
+
+As 30 stories em `src/**/*.stories.tsx` **não** são órfãs: são consumidas pelo Storybook
+(`.storybook/main.ts:4` casa o glob). O plano as listou por engano.
