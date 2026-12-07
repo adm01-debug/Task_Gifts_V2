@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `81bac70927` · branch `main` · 2026-12-07 12:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `703baef42a` · branch `main` · 2026-12-07 13:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3831,7 +3831,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5373 testes em 470 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5384 testes em 472 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4083,6 +4083,7 @@ _nenhum item encontrado_
 | `src/test/useUnsavedChanges.test.tsx` | 7 | useUnsavedChanges · bloqueia beforeunload quando ha alteracoes nao salvas · nao bloqueia beforeunload quando o formulario esta limpo · remove o listener ao desmontar … |
 | `src/test/unit-legado/shop.test.ts` | 7 | shopService · purchaseReward · registra a compra no servidor e não debita moedas pelo cliente · reconhece a repeticao da operacao e nao repete auditoria nem notificacao … |
 | `tests/e2e/happy-paths.spec.ts` | 7 | Happy Paths - Task Gifts · 1. Fluxo de login redireciona para a dashboard · 2. Rota protegida /profile redireciona para /auth sem sessao · 3. Rota protegida /trails redireciona para /auth sem sessao … |
+| `src/pages/__tests__/Auth.test.tsx` | 6 | Auth — login · submit válido chama supabase.auth.signInWithPassword (não o signIn do hook) · credencial inválida mostra erro inline e toast · senha curta é barrada pela validação local, sem chamar o Supabase … |
 | `src/test/actionPlanGeneratorService.test.ts` | 6 | actionPlanGeneratorService · envia os parâmetros e devolve o id do plano · encaminha departamento e janela informados · recusa fator vazio sem chamar a RPC … |
 | `src/test/auditLogsPaginacaoUrl.test.tsx` | 6 | Auditoria com paginacao na URL · abre direto na pagina pedida e mostra o intervalo · link Proxima aponta para ?page= e troca de pagina sem empilhar historico · pagina acima do total cai na ultima … |
 | `src/test/authFormAcessivel.test.tsx` | 6 | formulario de entrada acessivel · rotula email e senha e preenche o autocomplete do login · usa new-password no cadastro · liga o erro ao campo e leva o foco ao primeiro campo invalido … |
@@ -4124,6 +4125,7 @@ _nenhum item encontrado_
 | `src/test/validacaoQuestBuilderForm.test.ts` | 6 | questFormSchema no salvamento da quest · aceita o formulário completo · recusa descrição curta com mensagem legível · recusa XP acima do teto em vez de salvar valor absurdo … |
 | `src/test/voltarComDestino.test.tsx` | 6 | Voltar com destino · nomeia o pai em /loja/admin · nomeia o pai em /quest-builder · respeita o destino explicito da pagina mantendo o nome … |
 | `src/test/unit-legado/gestor.test.ts` | 6 | risco da equipe no dashboard do gestor · acesso hoje nao vira risco alto, mesmo com streak zerado e updated_at antigo · sem data de acesso cai em risco medio, nao alto · mais de 7 dias sem acessar e risco alto … |
+| `src/components/auth/__tests__/AuthFormContent.test.tsx` | 5 | AuthFormContent · submit fica desabilitado enquanto loading · submit fica desabilitado com a conta travada no login · submit habilitado no caminho normal e dispara onSubmit … |
 | `src/test/aiCourseBuilderService.test.ts` | 5 | aiCourseBuilderService.uploadAndCreateJob · grava o arquivo em caminho seguro e devolve o job · apaga o arquivo do bucket quando a criação do job falha · propaga o erro do job mesmo se a limpeza do bucket falhar … |
 | `src/test/appAriaPwa.test.ts` | 5 | avisos que o leitor de tela precisa ouvir · a tela de carregamento de rota tem role e aria-live · o banner de offline se anuncia sozinho · instalação do PWA e aviso de rede no desktop … |
 | `src/test/auctionNotifications.simulation.test.ts` | 5 | notificações de apuração de leilão · não notifica ninguém quando não há lances · avisa o vencedor de item esgotado em vez de vitória · respeita a preferência desligada sem suprimir o estorno … |
@@ -4133,9 +4135,7 @@ _nenhum item encontrado_
 | `src/test/bossHistoryExport.simulation.test.ts` | 5 | buildBossHistoryCsv — simulação massiva · mantém invariantes em 600 cenários · ignora rascunhos e batalhas em andamento · escapa aspas duplicando-as … |
 | `src/test/bossHistoryTrend.simulation.test.ts` | 5 | buildBossHistoryTrend — simulação massiva · mantém invariantes em 700 cenários · preenche meses vazios entre extremos · calcula delta em pontos percentuais entre meses ativos … |
 | `src/test/breadcrumbManifesto.test.tsx` | 5 | breadcrumb a partir do manifesto de rotas · mostra a hierarquia de uma rota profunda do admin · rota /clima/admin exibe Clima e a gestao do clima · detalhe dinamico usa rotulo generico antes e o titulo real depois … |
-| `src/test/cabecalhoStickyFoco.test.ts` | 5 | cabecalho fixo e foco · html tem scroll-padding-top e os alvos tem scroll-margin · no celular o padding diminui junto com o MobileHeader de 56px · viewport baixo desliga o cabecalho fixo … |
-| `src/test/cargaUnica.test.ts` | 5 | carga unica do primeiro acesso (etapa 59) · auth e RBAC usam o mesmo esqueleto, sem Loader2 proprio · o Suspense de rota cai no esqueleto, nao no splash de tela cheia · as paginas com spinner proprio passam pelo esqueleto … |
-| … +170 linhas — lista completa em `context.json` | | |
+| … +172 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

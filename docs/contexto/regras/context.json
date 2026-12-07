@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "81bac70927c3b1f81aafb0921798f06ac9974db2",
+  "sha": "703baef42a8f0a480b659b840de83eec3ce478fe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 12:51 UTC",
-  "files_total": 2058,
-  "code_files": 1936,
-  "code_lines": 336916
+  "generated_at": "2026-12-07 13:17 UTC",
+  "files_total": 2060,
+  "code_files": 1938,
+  "code_lines": 337193
  },
  "version": "1.3.2",
- "facts_hash": "c855ba903a1bbed2",
+ "facts_hash": "65847f30e73e3d57",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 808,
-   ".tsx": 749,
+   ".tsx": 751,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -52948,7 +52948,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 500,
+  "components_count": 501,
   "hooks": [
    {
     "name": "useContacts",
@@ -55498,8 +55498,8 @@
   },
   {
    "module": "src/components",
-   "files": 494,
-   "lines": 86703,
+   "files": 495,
+   "lines": 86793,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56106,8 +56106,8 @@
   },
   {
    "module": "src/pages",
-   "files": 87,
-   "lines": 26096,
+   "files": 88,
+   "lines": 26283,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -56167,6 +56167,9 @@
    "deps": [
     "@hookform/resolvers",
     "@tanstack/react-query",
+    "@testing-library/jest-dom",
+    "@testing-library/react",
+    "@testing-library/user-event",
     "canvas-confetti",
     "date-fns",
     "framer-motion",
@@ -56178,6 +56181,7 @@
     "react-router-dom",
     "recharts",
     "sonner",
+    "vitest",
     "zod"
    ],
    "imports_modules": [
@@ -89813,6 +89817,26 @@
   ],
   "tests": [
    {
+    "file": "src/components/auth/__tests__/AuthFormContent.test.tsx",
+    "name": "AuthFormContent"
+   },
+   {
+    "file": "src/components/auth/__tests__/AuthFormContent.test.tsx",
+    "name": "submit fica desabilitado enquanto loading"
+   },
+   {
+    "file": "src/components/auth/__tests__/AuthFormContent.test.tsx",
+    "name": "submit fica desabilitado com a conta travada no login"
+   },
+   {
+    "file": "src/components/auth/__tests__/AuthFormContent.test.tsx",
+    "name": "submit habilitado no caminho normal e dispara onSubmit"
+   },
+   {
+    "file": "src/components/auth/__tests__/AuthFormContent.test.tsx",
+    "name": "lockout não trava o cadastro (isLocked só vale no login)"
+   },
+   {
     "file": "src/components/shop/__tests__/ProductGridLoading.test.tsx",
     "name": "Shop Skeleton and Loading State"
    },
@@ -89839,6 +89863,30 @@
    {
     "file": "src/components/shop/__tests__/RewardCardImage.test.tsx",
     "name": "cai no icone da categoria quando nao ha image_url"
+   },
+   {
+    "file": "src/pages/__tests__/Auth.test.tsx",
+    "name": "Auth — login"
+   },
+   {
+    "file": "src/pages/__tests__/Auth.test.tsx",
+    "name": "submit válido chama supabase.auth.signInWithPassword (não o signIn do hook)"
+   },
+   {
+    "file": "src/pages/__tests__/Auth.test.tsx",
+    "name": "credencial inválida mostra erro inline e toast"
+   },
+   {
+    "file": "src/pages/__tests__/Auth.test.tsx",
+    "name": "senha curta é barrada pela validação local, sem chamar o Supabase"
+   },
+   {
+    "file": "src/pages/__tests__/Auth.test.tsx",
+    "name": "Auth — cadastro"
+   },
+   {
+    "file": "src/pages/__tests__/Auth.test.tsx",
+    "name": "abrir a aba Cadastro e enviar usa o signUp do hook"
    },
    {
     "file": "src/test/acaoDestrutivaConfirma.test.tsx",
@@ -147597,6 +147645,18 @@
     "const TwoFactorVerify"
    ]
   },
+  "src/components/auth/__tests__/AuthFormContent.test.tsx": {
+   "path": "src/components/auth/__tests__/AuthFormContent.test.tsx",
+   "lines": 90,
+   "is_test": true,
+   "tests": [
+    "AuthFormContent",
+    "submit fica desabilitado enquanto loading",
+    "submit fica desabilitado com a conta travada no login",
+    "submit habilitado no caminho normal e dispara onSubmit",
+    "lockout não trava o cadastro (isLocked só vale no login)"
+   ]
+  },
   "src/components/bi/BIChartComponents.tsx": {
    "path": "src/components/bi/BIChartComponents.tsx",
    "lines": 93,
@@ -164434,6 +164494,23 @@
    ],
    "rpc": [
     "get_webhook_executive_metrics_7d"
+   ]
+  },
+  "src/pages/__tests__/Auth.test.tsx": {
+   "path": "src/pages/__tests__/Auth.test.tsx",
+   "lines": 187,
+   "is_test": true,
+   "rule_comments": [
+    "inválida (toast + erro inline) e a validação local que evita a chamada de",
+    "validação nativa do formulário bloqueia o submit antes (comportamento do"
+   ],
+   "tests": [
+    "Auth — login",
+    "submit válido chama supabase.auth.signInWithPassword (não o signIn do hook)",
+    "credencial inválida mostra erro inline e toast",
+    "senha curta é barrada pela validação local, sem chamar o Supabase",
+    "Auth — cadastro",
+    "abrir a aba Cadastro e enviar usa o signUp do hook"
    ]
   },
   "src/services/achievementsService.ts": {
@@ -188041,10 +188118,20 @@
   }
  },
  "git": {
-  "sha": "81bac70927c3b1f81aafb0921798f06ac9974db2",
+  "sha": "703baef42a8f0a480b659b840de83eec3ce478fe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "703baef",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "test(auth): cobrir login, cadastro e travas do botao (etapa 177) (#554)",
+    "files": [
+     "src/components/auth/__tests__/AuthFormContent.test.tsx",
+     "src/pages/__tests__/Auth.test.tsx"
+    ]
+   },
    {
     "sha": "81bac70",
     "date": "2026-12-07",
@@ -188648,18 +188735,6 @@
      "src/components/admin/GoalsManager.tsx",
      "src/integrations/supabase/types.ts",
      "src/services/profilesService.ts"
-    ]
-   },
-   {
-    "sha": "eb709b1",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix(qualidade): barra de progresso real, eNPS responsivo e toast fora dos services (A38, A41, A49) (#514)",
-    "files": [
-     "src/components/admin/enps/ENPSSubComponents.tsx",
-     "src/components/navigation/TopLoadingBar.tsx",
-     "src/hooks/useActivityComments.ts",
-     "src/services/activityCommentsService.ts"
     ]
    }
   ],

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "81bac70927c3b1f81aafb0921798f06ac9974db2",
+  "commit": "703baef42a8f0a480b659b840de83eec3ce478fe",
   "branch": "main",
-  "data_commit": "2026-12-07T09:46:53-03:00",
+  "data_commit": "2026-12-07T10:10:33-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "703baef",
+    "data": "2026-12-07",
+    "assunto": "test(auth): cobrir login, cadastro e travas do botao (etapa 177) (#554)"
+   },
    {
     "sha": "81bac70",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "a9e611a",
     "data": "2026-12-06",
     "assunto": "fix: skeleton no carregamento de 9 telas (anexo A33) (#526)"
-   },
-   {
-    "sha": "b698718",
-    "data": "2026-12-06",
-    "assunto": "test: locator de email visivel no E2E (anexo A55) (#528)"
    }
   ],
-  "arquivos_mudados_7d": 1207,
+  "arquivos_mudados_7d": 1209,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2047,
-  "arquivos_codigo": 1588,
-  "linhas_codigo": 289694,
+  "arquivos_total": 2049,
+  "arquivos_codigo": 1590,
+  "linhas_codigo": 289971,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
-  "modulos": 73,
+  "modulos": 74,
   "componentes": 554,
   "hooks": 171,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 486,
+  "testes": 488,
   "workflows": 7,
   "scripts": 34,
   "docs_md": 64
@@ -395,8 +395,8 @@
    "linhas": 450
   },
   "src/components": {
-   "arquivos": 494,
-   "linhas": 86703
+   "arquivos": 495,
+   "linhas": 86793
   },
   "src/constants": {
    "arquivos": 1,
@@ -427,8 +427,8 @@
    "linhas": 168
   },
   "src/pages": {
-   "arquivos": 87,
-   "linhas": 26096
+   "arquivos": 88,
+   "linhas": 26283
   },
   "src/services": {
    "arquivos": 104,
