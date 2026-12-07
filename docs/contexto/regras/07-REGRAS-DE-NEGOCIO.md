@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `03283f7217` · branch `main` · 2026-12-07 23:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6730fb375d` · branch `main` · 2026-12-07 23:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3879,7 +3879,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5607 testes em 514 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5611 testes em 515 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4183,7 +4183,7 @@ _nenhum item encontrado_
 | `src/test/swipeNavigationOverlay.test.tsx` | 6 | gesto de voltar · volta quando o deslize comeca na borda e nao ha overlay · ignora o gesto com um dialogo modal aberto · ignora o gesto dentro de area marcada para rolagem horizontal … |
 | `src/test/telemetria404_184.test.tsx` | 6 | route_404 (etapa 184) · rota inexistente grava um unico route_404 com o caminho · id na URL vira :id e a query nao vaza · remontar a mesma rota nao duplica o evento … |
 | `src/test/trailsRecompensaConclusao.test.ts` | 6 | trailsService — recompensa ao concluir trilha · credita XP e moedas da trilha na conclusão · não credita de novo uma trilha já concluída · não credita enquanto a trilha não chega a 100% … |
-| … +214 linhas — lista completa em `context.json` | | |
+| … +215 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4389,6 +4389,7 @@ _nenhum item encontrado_
 | administrativo inflacionasse o estoque. Por isso cada regra observa a | `src/lib/cardPackTriggers.ts` |
 | nunca deve virar pacote gigante. | `src/lib/cardPackTriggers.ts` |
 | * Tarefa entregue no prazo, sem retrabalho e sem atraso registrado. | `src/lib/cardPackTriggers.ts` |
+| * Silencioso por desenho: ambiente sem `window` (SSR/teste de nó) não pode | `src/lib/conexaoOnline.ts` |
 | Aqui apenas saneamos o payload e derivamos números para a interface — | `src/lib/dailyWager.ts` |
 | * Teto real da aposta: limite da pergunta cruzado com o saldo disponível. */ | `src/lib/dailyWager.ts` |
 | * Bonus multiplicativo maximo por taxa de participacao (0 = desligado). */ | `src/lib/departmentWar.ts` |
@@ -4541,5 +4542,4 @@ _nenhum item encontrado_
 | Isolado do bloco de mercados: uma falha no ranking não pode | `src/pages/PredictionMarketsPage.tsx` |
 | Avancar valida apenas os campos desta etapa: erro aparece no campo e o | `src/pages/QuestBuilder.tsx` |
 | moedas, prazo, participantes, tags) v\u00eam do schema central em vez de | `src/pages/QuestBuilder.tsx` |
-| apenas fallback caso o tipo ainda não esteja cadastrado em sla_targets. | `src/pages/SecurityRunbook.tsx` |
-| … +117 linhas — lista completa em `context.json` | |
+| … +118 linhas — lista completa em `context.json` | |

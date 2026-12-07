@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "03283f7217a2547af48b2d9a9fc22518c8f95683",
+  "commit": "6730fb375d68589774b4a555a59a6f5d8baffc99",
   "branch": "main",
-  "data_commit": "2026-12-07T20:08:39-03:00",
+  "data_commit": "2026-12-07T20:17:02-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "6730fb3",
+    "data": "2026-12-07",
+    "assunto": "feat(ux): voltar online refaz o fetch das queries abertas (A19) (#627)"
+   },
    {
     "sha": "03283f7",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "f3d8888",
     "data": "2026-12-07",
     "assunto": "fix(servicos): distinguir registro inexistente de falta de permissao nos updates por id (etapa 36) (#593)"
-   },
-   {
-    "sha": "e63b9a4",
-    "data": "2026-12-07",
-    "assunto": "test: cobre as seis telas diarias com render e estado vazio (etapa 177) (#597)"
    }
   ],
-  "arquivos_mudados_7d": 2159,
+  "arquivos_mudados_7d": 2161,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -238,16 +238,16 @@
     "mudancas": 15
    },
    {
-    "arquivo": "src/pages/Auth.tsx",
-    "mudancas": 14
-   },
-   {
     "arquivo": "src/pages/IncidentMetrics.tsx",
     "mudancas": 14
    },
    {
     "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 14
+   },
+   {
+    "arquivo": "src/pages/Auth.tsx",
+    "mudancas": 13
    },
    {
     "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2103,
-  "arquivos_codigo": 1641,
-  "linhas_codigo": 294240,
+  "arquivos_total": 2105,
+  "arquivos_codigo": 1643,
+  "linhas_codigo": 294358,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -320,7 +320,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 530,
+  "testes": 531,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 66
@@ -384,7 +384,7 @@
   },
   "src/components": {
    "arquivos": 494,
-   "linhas": 87014
+   "linhas": 87022
   },
   "src/constants": {
    "arquivos": 1,
@@ -407,8 +407,8 @@
    "linhas": 13293
   },
   "src/lib": {
-   "arquivos": 142,
-   "linhas": 24876
+   "arquivos": 143,
+   "linhas": 24904
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -427,8 +427,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 504,
-   "linhas": 65717
+   "arquivos": 505,
+   "linhas": 65799
   },
   "src/types": {
    "arquivos": 2,

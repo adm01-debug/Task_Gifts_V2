@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 530,
+ "total": 531,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 521
+  "unit": 522
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 505
+   "arquivos": 506
   },
   {
    "padrao": "outro",
@@ -3449,6 +3449,15 @@
    "casos": 11
   },
   {
+   "arquivo": "src/test/reconexaoA19.test.ts",
+   "tipo": "unit",
+   "linhas": 76,
+   "testa": [
+    "src/lib/conexaoOnline.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/test/redirecionamentoSeguro.test.ts",
    "tipo": "unit",
    "linhas": 73,
@@ -4156,7 +4165,7 @@
   {
    "arquivo": "src/test/tourSpotlightAcessivel.test.tsx",
    "tipo": "unit",
-   "linhas": 107,
+   "linhas": 113,
    "testa": [
     "src/components/onboarding/TourSpotlight.tsx"
    ],
@@ -5102,6 +5111,7 @@
   "src/lib/cardSetRewards.ts": 1,
   "src/lib/certificatePdf.ts": 1,
   "src/lib/climateBenchmark.ts": 3,
+  "src/lib/conexaoOnline.ts": 1,
   "src/lib/copy.ts": 1,
   "src/lib/dailyWager.ts": 1,
   "src/lib/deepLink.ts": 1,

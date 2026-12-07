@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `03283f7217a2547af48b2d9a9fc22518c8f95683` (2026-12-07T20:08:39-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6730fb375d68589774b4a555a59a6f5d8baffc99` (2026-12-07T20:17:02-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1609), SQL (342), Markdown (66), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1611), SQL (342), Markdown (66), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2103 |
-| arquivos_codigo | 1641 |
-| linhas_codigo | 294240 |
+| arquivos_total | 2105 |
+| arquivos_codigo | 1643 |
+| linhas_codigo | 294358 |
 | rotas | 90 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 241 |
 | migrations | 330 |
 | cron_jobs | 41 |
-| testes | 530 |
+| testes | 531 |
 | workflows | 7 |
 | scripts | 33 |
 | docs_md | 66 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (80), src/components (2)
 - componentes: src/components (456), src/pages (87), src/contexts (6)
 - hooks: src/hooks (147), src/components (23), src/contexts (6)
-- servicos_logica: src/lib (142), src/services (105), src/integrations (3)
-- testes: co-localizado (*.test) (505), outro (14), co-localizado (__tests__) (6)
+- servicos_logica: src/lib (143), src/services (105), src/integrations (3)
+- testes: co-localizado (*.test) (506), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (10), scripts/ci (7), scripts/db-audit (4)
@@ -97,7 +97,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/ui | 0 | 0 | 71 | 14 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 29 | 2 | 6 |
 | hooks | 0 | 0 | 147 | 534 | 10 | 161 |
-| lib | 0 | 0 | 142 | 524 | 15 | 177 |
+| lib | 0 | 0 | 143 | 524 | 15 | 177 |
 | pages | 12 | 80 | 87 | 547 | 15 | 180 |
 | services | 0 | 0 | 102 | 8 | 9 | 167 |
 | stories | 0 | 0 | 30 | 524 | 14 | 177 |
@@ -297,8 +297,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13750 nós · 36557 arestas · 978 comunidades · grafo do commit `03283f72`
-- comunidades maiores: lucide-react (357), Button (274), vitest (183), Profile.tsx (157), client.ts (150), cn (148), useAuth (145), react-router-dom (130), ManagerDashboard.tsx (127), App.tsx (105), empty-state.tsx (104), SecurityDashboard.tsx (91)
+- 13754 nós · 36570 arestas · 968 comunidades · grafo do commit `6730fb37`
+- comunidades maiores: lucide-react (358), react (342), react-router-dom (253), vitest (171), LuckyWheelWindowComparison.tsx (158), select.tsx (151), cn (130), AdminPanel.tsx (124), App.tsx (107), supabase (94), contracts/index.ts (85), @testing-library/react (85)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -313,9 +313,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/QuestBuilder.tsx (17)
 - src/index.css (16)
 - src/components/GlobalSearch.tsx (15)
-- src/pages/Auth.tsx (14)
 - src/pages/IncidentMetrics.tsx (14)
 - src/pages/TrailDetail.tsx (14)
+- src/pages/Auth.tsx (13)
 - src/components/admin/enps/ENPSSubComponents.tsx (12)
 - src/components/shop/RewardCard.tsx (12)
 
@@ -388,6 +388,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `6730fb3` feat(ux): voltar online refaz o fetch das queries abertas (A19) (#627)
 - 2026-12-07 `03283f7` fix(ux): contraste sobre gradiente claro e deteccao de frustracao (Anexo A6/A15) (#610)
 - 2026-12-07 `23126c9` feat(ux): botao de atualizar no cabecalho, alternativa ao pull-to-refresh (A10) (#619)
 - 2026-12-07 `d107073` fix(ux): rodape do formulario fixo na base dos dialogos (etapa 162) (#613)
@@ -402,7 +403,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `cd58928` feat(ux): teste A/B deterministico no cliente com useExperiment (A24) (#614)
 - 2026-12-07 `46b4ccd` docs(ux): roteiro de teste de usabilidade por perfil (etapa 182) (#612)
 - 2026-12-07 `e50849e` feat(ux): container de pagina com largura unica (Anexo A22) (#611)
-- 2026-12-07 `ba69b6c` feat(ux): confirmacao ao sair da conta com trabalho nao salvo (Anexo A8) (#609)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

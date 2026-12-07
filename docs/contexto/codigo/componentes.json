@@ -4813,7 +4813,7 @@
     "Providers"
    ],
    "export_default": null,
-   "linhas": 134,
+   "linhas": 142,
    "dominio": "components",
    "hooks_locais": [
     "useI18n"

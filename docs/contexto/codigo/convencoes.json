@@ -17,12 +17,12 @@
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (142)",
+   "src/lib (143)",
    "src/services (105)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (505)",
+   "co-localizado (*.test) (506)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(ux): voltar online refaz o fetch das queries abertas (A19) (#627)",
    "fix(ux): contraste sobre gradiente claro e deteccao de frustracao (Anexo A6/A15) (#610)",
    "feat(ux): botao de atualizar no cabecalho, alternativa ao pull-to-refresh (A10) (#619)",
    "fix(ux): rodape do formulario fixo na base dos dialogos (etapa 162) (#613)",
-   "fix(test): timeout realista no teste de movimento reduzido (#626)",
-   "feat(ux): skeleton, selo de notificacoes e texto de confirmacao (Anexo A: A1/A16/A9/A3/A7) (#606)"
+   "fix(test): timeout realista no teste de movimento reduzido (#626)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
