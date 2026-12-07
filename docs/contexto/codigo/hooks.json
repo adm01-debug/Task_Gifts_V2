@@ -2567,15 +2567,16 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_arquivos": [
     "src/components/AppSidebar.tsx",
     "src/components/LanguageSelector.tsx",
     "src/components/MobileDrawer.tsx",
     "src/components/Providers.tsx",
+    "src/components/auth/AuthFormContent.tsx",
     "src/components/mobile/MobileBottomNav.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useIpWhitelist.ts",
@@ -2664,7 +2665,7 @@
    "hooks_exportados": [
     "useLeagues"
    ],
-   "linhas": 145,
+   "linhas": 150,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2676,9 +2677,7 @@
     "useQuery",
     "useQueryClient"
    ],
-   "canais_realtime": [
-    "league-realtime"
-   ],
+   "canais_realtime": [],
    "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/LeagueCard.tsx",
@@ -3773,7 +3772,7 @@
     "useSaveQuizScore",
     "useUserTodayScores"
    ],
-   "linhas": 66,
+   "linhas": 70,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4064,7 +4063,7 @@
     "useClaimSeasonalReward",
     "useSeasonalEventDetail"
    ],
-   "linhas": 116,
+   "linhas": 118,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

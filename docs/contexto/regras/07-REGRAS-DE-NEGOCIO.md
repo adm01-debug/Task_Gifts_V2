@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `496993d27e` · branch `main` · 2026-12-07 16:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b7a27f3195` · branch `main` · 2026-12-07 17:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3832,7 +3832,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5462 testes em 485 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5478 testes em 488 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4060,6 +4060,7 @@ _nenhum item encontrado_
 | `src/test/trailModuloNaUrl.test.tsx` | 8 | modulo ativo na URL da trilha · abre o viewer direto quando a URL traz ?modulo= · sem ?modulo= a pagina abre sem viewer · clicar no modulo abre e coloca ?modulo= na URL … |
 | `src/test/anuncioDeRotaEFoco.test.tsx` | 7 | anuncio da troca de rota e foco no conteudo · a regiao viva existe desde o primeiro quadro e anuncia o titulo do PageShell · no primeiro carregamento o foco nao e roubado do navegador · ao navegar para outra tela o titulo e anunciado e o main continua focavel … |
 | `src/test/atualizacaoDoApp.test.tsx` | 7 | aviso de atualizacao do PWA (etapa 61) · nao mostra nada sem versao nova · mostra o aviso depois de 3 s e so recarrega no clique · com formulario sujo nao recarrega sozinho mesmo ocioso … |
+| `src/test/avisoGlobalMutation86.test.ts` | 7 | etapa 86: aviso global de falha de mutation · mutation sem onError recebe mensagem · sessao vencida explica que precisa entrar de novo · RLS negando (42501) vira falta de permissao … |
 | `src/test/boardStatsExport.simulation.test.ts` | 7 | boardStatsExport — invariantes · mantém cabeçalho estável e uma linha por desafio · neutraliza CSV injection e escapa aspas/vírgulas/quebras · não quebra com payload vazio, nulo ou corrompido … |
 | `src/test/bossDepartmentComparison.simulation.test.ts` | 7 | compareDepartments — simulação massiva · mantém invariantes em 800 cenários · normaliza janela invertida · agrupa batalhas sem departamento em bucket explícito … |
 | `src/test/botoesDeIconeNomeados.test.tsx` | 7 | fechar de dialogs e sheets · Dialog expõe botão com nome  · Sheet expõe botão com nome  · sem  … |
@@ -4135,8 +4136,7 @@ _nenhum item encontrado_
 | `src/test/a11yHumorETabs.test.ts` | 5 | etapa 100 — humor do check-in e selo de kudos · o grupo de humor é um radiogroup com nome e estado por item · o selo de kudos selecionado expõe aria-pressed · etapa 138 — abas navegáveis no celular … |
 | `src/test/adminLazyPorAba129.test.ts` | 5 | etapa 129 — painel admin sob demanda · carrega cada gerenciador de aba por lazy, sem import estatico · envolve cada aba em Suspense com fallback acessivel · conta os itens com head/count em vez de baixar as cinco listas … |
 | `src/test/aiCourseBuilderService.test.ts` | 5 | aiCourseBuilderService.uploadAndCreateJob · grava o arquivo em caminho seguro e devolve o job · apaga o arquivo do bucket quando a criação do job falha · propaga o erro do job mesmo se a limpeza do bucket falhar … |
-| `src/test/appAriaPwa.test.ts` | 5 | avisos que o leitor de tela precisa ouvir · a tela de carregamento de rota tem role e aria-live · o banner de offline se anuncia sozinho · instalação do PWA e aviso de rede no desktop … |
-| … +185 linhas — lista completa em `context.json` | | |
+| … +188 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4358,6 +4358,7 @@ _nenhum item encontrado_
 | * Retorna a string apenas se ela tiver conteúdo útil. */ | `src/lib/edgeErrors.ts` |
 | duplicar a regra em cada boundary. | `src/lib/envDeExecucao.ts` |
 | padrao; a melhoria (chave nas ~10 mutations de negocio) e fase 2. | `src/lib/erroDeMutation.ts` |
+| * Texto curto para o usuario. Categorias de sessao/permissao explicam o porque. */ | `src/lib/erroDeMutation.ts` |
 | Permission errors | `src/lib/errorMessages.ts` |
 | * Regra de ouro: sem valor salvo, tudo ligado. Desligar e decisao explicita | `src/lib/gestosDoApp.ts` |
 | * Acima disto pedimos atenção; acima do limite alto, alertamos forte. */ | `src/lib/goalBetExposure.ts` |
@@ -4494,5 +4495,4 @@ _nenhum item encontrado_
 | Etapa 158: sem conexao o resgate nao pode ser enviado (o card ja barra a | `src/pages/Shop.tsx` |
 | tambem fecha; aqui o botao Fechar apenas remove o parametro. */ | `src/pages/TrailDetail.tsx` |
 | o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhookSubscriptionDetail.tsx` |
-| o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhookSubscriptionDetail.tsx` |
-| … +112 linhas — lista completa em `context.json` | |
+| … +113 linhas — lista completa em `context.json` | |

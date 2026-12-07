@@ -1399,9 +1399,11 @@
     "AuthFormContent"
    ],
    "export_default": null,
-   "linhas": 260,
+   "linhas": 264,
    "dominio": "components/auth",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useI18nSeguro"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -4830,7 +4832,7 @@
     "Providers"
    ],
    "export_default": null,
-   "linhas": 124,
+   "linhas": 134,
    "dominio": "components",
    "hooks_locais": [
     "useI18n"

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "496993d27e64913abb43b727fa22014ebf8e0f27",
+  "sha": "b7a27f3195f0524e9127aab83a5a20ef7104a78a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 16:36 UTC",
-  "files_total": 2078,
-  "code_files": 1955,
-  "code_lines": 338412
+  "generated_at": "2026-12-07 17:05 UTC",
+  "files_total": 2081,
+  "code_files": 1958,
+  "code_lines": 338621
  },
  "version": "1.3.2",
- "facts_hash": "61d3d8d296846d68",
+ "facts_hash": "7bbc5c5d0b54916e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,8 +203,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 821,
-   ".tsx": 755,
+   ".ts": 823,
+   ".tsx": 756,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -48952,7 +48952,7 @@
      "reset_login_attempts",
      "user_has_passkeys"
     ],
-    "deps_count": 42
+    "deps_count": 44
    },
    {
     "path": "",
@@ -55219,7 +55219,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 675,
+   "lines": 688,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -55459,7 +55459,7 @@
   {
    "module": "src/components",
    "files": 496,
-   "lines": 86850,
+   "lines": 86864,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55699,7 +55699,7 @@
   {
    "module": "src/hooks",
    "files": 146,
-   "lines": 16842,
+   "lines": 16853,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -55912,7 +55912,7 @@
   {
    "module": "src/lib",
    "files": 137,
-   "lines": 24650,
+   "lines": 24683,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56636,8 +56636,8 @@
   },
   {
    "module": "src/test",
-   "files": 475,
-   "lines": 63505,
+   "files": 478,
+   "lines": 63643,
    "tables": [
     "enps_responses",
     "kudos",
@@ -56655,6 +56655,7 @@
     "invokeEdgeSafe.simulation.test.ts: Simulação do backoff exponencial e da política de retry do invokeEdgeSafe."
    ],
    "deps": [
+    "@\\/lib\\",
     "@supabase/supabase-js",
     "@tanstack/react-query",
     "@testing-library/jest-dom",
@@ -56720,6 +56721,7 @@
     "src/test/autoChallengesService.test.ts",
     "src/test/avatarService.test.ts",
     "src/test/avisoDescartarRascunho.test.tsx",
+    "src/test/avisoGlobalMutation86.test.ts",
     "src/test/avisoUnico.test.tsx",
     "src/test/backLink.test.tsx",
     "src/test/backLinkCelular.test.tsx",
@@ -56763,8 +56765,7 @@
     "src/test/cabecalhoMobile.test.ts",
     "src/test/cabecalhoStickyFoco.test.ts",
     "src/test/campaignImport.simulation.test.ts",
-    "src/test/campaignImportService.test.ts",
-    "src/test/campaignTeamHealth.simulation.test.ts"
+    "src/test/campaignImportService.test.ts"
    ]
   },
   {
@@ -61173,9 +61174,6 @@
    ],
    "kudos:${userId}": [
     "src/hooks/useKudos.ts"
-   ],
-   "league-realtime": [
-    "src/hooks/useLeagues.ts"
    ],
    "login-attempts-push": [
     "src/hooks/useSecurityPushNotifications.ts"
@@ -66859,6 +66857,10 @@
    {
     "file": "src/lib/erroDeMutation.ts",
     "text": "padrao; a melhoria (chave nas ~10 mutations de negocio) e fase 2."
+   },
+   {
+    "file": "src/lib/erroDeMutation.ts",
+    "text": "* Texto curto para o usuario. Categorias de sessao/permissao explicam o porque. */"
    },
    {
     "file": "src/lib/errorMessages.ts",
@@ -91504,6 +91506,34 @@
     "name": "diálogo vazio fecha direto, sem aviso"
    },
    {
+    "file": "src/test/avisoGlobalMutation86.test.ts",
+    "name": "etapa 86: aviso global de falha de mutation"
+   },
+   {
+    "file": "src/test/avisoGlobalMutation86.test.ts",
+    "name": "mutation sem onError recebe mensagem"
+   },
+   {
+    "file": "src/test/avisoGlobalMutation86.test.ts",
+    "name": "sessao vencida explica que precisa entrar de novo"
+   },
+   {
+    "file": "src/test/avisoGlobalMutation86.test.ts",
+    "name": "RLS negando (42501) vira falta de permissao"
+   },
+   {
+    "file": "src/test/avisoGlobalMutation86.test.ts",
+    "name": "falha de rede pede para verificar a conexao"
+   },
+   {
+    "file": "src/test/avisoGlobalMutation86.test.ts",
+    "name": "mutation com onError proprio nao ganha segundo aviso"
+   },
+   {
+    "file": "src/test/avisoGlobalMutation86.test.ts",
+    "name": "erro desconhecido cai em mensagem generica, nunca em texto vazio"
+   },
+   {
     "file": "src/test/avisoUnico.test.tsx",
     "name": "sistema unico de avisos (etapa 67)"
    },
@@ -98996,6 +99026,22 @@
     "name": "garante paridade profunda para common/auth"
    },
    {
+    "file": "src/test/i18nAuth90.test.tsx",
+    "name": "etapa 90 — Auth segue o idioma escolhido"
+   },
+   {
+    "file": "src/test/i18nAuth90.test.tsx",
+    "name": "em en-US o formulario de entrada fica em ingles"
+   },
+   {
+    "file": "src/test/i18nAuth90.test.tsx",
+    "name": "em pt-BR continua em portugues"
+   },
+   {
+    "file": "src/test/i18nAuth90.test.tsx",
+    "name": "cadastro em en-US traduz nome e botao"
+   },
+   {
     "file": "src/test/i18nMenu165.test.tsx",
     "name": "Traducao do menu (etapa 165)"
    },
@@ -105874,6 +105920,26 @@
    {
     "file": "src/test/rbacService.test.ts",
     "name": "propaga a falha do filtro por módulo (diferente da listagem geral)"
+   },
+   {
+    "file": "src/test/realtimeFiltros30.test.ts",
+    "name": "etapa 30 — canais realtime com filtro"
+   },
+   {
+    "file": "src/test/realtimeFiltros30.test.ts",
+    "name": "liga assina so"
+   },
+   {
+    "file": "src/test/realtimeFiltros30.test.ts",
+    "name": "placar do quiz assina so"
+   },
+   {
+    "file": "src/test/realtimeFiltros30.test.ts",
+    "name": "evento sazonal assina so"
+   },
+   {
+    "file": "src/test/realtimeFiltros30.test.ts",
+    "name": "duelos continuam filtrando desafiante e desafiado"
    },
    {
     "file": "src/test/reauthAcoesSensiveis160.test.tsx",
@@ -143079,7 +143145,7 @@
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
-   "lines": 216,
+   "lines": 229,
    "exports": [
     "default defineConfig"
    ],
@@ -146289,7 +146355,7 @@
   },
   "src/components/Providers.tsx": {
    "path": "src/components/Providers.tsx",
-   "lines": 124,
+   "lines": 134,
    "exports": [
     "function Providers"
    ],
@@ -147916,7 +147982,7 @@
   },
   "src/components/auth/AuthFormContent.tsx": {
    "path": "src/components/auth/AuthFormContent.tsx",
-   "lines": 260,
+   "lines": 264,
    "exports": [
     "function AuthFormContent"
    ],
@@ -155173,12 +155239,9 @@
   },
   "src/hooks/useLeagues.ts": {
    "path": "src/hooks/useLeagues.ts",
-   "lines": 145,
+   "lines": 150,
    "exports": [
     "function useLeagues"
-   ],
-   "channels": [
-    "league-realtime"
    ],
    "errors": [
     "Erro ao atualizar liga",
@@ -156062,7 +156125,7 @@
   },
   "src/hooks/useQuizScores.ts": {
    "path": "src/hooks/useQuizScores.ts",
-   "lines": 66,
+   "lines": 70,
    "exports": [
     "function useDailyQuizRanking",
     "function useUserTodayScores",
@@ -156271,7 +156334,7 @@
   },
   "src/hooks/useSeasonalEvents.ts": {
    "path": "src/hooks/useSeasonalEvents.ts",
-   "lines": 116,
+   "lines": 118,
    "exports": [
     "const seasonalEventsKeys",
     "function useActiveSeasonalEvents",
@@ -159066,12 +159129,13 @@
   },
   "src/lib/erroDeMutation.ts": {
    "path": "src/lib/erroDeMutation.ts",
-   "lines": 146,
+   "lines": 179,
    "exports": [
     "type CategoriaDeErro",
     "type ErroDeMutation",
     "function chaveDaMutation",
     "function descreverErroDeMutation",
+    "function mensagemDeErroDeMutation",
     "function registrarErroDeMutation"
    ],
    "enums": [
@@ -159081,7 +159145,8 @@
     }
    ],
    "rule_comments": [
-    "padrao; a melhoria (chave nas ~10 mutations de negocio) e fase 2."
+    "padrao; a melhoria (chave nas ~10 mutations de negocio) e fase 2.",
+    "* Texto curto para o usuario. Categorias de sessao/permissao explicam o porque. */"
    ]
   },
   "src/lib/errorMessages.ts": {
@@ -174402,6 +174467,20 @@
     "diálogo vazio fecha direto, sem aviso"
    ]
   },
+  "src/test/avisoGlobalMutation86.test.ts": {
+   "path": "src/test/avisoGlobalMutation86.test.ts",
+   "lines": 36,
+   "is_test": true,
+   "tests": [
+    "etapa 86: aviso global de falha de mutation",
+    "mutation sem onError recebe mensagem",
+    "sessao vencida explica que precisa entrar de novo",
+    "RLS negando (42501) vira falta de permissao",
+    "falha de rede pede para verificar a conexao",
+    "mutation com onError proprio nao ganha segundo aviso",
+    "erro desconhecido cai em mensagem generica, nunca em texto vazio"
+   ]
+  },
   "src/test/avisoUnico.test.tsx": {
    "path": "src/test/avisoUnico.test.tsx",
    "lines": 124,
@@ -177605,6 +177684,24 @@
     "garante paridade profunda para common/auth"
    ]
   },
+  "src/test/i18nAuth90.test.tsx": {
+   "path": "src/test/i18nAuth90.test.tsx",
+   "lines": 71,
+   "is_test": true,
+   "calc_fns": [
+    {
+     "name": "valorDoIdioma",
+     "params": "locale: \"pt-BR\" | \"en-US\"",
+     "body": "locale, setLocale: () => {}, t: translations[locale], formatNumber: (v: number) => String(v), formatDate: () => \"\", formatRelativeTime: () => \"\", supportedLocales: [\"pt-BR\", \"en-US\", \"es-ES\"] as const,"
+    }
+   ],
+   "tests": [
+    "etapa 90 — Auth segue o idioma escolhido",
+    "em en-US o formulario de entrada fica em ingles",
+    "em pt-BR continua em portugues",
+    "cadastro em en-US traduz nome e botao"
+   ]
+  },
   "src/test/i18nMenu165.test.tsx": {
    "path": "src/test/i18nMenu165.test.tsx",
    "lines": 83,
@@ -180746,6 +180843,18 @@
     "lista permissões e devolve vazio quando não há nenhuma",
     "filtra permissões por módulo",
     "propaga a falha do filtro por módulo (diferente da listagem geral)"
+   ]
+  },
+  "src/test/realtimeFiltros30.test.ts": {
+   "path": "src/test/realtimeFiltros30.test.ts",
+   "lines": 31,
+   "is_test": true,
+   "tests": [
+    "etapa 30 — canais realtime com filtro",
+    "liga assina so",
+    "placar do quiz assina so",
+    "evento sazonal assina so",
+    "duelos continuam filtrando desafiante e desafiado"
    ]
   },
   "src/test/reauthAcoesSensiveis160.test.tsx": {
@@ -188789,10 +188898,95 @@
   }
  },
  "git": {
-  "sha": "496993d27e64913abb43b727fa22014ebf8e0f27",
+  "sha": "b7a27f3195f0524e9127aab83a5a20ef7104a78a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "b7a27f3",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(i18n): traduzir rotulos e botoes do formulario de autenticacao (#575)",
+    "files": [
+     "src/components/auth/AuthFormContent.tsx",
+     "src/pages/__tests__/Auth.test.tsx",
+     "src/test/authFormAcessivel.test.tsx",
+     "src/test/i18nAuth90.test.tsx"
+    ]
+   },
+   {
+    "sha": "bb88052",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(erros): aviso global quando mutation sem onError falha (etapa 86) (#572)",
+    "files": [
+     "src/components/Providers.tsx",
+     "src/lib/erroDeMutation.ts",
+     "src/test/avisoGlobalMutation86.test.ts"
+    ]
+   },
+   {
+    "sha": "42e019c",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(a11y): habilita accessibilityLayer e navegacao por teclado nos graficos recharts (etapa 110) (#578)",
+    "files": [
+     "src/components/AnalyticsWidget.tsx",
+     "src/components/ComboHistory.tsx",
+     "src/components/CompetencyRadar.tsx",
+     "src/components/admin/ENPSDashboard.tsx",
+     "src/components/admin/ENPSTrendChart.tsx",
+     "src/components/admin/enps/ENPSSubComponents.tsx",
+     "src/components/admin/metrics/AdminMetricsCharts.tsx",
+     "src/components/admin/metrics/MetricsCharts.tsx",
+     "src/components/admin/telemetry/TelemetryCharts.tsx",
+     "src/components/analytics/AnalyticsChartTabs.tsx",
+     "src/components/attendance/AttendanceCharts.tsx",
+     "src/components/bi/BIDepartmentsTab.tsx",
+     "src/components/bi/BIOverviewTab.tsx",
+     "src/components/bi/BITrainingTab.tsx",
+     "src/components/boss/BossTrendChart.tsx",
+     "src/components/campaigns/CampaignProgressChart.tsx",
+     "src/components/luckywheel/LuckyWheelPayoutTrend.tsx",
+     "src/components/manager/TeamCompetencyDashboard.tsx",
+     "src/components/prediction/OddsHistoryChart.tsx",
+     "src/components/quiz/QuizCategoryStats.tsx",
+     "src/components/security/PushOutboxHealthTrend.tsx",
+     "src/components/stats/PersonalStatsCharts.tsx",
+     "src/pages/EngagementReports.tsx",
+     "src/pages/ErrorBudget.tsx",
+     "src/pages/ExecutiveDashboard.tsx",
+     "src/pages/ExecutiveMonthlyReport.tsx",
+     "src/pages/IncidentMetrics.tsx",
+     "src/pages/PersonalStats.tsx",
+     "src/pages/ReliabilitySLO.tsx",
+     "src/pages/SecurityDigests.tsx",
+     "src/pages/WebhooksAdmin.tsx",
+     "src/pages/WebhooksExecutive.tsx",
+     "src/stories/data-display/Charts.stories.tsx"
+    ]
+   },
+   {
+    "sha": "1de8318",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "perf(build): separar dependencias transitivas dos chunks pesados (etapa 130) (#577)",
+    "files": [
+     "vite.config.ts"
+    ]
+   },
+   {
+    "sha": "6c0b265",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "perf(realtime): canais de liga, placar e evento sazonal com filtro (etapa 30) (#574)",
+    "files": [
+     "src/hooks/useLeagues.ts",
+     "src/hooks/useQuizScores.ts",
+     "src/hooks/useSeasonalEvents.ts",
+     "src/test/realtimeFiltros30.test.ts"
+    ]
+   },
    {
     "sha": "496993d",
     "date": "2026-12-07",
@@ -189089,90 +189283,23 @@
      "src/lib/redirecionamentoSeguro.ts",
      "src/test/destinoRedefinirSenha.test.tsx"
     ]
-   },
-   {
-    "sha": "2ae90a6",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(erros): fecha os resíduos reais do Anexo B (B3, B4, B5) (#545)",
-    "files": [
-     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-     "src/App.tsx",
-     "src/components/admin/RolePermissionsManager.tsx",
-     "src/components/admin/permissions/PermissionModuleAccordion.tsx",
-     "src/hooks/useQuests.ts",
-     "src/hooks/useSocialFeed.ts",
-     "src/lib/errorMessages.ts",
-     "src/lib/redirecionamentoSeguro.ts",
-     "src/pages/AdminTelemetria.tsx",
-     "src/pages/Profile.tsx",
-     "src/pages/SocialFeed.tsx",
-     "src/services/profilesService.ts",
-     "src/test/destinoRedefinirSenha.test.tsx",
-     "src/test/feedSocialAtualiza.test.tsx",
-     "src/test/mapeadorDeErros.test.ts",
-     "vite.config.ts"
-    ]
-   },
-   {
-    "sha": "2fb1863",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(rbac): hasRole respeita a hierarquia de niveis dos papeis (#543)",
-    "files": [
-     "src/hooks/useRBAC.ts",
-     "src/test/rbacHierarquiaPapeis.test.tsx"
-    ]
-   },
-   {
-    "sha": "5df214b",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(missoes): resgate legado so credita se o UPDATE atingir a linha (#542)",
-    "files": [
-     "src/services/missionsService.ts",
-     "src/test/missionsService.test.ts"
-    ]
-   },
-   {
-    "sha": "6b74598",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): 2FA deixa de ser fail-open no login (#541)",
-    "files": [
-     "src/pages/Auth.tsx",
-     "src/test/auth2faFailClosed.test.tsx"
-    ]
-   },
-   {
-    "sha": "37bf46a",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(validacao): telas de senha usam os schemas centrais (A21) (#540)",
-    "files": [
-     "src/lib/validations.ts",
-     "src/pages/ForgotPassword.tsx",
-     "src/pages/ResetPassword.tsx",
-     "src/test/schemasSenhaCentral.test.ts",
-     "src/test/tourSpotlightAcessivel.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/App.tsx",
-    4
-   ],
-   [
-    "src/pages/Auth.tsx",
     3
    ],
    [
-    "src/pages/Profile.tsx",
+    "src/pages/__tests__/Auth.test.tsx",
     2
    ],
    [
-    "src/pages/SocialFeed.tsx",
+    "src/pages/ExecutiveDashboard.tsx",
+    2
+   ],
+   [
+    "src/pages/IncidentMetrics.tsx",
     2
    ],
    [
@@ -189180,11 +189307,7 @@
     2
    ],
    [
-    "src/pages/ForgotPassword.tsx",
-    2
-   ],
-   [
-    "src/pages/ResetPassword.tsx",
+    "src/pages/Auth.tsx",
     2
    ],
    [
@@ -189192,51 +189315,55 @@
     2
    ],
    [
-    "src/lib/redirecionamentoSeguro.ts",
-    2
-   ],
-   [
-    "src/test/destinoRedefinirSenha.test.tsx",
-    2
-   ],
-   [
-    "src/components/GlobalSearch.tsx",
+    "src/components/auth/AuthFormContent.tsx",
     1
    ],
    [
-    "src/test/buscaGlobalDestino.test.tsx",
+    "src/test/authFormAcessivel.test.tsx",
     1
    ],
    [
-    "src/pages/IncidentMetrics.tsx",
+    "src/test/i18nAuth90.test.tsx",
     1
    ],
    [
-    "src/test/tabelaIncidentMetrics136.test.ts",
+    "src/components/Providers.tsx",
     1
    ],
    [
-    "src/hooks/useContadoresAdmin.ts",
+    "src/lib/erroDeMutation.ts",
     1
    ],
    [
-    "src/pages/AdminPanel.tsx",
+    "src/test/avisoGlobalMutation86.test.ts",
     1
    ],
    [
-    "src/services/adminContadoresService.ts",
+    "src/components/AnalyticsWidget.tsx",
     1
    ],
    [
-    "src/test/adminLazyPorAba129.test.ts",
+    "src/components/ComboHistory.tsx",
     1
    ],
    [
-    "src/services/enpsService.ts",
+    "src/components/CompetencyRadar.tsx",
     1
    ],
    [
-    "src/test/enpsAtivoSemN1.test.ts",
+    "src/components/admin/ENPSDashboard.tsx",
+    1
+   ],
+   [
+    "src/components/admin/ENPSTrendChart.tsx",
+    1
+   ],
+   [
+    "src/components/admin/enps/ENPSSubComponents.tsx",
+    1
+   ],
+   [
+    "src/components/admin/metrics/AdminMetricsCharts.tsx",
     1
    ]
   ]

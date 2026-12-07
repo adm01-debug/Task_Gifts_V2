@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (476)",
+   "co-localizado (*.test) (479)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(busca): historico antigo volta para a rota em portugues (etapa 57) (#576)",
-   "fix(incidentes): detalhamento por semana vira cards no celular (etapa 136) (#570)",
-   "perf(admin): abas do painel sob demanda e contadores com count (etapa 129) (#573)",
-   "perf(enps): questionario ativo resolvido em uma consulta (etapa 128) (#571)",
-   "fix: varredura de contraste ignora testes e perfil mostra erro com retry (etapa 85) (#569)"
+   "feat(i18n): traduzir rotulos e botoes do formulario de autenticacao (#575)",
+   "feat(erros): aviso global quando mutation sem onError falha (etapa 86) (#572)",
+   "feat(a11y): habilita accessibilityLayer e navegacao por teclado nos graficos recharts (etapa 110) (#578)",
+   "perf(build): separar dependencias transitivas dos chunks pesados (etapa 130) (#577)",
+   "perf(realtime): canais de liga, placar e evento sazonal com filtro (etapa 30) (#574)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
