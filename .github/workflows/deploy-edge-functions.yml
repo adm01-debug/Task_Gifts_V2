@@ -21,7 +21,53 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Etapa 176: todo push na main que toca supabase/functions deployava TODAS as
+  # funcoes em paralelo com o CI e o Deno check — funcao com erro de tipo ia ao
+  # ar antes de o vermelho aparecer. Este job espera os checks do mesmo commit
+  # ficarem verdes; se algum concluir com falha (ou estourar o prazo), o deploy
+  # nao roda. Disparo manual (workflow_dispatch) continua livre.
+  aguardar-checks:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: read
+    steps:
+      - name: Esperar CI e Deno check verdes no commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          ler_check() {
+            # $1 = nome do job no check-run; devolve "status/conclusao" ou vazio.
+            gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/check-runs?per_page=100" \
+              --jq "[.check_runs[] | select(.name==\"$1\")][0] | select(.!=null) | \"\(.status)/\(.conclusion)\"" 2>/dev/null || true
+          }
+          prazo=$((SECONDS + 1800))
+          while [ $SECONDS -lt $prazo ]; do
+            qualidade=$(ler_check quality)
+            deno=$(ler_check deno)
+            echo "quality=${qualidade:-aguardando} deno=${deno:-aguardando}"
+            case "$qualidade" in
+              completed/success|"") ;;
+              completed/*) echo "::error::CI (quality) nao passou neste commit: $qualidade"; exit 1 ;;
+            esac
+            case "$deno" in
+              completed/success|"") ;;
+              completed/*) echo "::error::Deno check nao passou neste commit: $deno"; exit 1 ;;
+            esac
+            if [ "$qualidade" = "completed/success" ] && [ "$deno" = "completed/success" ]; then
+              echo "Checks verdes, liberando deploy."
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "::error::Timeout de 30 min esperando CI/Deno verdes neste commit; deploy cancelado."
+          exit 1
+
   deploy:
+    needs: aguardar-checks
+    if: always() && (needs.aguardar-checks.result == 'success' || needs.aguardar-checks.result == 'skipped')
     runs-on: ubuntu-latest
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
