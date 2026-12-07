@@ -97,8 +97,11 @@ test.describe('Smoke — acessibilidade básica', () => {
     const emailInput = page.locator('input[type="email"]:visible');
     await expect(emailInput).toBeVisible();
     // Deve ter algum label associado ou aria-label
-    const hasLabel = await emailInput.evaluate((el: HTMLInputElement) => {
-      return !!(el.labels?.length || el.getAttribute('aria-label') || el.placeholder);
+    // O `el` e um HTMLInputElement do browser: o lib do tsconfig do Node nao
+    // carrega o DOM, entao tipar aqui explicitamente evita 3 erros falsos.
+    const hasLabel = await emailInput.evaluate((el) => {
+      const input = el as HTMLInputElement;
+      return !!(input.labels?.length || input.getAttribute('aria-label') || input.placeholder);
     });
     expect(hasLabel).toBe(true);
   });

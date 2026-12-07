@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import type { Page } from '@playwright/test';
 
 /**
  * Happy Paths E2E — rotas autenticadas e navegação principal.
@@ -22,7 +23,7 @@ test.use({ trace: HAS_CREDENTIALS ? 'off' : 'on-first-retry' });
  * storage local — evita deixar sessões órfãs de teste em produção
  * (docs/agentes/banco.md: isolamento).
  */
-async function signOutFromServer(page) {
+async function signOutFromServer(page: Page) {
   const creds = await page.evaluate(() => {
     for (const key of Object.keys(localStorage)) {
       if (key.includes('-auth-token')) {
@@ -57,7 +58,7 @@ async function signOutFromServer(page) {
 }
 
 /** Rota protegida: autenticado vê a página; anônimo é redirecionado para /auth. */
-async function assertProtectedRoute(page, path: string) {
+async function assertProtectedRoute(page: Page, path: string) {
   await page.goto('/auth');
   await page.evaluate(() => {
     localStorage.clear();
