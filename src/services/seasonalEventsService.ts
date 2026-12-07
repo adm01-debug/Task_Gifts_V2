@@ -129,9 +129,17 @@ export const seasonalEventsService = {
       .maybeSingle();
 
     if (!progress) {
+      const jaConcluiu = amount >= challenge.target_value;
       const { data: newProgress, error: insertError } = await supabase
         .from("user_seasonal_progress")
-        .insert({ user_id: userId, challenge_id: challengeId, current_value: amount })
+        .insert({
+          user_id: userId,
+          challenge_id: challengeId,
+          current_value: amount,
+          // Meta atingida já na primeira ocorrência também conclui o desafio;
+          // sem isso a conquista nunca libera o resgate.
+          completed_at: jaConcluiu ? new Date().toISOString() : null,
+        })
         .select()
         .single();
 
