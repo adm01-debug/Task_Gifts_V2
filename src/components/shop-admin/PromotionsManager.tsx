@@ -129,11 +129,11 @@ export const PromotionsManager = forwardRef<HTMLDivElement>(function PromotionsM
                   exit={{ opacity: 0, x: -20 }}
                   transition={{ delay: index * 0.02 }}
                 >
-                  <Card className="border-l-4 border-l-orange-500">
+                  <Card className="border-l-4 border-l-warning">
                     <CardContent className="py-3">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-warning/10 to-destructive/10 flex items-center justify-center text-white">
+                          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-warning/10 to-destructive/10 flex items-center justify-center text-warning-strong">
                             <Zap className="w-5 h-5" />
                           </div>
                           <div>
