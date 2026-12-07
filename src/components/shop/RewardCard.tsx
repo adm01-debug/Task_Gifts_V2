@@ -143,14 +143,16 @@ interface RewardCardProps {
             <div className="flex-1 space-y-3 mb-8">
               <div className="space-y-1">
                 <div className="flex items-center justify-center gap-2">
-                  <span className="text-xs font-black text-primary uppercase tracking-[0.3em]">{categoryConfig.label}</span>
+                  {/* Etapa 110: caixa-alta e tracking ficam so neste eyebrow curto; o resto
+                    do card usa a escala normal. */}
+                  <span className="text-caption font-semibold text-primary uppercase tracking-[0.2em]">{categoryConfig.label}</span>
                 </div>
-                <h3 className="font-black italic uppercase tracking-tighter text-2xl text-center leading-none text-foreground group-hover:text-primary transition-colors">
+                <h3 className="text-lg font-semibold leading-snug text-center text-foreground group-hover:text-primary transition-colors line-clamp-2" title={reward.name}>
                   {reward.name}
                 </h3>
               </div>
               
-              <p className="text-xs text-muted-foreground text-center font-bold leading-tight line-clamp-3 px-2 uppercase tracking-tight">
+              <p className="text-sm text-muted-foreground text-center leading-relaxed line-clamp-2 px-2">
                {reward.description}
              </p>
            </div>
@@ -163,9 +165,9 @@ interface RewardCardProps {
                     <div className="w-6 h-6 rounded-lg bg-warning/10 flex items-center justify-center border border-warning/40">
                       <Coins className="w-3.5 h-3.5 text-warning-strong" />
                     </div>
-                    <span className="text-xs font-black text-muted-foreground uppercase tracking-widest">Preço</span>
+                    <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wide">Preço</span>
                   </div>
-                  <span className="text-2xl font-black italic tracking-tighter text-foreground">
+                  <span className="text-2xl font-bold tracking-tight text-foreground">
                     {formatNumber(reward.price_coins)}
                   </span>
                 </div>
@@ -218,7 +220,7 @@ interface RewardCardProps {
                   loadingText="Resgatando…"
                   aria-describedby={isOffline || !inStock || bloqueadoSemSaldo || coinsLoading ? motivoId : undefined}
                   className={cn(
-                    "w-full h-14 rounded-2xl font-black uppercase tracking-[0.2em] text-xs shadow-2xl transition-all duration-300 relative overflow-hidden",
+                    "w-full h-14 rounded-2xl font-semibold uppercase tracking-wide text-xs shadow-2xl transition-all duration-300 relative overflow-hidden",
                     !inStock ? "bg-muted text-muted-foreground cursor-not-allowed" :
                     !canAfford ? "bg-muted text-muted-foreground border border-border" :
                     reward.rarity === "legendary" ? "bg-foreground text-background hover:bg-foreground/90" :

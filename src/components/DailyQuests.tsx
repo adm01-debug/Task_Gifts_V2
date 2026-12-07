@@ -101,20 +101,20 @@ const DailyQuestsComponent = () => {
               <Target className="w-6 h-6 text-primary" />
             </div>
             <div>
-              <h3 className="text-xs font-black uppercase tracking-widest text-foreground leading-none mb-1">Combat quests</h3>
-              <p className="text-caption font-black text-muted-foreground italic tracking-tighter">DAILY_OBJECTIVES_ACTIVE</p>
+              <h3 className="text-sm font-semibold text-foreground leading-none mb-1">Missões de combate</h3>
+              <p className="text-caption text-muted-foreground">Objetivos diários ativos</p>
             </div>
           </div>
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-background/60 border border-border">
             <Clock className="w-3.5 h-3.5 text-primary" />
-            <span className="text-caption font-black text-foreground italic">{tempoRestante}_REMAINING</span>
+            <span className="text-caption font-semibold text-foreground">{tempoRestante} restantes</span>
           </div>
         </div>
 
         <div className="space-y-2">
           <div className="flex justify-between items-end">
-            <span className="text-caption font-black text-muted-foreground tracking-widest uppercase">Sync Status: {Math.round((completedCount / (dailyMissions.length || 1)) * 100)}%</span>
-            <span className="text-caption font-black text-primary italic">{completedCount}/{dailyMissions.length} COMPLETED</span>
+            <span className="text-caption text-muted-foreground">Sincronização: {Math.round((completedCount / (dailyMissions.length || 1)) * 100)}%</span>
+            <span className="text-caption font-semibold text-primary">{completedCount}/{dailyMissions.length} concluídas</span>
           </div>
           <Progress
             aria-label="Progresso das missões do dia"
