@@ -49,28 +49,14 @@ import { cn } from "@/lib/utils";
 import { useRealceDeNotificacao } from "@/hooks/useDestaqueDeNotificacao";
 import { useAuth } from "@/hooks/useAuth";
 import { EmptyState } from "@/components/ui/empty-state";
-
-type ActivityType = "all" | "xp_gained" | "level_up" | "quest_completed" | "kudos_given" | "kudos_received" | "achievement_unlocked" | "streak_updated";
-type PeriodType = "today" | "week" | "month" | "all" | "custom";
-
-const activityTypeConfig: Record<string, { label: string; icon: React.ElementType; color: string }> = {
-  all: { label: "Todas", icon: Activity, color: "text-primary" },
-  xp_gained: { label: "XP ganho", icon: Zap, color: "text-warning-strong" },
-  level_up: { label: "Level up", icon: Trophy, color: "text-purple-500" },
-  quest_completed: { label: "Quests", icon: CheckCircle, color: "text-success" },
-  kudos_given: { label: "Kudos enviados", icon: Star, color: "text-warning-strong" },
-  kudos_received: { label: "Kudos recebidos", icon: Gift, color: "text-pink-500" },
-  achievement_unlocked: { label: "Conquistas", icon: Trophy, color: "text-warning" },
-  streak_updated: { label: "Streaks", icon: Flame, color: "text-destructive" },
-};
-
-const periodConfig: Record<PeriodType, { label: string; getDays: () => number | null }> = {
-  today: { label: "Hoje", getDays: () => 0 },
-  week: { label: "Última semana", getDays: () => 7 },
-  month: { label: "Último mês", getDays: () => 30 },
-  all: { label: "Todo período", getDays: () => null },
-  custom: { label: "Personalizado", getDays: () => null },
-};
+import {
+  FeedFilters,
+  activityTypeConfig,
+  periodConfig,
+  type ActivityType,
+  type PeriodType,
+} from "@/components/social/FeedFilters";
+import { FeedStatsBar } from "@/components/social/FeedStatsBar";
 
 export default function SocialFeedPage() {
   const navigate = useNavigate();
@@ -157,157 +143,18 @@ export default function SocialFeedPage() {
        </header>
  
        <div className="p-4 md:p-6 space-y-6 max-w-5xl mx-auto pb-24">
-        {/* Filters */}
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2 text-base">
-              <Filter className="w-4 h-4" />
-              Filtros
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="flex flex-wrap gap-3">
-              {/* Activity Type Filter */}
-              <div className="flex-1 min-w-[200px]">
-                <Select value={activityType} onValueChange={(v) => setActivityType(v as ActivityType)}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Tipo de atividade" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {Object.entries(activityTypeConfig).map(([key, config]) => (
-                      <SelectItem key={key} value={key}>
-                        <div className="flex items-center gap-2">
-                          <config.icon className={cn("w-4 h-4", config.color)} />
-                          {config.label}
-                        </div>
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-
-              {/* Period Filter */}
-              <div className="flex-1 min-w-[200px]">
-                <Select value={period} onValueChange={(v) => setPeriod(v as PeriodType)}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Período" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {Object.entries(periodConfig).map(([key, config]) => (
-                      <SelectItem key={key} value={key}>
-                        {config.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-
-              {/* Custom Date Range */}
-              {period === "custom" && (
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <Button variant="outline" className="gap-2">
-                      <Calendar className="w-4 h-4" />
-                      {customDateRange.from
-                        ? customDateRange.to
-                          ? `${formatDate(customDateRange.from)} - ${formatDate(customDateRange.to)}`
-                          : formatDate(customDateRange.from)
-                        : "Selecionar datas"}
-                    </Button>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0" align="start">
-                    <CalendarComponent
-                      mode="range"
-                      selected={{
-                        from: customDateRange.from,
-                        to: customDateRange.to,
-                      }}
-                      onSelect={(range) =>
-                        setCustomDateRange({
-                          from: range?.from,
-                          to: range?.to,
-                        })
-                      }
-                      numberOfMonths={2}
-                    />
-                  </PopoverContent>
-                </Popover>
-              )}
-            </div>
-
-            {/* Active Filters */}
-            <div className="flex flex-wrap gap-2 mt-4">
-              {activityType !== "all" && (
-                <Badge variant="secondary" className="gap-1">
-                  {activityTypeConfig[activityType].label}
-                  <button
-                    onClick={() => setActivityType("all")}
-                    className="ml-1 hover:text-destructive"
-                  >
-                    ×
-                  </button>
-                </Badge>
-              )}
-              <Badge variant="outline">{periodConfig[period].label}</Badge>
-              <Badge variant="outline" className="bg-muted">
-                {filteredActivities.length} atividades
-              </Badge>
-            </div>
-          </CardContent>
-        </Card>
+        <FeedFilters
+          activityType={activityType}
+          setActivityType={setActivityType}
+          period={period}
+          setPeriod={setPeriod}
+          customDateRange={customDateRange}
+          setCustomDateRange={setCustomDateRange}
+          filteredCount={filteredActivities.length}
+        />
 
         {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="bg-card border border-border rounded-xl p-4 text-center"
-          >
-            <Activity className="w-5 h-5 mx-auto mb-2 text-primary" />
-            <p className="text-2xl font-bold">{stats.total}</p>
-            <p className="text-xs text-muted-foreground">Total</p>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="bg-card border border-border rounded-xl p-4 text-center"
-          >
-            <Zap className="w-5 h-5 mx-auto mb-2 text-warning-strong" />
-            <p className="text-2xl font-bold">{stats.xpGained}</p>
-            <p className="text-xs text-muted-foreground">XP ganho</p>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="bg-card border border-border rounded-xl p-4 text-center"
-          >
-            <Trophy className="w-5 h-5 mx-auto mb-2 text-purple-500" />
-            <p className="text-2xl font-bold">{stats.levelUps}</p>
-            <p className="text-xs text-muted-foreground">Level ups</p>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="bg-card border border-border rounded-xl p-4 text-center"
-          >
-            <Star className="w-5 h-5 mx-auto mb-2 text-warning-strong" />
-            <p className="text-2xl font-bold">{stats.kudos}</p>
-            <p className="text-xs text-muted-foreground">Kudos</p>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="bg-card border border-border rounded-xl p-4 text-center"
-          >
-            <CheckCircle className="w-5 h-5 mx-auto mb-2 text-success" />
-            <p className="text-2xl font-bold">{stats.quests}</p>
-            <p className="text-xs text-muted-foreground">Quests</p>
-          </motion.div>
-        </div>
+        <FeedStatsBar stats={stats} />
 
         {/* Feed */}
         <Card>
