@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo } from "react";
 import { leaguesService, League } from "@/services/leaguesService";
 import { supabase } from "@/integrations/supabase/client";
+import { tratarStatusRealtime } from "@/lib/realtimeStatus";
 import { toast } from "@/components/ui/sonner";
 
 export function useLeagues() {
@@ -67,7 +68,13 @@ export function useLeagues() {
           queryClient.invalidateQueries({ queryKey: ["leagues", "history"] });
         }
       )
-      .subscribe();
+      .subscribe(
+        tratarStatusRealtime("leagues", () => {
+          queryClient.invalidateQueries({ queryKey: ["leagues", "mine"] });
+          queryClient.invalidateQueries({ queryKey: ["leagues", "leaderboard"] });
+          queryClient.invalidateQueries({ queryKey: ["leagues", "history"] });
+        })
+      );
 
     return () => {
       supabase.removeChannel(channel);

@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { tratarStatusRealtime } from "@/lib/realtimeStatus";
 import { activityCommentsService } from "@/services/activityCommentsService";
 import { showErrorToast } from "@/lib/errorMessages";
 
@@ -38,7 +39,11 @@ export function useActivityComments(activityId: string) {
           queryClient.invalidateQueries({ queryKey: activityCommentsKeys.byActivity(activityId) });
         }
       )
-      .subscribe();
+      .subscribe(
+        tratarStatusRealtime("activity-comments", () => {
+          queryClient.invalidateQueries({ queryKey: activityCommentsKeys.byActivity(activityId) });
+        })
+      );
 
     return () => {
       supabase.removeChannel(channel);
