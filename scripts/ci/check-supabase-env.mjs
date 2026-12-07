@@ -46,9 +46,17 @@ export function checar(env, { allowPlaceholder = false } = {}) {
   };
 }
 
+// Sinal usado pelo CI do GitHub: os secrets do Supabase não chegam em PRs do
+// Dependabot (política do GitHub), então o job só tem o fallback placeholder e
+// o build quebraria em toda PR de dependência. A Vercel NÃO define esta env, e
+// lá o guard continua fail-closed (placeholder reprova).
+export function allowPlaceholderAtivo(env = process.env, argv = process.argv) {
+  return argv.includes('--allow-placeholder') || (env.CHECK_SUPABASE_ENV_ALLOW_PLACEHOLDER || '').trim() === '1';
+}
+
 const direto = process.argv[1] && import.meta.url.endsWith(process.argv[1].split(/[\\/]/).pop());
 if (direto) {
-  const allow = process.argv.includes('--allow-placeholder');
+  const allow = allowPlaceholderAtivo();
   const r = checar(process.env, { allowPlaceholder: allow });
   if (r.ok && r.anonOk) {
     console.log('check-supabase-env: OK — envs do Supabase presentes.');
