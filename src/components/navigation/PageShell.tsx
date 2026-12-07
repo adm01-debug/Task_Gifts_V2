@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 import { mainNavItems } from "../mobile/MobileBottomNav";
 import { PageContainer } from "@/components/navigation/PageContainer";
  import { PullToRefresh } from "../mobile/PullToRefresh";
+import { BotaoAtualizar } from "./BotaoAtualizar";
  import { useQueryClient } from "@tanstack/react-query";
  import { useHapticFeedback } from "@/hooks/useHaptics";
 
@@ -201,7 +202,8 @@ export const PageShell = memo(function PageShell({
                   </div>
                 </div>
                 {/* Link da tela com o estado atual na URL (aba, filtros, item aberto). */}
-                <div className="shrink-0 self-end lg:self-center">
+                <div className="shrink-0 self-end lg:self-center flex items-center gap-2">
+                  <BotaoAtualizar onAtualizar={handleRefresh} />
                   <CopiarLink />
                 </div>
               </div>
