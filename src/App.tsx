@@ -250,7 +250,7 @@ const RotasDoApp = () => {
         <Route path="/forgot-password" element={user ? <Navigate to="/" replace /> : <PageTransition><RotaCarregavel><ForgotPassword /></RotaCarregavel></PageTransition>} />
         {/* Quem chega com ?token= veio de um link de redefinição aprovado pelo gestor:
         mandar para "/" só porque existe sessão viva em outra aba descartaria o token. */}
-        <Route path="/reset-password" element={deveRedirecionarDaRedefinicao(!!user, location.search) ? <Navigate to="/" replace /> : <PageTransition><RotaCarregavel><ResetPassword /></RotaCarregavel></PageTransition>} />
+        <Route path="/reset-password" element={deveRedirecionarDaRedefinicao(!!user, location.search, location.hash) ? <Navigate to="/" replace /> : <PageTransition><RotaCarregavel><ResetPassword /></RotaCarregavel></PageTransition>} />
         {/* Verificação pública de certificados — acessível sem autenticação. */}
         <Route path="/verificar" element={<PageTransition><RotaCarregavel><CertificateVerify /></RotaCarregavel></PageTransition>} />
         <Route path="/verificar/:code" element={<PageTransition><RotaCarregavel><CertificateVerify /></RotaCarregavel></PageTransition>} />

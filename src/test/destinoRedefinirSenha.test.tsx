@@ -52,6 +52,16 @@ describe("Destino depois da redefinição de senha (etapa 31)", () => {
     expect(deveRedirecionarDaRedefinicao(false, "")).toBe(false);
   });
 
+  it("link do e-mail de recuperação não expulsa para o dashboard (etapa 166)", () => {
+    const hashRecuperacao = "#access_token=eyJhbGciOi&refresh_token=abc&type=recovery&expires_in=3600";
+    expect(deveRedirecionarDaRedefinicao(true, "", hashRecuperacao)).toBe(false);
+    expect(deveRedirecionarDaRedefinicao(true, "", hashRecuperacao.slice(1))).toBe(false);
+    // PKCE: o Supabase entrega ?code= em vez do hash
+    expect(deveRedirecionarDaRedefinicao(true, "?code=abc-def")).toBe(false);
+    // sessão comum numa rota de redefinição sem nenhum sinal de recuperação
+    expect(deveRedirecionarDaRedefinicao(true, "", "#toast=salvo")).toBe(true);
+  });
+
   it("helper aceita só destino interno e descarta URL externa", () => {
     expect(destinoAposRedefinirSenha("?redirect=%2Fcampanhas%2Fx%3Faba%3Dranking")).toBe("/campanhas/x?aba=ranking");
     expect(destinoAposRedefinirSenha("?redirect=https%3A%2F%2Fevil.com")).toBe("/");
