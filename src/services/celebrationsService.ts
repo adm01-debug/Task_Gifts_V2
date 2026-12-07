@@ -128,17 +128,23 @@ export const celebrationsService = {
     const currentYear = new Date().getFullYear();
     const celebrations: Omit<Celebration, 'id' | 'created_at' | 'profile'>[] = [];
 
+    // `new Date("1990-05-10")` é meia-noite UTC; `toISOString()` devolveria o
+    // dia anterior no fuso de Brasília. `diaLocal` formata o calendário local.
+    const aniversarioNoAno = (iso: string) => {
+      const [, mes, dia] = iso.slice(0, 10).split("-");
+      return diaLocal(new Date(currentYear, Number(mes) - 1, Number(dia), 12));
+    };
+
     // Birthday
     if (profile.birth_date) {
       const birthDate = new Date(profile.birth_date);
-      const thisYearBirthday = new Date(currentYear, birthDate.getMonth(), birthDate.getDate());
       
       celebrations.push({
         user_id: userId,
         celebration_type: 'birthday',
         title: `🎂 Aniversário de ${profile.display_name}`,
         description: `Hoje é o aniversário de ${profile.display_name}! Deseje os parabéns!`,
-        celebration_date: thisYearBirthday.toISOString().split('T')[0],
+        celebration_date: aniversarioNoAno(profile.birth_date),
         year_count: currentYear - birthDate.getFullYear(),
         is_public: true,
         auto_generated: true,
@@ -151,7 +157,6 @@ export const celebrationsService = {
     if (profile.hire_date) {
       const hireDate = new Date(profile.hire_date);
       const yearsAtCompany = currentYear - hireDate.getFullYear();
-      const thisYearAnniversary = new Date(currentYear, hireDate.getMonth(), hireDate.getDate());
       
       if (yearsAtCompany > 0) {
         celebrations.push({
@@ -159,7 +164,7 @@ export const celebrationsService = {
           celebration_type: 'work_anniversary',
           title: `🎊 ${yearsAtCompany} ${yearsAtCompany === 1 ? 'ano' : 'anos'} de ${profile.display_name}`,
           description: `${profile.display_name} completa ${yearsAtCompany} ${yearsAtCompany === 1 ? 'ano' : 'anos'} na empresa! Parabéns pela jornada!`,
-          celebration_date: thisYearAnniversary.toISOString().split('T')[0],
+          celebration_date: aniversarioNoAno(profile.hire_date),
           year_count: yearsAtCompany,
           is_public: true,
           auto_generated: true,
