@@ -23,6 +23,7 @@ import { useTheme } from "@/hooks/useTheme";
 import { useFuseSearch, getHighlightSegments, SEARCH_PRESETS } from "@/hooks/useFuseSearch";
 import { toast } from "sonner";
 import { EmptyState } from "@/components/ui/empty-state";
+import { haModalAberto } from "@/lib/modalAberto";
 
 interface CommandItemData {
   id: string;
@@ -93,6 +94,9 @@ export function CommandPalette() {
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
       if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
+        // Anexo A17: com um dialogo ja aberto, o atalho nao entra por cima —
+        // o foco e o Esc daquele dialogo precisam continuar sendo dele.
+        if (!open && haModalAberto()) return;
         e.preventDefault();
         handleOpenChange(!open);
       }
