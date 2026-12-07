@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3280c00c37d5eeac67dbd48c8314e34e55f90fa0",
+  "commit": "aa5ce509d2b072c077dcdea2a37759454125d0d6",
   "branch": "main",
-  "data_commit": "2026-12-07T14:16:17-03:00",
+  "data_commit": "2026-12-07T14:25:38-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "aa5ce50",
+    "data": "2026-12-07",
+    "assunto": "perf(feed): selecionar so as colunas usadas em audit_logs (etapa 118) (#586)"
+   },
    {
     "sha": "3280c00",
     "data": "2026-12-07",
@@ -126,11 +131,6 @@
     "sha": "13c1761",
     "data": "2026-12-07",
     "assunto": "fix(ux): roleta escala no celular e sitemap das rotas publicas (etapas 139 e 155) (#560)"
-   },
-   {
-    "sha": "be01ddb",
-    "data": "2026-12-07",
-    "assunto": "fix(admin): logo da organizacao deixa de sumir no aniversario da URL (etapa 34) (#559)"
    }
   ],
   "arquivos_mudados_7d": 2123,
@@ -278,10 +278,6 @@
     "mudancas": 12
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/components/NotificationCenter.tsx",
     "mudancas": 11
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/components/rbac/ProtectedRoute.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/components/shop/PurchaseHistory.tsx",
     "mudancas": 11
    }
   ],

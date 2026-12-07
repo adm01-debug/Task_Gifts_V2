@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "perf(feed): selecionar so as colunas usadas em audit_logs (etapa 118) (#586)",
    "fix(a11y): associar rotulos aos controles nos formularios (etapa 111) (#585)",
    "fix(push): notificacao leva a aba ja aberta para a rota do destino (etapa 62) (#583)",
    "fix(a11y): rotular busca de kudos, gatilho da busca global e status do login (etapas 101, 103, 104) (#582)",
-   "perf(contexts): memoizar valores de contexto e callbacks (etapa 117) (#581)",
-   "chore(build): remove patch-recharts obsoleto que nao aplica mais (etapa 183) (#580)"
+   "perf(contexts): memoizar valores de contexto e callbacks (etapa 117) (#581)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
