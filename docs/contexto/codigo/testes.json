@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 510,
+ "total": 511,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 501
+  "unit": 502
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 485
+   "arquivos": 486
   },
   {
    "padrao": "outro",
@@ -1862,6 +1862,19 @@
    "casos": 4
   },
   {
+   "arquivo": "src/test/hooksDados178.test.tsx",
+   "tipo": "unit",
+   "linhas": 182,
+   "testa": [
+    "src/components/ui/sonner.tsx",
+    "src/hooks/useCheckins.ts",
+    "src/hooks/useKudos.ts",
+    "src/hooks/useMissions.ts",
+    "src/hooks/useQuests.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/test/i18n.test.ts",
    "tipo": "unit",
    "linhas": 36,
@@ -3169,12 +3182,12 @@
   {
    "arquivo": "src/test/questBuilderEdicao.test.tsx",
    "tipo": "unit",
-   "linhas": 189,
+   "linhas": 211,
    "testa": [
     "src/components/accessibility/AccessibilityProvider.tsx",
     "src/pages/QuestBuilder.tsx"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "src/test/questBuilderEtapas157.test.tsx",
@@ -4819,7 +4832,7 @@
   "src/components/ui/resizable.tsx": 1,
   "src/components/ui/responsive-dialog.tsx": 1,
   "src/components/ui/sheet.tsx": 1,
-  "src/components/ui/sonner.tsx": 1,
+  "src/components/ui/sonner.tsx": 2,
   "src/components/ui/tooltip.tsx": 5,
   "src/components/wager/WagerBulkImportDialog.tsx": 1,
   "src/contexts/BreadcrumbLabelContext.tsx": 5,
@@ -4831,6 +4844,7 @@
   "src/hooks/useAttendance.ts": 1,
   "src/hooks/useAuth.tsx": 6,
   "src/hooks/useChartColors.ts": 1,
+  "src/hooks/useCheckins.ts": 1,
   "src/hooks/useDemographics.ts": 1,
   "src/hooks/useDestaqueDeNotificacao.ts": 1,
   "src/hooks/useDeviceDetection.ts": 1,
@@ -4840,13 +4854,14 @@
   "src/hooks/useHistoryModal.ts": 1,
   "src/hooks/useI18n.ts": 3,
   "src/hooks/useKeyboardShortcuts.ts": 2,
-  "src/hooks/useKudos.ts": 2,
+  "src/hooks/useKudos.ts": 3,
   "src/hooks/useMinimoVisivel.ts": 1,
+  "src/hooks/useMissions.ts": 1,
   "src/hooks/useNavigationHelpers.ts": 3,
   "src/hooks/useNotifications.ts": 2,
   "src/hooks/useOverlayHistory.ts": 1,
   "src/hooks/useProfiles.ts": 3,
-  "src/hooks/useQuests.ts": 1,
+  "src/hooks/useQuests.ts": 2,
   "src/hooks/useRBAC.ts": 3,
   "src/hooks/useRouteTitle.ts": 2,
   "src/hooks/useShop.ts": 4,
@@ -5238,7 +5253,6 @@
    "src/hooks/useCampaignTeamsDashboard.ts",
    "src/hooks/useCelebrations.ts",
    "src/hooks/useCertifications.ts",
-   "src/hooks/useCheckins.ts",
    "src/hooks/useChurnPrediction.ts",
    "src/hooks/useClickOutside.ts",
    "src/hooks/useClimateSurveys.ts",
@@ -5274,7 +5288,6 @@
    "src/hooks/useLuckyWheel.ts",
    "src/hooks/useMemoryGame.ts",
    "src/hooks/useMentorship.ts",
-   "src/hooks/useMissions.ts",
    "src/hooks/useMoodTracker.ts",
    "src/hooks/useNetworkStatus.ts",
    "src/hooks/useNineBox.ts",

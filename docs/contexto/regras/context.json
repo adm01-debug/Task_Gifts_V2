@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "42d2c55bbe0289f5c78bc2282ba5028c72d83470",
+  "sha": "e829cdfe2f1045dbf86276e8a4ea5ad3e7eb903d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 19:03 UTC",
-  "files_total": 2084,
-  "code_files": 1961,
-  "code_lines": 338860
+  "generated_at": "2026-12-07 21:46 UTC",
+  "files_total": 2085,
+  "code_files": 1962,
+  "code_lines": 339105
  },
  "version": "1.3.2",
- "facts_hash": "7adb36037667c793",
+ "facts_hash": "1d8190bd87df76d5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 829,
-   ".tsx": 754,
+   ".tsx": 755,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -56068,7 +56068,7 @@
   {
    "module": "src/pages",
    "files": 88,
-   "lines": 26395,
+   "lines": 26436,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -56634,8 +56634,8 @@
   },
   {
    "module": "src/test",
-   "files": 484,
-   "lines": 64103,
+   "files": 485,
+   "lines": 64307,
    "tables": [
     "enps_responses",
     "kudos",
@@ -99153,6 +99153,30 @@
     "name": "modal fechado nao empilha entrada"
    },
    {
+    "file": "src/test/hooksDados178.test.tsx",
+    "name": "Hooks de dados do dia a dia (etapa 178)"
+   },
+   {
+    "file": "src/test/hooksDados178.test.tsx",
+    "name": "useQuests repassa o status para o servico"
+   },
+   {
+    "file": "src/test/hooksDados178.test.tsx",
+    "name": "useDepartmentMissions casa o progresso de cada missao com a missao certa"
+   },
+   {
+    "file": "src/test/hooksDados178.test.tsx",
+    "name": "useUpdateMissionProgress invalida as missoes depois de atualizar"
+   },
+   {
+    "file": "src/test/hooksDados178.test.tsx",
+    "name": "useCheckins invalida os check-ins e avisa ao agendar"
+   },
+   {
+    "file": "src/test/hooksDados178.test.tsx",
+    "name": "useGiveKudos invalida o feed e avisa o XP creditado"
+   },
+   {
     "file": "src/test/i18n.test.ts",
     "name": "i18n translations"
    },
@@ -105646,7 +105670,11 @@
    },
    {
     "file": "src/test/questBuilderEdicao.test.tsx",
-    "name": "publicar navega para /manager com replace e nao deixa publicar de novo"
+    "name": "publicar mostra o proximo passo e so navega quando a pessoa escolhe"
+   },
+   {
+    "file": "src/test/questBuilderEdicao.test.tsx",
+    "name": "publicada permite criar outra sem recarregar a pagina"
    },
    {
     "file": "src/test/questBuilderEdicao.test.tsx",
@@ -164668,7 +164696,7 @@
   },
   "src/pages/QuestBuilder.tsx": {
    "path": "src/pages/QuestBuilder.tsx",
-   "lines": 582,
+   "lines": 623,
    "exports": [
     "function QuestBuilder"
    ],
@@ -178082,6 +178110,19 @@
     "modal fechado nao empilha entrada"
    ]
   },
+  "src/test/hooksDados178.test.tsx": {
+   "path": "src/test/hooksDados178.test.tsx",
+   "lines": 182,
+   "is_test": true,
+   "tests": [
+    "Hooks de dados do dia a dia (etapa 178)",
+    "useQuests repassa o status para o servico",
+    "useDepartmentMissions casa o progresso de cada missao com a missao certa",
+    "useUpdateMissionProgress invalida as missoes depois de atualizar",
+    "useCheckins invalida os check-ins e avisa ao agendar",
+    "useGiveKudos invalida o feed e avisa o XP creditado"
+   ]
+  },
   "src/test/i18n.test.ts": {
    "path": "src/test/i18n.test.ts",
    "lines": 36,
@@ -181058,11 +181099,8 @@
   },
   "src/test/questBuilderEdicao.test.tsx": {
    "path": "src/test/questBuilderEdicao.test.tsx",
-   "lines": 189,
+   "lines": 211,
    "is_test": true,
-   "temporal": [
-    "await waitFor(() => expect(navigate).toHaveBeenCalledWith(\"/manager\", { replace: true }), { timeout: 4000 });"
-   ],
    "tests": [
     "QuestBuilder em modo edicao",
     "carrega a quest do banco e atualiza o mesmo id ao salvar",
@@ -181070,7 +181108,8 @@
     "quest de outro gestor nao abre para edicao, a menos que seja admin",
     "admin edita quest de outro gestor",
     "sem edit na URL continua criando uma quest nova",
-    "publicar navega para /manager com replace e nao deixa publicar de novo",
+    "publicar mostra o proximo passo e so navega quando a pessoa escolhe",
+    "publicada permite criar outra sem recarregar a pagina",
     "sair da tela durante o toast nao dispara a navegacao atrasada"
    ]
   },
@@ -189369,10 +189408,29 @@
   }
  },
  "git": {
-  "sha": "42d2c55bbe0289f5c78bc2282ba5028c72d83470",
+  "sha": "e829cdfe2f1045dbf86276e8a4ea5ad3e7eb903d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "e829cdf",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(ux): quest publicada mostra o proximo passo em vez de redirecionar (A14) (#617)",
+    "files": [
+     "src/pages/QuestBuilder.tsx",
+     "src/test/questBuilderEdicao.test.tsx"
+    ]
+   },
+   {
+    "sha": "dfac4d2",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "test: cobre cache e invalidacao dos hooks de missao, check-in e kudos (etapa 178) (#598)",
+    "files": [
+     "src/test/hooksDados178.test.tsx"
+    ]
+   },
    {
     "sha": "42d2c55",
     "date": "2026-12-07",
@@ -189839,29 +189897,6 @@
      "src/pages/Profile.tsx",
      "src/test/estadoErroPerfil85.test.ts",
      "src/test/textoApoioSemOpacidade.test.ts"
-    ]
-   },
-   {
-    "sha": "f049793",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): horario da notificacao sem opacidade que derrubava o contraste (etapa 99) (#568)",
-    "files": [
-     "src/components/NotificationCenter.tsx",
-     "src/test/contrasteRotulosInformativos99.test.ts"
-    ]
-   },
-   {
-    "sha": "6a5d285",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "perf(dashboard): home carregada sob demanda e heatmap fora da carga inicial (etapas 124/126) (#567)",
-    "files": [
-     "src/App.tsx",
-     "src/components/ActivityHeatmap.tsx",
-     "src/components/dashboard/ActivityHeatmapWidget.tsx",
-     "src/components/dashboard/DashboardRightColumn.tsx",
-     "src/test/bundleHomeAdiada124.test.ts"
     ]
    }
   ],

@@ -8973,7 +8973,7 @@
     "QuestBuilder"
    ],
    "export_default": "QuestBuilder",
-   "linhas": 582,
+   "linhas": 623,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

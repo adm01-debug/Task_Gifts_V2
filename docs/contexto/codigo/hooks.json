@@ -1604,7 +1604,7 @@
    "usado_por_arquivos": [
     "src/pages/Checkins.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useChurnPrediction.ts",
@@ -2665,7 +2665,7 @@
     "src/components/ProfileKudosSection.tsx",
     "src/pages/ManagerDashboard.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useLeagues.ts",
@@ -2925,7 +2925,7 @@
     "src/components/DepartmentMissions.tsx",
     "src/components/DepartmentRankings.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useMoodTracker.ts",
@@ -3737,7 +3737,7 @@
     "src/pages/ManagerDashboard.tsx",
     "src/pages/QuestBuilder.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useQuizQuestions.ts",
