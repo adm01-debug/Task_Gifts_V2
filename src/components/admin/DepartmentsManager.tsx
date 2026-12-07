@@ -14,6 +14,7 @@ import type { Department } from "@/services/departmentsService";
 import { DepartmentMembersList } from "./departments/DepartmentMembersList";
 import { DepartmentFormDialog, DeleteConfirmDialog, AddMemberDialog } from "./departments/DepartmentDialogs";
 import { EmptyState } from "@/components/ui/empty-state";
+import { departmentSchema } from "@/lib/validations";
 
 interface DepartmentFormData {
   name: string;
@@ -59,10 +60,15 @@ export function DepartmentsManager() {
   const handleEdit = (dept: Department) => { setEditingDept(dept); setFormData({ name: dept.name, description: dept.description || "", color: dept.color || "#6366f1" }); setDialogOpen(true); };
 
   const handleSave = async () => {
-    if (!formData.name.trim()) { toast.error("Nome é obrigatório"); return; }
+    const parsed = departmentSchema.safeParse(formData);
+    if (!parsed.success) {
+      toast.error(parsed.error.issues[0]?.message ?? "Dados inválidos");
+      return;
+    }
+    const dados = parsed.data;
     try {
-      if (editingDept) { await updateDept.mutateAsync({ id: editingDept.id, updates: formData }); toast.success("Departamento atualizado"); }
-      else { await createDept.mutateAsync(formData); toast.success("Departamento criado"); }
+      if (editingDept) { await updateDept.mutateAsync({ id: editingDept.id, updates: dados }); toast.success("Departamento atualizado"); }
+      else { await createDept.mutateAsync(dados); toast.success("Departamento criado"); }
       setDialogOpen(false);
     } catch { toast.error("Erro ao salvar departamento"); }
   };

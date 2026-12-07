@@ -26,6 +26,7 @@ import { EmptyState } from "@/components/ui/empty-state";
  import type { TrailEnrollment } from "@/services/trailsService";
  import { TrailCard } from "@/components/trails/TrailCard";
  import { AICourseBuilderDialog } from "@/components/trails/AICourseBuilderDialog";
+import { TrailFormDialog } from "@/components/trails/TrailFormDialog";
 
 const ABAS_TRILHAS = ["all", "enrolled", "completed", "available"] as const;
 
@@ -177,6 +178,7 @@ export default function LearningTrails() {
                         {departments.map(d => <SelectItem key={d.id} value={d.id}>{d.name}</SelectItem>)}
                       </SelectContent>
                     </Select>
+                    <TrailFormDialog />
                     <AICourseBuilderDialog />
                   </motion.div>
 
