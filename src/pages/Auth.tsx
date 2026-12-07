@@ -237,20 +237,42 @@ const Auth = () => {
 
   const handle2FAVerify = async (code: string): Promise<boolean> => {
     if (!pendingUserId) return false;
+    const pendente = loginPendente();
+    // A verificação lê `user_two_factor` sob RLS (`auth.uid() = user_id`), então
+    // precisa de sessão viva. Sem a credencial em memória não há como reabri-la:
+    // refazer o login inteiro é o único caminho — e lá o 2FA é exigido de novo.
+    if (!pendente || pendente.userId !== pendingUserId) {
+      toast.error("Verificação expirada. Entre novamente.");
+      handleCancel2FA();
+      return false;
+    }
     setVerifying2FA(true);
     try {
-      const isValid = await twoFactorService.verifyToken(pendingUserId, code, "liberar");
+      // Reabre a sessão antes de verificar. O login pendente faz `signOut`, e
+      // sem sessão a query devolve 0 linhas SEM erro: o gate antigo liberava
+      // qualquer código (`padraoSem2FA = "liberar"`).
+      const { error: erroSessao } = await signIn(pendente.email, pendente.senha);
+      if (erroSessao) {
+        toast.error("Verificação expirada. Entre novamente.");
+        handleCancel2FA();
+        return false;
+      }
+      // `negar`: já sabemos que o usuário tem 2FA ativo; se a linha não puder
+      // ser lida agora, recusa em vez de liberar.
+      const isValid = await twoFactorService.verifyToken(pendingUserId, code, "negar");
       if (isValid) {
         limparPendencia();
-        const { error } = await signIn(email, password);
-        if (error) { toast.error("Erro ao finalizar login"); return false; }
         toast.success("Bem-vindo de volta! 🎮");
         navigate(destinoPosLogin(window.location.search), { replace: true });
         return true;
       }
+      // Código errado: a sessão reaberta acima não pode sobreviver, senão o
+      // usuário ficaria autenticado sem ter passado pelo segundo fator.
+      await supabase.auth.signOut();
       return false;
     } catch (err: unknown) {
       logger.apiError('2FA verification', err, 'Auth');
+      await supabase.auth.signOut().catch(() => { /* já sem sessão */ });
       return false;
     } finally {
       setVerifying2FA(false);
