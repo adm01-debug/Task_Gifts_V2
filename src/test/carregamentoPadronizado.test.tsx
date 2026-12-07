@@ -34,7 +34,6 @@ describe("carregamento padronizado", () => {
     const infratores = arquivosTsx(raiz)
       .filter((arquivo) => !arquivo.replace(/\\/g, "/").includes("/ui/"))
       .filter((arquivo) => !arquivo.includes("/stories/"))
-      .filter((arquivo) => !arquivo.endsWith("components/MobilePullToRefresh.tsx"))
       .filter((arquivo) => /<(div|span)[^>]*animate-spin/.test(readFileSync(arquivo, "utf8")))
       .map((arquivo) => arquivo.slice(raiz.length + 1));
     expect(infratores).toEqual([]);
