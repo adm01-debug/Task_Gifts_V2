@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `be01ddb14b` · branch `main` · 2026-12-07 14:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `13c1761879` · branch `main` · 2026-12-07 14:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3832,7 +3832,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5405 testes em 474 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5411 testes em 475 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4118,6 +4118,7 @@ _nenhum item encontrado_
 | `src/test/questBuilderEtapas157.test.tsx` | 6 | QuestBuilder em etapas (etapa 157) · mostra o passo atual e so publica na ultima etapa · bloqueia o avanco com os campos obrigatorios vazios e foca o primeiro · avanca preservando os dados e so libera a publicacao no passo 3 … |
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 6 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
 | `src/test/rewardCard.test.tsx` | 6 | RewardCard · sem saldo: mostra quanto falta, progresso e liga o motivo ao botao · saldo carregando: nao acusa saldo insuficiente · sem estoque: explica o motivo em fluxo … |
+| `src/test/roletaResponsivaESeo.test.ts` | 6 | roleta escala no espaco disponivel (etapa 139) · nao fixa largura/altura em px no container nem no svg · mantem o viewBox com o sistema de coordenadas dos setores · descoberta das rotas publicas (etapa 155) … |
 | `src/test/rpcAccess.test.ts` | 6 | anon deve receber 42501 ao chamar ${fn} · anon deve receber erro ao chamar get_leaderboard_api · anon deve receber erro ao chamar get_user_stats_api · anon deve receber erro ao chamar get_2fa_status de outro usuário … |
 | `src/test/savedFiltersService.test.ts` | 6 | savedFiltersService · salva usando o usuario da sessao e conflito unico por usuario+entidade+nome · recusa salvar sem sessao · ao tornar padrao, faz uma unica escrita — o gatilho do banco desmarca o anterior … |
 | `src/test/sentryNomeDeRota186.test.ts` | 6 | etapa 186 - nome de transacao por padrao de rota · App usa o wrapper do Sentry nas Routes · uuid de rota real do App cai no padrao /trails/:id · rota aninhada real do App usa o padrao com dois parametros … |
@@ -4135,8 +4136,7 @@ _nenhum item encontrado_
 | `src/test/auth2faFailClosed.test.tsx` | 5 | login com segundo fator (fail-closed) · reabre a sessao ANTES de ler user_two_factor e nao libera no escuro · codigo errado derruba a sessao reaberta · codigo correto conclui o login sem deslogar de novo … |
 | `src/test/boardStatsPdf.simulation.test.ts` | 5 | boardStatsPdf — invariantes · gera nome .pdf coerente com o CSV e cabeçalho estável · tolera payload nulo/corrompido sem lançar nem vazar NaN · boardStatsPdf — simulação em massa … |
 | `src/test/bossDepartmentComparisonExport.simulation.test.ts` | 5 | buildBossComparisonCsv — simulação massiva · mantém integridade em 600 cenários · escapa aspas, vírgulas e fórmulas nos rótulos · gera nomes de arquivo seguros e estáveis … |
-| `src/test/bossHistoryExport.simulation.test.ts` | 5 | buildBossHistoryCsv — simulação massiva · mantém invariantes em 600 cenários · ignora rascunhos e batalhas em andamento · escapa aspas duplicando-as … |
-| … +174 linhas — lista completa em `context.json` | | |
+| … +175 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

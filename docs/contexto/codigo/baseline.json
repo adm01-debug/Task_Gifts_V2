@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "be01ddb14bd01b80726c99bcc6b54247d81844fd",
+  "commit": "13c17618798f06791f4c6ea8ac823b38eae0b931",
   "branch": "main",
-  "data_commit": "2026-12-07T11:02:21-03:00",
+  "data_commit": "2026-12-07T11:11:12-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "13c1761",
+    "data": "2026-12-07",
+    "assunto": "fix(ux): roleta escala no celular e sitemap das rotas publicas (etapas 139 e 155) (#560)"
+   },
    {
     "sha": "be01ddb",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "b1c641c",
     "data": "2026-12-06",
     "assunto": "fix: getPermissions devolve lista vazia em vez de null (A9/A23) (#533)"
-   },
-   {
-    "sha": "be104ec",
-    "data": "2026-12-06",
-    "assunto": "fix: limpeza do bucket do AI Course Builder não pode esconder o erro (A26) (#532)"
    }
   ],
-  "arquivos_mudados_7d": 1213,
+  "arquivos_mudados_7d": 1216,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2052,
-  "arquivos_codigo": 1593,
-  "linhas_codigo": 290445,
+  "arquivos_total": 2054,
+  "arquivos_codigo": 1594,
+  "linhas_codigo": 290491,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 490,
+  "testes": 491,
   "workflows": 7,
   "scripts": 34,
   "docs_md": 64
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 464,
-   "linhas": 63028
+   "arquivos": 465,
+   "linhas": 63074
   },
   "src/types": {
    "arquivos": 2,

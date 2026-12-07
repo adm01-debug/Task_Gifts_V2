@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "be01ddb14bd01b80726c99bcc6b54247d81844fd",
+  "sha": "13c17618798f06791f4c6ea8ac823b38eae0b931",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 14:05 UTC",
-  "files_total": 2063,
-  "code_files": 1941,
-  "code_lines": 337667
+  "generated_at": "2026-12-07 14:13 UTC",
+  "files_total": 2065,
+  "code_files": 1942,
+  "code_lines": 337713
  },
  "version": "1.3.2",
- "facts_hash": "cb4c288026554333",
+ "facts_hash": "399807dfc663d6f5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 809,
+   ".ts": 810,
    ".tsx": 753,
    ".sql": 342,
    ".mjs": 28,
@@ -56716,8 +56716,8 @@
   },
   {
    "module": "src/test",
-   "files": 464,
-   "lines": 63028,
+   "files": 465,
+   "lines": 63074,
    "tables": [
     "kudos",
     "profiles"
@@ -106003,6 +106003,30 @@
    {
     "file": "src/test/rolagemMovimentoReduzido.test.tsx",
     "name": "tocar na aba ja ativa usa rolagem sem animacao quando reduzido"
+   },
+   {
+    "file": "src/test/roletaResponsivaESeo.test.ts",
+    "name": "roleta escala no espaco disponivel (etapa 139)"
+   },
+   {
+    "file": "src/test/roletaResponsivaESeo.test.ts",
+    "name": "nao fixa largura/altura em px no container nem no svg"
+   },
+   {
+    "file": "src/test/roletaResponsivaESeo.test.ts",
+    "name": "mantem o viewBox com o sistema de coordenadas dos setores"
+   },
+   {
+    "file": "src/test/roletaResponsivaESeo.test.ts",
+    "name": "descoberta das rotas publicas (etapa 155)"
+   },
+   {
+    "file": "src/test/roletaResponsivaESeo.test.ts",
+    "name": "publica um sitemap.xml com as rotas abertas"
+   },
+   {
+    "file": "src/test/roletaResponsivaESeo.test.ts",
+    "name": "robots.txt aponta para o sitemap e fecha as areas sensiveis"
    },
    {
     "file": "src/test/rotasRegistradas.test.ts",
@@ -180610,6 +180634,19 @@
     ".add(\"reduce-motion\""
    ]
   },
+  "src/test/roletaResponsivaESeo.test.ts": {
+   "path": "src/test/roletaResponsivaESeo.test.ts",
+   "lines": 46,
+   "is_test": true,
+   "tests": [
+    "roleta escala no espaco disponivel (etapa 139)",
+    "nao fixa largura/altura em px no container nem no svg",
+    "mantem o viewBox com o sistema de coordenadas dos setores",
+    "descoberta das rotas publicas (etapa 155)",
+    "publica um sitemap.xml com as rotas abertas",
+    "robots.txt aponta para o sitemap e fecha as areas sensiveis"
+   ]
+  },
   "src/test/rotasRegistradas.test.ts": {
    "path": "src/test/rotasRegistradas.test.ts",
    "lines": 66,
@@ -188354,10 +188391,23 @@
   }
  },
  "git": {
-  "sha": "be01ddb14bd01b80726c99bcc6b54247d81844fd",
+  "sha": "13c17618798f06791f4c6ea8ac823b38eae0b931",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "13c1761",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(ux): roleta escala no celular e sitemap das rotas publicas (etapas 139 e 155) (#560)",
+    "files": [
+     "public/robots.txt",
+     "public/sitemap.xml",
+     "src/components/luckywheel/LuckyWheel.tsx",
+     "src/pages/LuckyWheelPage.tsx",
+     "src/test/roletaResponsivaESeo.test.ts"
+    ]
+   },
    {
     "sha": "be01ddb",
     "date": "2026-12-07",
@@ -188926,15 +188976,6 @@
     "author": "adm01-debug",
     "subject": "fix: lote K do anexo A (A64 tipagem das RPCs de gamificacao) (#525)",
     "files": []
-   },
-   {
-    "sha": "a9e611a",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix: skeleton no carregamento de 9 telas (anexo A33) (#526)",
-    "files": [
-     "bun.lock"
-    ]
    }
   ],
   "hot_files": [
