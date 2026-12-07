@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "8e9c7cfcb80f0c615bdb00a275f1b9cb399aaf1c",
+  "sha": "758c1aae9f168543c81d220e1fe6f63d516c9e71",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 17:41 UTC",
+  "generated_at": "2026-12-07 17:44 UTC",
   "files_total": 2080,
   "code_files": 1957,
   "code_lines": 338705
@@ -189228,10 +189228,40 @@
   }
  },
  "git": {
-  "sha": "8e9c7cfcb80f0c615bdb00a275f1b9cb399aaf1c",
+  "sha": "758c1aae9f168543c81d220e1fe6f63d516c9e71",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "758c1aa",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(mobile): gaveta Mais rola, acoes visiveis no touch e filtros sem estouro (etapas 142, 144, 145) (#587)",
+    "files": [
+     "src/components/ActivityComments.tsx",
+     "src/components/DepartmentRankings.tsx",
+     "src/components/ProfileKudosSection.tsx",
+     "src/components/SoundSettingsCard.tsx",
+     "src/components/admin/AdminChangeHistory.tsx",
+     "src/components/admin/DevelopmentPlanManager.tsx",
+     "src/components/admin/ENPSDashboard.tsx",
+     "src/components/admin/ENPSTrendChart.tsx",
+     "src/components/admin/NineBoxMatrix.tsx",
+     "src/components/admin/PDIAlertsPanel.tsx",
+     "src/components/admin/UsersManager.tsx",
+     "src/components/luckywheel/LuckyWheelPayoutPanel.tsx",
+     "src/components/manager/HighPotentialsPanel.tsx",
+     "src/components/manager/QuestCard.tsx",
+     "src/components/mobile/MobileBottomNav.tsx",
+     "src/components/quest-builder/QuestStepEditor.tsx",
+     "src/components/rbac/UserRolesTab.tsx",
+     "src/components/security/SecurityAlertsPanel.tsx",
+     "src/components/sequence/SequenceProcedureStatsCard.tsx",
+     "src/pages/BIDashboard.tsx",
+     "src/pages/QuizAdmin.tsx",
+     "src/pages/SalesCampaigns.tsx"
+    ]
+   },
    {
     "sha": "8e9c7cf",
     "date": "2026-12-07",
@@ -189675,22 +189705,28 @@
     "files": [
      ".env.example"
     ]
-   },
-   {
-    "sha": "80bb492",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "test: provar o redirecionamento do ProtectedRoute para /auth (etapa 172) (#551)",
-    "files": [
-     "src/test/trailModuleRascunho150.test.tsx",
-     "src/test/unit-legado/access.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/IncidentMetrics.tsx",
     3
+   ],
+   [
+    "src/components/admin/ENPSDashboard.tsx",
+    2
+   ],
+   [
+    "src/components/admin/ENPSTrendChart.tsx",
+    2
+   ],
+   [
+    "src/components/quest-builder/QuestStepEditor.tsx",
+    2
+   ],
+   [
+    "src/pages/BIDashboard.tsx",
+    2
    ],
    [
     "src/pages/Auth.tsx",
@@ -189751,22 +189787,6 @@
    [
     "src/pages/ExecutiveDashboard.tsx",
     2
-   ],
-   [
-    "src/App.tsx",
-    2
-   ],
-   [
-    "src/hooks/usePositions.ts",
-    1
-   ],
-   [
-    "src/lib/errorMessages.ts",
-    1
-   ],
-   [
-    "src/services/certificationsService.ts",
-    1
    ]
   ]
  }

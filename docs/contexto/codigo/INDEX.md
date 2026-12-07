@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8e9c7cfcb80f0c615bdb00a275f1b9cb399aaf1c` (2026-12-07T14:39:46-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `758c1aae9f168543c81d220e1fe6f63d516c9e71` (2026-12-07T14:39:50-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -298,7 +298,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13615 nós · 36049 arestas · 936 comunidades · grafo do commit `8e9c7cfc`
+- 13615 nós · 36049 arestas · 936 comunidades · grafo do commit `758c1aae`
 - comunidades maiores: card.tsx (302), react (255), vitest (193), @tanstack/react-query (178), @testing-library/react (172), select.tsx (163), CardDescription (161), skeleton.tsx (155), cn (135), Shop.tsx (111), useAuth (104), react-router-dom (102)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -311,14 +311,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/Profile.tsx (19)
 - src/pages/Checkins.tsx (18)
 - src/components/MobileDrawer.tsx (17)
-- src/index.css (17)
+- src/index.css (16)
 - src/pages/QuestBuilder.tsx (16)
 - src/components/GlobalSearch.tsx (15)
-- src/pages/Auth.tsx (15)
 - src/pages/IncidentMetrics.tsx (15)
+- src/pages/Auth.tsx (14)
 - src/pages/TrailDetail.tsx (14)
-- src/components/shop/RewardCard.tsx (13)
 - src/pages/Index.tsx (13)
+- src/components/PeerRecognition.tsx (12)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -389,6 +389,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `758c1aa` fix(mobile): gaveta Mais rola, acoes visiveis no touch e filtros sem estouro (etapas 142, 144, 145) (#587)
 - 2026-12-07 `8e9c7cf` fix(erros): traduzir erros do Auth por codigo e tirar mensagem bruta dos toasts (etapas 78, 79, 87) (#584)
 - 2026-12-07 `aa5ce50` perf(feed): selecionar so as colunas usadas em audit_logs (etapa 118) (#586)
 - 2026-12-07 `3280c00` fix(a11y): associar rotulos aos controles nos formularios (etapa 111) (#585)
@@ -403,7 +404,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `1de8318` perf(build): separar dependencias transitivas dos chunks pesados (etapa 130) (#577)
 - 2026-12-07 `6c0b265` perf(realtime): canais de liga, placar e evento sazonal com filtro (etapa 30) (#574)
 - 2026-12-07 `496993d` fix(busca): historico antigo volta para a rota em portugues (etapa 57) (#576)
-- 2026-12-07 `9d4bfd1` fix(incidentes): detalhamento por semana vira cards no celular (etapa 136) (#570)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

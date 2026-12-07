@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8e9c7cfcb80f0c615bdb00a275f1b9cb399aaf1c",
+  "commit": "758c1aae9f168543c81d220e1fe6f63d516c9e71",
   "branch": "main",
-  "data_commit": "2026-12-07T14:39:46-03:00",
+  "data_commit": "2026-12-07T14:39:50-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "758c1aa",
+    "data": "2026-12-07",
+    "assunto": "fix(mobile): gaveta Mais rola, acoes visiveis no touch e filtros sem estouro (etapas 142, 144, 145) (#587)"
+   },
    {
     "sha": "8e9c7cf",
     "data": "2026-12-07",
@@ -126,38 +131,33 @@
     "sha": "5f30306",
     "data": "2026-12-07",
     "assunto": "fix(pwa): convite de instalacao tolera localStorage bloqueado (etapa 153) (#563)"
-   },
-   {
-    "sha": "9719538",
-    "data": "2026-12-07",
-    "assunto": "perf(hooks): tira o polling de 30-60 s onde o realtime ja invalida (etapa 122) (#562)"
    }
   ],
   "arquivos_mudados_7d": 2123,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 242
+    "mudancas": 249
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 166
+    "mudancas": 159
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 71
+    "mudancas": 72
    },
    {
     "pasta": "src/components/navigation",
     "mudancas": 62
    },
    {
-    "pasta": "src/components/mobile",
-    "mudancas": 56
+    "pasta": "src/components/manager",
+    "mudancas": 55
    },
    {
-    "pasta": "src/components/manager",
-    "mudancas": 54
+    "pasta": "src/components/mobile",
+    "mudancas": 55
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/campaigns",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "pasta": "src/App.tsx",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "src/index.css",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "src/pages/QuestBuilder.tsx",
@@ -238,20 +238,16 @@
     "mudancas": 15
    },
    {
-    "arquivo": "src/pages/Auth.tsx",
-    "mudancas": 15
-   },
-   {
     "arquivo": "src/pages/IncidentMetrics.tsx",
     "mudancas": 15
    },
    {
-    "arquivo": "src/pages/TrailDetail.tsx",
+    "arquivo": "src/pages/Auth.tsx",
     "mudancas": 14
    },
    {
-    "arquivo": "src/components/shop/RewardCard.tsx",
-    "mudancas": 13
+    "arquivo": "src/pages/TrailDetail.tsx",
+    "mudancas": 14
    },
    {
     "arquivo": "src/pages/Index.tsx",
@@ -259,6 +255,10 @@
    },
    {
     "arquivo": "src/components/PeerRecognition.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 12
    },
    {
@@ -290,11 +290,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/rbac/ProtectedRoute.tsx",
+    "arquivo": "src/components/shop/PurchaseHistory.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/shop/PurchaseHistory.tsx",
+    "arquivo": "src/lib/routes.ts",
     "mudancas": 11
    }
   ],
