@@ -31,12 +31,16 @@ describe("Rascunho do editor de módulos de trilha (etapa 150)", () => {
     abrirNovoModulo();
     fireEvent.change(screen.getByLabelText("Título do módulo"), { target: { value: "Atendimento 101" } });
 
-    // Debounce de 800 ms do rascunho.
-    await waitFor(() => {
-      const bruto = window.localStorage.getItem(CHAVE);
-      expect(bruto).not.toBeNull();
-      expect(JSON.parse(bruto!).dados.title).toBe("Atendimento 101");
-    });
+    // Debounce de 800 ms do rascunho; o timeout padrão (1 s) fica apertado sob
+    // a carga do CI (suíte inteira em paralelo) e gerava falha intermitente.
+    await waitFor(
+      () => {
+        const bruto = window.localStorage.getItem(CHAVE);
+        expect(bruto).not.toBeNull();
+        expect(JSON.parse(bruto!).dados.title).toBe("Atendimento 101");
+      },
+      { timeout: 5000 },
+    );
 
     primeira.unmount();
     montar();
@@ -68,14 +72,14 @@ describe("Rascunho do editor de módulos de trilha (etapa 150)", () => {
     fireEvent.change(screen.getByLabelText("Título do módulo"), { target: { value: "Modulo salvo" } });
     // Tipo "texto" exige o corpo.
     fireEvent.change(screen.getByLabelText("Conteúdo"), { target: { value: "Conteudo" } });
-    await waitFor(() => expect(window.localStorage.getItem(CHAVE)).not.toBeNull());
+    await waitFor(() => expect(window.localStorage.getItem(CHAVE)).not.toBeNull(), { timeout: 5000 });
 
     await act(async () => {
       fireEvent.click(screen.getByRole("button", { name: /salvar módulo/i }));
     });
 
     expect(criar).toHaveBeenCalledTimes(1);
-    await waitFor(() => expect(window.localStorage.getItem(CHAVE)).toBeNull());
+    await waitFor(() => expect(window.localStorage.getItem(CHAVE)).toBeNull(), { timeout: 5000 });
     await waitFor(() => expect(screen.queryByLabelText("Título do módulo")).toBeNull());
   });
 });
