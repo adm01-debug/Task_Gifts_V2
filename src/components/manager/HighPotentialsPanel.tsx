@@ -201,7 +201,7 @@ export function HighPotentialsPanel({ initialDepartmentId }: HighPotentialsPanel
         {/* Filters */}
         <div className="flex gap-2">
           <Select value={selectedDepartment || "all"} onValueChange={(v) => setSelectedDepartment(v === "all" ? undefined : v)}>
-            <SelectTrigger className="w-[200px]">
+            <SelectTrigger className="w-full sm:w-[200px]">
               <SelectValue placeholder="Todos os departamentos" />
             </SelectTrigger>
             <SelectContent>

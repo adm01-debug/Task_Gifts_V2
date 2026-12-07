@@ -248,7 +248,7 @@ export default function DepartmentRankings() {
 
           <div className="flex items-center gap-2">
             <Select value={selectedDepartment} onValueChange={setSelectedDepartment}>
-              <SelectTrigger className="w-[180px]">
+              <SelectTrigger className="w-full sm:w-[180px]">
                 <SelectValue placeholder="Departamento" />
               </SelectTrigger>
               <SelectContent>

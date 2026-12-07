@@ -104,7 +104,7 @@ export function ENPSTrendChart() {
 
         <div className="flex items-center gap-3">
           <Select value={selectedDepartment} onValueChange={setSelectedDepartment}>
-            <SelectTrigger className="w-[180px]">
+            <SelectTrigger className="w-full sm:w-[180px]">
               <SelectValue placeholder="Todos departamentos" />
             </SelectTrigger>
             <SelectContent>
@@ -118,7 +118,7 @@ export function ENPSTrendChart() {
           </Select>
 
           <Select value={dataPoints} onValueChange={setDataPoints}>
-            <SelectTrigger className="w-[130px]">
+            <SelectTrigger className="w-full sm:w-[130px]">
               <Calendar className="w-4 h-4 mr-2" />
               <SelectValue />
             </SelectTrigger>

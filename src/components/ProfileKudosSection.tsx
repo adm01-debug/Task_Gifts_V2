@@ -137,7 +137,7 @@ export const ProfileKudosSection = ({ userId }: ProfileKudosSectionProps) => {
 
           {/* Badge Filter */}
           <Select value={selectedBadge} onValueChange={setSelectedBadge}>
-            <SelectTrigger className="w-[140px]">
+            <SelectTrigger className="w-full sm:w-[140px]">
               <Filter className="w-4 h-4 mr-2" />
               <SelectValue placeholder="Badge" />
             </SelectTrigger>
@@ -156,7 +156,7 @@ export const ProfileKudosSection = ({ userId }: ProfileKudosSectionProps) => {
 
           {/* Period Filter */}
           <Select value={selectedPeriod} onValueChange={(v) => setSelectedPeriod(v as PeriodFilter)}>
-            <SelectTrigger className="w-[130px]">
+            <SelectTrigger className="w-full sm:w-[130px]">
               <Calendar className="w-4 h-4 mr-2" />
               <SelectValue placeholder="Período" />
             </SelectTrigger>

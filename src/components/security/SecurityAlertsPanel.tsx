@@ -198,7 +198,7 @@ export function SecurityAlertsPanel() {
         <div className="flex flex-wrap items-center gap-2 mb-4 p-3 rounded-lg border bg-muted/30">
           <Filter className="w-4 h-4 text-muted-foreground" />
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-[160px] h-9"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="w-full sm:w-[160px] h-9"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todos os status</SelectItem>
               <SelectItem value="unresolved">Pendentes</SelectItem>
@@ -206,7 +206,7 @@ export function SecurityAlertsPanel() {
             </SelectContent>
           </Select>
           <Select value={severityFilter} onValueChange={setSeverityFilter}>
-            <SelectTrigger className="w-[160px] h-9"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="w-full sm:w-[160px] h-9"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todas severidades</SelectItem>
               <SelectItem value="critical">Critical</SelectItem>
@@ -216,7 +216,7 @@ export function SecurityAlertsPanel() {
             </SelectContent>
           </Select>
           <Select value={typeFilter} onValueChange={setTypeFilter}>
-            <SelectTrigger className="w-[220px] h-9"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="w-full sm:w-[220px] h-9"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todos os tipos</SelectItem>
               {uniqueTypes.map((t) => (

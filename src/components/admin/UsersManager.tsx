@@ -220,7 +220,7 @@ export function UsersManager() {
               <Input placeholder="Buscar por nome ou email..." value={searchQuery} onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }} className="pl-10" />
             </div>
             <Select value={filterRole} onValueChange={(v) => { setFilterRole(v); setCurrentPage(1); }}>
-              <SelectTrigger className="w-[150px]"><Filter className="w-4 h-4 mr-2" /><SelectValue placeholder="Cargo de acesso" /></SelectTrigger>
+              <SelectTrigger className="w-full sm:w-[150px]"><Filter className="w-4 h-4 mr-2" /><SelectValue placeholder="Cargo de acesso" /></SelectTrigger>
               <SelectContent>
                 <AllSelectItem label="Todos os cargos de acesso" />
                 <SelectItem value="admin">Admin</SelectItem>
@@ -229,7 +229,7 @@ export function UsersManager() {
               </SelectContent>
             </Select>
             <Select value={filterDepartment} onValueChange={(v) => { setFilterDepartment(v); setCurrentPage(1); }}>
-              <SelectTrigger className="w-[180px]"><Building2 className="w-4 h-4 mr-2" /><SelectValue placeholder="Departamento" /></SelectTrigger>
+              <SelectTrigger className="w-full sm:w-[180px]"><Building2 className="w-4 h-4 mr-2" /><SelectValue placeholder="Departamento" /></SelectTrigger>
               <SelectContent>
                 <AllSelectItem label="Todos os deptos" />
                 {departments?.map((dept) => (<SelectItem key={dept.id} value={dept.name}>{dept.name}</SelectItem>))}

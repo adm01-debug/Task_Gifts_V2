@@ -204,7 +204,7 @@ export function AdminChangeHistory() {
           </CardTitle>
           <div className="flex items-center gap-2">
             <Select value={actionFilter} onValueChange={setActionFilter}>
-              <SelectTrigger className="w-[180px]">
+              <SelectTrigger className="w-full sm:w-[180px]">
                 <Filter className="w-4 h-4 mr-2" />
                 <SelectValue placeholder="Filtrar ação" />
               </SelectTrigger>
@@ -218,7 +218,7 @@ export function AdminChangeHistory() {
               </SelectContent>
             </Select>
             <Select value={entityFilter} onValueChange={setEntityFilter}>
-              <SelectTrigger className="w-[180px]">
+              <SelectTrigger className="w-full sm:w-[180px]">
                 <Filter className="w-4 h-4 mr-2" />
                 <SelectValue placeholder="Filtrar entidade" />
               </SelectTrigger>

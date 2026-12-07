@@ -112,11 +112,11 @@ export function NineBoxMatrix() {
         </div>
         <div className="flex items-center gap-3">
           <Select value={selectedDepartment} onValueChange={setSelectedDepartment}>
-            <SelectTrigger className="w-[180px]"><Filter className="w-4 h-4 mr-2" /><SelectValue placeholder="Departamento" /></SelectTrigger>
+            <SelectTrigger className="w-full sm:w-[180px]"><Filter className="w-4 h-4 mr-2" /><SelectValue placeholder="Departamento" /></SelectTrigger>
             <SelectContent><SelectItem value="all">Todos</SelectItem>{departments?.map((dept) => <SelectItem key={dept.id} value={dept.id}>{dept.name}</SelectItem>)}</SelectContent>
           </Select>
           <Select value={selectedPeriod} onValueChange={setSelectedPeriod}>
-            <SelectTrigger className="w-[150px]"><Calendar className="w-4 h-4 mr-2" /><SelectValue placeholder="Período" /></SelectTrigger>
+            <SelectTrigger className="w-full sm:w-[150px]"><Calendar className="w-4 h-4 mr-2" /><SelectValue placeholder="Período" /></SelectTrigger>
             <SelectContent><SelectItem value="">Todos</SelectItem>{periods?.map((period) => <SelectItem key={period} value={period}>{period}</SelectItem>)}</SelectContent>
           </Select>
           <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
