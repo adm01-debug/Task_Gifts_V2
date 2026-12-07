@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5f30306e939288b4a881965e47c18629f4980745",
+  "commit": "aff66f4da7e10e3b67a339f4b8a23a9a685285b0",
   "branch": "main",
-  "data_commit": "2026-12-07T11:31:09-03:00",
+  "data_commit": "2026-12-07T11:49:41-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "aff66f4",
+    "data": "2026-12-07",
+    "assunto": "fix(a11y): humor do check-in vira radiogroup e abas cabem no celular (etapas 100 e 138) (#564)"
+   },
    {
     "sha": "5f30306",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "5daa234",
     "data": "2026-12-07",
     "assunto": "test: cobre trilhas e campanhas de vendas (A23) (#536)"
-   },
-   {
-    "sha": "de1edbd",
-    "data": "2026-12-06",
-    "assunto": "test: cobre planos de ação e canal de opiniões (A23) (#535)"
    }
   ],
-  "arquivos_mudados_7d": 1218,
+  "arquivos_mudados_7d": 1219,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -188,12 +188,12 @@
     "mudancas": 33
    },
    {
-    "pasta": "src/components/sidebar",
+    "pasta": "src/components/rbac",
     "mudancas": 33
    },
    {
-    "pasta": "src/components/rbac",
-    "mudancas": 32
+    "pasta": "src/components/sidebar",
+    "mudancas": 33
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "src/pages/Checkins.tsx",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "src/pages/QuestBuilder.tsx",
@@ -266,6 +266,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": "src/components/PeerRecognition.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/components/admin/SurveyCreator.tsx",
     "mudancas": 11
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/pages/SocialFeed.tsx",
     "mudancas": 11
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 10
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2056,
-  "arquivos_codigo": 1596,
-  "linhas_codigo": 290609,
+  "arquivos_total": 2057,
+  "arquivos_codigo": 1597,
+  "linhas_codigo": 290684,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 493,
+  "testes": 494,
   "workflows": 7,
   "scripts": 34,
   "docs_md": 64
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 495,
-   "linhas": 86825
+   "linhas": 86826
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 88,
-   "linhas": 26286
+   "linhas": 26310
   },
   "src/services": {
    "arquivos": 104,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 467,
-   "linhas": 63166
+   "arquivos": 468,
+   "linhas": 63216
   },
   "src/types": {
    "arquivos": 2,

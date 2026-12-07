@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5f30306e939288b4a881965e47c18629f4980745",
+  "sha": "aff66f4da7e10e3b67a339f4b8a23a9a685285b0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 14:42 UTC",
-  "files_total": 2067,
-  "code_files": 1944,
-  "code_lines": 337831
+  "generated_at": "2026-12-07 14:54 UTC",
+  "files_total": 2068,
+  "code_files": 1945,
+  "code_lines": 337906
  },
  "version": "1.3.2",
- "facts_hash": "291c3581f1fdfede",
+ "facts_hash": "d61935c2b377344e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 811,
+   ".ts": 812,
    ".tsx": 754,
    ".sql": 342,
    ".mjs": 28,
@@ -55539,7 +55539,7 @@
   {
    "module": "src/components",
    "files": 495,
-   "lines": 86825,
+   "lines": 86826,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56150,7 +56150,7 @@
   {
    "module": "src/pages",
    "files": 88,
-   "lines": 26286,
+   "lines": 26310,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -56716,8 +56716,8 @@
   },
   {
    "module": "src/test",
-   "files": 467,
-   "lines": 63166,
+   "files": 468,
+   "lines": 63216,
    "tables": [
     "kudos",
     "profiles"
@@ -56763,6 +56763,7 @@
     "src/services"
    ],
    "file_list": [
+    "src/test/a11yHumorETabs.test.ts",
     "src/test/acaoDestrutivaConfirma.test.tsx",
     "src/test/acessoNegadoRecuperacao.test.tsx",
     "src/test/achievementsService.test.ts",
@@ -56841,8 +56842,7 @@
     "src/test/campaignImportService.test.ts",
     "src/test/campaignTeamHealth.simulation.test.ts",
     "src/test/campaignTeamMetrics.test.ts",
-    "src/test/campaignTeamSplit.simulation.test.ts",
-    "src/test/campaignTeamSplitRevert.simulation.test.ts"
+    "src/test/campaignTeamSplit.simulation.test.ts"
    ]
   },
   {
@@ -90019,6 +90019,26 @@
    {
     "file": "src/pages/__tests__/Auth.test.tsx",
     "name": "abrir a aba Cadastro e enviar usa o signUp do hook"
+   },
+   {
+    "file": "src/test/a11yHumorETabs.test.ts",
+    "name": "etapa 100 — humor do check-in e selo de kudos"
+   },
+   {
+    "file": "src/test/a11yHumorETabs.test.ts",
+    "name": "o grupo de humor é um radiogroup com nome e estado por item"
+   },
+   {
+    "file": "src/test/a11yHumorETabs.test.ts",
+    "name": "o selo de kudos selecionado expõe aria-pressed"
+   },
+   {
+    "file": "src/test/a11yHumorETabs.test.ts",
+    "name": "etapa 138 — abas navegáveis no celular"
+   },
+   {
+    "file": "src/test/a11yHumorETabs.test.ts",
+    "name": "%s rola horizontalmente no celular"
    },
    {
     "file": "src/test/acaoDestrutivaConfirma.test.tsx",
@@ -146126,7 +146146,7 @@
   },
   "src/components/PeerRecognition.tsx": {
    "path": "src/components/PeerRecognition.tsx",
-   "lines": 211,
+   "lines": 212,
    "exports": [
     "const PeerRecognitionLazy",
     "const PeerRecognition"
@@ -163004,7 +163024,7 @@
   },
   "src/pages/Checkins.tsx": {
    "path": "src/pages/Checkins.tsx",
-   "lines": 215,
+   "lines": 239,
    "exports": [
     "function Checkins"
    ],
@@ -173471,6 +173491,18 @@
      "value": "Offline",
      "kind": "escreve"
     }
+   ]
+  },
+  "src/test/a11yHumorETabs.test.ts": {
+   "path": "src/test/a11yHumorETabs.test.ts",
+   "lines": 50,
+   "is_test": true,
+   "tests": [
+    "etapa 100 — humor do check-in e selo de kudos",
+    "o grupo de humor é um radiogroup com nome e estado por item",
+    "o selo de kudos selecionado expõe aria-pressed",
+    "etapa 138 — abas navegáveis no celular",
+    "%s rola horizontalmente no celular"
    ]
   },
   "src/test/acaoDestrutivaConfirma.test.tsx": {
@@ -188456,10 +188488,25 @@
   }
  },
  "git": {
-  "sha": "5f30306e939288b4a881965e47c18629f4980745",
+  "sha": "aff66f4da7e10e3b67a339f4b8a23a9a685285b0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "aff66f4",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): humor do check-in vira radiogroup e abas cabem no celular (etapas 100 e 138) (#564)",
+    "files": [
+     "src/components/AvatarCustomizer.tsx",
+     "src/components/PeerRecognition.tsx",
+     "src/components/rbac/RBACDashboard.tsx",
+     "src/pages/BIDashboard.tsx",
+     "src/pages/Checkins.tsx",
+     "src/pages/ExecutiveDashboard.tsx",
+     "src/test/a11yHumorETabs.test.ts"
+    ]
+   },
    {
     "sha": "5f30306",
     "date": "2026-12-07",
@@ -188901,22 +188948,6 @@
      "src/services/trailsService.ts",
      "src/test/trailsRecompensaConclusao.test.ts"
     ]
-   },
-   {
-    "sha": "1ac08ff",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat: criacao manual de trilha e validacao central nos formularios (A21) (#530)",
-    "files": [
-     "src/components/admin/DepartmentsManager.tsx",
-     "src/components/trails/TrailFormDialog.tsx",
-     "src/pages/LearningTrails.tsx",
-     "src/pages/Profile.tsx",
-     "src/test/attendanceService.test.ts",
-     "src/test/luckyWheelService.test.ts",
-     "src/test/questsService.test.ts",
-     "src/test/socialFeedService.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -188926,10 +188957,6 @@
    ],
    [
     "src/pages/Auth.tsx",
-    3
-   ],
-   [
-    "src/pages/Profile.tsx",
     3
    ],
    [
@@ -188965,6 +188992,10 @@
     2
    ],
    [
+    "src/pages/Profile.tsx",
+    2
+   ],
+   [
     "src/services/missionsService.ts",
     2
    ],
@@ -188997,7 +189028,7 @@
     2
    ],
    [
-    "src/components/PWAInstallPrompt.tsx",
+    "src/components/AvatarCustomizer.tsx",
     1
    ]
   ]

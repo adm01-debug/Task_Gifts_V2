@@ -4409,7 +4409,7 @@
     "PeerRecognitionLazy"
    ],
    "export_default": null,
-   "linhas": 211,
+   "linhas": 212,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -8257,7 +8257,7 @@
     "Checkins"
    ],
    "export_default": "Checkins",
-   "linhas": 215,
+   "linhas": 239,
    "dominio": "pages",
    "hooks_locais": [
     "useCheckins",

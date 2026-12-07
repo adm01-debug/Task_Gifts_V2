@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 493,
+ "total": 494,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 484
+  "unit": 485
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 468
+   "arquivos": 469
   },
   {
    "padrao": "outro",
@@ -187,6 +187,13 @@
     "src/pages/Auth.tsx"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/test/a11yHumorETabs.test.ts",
+   "tipo": "unit",
+   "linhas": 50,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "src/test/acaoDestrutivaConfirma.test.tsx",
