@@ -5,7 +5,6 @@ import { useState, useCallback, useEffect } from "react";
  import { AppSidebar } from "@/components/AppSidebar";
 import { MobileDrawer } from "@/components/MobileDrawer";
 import { StatsGrid, QuickActions } from "@/components/StatsGrid";
-import { AchievementContainer, useAchievements } from "@/components/AchievementSystem";
 import { OnboardingWidget } from "@/components/onboarding/OnboardingWidget";
 import { SeasonalEventBanner } from "@/components/SeasonalEventBanner";
 import { DashboardHeader, DashboardLeftColumn, DashboardRightColumn, DashboardFooter } from "@/components/dashboard";
@@ -47,14 +46,6 @@ function Index() {
   });
   
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
-  
-  // Defensive defaults for useAchievements
-  const { 
-    achievements = [], 
-    hideAchievement = () => {}, 
-    levelUp = null, 
-    closeLevelUp = () => {} 
-  } = useAchievements() ?? {};
   
   // Use hydration-aware mobile detection to prevent layout shift
   const { isMobile, isHydrated } = useIsMobileWithHydration();
@@ -130,14 +121,6 @@ function Index() {
          keywords={seoConfig.keywords}
        />
        
-       {/* Achievement System */}
-       <AchievementContainer
-         achievements={achievements}
-         onHide={hideAchievement}
-         levelUp={levelUp}
-         onCloseLevelUp={closeLevelUp}
-       />
- 
        {/* Mobile Drawer */}
        <MobileDrawer open={mobileDrawerOpen} onClose={handleCloseMobileDrawer} />
  
