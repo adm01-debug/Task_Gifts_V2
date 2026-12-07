@@ -25,11 +25,11 @@ export function RBACDashboard() {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="roles" className="flex items-center gap-2"><Crown className="h-4 w-4" />Perfis de acesso</TabsTrigger>
-          <TabsTrigger value="permissions" className="flex items-center gap-2"><Key className="h-4 w-4" />Permissões</TabsTrigger>
-          <TabsTrigger value="matrix" className="flex items-center gap-2"><Settings className="h-4 w-4" />Matriz</TabsTrigger>
-          <TabsTrigger value="users" className="flex items-center gap-2"><Users className="h-4 w-4" />Usuários</TabsTrigger>
+        <TabsList className="flex w-full gap-1 overflow-x-auto md:grid md:grid-cols-4">
+          <TabsTrigger value="roles" className="shrink-0 flex items-center gap-2"><Crown className="h-4 w-4" />Perfis de acesso</TabsTrigger>
+          <TabsTrigger value="permissions" className="shrink-0 flex items-center gap-2"><Key className="h-4 w-4" />Permissões</TabsTrigger>
+          <TabsTrigger value="matrix" className="shrink-0 flex items-center gap-2"><Settings className="h-4 w-4" />Matriz</TabsTrigger>
+          <TabsTrigger value="users" className="shrink-0 flex items-center gap-2"><Users className="h-4 w-4" />Usuários</TabsTrigger>
         </TabsList>
         <TabsContent value="roles" className="mt-6"><RolesTab searchTerm={searchTerm} /></TabsContent>
         <TabsContent value="permissions" className="mt-6"><PermissionsTab searchTerm={searchTerm} /></TabsContent>

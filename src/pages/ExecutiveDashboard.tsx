@@ -115,11 +115,11 @@ const ExecutiveDashboard = () => {
           </div>
 
           <Tabs defaultValue="financial" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-4 lg:w-auto lg:inline-grid">
-              <TabsTrigger value="financial" className="gap-2"><DollarSign className="w-4 h-4" /><span className="hidden sm:inline">Financeiro</span></TabsTrigger>
-              <TabsTrigger value="people" className="gap-2"><Users className="w-4 h-4" /><span className="hidden sm:inline">Pessoas</span></TabsTrigger>
-              <TabsTrigger value="operational" className="gap-2"><Activity className="w-4 h-4" /><span className="hidden sm:inline">Operacional</span></TabsTrigger>
-              <TabsTrigger value="learning" className="gap-2"><BookOpen className="w-4 h-4" /><span className="hidden sm:inline">Aprendizado</span></TabsTrigger>
+            <TabsList className="flex w-full gap-1 overflow-x-auto lg:w-auto lg:inline-grid lg:grid lg:grid-cols-4">
+              <TabsTrigger value="financial" className="shrink-0 gap-2"><DollarSign className="w-4 h-4" /><span className="hidden sm:inline">Financeiro</span></TabsTrigger>
+              <TabsTrigger value="people" className="shrink-0 gap-2"><Users className="w-4 h-4" /><span className="hidden sm:inline">Pessoas</span></TabsTrigger>
+              <TabsTrigger value="operational" className="shrink-0 gap-2"><Activity className="w-4 h-4" /><span className="hidden sm:inline">Operacional</span></TabsTrigger>
+              <TabsTrigger value="learning" className="shrink-0 gap-2"><BookOpen className="w-4 h-4" /><span className="hidden sm:inline">Aprendizado</span></TabsTrigger>
             </TabsList>
 
             <TabsContent value="financial" className="space-y-6">
