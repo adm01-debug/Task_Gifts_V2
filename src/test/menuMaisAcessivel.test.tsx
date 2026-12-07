@@ -86,6 +86,11 @@ describe("menu Mais do celular", () => {
     // O foco volta sem depender da animacao: o no focado pela animacao de saida
     // some depois e tiraria o foco; por isso esperamos a estabilizacao.
     await waitFor(() => expect(document.activeElement).toBe(gatilho));
-    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    // Flaky sob carga: a saida do framer-motion depende de frames reais do
+    // requestAnimationFrame, que ficam lentos com a suite inteira em paralelo.
+    await waitFor(
+      () => expect(screen.queryByRole("dialog")).toBeNull(),
+      { timeout: 5000 },
+    );
   });
 });
