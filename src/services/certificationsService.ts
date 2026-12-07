@@ -56,7 +56,7 @@ export const certificationsService = {
       .order('name');
 
     if (error) throw error;
-    return data as Certification[];
+    return (data ?? []) as Certification[];
   },
 
   async getMandatoryCertifications(): Promise<Certification[]> {
@@ -67,7 +67,7 @@ export const certificationsService = {
       .order('name');
 
     if (error) throw error;
-    return data as Certification[];
+    return (data ?? []) as Certification[];
   },
 
   async getUserCertifications(userId: string): Promise<UserCertification[]> {

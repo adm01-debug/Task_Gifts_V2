@@ -416,7 +416,7 @@ export const webauthnService = {
       return [];
     }
 
-    return data as WebAuthnCredential[];
+    return (data ?? []) as WebAuthnCredential[];
   },
 
   // Remover credencial
