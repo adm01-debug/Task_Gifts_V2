@@ -1,10 +1,11 @@
+type Res = { data: unknown; error: unknown };
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const ok = (data) => ({ data, error: null });
+const ok = (data: unknown) => ({ data, error: null });
 
 const db = vi.hoisted(() => {
-  const state = { rows: new Map(), rpc: new Map(), rpcArgs: [] };
-  const builder = (table) => {
+  const state = { rows: new Map<string, unknown>(), rpc: new Map<string, unknown>(), rpcArgs: [] as Array<{ fn: string; args: Record<string, unknown> }> };
+  const builder = (table: string) => {
     const b = {
       select: () => b,
       eq: () => b,
@@ -13,17 +14,17 @@ const db = vi.hoisted(() => {
       limit: () => b,
       maybeSingle: async () => state.rows.get(table) ?? ok(null),
       single: async () => state.rows.get(table) ?? ok(null),
-      then: (resolve) => Promise.resolve(state.rows.get(table) ?? ok([])).then(resolve),
+      then: (resolve: (v: any) => unknown) => Promise.resolve(state.rows.get(table) ?? ok([])).then(resolve),
     };
     return b;
   };
   return {
     state,
-    set: (t, r) => state.rows.set(t, r),
-    setRpc: (fn, r) => state.rpc.set(fn, r),
+    set: (t: string, r: unknown) => state.rows.set(t, r),
+    setRpc: (fn: string, r: unknown) => state.rpc.set(fn, r),
     reset: () => { state.rows.clear(); state.rpc.clear(); state.rpcArgs.length = 0; },
-    from: vi.fn((t) => builder(t)),
-    rpc: vi.fn(async (fn, args) => {
+    from: vi.fn((t: string) => builder(t)),
+    rpc: vi.fn(async (fn: string, args: Record<string, unknown>) => {
       state.rpcArgs.push({ fn, args });
       return state.rpc.get(fn) ?? ok(null);
     }),
@@ -85,8 +86,8 @@ describe("tradingCardsService", () => {
 
   it("resgata a recompensa de coleção com código e marco", async () => {
     db.setRpc("claim_card_set_reward", ok({ success: true, coins: 50 }));
-    await expect(tradingCardsService.claimSetReward("A", 3)).resolves.toMatchObject({ success: true });
-    expect(db.state.rpcArgs[0].args).toEqual({ p_set_code: "A", p_milestone: 3 });
+    await expect(tradingCardsService.claimSetReward("A", 50)).resolves.toMatchObject({ success: true });
+    expect(db.state.rpcArgs[0].args).toEqual({ p_set_code: "A", p_milestone: 50 });
   });
 
   it("propaga a falha da RPC de troca", async () => {
