@@ -69,7 +69,7 @@ export const socialFeedService = {
 
     const { data: logs, error } = await supabase
       .from("audit_logs")
-      .select("*")
+      .select("id, user_id, action, metadata, created_at")
       .in("action", relevantActions)
       .order("created_at", { ascending: false })
       .limit(limit);
@@ -125,7 +125,7 @@ export const socialFeedService = {
 
     const { data: logs, error } = await supabase
       .from("audit_logs")
-      .select("*")
+      .select("id, user_id, action, metadata, created_at")
       .eq("user_id", userId)
       .in("action", relevantActions)
       .order("created_at", { ascending: false })
