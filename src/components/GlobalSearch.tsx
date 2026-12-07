@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 import { SearchFilters, type CategoryFilter, type DifficultyFilter } from "@/components/search/SearchFilters";
 import { SearchResultsList } from "@/components/search/SearchResultsList";
 import {
-  getRecentSearches, saveRecentSearch, removeRecentSearch, clearRecentSearches, saveSearchTerm,
+  getRecentSearches, saveRecentSearch, getSearchScope, saveSearchScope, departamentoParaUrl, removeRecentSearch, clearRecentSearches, saveSearchTerm,
   type RecentSearch,
 } from "@/components/search/searchUtils";
 import { useAuth } from "@/hooks/useAuth";
@@ -39,12 +39,17 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
   const [open, setOpen] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>("all");
-  const [difficultyFilter, setDifficultyFilter] = useState<DifficultyFilter>("all");
-  const [selectedDepartments, setSelectedDepartments] = useState<string[]>([]);
-  const [recentSearches, setRecentSearches] = useState<RecentSearch[]>([]);
   const { user } = useAuth();
   const userId = user?.id;
+  const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>("all");
+  // Anexo A20: o escopo escolhido antes continua valendo quando a busca reabre.
+  const [difficultyFilter, setDifficultyFilter] = useState<DifficultyFilter>(
+    () => getSearchScope(userId).difficultyFilter as DifficultyFilter,
+  );
+  const [selectedDepartments, setSelectedDepartments] = useState<string[]>(
+    () => getSearchScope(userId).selectedDepartments,
+  );
+  const [recentSearches, setRecentSearches] = useState<RecentSearch[]>([]);
 
   const debouncedSearchQuery = useDebounce(searchQuery, 300);
   const navigate = useNavigate();
@@ -81,6 +86,9 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
   }, []);
 
   useEffect(() => { if (open) setRecentSearches(getRecentSearches(userId)); }, [open, userId]);
+  useEffect(() => {
+    saveSearchScope({ selectedDepartments, difficultyFilter }, userId);
+  }, [selectedDepartments, difficultyFilter, userId]);
   useEffect(() => { if (!open) { setShowFilters(false); setSearchQuery(""); } }, [open]);
 
   useEffect(() => {
@@ -112,14 +120,21 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
     }
   }, [navigate, debouncedSearchQuery, userId, podeGerirQuests, fecharBusca]);
 
+  // Anexo A20: ao abrir a lista de trilhas pela busca, o filtro de departamento
+  // escolhido vai junto (?dep=), que e' o que a lista ja le da URL.
+  const rotaDasTrilhas = useMemo(() => {
+    const dep = departamentoParaUrl(selectedDepartments);
+    return dep ? `/trails?dep=${encodeURIComponent(dep)}` : "/trails";
+  }, [selectedDepartments]);
+
   const quickActions = useMemo(() => [
     { id: "dashboard", label: rotuloDoMenu("/"), icon: "ðŸ ", route: "/" },
-    { id: "trails", label: rotuloDoMenu("/trails"), icon: "ðŸ“š", route: "/trails" },
+    { id: "trails", label: rotuloDoMenu("/trails"), icon: "ðŸ“š", route: rotaDasTrilhas },
     { id: "quiz", label: rotuloDoMenu("/quiz"), icon: "ðŸŽ¯", route: "/quiz" },
     { id: "shop", label: rotuloDoMenu("/loja"), icon: "ðŸ›ï¸", route: "/loja" },
     { id: "achievements", label: rotuloDoMenu("/conquistas"), icon: "ðŸ†", route: "/conquistas" },
     { id: "profile", label: rotuloDoMenu("/profile"), icon: "ðŸ‘¤", route: "/profile" },
-  ], []);
+  ], [rotaDasTrilhas]);
 
   const handleRecentSelect = useCallback((recent: RecentSearch) => {
     setRecentSearches(saveRecentSearch({ id: recent.id, type: recent.type, label: recent.label, icon: recent.icon }, userId));
