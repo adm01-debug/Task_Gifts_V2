@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "6730fb375d68589774b4a555a59a6f5d8baffc99",
+  "sha": "31531fd7bfabb21bc55e0b8c3525bac60c9ad06b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 23:20 UTC",
+  "generated_at": "2026-12-07 23:47 UTC",
   "files_total": 2116,
   "code_files": 1991,
   "code_lines": 341580
@@ -190296,10 +190296,20 @@
   }
  },
  "git": {
-  "sha": "6730fb375d68589774b4a555a59a6f5d8baffc99",
+  "sha": "31531fd7bfabb21bc55e0b8c3525bac60c9ad06b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "31531fd",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(deps): unzipper 0.12.5 fecha o Zip Slip que derrubou a CI (#629)",
+    "files": [
+     "bun.lock",
+     "package.json"
+    ]
+   },
    {
     "sha": "6730fb3",
     "date": "2026-12-07",
@@ -190722,18 +190732,6 @@
      "src/test/ipAcessoVerificadoUmaVez.test.ts",
      "src/test/realtimeStatusReconexao.test.ts"
     ]
-   },
-   {
-    "sha": "304b67b",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "chore(automacao): remove registro do patch-recharts inexistente e atualiza docs (etapa 183) (#594)",
-    "files": [
-     "AGENTS.md",
-     "docs/agentes/mapa-repo.md",
-     "docs/estado/07-infra-ci-testes.md",
-     "scripts/automation.config.json"
-    ]
    }
   ],
   "hot_files": [
@@ -190782,6 +190780,14 @@
     2
    ],
    [
+    "bun.lock",
+    1
+   ],
+   [
+    "package.json",
+    1
+   ],
+   [
     "src/components/Providers.tsx",
     1
    ],
@@ -190807,14 +190813,6 @@
    ],
    [
     "src/components/shop-admin/PromotionsManager.tsx",
-    1
-   ],
-   [
-    "src/hooks/useDeteccaoDeFrustracao.ts",
-    1
-   ],
-   [
-    "src/test/contrasteEFrustracaoA6A15.test.tsx",
     1
    ]
   ]

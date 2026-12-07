@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6730fb375d68589774b4a555a59a6f5d8baffc99` (2026-12-07T20:17:02-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `31531fd7bfabb21bc55e0b8c3525bac60c9ad06b` (2026-12-07T20:44:56-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -297,8 +297,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13754 nós · 36570 arestas · 968 comunidades · grafo do commit `6730fb37`
-- comunidades maiores: lucide-react (358), react (342), react-router-dom (253), vitest (171), LuckyWheelWindowComparison.tsx (158), select.tsx (151), cn (130), AdminPanel.tsx (124), App.tsx (107), supabase (94), contracts/index.ts (85), @testing-library/react (85)
+- 13755 nós · 36571 arestas · 958 comunidades · grafo do commit `31531fd7`
+- comunidades maiores: react (279), vitest (239), lucide-react (204), badge.tsx (173), CardContent (161), client.ts (157), react-router-dom (146), ref_node_fs (144), CardHeader (142), select.tsx (139), Shop.tsx (137), PageShell.tsx (114)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -388,6 +388,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `31531fd` fix(deps): unzipper 0.12.5 fecha o Zip Slip que derrubou a CI (#629)
 - 2026-12-07 `6730fb3` feat(ux): voltar online refaz o fetch das queries abertas (A19) (#627)
 - 2026-12-07 `03283f7` fix(ux): contraste sobre gradiente claro e deteccao de frustracao (Anexo A6/A15) (#610)
 - 2026-12-07 `23126c9` feat(ux): botao de atualizar no cabecalho, alternativa ao pull-to-refresh (A10) (#619)
@@ -402,7 +403,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `c531edb` fix(ux): barra de abas com rolagem horizontal no celular (A23) (#615)
 - 2026-12-07 `cd58928` feat(ux): teste A/B deterministico no cliente com useExperiment (A24) (#614)
 - 2026-12-07 `46b4ccd` docs(ux): roteiro de teste de usabilidade por perfil (etapa 182) (#612)
-- 2026-12-07 `e50849e` feat(ux): container de pagina com largura unica (Anexo A22) (#611)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

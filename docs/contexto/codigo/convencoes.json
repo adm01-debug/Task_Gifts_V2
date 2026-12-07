@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(deps): unzipper 0.12.5 fecha o Zip Slip que derrubou a CI (#629)",
    "feat(ux): voltar online refaz o fetch das queries abertas (A19) (#627)",
    "fix(ux): contraste sobre gradiente claro e deteccao de frustracao (Anexo A6/A15) (#610)",
    "feat(ux): botao de atualizar no cabecalho, alternativa ao pull-to-refresh (A10) (#619)",
-   "fix(ux): rodape do formulario fixo na base dos dialogos (etapa 162) (#613)",
-   "fix(test): timeout realista no teste de movimento reduzido (#626)"
+   "fix(ux): rodape do formulario fixo na base dos dialogos (etapa 162) (#613)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
