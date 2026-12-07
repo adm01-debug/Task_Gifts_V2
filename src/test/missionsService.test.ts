@@ -223,14 +223,38 @@ describe("missionsService", () => {
     db.state.rpcRes = { data: null, error: { code: "42883", message: "function does not exist" } };
     db.ler("user_mission_progress",
       { data: { id: "p1", claimed: false, completed_at: "2026-01-02", mission: missao() }, error: null },
-      { data: null, error: null });
+      { data: { id: "p1" }, error: null });
 
     const r = await missionsService.claimReward("u1", "p1");
 
     expect(r).toEqual({ xp: 10, coins: 5 });
     const upd = db.state.calls.find((c: any) => c.op === "update" && c.tabela === "user_mission_progress");
     expect(upd.args[0]).toEqual({ claimed: true });
+    // Resgate concorrente: o filtro impede marcar duas vezes a mesma linha.
+    const eqs = db.state.calls.filter((c: any) => c.op === "eq" && c.tabela === "user_mission_progress").map((c: any) => c.args);
+    expect(eqs).toContainEqual(["claimed", false]);
     expect(profilesService.addXp).toHaveBeenCalled();
+  });
+
+  it("claimReward legado não credita quando o UPDATE não atinge a linha", async () => {
+    db.state.rpcRes = { data: null, error: { code: "42883", message: "does not exist" } };
+    db.ler("user_mission_progress",
+      { data: { id: "p1", claimed: false, completed_at: "2026-01-02", mission: missao() }, error: null },
+      { data: null, error: null });
+
+    await expect(missionsService.claimReward("u1", "p1")).rejects.toThrow("já foi resgatada");
+    expect(profilesService.addXp).not.toHaveBeenCalled();
+    expect(profilesService.addCoins).not.toHaveBeenCalled();
+  });
+
+  it("claimReward legado propaga erro do UPDATE sem creditar", async () => {
+    db.state.rpcRes = { data: null, error: { code: "42883", message: "does not exist" } };
+    db.ler("user_mission_progress",
+      { data: { id: "p1", claimed: false, completed_at: "2026-01-02", mission: missao() }, error: null },
+      { data: null, error: { message: "rls negou" } });
+
+    await expect(missionsService.claimReward("u1", "p1")).rejects.toThrow("rls negou");
+    expect(profilesService.addXp).not.toHaveBeenCalled();
   });
 
   it("claimReward recusa recompensa já resgatada no caminho legado", async () => {
