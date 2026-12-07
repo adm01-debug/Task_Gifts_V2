@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fb011e553032a5ed75d30f26735760f8ef5e5d8c",
+  "commit": "d9747f55b4c1c018f4449bc2fcfdb6293bc49597",
   "branch": "main",
-  "data_commit": "2026-12-07T04:30:39-03:00",
+  "data_commit": "2026-12-07T04:42:01-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "d9747f5",
+    "data": "2026-12-07",
+    "assunto": "fix(rotas): rota /security-dashboard declara o redirecionamento real (A65) (#538)"
+   },
    {
     "sha": "fb011e5",
     "data": "2026-12-07",
@@ -126,11 +131,6 @@
     "sha": "00a4818",
     "data": "2026-12-06",
     "assunto": "test(telemetria): importar o codigo real do AdminTelemetria (A15) (#504)"
-   },
-   {
-    "sha": "d080e18",
-    "data": "2026-12-06",
-    "assunto": "feat(seguranca): CSP completa, precache enxuto e caches limpos no logout (anexo A19/A24/A25/A63) (#499)"
    }
   ],
   "arquivos_mudados_7d": 1190,
@@ -270,6 +270,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/lib/routes.ts",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/pages/Auth.tsx",
     "mudancas": 11
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/components/PeerRecognition.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/components/lms/ModuleViewer.tsx",
     "mudancas": 10
    }
   ],

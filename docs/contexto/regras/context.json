@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "fb011e553032a5ed75d30f26735760f8ef5e5d8c",
+  "sha": "d9747f55b4c1c018f4449bc2fcfdb6293bc49597",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 07:36 UTC",
+  "generated_at": "2026-12-07 07:43 UTC",
   "files_total": 2047,
   "code_files": 1927,
   "code_lines": 336401
@@ -187689,10 +187689,19 @@
   }
  },
  "git": {
-  "sha": "fb011e553032a5ed75d30f26735760f8ef5e5d8c",
+  "sha": "d9747f55b4c1c018f4449bc2fcfdb6293bc49597",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "d9747f5",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(rotas): rota /security-dashboard declara o redirecionamento real (A65) (#538)",
+    "files": [
+     "src/lib/routes.ts"
+    ]
+   },
    {
     "sha": "fb011e5",
     "date": "2026-12-07",
@@ -188287,15 +188296,6 @@
      "src/contexts/GamificationContext.tsx",
      "src/services/behavioralBadges/index.ts"
     ]
-   },
-   {
-    "sha": "2d6e809",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "refactor(rotas): extrair RotaProtegida e eliminar boilerplate repetido (anexo A72) (#498)",
-    "files": [
-     "src/App.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -188306,6 +188306,10 @@
    [
     "src/services/profilesService.ts",
     3
+   ],
+   [
+    "src/lib/routes.ts",
+    2
    ],
    [
     "src/services/missionsService.ts",
@@ -188373,10 +188377,6 @@
    ],
    [
     "src/pages/Checkins.tsx",
-    2
-   ],
-   [
-    "src/pages/Duels.tsx",
     2
    ]
   ]

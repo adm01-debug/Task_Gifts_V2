@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fb011e553032a5ed75d30f26735760f8ef5e5d8c` (2026-12-07T04:30:39-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d9747f55b4c1c018f4449bc2fcfdb6293bc49597` (2026-12-07T04:42:01-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -298,7 +298,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13454 nós · 35667 arestas · 965 comunidades · grafo do commit `fb011e55`
+- 13454 nós · 35667 arestas · 965 comunidades · grafo do commit `d9747f55`
 - comunidades maiores: card.tsx (404), react (321), badge.tsx (271), date-fns (185), vitest (168), cn (154), ref_node_fs (149), AdminPanel.tsx (139), client.ts (128), App.tsx (107), PageShell.tsx (87), lucide-react (86)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -390,6 +390,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `d9747f5` fix(rotas): rota /security-dashboard declara o redirecionamento real (A65) (#538)
 - 2026-12-07 `fb011e5` fix: conquista notificada não aparecia no Index (A10) (#537)
 - 2026-12-07 `5daa234` test: cobre trilhas e campanhas de vendas (A23) (#536)
 - 2026-12-06 `de1edbd` test: cobre planos de ação e canal de opiniões (A23) (#535)
@@ -404,7 +405,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `b698718` test: locator de email visivel no E2E (anexo A55) (#528)
 - 2026-12-06 `4de9851` refactor: tira consultas diretas ao supabase das paginas (anexo A75) (#527)
 - 2026-12-06 `fe235c6` fix: lote J do anexo A (A65, A74, A32) (#524)
-- 2026-12-06 `c9bf279` feat(observabilidade): release definido e sourcemaps ocultos no Sentry (anexo A18) (#511)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
