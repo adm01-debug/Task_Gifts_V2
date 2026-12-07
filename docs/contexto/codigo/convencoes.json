@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (487)",
+   "co-localizado (*.test) (489)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(ux): busca guarda o escopo e leva o filtro para a lista de trilhas (A20) (#622)",
    "fix(ux): Ctrl+K nao abre o painel de comandos por cima de outro dialogo (A17) (#620)",
    "feat(ux): quest publicada mostra o proximo passo em vez de redirecionar (A14) (#617)",
    "test: cobre cache e invalidacao dos hooks de missao, check-in e kudos (etapa 178) (#598)",
-   "fix(sidebar): atalho de Seguranca do rodape respeita o minRole da rota (etapa 69) (#595)",
-   "fix(servicos): distinguir registro inexistente de falta de permissao nos updates por id (etapa 36) (#593)"
+   "fix(sidebar): atalho de Seguranca do rodape respeita o minRole da rota (etapa 69) (#595)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

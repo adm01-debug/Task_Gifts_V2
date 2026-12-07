@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 512,
+ "total": 514,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 503
+  "unit": 505
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 487
+   "arquivos": 489
   },
   {
    "padrao": "outro",
@@ -1545,6 +1545,25 @@
    "linhas": 31,
    "testa": [],
    "casos": 4
+  },
+  {
+   "arquivo": "src/test/escopoDaBuscaA20.test.ts",
+   "tipo": "unit",
+   "linhas": 42,
+   "testa": [
+    "src/components/search/searchUtils.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/test/escopoNaListaDeTrilhasA20.test.tsx",
+   "tipo": "unit",
+   "linhas": 67,
+   "testa": [
+    "src/components/GlobalSearch.tsx",
+    "src/components/search/searchUtils.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/test/estadoDesabilitadoExplicado.test.tsx",
@@ -4762,7 +4781,7 @@
   "src/components/CommandPalette.tsx": 1,
   "src/components/ErrorBoundary.tsx": 1,
   "src/components/GlobalErrorBoundary.tsx": 2,
-  "src/components/GlobalSearch.tsx": 5,
+  "src/components/GlobalSearch.tsx": 6,
   "src/components/LanguageSelector.tsx": 1,
   "src/components/MobileDrawer.tsx": 1,
   "src/components/MobileHeader.tsx": 1,
@@ -4819,7 +4838,7 @@
   "src/components/prediction/PredictionAdminRow.tsx": 1,
   "src/components/rbac/ProtectedRoute.tsx": 2,
   "src/components/search/destinosDaBusca.ts": 1,
-  "src/components/search/searchUtils.ts": 1,
+  "src/components/search/searchUtils.ts": 3,
   "src/components/security/PasskeysPanel.tsx": 1,
   "src/components/security/ReauthProvider.tsx": 1,
   "src/components/shop-admin/PurchaseGovernanceDialog.tsx": 1,

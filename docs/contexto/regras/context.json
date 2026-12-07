@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b8eb018b289f61d15ebb6c137b24a10c1e177904",
+  "sha": "aa0177ac43365181f9b90d0b068121955f2d6774",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 21:47 UTC",
-  "files_total": 2087,
-  "code_files": 1964,
-  "code_lines": 339197
+  "generated_at": "2026-12-07 21:54 UTC",
+  "files_total": 2089,
+  "code_files": 1966,
+  "code_lines": 339357
  },
  "version": "1.3.2",
- "facts_hash": "fcf83ecf219abea7",
+ "facts_hash": "b5db11d21c02d7a5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,8 +202,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 830,
-   ".tsx": 756,
+   ".ts": 831,
+   ".tsx": 757,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -55456,7 +55456,7 @@
   {
    "module": "src/components",
    "files": 491,
-   "lines": 86494,
+   "lines": 86545,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56634,8 +56634,8 @@
   },
   {
    "module": "src/test",
-   "files": 486,
-   "lines": 64378,
+   "files": 488,
+   "lines": 64487,
    "tables": [
     "enps_responses",
     "kudos",
@@ -78994,6 +78994,11 @@
    },
    {
     "file": "src/components/search/searchUtils.ts",
+    "name": "CHAVE_ESCOPO",
+    "value": "\"global-search-scope\""
+   },
+   {
+    "file": "src/components/search/searchUtils.ts",
     "name": "MAX_RECENT_SEARCHES",
     "value": "8"
    },
@@ -97843,6 +97848,34 @@
    {
     "file": "src/test/escalaTipografica.test.ts",
     "name": "declara os tokens text-caption e text-label em rem"
+   },
+   {
+    "file": "src/test/escopoDaBuscaA20.test.ts",
+    "name": "escopo da busca (A20)"
+   },
+   {
+    "file": "src/test/escopoDaBuscaA20.test.ts",
+    "name": "sem escopo salvo, devolve o padrao"
+   },
+   {
+    "file": "src/test/escopoDaBuscaA20.test.ts",
+    "name": "guarda o escopo por pessoa"
+   },
+   {
+    "file": "src/test/escopoDaBuscaA20.test.ts",
+    "name": "valor corrompido ou com tipo errado nao quebra a busca"
+   },
+   {
+    "file": "src/test/escopoNaListaDeTrilhasA20.test.tsx",
+    "name": "busca leva o escopo para a lista de trilhas (A20)"
+   },
+   {
+    "file": "src/test/escopoNaListaDeTrilhasA20.test.tsx",
+    "name": "com um departamento filtrado, a lista abre ja"
+   },
+   {
+    "file": "src/test/escopoNaListaDeTrilhasA20.test.tsx",
+    "name": "sem escopo, a lista abre limpa"
    },
    {
     "file": "src/test/estadoDesabilitadoExplicado.test.tsx",
@@ -146159,7 +146192,7 @@
   },
   "src/components/GlobalSearch.tsx": {
    "path": "src/components/GlobalSearch.tsx",
-   "lines": 367,
+   "lines": 382,
    "exports": [
     "function GlobalSearch"
    ],
@@ -151817,7 +151850,7 @@
   },
   "src/components/search/searchUtils.ts": {
    "path": "src/components/search/searchUtils.ts",
-   "lines": 126,
+   "lines": 162,
    "exports": [
     "interface RecentSearch",
     "interface TermoBuscado",
@@ -151825,6 +151858,10 @@
     "function getRecentSearches",
     "function saveRecentSearch",
     "function removeRecentSearch",
+    "interface EscopoDaBusca",
+    "function getSearchScope",
+    "function saveSearchScope",
+    "function departamentoParaUrl",
     "function clearRecentSearches",
     "function getSearchTerms",
     "function saveSearchTerm",
@@ -151843,6 +151880,10 @@
     {
      "name": "CHAVE_TERMOS",
      "value": "\"global-search-terms\""
+    },
+    {
+     "name": "CHAVE_ESCOPO",
+     "value": "\"global-search-scope\""
     },
     {
      "name": "MAX_RECENT_SEARCHES",
@@ -177498,6 +177539,27 @@
     "declara os tokens text-caption e text-label em rem"
    ]
   },
+  "src/test/escopoDaBuscaA20.test.ts": {
+   "path": "src/test/escopoDaBuscaA20.test.ts",
+   "lines": 42,
+   "is_test": true,
+   "tests": [
+    "escopo da busca (A20)",
+    "sem escopo salvo, devolve o padrao",
+    "guarda o escopo por pessoa",
+    "valor corrompido ou com tipo errado nao quebra a busca"
+   ]
+  },
+  "src/test/escopoNaListaDeTrilhasA20.test.tsx": {
+   "path": "src/test/escopoNaListaDeTrilhasA20.test.tsx",
+   "lines": 67,
+   "is_test": true,
+   "tests": [
+    "busca leva o escopo para a lista de trilhas (A20)",
+    "com um departamento filtrado, a lista abre ja",
+    "sem escopo, a lista abre limpa"
+   ]
+  },
   "src/test/estadoDesabilitadoExplicado.test.tsx": {
    "path": "src/test/estadoDesabilitadoExplicado.test.tsx",
    "lines": 60,
@@ -189450,10 +189512,22 @@
   }
  },
  "git": {
-  "sha": "b8eb018b289f61d15ebb6c137b24a10c1e177904",
+  "sha": "aa0177ac43365181f9b90d0b068121955f2d6774",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "aa0177a",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(ux): busca guarda o escopo e leva o filtro para a lista de trilhas (A20) (#622)",
+    "files": [
+     "src/components/GlobalSearch.tsx",
+     "src/components/search/searchUtils.ts",
+     "src/test/escopoDaBuscaA20.test.ts",
+     "src/test/escopoNaListaDeTrilhasA20.test.tsx"
+    ]
+   },
    {
     "sha": "b8eb018",
     "date": "2026-12-07",
@@ -189929,20 +190003,13 @@
      "src/services/adminContadoresService.ts",
      "src/test/adminLazyPorAba129.test.ts"
     ]
-   },
-   {
-    "sha": "e007b9c",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "perf(enps): questionario ativo resolvido em uma consulta (etapa 128) (#571)",
-    "files": [
-     "src/services/enpsService.ts",
-     "src/test/enpsAtivoSemN1.test.ts",
-     "src/test/enpsService.test.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/components/GlobalSearch.tsx",
+    3
+   ],
    [
     "src/services/leaguesService.ts",
     3
@@ -190008,19 +190075,15 @@
     2
    ],
    [
-    "src/services/enpsService.ts",
-    2
-   ],
-   [
     "src/services/missionsService.ts",
     2
    ],
    [
-    "src/test/enpsService.test.ts",
+    "src/components/admin/enps/ENPSSubComponents.tsx",
     2
    ],
    [
-    "src/components/admin/enps/ENPSSubComponents.tsx",
+    "src/components/auth/AuthFormContent.tsx",
     2
    ]
   ]

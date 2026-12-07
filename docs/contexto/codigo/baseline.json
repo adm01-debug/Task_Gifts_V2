@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b8eb018b289f61d15ebb6c137b24a10c1e177904",
+  "commit": "aa0177ac43365181f9b90d0b068121955f2d6774",
   "branch": "main",
-  "data_commit": "2026-12-07T18:45:56-03:00",
+  "data_commit": "2026-12-07T18:51:53-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "aa0177a",
+    "data": "2026-12-07",
+    "assunto": "feat(ux): busca guarda o escopo e leva o filtro para a lista de trilhas (A20) (#622)"
+   },
    {
     "sha": "b8eb018",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "42e019c",
     "data": "2026-12-07",
     "assunto": "feat(a11y): habilita accessibilityLayer e navegacao por teclado nos graficos recharts (etapa 110) (#578)"
-   },
-   {
-    "sha": "1de8318",
-    "data": "2026-12-07",
-    "assunto": "perf(build): separar dependencias transitivas dos chunks pesados (etapa 130) (#577)"
    }
   ],
-  "arquivos_mudados_7d": 2132,
+  "arquivos_mudados_7d": 2134,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -234,16 +234,16 @@
     "mudancas": 16
    },
    {
+    "arquivo": "src/components/GlobalSearch.tsx",
+    "mudancas": 15
+   },
+   {
     "arquivo": "src/pages/Auth.tsx",
     "mudancas": 15
    },
    {
     "arquivo": "src/pages/IncidentMetrics.tsx",
     "mudancas": 15
-   },
-   {
-    "arquivo": "src/components/GlobalSearch.tsx",
-    "mudancas": 14
    },
    {
     "arquivo": "src/pages/TrailDetail.tsx",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2076,
-  "arquivos_codigo": 1616,
-  "linhas_codigo": 291975,
+  "arquivos_total": 2078,
+  "arquivos_codigo": 1618,
+  "linhas_codigo": 292135,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -320,7 +320,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 512,
+  "testes": 514,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 64
@@ -384,7 +384,7 @@
   },
   "src/components": {
    "arquivos": 491,
-   "linhas": 86494
+   "linhas": 86545
   },
   "src/constants": {
    "arquivos": 1,
@@ -427,8 +427,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 486,
-   "linhas": 64378
+   "arquivos": 488,
+   "linhas": 64487
   },
   "src/types": {
    "arquivos": 2,

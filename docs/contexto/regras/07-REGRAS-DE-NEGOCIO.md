@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b8eb018b28` · branch `main` · 2026-12-07 21:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aa0177ac43` · branch `main` · 2026-12-07 21:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2949,6 +2949,7 @@ _nenhum item encontrado_
 | `CHAVE_HISTORICO_LEGADA` | `"global-search-history"` | `src/components/search/searchUtils.ts` |
 | `CHAVE_HISTORICO` | `"global-search-history"` | `src/components/search/searchUtils.ts` |
 | `CHAVE_TERMOS` | `"global-search-terms"` | `src/components/search/searchUtils.ts` |
+| `CHAVE_ESCOPO` | `"global-search-scope"` | `src/components/search/searchUtils.ts` |
 | `MAX_RECENT_SEARCHES` | `8` | `src/components/search/searchUtils.ts` |
 | `MAX_TERMOS` | `5` | `src/components/search/searchUtils.ts` |
 | `JANELA_REAUTH_MS` | `5` | `src/components/security/ReauthProvider.tsx` |
@@ -3871,7 +3872,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5517 testes em 496 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5524 testes em 498 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4175,7 +4176,7 @@ _nenhum item encontrado_
 | `src/test/unit-legado/gestor.test.ts` | 6 | risco da equipe no dashboard do gestor · acesso hoje nao vira risco alto, mesmo com streak zerado e updated_at antigo · sem data de acesso cai em risco medio, nao alto · mais de 7 dias sem acessar e risco alto … |
 | `src/components/auth/__tests__/AuthFormContent.test.tsx` | 5 | AuthFormContent · submit fica desabilitado enquanto loading · submit fica desabilitado com a conta travada no login · submit habilitado no caminho normal e dispara onSubmit … |
 | `src/test/a11yHumorETabs.test.ts` | 5 | etapa 100 — humor do check-in e selo de kudos · o grupo de humor é um radiogroup com nome e estado por item · o selo de kudos selecionado expõe aria-pressed · etapa 138 — abas navegáveis no celular … |
-| … +196 linhas — lista completa em `context.json` | | |
+| … +198 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
