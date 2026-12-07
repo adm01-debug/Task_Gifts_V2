@@ -18,8 +18,13 @@ export function useSocialFeed(limit = 50) {
     staleTime: 30000,
   });
 
-  // Real-time subscription for new activities
+  // Real-time subscription for new activities.
+  // `audit_logs` recebe INSERT de toda a aplicação; invalidar a cada evento
+  // refazia o feed inteiro de cada cliente conectado. As invalidações são
+  // agrupadas em uma janela curta para que uma rajada de eventos custe uma
+  // única refetched.
   useEffect(() => {
+    let agendado: ReturnType<typeof setTimeout> | null = null;
     const channel = supabase
       .channel("social-feed-realtime")
       .on(
@@ -30,13 +35,17 @@ export function useSocialFeed(limit = 50) {
           table: "audit_logs",
         },
         () => {
-          // Invalidate and refetch on new audit log
-          queryClient.invalidateQueries({ queryKey: socialFeedKeys.all });
+          if (agendado) return;
+          agendado = setTimeout(() => {
+            agendado = null;
+            queryClient.invalidateQueries({ queryKey: socialFeedKeys.all });
+          }, 2000);
         }
       )
       .subscribe();
 
     return () => {
+      if (agendado) clearTimeout(agendado);
       supabase.removeChannel(channel);
     };
   }, [queryClient]);

@@ -80,3 +80,13 @@ export function destinoPosLogin(search: string, padrao = "/"): string {
 export function destinoAposRedefinirSenha(search: string, padrao = "/"): string {
   return destinoSeguro(new URLSearchParams(search).get("redirect"), padrao);
 }
+
+/**
+ * `/reset-password` expulsa para "/" quem já está autenticado — menos quando a
+ * URL traz `?token=`, o link de redefinição aprovado pelo gestor. Sem essa
+ * exceção, uma sessão viva em outra aba descartava o token sem aviso.
+ */
+export function deveRedirecionarDaRedefinicao(autenticado: boolean, search: string): boolean {
+  if (!autenticado) return false;
+  return !new URLSearchParams(search).has("token");
+}

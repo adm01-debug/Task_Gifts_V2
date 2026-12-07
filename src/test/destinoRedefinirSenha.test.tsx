@@ -1,7 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
-import { destinoAposRedefinirSenha, CHAVE_DESTINO_POS_LOGIN, destinoPosLogin } from "@/lib/redirecionamentoSeguro";
+import {
+  destinoAposRedefinirSenha,
+  CHAVE_DESTINO_POS_LOGIN,
+  destinoPosLogin,
+  deveRedirecionarDaRedefinicao,
+} from "@/lib/redirecionamentoSeguro";
 
 vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: null, loading: false }) }));
 vi.mock("@/integrations/supabase/client", () => ({
@@ -38,6 +43,13 @@ const montar = (caminho: string) =>
 describe("Destino depois da redefinição de senha (etapa 31)", () => {
   beforeEach(() => {
     sessionStorage.clear();
+  });
+
+  it("quem está logado só é expulso de /reset-password quando não há token", () => {
+    expect(deveRedirecionarDaRedefinicao(true, "")).toBe(true);
+    expect(deveRedirecionarDaRedefinicao(true, "?redirect=%2Fclima")).toBe(true);
+    expect(deveRedirecionarDaRedefinicao(true, "?token=abc-123")).toBe(false);
+    expect(deveRedirecionarDaRedefinicao(false, "")).toBe(false);
   });
 
   it("helper aceita só destino interno e descarta URL externa", () => {

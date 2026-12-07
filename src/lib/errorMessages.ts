@@ -22,11 +22,14 @@ const ERROR_MESSAGES: Record<string, string> = {
   
   // Permission errors
   "permission denied": "Você não tem permissão para esta ação.",
+  "row-level security policy": "Você não tem permissão para esta ação.",
   "not authorized": "Sessão expirada. Faça login novamente.",
   "JWT expired": "Sua sessão expirou. Faça login novamente.",
   
   // Data errors
   "duplicate key": "Este registro já existe.",
+  "JSON object requested": "Registro não encontrado.",
+  "PGRST116": "Registro não encontrado.",
   "violates foreign key": "Este item está vinculado a outros registros.",
   "null value in column": "Preencha todos os campos obrigatórios.",
   

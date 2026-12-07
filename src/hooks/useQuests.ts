@@ -4,6 +4,7 @@ import { questsService, type Quest, type QuestInsert, type QuestUpdate, type Que
 import { useAuth } from "./useAuth";
 import { toast } from "sonner";
 import { logger } from "@/services/loggingService";
+import { showErrorToast } from "@/lib/errorMessages";
 
 export const questKeys = {
   all: ["quests"] as const,
@@ -215,6 +216,7 @@ export function useAssignQuest() {
       queryClient.invalidateQueries({ queryKey: questKeys.userAssignments(data.user_id) });
       queryClient.invalidateQueries({ queryKey: questKeys.stats(data.quest_id) });
     },
+    onError: (erro) => showErrorToast(erro, "atribuir missão"),
   });
 }
 

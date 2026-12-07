@@ -42,7 +42,7 @@ import { GlobalErrorBoundary } from "@/components/GlobalErrorBoundary";
 import Index from "./pages/Index";
 import Auth from "./pages/Auth";
 import { aguardandoSegundoFator } from "@/lib/pendingTwoFactor";
-import { destinoPosLogin } from "@/lib/redirecionamentoSeguro";
+import { destinoPosLogin, deveRedirecionarDaRedefinicao } from "@/lib/redirecionamentoSeguro";
 
 // Lazy loaded routes (code splitting)
 /** Page de /pages com o mesmo loader do prefetch (src/lib/routeChunks.ts). */
@@ -248,7 +248,9 @@ const RotasDoApp = () => {
             usuário entrar sem o código e desmontaria a tela que o pede. */}
         <Route path="/auth" element={user && !aguardandoSegundoFator() ? <Navigate to={destinoPosLogin(location.search)} replace /> : <PageTransition><RotaCarregavel><Auth /></RotaCarregavel></PageTransition>} />
         <Route path="/forgot-password" element={user ? <Navigate to="/" replace /> : <PageTransition><RotaCarregavel><ForgotPassword /></RotaCarregavel></PageTransition>} />
-        <Route path="/reset-password" element={user ? <Navigate to="/" replace /> : <PageTransition><RotaCarregavel><ResetPassword /></RotaCarregavel></PageTransition>} />
+        {/* Quem chega com ?token= veio de um link de redefinição aprovado pelo gestor:
+        mandar para "/" só porque existe sessão viva em outra aba descartaria o token. */}
+        <Route path="/reset-password" element={deveRedirecionarDaRedefinicao(!!user, location.search) ? <Navigate to="/" replace /> : <PageTransition><RotaCarregavel><ResetPassword /></RotaCarregavel></PageTransition>} />
         {/* Verificação pública de certificados — acessível sem autenticação. */}
         <Route path="/verificar" element={<PageTransition><RotaCarregavel><CertificateVerify /></RotaCarregavel></PageTransition>} />
         <Route path="/verificar/:code" element={<PageTransition><RotaCarregavel><CertificateVerify /></RotaCarregavel></PageTransition>} />
