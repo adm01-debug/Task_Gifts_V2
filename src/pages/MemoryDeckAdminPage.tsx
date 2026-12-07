@@ -240,7 +240,7 @@ export default function MemoryDeckAdminPage() {
 
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <Label>Pares ({validation.usablePairs} válidos)</Label>
+                    <span className="text-sm font-medium leading-none">Pares ({validation.usablePairs} válidos)</span>
                     <Button
                       size="sm"
                       variant="outline"

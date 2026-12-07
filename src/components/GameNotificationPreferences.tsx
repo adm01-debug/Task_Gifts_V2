@@ -113,7 +113,7 @@ export function GameNotificationPreferences() {
             {ROWS.map((row) => (
               <div key={row.key} className="rounded-lg border border-border/40 bg-card/40 p-3">
                 <div className="mb-2">
-                  <Label className="text-sm font-medium">{row.label}</Label>
+                  <span className="text-sm font-medium">{row.label}</span>
                   <p className="text-xs text-muted-foreground">{row.description}</p>
                 </div>
                 <div className="grid grid-cols-3 gap-2 sm:gap-3">

@@ -49,9 +49,9 @@ export function CreatePlanForm({ profiles, onClose }: CreatePlanFormProps) {
 
       <form onSubmit={handleSubmit} className="space-y-4 mt-4">
         <div className="space-y-2">
-          <Label>Colaborador</Label>
+          <Label htmlFor="create-plan-form-1">Colaborador</Label>
           <Select value={selectedUser} onValueChange={setSelectedUser}>
-            <SelectTrigger><SelectValue placeholder="Selecione..." /></SelectTrigger>
+            <SelectTrigger id="create-plan-form-1"><SelectValue placeholder="Selecione..." /></SelectTrigger>
             <SelectContent>
               {profiles.map((profile) => (
                 <SelectItem key={profile.id} value={profile.id}>
@@ -69,18 +69,18 @@ export function CreatePlanForm({ profiles, onClose }: CreatePlanFormProps) {
         </div>
 
         <div className="space-y-2">
-          <Label>Título do plano</Label>
-          <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="ex: desenvolvimento de Liderança" />
+          <Label htmlFor="create-plan-form-2">Título do plano</Label>
+          <Input id="create-plan-form-2" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="ex: desenvolvimento de Liderança" />
         </div>
 
         <div className="space-y-2">
-          <Label>Descrição</Label>
-          <Textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Objetivos e contexto do plano..." rows={3} />
+          <Label htmlFor="create-plan-form-3">Descrição</Label>
+          <Textarea id="create-plan-form-3" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Objetivos e contexto do plano..." rows={3} />
         </div>
 
         <div className="space-y-2">
-          <Label>Data alvo</Label>
-          <Input type="date" value={targetDate} onChange={(e) => setTargetDate(e.target.value)} />
+          <Label htmlFor="create-plan-form-4">Data alvo</Label>
+          <Input id="create-plan-form-4" type="date" value={targetDate} onChange={(e) => setTargetDate(e.target.value)} />
         </div>
 
         <div className="flex justify-end gap-3 pt-4">

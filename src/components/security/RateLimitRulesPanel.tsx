@@ -135,16 +135,16 @@ export function RateLimitRulesPanel() {
               </DialogHeader>
               <div className="space-y-4 pt-4">
                 <div>
-                  <Label>Nome</Label>
-                  <Input
+                  <Label htmlFor="rate-limit-rules-panel-1">Nome</Label>
+                  <Input id="rate-limit-rules-panel-1"
                     placeholder="Ex: aPI Geral"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   />
                 </div>
                 <div>
-                  <Label>Padrão do endereço</Label>
-                  <Input
+                  <Label htmlFor="rate-limit-rules-panel-2">Padrão do endereço</Label>
+                  <Input id="rate-limit-rules-panel-2"
                     placeholder="Ex: /api/*"
                     value={formData.endpoint_pattern}
                     onChange={(e) => setFormData({ ...formData, endpoint_pattern: e.target.value })}
@@ -152,16 +152,16 @@ export function RateLimitRulesPanel() {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label>Requisições/min</Label>
-                    <Input
+                    <Label htmlFor="rate-limit-rules-panel-3">Requisições/min</Label>
+                    <Input id="rate-limit-rules-panel-3"
                       type="number"
                       value={formData.requests_per_minute}
                       onChange={(e) => setFormData({ ...formData, requests_per_minute: parseInt(e.target.value) })}
                     />
                   </div>
                   <div>
-                    <Label>Requisições/hora</Label>
-                    <Input
+                    <Label htmlFor="rate-limit-rules-panel-4">Requisições/hora</Label>
+                    <Input id="rate-limit-rules-panel-4"
                       type="number"
                       value={formData.requests_per_hour}
                       onChange={(e) => setFormData({ ...formData, requests_per_hour: parseInt(e.target.value) })}
@@ -169,22 +169,22 @@ export function RateLimitRulesPanel() {
                   </div>
                 </div>
                 <div>
-                  <Label>Duração do bloqueio (min)</Label>
-                  <Input
+                  <Label htmlFor="rate-limit-rules-panel-5">Duração do bloqueio (min)</Label>
+                  <Input id="rate-limit-rules-panel-5"
                     type="number"
                     value={formData.block_duration_minutes}
                     onChange={(e) => setFormData({ ...formData, block_duration_minutes: parseInt(e.target.value) })}
                   />
                 </div>
                 <div className="flex items-center justify-between">
-                  <Label>Aplicar a autenticados</Label>
+                  <span className="text-sm font-medium leading-none">Aplicar a autenticados</span>
                   <Switch
                     checked={formData.applies_to_authenticated}
                     onCheckedChange={(checked) => setFormData({ ...formData, applies_to_authenticated: checked })}
                   />
                 </div>
                 <div className="flex items-center justify-between">
-                  <Label>Aplicar a anônimos</Label>
+                  <span className="text-sm font-medium leading-none">Aplicar a anônimos</span>
                   <Switch
                     checked={formData.applies_to_anonymous}
                     onCheckedChange={(checked) => setFormData({ ...formData, applies_to_anonymous: checked })}

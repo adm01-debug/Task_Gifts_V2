@@ -65,9 +65,9 @@ export function CreateEvaluationForm({ profiles, onClose }: CreateEvaluationForm
 
       <form onSubmit={handleSubmit} className="space-y-4 mt-4">
         <div className="space-y-2">
-          <Label>Colaborador</Label>
+          <Label htmlFor="create-evaluation-form-1">Colaborador</Label>
           <Select value={selectedUser} onValueChange={setSelectedUser}>
-            <SelectTrigger><SelectValue placeholder="Selecione..." /></SelectTrigger>
+            <SelectTrigger id="create-evaluation-form-1"><SelectValue placeholder="Selecione..." /></SelectTrigger>
             <SelectContent>
               {profiles.map((profile) => (
                 <SelectItem key={profile.id} value={profile.id}>
@@ -85,13 +85,13 @@ export function CreateEvaluationForm({ profiles, onClose }: CreateEvaluationForm
         </div>
 
         <div className="space-y-2">
-          <Label>Período</Label>
-          <Input value={period} onChange={(e) => setPeriod(e.target.value)} placeholder="ex: 2024-Q1" />
+          <Label htmlFor="create-evaluation-form-2">Período</Label>
+          <Input id="create-evaluation-form-2" value={period} onChange={(e) => setPeriod(e.target.value)} placeholder="ex: 2024-Q1" />
         </div>
 
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <Label>Desempenho</Label>
+            <span className="text-sm font-medium leading-none">Desempenho</span>
             <span className="text-sm font-medium">{performanceScore[0]}%</span>
           </div>
           <Slider value={performanceScore} onValueChange={setPerformanceScore} max={100} step={1} />
@@ -99,7 +99,7 @@ export function CreateEvaluationForm({ profiles, onClose }: CreateEvaluationForm
 
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <Label>Potencial</Label>
+            <span className="text-sm font-medium leading-none">Potencial</span>
             <span className="text-sm font-medium">{potentialScore[0]}%</span>
           </div>
           <Slider value={potentialScore} onValueChange={setPotentialScore} max={100} step={1} />
@@ -113,23 +113,23 @@ export function CreateEvaluationForm({ profiles, onClose }: CreateEvaluationForm
         </div>
 
         <div className="space-y-2">
-          <Label>Notas sobre desempenho</Label>
-          <Textarea value={performanceNotes} onChange={(e) => setPerformanceNotes(e.target.value)} placeholder="Observações sobre o desempenho..." rows={2} />
+          <Label htmlFor="create-evaluation-form-3">Notas sobre desempenho</Label>
+          <Textarea id="create-evaluation-form-3" value={performanceNotes} onChange={(e) => setPerformanceNotes(e.target.value)} placeholder="Observações sobre o desempenho..." rows={2} />
         </div>
 
         <div className="space-y-2">
-          <Label>Notas sobre potencial</Label>
-          <Textarea value={potentialNotes} onChange={(e) => setPotentialNotes(e.target.value)} placeholder="Observações sobre o potencial..." rows={2} />
+          <Label htmlFor="create-evaluation-form-4">Notas sobre potencial</Label>
+          <Textarea id="create-evaluation-form-4" value={potentialNotes} onChange={(e) => setPotentialNotes(e.target.value)} placeholder="Observações sobre o potencial..." rows={2} />
         </div>
 
         <div className="space-y-2">
-          <Label>Pontos fortes (separados por vírgula)</Label>
-          <Input value={strengths} onChange={(e) => setStrengths(e.target.value)} placeholder="Liderança, Comunicação, Técnico..." />
+          <Label htmlFor="create-evaluation-form-5">Pontos fortes (separados por vírgula)</Label>
+          <Input id="create-evaluation-form-5" value={strengths} onChange={(e) => setStrengths(e.target.value)} placeholder="Liderança, Comunicação, Técnico..." />
         </div>
 
         <div className="space-y-2">
-          <Label>Áreas de Desenvolvimento (separados por vírgula)</Label>
-          <Input value={developmentAreas} onChange={(e) => setDevelopmentAreas(e.target.value)} placeholder="Gestão de tempo, Delegação..." />
+          <Label htmlFor="create-evaluation-form-6">Áreas de Desenvolvimento (separados por vírgula)</Label>
+          <Input id="create-evaluation-form-6" value={developmentAreas} onChange={(e) => setDevelopmentAreas(e.target.value)} placeholder="Gestão de tempo, Delegação..." />
         </div>
 
         <div className="flex justify-end gap-3 pt-4">

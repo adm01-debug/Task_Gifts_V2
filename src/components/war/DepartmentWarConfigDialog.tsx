@@ -192,7 +192,7 @@ export function DepartmentWarConfigDialog({
 
             {/* Departamentos */}
             <section className="space-y-2">
-              <Label>Departamentos na disputa</Label>
+              <span className="text-sm font-medium leading-none">Departamentos na disputa</span>
               {loadingOptions ? (
                 <p className="text-sm text-muted-foreground">Carregando departamentos…</p>
               ) : !options || options.length === 0 ? (
@@ -232,7 +232,7 @@ export function DepartmentWarConfigDialog({
 
             {/* Métricas */}
             <section className="space-y-2">
-              <Label>Métricas que pontuam</Label>
+              <span className="text-sm font-medium leading-none">Métricas que pontuam</span>
               <p className="text-xs text-muted-foreground">
                 Todas as métricas abaixo são alimentadas automaticamente pelos eventos
                 reais do sistema — ninguém precisa lançar pontos à mão.
@@ -277,7 +277,7 @@ export function DepartmentWarConfigDialog({
             <section className="space-y-4">
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <Label>Fator de equilíbrio entre áreas</Label>
+                  <span className="text-sm font-medium leading-none">Fator de equilíbrio entre áreas</span>
                   <Badge variant="secondary">{draft.fairness_alpha.toFixed(2)}</Badge>
                 </div>
                 <Slider
@@ -294,7 +294,7 @@ export function DepartmentWarConfigDialog({
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <Label>Bônus por adesão</Label>
+                  <span className="text-sm font-medium leading-none">Bônus por adesão</span>
                   <Badge variant="secondary">
                     +{Math.round(draft.participation_bonus * 100)}%
                   </Badge>
@@ -322,7 +322,7 @@ export function DepartmentWarConfigDialog({
 
             {/* Premiação */}
             <section className="space-y-3">
-              <Label>Premiação</Label>
+              <span className="text-sm font-medium leading-none">Premiação</span>
               <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
                 <div className="space-y-1.5">
                   <Label htmlFor="war-coins" className="text-xs text-muted-foreground">
@@ -363,9 +363,9 @@ export function DepartmentWarConfigDialog({
               </div>
 
               <div className="space-y-2">
-                <Label className="text-xs text-muted-foreground">
+                <span className="text-xs text-muted-foreground">
                   Fatia do prêmio por colocação
-                </Label>
+                </span>
                 {draft.placement_shares.map((share, index) => (
                   <div key={index} className="flex items-center gap-3">
                     <span className="w-16 text-sm text-muted-foreground">{index + 1}º lugar</span>

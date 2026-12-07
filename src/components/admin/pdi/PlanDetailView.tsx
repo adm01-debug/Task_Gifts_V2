@@ -97,12 +97,12 @@ export function PlanDetailView({ planId, profiles }: PlanDetailViewProps) {
         </Card>
 
         <div className="flex items-center gap-2">
-          <Label className="min-w-fit">Status:</Label>
+          <Label htmlFor="plan-detail-view-1" className="min-w-fit">Status:</Label>
           <Select
             value={plan.status}
             onValueChange={(status) => updatePlan.mutate({ id: planId, status: status as "draft" | "active" | "completed" | "cancelled" })}
           >
-            <SelectTrigger className="w-[150px]"><SelectValue /></SelectTrigger>
+            <SelectTrigger id="plan-detail-view-1" className="w-[150px]"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="draft">Rascunho</SelectItem>
               <SelectItem value="active">Ativo</SelectItem>

@@ -838,8 +838,8 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
                 />
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                   <div>
-                    <Label className="text-caption text-muted-foreground">Responsável</Label>
-                    <Input
+                    <Label htmlFor="postmortems-1" className="text-caption text-muted-foreground">Responsável</Label>
+                    <Input id="postmortems-1"
                       defaultValue={it.owner_label ?? ""}
                       onBlur={(e) => {
                         if ((e.target.value || null) !== it.owner_label) update.mutate({ id: it.id, owner_label: e.target.value || null });
@@ -849,8 +849,8 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
                     />
                   </div>
                   <div>
-                    <Label className="text-caption text-muted-foreground">Prazo</Label>
-                    <Input
+                    <Label htmlFor="postmortems-2" className="text-caption text-muted-foreground">Prazo</Label>
+                    <Input id="postmortems-2"
                       type="date"
                       defaultValue={it.due_date ?? ""}
                       onBlur={(e) => {
@@ -860,12 +860,12 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
                     />
                   </div>
                   <div>
-                    <Label className="text-caption text-muted-foreground">Prioridade</Label>
+                    <Label htmlFor="postmortems-3" className="text-caption text-muted-foreground">Prioridade</Label>
                     <Select
                       value={it.priority}
                       onValueChange={(v) => update.mutate({ id: it.id, priority: v as ActionItem["priority"] })}
                     >
-                      <SelectTrigger className="h-8 text-xs"><SelectValue /></SelectTrigger>
+                      <SelectTrigger id="postmortems-3" className="h-8 text-xs"><SelectValue /></SelectTrigger>
                       <SelectContent>
                         <SelectItem value="low">Baixa</SelectItem>
                         <SelectItem value="medium">Média</SelectItem>
@@ -875,12 +875,12 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
                     </Select>
                   </div>
                   <div>
-                    <Label className="text-caption text-muted-foreground">Status</Label>
+                    <Label htmlFor="postmortems-4" className="text-caption text-muted-foreground">Status</Label>
                     <Select
                       value={it.status}
                       onValueChange={(v) => update.mutate({ id: it.id, status: v as ActionItem["status"] })}
                     >
-                      <SelectTrigger className="h-8 text-xs"><SelectValue /></SelectTrigger>
+                      <SelectTrigger id="postmortems-4" className="h-8 text-xs"><SelectValue /></SelectTrigger>
                       <SelectContent>
                         <SelectItem value="open">Aberto</SelectItem>
                         <SelectItem value="in_progress">Em progresso</SelectItem>
@@ -1064,8 +1064,8 @@ function Editor({ initial, onSaved }: { initial: Postmortem; onSaved: () => void
           ["lessons_learned", "Lições aprendidas"],
         ] as const).map(([field, label]) => (
           <div key={field}>
-            <Label className="text-xs">{label}</Label>
-            <Textarea
+            <Label htmlFor="postmortems-5" className="text-xs">{label}</Label>
+            <Textarea id="postmortems-5"
               value={draft[field] ?? ""}
               onChange={(e) => setDraft({ ...draft, [field]: e.target.value } as Postmortem)}
               rows={field === "timeline" || field === "summary" ? 6 : 4}

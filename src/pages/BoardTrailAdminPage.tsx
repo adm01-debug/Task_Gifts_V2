@@ -242,7 +242,7 @@ export default function BoardTrailAdminPage() {
               </div>
 
               <div className="space-y-1">
-                <Label>Departamento</Label>
+                <Label htmlFor="board-trail-admin-page-1">Departamento</Label>
                 <Select
                   value={draft.departmentId ?? NO_DEPARTMENT}
                   onValueChange={(value) =>
@@ -268,14 +268,14 @@ export default function BoardTrailAdminPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <Label>Status</Label>
+                  <Label htmlFor="board-trail-admin-page-2">Status</Label>
                   <Select
                     value={draft.status}
                     onValueChange={(value) =>
                       setDraft((prev) => ({ ...prev, status: value as TrailDraft["status"] }))
                     }
                   >
-                    <SelectTrigger aria-label="Status">
+                    <SelectTrigger id="board-trail-admin-page-2" aria-label="Status">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>

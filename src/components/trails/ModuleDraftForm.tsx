@@ -172,7 +172,7 @@ export const ModuleDraftForm = memo(function ModuleDraftForm({
       {draft.content_type === "quiz" && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <Label>Perguntas</Label>
+            <span className="text-sm font-medium leading-none">Perguntas</span>
             <Button
               type="button"
               variant="outline"
@@ -283,7 +283,7 @@ export const ModuleDraftForm = memo(function ModuleDraftForm({
       {draft.content_type === "flashcard" && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <Label>Cards</Label>
+            <span className="text-sm font-medium leading-none">Cards</span>
             <Button
               type="button"
               variant="outline"
@@ -347,7 +347,7 @@ export const ModuleDraftForm = memo(function ModuleDraftForm({
       {(draft.content_type === "checklist" || draft.content_type === "simulation") && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <Label>Itens</Label>
+            <span className="text-sm font-medium leading-none">Itens</span>
             <Button
               type="button"
               variant="outline"

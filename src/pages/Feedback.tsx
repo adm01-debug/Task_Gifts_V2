@@ -166,7 +166,7 @@ export default function Feedback() {
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label>Pontuação geral</Label>
+              <span className="text-sm font-medium leading-none">Pontuação geral</span>
               <RadioGroup value={overallRating} onValueChange={(v) => setOverallRating(v as "1" | "2" | "3" | "4" | "5")} className="flex gap-2">
                 {["1", "2", "3", "4", "5"].map((v) => (
                   <div key={v} className="flex items-center gap-1">

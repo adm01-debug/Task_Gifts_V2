@@ -284,9 +284,9 @@ export const PositionsManager = () => {
                     </DialogHeader>
                     <div className="grid grid-cols-2 gap-4">
                       <div className="col-span-2">
-                        <Label>Cargo *</Label>
+                        <Label htmlFor="positions-manager-1">Cargo *</Label>
                         <Select value={templateForm.position_id} onValueChange={(v) => setTemplateForm({ ...templateForm, position_id: v })}>
-                          <SelectTrigger><SelectValue placeholder="Selecione o cargo" /></SelectTrigger>
+                          <SelectTrigger id="positions-manager-1"><SelectValue placeholder="Selecione o cargo" /></SelectTrigger>
                           <SelectContent>
                             {positions.map((p) => (
                               <SelectItem key={p.id} value={p.id}>{p.name}</SelectItem>
@@ -295,17 +295,17 @@ export const PositionsManager = () => {
                         </Select>
                       </div>
                       <div className="col-span-2">
-                        <Label>Título da Tarefa *</Label>
-                        <Input value={templateForm.title} onChange={(e) => setTemplateForm({ ...templateForm, title: e.target.value })} placeholder="Ex: Atualizar pipeline de vendas" />
+                        <Label htmlFor="positions-manager-2">Título da Tarefa *</Label>
+                        <Input id="positions-manager-2" value={templateForm.title} onChange={(e) => setTemplateForm({ ...templateForm, title: e.target.value })} placeholder="Ex: Atualizar pipeline de vendas" />
                       </div>
                       <div className="col-span-2">
-                        <Label>Descrição</Label>
-                        <Textarea value={templateForm.description} onChange={(e) => setTemplateForm({ ...templateForm, description: e.target.value })} placeholder="Detalhes da tarefa..." />
+                        <Label htmlFor="positions-manager-3">Descrição</Label>
+                        <Textarea id="positions-manager-3" value={templateForm.description} onChange={(e) => setTemplateForm({ ...templateForm, description: e.target.value })} placeholder="Detalhes da tarefa..." />
                       </div>
                       <div>
-                        <Label>Frequência</Label>
+                        <Label htmlFor="positions-manager-4">Frequência</Label>
                         <Select value={templateForm.frequency} onValueChange={(v) => setTemplateForm({ ...templateForm, frequency: v })}>
-                          <SelectTrigger><SelectValue /></SelectTrigger>
+                          <SelectTrigger id="positions-manager-4"><SelectValue /></SelectTrigger>
                           <SelectContent>
                             <SelectItem value="daily">Diária</SelectItem>
                             <SelectItem value="weekly">Semanal</SelectItem>
@@ -314,9 +314,9 @@ export const PositionsManager = () => {
                         </Select>
                       </div>
                       <div>
-                        <Label>Prioridade</Label>
+                        <Label htmlFor="positions-manager-5">Prioridade</Label>
                         <Select value={templateForm.priority} onValueChange={(v) => setTemplateForm({ ...templateForm, priority: v })}>
-                          <SelectTrigger><SelectValue /></SelectTrigger>
+                          <SelectTrigger id="positions-manager-5"><SelectValue /></SelectTrigger>
                           <SelectContent>
                             <SelectItem value="low">Baixa</SelectItem>
                             <SelectItem value="medium">Média</SelectItem>
@@ -326,28 +326,28 @@ export const PositionsManager = () => {
                         </Select>
                       </div>
                       <div>
-                        <Label>Prazo (horas)</Label>
-                        <Input type="number" value={templateForm.deadline_hours} onChange={(e) => setTemplateForm({ ...templateForm, deadline_hours: parseInt(e.target.value) || 24 })} />
+                        <Label htmlFor="positions-manager-6">Prazo (horas)</Label>
+                        <Input id="positions-manager-6" type="number" value={templateForm.deadline_hours} onChange={(e) => setTemplateForm({ ...templateForm, deadline_hours: parseInt(e.target.value) || 24 })} />
                       </div>
                       <div>
-                        <Label>Duração Estimada (min)</Label>
-                        <Input type="number" value={templateForm.expected_duration_minutes} onChange={(e) => setTemplateForm({ ...templateForm, expected_duration_minutes: parseInt(e.target.value) || 60 })} />
+                        <Label htmlFor="positions-manager-7">Duração Estimada (min)</Label>
+                        <Input id="positions-manager-7" type="number" value={templateForm.expected_duration_minutes} onChange={(e) => setTemplateForm({ ...templateForm, expected_duration_minutes: parseInt(e.target.value) || 60 })} />
                       </div>
                       <div>
-                        <Label>XP recompensa</Label>
-                        <Input type="number" value={templateForm.xp_reward} onChange={(e) => setTemplateForm({ ...templateForm, xp_reward: parseInt(e.target.value) || 0 })} />
+                        <Label htmlFor="positions-manager-8">XP recompensa</Label>
+                        <Input id="positions-manager-8" type="number" value={templateForm.xp_reward} onChange={(e) => setTemplateForm({ ...templateForm, xp_reward: parseInt(e.target.value) || 0 })} />
                       </div>
                       <div>
-                        <Label>Moedas recompensa</Label>
-                        <Input type="number" value={templateForm.coin_reward} onChange={(e) => setTemplateForm({ ...templateForm, coin_reward: parseInt(e.target.value) || 0 })} />
+                        <Label htmlFor="positions-manager-9">Moedas recompensa</Label>
+                        <Input id="positions-manager-9" type="number" value={templateForm.coin_reward} onChange={(e) => setTemplateForm({ ...templateForm, coin_reward: parseInt(e.target.value) || 0 })} />
                       </div>
                       <div>
-                        <Label>Penalidade Atraso (XP)</Label>
-                        <Input type="number" value={templateForm.xp_penalty_late} onChange={(e) => setTemplateForm({ ...templateForm, xp_penalty_late: parseInt(e.target.value) || 0 })} />
+                        <Label htmlFor="positions-manager-10">Penalidade Atraso (XP)</Label>
+                        <Input id="positions-manager-10" type="number" value={templateForm.xp_penalty_late} onChange={(e) => setTemplateForm({ ...templateForm, xp_penalty_late: parseInt(e.target.value) || 0 })} />
                       </div>
                       <div>
-                        <Label>Penalidade Retrabalho (XP)</Label>
-                        <Input type="number" value={templateForm.xp_penalty_rework} onChange={(e) => setTemplateForm({ ...templateForm, xp_penalty_rework: parseInt(e.target.value) || 0 })} />
+                        <Label htmlFor="positions-manager-11">Penalidade Retrabalho (XP)</Label>
+                        <Input id="positions-manager-11" type="number" value={templateForm.xp_penalty_rework} onChange={(e) => setTemplateForm({ ...templateForm, xp_penalty_rework: parseInt(e.target.value) || 0 })} />
                       </div>
                     </div>
                     <DialogFooter>

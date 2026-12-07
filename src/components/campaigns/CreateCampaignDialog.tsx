@@ -68,16 +68,16 @@ export function CreateCampaignDialog({ trigger }: CreateCampaignDialogProps) {
         </DialogHeader>
         <div className="grid gap-4 py-4">
           <div className="grid gap-2">
-            <Label>Nome*</Label>
-            <Input
+            <Label htmlFor="create-campaign-dialog-1">Nome*</Label>
+            <Input id="create-campaign-dialog-1"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               placeholder="Ex: blitz Fevereiro — Upsell Premium"
             />
           </div>
           <div className="grid gap-2">
-            <Label>Descrição</Label>
-            <Textarea
+            <Label htmlFor="create-campaign-dialog-2">Descrição</Label>
+            <Textarea id="create-campaign-dialog-2"
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
               placeholder="Mecânica, público-alvo, prêmios extras..."
@@ -86,29 +86,29 @@ export function CreateCampaignDialog({ trigger }: CreateCampaignDialogProps) {
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="grid gap-2">
-              <Label>Produto</Label>
-              <Input value={form.product_name} onChange={(e) => setForm({ ...form, product_name: e.target.value })} placeholder="Ex: kit Premium" />
+              <Label htmlFor="create-campaign-dialog-3">Produto</Label>
+              <Input id="create-campaign-dialog-3" value={form.product_name} onChange={(e) => setForm({ ...form, product_name: e.target.value })} placeholder="Ex: kit Premium" />
             </div>
             <div className="grid gap-2">
-              <Label>SKU</Label>
-              <Input value={form.sku} onChange={(e) => setForm({ ...form, sku: e.target.value })} placeholder="Ex: SKU-12345" />
-            </div>
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div className="grid gap-2">
-              <Label>Início*</Label>
-              <Input type="date" value={form.start_date} onChange={(e) => setForm({ ...form, start_date: e.target.value })} />
-            </div>
-            <div className="grid gap-2">
-              <Label>Fim*</Label>
-              <Input type="date" value={form.end_date} onChange={(e) => setForm({ ...form, end_date: e.target.value })} />
+              <Label htmlFor="create-campaign-dialog-4">SKU</Label>
+              <Input id="create-campaign-dialog-4" value={form.sku} onChange={(e) => setForm({ ...form, sku: e.target.value })} placeholder="Ex: SKU-12345" />
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="grid gap-2">
-              <Label>Métrica</Label>
+              <Label htmlFor="create-campaign-dialog-5">Início*</Label>
+              <Input id="create-campaign-dialog-5" type="date" value={form.start_date} onChange={(e) => setForm({ ...form, start_date: e.target.value })} />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="create-campaign-dialog-6">Fim*</Label>
+              <Input id="create-campaign-dialog-6" type="date" value={form.end_date} onChange={(e) => setForm({ ...form, end_date: e.target.value })} />
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="grid gap-2">
+              <Label htmlFor="create-campaign-dialog-7">Métrica</Label>
               <Select value={form.metric_key} onValueChange={(v) => setForm({ ...form, metric_key: v })}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger id="create-campaign-dialog-7"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="sales_amount">Valor de vendas (R$)</SelectItem>
                   <SelectItem value="units_sold">Unidades vendidas</SelectItem>
@@ -118,28 +118,28 @@ export function CreateCampaignDialog({ trigger }: CreateCampaignDialogProps) {
               </Select>
             </div>
             <div className="grid gap-2">
-              <Label>Unidade</Label>
-              <Input value={form.metric_unit} onChange={(e) => setForm({ ...form, metric_unit: e.target.value })} />
+              <Label htmlFor="create-campaign-dialog-8">Unidade</Label>
+              <Input id="create-campaign-dialog-8" value={form.metric_unit} onChange={(e) => setForm({ ...form, metric_unit: e.target.value })} />
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="grid gap-2">
-              <Label>Meta global</Label>
-              <Input type="number" value={form.target_global} onChange={(e) => setForm({ ...form, target_global: Number(e.target.value) })} />
+              <Label htmlFor="create-campaign-dialog-9">Meta global</Label>
+              <Input id="create-campaign-dialog-9" type="number" value={form.target_global} onChange={(e) => setForm({ ...form, target_global: Number(e.target.value) })} />
             </div>
             <div className="grid gap-2">
-              <Label>Meta individual padrão</Label>
-              <Input type="number" value={form.target_individual_default} onChange={(e) => setForm({ ...form, target_individual_default: Number(e.target.value) })} />
+              <Label htmlFor="create-campaign-dialog-10">Meta individual padrão</Label>
+              <Input id="create-campaign-dialog-10" type="number" value={form.target_individual_default} onChange={(e) => setForm({ ...form, target_individual_default: Number(e.target.value) })} />
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="grid gap-2">
-              <Label>XP ao bater meta</Label>
-              <Input type="number" value={form.xp_reward} onChange={(e) => setForm({ ...form, xp_reward: Number(e.target.value) })} />
+              <Label htmlFor="create-campaign-dialog-11">XP ao bater meta</Label>
+              <Input id="create-campaign-dialog-11" type="number" value={form.xp_reward} onChange={(e) => setForm({ ...form, xp_reward: Number(e.target.value) })} />
             </div>
             <div className="grid gap-2">
-              <Label>Moedas ao bater meta</Label>
-              <Input type="number" value={form.coin_reward} onChange={(e) => setForm({ ...form, coin_reward: Number(e.target.value) })} />
+              <Label htmlFor="create-campaign-dialog-12">Moedas ao bater meta</Label>
+              <Input id="create-campaign-dialog-12" type="number" value={form.coin_reward} onChange={(e) => setForm({ ...form, coin_reward: Number(e.target.value) })} />
             </div>
           </div>
           <div className="rounded-lg border border-dashed p-3 space-y-3">
@@ -150,8 +150,8 @@ export function CreateCampaignDialog({ trigger }: CreateCampaignDialogProps) {
             </p>
             <div className="grid grid-cols-2 gap-3">
               <div className="grid gap-2">
-                <Label>XP do pool da equipe</Label>
-                <Input
+                <Label htmlFor="create-campaign-dialog-13">XP do pool da equipe</Label>
+                <Input id="create-campaign-dialog-13"
                   type="number"
                   min={0}
                   value={form.team_pool_xp}
@@ -159,8 +159,8 @@ export function CreateCampaignDialog({ trigger }: CreateCampaignDialogProps) {
                 />
               </div>
               <div className="grid gap-2">
-                <Label>Moedas do pool da equipe</Label>
-                <Input
+                <Label htmlFor="create-campaign-dialog-14">Moedas do pool da equipe</Label>
+                <Input id="create-campaign-dialog-14"
                   type="number"
                   min={0}
                   value={form.team_pool_coins}
@@ -169,12 +169,12 @@ export function CreateCampaignDialog({ trigger }: CreateCampaignDialogProps) {
               </div>
             </div>
             <div className="grid gap-2">
-              <Label>Forma de rateio</Label>
+              <Label htmlFor="create-campaign-dialog-15">Forma de rateio</Label>
               <Select
                 value={form.team_share}
                 onValueChange={(v: "proportional" | "equal") => setForm({ ...form, team_share: v })}
               >
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger id="create-campaign-dialog-15"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="proportional">Proporcional à contribuição</SelectItem>
                   <SelectItem value="equal">Igualitário entre os membros</SelectItem>
@@ -184,12 +184,12 @@ export function CreateCampaignDialog({ trigger }: CreateCampaignDialogProps) {
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="grid gap-2">
-              <Label>Departamento / segmento</Label>
+              <Label htmlFor="create-campaign-dialog-16">Departamento / segmento</Label>
               <Select
                 value={form.department_id}
                 onValueChange={(v) => setForm({ ...form, department_id: v })}
               >
-                <SelectTrigger><SelectValue placeholder="Todos" /></SelectTrigger>
+                <SelectTrigger id="create-campaign-dialog-16"><SelectValue placeholder="Todos" /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">Todos os departamentos</SelectItem>
                   {departments.map((d) => (
@@ -202,9 +202,9 @@ export function CreateCampaignDialog({ trigger }: CreateCampaignDialogProps) {
               </p>
             </div>
             <div className="grid gap-2">
-              <Label>Status inicial</Label>
+              <Label htmlFor="create-campaign-dialog-17">Status inicial</Label>
               <Select value={form.status} onValueChange={(v: "draft" | "active") => setForm({ ...form, status: v })}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger id="create-campaign-dialog-17"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="draft">Rascunho</SelectItem>
                   <SelectItem value="active">Ativa (já publicar)</SelectItem>

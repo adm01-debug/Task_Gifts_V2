@@ -909,9 +909,9 @@ function AdminMissionsTab() {
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
             <div className="space-y-1">
-              <Label>Quem faz</Label>
+              <Label htmlFor="mentoria-1">Quem faz</Label>
               <Select value={missionType} onValueChange={(value) => setMissionType(value as MentorshipMissionType)}>
-                <SelectTrigger>
+                <SelectTrigger id="mentoria-1">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -923,9 +923,9 @@ function AdminMissionsTab() {
             </div>
 
             <div className="space-y-1">
-              <Label>Dificuldade</Label>
+              <Label htmlFor="mentoria-2">Dificuldade</Label>
               <Select value={difficulty} onValueChange={(value) => setDifficulty(value as MentorshipDifficulty)}>
-                <SelectTrigger>
+                <SelectTrigger id="mentoria-2">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

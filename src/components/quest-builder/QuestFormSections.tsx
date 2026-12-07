@@ -48,7 +48,7 @@ export function BasicInfoSection({
       </div>
       <div className="flex gap-4">
         <div>
-          <Label className="mb-2 block text-sm">Ícone</Label>
+          <span className="mb-2 block text-sm">Ícone</span>
           <IconPicker value={icon} onChange={setIcon} />
         </div>
         <div className="flex-1 space-y-4">
@@ -165,7 +165,7 @@ export function AdvancedSection({
       <div>
         <div className="mb-2 flex items-center gap-2">
           <Tag className="h-4 w-4 text-muted-foreground" />
-          <Label>Tags</Label>
+          <span className="text-sm font-medium leading-none">Tags</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {tags.map((tag) => (

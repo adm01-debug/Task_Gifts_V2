@@ -111,10 +111,10 @@ export default function Checkins() {
           <DialogContent className="sm:max-w-[500px]">
             <DialogHeader><DialogTitle>Agendar Check-in 1:1</DialogTitle></DialogHeader>
             <div className="space-y-4">
-              <div><Label>Colaborador *</Label><Select value={newCheckin.employee_id} onValueChange={(v) => setNewCheckin({ ...newCheckin, employee_id: v })}><SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger><SelectContent>{profiles?.map((p) => <SelectItem key={p.id} value={p.id}>{(p as Profile).display_name || (p as Profile).email}</SelectItem>)}</SelectContent></Select></div>
-              <div><Label>Template (opcional)</Label><Select value={newCheckin.template_id} onValueChange={(v) => setNewCheckin({ ...newCheckin, template_id: v })}><SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger><SelectContent>{templates.map((t) => <SelectItem key={t.id} value={t.id}>{(t as CheckinTemplate).name}</SelectItem>)}</SelectContent></Select></div>
-              <div><Label>Data e Hora *</Label><Input type="datetime-local" value={newCheckin.scheduled_at} onChange={(e) => setNewCheckin({ ...newCheckin, scheduled_at: e.target.value })} /></div>
-              <div><Label>Notas</Label><Textarea value={newCheckin.notes} onChange={(e) => setNewCheckin({ ...newCheckin, notes: e.target.value })} placeholder="Observações..." /></div>
+              <div><Label htmlFor="checkins-1">Colaborador *</Label><Select value={newCheckin.employee_id} onValueChange={(v) => setNewCheckin({ ...newCheckin, employee_id: v })}><SelectTrigger id="checkins-1"><SelectValue placeholder="Selecione" /></SelectTrigger><SelectContent>{profiles?.map((p) => <SelectItem key={p.id} value={p.id}>{(p as Profile).display_name || (p as Profile).email}</SelectItem>)}</SelectContent></Select></div>
+              <div><Label htmlFor="checkins-2">Template (opcional)</Label><Select value={newCheckin.template_id} onValueChange={(v) => setNewCheckin({ ...newCheckin, template_id: v })}><SelectTrigger id="checkins-2"><SelectValue placeholder="Selecione" /></SelectTrigger><SelectContent>{templates.map((t) => <SelectItem key={t.id} value={t.id}>{(t as CheckinTemplate).name}</SelectItem>)}</SelectContent></Select></div>
+              <div><Label htmlFor="checkins-3">Data e Hora *</Label><Input id="checkins-3" type="datetime-local" value={newCheckin.scheduled_at} onChange={(e) => setNewCheckin({ ...newCheckin, scheduled_at: e.target.value })} /></div>
+              <div><Label htmlFor="checkins-4">Notas</Label><Textarea id="checkins-4" value={newCheckin.notes} onChange={(e) => setNewCheckin({ ...newCheckin, notes: e.target.value })} placeholder="Observações..." /></div>
               <Button onClick={handleCreateCheckin} className="w-full" disabled={isCreating}>{isCreating ? "Agendando..." : "Agendar Check-in"}</Button>
             </div>
           </DialogContent>
@@ -174,7 +174,7 @@ export default function Checkins() {
               </div>
               {selectedCheckin.status !== "completed" && (
                 <div>
-                  <Label id="mood-label" className="mb-2 block">Como você está se sentindo?</Label>
+                  <span className="mb-2 block">Como você está se sentindo?</span>
                   {/* Um emoji sozinho nao tem nome lido por leitor de tela, e a
                       selecao era comunicada apenas por cor. O grupo segue o
                       padrao de radio do ARIA APG. */}
@@ -197,11 +197,11 @@ export default function Checkins() {
                 </div>
               )}
               <div>
-                <Label className="mb-2 block">Ações de acompanhamento</Label>
+                <Label htmlFor="checkins-5" className="mb-2 block">Ações de acompanhamento</Label>
                 <div className="space-y-2 mb-3">{(selectedCheckin.action_items as ActionItem[] | null)?.map((item) => (<div key={item.id} className="flex items-center gap-2"><Checkbox checked={item.completed} onCheckedChange={() => toggleActionItem({ checkinId: selectedCheckin.id, itemId: item.id })} /><span className={item.completed ? "line-through text-muted-foreground" : ""}>{item.text}</span></div>))}</div>
-                <div className="flex gap-2"><Input placeholder="Nova ação..." value={newActionItem} onChange={(e) => setNewActionItem(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleAddActionItem()} /><Button onClick={handleAddActionItem} size="icon" aria-label="Adicionar item de ação"><Plus className="h-4 w-4" /></Button></div>
+                <div className="flex gap-2"><Input id="checkins-5" placeholder="Nova ação..." value={newActionItem} onChange={(e) => setNewActionItem(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleAddActionItem()} /><Button onClick={handleAddActionItem} size="icon" aria-label="Adicionar item de ação"><Plus className="h-4 w-4" /></Button></div>
               </div>
-              {selectedCheckin.notes && <div><Label>Notas</Label><p className="text-sm text-muted-foreground mt-1">{selectedCheckin.notes}</p></div>}
+              {selectedCheckin.notes && <div><span className="text-sm font-medium leading-none">Notas</span><p className="text-sm text-muted-foreground mt-1">{selectedCheckin.notes}</p></div>}
               {selectedCheckin.status !== "completed" && (
                 <div className="space-y-2">
                   {isOffline && <p className="text-xs font-bold text-warning">Sem conexão: conclua quando a internet voltar.</p>}

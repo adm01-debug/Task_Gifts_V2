@@ -50,7 +50,7 @@ export function DepartmentFormDialog({ open, onOpenChange, editingDept, formData
           <div className="space-y-2"><Label htmlFor="name">Nome</Label><Input id="name" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="Ex: Comercial" /></div>
           <div className="space-y-2"><Label htmlFor="description">Descrição (opcional)</Label><Textarea id="description" value={formData.description} onChange={(e) => setFormData({ ...formData, description: e.target.value })} placeholder="Descrição do departamento..." rows={2} /></div>
           <div className="space-y-2">
-            <Label className="flex items-center gap-2"><Palette className="w-4 h-4" />Cor</Label>
+            <span className="flex items-center gap-2 text-sm font-medium leading-none"><Palette className="w-4 h-4" />Cor</span>
             <div className="flex flex-wrap gap-2">
               {PRESET_COLORS.map((color) => (
                 <button key={color} type="button" onClick={() => setFormData({ ...formData, color })}
@@ -112,9 +112,9 @@ export function AddMemberDialog({ open, onClose, selectedUserId, setSelectedUser
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label>Usuário</Label>
+            <Label htmlFor="department-dialogs-1">Usuário</Label>
             <Select value={selectedUserId} onValueChange={setSelectedUserId}>
-              <SelectTrigger><SelectValue placeholder="Selecione um usuário..." /></SelectTrigger>
+              <SelectTrigger id="department-dialogs-1"><SelectValue placeholder="Selecione um usuário..." /></SelectTrigger>
               <SelectContent>
                 {availableUsers.map((user) => (
                   <SelectItem key={user.id} value={user.id}><span>{user.display_name || user.email}</span></SelectItem>

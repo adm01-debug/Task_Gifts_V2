@@ -223,9 +223,9 @@ export function CampaignTeamsPanel({
         {canManage && teams.length > 0 && (
           <div className="flex items-end gap-2 flex-wrap rounded-lg border border-dashed p-3">
             <div className="grid gap-1.5 min-w-[180px] flex-1">
-              <Label className="text-xs">Colaborador sem equipe</Label>
+              <Label htmlFor="campaign-teams-panel-1" className="text-xs">Colaborador sem equipe</Label>
               <Select value={assignUserId} onValueChange={setAssignUserId}>
-                <SelectTrigger>
+                <SelectTrigger id="campaign-teams-panel-1">
                   <SelectValue placeholder={unassigned.length ? "Selecione" : "Todos já alocados"} />
                 </SelectTrigger>
                 <SelectContent>
@@ -238,9 +238,9 @@ export function CampaignTeamsPanel({
               </Select>
             </div>
             <div className="grid gap-1.5 min-w-[180px] flex-1">
-              <Label className="text-xs">Equipe</Label>
+              <Label htmlFor="campaign-teams-panel-2" className="text-xs">Equipe</Label>
               <Select value={assignTeamId} onValueChange={setAssignTeamId}>
-                <SelectTrigger>
+                <SelectTrigger id="campaign-teams-panel-2">
                   <SelectValue placeholder="Selecione" />
                 </SelectTrigger>
                 <SelectContent>

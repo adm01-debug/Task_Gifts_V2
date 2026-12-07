@@ -461,19 +461,19 @@ function SlaTargetsDrawer({
               <CardContent className="space-y-3">
                 <div className="grid grid-cols-3 gap-2">
                   <div className="col-span-3">
-                    <Label className="text-xs">Tipo de alerta</Label>
-                    <Input value={newType} onChange={(e) => setNewType(e.target.value)} placeholder="Ex.: taxa de consumo (janela curta)" list="sla-suggestions" />
+                    <Label htmlFor="incident-metrics-1" className="text-xs">Tipo de alerta</Label>
+                    <Input id="incident-metrics-1" value={newType} onChange={(e) => setNewType(e.target.value)} placeholder="Ex.: taxa de consumo (janela curta)" list="sla-suggestions" />
                     <datalist id="sla-suggestions">
                       {suggestions.map((s) => <option key={s} value={s} />)}
                     </datalist>
                   </div>
                   <div>
-                    <Label className="text-xs">MTTA (s)</Label>
-                    <Input inputMode="numeric" value={newMtta} onChange={(e) => setNewMtta(e.target.value)} placeholder="300" />
+                    <Label htmlFor="incident-metrics-2" className="text-xs">MTTA (s)</Label>
+                    <Input id="incident-metrics-2" inputMode="numeric" value={newMtta} onChange={(e) => setNewMtta(e.target.value)} placeholder="300" />
                   </div>
                   <div>
-                    <Label className="text-xs">MTTR (s)</Label>
-                    <Input inputMode="numeric" value={newMttr} onChange={(e) => setNewMttr(e.target.value)} placeholder="1800" />
+                    <Label htmlFor="incident-metrics-3" className="text-xs">MTTR (s)</Label>
+                    <Input id="incident-metrics-3" inputMode="numeric" value={newMttr} onChange={(e) => setNewMttr(e.target.value)} placeholder="1800" />
                   </div>
                   <div className="col-span-1 flex items-end">
                     <Button size="sm" className="w-full" onClick={() => createMutation.mutate()} disabled={createMutation.isPending}>
@@ -482,8 +482,8 @@ function SlaTargetsDrawer({
                   </div>
                 </div>
                 <div>
-                  <Label className="text-xs">Notas</Label>
-                  <Input value={newNotes} onChange={(e) => setNewNotes(e.target.value)} placeholder="Descrição / referência do runbook" />
+                  <Label htmlFor="incident-metrics-4" className="text-xs">Notas</Label>
+                  <Input id="incident-metrics-4" value={newNotes} onChange={(e) => setNewNotes(e.target.value)} placeholder="Descrição / referência do runbook" />
                 </div>
               </CardContent>
             </Card>
@@ -520,16 +520,16 @@ function SlaTargetsDrawer({
                       </div>
                       <div className="grid grid-cols-2 gap-2">
                         <div>
-                          <Label className="text-xs">MTTA (s)</Label>
-                          <Input
+                          <Label htmlFor="incident-metrics-5" className="text-xs">MTTA (s)</Label>
+                          <Input id="incident-metrics-5"
                             inputMode="numeric"
                             value={String(d.mtta_target_seconds ?? t.mtta_target_seconds ?? "")}
                             onChange={(e) => setDraft(t.id, { mtta_target_seconds: e.target.value === "" ? null : Number(e.target.value) })}
                           />
                         </div>
                         <div>
-                          <Label className="text-xs">MTTR (s)</Label>
-                          <Input
+                          <Label htmlFor="incident-metrics-6" className="text-xs">MTTR (s)</Label>
+                          <Input id="incident-metrics-6"
                             inputMode="numeric"
                             value={String(d.mttr_target_seconds ?? t.mttr_target_seconds ?? "")}
                             onChange={(e) => setDraft(t.id, { mttr_target_seconds: e.target.value === "" ? null : Number(e.target.value) })}
@@ -537,8 +537,8 @@ function SlaTargetsDrawer({
                         </div>
                       </div>
                       <div>
-                        <Label className="text-xs">Notas</Label>
-                        <Input
+                        <Label htmlFor="incident-metrics-7" className="text-xs">Notas</Label>
+                        <Input id="incident-metrics-7"
                           value={d.notes ?? t.notes ?? ""}
                           onChange={(e) => setDraft(t.id, { notes: e.target.value })}
                         />

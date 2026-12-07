@@ -474,7 +474,7 @@ export function DemographicAttributesManager({ podeEditar }: { podeEditar: boole
 
             {ehTipoComOpcoes(form.attribute_type) && (
               <div className="space-y-2">
-                <Label>Opções de resposta</Label>
+                <span className="text-sm font-medium leading-none">Opções de resposta</span>
                 {form.options.length === 0 && (
                   <p className="text-xs text-muted-foreground">Nenhuma opção ainda.</p>
                 )}

@@ -98,17 +98,17 @@ export function CreateSurveyForm({
 
       <form onSubmit={handleSubmit} className="space-y-4 mt-4">
         <div className="space-y-2">
-          <Label>Título</Label>
-          <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="ex: pesquisa de Satisfação Q1 2024" />
+          <Label htmlFor="e-n-p-s-sub-components-1">Título</Label>
+          <Input id="e-n-p-s-sub-components-1" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="ex: pesquisa de Satisfação Q1 2024" />
         </div>
         <div className="space-y-2">
-          <Label>Descrição (opcional)</Label>
-          <Textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Contexto da pesquisa..." rows={2} />
+          <Label htmlFor="e-n-p-s-sub-components-2">Descrição (opcional)</Label>
+          <Textarea id="e-n-p-s-sub-components-2" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Contexto da pesquisa..." rows={2} />
         </div>
         <div className="space-y-2">
-          <Label>Departamento (opcional)</Label>
+          <Label htmlFor="e-n-p-s-sub-components-3">Departamento (opcional)</Label>
           <Select value={departmentId} onValueChange={setDepartmentId}>
-            <SelectTrigger><SelectValue placeholder="Todos os departamentos" /></SelectTrigger>
+            <SelectTrigger id="e-n-p-s-sub-components-3"><SelectValue placeholder="Todos os departamentos" /></SelectTrigger>
             <SelectContent>
               <SelectItem value="">Todos</SelectItem>
               {departments.map((dept) => (
@@ -118,15 +118,15 @@ export function CreateSurveyForm({
           </Select>
         </div>
         <div className="space-y-2">
-          <Label>Data de encerramento</Label>
-          <Input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
+          <Label htmlFor="e-n-p-s-sub-components-4">Data de encerramento</Label>
+          <Input id="e-n-p-s-sub-components-4" type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
         </div>
         <div className="space-y-2">
-          <Label>Pergunta de Follow-up (opcional)</Label>
-          <Input value={followUpQuestion} onChange={(e) => setFollowUpQuestion(e.target.value)} placeholder="O que podemos melhorar?" />
+          <Label htmlFor="e-n-p-s-sub-components-5">Pergunta de Follow-up (opcional)</Label>
+          <Input id="e-n-p-s-sub-components-5" value={followUpQuestion} onChange={(e) => setFollowUpQuestion(e.target.value)} placeholder="O que podemos melhorar?" />
         </div>
         <div className="flex items-center justify-between">
-          <Label>Respostas anônimas</Label>
+          <span className="text-sm font-medium leading-none">Respostas anônimas</span>
           <Switch checked={isAnonymous} onCheckedChange={setIsAnonymous} />
         </div>
         <div className="flex justify-end gap-3 pt-4">

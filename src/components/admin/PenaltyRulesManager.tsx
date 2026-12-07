@@ -149,25 +149,25 @@ export const PenaltyRulesManager = () => {
                 </DialogHeader>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="col-span-2">
-                    <Label>Nome da Regra *</Label>
-                    <Input 
+                    <Label htmlFor="penalty-rules-manager-1">Nome da Regra *</Label>
+                    <Input id="penalty-rules-manager-1" 
                       value={form.name} 
                       onChange={(e) => setForm({ ...form, name: e.target.value })} 
                       placeholder="Ex: atraso Leve (até 24h)"
                     />
                   </div>
                   <div className="col-span-2">
-                    <Label>Descrição</Label>
-                    <Textarea 
+                    <Label htmlFor="penalty-rules-manager-2">Descrição</Label>
+                    <Textarea id="penalty-rules-manager-2" 
                       value={form.description} 
                       onChange={(e) => setForm({ ...form, description: e.target.value })} 
                       placeholder="Quando essa regra se aplica..."
                     />
                   </div>
                   <div>
-                    <Label>Tipo de penalidade</Label>
+                    <Label htmlFor="penalty-rules-manager-3">Tipo de penalidade</Label>
                     <Select value={form.penalty_type} onValueChange={(v) => setForm({ ...form, penalty_type: v })}>
-                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectTrigger id="penalty-rules-manager-3"><SelectValue /></SelectTrigger>
                       <SelectContent>
                         <SelectItem value="late">Atraso</SelectItem>
                         <SelectItem value="rework">Retrabalho</SelectItem>
@@ -177,40 +177,40 @@ export const PenaltyRulesManager = () => {
                     </Select>
                   </div>
                   <div>
-                    <Label>Condição de Disparo *</Label>
-                    <Input 
+                    <Label htmlFor="penalty-rules-manager-4">Condição de Disparo *</Label>
+                    <Input id="penalty-rules-manager-4" 
                       value={form.trigger_condition} 
                       onChange={(e) => setForm({ ...form, trigger_condition: e.target.value })} 
                       placeholder="Ex.: horas de atraso > 24"
                     />
                   </div>
                   <div>
-                    <Label>Penalidade XP (%)</Label>
-                    <Input 
+                    <Label htmlFor="penalty-rules-manager-5">Penalidade XP (%)</Label>
+                    <Input id="penalty-rules-manager-5" 
                       type="number" 
                       value={form.xp_penalty_percent} 
                       onChange={(e) => setForm({ ...form, xp_penalty_percent: parseInt(e.target.value) || 0 })} 
                     />
                   </div>
                   <div>
-                    <Label>Penalidade XP (fixo)</Label>
-                    <Input 
+                    <Label htmlFor="penalty-rules-manager-6">Penalidade XP (fixo)</Label>
+                    <Input id="penalty-rules-manager-6" 
                       type="number" 
                       value={form.xp_penalty_fixed} 
                       onChange={(e) => setForm({ ...form, xp_penalty_fixed: parseInt(e.target.value) || 0 })} 
                     />
                   </div>
                   <div>
-                    <Label>Penalidade Moedas (%)</Label>
-                    <Input 
+                    <Label htmlFor="penalty-rules-manager-7">Penalidade Moedas (%)</Label>
+                    <Input id="penalty-rules-manager-7" 
                       type="number" 
                       value={form.coin_penalty_percent} 
                       onChange={(e) => setForm({ ...form, coin_penalty_percent: parseInt(e.target.value) || 0 })} 
                     />
                   </div>
                   <div>
-                    <Label>Penalidade Moedas (fixo)</Label>
-                    <Input 
+                    <Label htmlFor="penalty-rules-manager-8">Penalidade Moedas (fixo)</Label>
+                    <Input id="penalty-rules-manager-8" 
                       type="number" 
                       value={form.coin_penalty_fixed} 
                       onChange={(e) => setForm({ ...form, coin_penalty_fixed: parseInt(e.target.value) || 0 })} 
@@ -221,12 +221,12 @@ export const PenaltyRulesManager = () => {
                       checked={form.is_escalating} 
                       onCheckedChange={(c) => setForm({ ...form, is_escalating: c })} 
                     />
-                    <Label>Escalonamento (aumenta com reincidência)</Label>
+                    <span className="text-sm font-medium leading-none">Escalonamento (aumenta com reincidência)</span>
                   </div>
                   {form.is_escalating && (
                     <div>
-                      <Label>Multiplicador</Label>
-                      <Input 
+                      <Label htmlFor="penalty-rules-manager-9">Multiplicador</Label>
+                      <Input id="penalty-rules-manager-9" 
                         type="number" 
                         step="0.1"
                         value={form.escalation_multiplier} 
@@ -239,7 +239,7 @@ export const PenaltyRulesManager = () => {
                       checked={form.is_active} 
                       onCheckedChange={(c) => setForm({ ...form, is_active: c })} 
                     />
-                    <Label>Regra ativa</Label>
+                    <span className="text-sm font-medium leading-none">Regra ativa</span>
                   </div>
                 </div>
                 <DialogFooter>

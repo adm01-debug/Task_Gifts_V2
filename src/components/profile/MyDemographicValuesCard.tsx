@@ -372,7 +372,7 @@ export function MyDemographicValuesCard() {
                 <div key={atributo.id} className="space-y-2 rounded-lg border border-border/40 p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <Label className="text-sm font-medium">{atributo.name}</Label>
+                      <span className="text-sm font-medium">{atributo.name}</span>
                       {atributo.is_required && !calculado && <Badge variant="outline">Obrigatório</Badge>}
                       {calculado && <Badge variant="outline">Sistema</Badge>}
                     </div>

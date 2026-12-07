@@ -139,25 +139,25 @@ export function BlockedIPsPanel() {
                 </DialogHeader>
                 <div className="space-y-4 pt-4">
                   <div>
-                    <Label>Endereço IP</Label>
-                    <Input
+                    <Label htmlFor="blocked-i-ps-panel-1">Endereço IP</Label>
+                    <Input id="blocked-i-ps-panel-1"
                       placeholder="192.168.1.1"
                       value={newIP}
                       onChange={(e) => setNewIP(e.target.value)}
                     />
                   </div>
                   <div>
-                    <Label>Motivo</Label>
-                    <Input
+                    <Label htmlFor="blocked-i-ps-panel-2">Motivo</Label>
+                    <Input id="blocked-i-ps-panel-2"
                       placeholder="Motivo do bloqueio"
                       value={newReason}
                       onChange={(e) => setNewReason(e.target.value)}
                     />
                   </div>
                   <div>
-                    <Label>Tipo</Label>
+                    <Label htmlFor="blocked-i-ps-panel-3">Tipo</Label>
                     <Select value={newBlockType} onValueChange={setNewBlockType}>
-                      <SelectTrigger>
+                      <SelectTrigger id="blocked-i-ps-panel-3">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -168,9 +168,9 @@ export function BlockedIPsPanel() {
                     </Select>
                   </div>
                   <div>
-                    <Label>Duração</Label>
+                    <Label htmlFor="blocked-i-ps-panel-4">Duração</Label>
                     <Select value={newDuration} onValueChange={setNewDuration}>
-                      <SelectTrigger>
+                      <SelectTrigger id="blocked-i-ps-panel-4">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
