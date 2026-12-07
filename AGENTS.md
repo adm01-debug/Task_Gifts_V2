@@ -109,8 +109,9 @@ Repo `adm01-debug/Task_Gifts_V2`, branch `main`, **público**. Produção: https
 
 ## Serviços
 - **Edge Functions (Supabase)** — ler `docs/agentes/edge-functions.md` ao mexer em qualquer função de
-  `supabase/functions/`. 37 funções (cada uma com `index.ts`) + `_shared`. **Não há workflow de deploy**: é `supabase functions deploy`
-  manual. `supabase/config.toml` só desliga JWT em `migrate-helper` — toda outra função exige JWT do app,
+  `supabase/functions/`. 37 funções (cada uma com `index.ts`) + `_shared`. **Há workflow de deploy**:
+  `.github/workflows/deploy-edge-functions.yml` publica no push da `main` **depois** de o `deno.yml` passar
+  (`workflow_run` verde, CLI fixada em 3.5.0); manual é `supabase functions deploy <nome>`. `supabase/config.toml` só desliga JWT em `migrate-helper` — toda outra função exige JWT do app,
   o que torna webhook externo (Bitrix24, `external-*`) inalcançável. O front só chama função listada em
   `VITE_DEPLOYED_EDGE_FUNCTIONS` (`src/lib/edgeAvailability.ts`).
 - **Vercel** — ler `docs/agentes/vercel-deploy.md` ao confirmar deploy ou mexer em env/domínio. Projeto
