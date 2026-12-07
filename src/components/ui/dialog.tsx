@@ -79,6 +79,17 @@ const DialogContent = React.forwardRef<
       <div
         className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-6"
         style={{ scrollPaddingBlock: "1.5rem" }}
+        // Etapa 162: com o teclado virtual aberto o campo focado pode ficar atras
+        // do rodape; trazer para a area visivel evita digitar as cegas.
+        onFocusCapture={(evento) => {
+          const alvo = evento.target as HTMLElement | null;
+          if (!alvo || !/^(INPUT|TEXTAREA|SELECT)$/.test(alvo.tagName)) return;
+          try {
+            alvo.scrollIntoView?.({ block: "nearest" });
+          } catch {
+            // jsdom/ambientes sem scroll real: sem efeito, nada a fazer.
+          }
+        }}
       >
         {children}
       </div>
@@ -94,7 +105,15 @@ DialogHeader.displayName = "DialogHeader";
 
 const DialogFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn("mt-4 flex flex-col-reverse gap-2 pb-6 sm:flex-row sm:justify-end sm:space-x-2", className)}
+    className={cn(
+      // Etapa 162: o rodape do formulario fica preso na base do corpo rolavel.
+      // Sem isto, em celular baixo (ou com o teclado aberto) Salvar/Cancelar
+      // saiam da tela e o formulario "nao tinha" botao. `env(safe-area-inset-bottom)`
+      // cobre o indicador de gesto do aparelho. Sem margem negativa: o corpo rola
+      // na vertical, e margem negativa na horizontal criaria rolagem lateral.
+      "sticky bottom-0 z-[1] mt-4 flex flex-col-reverse gap-2 border-t bg-background pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:flex-row sm:justify-end sm:space-x-2",
+      className,
+    )}
     {...props}
   />
 );
