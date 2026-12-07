@@ -13,7 +13,7 @@ interface IpVerificationResult {
 
 export function IpCheckingScreen() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
+    <div className="min-h-dvh flex items-center justify-center bg-background">
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -44,7 +44,7 @@ interface IpBlockedScreenProps {
 
 export function IpBlockedScreen({ ipInfo, onRetry }: IpBlockedScreenProps) {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4">
+    <div className="min-h-dvh flex items-center justify-center bg-background p-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -95,7 +95,7 @@ export function IpBlockedScreen({ ipInfo, onRetry }: IpBlockedScreenProps) {
 
 export function AuthLoadingScreen() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
+    <div className="min-h-dvh flex items-center justify-center bg-background">
       <Spinner className="w-8 h-8 text-primary" />
     </div>
   );

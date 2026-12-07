@@ -307,7 +307,7 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen flex bg-background relative overflow-hidden">
+    <div className="min-h-dvh flex bg-background relative overflow-hidden">
       <AuthBackground />
       <AuthBranding />
 

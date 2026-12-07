@@ -111,7 +111,7 @@ export const PageShell = memo(function PageShell({
    }, [queryClient, haptic]);
  
    const content = (
-     <div className={cn("min-h-screen", className)}>
+     <div className={cn("min-h-dvh", className)}>
        {!isMobile && !hideHeader && <div ref={setaRef} aria-hidden="true" className="h-16" />}
        
        {isMobile && !hideHeader && (

@@ -93,7 +93,7 @@ function Index() {
         hideBackButton
         hideBreadcrumbs
         hideHeader
-        className="flex bg-background min-h-screen relative overflow-hidden"
+        className="flex bg-background min-h-dvh relative overflow-hidden"
       >
         <h1 className="sr-only">Dashboard</h1>
         {/* Premium Ambient Background */}

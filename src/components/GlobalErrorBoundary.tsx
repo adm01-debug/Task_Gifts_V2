@@ -56,7 +56,7 @@ function ErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
   if (erroDeChunk(error)) {
     const offline = typeof navigator !== "undefined" && navigator.onLine === false;
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background p-4 font-sans">
+      <div className="min-h-dvh flex items-center justify-center bg-background p-4 font-sans">
         <div className="max-w-md w-full glass p-8 rounded-3xl border border-border/40 text-center space-y-6 shadow-2xl">
           <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
             {offline ? (
@@ -111,7 +111,7 @@ function ErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
       onRetry={resetErrorBoundary}
       homeTo="/"
       homeLabel="Ir para início"
-      className="min-h-screen"
+      className="min-h-dvh"
     >
       <CodigoDeSuporte codigo={codigo} />
       {/* Mensagem crua do erro so em dev: para o colaborador e ruido (e pode

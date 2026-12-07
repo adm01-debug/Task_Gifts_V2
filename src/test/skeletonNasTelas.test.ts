@@ -25,7 +25,7 @@ describe("esqueleto dentro do PageShell (etapa 63)", () => {
   it.each(TELAS)("%s nao tem spinner de tela cheia", (arquivo) => {
     const fonte = ler(arquivo);
     expect(fonte).not.toMatch(/rotate:\s*360[\s\S]{0,80}duration:\s*1[,}]/);
-    expect(fonte).not.toMatch(/min-h-screen[^"]*items-center justify-center/);
+    expect(fonte).not.toMatch(/min-h-(?:screen|dvh)[^"]*items-center justify-center/);
   });
 
   it.each([
