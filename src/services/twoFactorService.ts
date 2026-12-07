@@ -108,10 +108,11 @@ class TwoFactorService {
       .from("user_two_factor")
       .select("totp_secret")
       .eq("user_id", userId)
-      .single();
+      // Etapa 36: conta sem 2FA é caso normal, não erro de infraestrutura.
+      .maybeSingle();
 
     if (error || !data?.totp_secret) {
-      throw new Error("2FA not configured");
+      throw new Error("2FA não configurado.");
     }
 
     const totp = new OTPAuth.TOTP({

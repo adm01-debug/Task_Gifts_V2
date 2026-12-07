@@ -214,9 +214,10 @@ export const trailsService = {
         .update({ attempts: (existing as ModuleProgress).attempts + 1 })
         .eq("id", existing.id)
         .select()
-        .single();
+        .maybeSingle();
 
       if (error) throw error;
+      if (!data) throw new Error("Progresso do módulo não encontrado ou sem permissão para alterar.");
       return data as ModuleProgress;
     }
 
@@ -318,9 +319,10 @@ export const trailsService = {
       .eq("user_id", userId)
       .eq("trail_id", trailId)
       .select()
-      .single();
+      .maybeSingle();
 
     if (error) throw error;
+    if (!data) throw new Error("Matrícula na trilha não encontrada ou sem permissão para alterar.");
 
     if (concluindoAgora) {
       await auditService.log({
@@ -440,9 +442,10 @@ export const trailsService = {
       .update(updates)
       .eq("id", id)
       .select()
-      .single();
+      .maybeSingle();
 
     if (error) throw error;
+    if (!data) throw new Error("Trilha não encontrada ou sem permissão para alterar.");
     return data as LearningTrail;
   },
 
@@ -463,9 +466,10 @@ export const trailsService = {
       })
       .eq("id", id)
       .select()
-      .single();
+      .maybeSingle();
 
     if (error) throw error;
+    if (!data) throw new Error("Módulo não encontrado ou sem permissão para alterar.");
     return data as TrailModule;
   },
 
