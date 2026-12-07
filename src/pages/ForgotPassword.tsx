@@ -14,10 +14,7 @@ import { Mail, CheckCircle2, Shield } from "lucide-react";
 import { BackLink } from "@/components/navigation/BackLink";
 import { toast } from "sonner";
 import { Spinner } from "@/components/ui/spinner";
-
-const forgotPasswordSchema = z.object({
-  email: z.string().trim().email("Email inválido").max(255, "Email muito longo"),
-});
+import { forgotPasswordSchema } from "@/lib/validations";
 
 type ForgotPasswordForm = z.infer<typeof forgotPasswordSchema>;
 
