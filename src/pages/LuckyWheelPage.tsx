@@ -96,7 +96,7 @@ export default function LuckyWheelPage() {
               <Card className="overflow-hidden border-border/60 bg-card/70 backdrop-blur">
                 <CardContent className="flex flex-col items-center gap-6 py-8">
                   {loadingPrizes ? (
-                    <Skeleton className="h-[320px] w-[320px] rounded-full" />
+                    <Skeleton className="aspect-square w-full max-w-[320px] rounded-full" />
                   ) : (
                     <LuckyWheel
                       prizes={prizes ?? []}

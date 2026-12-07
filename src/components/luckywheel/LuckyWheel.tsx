@@ -71,14 +71,14 @@ export function LuckyWheel({ prizes, targetIndex, spinning, onSpinEnd, className
 
   if (prizes.length === 0) {
     return (
-      <div className={cn("flex h-[320px] w-[320px] items-center justify-center rounded-full border-2 border-dashed border-border", className)}>
+      <div className={cn("mx-auto flex aspect-square w-full max-w-[320px] items-center justify-center rounded-full border-2 border-dashed border-border", className)}>
         <p className="px-8 text-center text-sm text-muted-foreground">Nenhum prêmio configurado ainda.</p>
       </div>
     );
   }
 
   return (
-    <div className={cn("relative mx-auto", className)} style={{ width: SIZE, height: SIZE + 24 }}>
+    <div className={cn("relative mx-auto w-full max-w-[320px] pb-6", className)}>
       {/* Ponteiro */}
       <div className="absolute left-1/2 top-0 z-20 -translate-x-1/2">
         <div className="h-0 w-0 border-l-[14px] border-r-[14px] border-t-[26px] border-l-transparent border-r-transparent border-t-primary drop-shadow-lg" />
@@ -86,10 +86,10 @@ export function LuckyWheel({ prizes, targetIndex, spinning, onSpinEnd, className
 
       <motion.div
         animate={controls}
-        style={{ width: SIZE, height: SIZE, marginTop: 12 }}
-        className="rounded-full shadow-2xl ring-4 ring-primary/30"
+        style={{ marginTop: 12 }}
+        className="aspect-square w-full rounded-full shadow-2xl ring-4 ring-primary/30"
       >
-        <svg width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label="Roleta da sorte">
+        <svg width="100%" height="100%" viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label="Roleta da sorte">
           {sectors.map(({ prize, path, labelPos, start }) => (
             <g key={prize.id}>
               <path d={path} fill={prize.color} stroke="hsl(var(--background))" strokeWidth={2} />
