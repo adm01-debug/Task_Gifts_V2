@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "23126c955dcc5baba6b32a744271bea8709753f9",
+  "commit": "03283f7217a2547af48b2d9a9fc22518c8f95683",
   "branch": "main",
-  "data_commit": "2026-12-07T19:57:33-03:00",
+  "data_commit": "2026-12-07T20:08:39-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "03283f7",
+    "data": "2026-12-07",
+    "assunto": "fix(ux): contraste sobre gradiente claro e deteccao de frustracao (Anexo A6/A15) (#610)"
+   },
    {
     "sha": "23126c9",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "e63b9a4",
     "data": "2026-12-07",
     "assunto": "test: cobre as seis telas diarias com render e estado vazio (etapa 177) (#597)"
-   },
-   {
-    "sha": "2a9b750",
-    "data": "2026-12-07",
-    "assunto": "perf(sessao): usar sessao em memoria nos servicos em vez de GET /auth/v1/user (etapa 38) (#596)"
    }
   ],
-  "arquivos_mudados_7d": 2157,
+  "arquivos_mudados_7d": 2159,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 166
+    "mudancas": 167
    },
    {
     "pasta": "src/components/security",
@@ -152,11 +152,11 @@
     "mudancas": 64
    },
    {
-    "pasta": "src/components/manager",
-    "mudancas": 55
+    "pasta": "src/components/mobile",
+    "mudancas": 56
    },
    {
-    "pasta": "src/components/mobile",
+    "pasta": "src/components/manager",
     "mudancas": 55
    },
    {
@@ -184,15 +184,15 @@
     "mudancas": 34
    },
    {
+    "pasta": "src/components/shop-admin",
+    "mudancas": 34
+   },
+   {
     "pasta": "src/components/sidebar",
     "mudancas": 34
    },
    {
     "pasta": "src/components/rbac",
-    "mudancas": 33
-   },
-   {
-    "pasta": "src/components/shop-admin",
     "mudancas": 33
    }
   ],
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
@@ -306,21 +306,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2101,
-  "arquivos_codigo": 1639,
-  "linhas_codigo": 294039,
+  "arquivos_total": 2103,
+  "arquivos_codigo": 1641,
+  "linhas_codigo": 294240,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 74,
   "componentes": 552,
-  "hooks": 175,
+  "hooks": 176,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 529,
+  "testes": 530,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 66
@@ -384,7 +384,7 @@
   },
   "src/components": {
    "arquivos": 494,
-   "linhas": 87009
+   "linhas": 87014
   },
   "src/constants": {
    "arquivos": 1,
@@ -395,8 +395,8 @@
    "linhas": 856
   },
   "src/hooks": {
-   "arquivos": 148,
-   "linhas": 17073
+   "arquivos": 149,
+   "linhas": 17159
   },
   "src/i18n": {
    "arquivos": 2,
@@ -408,7 +408,7 @@
   },
   "src/lib": {
    "arquivos": 142,
-   "linhas": 24873
+   "linhas": 24876
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -427,8 +427,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 503,
-   "linhas": 65610
+   "arquivos": 504,
+   "linhas": 65717
   },
   "src/types": {
    "arquivos": 2,

@@ -86,27 +86,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-07 23:10:00 | succeeded | 0.17 | REFRESH MATERIALIZED VIEW |
+| 2026-12-07 23:05:00 | succeeded | 0.16 | REFRESH MATERIALIZED VIEW |
 | 2026-12-07 23:00:00 | succeeded | 0.17 | REFRESH MATERIALIZED VIEW |
-| 2026-12-07 22:55:00 | succeeded | 0.30 | REFRESH MATERIALIZED VIEW |
-| 2026-12-07 22:50:00 | succeeded | 0.15 | REFRESH MATERIALIZED VIEW |
 
 
 ## 13 · auto-lock-prediction-markets
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-07 23:10:00 | succeeded | 0.03 | 1 row |
+| 2026-12-07 23:05:00 | succeeded | 0.01 | 1 row |
 | 2026-12-07 23:00:00 | succeeded | 0.04 | 1 row |
-| 2026-12-07 22:55:00 | succeeded | 0.05 | 1 row |
-| 2026-12-07 22:50:00 | succeeded | 0.02 | 1 row |
 
 
 ## 14 · close-expired-auctions
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-07 23:10:00 | succeeded | 0.04 | 1 row |
+| 2026-12-07 23:05:00 | succeeded | 0.03 | 1 row |
 | 2026-12-07 23:00:00 | succeeded | 0.04 | 1 row |
-| 2026-12-07 22:55:00 | succeeded | 0.06 | 1 row |
-| 2026-12-07 22:50:00 | succeeded | 0.03 | 1 row |
 
 
 ## 15 · push-outbox-health-snapshot
@@ -233,18 +233,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 23:04:00 | succeeded | 0.02 | 1 row |
-| 2026-12-07 23:03:00 | succeeded | 0.00 | 1 row |
-| 2026-12-07 23:02:00 | succeeded | 0.05 | 1 row |
+| 2026-12-07 23:13:00 | succeeded | 0.03 | 1 row |
+| 2026-12-07 23:12:00 | succeeded | 0.03 | 1 row |
+| 2026-12-07 23:11:00 | succeeded | 0.02 | 1 row |
 
 
 ## 31 · burn-rate-monitor-5min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-07 23:10:00 | succeeded | 0.04 | 1 row |
+| 2026-12-07 23:05:00 | succeeded | 0.02 | 1 row |
 | 2026-12-07 23:00:00 | succeeded | 0.03 | 1 row |
-| 2026-12-07 22:55:00 | succeeded | 0.09 | 1 row |
-| 2026-12-07 22:50:00 | succeeded | 0.03 | 1 row |
 
 
 ## 32 · error-budget-monitor-daily

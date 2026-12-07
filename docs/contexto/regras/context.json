@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "23126c955dcc5baba6b32a744271bea8709753f9",
+  "sha": "03283f7217a2547af48b2d9a9fc22518c8f95683",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 23:04 UTC",
-  "files_total": 2112,
-  "code_files": 1987,
-  "code_lines": 341261
+  "generated_at": "2026-12-07 23:11 UTC",
+  "files_total": 2114,
+  "code_files": 1989,
+  "code_lines": 341462
  },
  "version": "1.3.2",
- "facts_hash": "48cafb2546aa3caa",
+ "facts_hash": "5ee09131ec7d4eca",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,8 +202,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 835,
-   ".tsx": 774,
+   ".ts": 836,
+   ".tsx": 775,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -48708,7 +48708,7 @@
      "add_coins",
      "add_xp"
     ],
-    "deps_count": 100
+    "deps_count": 101
    },
    {
     "path": "",
@@ -48740,7 +48740,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "",
@@ -48760,7 +48760,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 90
+    "deps_count": 91
    },
    {
     "path": "",
@@ -48775,7 +48775,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 93
+    "deps_count": 94
    },
    {
     "path": "",
@@ -48793,7 +48793,7 @@
     "rpc_transitive": [
      "increment_announcement_views"
     ],
-    "deps_count": 97
+    "deps_count": 98
    },
    {
     "path": "",
@@ -48812,7 +48812,7 @@
      "rotate_external_api_secret",
      "set_external_api_key_active"
     ],
-    "deps_count": 79
+    "deps_count": 80
    },
    {
     "path": "",
@@ -48852,7 +48852,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 106
+    "deps_count": 107
    },
    {
     "path": "",
@@ -48891,7 +48891,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 100
+    "deps_count": 101
    },
    {
     "path": "",
@@ -48930,7 +48930,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "",
@@ -48976,7 +48976,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 86
+    "deps_count": 87
    },
    {
     "path": "",
@@ -48995,7 +48995,7 @@
      "get_or_create_bingo_card",
      "sync_bingo_card"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -49027,7 +49027,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 88
+    "deps_count": 89
    },
    {
     "path": "",
@@ -49054,7 +49054,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -49079,7 +49079,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 114
+    "deps_count": 115
    },
    {
     "path": "",
@@ -49202,7 +49202,7 @@
      "propose_card_trade",
      "respond_card_trade"
     ],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "",
@@ -49254,7 +49254,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 110
+    "deps_count": 111
    },
    {
     "path": "",
@@ -49287,7 +49287,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "",
@@ -49317,7 +49317,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 113
+    "deps_count": 114
    },
    {
     "path": "",
@@ -49347,7 +49347,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 104
+    "deps_count": 105
    },
    {
     "path": "",
@@ -49381,7 +49381,7 @@
      "get_engagement_pillar_scores",
      "submit_engagement_answer"
     ],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -49407,7 +49407,7 @@
      "grade_quiz_answer",
      "quiz_fifty_fifty"
     ],
-    "deps_count": 103
+    "deps_count": 104
    },
    {
     "path": "",
@@ -49427,7 +49427,7 @@
      "get_wager_leaderboard",
      "submit_daily_wager"
     ],
-    "deps_count": 86
+    "deps_count": 87
    },
    {
     "path": "",
@@ -49458,7 +49458,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 98
+    "deps_count": 99
    },
    {
     "path": "",
@@ -49484,7 +49484,7 @@
      "settle_department_war",
      "sync_department_war_headcount"
     ],
-    "deps_count": 99
+    "deps_count": 100
    },
    {
     "path": "",
@@ -49501,7 +49501,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -49525,7 +49525,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 86
+    "deps_count": 87
    },
    {
     "path": "",
@@ -49551,7 +49551,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 81
+    "deps_count": 82
    },
    {
     "path": "",
@@ -49590,7 +49590,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 99
+    "deps_count": 100
    },
    {
     "path": "",
@@ -49618,7 +49618,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -49689,7 +49689,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 259
+    "deps_count": 260
    },
    {
     "path": "",
@@ -49706,7 +49706,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 88
+    "deps_count": 89
    },
    {
     "path": "",
@@ -49751,7 +49751,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 111
+    "deps_count": 112
    },
    {
     "path": "",
@@ -49771,7 +49771,7 @@
      "finish_lightning_round",
      "start_lightning_round"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -49798,7 +49798,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "",
@@ -49825,7 +49825,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "",
@@ -49895,7 +49895,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 160
+    "deps_count": 161
    },
    {
     "path": "",
@@ -49917,7 +49917,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 88
+    "deps_count": 89
    },
    {
     "path": "",
@@ -49939,7 +49939,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 87
+    "deps_count": 88
    },
    {
     "path": "",
@@ -49970,7 +49970,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 101
+    "deps_count": 102
    },
    {
     "path": "",
@@ -49986,7 +49986,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -50019,7 +50019,7 @@
      "get_nr1_risk_matrix",
      "get_nr1_summary"
     ],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "",
@@ -50042,7 +50042,7 @@
      "set_opinion_status",
      "toggle_opinion_support"
     ],
-    "deps_count": 99
+    "deps_count": 100
    },
    {
     "path": "",
@@ -50075,7 +50075,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -50090,7 +50090,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 86
+    "deps_count": 87
    },
    {
     "path": "",
@@ -50134,7 +50134,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 128
+    "deps_count": 129
    },
    {
     "path": "",
@@ -50185,7 +50185,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 135
+    "deps_count": 136
    },
    {
     "path": "",
@@ -50228,7 +50228,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 143
+    "deps_count": 144
    },
    {
     "path": "",
@@ -50299,7 +50299,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 186
+    "deps_count": 187
    },
    {
     "path": "",
@@ -50351,7 +50351,7 @@
      "quiz_fifty_fifty",
      "verify_certificate"
     ],
-    "deps_count": 111
+    "deps_count": 112
    },
    {
     "path": "",
@@ -50378,7 +50378,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -50505,7 +50505,7 @@
      "grant_scratch_card",
      "reveal_scratch_card"
     ],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "",
@@ -50585,7 +50585,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -50609,7 +50609,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -50641,7 +50641,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "",
@@ -50675,7 +50675,7 @@
      "purchase_shop_reward",
      "review_purchase"
     ],
-    "deps_count": 101
+    "deps_count": 102
    },
    {
     "path": "",
@@ -50694,7 +50694,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 108
+    "deps_count": 109
    },
    {
     "path": "",
@@ -50709,7 +50709,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -50730,7 +50730,7 @@
      "report_tournament_match",
      "start_tournament"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -50773,7 +50773,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "",
@@ -50800,7 +50800,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 110
+    "deps_count": 111
    },
    {
     "path": "",
@@ -50878,7 +50878,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 103
+    "deps_count": 104
    },
    {
     "path": "/eventos/:eventId",
@@ -50943,7 +50943,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 98
+    "deps_count": 99
    },
    {
     "path": "/reset-password",
@@ -53693,6 +53693,10 @@
     "file": "src/hooks/useDestaqueDeNotificacao.ts"
    },
    {
+    "name": "useDeteccaoDeFrustracao",
+    "file": "src/hooks/useDeteccaoDeFrustracao.ts"
+   },
+   {
     "name": "useDevelopmentPlans",
     "file": "src/hooks/useDevelopmentPlans.ts"
    },
@@ -55464,7 +55468,7 @@
   {
    "module": "src/components",
    "files": 494,
-   "lines": 87009,
+   "lines": 87014,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55703,8 +55707,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 148,
-   "lines": 17073,
+   "files": 149,
+   "lines": 17159,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -55832,6 +55836,7 @@
     "src/hooks/useDepartmentWars.ts",
     "src/hooks/useDepartments.ts",
     "src/hooks/useDestaqueDeNotificacao.ts",
+    "src/hooks/useDeteccaoDeFrustracao.ts",
     "src/hooks/useDevelopmentPlans.ts",
     "src/hooks/useDeviceDetection.ts",
     "src/hooks/useDraftAutosave.ts",
@@ -55865,8 +55870,7 @@
     "src/hooks/useMemoryGame.ts",
     "src/hooks/useMentorship.ts",
     "src/hooks/useMinimoVisivel.ts",
-    "src/hooks/useMissions.ts",
-    "src/hooks/useMoodTracker.ts"
+    "src/hooks/useMissions.ts"
    ]
   },
   {
@@ -55917,7 +55921,7 @@
   {
    "module": "src/lib",
    "files": 142,
-   "lines": 24873,
+   "lines": 24876,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56642,8 +56646,8 @@
   },
   {
    "module": "src/test",
-   "files": 503,
-   "lines": 65610,
+   "files": 504,
+   "lines": 65717,
    "tables": [
     "enps_responses",
     "kudos",
@@ -79112,6 +79116,31 @@
     "value": "\"highlight\""
    },
    {
+    "file": "src/hooks/useDeteccaoDeFrustracao.ts",
+    "name": "CLIQUES_PARA_FRUSTACAO",
+    "value": "3"
+   },
+   {
+    "file": "src/hooks/useDeteccaoDeFrustracao.ts",
+    "name": "JANELA_DE_CLIQUES_MS",
+    "value": "1000"
+   },
+   {
+    "file": "src/hooks/useDeteccaoDeFrustracao.ts",
+    "name": "RAIO_DO_MESMO_ALVO_PX",
+    "value": "30"
+   },
+   {
+    "file": "src/hooks/useDeteccaoDeFrustracao.ts",
+    "name": "ESPERA_DO_TOQUE_MORTO_MS",
+    "value": "400"
+   },
+   {
+    "file": "src/hooks/useDeteccaoDeFrustracao.ts",
+    "name": "ESPERA_ENTRE_EVENTOS_MS",
+    "value": "2000"
+   },
+   {
     "file": "src/hooks/useDraftAutosave.ts",
     "name": "VERSAO",
     "value": "1"
@@ -95869,6 +95898,42 @@
    {
     "file": "src/test/contrasteContornoCampo.test.ts",
     "name": "o campo com texto dentro usa fundo legível, não o contorno"
+   },
+   {
+    "file": "src/test/contrasteEFrustracaoA6A15.test.tsx",
+    "name": "A6 contraste do texto sobre gradiente claro"
+   },
+   {
+    "file": "src/test/contrasteEFrustracaoA6A15.test.tsx",
+    "name": "nao usa texto branco sobre tinta de 10% do token warning"
+   },
+   {
+    "file": "src/test/contrasteEFrustracaoA6A15.test.tsx",
+    "name": "o selo do primeiro lugar usa texto escuro sobre o dourado"
+   },
+   {
+    "file": "src/test/contrasteEFrustracaoA6A15.test.tsx",
+    "name": "o banner de oferta relampago usa texto de primeiro plano"
+   },
+   {
+    "file": "src/test/contrasteEFrustracaoA6A15.test.tsx",
+    "name": "A15 frustracao no toque"
+   },
+   {
+    "file": "src/test/contrasteEFrustracaoA6A15.test.tsx",
+    "name": "tres cliques no mesmo ponto em menos de 1s viram nav_rage_click"
+   },
+   {
+    "file": "src/test/contrasteEFrustracaoA6A15.test.tsx",
+    "name": "cliques espalhados nao contam como rage-click"
+   },
+   {
+    "file": "src/test/contrasteEFrustracaoA6A15.test.tsx",
+    "name": "clicar no item da tela onde ja esta vira nav_toque_morto"
+   },
+   {
+    "file": "src/test/contrasteEFrustracaoA6A15.test.tsx",
+    "name": "nao gera toque morto quando o item leva a outra tela"
    },
    {
     "file": "src/test/contrasteRotulosInformativos99.test.ts",
@@ -150963,7 +151028,7 @@
   },
   "src/components/mobile/MobileBottomNav.tsx": {
    "path": "src/components/mobile/MobileBottomNav.tsx",
-   "lines": 368,
+   "lines": 373,
    "exports": [
     "const mainNavItems",
     "const MobileBottomNav"
@@ -155448,6 +155513,42 @@
    ],
    "side_effects": [
     ".add(\"ring-2\""
+   ]
+  },
+  "src/hooks/useDeteccaoDeFrustracao.ts": {
+   "path": "src/hooks/useDeteccaoDeFrustracao.ts",
+   "lines": 86,
+   "exports": [
+    "const CLIQUES_PARA_FRUSTACAO",
+    "const JANELA_DE_CLIQUES_MS",
+    "const RAIO_DO_MESMO_ALVO_PX",
+    "const ESPERA_DO_TOQUE_MORTO_MS",
+    "function useDeteccaoDeFrustracao"
+   ],
+   "params": [
+    {
+     "name": "CLIQUES_PARA_FRUSTACAO",
+     "value": "3"
+    },
+    {
+     "name": "JANELA_DE_CLIQUES_MS",
+     "value": "1000"
+    },
+    {
+     "name": "RAIO_DO_MESMO_ALVO_PX",
+     "value": "30"
+    },
+    {
+     "name": "ESPERA_DO_TOQUE_MORTO_MS",
+     "value": "400"
+    },
+    {
+     "name": "ESPERA_ENTRE_EVENTOS_MS",
+     "value": "2000"
+    }
+   ],
+   "hooks": [
+    "useDeteccaoDeFrustracao"
    ]
   },
   "src/hooks/useDevelopmentPlans.ts": {
@@ -162800,7 +162901,7 @@
   },
   "src/lib/trackEventos.ts": {
    "path": "src/lib/trackEventos.ts",
-   "lines": 128,
+   "lines": 131,
    "exports": [
     "type NomeDeEvento",
     "type DadosDoEvento",
@@ -177197,6 +177298,22 @@
     "o campo com texto dentro usa fundo legível, não o contorno"
    ]
   },
+  "src/test/contrasteEFrustracaoA6A15.test.tsx": {
+   "path": "src/test/contrasteEFrustracaoA6A15.test.tsx",
+   "lines": 107,
+   "is_test": true,
+   "tests": [
+    "A6 contraste do texto sobre gradiente claro",
+    "nao usa texto branco sobre tinta de 10% do token warning",
+    "o selo do primeiro lugar usa texto escuro sobre o dourado",
+    "o banner de oferta relampago usa texto de primeiro plano",
+    "A15 frustracao no toque",
+    "tres cliques no mesmo ponto em menos de 1s viram nav_rage_click",
+    "cliques espalhados nao contam como rage-click",
+    "clicar no item da tela onde ja esta vira nav_toque_morto",
+    "nao gera toque morto quando o item leva a outra tela"
+   ]
+  },
   "src/test/contrasteRotulosInformativos99.test.ts": {
    "path": "src/test/contrasteRotulosInformativos99.test.ts",
    "lines": 20,
@@ -190137,10 +190254,26 @@
   }
  },
  "git": {
-  "sha": "23126c955dcc5baba6b32a744271bea8709753f9",
+  "sha": "03283f7217a2547af48b2d9a9fc22518c8f95683",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "03283f7",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(ux): contraste sobre gradiente claro e deteccao de frustracao (Anexo A6/A15) (#610)",
+    "files": [
+     "src/components/FlashSalesBanner.tsx",
+     "src/components/LiveLeaderboard.tsx",
+     "src/components/mobile/MobileBottomNav.tsx",
+     "src/components/shop-admin/PromotionsManager.tsx",
+     "src/components/ui/level-up-celebration.tsx",
+     "src/hooks/useDeteccaoDeFrustracao.ts",
+     "src/lib/trackEventos.ts",
+     "src/test/contrasteEFrustracaoA6A15.test.tsx"
+    ]
+   },
    {
     "sha": "23126c9",
     "date": "2026-12-07",
@@ -190561,23 +190694,21 @@
      "src/components/weekly/WeeklyMetricCards.tsx",
      "src/test/carregamentoPadronizado.test.tsx"
     ]
-   },
-   {
-    "sha": "efec1b3",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): nome acessivel nos botoes so-icone restantes e compartilhar conquista (etapa 106) (#588)",
-    "files": [
-     "src/components/HelpTooltip.tsx",
-     "src/components/achievements/AchievementGrid.tsx",
-     "src/components/admin/departments/DepartmentDialogs.tsx",
-     "src/components/quest-builder/QuestFormSections.tsx",
-     "src/pages/ManagerDashboard.tsx",
-     "src/test/conquistaCompartilhar.test.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/components/LiveLeaderboard.tsx",
+    2
+   ],
+   [
+    "src/components/ui/level-up-celebration.tsx",
+    2
+   ],
+   [
+    "src/lib/trackEventos.ts",
+    2
+   ],
    [
     "src/components/navigation/PageShell.tsx",
     2
@@ -190592,10 +190723,6 @@
    ],
    [
     "src/components/ui/tabs.tsx",
-    2
-   ],
-   [
-    "src/components/achievements/AchievementGrid.tsx",
     2
    ],
    [
@@ -190615,6 +190742,26 @@
     2
    ],
    [
+    "src/components/FlashSalesBanner.tsx",
+    1
+   ],
+   [
+    "src/components/mobile/MobileBottomNav.tsx",
+    1
+   ],
+   [
+    "src/components/shop-admin/PromotionsManager.tsx",
+    1
+   ],
+   [
+    "src/hooks/useDeteccaoDeFrustracao.ts",
+    1
+   ],
+   [
+    "src/test/contrasteEFrustracaoA6A15.test.tsx",
+    1
+   ],
+   [
     "src/components/navigation/BotaoAtualizar.tsx",
     1
    ],
@@ -190628,34 +190775,6 @@
    ],
    [
     "src/test/rodapeFixoFormulario162.test.tsx",
-    1
-   ],
-   [
-    "src/App.tsx",
-    1
-   ],
-   [
-    "src/components/BadgeDeNotificacoes.tsx",
-    1
-   ],
-   [
-    "src/components/ConfirmDialog.tsx",
-    1
-   ],
-   [
-    "src/components/admin/OrganizationSettings.tsx",
-    1
-   ],
-   [
-    "src/components/admin/PositionsManager.tsx",
-    1
-   ],
-   [
-    "src/components/manager/QuestsList.tsx",
-    1
-   ],
-   [
-    "src/components/ui/sheet.tsx",
     1
    ]
   ]

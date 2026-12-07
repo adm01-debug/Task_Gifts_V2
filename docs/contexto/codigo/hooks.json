@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 175,
+ "total": 176,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -2028,6 +2028,28 @@
     "src/components/achievements/AchievementGrid.tsx",
     "src/components/duels/DuelCard.tsx",
     "src/pages/SocialFeed.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useDeteccaoDeFrustracao.ts",
+   "hooks_exportados": [
+    "useDeteccaoDeFrustracao"
+   ],
+   "linhas": 86,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useRef"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/mobile/MobileBottomNav.tsx"
    ],
    "coberto_por_testes": 1
   },

@@ -230,6 +230,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -809,6 +810,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -1580,7 +1582,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 890
+   "arquivos_puxados": 891
   },
   {
    "protegida": false,
@@ -1852,6 +1854,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -2410,6 +2413,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -3158,7 +3162,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": true,
@@ -3371,6 +3375,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -3929,6 +3934,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -4677,7 +4683,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": true,
@@ -4890,6 +4896,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -5448,6 +5455,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -6196,7 +6204,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -6688,6 +6696,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -7246,6 +7255,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -7994,7 +8004,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -8840,6 +8850,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -9398,6 +9409,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -10146,7 +10158,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -10359,6 +10371,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -10917,6 +10930,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -11665,7 +11679,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -11878,6 +11892,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -12436,6 +12451,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -13184,7 +13200,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -13397,6 +13413,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -13955,6 +13972,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -14703,7 +14721,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": true,
@@ -14955,6 +14973,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -15513,6 +15532,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -16261,7 +16281,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -16474,6 +16494,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -17032,6 +17053,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -17780,7 +17802,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -18581,6 +18603,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -19139,6 +19162,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -19887,7 +19911,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -20100,6 +20124,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -20658,6 +20683,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -21406,7 +21432,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -21619,6 +21645,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -22177,6 +22204,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -22925,7 +22953,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": true,
@@ -23138,6 +23166,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -23696,6 +23725,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -24444,7 +24474,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -24657,6 +24687,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -25215,6 +25246,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -25963,7 +25995,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -26176,6 +26208,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -26734,6 +26767,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -27482,7 +27516,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -27695,6 +27729,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -28253,6 +28288,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -29001,7 +29037,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -29214,6 +29250,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -29772,6 +29809,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -30520,7 +30558,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -30733,6 +30771,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -31291,6 +31330,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -32039,7 +32079,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -32252,6 +32292,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -32810,6 +32851,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -33558,7 +33600,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -33771,6 +33813,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -34329,6 +34372,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -35077,7 +35121,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -35389,6 +35433,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -35947,6 +35992,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -36695,7 +36741,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -36993,6 +37039,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -37551,6 +37598,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -38299,7 +38347,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -38551,6 +38599,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -39109,6 +39158,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -39857,7 +39907,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -40070,6 +40120,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -40628,6 +40679,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -41376,7 +41428,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -41589,6 +41641,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -42147,6 +42200,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -42895,7 +42949,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -43108,6 +43162,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -43666,6 +43721,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -44414,7 +44470,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": true,
@@ -44627,6 +44683,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -45185,6 +45242,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -45933,7 +45991,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -46146,6 +46204,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -46704,6 +46763,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -47452,7 +47512,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": true,
@@ -47665,6 +47725,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -48223,6 +48284,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -48971,7 +49033,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -49184,6 +49246,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -49742,6 +49805,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -50490,7 +50554,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -50703,6 +50767,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -51261,6 +51326,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -52009,7 +52075,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": true,
@@ -52222,6 +52288,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -52780,6 +52847,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -53528,7 +53596,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -53741,6 +53809,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -54299,6 +54368,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -55047,7 +55117,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -55260,6 +55330,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -55818,6 +55889,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -56566,7 +56638,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -56779,6 +56851,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -57337,6 +57410,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -58085,7 +58159,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -58298,6 +58372,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -58856,6 +58931,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -59604,7 +59680,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": true,
@@ -59817,6 +59893,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -60375,6 +60452,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -61123,7 +61201,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -61336,6 +61414,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -61894,6 +61973,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -62642,7 +62722,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -62855,6 +62935,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -63413,6 +63494,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -64161,7 +64243,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -64374,6 +64456,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -64932,6 +65015,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -65680,7 +65764,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": true,
@@ -65893,6 +65977,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -66451,6 +66536,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -67199,7 +67285,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -67412,6 +67498,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -67970,6 +68057,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -68718,7 +68806,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -68931,6 +69019,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -69489,6 +69578,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -70237,7 +70327,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -70450,6 +70540,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -71008,6 +71099,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -71756,7 +71848,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": true,
@@ -71969,6 +72061,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -72527,6 +72620,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -73275,7 +73369,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -73488,6 +73582,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -74046,6 +74141,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -74794,7 +74890,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -75007,6 +75103,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -75565,6 +75662,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -76313,7 +76411,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -76526,6 +76624,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -77084,6 +77183,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -77832,7 +77932,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -78084,6 +78184,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -78642,6 +78743,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -79390,7 +79492,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": true,
@@ -79603,6 +79705,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -80161,6 +80264,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -80909,7 +81013,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -81261,6 +81365,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -81819,6 +81924,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -82567,7 +82673,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": true,
@@ -82780,6 +82886,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -83338,6 +83445,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -84086,7 +84194,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -84299,6 +84407,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -84857,6 +84966,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -85605,7 +85715,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -85818,6 +85928,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -86376,6 +86487,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -87124,7 +87236,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": true,
@@ -87337,6 +87449,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -87895,6 +88008,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -88643,7 +88757,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -88856,6 +88970,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -89414,6 +89529,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -90162,7 +90278,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -90375,6 +90491,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -90933,6 +91050,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -91681,7 +91799,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 820
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -91895,6 +92013,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -92453,6 +92572,7 @@
     "useDepartmentWithMembers",
     "useDepartments",
     "useDestaqueDaUrl",
+    "useDeteccaoDeFrustracao",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useDeviceDetection",
@@ -93201,7 +93321,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 826
+   "arquivos_puxados": 827
   },
   {
    "protegida": false,

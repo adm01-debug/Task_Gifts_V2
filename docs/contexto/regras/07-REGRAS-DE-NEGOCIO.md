@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `23126c955d` · branch `main` · 2026-12-07 23:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `03283f7217` · branch `main` · 2026-12-07 23:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2972,6 +2972,11 @@ _nenhum item encontrado_
 | `CHART_SERIES_MAX` | `8` | `src/hooks/useChartColors.ts` |
 | `DURACAO_REALCE_MS` | `3` | `src/hooks/useDestaqueDeNotificacao.ts` |
 | `PARAMETRO_DESTAQUE` | `"highlight"` | `src/hooks/useDestaqueDeNotificacao.ts` |
+| `CLIQUES_PARA_FRUSTACAO` | `3` | `src/hooks/useDeteccaoDeFrustracao.ts` |
+| `JANELA_DE_CLIQUES_MS` | `1000` | `src/hooks/useDeteccaoDeFrustracao.ts` |
+| `RAIO_DO_MESMO_ALVO_PX` | `30` | `src/hooks/useDeteccaoDeFrustracao.ts` |
+| `ESPERA_DO_TOQUE_MORTO_MS` | `400` | `src/hooks/useDeteccaoDeFrustracao.ts` |
+| `ESPERA_ENTRE_EVENTOS_MS` | `2000` | `src/hooks/useDeteccaoDeFrustracao.ts` |
 | `VERSAO` | `1` | `src/hooks/useDraftAutosave.ts` |
 | `VALIDADE_MS` | `7` | `src/hooks/useDraftAutosave.ts` |
 | `ATRASO_MS` | `800` | `src/hooks/useDraftAutosave.ts` |
@@ -3213,12 +3218,7 @@ _nenhum item encontrado_
 | `MAX_ATTEMPTS` | `3` | `supabase/functions/push-outbox-dispatcher/index.ts` |
 | `BASE_BACKOFF_MS` | `400` | `supabase/functions/push-outbox-dispatcher/index.ts` |
 | `MAX_BACKOFF_MS` | `5000` | `supabase/functions/push-outbox-dispatcher/index.ts` |
-| `MAX_SCORE` | `100` | `supabase/functions/reward-approval-review/risk.ts` |
-| `MIN_SCORE` | `0` | `supabase/functions/reward-approval-review/risk.ts` |
-| `DUAL_APPROVAL_THRESHOLD` | `70` | `supabase/functions/reward-approval-review/risk.ts` |
-| `MAX_ATTEMPTS` | `3` | `supabase/functions/send-campaign-push/index.ts` |
-| `BASE_BACKOFF_MS` | `500` | `supabase/functions/send-campaign-push/index.ts` |
-| … +1 linhas — lista completa em `context.json` | | |
+| … +6 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3879,7 +3879,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5598 testes em 513 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5607 testes em 514 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4079,6 +4079,7 @@ _nenhum item encontrado_
 | `src/test/aiCoachService.test.ts` | 9 | aiCoachService — leitura · getMessages ordena do mais antigo e aplica o limite · getMessages aceita limite customizado e devolve [] sem dado · getMessages engole o erro, avisa e devolve [] … |
 | `src/test/auctionDelivery.simulation.test.ts` | 9 | resolveAuctionDelivery — casos determinísticos · não entrega nada quando ninguém deu lance · leilão simbólico não mexe em estoque · estoque ilimitado sempre reserva … |
 | `src/test/cabecalhoMobile.test.ts` | 9 | cabecalho no celular · o header do PageShell so e sticky no desktop · a barra do app e o cabecalho do fluxo mobile ficam fixos, sem depender um do outro · toda pagina que usa MobilePageLayout esconde o header do PageShell … |
+| `src/test/contrasteEFrustracaoA6A15.test.tsx` | 9 | A6 contraste do texto sobre gradiente claro · nao usa texto branco sobre tinta de 10% do token warning · o selo do primeiro lugar usa texto escuro sobre o dourado · o banner de oferta relampago usa texto de primeiro plano … |
 | `src/test/errorState.test.tsx` | 9 | estado de erro unico · mostra titulo, causa e as duas saidas · sem acesso nunca se disfarca de pagina inexistente · tela quebrada e anunciada como alerta, o resto como status … |
 | `src/test/goalBetExposure.test.ts` | 9 | computeGoalBetExposure · sem aportes não há exposição · ignora mercados já apurados ou anulados · classifica exposição segura … |
 | `src/test/goalBetHistory.test.ts` | 9 | computeGoalBetHistory · retorna vazio sem dados · ignora mercados ainda abertos ou travados · computa acerto, lucro e ROI … |
@@ -4182,8 +4183,7 @@ _nenhum item encontrado_
 | `src/test/swipeNavigationOverlay.test.tsx` | 6 | gesto de voltar · volta quando o deslize comeca na borda e nao ha overlay · ignora o gesto com um dialogo modal aberto · ignora o gesto dentro de area marcada para rolagem horizontal … |
 | `src/test/telemetria404_184.test.tsx` | 6 | route_404 (etapa 184) · rota inexistente grava um unico route_404 com o caminho · id na URL vira :id e a query nao vaza · remontar a mesma rota nao duplica o evento … |
 | `src/test/trailsRecompensaConclusao.test.ts` | 6 | trailsService — recompensa ao concluir trilha · credita XP e moedas da trilha na conclusão · não credita de novo uma trilha já concluída · não credita enquanto a trilha não chega a 100% … |
-| `src/test/twoFactorPassos159.test.tsx` | 6 | ativação do 2FA em 3 passos (etapa 159) · mostra os passos numerados e o progresso · envia o código sozinho ao completar 6 dígitos e vai para o passo 3 · código inválido volta para o passo 2 com a explicação … |
-| … +213 linhas — lista completa em `context.json` | | |
+| … +214 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

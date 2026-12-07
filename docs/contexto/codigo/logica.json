@@ -4383,7 +4383,7 @@
     "track"
    ],
    "export_default": null,
-   "linhas": 128,
+   "linhas": 131,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4396,13 +4396,13 @@
     "ENABLE_ANALYTICS"
    ],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_modulos": [
     "hooks",
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 6,
+   "coberto_por_testes": 7,
    "orfao": false
   },
   {

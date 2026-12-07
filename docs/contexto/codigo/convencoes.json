@@ -12,7 +12,7 @@
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (146)",
+   "src/hooks (147)",
    "src/components (23)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (504)",
+   "co-localizado (*.test) (505)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ux): contraste sobre gradiente claro e deteccao de frustracao (Anexo A6/A15) (#610)",
    "feat(ux): botao de atualizar no cabecalho, alternativa ao pull-to-refresh (A10) (#619)",
    "fix(ux): rodape do formulario fixo na base dos dialogos (etapa 162) (#613)",
    "fix(test): timeout realista no teste de movimento reduzido (#626)",
-   "feat(ux): skeleton, selo de notificacoes e texto de confirmacao (Anexo A: A1/A16/A9/A3/A7) (#606)",
-   "feat(ux): cores de estado saem de tokens e ganham guarda de teste (etapa 91) (#624)"
+   "feat(ux): skeleton, selo de notificacoes e texto de confirmacao (Anexo A: A1/A16/A9/A3/A7) (#606)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

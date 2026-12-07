@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 529,
+ "total": 530,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 520
+  "unit": 521
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 504
+   "arquivos": 505
   },
   {
    "padrao": "outro",
@@ -1281,6 +1281,16 @@
    "linhas": 65,
    "testa": [],
    "casos": 3
+  },
+  {
+   "arquivo": "src/test/contrasteEFrustracaoA6A15.test.tsx",
+   "tipo": "unit",
+   "linhas": 107,
+   "testa": [
+    "src/hooks/useDeteccaoDeFrustracao.ts",
+    "src/lib/trackEventos.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/test/contrasteRotulosInformativos99.test.ts",
@@ -5026,6 +5036,7 @@
   "src/hooks/useCheckins.ts": 1,
   "src/hooks/useDemographics.ts": 1,
   "src/hooks/useDestaqueDeNotificacao.ts": 1,
+  "src/hooks/useDeteccaoDeFrustracao.ts": 1,
   "src/hooks/useDeviceDetection.ts": 1,
   "src/hooks/useExperiment.ts": 1,
   "src/hooks/useFeedback.ts": 1,
@@ -5174,7 +5185,7 @@
   "src/lib/sus.ts": 3,
   "src/lib/syncEntreAbas.ts": 1,
   "src/lib/tournamentBracket.ts": 1,
-  "src/lib/trackEventos.ts": 6,
+  "src/lib/trackEventos.ts": 7,
   "src/lib/tradingCards.ts": 2,
   "src/lib/validations.ts": 3,
   "src/lib/voltarPara.ts": 1,

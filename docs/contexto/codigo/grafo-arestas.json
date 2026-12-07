@@ -2382,6 +2382,7 @@
    "src/components/sidebar/LinkDeMenu.tsx",
    "src/components/sidebar/menus.tsx",
    "src/components/sidebar/sidebarNavigation.tsx",
+   "src/hooks/useDeteccaoDeFrustracao.ts",
    "src/hooks/useHaptics.ts",
    "src/hooks/useI18n.ts",
    "src/hooks/useOverlayHistory.ts",
@@ -3988,6 +3989,9 @@
   ],
   "src/hooks/useDepartments.ts": [
    "src/services/departmentsService.ts"
+  ],
+  "src/hooks/useDeteccaoDeFrustracao.ts": [
+   "src/lib/trackEventos.ts"
   ],
   "src/hooks/useDevelopmentPlans.ts": [
    "src/hooks/useAuth.tsx",

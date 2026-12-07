@@ -3757,9 +3757,10 @@
     "MobileBottomNav"
    ],
    "export_default": null,
-   "linhas": 368,
+   "linhas": 373,
    "dominio": "components/mobile",
    "hooks_locais": [
+    "useDeteccaoDeFrustracao",
     "useHapticFeedback",
     "useOverlayHistory",
     "useRBAC",
