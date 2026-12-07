@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e63b9a46f94530c6d944e8140863c84496aab513",
+  "sha": "f3d8888a4cf3406f81494c6eee0aad0fbc2ec742",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 18:52 UTC",
+  "generated_at": "2026-12-07 18:55 UTC",
   "files_total": 2083,
   "code_files": 1960,
-  "code_lines": 338751
+  "code_lines": 338789
  },
  "version": "1.3.2",
- "facts_hash": "6a2e526981b19be8",
+ "facts_hash": "e3a4f2bb86ea4ec8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -56240,7 +56240,7 @@
   {
    "module": "src/services",
    "files": 105,
-   "lines": 23518,
+   "lines": 23527,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -56635,7 +56635,7 @@
   {
    "module": "src/test",
    "files": 483,
-   "lines": 64028,
+   "lines": 64057,
    "tables": [
     "enps_responses",
     "kudos",
@@ -65895,6 +65895,10 @@
    },
    {
     "file": "src/services/profilesService.ts",
+    "msg": "Perfil não encontrado ou sem permissão para alterar."
+   },
+   {
+    "file": "src/services/profilesService.ts",
     "msg": "Perfil não encontrado."
    },
    {
@@ -65975,11 +65979,27 @@
    },
    {
     "file": "src/services/trailsService.ts",
+    "msg": "Matrícula na trilha não encontrada ou sem permissão para alterar."
+   },
+   {
+    "file": "src/services/trailsService.ts",
+    "msg": "Módulo não encontrado ou sem permissão para alterar."
+   },
+   {
+    "file": "src/services/trailsService.ts",
+    "msg": "Progresso do módulo não encontrado ou sem permissão para alterar."
+   },
+   {
+    "file": "src/services/trailsService.ts",
     "msg": "Progresso do módulo não encontrado."
    },
    {
+    "file": "src/services/trailsService.ts",
+    "msg": "Trilha não encontrada ou sem permissão para alterar."
+   },
+   {
     "file": "src/services/twoFactorService.ts",
-    "msg": "2FA not configured"
+    "msg": "2FA não configurado."
    },
    {
     "file": "src/services/wagerIntegrityReviewService.ts",
@@ -104306,6 +104326,18 @@
    },
    {
     "file": "src/test/profilesService.test.ts",
+    "name": "profilesService.update — 0 linhas nao e erro generico (etapa 36)"
+   },
+   {
+    "file": "src/test/profilesService.test.ts",
+    "name": "diz que o perfil nao existe/sem permissao em vez de PGRST116"
+   },
+   {
+    "file": "src/test/profilesService.test.ts",
+    "name": "devolve o perfil quando o UPDATE atinge a linha"
+   },
+   {
+    "file": "src/test/profilesService.test.ts",
     "name": "profilesService — leitura pública"
    },
    {
@@ -108831,6 +108863,14 @@
    {
     "file": "src/test/trailsService.test.ts",
     "name": "erro do banco é propagado em vez de virar lista vazia"
+   },
+   {
+    "file": "src/test/trailsService.test.ts",
+    "name": "trailsService — UPDATE sem linha devolve motivo claro (etapa 36)"
+   },
+   {
+    "file": "src/test/trailsService.test.ts",
+    "name": "updateTrail avisa que a trilha nao existe/sem permissao"
    },
    {
     "file": "src/test/transicaoDirecional.test.tsx",
@@ -170918,7 +170958,7 @@
   },
   "src/services/profilesService.ts": {
    "path": "src/services/profilesService.ts",
-   "lines": 300,
+   "lines": 304,
    "exports": [
     "type Profile",
     "type ProfileInsert",
@@ -170992,6 +171032,7 @@
    "errors": [
     "Atribuição não encontrada.",
     "Desafio não encontrado.",
+    "Perfil não encontrado ou sem permissão para alterar.",
     "Perfil não encontrado."
    ],
    "params": [
@@ -172651,7 +172692,7 @@
   },
   "src/services/trailsService.ts": {
    "path": "src/services/trailsService.ts",
-   "lines": 586,
+   "lines": 590,
    "exports": [
     "interface LearningTrail",
     "interface TrailModule",
@@ -172813,7 +172854,11 @@
     ]
    },
    "errors": [
-    "Progresso do módulo não encontrado."
+    "Matrícula na trilha não encontrada ou sem permissão para alterar.",
+    "Módulo não encontrado ou sem permissão para alterar.",
+    "Progresso do módulo não encontrado ou sem permissão para alterar.",
+    "Progresso do módulo não encontrado.",
+    "Trilha não encontrada ou sem permissão para alterar."
    ],
    "status_values": [
     {
@@ -172851,7 +172896,7 @@
   },
   "src/services/twoFactorService.ts": {
    "path": "src/services/twoFactorService.ts",
-   "lines": 229,
+   "lines": 230,
    "exports": [
     "interface TwoFactorSettings",
     "interface TwoFactorSetupData",
@@ -172908,7 +172953,7 @@
     ]
    },
    "errors": [
-    "2FA not configured"
+    "2FA não configurado."
    ],
    "calc_fns": [
     {
@@ -180431,9 +180476,12 @@
   },
   "src/test/profilesService.test.ts": {
    "path": "src/test/profilesService.test.ts",
-   "lines": 410,
+   "lines": 428,
    "is_test": true,
    "tests": [
+    "profilesService.update — 0 linhas nao e erro generico (etapa 36)",
+    "diz que o perfil nao existe/sem permissao em vez de PGRST116",
+    "devolve o perfil quando o UPDATE atinge a linha",
     "profilesService — leitura pública",
     "getPublicByIds deduplica, descarta vazios e filtra linhas sem id",
     "getPublicByIds não consulta o banco sem ids",
@@ -182678,7 +182726,7 @@
   },
   "src/test/trailsService.test.ts": {
    "path": "src/test/trailsService.test.ts",
-   "lines": 258,
+   "lines": 269,
    "is_test": true,
    "tests": [
     "trailsService",
@@ -182702,7 +182750,9 @@
     "trilha sem pré-requisito está liberada",
     "lista o que falta concluir para liberar a trilha",
     "todos os pré-requisitos concluídos liberam a trilha mesmo sem histórico de outros",
-    "erro do banco é propagado em vez de virar lista vazia"
+    "erro do banco é propagado em vez de virar lista vazia",
+    "trailsService — UPDATE sem linha devolve motivo claro (etapa 36)",
+    "updateTrail avisa que a trilha nao existe/sem permissao"
    ]
   },
   "src/test/transicaoDirecional.test.tsx": {
@@ -189292,10 +189342,24 @@
   }
  },
  "git": {
-  "sha": "e63b9a46f94530c6d944e8140863c84496aab513",
+  "sha": "f3d8888a4cf3406f81494c6eee0aad0fbc2ec742",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "f3d8888",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(servicos): distinguir registro inexistente de falta de permissao nos updates por id (etapa 36) (#593)",
+    "files": [
+     "src/services/profilesService.ts",
+     "src/services/trailsService.ts",
+     "src/services/twoFactorService.ts",
+     "src/test/profilesService.test.ts",
+     "src/test/trailsService.test.ts",
+     "src/test/twoFactorService.test.ts"
+    ]
+   },
    {
     "sha": "e63b9a4",
     "date": "2026-12-07",
@@ -189772,16 +189836,6 @@
      "src/pages/SocialFeed.tsx",
      "src/test/feedAcoes93.test.ts"
     ]
-   },
-   {
-    "sha": "ecac374",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "perf(loja): historico e lista admin de resgates com limite e colunas usadas (etapa 132) (#565)",
-    "files": [
-     "src/services/shopService.ts",
-     "src/test/shopService.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -189792,6 +189846,14 @@
    [
     "src/pages/IncidentMetrics.tsx",
     3
+   ],
+   [
+    "src/services/profilesService.ts",
+    2
+   ],
+   [
+    "src/test/profilesService.test.ts",
+    2
    ],
    [
     "src/services/checkinsService.ts",
@@ -189850,15 +189912,7 @@
     2
    ],
    [
-    "src/services/shopService.ts",
-    2
-   ],
-   [
     "src/test/enpsService.test.ts",
-    2
-   ],
-   [
-    "src/test/shopService.test.ts",
     2
    ],
    [

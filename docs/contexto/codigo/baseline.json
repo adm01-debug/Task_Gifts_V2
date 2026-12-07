@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e63b9a46f94530c6d944e8140863c84496aab513",
+  "commit": "f3d8888a4cf3406f81494c6eee0aad0fbc2ec742",
   "branch": "main",
-  "data_commit": "2026-12-07T15:45:41-03:00",
+  "data_commit": "2026-12-07T15:54:48-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "f3d8888",
+    "data": "2026-12-07",
+    "assunto": "fix(servicos): distinguir registro inexistente de falta de permissao nos updates por id (etapa 36) (#593)"
+   },
    {
     "sha": "e63b9a4",
     "data": "2026-12-07",
@@ -126,11 +131,6 @@
     "sha": "8618ca9",
     "data": "2026-12-07",
     "assunto": "perf(admin): abas do painel sob demanda e contadores com count (etapa 129) (#573)"
-   },
-   {
-    "sha": "e007b9c",
-    "data": "2026-12-07",
-    "assunto": "perf(enps): questionario ativo resolvido em uma consulta (etapa 128) (#571)"
    }
   ],
   "arquivos_mudados_7d": 2128,
@@ -308,7 +308,7 @@
  "contagens": {
   "arquivos_total": 2072,
   "arquivos_codigo": 1612,
-  "linhas_codigo": 291529,
+  "linhas_codigo": 291567,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -420,7 +420,7 @@
   },
   "src/services": {
    "arquivos": 105,
-   "linhas": 23518
+   "linhas": 23527
   },
   "src/stories": {
    "arquivos": 30,
@@ -428,7 +428,7 @@
   },
   "src/test": {
    "arquivos": 483,
-   "linhas": 64028
+   "linhas": 64057
   },
   "src/types": {
    "arquivos": 2,
@@ -549,12 +549,12 @@
    "linhas": 621
   },
   {
-   "arquivo": "src/pages/Shop.tsx",
-   "linhas": 588
+   "arquivo": "src/services/trailsService.ts",
+   "linhas": 590
   },
   {
-   "arquivo": "src/services/trailsService.ts",
-   "linhas": 586
+   "arquivo": "src/pages/Shop.tsx",
+   "linhas": 588
   },
   {
    "arquivo": "src/pages/QuestBuilder.tsx",

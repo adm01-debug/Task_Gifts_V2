@@ -2963,11 +2963,11 @@
   {
    "arquivo": "src/test/profilesService.test.ts",
    "tipo": "unit",
-   "linhas": 410,
+   "linhas": 428,
    "testa": [
     "src/services/profilesService.ts"
    ],
-   "casos": 37
+   "casos": 39
   },
   {
    "arquivo": "src/test/profilesServiceEconomyKind.test.ts",
@@ -4008,11 +4008,11 @@
   {
    "arquivo": "src/test/trailsService.test.ts",
    "tipo": "unit",
-   "linhas": 258,
+   "linhas": 269,
    "testa": [
     "src/services/trailsService.ts"
    ],
-   "casos": 21
+   "casos": 22
   },
   {
    "arquivo": "src/test/transicaoDirecional.test.tsx",

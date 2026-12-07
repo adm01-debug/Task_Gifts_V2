@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e63b9a46f9` · branch `main` · 2026-12-07 18:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f3d8888a4c` · branch `main` · 2026-12-07 18:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3800,7 +3800,7 @@ _nenhum item encontrado_
 | Erro ao adicionar pré-requisito | `src/hooks/useTrails.ts` |
 | Erro ao completar módulo | `src/hooks/useTrails.ts` |
 | Erro ao criar trilha | `src/hooks/useTrails.ts` |
-| … +236 linhas — lista completa em `context.json` | |
+| … +241 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3871,7 +3871,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5497 testes em 493 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5502 testes em 493 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3880,9 +3880,9 @@ _nenhum item encontrado_
 | `src/test/campaignTeamsService.test.ts` | 54 | campaignTeamsService.list · ordena pelo ranking e nunca lança · erro vira lista vazia com log · resposta nula vira lista vazia … |
 | `src/test/pushSubscriptionService.test.ts` | 53 | pushSubscriptionService — suporte · isSupported falso sem service worker · isSupported falso quando a página roda dentro de iframe · isSupported verdadeiro no domínio normal … |
 | `src/test/campaignImportService.test.ts` | 47 | campaignImportService.loadDirectory · usa a RPC administrativa (dados pessoais não são lidos direto em profiles) · lista vazia vira array vazio · erro da RPC é propagado … |
+| `src/test/profilesService.test.ts` | 45 | profilesService.update — 0 linhas nao e erro generico (etapa 36) · diz que o perfil nao existe/sem permissao em vez de PGRST116 · devolve o perfil quando o UPDATE atinge a linha · profilesService — leitura pública … |
 | `src/test/wagerIntegrity.test.ts` | 45 | accuracyZScore · retorna 0 sem amostra · retorna 0 para baseline degenerada · é zero quando a acurácia bate exatamente o acaso … |
 | `src/test/moodTrackerService.test.ts` | 43 | constantes de humor · são cinco níveis de 1 a 5 · cada nível tem emoji, rótulo e cor distintos · há dez fatores pré-definidos … |
-| `src/test/profilesService.test.ts` | 42 | profilesService — leitura pública · getPublicByIds deduplica, descarta vazios e filtra linhas sem id · getPublicByIds não consulta o banco sem ids · getPublicByIds propaga erro … |
 | `src/test/pushDevices.simulation.test.ts` | 42 | buildDeviceList — saneamento de linhas · descarta linhas sem id ou sem endpoint · nunca quebra com entrada nula/indefinida · deduplica ids repetidos mantendo a primeira ocorrência … |
 | `src/test/avatarService.test.ts` | 41 | avatarService.getAllItems · lista só itens ativos, por categoria e raridade · sem itens devolve [] · erro propaga … |
 | `src/test/shopService.test.ts` | 41 | shopService — catálogo · getRewards só traz ativas, ordenadas por raridade e preço · getRewards devolve [] com data null · getRewardsByCategory filtra categoria … |
@@ -3931,11 +3931,11 @@ _nenhum item encontrado_
 | `src/test/wagerBulkImport.test.ts` | 25 | parseWagerImportCsv · importa uma linha válida · rejeita arquivo vazio · exige colunas obrigatórias … |
 | `src/test/achievementsService.test.ts` | 24 | achievementsService · getAllAchievements devolve [] quando o banco traz null · getAllAchievements devolve a lista · getAllAchievements propaga erro … |
 | `src/test/departmentsService.test.ts` | 24 | departmentsService — leitura · lista em ordem alfabética · lista vazia devolve [] e erro propaga · busca pelo id … |
+| `src/test/trailsService.test.ts` | 24 | trailsService · lista só trilhas publicadas e devolve lista vazia quando não há linhas · devolve null quando a trilha não existe em vez de estourar · junta módulos na trilha e devolve lista vazia se a trilha não tiver módulos … |
 | `src/test/tournamentBracket.simulation.test.ts` | 23 | tournamentBracket — tamanho e rodadas · rejeita torneios com menos de 2 participantes · sempre gera potência de 2 >= participantes (2..256) · tournamentBracket — chaveamento canônico … |
 | `src/test/wagerIntegrityReviewService.test.ts` | 23 | reviewKey · monta a chave estável da anomalia · não colide entre janelas diferentes · wagerIntegrityReviewService.list … |
 | `src/test/edgeErrors.simulation.test.ts` | 22 | normalizeRetryAfter · usa 60s como padrão para valores inválidos · aceita números e strings numéricas, arredondando para cima · limita a 1h para evitar mensagens absurdas … |
 | `src/test/luckyWheelPayout.simulation.test.ts` | 22 | payout — convergência estatística · 100.000 giros simulados ficam dentro da faixa de normalidade (\|z\| < 3.5) · custo realizado converge para o projetado em amostra grande (< 3%) · 200 amostras independentes: no máximo 5% dos setores marcados como anomalia … |
-| `src/test/trailsService.test.ts` | 22 | trailsService · lista só trilhas publicadas e devolve lista vazia quando não há linhas · devolve null quando a trilha não existe em vez de estourar · junta módulos na trilha e devolve lista vazia se a trilha não tiver módulos … |
 | `src/test/boardTrailAuthoring.test.ts` | 21 | validateTrailDraft · aceita o tabuleiro inicial sugerido · reindexa posições e descarta buracos informados pelo autor · exige título … |
 | `src/test/cardSetRewards.simulation.test.ts` | 21 | cardSetRewards — divisão por marcos · a soma dos marcos é exatamente o total, em 1.000 valores · a recompensa é crescente (ou igual) do marco 25 ao 100 · valores inválidos degradam para zero em vez de propagar NaN … |
 | `src/test/continuousEngagement.simulation.test.ts` | 21 | Simulação — invariantes de normalização · nunca produz valor fora de 0..10 nem NaN, em qualquer formato × valor hostil · formato de texto nunca gera score numérico · cards com 0 ou 1 opção não divide por zero … |

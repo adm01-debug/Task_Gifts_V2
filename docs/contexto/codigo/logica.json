@@ -7471,7 +7471,7 @@
     "profilesService"
    ],
    "export_default": null,
-   "linhas": 300,
+   "linhas": 304,
    "tabelas": [
     "profiles",
     "profiles_public"
@@ -8246,7 +8246,7 @@
     "trailsService"
    ],
    "export_default": null,
-   "linhas": 586,
+   "linhas": 590,
    "tabelas": [
     "certifications",
     "learning_trails",
@@ -8282,7 +8282,7 @@
     "twoFactorService"
    ],
    "export_default": null,
-   "linhas": 229,
+   "linhas": 230,
    "tabelas": [
     "user_two_factor"
    ],
