@@ -115,9 +115,17 @@ export const weeklyChallengesService = {
     });
 
     if (candidates.length === 0) {
-      // If no one within ±5, pick closest available
-      const closest = profiles.find((p) => p.id !== userId);
-      return closest ? { id: closest.id, xp: closest.xp } : null;
+      // Sem ninguém em ±5: o adversário mais próximo na classificação, não o 1º
+      // colocado — um desafio contra o topo absoluto seria perdido de véspera.
+      let closest: { id: string; xp: number } | null = null;
+      let menorDistancia = Number.POSITIVE_INFINITY;
+      profiles.forEach((p, index) => {
+        const distancia = Math.abs(index - userIndex);
+        if (p.id === userId || distancia >= menorDistancia) return;
+        menorDistancia = distancia;
+        closest = { id: p.id, xp: p.xp };
+      });
+      return closest;
     }
 
     // Pick random from candidates
