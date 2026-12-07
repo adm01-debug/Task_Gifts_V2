@@ -9,7 +9,7 @@
     "useAccessibility",
     "useAccessibilityOpcoes"
    ],
-   "linhas": 218,
+   "linhas": 215,
    "dominio": "components/accessibility",
    "tabelas": [],
    "rpcs": [],
@@ -17,7 +17,8 @@
    "hooks_internos": [
     "useCallback",
     "useContext",
-    "useEffect"
+    "useEffect",
+    "useMemo"
    ],
    "canais_realtime": [],
    "usado_por": 4,
@@ -169,7 +170,7 @@
    "hooks_exportados": [
     "useGlobalMessage"
    ],
-   "linhas": 105,
+   "linhas": 110,
    "dominio": "components",
    "tabelas": [],
    "rpcs": [],
@@ -177,7 +178,8 @@
    "hooks_internos": [
     "useCallback",
     "useContext",
-    "useEffect"
+    "useEffect",
+    "useMemo"
    ],
    "canais_realtime": [],
    "usado_por": 2,
@@ -582,7 +584,7 @@
    "hooks_exportados": [
     "useAchievementNotification"
    ],
-   "linhas": 91,
+   "linhas": 96,
    "dominio": "contexts",
    "tabelas": [],
    "rpcs": [],
@@ -590,7 +592,8 @@
    "hooks_internos": [
     "useCallback",
     "useContext",
-    "useHapticFeedback"
+    "useHapticFeedback",
+    "useMemo"
    ],
    "canais_realtime": [],
    "usado_por": 4,
@@ -638,14 +641,15 @@
     "useGamification",
     "useGamificationSafe"
    ],
-   "linhas": 128,
+   "linhas": 131,
    "dominio": "contexts",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useCallback",
-    "useContext"
+    "useContext",
+    "useMemo"
    ],
    "canais_realtime": [],
    "usado_por": 1,
@@ -693,7 +697,7 @@
     "useOnboardingTour",
     "useTour"
    ],
-   "linhas": 311,
+   "linhas": 332,
    "dominio": "contexts",
    "tabelas": [],
    "rpcs": [],
@@ -704,6 +708,7 @@
     "useContext",
     "useEffect",
     "useLocation",
+    "useMemo",
     "useRef",
     "useState",
     "useTourConcluidoNoServidor"
@@ -724,14 +729,16 @@
    "hooks_exportados": [
     "useSoundSettings"
    ],
-   "linhas": 75,
+   "linhas": 80,
    "dominio": "contexts",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
+    "useCallback",
     "useContext",
-    "useEffect"
+    "useEffect",
+    "useMemo"
    ],
    "canais_realtime": [],
    "usado_por": 3,
@@ -1178,7 +1185,7 @@
    "hooks_exportados": [
     "useAuth"
    ],
-   "linhas": 180,
+   "linhas": 185,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1189,6 +1196,7 @@
     "useDeviceDetection",
     "useEffect",
     "useGlobalMessage",
+    "useMemo",
     "useQueryClient",
     "useState"
    ],

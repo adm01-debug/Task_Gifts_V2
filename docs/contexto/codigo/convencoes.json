@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(a11y): rotular busca de kudos, gatilho da busca global e status do login (etapas 101, 103, 104) (#582)",
+   "perf(contexts): memoizar valores de contexto e callbacks (etapa 117) (#581)",
    "chore(build): remove patch-recharts obsoleto que nao aplica mais (etapa 183) (#580)",
    "fix(fuso): dia-calendario local em combo, presenca, ligas, missoes e alto potencial (etapa 51) (#579)",
-   "feat(i18n): traduzir rotulos e botoes do formulario de autenticacao (#575)",
-   "feat(erros): aviso global quando mutation sem onError falha (etapa 86) (#572)",
-   "feat(a11y): habilita accessibilityLayer e navegacao por teclado nos graficos recharts (etapa 110) (#578)"
+   "feat(i18n): traduzir rotulos e botoes do formulario de autenticacao (#575)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

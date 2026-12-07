@@ -58,7 +58,7 @@
     "AccessibilityProvider"
    ],
    "export_default": null,
-   "linhas": 218,
+   "linhas": 215,
    "dominio": "components/accessibility",
    "hooks_locais": [
     "useAccessibility",
@@ -1399,7 +1399,7 @@
     "AuthFormContent"
    ],
    "export_default": null,
-   "linhas": 264,
+   "linhas": 268,
    "dominio": "components/auth",
    "hooks_locais": [
     "useI18nSeguro"
@@ -3250,7 +3250,7 @@
     "MessageType"
    ],
    "export_default": null,
-   "linhas": 105,
+   "linhas": 110,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],
@@ -3264,7 +3264,7 @@
     "GlobalSearch"
    ],
    "export_default": null,
-   "linhas": 359,
+   "linhas": 367,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -4425,7 +4425,7 @@
     "PeerRecognitionLazy"
    ],
    "export_default": null,
-   "linhas": 212,
+   "linhas": 235,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -5881,7 +5881,7 @@
     "ActivityItem"
    ],
    "export_default": null,
-   "linhas": 90,
+   "linhas": 114,
    "dominio": "components/social",
    "hooks_locais": [],
    "tabelas": [],
@@ -6789,7 +6789,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 100,
+   "usado_por": 101,
    "orfao": false
   },
   {
@@ -6803,7 +6803,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 92,
+   "usado_por": 93,
    "orfao": false
   },
   {
@@ -7723,7 +7723,7 @@
     "AchievementNotificationProvider"
    ],
    "export_default": null,
-   "linhas": 91,
+   "linhas": 96,
    "dominio": "contexts",
    "hooks_locais": [
     "useAchievementNotification",
@@ -7758,7 +7758,7 @@
     "GamificationProvider"
    ],
    "export_default": null,
-   "linhas": 128,
+   "linhas": 131,
    "dominio": "contexts",
    "hooks_locais": [
     "useGamification",
@@ -7793,7 +7793,7 @@
     "TourStep"
    ],
    "export_default": null,
-   "linhas": 311,
+   "linhas": 332,
    "dominio": "contexts",
    "hooks_locais": [
     "useAuth",
@@ -7812,7 +7812,7 @@
     "SoundSettingsProvider"
    ],
    "export_default": null,
-   "linhas": 75,
+   "linhas": 80,
    "dominio": "contexts",
    "hooks_locais": [],
    "tabelas": [],
@@ -7826,7 +7826,7 @@
     "AuthProvider"
    ],
    "export_default": null,
-   "linhas": 180,
+   "linhas": 185,
    "dominio": "hooks",
    "hooks_locais": [
     "useDeviceDetection",

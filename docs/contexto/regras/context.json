@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "aa0ebbded239e8ea157da2681430e753eec17c2f",
+  "sha": "293f651e8a9b2bade6ae07de998214f9e3d8c2fb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 17:10 UTC",
+  "generated_at": "2026-12-07 17:13 UTC",
   "files_total": 2080,
   "code_files": 1957,
-  "code_lines": 338567
+  "code_lines": 338667
  },
  "version": "1.3.2",
- "facts_hash": "5a58e6bea6535b4c",
+ "facts_hash": "c87dd698acb2b2b0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -55456,7 +55456,7 @@
   {
    "module": "src/components",
    "files": 496,
-   "lines": 86866,
+   "lines": 86927,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55664,7 +55664,7 @@
   {
    "module": "src/contexts",
    "files": 6,
-   "lines": 815,
+   "lines": 849,
    "tables": [],
    "exports": [
     "AchievementNotificationContext.tsx: useAchievementNotification, AchievementNotificationProvider",
@@ -55696,7 +55696,7 @@
   {
    "module": "src/hooks",
    "files": 146,
-   "lines": 16853,
+   "lines": 16858,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -145750,7 +145750,7 @@
   },
   "src/components/GlobalMessageProvider.tsx": {
    "path": "src/components/GlobalMessageProvider.tsx",
-   "lines": 105,
+   "lines": 110,
    "exports": [
     "type MessageType",
     "function GlobalMessageProvider",
@@ -145833,7 +145833,7 @@
   },
   "src/components/GlobalSearch.tsx": {
    "path": "src/components/GlobalSearch.tsx",
-   "lines": 359,
+   "lines": 367,
    "exports": [
     "function GlobalSearch"
    ],
@@ -146298,7 +146298,7 @@
   },
   "src/components/PeerRecognition.tsx": {
    "path": "src/components/PeerRecognition.tsx",
-   "lines": 212,
+   "lines": 235,
    "exports": [
     "const PeerRecognitionLazy",
     "const PeerRecognition"
@@ -146819,7 +146819,7 @@
   },
   "src/components/accessibility/AccessibilityProvider.tsx": {
    "path": "src/components/accessibility/AccessibilityProvider.tsx",
-   "lines": 218,
+   "lines": 215,
    "exports": [
     "function useAccessibilityOpcoes",
     "const AccessibilityProvider",
@@ -147964,7 +147964,7 @@
   },
   "src/components/auth/AuthFormContent.tsx": {
    "path": "src/components/auth/AuthFormContent.tsx",
-   "lines": 264,
+   "lines": 268,
    "exports": [
     "function AuthFormContent"
    ],
@@ -152086,7 +152086,7 @@
   },
   "src/components/social/ActivityItem.tsx": {
    "path": "src/components/social/ActivityItem.tsx",
-   "lines": 90,
+   "lines": 114,
    "exports": [
     "function ActivityItem"
    ],
@@ -153462,7 +153462,7 @@
   },
   "src/contexts/AchievementNotificationContext.tsx": {
    "path": "src/contexts/AchievementNotificationContext.tsx",
-   "lines": 91,
+   "lines": 96,
    "exports": [
     "function useAchievementNotification",
     "function AchievementNotificationProvider"
@@ -153490,7 +153490,7 @@
   },
   "src/contexts/GamificationContext.tsx": {
    "path": "src/contexts/GamificationContext.tsx",
-   "lines": 128,
+   "lines": 131,
    "exports": [
     "function useGamification",
     "function useGamificationSafe",
@@ -153539,7 +153539,7 @@
   },
   "src/contexts/OnboardingTourContext.tsx": {
    "path": "src/contexts/OnboardingTourContext.tsx",
-   "lines": 311,
+   "lines": 332,
    "exports": [
     "interface TourStep",
     "interface Tour",
@@ -153574,7 +153574,7 @@
   },
   "src/contexts/SoundSettingsContext.tsx": {
    "path": "src/contexts/SoundSettingsContext.tsx",
-   "lines": 75,
+   "lines": 80,
    "exports": [
     "const SoundSettingsProvider",
     "const useSoundSettings"
@@ -154001,7 +154001,7 @@
   },
   "src/hooks/useAuth.tsx": {
    "path": "src/hooks/useAuth.tsx",
-   "lines": 180,
+   "lines": 185,
    "exports": [
     "const AuthProvider",
     "const useAuth"
@@ -188880,10 +188880,37 @@
   }
  },
  "git": {
-  "sha": "aa0ebbded239e8ea157da2681430e753eec17c2f",
+  "sha": "293f651e8a9b2bade6ae07de998214f9e3d8c2fb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "293f651",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): rotular busca de kudos, gatilho da busca global e status do login (etapas 101, 103, 104) (#582)",
+    "files": [
+     "src/components/GlobalSearch.tsx",
+     "src/components/PeerRecognition.tsx",
+     "src/components/auth/AuthFormContent.tsx",
+     "src/components/social/ActivityItem.tsx"
+    ]
+   },
+   {
+    "sha": "0139e30",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "perf(contexts): memoizar valores de contexto e callbacks (etapa 117) (#581)",
+    "files": [
+     "src/components/GlobalMessageProvider.tsx",
+     "src/components/accessibility/AccessibilityProvider.tsx",
+     "src/contexts/AchievementNotificationContext.tsx",
+     "src/contexts/GamificationContext.tsx",
+     "src/contexts/OnboardingTourContext.tsx",
+     "src/contexts/SoundSettingsContext.tsx",
+     "src/hooks/useAuth.tsx"
+    ]
+   },
    {
     "sha": "aa0ebbd",
     "date": "2026-12-07",
@@ -189242,31 +189269,24 @@
      "tests/e2e/smoke.spec.ts",
      "tsconfig.tests.json"
     ]
-   },
-   {
-    "sha": "1b1785c",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(auth): botao do Google some onde o broker nao existe (etapa 190) (#549)",
-    "files": [
-     "src/pages/Auth.tsx",
-     "src/test/loginGoogle190.test.ts"
-    ]
-   },
-   {
-    "sha": "f1a8e20",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(lms): registra @tailwindcss/typography para o prose do ModuleViewer (etapa 187) (#548)",
-    "files": [
-     "tailwind.config.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "package.json",
     3
+   ],
+   [
+    "src/components/GlobalSearch.tsx",
+    2
+   ],
+   [
+    "src/components/PeerRecognition.tsx",
+    2
+   ],
+   [
+    "src/components/auth/AuthFormContent.tsx",
+    2
    ],
    [
     "src/components/ComboHistory.tsx",
@@ -189289,8 +189309,36 @@
     2
    ],
    [
-    "src/pages/Auth.tsx",
-    2
+    "src/components/social/ActivityItem.tsx",
+    1
+   ],
+   [
+    "src/components/GlobalMessageProvider.tsx",
+    1
+   ],
+   [
+    "src/components/accessibility/AccessibilityProvider.tsx",
+    1
+   ],
+   [
+    "src/contexts/AchievementNotificationContext.tsx",
+    1
+   ],
+   [
+    "src/contexts/GamificationContext.tsx",
+    1
+   ],
+   [
+    "src/contexts/OnboardingTourContext.tsx",
+    1
+   ],
+   [
+    "src/contexts/SoundSettingsContext.tsx",
+    1
+   ],
+   [
+    "src/hooks/useAuth.tsx",
+    1
    ],
    [
     "docs/AUTOMACAO_LOCAL.md",
@@ -189302,46 +189350,6 @@
    ],
    [
     "src/components/AttendanceModule.tsx",
-    1
-   ],
-   [
-    "src/services/highPotentialService.ts",
-    1
-   ],
-   [
-    "src/services/leaguesService.ts",
-    1
-   ],
-   [
-    "src/services/missionsService.ts",
-    1
-   ],
-   [
-    "src/components/auth/AuthFormContent.tsx",
-    1
-   ],
-   [
-    "src/test/authFormAcessivel.test.tsx",
-    1
-   ],
-   [
-    "src/test/i18nAuth90.test.tsx",
-    1
-   ],
-   [
-    "src/components/Providers.tsx",
-    1
-   ],
-   [
-    "src/lib/erroDeMutation.ts",
-    1
-   ],
-   [
-    "src/test/avisoGlobalMutation86.test.ts",
-    1
-   ],
-   [
-    "src/components/AnalyticsWidget.tsx",
     1
    ]
   ]

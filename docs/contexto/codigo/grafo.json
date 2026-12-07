@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1107,
- "arestas": 5075,
+ "arestas": 5077,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 100
+   "importado_por": 101
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -50,7 +50,7 @@
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 92
+   "importado_por": 93
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",

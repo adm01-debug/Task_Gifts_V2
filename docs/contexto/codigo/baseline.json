@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "aa0ebbded239e8ea157da2681430e753eec17c2f",
+  "commit": "293f651e8a9b2bade6ae07de998214f9e3d8c2fb",
   "branch": "main",
-  "data_commit": "2026-12-07T13:58:35-03:00",
+  "data_commit": "2026-12-07T14:08:46-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "293f651",
+    "data": "2026-12-07",
+    "assunto": "fix(a11y): rotular busca de kudos, gatilho da busca global e status do login (etapas 101, 103, 104) (#582)"
+   },
+   {
+    "sha": "0139e30",
+    "data": "2026-12-07",
+    "assunto": "perf(contexts): memoizar valores de contexto e callbacks (etapa 117) (#581)"
+   },
    {
     "sha": "aa0ebbd",
     "data": "2026-12-07",
@@ -121,19 +131,9 @@
     "sha": "5b89c39",
     "data": "2026-12-07",
     "assunto": "docs(env): corrigir o .env.example para o que o build exige (etapa 188) (#557)"
-   },
-   {
-    "sha": "80bb492",
-    "data": "2026-12-07",
-    "assunto": "test: provar o redirecionamento do ProtectedRoute para /auth (etapa 172) (#551)"
-   },
-   {
-    "sha": "12470e2",
-    "data": "2026-12-07",
-    "assunto": "test(hooks): cobrir useAuth e useShop com os providers reais (etapa 178) (#555)"
    }
   ],
-  "arquivos_mudados_7d": 1234,
+  "arquivos_mudados_7d": 2125,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/auth",
-    "mudancas": 31
+    "mudancas": 32
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "src/components/GlobalSearch.tsx",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "src/pages/Auth.tsx",
@@ -256,6 +256,10 @@
    {
     "arquivo": "src/pages/Index.tsx",
     "mudancas": 13
+   },
+   {
+    "arquivo": "src/components/PeerRecognition.tsx",
+    "mudancas": 12
    },
    {
     "arquivo": "src/pages/NotFound.tsx",
@@ -279,10 +283,6 @@
    },
    {
     "arquivo": "src/components/NotificationCenter.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/components/PeerRecognition.tsx",
     "mudancas": 11
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2069,
   "arquivos_codigo": 1609,
-  "linhas_codigo": 291345,
+  "linhas_codigo": 291445,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 496,
-   "linhas": 86866
+   "linhas": 86927
   },
   "src/constants": {
    "arquivos": 1,
@@ -396,11 +396,11 @@
   },
   "src/contexts": {
    "arquivos": 6,
-   "linhas": 815
+   "linhas": 849
   },
   "src/hooks": {
    "arquivos": 146,
-   "linhas": 16853
+   "linhas": 16858
   },
   "src/i18n": {
    "arquivos": 2,
