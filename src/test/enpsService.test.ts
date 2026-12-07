@@ -438,13 +438,9 @@ describe("enpsService.getActiveSurveyForUser", () => {
 
     await enpsService.getActiveSurveyForUser("u1");
 
-    const consultas = db.state.calls.filter(
-      (c: any) => c.tabela === "enps_responses" && ["select", "then"].includes(c.op),
-    );
-    expect(db.state.calls.filter((c: any) => c.tabela === "enps_responses" && c.op === "select"))
-      .toHaveLength(1);
-    expect(consultas.length).toBeGreaterThan(0);
+    expect(chamadas("enps_responses", "select")).toHaveLength(1);
     expect(chamadas("enps_responses", "eq")).toEqual([["user_id", "u1"]]);
+    expect(chamadas("enps_responses", "in")).toEqual([["survey_id", ["s1", "s2", "s3"]]]);
     vi.useRealTimers();
   });
 
