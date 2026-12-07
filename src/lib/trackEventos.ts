@@ -19,7 +19,9 @@ export type NomeDeEvento =
   | "form_start"
   | "form_submit_ok"
   | "form_submit_error"
-  | "form_abandon";
+  | "form_abandon"
+  // Anexo A24: exposicao de teste A/B (variante que o usuario realmente viu).
+  | "experimento_exposicao";
 export type DadosDoEvento = Record<string, string | number | boolean | null | undefined>;
 
 type Destino = (evento: NomeDeEvento, dados: DadosDoEvento) => void;

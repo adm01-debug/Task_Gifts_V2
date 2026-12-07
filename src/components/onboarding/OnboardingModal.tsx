@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import {
@@ -19,6 +19,8 @@ import {
 } from "@/hooks/useOnboarding";
 import { onboardingService } from "@/services/onboardingService";
 import confetti from "canvas-confetti";
+import { useAuth } from "@/hooks/useAuth";
+import { useExperiment } from "@/hooks/useExperiment";
 
 interface OnboardingModalProps {
   open: boolean;
@@ -27,10 +29,24 @@ interface OnboardingModalProps {
 
 export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
   const navigate = useNavigate();
+  const { user } = useAuth();
+  // Anexo A24: teste A/B da primeira tela do onboarding. Sem usuario o
+  // resultado e sempre o controle (tutorial), o que mantem o fluxo atual.
+  const experimentoDaAbertura = useExperiment("onboarding_abertura", {
+    variantes: ["tutorial", "checklist"],
+    sujeito: user?.id,
+  });
+  const { ehVariante: ehVarianteDaAbertura, expor: exporAbertura } = experimentoDaAbertura;
   const { data: progress, isLoading } = useOnboardingProgress();
   const completeStep = useCompleteOnboardingStep();
   const claimReward = useClaimOnboardingReward();
-  const [currentView, setCurrentView] = useState<"tutorial" | "checklist">("tutorial");
+  const [currentView, setCurrentView] = useState<"tutorial" | "checklist">(
+    ehVarianteDaAbertura("checklist") ? "checklist" : "tutorial",
+  );
+
+  useEffect(() => {
+    if (open) exporAbertura();
+  }, [open, exporAbertura]);
   const [tutorialStep, setTutorialStep] = useState(0);
   const [claimingStepIds, setClaimingStepIds] = useState<Set<string>>(new Set());
   const [completingStepIds, setCompletingStepIds] = useState<Set<string>>(new Set());
