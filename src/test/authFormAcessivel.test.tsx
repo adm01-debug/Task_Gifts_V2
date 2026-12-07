@@ -39,7 +39,7 @@ describe("formulario de entrada acessivel", () => {
   it("rotula email e senha e preenche o autocomplete do login", () => {
     renderForm();
 
-    const email = screen.getByLabelText(/email/i);
+    const email = screen.getByLabelText(/e-?mail/i);
     const senha = screen.getByLabelText(/^senha$/i);
     expect(email).toHaveAttribute("autocomplete", "email");
     expect(senha).toHaveAttribute("autocomplete", "current-password");
@@ -67,7 +67,7 @@ describe("formulario de entrada acessivel", () => {
       </MemoryRouter>,
     );
 
-    const email = screen.getByLabelText(/email/i);
+    const email = screen.getByLabelText(/e-?mail/i);
     expect(email).toHaveAttribute("aria-invalid", "true");
     expect(email.getAttribute("aria-describedby")).toBeTruthy();
     expect(document.getElementById(email.getAttribute("aria-describedby")!)).toHaveTextContent(

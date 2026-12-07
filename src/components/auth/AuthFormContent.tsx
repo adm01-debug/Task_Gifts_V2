@@ -7,6 +7,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { PasswordStrengthIndicator } from "@/components/PasswordStrengthIndicator";
 import { TwoFactorVerify } from "@/components/auth/TwoFactorVerify";
 import { Spinner } from "@/components/ui/spinner";
+import { useI18nSeguro } from "@/hooks/useI18n";
 
 type AuthView = "login" | "signup" | "2fa-verify";
 
@@ -59,6 +60,9 @@ export function AuthFormContent({
   onCancel2FA,
   verifying2FA,
 }: LoginFormProps) {
+  // Idioma do seletor: sem isso o rotulo e o botao do formulario ficavam
+  // sempre em portugues mesmo com o app em en-US (etapa 90).
+  const { t } = useI18nSeguro();
   const formRef = useRef<HTMLFormElement>(null);
 
   // Quem envia com Enter ou toca em "Entrar" e recebe erro precisa ser levado
@@ -102,7 +106,7 @@ export function AuthFormContent({
     >
       {view === "signup" && (
         <InputField
-          label="Nome de exibição"
+          label={t.auth.displayName}
           type="text"
           icon={<User className="w-5 h-5" />}
           value={displayName}
@@ -115,7 +119,7 @@ export function AuthFormContent({
       )}
 
       <InputField
-        label="Email"
+        label={t.auth.email}
         type="email"
         icon={<Mail className="w-5 h-5" />}
         value={email}
@@ -127,7 +131,7 @@ export function AuthFormContent({
       />
 
       <div>
-        <label htmlFor="auth-senha" className="text-sm font-medium text-muted-foreground mb-2 block">Senha</label>
+        <label htmlFor="auth-senha" className="text-sm font-medium text-muted-foreground mb-2 block">{t.auth.password}</label>
         <div className="relative">
           <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
           <input
@@ -161,7 +165,7 @@ export function AuthFormContent({
       {view === "login" && (
         <div className="flex justify-end">
           <Link to="/forgot-password" className="text-sm text-primary hover:text-primary/80 transition-colors">
-            Esqueceu sua senha?
+            {t.auth.forgotPassword}
           </Link>
         </div>
       )}
@@ -200,7 +204,7 @@ export function AuthFormContent({
         ) : isLocked && view === "login" ? (
           <><Timer className="w-5 h-5 mr-2" />Aguarde {formatRemainingTime()}</>
         ) : (
-          <>{view === "login" ? "Entrar" : "Criar conta"}<ArrowRight className="w-5 h-5 ml-2" /></>
+          <>{view === "login" ? t.auth.login : t.auth.createAccount}<ArrowRight className="w-5 h-5 ml-2" /></>
         )}
       </Button>
     </motion.form>
