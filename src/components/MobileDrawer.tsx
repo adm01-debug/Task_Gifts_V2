@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
  import { Flame, Zap, Gift, Settings, Medal, Bot, Search, LogOut, Accessibility } from "lucide-react";
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
+import { toast } from "sonner";
 import { useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { levelProgress } from "@/lib/levels";
@@ -27,6 +28,8 @@ import {
   DrawerTitle,
 } from "@/components/ui/drawer";
 import { CloseButton } from "@/components/ui/close-button";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { useNavigationGuardContext } from "@/contexts/NavigationGuardContext";
 
 interface MobileDrawerProps {
   open: boolean;
@@ -84,12 +87,32 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
      onClose();
    }, [navigate, onClose, historicoDaGaveta]);
  
-   const handleSignOut = useCallback(async () => {
-     await signOut();
-     onClose();
-   }, [signOut, onClose, historicoDaGaveta]);
+   // Anexo A8: sair da conta com formulario pela metade perdia o texto digitado
+   // sem aviso. A guarda de navegacao (NavigationGuardProvider) ja sabe se a
+   // tela tem trabalho pendente; so nesse caso pedimos confirmacao.
+   const [confirmandoSaida, setConfirmandoSaida] = useState(false);
+   const guarda = useNavigationGuardContext();
+
+   const sairAgora = useCallback(async () => {
+     try {
+       await signOut();
+       onClose();
+       toast.success("Até logo! 👋");
+     } catch {
+       toast.error("Não foi possível sair agora. Tente de novo.");
+     }
+   }, [signOut, onClose]);
+
+   const handleSignOut = useCallback(() => {
+     if (guarda.temSaidaBloqueada()) {
+       setConfirmandoSaida(true);
+       return;
+     }
+     void sairAgora();
+   }, [guarda, sairAgora]);
 
   return (
+    <>
     <Drawer open={open} onOpenChange={(isOpen) => !isOpen && historicoDaGaveta.fechar()}>
       <DrawerContent className="max-h-[85vh]">
         <DrawerHeader className="border-b border-border pb-4">
@@ -298,5 +321,26 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
         </div>
       </DrawerContent>
     </Drawer>
+    <ConfirmDialog
+      open={confirmandoSaida}
+      onOpenChange={(aberto) => {
+        setConfirmandoSaida(aberto);
+        if (!aberto) guarda.registrarSaidaPendente(false);
+      }}
+      variant="warning"
+      title="Sair da conta agora?"
+      description="Há alterações que ainda não foram salvas. Se você sair, o que estava editando será perdido."
+      confirmText="Sair mesmo assim"
+      cancelText="Continuar aqui"
+      onConfirm={() => {
+        setConfirmandoSaida(false);
+        // Sair da conta desmonta a tela e redireciona: libera a guarda antes,
+        // senao o redirect para /auth seria barrado pela tela que esta saindo.
+        guarda.registrarSaidaPendente(true);
+        void sairAgora();
+      }}
+      onCancel={() => guarda.registrarSaidaPendente(false)}
+    />
+    </>
   );
 };
