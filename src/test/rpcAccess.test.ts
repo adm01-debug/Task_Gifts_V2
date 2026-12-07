@@ -6,17 +6,29 @@ import { createClient } from '@supabase/supabase-js';
  * Garante que usuários não autenticados (anon) recebem erro `42501`
  * ao chamar funções protegidas por `_require_admin()` / `_require_manager_or_admin()`.
  *
- * Nota: Testes assumem VITE_SUPABASE_URL/VITE_SUPABASE_ANON_KEY no ambiente.
+ * Nota: Testes assumem VITE_SUPABASE_URL/VITE_SUPABASE_PUBLISHABLE_KEY no ambiente.
  * Em CI sem esses valores, os testes são pulados para não falhar builds.
  */
 const supabaseUrl = process.env.VITE_SUPABASE_URL || '';
-const supabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY || '';
-const hasEnv = !!(supabaseUrl && supabaseAnonKey);
+const supabaseKey =
+  process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY || '';
+
+// Ver o mesmo gate em rls.test.ts: o setup global troca a env por
+// `https://test.supabase.co` quando não há env real, então "URL presente" não
+// significa "banco real" — sem isso o teste batia num host inexistente e
+// qualquer erro de rede satisfazia `expect(error).toBeDefined()`.
+const ehMock =
+  !supabaseUrl ||
+  !supabaseKey ||
+  supabaseUrl.includes('test.supabase.co') ||
+  supabaseUrl.includes('placeholder.supabase.co') ||
+  supabaseKey === 'test-anon-key';
+const hasEnv = !ehMock;
 
 // Lazy initialization to avoid "supabaseKey is required" during module load
 const getAnonClient = () => {
-  if (!hasEnv) throw new Error('Missing VITE_SUPABASE_URL or VITE_SUPABASE_ANON_KEY');
-  return createClient(supabaseUrl, supabaseAnonKey);
+  if (!hasEnv) throw new Error('Missing VITE_SUPABASE_URL or VITE_SUPABASE_PUBLISHABLE_KEY');
+  return createClient(supabaseUrl, supabaseKey);
 };
 
 // Etapa 170: o pulo tem que aparecer no log do CI.

@@ -16,9 +16,17 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+# Etapa 173: o job nao escreve nada no repositorio — so le. Sem isto, o token
+# herdado pelo run carrega o default da organizacao (pode ser de escrita) e uma
+# action comprometida roda com esse poder.
+permissions:
+  contents: read
+
 jobs:
   quality:
     runs-on: ubuntu-latest
+    # Etapa 173: um E2E/Playwright travado segurava o runner indefinidamente.
+    timeout-minutes: 25
     env:
       # Em PRs do Dependabot, secrets não estão disponíveis por política do GitHub.
       # Usamos fallback com URL/chave de placeholder válidos para que o Vite
@@ -31,11 +39,14 @@ jobs:
       # E2E não faz chamadas reais ao Supabase.
       VITE_DEPLOYED_EDGE_FUNCTIONS: ${{ secrets.VITE_DEPLOYED_EDGE_FUNCTIONS || '' }}
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: oven-sh/setup-bun@v2
+      # Etapa 173: `bun-version: latest` trocava o gerenciador sem aviso — um
+      # bun novo podia quebrar o CI do nada. 1.3.11 e a versao com que o
+      # bun.lock foi gerado e os testes rodam localmente.
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
-          bun-version: latest
+          bun-version: 1.3.11
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
@@ -134,16 +145,24 @@ jobs:
           CI: true
 
       - name: RPC Security Tests (producao, so com env real)
-        # rpcAccess.test.ts valida que o anon nao acessa RPCs administrativas/2FA.
-        # So roda quando VITE_SUPABASE_URL+ANON_KEY reais existem; em PR do
-        # Dependabot ou sem secret configurado, o teste e' pulado pelo describeIf.
-        run: bun vitest run src/test/rpcAccess.test.ts
+        # rpcAccess.test.ts valida que o anon nao acessa RPCs administrativas/2FA
+        # e rls.test.ts valida que o anon nao le/insere em profiles nem le kudos.
+        #
+        # Etapa 170: rls.test.ts nao rodava aqui — caia no `describeIf` do step de
+        # cobertura, que nao tem env, e ficava `skipped` em silencio. RLS_TESTS_REQUIRED=1
+        # faz o arquivo FALHAR quando o env real falta, em vez de pular.
+        # Etapa 171: a chave vem de VITE_SUPABASE_PUBLISHABLE_KEY, o mesmo nome do
+        # env do job e do build — antes este step lia VITE_SUPABASE_ANON_KEY, um
+        # segundo nome para a mesma chave (duas verdades; o setup dos testes ainda
+        # desviava para test.supabase.co quando so o outro nome existia).
+        run: bun vitest run src/test/rls.test.ts src/test/rpcAccess.test.ts
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || '' }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY || '' }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY || '' }}
+          RLS_TESTS_REQUIRED: '1'
 
       - name: Cache Playwright browsers
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-chromium-v1
@@ -183,7 +202,8 @@ jobs:
           E2E_EMAIL: ${{ secrets.E2E_EMAIL }}
           E2E_PASSWORD: ${{ secrets.E2E_PASSWORD }}
           E2E_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          E2E_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          # Etapa 171: mesmo nome de chave do resto do workflow.
+          E2E_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
 
       - name: Generate Audit PDF
         run: |
@@ -199,7 +219,7 @@ jobs:
 
       - name: Upload Artifacts
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ci-artifacts
           path: |

@@ -3,17 +3,26 @@ import "@testing-library/jest-dom";
 // Mock das variaveis de ambiente do Supabase para testes unitarios.
 // O @supabase/supabase-js@2.118+ valida o URL na criacao do cliente;
 // sem esse mock, a importacao de qualquer service que usa o cliente falha.
-// Se env real (URL + ANON) for fornecido (.env.local / ambiente), preserva-o
+// Se env real (URL + chave) for fornecido (.env.local / ambiente), preserva-o
 // para os testes de integracao/seguranca (rls.test.ts, rpcAccess.test.ts)
-// alcançarem o host real; caso contrario, usa o mock de rede inexistente.
+// alcancarem o host real; caso contrario, usa o mock de rede inexistente.
+//
+// Etapa 171: a chave canonica e VITE_SUPABASE_PUBLISHABLE_KEY — e a que o build
+// publica. Antes o gate `isMock` exigia VITE_SUPABASE_ANON_KEY e, com URL e
+// PUBLISHABLE validos mas ANON ausente, os testes de RLS/RPC eram desviados
+// para `https://test.supabase.co`: qualquer erro de rede satisfazia as
+// assercoes frouxas e o teste "passava" sem tocar no banco.
 const realUrl = import.meta.env.VITE_SUPABASE_URL || process.env.VITE_SUPABASE_URL || "";
-const realAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY || "";
-const realPublishable =
-  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY || "test-anon-key";
+const realKey =
+  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+  process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+  import.meta.env.VITE_SUPABASE_ANON_KEY ||
+  process.env.VITE_SUPABASE_ANON_KEY ||
+  "";
 
 const isMock =
   !realUrl ||
-  !realAnonKey ||
+  !realKey ||
   realUrl.includes("placeholder.supabase.co") ||
   realUrl.includes("test.supabase.co");
 
@@ -23,11 +32,11 @@ if (isMock) {
 } else {
   // Propaga o env real tambem para process.env (os testes de RLS/RPC leem process.env).
   import.meta.env.VITE_SUPABASE_URL = realUrl;
-  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY = realPublishable;
-  import.meta.env.VITE_SUPABASE_ANON_KEY = realAnonKey;
+  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY = realKey;
+  import.meta.env.VITE_SUPABASE_ANON_KEY = realKey;
   process.env.VITE_SUPABASE_URL = realUrl;
-  process.env.VITE_SUPABASE_PUBLISHABLE_KEY = realPublishable;
-  process.env.VITE_SUPABASE_ANON_KEY = realAnonKey;
+  process.env.VITE_SUPABASE_PUBLISHABLE_KEY = realKey;
+  process.env.VITE_SUPABASE_ANON_KEY = realKey;
 }
 
 Object.defineProperty(window, "matchMedia", {
