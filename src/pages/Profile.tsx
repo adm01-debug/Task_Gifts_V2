@@ -40,6 +40,7 @@ import { ProfileAchievements } from "@/components/profile/ProfileAchievements";
 import { MyCampaignBadgeCard } from "@/components/campaigns/MyCampaignBadgeCard";
 import { PerfilDeOutraPessoa } from "@/components/profile/PerfilDeOutraPessoa";
 import { logger } from "@/services/loggingService";
+import { useCurrentProfile, useUpdateProfile } from "@/hooks/useProfiles";
 import { useAvatarConfig } from "@/hooks/useAvatar";
 import { useUserRank } from "@/hooks/useUserRank";
 import { useScrollHeader } from "@/hooks/useScrollHeader";
@@ -88,8 +89,9 @@ const Profile = () => {
   // `/profile?user=<id>` e o perfil de outra pessoa, aberto pela busca global.
   const [searchParams] = useSearchParams();
   const perfilVisitado = searchParams.get("user");
-  const [profile, setProfile] = useState<ProfileData | null>(null);
-  const [loadingProfile, setLoadingProfile] = useState(true);
+  const { data: perfilAtual, isLoading: loadingProfile } = useCurrentProfile();
+  const { mutateAsync: atualizarPerfil } = useUpdateProfile();
+  const profile = (perfilAtual as ProfileData | undefined) ?? null;
   const [avatarOpen, setAvatarOpen] = useState(false);
   const [editingName, setEditingName] = useState(false);
   const [nameDraft, setNameDraft] = useState("");
@@ -101,7 +103,6 @@ const Profile = () => {
 
   useEffect(() => {
     if (!loading && !user) { navigate("/auth"); return; }
-    if (user) fetchProfile();
   }, [user, loading, navigate]);
 
   // Push de "dispositivo removido" aponta para /profile#dispositivos; o hash
@@ -112,19 +113,6 @@ const Profile = () => {
     if (loading || loadingProfile) return;
     rolarParaOAlvoDoHash();
   }, [loading, loadingProfile]);
-
-  const fetchProfile = async () => {
-    if (!user) return;
-    try {
-      const data = await profilesService.getById(user.id);
-      if (data) setProfile(data as ProfileData);
-    } catch (err: unknown) {
-      logger.apiError('Profile load', err, 'Profile');
-      toast.error("Erro ao carregar perfil");
-    } finally {
-      setLoadingProfile(false);
-    }
-  };
 
   const progress = levelProgress(profile?.xp ?? 0, profile?.level ?? 1);
   const currentLevelXP = progress.inLevel;
@@ -145,8 +133,7 @@ const Profile = () => {
         toast.error(parsed.error.issues[0]?.message ?? "Nome inválido");
         return;
       }
-      await profilesService.update(user.id, parsed.data);
-      setProfile({ ...profile, display_name: trimmed });
+      await atualizarPerfil({ id: user.id, updates: parsed.data });
       toast.success("Nome atualizado");
       // Só fecha a edição quando salvou: em erro o texto digitado continua na
       // tela para o usuário tentar de novo, em vez de sumir sem gravar.
