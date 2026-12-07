@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "aa0177ac43365181f9b90d0b068121955f2d6774",
+  "sha": "c531edbcedd146dbfc0f94e1dcc160767606b00b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 21:54 UTC",
-  "files_total": 2089,
-  "code_files": 1966,
-  "code_lines": 339357
+  "generated_at": "2026-12-07 22:06 UTC",
+  "files_total": 2100,
+  "code_files": 1975,
+  "code_lines": 340419
  },
  "version": "1.3.2",
- "facts_hash": "b5db11d21c02d7a5",
+ "facts_hash": "d2404902228f23ce",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,8 +202,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 831,
-   ".tsx": 757,
+   ".ts": 833,
+   ".tsx": 764,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -48708,7 +48708,7 @@
      "add_coins",
      "add_xp"
     ],
-    "deps_count": 97
+    "deps_count": 99
    },
    {
     "path": "",
@@ -48740,7 +48740,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 90
+    "deps_count": 93
    },
    {
     "path": "",
@@ -48760,7 +48760,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 87
+    "deps_count": 89
    },
    {
     "path": "",
@@ -48775,7 +48775,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 90
+    "deps_count": 92
    },
    {
     "path": "",
@@ -48793,7 +48793,7 @@
     "rpc_transitive": [
      "increment_announcement_views"
     ],
-    "deps_count": 93
+    "deps_count": 96
    },
    {
     "path": "",
@@ -48812,7 +48812,7 @@
      "rotate_external_api_secret",
      "set_external_api_key_active"
     ],
-    "deps_count": 76
+    "deps_count": 78
    },
    {
     "path": "",
@@ -48852,7 +48852,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 102
+    "deps_count": 105
    },
    {
     "path": "",
@@ -48891,7 +48891,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 97
+    "deps_count": 99
    },
    {
     "path": "",
@@ -48930,7 +48930,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 99
+    "deps_count": 101
    },
    {
     "path": "",
@@ -48976,7 +48976,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 83
+    "deps_count": 85
    },
    {
     "path": "",
@@ -48995,7 +48995,7 @@
      "get_or_create_bingo_card",
      "sync_bingo_card"
     ],
-    "deps_count": 80
+    "deps_count": 82
    },
    {
     "path": "",
@@ -49027,7 +49027,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 85
+    "deps_count": 87
    },
    {
     "path": "",
@@ -49054,7 +49054,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 93
+    "deps_count": 95
    },
    {
     "path": "",
@@ -49079,7 +49079,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 111
+    "deps_count": 113
    },
    {
     "path": "",
@@ -49100,7 +49100,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 31
+    "deps_count": 33
    },
    {
     "path": "",
@@ -49141,7 +49141,7 @@
      "revert_campaign_team_split",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 41
+    "deps_count": 43
    },
    {
     "path": "",
@@ -49202,7 +49202,7 @@
      "propose_card_trade",
      "respond_card_trade"
     ],
-    "deps_count": 89
+    "deps_count": 91
    },
    {
     "path": "",
@@ -49219,7 +49219,7 @@
     "rpc_transitive": [
      "verify_certificate"
     ],
-    "deps_count": 17
+    "deps_count": 19
    },
    {
     "path": "",
@@ -49254,7 +49254,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 106
+    "deps_count": 109
    },
    {
     "path": "",
@@ -49287,7 +49287,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 103
+    "deps_count": 106
    },
    {
     "path": "",
@@ -49317,7 +49317,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 109
+    "deps_count": 112
    },
    {
     "path": "",
@@ -49347,7 +49347,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 100
+    "deps_count": 103
    },
    {
     "path": "",
@@ -49381,7 +49381,7 @@
      "get_engagement_pillar_scores",
      "submit_engagement_answer"
     ],
-    "deps_count": 91
+    "deps_count": 94
    },
    {
     "path": "",
@@ -49407,7 +49407,7 @@
      "grade_quiz_answer",
      "quiz_fifty_fifty"
     ],
-    "deps_count": 99
+    "deps_count": 102
    },
    {
     "path": "",
@@ -49427,7 +49427,7 @@
      "get_wager_leaderboard",
      "submit_daily_wager"
     ],
-    "deps_count": 83
+    "deps_count": 85
    },
    {
     "path": "",
@@ -49458,7 +49458,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 95
+    "deps_count": 97
    },
    {
     "path": "",
@@ -49484,7 +49484,7 @@
      "settle_department_war",
      "sync_department_war_headcount"
     ],
-    "deps_count": 96
+    "deps_count": 98
    },
    {
     "path": "",
@@ -49501,7 +49501,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 93
+    "deps_count": 95
    },
    {
     "path": "",
@@ -49525,7 +49525,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 83
+    "deps_count": 85
    },
    {
     "path": "",
@@ -49551,7 +49551,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 78
+    "deps_count": 80
    },
    {
     "path": "",
@@ -49590,7 +49590,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 96
+    "deps_count": 98
    },
    {
     "path": "",
@@ -49602,7 +49602,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 33
+    "deps_count": 35
    },
    {
     "path": "",
@@ -49618,7 +49618,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 82
+    "deps_count": 84
    },
    {
     "path": "",
@@ -49689,7 +49689,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 253
+    "deps_count": 258
    },
    {
     "path": "",
@@ -49706,7 +49706,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 85
+    "deps_count": 87
    },
    {
     "path": "",
@@ -49751,7 +49751,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 108
+    "deps_count": 110
    },
    {
     "path": "",
@@ -49771,7 +49771,7 @@
      "finish_lightning_round",
      "start_lightning_round"
     ],
-    "deps_count": 80
+    "deps_count": 82
    },
    {
     "path": "",
@@ -49798,7 +49798,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 104
+    "deps_count": 106
    },
    {
     "path": "",
@@ -49825,7 +49825,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 99
+    "deps_count": 101
    },
    {
     "path": "",
@@ -49895,7 +49895,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 157
+    "deps_count": 159
    },
    {
     "path": "",
@@ -49917,7 +49917,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 85
+    "deps_count": 87
    },
    {
     "path": "",
@@ -49939,7 +49939,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 84
+    "deps_count": 86
    },
    {
     "path": "",
@@ -49970,7 +49970,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 98
+    "deps_count": 100
    },
    {
     "path": "",
@@ -49986,7 +49986,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 93
+    "deps_count": 95
    },
    {
     "path": "",
@@ -50019,7 +50019,7 @@
      "get_nr1_risk_matrix",
      "get_nr1_summary"
     ],
-    "deps_count": 88
+    "deps_count": 91
    },
    {
     "path": "",
@@ -50042,7 +50042,7 @@
      "set_opinion_status",
      "toggle_opinion_support"
     ],
-    "deps_count": 94
+    "deps_count": 98
    },
    {
     "path": "",
@@ -50075,7 +50075,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 92
+    "deps_count": 94
    },
    {
     "path": "",
@@ -50090,7 +50090,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 83
+    "deps_count": 85
    },
    {
     "path": "",
@@ -50134,7 +50134,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 124
+    "deps_count": 127
    },
    {
     "path": "",
@@ -50185,7 +50185,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 132
+    "deps_count": 134
    },
    {
     "path": "",
@@ -50228,7 +50228,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 140
+    "deps_count": 142
    },
    {
     "path": "",
@@ -50299,7 +50299,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 182
+    "deps_count": 185
    },
    {
     "path": "",
@@ -50351,7 +50351,7 @@
      "quiz_fifty_fifty",
      "verify_certificate"
     ],
-    "deps_count": 108
+    "deps_count": 110
    },
    {
     "path": "",
@@ -50378,7 +50378,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 93
+    "deps_count": 95
    },
    {
     "path": "",
@@ -50396,7 +50396,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 27
    },
    {
     "path": "",
@@ -50451,7 +50451,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 111
+    "deps_count": 113
    },
    {
     "path": "",
@@ -50505,7 +50505,7 @@
      "grant_scratch_card",
      "reveal_scratch_card"
     ],
-    "deps_count": 79
+    "deps_count": 81
    },
    {
     "path": "",
@@ -50585,7 +50585,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 82
+    "deps_count": 84
    },
    {
     "path": "",
@@ -50609,7 +50609,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 93
+    "deps_count": 95
    },
    {
     "path": "",
@@ -50641,7 +50641,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 99
+    "deps_count": 101
    },
    {
     "path": "",
@@ -50675,7 +50675,7 @@
      "purchase_shop_reward",
      "review_purchase"
     ],
-    "deps_count": 96
+    "deps_count": 100
    },
    {
     "path": "",
@@ -50694,7 +50694,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 103
+    "deps_count": 107
    },
    {
     "path": "",
@@ -50709,7 +50709,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 92
+    "deps_count": 95
    },
    {
     "path": "",
@@ -50730,7 +50730,7 @@
      "report_tournament_match",
      "start_tournament"
     ],
-    "deps_count": 82
+    "deps_count": 84
    },
    {
     "path": "",
@@ -50773,7 +50773,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 104
+    "deps_count": 106
    },
    {
     "path": "",
@@ -50800,7 +50800,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 107
+    "deps_count": 109
    },
    {
     "path": "",
@@ -50878,7 +50878,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 100
+    "deps_count": 102
    },
    {
     "path": "/eventos/:eventId",
@@ -50943,7 +50943,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 95
+    "deps_count": 97
    },
    {
     "path": "/reset-password",
@@ -50955,7 +50955,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 31
+    "deps_count": 33
    }
   ],
   "edge_functions": [
@@ -52890,7 +52890,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 497,
+  "components_count": 498,
   "hooks": [
    {
     "name": "useContacts",
@@ -53887,6 +53887,10 @@
    {
     "name": "useDepartmentMetrics",
     "file": "src/hooks/useExecutiveMetrics.ts"
+   },
+   {
+    "name": "useExperiment",
+    "file": "src/hooks/useExperiment.ts"
    },
    {
     "name": "useSoundFeedback",
@@ -55455,8 +55459,8 @@
   },
   {
    "module": "src/components",
-   "files": 491,
-   "lines": 86545,
+   "files": 492,
+   "lines": 86869,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55664,7 +55668,7 @@
   {
    "module": "src/contexts",
    "files": 6,
-   "lines": 849,
+   "lines": 856,
    "tables": [],
    "exports": [
     "AchievementNotificationContext.tsx: useAchievementNotification, AchievementNotificationProvider",
@@ -55695,8 +55699,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 146,
-   "lines": 16875,
+   "files": 147,
+   "lines": 17007,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -55831,6 +55835,7 @@
     "src/hooks/useEngagementDiagnostics.ts",
     "src/hooks/useEngagementReports.ts",
     "src/hooks/useExecutiveMetrics.ts",
+    "src/hooks/useExperiment.ts",
     "src/hooks/useFeedback.ts",
     "src/hooks/useFeedback360.ts",
     "src/hooks/useFirstTimeIndicator.ts",
@@ -55857,8 +55862,7 @@
     "src/hooks/useMinimoVisivel.ts",
     "src/hooks/useMissions.ts",
     "src/hooks/useMoodTracker.ts",
-    "src/hooks/useNavigationHelpers.ts",
-    "src/hooks/useNetworkStatus.ts"
+    "src/hooks/useNavigationHelpers.ts"
    ]
   },
   {
@@ -55908,8 +55912,8 @@
   },
   {
    "module": "src/lib",
-   "files": 141,
-   "lines": 24834,
+   "files": 142,
+   "lines": 24873,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56052,6 +56056,7 @@
     "src/lib/goalBetUrlState.ts",
     "src/lib/goalBetting.ts",
     "src/lib/ipAccess.ts",
+    "src/lib/larguraDaPagina.ts",
     "src/lib/lazyWithRetry.ts",
     "src/lib/levels.ts",
     "src/lib/ligaBarra.ts",
@@ -56061,14 +56066,13 @@
     "src/lib/luckyWheelBudget.ts",
     "src/lib/luckyWheelBudgetWhatIf.ts",
     "src/lib/luckyWheelComparisonAlerts.ts",
-    "src/lib/luckyWheelOdds.ts",
-    "src/lib/luckyWheelPayout.ts"
+    "src/lib/luckyWheelOdds.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 88,
-   "lines": 26436,
+   "lines": 26479,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -56634,8 +56638,8 @@
   },
   {
    "module": "src/test",
-   "files": 488,
-   "lines": 64487,
+   "files": 494,
+   "lines": 65004,
    "tables": [
     "enps_responses",
     "kudos",
@@ -56723,6 +56727,7 @@
     "src/test/avisoUnico.test.tsx",
     "src/test/backLink.test.tsx",
     "src/test/backLinkCelular.test.tsx",
+    "src/test/barraAbasRolagemA23.test.tsx",
     "src/test/barraDeProgressoReal.test.tsx",
     "src/test/behavioralBadgesService.test.ts",
     "src/test/bingo.simulation.test.ts",
@@ -56762,8 +56767,7 @@
     "src/test/buscaTelasAcoes173.test.tsx",
     "src/test/cabecalhoMobile.test.ts",
     "src/test/cabecalhoStickyFoco.test.ts",
-    "src/test/campaignImport.simulation.test.ts",
-    "src/test/campaignImportService.test.ts"
+    "src/test/campaignImport.simulation.test.ts"
    ]
   },
   {
@@ -64164,6 +64168,10 @@
    {
     "file": "src/components/InAppNotificationToggle.tsx",
     "msg": "Não foi possível salvar a preferência"
+   },
+   {
+    "file": "src/components/MobileDrawer.tsx",
+    "msg": "Não foi possível sair agora. Tente de novo."
    },
    {
     "file": "src/components/NotificationQuietHoursCard.tsx",
@@ -79103,6 +79111,16 @@
     "value": "5"
    },
    {
+    "file": "src/hooks/useExperiment.ts",
+    "name": "FNV_OFFSET",
+    "value": "0"
+   },
+   {
+    "file": "src/hooks/useExperiment.ts",
+    "name": "FNV_PRIME",
+    "value": "0"
+   },
+   {
     "file": "src/hooks/useHistoryModal.ts",
     "name": "CHAVE_DA_ENTRADA",
     "value": "\"tgModal\""
@@ -87275,7 +87293,7 @@
     "file": "src/components/admin/FeedbackCycleManager.tsx",
     "name": "FeedbackCycleManager",
     "params": "",
-    "body": "const { allCycles: cycles, isLoading, createCycle, updateCycle, deleteCycle, startCycle } = useFeedback360(); const [isDialogOpen, setIsDialogOpen] = useState(false); const [editingId, setEditingId] = useState<string | null>(null); const [formData, setFormData] = useState(emptyCycleForm); const closeDialog = () => { setIsDialogOpen(false); setEditingId(null); setFormData(emptyCycleForm); }; const handleSubmit = (e: React.FormEvent) => { e.preventDefault(); const payload = { name: formData.name, …"
+    "body": "const { allCycles: cycles, isLoading, createCycle, updateCycle, deleteCycle, startCycle } = useFeedback360(); const [isDialogOpen, setIsDialogOpen] = useState(false); const [editingId, setEditingId] = useState<string | null>(null); const [formData, setFormData] = useState(emptyCycleForm); const closeDialog = () => { setIsDialogOpen(false); setEditingId(null); setFormData(emptyCycleForm); }; const rascunhoSujo = formData.name.trim() !== \"\" || formData.description.trim() !== \"\" || formData.starts_ …"
    },
    {
     "file": "src/components/campaigns/CampaignReconciliationPanel.tsx",
@@ -87390,6 +87408,12 @@
     "name": "invalidar",
     "params": "",
     "body": "// duelKeys.all cobre user/active/opponents: a lista de \"todos os duelos // ativos\" também para de depender de polling de 30 s. queryClient.invalidateQueries({ queryKey: duelKeys.all });"
+   },
+   {
+    "file": "src/hooks/useExperiment.ts",
+    "name": "pesosValidos",
+    "params": "pesos: readonly number[] | undefined, quantidade: number",
+    "body": "if (!pesos || pesos.length !== quantidade) return null; if (pesos.some((peso) => !Number.isFinite(peso) || peso <= 0)) return null; return [...pesos];"
    },
    {
     "file": "src/hooks/useListenToRankChanges.ts",
@@ -91786,6 +91810,26 @@
     "name": "no desktop nao repete o link (o breadcrumb completo ja mostra a trilha)"
    },
    {
+    "file": "src/test/barraAbasRolagemA23.test.tsx",
+    "name": "barra de abas com rolagem (A23)"
+   },
+   {
+    "file": "src/test/barraAbasRolagemA23.test.tsx",
+    "name": "a barra rola na horizontal em vez de estourar a pagina"
+   },
+   {
+    "file": "src/test/barraAbasRolagemA23.test.tsx",
+    "name": "a barra comeca alinhada a esquerda no celular e centralizada no desktop"
+   },
+   {
+    "file": "src/test/barraAbasRolagemA23.test.tsx",
+    "name": "as abas nao encolhem: a barra e que rola"
+   },
+   {
+    "file": "src/test/barraAbasRolagemA23.test.tsx",
+    "name": "barra curta usa exatamente o mesmo componente base"
+   },
+   {
     "file": "src/test/barraDeProgressoReal.test.tsx",
     "name": "barra de topo guiada por carregamento real (etapa 60)"
    },
@@ -95454,6 +95498,30 @@
     "name": "copia a conquista quando nao existe share sheet"
    },
    {
+    "file": "src/test/containerUnicoA22.test.tsx",
+    "name": "container unico de pagina (A22)"
+   },
+   {
+    "file": "src/test/containerUnicoA22.test.tsx",
+    "name": "declara a largura padrao num lugar so"
+   },
+   {
+    "file": "src/test/containerUnicoA22.test.tsx",
+    "name": "renderiza o conteudo na largura padrao"
+   },
+   {
+    "file": "src/test/containerUnicoA22.test.tsx",
+    "name": "aceita a largura de leitura e classes da tela"
+   },
+   {
+    "file": "src/test/containerUnicoA22.test.tsx",
+    "name": "nenhuma tela usa largura 5xl ou 6xl para o container"
+   },
+   {
+    "file": "src/test/containerUnicoA22.test.tsx",
+    "name": "o cabecalho do PageShell usa o mesmo container"
+   },
+   {
     "file": "src/test/continuousEngagement.simulation.test.ts",
     "name": "Simulação — invariantes de normalização"
    },
@@ -97847,6 +97915,14 @@
    },
    {
     "file": "src/test/escalaTipografica.test.ts",
+    "name": "nao mistura caixa-alta, italico e peso black no card da loja (etapa 110)"
+   },
+   {
+    "file": "src/test/escalaTipografica.test.ts",
+    "name": "missao diaria em texto normal, sem caixa-alta de maquina (etapa 110)"
+   },
+   {
+    "file": "src/test/escalaTipografica.test.ts",
     "name": "declara os tokens text-caption e text-label em rem"
    },
    {
@@ -97952,6 +98028,50 @@
    {
     "file": "src/test/executiveService.test.ts",
     "name": "getDepartmentMetrics propaga erro"
+   },
+   {
+    "file": "src/test/experimentoAB24.test.tsx",
+    "name": "sorteio do experimento (A24)"
+   },
+   {
+    "file": "src/test/experimentoAB24.test.tsx",
+    "name": "o mesmo sujeito cai sempre na mesma variante"
+   },
+   {
+    "file": "src/test/experimentoAB24.test.tsx",
+    "name": "chaves diferentes sorteiam de forma independente"
+   },
+   {
+    "file": "src/test/experimentoAB24.test.tsx",
+    "name": "divide a base perto de meio a meio"
+   },
+   {
+    "file": "src/test/experimentoAB24.test.tsx",
+    "name": "sem usuario identificado fica sempre no controle"
+   },
+   {
+    "file": "src/test/experimentoAB24.test.tsx",
+    "name": "pesos invalidos caem para partes iguais, sem quebrar"
+   },
+   {
+    "file": "src/test/experimentoAB24.test.tsx",
+    "name": "peso maior concentra mais gente naquela variante"
+   },
+   {
+    "file": "src/test/experimentoAB24.test.tsx",
+    "name": "hash e estavel e positivo"
+   },
+   {
+    "file": "src/test/experimentoAB24.test.tsx",
+    "name": "hook do experimento (A24)"
+   },
+   {
+    "file": "src/test/experimentoAB24.test.tsx",
+    "name": "conta a exposicao uma unica vez"
+   },
+   {
+    "file": "src/test/experimentoAB24.test.tsx",
+    "name": "sem usuario nao conta exposicao e fica no controle"
    },
    {
     "file": "src/test/exportReports.test.ts",
@@ -98392,6 +98512,14 @@
    {
     "file": "src/test/formTelemetry195.test.tsx",
     "name": "ativo=false desliga a medicao"
+   },
+   {
+    "file": "src/test/formTelemetryAdocao195.test.tsx",
+    "name": "adoção do useFormTelemetry nos formulários (etapa 195)"
+   },
+   {
+    "file": "src/test/formTelemetryAdocao195.test.tsx",
+    "name": "focar e digitar inicia a medição e sair sem enviar registra abandono"
    },
    {
     "file": "src/test/formatacaoPtBr.test.tsx",
@@ -106550,6 +106678,22 @@
     "name": "anon deve receber erro 42501/42883 ao chamar ${fn}"
    },
    {
+    "file": "src/test/sairDaContaA8.test.tsx",
+    "name": "sair da conta no menu do celular"
+   },
+   {
+    "file": "src/test/sairDaContaA8.test.tsx",
+    "name": "sai direto e confirma o resultado quando nao ha pendencia"
+   },
+   {
+    "file": "src/test/sairDaContaA8.test.tsx",
+    "name": "pede confirmacao quando a tela tem trabalho nao salvo"
+   },
+   {
+    "file": "src/test/sairDaContaA8.test.tsx",
+    "name": "continuar na tela nao desloga"
+   },
+   {
     "file": "src/test/salesCampaignsService.test.ts",
     "name": "salesCampaignsService"
    },
@@ -107936,6 +108080,18 @@
    {
     "file": "src/test/swipeNavigationSemHistorico.test.tsx",
     "name": "continua voltando quando ha historico interno"
+   },
+   {
+    "file": "src/test/swipeVoltarUnicoDono.test.tsx",
+    "name": "gesto de voltar no mobile"
+   },
+   {
+    "file": "src/test/swipeVoltarUnicoDono.test.tsx",
+    "name": "chama o handler do consumidor uma vez e nao navega por conta propria"
+   },
+   {
+    "file": "src/test/swipeVoltarUnicoDono.test.tsx",
+    "name": "o layout mobile liga o ref do hook e mostra o indicador durante o arrasto"
    },
    {
     "file": "src/test/syncEntreAbas167.test.tsx",
@@ -145393,7 +145549,7 @@
   },
   "src/components/AICoachDialog.tsx": {
    "path": "src/components/AICoachDialog.tsx",
-   "lines": 472,
+   "lines": 485,
    "exports": [
     "function AICoachDialog"
    ],
@@ -145510,7 +145666,7 @@
   },
   "src/components/ActivityComments.tsx": {
    "path": "src/components/ActivityComments.tsx",
-   "lines": 182,
+   "lines": 200,
    "exports": [
     "const ActivityComments"
    ],
@@ -146438,9 +146594,12 @@
   },
   "src/components/MobileDrawer.tsx": {
    "path": "src/components/MobileDrawer.tsx",
-   "lines": 303,
+   "lines": 347,
    "exports": [
     "const MobileDrawer"
+   ],
+   "errors": [
+    "Não foi possível sair agora. Tente de novo."
    ],
    "percents": [
     "transition={{ delay: index * 0.05 }}"
@@ -146773,7 +146932,7 @@
   },
   "src/components/PushNotificationToggle.tsx": {
    "path": "src/components/PushNotificationToggle.tsx",
-   "lines": 182,
+   "lines": 191,
    "exports": [
     "function PushNotificationToggle"
    ],
@@ -147356,7 +147515,7 @@
   },
   "src/components/admin/AnnouncementPublisher.tsx": {
    "path": "src/components/admin/AnnouncementPublisher.tsx",
-   "lines": 399,
+   "lines": 420,
    "exports": [
     "function AnnouncementPublisher"
    ],
@@ -147372,7 +147531,7 @@
   },
   "src/components/admin/CelebrationManager.tsx": {
    "path": "src/components/admin/CelebrationManager.tsx",
-   "lines": 289,
+   "lines": 315,
    "exports": [
     "function CelebrationManager"
    ],
@@ -147514,7 +147673,7 @@
   },
   "src/components/admin/FeedbackCycleManager.tsx": {
    "path": "src/components/admin/FeedbackCycleManager.tsx",
-   "lines": 316,
+   "lines": 339,
    "exports": [
     "function FeedbackCycleManager"
    ],
@@ -147544,7 +147703,7 @@
     {
      "name": "FeedbackCycleManager",
      "params": "",
-     "body": "const { allCycles: cycles, isLoading, createCycle, updateCycle, deleteCycle, startCycle } = useFeedback360(); const [isDialogOpen, setIsDialogOpen] = useState(false); const [editingId, setEditingId] = useState<string | null>(null); const [formData, setFormData] = useState(emptyCycleForm); const closeDialog = () => { setIsDialogOpen(false); setEditingId(null); setFormData(emptyCycleForm); }; const handleSubmit = (e: React.FormEvent) => { e.preventDefault(); const payload = { name: formData.name, …"
+     "body": "const { allCycles: cycles, isLoading, createCycle, updateCycle, deleteCycle, startCycle } = useFeedback360(); const [isDialogOpen, setIsDialogOpen] = useState(false); const [editingId, setEditingId] = useState<string | null>(null); const [formData, setFormData] = useState(emptyCycleForm); const closeDialog = () => { setIsDialogOpen(false); setEditingId(null); setFormData(emptyCycleForm); }; const rascunhoSujo = formData.name.trim() !== \"\" || formData.description.trim() !== \"\" || formData.starts_ …"
     }
    ],
    "percents": [
@@ -147553,7 +147712,7 @@
   },
   "src/components/admin/GoalsManager.tsx": {
    "path": "src/components/admin/GoalsManager.tsx",
-   "lines": 427,
+   "lines": 443,
    "exports": [
     "function GoalsManager"
    ],
@@ -147646,7 +147805,7 @@
   },
   "src/components/admin/LeaguesManager.tsx": {
    "path": "src/components/admin/LeaguesManager.tsx",
-   "lines": 300,
+   "lines": 318,
    "exports": [
     "function LeaguesManager"
    ],
@@ -147978,7 +148137,7 @@
   },
   "src/components/admin/enps/ENPSSubComponents.tsx": {
    "path": "src/components/admin/enps/ENPSSubComponents.tsx",
-   "lines": 328,
+   "lines": 342,
    "exports": [
     "function CreateSurveyForm",
     "function SurveyCard",
@@ -148026,14 +148185,14 @@
   },
   "src/components/admin/ninebox/CreateEvaluationForm.tsx": {
    "path": "src/components/admin/ninebox/CreateEvaluationForm.tsx",
-   "lines": 145,
+   "lines": 159,
    "exports": [
     "function CreateEvaluationForm"
    ]
   },
   "src/components/admin/pdi/CreatePlanForm.tsx": {
    "path": "src/components/admin/pdi/CreatePlanForm.tsx",
-   "lines": 96,
+   "lines": 110,
    "exports": [
     "function CreatePlanForm"
    ],
@@ -149947,7 +150106,7 @@
   },
   "src/components/engagement/opinions/OpinionComposer.tsx": {
    "path": "src/components/engagement/opinions/OpinionComposer.tsx",
-   "lines": 178,
+   "lines": 192,
    "exports": [
     "interface OpinionComposerProps",
     "function OpinionComposer"
@@ -150673,7 +150832,7 @@
   },
   "src/components/mobile/MobilePageLayout.tsx": {
    "path": "src/components/mobile/MobilePageLayout.tsx",
-   "lines": 197,
+   "lines": 203,
    "exports": [
     "const MobilePageLayout"
    ]
@@ -150889,9 +151048,16 @@
     }
    ]
   },
+  "src/components/navigation/PageContainer.tsx": {
+   "path": "src/components/navigation/PageContainer.tsx",
+   "lines": 21,
+   "exports": [
+    "function PageContainer"
+   ]
+  },
   "src/components/navigation/PageShell.tsx": {
    "path": "src/components/navigation/PageShell.tsx",
-   "lines": 226,
+   "lines": 227,
    "exports": [
     "const PageShell"
    ],
@@ -150994,7 +151160,7 @@
   },
   "src/components/onboarding/OnboardingModal.tsx": {
    "path": "src/components/onboarding/OnboardingModal.tsx",
-   "lines": 326,
+   "lines": 342,
    "exports": [
     "function OnboardingModal"
    ],
@@ -152303,7 +152469,7 @@
   },
   "src/components/shop/RewardCard.tsx": {
    "path": "src/components/shop/RewardCard.tsx",
-   "lines": 242
+   "lines": 244
   },
   "src/components/shop/__tests__/ProductGridLoading.test.tsx": {
    "path": "src/components/shop/__tests__/ProductGridLoading.test.tsx",
@@ -152328,7 +152494,7 @@
   },
   "src/components/shop-admin/PromotionFormDialog.tsx": {
    "path": "src/components/shop-admin/PromotionFormDialog.tsx",
-   "lines": 277,
+   "lines": 292,
    "exports": [
     "type PromotionFormData",
     "const emptyPromotionForm",
@@ -152432,7 +152598,7 @@
   },
   "src/components/shop-admin/RewardFormDialog.tsx": {
    "path": "src/components/shop-admin/RewardFormDialog.tsx",
-   "lines": 250,
+   "lines": 265,
    "exports": [
     "type RewardFormData",
     "const emptyFormData",
@@ -153565,7 +153731,7 @@
   },
   "src/components/ui/tabs.tsx": {
    "path": "src/components/ui/tabs.tsx",
-   "lines": 54
+   "lines": 58
   },
   "src/components/ui/team-challenges.tsx": {
    "path": "src/components/ui/team-challenges.tsx",
@@ -153953,7 +154119,7 @@
   },
   "src/contexts/NavigationGuardContext.tsx": {
    "path": "src/contexts/NavigationGuardContext.tsx",
-   "lines": 127,
+   "lines": 134,
    "exports": [
     "function NavigationGuardProvider",
     "function useNavigationGuardContext"
@@ -155325,6 +155491,37 @@
     "refetchInterval: 5 * 60 * 1000, // Auto-refresh every 5 minutes",
     "staleTime: 10 * 60 * 1000, // 10 minutes",
     "staleTime: 5 * 60 * 1000, // 5 minutes"
+   ]
+  },
+  "src/hooks/useExperiment.ts": {
+   "path": "src/hooks/useExperiment.ts",
+   "lines": 111,
+   "exports": [
+    "interface OpcoesDoExperimento",
+    "interface ResultadoDoExperimento",
+    "function hashDoExperimento",
+    "function varianteDoExperimento",
+    "function useExperiment"
+   ],
+   "params": [
+    {
+     "name": "FNV_OFFSET",
+     "value": "0"
+    },
+    {
+     "name": "FNV_PRIME",
+     "value": "0"
+    }
+   ],
+   "hooks": [
+    "useExperiment"
+   ],
+   "calc_fns": [
+    {
+     "name": "pesosValidos",
+     "params": "pesos: readonly number[] | undefined, quantidade: number",
+     "body": "if (!pesos || pesos.length !== quantidade) return null; if (pesos.some((peso) => !Number.isFinite(peso) || peso <= 0)) return null; return [...pesos];"
+    }
    ]
   },
   "src/hooks/useFeedback.ts": {
@@ -156962,7 +157159,7 @@
   },
   "src/hooks/useSwipeBack.ts": {
    "path": "src/hooks/useSwipeBack.ts",
-   "lines": 148,
+   "lines": 169,
    "exports": [
     "function useSwipeBack"
    ],
@@ -159677,14 +159874,18 @@
   },
   "src/lib/gestosDoApp.ts": {
    "path": "src/lib/gestosDoApp.ts",
-   "lines": 82,
+   "lines": 108,
    "exports": [
     "interface PreferenciasDeApoio",
     "const EVENTO_PREFERENCIAS",
     "function lerPreferenciasDeApoio",
     "function lerPreferenciaDeApoio",
     "function salvarPreferenciaDeApoio",
-    "function aoMudarPreferenciaDeApoio"
+    "function aoMudarPreferenciaDeApoio",
+    "interface ProgressoDoSwipe",
+    "function publicarProgressoDoSwipe",
+    "function lerProgressoDoSwipe",
+    "function aoMudarProgressoDoSwipe"
    ],
    "params": [
     {
@@ -160113,6 +160314,15 @@
     "de rede e risco de 429 no rate limit da edge. O resultado é o mesmo para toda",
     "Fail open continua (indisponibilidade não pode travar o acesso), mas com"
    ]
+  },
+  "src/lib/larguraDaPagina.ts": {
+   "path": "src/lib/larguraDaPagina.ts",
+   "lines": 11,
+   "exports": [
+    "const LARGURAS_DA_PAGINA",
+    "type LarguraDaPagina"
+   ],
+   "doc": "Anexo A22: largura de pagina num so lugar. Telas de loja, quiz, mentoria e feed usavam 5xl/6xl enquanto o resto usava 7xl."
   },
   "src/lib/lazyWithRetry.ts": {
    "path": "src/lib/lazyWithRetry.ts",
@@ -162365,7 +162575,7 @@
   },
   "src/lib/trackEventos.ts": {
    "path": "src/lib/trackEventos.ts",
-   "lines": 126,
+   "lines": 128,
    "exports": [
     "type NomeDeEvento",
     "type DadosDoEvento",
@@ -163236,7 +163446,7 @@
   },
   "src/pages/Achievements.tsx": {
    "path": "src/pages/Achievements.tsx",
-   "lines": 241,
+   "lines": 242,
    "exports": [
     "function Achievements"
    ]
@@ -163603,7 +163813,7 @@
   },
   "src/pages/CampaignHistory.tsx": {
    "path": "src/pages/CampaignHistory.tsx",
-   "lines": 212,
+   "lines": 213,
    "exports": [
     "function CampaignHistory"
    ],
@@ -163639,7 +163849,7 @@
   },
   "src/pages/CampaignTeamRanking.tsx": {
    "path": "src/pages/CampaignTeamRanking.tsx",
-   "lines": 390,
+   "lines": 391,
    "exports": [
     "function CampaignTeamRanking"
    ]
@@ -163675,7 +163885,7 @@
   },
   "src/pages/CertificateVerify.tsx": {
    "path": "src/pages/CertificateVerify.tsx",
-   "lines": 184,
+   "lines": 199,
    "exports": [
     "function CertificateVerify"
    ],
@@ -163735,7 +163945,7 @@
   },
   "src/pages/ClimateSurveyAdmin.tsx": {
    "path": "src/pages/ClimateSurveyAdmin.tsx",
-   "lines": 256,
+   "lines": 257,
    "exports": [
     "function ClimateSurveyAdmin"
    ],
@@ -163784,7 +163994,7 @@
   },
   "src/pages/DailyQuiz.tsx": {
    "path": "src/pages/DailyQuiz.tsx",
-   "lines": 338,
+   "lines": 339,
    "exports": [
     "function DailyQuiz"
    ],
@@ -164142,7 +164352,7 @@
   },
   "src/pages/ForgotPassword.tsx": {
    "path": "src/pages/ForgotPassword.tsx",
-   "lines": 164,
+   "lines": 172,
    "exports": [
     "function ForgotPassword"
    ],
@@ -164401,7 +164611,7 @@
   },
   "src/pages/Mentoria.tsx": {
    "path": "src/pages/Mentoria.tsx",
-   "lines": 970,
+   "lines": 971,
    "exports": [
     "function Mentoria"
    ],
@@ -164833,7 +165043,7 @@
   },
   "src/pages/QuizAdmin.tsx": {
    "path": "src/pages/QuizAdmin.tsx",
-   "lines": 175,
+   "lines": 176,
    "exports": [
     "function QuizAdmin"
    ],
@@ -164872,7 +165082,7 @@
   },
   "src/pages/ResetPassword.tsx": {
    "path": "src/pages/ResetPassword.tsx",
-   "lines": 369,
+   "lines": 378,
    "exports": [
     "function ResetPassword"
    ],
@@ -164903,7 +165113,7 @@
   },
   "src/pages/Runbook.tsx": {
    "path": "src/pages/Runbook.tsx",
-   "lines": 332,
+   "lines": 333,
    "exports": [
     "function Runbook"
    ],
@@ -164949,7 +165159,7 @@
   },
   "src/pages/SalesCampaignDetail.tsx": {
    "path": "src/pages/SalesCampaignDetail.tsx",
-   "lines": 394,
+   "lines": 395,
    "exports": [
     "function SalesCampaignDetail"
    ],
@@ -165102,7 +165312,7 @@
   },
   "src/pages/Shop.tsx": {
    "path": "src/pages/Shop.tsx",
-   "lines": 588,
+   "lines": 589,
    "exports": [
     "function Shop"
    ],
@@ -165155,7 +165365,7 @@
   },
   "src/pages/SocialFeed.tsx": {
    "path": "src/pages/SocialFeed.tsx",
-   "lines": 291,
+   "lines": 292,
    "exports": [
     "function SocialFeedPage"
    ],
@@ -175084,6 +175294,18 @@
     "no desktop nao repete o link (o breadcrumb completo ja mostra a trilha)"
    ]
   },
+  "src/test/barraAbasRolagemA23.test.tsx": {
+   "path": "src/test/barraAbasRolagemA23.test.tsx",
+   "lines": 68,
+   "is_test": true,
+   "tests": [
+    "barra de abas com rolagem (A23)",
+    "a barra rola na horizontal em vez de estourar a pagina",
+    "a barra comeca alinhada a esquerda no celular e centralizada no desktop",
+    "as abas nao encolhem: a barra e que rola",
+    "barra curta usa exatamente o mesmo componente base"
+   ]
+  },
   "src/test/barraDeProgressoReal.test.tsx": {
    "path": "src/test/barraDeProgressoReal.test.tsx",
    "lines": 95,
@@ -176587,6 +176809,19 @@
     "copia a conquista quando nao existe share sheet"
    ]
   },
+  "src/test/containerUnicoA22.test.tsx": {
+   "path": "src/test/containerUnicoA22.test.tsx",
+   "lines": 63,
+   "is_test": true,
+   "tests": [
+    "container unico de pagina (A22)",
+    "declara a largura padrao num lugar so",
+    "renderiza o conteudo na largura padrao",
+    "aceita a largura de leitura e classes da tela",
+    "nenhuma tela usa largura 5xl ou 6xl para o container",
+    "o cabecalho do PageShell usa o mesmo container"
+   ]
+  },
   "src/test/continuousEngagement.simulation.test.ts": {
    "path": "src/test/continuousEngagement.simulation.test.ts",
    "lines": 242,
@@ -177531,11 +177766,13 @@
   },
   "src/test/escalaTipografica.test.ts": {
    "path": "src/test/escalaTipografica.test.ts",
-   "lines": 31,
+   "lines": 49,
    "is_test": true,
    "tests": [
     "escala tipografica",
     "nao usa fontes de 8 a 11px em nenhum componente",
+    "nao mistura caixa-alta, italico e peso black no card da loja (etapa 110)",
+    "missao diaria em texto normal, sem caixa-alta de maquina (etapa 110)",
     "declara os tokens text-caption e text-label em rem"
    ]
   },
@@ -177628,6 +177865,24 @@
     "getMonthlyTrends propaga erro",
     "getDepartmentMetrics devolve a lista e tolera data null",
     "getDepartmentMetrics propaga erro"
+   ]
+  },
+  "src/test/experimentoAB24.test.tsx": {
+   "path": "src/test/experimentoAB24.test.tsx",
+   "lines": 120,
+   "is_test": true,
+   "tests": [
+    "sorteio do experimento (A24)",
+    "o mesmo sujeito cai sempre na mesma variante",
+    "chaves diferentes sorteiam de forma independente",
+    "divide a base perto de meio a meio",
+    "sem usuario identificado fica sempre no controle",
+    "pesos invalidos caem para partes iguais, sem quebrar",
+    "peso maior concentra mais gente naquela variante",
+    "hash e estavel e positivo",
+    "hook do experimento (A24)",
+    "conta a exposicao uma unica vez",
+    "sem usuario nao conta exposicao e fica no controle"
    ]
   },
   "src/test/exportReports.test.ts": {
@@ -177828,6 +178083,19 @@
     "sem form_start nao ha abandono inventado",
     "payload nunca contem valor digitado",
     "ativo=false desliga a medicao"
+   ]
+  },
+  "src/test/formTelemetryAdocao195.test.tsx": {
+   "path": "src/test/formTelemetryAdocao195.test.tsx",
+   "lines": 54,
+   "is_test": true,
+   "rule_comments": [
+    "* Etapa 195: prova que os formulários de negócio chamam o medidor de abandono."
+   ],
+   "doc": "Etapa 195: prova que os formulários de negócio chamam o medidor de abandono. Aqui o OpiniaoComposer é o representante — sem rede: só foco e digitação.",
+   "tests": [
+    "adoção do useFormTelemetry nos formulários (etapa 195)",
+    "focar e digitar inicia a medição e sair sem enviar registra abandono"
    ]
   },
   "src/test/formatacaoPtBr.test.tsx": {
@@ -181765,6 +182033,17 @@
     "anon deve receber erro 42501/42883 ao chamar ${fn}"
    ]
   },
+  "src/test/sairDaContaA8.test.tsx": {
+   "path": "src/test/sairDaContaA8.test.tsx",
+   "lines": 99,
+   "is_test": true,
+   "tests": [
+    "sair da conta no menu do celular",
+    "sai direto e confirma o resultado quando nao ha pendencia",
+    "pede confirmacao quando a tela tem trabalho nao salvo",
+    "continuar na tela nao desloga"
+   ]
+  },
   "src/test/salesCampaignsService.test.ts": {
    "path": "src/test/salesCampaignsService.test.ts",
    "lines": 274,
@@ -182413,6 +182692,16 @@
     "gesto de borda sem historico",
     "nao chama Voltar quando a tela e a primeira da sessao",
     "continua voltando quando ha historico interno"
+   ]
+  },
+  "src/test/swipeVoltarUnicoDono.test.tsx": {
+   "path": "src/test/swipeVoltarUnicoDono.test.tsx",
+   "lines": 95,
+   "is_test": true,
+   "tests": [
+    "gesto de voltar no mobile",
+    "chama o handler do consumidor uma vez e nao navega por conta propria",
+    "o layout mobile liga o ref do hook e mostra o indicador durante o arrasto"
    ]
   },
   "src/test/syncEntreAbas167.test.tsx": {
@@ -189512,10 +189801,125 @@
   }
  },
  "git": {
-  "sha": "aa0177ac43365181f9b90d0b068121955f2d6774",
+  "sha": "c531edbcedd146dbfc0f94e1dcc160767606b00b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "c531edb",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(ux): barra de abas com rolagem horizontal no celular (A23) (#615)",
+    "files": [
+     "src/components/ui/tabs.tsx",
+     "src/test/barraAbasRolagemA23.test.tsx"
+    ]
+   },
+   {
+    "sha": "cd58928",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(ux): teste A/B deterministico no cliente com useExperiment (A24) (#614)",
+    "files": [
+     "src/components/onboarding/OnboardingModal.tsx",
+     "src/hooks/useExperiment.ts",
+     "src/lib/trackEventos.ts",
+     "src/test/experimentoAB24.test.tsx"
+    ]
+   },
+   {
+    "sha": "46b4ccd",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "docs(ux): roteiro de teste de usabilidade por perfil (etapa 182) (#612)",
+    "files": [
+     "docs/ux/roteiro-usabilidade.md"
+    ]
+   },
+   {
+    "sha": "e50849e",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(ux): container de pagina com largura unica (Anexo A22) (#611)",
+    "files": [
+     "src/components/navigation/PageContainer.tsx",
+     "src/components/navigation/PageShell.tsx",
+     "src/lib/larguraDaPagina.ts",
+     "src/pages/Achievements.tsx",
+     "src/pages/CampaignHistory.tsx",
+     "src/pages/CampaignTeamRanking.tsx",
+     "src/pages/ClimateSurveyAdmin.tsx",
+     "src/pages/DailyQuiz.tsx",
+     "src/pages/Mentoria.tsx",
+     "src/pages/QuizAdmin.tsx",
+     "src/pages/Runbook.tsx",
+     "src/pages/SalesCampaignDetail.tsx",
+     "src/pages/Shop.tsx",
+     "src/pages/SocialFeed.tsx",
+     "src/test/containerUnicoA22.test.tsx"
+    ]
+   },
+   {
+    "sha": "ba69b6c",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(ux): confirmacao ao sair da conta com trabalho nao salvo (Anexo A8) (#609)",
+    "files": [
+     "src/components/MobileDrawer.tsx",
+     "src/contexts/NavigationGuardContext.tsx",
+     "src/test/sairDaContaA8.test.tsx"
+    ]
+   },
+   {
+    "sha": "01f88ca",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(mobile): indicador de swipe e dono unico do gesto de voltar (Anexo B1) (#608)",
+    "files": [
+     "src/components/mobile/MobilePageLayout.tsx",
+     "src/hooks/useSwipeBack.ts",
+     "src/lib/gestosDoApp.ts",
+     "src/test/swipeVoltarUnicoDono.test.tsx"
+    ]
+   },
+   {
+    "sha": "4840c4b",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(ux): escala tipografica no card da loja e nas missoes diarias (etapa 110) (#607)",
+    "files": [
+     "docs/ux/escala-tipografica.md",
+     "src/components/DailyQuests.tsx",
+     "src/components/shop/RewardCard.tsx",
+     "src/test/escalaTipografica.test.ts"
+    ]
+   },
+   {
+    "sha": "b6c3932",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(ux): telemetria de abandono nos 17 formularios restantes (etapa 195) (#600)",
+    "files": [
+     "src/components/AICoachDialog.tsx",
+     "src/components/ActivityComments.tsx",
+     "src/components/PushNotificationToggle.tsx",
+     "src/components/admin/AnnouncementPublisher.tsx",
+     "src/components/admin/CelebrationManager.tsx",
+     "src/components/admin/FeedbackCycleManager.tsx",
+     "src/components/admin/GoalsManager.tsx",
+     "src/components/admin/LeaguesManager.tsx",
+     "src/components/admin/enps/ENPSSubComponents.tsx",
+     "src/components/admin/ninebox/CreateEvaluationForm.tsx",
+     "src/components/admin/pdi/CreatePlanForm.tsx",
+     "src/components/engagement/opinions/OpinionComposer.tsx",
+     "src/components/shop-admin/PromotionFormDialog.tsx",
+     "src/components/shop-admin/RewardFormDialog.tsx",
+     "src/pages/CertificateVerify.tsx",
+     "src/pages/ForgotPassword.tsx",
+     "src/pages/ResetPassword.tsx",
+     "src/test/formTelemetryAdocao195.test.tsx"
+    ]
+   },
    {
     "sha": "aa0177a",
     "date": "2026-12-07",
@@ -189886,137 +190290,52 @@
      "src/services/leaguesService.ts",
      "src/services/missionsService.ts"
     ]
-   },
-   {
-    "sha": "b7a27f3",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(i18n): traduzir rotulos e botoes do formulario de autenticacao (#575)",
-    "files": [
-     "src/components/auth/AuthFormContent.tsx",
-     "src/pages/__tests__/Auth.test.tsx",
-     "src/test/authFormAcessivel.test.tsx",
-     "src/test/i18nAuth90.test.tsx"
-    ]
-   },
-   {
-    "sha": "bb88052",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(erros): aviso global quando mutation sem onError falha (etapa 86) (#572)",
-    "files": [
-     "src/components/Providers.tsx",
-     "src/lib/erroDeMutation.ts",
-     "src/test/avisoGlobalMutation86.test.ts"
-    ]
-   },
-   {
-    "sha": "42e019c",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(a11y): habilita accessibilityLayer e navegacao por teclado nos graficos recharts (etapa 110) (#578)",
-    "files": [
-     "src/components/AnalyticsWidget.tsx",
-     "src/components/ComboHistory.tsx",
-     "src/components/CompetencyRadar.tsx",
-     "src/components/admin/ENPSDashboard.tsx",
-     "src/components/admin/ENPSTrendChart.tsx",
-     "src/components/admin/enps/ENPSSubComponents.tsx",
-     "src/components/admin/metrics/AdminMetricsCharts.tsx",
-     "src/components/admin/metrics/MetricsCharts.tsx",
-     "src/components/admin/telemetry/TelemetryCharts.tsx",
-     "src/components/analytics/AnalyticsChartTabs.tsx",
-     "src/components/attendance/AttendanceCharts.tsx",
-     "src/components/bi/BIDepartmentsTab.tsx",
-     "src/components/bi/BIOverviewTab.tsx",
-     "src/components/bi/BITrainingTab.tsx",
-     "src/components/boss/BossTrendChart.tsx",
-     "src/components/campaigns/CampaignProgressChart.tsx",
-     "src/components/luckywheel/LuckyWheelPayoutTrend.tsx",
-     "src/components/manager/TeamCompetencyDashboard.tsx",
-     "src/components/prediction/OddsHistoryChart.tsx",
-     "src/components/quiz/QuizCategoryStats.tsx",
-     "src/components/security/PushOutboxHealthTrend.tsx",
-     "src/components/stats/PersonalStatsCharts.tsx",
-     "src/pages/EngagementReports.tsx",
-     "src/pages/ErrorBudget.tsx",
-     "src/pages/ExecutiveDashboard.tsx",
-     "src/pages/ExecutiveMonthlyReport.tsx",
-     "src/pages/IncidentMetrics.tsx",
-     "src/pages/PersonalStats.tsx",
-     "src/pages/ReliabilitySLO.tsx",
-     "src/pages/SecurityDigests.tsx",
-     "src/pages/WebhooksAdmin.tsx",
-     "src/pages/WebhooksExecutive.tsx",
-     "src/stories/data-display/Charts.stories.tsx"
-    ]
-   },
-   {
-    "sha": "1de8318",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "perf(build): separar dependencias transitivas dos chunks pesados (etapa 130) (#577)",
-    "files": [
-     "vite.config.ts"
-    ]
-   },
-   {
-    "sha": "6c0b265",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "perf(realtime): canais de liga, placar e evento sazonal com filtro (etapa 30) (#574)",
-    "files": [
-     "src/hooks/useLeagues.ts",
-     "src/hooks/useQuizScores.ts",
-     "src/hooks/useSeasonalEvents.ts",
-     "src/test/realtimeFiltros30.test.ts"
-    ]
-   },
-   {
-    "sha": "496993d",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(busca): historico antigo volta para a rota em portugues (etapa 57) (#576)",
-    "files": [
-     "src/components/GlobalSearch.tsx",
-     "src/test/buscaGlobalDestino.test.tsx"
-    ]
-   },
-   {
-    "sha": "9d4bfd1",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(incidentes): detalhamento por semana vira cards no celular (etapa 136) (#570)",
-    "files": [
-     "src/pages/IncidentMetrics.tsx",
-     "src/test/tabelaIncidentMetrics136.test.ts"
-    ]
-   },
-   {
-    "sha": "8618ca9",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "perf(admin): abas do painel sob demanda e contadores com count (etapa 129) (#573)",
-    "files": [
-     "src/hooks/useContadoresAdmin.ts",
-     "src/pages/AdminPanel.tsx",
-     "src/services/adminContadoresService.ts",
-     "src/test/adminLazyPorAba129.test.ts"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "src/components/GlobalSearch.tsx",
-    3
-   ],
    [
     "src/services/leaguesService.ts",
     3
    ],
    [
-    "src/pages/IncidentMetrics.tsx",
-    3
+    "src/pages/Mentoria.tsx",
+    2
+   ],
+   [
+    "src/pages/QuizAdmin.tsx",
+    2
+   ],
+   [
+    "src/components/ActivityComments.tsx",
+    2
+   ],
+   [
+    "src/components/admin/GoalsManager.tsx",
+    2
+   ],
+   [
+    "src/components/admin/enps/ENPSSubComponents.tsx",
+    2
+   ],
+   [
+    "src/components/admin/ninebox/CreateEvaluationForm.tsx",
+    2
+   ],
+   [
+    "src/components/admin/pdi/CreatePlanForm.tsx",
+    2
+   ],
+   [
+    "src/components/shop-admin/PromotionFormDialog.tsx",
+    2
+   ],
+   [
+    "src/components/shop-admin/RewardFormDialog.tsx",
+    2
+   ],
+   [
+    "src/components/GlobalSearch.tsx",
+    2
    ],
    [
     "src/services/profilesService.ts",
@@ -190043,15 +190362,7 @@
     2
    ],
    [
-    "src/hooks/useLeagues.ts",
-    2
-   ],
-   [
     "src/pages/Auth.tsx",
-    2
-   ],
-   [
-    "src/components/admin/metrics/AdminMetricsCharts.tsx",
     2
    ],
    [
@@ -190060,30 +190371,6 @@
    ],
    [
     "src/components/quest-builder/QuestFormSections.tsx",
-    2
-   ],
-   [
-    "src/components/admin/ENPSDashboard.tsx",
-    2
-   ],
-   [
-    "src/components/admin/ENPSTrendChart.tsx",
-    2
-   ],
-   [
-    "src/components/quest-builder/QuestStepEditor.tsx",
-    2
-   ],
-   [
-    "src/services/missionsService.ts",
-    2
-   ],
-   [
-    "src/components/admin/enps/ENPSSubComponents.tsx",
-    2
-   ],
-   [
-    "src/components/auth/AuthFormContent.tsx",
     2
    ]
   ]

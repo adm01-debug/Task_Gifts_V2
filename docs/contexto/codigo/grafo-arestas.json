@@ -53,6 +53,7 @@
    "src/components/ui/spinner.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useAICoach.ts",
+   "src/hooks/useFormTelemetry.ts",
    "src/hooks/useHaptics.ts",
    "src/hooks/useProfiles.ts",
    "src/hooks/useSoundEffects.tsx",
@@ -73,6 +74,7 @@
    "src/components/ui/input.tsx",
    "src/hooks/useActivityComments.ts",
    "src/hooks/useAuth.tsx",
+   "src/hooks/useFormTelemetry.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ActivityHeatmap.tsx": [
@@ -424,6 +426,7 @@
   ],
   "src/components/MobileDrawer.tsx": [
    "src/components/AICoachDialog.tsx",
+   "src/components/ConfirmDialog.tsx",
    "src/components/GlobalSearch.tsx",
    "src/components/ThemeToggle.tsx",
    "src/components/sidebar/LinkDeMenu.tsx",
@@ -431,6 +434,7 @@
    "src/components/sidebar/sidebarNavigation.tsx",
    "src/components/ui/close-button.tsx",
    "src/components/ui/drawer.tsx",
+   "src/contexts/NavigationGuardContext.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useHistoryModal.ts",
    "src/hooks/useI18n.ts",
@@ -617,6 +621,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/switch.tsx",
+   "src/hooks/useFormTelemetry.ts",
    "src/hooks/usePushDevice.ts",
    "src/hooks/usePushSubscription.ts",
    "src/lib/deviceLabel.ts"
@@ -837,6 +842,7 @@
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useAnnouncements.ts",
+   "src/hooks/useFormTelemetry.ts",
    "src/hooks/useUnsavedChanges.ts",
    "src/services/announcementsService.ts"
   ],
@@ -850,7 +856,8 @@
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx",
-   "src/hooks/useCelebrations.ts"
+   "src/hooks/useCelebrations.ts",
+   "src/hooks/useFormTelemetry.ts"
   ],
   "src/components/admin/CreateApiKeyDialog.tsx": [
    "src/components/ui/button.tsx",
@@ -958,6 +965,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useFeedback360.ts",
+   "src/hooks/useFormTelemetry.ts",
    "src/services/feedbackService.ts"
   ],
   "src/components/admin/GoalsManager.tsx": [
@@ -973,6 +981,7 @@
    "src/components/ui/spinner.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useAuth.tsx",
+   "src/hooks/useFormTelemetry.ts",
    "src/integrations/supabase/client.ts"
   ],
   "src/components/admin/IpWhitelistManager.tsx": [
@@ -1003,6 +1012,7 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/hooks/useFormTelemetry.ts",
    "src/hooks/useLeagues.ts",
    "src/services/leaguesService.ts"
   ],
@@ -1196,7 +1206,8 @@
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx",
-   "src/hooks/useENPS.ts"
+   "src/hooks/useENPS.ts",
+   "src/hooks/useFormTelemetry.ts"
   ],
   "src/components/admin/metrics/MetricsCharts.tsx": [
    "src/components/ui/card.tsx",
@@ -1224,6 +1235,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/slider.tsx",
    "src/components/ui/textarea.tsx",
+   "src/hooks/useFormTelemetry.ts",
    "src/hooks/useNineBox.ts",
    "src/services/nineBoxService.ts"
   ],
@@ -1235,7 +1247,8 @@
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/textarea.tsx",
-   "src/hooks/useDevelopmentPlans.ts"
+   "src/hooks/useDevelopmentPlans.ts",
+   "src/hooks/useFormTelemetry.ts"
   ],
   "src/components/admin/pdi/PlanDetailView.tsx": [
    "src/components/ConfirmDialog.tsx",
@@ -2066,6 +2079,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx",
+   "src/hooks/useFormTelemetry.ts",
    "src/hooks/useOpinions.ts",
    "src/lib/opinionChannel.ts"
   ],
@@ -2462,6 +2476,10 @@
    "src/lib/routes.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/navigation/PageContainer.tsx": [
+   "src/lib/larguraDaPagina.ts",
+   "src/lib/utils.ts"
+  ],
   "src/components/navigation/PageShell.tsx": [
    "src/components/MobileHeader.tsx",
    "src/components/mobile/MobileBottomNav.tsx",
@@ -2469,6 +2487,7 @@
    "src/components/navigation/BackLink.tsx",
    "src/components/navigation/CopiarLink.tsx",
    "src/components/navigation/GlobalBreadcrumbs.tsx",
+   "src/components/navigation/PageContainer.tsx",
    "src/hooks/use-mobile.tsx",
    "src/hooks/useHaptics.ts",
    "src/lib/anuncioDeRota.ts",
@@ -2512,6 +2531,8 @@
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/progress.tsx",
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useExperiment.ts",
    "src/hooks/useOnboarding.ts",
    "src/services/onboardingService.ts"
   ],
@@ -3157,6 +3178,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx",
+   "src/hooks/useFormTelemetry.ts",
    "src/services/shopService.ts"
   ],
   "src/components/shop-admin/PromotionsManager.tsx": [
@@ -3202,6 +3224,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx",
+   "src/hooks/useFormTelemetry.ts",
    "src/services/shopService.ts"
   ],
   "src/components/shop-admin/RewardsManager.tsx": [
@@ -3978,6 +4001,9 @@
   "src/hooks/useExecutiveMetrics.ts": [
    "src/services/executiveService.ts"
   ],
+  "src/hooks/useExperiment.ts": [
+   "src/lib/trackEventos.ts"
+  ],
   "src/hooks/useFeedback.ts": [
    "src/contexts/SoundSettingsContext.tsx"
   ],
@@ -4234,7 +4260,8 @@
    "src/services/successionService.ts"
   ],
   "src/hooks/useSwipeBack.ts": [
-   "src/hooks/useHaptics.ts"
+   "src/hooks/useHaptics.ts",
+   "src/lib/gestosDoApp.ts"
   ],
   "src/hooks/useSwipeNavigation.ts": [
    "src/hooks/useHaptics.ts",
@@ -4647,6 +4674,7 @@
    "src/components/ui/tabs.tsx",
    "src/hooks/useAchievements.ts",
    "src/hooks/useSEO.ts",
+   "src/lib/larguraDaPagina.ts",
    "src/lib/utils.ts"
   ],
   "src/pages/ActionPlans.tsx": [
@@ -4919,6 +4947,7 @@
   ],
   "src/pages/CampaignHistory.tsx": [
    "src/components/navigation/BackLink.tsx",
+   "src/components/navigation/PageContainer.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -4929,6 +4958,7 @@
   ],
   "src/pages/CampaignTeamRanking.tsx": [
    "src/components/navigation/BackLink.tsx",
+   "src/components/navigation/PageContainer.tsx",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -4975,6 +5005,7 @@
    "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/spinner.tsx",
+   "src/hooks/useFormTelemetry.ts",
    "src/services/certificationsService.ts",
    "src/services/loggingService.ts"
   ],
@@ -5036,6 +5067,7 @@
    "src/components/climate/ClimateSurveyResults.tsx",
    "src/components/mobile/index.ts",
    "src/components/navigation/BackLink.tsx",
+   "src/components/navigation/PageContainer.tsx",
    "src/components/navigation/index.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -5077,6 +5109,7 @@
   "src/pages/DailyQuiz.tsx": [
    "src/components/SEOHead.tsx",
    "src/components/mobile/index.ts",
+   "src/components/navigation/PageContainer.tsx",
    "src/components/navigation/index.ts",
    "src/components/quiz/MagicCardQuiz.tsx",
    "src/components/quiz/MillionaireQuiz.tsx",
@@ -5228,6 +5261,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/spinner.tsx",
    "src/hooks/useAuth.tsx",
+   "src/hooks/useFormTelemetry.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/validations.ts"
   ],
@@ -5445,6 +5479,7 @@
   "src/pages/Mentoria.tsx": [
    "src/components/PageWrapper.tsx",
    "src/components/SEOHead.tsx",
+   "src/components/navigation/PageContainer.tsx",
    "src/components/navigation/index.ts",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/avatar.tsx",
@@ -5697,6 +5732,7 @@
    "src/services/loggingService.ts"
   ],
   "src/pages/QuizAdmin.tsx": [
+   "src/components/navigation/PageContainer.tsx",
    "src/components/navigation/index.ts",
    "src/components/quiz/AIQuestionGenerator.tsx",
    "src/components/quiz/HardestQuestionsRanking.tsx",
@@ -5750,6 +5786,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/spinner.tsx",
    "src/hooks/useAuth.tsx",
+   "src/hooks/useFormTelemetry.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/logoutCleanup.ts",
    "src/lib/redirecionamentoSeguro.ts",
@@ -5758,6 +5795,7 @@
   ],
   "src/pages/Runbook.tsx": [
    "src/components/navigation/BackLink.tsx",
+   "src/components/navigation/PageContainer.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -5777,6 +5815,7 @@
    "src/components/campaigns/CampaignProgressChart.tsx",
    "src/components/campaigns/CampaignTeamsPanel.tsx",
    "src/components/navigation/BackLink.tsx",
+   "src/components/navigation/PageContainer.tsx",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -5907,6 +5946,7 @@
    "src/components/CelebrationEffect.tsx",
    "src/components/FlashSalesBanner.tsx",
    "src/components/SEOHead.tsx",
+   "src/components/navigation/PageContainer.tsx",
    "src/components/navigation/index.ts",
    "src/components/shop/PurchaseHistory.tsx",
    "src/components/shop/RewardCard.tsx",
@@ -5945,6 +5985,7 @@
    "src/components/SEOHead.tsx",
    "src/components/SectionErrorBoundary.tsx",
    "src/components/mobile/MobilePageLayout.tsx",
+   "src/components/navigation/PageContainer.tsx",
    "src/components/navigation/index.ts",
    "src/components/social/FeedFilters.tsx",
    "src/components/social/FeedStatsBar.tsx",

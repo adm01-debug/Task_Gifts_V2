@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aa0177ac43` · branch `main` · 2026-12-07 21:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c531edbced` · branch `main` · 2026-12-07 22:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2089,7 +2089,7 @@ _nenhum item encontrado_
   ```
 - **FeedbackCycleManager()** — `src/components/admin/FeedbackCycleManager.tsx`
   ```
-  const { allCycles: cycles, isLoading, createCycle, updateCycle, deleteCycle, startCycle } = useFeedback360(); const [isDialogOpen, setIsDialogOpen] = useState(false); const [editingId, setEditingId] = useState<string | null>(null); const [formData, setFormData] = useState(emptyCycleForm); const closeDialog = () => { setIsDialogOpen(false); setEditingId(null); setFormData(emptyCycleForm); }; const handleSubmit = (e: React.FormEvent) => { e.preventDefault(); const payload = { name: formData.name, …
+  const { allCycles: cycles, isLoading, createCycle, updateCycle, deleteCycle, startCycle } = useFeedback360(); const [isDialogOpen, setIsDialogOpen] = useState(false); const [editingId, setEditingId] = useState<string | null>(null); const [formData, setFormData] = useState(emptyCycleForm); const closeDialog = () => { setIsDialogOpen(false); setEditingId(null); setFormData(emptyCycleForm); }; const rascunhoSujo = formData.name.trim() !== "" || formData.description.trim() !== "" || formData.starts_ …
   ```
 - **applyAutoSuggestions()** — `src/components/campaigns/CampaignReconciliationPanel.tsx`
   ```
@@ -2166,6 +2166,10 @@ _nenhum item encontrado_
 - **invalidar()** — `src/hooks/useDuels.ts`
   ```
   // duelKeys.all cobre user/active/opponents: a lista de "todos os duelos // ativos" também para de depender de polling de 30 s. queryClient.invalidateQueries({ queryKey: duelKeys.all });
+  ```
+- **pesosValidos(pesos: readonly number[] | undefined, quantidade: number)** — `src/hooks/useExperiment.ts`
+  ```
+  if (!pesos || pesos.length !== quantidade) return null; if (pesos.some((peso) => !Number.isFinite(peso) || peso <= 0)) return null; return [...pesos];
   ```
 - **storeRank(userId: string, rank: number)** — `src/hooks/useListenToRankChanges.ts`
   ```
@@ -2971,6 +2975,8 @@ _nenhum item encontrado_
 | `VALIDADE_MS` | `7` | `src/hooks/useDraftAutosave.ts` |
 | `ATRASO_MS` | `800` | `src/hooks/useDraftAutosave.ts` |
 | `STALE` | `5` | `src/hooks/useEngagementDiagnostics.ts` |
+| `FNV_OFFSET` | `0` | `src/hooks/useExperiment.ts` |
+| `FNV_PRIME` | `0` | `src/hooks/useExperiment.ts` |
 | `CHAVE_DA_ENTRADA` | `"tgModal"` | `src/hooks/useHistoryModal.ts` |
 | `JANELA_DO_G_MS` | `4000` | `src/hooks/useKeyboardShortcuts.ts` |
 | `ESPERA_CONTEUDO_MS` | `1000` | `src/hooks/useNavigationHelpers.ts` |
@@ -3550,6 +3556,7 @@ _nenhum item encontrado_
 | Erro ao copiar | `src/components/AICoachDialog.tsx` |
 | useGlobalMessage must be used within GlobalMessageProvider | `src/components/GlobalMessageProvider.tsx` |
 | Não foi possível salvar a preferência | `src/components/InAppNotificationToggle.tsx` |
+| Não foi possível sair agora. Tente de novo. | `src/components/MobileDrawer.tsx` |
 |              className= | `src/components/NotificationQuietHoursCard.tsx` |
 | Nao foi possivel salvar a janela de silencio | `src/components/NotificationQuietHoursCard.tsx` |
 |            aria-live= | `src/components/OfflineIndicator.tsx` |
@@ -3800,8 +3807,7 @@ _nenhum item encontrado_
 | useTheme must be used within a ThemeProvider | `src/hooks/useTheme.tsx` |
 | Erro ao adicionar pré-requisito | `src/hooks/useTrails.ts` |
 | Erro ao completar módulo | `src/hooks/useTrails.ts` |
-| Erro ao criar trilha | `src/hooks/useTrails.ts` |
-| … +241 linhas — lista completa em `context.json` | |
+| … +242 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3872,7 +3878,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5524 testes em 498 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5557 testes em 504 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4044,6 +4050,7 @@ _nenhum item encontrado_
 | `src/test/announcementsService.test.ts` | 11 | announcementsService · marca como lida a que o usuário já leu e junta as reações por aviso · sem sessão não consulta leituras e retorna tudo como não lido · propaga a falha ao listar avisos … |
 | `src/test/avisoUnico.test.tsx` | 11 | sistema unico de avisos (etapa 67) · Providers monta um unico Toaster (Sonner) · o Toaster antigo do Radix nao tem mais consumidores · a fachada hooks/use-toast nao existe mais (etapa 77) … |
 | `src/test/bossAlerts.simulation.test.ts` | 11 | bossAlerts — travessia de fases · emite o alerta correto em cada limiar · emite apenas a fase mais grave quando várias são cruzadas de uma vez · não alerta quando o HP sobe ou não muda … |
+| `src/test/experimentoAB24.test.tsx` | 11 | sorteio do experimento (A24) · o mesmo sujeito cai sempre na mesma variante · chaves diferentes sorteiam de forma independente · divide a base perto de meio a meio … |
 | `src/test/ipWhitelistService.test.ts` | 11 | ipWhitelistService · lista vazia quando nenhum IP foi liberado · registra quem liberou o IP · erro ao liberar propaga … |
 | `src/test/predictiveFeedback.test.ts` | 11 | predictiveFeedbackService — pure logic · returns a bounded score between 0 and 100 · classifies critical when inactive for a week or more · classifies critical for very low score regardless of inactivity … |
 | `src/test/pushOutboxHealth.simulation.test.ts` | 11 | pushOutboxHealth — invariantes · fila saudável recebe score 100 e severidade ok · fila vazia sem histórico não acusa despachante parado · backlog crítico rebaixa severidade e score … |
@@ -4140,6 +4147,7 @@ _nenhum item encontrado_
 | `src/test/buscaTelasAcoes173.test.tsx` | 6 | etapa 173 — escopo da busca · le os prefixos sem apagar o termo · colaborador nao ve telas de admin nem acoes de gestor · admin ve telas /admin e acoes de admin … |
 | `src/test/certificates.simulation.test.ts` | 6 | certificados verificáveis — simulação · gera códigos sempre no formato público esperado (500 cenários) · nunca usa caracteres ambíguos (0, O, 1, I) · monta URL de verificação absoluta e sem barras duplicadas … |
 | `src/test/chunkComRetry.test.tsx` | 6 | recuperacao de falha de chunk (etapa 58) · reconhece o erro de chunk e ignora erro comum · tenta o import de novo apos 800 ms antes de desistir · a tela de falha de chunk oferece atualizar, sem falar em equipe notificada … |
+| `src/test/containerUnicoA22.test.tsx` | 6 | container unico de pagina (A22) · declara a largura padrao num lugar so · renderiza o conteudo na largura padrao · aceita a largura de leitura e classes da tela … |
 | `src/test/destaqueNotificacao174.test.tsx` | 6 | etapa 174 - deep link de notificação com contexto · lê o parâmetro destacado · destaca a conquista apontada pela notificação · não destaca itens que não são o alvo … |
 | `src/test/destinoRedefinirSenha.test.tsx` | 6 | Destino depois da redefinição de senha (etapa 31) · quem está logado só é expulso de /reset-password quando não há token · link do e-mail de recuperação não expulsa para o dashboard (etapa 166) · helper aceita só destino interno e descarta URL externa … |
 | `src/test/dueloDesfazer.test.ts` | 6 | duelsService.restoreDuel · restaura quando o duelo ainda está recusado e dentro da janela · avisa que o duelo mudou quando o adversário já agiu, sem gravar nada · avisa que o duelo mudou quando a gravação não encontra mais o status esperado … |
@@ -4174,9 +4182,7 @@ _nenhum item encontrado_
 | `src/test/validacaoQuestBuilderForm.test.ts` | 6 | questFormSchema no salvamento da quest · aceita o formulário completo · recusa descrição curta com mensagem legível · recusa XP acima do teto em vez de salvar valor absurdo … |
 | `src/test/voltarComDestino.test.tsx` | 6 | Voltar com destino · nomeia o pai em /loja/admin · nomeia o pai em /quest-builder · respeita o destino explicito da pagina mantendo o nome … |
 | `src/test/unit-legado/gestor.test.ts` | 6 | risco da equipe no dashboard do gestor · acesso hoje nao vira risco alto, mesmo com streak zerado e updated_at antigo · sem data de acesso cai em risco medio, nao alto · mais de 7 dias sem acessar e risco alto … |
-| `src/components/auth/__tests__/AuthFormContent.test.tsx` | 5 | AuthFormContent · submit fica desabilitado enquanto loading · submit fica desabilitado com a conta travada no login · submit habilitado no caminho normal e dispara onSubmit … |
-| `src/test/a11yHumorETabs.test.ts` | 5 | etapa 100 — humor do check-in e selo de kudos · o grupo de humor é um radiogroup com nome e estado por item · o selo de kudos selecionado expõe aria-pressed · etapa 138 — abas navegáveis no celular … |
-| … +198 linhas — lista completa em `context.json` | | |
+| … +204 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

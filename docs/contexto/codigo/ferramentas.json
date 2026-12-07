@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1586)",
+   "TypeScript (1595)",
    "SQL (342)",
-   "Markdown (64)",
+   "Markdown (66)",
    "JavaScript (28)",
    "JSON (16)",
    "YAML (10)",
@@ -480,16 +480,16 @@
    "arquivos_md": 8
   },
   {
+   "pasta": "docs/ux",
+   "arquivos_md": 3
+  },
+  {
    "pasta": "docs/contexto",
    "arquivos_md": 2
   },
   {
    "pasta": "docs/planos",
    "arquivos_md": 2
-  },
-  {
-   "pasta": "docs/ux",
-   "arquivos_md": 1
   }
  ],
  "changelog_topo": null,
@@ -932,6 +932,10 @@
     "ocorrencias": 2
    },
    {
+    "papel": "tablist",
+    "ocorrencias": 2
+   },
+   {
     "papel": "Cargos",
     "ocorrencias": 1
    },
@@ -1013,10 +1017,6 @@
    },
    {
     "papel": "super_admin",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "tablist",
     "ocorrencias": 1
    },
    {

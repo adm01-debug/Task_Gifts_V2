@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 173,
+ "total": 174,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -114,8 +114,9 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 27,
+   "usado_por": 28,
    "usado_por_arquivos": [
+    "src/components/MobileDrawer.tsx",
     "src/components/admin/AnnouncementPublisher.tsx",
     "src/components/admin/DevelopmentPlanManager.tsx",
     "src/components/admin/ENPSDashboard.tsx",
@@ -663,7 +664,7 @@
    "hooks_exportados": [
     "useNavigationGuardContext"
    ],
-   "linhas": 127,
+   "linhas": 134,
    "dominio": "contexts",
    "tabelas": [],
    "rpcs": [],
@@ -678,10 +679,11 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/AtualizacaoDoApp.tsx",
+    "src/components/MobileDrawer.tsx",
     "src/components/navigation/BackLink.tsx",
     "src/hooks/useNavigationHelpers.ts",
     "src/pages/LuckyWheelAdmin.tsx",
@@ -1201,7 +1203,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 112,
+   "usado_por": 113,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/ActivityComments.tsx",
@@ -2242,6 +2244,28 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useExperiment.ts",
+   "hooks_exportados": [
+    "useExperiment"
+   ],
+   "linhas": 111,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useMemo",
+    "useRef"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/onboarding/OnboardingModal.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useFeedback.ts",
    "hooks_exportados": [
     "useSoundFeedback"
@@ -2326,11 +2350,28 @@
     "useRef"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 20,
    "usado_por_arquivos": [
+    "src/components/AICoachDialog.tsx",
+    "src/components/ActivityComments.tsx",
     "src/components/ENPSSurveyWidget.tsx",
     "src/components/PulseSurveyWidget.tsx",
-    "src/components/admin/SurveyCreator.tsx"
+    "src/components/PushNotificationToggle.tsx",
+    "src/components/admin/AnnouncementPublisher.tsx",
+    "src/components/admin/CelebrationManager.tsx",
+    "src/components/admin/FeedbackCycleManager.tsx",
+    "src/components/admin/GoalsManager.tsx",
+    "src/components/admin/LeaguesManager.tsx",
+    "src/components/admin/SurveyCreator.tsx",
+    "src/components/admin/enps/ENPSSubComponents.tsx",
+    "src/components/admin/ninebox/CreateEvaluationForm.tsx",
+    "src/components/admin/pdi/CreatePlanForm.tsx",
+    "src/components/engagement/opinions/OpinionComposer.tsx",
+    "src/components/shop-admin/PromotionFormDialog.tsx",
+    "src/components/shop-admin/RewardFormDialog.tsx",
+    "src/pages/CertificateVerify.tsx",
+    "src/pages/ForgotPassword.tsx",
+    "src/pages/ResetPassword.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -4330,7 +4371,7 @@
    "hooks_exportados": [
     "useSwipeBack"
    ],
-   "linhas": 148,
+   "linhas": 169,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4347,7 +4388,7 @@
     "src/components/mobile/MobilePageLayout.tsx",
     "src/components/mobile/SwipeablePage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useSwipeNavigation.ts",

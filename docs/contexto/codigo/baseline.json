@@ -2,11 +2,51 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "aa0177ac43365181f9b90d0b068121955f2d6774",
+  "commit": "c531edbcedd146dbfc0f94e1dcc160767606b00b",
   "branch": "main",
-  "data_commit": "2026-12-07T18:51:53-03:00",
+  "data_commit": "2026-12-07T18:54:04-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "c531edb",
+    "data": "2026-12-07",
+    "assunto": "fix(ux): barra de abas com rolagem horizontal no celular (A23) (#615)"
+   },
+   {
+    "sha": "cd58928",
+    "data": "2026-12-07",
+    "assunto": "feat(ux): teste A/B deterministico no cliente com useExperiment (A24) (#614)"
+   },
+   {
+    "sha": "46b4ccd",
+    "data": "2026-12-07",
+    "assunto": "docs(ux): roteiro de teste de usabilidade por perfil (etapa 182) (#612)"
+   },
+   {
+    "sha": "e50849e",
+    "data": "2026-12-07",
+    "assunto": "feat(ux): container de pagina com largura unica (Anexo A22) (#611)"
+   },
+   {
+    "sha": "ba69b6c",
+    "data": "2026-12-07",
+    "assunto": "feat(ux): confirmacao ao sair da conta com trabalho nao salvo (Anexo A8) (#609)"
+   },
+   {
+    "sha": "01f88ca",
+    "data": "2026-12-07",
+    "assunto": "fix(mobile): indicador de swipe e dono unico do gesto de voltar (Anexo B1) (#608)"
+   },
+   {
+    "sha": "4840c4b",
+    "data": "2026-12-07",
+    "assunto": "fix(ux): escala tipografica no card da loja e nas missoes diarias (etapa 110) (#607)"
+   },
+   {
+    "sha": "b6c3932",
+    "data": "2026-12-07",
+    "assunto": "feat(ux): telemetria de abandono nos 17 formularios restantes (etapa 195) (#600)"
+   },
    {
     "sha": "aa0177a",
     "data": "2026-12-07",
@@ -91,57 +131,17 @@
     "sha": "3280c00",
     "data": "2026-12-07",
     "assunto": "fix(a11y): associar rotulos aos controles nos formularios (etapa 111) (#585)"
-   },
-   {
-    "sha": "7cb7e4b",
-    "data": "2026-12-07",
-    "assunto": "fix(push): notificacao leva a aba ja aberta para a rota do destino (etapa 62) (#583)"
-   },
-   {
-    "sha": "293f651",
-    "data": "2026-12-07",
-    "assunto": "fix(a11y): rotular busca de kudos, gatilho da busca global e status do login (etapas 101, 103, 104) (#582)"
-   },
-   {
-    "sha": "0139e30",
-    "data": "2026-12-07",
-    "assunto": "perf(contexts): memoizar valores de contexto e callbacks (etapa 117) (#581)"
-   },
-   {
-    "sha": "aa0ebbd",
-    "data": "2026-12-07",
-    "assunto": "chore(build): remove patch-recharts obsoleto que nao aplica mais (etapa 183) (#580)"
-   },
-   {
-    "sha": "a1abacf",
-    "data": "2026-12-07",
-    "assunto": "fix(fuso): dia-calendario local em combo, presenca, ligas, missoes e alto potencial (etapa 51) (#579)"
-   },
-   {
-    "sha": "b7a27f3",
-    "data": "2026-12-07",
-    "assunto": "feat(i18n): traduzir rotulos e botoes do formulario de autenticacao (#575)"
-   },
-   {
-    "sha": "bb88052",
-    "data": "2026-12-07",
-    "assunto": "feat(erros): aviso global quando mutation sem onError falha (etapa 86) (#572)"
-   },
-   {
-    "sha": "42e019c",
-    "data": "2026-12-07",
-    "assunto": "feat(a11y): habilita accessibilityLayer e navegacao por teclado nos graficos recharts (etapa 110) (#578)"
    }
   ],
-  "arquivos_mudados_7d": 2134,
+  "arquivos_mudados_7d": 2145,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 251
+    "mudancas": 259
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 157
+    "mudancas": 158
    },
    {
     "pasta": "src/components/security",
@@ -149,14 +149,14 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 61
-   },
-   {
-    "pasta": "src/components/manager",
-    "mudancas": 54
+    "mudancas": 63
    },
    {
     "pasta": "src/components/mobile",
+    "mudancas": 55
+   },
+   {
+    "pasta": "src/components/manager",
     "mudancas": 54
    },
    {
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/engagement",
-    "mudancas": 41
+    "mudancas": 42
    },
    {
     "pasta": "src/components/prediction",
@@ -180,30 +180,30 @@
     "mudancas": 37
    },
    {
-    "pasta": "src/App.tsx",
+    "pasta": "src/components/sidebar",
     "mudancas": 34
    },
    {
-    "pasta": "src/components/sidebar",
-    "mudancas": 34
+    "pasta": "src/App.tsx",
+    "mudancas": 33
    },
    {
     "pasta": "src/components/rbac",
     "mudancas": 33
    },
    {
-    "pasta": "src/components/auth",
-    "mudancas": 31
+    "pasta": "src/components/shop-admin",
+    "mudancas": 33
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
@@ -211,11 +211,15 @@
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "src/pages/Profile.tsx",
     "mudancas": 18
+   },
+   {
+    "arquivo": "src/components/MobileDrawer.tsx",
+    "mudancas": 17
    },
    {
     "arquivo": "src/pages/Checkins.tsx",
@@ -226,19 +230,11 @@
     "mudancas": 17
    },
    {
-    "arquivo": "src/components/MobileDrawer.tsx",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "src/index.css",
-    "mudancas": 16
-   },
-   {
     "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 15
    },
    {
-    "arquivo": "src/pages/Auth.tsx",
+    "arquivo": "src/index.css",
     "mudancas": 15
    },
    {
@@ -246,15 +242,27 @@
     "mudancas": 15
    },
    {
+    "arquivo": "src/pages/Auth.tsx",
+    "mudancas": 14
+   },
+   {
     "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 14
    },
    {
-    "arquivo": "src/pages/Index.tsx",
+    "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 12
    },
    {
     "arquivo": "src/pages/PersonalStats.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/pages/SocialFeed.tsx",
     "mudancas": 12
    },
    {
@@ -267,14 +275,6 @@
    },
    {
     "arquivo": "src/components/admin/SurveyCreator.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 11
    },
    {
@@ -294,7 +294,7 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/SocialFeed.tsx",
+    "arquivo": "src/pages/Index.tsx",
     "mudancas": 11
    }
   ],
@@ -306,24 +306,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2078,
-  "arquivos_codigo": 1618,
-  "linhas_codigo": 292135,
+  "arquivos_total": 2089,
+  "arquivos_codigo": 1627,
+  "linhas_codigo": 293197,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 74,
-  "componentes": 550,
-  "hooks": 173,
+  "componentes": 551,
+  "hooks": 174,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 514,
+  "testes": 520,
   "workflows": 7,
   "scripts": 33,
-  "docs_md": 64
+  "docs_md": 66
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -383,8 +383,8 @@
    "linhas": 450
   },
   "src/components": {
-   "arquivos": 491,
-   "linhas": 86545
+   "arquivos": 492,
+   "linhas": 86869
   },
   "src/constants": {
    "arquivos": 1,
@@ -392,11 +392,11 @@
   },
   "src/contexts": {
    "arquivos": 6,
-   "linhas": 849
+   "linhas": 856
   },
   "src/hooks": {
-   "arquivos": 146,
-   "linhas": 16875
+   "arquivos": 147,
+   "linhas": 17007
   },
   "src/i18n": {
    "arquivos": 2,
@@ -407,8 +407,8 @@
    "linhas": 13293
   },
   "src/lib": {
-   "arquivos": 141,
-   "linhas": 24834
+   "arquivos": 142,
+   "linhas": 24873
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -416,7 +416,7 @@
   },
   "src/pages": {
    "arquivos": 88,
-   "linhas": 26436
+   "linhas": 26479
   },
   "src/services": {
    "arquivos": 105,
@@ -427,8 +427,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 488,
-   "linhas": 64487
+   "arquivos": 494,
+   "linhas": 65004
   },
   "src/types": {
    "arquivos": 2,
@@ -498,7 +498,7 @@
   },
   {
    "arquivo": "src/pages/Mentoria.tsx",
-   "linhas": 970
+   "linhas": 971
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",
@@ -558,7 +558,7 @@
   },
   {
    "arquivo": "src/pages/Shop.tsx",
-   "linhas": 588
+   "linhas": 589
   },
   {
    "arquivo": "src/components/admin/DemographicAttributesManager.tsx",

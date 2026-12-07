@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 83,
    "testes": 0,
-   "linhas": 19261,
+   "linhas": 19345,
    "itens_menu": [
     "Enviar kudos"
    ],
@@ -1165,7 +1165,7 @@
    "modulo": "components/admin",
    "arquivos": 48,
    "testes": 0,
-   "linhas": 11288,
+   "linhas": 11434,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3663,7 +3663,7 @@
    "modulo": "components/engagement",
    "arquivos": 19,
    "testes": 0,
-   "linhas": 2187,
+   "linhas": 2201,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3674,6 +3674,7 @@
     "useActiveEngagementCycle",
     "useCreateOpinion",
     "useEngagementProgress",
+    "useFormTelemetry",
     "useGenerateOpinionActionPlan",
     "useMyEngagementQuestions",
     "useOpinionFeed",
@@ -3727,10 +3728,13 @@
    "env": [
     "DEV",
     "NODE_ENV",
+    "VITE_ENABLE_ANALYTICS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS"
+   ],
    "papeis": [
     "button",
     "radio",
@@ -4404,7 +4408,7 @@
    "modulo": "components/mobile",
    "arquivos": 16,
    "testes": 0,
-   "linhas": 2013,
+   "linhas": 2019,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5388,9 +5392,9 @@
   },
   {
    "modulo": "components/navigation",
-   "arquivos": 11,
+   "arquivos": 12,
    "testes": 0,
-   "linhas": 913,
+   "linhas": 935,
    "itens_menu": [],
    "telas": [
     "/*",
@@ -5401,7 +5405,7 @@
     "/verificar/:code"
    ],
    "rotas_http": [],
-   "componentes": 9,
+   "componentes": 10,
    "hooks_locais": [
     "useAICoach",
     "useAcceptDuel",
@@ -6466,7 +6470,7 @@
    "modulo": "components/onboarding",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 1111,
+   "linhas": 1127,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6482,6 +6486,7 @@
     "useCompleteOnboardingStep",
     "useCurrentProfile",
     "useDeviceDetection",
+    "useExperiment",
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
@@ -6531,10 +6536,13 @@
     "DEV",
     "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
+    "VITE_ENABLE_ANALYTICS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS"
+   ],
    "papeis": [
     "alertdialog",
     "dialog"
@@ -7462,7 +7470,7 @@
    "modulo": "components/shop",
    "arquivos": 2,
    "testes": 2,
-   "linhas": 423,
+   "linhas": 425,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7568,7 +7576,7 @@
    "modulo": "components/shop-admin",
    "arquivos": 7,
    "testes": 0,
-   "linhas": 1544,
+   "linhas": 1574,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7592,6 +7600,7 @@
     "useDeletePromotion",
     "useDeleteReward",
     "useDeviceDetection",
+    "useFormTelemetry",
     "useGlobalMessage",
     "useHapticFeedback",
     "useHaptics",
@@ -7650,10 +7659,13 @@
     "DEV",
     "NODE_ENV",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
+    "VITE_ENABLE_ANALYTICS",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS"
+   ],
    "papeis": [
     "status"
    ],
@@ -9068,7 +9080,7 @@
    "modulo": "components/ui",
    "arquivos": 71,
    "testes": 0,
-   "linhas": 10298,
+   "linhas": 10302,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9496,7 +9508,7 @@
    "modulo": "contexts",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 849,
+   "linhas": 856,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9603,9 +9615,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 144,
+   "arquivos": 145,
    "testes": 0,
-   "linhas": 16532,
+   "linhas": 16664,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9826,6 +9838,7 @@
     "useEnrollInTrail",
     "useExclusaoAdiadaDeNotificacoes",
     "useExecutiveMetrics",
+    "useExperiment",
     "useExpireBossBattle",
     "useExpiredCertifications",
     "useExpiringCertifications",
@@ -10363,6 +10376,7 @@
     "useDepartmentMetrics",
     "useExecutiveMetrics",
     "useMonthlyTrends",
+    "useExperiment",
     "useSoundFeedback",
     "useFeedback360",
     "useFeedbackSummary",
@@ -11274,9 +11288,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 141,
+   "arquivos": 142,
    "testes": 0,
-   "linhas": 24834,
+   "linhas": 24873,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12320,7 +12334,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 26249,
+   "linhas": 26292,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -12641,6 +12655,7 @@
     "useEnrollInTrail",
     "useExclusaoAdiadaDeNotificacoes",
     "useExecutiveMetrics",
+    "useExperiment",
     "useExpireBossBattle",
     "useExpiredCertifications",
     "useExpiringCertifications",
@@ -15322,7 +15337,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 488,
+   "testes": 494,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

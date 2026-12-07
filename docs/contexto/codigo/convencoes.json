@@ -7,22 +7,22 @@
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (454)",
+   "src/components (455)",
    "src/pages (87)",
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (144)",
+   "src/hooks (145)",
    "src/components (23)",
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (141)",
+   "src/lib (142)",
    "src/services (105)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (489)",
+   "co-localizado (*.test) (495)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (550)"
+  ".tsx (551)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(ux): busca guarda o escopo e leva o filtro para a lista de trilhas (A20) (#622)",
-   "fix(ux): Ctrl+K nao abre o painel de comandos por cima de outro dialogo (A17) (#620)",
-   "feat(ux): quest publicada mostra o proximo passo em vez de redirecionar (A14) (#617)",
-   "test: cobre cache e invalidacao dos hooks de missao, check-in e kudos (etapa 178) (#598)",
-   "fix(sidebar): atalho de Seguranca do rodape respeita o minRole da rota (etapa 69) (#595)"
+   "fix(ux): barra de abas com rolagem horizontal no celular (A23) (#615)",
+   "feat(ux): teste A/B deterministico no cliente com useExperiment (A24) (#614)",
+   "docs(ux): roteiro de teste de usabilidade por perfil (etapa 182) (#612)",
+   "feat(ux): container de pagina com largura unica (Anexo A22) (#611)",
+   "feat(ux): confirmacao ao sair da conta com trabalho nao salvo (Anexo A8) (#609)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

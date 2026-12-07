@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 550,
+ "total": 551,
  "orfaos": 11,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -166,13 +166,14 @@
     "ActivityComments"
    ],
    "export_default": null,
-   "linhas": 182,
+   "linhas": 200,
    "dominio": "components",
    "hooks_locais": [
     "useActivityComments",
     "useAddComment",
     "useAuth",
-    "useDeleteComment"
+    "useDeleteComment",
+    "useFormTelemetry"
    ],
    "tabelas": [],
    "edges": [],
@@ -287,11 +288,12 @@
     "AnnouncementPublisher"
    ],
    "export_default": null,
-   "linhas": 399,
+   "linhas": 420,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAnnouncements",
-    "useDirtyDialog"
+    "useDirtyDialog",
+    "useFormTelemetry"
    ],
    "tabelas": [],
    "edges": [],
@@ -304,10 +306,11 @@
     "CelebrationManager"
    ],
    "export_default": null,
-   "linhas": 289,
+   "linhas": 315,
    "dominio": "components/admin",
    "hooks_locais": [
-    "useCelebrations"
+    "useCelebrations",
+    "useFormTelemetry"
    ],
    "tabelas": [],
    "edges": [],
@@ -465,12 +468,13 @@
     "SurveyResultsCard"
    ],
    "export_default": null,
-   "linhas": 328,
+   "linhas": 342,
    "dominio": "components/admin",
    "hooks_locais": [
     "useCreateENPSSurvey",
     "useENPSResponses",
-    "useENPSSurveyStats"
+    "useENPSSurveyStats",
+    "useFormTelemetry"
    ],
    "tabelas": [],
    "edges": [],
@@ -521,10 +525,11 @@
     "FeedbackCycleManager"
    ],
    "export_default": null,
-   "linhas": 316,
+   "linhas": 339,
    "dominio": "components/admin",
    "hooks_locais": [
-    "useFeedback360"
+    "useFeedback360",
+    "useFormTelemetry"
    ],
    "tabelas": [],
    "edges": [],
@@ -537,10 +542,11 @@
     "GoalsManager"
    ],
    "export_default": null,
-   "linhas": 427,
+   "linhas": 443,
    "dominio": "components/admin",
    "hooks_locais": [
-    "useAuth"
+    "useAuth",
+    "useFormTelemetry"
    ],
    "tabelas": [
     "goal_templates"
@@ -586,9 +592,10 @@
     "LeaguesManager"
    ],
    "export_default": null,
-   "linhas": 300,
+   "linhas": 318,
    "dominio": "components/admin",
    "hooks_locais": [
+    "useFormTelemetry",
     "useLeagues"
    ],
    "tabelas": [],
@@ -648,10 +655,11 @@
     "CreateEvaluationForm"
    ],
    "export_default": null,
-   "linhas": 145,
+   "linhas": 159,
    "dominio": "components/admin",
    "hooks_locais": [
-    "useCreateNineBoxEvaluation"
+    "useCreateNineBoxEvaluation",
+    "useFormTelemetry"
    ],
    "tabelas": [],
    "edges": [],
@@ -717,10 +725,11 @@
     "CreatePlanForm"
    ],
    "export_default": null,
-   "linhas": 96,
+   "linhas": 110,
    "dominio": "components/admin",
    "hooks_locais": [
-    "useCreateDevelopmentPlan"
+    "useCreateDevelopmentPlan",
+    "useFormTelemetry"
    ],
    "tabelas": [],
    "edges": [],
@@ -1034,11 +1043,12 @@
     "AICoachDialog"
    ],
    "export_default": null,
-   "linhas": 472,
+   "linhas": 485,
    "dominio": "components",
    "hooks_locais": [
     "useAICoach",
     "useCurrentProfile",
+    "useFormTelemetry",
     "useHaptics",
     "usePublishedTrails",
     "useSoundEffects"
@@ -2378,7 +2388,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 27,
+   "usado_por": 28,
    "orfao": false
   },
   {
@@ -2958,10 +2968,11 @@
     "OpinionComposerProps"
    ],
    "export_default": null,
-   "linhas": 178,
+   "linhas": 192,
    "dominio": "components/engagement",
    "hooks_locais": [
-    "useCreateOpinion"
+    "useCreateOpinion",
+    "useFormTelemetry"
    ],
    "tabelas": [],
    "edges": [],
@@ -3795,7 +3806,7 @@
     "MobilePageLayout"
    ],
    "export_default": "MobilePageLayout",
-   "linhas": 197,
+   "linhas": 203,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useHapticFeedback",
@@ -3934,12 +3945,13 @@
     "MobileDrawer"
    ],
    "export_default": null,
-   "linhas": 303,
+   "linhas": 347,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
     "useCurrentProfile",
     "useHistoryModal",
+    "useNavigationGuardContext",
     "useRBAC",
     "useTraducaoSegura"
    ],
@@ -4081,12 +4093,26 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/navigation/PageContainer.tsx",
+   "exports": [
+    "PageContainer"
+   ],
+   "export_default": null,
+   "linhas": 21,
+   "dominio": "components/navigation",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 11,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/navigation/PageShell.tsx",
    "exports": [
     "PageShell"
    ],
    "export_default": null,
-   "linhas": 226,
+   "linhas": 227,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
@@ -4260,11 +4286,13 @@
     "OnboardingModal"
    ],
    "export_default": null,
-   "linhas": 326,
+   "linhas": 342,
    "dominio": "components/onboarding",
    "hooks_locais": [
+    "useAuth",
     "useClaimOnboardingReward",
     "useCompleteOnboardingStep",
+    "useExperiment",
     "useOnboardingProgress"
    ],
    "tabelas": [],
@@ -4868,9 +4896,10 @@
     "PushNotificationToggle"
    ],
    "export_default": null,
-   "linhas": 182,
+   "linhas": 191,
    "dominio": "components",
    "hooks_locais": [
+    "useFormTelemetry",
     "usePushDevice",
     "usePushSubscription"
    ],
@@ -5620,9 +5649,11 @@
     "PromotionFormDialog"
    ],
    "export_default": null,
-   "linhas": 277,
+   "linhas": 292,
    "dominio": "components/shop-admin",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useFormTelemetry"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
@@ -5690,9 +5721,11 @@
     "RewardFormDialog"
    ],
    "export_default": null,
-   "linhas": 250,
+   "linhas": 265,
    "dominio": "components/shop-admin",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useFormTelemetry"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
@@ -5739,7 +5772,7 @@
     "RewardCard"
    ],
    "export_default": null,
-   "linhas": 242,
+   "linhas": 244,
    "dominio": "components/shop",
    "hooks_locais": [
     "useOnlineStatus"
@@ -7317,7 +7350,7 @@
     "TabsTrigger"
    ],
    "export_default": null,
-   "linhas": 54,
+   "linhas": 58,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -7697,14 +7730,14 @@
     "NavigationGuardProvider"
    ],
    "export_default": null,
-   "linhas": 127,
+   "linhas": 134,
    "dominio": "contexts",
    "hooks_locais": [
     "useNavigationGuardContext"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "orfao": false
   },
   {
@@ -7756,7 +7789,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 112,
+   "usado_por": 113,
    "orfao": false
   },
   {
@@ -7781,7 +7814,7 @@
     "Achievements"
    ],
    "export_default": "Achievements",
-   "linhas": 241,
+   "linhas": 242,
    "dominio": "pages",
    "hooks_locais": [
     "useAllAchievements",
@@ -8102,7 +8135,7 @@
     "CampaignHistory"
    ],
    "export_default": "CampaignHistory",
-   "linhas": 212,
+   "linhas": 213,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth"
@@ -8120,7 +8153,7 @@
     "CampaignTeamRanking"
    ],
    "export_default": "CampaignTeamRanking",
-   "linhas": 390,
+   "linhas": 391,
    "dominio": "pages",
    "hooks_locais": [
     "useCampaignTeams",
@@ -8175,9 +8208,11 @@
     "CertificateVerify"
    ],
    "export_default": "CertificateVerify",
-   "linhas": 184,
+   "linhas": 199,
    "dominio": "pages",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useFormTelemetry"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -8235,7 +8270,7 @@
     "ClimateSurveyAdmin"
    ],
    "export_default": "ClimateSurveyAdmin",
-   "linhas": 256,
+   "linhas": 257,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8302,7 +8337,7 @@
     "DailyQuiz"
    ],
    "export_default": "DailyQuiz",
-   "linhas": 338,
+   "linhas": 339,
    "dominio": "pages",
    "hooks_locais": [
     "useQuizPlaySet",
@@ -8491,10 +8526,11 @@
     "ForgotPassword"
    ],
    "export_default": "ForgotPassword",
-   "linhas": 164,
+   "linhas": 172,
    "dominio": "pages",
    "hooks_locais": [
-    "useAuth"
+    "useAuth",
+    "useFormTelemetry"
    ],
    "tabelas": [],
    "edges": [],
@@ -8728,7 +8764,7 @@
     "Mentoria"
    ],
    "export_default": "Mentoria",
-   "linhas": 970,
+   "linhas": 971,
    "dominio": "pages",
    "hooks_locais": [
     "useAllMentorshipMissions",
@@ -8996,7 +9032,7 @@
     "QuizAdmin"
    ],
    "export_default": "QuizAdmin",
-   "linhas": 175,
+   "linhas": 176,
    "dominio": "pages",
    "hooks_locais": [
     "useCreateQuizQuestion",
@@ -9051,10 +9087,11 @@
     "ResetPassword"
    ],
    "export_default": "ResetPassword",
-   "linhas": 369,
+   "linhas": 378,
    "dominio": "pages",
    "hooks_locais": [
-    "useAuth"
+    "useAuth",
+    "useFormTelemetry"
    ],
    "tabelas": [],
    "edges": [],
@@ -9067,7 +9104,7 @@
     "Runbook"
    ],
    "export_default": "Runbook",
-   "linhas": 332,
+   "linhas": 333,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -9083,7 +9120,7 @@
     "SalesCampaignDetail"
    ],
    "export_default": "SalesCampaignDetail",
-   "linhas": 394,
+   "linhas": 395,
    "dominio": "pages",
    "hooks_locais": [
     "useBreadcrumbLabel",
@@ -9247,7 +9284,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 588,
+   "linhas": 589,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",
@@ -9288,7 +9325,7 @@
     "SocialFeedPage"
    ],
    "export_default": "SocialFeedPage",
-   "linhas": 291,
+   "linhas": 292,
    "dominio": "pages",
    "hooks_locais": [
     "useActivityReactions",
