@@ -118,7 +118,7 @@ describe("enpsService.getSurvey", () => {
   it("pesquisa inexistente vira erro explícito", async () => {
     db.definir("enps_surveys", { data: null, error: null });
 
-    await expect(enpsService.getSurvey("s9")).rejects.toThrow("Survey not found");
+    await expect(enpsService.getSurvey("s9")).rejects.toThrow("Pesquisa não encontrada.");
   });
 
   it("erro do banco é relançado", async () => {

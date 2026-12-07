@@ -156,7 +156,7 @@ export const goalsService = {
       .maybeSingle();
 
     if (error) throw error;
-    if (!data) throw new Error("Goal not found");
+    if (!data) throw new Error("Meta não encontrada.");
     return data as Goal;
   },
 
@@ -201,7 +201,7 @@ export const goalsService = {
       .maybeSingle();
 
     if (error) throw error;
-    if (!data) throw new Error("Key result not found");
+    if (!data) throw new Error("Resultado-chave não encontrado.");
 
     // Log update
     if (kr) {

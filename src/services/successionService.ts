@@ -296,7 +296,7 @@ export const successionService = {
     const position = positions.find(p => p.id === positionId);
 
     if (!position) {
-      throw new Error('Position not found');
+      throw new Error('Cargo não encontrado.');
     }
 
     const successors = await this.findSuccessorCandidates(positionId);

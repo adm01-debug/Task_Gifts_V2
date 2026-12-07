@@ -171,7 +171,7 @@ export const certificationsService = {
       .maybeSingle();
 
     if (certError) throw certError;
-    if (!cert) throw new Error("Certification not found");
+    if (!cert) throw new Error("Certificado não encontrado.");
 
     const expiresAt = cert.validity_months
       ? new Date(Date.now() + cert.validity_months * 30 * 24 * 60 * 60 * 1000).toISOString()
@@ -216,11 +216,11 @@ export const certificationsService = {
       .maybeSingle();
 
     if (currentError) throw currentError;
-    if (!current) throw new Error("User certification not found");
+    if (!current) throw new Error("Certificado do usuário não encontrado.");
 
     const cert = current.certifications as { name?: string; validity_months?: number } | null | undefined;
     
-    if (!cert) throw new Error("Certification details not found");
+    if (!cert) throw new Error("Detalhes do certificado não encontrados.");
 
     const newExpiresAt = cert?.validity_months
       ? new Date(Date.now() + (cert.validity_months || 0) * 30 * 24 * 60 * 60 * 1000).toISOString()

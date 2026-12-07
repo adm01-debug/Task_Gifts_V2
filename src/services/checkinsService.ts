@@ -159,7 +159,7 @@ export const checkinsService = {
       .maybeSingle();
     
     if (error) throw error;
-    if (!checkin) throw new Error("Checkin not found");
+    if (!checkin) throw new Error("Check-in não encontrado.");
 
     const currentItems = (checkin?.action_items || []) as unknown as ActionItem[];
     const newItem: ActionItem = {
@@ -180,7 +180,7 @@ export const checkinsService = {
       .maybeSingle();
     
     if (error) throw error;
-    if (!checkin) throw new Error("Checkin not found");
+    if (!checkin) throw new Error("Check-in não encontrado.");
 
     const items = (checkin?.action_items || []) as unknown as ActionItem[];
     const updatedItems = items.map(item => 

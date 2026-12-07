@@ -91,7 +91,7 @@ describe("questsService", () => {
   describe("update", () => {
     it("falha quando a quest não existe", async () => {
       db.enqueue("custom_quests", ok(null));
-      await expect(questsService.update("q1", { title: "novo" } as never)).rejects.toThrow("Quest not found");
+      await expect(questsService.update("q1", { title: "novo" } as never)).rejects.toThrow("Quest não encontrada.");
     });
 
     it("archive manda status archived", async () => {

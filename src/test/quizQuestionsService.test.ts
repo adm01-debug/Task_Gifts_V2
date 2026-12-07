@@ -188,7 +188,7 @@ describe("quizQuestionsService", () => {
 
   it("updateQuestion lança quando a pergunta não existe", async () => {
     db.ler("quiz_questions", { data: null, error: null });
-    await expect(quizQuestionsService.updateQuestion("q1", { points: 1 })).rejects.toThrow("Question not found");
+    await expect(quizQuestionsService.updateQuestion("q1", { points: 1 })).rejects.toThrow("Questão não encontrada.");
   });
 
   it("deleteQuestion e toggleActive propagam erro", async () => {

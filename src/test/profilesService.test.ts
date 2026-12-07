@@ -239,7 +239,7 @@ describe("profilesService — XP", () => {
     db.ler("profiles", { data: { id: "u1", xp: 1, level: 1 }, error: null });
     db.state.rpcRes = { data: [], error: null };
 
-    await expect(profilesService.addXp("u1", 1)).rejects.toThrow("Profile not found");
+    await expect(profilesService.addXp("u1", 1)).rejects.toThrow("Perfil não encontrado.");
   });
 
   it("addXp propaga erro da RPC", async () => {
@@ -264,7 +264,7 @@ describe("profilesService — XP", () => {
     expect(db.rpcs()[0].args[1]).toEqual({ p_user_id: "u1", p_kind: "kudos", p_source_id: "k1" });
 
     db.state.rpcRes = { data: [], error: null };
-    await expect(profilesService.addCoins("u1", 1)).rejects.toThrow("Profile not found");
+    await expect(profilesService.addCoins("u1", 1)).rejects.toThrow("Perfil não encontrado.");
 
     db.state.rpcRes = { data: null, error: new Error("boom") };
     await expect(profilesService.addCoins("u1", 1)).rejects.toThrow("boom");
@@ -283,7 +283,7 @@ describe("profilesService — conclusões e resgates", () => {
 
   it("completeQuestAssignment falha sem linha e propaga erro", async () => {
     db.state.rpcRes = { data: [], error: null };
-    await expect(profilesService.completeQuestAssignment("a1")).rejects.toThrow("Assignment not found");
+    await expect(profilesService.completeQuestAssignment("a1")).rejects.toThrow("Atribuição não encontrada.");
 
     db.state.rpcRes = { data: null, error: new Error("ja concluida") };
     await expect(profilesService.completeQuestAssignment("a1")).rejects.toThrow("ja concluida");
@@ -300,7 +300,7 @@ describe("profilesService — conclusões e resgates", () => {
 
   it("claimSeasonalReward falha sem linha e propaga erro", async () => {
     db.state.rpcRes = { data: [], error: null };
-    await expect(profilesService.claimSeasonalReward("c1")).rejects.toThrow("Challenge not found");
+    await expect(profilesService.claimSeasonalReward("c1")).rejects.toThrow("Desafio não encontrado.");
 
     db.state.rpcRes = { data: null, error: new Error("fora do prazo") };
     await expect(profilesService.claimSeasonalReward("c1")).rejects.toThrow("fora do prazo");
@@ -325,7 +325,7 @@ describe("profilesService — conclusões e resgates", () => {
 
   it("incrementStreak falha sem linha e propaga erro", async () => {
     db.state.rpcRes = { data: [], error: null };
-    await expect(profilesService.incrementStreak("u1")).rejects.toThrow("Profile not found");
+    await expect(profilesService.incrementStreak("u1")).rejects.toThrow("Perfil não encontrado.");
 
     db.state.rpcRes = { data: null, error: new Error("boom") };
     await expect(profilesService.incrementStreak("u1")).rejects.toThrow("boom");
@@ -339,7 +339,7 @@ describe("profilesService — conclusões e resgates", () => {
 
   it("incrementQuestsCompleted falha sem linha e propaga erro", async () => {
     db.state.rpcRes = { data: [], error: null };
-    await expect(profilesService.incrementQuestsCompleted("u1")).rejects.toThrow("Profile not found");
+    await expect(profilesService.incrementQuestsCompleted("u1")).rejects.toThrow("Perfil não encontrado.");
 
     db.state.rpcRes = { data: null, error: new Error("boom") };
     await expect(profilesService.incrementQuestsCompleted("u1")).rejects.toThrow("boom");

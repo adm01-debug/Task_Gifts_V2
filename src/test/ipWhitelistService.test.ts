@@ -66,7 +66,7 @@ describe("ipWhitelistService", () => {
   });
 
   it("atualização de IP inexistente vira erro legível", async () => {
-    await expect(svc.updateIp("x", { description: "a" })).rejects.toThrow(/not found/i);
+    await expect(svc.updateIp("x", { description: "a" })).rejects.toThrow(/não encontrad/i);
   });
 
   it("alternar status desliga o IP", async () => {

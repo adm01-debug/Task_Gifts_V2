@@ -82,7 +82,7 @@ describe("leaguesService", () => {
 
   it("initializeUserLeague lança quando não existe a liga Bronze", async () => {
     db.ler("leagues", { data: null, error: null });
-    await expect(leaguesService.initializeUserLeague("u1")).rejects.toThrow("Bronze league not found");
+    await expect(leaguesService.initializeUserLeague("u1")).rejects.toThrow("Liga Bronze não encontrada.");
   });
 
   it("initializeUserLeague tolera corrida (23505) no insert do vínculo", async () => {

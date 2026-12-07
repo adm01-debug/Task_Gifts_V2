@@ -137,7 +137,7 @@ export const pdiService = {
 
   async applyTemplate(planId: string, templateId: string): Promise<void> {
     const template = await this.getTemplateById(templateId);
-    if (!template) throw new Error('Template not found');
+    if (!template) throw new Error('Template não encontrado.');
     
     const actions = template.actions_template.map((action, index) => ({
       plan_id: planId,

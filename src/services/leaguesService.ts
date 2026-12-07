@@ -128,7 +128,7 @@ export const leaguesService = {
       .eq("tier", 1)
       .maybeSingle();
 
-    if (!bronzeLeague) throw new Error("Bronze league not found");
+    if (!bronzeLeague) throw new Error("Liga Bronze não encontrada.");
 
     // Defense in depth: ensure a profile exists. The handle_new_user
     // trigger normally creates it on signup, but if it's missing for any

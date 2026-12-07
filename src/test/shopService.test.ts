@@ -257,7 +257,7 @@ describe("shopService — promoções", () => {
 
   it("updatePromotion lança quando a promoção não existe", async () => {
     db.ler("shop_promotions", { data: null, error: null });
-    await expect(shopService.updatePromotion("pr1", { title: "Y" } as any)).rejects.toThrow("Promotion not found");
+    await expect(shopService.updatePromotion("pr1", { title: "Y" } as any)).rejects.toThrow("Promoção não encontrada.");
   });
 
   it("deletePromotion propaga erro e resolve sem erro", async () => {
@@ -309,7 +309,7 @@ describe("shopService — admin de recompensas", () => {
 
   it("updateReward lança quando não existe", async () => {
     db.ler("shop_rewards", { data: null, error: null });
-    await expect(shopService.updateReward("r1", { price_coins: 5 } as any)).rejects.toThrow("Reward not found");
+    await expect(shopService.updateReward("r1", { price_coins: 5 } as any)).rejects.toThrow("Recompensa não encontrada.");
   });
 
   it("updateReward envia o patch e filtra por id", async () => {

@@ -235,7 +235,7 @@ describe("pdiService.applyTemplate", () => {
   it("modelo inexistente gera erro", async () => {
     h.ler("pdi_templates", { data: null, error: null });
 
-    await expect(pdiService.applyTemplate("p1", "t1")).rejects.toThrow("Template not found");
+    await expect(pdiService.applyTemplate("p1", "t1")).rejects.toThrow("Template não encontrado.");
     expect(h.tabela("development_plan_actions")).toHaveLength(0);
   });
 
