@@ -18,7 +18,7 @@ export function OfflineIndicator() {
   // Um aviso so: a faixa e persistente enquanto offline, e o toast de "voltou".
   useEffect(() => {
     if (wasOffline && isOnline) {
-      toast.success("Conexão restaurada! Nada ficou pendente.", {
+      toast.success("Conexão restaurada! Resgates, kudos e check-in voltaram.", {
         duration: 3000,
         id: "online-toast",
       });
@@ -69,8 +69,13 @@ export function OfflineIndicator() {
                     <span className="text-sm font-semibold text-warning-foreground">
                       Modo offline
                     </span>
+                    {/* Anexo A2: o aviso unico precisa dizer o que espera a
+                        conexao — antes a pessoa so descobria tentando. */}
                     <span className="text-xs text-warning-foreground/80">
-                      Você continua navegando, mas resgates, kudos e check-in ficam bloqueados até a conexão voltar.
+                      Você continua navegando. Resgates, kudos e check-in ficam bloqueados até a conexão voltar.
+                    </span>
+                    <span className="text-xs font-medium text-warning-foreground/90 mt-0.5">
+                      Nada pendente é enviado sozinho: conclua estas ações quando reconectar.
                     </span>
                   </div>
                 </div>
