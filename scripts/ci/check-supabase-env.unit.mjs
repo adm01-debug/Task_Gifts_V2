@@ -3,7 +3,7 @@
 // fallback placeholder usado só em PRs do Dependabot (CI não expõe secrets).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checar } from './check-supabase-env.mjs';
+import { checar, allowPlaceholderAtivo } from './check-supabase-env.mjs';
 
 const envCompleta = {
   VITE_SUPABASE_URL: 'https://eidsaqymojyuhprobfpn.supabase.co',
@@ -61,6 +61,14 @@ test('valor placeholder passa com --allow-placeholder (Dependabot)', () => {
     { allowPlaceholder: true },
   );
   assert.equal(r.ok, true);
+});
+
+test('CI liga o modo placeholder por env, sem argumento de CLI', () => {
+  assert.equal(allowPlaceholderAtivo({ CHECK_SUPABASE_ENV_ALLOW_PLACEHOLDER: '1' }, []), true);
+  assert.equal(allowPlaceholderAtivo({ CHECK_SUPABASE_ENV_ALLOW_PLACEHOLDER: '1' }, ['node', 'x.mjs']), true);
+  assert.equal(allowPlaceholderAtivo({}, []), false);
+  assert.equal(allowPlaceholderAtivo({ CHECK_SUPABASE_ENV_ALLOW_PLACEHOLDER: '0' }, []), false);
+  assert.equal(allowPlaceholderAtivo({}, ['node', 'x.mjs', '--allow-placeholder']), true);
 });
 
 test('anon key ausente/vazia avisa e nao falha (nao usada em runtime)', () => {
