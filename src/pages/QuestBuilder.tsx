@@ -106,6 +106,10 @@ export default function QuestBuilder() {
   const [showPreview, setShowPreview] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
+  // Anexo A14: publicada troca o redirecionamento cego de 1,5 s por um painel
+  // com o proximo passo. Quem publica escolhe entre ver as quests, criar outra
+  // ou continuar editando; nada navega pelas costas.
+  const [questPublicada, setQuestPublicada] = useState(false);
   // Retrato do formulario depois de carregar/salvar; comparar com o atual diz
   // se ha alteracao a perder no Voltar.
   const [retrato, setRetrato] = useState("");
@@ -351,7 +355,7 @@ export default function QuestBuilder() {
       toast({ title: status === "active" ? "Quest Publicada!" : "Rascunho Salvo!", description: status === "active" ? "A quest est\u00e1 dispon\u00edvel." : "Voc\u00ea pode continuar editando." });
       // replace: o Voltar depois de publicar vai para a tela de origem, nao
       // para o formulario preenchido. O timer e limpo no unmount.
-      if (status === "active") { navegacaoTimer.current = window.setTimeout(() => navigate("/manager", { replace: true }), 1500); }
+      if (status === "active") setQuestPublicada(true);
       else if (!opcoes?.manterAberto) { navegacaoTimer.current = window.setTimeout(() => setSaveSuccess(false), 1500); }
       return true;
     } catch (err: unknown) {
@@ -412,6 +416,43 @@ export default function QuestBuilder() {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 py-8 pb-24">
+        {questPublicada && (
+          <div
+            role="status"
+            aria-live="polite"
+            data-testid="quest-publicada"
+            className="mb-6 rounded-xl border border-success/40 bg-success/10 px-4 py-4"
+          >
+            <div className="flex items-start gap-3">
+              <CheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-success" aria-hidden="true" />
+              <div className="min-w-0 flex-1">
+                <p className="font-semibold text-foreground">Quest publicada</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Ela já aparece para a equipe na lista de quests. O que você faz agora?
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <Button size="sm" onClick={() => navigate("/manager", { replace: true })} className="gap-2">
+                    Ver quests
+                  </Button>
+                  {!isEditing && (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => { limparParaProximaQuest(); setEtapaAtual(0); setQuestPublicada(false); }}
+                      className="gap-2"
+                    >
+                      <Copy className="h-4 w-4" aria-hidden="true" />
+                      Criar outra
+                    </Button>
+                  )}
+                  <Button size="sm" variant="ghost" onClick={() => setQuestPublicada(false)}>
+                    Continuar nesta
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
         {rascunho && (
           <div
             role="status"
