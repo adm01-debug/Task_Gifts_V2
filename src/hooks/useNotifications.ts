@@ -113,10 +113,12 @@ export function useNotifications(limit = 50) {
         (payload) => {
           const newNotification = payload.new as Notification;
 
-          // Update cache immediately
+          // Anexo A29: so empilha se a lista ja foi carregada. Semear uma lista
+          // de um item fazia o sino mostrar "1 de 30" e, depois, pular quando a
+          // busca inicial chegava. Sem cache, o fetch inicial traz esta mensagem.
           queryClient.setQueryData<Notification[]>(
             notificationKeys.list(userId),
-            (old = []) => [newNotification, ...old]
+            (old) => (old ? [newNotification, ...old] : old)
           );
 
           // Update unread count
