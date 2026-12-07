@@ -243,11 +243,22 @@ export const missionsService = {
 
     const mission = typedProgress.mission as DepartmentMission;
 
-    // Mark as claimed
-    await supabase
+    // Marca como resgatada de forma condicional: `claimed = false` no filtro
+    // evita dois resgates concorrentes e o `.select()` prova que a linha foi
+    // realmente atingida — sem isso o crédito abaixo seria dado mesmo com o
+    // UPDATE barrado por RLS, e o toast anunciaria uma recompensa inexistente.
+    const { data: linhaResgatada, error: erroResgate } = await supabase
       .from("user_mission_progress")
       .update({ claimed: true })
-      .eq("id", progressId);
+      .eq("id", progressId)
+      .eq("claimed", false)
+      .select("id")
+      .maybeSingle();
+
+    if (erroResgate) {
+      throw new Error(erroResgate.message || "Não foi possível registrar o resgate da recompensa.");
+    }
+    if (!linhaResgatada) throw new Error("Esta recompensa já foi resgatada.");
 
     // Add rewards
     if (mission.xp_reward > 0) {
