@@ -166,20 +166,35 @@ export function useRBAC(): RBACState & {
     [roleKeys, highestLevel]
   );
 
+  // Níveis do seed de `roles` (migration 20251225230238): servem de reserva
+  // enquanto `roleInfos` não chegou do banco.
+  const NIVEIS_PADRAO: Record<string, number> = {
+    super_admin: 100, admin: 80, hr_manager: 60, manager: 40, employee: 10,
+  };
+
+  const nivelDoPapel = useCallback((papel: string): number => {
+    const info = roleInfos.find((r) => r.key === papel);
+    return info ? info.level : (NIVEIS_PADRAO[papel] ?? 0);
+  }, [roleInfos]);
+
   const isLoading = rolesLoading || roleInfosLoading || permissionsLoading;
 
   // Helper functions
   const hasRole = useCallback((role: AppRole): boolean => {
-    return roleKeys.includes(role);
-  }, [roleKeys]);
+    // Hierarquia: quem tem papel de nível maior satisfaz o menor (admin 80
+    // satisfaz manager 40 e employee 10). Antes era igualdade literal, e
+    // `requiredRole="manager"` (QuizAdmin.tsx:173) barrava o administrador.
+    const exigido = nivelDoPapel(role);
+    return roleKeys.some((r) => nivelDoPapel(r) >= exigido);
+  }, [roleKeys, nivelDoPapel]);
 
   const hasAnyRole = useCallback((roles: AppRole[]): boolean => {
-    return roles.some(role => roleKeys.includes(role));
-  }, [roleKeys]);
+    return roles.some(role => hasRole(role));
+  }, [hasRole]);
 
   const hasAllRoles = useCallback((roles: AppRole[]): boolean => {
-    return roles.every(role => roleKeys.includes(role));
-  }, [roleKeys]);
+    return roles.every(role => hasRole(role));
+  }, [hasRole]);
 
   const hasPermission = useCallback((permissionKey: string): boolean => {
     // Super admin bypass
