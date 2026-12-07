@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useCallback, useMemo } from "react";
+﻿import { useState, useEffect, useCallback, useMemo, cloneElement, isValidElement, type MouseEvent as ReactMouseEvent } from "react";
 import { rotuloDoMenu } from "@/lib/routes";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -272,10 +272,18 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
   return (
     <>
       {trigger ? (
-        // O invÃ³lucro nÃ£o pode ser focÃ¡vel nem um segundo botÃ£o: o gatilho
-        // recebido jÃ¡ Ã© um <button> e o leitor de tela anunciava dois "Buscar".
-        <div onClick={() => setOpen(true)} className="contents">
-          {trigger}
+        // O gatilho recebido ja e' um <button>. O wrapper <div onClick> antigo
+        // nao era focavel e o leitor de tela nao anunciava acao nele. Agora o
+        // proprio gatilho abre a busca; um onClick pre-existente e' preservado.
+        <div className="contents">
+          {isValidElement<{ onClick?: (evento: ReactMouseEvent) => void }>(trigger)
+            ? cloneElement(trigger, {
+                onClick: (evento: ReactMouseEvent) => {
+                  trigger.props.onClick?.(evento);
+                  setOpen(true);
+                },
+              })
+            : trigger}
         </div>
       ) : (
         <motion.button
