@@ -36,7 +36,7 @@ const rankConfig: Record<
     description: "1º lugar no ranking!",
     gradient: "from-warning/10 via-warning/10 to-warning/10",
     iconColor: "text-warning-strong",
-    glowColor: "shadow-yellow-500/50",
+    glowColor: "shadow-medal-brilho/50",
     borderColor: "border-warning/40",
   },
   top3: {
@@ -52,9 +52,9 @@ const rankConfig: Record<
     icon: Award,
     label: "Top 10",
     description: "Entre os 10 melhores!",
-    gradient: "from-warning/10 via-warning/10 to-orange-700",
-    iconColor: "text-orange-900",
-    glowColor: "shadow-orange-500/50",
+    gradient: "from-warning/10 via-warning/10 to-medal-ouro-forte",
+    iconColor: "text-medal-ouro-escuro",
+    glowColor: "shadow-warning/50",
     borderColor: "border-warning/40",
   },
   top50: {
@@ -72,7 +72,7 @@ const rankConfig: Record<
      description: "Continue evoluindo!",
      gradient: "from-success/10 via-teal-500 to-success/10",
      iconColor: "text-success",
-     glowColor: "shadow-emerald-500/50",
+     glowColor: "shadow-success/50",
      borderColor: "border-success/40",
    },
    master: {

@@ -59,7 +59,7 @@ export function MoodTrackerWidget() {
     <Card>
       <CardHeader className="pb-2">
         <CardTitle className="text-base flex items-center gap-2">
-          <Heart className="h-4 w-4 text-rose-500" />
+          <Heart className="h-4 w-4 text-destructive" />
           Como você está hoje?
         </CardTitle>
       </CardHeader>

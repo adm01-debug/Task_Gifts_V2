@@ -47,7 +47,7 @@ const rarityConfig: Record<string, {
     color: "text-warning-strong",
     bgColor: "bg-warning/10",
     borderColor: "border-warning/40",
-    glow: "shadow-amber-500/50 shadow-[0_0_40px_rgba(245,158,11,0.5)]",
+    glow: "shadow-warning/50 shadow-[0_0_40px_hsl(var(--warning)/0.5)]",
     gradient: "from-warning/10 to-transparent",
   },
 };

@@ -23,7 +23,7 @@ export interface MicroQuest {
 
 const categoryColors = {
   learning: "from-blue-500 to-cyan-500",
-  social: "from-pink-500 to-rose-500",
+  social: "from-accent to-destructive",
   wellness: "from-success/10 to-success/10",
   productivity: "from-purple-500 to-violet-500",
 };

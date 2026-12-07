@@ -142,7 +142,7 @@ export const AnimatedCoinsIndicator = ({ coins, className = "" }: AnimatedCoinsI
             ease: "easeInOut",
           }}
         >
-          <Coins className="w-5 h-5 text-amber-800 drop-shadow-md" />
+          <Coins className="w-5 h-5 text-medal-ouro-escuro drop-shadow-md" />
         </motion.div>
 
         {/* Sparkles for wealthy users */}
@@ -151,7 +151,7 @@ export const AnimatedCoinsIndicator = ({ coins, className = "" }: AnimatedCoinsI
             {[...Array(4)].map((_, i) => (
               <motion.div
                 key={`sparkle-${i}`}
-                className="absolute w-1.5 h-1.5 rounded-full bg-yellow-200"
+                className="absolute w-1.5 h-1.5 rounded-full bg-medal-ouro-claro"
                 style={{
                   left: `${-2 + i * 10}px`,
                   top: `${-2 + (i % 2) * 14}px`,

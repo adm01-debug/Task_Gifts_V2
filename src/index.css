@@ -139,6 +139,17 @@
     --ring: 24 95% 34%;
     --gold: 45 100% 45%;
     --gold-foreground: 45 100% 8%;
+    /* Medalhas de ranking/campanha (etapa 91): ouro, ouro queimado e bronze.
+       Paleta fixa nos dois temas porque e fundo de gradiente com texto proprio
+       por cima, nunca texto solto sobre o card. */
+    --medal-ouro: 50 98% 64%;
+    --medal-ouro-claro: 53 98% 77%;
+    --medal-ouro-forte: 26 90% 37%;
+    --medal-ouro-escuro: 23 82% 31%;
+    --medal-brilho: 45 93% 47%;
+    --medal-bronze: 31 97% 72%;
+    --medal-bronze-forte: 15 75% 28%;
+    --medal-bronze-texto: 13 81% 15%;
     /* Laranja de marca vivo, para decoração (gradiente, glow). */
     --primary-vivid: 24 95% 52%;
     --radius: 0.85rem;

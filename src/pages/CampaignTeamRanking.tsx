@@ -29,9 +29,9 @@ import { PageContainer } from "@/components/navigation/PageContainer";
 
 /** Estética de pódio para as três primeiras equipes. */
 const PODIUM = [
-  "bg-gradient-to-br from-yellow-300 to-warning/10 text-warning-strong",
+  "bg-gradient-to-br from-medal-ouro to-warning/10 text-warning-strong",
   "bg-gradient-to-br from-slate-200 to-slate-400 text-slate-900",
-  "bg-gradient-to-br from-warning/10 to-amber-700 text-amber-50",
+  "bg-gradient-to-br from-warning/10 to-medal-ouro-forte text-medal-ouro-claro",
 ];
 
 const numberFormatter = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });

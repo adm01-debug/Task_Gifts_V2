@@ -85,7 +85,7 @@ export function MillionaireQuiz({ questions, title = "Show do milhão", onComple
 
   const getOptionStyle = (option: { id: string }) => {
     if (eliminatedOptions.has(option.id)) return "opacity-30 pointer-events-none";
-    if (!isRevealed) return selectedOption === option.id ? "border-warning/40 bg-warning/10 shadow-lg shadow-amber-500/20" : "border-border/50 hover:border-primary/50";
+    if (!isRevealed) return selectedOption === option.id ? "border-warning/40 bg-warning/10 shadow-lg shadow-warning/20" : "border-border/50 hover:border-primary/50";
     if (option.id === correctOptionId) return "border-success/40 bg-success/10";
     if (selectedOption === option.id) return "border-destructive/40 bg-destructive/10";
     return "border-border/30 opacity-50";

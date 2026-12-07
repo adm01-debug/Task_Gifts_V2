@@ -53,7 +53,7 @@ export function MostActiveUsersCard({ users }: MostActiveUsersCardProps) {
                       : index === 1
                       ? "bg-gradient-to-br from-muted-foreground to-muted-foreground/70"
                       : index === 2
-                      ? "bg-gradient-to-br from-amber-700 to-amber-700/70"
+                      ? "bg-gradient-to-br from-medal-ouro-forte to-medal-ouro-forte/70"
                       : "bg-gradient-to-br from-primary to-primary/70"
                   )}
                 >

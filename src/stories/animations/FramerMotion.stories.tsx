@@ -244,7 +244,7 @@ export const AchievementUnlock: StoryObj = {
                   }}
                   className="absolute"
                 >
-                  <div className="w-24 h-24 bg-gradient-to-br from-warning/10 to-warning/10 rounded-full flex items-center justify-center shadow-lg shadow-orange-500/30">
+                  <div className="w-24 h-24 bg-gradient-to-br from-warning/10 to-warning/10 rounded-full flex items-center justify-center shadow-lg shadow-warning/30">
                     <Trophy className="w-12 h-12 text-white" />
                   </div>
                 </motion.div>

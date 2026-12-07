@@ -142,7 +142,7 @@ export function LevelUpCelebration({
                   <motion.div
                     animate={{ rotate: [0, 5, -5, 0] }}
                     transition={{ duration: 2, repeat: Infinity }}
-                    className="w-20 h-20 bg-gradient-to-br from-warning/10 to-warning/10 rounded-full flex items-center justify-center shadow-lg shadow-yellow-500/30"
+                    className="w-20 h-20 bg-gradient-to-br from-warning/10 to-warning/10 rounded-full flex items-center justify-center shadow-lg shadow-medal-brilho/30"
                   >
                     <Crown className="w-10 h-10 text-white" />
                   </motion.div>

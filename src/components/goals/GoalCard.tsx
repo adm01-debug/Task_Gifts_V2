@@ -261,7 +261,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
             {!isCompleted && (
               <Button 
                 variant="outline" 
-                className="flex-1 h-12 rounded-xl border-success/40 bg-success/10 text-success font-black uppercase tracking-widest text-caption hover:bg-success/10 hover:text-white transition-all shadow-lg hover:shadow-emerald-500/20" 
+                className="flex-1 h-12 rounded-xl border-success/40 bg-success/10 text-success font-black uppercase tracking-widest text-caption hover:bg-success/10 hover:text-white transition-all shadow-lg hover:shadow-success/20" 
                 onClick={() => onUpdateGoal({ goalId: goal.id, updates: { status: "completed", progress_percent: 100 } })}
               >
                 <CheckCircle2 className="h-3.5 w-3.5 mr-2" /> Finalizar missão

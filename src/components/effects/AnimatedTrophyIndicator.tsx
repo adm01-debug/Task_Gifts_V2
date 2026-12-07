@@ -28,7 +28,7 @@ const rankColors = {
     primary: "hsl(25, 60%, 50%)", // Bronze
     secondary: "hsl(25, 60%, 70%)",
     glow: "hsl(25, 60%, 55%)",
-    bg: "from-warning/10 to-amber-700",
+    bg: "from-warning/10 to-medal-ouro-forte",
     label: "🥉",
   },
 };

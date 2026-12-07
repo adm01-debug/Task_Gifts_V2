@@ -77,7 +77,7 @@ const categoryColors = {
   xp: "from-warning/10 to-destructive/10",
   quests: "from-blue-500 to-indigo-500",
   learning: "from-success/10 to-success/10",
-  social: "from-pink-500 to-rose-500",
+  social: "from-accent to-destructive",
   attendance: "from-purple-500 to-violet-500",
 };
 

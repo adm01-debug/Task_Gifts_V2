@@ -281,7 +281,7 @@ export const shopService = {
         color: "bg-warning/10",
         textColor: "text-warning-strong",
         borderColor: "border-warning/40",
-        bgGlow: "shadow-amber-500/40",
+        bgGlow: "shadow-warning/40",
       },
     };
     return configs[rarity];

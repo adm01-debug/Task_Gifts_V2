@@ -339,9 +339,9 @@ export default function SalesCampaignDetail() {
                     <div className="flex items-center gap-3">
                       <div className={cn(
                         "w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0 shadow-sm",
-                        p.rank_position === 1 ? "bg-gradient-to-br from-yellow-300 to-warning/10 text-warning-strong ring-2 ring-yellow-300/50" :
+                        p.rank_position === 1 ? "bg-gradient-to-br from-medal-ouro to-warning/10 text-warning-strong ring-2 ring-medal-ouro/50" :
                         p.rank_position === 2 ? "bg-gradient-to-br from-slate-200 to-slate-400 text-slate-900 ring-2 ring-slate-300/50" :
-                        p.rank_position === 3 ? "bg-gradient-to-br from-orange-300 to-amber-700 text-orange-950 ring-2 ring-warning/40" :
+                        p.rank_position === 3 ? "bg-gradient-to-br from-medal-bronze to-medal-ouro-forte text-medal-bronze-texto ring-2 ring-warning/40" :
                         "bg-muted text-muted-foreground",
                       )}>
                         {p.rank_position === 1 ? "🥇" :

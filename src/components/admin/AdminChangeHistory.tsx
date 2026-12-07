@@ -66,7 +66,7 @@ const actionConfig: Record<string, { label: string; color: string; icon: React.E
   team_member_removed: { label: "Membro removido", color: "bg-warning/10 text-warning", icon: User },
   quest_created: { label: "Quest criada", color: "bg-purple-500/20 text-purple-500", icon: Calendar },
   quest_updated: { label: "Quest atualizada", color: "bg-indigo-500/20 text-indigo-500", icon: Calendar },
-  quest_deleted: { label: "Quest excluída", color: "bg-rose-500/20 text-rose-500", icon: Calendar },
+  quest_deleted: { label: "Quest excluída", color: "bg-destructive/20 text-destructive", icon: Calendar },
   api_key_created: { label: "Chave de API criada", color: "bg-cyan-500/20 text-cyan-500", icon: KeyRound },
   api_key_rotated: { label: "Chave de API rotacionada", color: "bg-warning/10 text-warning-strong", icon: KeyRound },
   api_key_status_changed: { label: "Chave de API Ativada/Desativada", color: "bg-sky-500/20 text-sky-500", icon: KeyRound },

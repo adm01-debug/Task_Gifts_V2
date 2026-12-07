@@ -164,7 +164,7 @@ export const KudosRanking = () => {
       {/* Header */}
       <div className="p-4 border-b border-border">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-pink-500/20 to-rose-500/20 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent/20 to-destructive/20 flex items-center justify-center">
             <Award className="w-4 h-4 text-pink-500" />
           </div>
           <div>
@@ -206,7 +206,7 @@ export const KudosRanking = () => {
                   w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-primary-foreground shrink-0
                   ${index === 0 ? "bg-gradient-to-br from-gold to-warning" : 
                     index === 1 ? "bg-gradient-to-br from-silver to-muted-foreground" :
-                    index === 2 ? "bg-gradient-to-br from-bronze to-orange-700" :
+                    index === 2 ? "bg-gradient-to-br from-bronze to-medal-ouro-forte" :
                     "bg-gradient-to-br from-primary to-secondary"}
                 `}>
                   {user.initial}

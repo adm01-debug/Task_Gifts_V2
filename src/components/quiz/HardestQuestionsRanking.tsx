@@ -67,7 +67,7 @@ export default function HardestQuestionsRanking() {
                     flex items-center justify-center w-8 h-8 rounded-full font-bold text-sm shrink-0
                     ${idx === 0 ? 'bg-warning/10 text-white' : ''}
                     ${idx === 1 ? 'bg-warning/10 text-white' : ''}
-                    ${idx === 2 ? 'bg-orange-300 text-orange-900' : ''}
+                    ${idx === 2 ? 'bg-medal-bronze text-medal-bronze-texto' : ''}
                     ${idx > 2 ? 'bg-muted text-muted-foreground' : ''}
                   `}>
                     {idx + 1}

@@ -48,7 +48,7 @@ export function MyCampaignBadgeCard() {
       className={cn(
         "rounded-2xl border p-5 flex items-center gap-4",
         isChampion
-          ? "border-warning/40 bg-gradient-to-r from-warning/10 via-warning/10 to-warning/10 shadow-lg shadow-yellow-500/20"
+          ? "border-warning/40 bg-gradient-to-r from-warning/10 via-warning/10 to-warning/10 shadow-lg shadow-medal-brilho/20"
           : hasBadge
           ? "border-warning/40 bg-gradient-to-r from-warning/10 via-warning/10 to-transparent"
           : "border-border bg-card",
@@ -58,9 +58,9 @@ export function MyCampaignBadgeCard() {
         className={cn(
           "w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 relative",
           isChampion
-            ? "bg-gradient-to-br from-yellow-300 via-warning/10 to-warning/10 text-warning-strong shadow-xl shadow-yellow-500/50"
+            ? "bg-gradient-to-br from-medal-ouro via-warning/10 to-warning/10 text-warning-strong shadow-xl shadow-medal-brilho/50"
             : hasBadge
-            ? "bg-gradient-to-br from-warning/10 to-warning/10 text-warning-strong shadow-lg shadow-yellow-500/30"
+            ? "bg-gradient-to-br from-warning/10 to-warning/10 text-warning-strong shadow-lg shadow-medal-brilho/30"
             : "bg-muted text-muted-foreground",
         )}
       >
@@ -71,7 +71,7 @@ export function MyCampaignBadgeCard() {
             initial={{ scale: 0.6, opacity: 0.4 }}
             animate={{ scale: [0.9, 1.15, 0.9], opacity: [0.5, 0.9, 0.5] }}
             transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute inset-0 rounded-2xl ring-2 ring-yellow-300/70"
+            className="absolute inset-0 rounded-2xl ring-2 ring-medal-ouro/70"
           />
         )}
       </div>

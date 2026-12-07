@@ -115,7 +115,7 @@ export function WeeklyChallengeVictory({
             exit={{ scale: 0.5, opacity: 0 }}
             transition={{ type: "spring", damping: 15, stiffness: 200 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-md w-full mx-4 bg-gradient-to-br from-yellow-900/90 via-amber-900/90 to-orange-900/90 rounded-3xl border-2 border-warning/40 p-8 overflow-hidden"
+            className="relative max-w-md w-full mx-4 bg-gradient-to-br from-medal-ouro-escuro/90 via-medal-ouro-forte/90 to-medal-bronze-forte/90 rounded-3xl border-2 border-warning/40 p-8 overflow-hidden"
           >
             {/* Animated background sparkles */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -216,7 +216,7 @@ export function WeeklyChallengeVictory({
                 <h2 className="text-2xl font-bold text-white mb-2">
                   Você venceu o desafio!
                 </h2>
-                <p className="text-yellow-200/80">
+                <p className="text-medal-ouro-claro/80">
                   Parabéns! Você superou <span className="font-semibold text-warning-strong">{opponentName}</span>
                 </p>
               </motion.div>
@@ -229,9 +229,9 @@ export function WeeklyChallengeVictory({
               >
                 <div className="flex items-center justify-between gap-4">
                   <div className="text-center">
-                    <p className="text-xs text-yellow-200/60 mb-1">Você</p>
+                    <p className="text-xs text-medal-ouro-claro/60 mb-1">Você</p>
                     <p className="text-2xl font-bold text-success">+{xpGained}</p>
-                    <p className="text-xs text-yellow-200/60">XP</p>
+                    <p className="text-xs text-medal-ouro-claro/60">XP</p>
                   </div>
                   <div className="flex flex-col items-center">
                     <TrendingUp className="w-6 h-6 text-success" />
@@ -240,9 +240,9 @@ export function WeeklyChallengeVictory({
                     </span>
                   </div>
                   <div className="text-center">
-                    <p className="text-xs text-yellow-200/60 mb-1">{opponentName}</p>
+                    <p className="text-xs text-medal-ouro-claro/60 mb-1">{opponentName}</p>
                     <p className="text-2xl font-bold text-destructive">+{opponentXpGained}</p>
-                    <p className="text-xs text-yellow-200/60">XP</p>
+                    <p className="text-xs text-medal-ouro-claro/60">XP</p>
                   </div>
                 </div>
               </motion.div>
@@ -253,7 +253,7 @@ export function WeeklyChallengeVictory({
                 animate={stage >= 4 ? { y: 0, opacity: 1 } : {}}
                 className="space-y-3"
               >
-                <p className="text-sm text-yellow-200/80">Recompensas conquistadas</p>
+                <p className="text-sm text-medal-ouro-claro/80">Recompensas conquistadas</p>
                 <div className="flex items-center justify-center gap-6">
                   <motion.div
                     animate={{ scale: [1, 1.1, 1] }}
@@ -281,7 +281,7 @@ export function WeeklyChallengeVictory({
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={onClose}
-                className="px-8 py-3 bg-gradient-to-r from-warning/10 to-warning/10 text-warning-strong font-bold rounded-xl shadow-lg shadow-yellow-500/30 hover:shadow-yellow-500/50 transition-shadow"
+                className="px-8 py-3 bg-gradient-to-r from-warning/10 to-warning/10 text-warning-strong font-bold rounded-xl shadow-lg shadow-medal-brilho/30 hover:shadow-medal-brilho/50 transition-shadow"
               >
                 Continuar Conquistando! 🚀
               </motion.button>

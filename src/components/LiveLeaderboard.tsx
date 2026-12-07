@@ -208,7 +208,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
                         w-16 h-16 rounded-[1.25rem] flex items-center justify-center text-xl font-black shadow-2xl transition-all duration-300
                         ${isFirst ? "bg-gradient-to-br from-warning/10 to-warning/10 text-white ring-4 ring-warning/20" : 
                           index === 1 ? "bg-gradient-to-br from-slate-300 to-slate-500 text-white ring-4 ring-slate-400/20" : 
-                          "bg-gradient-to-br from-warning/10 to-orange-800 text-white ring-4 ring-orange-700/20"}
+                          "bg-gradient-to-br from-warning/10 to-medal-ouro-escuro text-white ring-4 ring-medal-ouro-forte/20"}
                         ${player.isCurrentUser ? "ring-offset-4 ring-offset-background" : ""}
                       `}
                     >
@@ -241,7 +241,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
                       w-20 rounded-t-3xl relative overflow-hidden shadow-2xl
                       ${isFirst ? "bg-gradient-to-t from-warning/10 via-warning/10 to-transparent border-t-2 border-warning/40" : 
                         index === 1 ? "bg-gradient-to-t from-slate-400/40 via-slate-400/10 to-transparent border-t-2 border-slate-400/50" : 
-                        "bg-gradient-to-t from-orange-700/40 via-orange-700/10 to-transparent border-t-2 border-orange-700/50"}
+                        "bg-gradient-to-t from-medal-ouro-forte/40 via-medal-ouro-forte/10 to-transparent border-t-2 border-medal-ouro-forte/50"}
                     `}
                   >
                     <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity" />

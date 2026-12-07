@@ -57,7 +57,7 @@ const toastStyles: Record<ToastType, {
   },
   reward: {
     icon: <Gift className="w-5 h-5" />,
-    gradient: "from-pink-500/20 to-rose-500/20",
+    gradient: "from-accent/20 to-destructive/20",
     textColor: "text-pink-500",
     emoji: "🎁",
   },
@@ -74,7 +74,7 @@ const toastStyles: Record<ToastType, {
   },
   error: {
     icon: <XCircle className="w-5 h-5" />,
-    gradient: "from-destructive/10 to-rose-500/20",
+    gradient: "from-destructive/10 to-destructive/20",
     textColor: "text-destructive",
   },
   warning: {
