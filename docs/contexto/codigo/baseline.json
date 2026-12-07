@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "52d787ff1404df56079fe495a4ba30577eaf62ee",
+  "commit": "1ac08ff40eb0c6d472aae21a6dc1af98b651b0ba",
   "branch": "main",
-  "data_commit": "2026-12-06T20:40:58-03:00",
+  "data_commit": "2026-12-06T21:08:13-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "1ac08ff",
+    "data": "2026-12-06",
+    "assunto": "feat: criacao manual de trilha e validacao central nos formularios (A21) (#530)"
+   },
    {
     "sha": "52d787f",
     "data": "2026-12-06",
@@ -126,18 +131,13 @@
     "sha": "2ec4bc0",
     "data": "2026-12-06",
     "assunto": "refactor(skeletons): dividir skeleton.tsx por dominio (anexo A52) (#496)"
-   },
-   {
-    "sha": "1040252",
-    "data": "2026-12-06",
-    "assunto": "refactor: defaults de recompensa do template de cargo numa constante (anexo A) (#495)"
    }
   ],
-  "arquivos_mudados_7d": 1089,
+  "arquivos_mudados_7d": 1093,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 220
+    "mudancas": 221
    },
    {
     "pasta": "src/components/ui",
@@ -230,12 +230,12 @@
     "mudancas": 16
    },
    {
-    "arquivo": "src/pages/QuestBuilder.tsx",
+    "arquivo": "src/pages/Profile.tsx",
     "mudancas": 16
    },
    {
-    "arquivo": "src/pages/Profile.tsx",
-    "mudancas": 15
+    "arquivo": "src/pages/QuestBuilder.tsx",
+    "mudancas": 16
    },
    {
     "arquivo": "src/pages/TrailDetail.tsx",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1939,
-  "arquivos_codigo": 1482,
-  "linhas_codigo": 268684,
+  "arquivos_total": 1943,
+  "arquivos_codigo": 1486,
+  "linhas_codigo": 269198,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 73,
-  "componentes": 553,
+  "componentes": 554,
   "hooks": 171,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 382,
+  "testes": 385,
   "workflows": 7,
   "scripts": 34,
   "docs_md": 63
@@ -395,8 +395,8 @@
    "linhas": 448
   },
   "src/components": {
-   "arquivos": 493,
-   "linhas": 86618
+   "arquivos": 494,
+   "linhas": 86768
   },
   "src/constants": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 26342
+   "linhas": 26340
   },
   "src/services": {
    "arquivos": 104,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 360,
-   "linhas": 42064
+   "arquivos": 363,
+   "linhas": 42430
   },
   "src/types": {
    "arquivos": 2,

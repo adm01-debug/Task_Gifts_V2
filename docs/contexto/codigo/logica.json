@@ -291,7 +291,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 171,
+   "usado_por": 170,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -4472,9 +4472,11 @@
    "zod_schemas": 13,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components",
+    "components/admin",
+    "components/trails",
     "pages"
    ],
    "coberto_por_testes": 2,
@@ -5203,7 +5205,7 @@
     "components",
     "hooks"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -5283,7 +5285,7 @@
     "pages",
     "services"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -6667,7 +6669,7 @@
     "hooks",
     "pages"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -7994,7 +7996,7 @@
     "components",
     "hooks"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

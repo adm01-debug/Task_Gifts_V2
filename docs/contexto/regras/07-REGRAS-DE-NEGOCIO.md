@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `52d787ff14` · branch `main` · 2026-12-06 23:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1ac08ff40e` · branch `main` · 2026-12-07 00:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1223,7 +1223,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `declined` | compara, escreve | `src/components/duels/DuelCard.tsx`<br>`src/services/duelsService.ts` |
 | `status` | `deferred` | compara, escreve, filtra | `src/components/security/PushOutboxHealthPanel.tsx`<br>`src/lib/pushOutbox.ts`<br>`supabase/functions/push-outbox-dispatcher/index.ts` |
 | `status` | `delivered` | compara | `src/components/shop-admin/PurchaseGovernanceDialog.tsx` |
-| `status` | `draft` | compara, escreve, filtra | `src/components/admin/FeedbackCycleManager.tsx`<br>`src/components/admin/SurveyCreator.tsx`<br>`src/components/auction/AuctionAdminForm.tsx`<br>`src/components/boss/BossBattleAdminDialog.tsx`<br>`src/components/campaigns/CampaignGoalBetPanel.tsx`<br>… +29 |
+| `status` | `draft` | compara, escreve, filtra | `src/components/admin/FeedbackCycleManager.tsx`<br>`src/components/admin/SurveyCreator.tsx`<br>`src/components/auction/AuctionAdminForm.tsx`<br>`src/components/boss/BossBattleAdminDialog.tsx`<br>`src/components/campaigns/CampaignGoalBetPanel.tsx`<br>… +30 |
 | `status` | `error` | escreve | `supabase/functions/_shared/sentry.ts` |
 | `status` | `expired` | compara, escreve, filtra | `src/lib/bossHistory.ts`<br>`src/services/bossBattleService.ts`<br>`src/services/certificationsService.ts`<br>`supabase/migrations/20251213164818_77e12a61-a727-4556-b33b-03828d080ab1.sql` |
 | `status` | `expiring_soon` | compara | `src/services/certificationsService.ts` |
@@ -2920,6 +2920,7 @@ _nenhum item encontrado_
 | `JANELA_REAUTH_MS` | `5` | `src/components/security/ReauthProvider.tsx` |
 | `ACCEPT` | `".pdf,.txt,.md"` | `src/components/trails/AICourseBuilderDialog.tsx` |
 | `MAX_SIZE` | `10` | `src/components/trails/AICourseBuilderDialog.tsx` |
+| `SEM_DEPARTAMENTO` | `"nenhum"` | `src/components/trails/TrailFormDialog.tsx` |
 | `SIDEBAR_COOKIE_MAX_AGE` | `60` | `src/components/ui/sidebar.tsx` |
 | `SIDEBAR_WIDTH` | `"16rem"` | `src/components/ui/sidebar.tsx` |
 | `SIDEBAR_WIDTH_MOBILE` | `"18rem"` | `src/components/ui/sidebar.tsx` |
@@ -3531,7 +3532,6 @@ _nenhum item encontrado_
 | Erro ao excluir departamento | `src/components/admin/DepartmentsManager.tsx` |
 | Erro ao remover membro | `src/components/admin/DepartmentsManager.tsx` |
 | Erro ao salvar departamento | `src/components/admin/DepartmentsManager.tsx` |
-| Nome é obrigatório | `src/components/admin/DepartmentsManager.tsx` |
 | Erro ao duplicar: ${(e as Error).message} | `src/components/admin/GoalsManager.tsx` |
 | Erro ao remover: ${(e as Error).message} | `src/components/admin/GoalsManager.tsx` |
 | Erro: ${(e as Error).message} | `src/components/admin/GoalsManager.tsx` |
@@ -3760,7 +3760,8 @@ _nenhum item encontrado_
 | Erro ao excluir pesquisa | `src/hooks/usePulseSurveys.ts` |
 | Erro ao reabrir pesquisa | `src/hooks/usePulseSurveys.ts` |
 | Erro ao solicitar permissão de notificações | `src/hooks/usePushNotifications.ts` |
-| … +247 linhas — lista completa em `context.json` | |
+| Notificações foram bloqueadas. Habilite nas configurações do navegador. | `src/hooks/usePushNotifications.ts` |
+| … +246 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3831,7 +3832,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (3150 testes em 366 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3198 testes em 369 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3866,6 +3867,7 @@ _nenhum item encontrado_
 | `src/test/opinionChannel.simulation.test.ts` | 20 | sanitizeOpinionText — texto livre hostil · remove controle, bidi e colapsa espaços em todas as combinações · nunca lança com entradas não textuais · trunca conteúdo gigante mantendo o limite … |
 | `src/test/wagerLeaderboard.test.ts` | 20 | parseWagerLeaderboard · retorna vazio para payloads inválidos · descarta linhas sem identificador · mapeia uma linha completa … |
 | `src/test/purchaseRisk.simulation.test.ts` | 19 | purchaseRisk — invariantes fundamentais · mantém a pontuação sempre entre 0 e 100 em 500 cenários aleatórios · é determinístico: mesma entrada produz sempre a mesma saída · é monotônico no valor do resgate (mantendo os demais sinais) … |
+| `src/test/attendanceService.test.ts` | 18 | attendanceService · getSettings · devolve os padrões quando o departamento não tem configuração · filtra por departamento quando informado … |
 | `src/test/climateBenchmark.simulation.test.ts` | 18 | normalizeThresholds — monotonicidade garantida · corrige limiares invertidos em centenas de combinações · tolera nulos e lixo · benchmarkPosition — simulação exaustiva score × limiares … |
 | `src/test/demographicsService.test.ts` | 18 | helpers de atributo demografico · le opcoes em lista de strings e no formato {value,label} do Studio · reconhece a marca de preferir nao responder · so tipos de selecao usam a lista de opcoes … |
 | `src/test/departmentWar.simulation.test.ts` | 18 | Guerra de departamentos - simulacao massiva · mantem invariantes em 400 cenarios aleatorios · e deterministico independentemente da ordem das contribuicoes · nunca distribui mais do que o pool configurado (300 cenarios) … |
@@ -3873,6 +3875,7 @@ _nenhum item encontrado_
 | `src/test/luckyWheelPayoutHistory.simulation.test.ts` | 18 | buildPayoutTrend — invariantes estruturais · devolve série vazia sem linhas utilizáveis · descarta datas inválidas sem lançar · valida o calendário em isValidDay … |
 | `src/test/nr1Risk.simulation.test.ts` | 18 | NR-1 :: matriz probabilidade x severidade · grau permanece dentro do domínio teórico 0..30 em todas as combinações · é monotonicamente decrescente em relação ao score · é monotonicamente crescente em relação à severidade … |
 | `src/test/predictionMarket.simulation.test.ts` | 18 | predictionMarket — validação de aportes · rejeita mercado fechado ou já travado · rejeita opção inexistente, valor inválido e abaixo do mínimo · impede hedge (apostar em duas opções do mesmo mercado) … |
+| `src/test/questsService.test.ts` | 18 | questsService · getAll · devolve lista vazia quando a tabela está nula · propaga o erro do banco … |
 | `src/test/warFeed.simulation.test.ts` | 18 | warFeed — normalizacao defensiva · descarta qualquer entrada sem id utilizavel · nunca produz numeros invalidos ou negativos em 900 cenarios aleatorios · blinda campos hostis um a um sem quebrar … |
 | `src/test/warLeadership.simulation.test.ts` | 18 | buildLeadSnapshot — saneamento · descarta lixo e valores hostis · reindexa posicoes por score, com desempate estavel · nao quebra com entrada nao-array … |
 | `supabase/functions/_shared/contracts/validation.contract.spec.ts` | 18 | destino de notificação (destinoUrl) · aceita caminho relativo do app — é o que salesCampaignsService envia · recusa esquema perigoso e texto que não é rota nem URL · formato único de erro 422 (validation.ts) … |
@@ -3920,8 +3923,9 @@ _nenhum item encontrado_
 | `src/test/goalBetFilter.test.ts` | 12 | filterMarkets · all preserva a ordem recebida · open traz somente mercados abertos · closed traz apurados e anulados … |
 | `src/test/goalBetPosition.test.ts` | 12 | computeGoalBetPosition · retorna vazio sem mercado ou sem aportes · ignora aportes de outros mercados · projeta rateio líquido com rake em mercado aberto … |
 | `src/test/goalBetUrlState.test.ts` | 12 | sanitizeGoalBetQuery · apara e colapsa espaços · trunca consultas patológicas · tolera valores nulos … |
-| `src/test/questsService.test.ts` | 12 | questsService · getAll sem filtro devolve a lista e ordena por criação · getAll com status filtra pelo status pedido · getAll devolve lista vazia quando o banco retorna null … |
+| `src/test/luckyWheelService.test.ts` | 12 | luckyWheelService · getPrizes · devolve a lista vinda da RPC · trata lista nula como vazia … |
 | `src/test/slaTargets.simulation.test.ts` | 12 | slaTargets — parseMinutes · rejeita entradas não numéricas · aceita vírgula decimal e espaços · slaTargets — validação hostil (cartesiano) … |
+| `src/test/socialFeedService.test.ts` | 12 | socialFeedService · getRecentActivities · devolve vazio sem consultar perfis quando não há evento · junta o nome do autor ao evento de auditoria … |
 | `src/test/sus187.test.ts` | 12 | etapa 187 - SUS (System Usability Scale) · todas as notas 5 nas impares e 1 nas pares da 100 · todas as notas 1 nas impares e 5 nas pares da 0 · respostas neutras (3 em tudo) dao 50 … |
 | `src/test/webVitals185.test.ts` | 12 | etapa 185 - Web Vitals por rota · classifica cada metrica pelas metas do Google · segmenta mobile e desktop pela largura · arredonda tempo em ms inteiro e CLS em 3 casas … |
 | `src/test/avisoUnico.test.tsx` | 11 | sistema unico de avisos (etapa 67) · Providers monta um unico Toaster (Sonner) · o Toaster antigo do Radix nao tem mais consumidores · a fachada hooks/use-toast nao existe mais (etapa 77) … |
@@ -4132,10 +4136,7 @@ _nenhum item encontrado_
 | `src/test/tituloAbaPageShell.test.tsx` | 4 | titulo da aba vem do PageShell · pagina com PageShell define o titulo da aba a partir do title · o titulo registrado pela tela de detalhe vence o title generico do PageShell · troca de rota troca o titulo, sem herdar o registro da tela anterior |
 | `src/test/toastNotificacaoComAcao170.test.tsx` | 4 | etapa 170 — toast de notificacao · mostra acao  · 5 kudos em menos de 10s geram um aviso agregado · nao mostra aviso com a aba oculta (o contador continua) |
 | `src/test/trailModuleRascunho150.test.tsx` | 4 | Rascunho do editor de módulos de trilha (etapa 150) · guarda o modulo novo e restaura ao reabrir · erro de campo aparece ao sair do campo, nao ao abrir · salvar com sucesso apaga o rascunho e fecha o dialogo |
-| `src/test/transicaoPagina.test.tsx` | 4 | Transição de página (etapa 26) · uma única animação por rota: o PageShell não monta uma segunda transição · anuncia a nova rota na região viva e mantém uma transição só · respeita prefers-reduced-motion (sem deslocamento) |
-| `src/test/transicaoRapida.test.ts` | 4 | transição de rota sem espera de saída (etapas 52/53) · o App não usa AnimatePresence mode=\ · a transição anima só a entrada e não passa de 150 ms · a entrada do app fica em <=150 ms |
-| `src/test/transicaoUnica.test.ts` | 4 | transicao de pagina unica (etapa 72) · existe um unico arquivo PageTransition no repositorio · o PageShell nao embrulha o conteudo em PageTransition · com movimento reduzido a rota nao desliza nem desfoca |
-| … +66 linhas — lista completa em `context.json` | | |
+| … +69 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

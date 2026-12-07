@@ -902,6 +902,7 @@
    "src/hooks/useAdminUsers.ts",
    "src/hooks/useDepartments.ts",
    "src/hooks/useProfiles.ts",
+   "src/lib/validations.ts",
    "src/services/departmentsService.ts"
   ],
   "src/components/admin/DevelopmentPlanManager.tsx": [
@@ -3368,6 +3369,18 @@
    "src/components/ui/tooltip.tsx",
    "src/services/trailsService.ts"
   ],
+  "src/components/trails/TrailFormDialog.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/useDepartments.ts",
+   "src/hooks/useRBAC.ts",
+   "src/hooks/useTrails.ts",
+   "src/lib/validations.ts"
+  ],
   "src/components/trails/TrailModuleEditor.tsx": [
    "src/components/ConfirmDialog.tsx",
    "src/components/lms/ModuleViewer.tsx",
@@ -5275,6 +5288,7 @@
    "src/components/navigation/index.ts",
    "src/components/trails/AICourseBuilderDialog.tsx",
    "src/components/trails/TrailCard.tsx",
+   "src/components/trails/TrailFormDialog.tsx",
    "src/components/trails/TrailStatsCards.tsx",
    "src/components/ui/all-select-item.tsx",
    "src/components/ui/badge.tsx",
@@ -5633,10 +5647,10 @@
    "src/hooks/useSEO.ts",
    "src/hooks/useScrollHeader.ts",
    "src/hooks/useUserRank.ts",
-   "src/integrations/supabase/client.ts",
    "src/lib/format.ts",
    "src/lib/levels.ts",
    "src/lib/utils.ts",
+   "src/lib/validations.ts",
    "src/services/loggingService.ts",
    "src/services/profilesService.ts"
   ],

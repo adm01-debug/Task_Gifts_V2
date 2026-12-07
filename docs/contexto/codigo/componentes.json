@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 553,
+ "total": 554,
  "orfaos": 20,
  "nomes_duplicados": {
   "CopilotAlert": [
@@ -407,7 +407,7 @@
     "DepartmentsManager"
    ],
    "export_default": null,
-   "linhas": 193,
+   "linhas": 199,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAllTeamMembers",
@@ -6189,6 +6189,24 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/trails/TrailFormDialog.tsx",
+   "exports": [
+    "TrailFormDialog"
+   ],
+   "export_default": null,
+   "linhas": 144,
+   "dominio": "components/trails",
+   "hooks_locais": [
+    "useCreateTrail",
+    "useDepartments",
+    "useRBAC"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/trails/TrailModuleEditor.tsx",
    "exports": [
     "TrailModuleEditor",
@@ -6361,7 +6379,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 308,
+   "usado_por": 309,
    "orfao": false
   },
   {
@@ -6583,7 +6601,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 79,
+   "usado_por": 80,
    "orfao": false
   },
   {
@@ -6750,7 +6768,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 99,
+   "usado_por": 100,
    "orfao": false
   },
   {
@@ -6764,7 +6782,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 91,
+   "usado_por": 92,
    "orfao": false
   },
   {
@@ -7081,7 +7099,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 98,
+   "usado_por": 99,
    "orfao": false
   },
   {
@@ -7376,7 +7394,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 59,
+   "usado_por": 60,
    "orfao": false
   },
   {
@@ -8623,7 +8641,7 @@
     "LearningTrails"
    ],
    "export_default": "LearningTrails",
-   "linhas": 279,
+   "linhas": 281,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8994,7 +9012,7 @@
     "Profile"
    ],
    "export_default": "Profile",
-   "linhas": 323,
+   "linhas": 319,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9004,9 +9022,7 @@
     "useScrollHeader",
     "useUserRank"
    ],
-   "tabelas": [
-    "profiles"
-   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false

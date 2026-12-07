@@ -1857,7 +1857,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 27,
+   "usado_por": 28,
    "usado_por_arquivos": [
     "src/components/DepartmentMissions.tsx",
     "src/components/DepartmentRankings.tsx",
@@ -1877,6 +1877,7 @@
     "src/components/boss/BossWinRateGoalsCard.tsx",
     "src/components/campaigns/CreateCampaignDialog.tsx",
     "src/components/manager/HighPotentialsPanel.tsx",
+    "src/components/trails/TrailFormDialog.tsx",
     "src/pages/AdminPanel.tsx",
     "src/pages/BoardTrailAdminPage.tsx",
     "src/pages/ClimateDiagnostics.tsx",
@@ -3796,7 +3797,7 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 39,
+   "usado_por": 40,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/AppSidebar.tsx",
@@ -3815,6 +3816,7 @@
     "src/components/rbac/ProtectedRoute.tsx",
     "src/components/rbac/RBACProvider.tsx",
     "src/components/rbac/UserRolesTab.tsx",
+    "src/components/trails/TrailFormDialog.tsx",
     "src/hooks/useAdminUsers.ts",
     "src/pages/ActionPlans.tsx",
     "src/pages/BoardTrailPage.tsx",
@@ -3826,8 +3828,7 @@
     "src/pages/DepartmentWarPage.tsx",
     "src/pages/Feedback.tsx",
     "src/pages/LuckyWheelPage.tsx",
-    "src/pages/MemoryGamePage.tsx",
-    "src/pages/Mentoria.tsx"
+    "src/pages/MemoryGamePage.tsx"
    ],
    "coberto_por_testes": 2
   },
@@ -4488,12 +4489,13 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_arquivos": [
     "src/components/AICoachDialog.tsx",
     "src/components/GlobalSearch.tsx",
     "src/components/TrailDependencyTree.tsx",
     "src/components/quiz/AIQuestionGenerator.tsx",
+    "src/components/trails/TrailFormDialog.tsx",
     "src/components/trails/TrailModuleEditor.tsx",
     "src/hooks/useAICoach.ts",
     "src/pages/AdminPanel.tsx",

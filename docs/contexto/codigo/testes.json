@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 382,
+ "total": 385,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 373
+  "unit": 376
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 361
+   "arquivos": 364
   },
   {
    "padrao": "outro",
@@ -222,6 +222,15 @@
     "src/hooks/useKeyboardShortcuts.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/test/attendanceService.test.ts",
+   "tipo": "unit",
+   "linhas": 144,
+   "testa": [
+    "src/services/attendanceService.ts"
+   ],
+   "casos": 12
   },
   {
    "arquivo": "src/test/atualizacaoDoApp.test.tsx",
@@ -1634,6 +1643,15 @@
    "casos": 7
   },
   {
+   "arquivo": "src/test/luckyWheelService.test.ts",
+   "tipo": "unit",
+   "linhas": 98,
+   "testa": [
+    "src/services/luckyWheelService.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/test/luckyWheelWhatIfSignature.simulation.test.ts",
    "tipo": "unit",
    "linhas": 73,
@@ -2365,11 +2383,12 @@
   {
    "arquivo": "src/test/questsService.test.ts",
    "tipo": "unit",
-   "linhas": 134,
+   "linhas": 133,
    "testa": [
+    "src/services/auditService.ts",
     "src/services/questsService.ts"
    ],
-   "casos": 11
+   "casos": 12
   },
   {
    "arquivo": "src/test/reauthAcoesSensiveis160.test.tsx",
@@ -2693,6 +2712,15 @@
     "src/lib/slaTargets.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/test/socialFeedService.test.ts",
+   "tipo": "unit",
+   "linhas": 125,
+   "testa": [
+    "src/services/socialFeedService.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "src/test/somRespeitaPerfil.test.tsx",
@@ -3833,8 +3861,8 @@
   "src/pages/TrailDetail.tsx": 1,
   "src/pages/WebhookSubscriptionNew.tsx": 2,
   "src/services/achievementsService.ts": 1,
-  "src/services/attendanceService.ts": 1,
-  "src/services/auditService.ts": 3,
+  "src/services/attendanceService.ts": 2,
+  "src/services/auditService.ts": 4,
   "src/services/avatarService.ts": 1,
   "src/services/behavioralBadges/badges.ts": 1,
   "src/services/behavioralBadges/types.ts": 1,
@@ -3853,6 +3881,7 @@
   "src/services/kudosService.ts": 1,
   "src/services/leaguesService.ts": 2,
   "src/services/loggingService.ts": 2,
+  "src/services/luckyWheelService.ts": 1,
   "src/services/mentorshipService.ts": 1,
   "src/services/missionsService.ts": 2,
   "src/services/nineBoxService.ts": 1,
@@ -3868,6 +3897,7 @@
   "src/services/quizQuestionsService.ts": 1,
   "src/services/savedFiltersService.ts": 1,
   "src/services/shopService.ts": 7,
+  "src/services/socialFeedService.ts": 1,
   "src/services/trailsService.ts": 2,
   "src/services/twoFactorService.ts": 1,
   "src/services/wagerAdminService.ts": 2,
@@ -4147,7 +4177,6 @@
    "src/services/highPotentialService.ts",
    "src/services/ipWhitelistService.ts",
    "src/services/lightningQuizService.ts",
-   "src/services/luckyWheelService.ts",
    "src/services/memoryGameService.ts",
    "src/services/moodTrackerService.ts",
    "src/services/oneOnOnePreparationService.ts",
@@ -4170,7 +4199,6 @@
    "src/services/securityService.ts",
    "src/services/sequenceGameService.ts",
    "src/services/slaTargetsService.ts",
-   "src/services/socialFeedService.ts",
    "src/services/successionService.ts",
    "src/services/tournamentService.ts",
    "src/services/tradingCardsService.ts",

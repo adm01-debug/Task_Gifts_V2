@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "52d787ff1404df56079fe495a4ba30577eaf62ee",
+  "sha": "1ac08ff40eb0c6d472aae21a6dc1af98b651b0ba",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-06 23:46 UTC",
-  "files_total": 1950,
-  "code_files": 1830,
-  "code_lines": 315906
+  "generated_at": "2026-12-07 00:12 UTC",
+  "files_total": 1954,
+  "code_files": 1834,
+  "code_lines": 316420
  },
  "version": "1.3.2",
- "facts_hash": "977d3b50f89256ef",
+ "facts_hash": "5f1458495f02b321",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,8 +203,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 744,
-   ".ts": 707,
+   ".tsx": 745,
+   ".ts": 710,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -48848,7 +48848,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 219
+    "deps_count": 220
    },
    {
     "path": "",
@@ -49839,7 +49839,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 104
+    "deps_count": 106
    },
    {
     "path": "",
@@ -50346,6 +50346,7 @@
      "org_members",
      "org_theme_history",
      "organizations",
+     "profiles",
      "profiles_public",
      "push_notification_logs",
      "push_subscriptions",
@@ -50386,7 +50387,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 176
+    "deps_count": 177
    },
    {
     "path": "",
@@ -52947,7 +52948,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 499,
+  "components_count": 500,
   "hooks": [
    {
     "name": "useContacts",
@@ -55488,8 +55489,8 @@
   },
   {
    "module": "src/components",
-   "files": 493,
-   "lines": 86618,
+   "files": 494,
+   "lines": 86768,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56094,13 +56095,12 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 26342,
+   "lines": 26340,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
     "postmortem_actions",
     "postmortems",
-    "profiles",
     "runbook_executions",
     "security_alerts",
     "sla_targets",
@@ -56657,8 +56657,8 @@
   },
   {
    "module": "src/test",
-   "files": 360,
-   "lines": 42064,
+   "files": 363,
+   "lines": 42430,
    "tables": [
     "kudos",
     "profiles"
@@ -56711,6 +56711,7 @@
     "src/test/appAriaPwa.test.ts",
     "src/test/atalhoCtrlKUnico.test.tsx",
     "src/test/atalhosVoltar.test.tsx",
+    "src/test/attendanceService.test.ts",
     "src/test/atualizacaoDoApp.test.tsx",
     "src/test/auction.simulation.test.ts",
     "src/test/auctionAdmin.simulation.test.ts",
@@ -56781,8 +56782,7 @@
     "src/test/contrasteContornoCampo.test.ts",
     "src/test/contrasteTokens.test.ts",
     "src/test/copiarLinkTela.test.tsx",
-    "src/test/copyBotoes.test.ts",
-    "src/test/coresDeJogoSeguemTema.test.ts"
+    "src/test/copyBotoes.test.ts"
    ]
   },
   {
@@ -58327,7 +58327,6 @@
      "src/components/admin/economia/SaudeDaEconomia.tsx",
      "src/hooks/useTourNoServidor.ts",
      "src/hooks/useWeeklyChallenge.ts",
-     "src/pages/Profile.tsx",
      "src/services/achievementsService.ts",
      "src/services/activityCommentsService.ts",
      "src/services/adminService.ts",
@@ -58360,7 +58359,6 @@
     ],
     "update": [
      "src/hooks/useTourNoServidor.ts",
-     "src/pages/Profile.tsx",
      "src/services/celebrationsService.ts",
      "src/services/profilesService.ts"
     ],
@@ -64067,10 +64065,6 @@
    {
     "file": "src/components/admin/DepartmentsManager.tsx",
     "msg": "Erro ao salvar departamento"
-   },
-   {
-    "file": "src/components/admin/DepartmentsManager.tsx",
-    "msg": "Nome é obrigatório"
    },
    {
     "file": "src/components/admin/GoalsManager.tsx",
@@ -78813,6 +78807,11 @@
     "value": "10"
    },
    {
+    "file": "src/components/trails/TrailFormDialog.tsx",
+    "name": "SEM_DEPARTAMENTO",
+    "value": "\"nenhum\""
+   },
+   {
     "file": "src/components/ui/sidebar.tsx",
     "name": "SIDEBAR_COOKIE_MAX_AGE",
     "value": "60"
@@ -82491,6 +82490,12 @@
     "field": "status",
     "value": "locked",
     "kind": "compara"
+   },
+   {
+    "file": "src/components/trails/TrailFormDialog.tsx",
+    "field": "status",
+    "value": "draft",
+    "kind": "escreve"
    },
    {
     "file": "src/components/ui/command-trigger.tsx",
@@ -89935,6 +89940,78 @@
     "name": "Esc fecha a ajuda quando ela esta aberta"
    },
    {
+    "file": "src/test/attendanceService.test.ts",
+    "name": "attendanceService"
+   },
+   {
+    "file": "src/test/attendanceService.test.ts",
+    "name": "getSettings"
+   },
+   {
+    "file": "src/test/attendanceService.test.ts",
+    "name": "devolve os padrões quando o departamento não tem configuração"
+   },
+   {
+    "file": "src/test/attendanceService.test.ts",
+    "name": "filtra por departamento quando informado"
+   },
+   {
+    "file": "src/test/attendanceService.test.ts",
+    "name": "filtra department_id nulo quando é a configuração global"
+   },
+   {
+    "file": "src/test/attendanceService.test.ts",
+    "name": "propaga o erro do banco"
+   },
+   {
+    "file": "src/test/attendanceService.test.ts",
+    "name": "getUserStreak"
+   },
+   {
+    "file": "src/test/attendanceService.test.ts",
+    "name": "devolve null para usuário sem sequência"
+   },
+   {
+    "file": "src/test/attendanceService.test.ts",
+    "name": "propaga o erro"
+   },
+   {
+    "file": "src/test/attendanceService.test.ts",
+    "name": "getOrCreateStreak"
+   },
+   {
+    "file": "src/test/attendanceService.test.ts",
+    "name": "devolve a sequência existente sem tentar inserir"
+   },
+   {
+    "file": "src/test/attendanceService.test.ts",
+    "name": "cria a linha quando o usuário ainda não tem sequência"
+   },
+   {
+    "file": "src/test/attendanceService.test.ts",
+    "name": "relê quando o insert é negado e a linha já foi criada pela RPC"
+   },
+   {
+    "file": "src/test/attendanceService.test.ts",
+    "name": "estoura quando o insert falha e a releitura também não acha nada"
+   },
+   {
+    "file": "src/test/attendanceService.test.ts",
+    "name": "getRecentRecords"
+   },
+   {
+    "file": "src/test/attendanceService.test.ts",
+    "name": "devolve vazio quando não há registro"
+   },
+   {
+    "file": "src/test/attendanceService.test.ts",
+    "name": "getTodayRecord"
+   },
+   {
+    "file": "src/test/attendanceService.test.ts",
+    "name": "devolve null quando o usuário ainda não bateu ponto hoje"
+   },
+   {
     "file": "src/test/atualizacaoDoApp.test.tsx",
     "name": "aviso de atualizacao do PWA (etapa 61)"
    },
@@ -95767,6 +95844,54 @@
     "name": "tolera janela vazia sem quebrar o cabeçalho"
    },
    {
+    "file": "src/test/luckyWheelService.test.ts",
+    "name": "luckyWheelService"
+   },
+   {
+    "file": "src/test/luckyWheelService.test.ts",
+    "name": "getPrizes"
+   },
+   {
+    "file": "src/test/luckyWheelService.test.ts",
+    "name": "devolve a lista vinda da RPC"
+   },
+   {
+    "file": "src/test/luckyWheelService.test.ts",
+    "name": "trata lista nula como vazia"
+   },
+   {
+    "file": "src/test/luckyWheelService.test.ts",
+    "name": "propaga o erro da RPC"
+   },
+   {
+    "file": "src/test/luckyWheelService.test.ts",
+    "name": "spin"
+   },
+   {
+    "file": "src/test/luckyWheelService.test.ts",
+    "name": "envia a chave de idempotência quando fornecida"
+   },
+   {
+    "file": "src/test/luckyWheelService.test.ts",
+    "name": "envia objeto vazio sem chave, para o servidor aceitar o giro avulso"
+   },
+   {
+    "file": "src/test/luckyWheelService.test.ts",
+    "name": "propaga o erro para a UI não animar um prêmio que não foi creditado"
+   },
+   {
+    "file": "src/test/luckyWheelService.test.ts",
+    "name": "getHistory"
+   },
+   {
+    "file": "src/test/luckyWheelService.test.ts",
+    "name": "filtra pelo usuário e respeita o limite pedido"
+   },
+   {
+    "file": "src/test/luckyWheelService.test.ts",
+    "name": "devolve lista vazia quando não há giros"
+   },
+   {
     "file": "src/test/luckyWheelWhatIfSignature.simulation.test.ts",
     "name": "what-if — assinatura de auditoria"
    },
@@ -98220,47 +98345,71 @@
    },
    {
     "file": "src/test/questsService.test.ts",
-    "name": "getAll sem filtro devolve a lista e ordena por criação"
+    "name": "getAll"
    },
    {
     "file": "src/test/questsService.test.ts",
-    "name": "getAll com status filtra pelo status pedido"
+    "name": "devolve lista vazia quando a tabela está nula"
    },
    {
     "file": "src/test/questsService.test.ts",
-    "name": "getAll devolve lista vazia quando o banco retorna null"
+    "name": "propaga o erro do banco"
    },
    {
     "file": "src/test/questsService.test.ts",
-    "name": "getById devolve null quando não existe"
+    "name": "create"
    },
    {
     "file": "src/test/questsService.test.ts",
-    "name": "create insere, registra auditoria e devolve a quest criada"
+    "name": "audita a criação da quest"
    },
    {
     "file": "src/test/questsService.test.ts",
-    "name": "create falha alto quando o insert não devolve linha"
+    "name": "falha quando o insert não volta com a linha criada"
    },
    {
     "file": "src/test/questsService.test.ts",
-    "name": "create não derruba o cadastro quando a auditoria falha"
+    "name": "não falha a criação quando a auditoria quebra"
    },
    {
     "file": "src/test/questsService.test.ts",
-    "name": "propaga o erro do banco no insert"
+    "name": "update"
    },
    {
     "file": "src/test/questsService.test.ts",
-    "name": "update trata quest inexistente com mensagem clara"
+    "name": "falha quando a quest não existe"
    },
    {
     "file": "src/test/questsService.test.ts",
-    "name": "archive e activate só trocam o status"
+    "name": "archive manda status archived"
    },
    {
     "file": "src/test/questsService.test.ts",
-    "name": "delete filtra pelo id da quest"
+    "name": "activate manda status active"
+   },
+   {
+    "file": "src/test/questsService.test.ts",
+    "name": "steps"
+   },
+   {
+    "file": "src/test/questsService.test.ts",
+    "name": "getSteps devolve vazio quando não há etapa"
+   },
+   {
+    "file": "src/test/questsService.test.ts",
+    "name": "createSteps devolve as etapas inseridas"
+   },
+   {
+    "file": "src/test/questsService.test.ts",
+    "name": "delete"
+   },
+   {
+    "file": "src/test/questsService.test.ts",
+    "name": "propaga erro ao excluir"
+   },
+   {
+    "file": "src/test/questsService.test.ts",
+    "name": "resolve sem conteúdo quando exclui"
    },
    {
     "file": "src/test/reauthAcoesSensiveis160.test.tsx",
@@ -99129,6 +99278,54 @@
    {
     "file": "src/test/slaTargets.simulation.test.ts",
     "name": "é resiliente a entradas inválidas"
+   },
+   {
+    "file": "src/test/socialFeedService.test.ts",
+    "name": "socialFeedService"
+   },
+   {
+    "file": "src/test/socialFeedService.test.ts",
+    "name": "getRecentActivities"
+   },
+   {
+    "file": "src/test/socialFeedService.test.ts",
+    "name": "devolve vazio sem consultar perfis quando não há evento"
+   },
+   {
+    "file": "src/test/socialFeedService.test.ts",
+    "name": "junta o nome do autor ao evento de auditoria"
+   },
+   {
+    "file": "src/test/socialFeedService.test.ts",
+    "name": "usa o fallback quando o perfil do autor não existe"
+   },
+   {
+    "file": "src/test/socialFeedService.test.ts",
+    "name": "não quebra com ação desconhecida"
+   },
+   {
+    "file": "src/test/socialFeedService.test.ts",
+    "name": "preserva metadata nula como objeto vazio"
+   },
+   {
+    "file": "src/test/socialFeedService.test.ts",
+    "name": "propaga o erro da consulta de auditoria"
+   },
+   {
+    "file": "src/test/socialFeedService.test.ts",
+    "name": "getUserActivities"
+   },
+   {
+    "file": "src/test/socialFeedService.test.ts",
+    "name": "devolve vazio sem consultar perfil quando o usuário não tem evento"
+   },
+   {
+    "file": "src/test/socialFeedService.test.ts",
+    "name": "mapeia os eventos do usuário com o próprio perfil"
+   },
+   {
+    "file": "src/test/socialFeedService.test.ts",
+    "name": "propaga o erro da consulta"
    },
    {
     "file": "src/test/somRespeitaPerfil.test.tsx",
@@ -117257,6 +117454,7 @@
       "escreve:src/components/boss/BossBattleAdminDialog.tsx",
       "escreve:src/components/campaigns/CreateCampaignDialog.tsx",
       "escreve:src/components/climate/ClimateSurveyForm.tsx",
+      "escreve:src/components/trails/TrailFormDialog.tsx",
       "escreve:src/lib/boardTrailAuthoring.ts",
       "escreve:src/pages/BoardTrailAdminPage.tsx",
       "escreve:src/pages/ExecutiveMonthlyReport.tsx",
@@ -137737,7 +137935,7 @@
   },
   "src/components/admin/DepartmentsManager.tsx": {
    "path": "src/components/admin/DepartmentsManager.tsx",
-   "lines": 193,
+   "lines": 199,
    "exports": [
     "function DepartmentsManager"
    ],
@@ -137746,8 +137944,7 @@
     "Erro ao atualizar gestor",
     "Erro ao excluir departamento",
     "Erro ao remover membro",
-    "Erro ao salvar departamento",
-    "Nome é obrigatório"
+    "Erro ao salvar departamento"
    ]
   },
   "src/components/admin/DevelopmentPlanManager.tsx": {
@@ -143004,6 +143201,26 @@
      "field": "status",
      "value": "locked",
      "kind": "compara"
+    }
+   ]
+  },
+  "src/components/trails/TrailFormDialog.tsx": {
+   "path": "src/components/trails/TrailFormDialog.tsx",
+   "lines": 144,
+   "exports": [
+    "function TrailFormDialog"
+   ],
+   "params": [
+    {
+     "name": "SEM_DEPARTAMENTO",
+     "value": "\"nenhum\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "draft",
+     "kind": "escreve"
     }
    ]
   },
@@ -154254,7 +154471,7 @@
   },
   "src/pages/LearningTrails.tsx": {
    "path": "src/pages/LearningTrails.tsx",
-   "lines": 279,
+   "lines": 281,
    "exports": [
     "function LearningTrails"
    ],
@@ -154759,25 +154976,10 @@
   },
   "src/pages/Profile.tsx": {
    "path": "src/pages/Profile.tsx",
-   "lines": 323,
+   "lines": 319,
    "exports": [
     "default Profile"
    ],
-   "tables": [
-    {
-     "table": "profiles",
-     "op": "select"
-    },
-    {
-     "table": "profiles",
-     "op": "update"
-    }
-   ],
-   "table_cols": {
-    "profiles": [
-     "id"
-    ]
-   },
    "navigates": [
     "/auth",
     "/security"
@@ -164289,6 +164491,34 @@
     "Esc fecha a ajuda quando ela esta aberta"
    ]
   },
+  "src/test/attendanceService.test.ts": {
+   "path": "src/test/attendanceService.test.ts",
+   "lines": 144,
+   "is_test": true,
+   "tests": [
+    "attendanceService",
+    "getSettings",
+    "devolve os padrões quando o departamento não tem configuração",
+    "filtra por departamento quando informado",
+    "filtra department_id nulo quando é a configuração global",
+    "propaga o erro do banco",
+    "getUserStreak",
+    "devolve null para usuário sem sequência",
+    "propaga o erro",
+    "getOrCreateStreak",
+    "devolve a sequência existente sem tentar inserir",
+    "cria a linha quando o usuário ainda não tem sequência",
+    "relê quando o insert é negado e a linha já foi criada pela RPC",
+    "estoura quando o insert falha e a releitura também não acha nada",
+    "getRecentRecords",
+    "devolve vazio quando não há registro",
+    "getTodayRecord",
+    "devolve null quando o usuário ainda não bateu ponto hoje"
+   ],
+   "side_effects": [
+    "enqueue("
+   ]
+  },
   "src/test/atualizacaoDoApp.test.tsx": {
    "path": "src/test/atualizacaoDoApp.test.tsx",
    "lines": 145,
@@ -167155,6 +167385,28 @@
     "tolera janela vazia sem quebrar o cabeçalho"
    ]
   },
+  "src/test/luckyWheelService.test.ts": {
+   "path": "src/test/luckyWheelService.test.ts",
+   "lines": 98,
+   "is_test": true,
+   "tests": [
+    "luckyWheelService",
+    "getPrizes",
+    "devolve a lista vinda da RPC",
+    "trata lista nula como vazia",
+    "propaga o erro da RPC",
+    "spin",
+    "envia a chave de idempotência quando fornecida",
+    "envia objeto vazio sem chave, para o servidor aceitar o giro avulso",
+    "propaga o erro para a UI não animar um prêmio que não foi creditado",
+    "getHistory",
+    "filtra pelo usuário e respeita o limite pedido",
+    "devolve lista vazia quando não há giros"
+   ],
+   "side_effects": [
+    "enqueue("
+   ]
+  },
   "src/test/luckyWheelWhatIfSignature.simulation.test.ts": {
    "path": "src/test/luckyWheelWhatIfSignature.simulation.test.ts",
    "lines": 73,
@@ -168635,21 +168887,27 @@
   },
   "src/test/questsService.test.ts": {
    "path": "src/test/questsService.test.ts",
-   "lines": 134,
+   "lines": 133,
    "is_test": true,
    "tests": [
     "questsService",
-    "getAll sem filtro devolve a lista e ordena por criação",
-    "getAll com status filtra pelo status pedido",
-    "getAll devolve lista vazia quando o banco retorna null",
-    "getById devolve null quando não existe",
-    "create insere, registra auditoria e devolve a quest criada",
-    "create falha alto quando o insert não devolve linha",
-    "create não derruba o cadastro quando a auditoria falha",
-    "propaga o erro do banco no insert",
-    "update trata quest inexistente com mensagem clara",
-    "archive e activate só trocam o status",
-    "delete filtra pelo id da quest"
+    "getAll",
+    "devolve lista vazia quando a tabela está nula",
+    "propaga o erro do banco",
+    "create",
+    "audita a criação da quest",
+    "falha quando o insert não volta com a linha criada",
+    "não falha a criação quando a auditoria quebra",
+    "update",
+    "falha quando a quest não existe",
+    "archive manda status archived",
+    "activate manda status active",
+    "steps",
+    "getSteps devolve vazio quando não há etapa",
+    "createSteps devolve as etapas inseridas",
+    "delete",
+    "propaga erro ao excluir",
+    "resolve sem conteúdo quando exclui"
    ],
    "side_effects": [
     "enqueue("
@@ -169276,6 +169534,28 @@
     "slaTargets — formatMinutes",
     "formata faixas conhecidas",
     "é resiliente a entradas inválidas"
+   ]
+  },
+  "src/test/socialFeedService.test.ts": {
+   "path": "src/test/socialFeedService.test.ts",
+   "lines": 125,
+   "is_test": true,
+   "tests": [
+    "socialFeedService",
+    "getRecentActivities",
+    "devolve vazio sem consultar perfis quando não há evento",
+    "junta o nome do autor ao evento de auditoria",
+    "usa o fallback quando o perfil do autor não existe",
+    "não quebra com ação desconhecida",
+    "preserva metadata nula como objeto vazio",
+    "propaga o erro da consulta de auditoria",
+    "getUserActivities",
+    "devolve vazio sem consultar perfil quando o usuário não tem evento",
+    "mapeia os eventos do usuário com o próprio perfil",
+    "propaga o erro da consulta"
+   ],
+   "side_effects": [
+    "enqueue("
    ]
   },
   "src/test/somRespeitaPerfil.test.tsx": {
@@ -176060,10 +176340,26 @@
   }
  },
  "git": {
-  "sha": "52d787ff1404df56079fe495a4ba30577eaf62ee",
+  "sha": "1ac08ff40eb0c6d472aae21a6dc1af98b651b0ba",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "1ac08ff",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat: criacao manual de trilha e validacao central nos formularios (A21) (#530)",
+    "files": [
+     "src/components/admin/DepartmentsManager.tsx",
+     "src/components/trails/TrailFormDialog.tsx",
+     "src/pages/LearningTrails.tsx",
+     "src/pages/Profile.tsx",
+     "src/test/attendanceService.test.ts",
+     "src/test/luckyWheelService.test.ts",
+     "src/test/questsService.test.ts",
+     "src/test/socialFeedService.test.ts"
+    ]
+   },
    {
     "sha": "52d787f",
     "date": "2026-12-06",
@@ -176571,19 +176867,13 @@
      "src/hooks/useActivityReactions.ts",
      "src/services/activityReactionsService.ts"
     ]
-   },
-   {
-    "sha": "50ff7e9",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "perf: ranking por contagem agregada e limpeza de arquivo orfao (anexo A) (#490)",
-    "files": [
-     "src/hooks/useUserRank.ts",
-     "src/services/aiCourseBuilderService.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/pages/Profile.tsx",
+    3
+   ],
    [
     "src/components/admin/enps/ENPSSubComponents.tsx",
     3
@@ -176603,6 +176893,14 @@
    [
     "src/App.tsx",
     3
+   ],
+   [
+    "src/pages/LearningTrails.tsx",
+    2
+   ],
+   [
+    "src/test/questsService.test.ts",
+    2
    ],
    [
     "src/components/WeeklyPerformanceComparison.tsx",
@@ -176650,18 +176948,6 @@
    ],
    [
     "src/pages/Checkins.tsx",
-    2
-   ],
-   [
-    "src/pages/Duels.tsx",
-    2
-   ],
-   [
-    "src/pages/IncidentMetrics.tsx",
-    2
-   ],
-   [
-    "src/pages/Profile.tsx",
     2
    ]
   ]
