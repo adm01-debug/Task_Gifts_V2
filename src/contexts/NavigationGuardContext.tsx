@@ -18,6 +18,11 @@ interface NavigationGuardValue {
   /** Se a tela atual bloqueia a saida, chama o interceptador e retorna true. */
   tentarSaida: () => boolean;
   /**
+   * Consulta sem efeito: a tela tem trabalho nao salvo? Serve para quem bloqueia
+   * a saida por conta propria (sair da conta) sem abrir o dialogo da tela.
+   */
+  temSaidaBloqueada: () => boolean;
+  /**
    * Avisa a guarda que a tela vai sair (Voltar do app, que ja foi barrado
    * antes por `tentarSaida`). O `useBlocker` so reavalia o bloqueio quando o
    * estado dele muda, entao a marca em state libera a navegacao seguinte.
@@ -105,6 +110,7 @@ export function NavigationGuardProvider({ children }: { children: ReactNode }) {
         interceptadorRef.current();
         return true;
       },
+      temSaidaBloqueada: () => interceptarRef.current,
     }),
     [registrarInterceptador, registrarSaidaPendente, continuarNavegacao, cancelarNavegacao],
   );
@@ -115,6 +121,7 @@ export function NavigationGuardProvider({ children }: { children: ReactNode }) {
 const NEUTRA: NavigationGuardValue = {
   registrarInterceptador: () => () => {},
   tentarSaida: () => false,
+  temSaidaBloqueada: () => false,
   registrarSaidaPendente: () => {},
   continuarNavegacao: () => {},
   cancelarNavegacao: () => {},
