@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1ac08ff40eb0c6d472aae21a6dc1af98b651b0ba",
+  "commit": "781d974c4a3f392e126b83e91ed655ffe5f3ffb5",
   "branch": "main",
-  "data_commit": "2026-12-06T21:08:13-03:00",
+  "data_commit": "2026-12-06T21:22:39-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "781d974",
+    "data": "2026-12-06",
+    "assunto": "fix: credita xp e moedas da trilha ao concluir (docs/estado, linha 750) (#531)"
+   },
    {
     "sha": "1ac08ff",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "df54bdf",
     "data": "2026-12-06",
     "assunto": "fix(a11y): subir piso de fonte dos graficos para 12px (anexo A69) (#497)"
-   },
-   {
-    "sha": "2ec4bc0",
-    "data": "2026-12-06",
-    "assunto": "refactor(skeletons): dividir skeleton.tsx por dominio (anexo A52) (#496)"
    }
   ],
-  "arquivos_mudados_7d": 1093,
+  "arquivos_mudados_7d": 1094,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1943,
-  "arquivos_codigo": 1486,
-  "linhas_codigo": 269198,
+  "arquivos_total": 1944,
+  "arquivos_codigo": 1487,
+  "linhas_codigo": 269332,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 385,
+  "testes": 386,
   "workflows": 7,
   "scripts": 34,
   "docs_md": 63
@@ -432,15 +432,15 @@
   },
   "src/services": {
    "arquivos": 104,
-   "linhas": 23332
+   "linhas": 23353
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 363,
-   "linhas": 42430
+   "arquivos": 364,
+   "linhas": 42543
   },
   "src/types": {
    "arquivos": 2,
@@ -565,16 +565,16 @@
    "linhas": 588
   },
   {
+   "arquivo": "src/services/trailsService.ts",
+   "linhas": 586
+  },
+  {
    "arquivo": "src/pages/QuestBuilder.tsx",
    "linhas": 582
   },
   {
    "arquivo": "src/components/admin/DemographicAttributesManager.tsx",
    "linhas": 579
-  },
-  {
-   "arquivo": "src/pages/SecurityRunbook.tsx",
-   "linhas": 569
   }
  ],
  "qualidade": {

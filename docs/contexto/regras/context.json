@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1ac08ff40eb0c6d472aae21a6dc1af98b651b0ba",
+  "sha": "781d974c4a3f392e126b83e91ed655ffe5f3ffb5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 00:12 UTC",
-  "files_total": 1954,
-  "code_files": 1834,
-  "code_lines": 316420
+  "generated_at": "2026-12-07 00:24 UTC",
+  "files_total": 1955,
+  "code_files": 1835,
+  "code_lines": 316554
  },
  "version": "1.3.2",
- "facts_hash": "5f1458495f02b321",
+ "facts_hash": "339cc46203d88dd8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 745,
-   ".ts": 710,
+   ".ts": 711,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -56263,7 +56263,7 @@
   {
    "module": "src/services",
    "files": 104,
-   "lines": 23332,
+   "lines": 23353,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -56657,8 +56657,8 @@
   },
   {
    "module": "src/test",
-   "files": 363,
-   "lines": 42430,
+   "files": 364,
+   "lines": 42543,
    "tables": [
     "kudos",
     "profiles"
@@ -59524,6 +59524,7 @@
     "tier"
    ],
    "learning_trails": [
+    "coin_reward",
     "department_id",
     "description",
     "estimated_hours",
@@ -100226,6 +100227,30 @@
    {
     "file": "src/test/trailModuloNaUrl.test.tsx",
     "name": "falha ao iniciar o modulo nao abre o viewer"
+   },
+   {
+    "file": "src/test/trailsRecompensaConclusao.test.ts",
+    "name": "trailsService — recompensa ao concluir trilha"
+   },
+   {
+    "file": "src/test/trailsRecompensaConclusao.test.ts",
+    "name": "credita XP e moedas da trilha na conclusão"
+   },
+   {
+    "file": "src/test/trailsRecompensaConclusao.test.ts",
+    "name": "não credita de novo uma trilha já concluída"
+   },
+   {
+    "file": "src/test/trailsRecompensaConclusao.test.ts",
+    "name": "não credita enquanto a trilha não chega a 100%"
+   },
+   {
+    "file": "src/test/trailsRecompensaConclusao.test.ts",
+    "name": "pula a moeda quando a trilha só premia com XP"
+   },
+   {
+    "file": "src/test/trailsRecompensaConclusao.test.ts",
+    "name": "conclui a trilha mesmo se o crédito falhar"
    },
    {
     "file": "src/test/transicaoDirecional.test.tsx",
@@ -162925,7 +162950,7 @@
   },
   "src/services/trailsService.ts": {
    "path": "src/services/trailsService.ts",
-   "lines": 565,
+   "lines": 586,
    "exports": [
     "interface LearningTrail",
     "interface TrailModule",
@@ -162995,6 +163020,10 @@
      "op": "select,update"
     },
     {
+     "table": "learning_trails",
+     "op": "select"
+    },
+    {
      "table": "certifications",
      "op": "select"
     },
@@ -163053,9 +163082,11 @@
    ],
    "table_cols": {
     "learning_trails": [
+     "coin_reward",
      "department_id",
      "id",
-     "status"
+     "status",
+     "xp_reward"
     ],
     "trail_modules": [
      "id",
@@ -170034,6 +170065,22 @@
     "falha ao iniciar o modulo nao abre o viewer"
    ]
   },
+  "src/test/trailsRecompensaConclusao.test.ts": {
+   "path": "src/test/trailsRecompensaConclusao.test.ts",
+   "lines": 113,
+   "is_test": true,
+   "tests": [
+    "trailsService — recompensa ao concluir trilha",
+    "credita XP e moedas da trilha na conclusão",
+    "não credita de novo uma trilha já concluída",
+    "não credita enquanto a trilha não chega a 100%",
+    "pula a moeda quando a trilha só premia com XP",
+    "conclui a trilha mesmo se o crédito falhar"
+   ],
+   "side_effects": [
+    "enqueue("
+   ]
+  },
   "src/test/transicaoDirecional.test.tsx": {
    "path": "src/test/transicaoDirecional.test.tsx",
    "lines": 79,
@@ -176340,10 +176387,20 @@
   }
  },
  "git": {
-  "sha": "1ac08ff40eb0c6d472aae21a6dc1af98b651b0ba",
+  "sha": "781d974c4a3f392e126b83e91ed655ffe5f3ffb5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "781d974",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix: credita xp e moedas da trilha ao concluir (docs/estado, linha 750) (#531)",
+    "files": [
+     "src/services/trailsService.ts",
+     "src/test/trailsRecompensaConclusao.test.ts"
+    ]
+   },
    {
     "sha": "1ac08ff",
     "date": "2026-12-06",
@@ -176856,16 +176913,6 @@
      "src/lib/runbooks.ts",
      "src/pages/Profile.tsx",
      "src/pages/SecurityRunbook.tsx"
-    ]
-   },
-   {
-    "sha": "43af463",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix: reacao otimista e toast fora da camada de service (anexo A) (#491)",
-    "files": [
-     "src/hooks/useActivityReactions.ts",
-     "src/services/activityReactionsService.ts"
     ]
    }
   ],

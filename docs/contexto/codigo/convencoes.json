@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (364)",
+   "co-localizado (*.test) (365)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: credita xp e moedas da trilha ao concluir (docs/estado, linha 750) (#531)",
    "feat: criacao manual de trilha e validacao central nos formularios (A21) (#530)",
    "refactor: remove imports e variaveis sem uso em 133 arquivos (anexo A17) (#529)",
    "fix: lote K do anexo A (A64 tipagem das RPCs de gamificacao) (#525)",
-   "fix: skeleton no carregamento de 9 telas (anexo A33) (#526)",
-   "test: locator de email visivel no E2E (anexo A55) (#528)"
+   "fix: skeleton no carregamento de 9 telas (anexo A33) (#526)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

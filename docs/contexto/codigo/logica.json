@@ -8131,7 +8131,7 @@
     "trailsService"
    ],
    "export_default": null,
-   "linhas": 565,
+   "linhas": 586,
    "tabelas": [
     "certifications",
     "learning_trails",
@@ -8155,7 +8155,7 @@
     "hooks",
     "pages"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {

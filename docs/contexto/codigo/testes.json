@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 385,
+ "total": 386,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 376
+  "unit": 377
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 364
+   "arquivos": 365
   },
   {
    "padrao": "outro",
@@ -2970,6 +2970,15 @@
    "casos": 7
   },
   {
+   "arquivo": "src/test/trailsRecompensaConclusao.test.ts",
+   "tipo": "unit",
+   "linhas": 113,
+   "testa": [
+    "src/services/trailsService.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/test/transicaoDirecional.test.tsx",
    "tipo": "unit",
    "linhas": 79,
@@ -3898,7 +3907,7 @@
   "src/services/savedFiltersService.ts": 1,
   "src/services/shopService.ts": 7,
   "src/services/socialFeedService.ts": 1,
-  "src/services/trailsService.ts": 2,
+  "src/services/trailsService.ts": 3,
   "src/services/twoFactorService.ts": 1,
   "src/services/wagerAdminService.ts": 2,
   "src/services/wagerBudgetService.ts": 1,
