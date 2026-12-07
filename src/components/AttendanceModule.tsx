@@ -10,6 +10,7 @@ import {
   Zap
 } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { diaLocal } from "@/lib/diaLocal";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -305,7 +306,7 @@ export const AttendanceModule = () => {
             {Array.from({ length: 7 }, (_, i) => {
               const date = new Date();
               date.setDate(date.getDate() - (6 - i));
-              const dateStr = date.toISOString().split('T')[0];
+              const dateStr = diaLocal(date);
               const record = recentRecords?.find(r => 
                 r.check_in.startsWith(dateStr)
               );

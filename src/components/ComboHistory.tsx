@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useComboHistory } from "@/hooks/useCombo";
 import { COMBO_TIERS } from "@/services/comboService";
+import { diaLocal } from "@/lib/diaLocal";
 import { Area, AreaChart, XAxis, YAxis, ResponsiveContainer, Tooltip } from "recharts";
 import { ChartContainer, ChartTooltipContent } from "@/components/ui/chart";
 import { format, parseISO } from "date-fns";
@@ -39,7 +40,7 @@ export function ComboHistory() {
   const last7Days = Array.from({ length: 7 }, (_, i) => {
     const date = new Date();
     date.setDate(date.getDate() - (6 - i));
-    return date.toISOString().split("T")[0];
+    return diaLocal(date);
   });
 
   const chartData = last7Days.map((date) => {

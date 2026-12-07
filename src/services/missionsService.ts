@@ -274,7 +274,7 @@ export const missionsService = {
   // Get department rankings
   async getDepartmentRankings(departmentId: string, periodType: "weekly" | "monthly" = "weekly"): Promise<DepartmentRanking[]> {
     const { start } = getPeriodDates(periodType);
-    const periodStart = start.toISOString().split("T")[0];
+    const periodStart = diaLocal(start);
 
     const { data, error } = await supabase
       .from("department_rankings")
@@ -291,7 +291,7 @@ export const missionsService = {
   // Get all rankings for current period
   async getAllRankings(periodType: "weekly" | "monthly" = "weekly"): Promise<DepartmentRanking[]> {
     const { start } = getPeriodDates(periodType);
-    const periodStart = start.toISOString().split("T")[0];
+    const periodStart = diaLocal(start);
 
     const { data, error } = await supabase
       .from("department_rankings")

@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { diaLocal } from "@/lib/diaLocal";
 
 export interface League {
   id: string;
@@ -177,7 +178,7 @@ export const leaguesService = {
           to_league_id: bronzeLeague.id,
           change_type: "initial",
           weekly_xp: 0,
-          week_date: new Date().toISOString().split("T")[0],
+          week_date: diaLocal(),
         });
 
       // 23505 here would mean another concurrent call already wrote the
