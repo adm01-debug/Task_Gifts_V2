@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "de1edbd4eedf5bc94af36be7762ccded21261a5d",
+  "commit": "5daa234c655fcd6a497a2d1a0df38b1574a51a07",
   "branch": "main",
-  "data_commit": "2026-12-06T23:19:16-03:00",
+  "data_commit": "2026-12-07T03:52:24-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "5daa234",
+    "data": "2026-12-07",
+    "assunto": "test: cobre trilhas e campanhas de vendas (A23) (#536)"
+   },
    {
     "sha": "de1edbd",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "b22325f",
     "data": "2026-12-06",
     "assunto": "feat(observabilidade): release e environment corretos no Sentry (etapa 191) (#482)"
-   },
-   {
-    "sha": "60baa1b",
-    "data": "2026-12-06",
-    "assunto": "feat: tour por usuario, adiar e conclusao no perfil (etapa 177) (#472)"
    }
   ],
-  "arquivos_mudados_7d": 1120,
+  "arquivos_mudados_7d": 1190,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -238,16 +238,16 @@
     "mudancas": 14
    },
    {
-    "arquivo": "scripts/db-audit/consultas.sql",
-    "mudancas": 13
-   },
-   {
     "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 13
    },
    {
     "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 13
+   },
+   {
+    "arquivo": "scripts/db-audit/consultas.sql",
+    "mudancas": 12
    },
    {
     "arquivo": "src/pages/IncidentMetrics.tsx",
@@ -314,11 +314,11 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1966,
-  "arquivos_codigo": 1509,
-  "linhas_codigo": 271890,
+  "arquivos_total": 2036,
+  "arquivos_codigo": 1579,
+  "linhas_codigo": 289196,
   "rotas": 90,
-  "rotas_http_backend": 3,
+  "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 73,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 408,
+  "testes": 478,
   "workflows": 7,
   "scripts": 34,
   "docs_md": 63
@@ -432,15 +432,15 @@
   },
   "src/services": {
    "arquivos": 104,
-   "linhas": 23378
+   "linhas": 23388
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 386,
-   "linhas": 45076
+   "arquivos": 456,
+   "linhas": 62372
   },
   "src/types": {
    "arquivos": 2,
@@ -578,7 +578,7 @@
   }
  ],
  "qualidade": {
-  "any": 131,
+  "any": 1452,
   "console_log": 88,
   "ts_ignore": 0,
   "eslint_disable": 0,

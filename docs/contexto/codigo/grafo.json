@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 181
+   "importado_por": 183
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -34,7 +34,7 @@
   },
   {
    "arquivo": "src/services/loggingService.ts",
-   "importado_por": 112
+   "importado_por": 114
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -105,11 +105,11 @@
    "importado_por": 34
   },
   {
-   "arquivo": "src/components/ui/scroll-area.tsx",
-   "importado_por": 32
+   "arquivo": "src/services/predictionMarketService.ts",
+   "importado_por": 33
   },
   {
-   "arquivo": "src/services/predictionMarketService.ts",
+   "arquivo": "src/components/ui/scroll-area.tsx",
    "importado_por": 32
   },
   {
@@ -137,6 +137,10 @@
    "importado_por": 26
   },
   {
+   "arquivo": "src/services/profilesService.ts",
+   "importado_por": 26
+  },
+  {
    "arquivo": "src/components/ui/tooltip.tsx",
    "importado_por": 25
   },
@@ -150,10 +154,6 @@
   },
   {
    "arquivo": "src/lib/routes.ts",
-   "importado_por": 23
-  },
-  {
-   "arquivo": "src/services/profilesService.ts",
    "importado_por": 23
   },
   {

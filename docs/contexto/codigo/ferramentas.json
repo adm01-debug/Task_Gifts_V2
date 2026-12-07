@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1476)",
+   "TypeScript (1546)",
    "SQL (342)",
    "Markdown (63)",
    "JavaScript (29)",
@@ -624,6 +624,10 @@
     "arquivos": 6
    },
    {
+    "host": "a.png",
+    "arquivos": 3
+   },
+   {
     "host": "edge.local",
     "arquivos": 3
    },
@@ -661,10 +665,6 @@
    },
    {
     "host": "a.com",
-    "arquivos": 1
-   },
-   {
-    "host": "a.png",
     "arquivos": 1
    },
    {
@@ -852,7 +852,7 @@
    },
    {
     "papel": "admin",
-    "ocorrencias": 17
+    "ocorrencias": 18
    },
    {
     "papel": "dialog",
@@ -860,11 +860,11 @@
    },
    {
     "papel": "manager",
-    "ocorrencias": 9
+    "ocorrencias": 10
    },
    {
     "papel": "user",
-    "ocorrencias": 9
+    "ocorrencias": 10
    },
    {
     "papel": "button",
@@ -891,6 +891,10 @@
     "ocorrencias": 3
    },
    {
+    "papel": "mentor",
+    "ocorrencias": 3
+   },
+   {
     "papel": "menu",
     "ocorrencias": 3
    },
@@ -899,15 +903,15 @@
     "ocorrencias": 3
    },
    {
+    "papel": "employee",
+    "ocorrencias": 2
+   },
+   {
     "papel": "grid",
     "ocorrencias": 2
    },
    {
     "papel": "listbox",
-    "ocorrencias": 2
-   },
-   {
-    "papel": "mentor",
     "ocorrencias": 2
    },
    {
@@ -947,10 +951,6 @@
     "ocorrencias": 1
    },
    {
-    "papel": "employee",
-    "ocorrencias": 1
-   },
-   {
     "papel": "gridcell",
     "ocorrencias": 1
    },
@@ -987,6 +987,10 @@
     "ocorrencias": 1
    },
    {
+    "papel": "papel_fantasma",
+    "ocorrencias": 1
+   },
+   {
     "papel": "presentation",
     "ocorrencias": 1
    },
@@ -1008,6 +1012,10 @@
    },
    {
     "papel": "short",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "super_admin",
     "ocorrencias": 1
    },
    {

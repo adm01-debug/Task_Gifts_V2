@@ -13447,7 +13447,7 @@
    "modulo": "services",
    "arquivos": 101,
    "testes": 0,
-   "linhas": 22808,
+   "linhas": 22818,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15208,15 +15208,11 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 386,
+   "testes": 456,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
-   "rotas_http": [
-    "GET t1",
-    "GET t2",
-    "GET t3"
-   ],
+   "rotas_http": [],
    "componentes": 0,
    "hooks_locais": [],
    "hooks_definidos": [],

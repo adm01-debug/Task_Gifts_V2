@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 408,
+ "total": 478,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 399
+  "unit": 469
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 387
+   "arquivos": 457
   },
   {
    "padrao": "outro",
@@ -173,6 +173,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/test/achievementsService.test.ts",
+   "tipo": "unit",
+   "linhas": 246,
+   "testa": [
+    "src/services/achievementsService.ts"
+   ],
+   "casos": 23
+  },
+  {
    "arquivo": "src/test/acoesRapidas.test.tsx",
    "tipo": "unit",
    "linhas": 70,
@@ -182,13 +191,58 @@
    "casos": 3
   },
   {
+   "arquivo": "src/test/actionPlanGeneratorService.test.ts",
+   "tipo": "unit",
+   "linhas": 67,
+   "testa": [
+    "src/services/actionPlanGeneratorService.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/test/actionPlansService.test.ts",
    "tipo": "unit",
-   "linhas": 91,
+   "linhas": 204,
    "testa": [
     "src/services/actionPlansService.ts"
    ],
+   "casos": 21
+  },
+  {
+   "arquivo": "src/test/activityCommentsService.test.ts",
+   "tipo": "unit",
+   "linhas": 160,
+   "testa": [
+    "src/services/activityCommentsService.ts"
+   ],
+   "casos": 12
+  },
+  {
+   "arquivo": "src/test/activityReactionsService.test.ts",
+   "tipo": "unit",
+   "linhas": 172,
+   "testa": [
+    "src/services/activityReactionsService.ts"
+   ],
+   "casos": 12
+  },
+  {
+   "arquivo": "src/test/adminService.test.ts",
+   "tipo": "unit",
+   "linhas": 133,
+   "testa": [
+    "src/services/adminService.ts"
+   ],
    "casos": 10
+  },
+  {
+   "arquivo": "src/test/aiCoachService.test.ts",
+   "tipo": "unit",
+   "linhas": 101,
+   "testa": [
+    "src/services/aiCoachService.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/test/aiCourseBuilderService.test.ts",
@@ -224,6 +278,15 @@
     "src/lib/anuncioDeRota.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/test/apiKeysService.test.ts",
+   "tipo": "unit",
+   "linhas": 166,
+   "testa": [
+    "src/services/apiKeysService.ts"
+   ],
+   "casos": 15
   },
   {
    "arquivo": "src/test/appAriaPwa.test.ts",
@@ -334,6 +397,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/test/auditService.test.ts",
+   "tipo": "unit",
+   "linhas": 221,
+   "testa": [
+    "src/services/auditService.ts"
+   ],
+   "casos": 23
+  },
+  {
    "arquivo": "src/test/authFormAcessivel.test.tsx",
    "tipo": "unit",
    "linhas": 91,
@@ -345,11 +417,20 @@
   {
    "arquivo": "src/test/autoChallengesService.test.ts",
    "tipo": "unit",
-   "linhas": 106,
+   "linhas": 309,
    "testa": [
     "src/services/autoChallengesService.ts"
    ],
-   "casos": 8
+   "casos": 21
+  },
+  {
+   "arquivo": "src/test/avatarService.test.ts",
+   "tipo": "unit",
+   "linhas": 332,
+   "testa": [
+    "src/services/avatarService.ts"
+   ],
+   "casos": 33
   },
   {
    "arquivo": "src/test/avisoDescartarRascunho.test.tsx",
@@ -401,6 +482,16 @@
    "casos": 2
   },
   {
+   "arquivo": "src/test/behavioralBadgesService.test.ts",
+   "tipo": "unit",
+   "linhas": 426,
+   "testa": [
+    "src/services/behavioralBadges/badges.ts",
+    "src/services/behavioralBadges/index.ts"
+   ],
+   "casos": 31
+  },
+  {
    "arquivo": "src/test/bingo.simulation.test.ts",
    "tipo": "unit",
    "linhas": 165,
@@ -417,6 +508,15 @@
     "src/services/bingoService.ts"
    ],
    "casos": 16
+  },
+  {
+   "arquivo": "src/test/bingoService.test.ts",
+   "tipo": "unit",
+   "linhas": 127,
+   "testa": [
+    "src/services/bingoService.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "src/test/boardChallenge.simulation.test.ts",
@@ -474,6 +574,15 @@
     "src/lib/boardTrailAuthoring.ts"
    ],
    "casos": 19
+  },
+  {
+   "arquivo": "src/test/boardTrailService.test.ts",
+   "tipo": "unit",
+   "linhas": 261,
+   "testa": [
+    "src/services/boardTrailService.ts"
+   ],
+   "casos": 25
   },
   {
    "arquivo": "src/test/bossAlerts.simulation.test.ts",
@@ -612,6 +721,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/test/bossWinRateGoalService.test.ts",
+   "tipo": "unit",
+   "linhas": 245,
+   "testa": [
+    "src/services/bossWinRateGoalService.ts"
+   ],
+   "casos": 21
+  },
+  {
    "arquivo": "src/test/botaoCarregando.test.tsx",
    "tipo": "unit",
    "linhas": 29,
@@ -719,6 +837,16 @@
    "casos": 25
   },
   {
+   "arquivo": "src/test/campaignImportService.test.ts",
+   "tipo": "unit",
+   "linhas": 521,
+   "testa": [
+    "src/lib/campaignImport.ts",
+    "src/services/campaignImportService.ts"
+   ],
+   "casos": 38
+  },
+  {
    "arquivo": "src/test/campaignTeamHealth.simulation.test.ts",
    "tipo": "unit",
    "linhas": 182,
@@ -757,11 +885,11 @@
   {
    "arquivo": "src/test/campaignTeamsService.test.ts",
    "tipo": "unit",
-   "linhas": 149,
+   "linhas": 452,
    "testa": [
     "src/services/campaignTeamsService.ts"
    ],
-   "casos": 13
+   "casos": 42
   },
   {
    "arquivo": "src/test/cardPackNotifications.simulation.test.ts",
@@ -819,6 +947,16 @@
    "casos": 8
   },
   {
+   "arquivo": "src/test/celebrationsService.test.ts",
+   "tipo": "unit",
+   "linhas": 282,
+   "testa": [
+    "src/lib/diaLocal.ts",
+    "src/services/celebrationsService.ts"
+   ],
+   "casos": 26
+  },
+  {
    "arquivo": "src/test/certificates.simulation.test.ts",
    "tipo": "unit",
    "linhas": 63,
@@ -846,6 +984,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/test/checkinsService.test.ts",
+   "tipo": "unit",
+   "linhas": 294,
+   "testa": [
+    "src/services/checkinsService.ts"
+   ],
+   "casos": 28
+  },
+  {
    "arquivo": "src/test/chunkComRetry.test.tsx",
    "tipo": "unit",
    "linhas": 107,
@@ -854,6 +1001,15 @@
     "src/lib/lazyWithRetry.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/test/churnPredictionService.test.ts",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [
+    "src/services/churnPredictionService.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/test/clientUpdatePayloads.test.ts",
@@ -924,6 +1080,15 @@
    "casos": 7
   },
   {
+   "arquivo": "src/test/comboService.test.ts",
+   "tipo": "unit",
+   "linhas": 155,
+   "testa": [
+    "src/services/comboService.ts"
+   ],
+   "casos": 12
+  },
+  {
    "arquivo": "src/test/competencyService.test.ts",
    "tipo": "unit",
    "linhas": 127,
@@ -947,6 +1112,15 @@
     "src/services/continuousEngagementService.ts"
    ],
    "casos": 15
+  },
+  {
+   "arquivo": "src/test/continuousEngagementService.test.ts",
+   "tipo": "unit",
+   "linhas": 224,
+   "testa": [
+    "src/services/continuousEngagementService.ts"
+   ],
+   "casos": 29
   },
   {
    "arquivo": "src/test/contrasteContornoCampo.test.ts",
@@ -995,6 +1169,15 @@
    "casos": 16
   },
   {
+   "arquivo": "src/test/dailyWagerService.test.ts",
+   "tipo": "unit",
+   "linhas": 198,
+   "testa": [
+    "src/services/dailyWagerService.ts"
+   ],
+   "casos": 13
+  },
+  {
    "arquivo": "src/test/demographicsService.test.ts",
    "tipo": "unit",
    "linhas": 328,
@@ -1013,6 +1196,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/test/departmentsService.test.ts",
+   "tipo": "unit",
+   "linhas": 197,
+   "testa": [
+    "src/services/departmentsService.ts"
+   ],
+   "casos": 21
+  },
+  {
    "arquivo": "src/test/departmentWar.simulation.test.ts",
    "tipo": "unit",
    "linhas": 304,
@@ -1020,6 +1212,16 @@
     "src/lib/departmentWar.ts"
    ],
    "casos": 15
+  },
+  {
+   "arquivo": "src/test/departmentWarAdminService.test.ts",
+   "tipo": "unit",
+   "linhas": 312,
+   "testa": [
+    "src/lib/departmentWarConfig.ts",
+    "src/services/departmentWarAdminService.ts"
+   ],
+   "casos": 20
   },
   {
    "arquivo": "src/test/departmentWarConfig.simulation.test.ts",
@@ -1060,6 +1262,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/test/developmentPlanService.test.ts",
+   "tipo": "unit",
+   "linhas": 262,
+   "testa": [
+    "src/services/developmentPlanService.ts"
+   ],
+   "casos": 26
+  },
+  {
    "arquivo": "src/test/deviceLabel.simulation.test.ts",
    "tipo": "unit",
    "linhas": 183,
@@ -1096,6 +1307,15 @@
     "src/services/duelsService.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/test/duelsService.test.ts",
+   "tipo": "unit",
+   "linhas": 378,
+   "testa": [
+    "src/services/duelsService.ts"
+   ],
+   "casos": 33
   },
   {
    "arquivo": "src/test/edgeAvailability.test.ts",
@@ -1135,6 +1355,15 @@
    "casos": 24
   },
   {
+   "arquivo": "src/test/engagementDiagnosticsService.test.ts",
+   "tipo": "unit",
+   "linhas": 223,
+   "testa": [
+    "src/services/engagementDiagnosticsService.ts"
+   ],
+   "casos": 25
+  },
+  {
    "arquivo": "src/test/engagementInsights.simulation.test.ts",
    "tipo": "unit",
    "linhas": 284,
@@ -1145,13 +1374,22 @@
    "casos": 13
   },
   {
+   "arquivo": "src/test/engagementReportsService.test.ts",
+   "tipo": "unit",
+   "linhas": 441,
+   "testa": [
+    "src/services/engagementReportsService.ts"
+   ],
+   "casos": 33
+  },
+  {
    "arquivo": "src/test/enpsService.test.ts",
    "tipo": "unit",
-   "linhas": 127,
+   "linhas": 459,
    "testa": [
     "src/services/enpsService.ts"
    ],
-   "casos": 9
+   "casos": 44
   },
   {
    "arquivo": "src/test/erroDeMutation194.test.ts",
@@ -1209,6 +1447,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/test/executiveService.test.ts",
+   "tipo": "unit",
+   "linhas": 67,
+   "testa": [
+    "src/services/executiveService.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/test/exportReports.test.ts",
    "tipo": "unit",
    "linhas": 212,
@@ -1236,6 +1483,15 @@
     "src/services/feedbackService.ts"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "src/test/feedbackService.test.ts",
+   "tipo": "unit",
+   "linhas": 308,
+   "testa": [
+    "src/services/feedbackService.ts"
+   ],
+   "casos": 33
   },
   {
    "arquivo": "src/test/filtrosNaUrl.test.tsx",
@@ -1447,6 +1703,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/test/highPotentialService.test.ts",
+   "tipo": "unit",
+   "linhas": 175,
+   "testa": [
+    "src/services/highPotentialService.ts"
+   ],
+   "casos": 22
+  },
+  {
    "arquivo": "src/test/historicoBuscaPorUsuario168.test.ts",
    "tipo": "unit",
    "linhas": 91,
@@ -1539,6 +1804,19 @@
    "casos": 2
   },
   {
+   "arquivo": "src/test/kudosService.test.ts",
+   "tipo": "unit",
+   "linhas": 197,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/services/kudosService.ts",
+    "src/services/missionsService.ts",
+    "src/services/notificationsService.ts",
+    "src/services/profilesService.ts"
+   ],
+   "casos": 15
+  },
+  {
    "arquivo": "src/test/landmarkMainUnico.test.ts",
    "tipo": "unit",
    "linhas": 52,
@@ -1551,6 +1829,15 @@
    "linhas": 51,
    "testa": [],
    "casos": 7
+  },
+  {
+   "arquivo": "src/test/leaguesService.test.ts",
+   "tipo": "unit",
+   "linhas": 260,
+   "testa": [
+    "src/services/leaguesService.ts"
+   ],
+   "casos": 26
   },
   {
    "arquivo": "src/test/levels.test.ts",
@@ -1571,6 +1858,15 @@
    "casos": 8
   },
   {
+   "arquivo": "src/test/lightningQuizService.test.ts",
+   "tipo": "unit",
+   "linhas": 143,
+   "testa": [
+    "src/services/lightningQuizService.ts"
+   ],
+   "casos": 12
+  },
+  {
    "arquivo": "src/test/loggingRedacao.test.ts",
    "tipo": "unit",
    "linhas": 105,
@@ -1578,6 +1874,15 @@
     "src/services/loggingService.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/test/loggingService.test.ts",
+   "tipo": "unit",
+   "linhas": 291,
+   "testa": [
+    "src/services/loggingService.ts"
+   ],
+   "casos": 34
   },
   {
    "arquivo": "src/test/logoutCleanup.test.ts",
@@ -1861,7 +2166,7 @@
   {
    "arquivo": "src/test/menuMaisAcessivel.test.tsx",
    "tipo": "unit",
-   "linhas": 92,
+   "linhas": 97,
    "testa": [
     "src/components/mobile/MobileBottomNav.tsx"
    ],
@@ -1897,6 +2202,17 @@
     "src/services/missionsService.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/test/missionsService.test.ts",
+   "tipo": "unit",
+   "linhas": 293,
+   "testa": [
+    "src/services/loggingService.ts",
+    "src/services/missionsService.ts",
+    "src/services/profilesService.ts"
+   ],
+   "casos": 25
   },
   {
    "arquivo": "src/test/mobileBottomNavGavetaVoltar.test.tsx",
@@ -1947,6 +2263,15 @@
    "casos": 10
   },
   {
+   "arquivo": "src/test/moodTrackerService.test.ts",
+   "tipo": "unit",
+   "linhas": 349,
+   "testa": [
+    "src/services/moodTrackerService.ts"
+   ],
+   "casos": 36
+  },
+  {
    "arquivo": "src/test/movimentoReduzido.test.tsx",
    "tipo": "unit",
    "linhas": 53,
@@ -1974,6 +2299,15 @@
     "src/contexts/NavigationGuardContext.tsx"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/test/nineBoxService.test.ts",
+   "tipo": "unit",
+   "linhas": 156,
+   "testa": [
+    "src/services/nineBoxService.ts"
+   ],
+   "casos": 13
   },
   {
    "arquivo": "src/test/notFoundVoltaSegura.test.tsx",
@@ -2052,6 +2386,15 @@
    "casos": 8
   },
   {
+   "arquivo": "src/test/notificationsService.test.ts",
+   "tipo": "unit",
+   "linhas": 259,
+   "testa": [
+    "src/services/notificationsService.ts"
+   ],
+   "casos": 27
+  },
+  {
    "arquivo": "src/test/notificationTypePrefs.simulation.test.ts",
    "tipo": "unit",
    "linhas": 150,
@@ -2107,6 +2450,33 @@
    "casos": 15
   },
   {
+   "arquivo": "src/test/nr1RiskService.test.ts",
+   "tipo": "unit",
+   "linhas": 240,
+   "testa": [
+    "src/services/nr1RiskService.ts"
+   ],
+   "casos": 29
+  },
+  {
+   "arquivo": "src/test/onboardingService.test.ts",
+   "tipo": "unit",
+   "linhas": 244,
+   "testa": [
+    "src/services/onboardingService.ts"
+   ],
+   "casos": 24
+  },
+  {
+   "arquivo": "src/test/oneOnOnePreparationService.test.ts",
+   "tipo": "unit",
+   "linhas": 209,
+   "testa": [
+    "src/services/oneOnOnePreparationService.ts"
+   ],
+   "casos": 18
+  },
+  {
    "arquivo": "src/test/opinionChannel.simulation.test.ts",
    "tipo": "unit",
    "linhas": 293,
@@ -2118,11 +2488,21 @@
   {
    "arquivo": "src/test/opinionsService.test.ts",
    "tipo": "unit",
-   "linhas": 136,
+   "linhas": 326,
    "testa": [
     "src/services/opinionsService.ts"
    ],
-   "casos": 14
+   "casos": 32
+  },
+  {
+   "arquivo": "src/test/organizationService.test.ts",
+   "tipo": "unit",
+   "linhas": 176,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/services/organizationService.ts"
+   ],
+   "casos": 13
   },
   {
    "arquivo": "src/test/origemVoltarRegistrada.test.tsx",
@@ -2200,6 +2580,15 @@
    "casos": 7
   },
   {
+   "arquivo": "src/test/pdiService.test.ts",
+   "tipo": "unit",
+   "linhas": 249,
+   "testa": [
+    "src/services/pdiService.ts"
+   ],
+   "casos": 24
+  },
+  {
    "arquivo": "src/test/pendingTwoFactor.test.ts",
    "tipo": "unit",
    "linhas": 56,
@@ -2207,6 +2596,15 @@
     "src/lib/pendingTwoFactor.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/test/permissionsService.test.ts",
+   "tipo": "unit",
+   "linhas": 277,
+   "testa": [
+    "src/services/permissionsService.ts"
+   ],
+   "casos": 28
   },
   {
    "arquivo": "src/test/pisoFonteLegivel.test.ts",
@@ -2262,6 +2660,24 @@
    "casos": 2
   },
   {
+   "arquivo": "src/test/positionsService.test.ts",
+   "tipo": "unit",
+   "linhas": 345,
+   "testa": [
+    "src/services/positionsService.ts"
+   ],
+   "casos": 33
+  },
+  {
+   "arquivo": "src/test/postmortemActionsService.test.ts",
+   "tipo": "unit",
+   "linhas": 65,
+   "testa": [
+    "src/services/postmortemActionsService.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/test/predictionAdmin.simulation.test.ts",
    "tipo": "unit",
    "linhas": 246,
@@ -2278,6 +2694,15 @@
     "src/lib/predictionMarket.ts"
    ],
    "casos": 14
+  },
+  {
+   "arquivo": "src/test/predictionMarketService.test.ts",
+   "tipo": "unit",
+   "linhas": 312,
+   "testa": [
+    "src/services/predictionMarketService.ts"
+   ],
+   "casos": 28
   },
   {
    "arquivo": "src/test/predictionOddsHistory.simulation.test.ts",
@@ -2327,6 +2752,15 @@
    "casos": 10
   },
   {
+   "arquivo": "src/test/predictiveFeedbackService.test.ts",
+   "tipo": "unit",
+   "linhas": 173,
+   "testa": [
+    "src/services/predictiveFeedbackService.ts"
+   ],
+   "casos": 23
+  },
+  {
    "arquivo": "src/test/prefetchPorIntencao.test.ts",
    "tipo": "unit",
    "linhas": 79,
@@ -2334,6 +2768,15 @@
     "src/lib/routeChunks.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/test/profilesService.test.ts",
+   "tipo": "unit",
+   "linhas": 410,
+   "testa": [
+    "src/services/profilesService.ts"
+   ],
+   "casos": 37
   },
   {
    "arquivo": "src/test/profilesServiceEconomyKind.test.ts",
@@ -2382,6 +2825,16 @@
    "casos": 4
   },
   {
+   "arquivo": "src/test/pulseSurveysService.test.ts",
+   "tipo": "unit",
+   "linhas": 300,
+   "testa": [
+    "src/lib/sus.ts",
+    "src/services/pulseSurveysService.ts"
+   ],
+   "casos": 25
+  },
+  {
    "arquivo": "src/test/pulseSus187.test.ts",
    "tipo": "unit",
    "linhas": 63,
@@ -2390,6 +2843,15 @@
     "src/services/pulseSurveysService.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/test/purchaseGovernanceService.test.ts",
+   "tipo": "unit",
+   "linhas": 194,
+   "testa": [
+    "src/services/purchaseGovernanceService.ts"
+   ],
+   "casos": 15
   },
   {
    "arquivo": "src/test/purchaseRisk.simulation.test.ts",
@@ -2414,6 +2876,15 @@
    "tipo": "unit",
    "linhas": 343,
    "testa": [],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/test/pushHistoryService.test.ts",
+   "tipo": "unit",
+   "linhas": 107,
+   "testa": [
+    "src/services/pushHistoryService.ts"
+   ],
    "casos": 8
   },
   {
@@ -2467,6 +2938,15 @@
    "linhas": 39,
    "testa": [],
    "casos": 5
+  },
+  {
+   "arquivo": "src/test/pushSubscriptionService.test.ts",
+   "tipo": "unit",
+   "linhas": 485,
+   "testa": [
+    "src/services/pushSubscriptionService.ts"
+   ],
+   "casos": 44
   },
   {
    "arquivo": "src/test/queryKeysInvalidacao.test.ts",
@@ -2542,6 +3022,24 @@
     "src/services/questsService.ts"
    ],
    "casos": 12
+  },
+  {
+   "arquivo": "src/test/quizQuestionsService.test.ts",
+   "tipo": "unit",
+   "linhas": 273,
+   "testa": [
+    "src/services/quizQuestionsService.ts"
+   ],
+   "casos": 27
+  },
+  {
+   "arquivo": "src/test/quizService.test.ts",
+   "tipo": "unit",
+   "linhas": 199,
+   "testa": [
+    "src/services/quizService.ts"
+   ],
+   "casos": 14
   },
   {
    "arquivo": "src/test/quizStatsService.test.ts",
@@ -2697,6 +3195,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/test/salesCampaignsService.test.ts",
+   "tipo": "unit",
+   "linhas": 274,
+   "testa": [
+    "src/services/salesCampaignsService.ts"
+   ],
+   "casos": 18
+  },
+  {
    "arquivo": "src/test/salvarCriarOutro151.test.tsx",
    "tipo": "unit",
    "linhas": 90,
@@ -2727,6 +3234,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/test/scratchCardService.test.ts",
+   "tipo": "unit",
+   "linhas": 114,
+   "testa": [
+    "src/services/scratchCardService.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/test/seasonalEventsService.test.ts",
    "tipo": "unit",
    "linhas": 143,
@@ -2734,6 +3250,15 @@
     "src/services/seasonalEventsService.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/test/securityService.test.ts",
+   "tipo": "unit",
+   "linhas": 146,
+   "testa": [
+    "src/services/securityService.ts"
+   ],
+   "casos": 13
   },
   {
    "arquivo": "src/test/semanaLiga.test.ts",
@@ -2844,6 +3369,17 @@
    "casos": 6
   },
   {
+   "arquivo": "src/test/shopService.test.ts",
+   "tipo": "unit",
+   "linhas": 306,
+   "testa": [
+    "src/services/auditService.ts",
+    "src/services/notificationsService.ts",
+    "src/services/shopService.ts"
+   ],
+   "casos": 34
+  },
+  {
    "arquivo": "src/test/sidebarDisclosure.test.tsx",
    "tipo": "unit",
    "linhas": 69,
@@ -2903,6 +3439,15 @@
    "casos": 8
   },
   {
+   "arquivo": "src/test/slaTargetsService.test.ts",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [
+    "src/services/slaTargetsService.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/test/socialFeedService.test.ts",
    "tipo": "unit",
    "linhas": 125,
@@ -2936,6 +3481,15 @@
    "linhas": 16,
    "testa": [],
    "casos": 0
+  },
+  {
+   "arquivo": "src/test/successionService.test.ts",
+   "tipo": "unit",
+   "linhas": 139,
+   "testa": [
+    "src/services/successionService.ts"
+   ],
+   "casos": 25
   },
   {
    "arquivo": "src/test/surveyNotificationPreferences.test.tsx",
@@ -3114,6 +3668,15 @@
    "casos": 17
   },
   {
+   "arquivo": "src/test/tournamentService.test.ts",
+   "tipo": "unit",
+   "linhas": 157,
+   "testa": [
+    "src/services/tournamentService.ts"
+   ],
+   "casos": 17
+  },
+  {
    "arquivo": "src/test/tourOnboarding177.test.tsx",
    "tipo": "unit",
    "linhas": 186,
@@ -3177,6 +3740,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/test/trailsService.test.ts",
+   "tipo": "unit",
+   "linhas": 258,
+   "testa": [
+    "src/services/trailsService.ts"
+   ],
+   "casos": 21
+  },
+  {
    "arquivo": "src/test/transicaoDirecional.test.tsx",
    "tipo": "unit",
    "linhas": 79,
@@ -3226,6 +3798,15 @@
     "src/components/auth/TwoFactorSetup.tsx"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/test/twoFactorService.test.ts",
+   "tipo": "unit",
+   "linhas": 306,
+   "testa": [
+    "src/services/twoFactorService.ts"
+   ],
+   "casos": 30
   },
   {
    "arquivo": "src/test/uiLibraryContracts.test.tsx",
@@ -3482,6 +4063,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/test/userDevicesService.test.ts",
+   "tipo": "unit",
+   "linhas": 74,
+   "testa": [
+    "src/services/userDevicesService.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/test/useTempoEsgotado.test.ts",
    "tipo": "unit",
    "linhas": 31,
@@ -3565,6 +4155,16 @@
    "casos": 2
   },
   {
+   "arquivo": "src/test/wagerAdminService.test.ts",
+   "tipo": "unit",
+   "linhas": 391,
+   "testa": [
+    "src/lib/wagerAuthoring.ts",
+    "src/services/wagerAdminService.ts"
+   ],
+   "casos": 30
+  },
+  {
    "arquivo": "src/test/wagerAuthoring.test.ts",
    "tipo": "unit",
    "linhas": 121,
@@ -3572,6 +4172,15 @@
     "src/lib/wagerAuthoring.ts"
    ],
    "casos": 13
+  },
+  {
+   "arquivo": "src/test/wagerBudgetService.test.ts",
+   "tipo": "unit",
+   "linhas": 139,
+   "testa": [
+    "src/services/wagerBudgetService.ts"
+   ],
+   "casos": 11
   },
   {
    "arquivo": "src/test/wagerBudgetSettings.test.ts",
@@ -3611,6 +4220,24 @@
     "src/services/wagerIntegrityReviewService.ts"
    ],
    "casos": 14
+  },
+  {
+   "arquivo": "src/test/wagerIntegrityReviewEventService.test.ts",
+   "tipo": "unit",
+   "linhas": 174,
+   "testa": [
+    "src/services/wagerIntegrityReviewEventService.ts"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "src/test/wagerIntegrityReviewService.test.ts",
+   "tipo": "unit",
+   "linhas": 217,
+   "testa": [
+    "src/services/wagerIntegrityReviewService.ts"
+   ],
+   "casos": 20
   },
   {
    "arquivo": "src/test/wagerLeaderboard.test.ts",
@@ -3718,6 +4345,15 @@
    "casos": 11
   },
   {
+   "arquivo": "src/test/weeklyChallengesService.test.ts",
+   "tipo": "unit",
+   "linhas": 269,
+   "testa": [
+    "src/services/weeklyChallengesService.ts"
+   ],
+   "casos": 25
+  },
+  {
    "arquivo": "src/test/xpBalancing.test.ts",
    "tipo": "unit",
    "linhas": 85,
@@ -3725,6 +4361,15 @@
     "src/services/xpBalancingService.ts"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "src/test/xpBalancingService.test.ts",
+   "tipo": "unit",
+   "linhas": 192,
+   "testa": [
+    "src/services/xpBalancingService.ts"
+   ],
+   "casos": 26
   },
   {
    "arquivo": "src/test/youtubeEmbed.test.ts",
@@ -3924,7 +4569,7 @@
   "src/hooks/useUrlState.ts": 2,
   "src/hooks/useWeeklyChallenge.ts": 1,
   "src/i18n/translations.ts": 1,
-  "src/integrations/supabase/client.ts": 11,
+  "src/integrations/supabase/client.ts": 13,
   "src/lib/anuncioDeRota.ts": 1,
   "src/lib/auctionAdmin.ts": 3,
   "src/lib/auctionEngine.ts": 1,
@@ -3948,7 +4593,7 @@
   "src/lib/bossLeaderboard.ts": 1,
   "src/lib/bossReport.ts": 2,
   "src/lib/bossWinRateGoals.ts": 1,
-  "src/lib/campaignImport.ts": 3,
+  "src/lib/campaignImport.ts": 4,
   "src/lib/campaignTeamHealth.ts": 1,
   "src/lib/campaignTeamMetrics.ts": 1,
   "src/lib/campaignTeamSplit.ts": 1,
@@ -3961,10 +4606,10 @@
   "src/lib/copy.ts": 1,
   "src/lib/dailyWager.ts": 1,
   "src/lib/departmentWar.ts": 1,
-  "src/lib/departmentWarConfig.ts": 1,
+  "src/lib/departmentWarConfig.ts": 2,
   "src/lib/deviceFingerprint.ts": 1,
   "src/lib/deviceLabel.ts": 1,
-  "src/lib/diaLocal.ts": 1,
+  "src/lib/diaLocal.ts": 2,
   "src/lib/edgeAvailability.ts": 1,
   "src/lib/edgeErrors.ts": 2,
   "src/lib/engagementInsights.ts": 1,
@@ -4033,14 +4678,14 @@
   "src/lib/sequenceProcedureStats.ts": 2,
   "src/lib/sequenceProcedureStatsExport.ts": 1,
   "src/lib/slaTargets.ts": 1,
-  "src/lib/sus.ts": 2,
+  "src/lib/sus.ts": 3,
   "src/lib/syncEntreAbas.ts": 1,
   "src/lib/tournamentBracket.ts": 1,
   "src/lib/trackEventos.ts": 4,
   "src/lib/tradingCards.ts": 2,
   "src/lib/validations.ts": 2,
   "src/lib/voltarPara.ts": 1,
-  "src/lib/wagerAuthoring.ts": 1,
+  "src/lib/wagerAuthoring.ts": 2,
   "src/lib/wagerBulkImport.ts": 3,
   "src/lib/wagerIntegrity.ts": 2,
   "src/lib/wagerIntegrityExport.ts": 1,
@@ -4067,73 +4712,109 @@
   "src/pages/SocialFeed.tsx": 1,
   "src/pages/TrailDetail.tsx": 1,
   "src/pages/WebhookSubscriptionNew.tsx": 2,
-  "src/services/achievementsService.ts": 1,
+  "src/services/achievementsService.ts": 2,
+  "src/services/actionPlanGeneratorService.ts": 1,
   "src/services/actionPlansService.ts": 1,
+  "src/services/activityCommentsService.ts": 1,
+  "src/services/activityReactionsService.ts": 1,
+  "src/services/adminService.ts": 1,
+  "src/services/aiCoachService.ts": 1,
   "src/services/aiCourseBuilderService.ts": 1,
   "src/services/announcementsService.ts": 1,
+  "src/services/apiKeysService.ts": 1,
   "src/services/attendanceService.ts": 2,
   "src/services/auctionService.ts": 1,
-  "src/services/auditService.ts": 4,
+  "src/services/auditService.ts": 6,
   "src/services/autoChallengesService.ts": 1,
-  "src/services/avatarService.ts": 1,
-  "src/services/behavioralBadges/badges.ts": 1,
+  "src/services/avatarService.ts": 2,
+  "src/services/behavioralBadges/badges.ts": 2,
+  "src/services/behavioralBadges/index.ts": 1,
   "src/services/behavioralBadges/types.ts": 1,
-  "src/services/bingoService.ts": 1,
+  "src/services/bingoService.ts": 2,
+  "src/services/boardTrailService.ts": 1,
   "src/services/bossBattleService.ts": 1,
+  "src/services/bossWinRateGoalService.ts": 1,
+  "src/services/campaignImportService.ts": 1,
   "src/services/campaignTeamsService.ts": 1,
-  "src/services/celebrationsService.ts": 1,
+  "src/services/celebrationsService.ts": 2,
   "src/services/certificationsService.ts": 1,
-  "src/services/checkinsService.ts": 1,
+  "src/services/checkinsService.ts": 2,
+  "src/services/churnPredictionService.ts": 1,
   "src/services/climateSurveyService.ts": 3,
-  "src/services/comboService.ts": 1,
+  "src/services/comboService.ts": 2,
   "src/services/competencyService.ts": 1,
-  "src/services/continuousEngagementService.ts": 1,
+  "src/services/continuousEngagementService.ts": 2,
+  "src/services/dailyWagerService.ts": 1,
   "src/services/demographicsService.ts": 1,
+  "src/services/departmentWarAdminService.ts": 1,
   "src/services/departmentWarService.ts": 1,
-  "src/services/developmentPlanService.ts": 1,
-  "src/services/duelsService.ts": 1,
-  "src/services/engagementDiagnosticsService.ts": 1,
+  "src/services/departmentsService.ts": 1,
+  "src/services/developmentPlanService.ts": 2,
+  "src/services/duelsService.ts": 2,
+  "src/services/engagementDiagnosticsService.ts": 2,
+  "src/services/engagementReportsService.ts": 1,
   "src/services/enpsService.ts": 2,
-  "src/services/feedbackService.ts": 2,
+  "src/services/executiveService.ts": 1,
+  "src/services/feedbackService.ts": 3,
   "src/services/goalsService.ts": 1,
+  "src/services/highPotentialService.ts": 1,
   "src/services/ipWhitelistService.ts": 1,
-  "src/services/kudosService.ts": 1,
-  "src/services/leaguesService.ts": 2,
-  "src/services/loggingService.ts": 2,
+  "src/services/kudosService.ts": 2,
+  "src/services/leaguesService.ts": 3,
+  "src/services/lightningQuizService.ts": 1,
+  "src/services/loggingService.ts": 4,
   "src/services/luckyWheelService.ts": 1,
   "src/services/memoryGameService.ts": 1,
   "src/services/mentorshipService.ts": 1,
-  "src/services/missionsService.ts": 2,
-  "src/services/nineBoxService.ts": 1,
-  "src/services/notificationsService.ts": 3,
-  "src/services/nr1RiskService.ts": 3,
-  "src/services/onboardingService.ts": 2,
+  "src/services/missionsService.ts": 4,
+  "src/services/moodTrackerService.ts": 1,
+  "src/services/nineBoxService.ts": 2,
+  "src/services/notificationsService.ts": 6,
+  "src/services/nr1RiskService.ts": 4,
+  "src/services/onboardingService.ts": 3,
+  "src/services/oneOnOnePreparationService.ts": 1,
   "src/services/opinionsService.ts": 1,
+  "src/services/organizationService.ts": 1,
   "src/services/passwordResetService.ts": 1,
   "src/services/pdiGeneratorService.ts": 1,
-  "src/services/positionsService.ts": 1,
-  "src/services/predictionMarketService.ts": 10,
-  "src/services/predictiveFeedbackService.ts": 2,
-  "src/services/profilesService.ts": 4,
-  "src/services/pulseSurveysService.ts": 1,
+  "src/services/pdiService.ts": 1,
+  "src/services/permissionsService.ts": 1,
+  "src/services/positionsService.ts": 2,
+  "src/services/postmortemActionsService.ts": 1,
+  "src/services/predictionMarketService.ts": 11,
+  "src/services/predictiveFeedbackService.ts": 3,
+  "src/services/profilesService.ts": 7,
+  "src/services/pulseSurveysService.ts": 2,
+  "src/services/purchaseGovernanceService.ts": 1,
+  "src/services/pushHistoryService.ts": 1,
+  "src/services/pushSubscriptionService.ts": 1,
   "src/services/questsService.ts": 2,
-  "src/services/quizQuestionsService.ts": 1,
+  "src/services/quizQuestionsService.ts": 2,
+  "src/services/quizService.ts": 1,
   "src/services/quizStatsService.ts": 1,
   "src/services/rbacService.ts": 1,
+  "src/services/salesCampaignsService.ts": 1,
   "src/services/savedFiltersService.ts": 1,
+  "src/services/scratchCardService.ts": 1,
   "src/services/seasonalEventsService.ts": 1,
+  "src/services/securityService.ts": 1,
   "src/services/sequenceGameService.ts": 1,
-  "src/services/shopService.ts": 7,
+  "src/services/shopService.ts": 8,
+  "src/services/slaTargetsService.ts": 1,
   "src/services/socialFeedService.ts": 1,
+  "src/services/successionService.ts": 1,
+  "src/services/tournamentService.ts": 1,
   "src/services/tradingCardsService.ts": 1,
-  "src/services/trailsService.ts": 3,
-  "src/services/twoFactorService.ts": 1,
-  "src/services/wagerAdminService.ts": 2,
-  "src/services/wagerBudgetService.ts": 1,
-  "src/services/wagerIntegrityReviewService.ts": 1,
+  "src/services/trailsService.ts": 4,
+  "src/services/twoFactorService.ts": 2,
+  "src/services/userDevicesService.ts": 1,
+  "src/services/wagerAdminService.ts": 3,
+  "src/services/wagerBudgetService.ts": 2,
+  "src/services/wagerIntegrityReviewEventService.ts": 1,
+  "src/services/wagerIntegrityReviewService.ts": 2,
   "src/services/webauthnService.ts": 1,
-  "src/services/weeklyChallengesService.ts": 1,
-  "src/services/xpBalancingService.ts": 2,
+  "src/services/weeklyChallengesService.ts": 2,
+  "src/services/xpBalancingService.ts": 3,
   "supabase/functions/_shared/contracts/_fixtures/index.ts": 1,
   "supabase/functions/_shared/contracts/_fixtures/responses.ts": 1,
   "supabase/functions/_shared/contracts/_fixtures/types.ts": 2,
@@ -4374,43 +5055,7 @@
    "webhook-ping"
   ],
   "servicos": [
-   "src/services/actionPlanGeneratorService.ts",
-   "src/services/activityCommentsService.ts",
-   "src/services/activityReactionsService.ts",
-   "src/services/adminService.ts",
-   "src/services/aiCoachService.ts",
-   "src/services/apiKeysService.ts",
-   "src/services/behavioralBadges/index.ts",
-   "src/services/behavioralBadgesService.ts",
-   "src/services/boardTrailService.ts",
-   "src/services/bossWinRateGoalService.ts",
-   "src/services/campaignImportService.ts",
-   "src/services/churnPredictionService.ts",
-   "src/services/dailyWagerService.ts",
-   "src/services/departmentsService.ts",
-   "src/services/departmentWarAdminService.ts",
-   "src/services/engagementReportsService.ts",
-   "src/services/executiveService.ts",
-   "src/services/highPotentialService.ts",
-   "src/services/lightningQuizService.ts",
-   "src/services/moodTrackerService.ts",
-   "src/services/oneOnOnePreparationService.ts",
-   "src/services/organizationService.ts",
-   "src/services/pdiService.ts",
-   "src/services/permissionsService.ts",
-   "src/services/postmortemActionsService.ts",
-   "src/services/purchaseGovernanceService.ts",
-   "src/services/pushHistoryService.ts",
-   "src/services/pushSubscriptionService.ts",
-   "src/services/quizService.ts",
-   "src/services/salesCampaignsService.ts",
-   "src/services/scratchCardService.ts",
-   "src/services/securityService.ts",
-   "src/services/slaTargetsService.ts",
-   "src/services/successionService.ts",
-   "src/services/tournamentService.ts",
-   "src/services/userDevicesService.ts",
-   "src/services/wagerIntegrityReviewEventService.ts"
+   "src/services/behavioralBadgesService.ts"
   ]
  }
 }
