@@ -2,20 +2,10 @@ import { useState, useEffect, ReactNode } from "react";
 import { motion } from "framer-motion";
 import { Globe } from "lucide-react";
 import { ErrorState } from "@/components/ui/error-state";
-import { supabase } from "@/integrations/supabase/client";
-import { invokeEdgeSafe } from "@/lib/requestId";
-import { isFunctionDeployed } from "@/lib/edgeAvailability";
-import { logger } from "@/services/loggingService";
+import { verificarAcessoIp, type IpVerificationResult } from "@/lib/ipAccess";
 
 interface IpAccessGuardProps {
   children: ReactNode;
-}
-
-interface IpVerificationResult {
-  allowed: boolean;
-  ip: string;
-  reason: string;
-  message: string;
 }
 
 export function IpAccessGuard({ children }: IpAccessGuardProps) {
@@ -24,37 +14,13 @@ export function IpAccessGuard({ children }: IpAccessGuardProps) {
   const [ipInfo, setIpInfo] = useState<IpVerificationResult | null>(null);
 
   const checkIpAccess = async () => {
-    // Allowlist: não chama a rede se verify-ip não está na lista de deployadas.
-    if (!isFunctionDeployed("verify-ip")) {
-      setIsAllowed(true);
-      setIsChecking(false);
-      return;
-    }
-
     setIsChecking(true);
-    
     try {
-      const { data, error: fnError, requestId } = await invokeEdgeSafe<IpVerificationResult>('verify-ip');
-
-      if (fnError || !data) {
-        logger.apiError(
-          `verifyIP (requestId=${requestId})`,
-          new Error(fnError?.message ?? 'Resposta vazia do verificador de IP'),
-          'IpAccessGuard',
-        );
-        // Fail open: indisponibilidade do verificador não pode travar o acesso.
-        setIsAllowed(true);
-        return;
-      }
-
-      const result = data;
+      // Consulta compartilhada com a tela de Auth: uma única chamada a
+      // verify-ip por sessão (etapa 39). A função já faz fail open.
+      const result = await verificarAcessoIp();
       setIpInfo(result);
       setIsAllowed(result.allowed);
-      
-    } catch (err: unknown) {
-      logger.apiError('IP check', err, 'IpAccessGuard');
-      // On error, allow access (fail open)
-      setIsAllowed(true);
     } finally {
       setIsChecking(false);
     }

@@ -6,8 +6,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { useLoginLockout } from "@/hooks/useLoginLockout";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { invokeEdgeSafe } from "@/lib/requestId";
 import { isFunctionDeployed } from "@/lib/edgeAvailability";
+import { verificarAcessoIp, type IpVerificationResult } from "@/lib/ipAccess";
 import { logger } from "@/services/loggingService";
 
 import { twoFactorService } from "@/services/twoFactorService";
@@ -23,13 +23,6 @@ import { GoogleOAuthButton } from "@/components/auth/GoogleOAuthButton";
 import { PasskeyLogin } from "@/components/auth/PasskeyLogin";
 
 type AuthView = "login" | "signup" | "2fa-verify";
-
-interface IpVerificationResult {
-  allowed: boolean;
-  ip: string;
-  reason: string;
-  message: string;
-}
 
 const Auth = () => {
   const [view, setView] = useState<AuthView>("login");
@@ -50,33 +43,15 @@ const Auth = () => {
   const navigate = useNavigate();
   const { isLocked, failedAttempts, checkLockout, logFailedAttempt, resetAttempts, formatRemainingTime } = useLoginLockout(email);
 
-  const checkIpAccess = async () => {
-    // Allowlist: não chama a rede se verify-ip não está na lista de deployadas.
-    if (!isFunctionDeployed("verify-ip")) {
-      setIsIpAllowed(true);
-      setIsCheckingIp(false);
-      return;
-    }
-
+  const checkIpAccess = async (forcar = false) => {
     setIsCheckingIp(true);
     try {
-      const { data, error: fnError, requestId } = await invokeEdgeSafe<IpVerificationResult>('verify-ip');
-      if (fnError || !data) {
-        logger.apiError(
-          `verifyIP (requestId=${requestId})`,
-          new Error(fnError?.message ?? 'Resposta vazia do verificador de IP'),
-          'Auth',
-        );
-        setIsIpAllowed(true);
-        return;
-      }
-      const result = data;
+      // Etapa 39: mesma consulta de IpAccessGuard, em cache de módulo — abrir
+      // /auth não repete o verify-ip do carregamento. `forcar` refaz no retry.
+      const result = await verificarAcessoIp(forcar);
       setIpInfo(result);
       setIsIpAllowed(result.allowed);
       if (!result.allowed) toast.error('Acesso bloqueado: IP não autorizado');
-    } catch (err: unknown) {
-      logger.apiError('IP check', err, 'Auth');
-      setIsIpAllowed(true);
     } finally {
       setIsCheckingIp(false);
     }
@@ -129,7 +104,7 @@ const Auth = () => {
 
   // Gate screens
   if (isCheckingIp) return <IpCheckingScreen />;
-  if (isIpAllowed === false) return <IpBlockedScreen ipInfo={ipInfo} onRetry={checkIpAccess} />;
+  if (isIpAllowed === false) return <IpBlockedScreen ipInfo={ipInfo} onRetry={() => { void checkIpAccess(true); }} />;
   if (authLoading || (user && !aguardandoSegundoFator())) return <AuthLoadingScreen />;
 
   const validateForm = () => {

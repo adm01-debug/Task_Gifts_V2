@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { tratarStatusRealtime } from "@/lib/realtimeStatus";
 import { kudosService, type KudosInsert } from "@/services/kudosService";
 import { useAuth } from "./useAuth";
 import { toast } from "@/components/ui/sonner";
@@ -52,7 +53,9 @@ function assinaturaDeKudos(userId: string, invalidar: () => void, avisar: () => 
           primeiro?.avisar();
         },
       )
-      .subscribe();
+      // Canal é compartilhado entre montagens: ao reconectar, todos os
+      // ouvintes revalidam (etapa 37).
+      .subscribe(tratarStatusRealtime("kudos", () => ouvintes.forEach((o) => o.invalidar())));
     registro = { canal, ouvintes };
     assinantesKudos.set(userId, registro);
   }

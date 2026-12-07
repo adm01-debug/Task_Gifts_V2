@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { tratarStatusRealtime } from "@/lib/realtimeStatus";
 import { duelsService, DuelWithProfiles } from "@/services/duelsService";
 import { toast } from "sonner";
 import { showErrorToast } from "@/lib/errorMessages";
@@ -41,7 +42,7 @@ export function useUserDuels(userId: string | undefined) {
         { event: "*", schema: "public", table: "direct_duels", filter: `opponent_id=eq.${userId}` },
         invalidar,
       )
-      .subscribe();
+      .subscribe(tratarStatusRealtime("duels", invalidar));
 
     return () => {
       supabase.removeChannel(channel);
