@@ -15,10 +15,25 @@ vi.mock('../../hooks/useRBAC', () => ({
   useRBAC: vi.fn(),
 }));
 
+// `as never` troca os casts `as any` (8 warnings de no-explicit-any) sem abrir
+// mao da checagem de tipos dos mocks.
+const autenticar = (user: { id: string } | null, loading = false) =>
+  vi.mocked(useAuth).mockReturnValue({
+    user: user as never,
+    session: null,
+    loading,
+    signIn: vi.fn(),
+    signUp: vi.fn(),
+    signOut: vi.fn(),
+  });
+
+const definirRbac = (canAccess: () => boolean) =>
+  vi.mocked(useRBAC).mockReturnValue({ canAccess, isLoading: false } as never);
+
 describe('ProtectedRoute', () => {
   it('should redirect to login if not authenticated', () => {
-    (useAuth as any).mockReturnValue({ user: null, loading: false });
-    (useRBAC as any).mockReturnValue({ canAccess: () => false, isLoading: false });
+    autenticar(null);
+    definirRbac(() => false);
 
     // Etapa 172: antes só se afirmava que o conteúdo não aparecia — uma tela em
     // branco ou um loader passariam no teste. Agora a rota /auth de destino
@@ -48,8 +63,8 @@ describe('ProtectedRoute', () => {
   });
 
   it('preserva o destino original na URL de login (?redirect=)', () => {
-    (useAuth as any).mockReturnValue({ user: null, loading: false });
-    (useRBAC as any).mockReturnValue({ canAccess: () => false, isLoading: false });
+    autenticar(null);
+    definirRbac(() => false);
 
     // O guard monta o `?redirect=` a partir de window.location (é o que o
     // BrowserRouter entrega em produção); no jsdom a URL do MemoryRouter não
@@ -83,8 +98,8 @@ describe('ProtectedRoute', () => {
   });
 
   it('should show content if authenticated and no RBAC check needed', () => {
-    (useAuth as any).mockReturnValue({ user: { id: '1' }, loading: false });
-    (useRBAC as any).mockReturnValue({ canAccess: () => true, isLoading: false });
+    autenticar({ id: '1' });
+    definirRbac(() => true);
 
     render(
       <MemoryRouter>
@@ -98,8 +113,8 @@ describe('ProtectedRoute', () => {
   });
 
   it('should show access denied if RBAC check fails', () => {
-    (useAuth as any).mockReturnValue({ user: { id: '1' }, loading: false });
-    (useRBAC as any).mockReturnValue({ canAccess: () => false, isLoading: false });
+    autenticar({ id: '1' });
+    definirRbac(() => false);
 
     render(
       <MemoryRouter>
