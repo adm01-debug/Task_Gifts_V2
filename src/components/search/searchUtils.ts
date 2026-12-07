@@ -15,6 +15,9 @@ export interface TermoBuscado {
 const CHAVE_HISTORICO_LEGADA = "global-search-history";
 const CHAVE_HISTORICO = "global-search-history";
 const CHAVE_TERMOS = "global-search-terms";
+// Anexo A20: o escopo (departamento e dificuldade) escolhido na busca sobrevive
+// ao fechamento da paleta e vale para a proxima vez que a pessoa buscar.
+const CHAVE_ESCOPO = "global-search-scope";
 const MAX_RECENT_SEARCHES = 8;
 const MAX_TERMOS = 5;
 
@@ -68,6 +71,39 @@ export function removeRecentSearch(id: string, type: string, userId?: string | n
   const updated = ler<RecentSearch>(chave).filter(s => !(s.id === id && s.type === type));
   gravar(chave, updated);
   return updated;
+}
+
+export interface EscopoDaBusca {
+  selectedDepartments: string[];
+  difficultyFilter: string;
+}
+
+const ESCOPO_VAZIO: EscopoDaBusca = { selectedDepartments: [], difficultyFilter: "all" };
+
+export function getSearchScope(userId?: string | null): EscopoDaBusca {
+  try {
+    const stored = localStorage.getItem(`${CHAVE_ESCOPO}:${chaveDoUsuario(userId)}`);
+    if (!stored) return { ...ESCOPO_VAZIO };
+    const dado = JSON.parse(stored) as Partial<EscopoDaBusca> | null;
+    if (!dado || typeof dado !== "object") return { ...ESCOPO_VAZIO };
+    return {
+      selectedDepartments: Array.isArray(dado.selectedDepartments)
+        ? dado.selectedDepartments.filter((id): id is string => typeof id === "string")
+        : [],
+      difficultyFilter: typeof dado.difficultyFilter === "string" ? dado.difficultyFilter : "all",
+    };
+  } catch {
+    return { ...ESCOPO_VAZIO };
+  }
+}
+
+export function saveSearchScope(escopo: EscopoDaBusca, userId?: string | null) {
+  gravar(`${CHAVE_ESCOPO}:${chaveDoUsuario(userId)}`, escopo);
+}
+
+/** Um departamento so' cabe na URL de destino (o `dep` de /trails). */
+export function departamentoParaUrl(selectedDepartments: string[]): string | null {
+  return selectedDepartments.length === 1 ? selectedDepartments[0] : null;
 }
 
 export function clearRecentSearches(userId?: string | null): RecentSearch[] {
