@@ -26,6 +26,7 @@ export function HelpTooltip({
         <TooltipTrigger asChild>
           <button
             type="button"
+            aria-label="Ajuda"
             className={cn(
               "inline-flex items-center justify-center rounded-full",
               "text-muted-foreground hover:text-foreground transition-colors",

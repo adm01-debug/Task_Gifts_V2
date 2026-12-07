@@ -1,3 +1,4 @@
+import { useCallback, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Lock, CheckCircle2, Zap, Star, Share2, Award, SearchX, Layers } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -6,6 +7,7 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 import { EmptyState } from "@/components/ui/empty-state";
+import { toast } from "@/components/ui/sonner";
 import { useRealceDeNotificacao } from "@/hooks/useDestaqueDeNotificacao";
 
 const rarityConfig: Record<string, { 
@@ -75,6 +77,31 @@ function ConquistaComDestaque({ achievement, isUnlocked, config, unlockDate, ind
   index: number;
 }) {
   const { realcado, atributos } = useRealceDeNotificacao("achievement", achievement.id);
+  // O botao de compartilhar existia sem acao: so aparecia o icone e nada
+  // acontecia no clique. Compartilha a conquista (share sheet no celular,
+  // copia o link no desktop).
+  const [compartilhada, setCompartilhada] = useState(false);
+  const compartilhar = useCallback(async () => {
+    const url = `${window.location.origin}/conquistas?highlight=achievement:${achievement.id}`;
+    const texto = `Conquista desbloqueada no Task Gifts: ${achievement.name}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: texto, text: texto, url });
+        return;
+      }
+    } catch (erro) {
+      if (erro instanceof Error && erro.name === "AbortError") return;
+    }
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("sem clipboard");
+      await navigator.clipboard.writeText(`${texto} — ${url}`);
+      setCompartilhada(true);
+      window.setTimeout(() => setCompartilhada(false), 2000);
+      toast({ title: "Conquista copiada", description: "Cole em qualquer conversa." });
+    } catch {
+      toast({ title: "Não foi possível copiar a conquista", variant: "destructive" });
+    }
+  }, [achievement.id, achievement.name]);
 
   return (
     <div
@@ -197,8 +224,13 @@ function ConquistaComDestaque({ achievement, isUnlocked, config, unlockDate, ind
                             ARQUIVO DESBLOQUEADO: {format(new Date(unlockDate), "dd.MM.yyyy", { locale: ptBR })}
                           </span>
                         </div>
-                        <button className="text-slate-500 hover:text-white transition-colors p-1 hover:bg-white/5 rounded">
-                          <Share2 className="w-3.5 h-3.5" />
+                        <button
+                          type="button"
+                          onClick={compartilhar}
+                          aria-label={`Compartilhar a conquista ${achievement.name}`}
+                          className="text-slate-500 hover:text-white transition-colors p-1 hover:bg-white/5 rounded"
+                        >
+                          {compartilhada ? <CheckCircle2 className="w-3.5 h-3.5 text-primary" /> : <Share2 className="w-3.5 h-3.5" />}
                         </button>
                       </div>
                     )}
