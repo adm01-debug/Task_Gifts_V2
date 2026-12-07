@@ -17,22 +17,7 @@ import { toast } from "sonner";
 import { PasswordStrengthIndicator } from "@/components/PasswordStrengthIndicator";
 import { destinoAposRedefinirSenha } from "@/lib/redirecionamentoSeguro";
 import { Spinner } from "@/components/ui/spinner";
-
-
-const resetPasswordSchema = z.object({
-  password: z
-    .string()
-    .min(8, "Mínimo 8 caracteres")
-    .max(72, "Máximo 72 caracteres")
-    .regex(/[A-Z]/, "Pelo menos 1 letra maiúscula")
-    .regex(/[a-z]/, "Pelo menos 1 letra minúscula")
-    .regex(/[0-9]/, "Pelo menos 1 número")
-    .regex(/[^A-Za-z0-9]/, "Pelo menos 1 caractere especial"),
-  confirmPassword: z.string(),
-}).refine((data) => data.password === data.confirmPassword, {
-  message: "Senhas não conferem",
-  path: ["confirmPassword"],
-});
+import { resetPasswordSchema } from "@/lib/validations";
 
 type ResetPasswordForm = z.infer<typeof resetPasswordSchema>;
 
