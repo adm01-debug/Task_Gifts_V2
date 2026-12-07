@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1582)",
+   "TypeScript (1584)",
    "SQL (342)",
    "Markdown (64)",
    "JavaScript (28)",
@@ -849,7 +849,7 @@
    },
    {
     "papel": "dialog",
-    "ocorrencias": 11
+    "ocorrencias": 13
    },
    {
     "papel": "manager",
@@ -864,16 +864,16 @@
     "ocorrencias": 8
    },
    {
+    "papel": "alertdialog",
+    "ocorrencias": 6
+   },
+   {
     "papel": "progressbar",
     "ocorrencias": 6
    },
    {
     "papel": "system",
     "ocorrencias": 6
-   },
-   {
-    "papel": "alertdialog",
-    "ocorrencias": 5
    },
    {
     "papel": "radiogroup",

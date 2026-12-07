@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e829cdfe2f1045dbf86276e8a4ea5ad3e7eb903d",
+  "sha": "b8eb018b289f61d15ebb6c137b24a10c1e177904",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 21:46 UTC",
-  "files_total": 2085,
-  "code_files": 1962,
-  "code_lines": 339105
+  "generated_at": "2026-12-07 21:47 UTC",
+  "files_total": 2087,
+  "code_files": 1964,
+  "code_lines": 339197
  },
  "version": "1.3.2",
- "facts_hash": "1d8190bd87df76d5",
+ "facts_hash": "fcf83ecf219abea7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,8 +202,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 829,
-   ".tsx": 755,
+   ".ts": 830,
+   ".tsx": 756,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -55456,7 +55456,7 @@
   {
    "module": "src/components",
    "files": 491,
-   "lines": 86490,
+   "lines": 86494,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55908,8 +55908,8 @@
   },
   {
    "module": "src/lib",
-   "files": 140,
-   "lines": 24817,
+   "files": 141,
+   "lines": 24834,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56634,8 +56634,8 @@
   },
   {
    "module": "src/test",
-   "files": 485,
-   "lines": 64307,
+   "files": 486,
+   "lines": 64378,
    "tables": [
     "enps_responses",
     "kudos",
@@ -67212,6 +67212,10 @@
    {
     "file": "src/lib/memoryGame.ts",
     "text": "* Tempo máximo por par para o bônus de velocidade. */"
+   },
+   {
+    "file": "src/lib/modalAberto.ts",
+    "text": "* Anexo A17: um atalho global (Ctrl/Cmd+K) nao pode abrir o painel de comandos"
    },
    {
     "file": "src/lib/navegacaoAtiva.ts",
@@ -95751,6 +95755,22 @@
    {
     "file": "src/test/coresDeJogoSeguemTema.test.ts",
     "name": "existe o token de texto sobre midia nos dois temas"
+   },
+   {
+    "file": "src/test/ctrlKRespeitaModalA17.test.tsx",
+    "name": "Ctrl+K respeita modal aberto (A17)"
+   },
+   {
+    "file": "src/test/ctrlKRespeitaModalA17.test.tsx",
+    "name": "abre o painel quando nada mais esta aberto"
+   },
+   {
+    "file": "src/test/ctrlKRespeitaModalA17.test.tsx",
+    "name": "nao abre por cima de um dialogo aberto"
+   },
+   {
+    "file": "src/test/ctrlKRespeitaModalA17.test.tsx",
+    "name": "fecha o painel normalmente quando ele e quem esta aberto"
    },
    {
     "file": "src/test/dailyWager.test.ts",
@@ -145892,7 +145912,7 @@
   },
   "src/components/CommandPalette.tsx": {
    "path": "src/components/CommandPalette.tsx",
-   "lines": 305,
+   "lines": 309,
    "exports": [
     "function CommandPalette"
    ],
@@ -160744,6 +160764,17 @@
      "body": "const total = clampInt(input.pairsTotal, 0, 64); const matched = clampInt(input.matchedPairs, 0, total); const moves = Math.max(clampInt(input.moves, 0, 10_000), matched); const duration = clampInt(input.durationMs, 0, 3_600_000); const rewardedToday = clampInt(input.rewardedToday ?? 0, 0, 1_000); const dailyLimitReached = rewardedToday >= MEMORY_DAILY_REWARDED_SESSIONS; if (dailyLimitReached) { return { coins: 0, xp: 0, perfectBonus: false, speedBonus: false, dailyLimitReached }; } const comple …"
     }
    ]
+  },
+  "src/lib/modalAberto.ts": {
+   "path": "src/lib/modalAberto.ts",
+   "lines": 17,
+   "exports": [
+    "function haModalAberto"
+   ],
+   "rule_comments": [
+    "* Anexo A17: um atalho global (Ctrl/Cmd+K) nao pode abrir o painel de comandos"
+   ],
+   "doc": "Anexo A17: um atalho global (Ctrl/Cmd+K) nao pode abrir o painel de comandos por cima de um dialogo que a pessoa ja esta usando — o painel roubava o foco e o Esc do dialogo passava a fechar a coisa errada. Todo overlay do app e Radix: marcam `role=\"dialog\"`/`role=\"alertdialog\"` e `data-state=\"open\"` …"
   },
   "src/lib/motionPreference.ts": {
    "path": "src/lib/motionPreference.ts",
@@ -176660,6 +176691,17 @@
     "existe o token de texto sobre midia nos dois temas"
    ]
   },
+  "src/test/ctrlKRespeitaModalA17.test.tsx": {
+   "path": "src/test/ctrlKRespeitaModalA17.test.tsx",
+   "lines": 71,
+   "is_test": true,
+   "tests": [
+    "Ctrl+K respeita modal aberto (A17)",
+    "abre o painel quando nada mais esta aberto",
+    "nao abre por cima de um dialogo aberto",
+    "fecha o painel normalmente quando ele e quem esta aberto"
+   ]
+  },
   "src/test/dailyWager.test.ts": {
    "path": "src/test/dailyWager.test.ts",
    "lines": 212,
@@ -189408,10 +189450,21 @@
   }
  },
  "git": {
-  "sha": "e829cdfe2f1045dbf86276e8a4ea5ad3e7eb903d",
+  "sha": "b8eb018b289f61d15ebb6c137b24a10c1e177904",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "b8eb018",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(ux): Ctrl+K nao abre o painel de comandos por cima de outro dialogo (A17) (#620)",
+    "files": [
+     "src/components/CommandPalette.tsx",
+     "src/lib/modalAberto.ts",
+     "src/test/ctrlKRespeitaModalA17.test.tsx"
+    ]
+   },
    {
     "sha": "e829cdf",
     "date": "2026-12-07",
@@ -189886,17 +189939,6 @@
      "src/services/enpsService.ts",
      "src/test/enpsAtivoSemN1.test.ts",
      "src/test/enpsService.test.ts"
-    ]
-   },
-   {
-    "sha": "4026c8f",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix: varredura de contraste ignora testes e perfil mostra erro com retry (etapa 85) (#569)",
-    "files": [
-     "src/pages/Profile.tsx",
-     "src/test/estadoErroPerfil85.test.ts",
-     "src/test/textoApoioSemOpacidade.test.ts"
     ]
    }
   ],

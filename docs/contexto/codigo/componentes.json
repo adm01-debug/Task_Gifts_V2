@@ -2335,7 +2335,7 @@
     "CommandPalette"
    ],
    "export_default": null,
-   "linhas": 305,
+   "linhas": 309,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",

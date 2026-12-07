@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e829cdfe2f` · branch `main` · 2026-12-07 21:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b8eb018b28` · branch `main` · 2026-12-07 21:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3871,7 +3871,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5513 testes em 495 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5517 testes em 496 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4175,7 +4175,7 @@ _nenhum item encontrado_
 | `src/test/unit-legado/gestor.test.ts` | 6 | risco da equipe no dashboard do gestor · acesso hoje nao vira risco alto, mesmo com streak zerado e updated_at antigo · sem data de acesso cai em risco medio, nao alto · mais de 7 dias sem acessar e risco alto … |
 | `src/components/auth/__tests__/AuthFormContent.test.tsx` | 5 | AuthFormContent · submit fica desabilitado enquanto loading · submit fica desabilitado com a conta travada no login · submit habilitado no caminho normal e dispara onSubmit … |
 | `src/test/a11yHumorETabs.test.ts` | 5 | etapa 100 — humor do check-in e selo de kudos · o grupo de humor é um radiogroup com nome e estado por item · o selo de kudos selecionado expõe aria-pressed · etapa 138 — abas navegáveis no celular … |
-| … +195 linhas — lista completa em `context.json` | | |
+| … +196 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4439,6 +4439,7 @@ _nenhum item encontrado_
 | * Diff mínimo entre o estado persistido e o rascunho — evita reescrever a | `src/lib/memoryDeckAuthoring.ts` |
 | (SECURITY DEFINER). Este módulo apenas (a) monta o tabuleiro embaralhado de | `src/lib/memoryGame.ts` |
 | * Tempo máximo por par para o bônus de velocidade. */ | `src/lib/memoryGame.ts` |
+| * Anexo A17: um atalho global (Ctrl/Cmd+K) nao pode abrir o painel de comandos | `src/lib/modalAberto.ts` |
 | / Regra unica de "onde estou" da navegacao (menu lateral e barra inferior). | `src/lib/navegacaoAtiva.ts` |
 | RPC do relatorio executivo usa). Varios tipos antigos gravaram apenas o | `src/lib/notificationUrl.ts` |
 | payload de negocio, entao o clique no painel nao fazia nada; o mapa abaixo | `src/lib/notificationUrl.ts` |
@@ -4533,5 +4534,4 @@ _nenhum item encontrado_
 | apenas fallback caso o tipo ainda não esteja cadastrado em sla_targets. | `src/pages/SecurityRunbook.tsx` |
 | Depois disso o dialogo libera a saida: requisicao pendurada nao pode prender o modal. | `src/pages/Shop.tsx` |
 | Etapa 158: sem conexao o resgate nao pode ser enviado (o card ja barra a | `src/pages/Shop.tsx` |
-| tambem fecha; aqui o botao Fechar apenas remove o parametro. */ | `src/pages/TrailDetail.tsx` |
-| … +114 linhas — lista completa em `context.json` | |
+| … +115 linhas — lista completa em `context.json` | |

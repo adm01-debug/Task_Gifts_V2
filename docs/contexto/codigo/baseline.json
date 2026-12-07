@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e829cdfe2f1045dbf86276e8a4ea5ad3e7eb903d",
+  "commit": "b8eb018b289f61d15ebb6c137b24a10c1e177904",
   "branch": "main",
-  "data_commit": "2026-12-07T18:45:51-03:00",
+  "data_commit": "2026-12-07T18:45:56-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b8eb018",
+    "data": "2026-12-07",
+    "assunto": "fix(ux): Ctrl+K nao abre o painel de comandos por cima de outro dialogo (A17) (#620)"
+   },
    {
     "sha": "e829cdf",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "1de8318",
     "data": "2026-12-07",
     "assunto": "perf(build): separar dependencias transitivas dos chunks pesados (etapa 130) (#577)"
-   },
-   {
-    "sha": "6c0b265",
-    "data": "2026-12-07",
-    "assunto": "perf(realtime): canais de liga, placar e evento sazonal com filtro (etapa 30) (#574)"
    }
   ],
-  "arquivos_mudados_7d": 2130,
+  "arquivos_mudados_7d": 2132,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -250,10 +250,6 @@
     "mudancas": 14
    },
    {
-    "arquivo": "src/components/shop/RewardCard.tsx",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/pages/Index.tsx",
     "mudancas": 12
    },
@@ -275,6 +271,10 @@
    },
    {
     "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 11
    },
    {
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2074,
-  "arquivos_codigo": 1614,
-  "linhas_codigo": 291883,
+  "arquivos_total": 2076,
+  "arquivos_codigo": 1616,
+  "linhas_codigo": 291975,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -320,7 +320,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 511,
+  "testes": 512,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 64
@@ -384,7 +384,7 @@
   },
   "src/components": {
    "arquivos": 491,
-   "linhas": 86490
+   "linhas": 86494
   },
   "src/constants": {
    "arquivos": 1,
@@ -407,8 +407,8 @@
    "linhas": 13293
   },
   "src/lib": {
-   "arquivos": 140,
-   "linhas": 24817
+   "arquivos": 141,
+   "linhas": 24834
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -427,8 +427,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 485,
-   "linhas": 64307
+   "arquivos": 486,
+   "linhas": 64378
   },
   "src/types": {
    "arquivos": 2,
