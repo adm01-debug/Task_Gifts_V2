@@ -8029,7 +8029,7 @@
     "Auth"
    ],
    "export_default": "Auth",
-   "linhas": 392,
+   "linhas": 397,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

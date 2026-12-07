@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (464)",
+   "co-localizado (*.test) (465)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(auth): botao do Google some onde o broker nao existe (etapa 190) (#549)",
+   "feat(lms): registra @tailwindcss/typography para o prose do ModuleViewer (etapa 187) (#548)",
    "feat(i18n): menu lateral, gaveta e barra Mais passam a traduzir (etapa 165) (#547)",
    "fix(auth): link de recuperacao de senha nao expulsa mais para o dashboard (etapa 166) (#546)",
-   "fix(erros): fecha os resíduos reais do Anexo B (B3, B4, B5) (#545)",
-   "fix(rbac): hasRole respeita a hierarquia de niveis dos papeis (#543)",
-   "fix(missoes): resgate legado so credita se o UPDATE atingir a linha (#542)"
+   "fix(erros): fecha os resíduos reais do Anexo B (B3, B4, B5) (#545)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

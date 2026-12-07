@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 485,
+ "total": 486,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 476
+  "unit": 477
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 464
+   "arquivos": 465
   },
   {
    "padrao": "outro",
@@ -1924,6 +1924,15 @@
     "src/services/loggingService.ts"
    ],
    "casos": 34
+  },
+  {
+   "arquivo": "src/test/loginGoogle190.test.ts",
+   "tipo": "unit",
+   "linhas": 28,
+   "testa": [
+    "src/lib/edgeAvailability.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/test/logoutCleanup.test.ts",
@@ -4682,7 +4691,7 @@
   "src/lib/deviceFingerprint.ts": 1,
   "src/lib/deviceLabel.ts": 1,
   "src/lib/diaLocal.ts": 2,
-  "src/lib/edgeAvailability.ts": 1,
+  "src/lib/edgeAvailability.ts": 2,
   "src/lib/edgeErrors.ts": 2,
   "src/lib/engagementInsights.ts": 1,
   "src/lib/erroDeMutation.ts": 1,

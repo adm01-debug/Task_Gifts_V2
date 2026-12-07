@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "03bdd34184b4d61da4064cf2c45ca015ae5145f1",
+  "commit": "1b1785c52aea4869f45b6807aee4318fe962c157",
   "branch": "main",
-  "data_commit": "2026-12-07T08:47:16-03:00",
+  "data_commit": "2026-12-07T09:01:32-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "1b1785c",
+    "data": "2026-12-07",
+    "assunto": "fix(auth): botao do Google some onde o broker nao existe (etapa 190) (#549)"
+   },
+   {
+    "sha": "f1a8e20",
+    "data": "2026-12-07",
+    "assunto": "feat(lms): registra @tailwindcss/typography para o prose do ModuleViewer (etapa 187) (#548)"
+   },
    {
     "sha": "03bdd34",
     "data": "2026-12-07",
@@ -121,19 +131,9 @@
     "sha": "fe235c6",
     "data": "2026-12-06",
     "assunto": "fix: lote J do anexo A (A65, A74, A32) (#524)"
-   },
-   {
-    "sha": "c9bf279",
-    "data": "2026-12-06",
-    "assunto": "feat(observabilidade): release definido e sourcemaps ocultos no Sentry (anexo A18) (#511)"
-   },
-   {
-    "sha": "4c0ae75",
-    "data": "2026-12-06",
-    "assunto": "fix: tipa rpcs de economia e tabela goal_templates (A7/A8) (#515)"
    }
   ],
-  "arquivos_mudados_7d": 1204,
+  "arquivos_mudados_7d": 1205,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -247,7 +247,7 @@
    },
    {
     "arquivo": "src/pages/Auth.tsx",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "src/pages/IncidentMetrics.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2045,
-  "arquivos_codigo": 1587,
-  "linhas_codigo": 289647,
+  "arquivos_total": 2046,
+  "arquivos_codigo": 1588,
+  "linhas_codigo": 289683,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 485,
+  "testes": 486,
   "workflows": 7,
   "scripts": 34,
   "docs_md": 64
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 26091
+   "linhas": 26096
   },
   "src/services": {
    "arquivos": 104,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 463,
-   "linhas": 62926
+   "arquivos": 464,
+   "linhas": 62954
   },
   "src/types": {
    "arquivos": 2,
@@ -456,7 +456,7 @@
   },
   "tailwind.config.ts": {
    "arquivos": 1,
-   "linhas": 274
+   "linhas": 277
   },
   "tests/auth-flow.spec.ts": {
    "arquivos": 1,

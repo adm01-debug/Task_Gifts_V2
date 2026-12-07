@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "03bdd34184b4d61da4064cf2c45ca015ae5145f1",
+  "sha": "1b1785c52aea4869f45b6807aee4318fe962c157",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 11:51 UTC",
-  "files_total": 2056,
-  "code_files": 1935,
-  "code_lines": 336869
+  "generated_at": "2026-12-07 12:06 UTC",
+  "files_total": 2057,
+  "code_files": 1936,
+  "code_lines": 336905
  },
  "version": "1.3.2",
- "facts_hash": "9026b5c3ed358cea",
+ "facts_hash": "b816b3bde3991729",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 807,
+   ".ts": 808,
    ".tsx": 749,
    ".sql": 342,
    ".mjs": 28,
@@ -55259,7 +55259,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 665,
+   "lines": 668,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -55271,6 +55271,7 @@
    "deps": [
     "@eslint/js",
     "@playwright/test",
+    "@tailwindcss/typography",
     "@vitejs/plugin-react-swc",
     "eslint-plugin-react-hooks",
     "eslint-plugin-react-refresh",
@@ -56106,7 +56107,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 26091,
+   "lines": 26096,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -56668,8 +56669,8 @@
   },
   {
    "module": "src/test",
-   "files": 463,
-   "lines": 62926,
+   "files": 464,
+   "lines": 62954,
    "tables": [
     "kudos",
     "profiles"
@@ -99430,6 +99431,18 @@
    {
     "file": "src/test/loggingService.test.ts",
     "name": "warn e error sempre imprimem"
+   },
+   {
+    "file": "src/test/loginGoogle190.test.ts",
+    "name": "login Google escondido onde o broker nao existe (etapa 190)"
+   },
+   {
+    "file": "src/test/loginGoogle190.test.ts",
+    "name": "o botao Google esta dentro de um guard de disponibilidade"
+   },
+   {
+    "file": "src/test/loginGoogle190.test.ts",
+    "name": "sem a flag publicada o botao nao aparece (nenhum botao morto no login)"
    },
    {
     "file": "src/test/logoutCleanup.test.ts",
@@ -142680,7 +142693,7 @@
   },
   "tailwind.config.ts": {
    "path": "tailwind.config.ts",
-   "lines": 274
+   "lines": 277
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
@@ -162377,7 +162390,7 @@
   },
   "src/pages/Auth.tsx": {
    "path": "src/pages/Auth.tsx",
-   "lines": 392,
+   "lines": 397,
    "exports": [
     "default Auth"
    ],
@@ -177247,6 +177260,16 @@
     "warn e error sempre imprimem"
    ]
   },
+  "src/test/loginGoogle190.test.ts": {
+   "path": "src/test/loginGoogle190.test.ts",
+   "lines": 28,
+   "is_test": true,
+   "tests": [
+    "login Google escondido onde o broker nao existe (etapa 190)",
+    "o botao Google esta dentro de um guard de disponibilidade",
+    "sem a flag publicada o botao nao aparece (nenhum botao morto no login)"
+   ]
+  },
   "src/test/logoutCleanup.test.ts": {
    "path": "src/test/logoutCleanup.test.ts",
    "lines": 34,
@@ -188018,10 +188041,29 @@
   }
  },
  "git": {
-  "sha": "03bdd34184b4d61da4064cf2c45ca015ae5145f1",
+  "sha": "1b1785c52aea4869f45b6807aee4318fe962c157",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "1b1785c",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(auth): botao do Google some onde o broker nao existe (etapa 190) (#549)",
+    "files": [
+     "src/pages/Auth.tsx",
+     "src/test/loginGoogle190.test.ts"
+    ]
+   },
+   {
+    "sha": "f1a8e20",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(lms): registra @tailwindcss/typography para o prose do ModuleViewer (etapa 187) (#548)",
+    "files": [
+     "tailwind.config.ts"
+    ]
+   },
    {
     "sha": "03bdd34",
     "date": "2026-12-07",
@@ -188616,26 +188658,6 @@
     "files": [
      ".github/dependabot.yml"
     ]
-   },
-   {
-    "sha": "68b9033",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(quests): salvar quest valida pelos schemas centrais (anexo A21) (#502)",
-    "files": [
-     "src/pages/QuestBuilder.tsx",
-     "src/test/questBuilderRascunho149.test.tsx",
-     "src/test/validacaoQuestBuilderForm.test.ts"
-    ]
-   },
-   {
-    "sha": "3885855",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "test(services): cobre questsService (A23) (#503)",
-    "files": [
-     "src/test/questsService.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -188646,6 +188668,10 @@
    [
     "src/services/profilesService.ts",
     4
+   ],
+   [
+    "src/pages/Auth.tsx",
+    3
    ],
    [
     "src/App.tsx",
@@ -188697,10 +188723,6 @@
    ],
    [
     "src/test/missionsService.test.ts",
-    2
-   ],
-   [
-    "src/pages/Auth.tsx",
     2
    ],
    [
