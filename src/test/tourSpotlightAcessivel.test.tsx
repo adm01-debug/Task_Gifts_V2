@@ -64,6 +64,12 @@ describe("tour de onboarding por teclado", () => {
     );
     await screen.findByRole("dialog", { name: /bem-vindo/i });
 
+    // O card leva o foco para o botao "Proximo" num efeito passivo. Sem esperar
+    // esse foco assentar, ele rouba o foco do link DEPOIS do `link.focus()` e o
+    // Enter cai dentro do card (flaky real no CI, PR #627).
+    const proximo = screen.getByRole("button", { name: /pr.ximo/i });
+    await waitFor(() => expect(proximo).toHaveFocus());
+
     const link = screen.getByRole("link", { name: "Loja" });
     link.focus();
     await usuario.keyboard("{Enter}");
