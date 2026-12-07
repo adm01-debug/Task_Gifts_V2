@@ -188,8 +188,8 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                   </DialogHeader>
                   <div className="space-y-4 pt-4">
                     <div className="space-y-2">
-                      <Label className="text-caption font-black uppercase tracking-widest text-slate-500">Objetivo mensurável</Label>
-                      <Input 
+                      <Label htmlFor="goal-card-1" className="text-caption font-black uppercase tracking-widest text-slate-500">Objetivo mensurável</Label>
+                      <Input id="goal-card-1" 
                         value={newKeyResult.title} 
                         onChange={(e) => setNewKeyResult({ ...newKeyResult, title: e.target.value } as typeof newKeyResult)} 
                         placeholder="Ex: Aumentar eficiência em 20%" 
@@ -198,8 +198,8 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label className="text-caption font-black uppercase tracking-widest text-slate-500">Meta</Label>
-                        <Input 
+                        <Label htmlFor="goal-card-2" className="text-caption font-black uppercase tracking-widest text-slate-500">Meta</Label>
+                        <Input id="goal-card-2" 
                           type="number" 
                           value={newKeyResult.target_value} 
                           onChange={(e) => setNewKeyResult({ ...newKeyResult, target_value: Number(e.target.value) } as typeof newKeyResult)} 
@@ -207,8 +207,8 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label className="text-caption font-black uppercase tracking-widest text-slate-500">Unidade</Label>
-                        <Input 
+                        <Label htmlFor="goal-card-3" className="text-caption font-black uppercase tracking-widest text-slate-500">Unidade</Label>
+                        <Input id="goal-card-3" 
                           value={newKeyResult.unit} 
                           onChange={(e) => setNewKeyResult({ ...newKeyResult, unit: e.target.value } as typeof newKeyResult)} 
                           placeholder="%" 

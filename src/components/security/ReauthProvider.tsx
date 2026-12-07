@@ -209,8 +209,8 @@ export function ReauthProvider({ children }: ReauthProviderProps) {
             {step === "password" ? (
               <div className="space-y-4">
                 <div>
-                  <Label>Senha atual</Label>
-                  <Input
+                  <Label htmlFor="reauth-provider-1">Senha atual</Label>
+                  <Input id="reauth-provider-1"
                     type="password"
                     placeholder="Digite sua senha"
                     value={password}
@@ -245,8 +245,8 @@ export function ReauthProvider({ children }: ReauthProviderProps) {
             ) : (
               <div className="space-y-4">
                 <div>
-                  <Label>Código 2FA</Label>
-                  <Input
+                  <Label htmlFor="reauth-provider-2">Código 2FA</Label>
+                  <Input id="reauth-provider-2"
                     type="text"
                     placeholder="000000"
                     value={twoFactorCode}

@@ -101,12 +101,12 @@ export const PromotionFormDialog = forwardRef<HTMLDivElement, PromotionFormDialo
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label>Recompensa</Label>
+            <Label htmlFor="promotion-form-dialog-1">Recompensa</Label>
             <Select
               value={formData.reward_id}
               onValueChange={(v) => setFormData({ ...formData, reward_id: v })}
             >
-              <SelectTrigger>
+              <SelectTrigger id="promotion-form-dialog-1">
                 <SelectValue placeholder="Selecione uma recompensa" />
               </SelectTrigger>
               <SelectContent>
@@ -142,7 +142,7 @@ export const PromotionFormDialog = forwardRef<HTMLDivElement, PromotionFormDialo
           </div>
 
           <div className="space-y-3">
-            <Label>Tipo de desconto</Label>
+            <span className="text-sm font-medium leading-none">Tipo de desconto</span>
             <div className="flex gap-2">
               <Button
                 type="button"

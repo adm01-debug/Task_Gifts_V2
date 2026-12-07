@@ -24,7 +24,7 @@ function ColorField({
 }) {
   return (
     <div className="space-y-2">
-      <Label>{label}</Label>
+      <span className="text-sm font-medium leading-none">{label}</span>
       <div className="flex items-center gap-2">
         <input
           type="color"
@@ -172,18 +172,18 @@ export function OrganizationSettings() {
         <CardContent className="space-y-6">
           <div className="grid md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Nome</Label>
-              <Input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} />
+              <Label htmlFor="organization-settings-1">Nome</Label>
+              <Input id="organization-settings-1" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} />
             </div>
             <div className="space-y-2">
-              <Label>Slogan</Label>
-              <Input value={tagline} onChange={(e) => setTagline(e.target.value)} maxLength={120} />
+              <Label htmlFor="organization-settings-2">Slogan</Label>
+              <Input id="organization-settings-2" value={tagline} onChange={(e) => setTagline(e.target.value)} maxLength={120} />
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label>Domínio customizado</Label>
-            <Input
+            <Label htmlFor="organization-settings-3">Domínio customizado</Label>
+            <Input id="organization-settings-3"
               ref={dominioRef}
               value={customDomain}
               onChange={(e) => { setCustomDomain(e.target.value); if (erroCampo?.campo === "dominio") setErroCampo(null); }}
@@ -205,7 +205,7 @@ export function OrganizationSettings() {
 
           <div className="grid md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Logo (máx 2MB)</Label>
+              <span className="text-sm font-medium leading-none">Logo (máx 2MB)</span>
               <div className="flex items-center gap-3">
                 {logoPreview && (
                   <img
@@ -227,7 +227,7 @@ export function OrganizationSettings() {
               </div>
             </div>
             <div className="space-y-2">
-              <Label>Favicon (máx 2MB)</Label>
+              <span className="text-sm font-medium leading-none">Favicon (máx 2MB)</span>
               <div className="flex items-center gap-3">
                 {faviconPreview && (
                   <img

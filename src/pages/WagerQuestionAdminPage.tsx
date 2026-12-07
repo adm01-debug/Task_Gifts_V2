@@ -332,7 +332,7 @@ export default function WagerQuestionAdminPage() {
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <Label>Alternativas</Label>
+                  <span className="text-sm font-medium leading-none">Alternativas</span>
                   <Button
                     type="button"
                     variant="outline"

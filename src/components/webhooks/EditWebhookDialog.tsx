@@ -200,7 +200,7 @@ export function EditWebhookDialog({ subscriptionId, open, onOpenChange }: EditWe
               </div>
 
               <div>
-                <Label className="mb-2 block">Eventos ({events.length})</Label>
+                <span className="mb-2 block">Eventos ({events.length})</span>
                 <div className="flex flex-wrap gap-1.5">
                   {COMMON_EVENTS.map((e) => {
                     const active = events.includes(e);
@@ -251,7 +251,7 @@ export function EditWebhookDialog({ subscriptionId, open, onOpenChange }: EditWe
               <div className="rounded-lg border p-3 space-y-3">
                 <div className="flex items-center gap-2">
                   <KeyRound className="w-4 h-4 text-primary" />
-                  <Label className="font-medium">Rotação de secret HMAC</Label>
+                  <span className="font-medium">Rotação de secret HMAC</span>
                 </div>
                 {pendingRotation ? (
                   <>

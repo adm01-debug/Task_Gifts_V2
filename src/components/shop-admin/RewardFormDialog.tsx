@@ -128,14 +128,14 @@ export function RewardFormDialog({
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Categoria</Label>
+              <Label htmlFor="reward-form-dialog-1">Categoria</Label>
               <Select
                 value={formData.category}
                 onValueChange={(v) =>
                   setFormData({ ...formData, category: v as RewardCategory })
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger id="reward-form-dialog-1">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -147,14 +147,14 @@ export function RewardFormDialog({
             </div>
 
             <div className="space-y-2">
-              <Label>Raridade</Label>
+              <Label htmlFor="reward-form-dialog-2">Raridade</Label>
               <Select
                 value={formData.rarity}
                 onValueChange={(v) =>
                   setFormData({ ...formData, rarity: v as RewardRarity })
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger id="reward-form-dialog-2">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

@@ -88,9 +88,9 @@ export function QuestionFormDialog({
         <div className="space-y-4 py-4">
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Tipo de quiz</Label>
+              <Label htmlFor="question-form-dialog-1">Tipo de quiz</Label>
               <Select value={form.quiz_type} onValueChange={(v) => setForm({ ...form, quiz_type: v })}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger id="question-form-dialog-1"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="magic_cards"><span className="flex items-center gap-2"><Sparkles className="w-4 h-4 text-primary" />Cartas mágicas</span></SelectItem>
                   <SelectItem value="millionaire"><span className="flex items-center gap-2"><Trophy className="w-4 h-4 text-warning-strong" />Show do milhão</span></SelectItem>
@@ -98,9 +98,9 @@ export function QuestionFormDialog({
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>Dificuldade</Label>
+              <Label htmlFor="question-form-dialog-2">Dificuldade</Label>
               <Select value={form.difficulty} onValueChange={(v) => setForm({ ...form, difficulty: v })}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger id="question-form-dialog-2"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="easy">Fácil</SelectItem>
                   <SelectItem value="medium">Médio</SelectItem>
@@ -111,13 +111,13 @@ export function QuestionFormDialog({
           </div>
 
           <div className="space-y-2">
-            <Label>Pergunta *</Label>
-            <Textarea value={form.question} onChange={(e) => setForm({ ...form, question: e.target.value })} placeholder="Digite a pergunta..." rows={3} />
+            <Label htmlFor="question-form-dialog-3">Pergunta *</Label>
+            <Textarea id="question-form-dialog-3" value={form.question} onChange={(e) => setForm({ ...form, question: e.target.value })} placeholder="Digite a pergunta..." rows={3} />
           </div>
 
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <Label>Alternativas *</Label>
+              <span className="text-sm font-medium leading-none">Alternativas *</span>
               {form.options.length < 4 && (
                 <Button variant="outline" size="sm" onClick={addOption}><Plus className="w-4 h-4 mr-1" />Adicionar</Button>
               )}
@@ -144,23 +144,23 @@ export function QuestionFormDialog({
           </div>
 
           <div className="space-y-2">
-            <Label>Explicação (opcional)</Label>
-            <Textarea value={form.explanation} onChange={(e) => setForm({ ...form, explanation: e.target.value })} placeholder="Explicação exibida após responder..." rows={2} />
+            <Label htmlFor="question-form-dialog-4">Explicação (opcional)</Label>
+            <Textarea id="question-form-dialog-4" value={form.explanation} onChange={(e) => setForm({ ...form, explanation: e.target.value })} placeholder="Explicação exibida após responder..." rows={2} />
           </div>
 
           <div className="grid grid-cols-3 gap-4">
             <div className="space-y-2">
-              <Label>Pontos</Label>
-              <Input type="number" value={form.points} onChange={(e) => setForm({ ...form, points: parseInt(e.target.value) || 100 })} min={10} step={10} />
+              <Label htmlFor="question-form-dialog-5">Pontos</Label>
+              <Input id="question-form-dialog-5" type="number" value={form.points} onChange={(e) => setForm({ ...form, points: parseInt(e.target.value) || 100 })} min={10} step={10} />
             </div>
             <div className="space-y-2">
-              <Label>Categoria</Label>
-              <Input value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} placeholder="Ex: Processos" />
+              <Label htmlFor="question-form-dialog-6">Categoria</Label>
+              <Input id="question-form-dialog-6" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} placeholder="Ex: Processos" />
             </div>
             <div className="space-y-2">
-              <Label>Departamento</Label>
+              <Label htmlFor="question-form-dialog-7">Departamento</Label>
               <Select value={form.department_id} onValueChange={(v) => setForm({ ...form, department_id: v })}>
-                <SelectTrigger><SelectValue placeholder="Todos" /></SelectTrigger>
+                <SelectTrigger id="question-form-dialog-7"><SelectValue placeholder="Todos" /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="">Todos</SelectItem>
                   {departments?.map((d) => (<SelectItem key={d.id} value={d.id}>{d.name}</SelectItem>))}

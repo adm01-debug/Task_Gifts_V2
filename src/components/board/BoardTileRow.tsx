@@ -101,12 +101,12 @@ export function BoardTileRow({
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <div className="space-y-1">
-          <Label className="text-xs text-muted-foreground">Tipo</Label>
+          <Label htmlFor="board-tile-row-1" className="text-xs text-muted-foreground">Tipo</Label>
           <Select
             value={tile.type}
             onValueChange={(value) => onChange({ type: value as TileDraft["type"] })}
           >
-            <SelectTrigger aria-label={`Tipo da casa ${index}`}>
+            <SelectTrigger id="board-tile-row-1" aria-label={`Tipo da casa ${index}`}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -120,8 +120,8 @@ export function BoardTileRow({
         </div>
 
         <div className="space-y-1">
-          <Label className="text-xs text-muted-foreground">Moedas</Label>
-          <Input
+          <Label htmlFor="board-tile-row-2" className="text-xs text-muted-foreground">Moedas</Label>
+          <Input id="board-tile-row-2"
             type="number"
             inputMode="numeric"
             min={0}
@@ -133,8 +133,8 @@ export function BoardTileRow({
         </div>
 
         <div className="space-y-1">
-          <Label className="text-xs text-muted-foreground">XP</Label>
-          <Input
+          <Label htmlFor="board-tile-row-3" className="text-xs text-muted-foreground">XP</Label>
+          <Input id="board-tile-row-3"
             type="number"
             inputMode="numeric"
             min={0}
@@ -146,8 +146,8 @@ export function BoardTileRow({
         </div>
 
         <div className="space-y-1">
-          <Label className="text-xs text-muted-foreground">Deslocar</Label>
-          <Input
+          <Label htmlFor="board-tile-row-4" className="text-xs text-muted-foreground">Deslocar</Label>
+          <Input id="board-tile-row-4"
             type="number"
             inputMode="numeric"
             min={-20}
@@ -159,14 +159,14 @@ export function BoardTileRow({
         </div>
 
         <div className="space-y-1">
-          <Label className="text-xs text-muted-foreground">Desafio</Label>
+          <Label htmlFor="board-tile-row-5" className="text-xs text-muted-foreground">Desafio</Label>
           <Select
             value={tile.challengeId ?? NO_CHALLENGE}
             onValueChange={(value) =>
               onChange({ challengeId: value === NO_CHALLENGE ? null : value })
             }
           >
-            <SelectTrigger aria-label={`Desafio da casa ${index}`}>
+            <SelectTrigger id="board-tile-row-5" aria-label={`Desafio da casa ${index}`}>
               <SelectValue placeholder="Nenhum" />
             </SelectTrigger>
             <SelectContent>

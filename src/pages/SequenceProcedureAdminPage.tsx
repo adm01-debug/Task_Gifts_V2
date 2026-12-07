@@ -325,7 +325,7 @@ export default function SequenceProcedureAdminPage() {
 
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <Label>Etapas na ordem correta ({validation.usableSteps} válidas)</Label>
+                    <span className="text-sm font-medium leading-none">Etapas na ordem correta ({validation.usableSteps} válidas)</span>
                     <Button
                       size="sm"
                       variant="outline"

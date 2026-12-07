@@ -34,17 +34,17 @@ export function PositionFormDialog({ open, onOpenChange, form, onFormChange, onS
           <DialogDescription>Configure o cargo e suas características</DialogDescription>
         </DialogHeader>
         <div className="space-y-4">
-          <div><Label>Nome do Cargo *</Label><Input value={form.name} onChange={(e) => onFormChange({ ...form, name: e.target.value })} placeholder="Ex: analista de Vendas" /></div>
-          <div><Label>Descrição</Label><Textarea value={form.description} onChange={(e) => onFormChange({ ...form, description: e.target.value })} placeholder="Responsabilidades do cargo..." /></div>
+          <div><Label htmlFor="position-form-dialog-1">Nome do Cargo *</Label><Input id="position-form-dialog-1" value={form.name} onChange={(e) => onFormChange({ ...form, name: e.target.value })} placeholder="Ex: analista de Vendas" /></div>
+          <div><Label htmlFor="position-form-dialog-2">Descrição</Label><Textarea id="position-form-dialog-2" value={form.description} onChange={(e) => onFormChange({ ...form, description: e.target.value })} placeholder="Responsabilidades do cargo..." /></div>
           <div>
-            <Label>Departamento</Label>
+            <Label htmlFor="position-form-dialog-3">Departamento</Label>
             <Select value={form.department_id} onValueChange={(v) => onFormChange({ ...form, department_id: v })}>
-              <SelectTrigger><SelectValue placeholder="Selecione (opcional)" /></SelectTrigger>
+              <SelectTrigger id="position-form-dialog-3"><SelectValue placeholder="Selecione (opcional)" /></SelectTrigger>
               <SelectContent>{departments.map((d) => <SelectItem key={d.id} value={d.id}>{d.name}</SelectItem>)}</SelectContent>
             </Select>
           </div>
-          <div><Label>Nível hierárquico</Label><Input type="number" min={1} max={10} value={form.level} onChange={(e) => onFormChange({ ...form, level: parseInt(e.target.value) || 1 })} /></div>
-          <div className="flex items-center gap-2"><Switch checked={form.is_active} onCheckedChange={(c) => onFormChange({ ...form, is_active: c })} /><Label>Cargo ativo</Label></div>
+          <div><Label htmlFor="position-form-dialog-4">Nível hierárquico</Label><Input id="position-form-dialog-4" type="number" min={1} max={10} value={form.level} onChange={(e) => onFormChange({ ...form, level: parseInt(e.target.value) || 1 })} /></div>
+          <div className="flex items-center gap-2"><Switch aria-label="Cargo ativo" checked={form.is_active} onCheckedChange={(c) => onFormChange({ ...form, is_active: c })} /><span className="text-sm font-medium leading-none">Cargo ativo</span></div>
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>Cancelar</Button>

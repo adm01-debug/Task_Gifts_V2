@@ -43,7 +43,7 @@ export function QuestStepEditor({ steps, onStepsChange }: QuestStepEditorProps) 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <Label className="text-base font-semibold">Etapas da trilha</Label>
+        <span className="text-base font-semibold">Etapas da trilha</span>
         <Button
           type="button"
           variant="outline"

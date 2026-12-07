@@ -133,9 +133,9 @@ export default function AIQuestionGenerator({ onQuestionsGenerated }: AIQuestion
       <CardContent className="space-y-6">
         <div className="grid gap-4 md:grid-cols-3">
           <div className="space-y-2">
-            <Label>Trilha de aprendizado</Label>
+            <Label htmlFor="a-i-question-generator-1">Trilha de aprendizado</Label>
             <Select value={selectedTrail} onValueChange={setSelectedTrail}>
-              <SelectTrigger>
+              <SelectTrigger id="a-i-question-generator-1">
                 <SelectValue placeholder={trailsLoading ? "Carregando…" : "Selecione uma trilha"} />
               </SelectTrigger>
               <SelectContent>
@@ -152,9 +152,9 @@ export default function AIQuestionGenerator({ onQuestionsGenerated }: AIQuestion
           </div>
 
           <div className="space-y-2">
-            <Label>Tipo de quiz</Label>
+            <Label htmlFor="a-i-question-generator-2">Tipo de quiz</Label>
             <Select value={quizType} onValueChange={setQuizType}>
-              <SelectTrigger>
+              <SelectTrigger id="a-i-question-generator-2">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -165,7 +165,7 @@ export default function AIQuestionGenerator({ onQuestionsGenerated }: AIQuestion
           </div>
 
           <div className="space-y-2">
-            <Label>Quantidade: {questionCount}</Label>
+            <span className="text-sm font-medium leading-none">Quantidade: {questionCount}</span>
             <Slider
               value={[questionCount]}
               onValueChange={([v]) => setQuestionCount(v)}

@@ -48,26 +48,26 @@ export function AssignmentsTab({ userPositions, positions, profiles, onAssign, o
               <DialogHeader><DialogTitle>Atribuir cargo a usuário</DialogTitle></DialogHeader>
               <div className="space-y-4">
                 <div>
-                  <Label>Usuário *</Label>
+                  <Label htmlFor="assignments-tab-1">Usuário *</Label>
                   <Select value={form.user_id} onValueChange={(v) => setForm({ ...form, user_id: v })}>
-                    <SelectTrigger><SelectValue placeholder="Selecione o usuário" /></SelectTrigger>
+                    <SelectTrigger id="assignments-tab-1"><SelectValue placeholder="Selecione o usuário" /></SelectTrigger>
                     <SelectContent>
                       {profiles.map((p) => <SelectItem key={p.id} value={p.id}>{p.display_name || p.email}</SelectItem>)}
                     </SelectContent>
                   </Select>
                 </div>
                 <div>
-                  <Label>Cargo *</Label>
+                  <Label htmlFor="assignments-tab-2">Cargo *</Label>
                   <Select value={form.position_id} onValueChange={(v) => setForm({ ...form, position_id: v })}>
-                    <SelectTrigger><SelectValue placeholder="Selecione o cargo" /></SelectTrigger>
+                    <SelectTrigger id="assignments-tab-2"><SelectValue placeholder="Selecione o cargo" /></SelectTrigger>
                     <SelectContent>
                       {positions.map((p) => <SelectItem key={p.id} value={p.id}>{p.name}</SelectItem>)}
                     </SelectContent>
                   </Select>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Switch checked={form.is_primary} onCheckedChange={(c) => setForm({ ...form, is_primary: c })} />
-                  <Label>Cargo principal</Label>
+                  <Switch aria-label="Cargo principal" checked={form.is_primary} onCheckedChange={(c) => setForm({ ...form, is_primary: c })} />
+                  <span className="text-sm font-medium leading-none">Cargo principal</span>
                 </div>
               </div>
               <DialogFooter>

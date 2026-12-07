@@ -169,10 +169,10 @@ export function CreateMarketDialog({ open, onOpenChange, duplicandoDe }: CreateM
           </div>
 
           <div className="space-y-2">
-            <Label>Opções</Label>
+            <Label htmlFor="create-market-dialog-1">Opções</Label>
             {options.map((option, index) => (
               <div key={`option-${index}`} className="flex gap-2">
-                <Input
+                <Input id="create-market-dialog-1"
                   value={option}
                   maxLength={60}
                   aria-label={`Opção ${index + 1}`}

@@ -210,7 +210,7 @@ export function GoalBetDialog({ open, onOpenChange }: GoalBetDialogProps) {
 
           {campaignId ? (
             <div className="space-y-2">
-              <Label>Participantes ({selected.length} selecionados)</Label>
+              <span className="text-sm font-medium leading-none">Participantes ({selected.length} selecionados)</span>
               {loadingParticipants ? (
                 <Skeleton className="h-28 w-full rounded-md" />
               ) : candidates.length === 0 ? (

@@ -80,9 +80,9 @@ export function AssignRoleDialog({ open, onClose, selectedRole, onRoleChange, on
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label>Perfil de acesso</Label>
+            <Label htmlFor="user-dialogs-1">Perfil de acesso</Label>
             <Select value={selectedRole} onValueChange={(v) => onRoleChange(v as AppRole)}>
-              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectTrigger id="user-dialogs-1"><SelectValue /></SelectTrigger>
               <RoleSelectContent />
             </Select>
           </div>
@@ -119,9 +119,9 @@ export function AssignDeptDialog({ open, onClose, selectedDept, onDeptChange, de
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label>Departamento</Label>
+            <Label htmlFor="user-dialogs-2">Departamento</Label>
             <Select value={selectedDept} onValueChange={onDeptChange}>
-              <SelectTrigger><SelectValue placeholder="Selecione..." /></SelectTrigger>
+              <SelectTrigger id="user-dialogs-2"><SelectValue placeholder="Selecione..." /></SelectTrigger>
               <SelectContent>
                 {departments.map((dept) => (
                   <SelectItem key={dept.id} value={dept.id}>{dept.name}</SelectItem>
@@ -195,9 +195,9 @@ export function BulkAssignRoleDialog({ open, onClose, selectedCount, role, onRol
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label>Perfil de acesso</Label>
+            <Label htmlFor="user-dialogs-3">Perfil de acesso</Label>
             <Select value={role} onValueChange={(v) => onRoleChange(v as AppRole)}>
-              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectTrigger id="user-dialogs-3"><SelectValue /></SelectTrigger>
               <RoleSelectContent />
             </Select>
           </div>
@@ -237,9 +237,9 @@ export function BulkAssignDeptDialog({ open, onClose, selectedCount, dept, onDep
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label>Departamento</Label>
+            <Label htmlFor="user-dialogs-4">Departamento</Label>
             <Select value={dept} onValueChange={onDeptChange}>
-              <SelectTrigger><SelectValue placeholder="Selecione..." /></SelectTrigger>
+              <SelectTrigger id="user-dialogs-4"><SelectValue placeholder="Selecione..." /></SelectTrigger>
               <SelectContent>
                 {departments.map((d) => (
                   <SelectItem key={d.id} value={d.id}>{d.name}</SelectItem>

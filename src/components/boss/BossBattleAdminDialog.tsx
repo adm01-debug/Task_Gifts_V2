@@ -184,9 +184,9 @@ export function BossBattleAdminDialog() {
           </div>
 
           <div className="space-y-2">
-            <Label>Departamento</Label>
+            <Label htmlFor="boss-battle-admin-dialog-1">Departamento</Label>
             <Select value={departmentId} onValueChange={setDepartmentId}>
-              <SelectTrigger>
+              <SelectTrigger id="boss-battle-admin-dialog-1">
                 <SelectValue placeholder="Todos" />
               </SelectTrigger>
               <SelectContent>

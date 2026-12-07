@@ -276,12 +276,12 @@ export function GoalsManager() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>Tipo</Label>
+                  <Label htmlFor="goals-manager-1">Tipo</Label>
                   <Select
                     value={formData.goal_type || "personal"}
                     onValueChange={(v) => setFormData({ ...formData, goal_type: v as GoalTemplate["goal_type"] })}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id="goals-manager-1">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -293,12 +293,12 @@ export function GoalsManager() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Prioridade</Label>
+                  <Label htmlFor="goals-manager-2">Prioridade</Label>
                   <Select
                     value={formData.priority || "medium"}
                     onValueChange={(v) => setFormData({ ...formData, priority: v as GoalTemplate["priority"] })}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id="goals-manager-2">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
