@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { useOrganization } from "@/hooks/useOrganization";
+import { useUrlDoArquivo } from "@/hooks/useArquivoDaOrganizacao";
 import { useAuth } from "@/hooks/useAuth";
 import { organizationService, type OrganizationUpdate } from "@/services/organizationService";
 import { getContrastRatio, hexToHslString } from "@/utils/colorContrast";
@@ -53,6 +54,9 @@ export function OrganizationSettings() {
   const [accent, setAccent] = useState("#10b981");
   const [logoUrl, setLogoUrl] = useState<string | null>(null);
   const [faviconUrl, setFaviconUrl] = useState<string | null>(null);
+  // `logo_url` guarda o caminho no bucket: a URL exibida vem assinada (etapa 34).
+  const logoPreview = useUrlDoArquivo(logoUrl);
+  const faviconPreview = useUrlDoArquivo(faviconUrl);
 
   useEffect(() => {
     if (!org) return;
@@ -203,9 +207,9 @@ export function OrganizationSettings() {
             <div className="space-y-2">
               <Label>Logo (máx 2MB)</Label>
               <div className="flex items-center gap-3">
-                {logoUrl && (
+                {logoPreview && (
                   <img
-                    src={logoUrl}
+                    src={logoPreview}
                     alt="Logo"
                     className="w-16 h-16 rounded-lg border border-border object-contain bg-muted"
                   />
@@ -225,9 +229,9 @@ export function OrganizationSettings() {
             <div className="space-y-2">
               <Label>Favicon (máx 2MB)</Label>
               <div className="flex items-center gap-3">
-                {faviconUrl && (
+                {faviconPreview && (
                   <img
-                    src={faviconUrl}
+                    src={faviconPreview}
                     alt="Favicon"
                     className="w-10 h-10 rounded border border-border object-contain bg-muted"
                   />

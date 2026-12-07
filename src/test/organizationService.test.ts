@@ -130,18 +130,18 @@ describe("organizationService — atualização", () => {
 describe("organizationService — upload", () => {
   const file = (nome: string, tipo = "image/png") => new File(["x"], nome, { type: tipo });
 
-  it("envia com caminho por organização e devolve a URL assinada", async () => {
-    const url = await organizationService.uploadAsset("o1", file("logo.svg", "image/svg+xml"), "logo");
+  it("envia com caminho por organização e devolve o caminho (não a URL de 1 ano)", async () => {
+    const caminho = await organizationService.uploadAsset("o1", file("logo.svg", "image/svg+xml"), "logo");
 
-    expect(url).toBe("https://cdn/logo.png");
+    expect(caminho).toMatch(/^o1\/logo-\d+\.svg$/);
     const up = db.state.storage.calls.find((c: any) => c.op === "upload");
     expect(up.nome).toBe("org-assets");
-    expect(up.args[0]).toMatch(/^o1\/logo-\d+\.svg$/);
+    expect(up.args[0]).toBe(caminho);
     expect(up.args[1]).toBeInstanceOf(File);
     expect(up.args[2]).toEqual({ upsert: true, contentType: "image/svg+xml" });
 
-    const sig = db.state.storage.calls.find((c: any) => c.op === "signed");
-    expect(sig.args[1]).toBe(60 * 60 * 24 * 365);
+    // Assinar no upload é o que gravava a URL com validade de 1 ano no banco.
+    expect(db.state.storage.calls.find((c: any) => c.op === "signed")).toBeUndefined();
   });
 
   it("preserva a extensão informada no nome", async () => {
@@ -152,12 +152,14 @@ describe("organizationService — upload", () => {
     expect(up.args[2]).toEqual({ upsert: true, contentType: "image/webp" });
   });
 
-  it("devolve o caminho quando não há URL assinada", async () => {
-    db.state.storage.resp = { data: null, error: null };
+  it("assina o caminho sob demanda para exibir no <img>", async () => {
+    const url = await organizationService.assinarLogo("o1/logo-1.svg");
 
-    const r = await organizationService.uploadAsset("o1", file("a.png"), "logo");
-
-    expect(r).toMatch(/^o1\/logo-\d+\.png$/);
+    expect(url).toBe("https://cdn/logo.png");
+    const sig = db.state.storage.calls.find((c: any) => c.op === "signed");
+    expect(sig.nome).toBe("org-assets");
+    expect(sig.args[0]).toBe("o1/logo-1.svg");
+    expect(sig.args[1]).toBe(60 * 60 * 24 * 365);
   });
 
   it("propaga erro de upload", async () => {
