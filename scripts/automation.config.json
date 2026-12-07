@@ -233,14 +233,6 @@
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts. O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-153a797c3d7dfc35",
-      "kind": "legacy",
-      "files": ["scripts/patch-recharts.cjs"],
-      "manual": ["node", "scripts/patch-recharts.cjs"],
-      "triggers": ["manual"],
-      "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts. O dispatcher não executa esta operação."
-    },
-    {
       "id": "legacy-6add96711eef222b",
       "kind": "legacy",
       "files": ["scripts/regras_negocio/generate.py"],

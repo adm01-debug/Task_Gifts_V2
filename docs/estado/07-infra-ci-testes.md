@@ -13,6 +13,7 @@
 > | "O CI nunca executou um único comando" / "YAML inválido, 0 de 10 steps" (tabela e **Achado grave 1**) | **Corrigido.** O `ci.yml` atual é válido e os jobs rodam de fato: `quality`, `Contratos da automação local`, `Tipos e testes das Edge Functions`, `Dependency Review`. Evidência: `quality` verde nas PRs #125, #126, #127 e na `main`. O histórico de 372 runs com 100% de falha é anterior à correção. |
 > | "`typecheck` é no-op" (**Achado grave 2**) | **Corrigido.** `package.json:16` = `tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json`; compila os dois projetos e falha em erro de tipo. É esse comando que o job `quality` executa. |
 > | "Só existe `ci.yml`" | **Desatualizado.** `.github/workflows/` tem 6 arquivos: `ci.yml`, `deno.yml`, `deploy-edge-functions.yml`, `dependency-review.yml`, `automation-local.yml`, `contexto.yml`. O deploy das **Edge Functions** roda no Actions (`deploy-edge-functions.yml`, `workflow_dispatch` + push na `main`); o **front** é deployado pelo Vercel (fora do Actions). |
+> | "`postinstall` roda `scripts/patch-recharts.cjs`" (tabela de *Scripts*) | **Removido.** O script e o `postinstall` não existem mais: o anchor `console.warn(msg);` desapareceu no recharts 3.11 e o patch nunca aplicava. Não há mutação de `node_modules`. Ver `AGENTS.md` (seção de stack/scripts). |
 
 ---
 
