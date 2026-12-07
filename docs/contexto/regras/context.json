@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f049793a04adef0c51ab72d992951689d393f42e",
+  "sha": "4026c8f95366dd3258964f38bfadf9c7f64a8f0a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 15:14 UTC",
-  "files_total": 2072,
-  "code_files": 1949,
-  "code_lines": 338039
+  "generated_at": "2026-12-07 16:24 UTC",
+  "files_total": 2073,
+  "code_files": 1950,
+  "code_lines": 338093
  },
  "version": "1.3.2",
- "facts_hash": "186ee035e7402a29",
+ "facts_hash": "ae8bce561aa28046",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 815,
+   ".ts": 816,
    ".tsx": 755,
    ".sql": 342,
    ".mjs": 28,
@@ -56152,7 +56152,7 @@
   {
    "module": "src/pages",
    "files": 88,
-   "lines": 26293,
+   "lines": 26314,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -56718,8 +56718,8 @@
   },
   {
    "module": "src/test",
-   "files": 471,
-   "lines": 63348,
+   "files": 472,
+   "lines": 63381,
    "tables": [
     "kudos",
     "profiles"
@@ -97681,6 +97681,22 @@
    {
     "file": "src/test/estadoDesabilitadoExplicado.test.tsx",
     "name": "usa fundo neutro sem opacidade para não sumir no tema claro"
+   },
+   {
+    "file": "src/test/estadoErroPerfil85.test.ts",
+    "name": "etapa 85: perfil com erro de carga"
+   },
+   {
+    "file": "src/test/estadoErroPerfil85.test.ts",
+    "name": "consome o estado de erro da consulta do perfil"
+   },
+   {
+    "file": "src/test/estadoErroPerfil85.test.ts",
+    "name": "renderiza ErrorState com retry em vez dos numeros"
+   },
+   {
+    "file": "src/test/estadoErroPerfil85.test.ts",
+    "name": "o guard de erro vem antes dos cards de estatistica"
    },
    {
     "file": "src/test/eventoSazonalRedirect.test.tsx",
@@ -164168,7 +164184,7 @@
   },
   "src/pages/Profile.tsx": {
    "path": "src/pages/Profile.tsx",
-   "lines": 307,
+   "lines": 328,
    "exports": [
     "default Profile"
    ],
@@ -176823,6 +176839,20 @@
     "usa fundo neutro sem opacidade para não sumir no tema claro"
    ]
   },
+  "src/test/estadoErroPerfil85.test.ts": {
+   "path": "src/test/estadoErroPerfil85.test.ts",
+   "lines": 30,
+   "is_test": true,
+   "rule_comments": [
+    "Etapa 85: falha ao carregar o perfil nao pode virar \"0 XP / 0 dias / 0 coins\"."
+   ],
+   "tests": [
+    "etapa 85: perfil com erro de carga",
+    "consome o estado de erro da consulta do perfil",
+    "renderiza ErrorState com retry em vez dos numeros",
+    "o guard de erro vem antes dos cards de estatistica"
+   ]
+  },
   "src/test/eventoSazonalRedirect.test.tsx": {
    "path": "src/test/eventoSazonalRedirect.test.tsx",
    "lines": 69,
@@ -181730,7 +181760,7 @@
   },
   "src/test/textoApoioSemOpacidade.test.ts": {
    "path": "src/test/textoApoioSemOpacidade.test.ts",
-   "lines": 27,
+   "lines": 30,
    "is_test": true,
    "tests": [
     "etapa 103: texto de apoio sem opacidade",
@@ -188633,10 +188663,21 @@
   }
  },
  "git": {
-  "sha": "f049793a04adef0c51ab72d992951689d393f42e",
+  "sha": "4026c8f95366dd3258964f38bfadf9c7f64a8f0a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "4026c8f",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix: varredura de contraste ignora testes e perfil mostra erro com retry (etapa 85) (#569)",
+    "files": [
+     "src/pages/Profile.tsx",
+     "src/test/estadoErroPerfil85.test.ts",
+     "src/test/textoApoioSemOpacidade.test.ts"
+    ]
+   },
    {
     "sha": "f049793",
     "date": "2026-12-07",
@@ -189062,25 +189103,16 @@
      "src/test/weeklyChallengesService.test.ts",
      "src/test/xpBalancingService.test.ts"
     ]
-   },
-   {
-    "sha": "de1edbd",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "test: cobre planos de ação e canal de opiniões (A23) (#535)",
-    "files": [
-     "src/test/actionPlansService.test.ts",
-     "src/test/autoChallengesService.test.ts",
-     "src/test/campaignTeamsService.test.ts",
-     "src/test/enpsService.test.ts",
-     "src/test/opinionsService.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/App.tsx",
     4
+   ],
+   [
+    "src/pages/Profile.tsx",
+    3
    ],
    [
     "src/pages/Auth.tsx",
@@ -189127,10 +189159,6 @@
     2
    ],
    [
-    "src/pages/Profile.tsx",
-    2
-   ],
-   [
     "src/services/missionsService.ts",
     2
    ],
@@ -189139,24 +189167,24 @@
     2
    ],
    [
-    "src/test/actionPlansService.test.ts",
-    2
+    "src/test/estadoErroPerfil85.test.ts",
+    1
    ],
    [
-    "src/test/autoChallengesService.test.ts",
-    2
+    "src/test/textoApoioSemOpacidade.test.ts",
+    1
    ],
    [
-    "src/test/campaignTeamsService.test.ts",
-    2
+    "src/components/NotificationCenter.tsx",
+    1
    ],
    [
-    "src/test/enpsService.test.ts",
-    2
+    "src/test/contrasteRotulosInformativos99.test.ts",
+    1
    ],
    [
-    "src/test/opinionsService.test.ts",
-    2
+    "src/components/ActivityHeatmap.tsx",
+    1
    ]
   ]
  }

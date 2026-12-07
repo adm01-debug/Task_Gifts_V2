@@ -6703,7 +6703,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 10,
+   "usado_por": 11,
    "orfao": false
   },
   {
@@ -9030,7 +9030,7 @@
     "Profile"
    ],
    "export_default": "Profile",
-   "linhas": 307,
+   "linhas": 328,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 497,
+ "total": 498,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 488
+  "unit": 489
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 472
+   "arquivos": 473
   },
   {
    "padrao": "outro",
@@ -1513,6 +1513,13 @@
     "src/components/ui/tooltip.tsx"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/test/estadoErroPerfil85.test.ts",
+   "tipo": "unit",
+   "linhas": 30,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "src/test/eventoSazonalRedirect.test.tsx",
@@ -3749,9 +3756,9 @@
   {
    "arquivo": "src/test/textoApoioSemOpacidade.test.ts",
    "tipo": "unit",
-   "linhas": 27,
+   "linhas": 30,
    "testa": [],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/test/textoAvisoLegivel.test.ts",
