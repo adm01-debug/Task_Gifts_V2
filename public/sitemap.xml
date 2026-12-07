@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Etapa 155: so rotas realmente publicas entram no indice. Login, reset e
+     tudo que exige `RotaProtegida` ficam fora (noindex + Disallow). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://task-gifts-v2.vercel.app/verificar</loc>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
